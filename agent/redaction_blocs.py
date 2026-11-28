@@ -260,6 +260,11 @@ def finaliser(f: dict, fil: str, prof: str) -> dict:
         c["sens"] = redaction.euros(fb.un_seul_prix(c["sens"]))
     f["chapo"] = redaction.euros(fb.un_seul_prix(f.get("chapo", "")))
     f["title"] = " ".join(str(f.get("title", "")).split()).rstrip(".")
+    # 28/11 soir (suivi qualité) : badge « En vente » donné à un essai ou à un essai de labo (batterie à -50 °C,
+    # main bionique) : 2 fiches « en_vente » sur 2 étaient fausses. Le texte qui dit labo/essai l'emporte.
+    if f.get("type_etude") == "en_vente" and re.search(r"laboratoire|prototype|\bessai\b",
+                                                        f["chapo"] + " " + " ".join(f["limites"]), re.I):
+        f["type_etude"] = "prototype"
     base = fb.pour_la_base(f, prof)
     f["_base"] = base
     return f
