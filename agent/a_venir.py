@@ -927,6 +927,10 @@ def verifier_doublons(db, client, futurs: list[dict], log) -> float:
             nums = sorted({n for n in g.get("cartes") or [] if isinstance(n, int) and 0 <= n < len(cartes)})
             if len(nums) < 2:
                 continue
+            # 28/11 soir (suivi qualité) : même événement annuel à un an d'écart (Géminides 2026 et 2027) = pas un doublon
+            jours = sorted(date.fromisoformat(str(cartes[n].get("event_date"))[:10]) for n in nums if cartes[n].get("event_date"))
+            if len(jours) >= 2 and (jours[-1] - jours[0]).days > 180:
+                continue
             garder = g.get("garder") if g.get("garder") in nums else nums[0]
             # Une carte du calendrier (choisi à la main) est toujours celle qu'on garde.
             du_cal = [n for n in nums if str(cartes[n].get("source_url", "")) in CALENDRIER_URLS]
