@@ -37,7 +37,7 @@
   "raison": "Shenzhou-23 : l'astronaute pakistanais est arrivé avec Shenzhou-24 (le texte de la carte le dit lui-même), il ne fait pas partie de l'équipage de Shenzhou-23",
   "avant": "Les trois astronautes de Shenzhou-23, dont un Pakistanais, doivent rentrer sur Terre dans leur capsule.",
   "apres": "Deux astronautes de Shenzhou-23 et un astronaute pakistanais arrivé avec Shenzhou-24 doivent rentrer sur Terre dans la capsule de Shenzhou-23.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-11-28",
@@ -45,7 +45,7 @@
   "raison": "Shenzhou-23 : l'astronaute pakistanais est arrivé avec Shenzhou-24 (le texte de la carte le dit lui-même), il ne fait pas partie de l'équipage de Shenzhou-23",
   "avant": "Les trois astronautes de la mission Shenzhou-23, dont un Pakistanais, doivent revenir sur Terre à bord de leur capsule,",
   "apres": "Deux astronautes de Shenzhou-23 et un astronaute pakistanais arrivé avec Shenzhou-24 doivent revenir sur Terre à bord de la capsule de Shenzhou-23,",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-11-28",
@@ -53,6 +53,6 @@
   "raison": "Shenzhou-23 : l'astronaute pakistanais est arrivé avec Shenzhou-24 (le texte de la carte le dit lui-même), il ne fait pas partie de l'équipage de Shenzhou-23",
   "avant": "le Pakistanais Muhammad Zeeshan Ali, qui relève de la mission Shenzhou-24.",
   "apres": "le Pakistanais Muhammad Zeeshan Ali, arrivé avec la mission Shenzhou-24.",
-  "fait": false
+  "fait": true
  }
 ]

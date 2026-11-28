@@ -24,7 +24,7 @@
   laisser un 2★ dépasser le plafond quand le seul autre candidat est à 1★ (aujourd'hui l'exception commence à 3★).
   Modifie la sélection (équilibre des domaines) : à décider par Maxime. Coût : nul.
 
-- **Secret `SUIVI_TOKEN` à ajouter (toujours absent le 28/11 matin)  — action de Maxime, 2 min, gratuit** : le journal du 27/11 soir dit
+- **Secret `SUIVI_TOKEN` à ajouter (toujours absent le 28/11 soir)  — action de Maxime, 2 min, gratuit** : le journal du 27/11 soir dit
   « secret SUIVI_TOKEN absent, aucune copie privée ». Sans lui, les textes sources et les lectures ne sont pas copiés
   dans `novastem-suivi`, et l'exactitude des fiches ne peut pas être vérifiée sur la source (pages bloquées ici).
   À faire : créer un jeton GitHub (accès en écriture au seul repo `novastem-suivi`), puis l'ajouter dans
@@ -32,13 +32,24 @@
 
 ## Idées d'amélioration de l'application (justifiées par les données)
 
-- **nouveau** — **Missions spatiales scientifiques classées en Technologies** : le 28/11 matin, BepiColombo (sonde
+- **nouveau** — **Corriger aussi le badge des fiches déjà publiées** : `corriger_cartes.py` ne change que les textes ;
+  les fiches « Batteries : un nouvel électrolyte… -50 °C » (28/11) et « Prothèses : une main bionique… » (26/11) affichent
+  « En vente » (vert) alors que ce sont un essai de labo et un essai à domicile. Idée : permettre une entrée
+  `{"table": "advances", "champ": "type_etude", …}` dans `corrections_texte.json` (petit ajout au programme, gratuit), ou
+  corriger les 2 lignes à la main dans Supabase (Table Editor → advances → colonne type_etude → « prototype »).
+
+- **nouveau** — **Cartes À venir fondées sur des fuites** : la carte « Apple : trois nouveaux iPhone attendus au
+  printemps » (28/11, 3★) ne repose sur aucun événement annoncé (« la date n'est pas confirmée », prix « issus de
+  fuites »). Idée : dans l'app, un petit libellé « Rumeur » quand la précision est « mois » et qu'aucune date
+  officielle n'existe, ou ne créer la carte qu'une fois l'événement annoncé. 1 seul cas : à surveiller.
+
+- **Missions spatiales scientifiques classées en Technologies** : le 28/11 matin, BepiColombo (sonde
   scientifique ESA-JAXA, 3★) a été publiée dans le fil Technologies (« satellites ») alors que la famille Espace était au
   plafond en Sciences. Ce n'est pas faux (fil « aérospatial »), mais l'utilisateur qui suit l'Espace ne la verra pas
   dans Sciences. Idée : dans l'app, montrer aussi les fiches « satellites / aerospace » du fil Technologies dans le
   filtre Espace (modification de l'app : à décider par Maxime). 1 seul cas : à surveiller.
 
-- **nouveau** — **Chiffre répété entre l'encadré « En chiffres » et le texte** (6 passages de suite : 29 %, 4 îles,
+- **Chiffre répété entre l'encadré « En chiffres » et le texte** (7 passages de suite le 28/11 soir : 3,52 km, 24 équipements ; avant : 29 %, 4 îles,
   3 synchrotrons, 21 novembre ce matin) : le relecteur est déjà alerté mais corrige rarement. Une correction
   « programme » possible serait de retirer de l'encadré une ligne dont la valeur est déjà dans le chapô ; mais cela
   viderait souvent l'encadré, qui a fait gagner beaucoup de points depuis le 25/11. À discuter : on peut aussi accepter

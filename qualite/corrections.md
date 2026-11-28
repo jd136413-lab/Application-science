@@ -48,5 +48,13 @@
 
 | Défaut visé | Correction | Effet mesuré |
 |---|---|---|
-| Remarque sur l'accès à la source publiée comme limite (« l'article complet n'est pas accessible dans l'extrait fourni », fiche SO2) | `fiche_blocs.py` (`limites_finales`) : nouveau motif `EXTRAIT_FOURNI` ; le bout de phrase est coupé et la vraie limite gardée (« Les résultats reposent sur des traces de pollution et des modèles. »). Essai sur les 95 limites en base : 1 seule touchée, la bonne. Aucune ligne de consigne. | à mesurer (critère Limites) |
+| Remarque sur l'accès à la source publiée comme limite (« l'article complet n'est pas accessible dans l'extrait fourni », fiche SO2) | `fiche_blocs.py` (`limites_finales`) : nouveau motif `EXTRAIT_FOURNI` ; le bout de phrase est coupé et la vraie limite gardée (« Les résultats reposent sur des traces de pollution et des modèles. »). Essai sur les 95 limites en base : 1 seule touchée, la bonne. Aucune ligne de consigne. | 28/11 soir : aucune remarque pour l'équipe publiée sur 3 fiches (+) |
 | Même remarque déjà publiée (fiche SO2) | Correction de texte en base via `corrections_texte.json` (+ traduction anglaise à refaire au prochain passage) | appliqué (1/1) |
+
+## 28/11/2026 · soir (suivi automatique)
+
+| Défaut visé | Correction | Effet mesuré |
+|---|---|---|
+| Badge « En vente » pour un essai ou un essai de labo (batterie à -50 °C ce soir, main bionique le 26/11) : 2 fiches « en_vente » sur 2 en base étaient fausses | `redaction_blocs.py` (`finaliser`) : si le rédacteur dit `en_vente` mais que le chapô ou les limites parlent de laboratoire, de prototype ou d'essai, le type devient `prototype`. Essai sur les 2 fiches en base : les 2 corrigées. Aucune ligne de consigne. | à mesurer (critère Exactitude) ; les 2 fiches déjà publiées gardent leur badge (voir propositions) |
+| Fausse alerte « doublon dans le calendrier » (Géminides 2026 et 2027) — et risque de retirer une vraie carte d'un événement annuel | `a_venir.py` (`verifier_doublons`) : un groupe de cartes à plus de 180 jours d'écart n'est jamais un doublon. Aucune ligne de consigne. | à mesurer (plus d'alerte Géminides attendue) |
+| Carte Shenzhou-23 : « trois astronautes de Shenzhou-23, dont un Pakistanais » | 3 remplacements de texte en base via `corrections_texte.json` | appliqué (3/3) |

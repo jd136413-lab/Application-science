@@ -1,5 +1,37 @@
 # Journal qualité (un passage par section, le plus récent en haut)
 
+## 28/11/2026 · soir (18h20)
+
+- Run 46169951207 (succès, 13 min) · 3 fiches (1 Sciences : ostéoporose ; 2 Technologies : patch d'échographie sec,
+  batterie grand froid), 3 ignorées (pilule anti-cholestérol : revue sur un médicament déjà autorisé ; cercles de pierres ;
+  puce optique), 0 doublon, 0 erreur · 11 articles illisibles (surtout 403 Phys.org / Tech Xplore) · 3 nouvelles cartes
+  À venir résumées (Shenzhou-23, salon de Zhuhai, iPhone) · coût **0,0518 $** (normal). Budget du mois : 2,76 $ pour
+  2,30 $ visés (arrêt à 3,50 $). Sources injoignables : BMJ, Samsung Semiconductor.
+- Fiches : moyenne **7,5/10** (8 · 7,75 · 6,75), stable (7,6 ce matin) ; moyenne glissante sur 6 passages : 7,7.
+  Meilleure : ostéoporose (8). Pire : batterie (6,75) — badge **« En vente »** pour un essai de laboratoire, limite
+  passe-partout « fabriquée à grande échelle » écrite cette fois par le rédacteur, 3,52 km et 300 cycles répétés.
+- Cartes À venir : moyenne **7,3/10**. Meilleure : iPhone (7,75, mais carte fondée sur des fuites). Pire : Shenzhou-23
+  (6,75) — **erreur mineure** : « trois astronautes de Shenzhou-23, dont un Pakistanais » (il est arrivé avec
+  Shenzhou-24, le texte de la carte le dit lui-même) ; corrigée en base.
+- Équilibre : 1 Sciences + 2 Technologies (Sciences : 1 seule fiche, 1★) ; 1 fiche à 2★, 2 à 1★. 9 articles laissés au
+  plafond (psychédélique contre la dépression, puce optique…), décision du 27/11 respectée.
+- Images : **1 sur 3** (image de la vidéo officielle du MIT pour le patch, dans le sujet). 4 vidéos ESA « Life with rockets
+  nearby » refusées à raison par la vérification.
+- Effet des corrections : filtre « remarque pour l'équipe » (ce matin) — aucune remarque publiée (+) ; limites
+  passe-partout — la phrase « disponibilité » du programme reste (ostéoporose, voulu pour les traitements), mais une
+  variante « grande échelle » est maintenant écrite par le rédacteur lui-même (batterie) : à surveiller.
+- Défauts récurrents : chiffre répété entre l'encadré et le texte (7 passages de suite ; batterie, Zhuhai) ; chiffres
+  creux (« 1 exercice complet »).
+- Défauts isolés : « Ses longues chaînes » ambigu (patch : renvoie au caoutchouc de la question, et le champ
+  « decouverte » colle ce paragraphe au chapô) ; « essai du 6 février » sans année ; fausse alerte « doublon dans le
+  calendrier » (Géminides 2026 et 2027).
+- Exactitude : copie privée absente (`SUIVI_TOKEN` toujours non configuré) et pages sources non lisibles (autorisation
+  sans réponse) ; notée sur la cohérence interne (2,5/3 par défaut).
+- Taille des consignes : inchangée (20 939 · 3 364 · 4 472 · 1 215 car.) ; croissance nette 0.
+- Fait : 2 corrections mineures dans le programme (badge « En vente », faux doublons annuels), vérification verte
+  (0 erreur), fusion en squash ; 3 corrections de texte en base (carte Shenzhou-23, appliquées) ; branche de vérification
+  non supprimée (refusée par le proxy) ; propositions mises à jour.
+
 ## 28/11/2026 · matin (8h20)
 
 - Run 46120760504 (succès, 16 min) · 4 fiches (3 Sciences : climat, narval, Webb ; 1 Technologies : BepiColombo),
