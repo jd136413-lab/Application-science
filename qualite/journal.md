@@ -1,5 +1,37 @@
 # Journal qualité (un passage par section, le plus récent en haut)
 
+## 29/11/2026 · matin (8h20)
+
+- Run 46237546007 (succès, 13 min) · 4 fiches (3 Sciences : galaxie LAP1-B vue par Webb, molybdène et pointe de diamant,
+  début de la tectonique ; 1 Technologies : texte stocké dans l'ADN de cellules humaines), 4 ignorées (record de la fusée
+  Electron, cellules solaires pour satellites, chambre de corrosion Nissan, stimulation cérébrale par le nez), 0 doublon,
+  0 erreur · 7 articles illisibles ou trop courts (dont le jet de trou noir de l'EHT, en attente) · 1 nouvelle carte
+  À venir résumée (vote européen sur les vols habités) · coût **0,0492 $** (normal). Budget du mois : 2,81 $ pour 2,30 $
+  visés (arrêt à 3,50 $). Sources injoignables : BMJ, gCaptain, Samsung Semiconductor.
+- Fiches : moyenne **7,4/10** (8,25 · 7,25 · 7,25 · 7), contre 7,5 hier soir ; moyenne glissante sur 6 passages : 7,6.
+  Meilleure : galaxie LAP1-B (8,25, 3★). Pire : tectonique (7) — **aucune limite** pour une étude qui dit « aurait »,
+  signature chimique jamais nommée, chiffre creux « Des milliers de roches ».
+- Cartes À venir : 1 seule réécrite, vote européen sur les vols habités (7,5) : dépendance envers les États-Unis dite
+  3 fois ; « navette spatiale européenne » douteux (probable traduction de « spacecraft ») ; lieu et date non vérifiables
+  d'ici. Les 13 autres cartes « mises à jour » n'ont eu qu'une vérification de date (texte inchangé).
+- Équilibre : 3 Sciences + 1 Technologies ; 1 fiche à 3★, 2 à 2★, 1 à 1★. Plafond respecté. Aucun article à 3★ ou plus
+  ignoré : pas de sujet majeur manqué repéré.
+- Images : **0 sur 4** (« pas de chose précise et nommée à montrer » ; une vidéo Ariane 6 refusée à raison pour une
+  fiche IA).
+- Effet des corrections d'hier soir : badge « En vente » — la fiche ADN (prototype) a bien le type « prototype » (+) ;
+  faux doublons annuels — aucune alerte ce matin (+, à confirmer).
+- Défauts récurrents : chiffres creux ou hors sujet dans l'encadré (« Des milliers de roches », « 85 % de la matière de
+  l'univers » ; 4 passages sur 4) → corrigé en partie (voir corrections.md) ; même idée dans le chapô et un paragraphe
+  (molybdène : « exige une forte chaleur », carte vote européen), reformulée donc non repérée par le test de 6 mots.
+- Défauts isolés : limite = projet de l'équipe (ADN) ; « Comment le sait-on » creux (ADN) ; « Let It Be » sans les
+  Beatles ; question sans réponse (« remplace-t-elle le chauffage classique ? »).
+- Exactitude : copie privée absente (`SUIVI_TOKEN` toujours non configuré) **et** cette tâche n'a pas accès au repo
+  `novastem-suivi` ; pages sources non lisibles (autorisation sans réponse). Notée sur la cohérence interne (2,5/3 par
+  défaut). Aucune erreur de fond repérée (point de fusion du molybdène, 154 sonnets en 2013, 23 pays de l'ESA : justes).
+- Taille des consignes : inchangée (20 939 · 3 364 · 4 472 · 1 215 car.) ; croissance nette 0.
+- Fait : 1 correction mineure dans le programme (ordres de grandeur sans nombre retirés de l'encadré) ; propositions
+  mises à jour (2 idées nouvelles, accès au repo privé).
+
 ## 28/11/2026 · soir (18h20)
 
 - Run 46169951207 (succès, 13 min) · 3 fiches (1 Sciences : ostéoporose ; 2 Technologies : patch d'échographie sec,

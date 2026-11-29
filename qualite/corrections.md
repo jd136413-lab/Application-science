@@ -55,6 +55,12 @@
 
 | Défaut visé | Correction | Effet mesuré |
 |---|---|---|
-| Badge « En vente » pour un essai ou un essai de labo (batterie à -50 °C ce soir, main bionique le 26/11) : 2 fiches « en_vente » sur 2 en base étaient fausses | `redaction_blocs.py` (`finaliser`) : si le rédacteur dit `en_vente` mais que le chapô ou les limites parlent de laboratoire, de prototype ou d'essai, le type devient `prototype`. Essai sur les 2 fiches en base : les 2 corrigées. Aucune ligne de consigne. | à mesurer (critère Exactitude) ; les 2 fiches déjà publiées gardent leur badge (voir propositions) |
-| Fausse alerte « doublon dans le calendrier » (Géminides 2026 et 2027) — et risque de retirer une vraie carte d'un événement annuel | `a_venir.py` (`verifier_doublons`) : un groupe de cartes à plus de 180 jours d'écart n'est jamais un doublon. Aucune ligne de consigne. | à mesurer (plus d'alerte Géminides attendue) |
+| Badge « En vente » pour un essai ou un essai de labo (batterie à -50 °C ce soir, main bionique le 26/11) : 2 fiches « en_vente » sur 2 en base étaient fausses | `redaction_blocs.py` (`finaliser`) : si le rédacteur dit `en_vente` mais que le chapô ou les limites parlent de laboratoire, de prototype ou d'essai, le type devient `prototype`. Essai sur les 2 fiches en base : les 2 corrigées. Aucune ligne de consigne. | 29/11 matin : la fiche ADN (prototype) a le bon badge (+) ; les 2 fiches déjà publiées gardent leur badge (voir propositions) |
+| Fausse alerte « doublon dans le calendrier » (Géminides 2026 et 2027) — et risque de retirer une vraie carte d'un événement annuel | `a_venir.py` (`verifier_doublons`) : un groupe de cartes à plus de 180 jours d'écart n'est jamais un doublon. Aucune ligne de consigne. | 29/11 matin : aucune fausse alerte (+, à confirmer) |
 | Carte Shenzhou-23 : « trois astronautes de Shenzhou-23, dont un Pakistanais » | 3 remplacements de texte en base via `corrections_texte.json` | appliqué (3/3) |
+
+## 29/11/2026 · matin (suivi automatique)
+
+| Défaut visé | Correction | Effet mesuré |
+|---|---|---|
+| Chiffre creux dans l'encadré : un ordre de grandeur sans nombre (« Millions » le 28/11 matin, « Des milliers de roches » ce matin) | `fiche_blocs.py` (`chiffres_clairs`, utilisé aussi pour les cartes À venir) : nouveau motif `CHIFFRE_VAGUE` ; une valeur comme « Millions », « Des milliers… », « plusieurs centaines » est retirée (« seize fractures », « 2 millions » restent). Essai sur les 116 chiffres en base : 2 retirés, les 2 bons. Aucune ligne de consigne. | à mesurer (critère Chiffres) |

@@ -12,7 +12,9 @@
   quand la fiche du lancement (Launch Library) dit « Success », marquer la carte « Lancé » (statut nouveau, donc
   modification de l'app) avec une phrase courte. Coût : nul (pas d'appel à Claude).
 
-- **Budget du mois au-dessus de la cible** : 2,57 $ dépensés le 26/11 pour 2,30 $ visés sur le mois
+- **Budget du mois au-dessus de la cible** (mis à jour 29/11 matin : **2,81 $** pour 2,30 $ visés ; les passages coûtent
+  maintenant ≈ 0,05 $, donc ≈ 2,9 $ attendus le 30/11 au soir, sous l'arrêt de 3,50 $. Pour décembre, une cible de
+  ≈ 3 $ correspondrait au rythme actuel). Historique : 2,57 $ dépensés le 26/11 pour 2,30 $ visés sur le mois
   (≈ 0,075 $ par passage, 2 passages par jour : ≈ 3,2 $ attendus fin novembre, sous l'arrêt de sécurité de 3,50 $).
   Rien d'anormal par passage. À décider par Maxime : relever la cible à ≈ 3 $, ou réduire les résumés À venir
   (15 par passage, ≈ 0,022 $, soit 30 % du coût) maintenant que le rattrapage des anciennes cartes est presque fini
@@ -24,7 +26,11 @@
   laisser un 2★ dépasser le plafond quand le seul autre candidat est à 1★ (aujourd'hui l'exception commence à 3★).
   Modifie la sélection (équilibre des domaines) : à décider par Maxime. Coût : nul.
 
-- **Secret `SUIVI_TOKEN` à ajouter (toujours absent le 28/11 soir)  — action de Maxime, 2 min, gratuit** : le journal du 27/11 soir dit
+- **Secret `SUIVI_TOKEN` à ajouter (toujours absent le 29/11 matin)  — action de Maxime, 2 min, gratuit** —
+  **nouveau (29/11)** : même avec ce secret, la tâche programmée du suivi qualité n'a **pas accès** au repo privé
+  `novastem-suivi` (accès refusé : il n'a pas été ajouté à la tâche). À faire aussi : dans une nouvelle conversation sur
+  claude.ai, demander d'ajouter les repos `Application-science` ET `novastem-suivi` à la tâche de suivi qualité (une tâche
+  ne peut pas s'ajouter un repo elle-même ; il faut la recréer depuis cette conversation). Détail du secret : le journal du 27/11 soir dit
   « secret SUIVI_TOKEN absent, aucune copie privée ». Sans lui, les textes sources et les lectures ne sont pas copiés
   dans `novastem-suivi`, et l'exactitude des fiches ne peut pas être vérifiée sur la source (pages bloquées ici).
   À faire : créer un jeton GitHub (accès en écriture au seul repo `novastem-suivi`), puis l'ajouter dans
@@ -32,13 +38,24 @@
 
 ## Idées d'amélioration de l'application (justifiées par les données)
 
-- **nouveau** — **Corriger aussi le badge des fiches déjà publiées** : `corriger_cartes.py` ne change que les textes ;
+- **nouveau (29/11)** — **Fiches sans vraie limite** : ce matin, la fiche géologie (« la tectonique *aurait* démarré… »,
+  étude qui dit « may have ») n'a aucun bloc « Limites », et la seule limite de la fiche ADN est un projet de l'équipe
+  (« L'équipe veut encore augmenter la capacité… », que le programme signale déjà comme « limite générale » mais garde).
+  Pas encore récurrent (1 passage). Si cela revient : quand une limite commence par « L'équipe veut / prévoit /
+  souhaite », la déplacer vers « Et après ? » au lieu des limites (petit filtre, aucune ligne de consigne).
+
+- **nouveau (29/11)** — **Chiffres « de culture générale » dans l'encadré** : « 85 % de la matière de l'univers est
+  invisible » (fiche Webb ce matin), chiffres de MESSENGER dans la fiche BepiColombo (28/11) : l'encadré prend des
+  chiffres vrais mais qui ne sont pas ceux de l'étude. Les ordres de grandeur sans nombre sont maintenant retirés
+  (correction du 29/11) ; pour ceux-là, un filtre serait trop risqué : à surveiller.
+
+- **Corriger aussi le badge des fiches déjà publiées** : `corriger_cartes.py` ne change que les textes ;
   les fiches « Batteries : un nouvel électrolyte… -50 °C » (28/11) et « Prothèses : une main bionique… » (26/11) affichent
   « En vente » (vert) alors que ce sont un essai de labo et un essai à domicile. Idée : permettre une entrée
   `{"table": "advances", "champ": "type_etude", …}` dans `corrections_texte.json` (petit ajout au programme, gratuit), ou
   corriger les 2 lignes à la main dans Supabase (Table Editor → advances → colonne type_etude → « prototype »).
 
-- **nouveau** — **Cartes À venir fondées sur des fuites** : la carte « Apple : trois nouveaux iPhone attendus au
+- **Cartes À venir fondées sur des fuites** : la carte « Apple : trois nouveaux iPhone attendus au
   printemps » (28/11, 3★) ne repose sur aucun événement annoncé (« la date n'est pas confirmée », prix « issus de
   fuites »). Idée : dans l'app, un petit libellé « Rumeur » quand la précision est « mois » et qu'aucune date
   officielle n'existe, ou ne créer la carte qu'une fois l'événement annoncé. 1 seul cas : à surveiller.
@@ -60,7 +77,7 @@
   liste « mots » vide sur cette fiche : l'app pourrait afficher les définitions au toucher si l'agent les remplit
   (idée à surveiller sur d'autres fiches IA avant d'agir).
 
-- **Images** (mis à jour 28/11 matin : 1 sur 4, image du communiqué ESA/Webb, la première depuis 6 passages ; avant : 0 sur 2 le 27/11 soir, 5e passage de suite) : 0 fiche sur 4 avec photo le 25/11 au soir, 0 sur 4 le 26/11 au matin, 0 photo
+- **Images** (mis à jour 29/11 matin : 0 sur 4 ; 28/11 soir : 1 sur 3 ; 28/11 matin : 1 sur 4, image du communiqué ESA/Webb, la première depuis 6 passages ; avant : 0 sur 2 le 27/11 soir, 5e passage de suite) : 0 fiche sur 4 avec photo le 25/11 au soir, 0 sur 4 le 26/11 au matin, 0 photo
   le 26/11 au soir (1 image tirée d'une vidéo ESA) (« pas de chose
   précise et nommée à montrer » pour chaque fiche). Récurrent : piste à étudier, par exemple accepter l'image fournie
   par l'organisme de recherche (communiqué, revue en accès libre) quand sa licence le permet, ou une illustration par
