@@ -12,7 +12,7 @@
   quand la fiche du lancement (Launch Library) dit « Success », marquer la carte « Lancé » (statut nouveau, donc
   modification de l'app) avec une phrase courte. Coût : nul (pas d'appel à Claude).
 
-- **Budget du mois au-dessus de la cible** (mis à jour 29/11 matin : **2,81 $** pour 2,30 $ visés ; les passages coûtent
+- **Budget du mois au-dessus de la cible** (mis à jour 29/11 soir : **2,85 $** pour 2,30 $ visés ; 29/11 matin : 2,81 $ ; les passages coûtent
   maintenant ≈ 0,05 $, donc ≈ 2,9 $ attendus le 30/11 au soir, sous l'arrêt de 3,50 $. Pour décembre, une cible de
   ≈ 3 $ correspondrait au rythme actuel). Historique : 2,57 $ dépensés le 26/11 pour 2,30 $ visés sur le mois
   (≈ 0,075 $ par passage, 2 passages par jour : ≈ 3,2 $ attendus fin novembre, sous l'arrêt de sécurité de 3,50 $).
@@ -38,10 +38,24 @@
 
 ## Idées d'amélioration de l'application (justifiées par les données)
 
+- **nouveau (29/11 soir)** — **Sujets à 3★ ratés dans la semaine** (contrôle du dimanche) : « preuves de l'hypothèse de
+  Riemann revendiquées grâce à l'IA » (Nature, Science News, The Guardian) et « lâchers de moustiques contre la dengue »
+  (Science) n'ont pas de fiche, alors que 33 fiches ont été publiées (la plupart à 1 ou 2★, 3 fiches à 1★ ce soir).
+  Le contrôle les trouve, mais rien ne les rattrape. Idée (majeure, coûte ≈ 0,01 $ par fiche) : le dimanche soir, passer
+  les sujets « ratés » du contrôle en tête de la présélection du passage suivant, s'ils ont moins de 7 jours. À décider
+  par Maxime.
+
+- **nouveau (29/11 soir)** — **À venir : presque que des fusées** : sur les 14 cartes touchées ce soir, 11 sont des
+  lancements (« Fusées : … », « Chine : une nouvelle fusée… »). Les lecteurs Santé, Vivant ou Technologies n'ont presque
+  rien à venir. Idée : un plafond de lancements (ex. la moitié des cartes de la semaine) et plus de sources d'événements
+  hors espace (essais cliniques avec date de résultat, salons tech, éclipses, décisions d'autorisation). Gratuit si
+  c'est un tri ; à décider par Maxime (choix éditorial).
+
 - **nouveau (29/11)** — **Fiches sans vraie limite** : ce matin, la fiche géologie (« la tectonique *aurait* démarré… »,
   étude qui dit « may have ») n'a aucun bloc « Limites », et la seule limite de la fiche ADN est un projet de l'équipe
   (« L'équipe veut encore augmenter la capacité… », que le programme signale déjà comme « limite générale » mais garde).
-  Pas encore récurrent (1 passage). Si cela revient : quand une limite commence par « L'équipe veut / prévoit /
+  **Récurrent depuis le 29/11 soir** (fiche forêts : seule limite « L'estimation repose sur des données satellitaires »,
+  signalée « limite générale » par le programme mais gardée ; 2 passages sur 4). À faire au prochain cas : quand une limite commence par « L'équipe veut / prévoit /
   souhaite », la déplacer vers « Et après ? » au lieu des limites (petit filtre, aucune ligne de consigne).
 
 - **nouveau (29/11)** — **Chiffres « de culture générale » dans l'encadré** : « 85 % de la matière de l'univers est
@@ -77,7 +91,7 @@
   liste « mots » vide sur cette fiche : l'app pourrait afficher les définitions au toucher si l'agent les remplit
   (idée à surveiller sur d'autres fiches IA avant d'agir).
 
-- **Images** (mis à jour 29/11 matin : 0 sur 4 ; 28/11 soir : 1 sur 3 ; 28/11 matin : 1 sur 4, image du communiqué ESA/Webb, la première depuis 6 passages ; avant : 0 sur 2 le 27/11 soir, 5e passage de suite) : 0 fiche sur 4 avec photo le 25/11 au soir, 0 sur 4 le 26/11 au matin, 0 photo
+- **Images** (mis à jour 29/11 soir : 0 sur 4, 8 vidéos refusées à raison ; 29/11 matin : 0 sur 4 ; 28/11 soir : 1 sur 3 ; 28/11 matin : 1 sur 4, image du communiqué ESA/Webb, la première depuis 6 passages ; avant : 0 sur 2 le 27/11 soir, 5e passage de suite) : 0 fiche sur 4 avec photo le 25/11 au soir, 0 sur 4 le 26/11 au matin, 0 photo
   le 26/11 au soir (1 image tirée d'une vidéo ESA) (« pas de chose
   précise et nommée à montrer » pour chaque fiche). Récurrent : piste à étudier, par exemple accepter l'image fournie
   par l'organisme de recherche (communiqué, revue en accès libre) quand sa licence le permet, ou une illustration par

@@ -1,5 +1,37 @@
 # Journal qualité (un passage par section, le plus récent en haut)
 
+## 29/11/2026 · soir (18h20)
+
+- Run 46289050153 (succès, 10 min) · 4 fiches (2 Sciences : forêts naturelles 2★, défauts quantiques du nitrure de bore
+  1★ ; 2 Technologies : vibrations sous les ailes d'avion 1★, module d'IA pour réseaux à impulsions 1★), 1 ignorée
+  (sandwich mathématique : vulgarisation sans résultat nouveau), 0 doublon, 0 erreur · 1 article trop court · aucune
+  carte À venir réécrite (14 cartes « mises à jour » : traduction ou vérification de date, texte inchangé) · coût
+  **0,0411 $** (normal). Budget du mois : **2,85 $** pour 2,30 $ visés (arrêt à 3,50 $). Sources injoignables : BMJ,
+  Samsung Semiconductor.
+- Fiches : moyenne **7,75/10** (8,5 · 7,75 · 7,75 · 7), contre 7,4 ce matin ; moyenne glissante sur 6 passages : **7,6**
+  (Exactitude 2,45 · Clarté 1,48 · Questions 1,24 · Chiffres 0,64 · Limites 0,57 · Économie 0,75 · Titre 0,44).
+  Meilleure : défauts quantiques (8,5 : vraie limite « simulations seulement », questions logiques). Pire : module d'IA
+  (7 : encadré creux « 2 types de jeux », « 2026 année de publication » ; limite « pas donnés dans la source »).
+- Équilibre : 2 Sciences + 2 Technologies ; 3 fiches à 1★, 1 à 2★ (soirée faible : la présélection n'avait que des 1★
+  et 2★). Plafond respecté (peinture sans pigment à 2★ laissée de côté, famille au plafond : décision du 27/11).
+- Contrôle de la semaine (dimanche) : 3 avancées à 3★ ratées sur 7 jours — preuves de l'hypothèse de Riemann
+  revendiquées grâce à l'IA (Nature, Science News, Guardian), lâchers de moustiques contre la dengue (Science), premier
+  astronaute pakistanais (première nationale : pas un sujet manqué, décision du 26/11). Voir propositions.
+- Images : **0 sur 4** (« pas de chose précise et nommée à montrer » ×4 ; 8 vidéos refusées à raison, hors sujet).
+- Effet des corrections : encadré sans ordre de grandeur vague (29/11 matin) — aucun « Des milliers » ce soir (+), mais
+  des chiffres creux d'une autre sorte (« 2 », « 2026 ») ; badge « En vente » — aucun ce soir (=).
+- Défauts récurrents : phrase « Ni durée de vie ni date de commercialisation » ajoutée à des calculs (ailes) et à une
+  méthode d'IA → corrigé (voir corrections.md) ; remarque sur la source publiée comme limite (SO2 le 28/11, module d'IA
+  ce soir) → corrigé ; limite seulement générale gardée alors que le programme la signale (ADN ce matin, forêts ce soir :
+  2 passages sur 4) → à suivre (propositions).
+- Défauts isolés : question « Où les forêts reculent-elles le plus ? » sans réponse ; « phononic subsurfaces » non
+  traduit ; 216 mots pour 204 (quantique).
+- Exactitude : sources non lisibles d'ici (pas de copie privée, `SUIVI_TOKEN` absent) ; notée sur la cohérence interne
+  (2,5/3). Aucune erreur de fond repérée (10 000 gallons ≈ 38 000 L, 1 Pg = 1 milliard de tonnes : justes).
+- Taille des consignes : inchangée (20 939 · 3 364 · 4 472 · 1 215 car.) ; croissance nette 0.
+- Fait : 2 corrections mineures dans le programme (`fiche_blocs.py`, aucune ligne de consigne) ; propositions mises à
+  jour (2 nouvelles : sujets ratés du contrôle de la semaine, cartes À venir presque toutes sur des fusées).
+
 ## 29/11/2026 · matin (8h20)
 
 - Run 46237546007 (succès, 13 min) · 4 fiches (3 Sciences : galaxie LAP1-B vue par Webb, molybdène et pointe de diamant,

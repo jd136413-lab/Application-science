@@ -63,4 +63,11 @@
 
 | Défaut visé | Correction | Effet mesuré |
 |---|---|---|
-| Chiffre creux dans l'encadré : un ordre de grandeur sans nombre (« Millions » le 28/11 matin, « Des milliers de roches » ce matin) | `fiche_blocs.py` (`chiffres_clairs`, utilisé aussi pour les cartes À venir) : nouveau motif `CHIFFRE_VAGUE` ; une valeur comme « Millions », « Des milliers… », « plusieurs centaines » est retirée (« seize fractures », « 2 millions » restent). Essai sur les 116 chiffres en base : 2 retirés, les 2 bons. Aucune ligne de consigne. | à mesurer (critère Chiffres) |
+| Chiffre creux dans l'encadré : un ordre de grandeur sans nombre (« Millions » le 28/11 matin, « Des milliers de roches » ce matin) | `fiche_blocs.py` (`chiffres_clairs`, utilisé aussi pour les cartes À venir) : nouveau motif `CHIFFRE_VAGUE` ; une valeur comme « Millions », « Des milliers… », « plusieurs centaines » est retirée (« seize fractures », « 2 millions » restent). Essai sur les 116 chiffres en base : 2 retirés, les 2 bons. Aucune ligne de consigne. | 29/11 soir : aucun ordre de grandeur vague (+) ; d'autres chiffres creux restent (« 2 types », « 2026 ») |
+
+## 29/11/2026 · soir (suivi automatique)
+
+| Défaut visé | Correction | Effet mesuré |
+|---|---|---|
+| Phrase « Ni durée de vie ni date de commercialisation » ajoutée à des travaux qui ne sont pas des produits (ailes d'avion : calculs ; module EDM : réseau de neurones ; avant : cyclones, BN-800) — récurrent depuis le 26/11 | `fiche_blocs.py` (`pour_la_base`) : pas de phrase « durée de vie » quand le chapô parle de calculs, de simulation ou de réseau de neurones. Essai sur les 33 fiches en base : la phrase serait retirée de 2 fiches (les 2 de ce soir), gardée sur les 7 autres. Aucune ligne de consigne. | à mesurer (critère Limites) |
+| Remarque sur ce que l'agent a lu, publiée dans une limite (« … ne sont pas donnés dans la source » ce soir ; « extrait fourni » le 28/11) | `fiche_blocs.py` (`limites_finales`) : nouveau motif `DANS_LA_SOURCE` ; seuls les mots « dans la source » en fin de phrase sont retirés, la limite reste (« Les chiffres exacts … ne sont pas donnés. »). Essai sur les limites en base : 2 touchées, les 2 bonnes. Aucune ligne de consigne. | à mesurer (critère Limites) |
