@@ -122,6 +122,11 @@ FORMULES_CREUSES = re.compile(
     r"plus (?:vari[ée]e?|complexe|riche) qu'on (?:ne )?le pensait|ce sont des pistes|une [ée]tape (?:importante|cl[ée])", re.I)
 SPECIFIQUE = re.compile(r"\d|\b[A-Z][a-zà-ÿ]{2,}|chez (?:la|le|l')|en laboratoire|à l'arrêt|un seul|une seule|seules? ", re.U)
 
+CHIFFRE_VAGUE = re.compile(r"(?:des |de |plusieurs |quelques |de nombreux |de nombreuses )?"
+                           r"(?:millions?|milliards?|milliers?|centaines?|dizaines?)\b(?![^\d]*\d)|"
+                           r"(?:plusieurs|quelques|de nombreux|de nombreuses)\b(?![^\d]*\d)", re.I)
+
+
 def chiffres_clairs(lignes, al=None) -> list:
     """25/11 (Maxime : « 47 / 46 … on comprend pas ») : une ligne = un seul nombre avec son unité,
     sans « / », et à droite une simple description qui commence par une majuscule."""
@@ -131,7 +136,9 @@ def chiffres_clairs(lignes, al=None) -> list:
             continue
         v = " ".join(str(c.get("valeur", "")).split())
         sens = " ".join(str(c.get("sens", "")).split())
-        if not v or not sens or "/" in v or len(v.split()) > 5 or \
+        # 29/11 (suivi qualité) : un ordre de grandeur sans nombre (« Millions », « Des milliers de roches »)
+        # n'est pas un chiffre ; « seize fractures » (nombre en lettres) reste.
+        if not v or not sens or "/" in v or len(v.split()) > 5 or CHIFFRE_VAGUE.match(v) or \
                 len(re.findall(r"\d+(?:[ ,.]\d+)*", v)) > 1 and "à" not in v and "sur" not in v:
             if al is not None:
                 al.append(f"chiffre peu clair retiré de l'encadré : « {v} »")
