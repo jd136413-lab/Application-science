@@ -162,6 +162,7 @@ FAUSSE_LIMITE = re.compile(
 EXTRAIT_FOURNI = re.compile(
     r"(?:[,;]\s*(?:et |mais )?|^)[^,;.]*\b(?:extrait|texte|résumé|article|source)s? (?:complet |intégral )?"
     r"(?:fourni|transmis)e?s?\b[^,;.]*|(?:[,;]\s*(?:et |mais )?|^)[^,;.]*\bn'(?:est|était) pas accessible\b[^,;.]*", re.I)
+DANS_LA_SOURCE = re.compile(r"\s+(?:dans|par) (?:la|les|l')\s?(?:sources?|articles?|extraits?)(?= *[.,;]| *$)", re.I)
 UNITES_US = re.compile(r"\d[\d  ,.]*\s*(?:miles?|mph|pieds|feet|ft\b|pouces|inch|livres? \(|lbs?\b|°\s?F\b|"
                        r"degr[ée]s? fahrenheit|gallons?|onces?)", re.I)
 _MOIS = {m: i + 1 for i, m in enumerate(["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
@@ -195,6 +196,9 @@ def limites_finales(limites, log_al=None) -> list:
     from datetime import date
     garde = []
     for x in limites or []:
+        # 29/11 soir (suivi qualité) : « … ne sont pas donnés dans la source » parle de ce que l'agent a lu ;
+        # on garde la vraie limite (« … ne sont pas donnés. ») sans la remarque sur la source (module EDM, SO2)
+        x = DANS_LA_SOURCE.sub("", x or "")
         if EXTRAIT_FOURNI.search(x or ""):
             x = re.sub(r"^(?:et|mais) ", "", EXTRAIT_FOURNI.sub("", x).strip(" ,;"), flags=re.I)
             x = (x[0].upper() + x[1:].rstrip(".") + ".") if len(x.split()) >= 4 else ""
@@ -331,7 +335,10 @@ def pour_la_base(f, prof):
     deja_produit = re.search(r"produit|production|industri|grande échelle|commerciali|durée de vie",
                              " ".join(f.get("limites", [])), re.I)
     # 27/11 soir (suivi qualité) : « durée de vie » n'a pas de sens pour un logiciel ou un modèle d'IA (cyclones)
-    deja_produit = deja_produit or re.search(r"\b(modèle|logiciel|algorithme)s? d'(IA|intelligence artificielle)|\blogiciel",
+    deja_produit = deja_produit or re.search(r"\b(modèle|logiciel|algorithme)s? d'(IA|intelligence artificielle)|\blogiciel"
+                                             # 29/11 soir : ni pour des calculs ou simulations, ni pour un réseau de
+                                             # neurones (ailes d'avion, module EDM)
+                                             r"|\bcalculs?\b|\bsimulations?\b|\bréseaux? de neurones",
                                              f.get("chapo", ""), re.I)
     limites = list(f.get("limites", [])) + [NON_PRECISE[k] for k in f.get("absents", []) if k in etoiles and k in NON_PRECISE
                                             and k not in deja and not (k == "avant_le_produit" and deja_produit)
