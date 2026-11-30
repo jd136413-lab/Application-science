@@ -1,5 +1,34 @@
 # Journal qualité (un passage par section, le plus récent en haut)
 
+## 30/11/2026 · matin (8h20)
+
+- Run 46372974074 (succès, 10 min) · 4 fiches (2 Sciences : cœur et contraction 2★, protéine AHR et nerfs 2★ ;
+  2 Technologies : teinture capteur dans les cheveux 1★, vêtement-stéthoscope 1★), 2 ignorées (exoplanètes candidates
+  trouvées par IA, gel injectable contre l'arthrose : préclinique), 1 doublon (cratère de DART : source ajoutée à la fiche
+  Hera), 0 erreur · 4 articles trop courts · aucune carte À venir réécrite (0 nouvelle, 0 mise à jour ; `updated_at`
+  touché sans changement de texte) · coût **0,0409 $** (normal). Budget du mois : **2,89 $** pour 2,30 $ visés (arrêt à
+  3,50 $).
+- Fiches : moyenne **8,1/10** (9 · 8,5 · 7,75 · 7,25), contre 7,75 hier soir ; moyenne glissante sur 6 passages : **7,6**.
+  Meilleure : vêtement-stéthoscope (9 : 4 chiffres utiles, 2 vraies limites, questions logiques). Pire : cœur (7,25 :
+  « modèles d'étude » jamais nommés, pas d'encadré, une seule vraie limite).
+- Équilibre : 2 Sciences + 2 Technologies, mais **4 fiches sur 4 touchent la santé** (cœur, nerfs, lecture du cerveau,
+  écoute du cœur) et les 2 fiches Technologies sont « wearables ». Espace écarté (Hera déjà publiée ; trou noir 2★ et
+  DREADD 2★ laissés de côté). 2 à 2★, 2 à 1★. Shenzhou-23 de retour avec l'astronaute pakistanais : première nationale,
+  pas un sujet manqué (décision du 26/11).
+- Images : **0 sur 4** (1 image de communiqué écartée à raison : chercheurs en blouse ; 3 « pas de chose précise »).
+- Effet des corrections d'hier soir : remarque « dans la source » — aucune ce matin (+) ; phrase « durée de vie » — aucune
+  sur 4 fiches (+). Reste la phrase « nombre … n'est pas précisé » (programme sur la fiche cœur, rédacteur sur la fiche
+  AHR), voulue depuis le 26/11 : pas de correction.
+- Défauts récurrents : **encadré creux** qui compte ce que la description énumère (« 2 types de lésions », « 2 protéines »
+  ce matin ; « 2 types de jeux », « 2026 année de publication » hier soir) → corrigé (voir corrections.md).
+- Défauts isolés : chiffre d'une autre équipe dans l'encadré (« 6 heures », teinture) ; préfixe anglais « Wearables : »
+  dans un titre ; « Comment le sait-on » creux (cœur).
+- Exactitude : sources non lisibles (WebFetch : autorisation sans réponse ; repo `novastem-suivi` non ajouté à la tâche) ;
+  notée sur la cohérence interne (2,5/3). Aucune erreur de fond repérée.
+- Taille des consignes : inchangée (20 939 · 3 364 · 4 472 · 1 215 car.) ; croissance nette 0.
+- Fait : 1 correction mineure dans le programme (`fiche_blocs.py`, aucune ligne de consigne), branche de vérification
+  fusionnée (suppression refusée par le proxy) ; propositions mises à jour (1 nouvelle : 4 fiches santé sur 4).
+
 ## 29/11/2026 · soir (18h20)
 
 - Run 46289050153 (succès, 10 min) · 4 fiches (2 Sciences : forêts naturelles 2★, défauts quantiques du nitrure de bore

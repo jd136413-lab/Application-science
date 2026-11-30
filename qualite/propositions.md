@@ -12,7 +12,7 @@
   quand la fiche du lancement (Launch Library) dit « Success », marquer la carte « Lancé » (statut nouveau, donc
   modification de l'app) avec une phrase courte. Coût : nul (pas d'appel à Claude).
 
-- **Budget du mois au-dessus de la cible** (mis à jour 29/11 soir : **2,85 $** pour 2,30 $ visés ; 29/11 matin : 2,81 $ ; les passages coûtent
+- **Budget du mois au-dessus de la cible** (mis à jour 30/11 matin : **2,89 $**, fin du mois ce soir, sous l'arrêt de 3,50 $ ; 29/11 soir : **2,85 $** pour 2,30 $ visés ; 29/11 matin : 2,81 $ ; les passages coûtent
   maintenant ≈ 0,05 $, donc ≈ 2,9 $ attendus le 30/11 au soir, sous l'arrêt de 3,50 $. Pour décembre, une cible de
   ≈ 3 $ correspondrait au rythme actuel). Historique : 2,57 $ dépensés le 26/11 pour 2,30 $ visés sur le mois
   (≈ 0,075 $ par passage, 2 passages par jour : ≈ 3,2 $ attendus fin novembre, sous l'arrêt de sécurité de 3,50 $).
@@ -26,7 +26,7 @@
   laisser un 2★ dépasser le plafond quand le seul autre candidat est à 1★ (aujourd'hui l'exception commence à 3★).
   Modifie la sélection (équilibre des domaines) : à décider par Maxime. Coût : nul.
 
-- **Secret `SUIVI_TOKEN` à ajouter (toujours absent le 29/11 matin)  — action de Maxime, 2 min, gratuit** —
+- **Secret `SUIVI_TOKEN` à ajouter (toujours absent le 29/11 matin ; repo privé toujours inaccessible à la tâche le 30/11 matin)  — action de Maxime, 2 min, gratuit** —
   **nouveau (29/11)** : même avec ce secret, la tâche programmée du suivi qualité n'a **pas accès** au repo privé
   `novastem-suivi` (accès refusé : il n'a pas été ajouté à la tâche). À faire aussi : dans une nouvelle conversation sur
   claude.ai, demander d'ajouter les repos `Application-science` ET `novastem-suivi` à la tâche de suivi qualité (une tâche
@@ -37,6 +37,13 @@
   Settings → Secrets and variables → Actions → New repository secret, nom exact `SUIVI_TOKEN`.
 
 ## Idées d'amélioration de l'application (justifiées par les données)
+
+- **nouveau (30/11 matin)** — **Un passage entièrement « santé »** : ce matin, les 4 fiches touchent la santé (cœur,
+  nerfs, lecture du cerveau, écoute du cœur), car les 2 fiches Technologies sont des « wearables » médicaux et le plafond
+  ne compte que la famille de chaque fil. Les 7 derniers jours montrent déjà health à 26 % en Sciences. Idée (gratuite,
+  petit tri) : dans un même passage, pas plus de 2 fiches sur le même grand sujet tous fils confondus (santé, espace…),
+  en prenant le candidat suivant (ce matin : trou noir 2★ ou robot UBTech 2★). Modifie l'équilibre éditorial : à décider
+  par Maxime. 1 seul cas : à surveiller.
 
 - **nouveau (29/11 soir)** — **Sujets à 3★ ratés dans la semaine** (contrôle du dimanche) : « preuves de l'hypothèse de
   Riemann revendiquées grâce à l'IA » (Nature, Science News, The Guardian) et « lâchers de moustiques contre la dengue »
@@ -91,7 +98,7 @@
   liste « mots » vide sur cette fiche : l'app pourrait afficher les définitions au toucher si l'agent les remplit
   (idée à surveiller sur d'autres fiches IA avant d'agir).
 
-- **Images** (mis à jour 29/11 soir : 0 sur 4, 8 vidéos refusées à raison ; 29/11 matin : 0 sur 4 ; 28/11 soir : 1 sur 3 ; 28/11 matin : 1 sur 4, image du communiqué ESA/Webb, la première depuis 6 passages ; avant : 0 sur 2 le 27/11 soir, 5e passage de suite) : 0 fiche sur 4 avec photo le 25/11 au soir, 0 sur 4 le 26/11 au matin, 0 photo
+- **Images** (mis à jour 30/11 matin : 0 sur 4, une photo de chercheurs en blouse écartée à raison ; 29/11 soir : 0 sur 4, 8 vidéos refusées à raison ; 29/11 matin : 0 sur 4 ; 28/11 soir : 1 sur 3 ; 28/11 matin : 1 sur 4, image du communiqué ESA/Webb, la première depuis 6 passages ; avant : 0 sur 2 le 27/11 soir, 5e passage de suite) : 0 fiche sur 4 avec photo le 25/11 au soir, 0 sur 4 le 26/11 au matin, 0 photo
   le 26/11 au soir (1 image tirée d'une vidéo ESA) (« pas de chose
   précise et nommée à montrer » pour chaque fiche). Récurrent : piste à étudier, par exemple accepter l'image fournie
   par l'organisme de recherche (communiqué, revue en accès libre) quand sa licence le permet, ou une illustration par
