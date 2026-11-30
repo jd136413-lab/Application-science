@@ -125,6 +125,27 @@ SPECIFIQUE = re.compile(r"\d|\b[A-Z][a-zà-ÿ]{2,}|chez (?:la|le|l')|en laborato
 CHIFFRE_VAGUE = re.compile(r"(?:des |de |plusieurs |quelques |de nombreux |de nombreuses )?"
                            r"(?:millions?|milliards?|milliers?|centaines?|dizaines?)\b(?![^\d]*\d)|"
                            r"(?:plusieurs|quelques|de nombreux|de nombreuses)\b(?![^\d]*\d)", re.I)
+# 30/11 (suivi qualité) : un « chiffre » qui ne fait que compter ce que la description énumère
+# (« 2 protéines | AHR … et HIF-1α », « 2 | statiques et neuromorphiques ») ou l'année de publication.
+PETIT_COMPTE = re.compile(r"^(2|3|4|deux|trois|quatre)(?:\s+[^\d\s][^\d]*)?$", re.I)
+_NOMBRES = {"deux": 2, "trois": 3, "quatre": 4}
+
+
+def chiffre_creux(v: str, sens: str) -> bool:
+    if re.fullmatch(r"20\d\d", v) and re.search(r"publi", sens, re.I):
+        return True
+    m = PETIT_COMPTE.match(v)
+    if not m:
+        return False
+    n = int(_NOMBRES.get(m.group(1).lower(), m.group(1)))
+    if re.search(r"milli|centaine|dizaine", v, re.I):           # « 2 milliards d'étoiles » est un vrai chiffre
+        return False
+    s = re.sub(r"\([^)]*\)", "", sens)
+    ets = [x.start() for x in re.finditer(r"\bet\b", s)]
+    if not ets:
+        return False
+    virgules = re.findall(r",(?!\s*(?:qui|dont|que|et|mais|ou)\b)", s[:ets[-1] + 2])
+    return len(ets) + len(virgules) + 1 == n
 
 
 def chiffres_clairs(lignes, al=None) -> list:
@@ -138,7 +159,7 @@ def chiffres_clairs(lignes, al=None) -> list:
         sens = " ".join(str(c.get("sens", "")).split())
         # 29/11 (suivi qualité) : un ordre de grandeur sans nombre (« Millions », « Des milliers de roches »)
         # n'est pas un chiffre ; « seize fractures » (nombre en lettres) reste.
-        if not v or not sens or "/" in v or len(v.split()) > 5 or CHIFFRE_VAGUE.match(v) or \
+        if not v or not sens or "/" in v or len(v.split()) > 5 or CHIFFRE_VAGUE.match(v) or chiffre_creux(v, sens) or \
                 len(re.findall(r"\d+(?:[ ,.]\d+)*", v)) > 1 and "à" not in v and "sur" not in v:
             if al is not None:
                 al.append(f"chiffre peu clair retiré de l'encadré : « {v} »")
