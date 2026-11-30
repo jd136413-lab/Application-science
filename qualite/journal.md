@@ -1,5 +1,37 @@
 # Journal qualité (un passage par section, le plus récent en haut)
 
+## 30/11/2026 · soir (18h20)
+
+- Run 46472212898 (succès, 22 min) · 4 fiches (2 Sciences : naine blanche qui survit à sa supernova 2★, porc-épics
+  lumineux sous ultraviolet 1★ ; 2 Technologies : impulsions de rayons X de 170 attosecondes au SLAC 2★, véhicule spatial
+  espagnol OSSIE 1★), 3 ignorées (chimie découverte par IA : article tronqué ; camions Scania : contrat ; retour de
+  Shenzhou-23 : première nationale), 0 doublon, 0 erreur · 5 articles trop courts ou illisibles · 1 nouvelle carte À venir
+  (robot humanoïde Samsung au CES), 1 carte retirée par le programme (fusée chinoise SatNet : texte incohérent) · coût
+  **0,0523 $** (normal). Budget de novembre : **2,94 $** pour 2,30 $ visés (arrêt à 3,50 $). Sources injoignables : Lund,
+  BMJ, Samsung Semiconductor.
+- Fiches : moyenne **8,1/10** (9 · 8,25 · 7,75 · 7,25), comme ce matin ; moyenne glissante sur 6 passages : **7,75**
+  (Exactitude 2,48 · Clarté 1,55 · Questions 1,25 · Chiffres 0,62 · Limites 0,6 · Économie 0,78 · Titre 0,47).
+  Meilleure : porc-épics (9 : 3 chiffres utiles, vraie limite « animaux sous soin, rôle non démontré »). Pire : OSSIE
+  (7,25 : seule limite = phrase « Ni durée de vie ni date de commercialisation » pour un véhicule déjà en orbite et sous
+  contrat ; « 130 engins » / « Spatiaux emportés… » coupé ; jargon non expliqué).
+- Carte À venir : Samsung **8/10** (bonne limite « Samsung n'a pas commenté » ; « En pratique » vide, chapô un peu long).
+- Équilibre : 2 Sciences + 2 Technologies, aucune fiche santé (4 sur 4 ce matin), mais 2 fiches sur 4 touchent l'espace.
+  2 à 2★, 2 à 1★. 11 articles laissés de côté (familles au plafond : santé, espace). Sujet à 3★ manqué : essai mondial
+  d'un médicament du cancer du poumon (STAT News, article payant, « en attente d'une version lisible ») → propositions.
+- Images : **0 sur 4** (4e passage de suite ; 1 image de communiqué écartée, raison vide dans le journal ; 2 vidéos
+  refusées à raison).
+- Effet des corrections : encadré creux (ce matin) — aucun décompte creux ce soir (+, Chiffres 0,75) ; phrase
+  « durée de vie » (29/11 soir) — revenue sur OSSIE (démonstration, pas un calcul) → complété ce soir.
+- Défauts récurrents : phrase « commercialisation » sur une démonstration en conditions réelles (29/11 soir, 30/11 soir)
+  → corrigé. Défauts isolés : date de publication 3 h dans le futur (SLAC) → corrigé (bug) ; 2 limites redondantes écrites
+  par le rédacteur (SLAC : « sans délai annoncé » + « aucun produit ni calendrier ») ; « Pourquoi brillent-ils ? » répondu
+  par le comment ; « (24 pouces) » répété.
+- Exactitude : sources non lisibles (WebFetch : autorisation sans réponse ; `SUIVI_TOKEN` absent) ; notée sur la cohérence
+  interne (2,5/3). Aucune erreur de fond repérée (1 attoseconde = un milliardième de milliardième de seconde : juste).
+- Taille des consignes : inchangée (20 939 · 3 364 · 4 472 · 1 215 car.) ; croissance nette 0.
+- Fait : 2 corrections mineures dans le programme (`fiche_blocs.py`, `main.py` ; aucune ligne de consigne) ; propositions
+  mises à jour (1 nouvelle : sujets à 3★ bloqués « en attente d'une version lisible »).
+
 ## 30/11/2026 · matin (8h20)
 
 - Run 46372974074 (succès, 10 min) · 4 fiches (2 Sciences : cœur et contraction 2★, protéine AHR et nerfs 2★ ;

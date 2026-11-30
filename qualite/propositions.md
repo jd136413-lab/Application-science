@@ -12,7 +12,7 @@
   quand la fiche du lancement (Launch Library) dit « Success », marquer la carte « Lancé » (statut nouveau, donc
   modification de l'app) avec une phrase courte. Coût : nul (pas d'appel à Claude).
 
-- **Budget du mois au-dessus de la cible** (mis à jour 30/11 matin : **2,89 $**, fin du mois ce soir, sous l'arrêt de 3,50 $ ; 29/11 soir : **2,85 $** pour 2,30 $ visés ; 29/11 matin : 2,81 $ ; les passages coûtent
+- **Budget du mois au-dessus de la cible** (bilan de novembre, 30/11 soir : **2,94 $** dépensés pour 2,30 $ visés, sous l'arrêt de 3,50 $ ; 30/11 matin : **2,89 $**, fin du mois ce soir, sous l'arrêt de 3,50 $ ; 29/11 soir : **2,85 $** pour 2,30 $ visés ; 29/11 matin : 2,81 $ ; les passages coûtent
   maintenant ≈ 0,05 $, donc ≈ 2,9 $ attendus le 30/11 au soir, sous l'arrêt de 3,50 $. Pour décembre, une cible de
   ≈ 3 $ correspondrait au rythme actuel). Historique : 2,57 $ dépensés le 26/11 pour 2,30 $ visés sur le mois
   (≈ 0,075 $ par passage, 2 passages par jour : ≈ 3,2 $ attendus fin novembre, sous l'arrêt de sécurité de 3,50 $).
@@ -38,12 +38,19 @@
 
 ## Idées d'amélioration de l'application (justifiées par les données)
 
+- **nouveau (30/11 soir)** — **Sujets à 3★ bloqués « en attente d'une version lisible »** : ce soir, le seul sujet à 3★
+  de la présélection (essai mondial d'un médicament contre le cancer du poumon comparé au Keytruda, STAT News) n'a pas de
+  fiche : l'article est payant (1 827 caractères lus). 16 sujets attendent ainsi une version lisible ; Shenzhou-24 (4★)
+  n'en est jamais sorti. Idée (gratuite si c'est un tri) : après 2 passages d'attente, chercher le même sujet dans les
+  autres flux déjà lus (titres proches) et rédiger depuis cette autre source ; sinon l'abandonner. À décider par Maxime.
+
+
 - **nouveau (30/11 matin)** — **Un passage entièrement « santé »** : ce matin, les 4 fiches touchent la santé (cœur,
   nerfs, lecture du cerveau, écoute du cœur), car les 2 fiches Technologies sont des « wearables » médicaux et le plafond
   ne compte que la famille de chaque fil. Les 7 derniers jours montrent déjà health à 26 % en Sciences. Idée (gratuite,
   petit tri) : dans un même passage, pas plus de 2 fiches sur le même grand sujet tous fils confondus (santé, espace…),
   en prenant le candidat suivant (ce matin : trou noir 2★ ou robot UBTech 2★). Modifie l'équilibre éditorial : à décider
-  par Maxime. 1 seul cas : à surveiller.
+  par Maxime. 1 seul cas : à surveiller (30/11 soir : 0 fiche santé sur 4, mais 2 sur 4 touchent l'espace).
 
 - **nouveau (29/11 soir)** — **Sujets à 3★ ratés dans la semaine** (contrôle du dimanche) : « preuves de l'hypothèse de
   Riemann revendiquées grâce à l'IA » (Nature, Science News, The Guardian) et « lâchers de moustiques contre la dengue »
@@ -81,7 +88,9 @@
   fuites »). Idée : dans l'app, un petit libellé « Rumeur » quand la précision est « mois » et qu'aucune date
   officielle n'existe, ou ne créer la carte qu'une fois l'événement annoncé. 1 seul cas : à surveiller.
 
-- **Missions spatiales scientifiques classées en Technologies** : le 28/11 matin, BepiColombo (sonde
+- **Missions spatiales scientifiques classées en Technologies** (2e cas le 30/11 soir : une mesure de physique du SLAC,
+  impulsions de rayons X, publiée en Technologies « tech_other » ; le rédacteur y a ajouté « Aucun produit ni calendrier »,
+  limite sans objet pour une mesure) : le 28/11 matin, BepiColombo (sonde
   scientifique ESA-JAXA, 3★) a été publiée dans le fil Technologies (« satellites ») alors que la famille Espace était au
   plafond en Sciences. Ce n'est pas faux (fil « aérospatial »), mais l'utilisateur qui suit l'Espace ne la verra pas
   dans Sciences. Idée : dans l'app, montrer aussi les fiches « satellites / aerospace » du fil Technologies dans le
@@ -98,7 +107,7 @@
   liste « mots » vide sur cette fiche : l'app pourrait afficher les définitions au toucher si l'agent les remplit
   (idée à surveiller sur d'autres fiches IA avant d'agir).
 
-- **Images** (mis à jour 30/11 matin : 0 sur 4, une photo de chercheurs en blouse écartée à raison ; 29/11 soir : 0 sur 4, 8 vidéos refusées à raison ; 29/11 matin : 0 sur 4 ; 28/11 soir : 1 sur 3 ; 28/11 matin : 1 sur 4, image du communiqué ESA/Webb, la première depuis 6 passages ; avant : 0 sur 2 le 27/11 soir, 5e passage de suite) : 0 fiche sur 4 avec photo le 25/11 au soir, 0 sur 4 le 26/11 au matin, 0 photo
+- **Images** (mis à jour 30/11 soir : 0 sur 4, 4e passage de suite ; une image de communiqué écartée sans raison écrite dans le journal ; 30/11 matin : 0 sur 4, une photo de chercheurs en blouse écartée à raison ; 29/11 soir : 0 sur 4, 8 vidéos refusées à raison ; 29/11 matin : 0 sur 4 ; 28/11 soir : 1 sur 3 ; 28/11 matin : 1 sur 4, image du communiqué ESA/Webb, la première depuis 6 passages ; avant : 0 sur 2 le 27/11 soir, 5e passage de suite) : 0 fiche sur 4 avec photo le 25/11 au soir, 0 sur 4 le 26/11 au matin, 0 photo
   le 26/11 au soir (1 image tirée d'une vidéo ESA) (« pas de chose
   précise et nommée à montrer » pour chaque fiche). Récurrent : piste à étudier, par exemple accepter l'image fournie
   par l'organisme de recherche (communiqué, revue en accès libre) quand sa licence le permet, ou une illustration par

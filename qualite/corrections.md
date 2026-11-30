@@ -76,5 +76,12 @@
 
 | Défaut visé | Correction | Effet mesuré |
 |---|---|---|
-| Encadré creux : un « chiffre » qui ne fait que compter ce que la description énumère (« 2 types de lésions » / « Moelle épinière et nerfs périphériques », « 2 protéines » / « AHR … et HIF-1α » ce matin ; « 2 » / « statiques et neuromorphiques » et « 2026 » / « année de publication » hier soir) | `fiche_blocs.py` (`chiffres_clairs`, aussi pour les cartes À venir) : nouvelle fonction `chiffre_creux` ; une valeur de 2 à 4 sans unité est retirée quand la description énumère exactement ce nombre d'éléments ; une année seule est retirée quand la description parle de publication. « 2 milliards d'étoiles », « 3 astronautes », « 2 CubeSats » restent. Essai sur les 133 chiffres en base : 4 retirés, les 4 visés. Aucune ligne de consigne. | à mesurer (critère Chiffres) |
+| Encadré creux : un « chiffre » qui ne fait que compter ce que la description énumère (« 2 types de lésions » / « Moelle épinière et nerfs périphériques », « 2 protéines » / « AHR … et HIF-1α » ce matin ; « 2 » / « statiques et neuromorphiques » et « 2026 » / « année de publication » hier soir) | `fiche_blocs.py` (`chiffres_clairs`, aussi pour les cartes À venir) : nouvelle fonction `chiffre_creux` ; une valeur de 2 à 4 sans unité est retirée quand la description énumère exactement ce nombre d'éléments ; une année seule est retirée quand la description parle de publication. « 2 milliards d'étoiles », « 3 astronautes », « 2 CubeSats » restent. Essai sur les 133 chiffres en base : 4 retirés, les 4 visés. Aucune ligne de consigne. | 30/11 soir : aucun décompte creux dans les 4 encadrés (+ ; Chiffres 0,75 contre 0,56 ce matin) |
 
+
+## 30/11/2026 · soir (suivi automatique)
+
+| Défaut visé | Correction | Effet mesuré |
+|---|---|---|
+| Phrase « Ni durée de vie ni date de commercialisation » ajoutée à une démonstration en conditions réelles (véhicule UARX déjà en orbite et sous contrat ce soir ; réacteur BN-800 le 27/11) — récurrent (29/11 soir, 30/11 soir) | `fiche_blocs.py` (`pour_la_base`) : pas de phrase « commercialisation » quand le type d'étude est « demonstration ». Essai : la phrase serait retirée de 3 fiches en base (UARX, BN-800, planeur marin), gardée sur les prototypes. Aucune ligne de consigne. | à mesurer (critère Limites) |
+| Date de publication dans le futur (fiche SLAC : 20h45 UTC pour un article lu à 17h36) : la fiche passe devant les autres dans « Plus récent » | `main.py` (`date_article`) : une date du flux jusqu'à 12 h dans le futur est ramenée à maintenant (au-delà, c'était déjà « maintenant »). 1 seul cas en base. | à mesurer |
