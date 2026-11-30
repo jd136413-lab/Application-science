@@ -194,7 +194,9 @@ def date_article(entree) -> datetime:
             try:
                 d = datetime(*t[:6], tzinfo=timezone.utc)
                 if d <= MAINTENANT + timedelta(hours=12):
-                    return d
+                    # 30/11 soir (suivi qualité) : un flux daté de quelques heures dans le futur (SLAC : 20h45 UTC
+                    # pour un article lu à 17h36) plaçait la fiche au-dessus des autres : on la ramène à maintenant
+                    return min(d, MAINTENANT)
             except Exception:
                 pass
     return MAINTENANT
