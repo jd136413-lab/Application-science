@@ -6,6 +6,29 @@
 > premières de vols habités → seulement les records MONDIAUX (fait, sujet clos) ; deux cartes → corrigées ;
 > images des communiqués → acceptées si cohérentes (fait).
 
+- **nouveau (01/12 soir) — DOUBLON publié, à corriger par Maxime** : les fiches « Mathématiques : un algorithme
+  quantique fragilise certains cryptages, en théorie » (Nature, 2★) et « Cryptographie : une attaque d'Anthropic ne
+  casse pas les codes post-quantiques » (MIT Technology Review, 1★) racontent la même chose et se contredisent en
+  partie. Proposition 1 (suppression de fiche = majeure) : supprimer la fiche MIT TR et ajouter ce média aux
+  « autres sources » de la fiche Nature. Proposition 2 (filtre gratuit, ~10 lignes dans `main.py`) : juste avant
+  « ✓ retenu », comparer l'article aux fiches **retenues pendant le même passage** avec `doublons.indices()` ; à partir
+  de 3 indices rares en commun (ici : Anthropic, ML-KEM, ML-DSA, réseaux…), le traiter comme un doublon (sans appel à
+  Claude). Aujourd'hui, un article jugé au 1er tour puis publié au 2e tour (« fil plein ») garde ce premier jugement :
+  c'est ce chemin qui a laissé passer le doublon. Coût : nul.
+
+- **nouveau (01/12 soir) — 3 corrections de texte prêtes, non appliquées** (lancement de `corriger-cartes.yml` refusé à
+  la tâche ce soir ; à ajouter à `qualite/corrections_texte.json` puis lancer ce workflow gratuit, ou à autoriser pour
+  la tâche) :
+  1. fiche Nature (advances) : « Il n'est pas clair si OpenAI a trouvé des failles majeures, et des entreprises
+     pourraient garder d'autres résultats secrets. » → « D'autres entreprises d'IA, comme OpenAI, pourraient avoir
+     trouvé des failles sans les rendre publiques. » (OpenAI apparaît sans contexte) ;
+  2. carte IM-3 : « Le lancement utilise une fusée Falcon 9, conçue et fabriquée par SpaceX pour transporter de manière
+     fiable et sûre satellites et vaisseaux Dragon en orbite. » → « Le lancement se fera sur une fusée Falcon 9 de
+     SpaceX. » (texte publicitaire de la fiche de la fusée) ;
+  3. carte New Glenn : « Ce premier vol de New Glenn avec cet atterrisseur est un test d'un atterrisseur lunaire privé
+     de Blue Origin. » → « C'est le premier essai de l'atterrisseur lunaire de Blue Origin, qui doit se poser sans
+     équipage. » (phrase circulaire).
+
 - **Cartes de lancement parties sans « C'est arrivé »** : une carte ne devient « C'est arrivé » que si une
   fiche est publiée. Shenzhou-24 (25/11) est partie, mais aucune fiche n'a suivi (l'article sur l'astronaute pakistanais
   a été jugé « none », c'est une visite) : la carte reste affichée « prévue », au futur, pendant 7 jours. Proposition :
@@ -38,6 +61,11 @@
   Settings → Secrets and variables → Actions → New repository secret, nom exact `SUIVI_TOKEN`.
 
 ## Idées d'amélioration de l'application (justifiées par les données)
+
+- **nouveau (01/12 soir)** — **Texte publicitaire des fiches de fusées dans les cartes À venir** : la carte IM-3 reprend
+  « conçue et fabriquée par SpaceX pour transporter de manière fiable et sûre… », tiré de la description de la fusée
+  (Launch Library). Idée (mineure, à faire si ça revient) : ne pas passer la description de la fusée au rédacteur, ou
+  retirer les phrases contenant « fiable et sûr », « leader », « de pointe ».
 
 - **nouveau (01/12 matin)** — **Une annonce d'entreprise devient une carte À venir** : « Anthropic repousse … son
   prochain modèle Claude » (Journal du Geek) est une nouvelle, pas un événement daté : date « janvier 2027 » au mois

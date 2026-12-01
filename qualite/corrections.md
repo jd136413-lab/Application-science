@@ -90,5 +90,12 @@
 
 | Défaut visé | Correction | Effet mesuré |
 |---|---|---|
-| Carte À venir qui dit « en développement » une fusée qui a déjà volé (Longue Marche 12 le 25/11, Ariane 6 le 26/11, Ariane 62 ce matin) : l'alerte du 26/11 est transmise au relecteur, qui laisse parfois la phrase | `a_venir_blocs.py` (`_nettoyer`) : quand la source dit « Rocket flights so far » ≥ 1, la phrase contenant « en (cours de) développement » est retirée des paragraphes et des limites (un paragraphe vidé disparaît) ; l'alerte ne reste que pour le chapô. Essai sur la carte Ariane 62 : la phrase fautive est retirée, « Cette version est destinée aux missions gouvernementales… » reste ; aucune suppression si la fusée n'a jamais volé. Aucune ligne de consigne. | à mesurer |
+| Carte À venir qui dit « en développement » une fusée qui a déjà volé (Longue Marche 12 le 25/11, Ariane 6 le 26/11, Ariane 62 ce matin) : l'alerte du 26/11 est transmise au relecteur, qui laisse parfois la phrase | `a_venir_blocs.py` (`_nettoyer`) : quand la source dit « Rocket flights so far » ≥ 1, la phrase contenant « en (cours de) développement » est retirée des paragraphes et des limites (un paragraphe vidé disparaît) ; l'alerte ne reste que pour le chapô. Essai sur la carte Ariane 62 : la phrase fautive est retirée, « Cette version est destinée aux missions gouvernementales… » reste ; aucune suppression si la fusée n'a jamais volé. Aucune ligne de consigne. | 01/12 soir : aucune carte réécrite ne dit « en développement » ; la carte Ariane 62 météo a été retirée par le programme (= , à suivre) |
 | Ariane 62 (GPS européen) : « en cours de développement » ; carte Anthropic : titre « repousse la sortie » (le texte parle de l'entraînement) et « Nous n'y sommes pas encore » | 3 remplacements de texte en base via `corrections_texte.json` + `corriger-cartes.yml` | appliqué (3/3, vérifié en base) |
+
+## 01/12/2026 · soir (suivi automatique)
+
+Aucune correction appliquée. Le doublon publié (algorithme d'Anthropic, 2 fiches) est un premier cas : correction
+proposée dans propositions.md. 3 corrections de texte préparées (limite OpenAI de la fiche Nature ; phrase publicitaire
+Falcon 9 de la carte IM-3 ; phrase circulaire de la carte New Glenn) non appliquées : lancement de `corriger-cartes.yml`
+refusé à la tâche ce soir (voir propositions).

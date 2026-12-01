@@ -1,5 +1,43 @@
 # Journal qualité (un passage par section, le plus récent en haut)
 
+## 01/12/2026 · soir (18h20)
+
+- Run 46701997670 (succès, 29 min) · 4 fiches (3 Sciences : algorithme d'Anthropic contre la cryptographie (Nature) 2★,
+  grenat dans une météorite martienne 2★, attaque d'Anthropic contre les codes post-quantiques (MIT Technology Review)
+  1★ ; 1 Technologies : agents d'IA et 2 616 problèmes mathématiques 2★), 1 ignorée (7e réacteur de Tianwan : « none »),
+  0 doublon détecté, 0 erreur · 3 articles trop courts ou illisibles (l'interface cerveau-machine en chinois toujours en
+  attente) · 4 nouvelles cartes À venir (dont 1 retirée : doublon LG/CES), 2 retirées par le programme (iPhone,
+  Ariane 62 météo), 3 résumés à blocs · coût **0,0629 $** (normal). Budget de décembre : **0,12 $** sur 2,30 $.
+  Source injoignable : BMJ.
+- **Défaut grave : DOUBLON publié.** Deux fiches du même passage racontent le même algorithme d'Anthropic contre la
+  cryptographie à réseaux structurés (Nature, 2★, et MIT Technology Review, 1★). Les deux grappes de la présélection
+  (Nature ×2, Tech Xplore ×2) n'ont pas été fusionnées ; Tech Xplore est passé par sa « version lisible » (MIT TR),
+  a été jugé alors que la fiche Nature était déjà retenue (elle figurait dans les sujets du passage), mais le juge ne l'a
+  pas reconnu ; mis en « fil Sciences plein », il a été publié au 2e tour avec ce jugement. Les deux fiches se
+  contredisent en partie (« temps cosmique pour casser une clé » / « plus rapide que les méthodes connues »). Premier
+  doublon publié depuis le début du suivi (25/11) → Maxime prévenu, propositions (suppression d'une fiche, filtre gratuit).
+- Fiches : moyenne **7,56/10** (8,25 · 7,75 · 7,25 · 7), contre 7,94 ce matin ; moyenne glissante sur 6 passages :
+  **7,81** (Exactitude 2,48 · Clarté 1,57 · Questions 1,29 · Chiffres 0,65 · Limites 0,56 · Économie 0,78 · Titre 0,48).
+  Meilleure : agents d'IA (8,25 : Lean 4 et le piège de la traduction bien expliqués, 3 chiffres utiles). Pire : fiche
+  Nature (7 : doublon, limite sur OpenAI sans contexte, pas d'encadré).
+- Cartes À venir (3 réécrites) : moyenne **7,17/10** (IA qui doit signer ses contenus 8,5 · New Glenn 6,5 · IM-3 6,5).
+  New Glenn : carte très mince, Blue Moon répété, phrase circulaire. IM-3 : phrase publicitaire recopiée de la fiche
+  Falcon 9 (« de manière fiable et sûre »).
+- Équilibre : 3 Sciences + 1 Technologies (2 fiches sur le même sujet). 3 articles laissés de côté (famille au plafond :
+  lancement en mer de CAS Space, criticité d'un réacteur indien, vol plané autonome de la DARPA). Aucun sujet à 3★ ou
+  plus manqué. Choix de diversité voulu par Maxime (sujet clos).
+- Images : **0 sur 4** (6e passage de suite ; 4 « pas de chose précise » ; 1 vidéo NASA refusée à raison).
+- Défaut récurrent : **une seule limite, qui répète un paragraphe de la fiche** (grenat, agents d'IA ce soir ; Limites
+  0,56 en moyenne glissante, critère le plus faible) → déjà suivi (propositions « Fiches sans vraie limite »).
+- Effet de la correction de ce matin (« en développement » retiré) : aucune carte réécrite ce soir ne le dit ; la carte
+  Ariane 62 météo a été retirée par le programme (texte incohérent) : = , à suivre.
+- Exactitude : sources non lisibles (WebFetch : autorisation sans réponse ; repo `novastem-suivi` refusé à la tâche ;
+  `SUIVI_TOKEN` toujours absent) ; notée sur la cohérence interne.
+- Taille des consignes : inchangée (20 939 · 3 364 · 4 472 · 1 215 car.) ; croissance nette 0.
+- Fait : aucune correction du programme (le doublon est un cas isolé : correction proposée, pas appliquée) ; 3
+  corrections de texte préparées (fiche Nature : limite OpenAI ; cartes IM-3 et New Glenn) mais **non appliquées** :
+  le lancement du workflow gratuit `corriger-cartes.yml` a été refusé à la tâche ce soir → listées dans propositions.
+
 ## 01/12/2026 · matin (8h20)
 
 - Run 46597549363 (succès, 30 min) · 4 fiches (1 Sciences : particule quantique et centre d'un trou noir 1★ ;
