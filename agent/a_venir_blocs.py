@@ -170,6 +170,16 @@ def _nettoyer(d: dict, sources: list[str]) -> list[str]:
     if len(d["en_chiffres"]) < 2:
         d["en_chiffres"] = []
     lim = [_propre(x) for x in d.get("limites") or [] if _propre(x)]
+    # 01/12 (suivi qualité) : l'alerte seule ne suffisait pas (Ariane 62 ce matin, Ariane 6 le 26/11, Longue
+    # Marche 12 le 25/11) : une fusée qui a déjà volé n'est plus « en développement », la phrase est retirée.
+    if re.search(r"Rocket flights so far: [1-9]", " ".join(sources)):
+        dev = re.compile(r"en (cours de )?développement", re.I)
+        for b in d["blocs"]:
+            if dev.search(b["texte"]):
+                b["texte"] = " ".join(p for p in re.split(r"(?<=[.!?])\s+", b["texte"]) if not dev.search(p)).strip()
+                al.append("phrase « en développement » retirée (la fusée a déjà volé)")
+        d["blocs"] = [b for b in d["blocs"] if b["texte"]]
+        lim = [x for x in lim if not dev.search(x)]
     fb.alertes_limites(lim, al)
     if len(lim) > 3:
         al.append(f"{len(lim)} limites : 3 au plus")
@@ -183,8 +193,8 @@ def _nettoyer(d: dict, sources: list[str]) -> list[str]:
     inconnus = sorted({n for t in textes for n in fb.nombres(t)} - connus - {str(i) for i in range(11)})
     if inconnus:
         al.append(f"nombres absents des sources : {inconnus}")
-    if re.search(r"Rocket flights so far: [1-9]", " ".join(sources)) and any(re.search(r"en (cours de )?développement", t) for t in textes):
-        al.append("fusée dite « en développement » alors qu'elle a déjà volé (à corriger ou supprimer)")
+    if re.search(r"Rocket flights so far: [1-9]", " ".join(sources)) and re.search(r"en (cours de )?développement", d.get("chapo", "")):
+        al.append("fusée dite « en développement » dans le chapô alors qu'elle a déjà volé (à corriger)")
     for t in textes:
         if fb.FORMULES_CREUSES.search(t):
             al.append(f"formule creuse : {fb.FORMULES_CREUSES.search(t).group(0)}")
