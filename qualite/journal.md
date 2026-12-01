@@ -1,5 +1,40 @@
 # Journal qualité (un passage par section, le plus récent en haut)
 
+## 01/12/2026 · matin (8h20)
+
+- Run 46597549363 (succès, 30 min) · 4 fiches (1 Sciences : particule quantique et centre d'un trou noir 1★ ;
+  3 Technologies : neurones vivants en 3D à Princeton 1★, cellule solaire souple pérovskite-CIGS 1★, décodeur quantique
+  SOGRAND du MIT 1★), 1 ignorée (mousse métallique pare-balles : « none »), 0 doublon, 0 erreur · 2 articles trop courts
+  (dont l'interface cerveau-machine en chinois, toujours en attente) · 3 nouvelles cartes À venir (Nova de Stoke Space,
+  Ariane 62 Galileo, report d'Anthropic), 2 mises à jour · coût **0,0559 $** (normal). Nouveau mois : budget de décembre
+  **0,06 $** sur 2,30 $. Source injoignable : BMJ.
+- Fiches : moyenne **7,94/10** (8,25 · 8,25 · 7,75 · 7,5), contre 8,06 hier soir ; moyenne glissante sur 6 passages :
+  **7,82** (Exactitude 2,48 · Clarté 1,58 · Questions 1,27 · Chiffres 0,64 · Limites 0,59 · Économie 0,78 · Titre 0,48).
+  Meilleures : cellule solaire (8,25 : chiffres certifiés / non certifiés bien séparés, 3 vraies limites) et trou noir
+  (8,25 : questions logiques). Pire : décodeur quantique (7,5 : pas d'encadré, 2e limite = projet de l'équipe).
+- Cartes À venir : moyenne **6,7/10** (Nova 7,75 · Anthropic 7,25 · Ariane 62 **5**). Ariane 62 : « La famille Ariane 6
+  est en cours de développement » (faux, elle vole depuis 2024) ; le programme l'avait signalé mais la relecture l'a laissé.
+  Anthropic : titre « repousse la sortie » alors que le texte parle de l'entraînement, « Nous n'y sommes pas encore »,
+  paragraphe sur Sam Altman hors sujet ; c'est une annonce plus qu'un événement (date au mois près) → propositions.
+- Équilibre : **1 Sciences + 3 Technologies**, et **4 fiches sur 4 à 1★** ; 13 articles laissés de côté (familles santé et
+  espace au plafond, dont 9 à 2★ : pilule contre l'hypertension, essai mondial du cancer du poumon, nerf optique…).
+  Choix voulu par Maxime (diversité, 27/11, sujet clos) : pas de proposition. Aucun sujet à 3★ ou plus manqué.
+- Images : **0 sur 4** (5e passage de suite ; 1 image de communiqué écartée : photo d'agence ; 3 « pas de chose précise »).
+- Effet des corrections d'hier soir : phrase « commercialisation » — absente des 2 fiches non-produits (trou noir,
+  quantique), présente sur le prototype de Princeton comme prévu (=) ; date future — aucune (published_at ≤ heure du
+  passage, +).
+- Défauts récurrents : **fusée « en développement » alors qu'elle a déjà volé** (25/11, 26/11, ce matin ; l'alerte ne
+  suffit pas) → corrigé dans le programme ; chiffre de culture générale dans l'encadré (3e cas : « 1 millionième » à
+  Princeton) → propositions. Défauts isolés : « perovskite » sans accent ; « En décembre 2026, … présentent » ; limite qui
+  est un projet de l'équipe (quantique) ; « singularité » non expliquée.
+- Exactitude : sources non lisibles (WebFetch : autorisation sans réponse ; repo `novastem-suivi` refusé à la tâche) ;
+  notée sur la cohérence interne (2,5/3 pour les fiches).
+- Taille des consignes : inchangée (20 939 · 3 364 · 4 472 · 1 215 car.) ; croissance nette 0.
+- Fait : 1 correction mineure dans le programme (`a_venir_blocs.py`, aucune ligne de consigne) ; 3 corrections de texte
+  en base (Ariane 62, carte Anthropic : titre et « Nous ») via `corriger-cartes.yml` (gratuit, 3/3 appliquées) ;
+  propositions mises à jour (1 nouvelle). La branche `verif/qualite-2026-12-01` n'a pas pu être supprimée (suppression
+  refusée par le proxy, comme les branches `verif/` précédentes).
+
 ## 30/11/2026 · soir (18h20)
 
 - Run 46472212898 (succès, 22 min) · 4 fiches (2 Sciences : naine blanche qui survit à sa supernova 2★, porc-épics

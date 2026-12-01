@@ -61,7 +61,7 @@
   "raison": "Ariane 62 (GPS européen) : Ariane 6 vole depuis juillet 2024, elle n'est plus « en cours de développement »",
   "avant": "La famille Ariane 6 est en cours de développement par l'Agence spatiale européenne. Cette version",
   "apres": "Cette version",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-01",
@@ -69,7 +69,7 @@
   "raison": "Carte Anthropic : le texte parle d'un report de l'entraînement, pas de la sortie du modèle",
   "avant": "IA : Anthropic repousse la sortie de son prochain modèle Claude",
   "apres": "IA : Anthropic repousse l'entraînement de son prochain modèle Claude",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-01",
@@ -77,6 +77,6 @@
   "raison": "Carte Anthropic : phrase à la 1re personne (« Nous »)",
   "avant": "Nous n'y sommes pas encore, mais Anthropic",
   "apres": "Ce n'est pas encore le cas, mais Anthropic",
-  "fait": false
+  "fait": true
  }
 ]

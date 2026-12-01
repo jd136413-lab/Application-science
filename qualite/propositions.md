@@ -12,7 +12,8 @@
   quand la fiche du lancement (Launch Library) dit « Success », marquer la carte « Lancé » (statut nouveau, donc
   modification de l'app) avec une phrase courte. Coût : nul (pas d'appel à Claude).
 
-- **Budget du mois au-dessus de la cible** (bilan de novembre, 30/11 soir : **2,94 $** dépensés pour 2,30 $ visés, sous l'arrêt de 3,50 $ ; 30/11 matin : **2,89 $**, fin du mois ce soir, sous l'arrêt de 3,50 $ ; 29/11 soir : **2,85 $** pour 2,30 $ visés ; 29/11 matin : 2,81 $ ; les passages coûtent
+- **Budget du mois au-dessus de la cible** (01/12 matin : nouveau mois, **0,06 $** après le premier passage de
+  décembre, cible toujours 2,30 $ ; la décision reste à prendre avant fin décembre ; bilan de novembre, 30/11 soir : **2,94 $** dépensés pour 2,30 $ visés, sous l'arrêt de 3,50 $ ; 30/11 matin : **2,89 $**, fin du mois ce soir, sous l'arrêt de 3,50 $ ; 29/11 soir : **2,85 $** pour 2,30 $ visés ; 29/11 matin : 2,81 $ ; les passages coûtent
   maintenant ≈ 0,05 $, donc ≈ 2,9 $ attendus le 30/11 au soir, sous l'arrêt de 3,50 $. Pour décembre, une cible de
   ≈ 3 $ correspondrait au rythme actuel). Historique : 2,57 $ dépensés le 26/11 pour 2,30 $ visés sur le mois
   (≈ 0,075 $ par passage, 2 passages par jour : ≈ 3,2 $ attendus fin novembre, sous l'arrêt de sécurité de 3,50 $).
@@ -37,6 +38,14 @@
   Settings → Secrets and variables → Actions → New repository secret, nom exact `SUIVI_TOKEN`.
 
 ## Idées d'amélioration de l'application (justifiées par les données)
+
+- **nouveau (01/12 matin)** — **Une annonce d'entreprise devient une carte À venir** : « Anthropic repousse … son
+  prochain modèle Claude » (Journal du Geek) est une nouvelle, pas un événement daté : date « janvier 2027 » au mois
+  près, rien à suivre ni à regarder ce jour-là, et un paragraphe sur Sam Altman sans lien avec la carte. Le titre
+  disait « la sortie » alors que le texte parle de l'entraînement (corrigé en base ce matin). Idée : n'accepter une
+  carte « sortie » d'IA que si un produit et une date de disponibilité sont annoncés ; sinon, l'article peut devenir
+  une fiche ou être ignoré. Petit filtre du programme (type « sortie » + précision « mois » + aucune date de
+  disponibilité), à décider par Maxime car il change ce qui entre dans À venir.
 
 - **nouveau (30/11 soir)** — **Sujets à 3★ bloqués « en attente d'une version lisible »** : ce soir, le seul sujet à 3★
   de la présélection (essai mondial d'un médicament contre le cancer du poumon comparé au Keytruda, STAT News) n'a pas de
@@ -75,7 +84,11 @@
 - **nouveau (29/11)** — **Chiffres « de culture générale » dans l'encadré** : « 85 % de la matière de l'univers est
   invisible » (fiche Webb ce matin), chiffres de MESSENGER dans la fiche BepiColombo (28/11) : l'encadré prend des
   chiffres vrais mais qui ne sont pas ceux de l'étude. Les ordres de grandeur sans nombre sont maintenant retirés
-  (correction du 29/11) ; pour ceux-là, un filtre serait trop risqué : à surveiller.
+  (correction du 29/11) ; pour ceux-là, un filtre serait trop risqué : à surveiller. **Mis à jour 01/12 matin** :
+  3e cas (« 6 heures » d'une autre équipe le 30/11 matin ; ce matin « 1 millionième : consommation du cerveau par
+  rapport aux IA » dans la fiche des neurones de Princeton, un chiffre général, pas un résultat de l'étude). Idée
+  simple, sans allonger la consigne : que le relecteur retire de l'encadré un chiffre qui ne décrit pas l'étude
+  (une ligne à remplacer dans `CONSIGNE_RELECTURE`, pas à ajouter). À valider si le cas revient.
 
 - **Corriger aussi le badge des fiches déjà publiées** : `corriger_cartes.py` ne change que les textes ;
   les fiches « Batteries : un nouvel électrolyte… -50 °C » (28/11) et « Prothèses : une main bionique… » (26/11) affichent
@@ -107,7 +120,7 @@
   liste « mots » vide sur cette fiche : l'app pourrait afficher les définitions au toucher si l'agent les remplit
   (idée à surveiller sur d'autres fiches IA avant d'agir).
 
-- **Images** (mis à jour 30/11 soir : 0 sur 4, 4e passage de suite ; une image de communiqué écartée sans raison écrite dans le journal ; 30/11 matin : 0 sur 4, une photo de chercheurs en blouse écartée à raison ; 29/11 soir : 0 sur 4, 8 vidéos refusées à raison ; 29/11 matin : 0 sur 4 ; 28/11 soir : 1 sur 3 ; 28/11 matin : 1 sur 4, image du communiqué ESA/Webb, la première depuis 6 passages ; avant : 0 sur 2 le 27/11 soir, 5e passage de suite) : 0 fiche sur 4 avec photo le 25/11 au soir, 0 sur 4 le 26/11 au matin, 0 photo
+- **Images** (mis à jour 01/12 matin : 0 sur 4, **5e passage de suite** ; 1 image de communiqué écartée (photo d'agence), 3 « pas de chose précise » ; 30/11 soir : 0 sur 4, 4e passage de suite ; une image de communiqué écartée sans raison écrite dans le journal ; 30/11 matin : 0 sur 4, une photo de chercheurs en blouse écartée à raison ; 29/11 soir : 0 sur 4, 8 vidéos refusées à raison ; 29/11 matin : 0 sur 4 ; 28/11 soir : 1 sur 3 ; 28/11 matin : 1 sur 4, image du communiqué ESA/Webb, la première depuis 6 passages ; avant : 0 sur 2 le 27/11 soir, 5e passage de suite) : 0 fiche sur 4 avec photo le 25/11 au soir, 0 sur 4 le 26/11 au matin, 0 photo
   le 26/11 au soir (1 image tirée d'une vidéo ESA) (« pas de chose
   précise et nommée à montrer » pour chaque fiche). Récurrent : piste à étudier, par exemple accepter l'image fournie
   par l'organisme de recherche (communiqué, revue en accès libre) quand sa licence le permet, ou une illustration par

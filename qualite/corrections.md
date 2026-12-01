@@ -83,5 +83,12 @@
 
 | Défaut visé | Correction | Effet mesuré |
 |---|---|---|
-| Phrase « Ni durée de vie ni date de commercialisation » ajoutée à une démonstration en conditions réelles (véhicule UARX déjà en orbite et sous contrat ce soir ; réacteur BN-800 le 27/11) — récurrent (29/11 soir, 30/11 soir) | `fiche_blocs.py` (`pour_la_base`) : pas de phrase « commercialisation » quand le type d'étude est « demonstration ». Essai : la phrase serait retirée de 3 fiches en base (UARX, BN-800, planeur marin), gardée sur les prototypes. Aucune ligne de consigne. | à mesurer (critère Limites) |
-| Date de publication dans le futur (fiche SLAC : 20h45 UTC pour un article lu à 17h36) : la fiche passe devant les autres dans « Plus récent » | `main.py` (`date_article`) : une date du flux jusqu'à 12 h dans le futur est ramenée à maintenant (au-delà, c'était déjà « maintenant »). 1 seul cas en base. | à mesurer |
+| Phrase « Ni durée de vie ni date de commercialisation » ajoutée à une démonstration en conditions réelles (véhicule UARX déjà en orbite et sous contrat ce soir ; réacteur BN-800 le 27/11) — récurrent (29/11 soir, 30/11 soir) | `fiche_blocs.py` (`pour_la_base`) : pas de phrase « commercialisation » quand le type d'étude est « demonstration ». Essai : la phrase serait retirée de 3 fiches en base (UARX, BN-800, planeur marin), gardée sur les prototypes. Aucune ligne de consigne. | 01/12 matin : pas de démonstration ce matin ; phrase gardée sur le prototype de Princeton comme prévu (= , à suivre) |
+| Date de publication dans le futur (fiche SLAC : 20h45 UTC pour un article lu à 17h36) : la fiche passe devant les autres dans « Plus récent » | `main.py` (`date_article`) : une date du flux jusqu'à 12 h dans le futur est ramenée à maintenant (au-delà, c'était déjà « maintenant »). 1 seul cas en base. | 01/12 matin : aucune date future (+) |
+
+## 01/12/2026 · matin (suivi automatique)
+
+| Défaut visé | Correction | Effet mesuré |
+|---|---|---|
+| Carte À venir qui dit « en développement » une fusée qui a déjà volé (Longue Marche 12 le 25/11, Ariane 6 le 26/11, Ariane 62 ce matin) : l'alerte du 26/11 est transmise au relecteur, qui laisse parfois la phrase | `a_venir_blocs.py` (`_nettoyer`) : quand la source dit « Rocket flights so far » ≥ 1, la phrase contenant « en (cours de) développement » est retirée des paragraphes et des limites (un paragraphe vidé disparaît) ; l'alerte ne reste que pour le chapô. Essai sur la carte Ariane 62 : la phrase fautive est retirée, « Cette version est destinée aux missions gouvernementales… » reste ; aucune suppression si la fusée n'a jamais volé. Aucune ligne de consigne. | à mesurer |
+| Ariane 62 (GPS européen) : « en cours de développement » ; carte Anthropic : titre « repousse la sortie » (le texte parle de l'entraînement) et « Nous n'y sommes pas encore » | 3 remplacements de texte en base via `corrections_texte.json` + `corriger-cartes.yml` | appliqué (3/3, vérifié en base) |
