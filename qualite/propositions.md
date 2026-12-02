@@ -16,7 +16,7 @@
   Claude). Aujourd'hui, un article jugé au 1er tour puis publié au 2e tour (« fil plein ») garde ce premier jugement :
   c'est ce chemin qui a laissé passer le doublon. Coût : nul.
 
-- **nouveau (02/12 matin) — 5 corrections de texte prêtes, non appliquées** (2e passage de suite où le lancement de
+- **FAIT (02/12 soir : le lancement de `corriger-cartes.yml` a été accepté ce soir, les 5 corrections + 3 nouvelles sont appliquées, `fait: true`)** — ~~5 corrections de texte prêtes, non appliquées~~ (2e passage de suite où le lancement de
   `corriger-cartes.yml` est refusé à la tâche programmée). Elles sont **déjà écrites** dans
   `qualite/corrections_texte.json` (`fait: false`) : il suffit d'ouvrir GitHub → Actions → « corriger-cartes » →
   « Run workflow » (refaire = non), gratuit. Ou autoriser ce workflow pour la tâche. Les 5 corrections :
@@ -63,13 +63,24 @@
 
 ## Idées d'amélioration de l'application (justifiées par les données)
 
+- **nouveau (02/12 soir)** — **Cartes À venir : la date-butoir affichée comme une vraie date** : quand le calendrier
+  des lancements ne donne qu'un « avant fin décembre 2026 », 12 cartes sur 50 écrivent « La date du 31 décembre 2026
+  est une estimation ». Le lecteur croit à un jour précis. Idée gratuite, sans consigne : quand la carte est en
+  précision « avant » et que la limite cite le dernier jour du mois, remplacer « le/du 31 décembre 2026 » par
+  « fin décembre 2026 » (petit filtre dans `a_venir_blocs.py`). Pourrait être la prochaine correction mineure.
+
+- **nouveau (02/12 soir)** — **Date d'une limite qui contredit la carte** : carte Astra Rocket 4 : la carte dit « avant
+  fin mars 2027 », la limite parlait du « 31 janvier 2027 » (corrigé à la main ce soir). Idée gratuite : alerte au
+  relecteur quand une date écrite dans la carte n'est ni la date de l'événement ni une date des sources. 1er cas : à
+  surveiller.
+
 - **nouveau (02/12 matin)** — **Limite qui contredit la fiche** : fiche Ergo (Amazon) : le paragraphe donne les scores
   (« deuxième sur DeepSWE, avec 74,2 ») et la limite dit « sans scores publiés dans les documents remis à la presse ».
   Le lecteur ne sait plus quoi croire. Idée gratuite, sans consigne : alerte au relecteur quand une limite dit « sans
   score / aucun chiffre / ne donne aucune valeur » alors que la fiche contient un nombre dans un paragraphe. À valider
   si le cas revient (1er cas).
 
-- **nouveau (02/12 matin)** — **Étape « Vidéos officielles » plantée** (« JSONDecodeError: Expecting ',' delimiter ») :
+- **RÉSOLU de lui-même (02/12 soir : l'étape a bien tourné, 122 vidéos examinées, 8 refusées à raison)** — **Étape « Vidéos officielles » plantée** (« JSONDecodeError: Expecting ',' delimiter ») :
   le passage a continué (bon), mais aucune vidéo n'a été cherchée pour les 46 fiches récentes sans vidéo. Idée
   gratuite : réessayer une fois la lecture de la réponse, ou ignorer seulement la ligne fautive. À surveiller : si
   l'erreur revient au prochain passage, la correction devient un petit correctif du programme.
@@ -117,7 +128,7 @@
   hors espace (essais cliniques avec date de résultat, salons tech, éclipses, décisions d'autorisation). Gratuit si
   c'est un tri ; à décider par Maxime (choix éditorial).
 
-- **nouveau (29/11)** — **Fiches sans vraie limite** : ce matin, la fiche géologie (« la tectonique *aurait* démarré… »,
+- **nouveau (29/11)** — **Fiches sans vraie limite** (**02/12 soir : 2 fiches sur 4 sans aucun bloc « Limites »** : Gaia, sonde échographique du rein ; Limites reste le critère le plus faible, 0,56 en moyenne glissante) : ce matin, la fiche géologie (« la tectonique *aurait* démarré… »,
   étude qui dit « may have ») n'a aucun bloc « Limites », et la seule limite de la fiche ADN est un projet de l'équipe
   (« L'équipe veut encore augmenter la capacité… », que le programme signale déjà comme « limite générale » mais garde).
   **Récurrent depuis le 29/11 soir** (fiche forêts : seule limite « L'estimation repose sur des données satellitaires »,

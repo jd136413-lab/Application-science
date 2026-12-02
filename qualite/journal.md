@@ -1,5 +1,42 @@
 # Journal qualité (un passage par section, le plus récent en haut)
 
+## 02/12/2026 · soir (18h20)
+
+- Run 46932916743 (succès, 27 min) · 4 fiches (2 Sciences : données Gaia DR4 3★, comprimé contre l'apnée du sommeil
+  2★ ; 2 Technologies : sonde échographique du rein 2★, batterie à flux de 800 kWh 1★), 3 ignorées (EUV d'IBM, robotaxis
+  Motional, pick-up BYD : « none »), 0 doublon, 0 erreur · 2 articles trop courts (calcul de 19 s, réacteur indien),
+  11 sujets en attente d'une version lisible · 2 nouvelles cartes À venir (Nebula-1, Astra Rocket 4), 1 « C'est
+  arrivé » (Gaia), 2 résumés à blocs · coût **0,0592 $** (normal). Budget de décembre : **0,23 $** sur 2,30 $.
+  Source injoignable : BMJ.
+- Fiches : moyenne **8,06/10** (8,25 · 8 · 8 · 8), contre 7,56 ce matin ; moyenne glissante sur 6 passages : **7,89**
+  (Exactitude 2,43 · Clarté 1,59 · Questions 1,31 · Chiffres 0,70 · Limites 0,56 · Économie 0,80 · Titre 0,49).
+  Meilleure : apnée (8,25 : mécanisme bien expliqué, 2 vraies limites ; mais « l'atomoxétine, un stimulant », faux →
+  corrigé). Les 3 autres à 8 : Gaia (pas de limite, 3e paragraphe hors du sujet), rein (pas de limite, « jusqu'aux
+  plus petits capillaires » trop fort pour 50 µm), batterie (« à flux » jamais dit, chapô publicitaire).
+- Cartes À venir : moyenne **4,5/10** (Astra 5 · Nebula-1 4), la plus basse depuis le début du suivi. Astra : la
+  limite donnait le 31 janvier 2027, la carte « avant fin mars 2027 » ; Nebula-1 : « premier test d'une fusée chinoise
+  privée de cette taille » (faux, Zhuque-3 plus grande a déjà volé) et « sources peu fiables » visible. Cartes minces
+  (1 à 2 paragraphes, aucun chiffre) : sources du calendrier des lancements très pauvres.
+- Équilibre : 2 Sciences + 2 Technologies ; 1 article laissé de côté (famille au plafond : IA entraînée en monde
+  virtuel). Aucun sujet à 3★ ou plus manqué (le seul 3★ en plus, la sonde du rein, a été publié). Pas de doublon.
+- Images : **1 sur 4** (image du communiqué ESA pour Gaia, conforme au sujet) : fin de 7 passages sans image.
+  L'étape « Vidéos officielles » a bien tourné (plantage de ce matin non revenu).
+- Défauts récurrents : **fiches sans bloc « Limites »** (2 sur 4 ce soir ; critère le plus faible) → déjà en
+  propositions ; **limite de carte = calendrier seul** (Astra, Nebula-1, Epsilon S ce matin) et date-butoir « 31
+  décembre » présentée comme une vraie date (12 cartes sur 50) → nouvelle proposition ; **« sources peu fiables »**
+  dans les limites des cartes (6 cartes) → corrigé dans le programme.
+- Effet de la correction de ce matin (« date de commercialisation » pour un produit en vente) : la batterie a une
+  limite voisine (« ni la durée de vie ni ses performances »), écrite par le rédacteur et signalée « générale » par le
+  programme : = , à suivre.
+- Exactitude : sources non lisibles (repo `novastem-suivi` toujours refusé à la tâche ; calendrier des lancements
+  bloqué) ; notée sur la cohérence interne et les connaissances générales. « 56 % par rapport au placebo » (apnée) à
+  revérifier quand les sources seront lisibles.
+- Taille des consignes : inchangée (20 939 · 3 364 · 4 472 · 1 215 car.) ; croissance nette 0.
+- Fait : 1 correction mineure dans le programme (`fiche_blocs.py`, 4 lignes, vérification verte, fusion en squash,
+  aucune ligne de consigne) ; `corriger-cartes.yml` lancé avec succès (gratuit) : **8 corrections de texte appliquées**
+  (5 en attente + 3 de ce soir) et 6 cartes nettoyées. Branche `verif/qualite-2026-12-02-soir` non supprimée
+  (suppression refusée par le proxy). 2 propositions ajoutées.
+
 ## 02/12/2026 · matin (8h20)
 
 - Run 46831851776 (succès, 14 min) · 4 fiches (1 Sciences : puce multi-organes et métastases 2★ ; 3 Technologies :

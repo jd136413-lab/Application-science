@@ -85,7 +85,7 @@
   "raison": "Fiche Ergo : élision oubliée",
   "avant": "Ses poids sont ouverts, mais cela ne en fait pas",
   "apres": "Ses poids sont ouverts, mais cela n'en fait pas",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-02",
@@ -93,7 +93,7 @@
   "raison": "Fiche puce multi-organes : « du tumeur »",
   "avant": "la propagation du tumeur d'origine",
   "apres": "la propagation de la tumeur d'origine",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-02",
@@ -101,7 +101,7 @@
   "raison": "Carte Epsilon S : erreur de fond, Epsilon S succède à Epsilon (qui a remplacé M-V en 2013)",
   "avant": "Epsilon S doit prendre la suite de la fusée M-V, plus grande et plus chère, retirée en 2006.",
   "apres": "Epsilon S est une version améliorée de la fusée Epsilon, qui avait remplacé en 2013 la fusée M-V, plus grande et plus chère.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-02",
@@ -109,7 +109,7 @@
   "raison": "Fiche Nature (01/12 soir) : OpenAI cité sans contexte",
   "avant": "Il n'est pas clair si OpenAI a trouvé des failles majeures, et des entreprises pourraient garder d'autres résultats secrets.",
   "apres": "D'autres entreprises d'IA, comme OpenAI, pourraient avoir trouvé des failles sans les rendre publiques.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-02",
@@ -117,7 +117,7 @@
   "raison": "Carte New Glenn (01/12 soir) : phrase circulaire",
   "avant": "Ce premier vol de New Glenn avec cet atterrisseur est un test d'un atterrisseur lunaire privé de Blue Origin.",
   "apres": "C'est le premier essai de l'atterrisseur lunaire de Blue Origin, qui doit se poser sans équipage.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-02",
@@ -125,7 +125,7 @@
   "raison": "Fiche apnée : l'atomoxétine n'est pas un stimulant (c'est justement un traitement non stimulant du TDAH)",
   "avant": "l'atomoxétine, un stimulant utilisé contre le TDAH",
   "apres": "l'atomoxétine, un médicament non stimulant utilisé contre le TDAH",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-02",
@@ -133,7 +133,7 @@
   "raison": "Carte Astra Rocket 4 : la limite donne le 31 janvier 2027 alors que la carte annonce « avant fin mars 2027 »",
   "avant": "La date de lancement reste incertaine : la fenêtre citée, le 31 janvier 2027, est présentée comme une estimation.",
   "apres": "La date de lancement reste incertaine : « avant fin mars 2027 » n'est qu'une estimation.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-02",
@@ -141,6 +141,6 @@
   "raison": "Carte Nebula-1 : affirmation fausse (des fusées privées chinoises plus grandes, comme Zhuque-3, ont déjà volé) et note interne « sources peu fiables »",
   "avant": "C'est le premier test d'une fusée chinoise privée de cette taille.",
   "apres": "C'est le premier vol de la Nebula-1, une fusée conçue pour être réutilisée, après des essais de décollage et d'atterrissage à basse altitude.",
-  "fait": false
+  "fait": true
  }
 ]

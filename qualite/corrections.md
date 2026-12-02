@@ -106,3 +106,11 @@ refusé à la tâche ce soir (voir propositions).
 |---|---|---|
 | Phrase « Ni durée de vie ni date de commercialisation ne sont annoncées » ajoutée à un produit déjà en vente (SUV Lucid Gravity, record de 1 002 km) — 10e cas de cette phrase hors sujet depuis le 26/11 | `fiche_blocs.py` (`pour_la_base`) : la phrase « commercialisation » n'est plus ajoutée quand le type d'étude est « en_vente » (comme « demonstration » depuis le 30/11). 1 ligne modifiée, vérification verte, aucune ligne de consigne. | à mesurer sur les 4 prochains passages |
 | Fautes et erreur publiées : « cela ne en fait pas » (Ergo), « du tumeur » (puce), Epsilon S « prend la suite de M-V » (carte) ; + 2 d'hier soir (fiche Nature/OpenAI, carte New Glenn) | 5 entrées ajoutées à `corrections_texte.json` (`fait: false`) | **non appliquées** : lancement de `corriger-cartes.yml` refusé à la tâche (2e passage de suite) |
+
+## 02/12/2026 · soir (suivi automatique)
+
+| Défaut visé | Correction | Effet mesuré |
+|---|---|---|
+| Limites des cartes À venir qui disent « fondée sur des sources (jugées) peu fiables (ou interprétées) » : statut interne du calendrier des lancements, inquiétant et inutile pour le lecteur (6 cartes sur 50, dont Nebula-1 ce soir) | `fiche_blocs.py` (`limites_finales`) : ce bout de phrase est coupé, la limite reste. 4 lignes, aucune ligne de consigne. Vérification verte. Les 6 cartes en base nettoyées par `corriger-cartes.yml`. | immédiat : 6 cartes corrigées (+) ; à confirmer sur les 4 passages suivants |
+| Corrections de texte (fiches et cartes déjà publiées) | `corriger-cartes.yml` enfin lancé (refusé les 2 passages précédents) : 8 corrections appliquées — Ergo, puce multi-organes, Epsilon S, fiche Nature, New Glenn (préparées avant) ; atomoxétine « non stimulant » (fiche apnée), date du 31 janvier → « avant fin mars 2027 » (Astra), « premier test d'une fusée chinoise privée de cette taille » → phrase exacte sur la Nebula-1 | appliqué (8/8) |
+
