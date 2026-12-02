@@ -145,6 +145,7 @@ from anthropic import Anthropic
 from prompt import SYSTEM_PROMPT, THEMES, TECH_THEMES, build_user_message
 from consignes_v3 import TRI_C
 import doublons
+from doublons import indices as indices_doublon   # 02/12 : « doublons » est aussi une liste locale plus bas
 from sources import SOURCES, TITRES_EXCLUS
 
 MAINTENANT = datetime.now(timezone.utc)
@@ -396,6 +397,9 @@ def garder_source(art: dict, ligne: dict) -> None:
                        "texte": (art.get("texte_long") or art.get("text") or "")[:20000]}, f, ensure_ascii=False)
     except Exception:
         pass                                   # jamais bloquant
+
+
+RETENUS_PASSAGE: dict = {}     # 02/12 : articles retenus pendant ce passage (anti-doublon interne, gratuit)
 
 
 # ============================ FLUX RSS ===============================
@@ -966,9 +970,12 @@ def preselection_complete(client, modele_id, candidats: list[dict], deja: list[s
     # On oublie ce qui a plus de 8 jours, puis on enregistre la mémoire
     seuil = (MAINTENANT - timedelta(days=8)).isoformat()
     avenir = memoire.get("_avenir_doublons")      # empreinte du contrôle des doublons de « À venir » (a_venir.py)
+    pauvres = memoire.get("_avenir_pauvres")
     memoire = {u: m for u, m in memoire.items() if u != "_attente" and isinstance(m, list) and m[2] >= seuil}
     if avenir:
         memoire["_avenir_doublons"] = avenir
+    if pauvres:
+        memoire["_avenir_pauvres"] = pauvres      # cartes À venir à source trop pauvre (a_venir_blocs.py)
     memoire["_attente"] = ATTENTE
     memoire["_depenses"] = DEPENSES
     try:
@@ -1859,6 +1866,24 @@ def main() -> int:
                 log(f"  ⚖ famille au plafond ({FAMILLE_DU_THEME.get(lignes[0]['theme'])}) : {art['title'][:70]}")
                 continue
             lignes = gardees
+            # 02/12 (Maxime, doublon cryptographie du 01/12) : un article retenu au 2e tour gardait le jugement du
+            # 1er tour, sans voir les fiches retenues entre-temps dans le même passage. Contrôle gratuit : 3 indices
+            # rares en commun (noms propres, nombres) avec un article déjà retenu ce passage → doublon.
+            idx = indices_doublon(art["title"] + " " + art.get("text", "")[:3000])
+            if "_df" not in RETENUS_PASSAGE:
+                df = {}
+                for f in FICHES_DEJA:
+                    for x in indices_doublon(" ".join(str(f.get(k) or "") for k in ("title", "summary"))):
+                        df[x] = df.get(x, 0) + 1
+                RETENUS_PASSAGE["_df"] = df
+            df = RETENUS_PASSAGE["_df"]
+            meme = next((t for t, ix in RETENUS_PASSAGE.get("liste", [])
+                         if len([x for x in idx & ix if df.get(x, 0) <= 3]) >= 3), None)
+            if meme:
+                doublons.append((art, f"même sujet qu'une fiche retenue dans ce passage : {meme[:60]}"))
+                log(f"  ≡ doublon du passage (« {meme[:50]} ») : {art['title'][:60]}")
+                continue
+            RETENUS_PASSAGE.setdefault("liste", []).append((lignes[0]["title"], idx))
             if REDACTION:
                 # Rédaction différée : toutes les fiches retenues sont rédigées ensemble après le tri
                 for l in lignes:

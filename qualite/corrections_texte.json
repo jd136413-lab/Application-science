@@ -142,5 +142,19 @@
   "avant": "C'est le premier test d'une fusée chinoise privée de cette taille.",
   "apres": "C'est le premier vol de la Nebula-1, une fusée conçue pour être réutilisée, après des essais de décollage et d'atterrissage à basse altitude.",
   "fait": true
+ },
+ {
+  "date": "2026-12-02",
+  "table": "upcoming_events",
+  "vider_blocs": "6ad675db-9f80-4fa3-870b-e3f441aee62c",
+  "raison": "Astra Rocket 4 : résumé trop mince (source pauvre), validé par Maxime",
+  "fait": false
+ },
+ {
+  "date": "2026-12-02",
+  "table": "upcoming_events",
+  "vider_blocs": "cb04dc40-eb23-4742-a4ca-b474c6b3c2f2",
+  "raison": "Nebula-1 : résumé trop mince et erreur « première fusée privée de cette taille », validé par Maxime",
+  "fait": false
  }
 ]

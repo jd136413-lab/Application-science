@@ -26,6 +26,31 @@ import redaction
 
 MAX_PAR_PASSAGE = 8    # 26/11 (Maxime) : retour à 8, le rattrapage est fini (≈ 0,002 $ la carte)
 
+# 02/12 (Maxime) : pas de résumé quand la source est trop pauvre (cartes de fusées à 1-2 paragraphes creux, 4,5/10) :
+# la carte garde ses infos du haut et son texte court d'origine. On réessaie au plus une fois tous les 3 jours
+# (la source peut s'enrichir), mémorisé dans memoire_tri.json (« _avenir_pauvres »).
+MATIERE_MIN = 250          # caractères de vraie description (mission, ou article ≥ 600 caractères)
+FICHIER_MEMOIRE = "memoire_tri.json"
+
+
+def _pauvres() -> dict:
+    try:
+        return json.load(open(FICHIER_MEMOIRE, encoding="utf-8")).get("_avenir_pauvres") or {}
+    except Exception:
+        return {}
+
+
+def _noter_pauvres(d: dict) -> None:
+    try:
+        m = json.load(open(FICHIER_MEMOIRE, encoding="utf-8"))
+    except Exception:
+        m = {}
+    m["_avenir_pauvres"] = d
+    try:
+        json.dump(m, open(FICHIER_MEMOIRE, "w", encoding="utf-8"))
+    except Exception:
+        pass
+
 CONSIGNE = """Tu rédiges le résumé d'une carte de l'onglet « À venir » de NovaSTEM : une application gratuite qui présente les avancées scientifiques et technologiques et les grands événements à venir (lancements, sorties de produits, phénomènes dans le ciel, sommets, résultats attendus…) à des lecteurs non spécialistes (lycéens, adultes curieux), en français.
 
 La carte affiche DÉJÀ en haut : le titre, le compte à rebours, la date et l'heure, le lieu et le lien du direct. Ne les répète pas. Ton texte explique l'événement : ce qui va se passer, comment, et pourquoi ça compte.
@@ -134,12 +159,15 @@ def sources_de(e: dict, lire_page) -> list[str]:
                 if str((l.get("status") or {}).get("abbrev", "")) in ("Success", "Failure", "Partial Failure", "In Flight"):
                     return None                     # déjà parti : pas de résumé « à venir »
                 srcs.append(_texte_ll2(l))
+                # 02/12 (Maxime) : fiche de lancement sans vraie description de mission → carte trop mince
+                e["_matiere"] = len(_propre(((l.get("mission") or {}).get("description")) or ""))
         else:
             art = {"url": url, "title": e.get("title", ""), "text": "", "source_name": e.get("source_name", ""), "videos": []}
             lire_page(art)
             t = art.get("texte_long") or art.get("text") or ""
             if len(t) >= 600:
                 srcs.append(t)
+                e["_matiere"] = len(t)
     except Exception:
         pass
     srcs.append(_texte_carte(e))
@@ -281,19 +309,28 @@ def passage(db, client, modele_id: str, prix: tuple, lire_page, log, par_lot: bo
         r = requests.get(_url(db), headers=db.headers, timeout=30, params={
             "select": "id,title,type,event_date,lieu,prevu,pourquoi,pratique,source_url,source_name,statut,feed,blocs,event_utc",
             "event_date": f"gte.{depuis}", "blocs": "eq.[]", "statut": "neq.annule",
-            "order": "event_date.asc", "limit": str(MAX_PAR_PASSAGE)})
+            "order": "event_date.asc", "limit": str(MAX_PAR_PASSAGE * 4)})
         if r.status_code >= 400:
             if "blocs" in r.text:
                 log("ℹ À venir : résumés à blocs en attente (lancer database/migration_025_a_venir_blocs.sql).")
             else:
                 log(f"  ⚠ À venir (blocs) : lecture impossible ({r.status_code})")
             return 0.0
-        cartes = r.json()
+        pauvres = _pauvres()
+        il_y_a_3j = (datetime.now(timezone.utc) - timedelta(days=3)).isoformat()
+        pauvres = {i: d for i, d in pauvres.items() if d >= il_y_a_3j}          # on oublie après 3 jours
+        cartes = [e for e in r.json() if e["id"] not in pauvres][:MAX_PAR_PASSAGE]
         if not cartes:
+            _noter_pauvres(pauvres)
             return 0.0
         log(f"\n✎ À venir : résumé à blocs de {len(cartes)} carte(s)…")
         srcs = {e["id"]: sources_de(e, lire_page) for e in cartes}
-        for e in [e for e in cartes if srcs[e["id"]] is None]:
+        for e in [e for e in cartes if srcs[e["id"]] is not None and e.get("_matiere", 0) < MATIERE_MIN]:
+            log(f"  · À venir : « {e.get('title', '')[:50]} » : source trop pauvre, pas de résumé (nouvel essai dans 3 jours)")
+            pauvres[e["id"]] = datetime.now(timezone.utc).isoformat()
+            srcs[e["id"]] = None
+        _noter_pauvres(pauvres)
+        for e in [e for e in cartes if srcs[e["id"]] is None and e["id"] not in pauvres]:
             log(f"  · À venir : « {e.get('title', '')[:50]} » déjà parti, pas de résumé (la fiche « C'est arrivé » suivra)")
         cartes = [e for e in cartes if srcs[e["id"]] is not None]
         if not cartes:
