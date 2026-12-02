@@ -111,6 +111,16 @@ def corriger_textes() -> int:
     except FileNotFoundError:
         return 0
     faites = 0
+    # 02/12 : {"table": "upcoming_events", "vider_blocs": "<id>", "fait": false} → résumé trop mince retiré
+    # (la carte revient à son texte court d'origine ; l'agent ne le réécrit que si la source s'est enrichie).
+    url_av = os.environ["SUPABASE_URL"].rstrip("/") + "/rest/v1/upcoming_events"
+    for c in [c for c in entrees if not c.get("fait") and c.get("vider_blocs")]:
+        p = requests.patch(url_av, headers=dict(ENTETES, Prefer="return=minimal"), timeout=30,
+                           params={"id": f"eq.{c['vider_blocs']}"}, json={"blocs": []})
+        print(f"{'✔' if p.status_code < 300 else '✖ ' + str(p.status_code)} résumé retiré : carte {c['vider_blocs'][:8]}")
+        if p.status_code < 300:
+            c["fait"] = True
+            faites += 1
     for c in [c for c in entrees if not c.get("fait") and c.get("avant") and c.get("apres") is not None]:
         table = c.get("table", "advances")
         if table not in CHAMPS:
@@ -156,9 +166,52 @@ def corriger_textes() -> int:
     return faites
 
 
+# 02/12 (Maxime) : doublons à fusionner. qualite/fusions.json, entrées :
+#   {"supprimer": "<id de la fiche en trop>", "garder": "<id de la fiche gardée>", "raison": "…", "fait": false}
+# La source de la fiche supprimée est ajoutée aux « autres sources » de la fiche gardée, puis la fiche est supprimée.
+FICHIER_FUSIONS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "qualite", "fusions.json")
+
+
+def fusionner() -> int:
+    try:
+        entrees = json.load(open(FICHIER_FUSIONS, encoding="utf-8"))
+    except FileNotFoundError:
+        return 0
+    url = os.environ["SUPABASE_URL"].rstrip("/") + "/rest/v1/advances"
+    n = 0
+    for c in [c for c in entrees if not c.get("fait") and c.get("supprimer") and c.get("garder")]:
+        r = requests.get(url, headers=ENTETES, timeout=30, params={
+            "select": "id,title,source_url,source_name,published_at,autres_sources",
+            "id": f"in.({c['supprimer']},{c['garder']})"})
+        r.raise_for_status()
+        lignes = {x["id"]: x for x in r.json()}
+        en_trop, gardee = lignes.get(c["supprimer"]), lignes.get(c["garder"])
+        if not en_trop or not gardee:
+            print(f"· fusion : fiche introuvable ({c['supprimer'][:8]} / {c['garder'][:8]})")
+            continue
+        autres = gardee.get("autres_sources") or []
+        if not any(a.get("url") == en_trop["source_url"] for a in autres) and en_trop["source_url"] != gardee["source_url"]:
+            autres.append({"nom": en_trop["source_name"], "url": en_trop["source_url"],
+                           "date": (en_trop.get("published_at") or "")[:10], "langue": "en"})
+            requests.patch(url, headers=dict(ENTETES, Prefer="return=minimal"), timeout=30,
+                           params={"id": f"eq.{gardee['id']}"}, json={"autres_sources": autres}).raise_for_status()
+        d = requests.delete(url, headers=dict(ENTETES, Prefer="return=minimal"), timeout=30,
+                            params={"id": f"eq.{en_trop['id']}"})
+        if d.status_code < 300:
+            n += 1
+            c["fait"] = True
+            print(f"✔ fusion : « {en_trop['title'][:60]} » supprimée, source ajoutée à « {gardee['title'][:60]} »")
+        else:
+            print(f"✖ fusion : suppression refusée ({d.status_code}) {d.text[:150]}")
+    json.dump(entrees, open(FICHIER_FUSIONS, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"{n} fusion(s) de doublon.")
+    return n
+
+
 def main():
     if os.environ.get("REFAIRE") == "oui":
         return refaire()
+    fusionner()
     corriger_textes()
     r = requests.get(URL, headers=ENTETES, timeout=30,
                      params={"select": "id,title,blocs", "limit": "500"})

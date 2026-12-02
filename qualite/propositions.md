@@ -6,7 +6,7 @@
 > premières de vols habités → seulement les records MONDIAUX (fait, sujet clos) ; deux cartes → corrigées ;
 > images des communiqués → acceptées si cohérentes (fait).
 
-- **nouveau (01/12 soir) — DOUBLON publié, à corriger par Maxime** : les fiches « Mathématiques : un algorithme
+- **FAIT (02/12, validé par Maxime : propositions 1 et 2 appliquées)** — **DOUBLON publié** : les fiches « Mathématiques : un algorithme
   quantique fragilise certains cryptages, en théorie » (Nature, 2★) et « Cryptographie : une attaque d'Anthropic ne
   casse pas les codes post-quantiques » (MIT Technology Review, 1★) racontent la même chose et se contredisent en
   partie. Proposition 1 (suppression de fiche = majeure) : supprimer la fiche MIT TR et ajouter ce média aux

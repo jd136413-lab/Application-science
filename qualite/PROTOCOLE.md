@@ -30,6 +30,14 @@ programmée, qui lit et note les fiches. Aucun workflow payant n'est lancé.
   vérification visuelle confirme qu'elles montrent le sujet. Suivre : part de fiches avec image, et toute image hors
   sujet (défaut grave : prévenir Maxime).
 - 26/11 : 8 résumés À venir par passage (budget).
+- 02/12 : doublons — fusion autorisée en autonomie via `qualite/fusions.json` (`supprimer`, `garder`, `raison`,
+  `fait`: false ; même workflow gratuit que les corrections de texte) quand deux fiches publiées racontent la même
+  chose. Filtre interne au passage ajouté dans `main.py` (3 indices rares en commun avec un article retenu).
+- 02/12 : limites — la consigne demande 1 à 3 vraies limites (0 seulement si les sources n'en permettent aucune) ;
+  mesurer l'effet sur le critère Limites (0,56 avant). Consigne : +84 caractères (exception validée par Maxime).
+- 02/12 : cartes À venir à source trop pauvre (moins de 250 caractères de vraie description) : pas de résumé à blocs,
+  nouvel essai tous les 3 jours. Un résumé déjà trop mince peut être retiré : entrée `{"table": "upcoming_events",
+  "vider_blocs": "<id>", "fait": false}` dans `corrections_texte.json`.
 - 27/11 : la diversité des domaines prime : NE PAS laisser un 2★ dépasser le plafond de sa famille (sujet clos).
 - 27/11 : corrections de TEXTE autorisées en autonomie (fiches et cartes déjà publiées, erreur de fond ou de
   formulation) : ajouter une entrée à `qualite/corrections_texte.json` (`table`, `avant` = texte exact, `apres`,

@@ -54,7 +54,7 @@ CONSIGNE = """Tu es le rédacteur en chef de NovaSTEM, une application gratuite 
    - explication : l'hypothèse proposée, attribuée (« pour l'équipe… »).
    - disponible, a_quoi_ca_sert : seulement ce que la source annonce, attribué.
    - les autres questions : la réponse directe.
-7. "limites" : 0 à 3 phrases (jamais plus de 3), pour le LECTEUR, chacune PROPRE à cette étude : un chiffre (taille, durée), une condition (« chez la souris », « à l'arrêt »), une étape manquante nommée ou une réserve citée. Jamais une limite qui irait avec n'importe quelle étude, et jamais un fait établi (une mesure, un contexte) : seulement ce qui reste inconnu, incertain ou à faire. Jamais un avantage ou une promesse (« X qubits contre Y pour le concurrent »), jamais une étape déjà passée, jamais une note pour l'équipe (« à vérifier », « avant publication », « la source contredit… »).
+7. "limites" : 1 à 3 phrases (0 seulement si les sources n'en permettent aucune), pour le LECTEUR, chacune PROPRE à cette étude : taille ou durée de l'essai, condition (« chez la souris », « en laboratoire », « prototype »), étude pas encore relue, étape manquante nommée, réserve citée d'un autre chercheur. Jamais une limite qui irait avec n'importe quelle étude, et jamais un fait établi (une mesure, un contexte) : seulement ce qui reste inconnu, incertain ou à faire. Jamais un avantage ou une promesse (« X qubits contre Y pour le concurrent »), jamais une étape déjà passée, jamais une note pour l'équipe (« à vérifier », « avant publication », « la source contredit… »).
 8. "mots" et "type_etude" : voir plus bas.
 
 # LES RÈGLES QUI COMPTENT
