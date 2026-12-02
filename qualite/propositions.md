@@ -16,18 +16,19 @@
   Claude). Aujourd'hui, un article jugé au 1er tour puis publié au 2e tour (« fil plein ») garde ce premier jugement :
   c'est ce chemin qui a laissé passer le doublon. Coût : nul.
 
-- **nouveau (01/12 soir) — 3 corrections de texte prêtes, non appliquées** (lancement de `corriger-cartes.yml` refusé à
-  la tâche ce soir ; à ajouter à `qualite/corrections_texte.json` puis lancer ce workflow gratuit, ou à autoriser pour
-  la tâche) :
-  1. fiche Nature (advances) : « Il n'est pas clair si OpenAI a trouvé des failles majeures, et des entreprises
-     pourraient garder d'autres résultats secrets. » → « D'autres entreprises d'IA, comme OpenAI, pourraient avoir
-     trouvé des failles sans les rendre publiques. » (OpenAI apparaît sans contexte) ;
-  2. carte IM-3 : « Le lancement utilise une fusée Falcon 9, conçue et fabriquée par SpaceX pour transporter de manière
-     fiable et sûre satellites et vaisseaux Dragon en orbite. » → « Le lancement se fera sur une fusée Falcon 9 de
-     SpaceX. » (texte publicitaire de la fiche de la fusée) ;
-  3. carte New Glenn : « Ce premier vol de New Glenn avec cet atterrisseur est un test d'un atterrisseur lunaire privé
-     de Blue Origin. » → « C'est le premier essai de l'atterrisseur lunaire de Blue Origin, qui doit se poser sans
-     équipage. » (phrase circulaire).
+- **nouveau (02/12 matin) — 5 corrections de texte prêtes, non appliquées** (2e passage de suite où le lancement de
+  `corriger-cartes.yml` est refusé à la tâche programmée). Elles sont **déjà écrites** dans
+  `qualite/corrections_texte.json` (`fait: false`) : il suffit d'ouvrir GitHub → Actions → « corriger-cartes » →
+  « Run workflow » (refaire = non), gratuit. Ou autoriser ce workflow pour la tâche. Les 5 corrections :
+  1. fiche Ergo : « cela ne en fait pas » → « cela n'en fait pas » ;
+  2. fiche puce multi-organes : « la propagation du tumeur » → « de la tumeur » ;
+  3. carte Epsilon S (erreur de fond) : « Epsilon S doit prendre la suite de la fusée M-V, … retirée en 2006 » →
+     « Epsilon S est une version améliorée de la fusée Epsilon, qui avait remplacé en 2013 la fusée M-V… » ;
+  4. fiche Nature (01/12 soir) : limite sur OpenAI sans contexte → « D'autres entreprises d'IA, comme OpenAI,
+     pourraient avoir trouvé des failles sans les rendre publiques. » ;
+  5. carte New Glenn (01/12 soir) : phrase circulaire → « C'est le premier essai de l'atterrisseur lunaire de Blue
+     Origin, qui doit se poser sans équipage. »
+  (La correction IM-3 d'hier n'est plus utile : le programme a retiré la carte ce matin.)
 
 - **Cartes de lancement parties sans « C'est arrivé »** : une carte ne devient « C'est arrivé » que si une
   fiche est publiée. Shenzhou-24 (25/11) est partie, mais aucune fiche n'a suivi (l'article sur l'astronaute pakistanais
@@ -61,6 +62,20 @@
   Settings → Secrets and variables → Actions → New repository secret, nom exact `SUIVI_TOKEN`.
 
 ## Idées d'amélioration de l'application (justifiées par les données)
+
+- **nouveau (02/12 matin)** — **Limite qui contredit la fiche** : fiche Ergo (Amazon) : le paragraphe donne les scores
+  (« deuxième sur DeepSWE, avec 74,2 ») et la limite dit « sans scores publiés dans les documents remis à la presse ».
+  Le lecteur ne sait plus quoi croire. Idée gratuite, sans consigne : alerte au relecteur quand une limite dit « sans
+  score / aucun chiffre / ne donne aucune valeur » alors que la fiche contient un nombre dans un paragraphe. À valider
+  si le cas revient (1er cas).
+
+- **nouveau (02/12 matin)** — **Étape « Vidéos officielles » plantée** (« JSONDecodeError: Expecting ',' delimiter ») :
+  le passage a continué (bon), mais aucune vidéo n'a été cherchée pour les 46 fiches récentes sans vidéo. Idée
+  gratuite : réessayer une fois la lecture de la réponse, ou ignorer seulement la ligne fautive. À surveiller : si
+  l'erreur revient au prochain passage, la correction devient un petit correctif du programme.
+
+- **nouveau (02/12 matin)** — **Vitesse moyenne recalculée de travers** (fiche Lucid : « 38,5 km/h » pour 1 002,98 km
+  en 27 h 07 min, soit ≈ 37 km/h). Peut venir de la source (non lisible ce matin). 1er cas : à surveiller.
 
 - **nouveau (01/12 soir)** — **Texte publicitaire des fiches de fusées dans les cartes À venir** : la carte IM-3 reprend
   « conçue et fabriquée par SpaceX pour transporter de manière fiable et sûre… », tiré de la description de la fusée

@@ -99,3 +99,10 @@ Aucune correction appliquée. Le doublon publié (algorithme d'Anthropic, 2 fich
 proposée dans propositions.md. 3 corrections de texte préparées (limite OpenAI de la fiche Nature ; phrase publicitaire
 Falcon 9 de la carte IM-3 ; phrase circulaire de la carte New Glenn) non appliquées : lancement de `corriger-cartes.yml`
 refusé à la tâche ce soir (voir propositions).
+
+## 02/12/2026 · matin (suivi automatique)
+
+| Défaut visé | Correction | Effet mesuré |
+|---|---|---|
+| Phrase « Ni durée de vie ni date de commercialisation ne sont annoncées » ajoutée à un produit déjà en vente (SUV Lucid Gravity, record de 1 002 km) — 10e cas de cette phrase hors sujet depuis le 26/11 | `fiche_blocs.py` (`pour_la_base`) : la phrase « commercialisation » n'est plus ajoutée quand le type d'étude est « en_vente » (comme « demonstration » depuis le 30/11). 1 ligne modifiée, vérification verte, aucune ligne de consigne. | à mesurer sur les 4 prochains passages |
+| Fautes et erreur publiées : « cela ne en fait pas » (Ergo), « du tumeur » (puce), Epsilon S « prend la suite de M-V » (carte) ; + 2 d'hier soir (fiche Nature/OpenAI, carte New Glenn) | 5 entrées ajoutées à `corrections_texte.json` (`fait: false`) | **non appliquées** : lancement de `corriger-cartes.yml` refusé à la tâche (2e passage de suite) |

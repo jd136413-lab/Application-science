@@ -1,5 +1,38 @@
 # Journal qualité (un passage par section, le plus récent en haut)
 
+## 02/12/2026 · matin (8h20)
+
+- Run 46831851776 (succès, 14 min) · 4 fiches (1 Sciences : puce multi-organes et métastases 2★ ; 3 Technologies :
+  SUV Lucid Gravity à plus de 1 000 km 2★, liaison 5G par nanosatellite LIDE 2★, modèle Ergo d'Amazon 1★), 4 ignorées
+  (lancement en mer de CAS Space, Gaia DR4 en direct, cryothérapie du sein, manœuvre de BepiColombo : toutes « none »),
+  1 doublon écarté (Hera, éclipse d'astéroïde), 0 erreur · 4 articles illisibles ou trop courts, 9 sujets en attente
+  d'une version lisible · 1 nouvelle carte À venir (Epsilon S), 1 retirée par le programme (IM-3 : texte incohérent),
+  1 résumé à blocs · coût **0,0568 $** (normal). Budget de décembre : **0,18 $** sur 2,30 $. Source injoignable : BMJ.
+- Fiches : moyenne **7,56/10** (8 · 7,75 · 7,5 · 7), comme hier soir ; moyenne glissante sur 6 passages : **7,83**
+  (Exactitude 2,45 · Clarté 1,58 · Questions 1,31 · Chiffres 0,65 · Limites 0,56 · Économie 0,79 · Titre 0,49).
+  Meilleure : puce multi-organes (8 : questions logiques, endothélium expliqué ; mais « du tumeur »). Pire : Ergo
+  (7 : la limite « sans scores publiés » contredit le paragraphe qui donne les scores ; « cela ne en fait pas »).
+- Carte À venir : Epsilon S **6,5/10** — erreur de fond mineure : « Epsilon S doit prendre la suite de la fusée M-V,
+  retirée en 2006 » (Epsilon S succède à Epsilon, qui a remplacé M-V en 2013) ; aucun chiffre ; 1re limite = calendrier.
+- Équilibre : 1 Sciences + 3 Technologies ; 3 articles laissés de côté (famille au plafond : amibe mangeuse de cerveau,
+  « super glace », nanopiliers) et 3 au « fil Technologies plein » (memristors, désert saoudien). Aucun sujet à 3★ ou
+  plus manqué (les 4 ignorés étaient pré-notés 2★ ; CAS Space = première nationale, décision du 26/11). Pas de doublon publié.
+- Images : **0 sur 4** (7e passage de suite ; 2 « pas de chose précise »). Nouveau : l'étape « Vidéos officielles » a
+  planté (JSONDecodeError) sans arrêter le passage → propositions.
+- Défauts récurrents : **limites faibles** (Limites 0,56, critère le plus faible : avis d'un propriétaire d'un autre
+  modèle, limite qui contredit la fiche, phrases passe-partout) ; **phrase « Ni durée de vie ni date de
+  commercialisation »** hors sujet, ici pour une voiture déjà en vente (10e cas depuis le 26/11) → corrigé dans le programme.
+  Isolés : vitesse moyenne 38,5 km/h incohérente (1 002,98 km en 27 h 07 ≈ 37 km/h) ; « 581 miles » resté ; 2 fautes.
+- Effet de la correction du 01/12 matin (« en développement ») : la nouvelle carte Epsilon S ne le dit pas (=/+).
+- Exactitude : sources non lisibles (WebFetch : autorisation sans réponse ; repo `novastem-suivi` refusé à la tâche) ;
+  notée sur la cohérence interne et les connaissances générales.
+- Taille des consignes : inchangée (20 939 · 3 364 · 4 472 · 1 215 car.) ; croissance nette 0.
+- Fait : 1 correction mineure dans le programme (`fiche_blocs.py`, 1 ligne, vérification verte, aucune ligne de
+  consigne) ; 5 corrections de texte ajoutées à `corrections_texte.json` (Ergo, puce, Epsilon S + les 2 d'hier soir :
+  fiche Nature/OpenAI, New Glenn ; celle d'IM-3 est devenue inutile, carte retirée) mais **non appliquées** : le
+  lancement de `corriger-cartes.yml` est encore refusé à la tâche → propositions. Branche `verif/qualite-2026-12-02`
+  non supprimée (suppression refusée par le proxy).
+
 ## 01/12/2026 · soir (18h20)
 
 - Run 46701997670 (succès, 29 min) · 4 fiches (3 Sciences : algorithme d'Anthropic contre la cryptographie (Nature) 2★,

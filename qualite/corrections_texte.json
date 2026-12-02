@@ -78,5 +78,45 @@
   "avant": "Nous n'y sommes pas encore, mais Anthropic",
   "apres": "Ce n'est pas encore le cas, mais Anthropic",
   "fait": true
+ },
+ {
+  "date": "2026-12-02",
+  "table": "advances",
+  "raison": "Fiche Ergo : élision oubliée",
+  "avant": "Ses poids sont ouverts, mais cela ne en fait pas",
+  "apres": "Ses poids sont ouverts, mais cela n'en fait pas",
+  "fait": false
+ },
+ {
+  "date": "2026-12-02",
+  "table": "advances",
+  "raison": "Fiche puce multi-organes : « du tumeur »",
+  "avant": "la propagation du tumeur d'origine",
+  "apres": "la propagation de la tumeur d'origine",
+  "fait": false
+ },
+ {
+  "date": "2026-12-02",
+  "table": "upcoming_events",
+  "raison": "Carte Epsilon S : erreur de fond, Epsilon S succède à Epsilon (qui a remplacé M-V en 2013)",
+  "avant": "Epsilon S doit prendre la suite de la fusée M-V, plus grande et plus chère, retirée en 2006.",
+  "apres": "Epsilon S est une version améliorée de la fusée Epsilon, qui avait remplacé en 2013 la fusée M-V, plus grande et plus chère.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-02",
+  "table": "advances",
+  "raison": "Fiche Nature (01/12 soir) : OpenAI cité sans contexte",
+  "avant": "Il n'est pas clair si OpenAI a trouvé des failles majeures, et des entreprises pourraient garder d'autres résultats secrets.",
+  "apres": "D'autres entreprises d'IA, comme OpenAI, pourraient avoir trouvé des failles sans les rendre publiques.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-02",
+  "table": "upcoming_events",
+  "raison": "Carte New Glenn (01/12 soir) : phrase circulaire",
+  "avant": "Ce premier vol de New Glenn avec cet atterrisseur est un test d'un atterrisseur lunaire privé de Blue Origin.",
+  "apres": "C'est le premier essai de l'atterrisseur lunaire de Blue Origin, qui doit se poser sans équipage.",
+  "fait": false
  }
 ]
