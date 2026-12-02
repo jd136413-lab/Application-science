@@ -363,7 +363,8 @@ def pour_la_base(f, prof):
                                              f.get("chapo", ""), re.I)
     # 30/11 soir (suivi qualité) : ni pour une démonstration en conditions réelles (véhicule UARX déjà en orbite et
     # sous contrat, réacteur BN-800 en service) : « date de commercialisation » n'y a pas de sens
-    deja_produit = deja_produit or f.get("type_etude") == "demonstration"
+    # 02/12 matin (suivi qualité) : ni pour un produit déjà en vente (SUV Lucid Gravity, record de 1 000 km)
+    deja_produit = deja_produit or f.get("type_etude") in ("demonstration", "en_vente")
     limites = list(f.get("limites", [])) + [NON_PRECISE[k] for k in f.get("absents", []) if k in etoiles and k in NON_PRECISE
                                             and k not in deja and not (k == "avant_le_produit" and deja_produit)
                                             and not (assez and k in ("cause_ou_lien", "avant_le_produit"))]
