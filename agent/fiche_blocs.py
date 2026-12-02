@@ -183,6 +183,9 @@ FAUSSE_LIMITE = re.compile(
 EXTRAIT_FOURNI = re.compile(
     r"(?:[,;]\s*(?:et |mais )?|^)[^,;.]*\b(?:extrait|texte|résumé|article|source)s? (?:complet |intégral )?"
     r"(?:fourni|transmis)e?s?\b[^,;.]*|(?:[,;]\s*(?:et |mais )?|^)[^,;.]*\bn'(?:est|était) pas accessible\b[^,;.]*", re.I)
+# 02/12 soir (suivi qualité) : « fondée sur des sources peu fiables » (statut interne du calendrier des lancements)
+# inquiète le lecteur sans rien lui apprendre (5 cartes À venir) : on coupe ce bout, la limite reste.
+PEU_FIABLES = re.compile(r"\s*[,;]?\s*(?:et |car )?fond[ée]es? sur des sources (?:jug[ée]es )?peu fiables(?: ou interpr[ée]t[ée]es)?", re.I)
 DANS_LA_SOURCE = re.compile(r"\s+(?:dans|par) (?:la|les|l')\s?(?:sources?|articles?|extraits?)(?= *[.,;]| *$)", re.I)
 UNITES_US = re.compile(r"\d[\d  ,.]*\s*(?:miles?|mph|pieds|feet|ft\b|pouces|inch|livres? \(|lbs?\b|°\s?F\b|"
                        r"degr[ée]s? fahrenheit|gallons?|onces?)", re.I)
@@ -220,6 +223,7 @@ def limites_finales(limites, log_al=None) -> list:
         # 29/11 soir (suivi qualité) : « … ne sont pas donnés dans la source » parle de ce que l'agent a lu ;
         # on garde la vraie limite (« … ne sont pas donnés. ») sans la remarque sur la source (module EDM, SO2)
         x = DANS_LA_SOURCE.sub("", x or "")
+        x = PEU_FIABLES.sub("", x)
         if EXTRAIT_FOURNI.search(x or ""):
             x = re.sub(r"^(?:et|mais) ", "", EXTRAIT_FOURNI.sub("", x).strip(" ,;"), flags=re.I)
             x = (x[0].upper() + x[1:].rstrip(".") + ".") if len(x.split()) >= 4 else ""
