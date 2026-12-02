@@ -118,5 +118,29 @@
   "avant": "Ce premier vol de New Glenn avec cet atterrisseur est un test d'un atterrisseur lunaire privé de Blue Origin.",
   "apres": "C'est le premier essai de l'atterrisseur lunaire de Blue Origin, qui doit se poser sans équipage.",
   "fait": false
+ },
+ {
+  "date": "2026-12-02",
+  "table": "advances",
+  "raison": "Fiche apnée : l'atomoxétine n'est pas un stimulant (c'est justement un traitement non stimulant du TDAH)",
+  "avant": "l'atomoxétine, un stimulant utilisé contre le TDAH",
+  "apres": "l'atomoxétine, un médicament non stimulant utilisé contre le TDAH",
+  "fait": false
+ },
+ {
+  "date": "2026-12-02",
+  "table": "upcoming_events",
+  "raison": "Carte Astra Rocket 4 : la limite donne le 31 janvier 2027 alors que la carte annonce « avant fin mars 2027 »",
+  "avant": "La date de lancement reste incertaine : la fenêtre citée, le 31 janvier 2027, est présentée comme une estimation.",
+  "apres": "La date de lancement reste incertaine : « avant fin mars 2027 » n'est qu'une estimation.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-02",
+  "table": "upcoming_events",
+  "raison": "Carte Nebula-1 : affirmation fausse (des fusées privées chinoises plus grandes, comme Zhuque-3, ont déjà volé) et note interne « sources peu fiables »",
+  "avant": "C'est le premier test d'une fusée chinoise privée de cette taille.",
+  "apres": "C'est le premier vol de la Nebula-1, une fusée conçue pour être réutilisée, après des essais de décollage et d'atterrissage à basse altitude.",
+  "fait": false
  }
 ]
