@@ -1,0 +1,778 @@
+{
+ "ips": 30,
+ "plans": [
+  {
+   "id": "p1",
+   "debut_s": 0.0,
+   "images": 90,
+   "debut_image": 0
+  },
+  {
+   "id": "p2",
+   "debut_s": 3.0,
+   "images": 77,
+   "debut_image": 90
+  },
+  {
+   "id": "p3",
+   "debut_s": 5.56,
+   "images": 166,
+   "debut_image": 167
+  },
+  {
+   "id": "p4",
+   "debut_s": 11.1,
+   "images": 122,
+   "debut_image": 333
+  },
+  {
+   "id": "p5",
+   "debut_s": 15.16,
+   "images": 138,
+   "debut_image": 455
+  },
+  {
+   "id": "p6",
+   "debut_s": 19.76,
+   "images": 145,
+   "debut_image": 593
+  },
+  {
+   "id": "p7",
+   "debut_s": 24.6,
+   "images": 134,
+   "debut_image": 738
+  },
+  {
+   "id": "p8",
+   "debut_s": 29.08,
+   "images": 103,
+   "debut_image": 872
+  },
+  {
+   "id": "p9",
+   "debut_s": 32.52,
+   "images": 56,
+   "debut_image": 975
+  },
+  {
+   "id": "p10",
+   "debut_s": 34.4,
+   "images": 115,
+   "debut_image": 1031
+  }
+ ],
+ "mots": [
+  {
+   "plan": "p1",
+   "mot": "This",
+   "debut": 0.0,
+   "fin": 0.38
+  },
+  {
+   "plan": "p1",
+   "mot": "tiny",
+   "debut": 0.38,
+   "fin": 0.66
+  },
+  {
+   "plan": "p1",
+   "mot": "animal",
+   "debut": 0.66,
+   "fin": 1.0
+  },
+  {
+   "plan": "p1",
+   "mot": "can",
+   "debut": 1.0,
+   "fin": 1.24
+  },
+  {
+   "plan": "p1",
+   "mot": "turn",
+   "debut": 1.24,
+   "fin": 1.44
+  },
+  {
+   "plan": "p1",
+   "mot": "its",
+   "debut": 1.44,
+   "fin": 1.58
+  },
+  {
+   "plan": "p1",
+   "mot": "own",
+   "debut": 1.58,
+   "fin": 1.8
+  },
+  {
+   "plan": "p1",
+   "mot": "cells",
+   "debut": 1.8,
+   "fin": 2.04
+  },
+  {
+   "plan": "p1",
+   "mot": "into",
+   "debut": 2.04,
+   "fin": 2.26
+  },
+  {
+   "plan": "p1",
+   "mot": "glass",
+   "debut": 2.26,
+   "fin": 2.6
+  },
+  {
+   "plan": "p2",
+   "mot": "and",
+   "debut": 3.08,
+   "fin": 3.56
+  },
+  {
+   "plan": "p2",
+   "mot": "come",
+   "debut": 3.56,
+   "fin": 3.88
+  },
+  {
+   "plan": "p2",
+   "mot": "back",
+   "debut": 3.88,
+   "fin": 4.1
+  },
+  {
+   "plan": "p2",
+   "mot": "to",
+   "debut": 4.1,
+   "fin": 4.24
+  },
+  {
+   "plan": "p2",
+   "mot": "life",
+   "debut": 4.24,
+   "fin": 4.5
+  },
+  {
+   "plan": "p2",
+   "mot": "years",
+   "debut": 4.5,
+   "fin": 4.76
+  },
+  {
+   "plan": "p2",
+   "mot": "later.",
+   "debut": 4.76,
+   "fin": 5.14
+  },
+  {
+   "plan": "p3",
+   "mot": "Meet",
+   "debut": 5.64,
+   "fin": 5.86
+  },
+  {
+   "plan": "p3",
+   "mot": "the",
+   "debut": 5.86,
+   "fin": 6.0
+  },
+  {
+   "plan": "p3",
+   "mot": "tardigrade.",
+   "debut": 6.0,
+   "fin": 6.54
+  },
+  {
+   "plan": "p3",
+   "mot": "Half",
+   "debut": 6.94,
+   "fin": 7.04
+  },
+  {
+   "plan": "p3",
+   "mot": "a",
+   "debut": 7.04,
+   "fin": 7.16
+  },
+  {
+   "plan": "p3",
+   "mot": "millimeter",
+   "debut": 7.16,
+   "fin": 7.5
+  },
+  {
+   "plan": "p3",
+   "mot": "long,",
+   "debut": 7.5,
+   "fin": 7.82
+  },
+  {
+   "plan": "p3",
+   "mot": "eight",
+   "debut": 8.14,
+   "fin": 8.24
+  },
+  {
+   "plan": "p3",
+   "mot": "stubby",
+   "debut": 8.24,
+   "fin": 8.6
+  },
+  {
+   "plan": "p3",
+   "mot": "legs,",
+   "debut": 8.6,
+   "fin": 8.84
+  },
+  {
+   "plan": "p3",
+   "mot": "and",
+   "debut": 9.26,
+   "fin": 9.34
+  },
+  {
+   "plan": "p3",
+   "mot": "almost",
+   "debut": 9.34,
+   "fin": 9.62
+  },
+  {
+   "plan": "p3",
+   "mot": "impossible",
+   "debut": 9.62,
+   "fin": 10.12
+  },
+  {
+   "plan": "p3",
+   "mot": "to",
+   "debut": 10.12,
+   "fin": 10.32
+  },
+  {
+   "plan": "p3",
+   "mot": "kill.",
+   "debut": 10.32,
+   "fin": 10.56
+  },
+  {
+   "plan": "p4",
+   "mot": "Dry",
+   "debut": 11.18,
+   "fin": 11.3
+  },
+  {
+   "plan": "p4",
+   "mot": "it",
+   "debut": 11.3,
+   "fin": 11.42
+  },
+  {
+   "plan": "p4",
+   "mot": "out,",
+   "debut": 11.42,
+   "fin": 11.64
+  },
+  {
+   "plan": "p4",
+   "mot": "and",
+   "debut": 11.92,
+   "fin": 12.06
+  },
+  {
+   "plan": "p4",
+   "mot": "it",
+   "debut": 12.06,
+   "fin": 12.16
+  },
+  {
+   "plan": "p4",
+   "mot": "pulls",
+   "debut": 12.16,
+   "fin": 12.34
+  },
+  {
+   "plan": "p4",
+   "mot": "in",
+   "debut": 12.34,
+   "fin": 12.5
+  },
+  {
+   "plan": "p4",
+   "mot": "its",
+   "debut": 12.5,
+   "fin": 12.64
+  },
+  {
+   "plan": "p4",
+   "mot": "legs",
+   "debut": 12.64,
+   "fin": 12.86
+  },
+  {
+   "plan": "p4",
+   "mot": "and",
+   "debut": 12.86,
+   "fin": 13.08
+  },
+  {
+   "plan": "p4",
+   "mot": "curls",
+   "debut": 13.08,
+   "fin": 13.3
+  },
+  {
+   "plan": "p4",
+   "mot": "into",
+   "debut": 13.3,
+   "fin": 13.54
+  },
+  {
+   "plan": "p4",
+   "mot": "a",
+   "debut": 13.54,
+   "fin": 13.66
+  },
+  {
+   "plan": "p4",
+   "mot": "hard",
+   "debut": 13.66,
+   "fin": 13.86
+  },
+  {
+   "plan": "p4",
+   "mot": "little",
+   "debut": 13.86,
+   "fin": 14.02
+  },
+  {
+   "plan": "p4",
+   "mot": "ball",
+   "debut": 14.02,
+   "fin": 14.28
+  },
+  {
+   "plan": "p4",
+   "mot": "called",
+   "debut": 14.28,
+   "fin": 14.5
+  },
+  {
+   "plan": "p4",
+   "mot": "a",
+   "debut": 14.5,
+   "fin": 14.66
+  },
+  {
+   "plan": "p4",
+   "mot": "tun.",
+   "debut": 14.66,
+   "fin": 14.82
+  },
+  {
+   "plan": "p5",
+   "mot": "Then",
+   "debut": 15.24,
+   "fin": 15.6
+  },
+  {
+   "plan": "p5",
+   "mot": "it",
+   "debut": 15.6,
+   "fin": 15.8
+  },
+  {
+   "plan": "p5",
+   "mot": "just",
+   "debut": 15.8,
+   "fin": 15.96
+  },
+  {
+   "plan": "p5",
+   "mot": "waits.",
+   "debut": 15.96,
+   "fin": 16.26
+  },
+  {
+   "plan": "p5",
+   "mot": "No",
+   "debut": 16.78,
+   "fin": 16.96
+  },
+  {
+   "plan": "p5",
+   "mot": "moving.",
+   "debut": 16.96,
+   "fin": 17.18
+  },
+  {
+   "plan": "p5",
+   "mot": "No",
+   "debut": 17.7,
+   "fin": 17.94
+  },
+  {
+   "plan": "p5",
+   "mot": "eating.",
+   "debut": 17.94,
+   "fin": 18.3
+  },
+  {
+   "plan": "p5",
+   "mot": "For",
+   "debut": 18.76,
+   "fin": 18.92
+  },
+  {
+   "plan": "p5",
+   "mot": "years.",
+   "debut": 18.92,
+   "fin": 19.32
+  },
+  {
+   "plan": "p6",
+   "mot": "Now,",
+   "debut": 19.84,
+   "fin": 20.08
+  },
+  {
+   "plan": "p6",
+   "mot": "scientists",
+   "debut": 20.26,
+   "fin": 20.54
+  },
+  {
+   "plan": "p6",
+   "mot": "in",
+   "debut": 20.54,
+   "fin": 20.76
+  },
+  {
+   "plan": "p6",
+   "mot": "Vienna",
+   "debut": 20.76,
+   "fin": 21.0
+  },
+  {
+   "plan": "p6",
+   "mot": "have",
+   "debut": 21.0,
+   "fin": 21.26
+  },
+  {
+   "plan": "p6",
+   "mot": "looked",
+   "debut": 21.26,
+   "fin": 21.42
+  },
+  {
+   "plan": "p6",
+   "mot": "inside",
+   "debut": 21.42,
+   "fin": 21.82
+  },
+  {
+   "plan": "p6",
+   "mot": "those",
+   "debut": 21.82,
+   "fin": 22.06
+  },
+  {
+   "plan": "p6",
+   "mot": "dried-out",
+   "debut": 22.06,
+   "fin": 22.28
+  },
+  {
+   "plan": "p6",
+   "mot": "cells,",
+   "debut": 22.48,
+   "fin": 22.82
+  },
+  {
+   "plan": "p6",
+   "mot": "almost",
+   "debut": 23.22,
+   "fin": 23.44
+  },
+  {
+   "plan": "p6",
+   "mot": "down",
+   "debut": 23.44,
+   "fin": 23.72
+  },
+  {
+   "plan": "p6",
+   "mot": "to",
+   "debut": 23.72,
+   "fin": 23.88
+  },
+  {
+   "plan": "p6",
+   "mot": "the",
+   "debut": 23.88,
+   "fin": 23.98
+  },
+  {
+   "plan": "p6",
+   "mot": "atoms.",
+   "debut": 23.98,
+   "fin": 24.26
+  },
+  {
+   "plan": "p7",
+   "mot": "As",
+   "debut": 24.68,
+   "fin": 24.94
+  },
+  {
+   "plan": "p7",
+   "mot": "the",
+   "debut": 24.94,
+   "fin": 25.06
+  },
+  {
+   "plan": "p7",
+   "mot": "water",
+   "debut": 25.06,
+   "fin": 25.24
+  },
+  {
+   "plan": "p7",
+   "mot": "leaves,",
+   "debut": 25.24,
+   "fin": 25.52
+  },
+  {
+   "plan": "p7",
+   "mot": "the",
+   "debut": 25.76,
+   "fin": 25.86
+  },
+  {
+   "plan": "p7",
+   "mot": "cells",
+   "debut": 25.86,
+   "fin": 26.04
+  },
+  {
+   "plan": "p7",
+   "mot": "pack",
+   "debut": 26.04,
+   "fin": 26.32
+  },
+  {
+   "plan": "p7",
+   "mot": "tighter",
+   "debut": 26.32,
+   "fin": 26.58
+  },
+  {
+   "plan": "p7",
+   "mot": "and",
+   "debut": 26.58,
+   "fin": 26.72
+  },
+  {
+   "plan": "p7",
+   "mot": "tighter,",
+   "debut": 26.72,
+   "fin": 27.0
+  },
+  {
+   "plan": "p7",
+   "mot": "until",
+   "debut": 27.0,
+   "fin": 27.38
+  },
+  {
+   "plan": "p7",
+   "mot": "their",
+   "debut": 27.38,
+   "fin": 27.54
+  },
+  {
+   "plan": "p7",
+   "mot": "insides",
+   "debut": 27.54,
+   "fin": 27.94
+  },
+  {
+   "plan": "p7",
+   "mot": "behave",
+   "debut": 27.94,
+   "fin": 28.24
+  },
+  {
+   "plan": "p7",
+   "mot": "almost",
+   "debut": 28.24,
+   "fin": 28.62
+  },
+  {
+   "plan": "p7",
+   "mot": "like",
+   "debut": 28.62,
+   "fin": 28.88
+  },
+  {
+   "plan": "p7",
+   "mot": "glass.",
+   "debut": 28.88,
+   "fin": 29.16
+  },
+  {
+   "plan": "p8",
+   "mot": "Even",
+   "debut": 29.16,
+   "fin": 29.94
+  },
+  {
+   "plan": "p8",
+   "mot": "the",
+   "debut": 29.94,
+   "fin": 30.1
+  },
+  {
+   "plan": "p8",
+   "mot": "tiny",
+   "debut": 30.1,
+   "fin": 30.32
+  },
+  {
+   "plan": "p8",
+   "mot": "machines",
+   "debut": 30.32,
+   "fin": 30.7
+  },
+  {
+   "plan": "p8",
+   "mot": "that",
+   "debut": 30.7,
+   "fin": 30.92
+  },
+  {
+   "plan": "p8",
+   "mot": "build",
+   "debut": 30.92,
+   "fin": 31.12
+  },
+  {
+   "plan": "p8",
+   "mot": "proteins",
+   "debut": 31.12,
+   "fin": 31.52
+  },
+  {
+   "plan": "p8",
+   "mot": "shut",
+   "debut": 31.52,
+   "fin": 31.76
+  },
+  {
+   "plan": "p8",
+   "mot": "down.",
+   "debut": 31.76,
+   "fin": 32.14
+  },
+  {
+   "plan": "p9",
+   "mot": "But",
+   "debut": 32.6,
+   "fin": 32.74
+  },
+  {
+   "plan": "p9",
+   "mot": "add",
+   "debut": 32.74,
+   "fin": 32.98
+  },
+  {
+   "plan": "p9",
+   "mot": "a",
+   "debut": 32.98,
+   "fin": 33.18
+  },
+  {
+   "plan": "p9",
+   "mot": "single",
+   "debut": 33.18,
+   "fin": 33.4
+  },
+  {
+   "plan": "p9",
+   "mot": "drop",
+   "debut": 33.4,
+   "fin": 33.62
+  },
+  {
+   "plan": "p9",
+   "mot": "of",
+   "debut": 33.62,
+   "fin": 33.78
+  },
+  {
+   "plan": "p9",
+   "mot": "water",
+   "debut": 33.78,
+   "fin": 34.08
+  },
+  {
+   "plan": "p10",
+   "mot": "the",
+   "debut": 34.48,
+   "fin": 34.58
+  },
+  {
+   "plan": "p10",
+   "mot": "machines",
+   "debut": 34.58,
+   "fin": 34.88
+  },
+  {
+   "plan": "p10",
+   "mot": "restart,",
+   "debut": 34.88,
+   "fin": 35.04
+  },
+  {
+   "plan": "p10",
+   "mot": "and",
+   "debut": 35.68,
+   "fin": 35.84
+  },
+  {
+   "plan": "p10",
+   "mot": "the",
+   "debut": 35.84,
+   "fin": 35.94
+  },
+  {
+   "plan": "p10",
+   "mot": "tardigrade",
+   "debut": 35.94,
+   "fin": 36.42
+  },
+  {
+   "plan": "p10",
+   "mot": "simply",
+   "debut": 36.42,
+   "fin": 36.62
+  },
+  {
+   "plan": "p10",
+   "mot": "walks",
+   "debut": 36.62,
+   "fin": 36.94
+  },
+  {
+   "plan": "p10",
+   "mot": "away.",
+   "debut": 36.94,
+   "fin": 37.24
+  }
+ ],
+ "total_images": 1146,
+ "carton_s": 1.6,
+ "voix_s": 37.24
+}
