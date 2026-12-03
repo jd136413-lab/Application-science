@@ -14,6 +14,7 @@ AVANT = 0.15          # silence au tout début (secondes)
 QUEUE = 1.0           # le dernier plan dure encore un peu après le dernier mot
 CARTON = 1.6          # carton de fin NovaSTEM (ajouté au montage, pas rendu en 3D)
 MORCEAU_MAX = 40      # images par serveur de rendu (≈ 25 s par image → ≈ 17 min)
+MARGE = 9             # images rendues en plus à la fin de chaque plan : le fondu vers le plan suivant
 
 
 def norm(m):
@@ -85,18 +86,19 @@ def main():
     t = 0
     for p in plans:
         p["debut_image"] = t
+        p["rendu"] = p["images"] + MARGE
         t += p["images"]
-    calage = {"ips": IPS, "plans": plans, "mots": mots, "total_images": t, "carton_s": CARTON,
+    calage = {"ips": IPS, "plans": plans, "mots": mots, "total_images": t, "carton_s": CARTON, "marge": MARGE,
               "voix_s": round(duree_voix, 2)}
     json.dump(calage, open(os.path.join(x.sortie, "calage.json"), "w"), ensure_ascii=False, indent=1)
     morceaux = []
     for p in plans:
-        nb = math.ceil(p["images"] / x.morceau)
-        taille = math.ceil(p["images"] / nb)
+        nb = math.ceil(p["rendu"] / x.morceau)
+        taille = math.ceil(p["rendu"] / nb)
         for k in range(nb):
             deb = 1 + k * taille
-            fin = min(p["images"], (k + 1) * taille)
-            morceaux.append({"plan": p["id"], "images": p["images"], "debut": deb, "fin": fin})
+            fin = min(p["rendu"], (k + 1) * taille)
+            morceaux.append({"plan": p["id"], "images": p["rendu"], "debut": deb, "fin": fin})
     json.dump(morceaux, open(os.path.join(x.sortie, "morceaux.json"), "w"))
     print(f"Voix {duree_voix:.1f} s, {t} images, {len(morceaux)} morceaux de rendu")
     for p in plans:

@@ -48,8 +48,8 @@ def plan_p1(n):
     t = Tardigrade(position=(-0.25, 0, 0.05))
     t.marcher(1, n, vitesse=0.9, avance=0.35)
     t.verre(1, 0.0)
-    t.verre(int(n * 0.45), 0.0)
-    t.verre(int(n * 0.85), 1.0)
+    t.verre(int(n * 0.2), 0.0)          # le verre arrive vite : l'effet « waouh » dès la 1re seconde
+    t.verre(int(n * 0.62), 1.0)
     # trois-quarts avant, tout près : la tête en grand
     cam, vise = camera((2.05, -1.05, 0.45), (0.0, 0, 0.18), focale=38, flou=True, ouverture=0.45)
     cle(cam, "location", Vector((2.05, -1.05, 0.45)), 1)
@@ -116,8 +116,8 @@ def plan_p3(n):
     sel = grain_de_sel((-0.15, 0.95, 0.52), 1.1)
     grain_de_sel((1.0, 0.7, 0.12), 0.26, rot=0.9, nom="Sel2")
     # repères pour la barre d'échelle (queue et museau) et l'étiquette du sel
-    ancre("_queue", "_queue", (-0.72, 0, 0.12), parent=t.obj, vis=(0.04, 0.97))
-    ancre("_tete", "_tete", (0.86, 0, 0.12), parent=t.obj, vis=(0.04, 0.97))
+    ancre("_queue", "_queue", (-0.72, 0, 0.5), parent=t.obj, vis=(0.04, 0.97))
+    ancre("_tete", "_tete", (0.86, 0, 0.5), parent=t.obj, vis=(0.04, 0.97))
     ancre("A_sel", "GRAIN OF SALT", (0.3, 0.6, 1.12), vis=(0.38, 0.97))
     # vue de côté un peu plongeante : le grain de sel apparaît juste au-dessus de l'animal
     cam, vise = camera((-0.45, -3.0, 1.05), (0, 0, 0.3), focale=32, flou=True, ouverture=0.6)

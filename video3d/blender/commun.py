@@ -35,6 +35,8 @@ def nouvelle_scene(apercu=False, echantillons=48, resolution=75):
     sc.render.resolution_x, sc.render.resolution_y = LARGEUR, HAUTEUR
     sc.render.resolution_percentage = 50 if apercu else resolution    # 75 : 540 × 960 (brouillon) ; 150 : 1080 × 1920
     sc.render.fps = IPS
+    sc.render.use_motion_blur = True               # flou de mouvement : animation plus fluide
+    sc.render.motion_blur_shutter = 0.4
     sc.render.image_settings.file_format = "PNG"
     sc.view_settings.view_transform = "AgX"
     sc.view_settings.look = "AgX - Medium High Contrast"

@@ -152,7 +152,7 @@ jobs:
       - name: Installer
         run: |
           which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
-          pip install -q requests pillow
+          pip install -q requests pillow numpy
           curl -sSL -o video3d/Montserrat-Black.ttf https://github.com/JulietaUla/Montserrat/raw/master/fonts/ttf/Montserrat-Black.ttf
       - uses: actions/download-artifact@v4
         with:

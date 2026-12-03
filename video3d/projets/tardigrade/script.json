@@ -2,19 +2,194 @@
   "titre": "This animal turns into glass",
   "fiche": "Biologie : des tardigrades transforment leurs cellules en état proche du verre (Nature, 02/12/2026)",
   "langue": "en",
-  "titre_ecran": ["THIS ANIMAL", "TURNS INTO", "GLASS"],
-  "plans": [
-    {"id": "p1", "texte": "This tiny animal can turn its insides into glass…", "mots_cles": ["glass"]},
-    {"id": "p2", "texte": "…and come back to life, years later.", "mots_cles": ["life"]},
-    {"id": "p3", "texte": "Meet the tardigrade. It's about the size of a grain of salt, and almost impossible to kill.", "mots_cles": ["tardigrade", "salt", "impossible"], "hud": "echelle"},
-    {"id": "p4", "texte": "When its puddle dries up, it pulls in its legs and curls into a tiny ball, called a tun.", "mots_cles": ["dries", "tun"], "hud": "eau"},
-    {"id": "p5", "texte": "Like this, it can wait for years, even decades. No water. No food.", "mots_cles": ["years", "decades"], "hud": "annees"},
-    {"id": "p6", "texte": "So what's going on in there? Let's zoom into one of its cells.", "mots_cles": ["cells"], "hud": "cellules"},
-    {"id": "p7", "texte": "Normally, a cell is full of water, and everything inside floats around freely.", "mots_cles": ["water", "freely"], "hud": "etiquettes"},
-    {"id": "p8", "texte": "But as the water leaves, special floppy proteins stiffen and grab onto each other…", "mots_cles": ["proteins", "stiffen"], "hud": "etiquettes"},
-    {"id": "p9", "texte": "…into a solid, glass-like web that locks everything in place, like a bug in amber.", "mots_cles": ["glass-like", "amber"], "hud": "etiquettes"},
-    {"id": "p10", "texte": "Then add a single drop of water…", "mots_cles": ["water"]},
-    {"id": "p11", "texte": "…the glass melts away, and the tardigrade simply walks off.", "mots_cles": ["melts", "walks"]}
+  "titre_ecran": [
+    "THIS ANIMAL",
+    "TURNS INTO",
+    "GLASS"
   ],
-  "description": "This tiny animal can turn its insides into glass… and come back to life years later. 🧪 When a tardigrade dries out, special proteins in its cells stiffen into a glass-like web that locks everything in place until water returns. Science news explained on NovaSTEM, the free app for the latest discoveries. #science #tardigrade #biology #shorts"
+  "plans": [
+    {
+      "id": "p1",
+      "texte": "This tiny animal can turn its insides into glass…",
+      "mots_cles": [
+        "glass"
+      ]
+    },
+    {
+      "id": "p2",
+      "texte": "…and come back to life, years later.",
+      "mots_cles": [
+        "life"
+      ],
+      "transition": {
+        "type": "fade",
+        "duree": 0.28
+      }
+    },
+    {
+      "id": "p3",
+      "texte": "Meet the tardigrade. It's about the size of a grain of salt, and almost impossible to kill.",
+      "mots_cles": [
+        "tardigrade",
+        "salt",
+        "impossible"
+      ],
+      "hud": "echelle",
+      "transition": {
+        "type": "fade",
+        "duree": 0.25
+      }
+    },
+    {
+      "id": "p4",
+      "texte": "When its puddle dries up, it pulls in its legs and curls into a tiny ball, called a tun.",
+      "mots_cles": [
+        "dries",
+        "tun"
+      ],
+      "hud": "eau",
+      "transition": {
+        "type": "fade",
+        "duree": 0.25
+      }
+    },
+    {
+      "id": "p5",
+      "texte": "Like this, it can wait for years, even decades. No water. No food.",
+      "mots_cles": [
+        "years",
+        "decades"
+      ],
+      "hud": "annees",
+      "transition": {
+        "type": "fade",
+        "duree": 0.25
+      }
+    },
+    {
+      "id": "p6",
+      "texte": "So what's going on in there? Let's zoom into one of its cells.",
+      "mots_cles": [
+        "cells"
+      ],
+      "hud": "cellules",
+      "transition": {
+        "type": "zoomin",
+        "duree": 0.3
+      }
+    },
+    {
+      "id": "p7",
+      "texte": "Normally, a cell is full of water, and everything inside floats around freely.",
+      "mots_cles": [
+        "water",
+        "freely"
+      ],
+      "hud": "etiquettes",
+      "transition": {
+        "type": "zoomin",
+        "duree": 0.3
+      }
+    },
+    {
+      "id": "p8",
+      "texte": "But as the water leaves, special floppy proteins stiffen and grab onto each other…",
+      "mots_cles": [
+        "proteins",
+        "stiffen"
+      ],
+      "hud": "etiquettes",
+      "transition": {
+        "type": "fade",
+        "duree": 0.15
+      }
+    },
+    {
+      "id": "p9",
+      "texte": "…into a solid, glass-like web that locks everything in place, like a bug in amber.",
+      "mots_cles": [
+        "glass-like",
+        "amber"
+      ],
+      "hud": "etiquettes",
+      "transition": {
+        "type": "fade",
+        "duree": 0.15
+      }
+    },
+    {
+      "id": "p10",
+      "texte": "Then add a single drop of water…",
+      "mots_cles": [
+        "water"
+      ],
+      "transition": {
+        "type": "fade",
+        "duree": 0.28
+      }
+    },
+    {
+      "id": "p11",
+      "texte": "…the glass melts away, and the tardigrade simply walks off.",
+      "mots_cles": [
+        "melts",
+        "walks"
+      ],
+      "transition": {
+        "type": "fade",
+        "duree": 0.25
+      }
+    }
+  ],
+  "description": "This tiny animal can turn its insides into glass… and come back to life years later. 🧪 When a tardigrade dries out, special proteins in its cells stiffen into a glass-like web that locks everything in place until water returns. Science news explained on NovaSTEM, the free app for the latest discoveries. #science #tardigrade #biology #shorts",
+  "etiquettes": {
+    "WATER": {
+      "sous": "H2O molecules",
+      "couleur": "FF6B5E"
+    },
+    "PROTEINS": {
+      "sous": "protective proteins",
+      "couleur": "FFB020"
+    },
+    "GLASS-LIKE": {
+      "sous": "everything frozen in place",
+      "couleur": "8FD3FF"
+    },
+    "GRAIN OF SALT": {
+      "sous": "for scale",
+      "couleur": "FFFFFF"
+    }
+  },
+  "sons": [
+    {
+      "plan": "p1",
+      "a": 0.2,
+      "son": "verre"
+    },
+    {
+      "plan": "p2",
+      "a": 0.05,
+      "son": "verre_inverse"
+    },
+    {
+      "plan": "p4",
+      "a": 0.3,
+      "son": "craquement"
+    },
+    {
+      "plan": "p9",
+      "a": 0.08,
+      "son": "verre"
+    },
+    {
+      "plan": "p10",
+      "a": 0.75,
+      "son": "goutte"
+    },
+    {
+      "plan": "p11",
+      "a": 0.05,
+      "son": "eveil"
+    }
+  ]
 }

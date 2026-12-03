@@ -33,10 +33,23 @@ Ces règles valent pour **toutes** les vidéos, présentes et futures. Modèle v
 - Continuité entre les plans (une même scène qui évolue plutôt que des scènes sans rapport).
 
 ## Sous-titres
-- **Phrases de 3 à 6 mots** affichées ensemble (2 lignes au maximum), pas 2 mots isolés : on doit avoir
-  le temps de lire.
-- Police Montserrat Black, blanc avec contour noir, **mots clés en jaune**, petite animation d'apparition.
-- Placés sous le sujet, jamais sur le visage ou l'objet principal.
+- **Phrases de 3 à 6 mots** affichées ensemble (2 lignes au maximum), jamais un mot isolé.
+- **Karaoké exact** : les mots sont blancs et **deviennent jaunes au moment précis où ils sont prononcés**
+  (remplissage de gauche à droite calé sur l'horodatage Whisper de chaque mot). Jaune = déjà dit.
+- Police Montserrat Black, contour noir, petite animation d'apparition, placés sous le sujet.
+
+## Légendes, infographies, transitions, son
+- **Légendes façon documentaire** (comme les cotes des vidéos modèles) : titre en gras + sous-titre coloré
+  qui explique (« WATER / H2O molecules »), soulignement qui se déroule, trait fin qui pousse jusqu'à
+  l'objet, anneau sur l'objet. Le texte reste **fixe** ; seul le bout du trait suit l'objet, avec un
+  **lissage** (pas de tremblement). Apparition et disparition en fondu.
+- **Transitions fluides** : fondus enchaînés courts entre les plans (chaque plan est rendu 9 images de plus,
+  la voix reste calée), zoom quand on plonge dans quelque chose, coupe invisible quand la caméra continue.
+- **Flou de mouvement** activé dans le rendu 3D.
+- **Bruitages** synthétisés en code (gratuits) : souffle à chaque transition, « pop » quand une légende ou
+  le titre apparaît, scintillement cristallin pour le verre, goutte, craquements, tic d'horloge sur les
+  compteurs. Musique en fond qui baisse sous la voix.
+- Léger vignettage et couleurs un peu plus franches au montage.
 
 ## Méthode brouillon → finale (validée par Maxime)
 1. **Brouillon** (`qualite = brouillon`, ≈ 1 h 15) : Claude l'envoie à Maxime, qui le valide ou demande des retouches.

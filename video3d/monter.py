@@ -1,4 +1,8 @@
-"""Étape 3 : montage final (1080 × 1920) — plans 3D + sous-titres mot par mot + repères + musique + carton.
+"""Étape 3 : montage final (1080 × 1920).
+
+Plans 3D enchaînés par des fondus, sous-titres « karaoké » (chaque mot devient jaune quand il est prononcé),
+titre d'accroche, infographies (échelle, jauge, compteurs), légendes qui suivent les objets, bruitages,
+musique, carton de fin.
 
 python monter.py --projet tardigrade --entree sorties --segments segments --sortie sorties/final
 """
@@ -8,15 +12,19 @@ import json
 import os
 import random
 import re
+import statistics
 import subprocess
 
 import requests
 from PIL import Image, ImageDraw, ImageFont
 
+import effets
+
 L, H, IPS = 1080, 1920, 30
 JAUNE = "&H0000D4FF&"          # couleurs ASS : &HBBGGRR&
 BLANC = "&H00FFFFFF&"
 POLICE = "Montserrat Black"
+FICHIER_POLICE = "Montserrat-Black.ttf"
 
 
 def sh(*c):
@@ -24,42 +32,78 @@ def sh(*c):
 
 
 def t_ass(s):
-    s = max(0.0, s)
-    h = int(s // 3600)
-    m = int(s % 3600 // 60)
-    return f"{h}:{m:02d}:{s % 60:05.2f}"
+    cs = max(0, round(s * 100))
+    return f"{cs // 360000}:{cs // 6000 % 60:02d}:{cs // 100 % 60:02d}.{cs % 100:02d}"
 
 
 def norm(m):
     return re.sub(r"[^a-z0-9]", "", m.lower())
 
 
-# ----------------------------------------------------------------------------- sous-titres, titre et infographies
-def _cercle(cx, cy, r):
-    k = 0.55 * r
-    return (f"m {cx + r:.0f} {cy:.0f} b {cx + r:.0f} {cy + k:.0f} {cx + k:.0f} {cy + r:.0f} {cx:.0f} {cy + r:.0f} "
-            f"b {cx - k:.0f} {cy + r:.0f} {cx - r:.0f} {cy + k:.0f} {cx - r:.0f} {cy:.0f} "
-            f"b {cx - r:.0f} {cy - k:.0f} {cx - k:.0f} {cy - r:.0f} {cx:.0f} {cy - r:.0f} "
-            f"b {cx + k:.0f} {cy - r:.0f} {cx + r:.0f} {cy - k:.0f} {cx + r:.0f} {cy:.0f}")
+def couleur_ass(hexa):
+    r, g, b = hexa[0:2], hexa[2:4], hexa[4:6]
+    return f"&H00{b}{g}{r}&"
 
 
-def _trait(x1, y1, x2, y2, e=3):
+def largeur(texte, taille):
+    """Largeur approximative d'un texte à l'écran (taille ASS), mesurée avec la vraie police."""
+    try:
+        f = ImageFont.truetype(FICHIER_POLICE, int(taille * 0.82))
+        return ImageDraw.Draw(Image.new("L", (10, 10))).textlength(texte, font=f)
+    except OSError:
+        return len(texte) * taille * 0.62
+
+
+# ----------------------------------------------------------------------------- formes dessinées (ASS)
+def _cercle(cx, cy, r, inverse=False):
+    k = 0.552 * r
+    pts = [(cx + r, cy), (cx + r, cy + k), (cx + k, cy + r), (cx, cy + r), (cx - k, cy + r), (cx - r, cy + k),
+           (cx - r, cy), (cx - r, cy - k), (cx - k, cy - r), (cx, cy - r), (cx + k, cy - r), (cx + r, cy - k), (cx + r, cy)]
+    if inverse:
+        pts = pts[::-1]
+    s = f"m {pts[0][0]:.1f} {pts[0][1]:.1f} "
+    for i in range(1, 13, 3):
+        s += "b " + " ".join(f"{x:.1f} {y:.1f}" for x, y in pts[i:i + 3]) + " "
+    return s
+
+
+def _trait(x1, y1, x2, y2, e=2.2):
     dx, dy = x2 - x1, y2 - y1
     lg = max(1e-6, (dx * dx + dy * dy) ** 0.5)
     px, py = -dy / lg * e, dx / lg * e
-    return (f"m {x1 + px:.0f} {y1 + py:.0f} l {x2 + px:.0f} {y2 + py:.0f} l {x2 - px:.0f} {y2 - py:.0f} "
-            f"l {x1 - px:.0f} {y1 - py:.0f}")
+    return (f"m {x1 + px:.1f} {y1 + py:.1f} l {x2 + px:.1f} {y2 + py:.1f} l {x2 - px:.1f} {y2 - py:.1f} "
+            f"l {x1 - px:.1f} {y1 - py:.1f} ")
 
 
+def _rect(x0, y0, x1, y1):
+    return f"m {x0:.1f} {y0:.1f} l {x1:.1f} {y0:.1f} l {x1:.1f} {y1:.1f} l {x0:.1f} {y1:.1f} "
+
+
+def _anneau(cx, cy):
+    return _cercle(cx, cy, 17) + _cercle(cx, cy, 11, inverse=True) + _cercle(cx, cy, 6)
+
+
+def _lisser(points, rayon=7):
+    """Moyenne glissante centrée : les repères ne tremblent plus."""
+    cles = sorted(points)
+    res = {}
+    for i in cles:
+        voisins = [points[j] for j in cles if abs(j - i) <= rayon]
+        res[i] = (sum(p[0] for p in voisins) / len(voisins), sum(p[1] for p in voisins) / len(voisins))
+    return res
+
+
+# ----------------------------------------------------------------------------- sous-titres karaoké
 def _paquets(mots):
-    """Groupes de 3 à 6 mots, coupés aux fins de phrase : on a le temps de lire."""
+    """Groupes de 3 à 6 mots, coupés aux fins de phrase ; jamais un mot isolé en fin de phrase."""
     paquets, cur = [], []
     for i, m in enumerate(mots):
         cur.append(m)
         lettres = sum(len(x["mot"]) + 1 for x in cur)
         fin_phrase = m["mot"].endswith((".", "…", "?", "!"))
         virgule = m["mot"].endswith(",") and len(cur) >= 3
-        if len(cur) >= 6 or lettres >= 30 or fin_phrase or virgule:
+        suivant_finit = i + 1 < len(mots) and mots[i + 1]["mot"].endswith((".", "…", "?", "!"))
+        if fin_phrase or virgule or ((len(cur) >= 6 or lettres >= 30) and not (suivant_finit and len(cur) < 7)):
             paquets.append(cur)
             cur = []
     if cur:
@@ -70,28 +114,41 @@ def _paquets(mots):
     return paquets
 
 
-def _ligne(p, cles):
-    txt = []
-    for m in p:
-        mot = m["mot"].replace("…", "").strip()
-        if mot.endswith((".", ",")) and not re.search(r"\d\.\d", mot):
-            mot = mot[:-1]
-        c = JAUNE if norm(mot) in cles else BLANC
-        txt.append((mot, f"{{\\c{c}}}{mot}"))
-    # deux lignes équilibrées si c'est long
-    total = sum(len(m) for m, _ in txt) + len(txt) - 1
-    if total <= 16 or len(txt) < 3:
-        return " ".join(t for _, t in txt)
-    meilleur, cumul = 1, 0
-    for i, (m, _) in enumerate(txt[:-1]):
-        cumul += len(m) + 1
-        if abs(cumul - total / 2) < abs(sum(len(x) + 1 for x, _ in txt[:meilleur]) - total / 2):
-            meilleur = i + 1
-    return " ".join(t for _, t in txt[:meilleur]) + "\\N" + " ".join(t for _, t in txt[meilleur:])
+def _propre(mot):
+    mot = mot.replace("…", "").strip()
+    if mot.endswith((".", ",")) and not re.search(r"\d\.\d", mot):
+        mot = mot[:-1]
+    return mot
+
+
+def _karaoke(p, debut):
+    """Une ligne de sous-titre : chaque mot se remplit de jaune pendant qu'il est prononcé (\\kf)."""
+    mots = [_propre(m["mot"]) for m in p]
+    total = sum(len(m) for m in mots) + len(mots) - 1
+    coupe = None
+    if total > 16 and len(mots) >= 3:
+        meilleur, cumul = None, 0
+        for i, m in enumerate(mots[:-1]):
+            cumul += len(m) + 1
+            if meilleur is None or abs(cumul - total / 2) < abs(meilleur[1] - total / 2):
+                meilleur = (i + 1, cumul)
+        coupe = meilleur[0]
+    s, pos = "", 0          # pos : centisecondes déjà décrites depuis le début de la ligne
+    for i, (m, mot) in enumerate(zip(p, mots)):
+        a = round((m["debut"] - debut) * 100)
+        b = max(a + 6, round((m["fin"] - debut) * 100))
+        if a > pos:
+            s += f"{{\\k{a - pos}}}"
+            pos = a
+        s += f"{{\\kf{b - pos}}}{mot}"
+        pos = b
+        if i + 1 < len(mots):
+            s += "\\N" if coupe == i + 1 else " "
+    return s
 
 
 def lire_ancres(dossier):
-    """Positions à l'écran des étiquettes, calculées au rendu : {plan: {image: {nom: [x, y, visible]}}}."""
+    """Positions à l'écran des repères, calculées au rendu : {plan: {image: {nom: [x, y, visible]}}}."""
     res = {}
     for f in glob.glob(os.path.join(dossier, "**", "ancres_*.json"), recursive=True):
         d = json.load(open(f))
@@ -99,114 +156,75 @@ def lire_ancres(dossier):
     return res
 
 
-def sous_titres(calage, script, chemin, ancres=None):
-    ancres = ancres or {}
-    cles = {norm(k) for p in script["plans"] for k in p.get("mots_cles", [])}
-    ev = []
-    paquets = _paquets(calage["mots"])
-    for i, p in enumerate(paquets):
-        debut = p[0]["debut"]
-        fin = paquets[i + 1][0]["debut"] if i + 1 < len(paquets) else p[-1]["fin"] + 0.5
-        fin = min(fin, p[-1]["fin"] + 0.7)
-        anim = r"{\fscx85\fscy85\t(0,100,\fscx100\fscy100)}"
-        ev.append(f"Dialogue: 0,{t_ass(debut)},{t_ass(fin)},Mots,,0,0,0,,{anim}{_ligne(p, cles)}")
-
+# ----------------------------------------------------------------------------- tout l'habillage (ASS) + les bruitages
+def habillage(calage, script, chemin, ancres):
+    """Écrit le fichier de sous-titres ASS et renvoie la liste des bruitages [(temps, son, volume)]."""
+    ev, sons = [], []
     ips = calage["ips"]
     plans = {p["id"]: p for p in calage["plans"]}
     defs = {p["id"]: p for p in script["plans"]}
+    infos = script.get("etiquettes", {})
 
     def bornes(pid):
         p = plans[pid]
         return p["debut_image"] / ips, (p["debut_image"] + p["images"]) / ips
 
-    # titre d'accroche en haut de l'écran (plans 1 et 2)
+    def evt(couche, t0, t1, style, texte):
+        ev.append(f"Dialogue: {couche},{t_ass(t0)},{t_ass(t1)},{style},,0,0,0,,{texte}")
+
+    # 1. sous-titres karaoké
+    paquets = _paquets(calage["mots"])
+    for i, p in enumerate(paquets):
+        debut = p[0]["debut"] - 0.06
+        fin = paquets[i + 1][0]["debut"] - 0.06 if i + 1 < len(paquets) else p[-1]["fin"] + 0.6
+        fin = min(fin, p[-1]["fin"] + 0.8)
+        evt(0, debut, fin, "Mots", r"{\fad(60,0)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}" + _karaoke(p, debut))
+
+    # 2. titre d'accroche
     if script.get("titre_ecran"):
-        d = 0.05
-        f = bornes("p2")[1] - 0.1 if "p2" in plans else bornes("p1")[1]
+        f = bornes("p2")[1] - 0.15 if "p2" in plans else bornes("p1")[1]
         for k, l in enumerate(script["titre_ecran"]):
             c = JAUNE if k == len(script["titre_ecran"]) - 1 else BLANC
-            ev.append(f"Dialogue: 2,{t_ass(d + 0.12 * k)},{t_ass(f)},Titre,,0,0,0,,"
-                      f"{{\\fad(120,250)\\pos(540,{230 + 140 * k})\\c{c}\\fscx70\\fscy70\\t(0,140,\\fscx100\\fscy100)}}{l}")
+            t0 = 0.05 + 0.14 * k
+            evt(2, t0, f, "Titre", f"{{\\fad(80,250)\\pos(540,{235 + 140 * k})\\c{c}\\fscx60\\fscy60"
+                                   f"\\t(0,130,\\fscx108\\fscy108)\\t(130,220,\\fscx100\\fscy100)}}{l}")
+            sons.append((t0, "pop", 0.3))
 
+    # 3. transitions : un souffle à chaque changement de plan
     for pid, pl in defs.items():
-        hud = pl.get("hud")
-        if not hud or pid not in plans:
+        tr = pl.get("transition")
+        if tr and pid in plans:
+            coupe = bornes(pid)[0]
+            if tr["type"] == "zoomin":
+                sons.append((coupe - 0.45, "souffle_zoom", 0.55))
+            elif tr["duree"] >= 0.2:
+                sons.append((coupe - 0.28, "souffle", 0.18))
+    sons.append((calage["total_images"] / ips - 0.3, "souffle", 0.25))
+
+    # 4. bruitages prévus dans le script
+    for s in script.get("sons", []):
+        if s["plan"] in plans:
+            d, f = bornes(s["plan"])
+            sons.append((d + s["a"] * (f - d), s["son"], {"verre": 0.45, "goutte": 0.7}.get(s["son"], 0.4)))
+
+    # 5. infographies plan par plan
+    for pid, pl in defs.items():
+        if pid not in plans:
             continue
         d, f = bornes(pid)
-        n = plans[pid]["images"]
+        hud = pl.get("hud")
         a = ancres.get(pid, {})
-        if hud == "eau":                       # jauge d'eau qui se vide
-            x0, x1, y0, y1 = 905, 975, 470, 1070
-            vide = d + (f - d) * 0.8
-            ev.append(f"Dialogue: 1,{t_ass(d)},{t_ass(f)},Cadre,,0,0,0,,{{\\fad(200,200)\\an7\\pos(0,0)\\p1}}"
-                      f"m {x0} {y0} l {x1} {y0} l {x1} {y1} l {x0} {y1} l {x0} {y0} "
-                      f"m {x0 + 6} {y0 + 6} l {x0 + 6} {y1 - 6} l {x1 - 6} {y1 - 6} l {x1 - 6} {y0 + 6}{{\\p0}}")
-            haut_fin = y1 - 6 - int((y1 - y0 - 12) * 0.04)
-            ms = int((vide - d) * 1000)
-            ev.append(f"Dialogue: 1,{t_ass(d)},{t_ass(f)},Eau,,0,0,0,,{{\\fad(200,200)\\an7\\pos(0,0)"
-                      f"\\clip({x0},{y0 + 6},{x1},{y1})\\t(0,{ms},\\clip({x0},{haut_fin},{x1},{y1}))\\p1}}"
-                      f"m {x0 + 10} {y0 + 10} l {x1 - 10} {y0 + 10} l {x1 - 10} {y1 - 10} l {x0 + 10} {y1 - 10}{{\\p0}}")
-            ev.append(f"Dialogue: 1,{t_ass(d)},{t_ass(f)},Info,,0,0,0,,{{\\fad(200,200)\\pos({(x0 + x1) // 2},{y0 - 55})}}WATER")
-            pas = 0.1
-            t = d
-            while t < f - 0.01:
-                v = max(0.0, min(1.0, (t - d) / max(0.1, vide - d)))
-                pct = round(95 - 92 * (v * v * (3 - 2 * v)))
-                c = "&H0050A0FF&" if pct < 20 else BLANC
-                ev.append(f"Dialogue: 1,{t_ass(t)},{t_ass(min(f, t + pas))},Info,,0,0,0,,{{\\pos({(x0 + x1) // 2},{y1 + 55})\\c{c}}}{pct}%")
-                t += pas
-        elif hud == "annees":                  # compteur d'années qui accélère
-            t, pas = d + 0.3, 0.08
-            while t < f - 0.01:
-                v = (t - d - 0.3) / max(0.1, (f - d) * 0.8)
-                an = max(1, min(30, int(1 + 29 * min(1, v) ** 2.2)))
-                ev.append(f"Dialogue: 1,{t_ass(t)},{t_ass(min(f, t + pas))},Compteur,,0,0,0,,"
-                          f"{{\\pos(540,300)}}{an} {{\\c{JAUNE}}}YEAR{'S' if an > 1 else ''}")
-                t += pas
-        elif hud == "cellules":                # grossissement façon « zoom »
-            t, pas = d + 0.2, 0.08
-            while t < f - 0.01:
-                v = min(1.0, (t - d - 0.2) / max(0.1, (f - d) * 0.85))
-                z = 10 ** (1 + 3.3 * v)
-                txt = f"{z:,.0f}".replace(",", " ")
-                ev.append(f"Dialogue: 1,{t_ass(t)},{t_ass(min(f, t + pas))},Compteur,,0,0,0,,"
-                          f"{{\\pos(540,300)}}ZOOM {{\\c{JAUNE}}}×{txt}")
-                t += pas
-        # échelle : une barre entre la queue et le museau de l'animal
+        if hud == "eau":
+            _jauge(evt, d, f)
+        elif hud == "annees":
+            _compteur(evt, sons, d, f, annees=True)
+        elif hud == "cellules":
+            _compteur(evt, sons, d, f, annees=False)
         if hud == "echelle" and a:
-            for img in sorted(a):
-                v = a[img]
-                if "_queue" not in v or not v["_queue"][2]:
-                    continue
-                t0 = d + (img - 1) / ips
-                xq, yq = v["_queue"][0] * L, v["_queue"][1] * H
-                xt, yt = v["_tete"][0] * L, v["_tete"][1] * H
-                xa, xb = max(40, min(xq, xt)), min(L - 40, max(xq, xt))
-                y = min(yq, yt) - 250
-                al = _alpha(img, n, a, "_queue")
-                ev.append(f"Dialogue: 1,{t_ass(t0)},{t_ass(t0 + 1 / ips)},Barre,,0,0,0,,{{\\an7\\pos(0,0){al}\\p1}}"
-                          f"m {xa:.0f} {y - 4:.0f} l {xb:.0f} {y - 4:.0f} l {xb:.0f} {y + 4:.0f} l {xa:.0f} {y + 4:.0f} "
-                          f"m {xa:.0f} {y - 22:.0f} l {xa + 7:.0f} {y - 22:.0f} l {xa + 7:.0f} {y + 22:.0f} l {xa:.0f} {y + 22:.0f} "
-                          f"m {xb - 7:.0f} {y - 22:.0f} l {xb:.0f} {y - 22:.0f} l {xb:.0f} {y + 22:.0f} l {xb - 7:.0f} {y + 22:.0f}{{\\p0}}")
-                ev.append(f"Dialogue: 1,{t_ass(t0)},{t_ass(t0 + 1 / ips)},Info,,0,0,0,,{{\\pos({(xa + xb) / 2:.0f},{y - 60:.0f}){al}\\c{JAUNE}\\fscx125\\fscy125}}0.5 mm")
-        # étiquettes qui suivent un objet (point + trait + nom)
+            _echelle(evt, d, f, a, ips)
         if a:
-            noms = {k for v in a.values() for k in v if not k.startswith("_")}
-            for nom in noms:
-                for img in sorted(a):
-                    v = a[img].get(nom)
-                    if not v or not v[2]:
-                        continue
-                    t0 = d + (img - 1) / ips
-                    ax, ay = v[0] * L, v[1] * H
-                    if not (20 < ax < L - 20 and 120 < ay < H - 120):
-                        continue
-                    lx = min(L - 230, max(230, ax + (150 if ax < L / 2 else -150)))
-                    ly = max(170, ay - 200)
-                    al = _alpha(img, n, a, nom)
-                    ev.append(f"Dialogue: 1,{t_ass(t0)},{t_ass(t0 + 1 / ips)},Barre,,0,0,0,,{{\\an7\\pos(0,0){al}\\p1}}"
-                              f"{_cercle(ax, ay, 11)} {_trait(ax, ay, lx, ly + 34)}{{\\p0}}")
-                    ev.append(f"Dialogue: 1,{t_ass(t0)},{t_ass(t0 + 1 / ips)},Etiquette,,0,0,0,,{{\\pos({lx:.0f},{ly:.0f}){al}}}{nom}")
+            _legendes(evt, sons, d, f, a, ips, infos)
+
     entete = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {L}
@@ -216,30 +234,138 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Mots,{POLICE},90,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,6,3,2,70,70,430,1
-Style: Titre,{POLICE},128,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,1,0,1,8,4,5,40,40,40,1
-Style: Info,{POLICE},66,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,1,0,1,5,2,5,20,20,20,1
-Style: Compteur,{POLICE},104,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,1,0,1,7,3,5,20,20,20,1
-Style: Etiquette,{POLICE},64,&H00FFFFFF,&H00FFFFFF,&H40180F0A,&H64000000,-1,0,0,0,100,100,2,0,3,14,0,5,20,20,20,1
-Style: Barre,{POLICE},20,&H0000D4FF,&H0000D4FF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,3,0,7,0,0,0,1
-Style: Cadre,{POLICE},20,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,3,0,7,0,0,0,1
-Style: Eau,{POLICE},20,&H00FFA040,&H00FFA040,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
+Style: Mots,{POLICE},90,&H0000D4FF,&H00FFFFFF,&H00000000,&H90000000,-1,0,0,0,100,100,0,0,1,6,3,2,70,70,430,1
+Style: Titre,{POLICE},128,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,-1,0,0,0,100,100,1,0,1,8,4,5,40,40,40,1
+Style: Info,{POLICE},66,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,-1,0,0,0,100,100,1,0,1,5,2,5,20,20,20,1
+Style: Compteur,{POLICE},104,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,-1,0,0,0,100,100,1,0,1,7,3,5,20,20,20,1
+Style: Legende,{POLICE},74,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,-1,0,0,0,100,100,1,0,1,4,3,1,0,0,0,1
+Style: SousLegende,{POLICE},46,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,-1,0,0,0,100,100,1,0,1,3,2,7,0,0,0,1
+Style: Trait,{POLICE},20,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,-1,0,0,0,100,100,0,0,1,1.5,2,7,0,0,0,1
+Style: Barre,{POLICE},20,&H0000D4FF,&H0000D4FF,&H00000000,&H90000000,-1,0,0,0,100,100,0,0,1,3,0,7,0,0,0,1
+Style: Cadre,{POLICE},20,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,-1,0,0,0,100,100,0,0,1,3,0,7,0,0,0,1
+Style: Eau,{POLICE},20,&H00FFA040,&H00FFA040,&H00000000,&H90000000,-1,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     open(chemin, "w", encoding="utf-8").write(entete + "\n".join(ev) + "\n")
+    return sons
 
 
-def _alpha(img, n, a, nom):
-    """Apparition et disparition en douceur (8 images) des infographies qui suivent un objet."""
-    vis = [i for i in a if nom in a[i] and a[i][nom][2]]
-    if not vis:
-        return ""
-    k = min(img - min(vis), max(vis) - img)
-    if k >= 8:
-        return ""
-    return f"\\alpha&H{int(255 * (1 - k / 8)):02X}&"
+def _jauge(evt, d, f):
+    """Jauge d'eau qui se vide (à droite de l'écran)."""
+    x0, x1, y0, y1 = 905, 975, 470, 1070
+    vide = d + (f - d) * 0.8
+    evt(1, d, f, "Cadre", f"{{\\fad(200,200)\\an7\\pos(0,0)\\p1}}{_rect(x0, y0, x1, y1)}"
+                          f"m {x0 + 6} {y0 + 6} l {x0 + 6} {y1 - 6} l {x1 - 6} {y1 - 6} l {x1 - 6} {y0 + 6}{{\\p0}}")
+    haut_fin = y1 - 6 - int((y1 - y0 - 12) * 0.04)
+    ms = int((vide - d) * 1000)
+    evt(1, d, f, "Eau", f"{{\\fad(200,200)\\an7\\pos(0,0)\\clip({x0},{y0 + 6},{x1},{y1})"
+                        f"\\t(0,{ms},\\clip({x0},{haut_fin},{x1},{y1}))\\p1}}{_rect(x0 + 10, y0 + 10, x1 - 10, y1 - 10)}{{\\p0}}")
+    evt(1, d, f, "Info", f"{{\\fad(200,200)\\pos({(x0 + x1) // 2},{y0 - 55})}}WATER")
+    t, pas = d, 0.1
+    while t < f - 0.01:
+        v = max(0.0, min(1.0, (t - d) / max(0.1, vide - d)))
+        pct = round(95 - 92 * (v * v * (3 - 2 * v)))
+        c = "&H0050A0FF&" if pct < 20 else BLANC
+        evt(1, t, min(f, t + pas), "Info", f"{{\\pos({(x0 + x1) // 2},{y1 + 55})\\c{c}}}{pct}%")
+        t += pas
+
+
+def _compteur(evt, sons, d, f, annees):
+    t, pas, avant = d + 0.3, 0.08, None
+    while t < f - 0.01:
+        if annees:
+            v = (t - d - 0.3) / max(0.1, (f - d) * 0.8)
+            an = max(1, min(30, int(1 + 29 * min(1, v) ** 2.2)))
+            txt = f"{an} {{\\c{JAUNE}}}YEAR{'S' if an > 1 else ''}"
+            if an != avant:
+                sons.append((t, "tic", 0.22))
+            avant = an
+        else:
+            v = min(1.0, (t - d - 0.2) / max(0.1, (f - d) * 0.85))
+            z = 10 ** (1 + 3.3 * v)
+            txt = f"ZOOM {{\\c{JAUNE}}}×{f'{z:,.0f}'.replace(',', ' ')}"
+        evt(1, t, min(f, t + pas), "Compteur", f"{{\\pos(540,300)}}{txt}")
+        t += pas
+
+
+def _echelle(evt, d, f, a, ips):
+    """Barre d'échelle jaune posée sur le dos de l'animal, de la queue au museau."""
+    q = {i: (a[i]["_queue"][0] * L, a[i]["_queue"][1] * H) for i in a if "_queue" in a[i] and a[i]["_queue"][2]}
+    tt = {i: (a[i]["_tete"][0] * L, a[i]["_tete"][1] * H) for i in a if "_tete" in a[i] and a[i]["_tete"][2]}
+    images = sorted(set(q) & set(tt))
+    if not images:
+        return
+    q, tt = _lisser(q, 9), _lisser(tt, 9)
+    for k, img in enumerate(images):
+        t0 = d + (img - 1) / ips
+        xa, xb = max(50, min(q[img][0], tt[img][0])), min(L - 50, max(q[img][0], tt[img][0]))
+        y = min(q[img][1], tt[img][1]) - 45
+        apparition = min(1.0, k / 10)
+        al = _alpha_bord(k, len(images))
+        xm = (xa + xb) / 2
+        xa, xb = xm - (xm - xa) * apparition, xm + (xb - xm) * apparition
+        evt(1, t0, t0 + 1 / ips, "Barre", f"{{\\an7\\pos(0,0){al}\\p1}}{_rect(xa, y - 4, xb, y + 4)}"
+                                         f"{_rect(xa, y - 20, xa + 7, y + 20)}{_rect(xb - 7, y - 20, xb, y + 20)}{{\\p0}}")
+        evt(1, t0, t0 + 1 / ips, "Info", f"{{\\an2\\pos({xm:.0f},{y - 22:.0f}){al}\\c{JAUNE}\\fscx120\\fscy120}}0.5 mm")
+
+
+def _alpha_bord(k, n, fondu=8):
+    m = min(k, n - 1 - k)
+    return "" if m >= fondu else f"\\alpha&H{int(255 * (1 - m / fondu)):02X}&"
+
+
+def _legendes(evt, sons, d, f, a, ips, infos):
+    """Légendes façon documentaire : titre + sous-titre fixes, trait fin qui va jusqu'à l'objet (repère lissé)."""
+    noms = sorted({k for v in a.values() for k in v if not k.startswith("_")})
+    for nom in noms:
+        pts = {i: (a[i][nom][0] * L, a[i][nom][1] * H) for i in a
+               if nom in a[i] and a[i][nom][2] and 30 < a[i][nom][0] * L < L - 30 and 150 < a[i][nom][1] * H < H - 150}
+        if len(pts) < 12:
+            continue
+        # la plus longue suite d'images consécutives
+        images, cur = [], []
+        for i in sorted(pts):
+            if cur and i != cur[-1] + 1:
+                images = max(images, cur, key=len)
+                cur = []
+            cur.append(i)
+        images = max(images, cur, key=len)
+        pts = _lisser({i: pts[i] for i in images}, 7)
+        mx = statistics.median(p[0] for p in pts.values())
+        my = statistics.median(p[1] for p in pts.values())
+        info = infos.get(nom, {})
+        sous = info.get("sous", "")
+        teinte = couleur_ass(info.get("couleur", "8FD3FF"))
+        w = max(largeur(nom, 74), largeur(sous, 46)) + 10
+        ly = min(1150, max(330, my - 230))
+        if mx < L / 2:
+            x0 = min(L - 60 - w, max(60, mx + 40))
+            coin = x0
+        else:
+            x0 = max(60, min(L - 60 - w, mx - 40 - w))
+            coin = x0 + w
+        x1 = x0 + w
+        t_deb = d + (images[0] - 1) / ips
+        t_fin = d + images[-1] / ips
+        sons.append((t_deb, "pop", 0.38))
+        fad = r"\fad(180,220)"
+        evt(3, t_deb, t_fin, "Legende", f"{{{fad}\\pos({x0:.0f},{ly - 12:.0f})\\fscx85\\fscy85\\t(0,140,\\fscx100\\fscy100)}}{nom}")
+        if sous:
+            evt(3, t_deb + 0.1, t_fin, "SousLegende", f"{{{fad}\\pos({x0:.0f},{ly + 16:.0f})\\c{teinte}}}{sous}")
+        # soulignement qui se déroule depuis le coin
+        evt(3, t_deb, t_fin, "Trait", f"{{{fad}\\an7\\pos(0,0)\\clip({coin - 1:.0f},{ly - 5:.0f},{coin + 1:.0f},{ly + 5:.0f})"
+                                      f"\\t(0,220,\\clip({x0:.0f},{ly - 5:.0f},{x1:.0f},{ly + 5:.0f}))\\p1}}{_rect(x0, ly - 3, x1, ly + 3)}{{\\p0}}")
+        # trait jusqu'à l'objet, qui pousse pendant 8 images, puis anneau sur l'objet
+        for k, img in enumerate(images):
+            t0 = d + (img - 1) / ips
+            ax, ay = pts[img]
+            g = min(1.0, (k + 1) / 8)
+            ex, ey = coin + (ax - coin) * g, ly + (ay - ly) * g
+            al = _alpha_bord(k, len(images))
+            dessin = _trait(coin, ly, ex, ey) + (_anneau(ax, ay) if g >= 1 else "")
+            evt(2, t0, t0 + 1 / ips, "Trait", f"{{\\an7\\pos(0,0){al}\\p1}}{dessin}{{\\p0}}")
 
 
 # ----------------------------------------------------------------------------- carton de fin
@@ -285,7 +411,16 @@ def musique(sortie, duree):
     return None
 
 
+
+def _taille(video):
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
+                        "-of", "csv=p=0", video], capture_output=True, text=True, check=True)
+    w, h = r.stdout.strip().split(",")[:2]
+    return int(w), int(h)
+
+
 def main():
+    global FICHIER_POLICE
     a = argparse.ArgumentParser()
     a.add_argument("--projet", required=True)
     a.add_argument("--entree", required=True)
@@ -294,56 +429,83 @@ def main():
     a.add_argument("--police", default="Montserrat-Black.ttf")
     a.add_argument("--logo", default="../app/assets/icone/icone.png")
     x = a.parse_args()
+    FICHIER_POLICE = x.police
     os.makedirs(x.sortie, exist_ok=True)
     calage = json.load(open(os.path.join(x.entree, "calage.json")))
     script = json.load(open(f"projets/{x.projet}/script.json", encoding="utf-8"))
     tmp = os.path.join(x.sortie, "tmp")
     os.makedirs(tmp, exist_ok=True)
+    ips = calage["ips"]
+    marge = calage.get("marge", 0)
 
-    # 1. plans 3D bout à bout, dans l'ordre
-    ordre = {p["id"]: i for i, p in enumerate(calage["plans"])}
-    segs = sorted(glob.glob(os.path.join(x.segments, "**", "seg_*.mp4"), recursive=True),
-                  key=lambda f: (ordre[re.search(r"seg_(p\d+)_", f).group(1)], int(re.search(r"_(\d+)\.mp4$", f).group(1))))
-    liste = os.path.join(tmp, "liste.txt")
-    open(liste, "w").write("".join(f"file '{os.path.abspath(s)}'\n" for s in segs))
-    sh("ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", liste, "-c", "copy", os.path.join(tmp, "plans.mp4"))
+    # 1. un clip par plan (ses morceaux bout à bout)
+    clips = []
+    for p in calage["plans"]:
+        segs = sorted(glob.glob(os.path.join(x.segments, "**", f"seg_{p['id']}_*.mp4"), recursive=True),
+                      key=lambda s: int(re.search(r"_(\d+)\.mp4$", s).group(1)))
+        liste = os.path.join(tmp, f"liste_{p['id']}.txt")
+        open(liste, "w").write("".join(f"file '{os.path.abspath(s)}'\n" for s in segs))
+        clip = os.path.join(tmp, f"clip_{p['id']}.mp4")
+        sh("ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", liste, "-c", "copy", clip)
+        clips.append(clip)
+    lw, lh = _taille(clips[0])
 
-    # 2. carton de fin (1,6 s)
+    # 2. carton de fin, à la taille des plans
     carton(os.path.join(tmp, "carton.png"), x.logo, x.police)
-    sh("ffmpeg", "-y", "-v", "error", "-loop", "1", "-framerate", str(IPS), "-t", str(calage["carton_s"]),
-       "-i", os.path.join(tmp, "carton.png"), "-vf", f"scale=540:960,fade=in:0:8,format=yuv420p",
+    sh("ffmpeg", "-y", "-v", "error", "-loop", "1", "-framerate", str(ips), "-t", str(calage["carton_s"] + 0.5),
+       "-i", os.path.join(tmp, "carton.png"), "-vf", f"scale={lw}:{lh},format=yuv420p",
        "-c:v", "libx264", "-crf", "12", os.path.join(tmp, "carton.mp4"))
-    open(liste, "w").write(f"file '{os.path.abspath(os.path.join(tmp, 'plans.mp4'))}'\nfile '{os.path.abspath(os.path.join(tmp, 'carton.mp4'))}'\n")
-    sh("ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", liste, "-c:v", "libx264", "-crf", "12",
-       "-pix_fmt", "yuv420p", os.path.join(tmp, "image.mp4"))
 
-    # 3. sous-titres + agrandissement 1080 × 1920
-    ass = os.path.join(tmp, "mots.ass")
-    sous_titres(calage, script, ass, lire_ancres(x.segments))
+    # 3. enchaînement par fondus (chaque plan a « marge » images de plus : la voix reste calée)
+    defs = {p["id"]: p for p in script["plans"]}
+    entrees, filtre, prec = [], [], "0:v"
+    for c in clips + [os.path.join(tmp, "carton.mp4")]:
+        entrees += ["-i", c]
+    for k in range(1, len(clips) + 1):
+        if k < len(clips):
+            p = calage["plans"][k]
+            tr = defs.get(p["id"], {}).get("transition", {"type": "fade", "duree": 0.2})
+            coupe = p["debut_image"] / ips
+        else:
+            tr = {"type": "fade", "duree": 0.3}
+            coupe = calage["total_images"] / ips
+        duree = min(tr["duree"], max(0.04, (marge - 1) / ips)) if marge else 0.04
+        sortie = f"x{k}"
+        filtre.append(f"[{prec}][{k}:v]xfade=transition={tr['type']}:duration={duree:.3f}:offset={coupe:.3f}[{sortie}]")
+        prec = sortie
+    total = calage["total_images"] / ips + calage["carton_s"]
+    sh("ffmpeg", "-y", "-v", "error", *entrees, "-filter_complex", ";".join(filtre), "-map", f"[{prec}]",
+       "-t", f"{total:.3f}", "-c:v", "libx264", "-crf", "12", "-pix_fmt", "yuv420p", os.path.join(tmp, "image.mp4"))
+
+    # 4. habillage (sous-titres, légendes, infographies) + bruitages
+    ass = os.path.join(tmp, "habillage.ass")
+    indices = habillage(calage, script, ass, lire_ancres(x.segments))
+    sfx = os.path.join(tmp, "bruitages.wav")
+    effets.piste(indices, total, sfx)
     dossier_police = os.path.dirname(os.path.abspath(x.police))
-    total = calage["total_images"] / IPS + calage["carton_s"]
 
-    # 4. son : voix + musique discrète, qui baisse sous la voix
+    # 5. son : voix + musique (baisse sous la voix) + bruitages ; image : 1080 × 1920, vignettage léger
     voix = os.path.join(x.entree, "voix.wav")
     mus = os.path.join(tmp, "musique.mp3")
     credit = musique(mus, total)
     final = os.path.join(x.sortie, f"{x.projet}.mp4")
-    vf = (f"scale={L}:{H}:flags=lanczos,unsharp=5:5:0.6,"
+    vf = (f"scale={L}:{H}:flags=lanczos,unsharp=5:5:0.5,vignette=PI/6,eq=saturation=1.06,"
           f"subtitles={ass}:fontsdir={dossier_police}")
     if credit:
-        filtre = (f"[1:a]apad,atrim=0:{total:.2f},asplit=2[v1][v2];"
-                  f"[2:a]atrim=0:{total:.2f},volume=0.22,afade=t=out:st={total - 1.2:.2f}:d=1.2[m];"
+        filtre = (f"[1:a]aresample=44100,apad,atrim=0:{total:.2f},asplit=2[v1][v2];"
+                  f"[3:a]aresample=44100,atrim=0:{total:.2f},volume=0.2,afade=t=out:st={total - 1.2:.2f}:d=1.2[m];"
                   f"[m][v1]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[md];"
-                  f"[md][v2]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.0[a]")
-        sh("ffmpeg", "-y", "-v", "error", "-i", os.path.join(tmp, "image.mp4"), "-i", voix, "-i", mus,
-           "-filter_complex", f"[0:v]{vf}[vo];" + filtre, "-map", "[vo]", "-map", "[a]", "-c:v", "libx264", "-preset", "slow",
-           "-crf", "17", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",
-           "-t", f"{total:.2f}", final)
+                  f"[2:a]aresample=44100,volume=0.6[fx];"
+                  f"[md][v2][fx]amix=inputs=3:normalize=0,loudnorm=I=-14:TP=-1.0[a]")
+        sons = ["-i", voix, "-i", sfx, "-i", mus]
     else:
-        sh("ffmpeg", "-y", "-v", "error", "-i", os.path.join(tmp, "image.mp4"), "-i", voix, "-vf", vf,
-           "-af", f"apad,atrim=0:{total:.2f},loudnorm=I=-14:TP=-1.0", "-c:v", "libx264", "-preset", "slow", "-crf", "17",
-           "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-t", f"{total:.2f}", final)
-    # description + miniatures de contrôle
+        filtre = (f"[1:a]aresample=44100,apad,atrim=0:{total:.2f}[v];[2:a]aresample=44100,volume=0.6[fx];"
+                  f"[v][fx]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.0[a]")
+        sons = ["-i", voix, "-i", sfx]
+    sh("ffmpeg", "-y", "-v", "error", "-i", os.path.join(tmp, "image.mp4"), *sons,
+       "-filter_complex", f"[0:v]{vf}[vo];" + filtre, "-map", "[vo]", "-map", "[a]", "-c:v", "libx264", "-preset", "slow",
+       "-crf", "17", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",
+       "-t", f"{total:.2f}", final)
     desc = script.get("description", "") + ("\n\n" + credit if credit else "")
     open(os.path.join(x.sortie, "description.txt"), "w", encoding="utf-8").write(desc + "\n")
     sh("ffmpeg", "-y", "-v", "error", "-i", final, "-vf", f"fps=12/{total:.2f},scale=216:384,tile=6x2",
