@@ -1,0 +1,18 @@
+{
+  "titre": "This animal turns its cells into glass",
+  "fiche": "Biologie : des tardigrades transforment leurs cellules en état proche du verre (Nature, 02/12/2026)",
+  "langue": "en",
+  "plans": [
+    {"id": "p1", "texte": "This tiny animal can turn its own cells into glass…", "mots_cles": ["glass"]},
+    {"id": "p2", "texte": "…and come back to life years later.", "mots_cles": ["life"]},
+    {"id": "p3", "texte": "Meet the tardigrade. Half a millimeter long, eight stubby legs, and almost impossible to kill.", "mots_cles": ["tardigrade", "impossible"], "etiquette": "0.5 mm"},
+    {"id": "p4", "texte": "Dry it out, and it pulls in its legs and curls into a hard little ball called a tun.", "mots_cles": ["tun"]},
+    {"id": "p5", "texte": "Then it just waits. No moving. No eating. For years.", "mots_cles": ["years"]},
+    {"id": "p6", "texte": "Now, scientists in Vienna have looked inside those dried-out cells, almost down to the atoms.", "mots_cles": ["Vienna", "atoms"]},
+    {"id": "p7", "texte": "As the water leaves, the cells pack tighter and tighter, until their insides behave almost like glass.", "mots_cles": ["glass"], "etiquette": "glass-like"},
+    {"id": "p8", "texte": "Even the tiny machines that build proteins shut down.", "mots_cles": ["shut", "down"]},
+    {"id": "p9", "texte": "But add a single drop of water…", "mots_cles": ["water"]},
+    {"id": "p10", "texte": "…the machines restart, and the tardigrade simply walks away.", "mots_cles": ["walks", "away"]}
+  ],
+  "description": "This tiny animal can turn its own cells into glass… and come back to life. 🧪 A new study from Vienna looked inside dried-out tardigrade cells and found their insides behave almost like glass. Found on NovaSTEM, the free app for the latest science news. #science #tardigrade #biology #shorts"
+}

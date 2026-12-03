@@ -1,0 +1,58 @@
+# Vidéos 3D NovaSTEM (format vertical, anglais). Gratuit : serveurs GitHub, logiciels libres, aucune clé.
+# Les résultats (extraits de voix, images du storyboard, vidéo finale) sont déposés sur la branche
+# « rendus-video », dossier video3d/<projet>/ : téléchargeables depuis GitHub (bouton « Download raw file »).
+name: Vidéo 3D
+
+on:
+  workflow_dispatch:
+    inputs:
+      projet:
+        description: "Projet (dossier video3d/projets/<projet>)"
+        default: "tardigrade"
+      etape:
+        description: "voix = test des voix ; storyboard = une image par plan ; complet = la vidéo"
+        default: "voix"
+      voix:
+        description: "Moteur de voix pour « complet » (ex. edge:en-US-AndrewMultilingualNeural)"
+        default: "edge:en-US-AndrewMultilingualNeural"
+
+permissions:
+  contents: write
+
+jobs:
+  voix:
+    if: github.event.inputs.etape == 'voix'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Installer
+        run: |
+          which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          pip install -q edge-tts kokoro-onnx soundfile
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q chatterbox-tts || echo "chatterbox indisponible"
+          cd video3d
+          curl -sSLO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
+          curl -sSLO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
+      - name: Générer les extraits
+        working-directory: video3d
+        run: python voix.py essai --sortie sorties/voix
+      - name: Déposer sur la branche rendus-video
+        run: |
+          set -e
+          mkdir -p /tmp/depot && cp -r video3d/sorties/voix /tmp/depot/
+          git config user.name "video-novastem"; git config user.email "video@novastem.invalid"
+          git fetch origin rendus-video || true
+          if git rev-parse --verify origin/rendus-video >/dev/null 2>&1; then
+            git checkout -B rendus-video origin/rendus-video
+          else
+            git checkout --orphan rendus-video && git rm -rf -q . && echo "Rendus des vidéos 3D" > README.md
+          fi
+          mkdir -p "video3d/${{ github.event.inputs.projet }}"
+          rm -rf "video3d/${{ github.event.inputs.projet }}/voix"
+          cp -r /tmp/depot/voix "video3d/${{ github.event.inputs.projet }}/voix"
+          git add -A && git commit -q -m "Voix : extraits de test (${{ github.event.inputs.projet }})" && git push -q origin rendus-video
