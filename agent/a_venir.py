@@ -795,6 +795,11 @@ def completer(db, client, modele_id, futurs: list[dict], lire_debut_page, conso:
             if not r.get("possible"):
                 continue
             ch = {c: v for c, v in _champs_pratiques(r, e.get("type") or "").items() if v}
+            if not ch.get("pratique"):
+                # 03/12 : sans ligne « En pratique », marquer [] pour ne pas redemander à chaque passage
+                # (Latitude Zéphyr : 2 appels pour rien, journal « infos pratiques ajoutées » trompeur).
+                _modifier(db, e, dict(ch, pratique=[], verifie_le=datetime.now(timezone.utc).isoformat()))
+                continue
             if ch:
                 _modifier(db, e, dict(ch, verifie_le=datetime.now(timezone.utc).isoformat()))
                 n += 1
