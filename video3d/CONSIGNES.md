@@ -38,6 +38,11 @@ Ces règles valent pour **toutes** les vidéos, présentes et futures. Modèle v
 - Police Montserrat Black, blanc avec contour noir, **mots clés en jaune**, petite animation d'apparition.
 - Placés sous le sujet, jamais sur le visage ou l'objet principal.
 
+## Méthode brouillon → finale (validée par Maxime)
+1. **Brouillon** (`qualite = brouillon`, ≈ 1 h 15) : Claude l'envoie à Maxime, qui le valide ou demande des retouches.
+2. **Finale** (`qualite = finale`, ≈ 4-6 h, 1080 × 1920 natif, moins de grain) : lancée **seulement après
+   l'accord explicite de Maxime sur le brouillon**, de préférence le soir. Même contenu, meilleure image.
+
 ## Vérification avant envoi
 - Aperçu de chaque plan avant le rendu complet, puis planche d'images de la vidéo finale.
 - Faits scientifiques vérifiés (pas d'exagération), ton enthousiaste mais exact.
