@@ -124,7 +124,7 @@ jobs:
         run: |
           python rendu.py --projet "$PROJET" --plan ${{ matrix.morceau.plan }} --images ${{ matrix.morceau.images }} \
             --debut ${{ matrix.morceau.debut }} --fin ${{ matrix.morceau.fin }} --sortie /tmp/rendu \
-            --echantillons ${{ github.event.inputs.qualite == 'finale' && 64 || 24 }} \
+            --echantillons ${{ github.event.inputs.qualite == 'finale' && 40 || 24 }} \
             --resolution ${{ github.event.inputs.qualite == 'finale' && 150 || 75 }} 2>&1 | grep -E "Saved|Error|Traceback" || true
           ls /tmp/rendu/${{ matrix.morceau.plan }} | wc -l
           D=$(printf "%04d" ${{ matrix.morceau.debut }})
