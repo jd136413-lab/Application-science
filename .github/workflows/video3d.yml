@@ -46,6 +46,7 @@ jobs:
           set -e
           mkdir -p /tmp/depot && cp -r video3d/sorties/voix /tmp/depot/
           git config user.name "video-novastem"; git config user.email "video@novastem.invalid"
+          git clean -fdxq                      # rien d'autre que les résultats (pas les modèles de voix)
           git fetch origin rendus-video || true
           if git rev-parse --verify origin/rendus-video >/dev/null 2>&1; then
             git checkout -B rendus-video origin/rendus-video
