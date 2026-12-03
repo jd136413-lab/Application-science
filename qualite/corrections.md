@@ -121,3 +121,9 @@ refusé à la tâche ce soir (voir propositions).
 | Encadré creux : une constante ou un décompte de catégories pris pour un résultat (« 0 K \| Zéro absolu… » et « 2 voies » ce matin, « 2 tissus » le 02/12 matin) — récurrent | `fiche_blocs.py` (`chiffre_creux`, aussi pour les cartes À venir) : une valeur dont la description parle du « zéro absolu », ou « 2 à 4 voies / types / sortes / formes / catégories / tissus / familles », est retirée. Essai sur les chiffres en base (fiches et cartes) : 3 retirés, les 3 visés. Aucune ligne de consigne. | à mesurer (prochains passages) |
 | Fiche photonique : « silicium nitrure » (anglicisme), « 25 mdB », chapô « fourchette très large » | 3 remplacements de texte en base via `corrections_texte.json` + `corriger-cartes.yml` | appliqué (3/3) |
 
+
+## 03/12/2026 · soir (suivi automatique)
+
+| Défaut visé | Correction | Effet mesuré |
+|---|---|---|
+| Carte À venir « complétée » à chaque passage sans recevoir de ligne « En pratique » (Latitude Zéphyr : 03/12 matin et soir ; journal « infos pratiques ajoutées » trompeur, appels payants pour rien) — 2 passages | `a_venir.py` (`completer_pratique`) : si la réponse ne donne aucune ligne « En pratique », la carte est marquée `pratique = []` (même marque que « lignes retirées exprès ») et n'est plus redemandée ; le journal ne dit plus « ajoutées » à tort. Aucune ligne de consigne. | à mesurer (la carte Latitude ne doit plus revenir dans le journal) |

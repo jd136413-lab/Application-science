@@ -63,6 +63,13 @@
 
 ## Idées d'amélioration de l'application (justifiées par les données)
 
+- **nouveau (03/12 soir)** — **Chapô plus affirmatif que la fiche** : fiche dengue : le chapô dit « des moustiques
+  porteurs de Wolbachia **ont fait nettement reculer** la dengue », alors que le paragraphe « Wolbachia explique-t-elle à
+  coup sûr la baisse ? » répond « Pas encore ». Même tendance le 02/12 (batterie, chapô publicitaire). Idée sans consigne
+  nouvelle : quand la fiche a un bloc `cause_ou_lien`, alerte au relecteur si le chapô emploie un verbe de cause
+  (« fait reculer », « réduit », « guérit », « provoque ») sans « serait / semble / est associé ». À reconsidérer si le
+  défaut revient au prochain passage (une seule fiche ce soir).
+
 - **nouveau (03/12 matin)** — **Titres de cartes À venir sans nom** : « Fusées : une jeune entreprise teste son premier
   petit lanceur » (Latitude, Zéphyr), « une jeune entreprise chinoise teste sa nouvelle fusée » (Gravity-2), « la Chine
   teste une nouvelle fusée privée » (Hyperbola-3), « une entreprise américaine » (01/12 soir). Le lecteur ne peut pas

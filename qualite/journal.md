@@ -1,5 +1,33 @@
 # Journal qualité (un passage par section, le plus récent en haut)
 
+## 03/12/2026 · soir (18h20)
+
+- Run 47161255654 (succès, 19 min) · 4 fiches (3 Sciences : carnets de Gödel 2★, paclitaxel dans le tabac 3★, Wolbachia
+  et dengue 3★ ; 1 Technologies : lunettes Specs de Snap 1★), 2 ignorées (essaim de 300 drones simulés, réacteur San'ao :
+  « none »), 2 doublons écartés (Gaia, Dimorphos : sources ajoutées aux fiches existantes), 0 erreur · 5 articles trop
+  courts ou illisibles, 8 sujets en attente d'une version lisible · 0 nouvelle carte À venir, 0 résumé à blocs · coût
+  **0,0553 $** (normal). Budget de décembre : **0,35 $** sur 2,30 $ (rythme visé 0,20 $ : au-dessus, déjà en propositions).
+  Sources injoignables : bioRxiv, USGS, BMJ, Microsoft News.
+- Fiches : moyenne **8,13/10** (8,25 · 8,25 · 8,25 · 7,75), contre 7,56 ce matin ; moyenne glissante sur 6 passages :
+  **7,80** (Exactitude 2,41 · Clarté 1,55 · Questions 1,30 · Chiffres 0,70 · Limites 0,58 · Économie 0,77 · Titre 0,49).
+  Ex aequo en tête : Gödel, Snap, paclitaxel (8,25). Moins bonne : dengue (7,75 : chapô affirmatif alors que le lien
+  causal n'est « pas encore » établi, durées confuses « plus de cinq ans » / 2023-2024 / « 7 ans »).
+- Cartes À venir : rien à noter (aucune carte réécrite). La carte Latitude Zéphyr est « complétée » à chaque passage sans
+  rien recevoir (journal « infos pratiques ajoutées » trompeur, 2 appels pour rien) → corrigé dans le programme.
+- Équilibre : 3 Sciences + 1 Technologies ; 4 articles laissés de côté (famille au plafond : laser Aalyria, laser 1 Tbit/s
+  AIRCAS — 2e fois —, extraction du lithium, robots biohybrides), tous 2★. Aucun sujet à 3★ ou plus manqué. Pas de doublon
+  publié.
+- Images : **0 sur 4** (aucune image de communiqué ni de vidéo ; 1 vidéo CNRS refusée à juste titre).
+- Effet de la correction de ce matin (chiffres creux dans l'encadré) : plus de « 2 voies » ni de « 0 K » ; reste un chiffre
+  vague (« 7 ans | Présence élevée de la bactérie ») : =/+, à confirmer.
+- Limites : 4 fiches sur 4 ont un bloc (2e passage de suite, +) ; mais une limite = info pratique (Snap) et une limite qui
+  redit le chapô (Gödel ; tardigrades et photonique ce matin : récurrent, déjà en propositions).
+- À revérifier : Gödel « en 1966, face à Paul Cohen » (Cohen démontre l'indépendance en 1963) — pas corrigé faute de source lue.
+- Exactitude : sources non lues (lecture web refusée faute d'autorisation ; repo privé `novastem-suivi` non ouvert à la tâche).
+  Notée sur la cohérence interne.
+- Taille des consignes : inchangée (21 023 · 3 364 · 4 472 · 1 215 car.) ; rien ajouté ce soir.
+- Fait : 1 correction mineure dans le programme (`a_venir.py`, 5 lignes, aucune ligne de consigne) ; 1 proposition ajoutée.
+
 ## 03/12/2026 · matin (8h20)
 
 - Run 47057132498 (succès, 22 min) · 4 fiches (2 Sciences : sulfure de bismuth 2★, tardigrades 2★ ; 2 Technologies :
