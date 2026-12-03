@@ -1,5 +1,5 @@
 # Vidéos 3D NovaSTEM (format vertical, anglais). Gratuit : serveurs GitHub, logiciels libres, aucune clé.
-# Les résultats (extraits de voix, images du storyboard, vidéo finale) sont déposés sur la branche
+# Les résultats (extraits de voix, vidéo finale, aperçu, description) sont déposés sur la branche
 # « rendus-video », dossier video3d/<projet>/ : téléchargeables depuis GitHub (bouton « Download raw file »).
 name: Vidéo 3D
 
@@ -10,16 +10,23 @@ on:
         description: "Projet (dossier video3d/projets/<projet>)"
         default: "tardigrade"
       etape:
-        description: "voix = test des voix ; storyboard = une image par plan ; complet = la vidéo"
-        default: "voix"
+        description: "voix = test des voix ; complet = la vidéo"
+        default: "complet"
       voix:
-        description: "Moteur de voix pour « complet » (ex. edge:en-US-AndrewMultilingualNeural)"
+        description: "Moteur de voix pour « complet » (ex. edge:en-US-AndrewMultilingualNeural, chatterbox:0.55, kokoro:am_michael)"
         default: "edge:en-US-AndrewMultilingualNeural"
+      echantillons:
+        description: "Qualité du rendu 3D (échantillons Cycles)"
+        default: "24"
 
 permissions:
   contents: write
 
+env:
+  PROJET: ${{ github.event.inputs.projet }}
+
 jobs:
+  # ------------------------------------------------------------------ test des voix
   voix:
     if: github.event.inputs.etape == 'voix'
     runs-on: ubuntu-latest
@@ -43,17 +50,110 @@ jobs:
         run: python voix.py essai --sortie sorties/voix
       - name: Déposer sur la branche rendus-video
         run: |
-          set -e
-          mkdir -p /tmp/depot && cp -r video3d/sorties/voix /tmp/depot/
-          git config user.name "video-novastem"; git config user.email "video@novastem.invalid"
-          git clean -fdxq                      # rien d'autre que les résultats (pas les modèles de voix)
-          git fetch origin rendus-video || true
-          if git rev-parse --verify origin/rendus-video >/dev/null 2>&1; then
-            git checkout -B rendus-video origin/rendus-video
-          else
-            git checkout --orphan rendus-video && git rm -rf -q . && echo "Rendus des vidéos 3D" > README.md
+          bash video3d/deposer.sh video3d/sorties/voix voix "Voix - extraits de test"
+
+  # ------------------------------------------------------------------ 1. voix + calage + découpage
+  preparer:
+    if: github.event.inputs.etape == 'complet'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    outputs:
+      morceaux: ${{ steps.m.outputs.morceaux }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Installer
+        run: |
+          which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          pip install -q edge-tts kokoro-onnx soundfile faster-whisper
+          if [[ "${{ github.event.inputs.voix }}" == chatterbox* ]]; then
+            pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q chatterbox-tts
           fi
-          mkdir -p "video3d/${{ github.event.inputs.projet }}"
-          rm -rf "video3d/${{ github.event.inputs.projet }}/voix"
-          cp -r /tmp/depot/voix "video3d/${{ github.event.inputs.projet }}/voix"
-          git add -A && git commit -q -m "Voix : extraits de test (${{ github.event.inputs.projet }})" && git push -q origin rendus-video
+          if [[ "${{ github.event.inputs.voix }}" == kokoro* ]]; then
+            cd video3d
+            curl -sSLO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
+            curl -sSLO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
+          fi
+      - name: Voix et calage
+        working-directory: video3d
+        run: python preparer.py --projet "$PROJET" --voix "${{ github.event.inputs.voix }}" --sortie sorties
+      - id: m
+        run: echo "morceaux=$(cat video3d/sorties/morceaux.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preparation
+          path: |
+            video3d/sorties/voix.wav
+            video3d/sorties/calage.json
+
+  # ------------------------------------------------------------------ 2. rendu 3D, réparti sur plusieurs serveurs
+  rendre:
+    needs: preparer
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        morceau: ${{ fromJson(needs.preparer.outputs.morceaux) }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Installer Blender (module Python)
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libxrender1 libxi6 libxkbcommon0 libsm6 libgl1 libegl1
+          pip install -q bpy==5.3.0
+      - name: Rendu ${{ matrix.morceau.plan }} (${{ matrix.morceau.debut }}–${{ matrix.morceau.fin }})
+        working-directory: video3d/blender
+        run: |
+          python rendu.py --projet "$PROJET" --plan ${{ matrix.morceau.plan }} --images ${{ matrix.morceau.images }} \
+            --debut ${{ matrix.morceau.debut }} --fin ${{ matrix.morceau.fin }} --sortie /tmp/rendu \
+            --echantillons ${{ github.event.inputs.echantillons }} 2>&1 | grep -E "Saved|Error|Traceback" || true
+          ls /tmp/rendu/${{ matrix.morceau.plan }} | wc -l
+          D=$(printf "%04d" ${{ matrix.morceau.debut }})
+          ffmpeg -y -v error -framerate 30 -start_number ${{ matrix.morceau.debut }} -i /tmp/rendu/${{ matrix.morceau.plan }}/f_%04d.png \
+            -c:v libx264 -crf 12 -pix_fmt yuv420p /tmp/seg_${{ matrix.morceau.plan }}_$D.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seg-${{ matrix.morceau.plan }}-${{ matrix.morceau.debut }}
+          path: /tmp/seg_*.mp4
+          retention-days: 3
+
+  # ------------------------------------------------------------------ 3. montage
+  monter:
+    needs: [preparer, rendre]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Installer
+        run: |
+          which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          pip install -q requests pillow
+          curl -sSL -o video3d/Montserrat-Black.ttf https://github.com/JulietaUla/Montserrat/raw/master/fonts/ttf/Montserrat-Black.ttf
+      - uses: actions/download-artifact@v4
+        with:
+          name: preparation
+          path: video3d/sorties
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: seg-*
+          path: video3d/segments
+      - name: Monter
+        working-directory: video3d
+        run: python monter.py --projet "$PROJET" --entree sorties --segments segments --sortie sorties/final --police Montserrat-Black.ttf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video-finale
+          path: video3d/sorties/final/*.*
+      - name: Déposer sur la branche rendus-video
+        run: |
+          cp video3d/sorties/calage.json video3d/sorties/final/
+          bash video3d/deposer.sh video3d/sorties/final final "Video - $PROJET"

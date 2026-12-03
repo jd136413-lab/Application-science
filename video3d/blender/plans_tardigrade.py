@@ -65,7 +65,7 @@ def plan_p2(n):
     t.verre(1, 1.0)
     t.verre(int(n * 0.55), 0.0)
     t.marcher(int(n * 0.45), n, vitesse=1.1)
-    cam, vise = camera((0.76, -2.47, 0.53), (0.1, 0, 0.18), focale=44, flou=True, ouverture=0.45)
+    cam, vise = camera((0.76, -2.47, 0.53), (0.1, 0, 0.18), focale=34, flou=True, ouverture=0.45)
     # légère orbite
     for i, f in enumerate((1, n)):
         a = math.radians(-70 + 25 * i)
@@ -80,7 +80,7 @@ def plan_p3(n):
     decor_mousse(graine=7)
     t = Tardigrade(position=(-0.55, 0.0, 0.05))
     t.marcher(1, n, vitesse=1.0, avance=0.75)
-    cam, vise = camera((0.00, -2.66, 0.45), (0, 0, 0.18), focale=44, flou=True, ouverture=0.45)
+    cam, vise = camera((0.00, -2.66, 0.45), (0, 0, 0.18), focale=34, flou=True, ouverture=0.45)
     cle(cam, "location", Vector((-0.76, -2.66, 0.45)), 1, "LINEAR")
     cle(cam, "location", Vector((0.57, -2.66, 0.45)), n, "LINEAR")
     vise.parent = t.obj
@@ -168,23 +168,28 @@ def mat_cellules(nom="Cellules", couleur=(0.92, 0.74, 0.56), echelle=9.0):
     b.inputs["Coat Weight"].default_value = 0.3
     tc = n.new("ShaderNodeTexCoord")
     vor = n.new("ShaderNodeTexVoronoi")
-    vor.feature = "DISTANCE_TO_EDGE"
+    vor.feature = "F1"
     vor.inputs["Scale"].default_value = echelle
     vor.name = "Vor"
     l.new(tc.outputs["Object"], vor.inputs["Vector"])
     courbe = n.new("ShaderNodeMapRange")
     courbe.inputs["From Min"].default_value = 0.0
-    courbe.inputs["From Max"].default_value = 0.12
+    courbe.inputs["From Max"].default_value = 0.95
+    courbe.inputs["To Min"].default_value = 1.0
+    courbe.inputs["To Max"].default_value = 0.0
+    courbe.interpolation_type = "SMOOTHERSTEP"
     l.new(vor.outputs["Distance"], courbe.inputs["Value"])
     disp = n.new("ShaderNodeDisplacement")
-    disp.inputs["Scale"].default_value = 0.08
+    disp.inputs["Scale"].default_value = 0.07
     disp.name = "Relief"
     l.new(courbe.outputs["Result"], disp.inputs["Height"])
     l.new(disp.outputs["Displacement"], n["Material Output"].inputs["Displacement"])
-    m.displacement_method = "BOTH"
+    m.displacement_method = "BUMP"
     # bords plus sombres
     ramp = n.new("ShaderNodeValToRGB")
-    ramp.color_ramp.elements[0].color = (couleur[0] * 0.45, couleur[1] * 0.35, couleur[2] * 0.3, 1)
+    ramp.color_ramp.elements[0].color = (couleur[0] * 0.6, couleur[1] * 0.45, couleur[2] * 0.38, 1)
+    ramp.color_ramp.elements[0].position = 0.0
+    ramp.color_ramp.elements[1].position = 0.45
     ramp.color_ramp.elements[1].color = (*couleur, 1)
     l.new(courbe.outputs["Result"], ramp.inputs["Fac"])
     l.new(ramp.outputs["Color"], b.inputs["Base Color"])
