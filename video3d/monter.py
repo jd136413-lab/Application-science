@@ -96,13 +96,16 @@ def _lisser(points, rayon=7):
 # ----------------------------------------------------------------------------- sous-titres karaoké
 def _paquets(mots):
     """Groupes de 3 à 6 mots, coupés aux fins de phrase ; jamais un mot isolé en fin de phrase."""
+    def finit(i):           # fin de phrase, ou dernier mot d'un plan (les plans sont des phrases ou des morceaux de phrase)
+        return mots[i]["mot"].endswith((".", "…", "?", "!")) or (i + 1 < len(mots) and mots[i + 1]["plan"] != mots[i]["plan"])
+
     paquets, cur = [], []
     for i, m in enumerate(mots):
         cur.append(m)
         lettres = sum(len(x["mot"]) + 1 for x in cur)
-        fin_phrase = m["mot"].endswith((".", "…", "?", "!"))
+        fin_phrase = finit(i)
         virgule = m["mot"].endswith(",") and len(cur) >= 3
-        suivant_finit = i + 1 < len(mots) and mots[i + 1]["mot"].endswith((".", "…", "?", "!"))
+        suivant_finit = i + 1 < len(mots) and finit(i + 1)
         if fin_phrase or virgule or ((len(cur) >= 6 or lettres >= 30) and not (suivant_finit and len(cur) < 7)):
             paquets.append(cur)
             cur = []

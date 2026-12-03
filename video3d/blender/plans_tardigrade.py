@@ -250,7 +250,7 @@ def plan_p6(n):
     # plongée : la caméra descend vers la surface, en tournant
     cam, vise = camera((0, -0.4, 3.2), (0, 0, 0), focale=35, flou=True, ouverture=4.0)
     cle(cam, "location", Vector((0.0, -0.4, 3.2)), 1)
-    cle(cam, "location", Vector((0.25, -0.15, 0.55)), n)
+    cle(cam, "location", Vector((0.25, -0.15, 0.85)), n)      # on reste assez loin pour voir les cellules jusqu'au bout
     vor = m.node_tree.nodes["Vor"].inputs["Scale"]
     vor.default_value = 30
     vor.keyframe_insert("default_value", frame=1)
@@ -486,6 +486,9 @@ def scene_cellule(n, plan):
         bpy.context.scene.collection.objects.link(o)
         dep = rng.uniform(0.37, 0.66)
         sortie = (base.normalized() + Vector((rng.gauss(0, 1), rng.gauss(0, 1), rng.gauss(0, 1))) * 0.3).normalized()
+        if sortie.y < 0.1:        # elles partent vers le fond : aucune ne frôle l'objectif
+            sortie.y = abs(sortie.y) + 0.35
+            sortie.normalize()
         eaux.append((o, base, dep, sortie, Bruit(rng, 1.2), Vector((rng.uniform(0, 6), rng.uniform(0, 6), rng.uniform(0, 6)))))
     for (o, base, dep, sortie, br, r0) in eaux:
         for f in images:
@@ -557,12 +560,21 @@ def scene_cellule(n, plan):
     balai = lumiere("Balai", "AREA", (-4, -3, 1), 0, (1, 1, 1), 0.6, vise)
     for lm in lums + [balai]:
         lm.data.shape = "DISK"          # reflets ronds sur le verre
+    balai.visible_diffuse = False       # le balai ne crée qu'un reflet sur le verre, il n'éclaire pas les objets
+    balai.visible_transmission = False
+    # les lumières de studio n'éclairent pas la bille : pas de grosse tache blanche (reflet) sur le verre
+    sans_bille = bpy.data.collections.new("SansBille")
+    sans_bille.objects.link(bille)
+    sans_bille.collection_objects[0].light_linking.link_state = "EXCLUDE"
+    for lm in lums:
+        lm.light_linking.receiver_collection = sans_bille
     if plan == "p9":           # un reflet qui balaie la bille quand elle devient verre
+        balai.data.size = 0.35
         balai.data.energy = 0
-        balai.data.keyframe_insert("energy", frame=1)
-        balai.data.energy = 1500
-        balai.data.keyframe_insert("energy", frame=max(2, int(n * 0.4)))
-        cle(balai, "location", Vector((-4, -3, 2)), max(2, int(n * 0.4)))
+        balai.data.keyframe_insert("energy", frame=max(2, int(n * 0.35)))
+        balai.data.energy = 400
+        balai.data.keyframe_insert("energy", frame=max(3, int(n * 0.55)))
+        cle(balai, "location", Vector((-4, -3, 2)), max(2, int(n * 0.35)))
         cle(balai, "location", Vector((4, -3, 2)), n)
     return noeuds, chaines, eaux, bille, forme, us
 
