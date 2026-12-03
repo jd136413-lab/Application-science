@@ -129,10 +129,15 @@ CHIFFRE_VAGUE = re.compile(r"(?:des |de |plusieurs |quelques |de nombreux |de no
 # (« 2 protéines | AHR … et HIF-1α », « 2 | statiques et neuromorphiques ») ou l'année de publication.
 PETIT_COMPTE = re.compile(r"^(2|3|4|deux|trois|quatre)(?:\s+[^\d\s][^\d]*)?$", re.I)
 _NOMBRES = {"deux": 2, "trois": 3, "quatre": 4}
+CATEGORIES = re.compile(r"^(?:2|3|4|deux|trois|quatre)\s+(?:voies|types|sortes|formes|catégories|tissus|familles)$", re.I)
 
 
 def chiffre_creux(v: str, sens: str) -> bool:
     if re.fullmatch(r"20\d\d", v) and re.search(r"publi", sens, re.I):
+        return True
+    # 03/12 (suivi qualité) : une constante (« 0 K | Zéro absolu… ») ou un décompte de catégories
+    # (« 2 voies », « 2 tissus », « 3 types ») ne sont pas des résultats.
+    if re.search(r"z[ée]ro absolu", sens, re.I) or CATEGORIES.match(v):
         return True
     m = PETIT_COMPTE.match(v)
     if not m:
