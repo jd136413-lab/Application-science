@@ -9,8 +9,6 @@ import math
 import os
 import re
 
-from voix import lire
-
 IPS = 30
 AVANT = 0.15          # silence au tout début (secondes)
 QUEUE = 1.0           # le dernier plan dure encore un peu après le dernier mot
@@ -23,19 +21,25 @@ def norm(m):
 
 
 def main():
+    """Deux temps, lancés dans deux environnements Python séparés (leurs dépendances se gênent) :
+    --etape voix  (moteur de voix)  puis  --etape caler  (Whisper)."""
     a = argparse.ArgumentParser()
     a.add_argument("--projet", required=True)
-    a.add_argument("--voix", required=True)
+    a.add_argument("--voix")
     a.add_argument("--sortie", required=True)
+    a.add_argument("--etape", choices=["voix", "caler"], required=True)
     x = a.parse_args()
     sc = json.load(open(f"projets/{x.projet}/script.json", encoding="utf-8"))
     os.makedirs(x.sortie, exist_ok=True)
-    texte = " ".join(p["texte"] for p in sc["plans"])
-    brute = os.path.join(x.sortie, "voix_brute.wav")
-    lire(x.voix, texte, brute)
-    # petit silence au début
     voix = os.path.join(x.sortie, "voix.wav")
-    os.system(f'ffmpeg -y -v error -i "{brute}" -af "adelay={int(AVANT * 1000)}:all=1" "{voix}"')
+    if x.etape == "voix":
+        from voix import lire
+        texte = " ".join(p["texte"] for p in sc["plans"])
+        brute = os.path.join(x.sortie, "voix_brute.wav")
+        lire(x.voix, texte, brute)
+        # petit silence au début
+        os.system(f'ffmpeg -y -v error -i "{brute}" -af "adelay={int(AVANT * 1000)}:all=1" "{voix}"')
+        return
 
     # calage : Whisper donne l'heure de chaque mot prononcé
     from faster_whisper import WhisperModel

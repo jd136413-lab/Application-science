@@ -14,7 +14,7 @@ on:
         default: "complet"
       voix:
         description: "Moteur de voix pour « complet » (ex. edge:en-US-AndrewMultilingualNeural, chatterbox:0.55, kokoro:am_michael)"
-        default: "edge:en-US-AndrewMultilingualNeural"
+        default: "chatterbox:0.55"
       echantillons:
         description: "Qualité du rendu 3D (échantillons Cycles)"
         default: "24"
@@ -67,18 +67,26 @@ jobs:
       - name: Installer
         run: |
           which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
-          pip install -q edge-tts kokoro-onnx soundfile faster-whisper
-          if [[ "${{ github.event.inputs.voix }}" == chatterbox* ]]; then
+          V="${{ github.event.inputs.voix }}"
+          if [[ "$V" == chatterbox* ]]; then
             pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q chatterbox-tts
-          fi
-          if [[ "${{ github.event.inputs.voix }}" == kokoro* ]]; then
+          elif [[ "$V" == kokoro* ]]; then
+            pip install -q kokoro-onnx soundfile
             cd video3d
             curl -sSLO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
             curl -sSLO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
+          else
+            pip install -q edge-tts
           fi
-      - name: Voix et calage
+          python -m venv /tmp/fw && /tmp/fw/bin/pip install -q faster-whisper
+      - name: Voix
+        timeout-minutes: 20
         working-directory: video3d
-        run: python preparer.py --projet "$PROJET" --voix "${{ github.event.inputs.voix }}" --sortie sorties
+        run: python preparer.py --etape voix --projet "$PROJET" --voix "${{ github.event.inputs.voix }}" --sortie sorties
+      - name: Calage des mots
+        timeout-minutes: 15
+        working-directory: video3d
+        run: /tmp/fw/bin/python preparer.py --etape caler --projet "$PROJET" --sortie sorties
       - id: m
         run: echo "morceaux=$(cat video3d/sorties/morceaux.json)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4

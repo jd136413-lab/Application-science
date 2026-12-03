@@ -33,11 +33,21 @@ def lire(moteur: str, texte: str, sortie: str) -> None:
         asyncio.run(edge_tts.Communicate(texte, param or "en-US-AndrewMultilingualNeural", rate="+6%").save(mp3))
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", mp3, "-ar", "44100", "-ac", "1", sortie], check=True)
     elif nom == "chatterbox":
+        # phrase par phrase (Chatterbox coupe parfois la fin des textes longs), puis recollage
+        import re
+        import torch
         import torchaudio
         from chatterbox.tts import ChatterboxTTS
-        m = ChatterboxTTS.from_pretrained(device="cpu")
-        wav = m.generate(texte, exaggeration=float(param or 0.55), cfg_weight=0.45)
-        torchaudio.save(sortie, wav, m.sr)
+        global _CB
+        if "_CB" not in globals():
+            _CB = ChatterboxTTS.from_pretrained(device="cpu")
+        torch.manual_seed(7)
+        phrases = [p.strip() for p in re.split(r"(?<=[.!?…])\s+", texte) if p.strip()]
+        morceaux = []
+        for ph in phrases:
+            w = _CB.generate(ph, exaggeration=float(param or 0.55), cfg_weight=0.45)
+            morceaux += [w, torch.zeros(1, int(_CB.sr * (0.08 if ph.endswith("…") else 0.14)))]
+        torchaudio.save(sortie, torch.cat(morceaux, dim=1), _CB.sr)
     elif nom == "kokoro":
         import soundfile as sf
         from kokoro_onnx import Kokoro
