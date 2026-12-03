@@ -26,7 +26,7 @@
 - Exactitude : sources non lues (lecture web refusée faute d'autorisation ; repo privé `novastem-suivi` non ouvert à la tâche).
   Notée sur la cohérence interne.
 - Taille des consignes : inchangée (21 023 · 3 364 · 4 472 · 1 215 car.) ; rien ajouté ce soir.
-- Fait : 1 correction mineure dans le programme (`a_venir.py`, 5 lignes, aucune ligne de consigne) ; 1 proposition ajoutée.
+- Fait : 1 correction mineure dans le programme (`a_venir.py`, 5 lignes, vérification verte « 2 issues found », fusion en squash, aucune ligne de consigne) ; 1 proposition ajoutée.
 
 ## 03/12/2026 · matin (8h20)
 
