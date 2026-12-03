@@ -51,7 +51,7 @@
   laisser un 2★ dépasser le plafond quand le seul autre candidat est à 1★ (aujourd'hui l'exception commence à 3★).
   Modifie la sélection (équilibre des domaines) : à décider par Maxime. Coût : nul.
 
-- **Secret `SUIVI_TOKEN` à ajouter (toujours absent le 29/11 matin ; repo privé toujours inaccessible à la tâche le 30/11 matin)  — action de Maxime, 2 min, gratuit** —
+- **Secret `SUIVI_TOKEN` à ajouter (toujours absent le 03/12 matin ; repo privé toujours inaccessible à la tâche)  — action de Maxime, 2 min, gratuit** —
   **nouveau (29/11)** : même avec ce secret, la tâche programmée du suivi qualité n'a **pas accès** au repo privé
   `novastem-suivi` (accès refusé : il n'a pas été ajouté à la tâche). À faire aussi : dans une nouvelle conversation sur
   claude.ai, demander d'ajouter les repos `Application-science` ET `novastem-suivi` à la tâche de suivi qualité (une tâche
@@ -62,6 +62,13 @@
   Settings → Secrets and variables → Actions → New repository secret, nom exact `SUIVI_TOKEN`.
 
 ## Idées d'amélioration de l'application (justifiées par les données)
+
+- **nouveau (03/12 matin)** — **Titres de cartes À venir sans nom** : « Fusées : une jeune entreprise teste son premier
+  petit lanceur » (Latitude, Zéphyr), « une jeune entreprise chinoise teste sa nouvelle fusée » (Gravity-2), « la Chine
+  teste une nouvelle fusée privée » (Hyperbola-3), « une entreprise américaine » (01/12 soir). Le lecteur ne peut pas
+  distinguer les cartes ni chercher le nom. Idée gratuite, sans consigne : si le titre d'une carte ne contient ni le nom
+  de la fusée ni celui de l'entreprise (donnés par le calendrier), l'ajouter (« Fusées : Latitude teste Zéphyr, son
+  premier petit lanceur »), petit filtre dans `a_venir.py`. Pourrait être la prochaine correction mineure.
 
 - **nouveau (02/12 soir)** — **Cartes À venir : la date-butoir affichée comme une vraie date** : quand le calendrier
   des lancements ne donne qu'un « avant fin décembre 2026 », 12 cartes sur 50 écrivent « La date du 31 décembre 2026
@@ -128,7 +135,7 @@
   hors espace (essais cliniques avec date de résultat, salons tech, éclipses, décisions d'autorisation). Gratuit si
   c'est un tri ; à décider par Maxime (choix éditorial).
 
-- **nouveau (29/11)** — **Fiches sans vraie limite** (**02/12 soir : 2 fiches sur 4 sans aucun bloc « Limites »** : Gaia, sonde échographique du rein ; Limites reste le critère le plus faible, 0,56 en moyenne glissante) : ce matin, la fiche géologie (« la tectonique *aurait* démarré… »,
+- **nouveau (29/11)** — **Fiches sans vraie limite** (**03/12 matin : 4 fiches sur 4 ont un bloc « Limites » après la consigne du 02/12, mais 2 limites répètent le chapô** ; **02/12 soir : 2 fiches sur 4 sans aucun bloc « Limites »** : Gaia, sonde échographique du rein ; Limites reste le critère le plus faible, 0,56 en moyenne glissante) : ce matin, la fiche géologie (« la tectonique *aurait* démarré… »,
   étude qui dit « may have ») n'a aucun bloc « Limites », et la seule limite de la fiche ADN est un projet de l'équipe
   (« L'équipe veut encore augmenter la capacité… », que le programme signale déjà comme « limite générale » mais garde).
   **Récurrent depuis le 29/11 soir** (fiche forêts : seule limite « L'estimation repose sur des données satellitaires »,
@@ -142,7 +149,7 @@
   3e cas (« 6 heures » d'une autre équipe le 30/11 matin ; ce matin « 1 millionième : consommation du cerveau par
   rapport aux IA » dans la fiche des neurones de Princeton, un chiffre général, pas un résultat de l'étude). Idée
   simple, sans allonger la consigne : que le relecteur retire de l'encadré un chiffre qui ne décrit pas l'étude
-  (une ligne à remplacer dans `CONSIGNE_RELECTURE`, pas à ajouter). À valider si le cas revient.
+  (une ligne à remplacer dans `CONSIGNE_RELECTURE`, pas à ajouter). À valider si le cas revient. **03/12 matin** : les constantes (« 0 K, zéro absolu ») et décomptes de catégories (« 2 voies ») sont maintenant retirés par le programme.
 
 - **Corriger aussi le badge des fiches déjà publiées** : `corriger_cartes.py` ne change que les textes ;
   les fiches « Batteries : un nouvel électrolyte… -50 °C » (28/11) et « Prothèses : une main bionique… » (26/11) affichent

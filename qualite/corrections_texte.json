@@ -163,7 +163,7 @@
   "raison": "Fiche photonique : anglicisme « silicium nitrure » (SiN) → « nitrure de silicium »",
   "avant": "silicium nitrure",
   "apres": "nitrure de silicium",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-03",
@@ -171,7 +171,7 @@
   "raison": "Fiche photonique : unité « mdB » (millidécibel) peu lisible",
   "avant": "25 mdB",
   "apres": "0,025 dB",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-03",
@@ -179,6 +179,6 @@
   "raison": "Fiche photonique : chapô maladroit (« fourchette très large »)",
   "avant": ", selon les auteurs, avec une fourchette très large allant de 87 % à 100 %.",
   "apres": ", selon les auteurs (entre 87 % et 100 % selon les mesures).",
-  "fait": false
+  "fait": true
  }
 ]

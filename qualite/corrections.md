@@ -114,3 +114,10 @@ refusé à la tâche ce soir (voir propositions).
 | Limites des cartes À venir qui disent « fondée sur des sources (jugées) peu fiables (ou interprétées) » : statut interne du calendrier des lancements, inquiétant et inutile pour le lecteur (6 cartes sur 50, dont Nebula-1 ce soir) | `fiche_blocs.py` (`limites_finales`) : ce bout de phrase est coupé, la limite reste. 4 lignes, aucune ligne de consigne. Vérification verte. Les 6 cartes en base nettoyées par `corriger-cartes.yml`. | immédiat : 6 cartes corrigées (+) ; à confirmer sur les 4 passages suivants |
 | Corrections de texte (fiches et cartes déjà publiées) | `corriger-cartes.yml` enfin lancé (refusé les 2 passages précédents) : 8 corrections appliquées — Ergo, puce multi-organes, Epsilon S, fiche Nature, New Glenn (préparées avant) ; atomoxétine « non stimulant » (fiche apnée), date du 31 janvier → « avant fin mars 2027 » (Astra), « premier test d'une fusée chinoise privée de cette taille » → phrase exacte sur la Nebula-1 | appliqué (8/8) |
 
+## 03/12/2026 · matin (suivi automatique)
+
+| Défaut visé | Correction | Effet mesuré |
+|---|---|---|
+| Encadré creux : une constante ou un décompte de catégories pris pour un résultat (« 0 K \| Zéro absolu… » et « 2 voies » ce matin, « 2 tissus » le 02/12 matin) — récurrent | `fiche_blocs.py` (`chiffre_creux`, aussi pour les cartes À venir) : une valeur dont la description parle du « zéro absolu », ou « 2 à 4 voies / types / sortes / formes / catégories / tissus / familles », est retirée. Essai sur les chiffres en base (fiches et cartes) : 3 retirés, les 3 visés. Aucune ligne de consigne. | à mesurer (prochains passages) |
+| Fiche photonique : « silicium nitrure » (anglicisme), « 25 mdB », chapô « fourchette très large » | 3 remplacements de texte en base via `corrections_texte.json` + `corriger-cartes.yml` | appliqué (3/3) |
+

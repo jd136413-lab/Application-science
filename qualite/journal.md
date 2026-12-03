@@ -1,5 +1,38 @@
 # Journal qualité (un passage par section, le plus récent en haut)
 
+## 03/12/2026 · matin (8h20)
+
+- Run 47057132498 (succès, 22 min) · 4 fiches (2 Sciences : sulfure de bismuth 2★, tardigrades 2★ ; 2 Technologies :
+  photonique III–V sur nitrure de silicium 1★, drone à bras repliables 1★), 2 ignorées (robotaxi Hyundai, Fujifilm X-T6 :
+  « none »), 3 doublons écartés (Lucid, Euclid, DART : sources ajoutées aux fiches existantes), 0 erreur · 4 articles
+  trop courts, 13 sujets en attente d'une version lisible · 2 nouvelles cartes À venir (Latitude Zéphyr, usine BYD en
+  Hongrie), 1 résumé à blocs (BYD), 3 cartes « source trop pauvre » sans résumé (règle du 02/12 appliquée) · coût
+  **0,0570 $** (normal). Budget de décembre : **0,29 $** sur 2,30 $ (rythme visé 0,17 $ : un peu au-dessus).
+  Sources injoignables : BMJ, USGS, NASASpaceflight.
+- Fiches : moyenne **7,56/10** (9 · 7,5 · 7,5 · 6,25), contre 8,06 hier soir ; moyenne glissante sur 6 passages : **7,79**
+  (Exactitude 2,43 · Clarté 1,55 · Questions 1,30 · Chiffres 0,69 · Limites 0,56 · Économie 0,77 · Titre 0,49).
+  Meilleure : drone (9 : mécanisme clair, comparaison chiffrée, 2 vraies limites). Pire : photonique (6,25 : « silicium
+  nitrure » ×4, « mdB », « CMRR », chapô maladroit → 3 corrections de texte appliquées ; titre ambigu).
+- Carte À venir : BYD Hongrie **8,25/10** (claire, chiffrée ; « première grande usine européenne d'un constructeur
+  chinois » discutable ; « En pratique » vide). Latitude : pas de résumé (source pauvre), titre sans nom ni pays.
+- Équilibre : 2 Sciences + 2 Technologies ; 8 articles laissés de côté (famille au plafond, dont GPT-6.2 cybersécurité,
+  laser 1 Tbit/s, Gemini 4 Live, test NHS d'IA cardiaque) ; tous pré-notés 2★. Aucun sujet à 3★ ou plus manqué. Pas de
+  doublon publié.
+- Images : **1 sur 4** (image de la vidéo officielle du drone, conforme). 10 vidéos refusées à juste titre par la
+  vérification (publicités Samsung, iPhone).
+- Effet de la consigne « 1 à 3 vraies limites » (02/12) : **4 fiches sur 4 ont un bloc « Limites »** (2 sur 4 hier soir) ;
+  Limites **0,75** ce passage (0,56 en glissant) : + , à confirmer. Mais 2 limites sur 5 répètent le chapô ou un
+  paragraphe (tardigrades, photonique).
+- Défauts : **chiffres creux dans l'encadré** (« 2 voies », « 0 K | Zéro absolu » ; « 2 tissus » le 02/12 : récurrent) →
+  corrigé dans le programme ; anglicisme « silicium nitrure » et unité « mdB » (isolés) → corrigés en base ; tardigrades
+  sans encadré malgré l'alerte ; « trois décennies sans eau » à revérifier.
+- Exactitude : sources non lisibles (lecture web refusée faute d'autorisation ; repo `novastem-suivi` toujours refusé à la
+  tâche ; export privé non fait : secret `SUIVI_TOKEN` absent). Notée sur la cohérence interne.
+- Taille des consignes : 21 023 · 3 364 · 4 472 · 1 215 car. (+84 le 02/12, exception validée par Maxime) ; rien ajouté ce matin.
+- Fait : 1 correction mineure dans le programme (`fiche_blocs.py`, 5 lignes, vérification verte, fusion en squash, aucune
+  ligne de consigne) ; `corriger-cartes.yml` lancé (gratuit) : **3 corrections de texte appliquées** (fiche photonique).
+  Branche `verif/qualite-2026-12-03-matin` non supprimée (suppression refusée par le proxy). 1 proposition ajoutée.
+
 ## 02/12/2026 · soir (18h20)
 
 - Run 46932916743 (succès, 27 min) · 4 fiches (2 Sciences : données Gaia DR4 3★, comprimé contre l'apnée du sommeil
