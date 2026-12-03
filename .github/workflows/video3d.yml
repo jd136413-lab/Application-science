@@ -132,7 +132,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: seg-${{ matrix.morceau.plan }}-${{ matrix.morceau.debut }}
-          path: /tmp/seg_*.mp4
+          path: |
+            /tmp/seg_*.mp4
+            /tmp/rendu/ancres_*.json
           retention-days: 3
 
   # ------------------------------------------------------------------ 3. montage
