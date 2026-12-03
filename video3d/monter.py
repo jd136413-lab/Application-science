@@ -186,10 +186,10 @@ def main():
     vf = (f"scale={L}:{H}:flags=lanczos,unsharp=5:5:0.6,"
           f"subtitles={ass}:fontsdir={dossier_police}")
     if credit:
-        filtre = (f"[1:a]apad,atrim=0:{total:.2f}[v];"
+        filtre = (f"[1:a]apad,atrim=0:{total:.2f},asplit=2[v1][v2];"
                   f"[2:a]atrim=0:{total:.2f},volume=0.22,afade=t=out:st={total - 1.2:.2f}:d=1.2[m];"
-                  f"[m][v]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[md];"
-                  f"[md][v]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.0[a]")
+                  f"[m][v1]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[md];"
+                  f"[md][v2]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.0[a]")
         sh("ffmpeg", "-y", "-v", "error", "-i", os.path.join(tmp, "image.mp4"), "-i", voix, "-i", mus,
            "-filter_complex", f"[0:v]{vf}[vo];" + filtre, "-map", "[vo]", "-map", "[a]", "-c:v", "libx264", "-preset", "slow",
            "-crf", "17", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",
