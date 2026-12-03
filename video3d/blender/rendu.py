@@ -19,10 +19,11 @@ a.add_argument("--debut", type=int, default=1)
 a.add_argument("--fin", type=int)
 a.add_argument("--echantillons", type=int, default=48)
 a.add_argument("--ancres-seules", action="store_true")
+a.add_argument("--resolution", type=int, default=75)
 x = a.parse_args()
 
 plans = importlib.import_module(f"plans_{x.projet}").PLANS
-commun.nouvelle_scene(apercu=x.apercu, echantillons=x.echantillons)
+commun.nouvelle_scene(apercu=x.apercu, echantillons=x.echantillons, resolution=x.resolution)
 plans[x.plan](x.images)
 os.makedirs(x.sortie, exist_ok=True)
 

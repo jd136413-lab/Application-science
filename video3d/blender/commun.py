@@ -16,7 +16,7 @@ LARGEUR, HAUTEUR, IPS = 720, 1280, 30
 
 
 # ----------------------------------------------------------------------------- scène et rendu
-def nouvelle_scene(apercu=False, echantillons=48):
+def nouvelle_scene(apercu=False, echantillons=48, resolution=75):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene
     sc.render.engine = "CYCLES"
@@ -33,7 +33,7 @@ def nouvelle_scene(apercu=False, echantillons=48):
     sc.cycles.transmission_bounces = 6
     sc.cycles.volume_bounces = 1
     sc.render.resolution_x, sc.render.resolution_y = LARGEUR, HAUTEUR
-    sc.render.resolution_percentage = 50 if apercu else 75    # 540 × 960, agrandi au montage
+    sc.render.resolution_percentage = 50 if apercu else resolution    # 75 : 540 × 960 (brouillon) ; 150 : 1080 × 1920
     sc.render.fps = IPS
     sc.render.image_settings.file_format = "PNG"
     sc.view_settings.view_transform = "AgX"

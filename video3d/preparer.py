@@ -28,6 +28,7 @@ def main():
     a.add_argument("--voix")
     a.add_argument("--sortie", required=True)
     a.add_argument("--etape", choices=["voix", "caler"], required=True)
+    a.add_argument("--morceau", type=int, default=MORCEAU_MAX, help="images par serveur de rendu")
     x = a.parse_args()
     sc = json.load(open(f"projets/{x.projet}/script.json", encoding="utf-8"))
     os.makedirs(x.sortie, exist_ok=True)
@@ -90,7 +91,7 @@ def main():
     json.dump(calage, open(os.path.join(x.sortie, "calage.json"), "w"), ensure_ascii=False, indent=1)
     morceaux = []
     for p in plans:
-        nb = math.ceil(p["images"] / MORCEAU_MAX)
+        nb = math.ceil(p["images"] / x.morceau)
         taille = math.ceil(p["images"] / nb)
         for k in range(nb):
             deb = 1 + k * taille

@@ -15,9 +15,9 @@ on:
       voix:
         description: "Moteur de voix pour « complet » (ex. edge:en-US-AndrewMultilingualNeural, chatterbox:0.55, kokoro:am_michael)"
         default: "chatterbox:0.55"
-      echantillons:
-        description: "Qualité du rendu 3D (échantillons Cycles)"
-        default: "24"
+      qualite:
+        description: "brouillon (≈ 1 h 15, pour valider) ou finale (≈ 4-6 h, à lancer le soir : 1080 × 1920 natif, moins de grain)"
+        default: "brouillon"
       run_id:
         description: "Pour « monter » : numéro de l'exécution dont on réutilise la voix et les images 3D"
         default: ""
@@ -90,7 +90,7 @@ jobs:
       - name: Calage des mots
         timeout-minutes: 15
         working-directory: video3d
-        run: /tmp/fw/bin/python preparer.py --etape caler --projet "$PROJET" --sortie sorties
+        run: /tmp/fw/bin/python preparer.py --etape caler --projet "$PROJET" --sortie sorties --morceau ${{ github.event.inputs.qualite == 'finale' && 14 || 40 }}
       - id: m
         run: echo "morceaux=$(cat video3d/sorties/morceaux.json)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
@@ -104,7 +104,7 @@ jobs:
   rendre:
     needs: preparer
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 350
     strategy:
       fail-fast: false
       max-parallel: 20
@@ -124,7 +124,8 @@ jobs:
         run: |
           python rendu.py --projet "$PROJET" --plan ${{ matrix.morceau.plan }} --images ${{ matrix.morceau.images }} \
             --debut ${{ matrix.morceau.debut }} --fin ${{ matrix.morceau.fin }} --sortie /tmp/rendu \
-            --echantillons ${{ github.event.inputs.echantillons }} 2>&1 | grep -E "Saved|Error|Traceback" || true
+            --echantillons ${{ github.event.inputs.qualite == 'finale' && 64 || 24 }} \
+            --resolution ${{ github.event.inputs.qualite == 'finale' && 150 || 75 }} 2>&1 | grep -E "Saved|Error|Traceback" || true
           ls /tmp/rendu/${{ matrix.morceau.plan }} | wc -l
           D=$(printf "%04d" ${{ matrix.morceau.debut }})
           ffmpeg -y -v error -framerate 30 -start_number ${{ matrix.morceau.debut }} -i /tmp/rendu/${{ matrix.morceau.plan }}/f_%04d.png \
