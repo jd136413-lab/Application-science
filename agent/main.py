@@ -1877,11 +1877,16 @@ def main() -> int:
                         df[x] = df.get(x, 0) + 1
                 RETENUS_PASSAGE["_df"] = df
             df = RETENUS_PASSAGE["_df"]
-            meme = next((t for t, ix in RETENUS_PASSAGE.get("liste", [])
-                         if len([x for x in idx & ix if df.get(x, 0) <= 3]) >= 3), None)
+            meme, communs = None, []
+            for t, ix in RETENUS_PASSAGE.get("liste", []):
+                communs = sorted(x for x in idx & ix if df.get(x, 0) <= 3)
+                if len(communs) >= 3:
+                    meme = t
+                    break
             if meme:
                 doublons.append((art, f"même sujet qu'une fiche retenue dans ce passage : {meme[:60]}"))
-                log(f"  ≡ doublon du passage (« {meme[:50]} ») : {art['title'][:60]}")
+                # 04/12 (suivi qualité) : indices affichés pour repérer les faux doublons (paludisme, drone ≠ wallabies)
+                log(f"  ≡ doublon du passage (« {meme[:50]} ») : {art['title'][:60]} — indices : {', '.join(communs[:6])}")
                 continue
             RETENUS_PASSAGE.setdefault("liste", []).append((lignes[0]["title"], idx))
             if REDACTION:
