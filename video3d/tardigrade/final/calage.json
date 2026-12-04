@@ -4,79 +4,79 @@
   {
    "id": "p1",
    "debut_s": 0.0,
-   "images": 95,
-   "debut_image": 0,
-   "rendu": 104
-  },
-  {
-   "id": "p2",
-   "debut_s": 3.16,
    "images": 80,
-   "debut_image": 95,
+   "debut_image": 0,
    "rendu": 89
   },
   {
+   "id": "p2",
+   "debut_s": 2.66,
+   "images": 95,
+   "debut_image": 80,
+   "rendu": 104
+  },
+  {
    "id": "p3",
-   "debut_s": 5.82,
-   "images": 128,
+   "debut_s": 5.84,
+   "images": 127,
    "debut_image": 175,
-   "rendu": 137
+   "rendu": 136
   },
   {
    "id": "p4",
    "debut_s": 10.08,
-   "images": 149,
-   "debut_image": 303,
-   "rendu": 158
+   "images": 150,
+   "debut_image": 302,
+   "rendu": 159
   },
   {
    "id": "p5",
-   "debut_s": 15.06,
+   "debut_s": 15.08,
    "images": 149,
    "debut_image": 452,
    "rendu": 158
   },
   {
    "id": "p6",
-   "debut_s": 20.02,
+   "debut_s": 20.04,
    "images": 112,
    "debut_image": 601,
    "rendu": 121
   },
   {
    "id": "p7",
-   "debut_s": 23.74,
-   "images": 140,
+   "debut_s": 23.76,
+   "images": 141,
    "debut_image": 713,
-   "rendu": 149
+   "rendu": 150
   },
   {
    "id": "p8",
-   "debut_s": 28.4,
-   "images": 119,
-   "debut_image": 853,
-   "rendu": 128
+   "debut_s": 28.46,
+   "images": 117,
+   "debut_image": 854,
+   "rendu": 126
   },
   {
    "id": "p9",
    "debut_s": 32.36,
-   "images": 141,
-   "debut_image": 972,
-   "rendu": 150
+   "images": 140,
+   "debut_image": 971,
+   "rendu": 149
   },
   {
    "id": "p10",
-   "debut_s": 37.06,
+   "debut_s": 37.04,
    "images": 58,
-   "debut_image": 1113,
+   "debut_image": 1111,
    "rendu": 67
   },
   {
    "id": "p11",
-   "debut_s": 39.0,
-   "images": 112,
-   "debut_image": 1171,
-   "rendu": 121
+   "debut_s": 38.98,
+   "images": 113,
+   "debut_image": 1169,
+   "rendu": 122
   }
  ],
  "mots": [
@@ -137,37 +137,37 @@
   {
    "plan": "p2",
    "mot": "and",
-   "debut": 3.24,
-   "fin": 3.54
+   "debut": 2.74,
+   "fin": 3.56
   },
   {
    "plan": "p2",
    "mot": "come",
-   "debut": 3.54,
-   "fin": 3.88
+   "debut": 3.56,
+   "fin": 3.86
   },
   {
    "plan": "p2",
    "mot": "back",
-   "debut": 3.88,
+   "debut": 3.86,
    "fin": 4.08
   },
   {
    "plan": "p2",
    "mot": "to",
    "debut": 4.08,
-   "fin": 4.22
+   "fin": 4.2
   },
   {
    "plan": "p2",
    "mot": "life,",
-   "debut": 4.22,
-   "fin": 4.56
+   "debut": 4.2,
+   "fin": 4.54
   },
   {
    "plan": "p2",
    "mot": "years",
-   "debut": 4.56,
+   "debut": 4.54,
    "fin": 4.96
   },
   {
@@ -179,7 +179,7 @@
   {
    "plan": "p3",
    "mot": "Meet",
-   "debut": 5.9,
+   "debut": 5.92,
    "fin": 6.02
   },
   {
@@ -197,7 +197,7 @@
   {
    "plan": "p3",
    "mot": "It's",
-   "debut": 6.96,
+   "debut": 6.98,
    "fin": 7.1
   },
   {
@@ -264,19 +264,19 @@
    "plan": "p3",
    "mot": "impossible",
    "debut": 8.76,
-   "fin": 9.28
+   "fin": 9.3
   },
   {
    "plan": "p3",
    "mot": "to",
-   "debut": 9.28,
+   "debut": 9.3,
    "fin": 9.52
   },
   {
    "plan": "p3",
    "mot": "kill.",
    "debut": 9.52,
-   "fin": 9.76
+   "fin": 9.78
   },
   {
    "plan": "p4",
@@ -300,13 +300,13 @@
    "plan": "p4",
    "mot": "dries",
    "debut": 10.62,
-   "fin": 10.88
+   "fin": 10.9
   },
   {
    "plan": "p4",
    "mot": "up,",
-   "debut": 10.88,
-   "fin": 11.18
+   "debut": 10.9,
+   "fin": 11.16
   },
   {
    "plan": "p4",
@@ -336,12 +336,12 @@
    "plan": "p4",
    "mot": "legs",
    "debut": 12.1,
-   "fin": 12.34
+   "fin": 12.36
   },
   {
    "plan": "p4",
    "mot": "and",
-   "debut": 12.34,
+   "debut": 12.36,
    "fin": 12.6
   },
   {
@@ -395,7 +395,7 @@
   {
    "plan": "p5",
    "mot": "Like",
-   "debut": 15.14,
+   "debut": 15.16,
    "fin": 15.42
   },
   {
@@ -432,7 +432,7 @@
    "plan": "p5",
    "mot": "years,",
    "debut": 16.5,
-   "fin": 16.82
+   "fin": 16.84
   },
   {
    "plan": "p5",
@@ -444,7 +444,7 @@
    "plan": "p5",
    "mot": "decades.",
    "debut": 17.26,
-   "fin": 17.66
+   "fin": 17.68
   },
   {
    "plan": "p5",
@@ -461,7 +461,7 @@
   {
    "plan": "p5",
    "mot": "No",
-   "debut": 19.32,
+   "debut": 19.3,
    "fin": 19.48
   },
   {
@@ -473,7 +473,7 @@
   {
    "plan": "p6",
    "mot": "So",
-   "debut": 20.1,
+   "debut": 20.12,
    "fin": 20.38
   },
   {
@@ -486,12 +486,12 @@
    "plan": "p6",
    "mot": "going",
    "debut": 20.68,
-   "fin": 20.82
+   "fin": 20.8
   },
   {
    "plan": "p6",
    "mot": "on",
-   "debut": 20.82,
+   "debut": 20.8,
    "fin": 21.02
   },
   {
@@ -509,13 +509,13 @@
   {
    "plan": "p6",
    "mot": "Let's",
-   "debut": 21.74,
-   "fin": 22.08
+   "debut": 21.76,
+   "fin": 22.06
   },
   {
    "plan": "p6",
    "mot": "zoom",
-   "debut": 22.08,
+   "debut": 22.06,
    "fin": 22.22
   },
   {
@@ -546,13 +546,13 @@
    "plan": "p6",
    "mot": "cells.",
    "debut": 22.96,
-   "fin": 23.22
+   "fin": 23.24
   },
   {
    "plan": "p7",
    "mot": "Normally,",
-   "debut": 23.82,
-   "fin": 24.22
+   "debut": 23.84,
+   "fin": 24.26
   },
   {
    "plan": "p7",
@@ -593,49 +593,49 @@
   {
    "plan": "p7",
    "mot": "and",
-   "debut": 25.94,
+   "debut": 25.68,
    "fin": 26.06
   },
   {
    "plan": "p7",
    "mot": "everything",
    "debut": 26.06,
-   "fin": 26.4
+   "fin": 26.38
   },
   {
    "plan": "p7",
    "mot": "inside",
-   "debut": 26.4,
-   "fin": 26.84
+   "debut": 26.38,
+   "fin": 26.86
   },
   {
    "plan": "p7",
    "mot": "floats",
-   "debut": 26.84,
-   "fin": 27.14
+   "debut": 26.86,
+   "fin": 27.2
   },
   {
    "plan": "p7",
    "mot": "around",
-   "debut": 27.14,
+   "debut": 27.2,
    "fin": 27.48
   },
   {
    "plan": "p7",
    "mot": "freely.",
    "debut": 27.48,
-   "fin": 27.84
+   "fin": 27.82
   },
   {
    "plan": "p8",
    "mot": "But",
-   "debut": 28.48,
-   "fin": 28.76
+   "debut": 28.54,
+   "fin": 28.8
   },
   {
    "plan": "p8",
    "mot": "as",
-   "debut": 28.76,
+   "debut": 28.8,
    "fin": 28.94
   },
   {
@@ -666,12 +666,12 @@
    "plan": "p8",
    "mot": "floppy",
    "debut": 30.22,
-   "fin": 30.5
+   "fin": 30.52
   },
   {
    "plan": "p8",
    "mot": "proteins",
-   "debut": 30.5,
+   "debut": 30.52,
    "fin": 30.96
   },
   {
@@ -696,12 +696,12 @@
    "plan": "p8",
    "mot": "onto",
    "debut": 31.74,
-   "fin": 31.98
+   "fin": 32.0
   },
   {
    "plan": "p8",
    "mot": "each",
-   "debut": 31.98,
+   "debut": 32.0,
    "fin": 32.18
   },
   {
@@ -731,7 +731,7 @@
   {
    "plan": "p9",
    "mot": "glass-like",
-   "debut": 33.6,
+   "debut": 33.62,
    "fin": 33.84
   },
   {
@@ -744,12 +744,12 @@
    "plan": "p9",
    "mot": "that",
    "debut": 34.3,
-   "fin": 34.54
+   "fin": 34.56
   },
   {
    "plan": "p9",
    "mot": "locks",
-   "debut": 34.54,
+   "debut": 34.56,
    "fin": 34.7
   },
   {
@@ -762,18 +762,18 @@
    "plan": "p9",
    "mot": "in",
    "debut": 35.06,
-   "fin": 35.3
+   "fin": 35.28
   },
   {
    "plan": "p9",
    "mot": "place,",
-   "debut": 35.3,
-   "fin": 35.56
+   "debut": 35.28,
+   "fin": 35.54
   },
   {
    "plan": "p9",
    "mot": "like",
-   "debut": 35.56,
+   "debut": 35.54,
    "fin": 35.86
   },
   {
@@ -792,24 +792,24 @@
    "plan": "p9",
    "mot": "in",
    "debut": 36.16,
-   "fin": 36.36
+   "fin": 36.38
   },
   {
    "plan": "p9",
    "mot": "amber.",
-   "debut": 36.36,
-   "fin": 36.7
+   "debut": 36.38,
+   "fin": 36.66
   },
   {
    "plan": "p10",
    "mot": "Then",
-   "debut": 37.14,
+   "debut": 37.12,
    "fin": 37.4
   },
   {
    "plan": "p10",
    "mot": "add",
-   "debut": 37.46,
+   "debut": 37.48,
    "fin": 37.66
   },
   {
@@ -834,18 +834,18 @@
    "plan": "p10",
    "mot": "of",
    "debut": 38.18,
-   "fin": 38.34
+   "fin": 38.36
   },
   {
    "plan": "p10",
    "mot": "water",
-   "debut": 38.34,
-   "fin": 38.66
+   "debut": 38.36,
+   "fin": 38.64
   },
   {
    "plan": "p11",
    "mot": "the",
-   "debut": 39.08,
+   "debut": 39.06,
    "fin": 39.16
   },
   {
@@ -869,7 +869,7 @@
   {
    "plan": "p11",
    "mot": "and",
-   "debut": 40.3,
+   "debut": 39.98,
    "fin": 40.34
   },
   {
@@ -882,12 +882,12 @@
    "plan": "p11",
    "mot": "tardigrade",
    "debut": 40.46,
-   "fin": 40.92
+   "fin": 40.9
   },
   {
    "plan": "p11",
    "mot": "simply",
-   "debut": 40.92,
+   "debut": 40.9,
    "fin": 41.14
   },
   {
@@ -903,7 +903,7 @@
    "fin": 41.74
   }
  ],
- "total_images": 1283,
+ "total_images": 1282,
  "carton_s": 1.6,
  "marge": 9,
  "voix_s": 41.74
