@@ -263,6 +263,9 @@ class Tardigrade:
         self.mb.render_resolution = 0.012
         self.mb.threshold = 0.6
         self.obj = bpy.data.objects.new(nom, self.mb)
+        # le corps (metaballs) est recalculé à chaque instant : avec le flou de mouvement il « clignote »
+        # (images fantômes). Pas de flou de mouvement dans les plans où le tardigrade apparaît.
+        bpy.context.scene.render.use_motion_blur = False
         bpy.context.scene.collection.objects.link(self.obj)
         self.obj.location = position
         self.materiau = materiau or mat_peau_tardigrade()

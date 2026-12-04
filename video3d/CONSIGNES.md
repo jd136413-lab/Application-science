@@ -45,7 +45,7 @@ Ces règles valent pour **toutes** les vidéos, présentes et futures. Modèle v
   **lissage** (pas de tremblement). Apparition et disparition en fondu.
 - **Transitions fluides** : fondus enchaînés courts entre les plans (chaque plan est rendu 9 images de plus,
   la voix reste calée), zoom quand on plonge dans quelque chose, coupe invisible quand la caméra continue.
-- **Flou de mouvement** activé dans le rendu 3D.
+- **Flou de mouvement** seulement dans les plans sans metaballs (cellule, molécules). **Jamais avec un corps en metaballs** (le tardigrade) : images fantômes et taches sombres qui clignotent.
 - **Bruitages** synthétisés en code (gratuits) : souffle à chaque transition, « pop » quand une légende ou
   le titre apparaît, scintillement cristallin pour le verre, goutte, craquements, tic d'horloge sur les
   compteurs. Musique en fond qui baisse sous la voix.
