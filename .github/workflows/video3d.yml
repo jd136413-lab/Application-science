@@ -164,12 +164,13 @@ jobs:
           path: video3d/sorties
           run-id: ${{ github.event.inputs.run_id || github.run_id }}
           github-token: ${{ github.token }}
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: seg-*
-          path: video3d/segments
-          run-id: ${{ github.event.inputs.run_id || github.run_id }}
-          github-token: ${{ github.token }}
+      - name: Récupérer tous les morceaux rendus
+        # (gh parcourt toutes les pages : l'action officielle s'arrête à 100 fichiers, la version finale en a plus)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download ${{ github.event.inputs.run_id || github.run_id }} -R ${{ github.repository }} -p 'seg-*' -D video3d/segments
+          echo "morceaux récupérés : $(find video3d/segments -name 'seg_*.mp4' | wc -l)"
       - name: Monter
         working-directory: video3d
         run: python monter.py --projet "$PROJET" --entree sorties --segments segments --sortie sorties/final --police Montserrat-Black.ttf
