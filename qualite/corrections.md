@@ -135,3 +135,10 @@ refusé à la tâche ce soir (voir propositions).
 |---|---|---|
 | Chiffre « N fois » sans point de comparaison dans l'encadré (« 2,5 fois \| Score F1… » MedGemma ce matin ; « plus de 500 fois » paclitaxel le 03/12 soir) — récurrent | `fiche_blocs.py` (`chiffre_creux`) : une valeur en « fois » dont la description n'a ni « que », « par rapport », « contre », « précédent », « plus », « moins »… est retirée. Essai : « 2,5 fois » retiré ; « 3 fois \| Plus rapide que… » et « 10 fois \| Moins de déchets » gardés. Aucune ligne de consigne. | à mesurer (prochains passages) |
 | Faux « doublons du passage » (drone Ghost Bat et paludisme écartés comme doublons des wallabies) — 1er cas | `main.py` : le journal affiche les indices communs qui ont déclenché le doublon (diagnostic seulement, comportement inchangé). | à observer : indices visibles au prochain cas |
+
+
+## 04/12/2026 · soir (suivi automatique)
+
+| Défaut visé | Correction | Effet mesuré |
+|---|---|---|
+| Encadré qui compte au lieu de mesurer (« 10 pays \| Pays réunis dans l'équipe », « 3 \| Familles de solutions » ce soir ; « 2 phosphoesters » ce matin) — récurrent | `fiche_blocs.py` (`chiffre_creux`) : la taille de l'équipe (pays, chercheurs, institutions… + « équipe / collaboration / auteurs ») et un petit nombre nu suivi d'un mot de catégorie (« 3 \| Familles… ») sont retirés. Le filtre « N fois » du matin est assoupli : une amplification ou un grossissement garde son chiffre (« 100 fois \| Amplification de la lumière » était retiré à tort). Essai sur les 171 chiffres en base : 2 nouveaux retirés, les 2 visés ; « 120 pays \| où le vaccin est distribué » gardé. Aucune ligne de consigne. | à mesurer (prochains passages) |

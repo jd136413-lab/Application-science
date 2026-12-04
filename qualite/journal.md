@@ -1,5 +1,36 @@
 # Journal qualité (un passage par section, le plus récent en haut)
 
+## 04/12/2026 · soir (18h20)
+
+- Run 47385944970 (succès, 18 min) · 4 fiches (2 Sciences : trio d'étoiles 2★, étoiles à neutrons 1★ ; 2 Technologies :
+  implant cérébral et SLA 2★, drone Ghost Bat 1★), 1 ignorée (« none » : robots humanoïdes de Norinco), 0 doublon,
+  0 erreur · 8 articles trop courts ou illisibles, 15 sujets en attente · 1 nouvelle carte À venir (fusée australienne
+  Eris, 2e vol) sans résumé (source trop pauvre), 19 cartes seulement re-datées · coût **0,0523 $** (normal). Budget de
+  décembre : **0,45 $** sur 2,30 $ (rythme visé 0,28 $ : au-dessus, déjà en propositions). Injoignable : BMJ.
+- Fiches : moyenne **7,75/10** (8,25 · 8,25 · 7,5 · 7), contre 8,25 ce matin ; moyenne glissante sur 6 passages :
+  **7,89** (Exactitude 2,43 · Clarté 1,55 · Questions 1,27 · Chiffres 0,69 · Limites 0,67 · Économie 0,80 · Titre 0,48).
+  Meilleures : trio d'étoiles et Ghost Bat (8,25). Pire : étoiles à neutrons (7 : excentricité, « recul de Blaauw »,
+  « mouvement propre » non expliqués ; système jamais nommé ; « 3 | Familles de solutions » dans l'encadré).
+- Cartes À venir : rien à noter (aucun résumé écrit).
+- Équilibre : 2 Sciences (2 astronomie) + 2 Technologies ; 1 article laissé de côté (physique au plafond : cristaux
+  d'argent cubiques, 2★). Le seul sujet à 3★ (SLA, Futura) a bien sa fiche, mais en Technologies (tech_other, 2★).
+  Pas de doublon publié.
+- Images : **0 sur 4** (4 refus « pas de chose précise à montrer » ; 4 vidéos refusées à juste titre, dont un iPhone
+  proposé pour le Ghost Bat).
+- Effets : faux doublon de ce matin : le Ghost Bat a sa fiche ce soir, aucun faux doublon ce soir (=, indices pas encore
+  observés) ; « N fois » sans repère : aucun ce soir (+), mais le filtre retirait aussi « 100 fois | Amplification de la
+  lumière » (fiche Webb) → assoupli. Limites : 3 fiches sur 4 ont un bloc (glissante 0,67 contre 0,64 : +) ; mais 2
+  limites évidentes (« ne guérit pas la SLA », « ne restaure pas les cordes vocales »).
+- Défaut récurrent : encadré qui compte au lieu de mesurer (« 2 phosphoesters » ce matin ; « 10 pays | Pays réunis dans
+  l'équipe » et « 3 | Familles de solutions » ce soir ; Chiffres reste le 2e critère le plus faible) → corrigé.
+- Exactitude : sources non lues (proxy du conteneur bloque les sites ; `SUIVI_TOKEN` toujours absent, aucune copie
+  privée). Notée sur la cohérence interne et les connaissances générales (Ghost Bat 11,7 m · 7,3 m · 3 700 km : conforme
+  aux données publiées par Boeing).
+- Taille des consignes : inchangée (21 023 · 3 364 · 4 472 · 1 215 car.) ; croissance nette 0.
+- Fait : 1 correction mineure dans le programme (`fiche_blocs.py`, `chiffre_creux` : +4 lignes nettes ; vérification
+  verte « 2 issues found », fusion en squash, aucune ligne de consigne). Branche `verif/qualite-2026-12-04-soir` non
+  supprimée (suppression refusée par le proxy). 2 propositions mises à jour ou ajoutées.
+
 ## 04/12/2026 · matin (8h20)
 
 - Run 47288412653 (succès, 18 min) · 4 fiches (3 Sciences : wallabies transportés par la mer 2★, phosphoesters de Bennu

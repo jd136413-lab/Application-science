@@ -63,12 +63,24 @@
 
 ## Idées d'amélioration de l'application (justifiées par les données)
 
+- **nouveau (04/12 soir)** — **Un sujet santé publié dans le fil Technologies** : l'implant cérébral qui fait chanter
+  une patiente atteinte de SLA (Futura Sciences, rubrique santé, pré-noté **3★ health**) est publié en Technologies,
+  thème `tech_other`, 2★. Un lecteur qui a choisi « Santé » ne le verra pas dans ses filtres. Cas isolé pour l'instant ;
+  si le cas revient (implants, prothèses, appareils médicaux), idée gratuite : classer en « les deux » une fiche
+  Technologies dont la présélection disait `health`. À décider par Maxime (choix de classement).
+- **nouveau (04/12 soir)** — **Fiches d'astrophysique trop techniques** : fiche étoiles à neutrons (Nature Astronomy,
+  1★) : « excentricité 0,9924 » sans repère (0 = cercle, près de 1 = très allongée), « recul de Blaauw », « mouvement
+  propre », « familles de solutions » ; le système n'est jamais nommé. Clarté 1/2. Même tendance que MedGemma ce matin
+  (jargon IA). Idée sans consigne nouvelle : alerte au relecteur quand un mot de la liste `JARGON` (à créer, 20 mots
+  courts : excentricité, spin, mouvement propre, F1, MoE…) apparaît sans parenthèse ni « c'est-à-dire ». À essayer si le
+  défaut revient au prochain passage.
 - **nouveau (04/12 matin)** — **Faux doublons dans le contrôle du passage** : ce matin, 2 articles sans aucun rapport
   avec la fiche « wallabies » ont été écartés comme « doublon du passage » (un drone militaire Boeing et « Une vieille
   arme contre le paludisme pourrait à nouveau marcher », pré-noté 2★, Science News). Probable cause : les mots anglais à
   majuscule (débuts de phrase, mentions de crédit photo) comptent comme « indices rares », car la rareté est mesurée sur
   des fiches en français. Le journal affiche maintenant les indices en cause (correction de ce matin) ; si le cas revient,
   petite correction possible : ne compter que les indices présents aussi dans le titre ou le résumé français de la fiche.
+  **04/12 soir** : le drone Ghost Bat a eu sa fiche ce soir ; aucun faux doublon ce soir. Toujours à surveiller.
 - **nouveau (04/12 matin)** — **L'objet du sujet pas nommé ou le « pourquoi » oublié** : fiche du muscle : le muscle
   (pyramidal) n'est jamais nommé ; fiche wallabies : la raison du transport (réserve de viande fraîche, dans le titre de
   la source) n'est pas dite. Cas isolés pour l'instant, à surveiller.
