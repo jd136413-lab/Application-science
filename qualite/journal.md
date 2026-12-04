@@ -1,5 +1,33 @@
 # Journal qualité (un passage par section, le plus récent en haut)
 
+## 04/12/2026 · matin (8h20)
+
+- Run 47288412653 (succès, 18 min) · 4 fiches (3 Sciences : wallabies transportés par la mer 2★, phosphoesters de Bennu
+  3★, muscle pyramidal 1★ ; 1 Technologies : MedGemma 2 1★), 4 ignorées (« none » : Europa Clipper, Aalyria, écran
+  Motorola, moteur hybride NASA), 3 doublons (1 vrai : wallabies Live Science ; **2 faux « doublons du passage »** :
+  drone Ghost Bat et paludisme), 0 erreur · 7 articles trop courts ou illisibles, 12 sujets en attente · 0 nouvelle carte
+  À venir, 0 résumé à blocs (19 cartes seulement re-datées, non réécrites) · coût **0,0545 $** (normal). Budget de
+  décembre : **0,40 $** sur 2,30 $ (rythme visé 0,24 $ : au-dessus, déjà en propositions). Injoignables : Keck, BMJ.
+- Fiches : moyenne **8,25/10** (9,25 · 8,25 · 8,25 · 7,25), contre 8,13 hier soir ; moyenne glissante sur 6 passages :
+  **7,85** (Exactitude 2,41 · Clarté 1,54 · Questions 1,30 · Chiffres 0,70 · Limites 0,64 · Économie 0,78 · Titre 0,49).
+  Meilleure : wallabies (9,25 : clair, encadré parlant, 2 vraies limites ; manque seulement le « pourquoi » du transport).
+  Pire : MedGemma 2 (7,25 : jargon non expliqué, « 2,5 fois » et « 56 % » sans point de comparaison).
+- Cartes À venir : rien à noter (aucune carte réécrite).
+- Équilibre : 3 Sciences + 1 Technologies ; aucun sujet à 3★ ou plus manqué. Pas de doublon publié. Mais le paludisme
+  (2★) a été écarté à tort comme doublon des wallabies → cause probable dans le contrôle du passage (voir propositions).
+- Images : **0 sur 4** (image du communiqué Google écartée à juste titre : logo ; 2 vidéos refusées à juste titre).
+- Effets : Limites **1,0 ou presque sur 3 fiches sur 4** (3e passage avec un bloc partout ; glissante 0,64 contre 0,56 :
+  +) ; correction du 03/12 soir (Latitude Zéphyr) : la carte n'apparaît plus dans le journal (+) ; chiffres creux du
+  03/12 matin : plus de constante ni de catégorie, mais un chiffre de culture générale (Bennu) et un « N fois » sans
+  référence (MedGemma ; « 500 fois » paclitaxel hier) : récurrent → corrigé.
+- Exactitude : sources non lues (lecture web refusée faute d'autorisation, réseau du conteneur bloqué, secret
+  `SUIVI_TOKEN` toujours absent). Notée sur la cohérence interne (15,7 → 24,2 kPa = +54 % : juste ; Bennu rapporté en
+  2023 : juste).
+- Taille des consignes : inchangée (21 023 · 3 364 · 4 472 · 1 215 car.) ; croissance nette 0.
+- Fait : 2 corrections mineures dans le programme (`fiche_blocs.py` +4 lignes, `main.py` journal des indices ;
+  vérification verte « 2 issues found », fusion en squash, aucune ligne de consigne). Branche
+  `verif/qualite-2026-12-04-matin` non supprimée (suppression refusée par le proxy). 3 propositions ajoutées ou mises à jour.
+
 ## 03/12/2026 · soir (18h20)
 
 - Run 47161255654 (succès, 19 min) · 4 fiches (3 Sciences : carnets de Gödel 2★, paclitaxel dans le tabac 3★, Wolbachia

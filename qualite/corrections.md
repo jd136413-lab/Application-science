@@ -126,4 +126,12 @@ refusé à la tâche ce soir (voir propositions).
 
 | Défaut visé | Correction | Effet mesuré |
 |---|---|---|
-| Carte À venir « complétée » à chaque passage sans recevoir de ligne « En pratique » (Latitude Zéphyr : 03/12 matin et soir ; journal « infos pratiques ajoutées » trompeur, appels payants pour rien) — 2 passages | `a_venir.py` (`completer_pratique`) : si la réponse ne donne aucune ligne « En pratique », la carte est marquée `pratique = []` (même marque que « lignes retirées exprès ») et n'est plus redemandée ; le journal ne dit plus « ajoutées » à tort. Aucune ligne de consigne. | à mesurer (la carte Latitude ne doit plus revenir dans le journal) |
+| Carte À venir « complétée » à chaque passage sans recevoir de ligne « En pratique » (Latitude Zéphyr : 03/12 matin et soir ; journal « infos pratiques ajoutées » trompeur, appels payants pour rien) — 2 passages | `a_venir.py` (`completer_pratique`) : si la réponse ne donne aucune ligne « En pratique », la carte est marquée `pratique = []` (même marque que « lignes retirées exprès ») et n'est plus redemandée ; le journal ne dit plus « ajoutées » à tort. Aucune ligne de consigne. | + (04/12 matin : la carte Latitude n'apparaît plus dans le journal) |
+
+
+## 04/12/2026 · matin (suivi automatique)
+
+| Défaut visé | Correction | Effet mesuré |
+|---|---|---|
+| Chiffre « N fois » sans point de comparaison dans l'encadré (« 2,5 fois \| Score F1… » MedGemma ce matin ; « plus de 500 fois » paclitaxel le 03/12 soir) — récurrent | `fiche_blocs.py` (`chiffre_creux`) : une valeur en « fois » dont la description n'a ni « que », « par rapport », « contre », « précédent », « plus », « moins »… est retirée. Essai : « 2,5 fois » retiré ; « 3 fois \| Plus rapide que… » et « 10 fois \| Moins de déchets » gardés. Aucune ligne de consigne. | à mesurer (prochains passages) |
+| Faux « doublons du passage » (drone Ghost Bat et paludisme écartés comme doublons des wallabies) — 1er cas | `main.py` : le journal affiche les indices communs qui ont déclenché le doublon (diagnostic seulement, comportement inchangé). | à observer : indices visibles au prochain cas |

@@ -63,6 +63,15 @@
 
 ## Idées d'amélioration de l'application (justifiées par les données)
 
+- **nouveau (04/12 matin)** — **Faux doublons dans le contrôle du passage** : ce matin, 2 articles sans aucun rapport
+  avec la fiche « wallabies » ont été écartés comme « doublon du passage » (un drone militaire Boeing et « Une vieille
+  arme contre le paludisme pourrait à nouveau marcher », pré-noté 2★, Science News). Probable cause : les mots anglais à
+  majuscule (débuts de phrase, mentions de crédit photo) comptent comme « indices rares », car la rareté est mesurée sur
+  des fiches en français. Le journal affiche maintenant les indices en cause (correction de ce matin) ; si le cas revient,
+  petite correction possible : ne compter que les indices présents aussi dans le titre ou le résumé français de la fiche.
+- **nouveau (04/12 matin)** — **L'objet du sujet pas nommé ou le « pourquoi » oublié** : fiche du muscle : le muscle
+  (pyramidal) n'est jamais nommé ; fiche wallabies : la raison du transport (réserve de viande fraîche, dans le titre de
+  la source) n'est pas dite. Cas isolés pour l'instant, à surveiller.
 - **nouveau (03/12 soir)** — **Chapô plus affirmatif que la fiche** : fiche dengue : le chapô dit « des moustiques
   porteurs de Wolbachia **ont fait nettement reculer** la dengue », alors que le paragraphe « Wolbachia explique-t-elle à
   coup sûr la baisse ? » répond « Pas encore ». Même tendance le 02/12 (batterie, chapô publicitaire). Idée sans consigne
@@ -156,7 +165,7 @@
   3e cas (« 6 heures » d'une autre équipe le 30/11 matin ; ce matin « 1 millionième : consommation du cerveau par
   rapport aux IA » dans la fiche des neurones de Princeton, un chiffre général, pas un résultat de l'étude). Idée
   simple, sans allonger la consigne : que le relecteur retire de l'encadré un chiffre qui ne décrit pas l'étude
-  (une ligne à remplacer dans `CONSIGNE_RELECTURE`, pas à ajouter). À valider si le cas revient. **03/12 matin** : les constantes (« 0 K, zéro absolu ») et décomptes de catégories (« 2 voies ») sont maintenant retirés par le programme.
+  (une ligne à remplacer dans `CONSIGNE_RELECTURE`, pas à ajouter). À valider si le cas revient. **03/12 matin** : les constantes (« 0 K, zéro absolu ») et décomptes de catégories (« 2 voies ») sont maintenant retirés par le programme. **04/12 matin** : 4e cas (« Plus de 4 milliards d'années | Époque des processus à l'origine des premières briques du vivant », fiche Bennu) : le cas revient, la ligne de relecture proposée ci-dessus devient utile (à valider par Maxime).
 
 - **Corriger aussi le badge des fiches déjà publiées** : `corriger_cartes.py` ne change que les textes ;
   les fiches « Batteries : un nouvel électrolyte… -50 °C » (28/11) et « Prothèses : une main bionique… » (26/11) affichent
@@ -187,6 +196,9 @@
   « deep learning brut », « mécanisme d'attention » sans explication (Clarté 1/2). Le fil Technologies a déjà une
   liste « mots » vide sur cette fiche : l'app pourrait afficher les définitions au toucher si l'agent les remplit
   (idée à surveiller sur d'autres fiches IA avant d'agir).
+  **04/12 matin** : fiche MedGemma 2 : SQL, FHIR, E4B, 26B MoE, score F1, MedAgentBench, « GPU 16 bits » sans
+  explication (Clarté 1/2) ; 3e fiche technique en 3 jours (photonique 03/12, paclitaxel 03/12). Le cas se confirme :
+  afficher les définitions de la liste `mots` au toucher, ou faire retirer par le relecteur les noms de bancs d'essai.
 
 - **Images** (mis à jour 01/12 matin : 0 sur 4, **5e passage de suite** ; 1 image de communiqué écartée (photo d'agence), 3 « pas de chose précise » ; 30/11 soir : 0 sur 4, 4e passage de suite ; une image de communiqué écartée sans raison écrite dans le journal ; 30/11 matin : 0 sur 4, une photo de chercheurs en blouse écartée à raison ; 29/11 soir : 0 sur 4, 8 vidéos refusées à raison ; 29/11 matin : 0 sur 4 ; 28/11 soir : 1 sur 3 ; 28/11 matin : 1 sur 4, image du communiqué ESA/Webb, la première depuis 6 passages ; avant : 0 sur 2 le 27/11 soir, 5e passage de suite) : 0 fiche sur 4 avec photo le 25/11 au soir, 0 sur 4 le 26/11 au matin, 0 photo
   le 26/11 au soir (1 image tirée d'une vidéo ESA) (« pas de chose
