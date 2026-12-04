@@ -137,11 +137,15 @@ def chiffre_creux(v: str, sens: str) -> bool:
         return True
     # 03/12 (suivi qualité) : une constante (« 0 K | Zéro absolu… ») ou un décompte de catégories
     # (« 2 voies », « 2 tissus », « 3 types ») ne sont pas des résultats.
-    if re.search(r"z[ée]ro absolu", sens, re.I) or CATEGORIES.match(v):
+    if re.search(r"z[ée]ro absolu", sens, re.I) or CATEGORIES.match(v) or CATEGORIES.match(f"{v} {sens.split()[0]}"):
+        return True
+    # 04/12 soir (suivi qualité) : la taille de l'équipe (« 10 pays | Pays réunis dans l'équipe ») n'est pas un résultat.
+    if re.search(r"\b(?:pays|chercheurs|institutions|laboratoires|universités|auteurs)\b", v, re.I) and \
+            re.search(r"[ée]quipe|collaboration|auteurs", sens, re.I):
         return True
     # 04/12 (suivi qualité) : « 2,5 fois » ou « plus de 500 fois » sans point de comparaison ne disent rien.
     if re.search(r"\bfois\b", v, re.I) and not re.search(
-            r"\bque\b|qu'|par rapport|\bcontre\b|\bvs\b|compar|\bavant\b|pr[ée]c[ée]dent|ancien|\bsans\b|\bplus\b|\bmoins\b", sens, re.I):
+            r"\bque\b|qu'|par rapport|\bcontre\b|\bvs\b|compar|\bavant\b|pr[ée]c[ée]dent|ancien|\bsans\b|\bplus\b|\bmoins\b|amplifi|grossi|agrandi", sens, re.I):
         return True
     m = PETIT_COMPTE.match(v)
     if not m:
