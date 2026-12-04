@@ -143,7 +143,7 @@ jobs:
     needs: [preparer, rendre]
     if: always() && (github.event.inputs.etape == 'monter' || needs.rendre.result == 'success')
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v5
@@ -151,7 +151,11 @@ jobs:
           python-version: "3.11"
       - name: Installer
         run: |
-          which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          # ffmpeg : paquet Ubuntu (2 essais limités à 8 min), sinon version autonome
+          which ffmpeg || timeout 480 bash -c "sudo apt-get update -q && sudo apt-get install -y -q ffmpeg" \
+            || timeout 480 bash -c "sudo apt-get update -q && sudo apt-get install -y -q ffmpeg" \
+            || (curl -sSL https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz | tar xJ -C /tmp \
+                && sudo cp /tmp/ffmpeg-*-static/ffmpeg /tmp/ffmpeg-*-static/ffprobe /usr/local/bin/)
           pip install -q requests pillow numpy
           curl -sSL -o video3d/Montserrat-Black.ttf https://github.com/JulietaUla/Montserrat/raw/master/fonts/ttf/Montserrat-Black.ttf
       - uses: actions/download-artifact@v4
