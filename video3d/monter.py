@@ -422,6 +422,12 @@ def _taille(video):
     return int(w), int(h)
 
 
+def _nb_images(video):
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_packets", "-show_entries",
+                        "stream=nb_read_packets", "-of", "csv=p=0", video], capture_output=True, text=True, check=True)
+    return int(r.stdout.strip().split(",")[0])
+
+
 def main():
     global FICHIER_POLICE
     a = argparse.ArgumentParser()
@@ -449,7 +455,14 @@ def main():
         liste = os.path.join(tmp, f"liste_{p['id']}.txt")
         open(liste, "w").write("".join(f"file '{os.path.abspath(s)}'\n" for s in segs))
         clip = os.path.join(tmp, f"clip_{p['id']}.mp4")
-        sh("ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", liste, "-c", "copy", clip)
+        # ré-encodage avec des horodatages propres (image n → n/30 s) : aucune version de ffmpeg ne peut se tromper
+        sh("ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", liste, "-vf", f"setpts=N/{ips}/TB",
+           "-r", str(ips), "-c:v", "libx264", "-crf", "12", "-pix_fmt", "yuv420p", clip)
+        n = _nb_images(clip)
+        attendu = p.get("rendu", p["images"])
+        print(f"{p['id']} : {len(segs)} morceaux, {n} images (attendu {attendu})")
+        if n < p["images"]:
+            raise SystemExit(f"✘ plan {p['id']} incomplet : {n} images au lieu de {attendu}")
         clips.append(clip)
     lw, lh = _taille(clips[0])
 
@@ -461,7 +474,7 @@ def main():
 
     # 3. enchaînement par fondus (chaque plan a « marge » images de plus : la voix reste calée)
     defs = {p["id"]: p for p in script["plans"]}
-    entrees, filtre, prec = [], [], "0:v"
+    entrees, filtre, prec = [], [f"[0:v]settb=AVTB,setpts=N/{ips}/TB,fps={ips}[e0]"], "e0"
     for c in clips + [os.path.join(tmp, "carton.mp4")]:
         entrees += ["-i", c]
     for k in range(1, len(clips) + 1):
@@ -474,11 +487,17 @@ def main():
             coupe = calage["total_images"] / ips
         duree = min(tr["duree"], max(0.04, (marge - 1) / ips)) if marge else 0.04
         sortie = f"x{k}"
-        filtre.append(f"[{prec}][{k}:v]xfade=transition={tr['type']}:duration={duree:.3f}:offset={coupe:.3f}[{sortie}]")
+        filtre.append(f"[{k}:v]settb=AVTB,setpts=N/{ips}/TB,fps={ips}[e{k}]")
+        filtre.append(f"[{prec}][e{k}]xfade=transition={tr['type']}:duration={duree:.3f}:offset={coupe:.3f}[{sortie}]")
         prec = sortie
     total = calage["total_images"] / ips + calage["carton_s"]
     sh("ffmpeg", "-y", "-v", "error", *entrees, "-filter_complex", ";".join(filtre), "-map", f"[{prec}]",
        "-t", f"{total:.3f}", "-c:v", "libx264", "-crf", "12", "-pix_fmt", "yuv420p", os.path.join(tmp, "image.mp4"))
+
+    n_image = _nb_images(os.path.join(tmp, "image.mp4"))
+    print(f"enchaînement : {n_image} images (attendu {round(total * ips)})")
+    if n_image < round(total * ips) - 3:
+        raise SystemExit("✘ enchaînement des plans trop court : montage arrêté")
 
     # 4. habillage (sous-titres, légendes, infographies) + bruitages
     ass = os.path.join(tmp, "habillage.ass")
@@ -513,7 +532,10 @@ def main():
     open(os.path.join(x.sortie, "description.txt"), "w", encoding="utf-8").write(desc + "\n")
     sh("ffmpeg", "-y", "-v", "error", "-i", final, "-vf", f"fps=12/{total:.2f},scale=216:384,tile=6x2",
        "-frames:v", "1", os.path.join(x.sortie, "apercu.png"))
-    print("✔ vidéo :", final, f"({total:.1f} s)")
+    n_final = _nb_images(final)
+    print("✔ vidéo :", final, f"({total:.1f} s, {n_final} images)")
+    if n_final < round(total * ips) - 3:
+        raise SystemExit("✘ vidéo finale trop courte")
 
 
 if __name__ == "__main__":
