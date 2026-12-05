@@ -63,10 +63,18 @@
 
 ## Idées d'amélioration de l'application (justifiées par les données)
 
-- **nouveau (04/12 soir)** — **Un sujet santé publié dans le fil Technologies** : l'implant cérébral qui fait chanter
+- **nouveau (05/12 matin)** — **Défauts signalés par le programme mais laissés après la relecture** : ce matin, la
+  fiche des mini-cerveaux en orbite est partie avec 2 alertes encore ouvertes (« nombres absents des sources : 2024 » et
+  « répétition entre comment ça marche et comment le sait-on ») ; la carte du transport maritime aussi (« 2025 » absent,
+  répétition). La répétition a été corrigée à la main en base ; la date « mars 2024 » n'a pas pu être vérifiée (source
+  non lisible ici). Idée gratuite (pas d'appel en plus, pas de consigne en plus) : quand une alerte « nombre absent des
+  sources » reste après la relecture, la noter dans la ligne `##[warning]` du journal, pour que la fiche soit vérifiée en
+  priorité. Une suppression automatique de la phrase serait plus risquée (elle peut retirer la réponse à la question).
+  À décider par Maxime.
+- **Un sujet santé publié dans le fil Technologies** (**05/12 matin : 2e passage de suite** : l'outil d'IA qui repère
+  les cancers du rein, Université de Cambridge, pré-noté 2★ health, publié en Technologies `ai_software`). 04/12 soir : l'implant cérébral qui fait chanter
   une patiente atteinte de SLA (Futura Sciences, rubrique santé, pré-noté **3★ health**) est publié en Technologies,
-  thème `tech_other`, 2★. Un lecteur qui a choisi « Santé » ne le verra pas dans ses filtres. Cas isolé pour l'instant ;
-  si le cas revient (implants, prothèses, appareils médicaux), idée gratuite : classer en « les deux » une fiche
+  thème `tech_other`, 2★. Un lecteur qui a choisi « Santé » ne le verra pas dans ses filtres. Le cas revient (implants, outils d'IA médicaux) ; idée gratuite : classer en « les deux » une fiche
   Technologies dont la présélection disait `health`. À décider par Maxime (choix de classement).
 - **nouveau (04/12 soir)** — **Fiches d'astrophysique trop techniques** : fiche étoiles à neutrons (Nature Astronomy,
   1★) : « excentricité 0,9924 » sans repère (0 = cercle, près de 1 = très allongée), « recul de Blaauw », « mouvement

@@ -1,5 +1,34 @@
 # Journal qualité (un passage par section, le plus récent en haut)
 
+## 05/12/2026 · matin (8h20)
+
+- Run 47493549392 (succès, 13 min) · **3 fiches** sur 4 visées (2 Sciences : réflexion temporelle de la lumière 3★,
+  mini-cerveaux d'Alzheimer en orbite 1★ ; 1 Technologies : IA et cancers du rein 2★), 5 ignorées (« none » : minibus
+  Renault, batterie vanadium, fluorure d'argent contre les caries, lancement Falcon 9, synthèse Nature sur les cellules
+  souches), 0 doublon, 0 erreur · 9 articles trop courts ou illisibles, 18 sujets en attente · 1 nouvelle carte À venir
+  (accord maritime de l'OMI) avec résumé à blocs, 20 cartes seulement re-datées · coût **0,0521 $** (normal). Budget de
+  décembre : **0,51 $** sur 2,30 $ (rythme visé 0,32 $ : au-dessus, déjà en propositions). Injoignables : BMJ, Lund.
+- Fiches : moyenne **7,75/10** (8,5 · 8,25 · 6,5), comme hier soir ; moyenne glissante sur 6 passages : **7,92**
+  (Exactitude 2,43 · Clarté 1,54 · Questions 1,26 · Chiffres 0,72 · Limites 0,72 · Économie 0,79 · Titre 0,46).
+  Meilleure : IA et cancers du rein (8,5 : analogie claire, chiffres de simulation bien signalés ; mais « lésions
+  manquées » sans dire par qui). Pire : mini-cerveaux en orbite (6,5 : même phrase deux fois, titre ambigu « changent de
+  protéines », « mars 2024 » signalé absent des sources par le programme, chapô plus affirmatif que la fiche).
+- Carte À venir : accord maritime de l'OMI **8,5/10** (faits conformes ; « trajectoire hybride » incompréhensible,
+  report d'octobre 2025 dit deux fois). 15 nouvelles cartes en 7 jours pour 5 à 8 visées (au-dessus du rythme).
+- Équilibre : 2 Sciences + 1 Technologies, 1 place vide (les autres sujets en attente d'une version lisible ou au
+  plafond). 7 articles laissés de côté (famille au plafond), dont 3 en physique (CERN, nanocristaux, Caltech) : tous 2★
+  ou moins. Aucun sujet à 3★ ou plus manqué. Pas de doublon publié. 2e sujet santé de suite classé en Technologies.
+- Images : **0 sur 3** (1 photo d'agence écartée, 2 « rien de précis à montrer » ; 8 vidéos refusées à juste titre).
+- Effets : « N fois » et décomptes creux : aucun ce matin (+) ; Limites 0,72 en glissante (0,67 hier soir : +), mais 2
+  fiches sur 3 n'ont qu'une limite. Répétition entre deux paragraphes : récurrente (Ghost Bat, implant hier ; mini-cerveaux
+  ce matin), signalée par le programme mais laissée par la relecture.
+- Exactitude : sources non lues (réseau du conteneur bloqué, lecture web refusée faute d'autorisation, `SUIVI_TOKEN`
+  toujours absent). Notée sur la cohérence et les connaissances générales.
+- Taille des consignes : inchangée (21 023 · 3 364 · 4 472 · 1 215 car.) ; croissance nette 0.
+- Fait : 2 corrections de texte en base (fiche mini-cerveaux : phrase répétée retirée, titre clarifié ; workflow gratuit
+  `corriger-cartes`, 2/2 appliquées). Aucune correction du programme (une suppression automatique des répétitions
+  risquerait de retirer la réponse à la question). 1 proposition ajoutée, 1 mise à jour.
+
 ## 04/12/2026 · soir (18h20)
 
 - Run 47385944970 (succès, 18 min) · 4 fiches (2 Sciences : trio d'étoiles 2★, étoiles à neutrons 1★ ; 2 Technologies :

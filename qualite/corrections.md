@@ -142,3 +142,10 @@ refusé à la tâche ce soir (voir propositions).
 | Défaut visé | Correction | Effet mesuré |
 |---|---|---|
 | Encadré qui compte au lieu de mesurer (« 10 pays \| Pays réunis dans l'équipe », « 3 \| Familles de solutions » ce soir ; « 2 phosphoesters » ce matin) — récurrent | `fiche_blocs.py` (`chiffre_creux`) : la taille de l'équipe (pays, chercheurs, institutions… + « équipe / collaboration / auteurs ») et un petit nombre nu suivi d'un mot de catégorie (« 3 \| Familles… ») sont retirés. Le filtre « N fois » du matin est assoupli : une amplification ou un grossissement garde son chiffre (« 100 fois \| Amplification de la lumière » était retiré à tort). Essai sur les 171 chiffres en base : 2 nouveaux retirés, les 2 visés ; « 120 pays \| où le vaccin est distribué » gardé. Aucune ligne de consigne. | à mesurer (prochains passages) |
+
+## 05/12/2026 · matin (suivi automatique)
+
+| Défaut visé | Correction | Effet mesuré |
+|---|---|---|
+| Même phrase dans deux paragraphes (fiche mini-cerveaux en orbite : « témoins restés au sol dans un matériel identique ») | `corrections_texte.json` : phrase gardée seulement dans « Comment le sait-on ? » | appliqué (1/1) |
+| Titre ambigu (« des mini-cerveaux malades changent de protéines ») | `corrections_texte.json` : « des mini-cerveaux porteurs d'Alzheimer changent en orbite » | appliqué (1/1) |
