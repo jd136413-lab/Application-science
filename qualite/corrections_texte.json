@@ -180,5 +180,21 @@
   "avant": ", selon les auteurs, avec une fourchette très large allant de 87 % à 100 %.",
   "apres": ", selon les auteurs (entre 87 % et 100 % selon les mesures).",
   "fait": true
+ },
+ {
+  "date": "2026-12-05",
+  "table": "advances",
+  "raison": "Fiche mini-cerveaux en orbite : « les témoins sont restés au sol dans un matériel identique » écrit deux fois (comment ça marche + comment le sait-on) ; gardé une seule fois",
+  "avant": ", et les témoins sont restés au sol dans un matériel identique.",
+  "apres": ".",
+  "fait": false
+ },
+ {
+  "date": "2026-12-05",
+  "table": "advances",
+  "raison": "Fiche mini-cerveaux en orbite : titre ambigu (« changent de protéines » se lit comme un échange de protéines)",
+  "avant": "en orbite, des mini-cerveaux malades changent de protéines",
+  "apres": "des mini-cerveaux porteurs d'Alzheimer changent en orbite",
+  "fait": false
  }
 ]
