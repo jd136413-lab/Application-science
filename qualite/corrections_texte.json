@@ -196,5 +196,21 @@
   "avant": "en orbite, des mini-cerveaux malades changent de protéines",
   "apres": "des mini-cerveaux porteurs d'Alzheimer changent en orbite",
   "fait": true
+ },
+ {
+  "date": "2026-12-05",
+  "table": "advances",
+  "raison": "Fiche cristaux quantiques (05/12 soir) : le chapô dit le résultat « théorique » alors que la durée de 24 ms a été mesurée ; seule la distance de 2 000 km est un calcul",
+  "avant": "Ce résultat reste théorique et doit encore être testé en laboratoire.",
+  "apres": "La durée a été mesurée en laboratoire ; la distance visée reste un calcul, à vérifier.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-05",
+  "table": "advances",
+  "raison": "Fiche cristaux quantiques (05/12 soir) : cause fausse (les qubits perdent leur état avec le temps, pas « dès que la distance augmente »)",
+  "avant": "les qubits (bits quantiques) perdent leur état dès que la distance augmente.",
+  "apres": "les qubits (bits quantiques) perdent leur état avec le temps, et une liaison plus longue demande de le garder plus longtemps.",
+  "fait": false
  }
 ]

@@ -2,6 +2,18 @@
 
 ## Corrections majeures à demander à Maxime
 
+- **nouveau (05/12 soir)** — **2 corrections de texte en attente** (fiche « Informatique quantique : des cristaux plus purs
+  allongent la mémoire des liaisons ») : chapô qui dit le résultat « théorique » alors que la durée de 24 ms a été
+  mesurée (erreur de fond), et cause fausse sur la perte d'état des qubits. Elles sont écrites dans
+  `qualite/corrections_texte.json` (`fait: false`), mais la tâche programmée n'a pas eu le droit de lancer le workflow
+  gratuit : GitHub → Actions → « corriger-cartes » → « Run workflow » (refaire = non). Gratuit.
+
+- **nouveau (05/12 soir)** — **Sujets anciens présentés comme des actualités** : la fiche « Biologie : une jeune barge
+  rousse vole 13 560 km sans escale » raconte un vol d'**octobre 2022** (record déjà homologué), republié par Futura en
+  décembre 2026. La date du flux est récente, donc rien ne l'arrête. Idée gratuite, sans ligne de consigne : une alerte
+  au relecteur (ou un « none ») quand le chapô date l'événement principal de plus d'un an (« En octobre 2022, … ») ;
+  ou, dans l'app, afficher « Retour sur » plutôt que la date. 1er cas : à surveiller avant d'agir.
+
 > 26/11, réponses de Maxime : statut « Lancé » → OUI (agent prêt, migration 026 à lancer par Maxime, app après validation de la maquette 113) ; budget → 8 résumés À venir par passage (fait) ;
 > premières de vols habités → seulement les records MONDIAUX (fait, sujet clos) ; deux cartes → corrigées ;
 > images des communiqués → acceptées si cohérentes (fait).
@@ -171,7 +183,7 @@
   hors espace (essais cliniques avec date de résultat, salons tech, éclipses, décisions d'autorisation). Gratuit si
   c'est un tri ; à décider par Maxime (choix éditorial).
 
-- **nouveau (29/11)** — **Fiches sans vraie limite** (**03/12 matin : 4 fiches sur 4 ont un bloc « Limites » après la consigne du 02/12, mais 2 limites répètent le chapô** ; **02/12 soir : 2 fiches sur 4 sans aucun bloc « Limites »** : Gaia, sonde échographique du rein ; Limites reste le critère le plus faible, 0,56 en moyenne glissante) : ce matin, la fiche géologie (« la tectonique *aurait* démarré… »,
+- **nouveau (29/11)** — **Fiches sans vraie limite** (**05/12 soir : forage laser sans bloc « Limites » (ses vraies limites sont dans « Comment sait-on… »), les 3 autres fiches n'ont qu'une limite ; Limites 0,70 en glissante** ; **03/12 matin : 4 fiches sur 4 ont un bloc « Limites » après la consigne du 02/12, mais 2 limites répètent le chapô** ; **02/12 soir : 2 fiches sur 4 sans aucun bloc « Limites »** : Gaia, sonde échographique du rein ; Limites reste le critère le plus faible, 0,56 en moyenne glissante) : ce matin, la fiche géologie (« la tectonique *aurait* démarré… »,
   étude qui dit « may have ») n'a aucun bloc « Limites », et la seule limite de la fiche ADN est un projet de l'équipe
   (« L'équipe veut encore augmenter la capacité… », que le programme signale déjà comme « limite générale » mais garde).
   **Récurrent depuis le 29/11 soir** (fiche forêts : seule limite « L'estimation repose sur des données satellitaires »,
@@ -220,7 +232,7 @@
   explication (Clarté 1/2) ; 3e fiche technique en 3 jours (photonique 03/12, paclitaxel 03/12). Le cas se confirme :
   afficher les définitions de la liste `mots` au toucher, ou faire retirer par le relecteur les noms de bancs d'essai.
 
-- **Images** (mis à jour 01/12 matin : 0 sur 4, **5e passage de suite** ; 1 image de communiqué écartée (photo d'agence), 3 « pas de chose précise » ; 30/11 soir : 0 sur 4, 4e passage de suite ; une image de communiqué écartée sans raison écrite dans le journal ; 30/11 matin : 0 sur 4, une photo de chercheurs en blouse écartée à raison ; 29/11 soir : 0 sur 4, 8 vidéos refusées à raison ; 29/11 matin : 0 sur 4 ; 28/11 soir : 1 sur 3 ; 28/11 matin : 1 sur 4, image du communiqué ESA/Webb, la première depuis 6 passages ; avant : 0 sur 2 le 27/11 soir, 5e passage de suite) : 0 fiche sur 4 avec photo le 25/11 au soir, 0 sur 4 le 26/11 au matin, 0 photo
+- **Images** (05/12 soir : 0 sur 4 encore ; mis à jour 01/12 matin : 0 sur 4, **5e passage de suite** ; 1 image de communiqué écartée (photo d'agence), 3 « pas de chose précise » ; 30/11 soir : 0 sur 4, 4e passage de suite ; une image de communiqué écartée sans raison écrite dans le journal ; 30/11 matin : 0 sur 4, une photo de chercheurs en blouse écartée à raison ; 29/11 soir : 0 sur 4, 8 vidéos refusées à raison ; 29/11 matin : 0 sur 4 ; 28/11 soir : 1 sur 3 ; 28/11 matin : 1 sur 4, image du communiqué ESA/Webb, la première depuis 6 passages ; avant : 0 sur 2 le 27/11 soir, 5e passage de suite) : 0 fiche sur 4 avec photo le 25/11 au soir, 0 sur 4 le 26/11 au matin, 0 photo
   le 26/11 au soir (1 image tirée d'une vidéo ESA) (« pas de chose
   précise et nommée à montrer » pour chaque fiche). Récurrent : piste à étudier, par exemple accepter l'image fournie
   par l'organisme de recherche (communiqué, revue en accès libre) quand sa licence le permet, ou une illustration par

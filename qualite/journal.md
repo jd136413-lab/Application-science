@@ -1,5 +1,35 @@
 # Journal qualité (un passage par section, le plus récent en haut)
 
+## 05/12/2026 · soir (18h20)
+
+- Run 47547267897 (succès, 10 min) · **4 fiches** (1 Sciences : barge rousse 2★ ; 3 Technologies : cristaux quantiques
+  2★, cargo à voiles rotor 1★, forage laser 1★), 0 ignorée, 1 doublon (supernova la plus faible → source ajoutée à la fiche
+  naine blanche, bien vu), 0 erreur · 2 articles illisibles, 17 sujets en attente · 1 nouvelle carte À venir
+  (ravitaillement d'un satellite indien) sans résumé (source trop pauvre), 1 carte enrichie (+ source Clubic) · coût
+  **0,0505 $** (normal). Budget de décembre : **0,56 $** sur 2,30 $ (rythme visé 0,35 $ : au-dessus, déjà en propositions).
+  Injoignable : BMJ. 4 notifications envoyées.
+- Fiches : moyenne **7,44/10** (8,25 · 7,5 · 7,25 · 6,75), contre 7,75 ce matin ; moyenne glissante sur 6 passages :
+  **7,82** (Exactitude 2,43 · Clarté 1,55 · Questions 1,24 · Chiffres 0,71 · Limites 0,70 · Économie 0,75 · Titre 0,43).
+  Meilleure : barge rousse (8,25 : claire, bons chiffres ; mais vol de **2022** republié par Futura, présenté comme une
+  actualité). Pire : cristaux quantiques (6,75 : chapô « résultat théorique » alors que les 24 ms sont mesurées, cause
+  fausse « les qubits perdent leur état dès que la distance augmente », titre vague, phrase creuse).
+- Défauts : **Limites faibles, récurrent** (forage laser sans bloc « Limites » ; les 3 autres n'ont qu'une limite) ;
+  encadré du laser avec levée de fonds et date au lieu du résultat (47,5 m/h) ; « 2 cents par kWh » (unité US) ; question
+  dont la réponse parle d'autre chose (cargo : « Quelles preuves sur le navire ? » → navires 2 et 3 ; barge : « escales
+  menacées ? »). Nouveau : **sujet ancien** (événement de 2022), 1er cas → propositions.
+- Équilibre : 1 Sciences pour 3 Technologies (Sciences au plafond : 9 articles laissés de côté, dont un cancer du sein
+  métastatique 2★ et trois en physique 2★). Le seul 3★ du passage (FDA, 1er médicament contre le lymphome cérébral, STAT+)
+  reste « en attente » : article payant (1 022 caractères). Pas de doublon publié. Deux fiches à 1★ publiées alors que
+  des 2★ Sciences attendaient (règle du plafond, sujet clos le 27/11).
+- Images : **0 sur 4** (4 « rien de précis à montrer » ; 2 vidéos NVIDIA refusées à raison). Récurrent, déjà en propositions.
+- Effets : décomptes creux et taille d'équipe : aucun (+). Répétition entre paragraphes : aucune ce soir (=).
+- Exactitude : sources non lues (curl bloqué, lecture web refusée faute d'autorisation, repo `novastem-suivi` non
+  accessible à cette tâche). Notée sur la cohérence interne et les connaissances générales.
+- Taille des consignes : inchangée (21 023 · 3 364 · 4 472 · 1 215 car.) ; croissance nette 0.
+- Fait : 2 corrections de texte écrites dans `corrections_texte.json` (fiche cristaux quantiques), **non appliquées** :
+  le lancement du workflow gratuit `corriger-cartes` a été refusé à la tâche. Aucune correction du programme (défaut
+  « sujet ancien » isolé). 1 proposition ajoutée, 2 mises à jour.
+
 ## 05/12/2026 · matin (8h20)
 
 - Run 47493549392 (succès, 13 min) · **3 fiches** sur 4 visées (2 Sciences : réflexion temporelle de la lumière 3★,
