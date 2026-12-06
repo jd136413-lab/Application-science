@@ -32,10 +32,13 @@ class _CoquilleState extends State<Coquille> {
   // disparaître sans faire changer d'onglet.
   static String _ongletNom = 'actualites';
 
+  // Onglet « Soumettre » : désactivé pour l'instant (reglages.dart, ongletSoumettre).
+  bool get _avecSoumettre => ongletSoumettre && (soumettrePublic || etat.admin);
+
   List<String> get _noms => [
         'actualites',
         'favoris',
-        if (soumettrePublic || etat.admin) 'soumettre',
+        if (_avecSoumettre) 'soumettre',
         'vocabulaire',
         'reglages',
       ];
@@ -116,7 +119,7 @@ class _CoquilleState extends State<Coquille> {
         child: IndexedStack(index: _onglet, children: [
           const KeyedSubtree(key: ValueKey('actualites'), child: EcranMagazine()),
           const KeyedSubtree(key: ValueKey('favoris'), child: EcranFavoris()),
-          if (soumettrePublic || etat.admin) const KeyedSubtree(key: ValueKey('soumettre'), child: EcranSoumettre()),
+          if (_avecSoumettre) const KeyedSubtree(key: ValueKey('soumettre'), child: EcranSoumettre()),
           const KeyedSubtree(key: ValueKey('vocabulaire'), child: EcranVocabulaire()),
           const KeyedSubtree(key: ValueKey('reglages'), child: EcranReglages()),
         ]),
@@ -148,7 +151,7 @@ class _CoquilleState extends State<Coquille> {
                 icon: const Icon(Icons.bookmark_border_rounded),
                 selectedIcon: const Icon(Icons.bookmark_rounded),
                 label: tr(texteOngletFavoris)),
-            if (soumettrePublic || etat.admin)
+            if (_avecSoumettre)
               const NavigationDestination(
                   icon: Icon(Icons.add_circle_outline_rounded),
                   selectedIcon: Icon(Icons.add_circle_rounded),

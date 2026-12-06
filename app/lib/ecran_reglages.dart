@@ -734,7 +734,8 @@ Future<void> _quitterAdmin(BuildContext context) async {
       backgroundColor: p.carte,
       title: Text('Quitter le mode administrateur ?',
           style: police(policeTitres, taille: 19, graisse: FontWeight.w700, couleur: p.texte)),
-      content: Text('L’onglet Soumettre et la boîte à idées disparaîtront de ce téléphone.',
+      content: Text(ongletSoumettre ? 'L’onglet Soumettre et la boîte à idées disparaîtront de ce téléphone.'
+          : 'La suppression de fiches ne sera plus possible depuis ce téléphone.',
           style: police(policeTexte, taille: 14.5, couleur: p.texteDiscret)),
       actions: [
         TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(tr(texteAnnuler))),
@@ -774,7 +775,7 @@ class _BlocAdmin extends StatelessWidget {
         child: Text('ADMINISTRATION',
             style: police(policeTexte, taille: 12, graisse: FontWeight.w800, couleur: const Color(0xFF8B5CF6))),
       ),
-      Material(
+      if (ongletSoumettre) Material(
         color: p.carte,
         borderRadius: BorderRadius.circular(18),
         clipBehavior: Clip.antiAlias,
