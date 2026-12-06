@@ -39,6 +39,10 @@ const Color logoEncreBleue = Color(0xFF3D7BFF);
 /// l'onglet apparaît pour tous et la pastille disparaît.
 const bool soumettrePublic = true;   // 25/11 : l'onglet Soumettre est ouvert à tout le monde
 
+/// Onglet « Soumettre » et boîte à idées affichés ? 06/12/2026 : retirés pour tout le monde, mode administrateur
+/// compris (priorité à la pub). Tout le code est conservé : remettre true pour les faire revenir.
+const bool ongletSoumettre = false;
+
 // ---------------------------- COULEURS DU FOND --------------------------
 class Palette {
   final Color fond, carte, texte, texteDiscret, bordure, pastille, encre, surEncre;
