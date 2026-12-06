@@ -18,9 +18,36 @@ programmée, qui lit et note les fiches. Aucun workflow payant n'est lancé.
    `passages/<date>-<heure>-<run>/` : `sources/<id>.json` (`titre`, `source_url`, `texte` lu par l'agent) = référence pour
    « Exactitude » ; `lectures.json` = lectures, articles ouverts, favoris, partages, masquages par fiche sur 7 jours
    (anonyme). Lecture : `gh api repos/jd136413-lab/novastem-suivi/contents/passages` puis `.../contents/<chemin>`
-   (champ `content` en base64). Ne JAMAIS recopier ces textes dans le repo public. WebFetch sur `source_url`
-   seulement si le fichier manque. Les lectures servent aux idées pour l'app (ce qui intéresse vraiment les lecteurs),
-   pas à la note de rédaction.
+   (champ `content` en base64). Ne JAMAIS recopier ces textes dans le repo public. Les lectures servent aux idées pour
+   l'app (ce qui intéresse vraiment les lecteurs), pas à la note de rédaction.
+
+## 1 ter. Vérifier et corriger CHAQUE fiche (décision de Maxime du 06/12 : priorité n° 1)
+
+Chaque fiche et chaque carte À venir du passage est **vérifiée puis corrigée** : informations exactes, claires et
+vérifiées. Pas de plafond sur le nombre de corrections de texte (le plafond de 2 ne vaut que pour le programme).
+
+1. **Lire les sources**, dans cet ordre :
+   a. le texte lu par l'agent (repo privé, point 5) s'il existe ;
+   b. **WebSearch** (mode standard) sur le sujet (mots clés du titre + institution ou revue) : le moteur donne l'adresse de
+      la source et d'autres articles. Puis **WebFetch** sur les adresses obtenues ainsi (WebFetch refuse une adresse
+      copiée depuis la base sans recherche préalable : toujours passer par WebSearch d'abord) ;
+   c. pour les affirmations fortes (chiffres clés, « première mondiale », record, essai chez l'humain, dates, noms),
+      **recouper avec une seconde source indépendante** (communiqué de l'institution, article de la revue, autre média).
+2. **Vérifier ligne à ligne** : chaque chiffre et son unité, noms, lieux, dates, type d'étude (humain, animal,
+   simulation), nouveauté réelle, titre et chapô pas plus affirmatifs que la source, étoiles cohérentes ; puis la
+   **clarté** : jargon expliqué, phrases courtes, aucune ambiguïté, réponses qui répondent à la question.
+3. **Corriger tout ce qui est faux ou flou** : une entrée par correction dans `qualite/corrections_texte.json`
+   (`table`, `avant` = texte EXACT copié de la base, `apres`, `raison` avec la source, `fait`: false). Pour un
+   passage peu clair, remplacer la phrase entière. Un résumé À venir trop mince : `vider_blocs`. Deux fiches sur le même
+   sujet : `fusions.json`.
+4. **Appliquer** : commit de ces deux fichiers seuls sur main **SANS [skip ci]** (message « Corrections de fiches
+   <date> ») : le workflow gratuit `corriger-cartes` se lance tout seul, applique les corrections et enregistre
+   `fait`: true. Attendre sa fin (`gh run list --workflow corriger-cartes.yml -L 1`), lire son journal : une correction
+   dont le texte `avant` est introuvable reste `fait`: false → la refaire avec le texte exact.
+5. Une fiche impossible à vérifier (aucune source lisible) : le dire dans le journal (« non vérifiée ») et ne pas lui
+   donner plus de 2 sur 3 en Exactitude. Une fiche fausse sur le fond qu'aucune correction ne peut sauver : prévenir
+   Maxime (suppression = correction majeure).
+6. Dans `notes.jsonl`, ajouter `"verification": "source" | "recoupee" | "non"` et `"sources_lues": [adresses]`.
 
 ## 1 bis. Décisions de Maxime à respecter (ne pas reproposer)
 
@@ -39,11 +66,8 @@ programmée, qui lit et note les fiches. Aucun workflow payant n'est lancé.
   nouvel essai tous les 3 jours. Un résumé déjà trop mince peut être retiré : entrée `{"table": "upcoming_events",
   "vider_blocs": "<id>", "fait": false}` dans `corrections_texte.json`.
 - 27/11 : la diversité des domaines prime : NE PAS laisser un 2★ dépasser le plafond de sa famille (sujet clos).
-- 27/11 : corrections de TEXTE autorisées en autonomie (fiches et cartes déjà publiées, erreur de fond ou de
-  formulation) : ajouter une entrée à `qualite/corrections_texte.json` (`table`, `avant` = texte exact, `apres`,
-  `raison`, `fait`: false), pousser sur main avec [skip ci], lancer le workflow gratuit
-  `gh workflow run corriger-cartes.yml -R jd136413-lab/Application-science --ref main -f refaire=non`, lire son
-  journal et passer `fait` à true pour les corrections appliquées. Les noter dans corrections.md.
+- 27/11 et 06/12 : corrections de TEXTE autorisées en autonomie (fiches et cartes déjà publiées, erreur de fond ou
+  de formulation) : méthode au point 1 ter. Les noter dans corrections.md.
 
 ## 2. Noter (même grille à chaque fois, pour pouvoir comparer)
 

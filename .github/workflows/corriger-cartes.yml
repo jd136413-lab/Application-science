@@ -1,14 +1,26 @@
 # Corriger les cartes À venir (25/11/2026) : applique aux résumés déjà en base les nouvelles
 # règles (pas de note pour l'équipe, pas de limite sur une étape passée) + correction Europa Clipper.
-# Gratuit : aucun appel à Claude. À la main seulement.
+# Gratuit : aucun appel à Claude.
+# 06/12 : se lance aussi tout seul quand le suivi qualité pousse des corrections de fiches (corrections_texte.json
+# ou fusions.json) sur main, puis enregistre dans le repo les corrections faites (« fait »: true).
 name: Corriger les cartes À venir
 
 on:
+  push:
+    branches: [main]
+    paths: ["qualite/corrections_texte.json", "qualite/fusions.json"]
   workflow_dispatch:
     inputs:
       refaire:
         description: "oui = vider les résumés des cartes à venir pour qu'ils soient réécrits (gratuit ici, ≈ 0,002 $ la carte au passage de l'agent)"
         default: "non"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: corriger-cartes
+  cancel-in-progress: false
 
 jobs:
   corriger:
@@ -24,5 +36,13 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
-          REFAIRE: ${{ github.event.inputs.refaire }}
+          REFAIRE: ${{ github.event.inputs.refaire || 'non' }}
         run: python corriger_cartes.py
+      - name: Enregistrer les corrections faites
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add qualite/corrections_texte.json qualite/fusions.json
+          if git diff --cached --quiet; then echo "Rien à enregistrer"; exit 0; fi
+          git commit -m "Corrections de fiches appliquées [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
