@@ -156,3 +156,10 @@ refusé à la tâche ce soir (voir propositions).
 |---|---|---|
 | Erreur de fond (fiche cristaux quantiques) : chapô « Ce résultat reste théorique » alors que les 24 ms sont mesurées | `corrections_texte.json` : « La durée a été mesurée en laboratoire ; la distance visée reste un calcul, à vérifier. » | **pas encore appliquée** (`fait: false`) : le lancement du workflow gratuit `corriger-cartes` a été refusé à la tâche programmée |
 | Cause fausse (même fiche) : « les qubits perdent leur état dès que la distance augmente » | `corrections_texte.json` : « …perdent leur état avec le temps, et une liaison plus longue demande de le garder plus longtemps. » | **pas encore appliquée** (même raison) |
+
+## 06/12/2026 · matin (suivi automatique)
+
+| Défaut visé | Correction | Effet mesuré |
+|---|---|---|
+| Erreur mineure (fiche oiseaux en ivoire de Hohle Fels) : « lagopède, une sorte de gélinotte » | `corrections_texte.json` : « …un lagopède, un oiseau de la famille des tétras. » | **pas encore appliquée** (`fait: false`) : lancement du workflow `corriger-cartes` refusé à la tâche |
+| Aucune correction du programme ce matin | — | Effets des corrections précédentes : répétitions entre paragraphes 0 (=) ; décomptes creux 0 (+) ; Limites 0,70 (=) |

@@ -212,5 +212,13 @@
   "avant": "les qubits (bits quantiques) perdent leur état dès que la distance augmente.",
   "apres": "les qubits (bits quantiques) perdent leur état avec le temps, et une liaison plus longue demande de le garder plus longtemps.",
   "fait": false
+ },
+ {
+  "date": "2026-12-06",
+  "table": "advances",
+  "raison": "Fiche oiseaux en ivoire de Hohle Fels (06/12 matin) : le lagopède n'est pas une gélinotte (genre différent) ; les deux sont de la famille des tétras.",
+  "avant": "Les chercheurs pensent que la première est un lagopède, une sorte de gélinotte.",
+  "apres": "Les chercheurs pensent que la première est un lagopède, un oiseau de la famille des tétras.",
+  "fait": false
  }
 ]

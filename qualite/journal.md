@@ -1,5 +1,35 @@
 # Journal qualité (un passage par section, le plus récent en haut)
 
+## 06/12/2026 · matin (8h20)
+
+- Run 47622378300 (succès, 28 min) · **4 fiches** (3 Sciences : apnée du sommeil 2★, petit point rouge 2★, oiseaux
+  en ivoire 2★ ; 1 Technologies : action cam Insta360 1★), 1 ignorée (« none » : overclocking), 1 doublon (dents de
+  Dénisoviens → source ScienceDaily ajoutée à la fiche existante, bien vu), 0 erreur · 1 article illisible (403),
+  15 sujets en attente · 3 nouvelles cartes À venir (ReFEx, Vikram-I, Haven-1), 2 résumés à blocs (Haven-1 : source
+  trop pauvre, pas de résumé, conforme) · coût **0,0530 $** (normal). Budget de décembre : **0,61 $** sur 2,30 $
+  (rythme visé 0,39 $ : au-dessus, déjà en propositions). Injoignables : BMJ, USGS. 4 notifications envoyées.
+- Fiches : moyenne **8,31/10** (8,75 · 8,5 · 8,25 · 7,75), contre 7,44 hier soir ; moyenne glissante sur 6 passages :
+  **7,95** (Exactitude 2,42 · Clarté 1,60 · Questions 1,24 · Chiffres 0,76 · Limites 0,70 · Économie 0,78 · Titre 0,45).
+  Meilleure : sulthiame (8,75 : 3 vraies limites, effets indésirables ; mais « loop gain » non traduit, « collapsus
+  pharyngé », et possible sujet ancien). Pire : petit point rouge (7,75 : encadré « 600 millions d'années » sans « après
+  le Big Bang », 1 seule limite).
+- Cartes À venir : moyenne **8,25/10**. ReFEx 9 (claire, bonne histoire des reports). Vikram-I 7,5 (« son deuxième petit
+  lanceur » ambigu, deux limites passe-partout dont une note de rédaction « non détaillé dans les sources »).
+  14 nouvelles cartes en 7 jours pour 5 à 8 visées (au-dessus du rythme, déjà signalé).
+- Défauts : **Limites faibles, récurrent** (2 fiches sur 4 à une seule limite, 4e passage de suite) ; erreur mineure
+  « lagopède, une sorte de gélinotte » (oiseaux en ivoire) ; paragraphe qui commence par un fait hors question (poids des
+  figurines). Pas d'erreur de fond repérée.
+- Équilibre : 3 Sciences + 1 Technologies (5 articles Technologies laissés de côté, famille au plafond, dont 4 en IA,
+  tous 2★ ou moins). Aucun sujet à 3★ ou plus manqué. Pas de doublon publié.
+- Images : **0 sur 4** (2 « rien de précis à montrer », 1 photo refusée car elle montrait une autre figurine : bon réflexe ;
+  12 vidéos refusées à raison). Récurrent, déjà en propositions.
+- Exactitude : sources non lues (réseau du conteneur bloqué, lecture web refusée faute d'autorisation, repo
+  `novastem-suivi` non accessible à cette tâche). Notée sur la cohérence et les connaissances générales.
+- Taille des consignes : inchangée (21 023 · 3 364 · 4 472 · 1 215 car.) ; croissance nette 0.
+- Fait : 1 correction de texte ajoutée à `corrections_texte.json` (lagopède), **non appliquée** : le lancement du
+  workflow gratuit `corriger-cartes` est refusé à la tâche (3 corrections en attente, en propositions). Aucune correction
+  du programme (le défaut Limites demande une alerte nouvelle, proposée plutôt qu'ajoutée). 2 propositions mises à jour.
+
 ## 05/12/2026 · soir (18h20)
 
 - Run 47547267897 (succès, 10 min) · **4 fiches** (1 Sciences : barge rousse 2★ ; 3 Technologies : cristaux quantiques
