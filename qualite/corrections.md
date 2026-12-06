@@ -163,3 +163,11 @@ refusé à la tâche ce soir (voir propositions).
 |---|---|---|
 | Erreur mineure (fiche oiseaux en ivoire de Hohle Fels) : « lagopède, une sorte de gélinotte » | `corrections_texte.json` : « …un lagopède, un oiseau de la famille des tétras. » | **pas encore appliquée** (`fait: false`) : lancement du workflow `corriger-cartes` refusé à la tâche |
 | Aucune correction du programme ce matin | — | Effets des corrections précédentes : répétitions entre paragraphes 0 (=) ; décomptes creux 0 (+) ; Limites 0,70 (=) |
+
+## 06/12/2026 · soir (suivi automatique)
+
+| Défaut visé | Correction | Effet mesuré |
+|---|---|---|
+| Titre plus affirmatif que la fiche (tombes mayas : la relecture des titres a changé « suggèrent » en « révèlent ») | `corrections_texte.json` : « …des tombes royales mayas suggèrent des liens avec une grande cité » | **pas encore appliquée** (`fait: false`) : lancement du workflow `corriger-cartes` refusé à la tâche |
+| Fausse contradiction dans la seule limite (Tianwen-2 : « départ en avril 2027 » opposé à « atterrissage fin 2027 ») | `corrections_texte.json` : « Le plus délicat reste à faire : la sonde doit repartir en avril 2027 et sa capsule rapporter les échantillons sur Terre fin 2027. » | **pas encore appliquée** (même raison) |
+| Aucune correction du programme ce soir | — | Effets : répétitions entre paragraphes 0 (=) ; décomptes creux 0 (+) ; Limites 0,66 en glissante (−, défaut toujours en propositions) |

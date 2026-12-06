@@ -1,5 +1,35 @@
 # Journal qualité (un passage par section, le plus récent en haut)
 
+## 06/12/2026 · soir (18h20)
+
+- Run 47678518186 (succès, 11 min) · **4 fiches** (2 Technologies : décollage automatique d'un avion de ligne 2★, sonde
+  Tianwen-2 3★ ; 2 Sciences : tombes royales mayas 2★, carte de la matière invisible 1★), 0 ignorée, 1 doublon (trou noir
+  le plus proche → source ajoutée à la fiche Gaia, bien vu), 0 erreur · 2 articles illisibles, 15 sujets en attente ·
+  0 nouvelle carte À venir (3 résumés refusés : sources trop pauvres, conforme), 1 carte retirée par le programme
+  (ravitaillement d'un satellite indien, texte incohérent) · coût **0,0504 $** (normal). Budget de décembre : **0,66 $**
+  sur 2,30 $ (rythme visé 0,42 $ ; à ce rythme ≈ 3,4 $ fin décembre, juste sous l'arrêt de 3,50 $ : en propositions).
+  Injoignable : BMJ. 4 notifications envoyées. Contrôle du dimanche : 3 avancées à 3★ dans la semaine, 3 couvertes, 0 ratée.
+- Fiches : moyenne **8,31/10** (8,75 · 8,25 · 8,25 · 8,0), comme ce matin ; moyenne glissante sur 6 passages : **7,98**
+  (Exactitude 2,50 · Clarté 1,58 · Questions 1,25 · Chiffres 0,76 · Limites 0,66 · Économie 0,79 · Titre 0,43).
+  Meilleure : tombes mayas (8,75 : trois chiffres parlants, isotopes expliqués ; mais titre « révèlent » plus affirmatif que
+  le chapô « suggèrent », changé par la relecture des titres, et limite sur des « sacrifices » dont la fiche ne parle pas).
+  Moins bonne : carte de la matière invisible (8,0 : la question sur les neutrinos n'a pas de vraie réponse, « 2 ans »
+  répète « 2019 et 2020 », une seule limite ; « 380 000 ans » signalé à tort par le programme, le chiffre est juste).
+- Défauts : **Limites faibles, récurrent** (5e passage de suite : Tianwen-2 n'a qu'une limite, qui est une étape à venir
+  présentée comme une contradiction entre deux sources qui concordent ; avion : « la source ne donne aucun avis
+  indépendant », remarque sur la source) ; « excitation sampler » non traduit ; Tianwen-2 « 20 mètres », bien sous les
+  estimations connues (40 à 100 m), à vérifier ; « une fois l'aéroport réglé » flou. Pas d'erreur de fond repérée.
+- Équilibre : 2 Sciences + 2 Technologies. Le seul 3★ du jour (Tianwen-2) est publié. Panneau solaire à billes d'or laissé
+  de côté (fil Technologies plein, 1★). Pas de doublon publié. Images : **0 sur 4** (3e passage de suite, aucune photo sûre
+  de la sonde ; 5 vidéos refusées à raison).
+- Exactitude : sources non lues (réseau du conteneur bloqué pour ces sites, lecture web refusée faute d'autorisation,
+  `SUIVI_TOKEN` toujours absent). Notée sur la cohérence interne et les connaissances générales.
+- Taille des consignes : inchangée (21 023 · 3 364 · 4 472 · 1 215 car.) ; croissance nette 0.
+- Fait : 2 corrections de texte ajoutées à `corrections_texte.json` (titre des tombes mayas, limite de Tianwen-2),
+  **non appliquées** : le lancement du workflow gratuit `corriger-cartes` est encore refusé à la tâche (5 en attente).
+  Aucune correction du programme (titre trop affirmatif : 1 seul cas sur 16 passages ; Limites : alerte toujours proposée
+  plutôt qu'ajoutée). 4 propositions mises à jour.
+
 ## 06/12/2026 · matin (8h20)
 
 - Run 47622378300 (succès, 28 min) · **4 fiches** (3 Sciences : apnée du sommeil 2★, petit point rouge 2★, oiseaux

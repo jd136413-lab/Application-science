@@ -2,7 +2,10 @@
 
 ## Corrections majeures à demander à Maxime
 
-- **nouveau (05/12 soir, mis à jour 06/12 matin : 3 en attente)** — **Corrections de texte en attente** : 06/12 matin, fiche
+- **nouveau (05/12 soir, mis à jour 06/12 soir : 5 en attente)** — **Corrections de texte en attente** : 06/12 soir, fiche
+  « Espace : une sonde chinoise récolte ses premiers morceaux d'un astéroïde » (la seule limite oppose deux sources qui
+  concordent : départ en avril 2027, capsule sur Terre fin 2027) et fiche « Archéologie : des tombes royales mayas révèlent
+  des liens avec une grande cité » (« révèlent » remis en « suggèrent », comme le chapô) ; 06/12 matin, fiche
   « Archéologie : une grotte allemande livre deux oiseaux en ivoire de mammouth » (« lagopède, une sorte de gélinotte » :
   inexact, devient « un oiseau de la famille des tétras ») ; 05/12 soir, fiche « Informatique quantique : des cristaux plus purs
   allongent la mémoire des liaisons » : chapô qui dit le résultat « théorique » alors que la durée de 24 ms a été
@@ -51,7 +54,7 @@
   quand la fiche du lancement (Launch Library) dit « Success », marquer la carte « Lancé » (statut nouveau, donc
   modification de l'app) avec une phrase courte. Coût : nul (pas d'appel à Claude).
 
-- **Budget du mois au-dessus de la cible** (01/12 matin : nouveau mois, **0,06 $** après le premier passage de
+- **Budget du mois au-dessus de la cible** (06/12 soir : **0,66 $** pour un rythme visé de 0,42 $, soit ≈ 3,4 $ en fin de mois à ce rythme, juste sous l’arrêt de 3,50 $ ; 01/12 matin : nouveau mois, **0,06 $** après le premier passage de
   décembre, cible toujours 2,30 $ ; la décision reste à prendre avant fin décembre ; bilan de novembre, 30/11 soir : **2,94 $** dépensés pour 2,30 $ visés, sous l'arrêt de 3,50 $ ; 30/11 matin : **2,89 $**, fin du mois ce soir, sous l'arrêt de 3,50 $ ; 29/11 soir : **2,85 $** pour 2,30 $ visés ; 29/11 matin : 2,81 $ ; les passages coûtent
   maintenant ≈ 0,05 $, donc ≈ 2,9 $ attendus le 30/11 au soir, sous l'arrêt de 3,50 $. Pour décembre, une cible de
   ≈ 3 $ correspondrait au rythme actuel). Historique : 2,57 $ dépensés le 26/11 pour 2,30 $ visés sur le mois
@@ -107,7 +110,11 @@
 - **nouveau (04/12 matin)** — **L'objet du sujet pas nommé ou le « pourquoi » oublié** : fiche du muscle : le muscle
   (pyramidal) n'est jamais nommé ; fiche wallabies : la raison du transport (réserve de viande fraîche, dans le titre de
   la source) n'est pas dite. Cas isolés pour l'instant, à surveiller.
-- **nouveau (03/12 soir)** — **Chapô plus affirmatif que la fiche** : fiche dengue : le chapô dit « des moustiques
+- **nouveau (03/12 soir, mis à jour 06/12 soir)** — **Chapô plus affirmatif que la fiche** : 06/12 soir, c'est le **titre** qui
+  devient plus affirmatif : la relecture des titres a changé « des tombes mayas **suggèrent** des liens » en « **révèlent** »
+  (1 seul cas sur les 16 derniers passages : pas de filtre pour l'instant ; si ça revient, refuser au programme un titre
+  simplifié qui perd « suggère / pourrait / possible / chez la souris »).
+  Avant : fiche dengue : le chapô dit « des moustiques
   porteurs de Wolbachia **ont fait nettement reculer** la dengue », alors que le paragraphe « Wolbachia explique-t-elle à
   coup sûr la baisse ? » répond « Pas encore ». Même tendance le 02/12 (batterie, chapô publicitaire). Idée sans consigne
   nouvelle : quand la fiche a un bloc `cause_ou_lien`, alerte au relecteur si le chapô emploie un verbe de cause
@@ -186,7 +193,7 @@
   hors espace (essais cliniques avec date de résultat, salons tech, éclipses, décisions d'autorisation). Gratuit si
   c'est un tri ; à décider par Maxime (choix éditorial).
 
-- **nouveau (29/11)** — **Fiches sans vraie limite** (**06/12 matin : 2 fiches sur 4 n'ont qu'une limite (point rouge, Insta360) ; la carte Vikram-I n'a que deux limites passe-partout (« date approximative », « déroulé non détaillé dans les sources ») ; Limites 0,70 en glissante, stable depuis 4 passages : la consigne du 02/12 ne suffit pas, une alerte du programme « 1 seule limite » au relecteur serait l'étape suivante, sans ligne de consigne** ; **05/12 soir : forage laser sans bloc « Limites » (ses vraies limites sont dans « Comment sait-on… »), les 3 autres fiches n'ont qu'une limite ; Limites 0,70 en glissante** ; **03/12 matin : 4 fiches sur 4 ont un bloc « Limites » après la consigne du 02/12, mais 2 limites répètent le chapô** ; **02/12 soir : 2 fiches sur 4 sans aucun bloc « Limites »** : Gaia, sonde échographique du rein ; Limites reste le critère le plus faible, 0,56 en moyenne glissante) : ce matin, la fiche géologie (« la tectonique *aurait* démarré… »,
+- **nouveau (29/11)** — **Fiches sans vraie limite** (**06/12 soir : 5e passage de suite ; 2 fiches sur 4 à une seule limite (Tianwen-2 : une étape à venir ; carte de la matière : prépublication) et une limite « la source ne donne aucun avis indépendant » (avion) ; Limites 0,66 en glissante (0,70 ce matin)** ; **06/12 matin : 2 fiches sur 4 n'ont qu'une limite (point rouge, Insta360) ; la carte Vikram-I n'a que deux limites passe-partout (« date approximative », « déroulé non détaillé dans les sources ») ; Limites 0,70 en glissante, stable depuis 4 passages : la consigne du 02/12 ne suffit pas, une alerte du programme « 1 seule limite » au relecteur serait l'étape suivante, sans ligne de consigne** ; **05/12 soir : forage laser sans bloc « Limites » (ses vraies limites sont dans « Comment sait-on… »), les 3 autres fiches n'ont qu'une limite ; Limites 0,70 en glissante** ; **03/12 matin : 4 fiches sur 4 ont un bloc « Limites » après la consigne du 02/12, mais 2 limites répètent le chapô** ; **02/12 soir : 2 fiches sur 4 sans aucun bloc « Limites »** : Gaia, sonde échographique du rein ; Limites reste le critère le plus faible, 0,56 en moyenne glissante) : ce matin, la fiche géologie (« la tectonique *aurait* démarré… »,
   étude qui dit « may have ») n'a aucun bloc « Limites », et la seule limite de la fiche ADN est un projet de l'équipe
   (« L'équipe veut encore augmenter la capacité… », que le programme signale déjà comme « limite générale » mais garde).
   **Récurrent depuis le 29/11 soir** (fiche forêts : seule limite « L'estimation repose sur des données satellitaires »,
@@ -235,7 +242,7 @@
   explication (Clarté 1/2) ; 3e fiche technique en 3 jours (photonique 03/12, paclitaxel 03/12). Le cas se confirme :
   afficher les définitions de la liste `mots` au toucher, ou faire retirer par le relecteur les noms de bancs d'essai.
 
-- **Images** (05/12 soir : 0 sur 4 encore ; mis à jour 01/12 matin : 0 sur 4, **5e passage de suite** ; 1 image de communiqué écartée (photo d'agence), 3 « pas de chose précise » ; 30/11 soir : 0 sur 4, 4e passage de suite ; une image de communiqué écartée sans raison écrite dans le journal ; 30/11 matin : 0 sur 4, une photo de chercheurs en blouse écartée à raison ; 29/11 soir : 0 sur 4, 8 vidéos refusées à raison ; 29/11 matin : 0 sur 4 ; 28/11 soir : 1 sur 3 ; 28/11 matin : 1 sur 4, image du communiqué ESA/Webb, la première depuis 6 passages ; avant : 0 sur 2 le 27/11 soir, 5e passage de suite) : 0 fiche sur 4 avec photo le 25/11 au soir, 0 sur 4 le 26/11 au matin, 0 photo
+- **Images** (06/12 soir : 0 sur 4, 3e passage de suite, aucune photo sûre de Tianwen-2 ; 05/12 soir : 0 sur 4 encore ; mis à jour 01/12 matin : 0 sur 4, **5e passage de suite** ; 1 image de communiqué écartée (photo d'agence), 3 « pas de chose précise » ; 30/11 soir : 0 sur 4, 4e passage de suite ; une image de communiqué écartée sans raison écrite dans le journal ; 30/11 matin : 0 sur 4, une photo de chercheurs en blouse écartée à raison ; 29/11 soir : 0 sur 4, 8 vidéos refusées à raison ; 29/11 matin : 0 sur 4 ; 28/11 soir : 1 sur 3 ; 28/11 matin : 1 sur 4, image du communiqué ESA/Webb, la première depuis 6 passages ; avant : 0 sur 2 le 27/11 soir, 5e passage de suite) : 0 fiche sur 4 avec photo le 25/11 au soir, 0 sur 4 le 26/11 au matin, 0 photo
   le 26/11 au soir (1 image tirée d'une vidéo ESA) (« pas de chose
   précise et nommée à montrer » pour chaque fiche). Récurrent : piste à étudier, par exemple accepter l'image fournie
   par l'organisme de recherche (communiqué, revue en accès libre) quand sa licence le permet, ou une illustration par

@@ -220,5 +220,21 @@
   "avant": "Les chercheurs pensent que la première est un lagopède, une sorte de gélinotte.",
   "apres": "Les chercheurs pensent que la première est un lagopède, un oiseau de la famille des tétras.",
   "fait": false
+ },
+ {
+  "date": "2026-12-06",
+  "table": "advances",
+  "raison": "Fiche tombes mayas (06/12 soir) : la relecture des titres a changé « suggèrent » en « révèlent », plus affirmatif que le chapô et que les experts cités.",
+  "avant": "des tombes royales mayas révèlent des liens avec une grande cité",
+  "apres": "des tombes royales mayas suggèrent des liens avec une grande cité",
+  "fait": false
+ },
+ {
+  "date": "2026-12-06",
+  "table": "advances",
+  "raison": "Fiche Tianwen-2 (06/12 soir) : la limite oppose deux sources qui ne se contredisent pas (départ en avril 2027, arrivée de la capsule fin 2027).",
+  "avant": "Le retour de la capsule vers la Terre reste à faire : la source chinoise parle d'un départ en avril 2027, tandis que la source espagnole évoque un atterrissage fin 2027.",
+  "apres": "Le plus délicat reste à faire : la sonde doit repartir en avril 2027 et sa capsule rapporter les échantillons sur Terre fin 2027.",
+  "fait": false
  }
 ]
