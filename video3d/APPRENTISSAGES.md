@@ -3,6 +3,26 @@
 Demandé par Maxime le 07/12/2026 : « à chaque fois que tu progresses dans la réalisation de vidéo, tu le notes pour
 mieux l'utiliser ensuite ». À relire AVANT chaque nouvelle vidéo, avec `CONSIGNES.md`. Le plus récent en haut.
 
+## 07/12 — Moteur 2D en place (vidéo astéroïde)
+- **Chaîne 2D** : `d2/moteur.py` dessine chaque image en SVG (code du projet `projets/<projet>/scenes.py`,
+  `PLANS = {"p1": f(s, D)}`), rsvg-convert → PNG 1080 × 1920, ffmpeg → `seg_<plan>_0001.mp4`. Le montage 3D est
+  réutilisé tel quel (voix, karaoké, fondus, bruitages, musique, carton). Dans `script.json` : `"moteur": "2d"` et
+  `"sous_titres": {"style": "2d"}` (minuscules, orange quand le mot est dit, placés bas, sur le sol).
+- **Temps** : ≈ 5 min de dessin pour 42 s en 1080 × 1920 (4 cœurs), contre plus d'une heure en 3D. Pas besoin de
+  brouillon séparé : on produit directement en qualité finale.
+- **Repère** : on dessine en 540 × 960 et on rend en 1080 × 1920 (le vecteur reste net). Zones : titre 80-230,
+  sujet 240-620, sous-titres ≈ 760-830 (laisser libre ou sur un fond calme comme le sol ou la Terre).
+- **Outils d'animation** (`d2/anim.py`) : `prog`, `lisse`, `sortie`, `rebond`, `pop` (apparition qui rebondit),
+  `fondu`, `groupe` (déplacer / tourner / zoomer), `camera`, `trait_progressif` (un trait qui se dessine : mettre
+  `pathLength`), `secousse` (impact, décollage). Garder toujours un peu de mouvement : étoiles qui scintillent,
+  mascotte qui respire et cligne des yeux, rotation lente des objets.
+- **Pièges** : une boucle animée doit suivre exactement la même courbe que l'objet (utiliser un arc d'ellipse et la
+  même équation) ; un compteur doit s'élargir avec le texte ; une étiquette ne doit pas passer derrière un objet
+  qui bouge ; une traînée de rentrée atmosphérique se dessine en points dégradés, pas en trait (sinon on voit un bâton).
+- **Pour les vues** : une seule question, accroche dès la 1re seconde avec titre, une image par phrase, fin qui
+  ramène à la question du début (boucle), 35-45 s ; noms difficiles (Kamoʻoalewa) écrits à l'écran mais pas lus
+  par la voix.
+
 ## 07/12 — Petite étude : quels styles marchent pour la vulgarisation courte, et quand les utiliser
 Ce qui ressort (sources : statistiques de chaînes, analyses de shorts, recherche sur l'apprentissage multimédia) :
 - **Le style compte moins que la clarté** : une seule question par vidéo, réponse dès qu'on a compris, une image par
