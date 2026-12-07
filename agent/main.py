@@ -238,22 +238,29 @@ class Supabase:
         on lit donc par pages de 1 000 (08/12 : sans cela, au-delà de 1 000 lignes, des liens
         connus ou déjà écartés étaient oubliés et pouvaient être rejugés, donc repayés)."""
         lignes, debut = [], 0
-        while debut < maxi:
+        while True:
             r = requests.get(base, headers=self.headers, timeout=30,
                              params=dict(params, offset=str(debut), limit="1000"))
             r.raise_for_status()
             page = r.json()
-            lignes += page
-            if len(page) < 1000:
+            if not page:          # page vide = fin (marche même si Supabase plafonne sous 1 000)
                 break
-            debut += 1000
+            lignes += page
+            debut += len(page)
+            if debut >= maxi:
+                log(f"⚠ Lecture arrêtée à {maxi} lignes : la liste est peut-être incomplète")
+                break
         return lignes
 
     def urls_deja_ecartees(self) -> set[str]:
         """Liens déjà jugés « pas une avancée » / doublon / refusés : on ne
         repaie pas Claude pour eux. Si la table n'existe pas, on continue."""
         try:
-            lignes = self._toutes_les_lignes(self.base_vus, {"select": "url", "order": "url.asc"})
+            # Seulement les liens récents : l'agent ignore de toute façon les articles de plus de
+            # AGE_MAX_JOURS jours (même fenêtre que urls_connues).
+            depuis = (MAINTENANT - timedelta(days=AGE_MAX_JOURS + 60)).isoformat()
+            lignes = self._toutes_les_lignes(self.base_vus, {
+                "select": "url", "seen_at": f"gte.{depuis}", "order": "url.asc"})
             # Comparés sous la même forme que les liens des flux (18/11 : les fiches supprimées par
             # l'administrateur sont notées avec leur adresse brute, www. ou / final compris).
             log(f"Mémoire : {len(lignes)} liens déjà écartés")
