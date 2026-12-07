@@ -1,5 +1,39 @@
 # Journal qualité (un passage par section, le plus récent en haut)
 
+## 07/12/2026 · matin (8h20)
+
+- Run 47771020907 (succès, 20 min) · **4 fiches** (2 Sciences : saumons du Klamath 2★, gaz instable entre les étoiles 2★ ;
+  2 Technologies : superbilles d'or pour le solaire 1★, radar au poignet 1★), 1 ignorée (« none » : camion électrique
+  Fortescue), 1 doublon (SUV électrique 1 000 km → source New Atlas ajoutée, bien vu), 0 erreur · 5 articles illisibles,
+  12 sujets en attente · 1 nouvelle carte À venir (Starship, vol 17) avec résumé à blocs, 1 source ajoutée (Géminides),
+  1 date repoussée (petit lanceur, fin 2027) · coût **0,0515 $** (normal). Budget de décembre : **0,71 $** sur 2,30 $
+  (rythme visé 0,47 $ : toujours au-dessus, déjà en propositions). Injoignables : BMJ, NASASpaceflight. 4 notifications.
+- **Vérification sur les sources (priorité n° 1)** : 4 fiches sur 4 et la carte Starship lues sur leurs sources par
+  recherche web (repo privé toujours vide : `SUIVI_TOKEN` absent) ; 4 fiches **recoupées** sur 2 à 3 sources, la carte sur
+  3 articles. **19 corrections de texte** écrites et **appliquées** par le workflow gratuit `corriger-cartes`
+  (run 47775987521, 19 sur 19, aucune introuvable). Les 5 corrections en attente depuis le 05/12 étaient déjà appliquées
+  (run du 06/12 18h19).
+- Erreurs trouvées (toutes corrigées) : **institution fausse** (superbilles d'or : KAIST au lieu du KIST et de l'université
+  de Corée, erreur reprise de Futura) ; « 90 % » alors que 89 % sont mesurés ; « jamais atteint » prêté aux chercheurs ;
+  **« gaz chaud » au lieu de gaz tiède** (carte du gaz) et titre « révèle » pour une étude en relecture ; radar : « sans
+  chiffre » alors que la source chiffre la baisse sur les manches (72 % et 63 %), taille du capteur déformée, université
+  jamais nommée ; saumons : « jeunes saumons observés » non confirmé, explication floue.
+- Fiches (notées telles que publiées, avant correction) : moyenne **6,5/10** (7,5 · 7,0 · 5,75 · 5,75), contre 8,31 hier ;
+  moyenne glissante sur 6 passages : **7,67** (Exactitude 2,34 · Clarté 1,57 · Questions 1,24 · Chiffres 0,78 · Limites
+  0,55 · Économie 0,78 · Titre 0,41). La baisse vient surtout de l'Exactitude, **vérifiée sur les sources pour la première
+  fois** : les notes précédentes (sur la cohérence seule) étaient probablement trop généreuses.
+  Meilleure : saumons du Klamath (7,5). Moins bonnes : superbilles d'or et gaz entre les étoiles (5,75).
+- Carte À venir Starship : **7,0/10** (« 17e vol, 6e de la V3 » cohérent avec les sources ; limites = infos pratiques ;
+  paragraphe « Pourquoi suivre » qui répète le « pourquoi »).
+- Défauts : **sujets anciens, récurrent** (3 fiches sur 4 : article de janvier 2026, étude d'août 2026, prépublication de
+  juillet 2026 ; déjà la barge rousse le 05/12) ; **Limites faibles, récurrent** (6e passage : gaz sans bloc Limites,
+  2 fiches à une seule limite) ; erreurs reprises d'un média secondaire (Futura, Wired) sans retour à la source.
+- Équilibre : 2 Sciences + 2 Technologies ; 4 sujets santé 2★ laissés de côté (famille au plafond). Aucun 3★ manqué.
+  Images : **0 sur 4** (4e passage de suite). Pas de doublon publié.
+- Taille des consignes : inchangée (21 023 · 3 364 · 4 472 · 1 215 car.) ; croissance nette 0.
+- Fait : 19 corrections de texte appliquées ; aucune correction du programme (les deux défauts récurrents demandent une
+  alerte nouvelle : proposée, pas ajoutée) ; propositions mises à jour.
+
 ## 06/12/2026 · soir (18h20)
 
 - Run 47678518186 (succès, 11 min) · **4 fiches** (2 Technologies : décollage automatique d'un avion de ligne 2★, sonde

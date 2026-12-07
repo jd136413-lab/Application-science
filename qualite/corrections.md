@@ -171,3 +171,15 @@ refusé à la tâche ce soir (voir propositions).
 | Titre plus affirmatif que la fiche (tombes mayas : la relecture des titres a changé « suggèrent » en « révèlent ») | `corrections_texte.json` : « …des tombes royales mayas suggèrent des liens avec une grande cité » | **pas encore appliquée** (`fait: false`) : lancement du workflow `corriger-cartes` refusé à la tâche |
 | Fausse contradiction dans la seule limite (Tianwen-2 : « départ en avril 2027 » opposé à « atterrissage fin 2027 ») | `corrections_texte.json` : « Le plus délicat reste à faire : la sonde doit repartir en avril 2027 et sa capsule rapporter les échantillons sur Terre fin 2027. » | **pas encore appliquée** (même raison) |
 | Aucune correction du programme ce soir | — | Effets : répétitions entre paragraphes 0 (=) ; décomptes creux 0 (+) ; Limites 0,66 en glissante (−, défaut toujours en propositions) |
+
+## 07/12/2026 · matin (suivi automatique)
+
+| Défaut visé | Correction | Effet mesuré |
+|---|---|---|
+| Superbilles d'or : institution fausse (KAIST), 90 % surestimé, « jamais atteint » mal attribué, chiffre ×2 flou | `corrections_texte.json` (4 entrées) : KIST et université de Corée ; « environ 89 % » ; 89 % contre 45 % | appliqué (4/4) |
+| Saumons du Klamath : jeunes saumons non confirmés, « saison suivante », explication floue, une seule limite | `corrections_texte.json` (6 entrées) : sonar près d'Iron Gate, 2024 et 2025, 88 % de l'ancien territoire, limite sur le parasite de 2026 | appliqué (6/6) |
+| Gaz entre les étoiles : « gaz chaud » faux, titre trop affirmatif, auteurs et critiques non nommés | `corrections_texte.json` (3 entrées) : gaz tiède, « suggère », Shelest et Bialy (Technion), McKee (Berkeley), Frank (Stanford) | appliqué (3/3) |
+| Radar au poignet : chiffres sur les manches dits absents, taille du capteur, université absente, affirmation non confirmée | `corrections_texte.json` (6 entrées) | appliqué (6/6) |
+| Corrections du 05/12 et du 06/12 restées `fait: false` | appliquées par le run `corriger-cartes` du 06/12 18h19 | appliqué (5/5) |
+| Aucune correction du programme | — | Effets : Limites 0,55 en glissante (−, toujours en propositions) |
+

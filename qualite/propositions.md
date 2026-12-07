@@ -2,18 +2,17 @@
 
 ## Corrections majeures à demander à Maxime
 
-- **nouveau (05/12 soir, mis à jour 06/12 soir : 5 en attente)** — **Corrections de texte en attente** : 06/12 soir, fiche
-  « Espace : une sonde chinoise récolte ses premiers morceaux d'un astéroïde » (la seule limite oppose deux sources qui
-  concordent : départ en avril 2027, capsule sur Terre fin 2027) et fiche « Archéologie : des tombes royales mayas révèlent
-  des liens avec une grande cité » (« révèlent » remis en « suggèrent », comme le chapô) ; 06/12 matin, fiche
-  « Archéologie : une grotte allemande livre deux oiseaux en ivoire de mammouth » (« lagopède, une sorte de gélinotte » :
-  inexact, devient « un oiseau de la famille des tétras ») ; 05/12 soir, fiche « Informatique quantique : des cristaux plus purs
-  allongent la mémoire des liaisons » : chapô qui dit le résultat « théorique » alors que la durée de 24 ms a été
-  mesurée (erreur de fond), et cause fausse sur la perte d'état des qubits. Elles sont écrites dans
-  `qualite/corrections_texte.json` (`fait: false`), mais la tâche programmée n'a pas eu le droit de lancer le workflow
-  gratuit : GitHub → Actions → « corriger-cartes » → « Run workflow » (refaire = non). Gratuit.
+- **FAIT (07/12)** — **Corrections de texte en attente** : les 5 corrections du 05/12 et du 06/12 ont été appliquées par le
+  workflow gratuit `corriger-cartes` (06/12 18h19) ; depuis le 07/12, le simple envoi sur main le lance tout seul (19
+  corrections appliquées ce matin). Plus rien à faire.
 
-- **nouveau (05/12 soir)** — **Sujets anciens présentés comme des actualités** : la fiche « Biologie : une jeune barge
+- **nouveau (05/12 soir, mis à jour 07/12 matin : RÉCURRENT)** — **Sujets anciens présentés comme des actualités** :
+  **07/12 matin : 3 fiches sur 4** (superbilles d'or : article paru le 5/1/2026 ; saumons du Klamath : étude d'août 2026 ;
+  gaz entre les étoiles : prépublication de juillet, Quanta du 30/10, republié par Wired le 6/12). Cause : Futura et Wired
+  republient de vieux sujets avec une date de flux récente. Proposition (petite, sans ligne de consigne) : dans le texte
+  lu par l'agent, repérer une date de parution d'étude (« published », « paru », DOI avec année) plus vieille de 2 mois
+  et la donner au relecteur, qui choisit « none » ou ajoute « Étude parue en … » au chapô. À valider par Maxime car elle
+  peut écarter des sujets.  la fiche « Biologie : une jeune barge
   rousse vole 13 560 km sans escale » raconte un vol d'**octobre 2022** (record déjà homologué), republié par Futura en
   décembre 2026. La date du flux est récente, donc rien ne l'arrête. Idée gratuite, sans ligne de consigne : une alerte
   au relecteur (ou un « none ») quand le chapô date l'événement principal de plus d'un an (« En octobre 2022, … ») ;
@@ -80,6 +79,12 @@
   Settings → Secrets and variables → Actions → New repository secret, nom exact `SUIVI_TOKEN`.
 
 ## Idées d'amélioration de l'application (justifiées par les données)
+
+- **nouveau (07/12 matin)** — **Erreurs reprises d'un média secondaire** : ce matin, première vérification complète sur les
+  sources : 4 fiches sur 4 avaient au moins une erreur, presque toutes venues du média lu (Futura : « KAIST » au lieu de
+  KIST ; « jamais atteint ») ou d'un raccourci du rédacteur (« gaz chaud », « sans chiffre donné »). Idée : quand l'article
+  du flux cite un communiqué (EurekAlert, site d'université), le lire aussi et le donner en priorité au rédacteur ; et
+  ajouter le secret `SUIVI_TOKEN` pour que le suivi qualité lise le texte exact lu par l'agent.
 
 - **nouveau (05/12 matin)** — **Défauts signalés par le programme mais laissés après la relecture** : ce matin, la
   fiche des mini-cerveaux en orbite est partie avec 2 alertes encore ouvertes (« nombres absents des sources : 2024 » et
@@ -193,7 +198,7 @@
   hors espace (essais cliniques avec date de résultat, salons tech, éclipses, décisions d'autorisation). Gratuit si
   c'est un tri ; à décider par Maxime (choix éditorial).
 
-- **nouveau (29/11)** — **Fiches sans vraie limite** (**06/12 soir : 5e passage de suite ; 2 fiches sur 4 à une seule limite (Tianwen-2 : une étape à venir ; carte de la matière : prépublication) et une limite « la source ne donne aucun avis indépendant » (avion) ; Limites 0,66 en glissante (0,70 ce matin)** ; **06/12 matin : 2 fiches sur 4 n'ont qu'une limite (point rouge, Insta360) ; la carte Vikram-I n'a que deux limites passe-partout (« date approximative », « déroulé non détaillé dans les sources ») ; Limites 0,70 en glissante, stable depuis 4 passages : la consigne du 02/12 ne suffit pas, une alerte du programme « 1 seule limite » au relecteur serait l'étape suivante, sans ligne de consigne** ; **05/12 soir : forage laser sans bloc « Limites » (ses vraies limites sont dans « Comment sait-on… »), les 3 autres fiches n'ont qu'une limite ; Limites 0,70 en glissante** ; **03/12 matin : 4 fiches sur 4 ont un bloc « Limites » après la consigne du 02/12, mais 2 limites répètent le chapô** ; **02/12 soir : 2 fiches sur 4 sans aucun bloc « Limites »** : Gaia, sonde échographique du rein ; Limites reste le critère le plus faible, 0,56 en moyenne glissante) : ce matin, la fiche géologie (« la tectonique *aurait* démarré… »,
+- **nouveau (29/11)** — **Fiches sans vraie limite** (**07/12 matin : 6e passage ; fiche du gaz sans bloc « Limites », 2 fiches à une seule limite (dont une passe-partout) ; Limites 0,55 en glissante, en baisse** ; **06/12 soir : 5e passage de suite ; 2 fiches sur 4 à une seule limite (Tianwen-2 : une étape à venir ; carte de la matière : prépublication) et une limite « la source ne donne aucun avis indépendant » (avion) ; Limites 0,66 en glissante (0,70 ce matin)** ; **06/12 matin : 2 fiches sur 4 n'ont qu'une limite (point rouge, Insta360) ; la carte Vikram-I n'a que deux limites passe-partout (« date approximative », « déroulé non détaillé dans les sources ») ; Limites 0,70 en glissante, stable depuis 4 passages : la consigne du 02/12 ne suffit pas, une alerte du programme « 1 seule limite » au relecteur serait l'étape suivante, sans ligne de consigne** ; **05/12 soir : forage laser sans bloc « Limites » (ses vraies limites sont dans « Comment sait-on… »), les 3 autres fiches n'ont qu'une limite ; Limites 0,70 en glissante** ; **03/12 matin : 4 fiches sur 4 ont un bloc « Limites » après la consigne du 02/12, mais 2 limites répètent le chapô** ; **02/12 soir : 2 fiches sur 4 sans aucun bloc « Limites »** : Gaia, sonde échographique du rein ; Limites reste le critère le plus faible, 0,56 en moyenne glissante) : ce matin, la fiche géologie (« la tectonique *aurait* démarré… »,
   étude qui dit « may have ») n'a aucun bloc « Limites », et la seule limite de la fiche ADN est un projet de l'équipe
   (« L'équipe veut encore augmenter la capacité… », que le programme signale déjà comme « limite générale » mais garde).
   **Récurrent depuis le 29/11 soir** (fiche forêts : seule limite « L'estimation repose sur des données satellitaires »,
