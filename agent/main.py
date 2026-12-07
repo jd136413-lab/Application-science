@@ -229,21 +229,35 @@ class Supabase:
 
     def urls_connues(self) -> set[str]:
         depuis = (MAINTENANT - timedelta(days=AGE_MAX_JOURS + 60)).isoformat()
-        r = requests.get(self.base, headers=self.headers, timeout=30, params={
-            "select": "source_url", "created_at": f"gte.{depuis}", "limit": "10000"})
-        r.raise_for_status()
-        return {normaliser_url(x["source_url"]) for x in r.json()}
+        lignes = self._toutes_les_lignes(self.base, {
+            "select": "source_url", "created_at": f"gte.{depuis}", "order": "source_url.asc"})
+        return {normaliser_url(x["source_url"]) for x in lignes}
+
+    def _toutes_les_lignes(self, base: str, params: dict, maxi: int = 50000) -> list:
+        """Supabase renvoie au plus 1 000 lignes par appel, même avec un « limit » plus grand :
+        on lit donc par pages de 1 000 (08/12 : sans cela, au-delà de 1 000 lignes, des liens
+        connus ou déjà écartés étaient oubliés et pouvaient être rejugés, donc repayés)."""
+        lignes, debut = [], 0
+        while debut < maxi:
+            r = requests.get(base, headers=self.headers, timeout=30,
+                             params=dict(params, offset=str(debut), limit="1000"))
+            r.raise_for_status()
+            page = r.json()
+            lignes += page
+            if len(page) < 1000:
+                break
+            debut += 1000
+        return lignes
 
     def urls_deja_ecartees(self) -> set[str]:
         """Liens déjà jugés « pas une avancée » / doublon / refusés : on ne
         repaie pas Claude pour eux. Si la table n'existe pas, on continue."""
         try:
-            r = requests.get(self.base_vus, headers=self.headers, timeout=30,
-                             params={"select": "url", "limit": "20000"})
-            r.raise_for_status()
+            lignes = self._toutes_les_lignes(self.base_vus, {"select": "url", "order": "url.asc"})
             # Comparés sous la même forme que les liens des flux (18/11 : les fiches supprimées par
             # l'administrateur sont notées avec leur adresse brute, www. ou / final compris).
-            return {normaliser_url(x["url"]) for x in r.json()}
+            log(f"Mémoire : {len(lignes)} liens déjà écartés")
+            return {normaliser_url(x["url"]) for x in lignes}
         except Exception as ex:
             self.memoire_ok = False
             log(f"⚠ Mémoire des articles écartés indisponible ({ex.__class__.__name__}) : "
