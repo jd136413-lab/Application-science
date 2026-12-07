@@ -3,6 +3,32 @@
 Demandé par Maxime le 07/12/2026 : « à chaque fois que tu progresses dans la réalisation de vidéo, tu le notes pour
 mieux l'utiliser ensuite ». À relire AVANT chaque nouvelle vidéo, avec `CONSIGNES.md`. Le plus récent en haut.
 
+## 07/12 — Petite étude : quels styles marchent pour la vulgarisation courte, et quand les utiliser
+Ce qui ressort (sources : statistiques de chaînes, analyses de shorts, recherche sur l'apprentissage multimédia) :
+- **Le style compte moins que la clarté** : une seule question par vidéo, réponse dès qu'on a compris, une image par
+  idée. Les principes de Mayer le confirment : enlever ce qui distrait (cohérence), montrer où regarder (signalisation :
+  flèches, cercles, mots clés colorés).
+- **La 3D réaliste** (Zack D. Films, ≈ 29 millions d'abonnés, plus de 80 milliards de vues, 100 % de shorts) accroche
+  par l'immersion : corps humain, objets concrets, catastrophes, « que se passe-t-il si… ». Coûteuse en calcul.
+- **Le 2D à plat** évite la surcharge pour les idées abstraites (physique, expériences de pensée) et se produit vite.
+- **Selon les domaines** (étude de 1 200 vidéos, Université de Saragosse) : physique, maths et ingénierie récompensent
+  les explications objectives ; la santé, des faits concrets et proches du quotidien, presque sans ironie.
+
+| Style | Pour quels sujets | Points forts | Limites |
+|---|---|---|---|
+| **A · 3D cinématique** (Blender) | corps, animaux, objets, espace concret, « que se passe-t-il si… » | immersion, « waouh » | 1 h 15 de brouillon, 5-6 h en finale ; humains réalistes difficiles |
+| **B · 2D mascotte** (Nova, nuit) | physique, paradoxes, expériences de pensée, astronomie | très clair, rapide, analogies faciles | moins spectaculaire |
+| **C · Flat coloré** (microbes à yeux, aplats) | biologie, médecine, cellules, virus | sympathique, lisible, émotion | peut faire « enfantin » si trop mignon |
+| **D · Comparaison d'échelle** | tailles, distances, durées, quantités | compréhension immédiate, rejouable | il faut un vrai chiffre fiable |
+| **E · Infographie / données** | résultats d'étude, records, statistiques | crédible, précis | à mélanger avec B ou C (sec seul) |
+| **F · Tableau blanc** | mécanisme en étapes, maths, logique | très pédagogique | plus lent, moins viral sur shorts |
+
+**Règle de choix** : partir du cœur de l'explication. Un objet ou un corps qu'on veut « voir en vrai » → A. Une idée
+abstraite → B. Du vivant microscopique → C. Une taille ou une distance → D en plan clé. Un résultat chiffré → un plan
+E inséré. Un mécanisme en 3 étapes → F seulement si le sujet est très logique. **On peut mélanger** : un style
+principal + 1 ou 2 plans d'un autre (ex. moustiques : C pour l'intérieur, E pour le résultat, B pour l'accroche).
+Le catalogue d'exemples se refait avec `apercu/styles.py`.
+
 ## 07/12 — Nouveau style cible : 2D simple (référence « Why you can't break the speed of light »)
 - **Ce que Maxime veut** : des images simples où l'on comprend tout de suite. La référence est en 2D « à plat » :
   - **une mascotte** (petit personnage à grosse tête ronde et grands yeux) qui fait l'action ;
