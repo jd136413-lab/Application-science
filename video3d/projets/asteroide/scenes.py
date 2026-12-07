@@ -219,12 +219,12 @@ def p5(s, D):
     if s < cut:
         u = s / cut
         dx, dy = secousse(s, 0.0, 0.9, 5)
-        y = 700 - 520 * doux(prog(u, 0.15, 1.0)) ** 1.6
+        y = 590 - 460 * doux(prog(u, 0.15, 1.0)) ** 1.6
         fumee = "".join(f'<circle cx="{270 + random.Random(i).uniform(-60, 60) * (u + 0.2):.1f}" '
-                        f'cy="{720 + random.Random(i + 5).uniform(-10, 30):.1f}" r="{18 + 30 * u + i % 5 * 4:.1f}" '
+                        f'cy="{605 + random.Random(i + 5).uniform(-10, 25):.1f}" r="{18 + 30 * u + i % 5 * 4:.1f}" '
                         f'fill="#cfd3e0" opacity="{0.55 * (1 - u * 0.6):.2f}"/>' for i in range(14))
-        sol = (f'<path d="M0 760 Q 190 700 540 750 L 540 960 L 0 960 Z" fill="#16183a"/>'
-               f'<rect x="300" y="650" width="10" height="110" fill="#444a6a"/>')
+        sol = (f'<path d="M0 620 Q 190 575 540 610 L 540 960 L 0 960 Z" fill="#16183a"/>'
+               f'<rect x="300" y="480" width="10" height="120" fill="#444a6a"/>')
         c = sol + fumee + fusee(270, y, s) + etiq(355, y - 120, "TIANWEN-2", s, 0.2, "#fff", 17)
         return fond(s, dy=s * 30) + groupe(c, dx, dy) + fin()
     u = (s - cut) / max(0.1, D - cut)
