@@ -18,44 +18,44 @@
   {
    "id": "p3",
    "debut_s": 5.94,
-   "images": 173,
+   "images": 172,
    "debut_image": 179,
-   "rendu": 182
+   "rendu": 181
   },
   {
    "id": "p4",
-   "debut_s": 11.7,
+   "debut_s": 11.68,
    "images": 118,
-   "debut_image": 352,
+   "debut_image": 351,
    "rendu": 127
   },
   {
    "id": "p5",
-   "debut_s": 15.62,
+   "debut_s": 15.6,
    "images": 164,
-   "debut_image": 470,
+   "debut_image": 469,
    "rendu": 173
   },
   {
    "id": "p6",
-   "debut_s": 21.1,
-   "images": 151,
-   "debut_image": 634,
-   "rendu": 160
+   "debut_s": 21.08,
+   "images": 135,
+   "debut_image": 633,
+   "rendu": 144
   },
   {
    "id": "p7",
-   "debut_s": 26.14,
-   "images": 87,
-   "debut_image": 785,
-   "rendu": 96
+   "debut_s": 25.58,
+   "images": 100,
+   "debut_image": 768,
+   "rendu": 109
   },
   {
    "id": "p8",
-   "debut_s": 29.04,
-   "images": 165,
-   "debut_image": 872,
-   "rendu": 174
+   "debut_s": 28.92,
+   "images": 163,
+   "debut_image": 868,
+   "rendu": 172
   }
  ],
  "mots": [
@@ -134,7 +134,7 @@
   {
    "plan": "p2",
    "mot": "no",
-   "debut": 4.38,
+   "debut": 4.58,
    "fin": 4.74
   },
   {
@@ -159,7 +159,7 @@
    "plan": "p2",
    "mot": "stadium.",
    "debut": 5.26,
-   "fin": 5.52
+   "fin": 5.5
   },
   {
    "plan": "p3",
@@ -279,12 +279,12 @@
    "plan": "p3",
    "mot": "us.",
    "debut": 10.88,
-   "fin": 11.26
+   "fin": 11.28
   },
   {
    "plan": "p4",
    "mot": "And",
-   "debut": 11.78,
+   "debut": 11.76,
    "fin": 12.1
   },
   {
@@ -380,7 +380,7 @@
   {
    "plan": "p5",
    "mot": "So",
-   "debut": 15.7,
+   "debut": 15.68,
    "fin": 16.1
   },
   {
@@ -405,12 +405,12 @@
    "plan": "p5",
    "mot": "probe",
    "debut": 16.78,
-   "fin": 16.98
+   "fin": 16.96
   },
   {
    "plan": "p5",
    "mot": "to",
-   "debut": 16.98,
+   "debut": 16.96,
    "fin": 17.2
   },
   {
@@ -428,7 +428,7 @@
   {
    "plan": "p5",
    "mot": "After",
-   "debut": 18.12,
+   "debut": 18.1,
    "fin": 18.4
   },
   {
@@ -452,7 +452,7 @@
   {
    "plan": "p5",
    "mot": "Tianwen-2",
-   "debut": 19.72,
+   "debut": 19.74,
    "fin": 20.0
   },
   {
@@ -482,7 +482,7 @@
   {
    "plan": "p6",
    "mot": "It's",
-   "debut": 21.18,
+   "debut": 21.16,
    "fin": 21.46
   },
   {
@@ -495,12 +495,12 @@
    "plan": "p6",
    "mot": "smallest",
    "debut": 21.6,
-   "fin": 21.86
+   "fin": 21.88
   },
   {
    "plan": "p6",
    "mot": "object",
-   "debut": 21.86,
+   "debut": 21.88,
    "fin": 22.26
   },
   {
@@ -567,191 +567,191 @@
    "plan": "p6",
    "mot": "before",
    "debut": 25.06,
-   "fin": 25.4
+   "fin": 25.38
   },
   {
    "plan": "p6",
    "mot": "it.",
-   "debut": 25.86,
-   "fin": 26.22
+   "debut": 25.38,
+   "fin": 25.66
   },
   {
    "plan": "p7",
    "mot": "And",
+   "debut": 25.66,
+   "fin": 26.22
+  },
+  {
+   "plan": "p7",
+   "mot": "just",
    "debut": 26.22,
    "fin": 26.46
   },
   {
    "plan": "p7",
-   "mot": "just",
-   "debut": 26.46,
-   "fin": 26.68
-  },
-  {
-   "plan": "p7",
    "mot": "days",
-   "debut": 26.68,
-   "fin": 26.98
+   "debut": 26.46,
+   "fin": 26.7
   },
   {
    "plan": "p7",
    "mot": "ago,",
+   "debut": 26.7,
+   "fin": 26.96
+  },
+  {
+   "plan": "p7",
+   "mot": "it",
    "debut": 27.12,
    "fin": 27.22
   },
   {
    "plan": "p7",
-   "mot": "it",
+   "mot": "touched",
    "debut": 27.22,
    "fin": 27.4
   },
   {
    "plan": "p7",
-   "mot": "touched",
+   "mot": "down",
    "debut": 27.4,
    "fin": 27.7
   },
   {
    "plan": "p7",
-   "mot": "down",
+   "mot": "and",
    "debut": 27.7,
    "fin": 27.86
   },
   {
    "plan": "p7",
-   "mot": "and",
+   "mot": "grabbed",
    "debut": 27.86,
    "fin": 28.02
   },
   {
    "plan": "p7",
-   "mot": "grabbed",
+   "mot": "a",
    "debut": 28.02,
    "fin": 28.22
   },
   {
    "plan": "p7",
-   "mot": "a",
+   "mot": "sample.",
    "debut": 28.22,
    "fin": 28.52
   },
   {
-   "plan": "p7",
-   "mot": "sample.",
+   "plan": "p8",
+   "mot": "In",
    "debut": 29.0,
    "fin": 29.12
   },
   {
    "plan": "p8",
-   "mot": "In",
+   "mot": "2027,",
    "debut": 29.12,
    "fin": 29.98
   },
   {
    "plan": "p8",
-   "mot": "2027,",
-   "debut": 30.18,
-   "fin": 30.3
-  },
-  {
-   "plan": "p8",
    "mot": "that",
-   "debut": 30.3,
-   "fin": 30.56
+   "debut": 30.2,
+   "fin": 30.28
   },
   {
    "plan": "p8",
    "mot": "sample",
+   "debut": 30.28,
+   "fin": 30.56
+  },
+  {
+   "plan": "p8",
+   "mot": "lands",
    "debut": 30.56,
    "fin": 30.8
   },
   {
    "plan": "p8",
-   "mot": "lands",
+   "mot": "on",
    "debut": 30.8,
    "fin": 31.0
   },
   {
    "plan": "p8",
-   "mot": "on",
+   "mot": "Earth.",
    "debut": 31.0,
    "fin": 31.26
   },
   {
    "plan": "p8",
-   "mot": "Earth.",
-   "debut": 31.72,
+   "mot": "Then",
+   "debut": 31.7,
    "fin": 31.82
   },
   {
    "plan": "p8",
-   "mot": "Then",
+   "mot": "we'll",
    "debut": 31.82,
    "fin": 31.98
   },
   {
    "plan": "p8",
-   "mot": "we'll",
+   "mot": "know",
    "debut": 31.98,
    "fin": 32.12
   },
   {
    "plan": "p8",
-   "mot": "know",
+   "mot": "if",
    "debut": 32.12,
    "fin": 32.26
   },
   {
    "plan": "p8",
-   "mot": "if",
+   "mot": "it's",
    "debut": 32.26,
    "fin": 32.42
   },
   {
    "plan": "p8",
-   "mot": "it's",
+   "mot": "really",
    "debut": 32.42,
    "fin": 32.6
   },
   {
    "plan": "p8",
-   "mot": "really",
+   "mot": "a",
    "debut": 32.6,
    "fin": 32.78
   },
   {
    "plan": "p8",
-   "mot": "a",
-   "debut": 32.78,
-   "fin": 32.92
-  },
-  {
-   "plan": "p8",
    "mot": "piece",
-   "debut": 32.92,
-   "fin": 33.1
+   "debut": 32.78,
+   "fin": 32.9
   },
   {
    "plan": "p8",
    "mot": "of",
+   "debut": 32.9,
+   "fin": 33.1
+  },
+  {
+   "plan": "p8",
+   "mot": "the",
    "debut": 33.1,
    "fin": 33.18
   },
   {
    "plan": "p8",
-   "mot": "the",
-   "debut": 33.18,
-   "fin": 33.34
-  },
-  {
-   "plan": "p8",
    "mot": "Moon.",
-   "debut": 33.34,
-   "fin": 33.540000000000006
+   "debut": 33.18,
+   "fin": 33.36
   }
  ],
- "total_images": 1037,
+ "total_images": 1031,
  "carton_s": 1.6,
  "marge": 9,
- "voix_s": 33.54
+ "voix_s": 33.36
 }
