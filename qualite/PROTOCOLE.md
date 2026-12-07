@@ -18,7 +18,9 @@ programmée, qui lit et note les fiches. Aucun workflow payant n'est lancé.
    `passages/<date>-<heure>-<run>/` : `sources/<id>.json` (`titre`, `source_url`, `texte` lu par l'agent) = référence pour
    « Exactitude » ; `lectures.json` = lectures, articles ouverts, favoris, partages, masquages par fiche sur 7 jours
    (anonyme). Lecture : `gh api repos/jd136413-lab/novastem-suivi/contents/passages` puis `.../contents/<chemin>`
-   (champ `content` en base64). Ne JAMAIS recopier ces textes dans le repo public. Les lectures servent aux idées pour
+   (champ `content` en base64). Si l'accès est refusé (« not enabled for this session »), appeler l'outil
+   `add_repo` (owner `jd136413-lab`, repo `novastem-suivi`, accès lecture) puis réessayer. Le secret `SUIVI_TOKEN`
+   existe depuis le 07/12 : le repo se remplit à chaque passage de l'agent. Ne JAMAIS recopier ces textes dans le repo public. Les lectures servent aux idées pour
    l'app (ce qui intéresse vraiment les lecteurs), pas à la note de rédaction.
 
 ## 1 ter. Vérifier et corriger CHAQUE fiche (décision de Maxime du 06/12 : priorité n° 1)
