@@ -4,6 +4,13 @@ Ces règles valent pour **toutes** les vidéos, présentes et futures. Modèle v
 (« Your fingers never actually touch », « How far could your DNA stretch », « What if you dug through the Earth »,
 « Never run from a fallen power line ») : on comprend le sujet du premier coup, chaque phrase a son image.
 
+## Style visuel (décision de Maxime du 07/12)
+- **Style cible : 2D simple**, comme « Why you can't break the speed of light » : mascotte Nova, décor nocturne,
+  objets du quotidien, une analogie forte, sous-titres de 2 à 4 mots (mot clé en orange), petites étiquettes et
+  compteurs. On doit comprendre le sujet du premier coup. Détails et méthode dans `APPRENTISSAGES.md`.
+- Toujours un **aperçu en vignettes** (planche 4 × 2) avant de produire.
+- **Carnet d'apprentissage** : chaque progrès ou piège est noté dans `APPRENTISSAGES.md`, relu avant chaque vidéo.
+
 ## Production
 - Tout est fait par Claude, gratuitement : Blender en code (`video3d/blender`), voix Chatterbox, montage ffmpeg,
   rendu sur GitHub Actions (workflow `video3d.yml`). Aucun outil payant, aucune commande sur le PC de Maxime.
