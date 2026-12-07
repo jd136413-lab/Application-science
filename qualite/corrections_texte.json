@@ -236,5 +236,157 @@
   "avant": "Le retour de la capsule vers la Terre reste à faire : la source chinoise parle d'un départ en avril 2027, tandis que la source espagnole évoque un atterrissage fin 2027.",
   "apres": "Le plus délicat reste à faire : la sonde doit repartir en avril 2027 et sa capsule rapporter les échantillons sur Terre fin 2027.",
   "fait": true
+ },
+ {
+  "date": "2026-12-07",
+  "table": "advances",
+  "raison": "Titre : 89 % mesurés (plus de 90 % seulement en simulation) selon le communiqué de l'ACS (EurekAlert 1114216) ; « spectre » remplacé par un mot simple",
+  "avant": "Solaire : des superparticules d'or absorbent jusqu'à 90 % du spectre",
+  "apres": "Solaire : des superbilles d'or absorbent près de 90 % de la lumière du soleil",
+  "fait": false
+ },
+ {
+  "date": "2026-12-07",
+  "table": "advances",
+  "raison": "Institution fausse : l'équipe est du KU-KIST (KIST + université de Corée), pas du KAIST (New Atlas ; financements KIST et Korea University dans le communiqué ACS/EurekAlert) ; 89 % mesurés, >90 % en simulation",
+  "avant": "Un revêtement d'or, de l'Institut coréen des sciences et de la technologie (Kaist), absorbe jusqu'à 90 % du spectre solaire, ultraviolets et infrarouges compris.",
+  "apres": "Un revêtement de « superbilles » d'or, mis au point en Corée du Sud (KIST et université de Corée), absorbe environ 89 % de la lumière du soleil, ultraviolets et infrarouges compris.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-07",
+  "table": "advances",
+  "raison": "« Jamais atteint » n'est dit que par Futura, pas par les chercheurs ; phrase vague remplacée par les chiffres du communiqué ACS (89 % contre 45 %)",
+  "avant": "Des films de nanoparticules existent déjà, mais ces superparticules fonctionnent autrement. Les chercheurs indiquent que le niveau de 90 % du spectre n'avait jamais été atteint jusqu'ici.",
+  "apres": "Un film classique de nanoparticules d'or isolées n'absorbe qu'environ 45 % de la lumière du soleil. Les superbilles en absorbent environ 89 % en mesure, et plus de 90 % selon les simulations.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-07",
+  "table": "advances",
+  "raison": "Précision du chiffre (communiqué ACS/EurekAlert)",
+  "avant": "Absorption face à un film classique, sur céramique thermoélectrique",
+  "apres": "Absorption de lumière comparée à un film classique de nanoparticules d'or (89 % contre 45 %)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-07",
+  "table": "advances",
+  "raison": "Les comptages portent sur 2024 et 2025 : le premier retour a eu lieu dès l'automne 2024 (résumé USGS de l'étude Scientific Reports ; Mongabay)",
+  "avant": "Quatre barrages du fleuve Klamath, aux États-Unis, ont été démantelés en 2024. Dès la saison suivante, les saumons chinook sont revenus en grand nombre.",
+  "apres": "Quatre barrages du fleuve Klamath, aux États-Unis, ont été démantelés en 2024. Dès l'automne 2024, des milliers de saumons chinook ont remonté le fleuve au-delà des anciens barrages.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-07",
+  "table": "advances",
+  "raison": "Années exactes (résumé USGS)",
+  "avant": "Saumons décomptés, première saison après démantèlement",
+  "apres": "Saumons comptés en 2024, au-delà des anciens barrages",
+  "fait": false
+ },
+ {
+  "date": "2026-12-07",
+  "table": "advances",
+  "raison": "Années exactes (résumé USGS)",
+  "avant": "Saumons décomptés, deuxième saison migratoire",
+  "apres": "Saumons comptés en 2025",
+  "fait": false
+ },
+ {
+  "date": "2026-12-07",
+  "table": "advances",
+  "raison": "« Jeunes saumons » non confirmé (l'étude compte des adultes au sonar) ; méthode et part du bassin précisées (résumé USGS ; Mongabay)",
+  "avant": "Des chercheurs américains ont compté les poissons pendant les deux premières saisons migratoires après le démantèlement, et les résultats ont été publiés dans la revue Scientific Reports. Ils ont aussi observé de jeunes saumons.",
+  "apres": "Un sonar installé près de l'ancien barrage d'Iron Gate a compté les saumons adultes qui remontaient le fleuve, en 2024 puis en 2025. Cela représente 18 à 19 % des saumons revenus dans le bassin. L'étude, menée notamment par l'institut géologique américain (USGS), est parue en août 2026 dans la revue Scientific Reports.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-07",
+  "table": "advances",
+  "raison": "Explication floue et non attribuée remplacée par ce que dit l'étude (résumé USGS ; citation de D. Goodman dans Mongabay)",
+  "avant": "Après plus de 100 ans de barrages, une géographie locale favorable a peut-être aidé en partie. Ces résultats montrent surtout que rétablir la continuité d'un fleuve peut favoriser une recolonisation à grande échelle.",
+  "apres": "Les saumons ont dû franchir les anciens chantiers et des passes à poissons. Ils ont pourtant atteint 88 % de leur ancien territoire connu. Pour les chercheurs, cela montre que ces poissons savent vite retrouver un habitat redevenu accessible.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-07",
+  "table": "advances",
+  "raison": "Ajout d'une vraie limite (Inside Climate News, 27/08/2026)",
+  "avant": "Les comptages ne couvrent que deux saisons migratoires.",
+  "apres": "Les comptages ne couvrent que deux saisons migratoires. En 2026, un parasite a tué des centaines de jeunes saumons : l'effet sur les retours futurs reste inconnu.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-07",
+  "table": "advances",
+  "raison": "Titre plus affirmatif que la source : étude encore en relecture (Quanta Magazine, 30/10/2026 ; Universe Magazine)",
+  "avant": "Astronomie : une carte révèle un gaz instable entre les étoiles",
+  "apres": "Astronomie : une carte suggère beaucoup de gaz instable entre les étoiles",
+  "fait": false
+ },
+ {
+  "date": "2026-12-07",
+  "table": "advances",
+  "raison": "Faux : les 32 % sont du gaz « tiède » (warm), pas du gaz chaud, qui est une autre phase (Quanta ; Universe Magazine)",
+  "avant": "Part du gaz chaud dans notre voisinage",
+  "apres": "Part du gaz tiède (environ 8 000 degrés), chauffé par les ultraviolets",
+  "fait": false
+ },
+ {
+  "date": "2026-12-07",
+  "table": "advances",
+  "raison": "« L'équipe », « McKee », « Frank » non présentés : auteurs et critiques nommés (Quanta Magazine ; Universe Magazine pour le Technion)",
+  "avant": "L'équipe a donc combiné, point par point, la carte de la poussière avec une carte du rayonnement ultraviolet qui chauffe le gaz, établie par Troy Porter (Stanford) mais pas encore publiée. Les résultats sont en cours de relecture ; McKee juge possible une surestimation, Frank une moyenne qui lisse les contrastes.",
+  "apres": "Jonathan Shelest et Shmuel Bialy, du Technion (Israël), ont combiné point par point la carte de la poussière avec une carte du rayonnement ultraviolet qui chauffe le gaz. Cette carte, de Troy Porter (Stanford), n'est pas encore publiée. L'étude est en cours de relecture. Deux astrophysiciens restent prudents : Chris McKee (Berkeley) pense que la méthode peut surestimer le gaz instable, et Philipp Frank (Stanford) qu'une carte moyennée efface les contrastes.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-07",
+  "table": "advances",
+  "raison": "Le capteur mesure environ 5 × 4 mm (communiqué NC State/EurekAlert 1151308, IEEE Spectrum, New Atlas)",
+  "avant": "Largeur du capteur sur le côté de la montre",
+  "apres": "Taille du capteur radar (environ 5 mm sur 4 mm)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-07",
+  "table": "advances",
+  "raison": "Clarté (IEEE Spectrum)",
+  "avant": "Énergie consommée par rapport à un écran de montre",
+  "apres": "Consommation du radar, comparée à celle de l'écran d'une montre",
+  "fait": false
+ },
+ {
+  "date": "2026-12-07",
+  "table": "advances",
+  "raison": "Université jamais nommée dans la fiche (IEEE Spectrum ; communiqué NC State)",
+  "avant": "Il est sensible à des mouvements de peau inférieurs au millimètre, selon un doctorant de l'université.",
+  "apres": "Il est sensible à des mouvements de peau de moins d'un millimètre, selon Yuliang Fu, doctorant à l'université d'État de Caroline du Nord, qui a conçu l'appareil.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-07",
+  "table": "advances",
+  "raison": "Faux : IEEE Spectrum donne ces chiffres",
+  "avant": "Avec des vêtements à manches, le pavé est moins fiable, selon la source, sans chiffre donné.",
+  "apres": "Sur un vêtement, il est moins fiable : environ 88 % sur un tissu moulant, et seulement 72 % pour les gestes et 63 % pour la force sur une manche ample.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-07",
+  "table": "advances",
+  "raison": "Non confirmé ; remplacé par le résultat du communiqué NC State (EurekAlert)",
+  "avant": "Les volontaires ont jugé son usage proche d'un pavé tactile classique.",
+  "apres": "Dans les tests, il a fait moins d'erreurs et a été plus rapide qu'un écran tactile de montre ou qu'un curseur commandé en inclinant le poignet.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-07",
+  "table": "advances",
+  "raison": "Faux : la fiabilité sur les manches est chiffrée (IEEE Spectrum) ; vraie limite tirée de New Atlas",
+  "avant": "Fiabilité avec les manches et la texture de la peau : non chiffrée.",
+  "apres": "Testé seulement en laboratoire : ses performances dans la vie de tous les jours restent à établir.",
+  "fait": false
  }
 ]
