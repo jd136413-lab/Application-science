@@ -2,6 +2,12 @@
 
 ## Corrections majeures à demander à Maxime
 
+- **nouveau (07/12 soir)** — **Détails non sourcés ou mal traduits** (récurrent : 07/12 matin Futura et Wired, 07/12 soir
+  InsideEVs) : « moteur V6 à gaz » (traduction littérale de *gas* = essence), « code reçu sur leur téléphone », vitesse
+  d'origine, effet « plus fréquent » inversé (constipation, retatrutide). Idée gratuite et courte (pas de ligne de
+  consigne) : ajouter « à gaz » / « au gaz » (moteur) à la liste des faux amis signalés au relecteur ; et, pour les
+  effets indésirables, alerte quand la fiche dit « plus fréquent » sans aucun pourcentage dans la source. À valider.
+
 - **FAIT (07/12)** — **Corrections de texte en attente** : les 5 corrections du 05/12 et du 06/12 ont été appliquées par le
   workflow gratuit `corriger-cartes` (06/12 18h19) ; depuis le 07/12, le simple envoi sur main le lance tout seul (19
   corrections appliquées ce matin). Plus rien à faire.

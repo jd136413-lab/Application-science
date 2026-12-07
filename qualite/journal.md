@@ -1,5 +1,40 @@
 # Journal qualité (un passage par section, le plus récent en haut)
 
+## 07/12/2026 · soir (18h20)
+
+- Run 47877551062 (succès, 18 min) · **4 fiches** (2 Sciences : retatrutide contre Zepbound 2★, médicament ERAS-0015 contre
+  des cancers RAS 2★ ; 2 Technologies : Frontier premier du Graph500 2★, engin chenillé autonome en Suède 1★), 2 ignorées
+  (« none » : souris en orbite, annonce des images de Roman), 0 doublon, 0 erreur · 14 sujets en attente · 0 nouvelle carte
+  À venir, 0 résumé réécrit (les `updated_at` des cartes ont bougé, mais sans nouveau texte : rien à vérifier), 1 carte
+  retirée par le programme (texte incohérent, Gravity/OrienSpace) · coût **0,0618 $** (normal). Budget de décembre :
+  **0,77 $** sur 2,30 $ (rythme visé 0,50 $ : toujours au-dessus, déjà en propositions). Injoignables : PLOS Genetics,
+  BMJ, PLOS ONE. 4 notifications.
+- **Vérification sur les sources (priorité n° 1)** : 4 fiches sur 4 lues sur leurs sources par recherche web (repo privé
+  toujours vide : `SUIVI_TOKEN` absent) et **recoupées** sur 2 à 3 sources (ORNL + graph500.org ; Yahoo/Proactive + Europe
+  Pharma Today + CASRAI ; electrive + Grafa ; ScienceDaily + Medical Daily). **16 corrections de texte** écrites et
+  **appliquées** par le workflow gratuit `corriger-cartes` (run 47885041885, 16 sur 16, aucune introuvable).
+- Erreurs trouvées (toutes corrigées) : **retatrutide** : constipation dite plus fréquente (faux : 18,1 % contre 19,7 %),
+  « 8 % ont arrêté » sans préciser « pour effets indésirables » ni le 3,9 % de Zepbound, résultat principal (25,7 % contre
+  20,3 %) et moitié de diabétiques absents ; **engin suédois** : colis livrés « dans deux villages » (seulement Vindeln),
+  « moteur V6 à gaz » (mauvaise traduction) et vitesse d'origine non confirmées, « téléphone », « à l'arrière » inventés ;
+  **Frontier** : record sans préciser l'épreuve (parcours de graphe, novembre 2026) ni l'ancien premier (eos-dfw, CoreWeave) ;
+  **ERAS-0015** : seulement des imprécisions (doses « élevées » = 16 à 32 mg, grade des effets graves, congrès sans nom).
+  Reste non recoupée : la citation de Priya Jaisinghani (Wired, page non lisible ici), gardée.
+- Fiches (notées telles que publiées, avant correction) : moyenne **7,75/10** (8,75 · 8,25 · 7,25 · 6,75), contre 6,5 ce
+  matin ; moyenne glissante sur 6 passages : **7,67** (Exactitude 2,25 · Clarté 1,55 · Questions 1,28 · Chiffres 0,82 ·
+  Limites 0,54 · Économie 0,80 · Titre 0,42). Meilleure : ERAS-0015 (8,75 : tous les chiffres exacts). Moins bonne :
+  engin chenillé (6,75 : détails non sourcés).
+- Défauts : **détails ajoutés ou mal traduits depuis un média secondaire, récurrent** (ce matin Futura et Wired, ce soir
+  InsideEVs : « V6 à gaz », 65 km/h) ; **Limites faibles, récurrent** (7e passage : Frontier et engin chenillé à une seule
+  limite, retatrutide avec une info pratique) ; plus de sujet ancien ce soir (ERAS-0015 : congrès du 20/11, acceptable).
+- Équilibre : 2 Sciences (2 santé) + 2 Technologies ; 6 sujets santé et physique à 2★ en attente. **Sujet à suivre** :
+  premières images du télescope spatial Roman (pré-noté 3★ par Space.com, puis jugé moins de 3★ et famille espace au
+  plafond ; PetaPixel « none » car annonce sans image) : à rattraper au prochain passage si les images sont publiées.
+  Images : **0 sur 4** (5e passage de suite). Pas de doublon publié.
+- Taille des consignes : inchangée (21 023 · 3 364 · 4 472 · 1 215 car.) ; croissance nette 0.
+- Fait : 16 corrections de texte appliquées ; aucune correction du programme (les deux défauts récurrents demandent une
+  alerte nouvelle ou un changement de consigne : en propositions) ; propositions mises à jour.
+
 ## 07/12/2026 · matin (8h20)
 
 - Run 47771020907 (succès, 20 min) · **4 fiches** (2 Sciences : saumons du Klamath 2★, gaz instable entre les étoiles 2★ ;

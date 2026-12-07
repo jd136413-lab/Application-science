@@ -183,3 +183,13 @@ refusé à la tâche ce soir (voir propositions).
 | Corrections du 05/12 et du 06/12 restées `fait: false` | appliquées par le run `corriger-cartes` du 06/12 18h19 | appliqué (5/5) |
 | Aucune correction du programme | — | Effets : Limites 0,55 en glissante (−, toujours en propositions) |
 
+
+## 07/12/2026 · soir (suivi automatique)
+
+| Défaut visé | Correction | Effet mesuré |
+|---|---|---|
+| Retatrutide : constipation faussement « plus fréquente », 8 % d'arrêts mal décrit, résultat principal et population absents, date de demande floue | `corrections_texte.json` (6 entrées) : diarrhées au lieu de constipation ; 7 % / 4 % et 9 % / 3 % ; « pour effets indésirables (3,9 % sous Zepbound) » ; TRIUMPH-5, 25,7 % contre 20,3 %, moitié diabétiques ; d'ici fin du 1er trimestre 2027 | appliqué (6/6) |
+| Engin chenillé suédois : colis dans « deux villages », V6 « à gaz », 65 km/h, « téléphone » non sourcés | `corrections_texte.json` (3 entrées) : retrait de colis à Vindeln, partenaires du projet mené par VTI, Vattenfall Eldistribution | appliqué (3/3) |
+| Frontier : record sans épreuve ni ancien premier ; « niveau le plus difficile » ; méthode incomplète | `corrections_texte.json` (3 entrées) | appliqué (3/3) |
+| ERAS-0015 : doses « élevées », grade absent, congrès sans nom, limite floue | `corrections_texte.json` (4 entrées) | appliqué (4/4) |
+| Aucune correction du programme | — | Effets : Limites 0,54 en glissante (−, toujours en propositions) |
