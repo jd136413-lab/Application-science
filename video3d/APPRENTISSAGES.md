@@ -82,3 +82,19 @@ Le catalogue d'exemples se refait avec `apercu/styles.py`.
 - **Brouillon puis finale** : brouillon ≈ 1 h 15 (540 × 960) ; finale 1080 × 1920, 40 passes ≈ 5-6 h ; la finale
   seulement après l'accord de Maxime.
 - Les intérieurs de cellule sombres ou les chaînes de protéines raides passent mal : couleurs franches, formes souples.
+
+## 07/12 — Étude « de la vidéo à l'installation » (4 agents, relecture critique)
+- **Accroche** : la nouveauté et le résultat dès la 1re phrase, mais **toujours exacts** (Kamoʻoalewa = « quasi-moon »,
+  une explication encore discutée = « may »). Pas de phrase de transition (« Well, sort of », « Let's zoom… »).
+- **Zones visibles (1080 × 1920)** : sous-titres 2D mesurés à 1438-1584 px avec `MarginV 330` → trop bas pour les Reels
+  (nom + légende). Viser `MarginV ≈ 500` (bas du bloc ≈ 1414 px). Titre d'accroche : pas au-dessus de ≈ 290 px.
+  Rien d'important dans la colonne de boutons de droite (x > 780 sous y ≈ 840) ni dans le coin haut droit.
+- **Fin** : pas de carton fixe long ; un bandeau de 2 s « NovaSTEM · free on Google Play (Android) » et une dernière
+  phrase qui renvoie à la première (boucle). Jamais de QR code (TikTok sort la vidéo du fil « Pour toi »).
+- **Longueur** : 30-40 s, ≈ 100 mots ; le débit ≈ 165 mots/min convient, c'est l'énergie de la voix qui compte.
+- **Étiquette IA** : cocher sur TikTok (`isAigc`) et Instagram (`isAiGenerated`) à cause de la voix Chatterbox.
+- **Choix du sujet** : fiche de l'app à 3 étoiles ou plus, que l'on retrouve avec les mots de la vidéo.
+- **Rythme** : 2 vidéos par semaine, régulières ; ne jamais juger une vidéo isolée.
+- **Grille avant production** (0-2 par critère, produire à partir de 10/14) : accroche, nouveauté, visuel sans son,
+  concision, objet du quotidien, boucle, exactitude + étiquette IA. Tardigrade ≈ 8/14, astéroïde ≈ 10/14.
+- Rapports complets : doc « NovaSTEM : de la vidéo à l'installation — plan d'action » (Claude Docs).
