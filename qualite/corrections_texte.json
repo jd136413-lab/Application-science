@@ -395,7 +395,7 @@
   "raison": "Faux sur un point : Graph500 (classement BFS de novembre 2026) confirme la 1re place ; l'ancien n° 1 était eos-dfw de CoreWeave (410 266 GTEPS, graph500.org) ; article ORNL du 07/12",
   "avant": "prend la tête du classement Graph500. Selon son laboratoire, son score est presque le double de l'ancien record.",
   "apres": "prend la tête du classement Graph500 de novembre 2026, dans l'épreuve de parcours de graphe. Son score est presque le double de celui de l'ancien premier, le système eos-dfw de CoreWeave.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-07",
@@ -403,7 +403,7 @@
   "raison": "Imprécis : ORNL écrit « le niveau le plus difficile pour une machine de ce type » (Scale 40)",
   "avant": "Connexions du graphe testé, niveau le plus difficile",
   "apres": "Connexions du graphe testé, le plus gros possible pour une machine de ce type",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-07",
@@ -411,7 +411,7 @@
   "raison": "Incomplet : ORNL (Piyush Sao) précise que l'algorithme ne refait du travail que là où un chemin plus court existe",
   "avant": "puis la réutilise à chaque recherche.",
   "apres": "puis la réutilise à chaque recherche, en ne refaisant des calculs que là où un chemin plus court existe.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-07",
@@ -419,7 +419,7 @@
   "raison": "Faux : la constipation est un peu moins fréquente sous retatrutide (18,1 % contre 19,7 %), la diarrhée plus fréquente (33,0 % contre 26,9 %) ; Europe Pharma Today et Yahoo/Proactive, 07/12",
   "avant": "Nausées, vomissements et constipation sont plus fréquents sous retatrutide.",
   "apres": "Nausées, vomissements et diarrhées sont plus fréquents sous retatrutide ; la constipation, elle, est aussi fréquente avec les deux traitements.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-07",
@@ -427,7 +427,7 @@
   "raison": "Plus précis et chiffré : infections urinaires 7,0 % contre 3,9 %, dysesthésie 9,1 % contre 2,6 % (Yahoo/Proactive, CASRAI)",
   "avant": "Des infections urinaires et des sensations de brûlure ou de picotement sont aussi signalées.",
   "apres": "Les infections urinaires (7 % contre 4 %) et les sensations anormales de la peau, comme des picotements (9 % contre 3 %), sont aussi plus fréquentes.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-07",
@@ -435,7 +435,7 @@
   "raison": "Imprécis : 7,9 % ont arrêté pour effets indésirables, contre 3,9 % sous Zepbound (Yahoo/Proactive)",
   "avant": "Personnes ayant arrêté le retatrutide",
   "apres": "Arrêts du retatrutide pour effets indésirables (3,9 % sous Zepbound)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-07",
@@ -443,7 +443,7 @@
   "raison": "Manquait le résultat principal et la population : ensemble des participants 25,7 % contre 20,3 %, environ la moitié avec un diabète de type 2 (Europe Pharma Today, CASRAI)",
   "avant": "L'essai comparait directement les deux médicaments, avec répartition au hasard.",
   "apres": "L'essai TRIUMPH-5 comparait directement les deux médicaments, attribués au hasard, chez des adultes avec une obésité importante, dont environ la moitié avaient un diabète de type 2. Sur l'ensemble des participants, la perte de poids moyenne est de 25,7 % sous retatrutide, contre 20,3 % sous Zepbound.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-07",
@@ -451,7 +451,7 @@
   "raison": "Précision : annonce de l'entreprise, sans article relu (topline)",
   "avant": "Ce résultat vient de Lilly ;",
   "apres": "Ces résultats sont annoncés par Lilly, sans article relu par d'autres chercheurs pour l'instant ;",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-07",
@@ -459,7 +459,7 @@
   "raison": "Imprécis : dépôt prévu auprès de l'agence américaine « by the first quarter of 2027 » (Yahoo/Proactive)",
   "avant": "Le retatrutide n'est pas encore autorisé : Lilly ne prévoit de demander l'approbation qu'en début 2027.",
   "apres": "Le retatrutide n'est pas encore autorisé : Lilly prévoit de demander son autorisation aux États-Unis d'ici à la fin du premier trimestre 2027.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-07",
@@ -467,7 +467,7 @@
   "raison": "Faux : les sources (electrive, Grafa) décrivent la livraison de colis seulement à Vindeln, et attribuent la « première mondiale » aux partenaires du projet mené par VTI",
   "avant": "Un véhicule chenillé électrique et autonome a livré des colis pendant trois jours dans deux villages suédois. Selon Einride et VTI, c'est une première pour ce type d'engin.",
   "apres": "Un véhicule chenillé électrique et autonome a été testé trois jours dans deux villages du nord de la Suède, et a servi de point de retrait de colis. Selon les partenaires du projet, mené par l'institut suédois VTI, c'est une première mondiale pour ce type d'engin.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-07",
@@ -475,7 +475,7 @@
   "raison": "Non confirmé (moteur « à gaz » = mauvaise traduction, vitesse d'origine absente des sources) ; electrive : électrifié par Vattenfall Eldistribution",
   "avant": "Son moteur V6 à gaz a été remplacé par une motorisation électrique, alimentée par une batterie. Sa vitesse maximale est d'environ 35 km/h, contre près de 65 km/h pour l'engin d'origine sur terre.",
   "apres": "Son moteur thermique a été remplacé par un moteur électrique à batterie, par le gestionnaire de réseau suédois Vattenfall Eldistribution. Sa vitesse maximale est d'environ 35 km/h.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-07",
@@ -483,7 +483,7 @@
   "raison": "Non confirmé : « à l'arrière » et « téléphone » absents des sources ; retrait décrit seulement à Vindeln (electrive)",
   "avant": "Une armoire à colis est fixée à l'arrière ; les clients récupèrent leur envoi sur la place du village avec un code reçu sur leur téléphone.",
   "apres": "Un casier à colis est fixé sur l'engin : à Vindeln, les habitants récupéraient leur colis sur la place du marché grâce à un code.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-07",
@@ -491,7 +491,7 @@
   "raison": "Précision : grade 3 ou plus (ScienceDaily : 12 malades, 9,8 %)",
   "avant": "Malades ayant eu des effets graves liés au traitement",
   "apres": "Malades ayant eu des effets graves (grade 3 ou plus) liés au traitement",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-07",
@@ -499,7 +499,7 @@
   "raison": "Imprécis : la source dit « entre 16 et 32 mg » (ScienceDaily)",
   "avant": "chez au moins 10 % des patients recevant des doses élevées",
   "apres": "chez au moins 10 % des malades traités entre 16 et 32 mg",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-07",
@@ -507,7 +507,7 @@
   "raison": "Plus clair : symposium EORTC-NCI-AACR de Barcelone (20/11), pas d'article relu (ScienceDaily, Medical Daily)",
   "avant": "Les résultats sont préliminaires, présentés lors d'un colloque, avec un suivi médian d'un peu plus de quatre mois.",
   "apres": "Les résultats sont préliminaires : présentés à un congrès de cancérologie à Barcelone, ils ne sont pas encore publiés dans une revue, et le suivi médian dépasse à peine quatre mois.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-07",
@@ -515,6 +515,6 @@
   "raison": "Plus clair : essai sans groupe de comparaison (Medical Daily)",
   "avant": "Aucun groupe de comparaison n'est mentionné.",
   "apres": "L'essai n'a pas de groupe de comparaison : on ne sait pas encore s'il fait mieux que les traitements existants.",
-  "fait": false
+  "fait": true
  }
 ]
