@@ -175,13 +175,17 @@ def habillage(calage, script, chemin, ancres):
     def evt(couche, t0, t1, style, texte):
         ev.append(f"Dialogue: {couche},{t_ass(t0)},{t_ass(t1)},{style},,0,0,0,,{texte}")
 
-    # 1. sous-titres karaoké
+    # 1. sous-titres karaoké (style 2D : minuscules, orange quand le mot est dit, un peu plus haut et plus petit)
+    style_2d = script.get("sous_titres", {}).get("style") == "2d"
     paquets = _paquets(calage["mots"])
     for i, p in enumerate(paquets):
         debut = p[0]["debut"] - 0.06
         fin = paquets[i + 1][0]["debut"] - 0.06 if i + 1 < len(paquets) else p[-1]["fin"] + 0.6
         fin = min(fin, p[-1]["fin"] + 0.8)
-        evt(0, debut, fin, "Mots", r"{\fad(60,0)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}" + _karaoke(p, debut))
+        ligne = _karaoke(p, debut)
+        if style_2d:            # style 2D : minuscules, comme les vidéos de vulgarisation dessinées
+            ligne = re.sub(r"(^|})([^{]+)", lambda m: m.group(1) + m.group(2).lower().replace("\\n", "\\N"), ligne)
+        evt(0, debut, fin, "Mots", r"{\fad(60,0)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}" + ligne)
 
     # 2. titre d'accroche
     if script.get("titre_ecran"):
@@ -228,6 +232,9 @@ def habillage(calage, script, chemin, ancres):
         if a:
             _legendes(evt, sons, d, f, a, ips, infos)
 
+    style_mots = (f"Style: Mots,{POLICE},80,&H0020B0FF,&H00FFFFFF,&H00000000,&H90000000,-1,0,0,0,100,100,0,0,1,5,3,2,80,80,330,1"
+                  if style_2d else
+                  f"Style: Mots,{POLICE},90,&H0000D4FF,&H00FFFFFF,&H00000000,&H90000000,-1,0,0,0,100,100,0,0,1,6,3,2,70,70,430,1")
     entete = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {L}
@@ -237,7 +244,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Mots,{POLICE},90,&H0000D4FF,&H00FFFFFF,&H00000000,&H90000000,-1,0,0,0,100,100,0,0,1,6,3,2,70,70,430,1
+{style_mots}
 Style: Titre,{POLICE},128,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,-1,0,0,0,100,100,1,0,1,8,4,5,40,40,40,1
 Style: Info,{POLICE},66,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,-1,0,0,0,100,100,1,0,1,5,2,5,20,20,20,1
 Style: Compteur,{POLICE},104,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,-1,0,0,0,100,100,1,0,1,7,3,5,20,20,20,1

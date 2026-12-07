@@ -1,7 +1,7 @@
 # Vidéos 3D NovaSTEM (format vertical, anglais). Gratuit : serveurs GitHub, logiciels libres, aucune clé.
 # Les résultats (extraits de voix, vidéo finale, aperçu, description) sont déposés sur la branche
 # « rendus-video », dossier video3d/<projet>/ : téléchargeables depuis GitHub (bouton « Download raw file »).
-name: Vidéo 3D
+name: Vidéo 3D et 2D
 
 on:
   workflow_dispatch:
@@ -63,6 +63,7 @@ jobs:
     timeout-minutes: 40
     outputs:
       morceaux: ${{ steps.m.outputs.morceaux }}
+      moteur: ${{ steps.m.outputs.moteur }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v5
@@ -92,7 +93,9 @@ jobs:
         working-directory: video3d
         run: /tmp/fw/bin/python preparer.py --etape caler --projet "$PROJET" --sortie sorties --morceau ${{ github.event.inputs.qualite == 'finale' && 14 || 40 }}
       - id: m
-        run: echo "morceaux=$(cat video3d/sorties/morceaux.json)" >> "$GITHUB_OUTPUT"
+        run: |
+          echo "morceaux=$(cat video3d/sorties/morceaux.json)" >> "$GITHUB_OUTPUT"
+          echo "moteur=$(python -c "import json;print(json.load(open('video3d/projets/$PROJET/script.json')).get('moteur','3d'))")" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
           name: preparation
@@ -103,6 +106,7 @@ jobs:
   # ------------------------------------------------------------------ 2. rendu 3D, réparti sur plusieurs serveurs
   rendre:
     needs: preparer
+    if: needs.preparer.outputs.moteur != '2d'
     runs-on: ubuntu-latest
     timeout-minutes: 350
     strategy:
@@ -139,9 +143,41 @@ jobs:
           retention-days: 3
 
   # ------------------------------------------------------------------ 3. montage
+  # ------------------------------------------------------------------ 2 bis. dessin 2D (vidéos « moteur »: « 2d »)
+  dessiner:
+    needs: preparer
+    if: needs.preparer.outputs.moteur == '2d'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Installer
+        run: |
+          which ffmpeg || timeout 480 bash -c "sudo apt-get update -q && sudo apt-get install -y -q ffmpeg" \
+            || (curl -sSL https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz | tar xJ -C /tmp \
+                && sudo cp /tmp/ffmpeg-*-static/ffmpeg /tmp/ffmpeg-*-static/ffprobe /usr/local/bin/)
+          which rsvg-convert || timeout 480 bash -c "sudo apt-get install -y -q librsvg2-bin" || pip install -q cairosvg
+          mkdir -p ~/.local/share/fonts
+          curl -sSL -o ~/.local/share/fonts/Montserrat.ttf "https://github.com/google/fonts/raw/main/ofl/montserrat/Montserrat%5Bwght%5D.ttf"
+          fc-cache -f >/dev/null
+      - uses: actions/download-artifact@v4
+        with:
+          name: preparation
+          path: video3d/sorties
+      - name: Dessiner les plans
+        working-directory: video3d
+        run: python d2/moteur.py --projet "$PROJET" --calage sorties/calage.json --sortie /tmp/segments
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seg-2d
+          path: /tmp/segments/seg_*.mp4
+
   monter:
-    needs: [preparer, rendre]
-    if: always() && (github.event.inputs.etape == 'monter' || needs.rendre.result == 'success')
+    needs: [preparer, rendre, dessiner]
+    if: always() && (github.event.inputs.etape == 'monter' || needs.rendre.result == 'success' || needs.dessiner.result == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 75
     steps:

@@ -1,0 +1,162 @@
+{
+  "titre": "Earth has a second moon",
+  "fiche": "Espace : une sonde chinoise récolte ses premiers morceaux d'un astéroïde (Tianwen-2, 06/12/2026)",
+  "moteur": "2d",
+  "langue": "en",
+  "titre_ecran": [
+    "EARTH HAS A",
+    "SECOND MOON?"
+  ],
+  "sous_titres": {
+    "style": "2d"
+  },
+  "plans": [
+    {
+      "id": "p1",
+      "texte": "Earth has a second moon.",
+      "mots_cles": [
+        "moon"
+      ]
+    },
+    {
+      "id": "p2",
+      "texte": "Well, sort of. It's a tiny asteroid, no bigger than a stadium.",
+      "mots_cles": [
+        "asteroid",
+        "stadium"
+      ],
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    },
+    {
+      "id": "p3",
+      "texte": "It doesn't orbit us. It circles the Sun right beside us, so from Earth, it seems to loop around us.",
+      "mots_cles": [
+        "sun",
+        "loop"
+      ],
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    },
+    {
+      "id": "p4",
+      "texte": "And it might be a chunk of our Moon, blasted into space by an ancient impact.",
+      "mots_cles": [
+        "moon",
+        "impact"
+      ],
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    },
+    {
+      "id": "p5",
+      "texte": "So China sent a probe to find out. After a billion kilometers, Tianwen-2 caught up with it.",
+      "mots_cles": [
+        "probe",
+        "billion"
+      ],
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    },
+    {
+      "id": "p6",
+      "texte": "It's the smallest object a spacecraft has ever visited, way smaller than the asteroids before it.",
+      "mots_cles": [
+        "smallest"
+      ],
+      "transition": {
+        "type": "zoomin",
+        "duree": 0.25
+      }
+    },
+    {
+      "id": "p7",
+      "texte": "And just days ago, it touched down and grabbed a sample.",
+      "mots_cles": [
+        "sample"
+      ],
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    },
+    {
+      "id": "p8",
+      "texte": "In 2027, that sample lands on Earth. Then we'll know if it's really a piece of the Moon.",
+      "mots_cles": [
+        "2027",
+        "moon"
+      ],
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    }
+  ],
+  "sons": [
+    {
+      "plan": "p1",
+      "a": 0.12,
+      "son": "pop"
+    },
+    {
+      "plan": "p2",
+      "a": 0.55,
+      "son": "pop"
+    },
+    {
+      "plan": "p4",
+      "a": 0.25,
+      "son": "boum"
+    },
+    {
+      "plan": "p4",
+      "a": 0.6,
+      "son": "pop"
+    },
+    {
+      "plan": "p5",
+      "a": 0.0,
+      "son": "fusee"
+    },
+    {
+      "plan": "p6",
+      "a": 0.42,
+      "son": "pop"
+    },
+    {
+      "plan": "p7",
+      "a": 0.55,
+      "son": "craquement"
+    },
+    {
+      "plan": "p7",
+      "a": 0.57,
+      "son": "pop"
+    },
+    {
+      "plan": "p8",
+      "a": 0.0,
+      "son": "souffle"
+    },
+    {
+      "plan": "p8",
+      "a": 0.45,
+      "son": "pop"
+    },
+    {
+      "plan": "p8",
+      "a": 0.62,
+      "son": "pop"
+    }
+  ],
+  "description": "Earth has a second moon… sort of. 🌍🪨 Kamoʻoalewa is a tiny asteroid that travels around the Sun right next to us, and it might be a piece of our Moon. China's Tianwen-2 probe just grabbed a sample, coming back to Earth in 2027. Science news explained on NovaSTEM, the free app for the latest discoveries. #space #asteroid #science #shorts"
+}

@@ -101,7 +101,23 @@ def eveil():
     return _norm(np.sin(2 * np.pi * np.cumsum(freq) / SR) * np.sin(np.pi * t / 0.35) ** 2, 0.7)
 
 
-SONS = {"souffle": souffle, "souffle_zoom": lambda: souffle(0.8, 150, 2800, grave=True), "pop": pop, "tic": tic,
+def boum():
+    """Impact sourd : basse qui descend + souffle court."""
+    t = _t(0.9)
+    basse = np.sin(2 * np.pi * np.cumsum(90 * np.exp(-t * 3) + 35) / SR) * np.exp(-t * 4.5)
+    bruit = _passe_bas(_rng.standard_normal(len(t)), 900) * np.exp(-t * 7)
+    return _norm(basse + 0.8 * _norm(bruit))
+
+
+def fusee(d=2.2):
+    """Grondement de décollage : bruit grave qui monte puis s'éloigne."""
+    t = _t(d)
+    x = _passe_bas(_rng.standard_normal(len(t)), 400)
+    env = np.clip(t / 0.3, 0, 1) * np.exp(-np.clip(t - 0.8, 0, None) * 1.6)
+    return _norm(x * env + 0.3 * np.sin(2 * np.pi * 48 * t) * env)
+
+
+SONS = {"boum": boum, "fusee": fusee, "souffle": souffle, "souffle_zoom": lambda: souffle(0.8, 150, 2800, grave=True), "pop": pop, "tic": tic,
         "verre": verre, "verre_inverse": lambda: verre(1.2, inverse=True), "goutte": goutte,
         "craquement": craquement, "eveil": eveil}
 
