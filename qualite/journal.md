@@ -1,5 +1,40 @@
 # Journal qualité (un passage par section, le plus récent en haut)
 
+## 08/12/2026 · matin (8h20)
+
+- Run 48009786566 (succès, 10 min) · **4 fiches** (2 Sciences : premières images du télescope Roman 2★, micro-levier
+  quantique du MIT 2★ ; 1 Sciences vivant : gladiolin contre Candida 1★ ; 1 Technologies : recharge BYD à -30 °C 2★),
+  0 ignorée, 1 doublon, 0 erreur · 9 sujets en attente · 0 nouvelle carte À venir (8 déjà cette semaine), 0 résumé
+  réécrit (les `updated_at` de 21 cartes ont bougé sans nouveau texte : rien à vérifier ; Australie : source trop
+  pauvre), 1 carte retirée (doublon New Glenn) · coût **0,0561 $** (normal). Budget de décembre : **0,83 $** sur 2,30 $.
+  Injoignable : BMJ. 4 notifications.
+- **Vérification sur les sources (priorité n° 1)** : 4 fiches sur 4 lues sur leurs sources par recherche web ; 3
+  **recoupées** sur 2 à 3 sources (NASA + NASA Science + Spaceflight Now ; Electrek + EVBytes ; Warwick + Monash +
+  EurekAlert), 1 lue sur une seule (micro-levier : MIT News via Scientific Frontline ; Nature et ScienceDaily illisibles).
+  **Repo privé `novastem-suivi` : il se remplit enfin (« 4 sources copiées » dans le journal de l'agent), mais cette
+  tâche programmée n'y a pas accès** (« not enabled for this session ») : à ajouter aux dépôts de la tâche.
+  **21 corrections de texte** écrites et **appliquées** par le workflow gratuit `corriger-cartes` (run 48015028183,
+  21 sur 21, aucune introuvable).
+- Erreurs trouvées (toutes corrigées) : **Roman** : mosaïque de « 19 000 années-lumière » (c'est une surface : années-
+  lumière carrées), « un mois au mieux » au lieu de « plus d'un mois », « plus de 99,9999 % », Webb 6 + 2 pointes ;
+  **BYD** : 20 000 « bornes » au lieu de stations, « chambres froides » et « conditions douces » inventés, Da Han à
+  12 min 2 s (pas « 12 minutes ou moins »), limite ajoutée (chiffres de BYD seul) ; **gladiolin** : mécanisme exagéré,
+  résultat de 2024 présenté comme nouveau ; **micro-levier** : pas d'erreur de fond, mais jargon partout (réécrit).
+- Fiches (notées telles que publiées, avant correction) : moyenne **6,56/10** (7,0 · 6,75 · 6,75 · 5,75), contre 7,75
+  hier soir ; moyenne glissante sur 6 passages : **7,48** (Exactitude 2,17 · Clarté 1,51 · Questions 1,27 · Chiffres 0,77
+  · Limites 0,51 · Économie 0,81 · Titre 0,44). Meilleure : BYD (7,0). Moins bonne : micro-levier (5,75 : jargon, pas
+  d'encadré, titre obscur).
+- Défauts : **Limites faibles, récurrent** (8e passage : une seule limite dans les 4 fiches) ; **détails non sourcés,
+  récurrent** (chambres froides, conditions douces) ; **sujet ancien, récurrent** (gladiolin : Current Biology du
+  20/08/2026, republié par ScienceDaily) ; isolé : le filtre de l'encadré a retiré « 1,07 ± 0,04 », le chiffre clé du
+  micro-levier (deux nombres à cause du ±).
+- Équilibre : 3 Sciences + 1 Technologies ; 3 sujets à 2★ laissés au plafond (glueballs, métal étrange, thérapie
+  génique de la surdité DFNB9). Le télescope Roman, signalé hier soir, est bien rattrapé. Images : **1 sur 4** (photo
+  libre Wikimedia de Candida, conforme au sujet) + 1 image de vidéo NASA pour Roman. Pas de doublon publié.
+- Taille des consignes : inchangée (21 023 · 3 364 · 4 472 · 1 215 car.) ; croissance nette 0.
+- Fait : 21 corrections de texte appliquées ; aucune correction du programme (défauts récurrents déjà en propositions,
+  le ± est un cas isolé) ; propositions mises à jour.
+
 ## 07/12/2026 · soir (18h20)
 
 - Run 47877551062 (succès, 18 min) · **4 fiches** (2 Sciences : retatrutide contre Zepbound 2★, médicament ERAS-0015 contre

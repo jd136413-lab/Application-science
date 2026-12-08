@@ -193,3 +193,14 @@ refusé à la tâche ce soir (voir propositions).
 | Frontier : record sans épreuve ni ancien premier ; « niveau le plus difficile » ; méthode incomplète | `corrections_texte.json` (3 entrées) | appliqué (3/3) |
 | ERAS-0015 : doses « élevées », grade absent, congrès sans nom, limite floue | `corrections_texte.json` (4 entrées) | appliqué (4/4) |
 | Aucune correction du programme | — | Effets : Limites 0,54 en glissante (−, toujours en propositions) |
+
+## 08/12/2026 · matin (suivi automatique)
+
+| Défaut visé | Correction | Effet mesuré |
+|---|---|---|
+| Roman : 19 000 « années-lumière » (surface), « un mois au mieux », 99,9999 %, pointes de Webb, « Il » ambigu, étoile non nommée | `corrections_texte.json` (6 entrées) : années-lumière carrées, plus d'un mois, plus de 99,9999 %, 6 + 2 pointes, Beta Carinae à 113 années-lumière | appliqué (6/6) |
+| BYD : bornes au lieu de stations, chambres froides et conditions douces non sourcées, temps par modèle, limite manquante | `corrections_texte.json` (7 entrées) | appliqué (7/7) |
+| Micro-levier : jargon (état comprimé, optomécanique, classique et conditionnel), MIT / 70 µm / -223 °C / 1,07 absents | `corrections_texte.json` (5 entrées) : chapô, méthode, comparaison, usages et limite réécrits | appliqué (5/5) |
+| Gladiolin : mécanisme exagéré, résultat de 2024 présenté comme nouveau, phrase bancale, limite floue | `corrections_texte.json` (3 entrées) | appliqué (3/3) |
+| Aucune correction du programme | — | Effets : Limites 0,51 en glissante (−, toujours en propositions) |
+

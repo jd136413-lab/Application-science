@@ -7,12 +7,16 @@
   d'origine, effet « plus fréquent » inversé (constipation, retatrutide). Idée gratuite et courte (pas de ligne de
   consigne) : ajouter « à gaz » / « au gaz » (moteur) à la liste des faux amis signalés au relecteur ; et, pour les
   effets indésirables, alerte quand la fiche dit « plus fréquent » sans aucun pourcentage dans la source. À valider.
+  **08/12 matin : 3e passage de suite** (BYD : « tests en chambres froides » et « conditions douces » absents des sources ;
+  gladiolin : résultat de 2024 présenté comme nouveau ; Roman : « un mois au mieux » au lieu de « plus d'un mois »).
 
 - **FAIT (07/12)** — **Corrections de texte en attente** : les 5 corrections du 05/12 et du 06/12 ont été appliquées par le
   workflow gratuit `corriger-cartes` (06/12 18h19) ; depuis le 07/12, le simple envoi sur main le lance tout seul (19
   corrections appliquées ce matin). Plus rien à faire.
 
-- **nouveau (05/12 soir, mis à jour 07/12 matin : RÉCURRENT)** — **Sujets anciens présentés comme des actualités** :
+- **nouveau (05/12 soir, mis à jour 08/12 matin : RÉCURRENT)** — **Sujets anciens présentés comme des actualités** :
+  **08/12 matin** : gladiolin contre Candida (étude parue dans Current Biology le 20/08/2026, republiée par ScienceDaily en
+  décembre ; la fiche dit maintenant « parue en août 2026 »).
   **07/12 matin : 3 fiches sur 4** (superbilles d'or : article paru le 5/1/2026 ; saumons du Klamath : étude d'août 2026 ;
   gaz entre les étoiles : prépublication de juillet, Quanta du 30/10, republié par Wired le 6/12). Cause : Futura et Wired
   republient de vieux sujets avec une date de flux récente. Proposition (petite, sans ligne de consigne) : dans le texte
@@ -74,7 +78,7 @@
   laisser un 2★ dépasser le plafond quand le seul autre candidat est à 1★ (aujourd'hui l'exception commence à 3★).
   Modifie la sélection (équilibre des domaines) : à décider par Maxime. Coût : nul.
 
-- **Secret `SUIVI_TOKEN` à ajouter (toujours absent le 03/12 matin ; repo privé toujours inaccessible à la tâche)  — action de Maxime, 2 min, gratuit** —
+- **Secret `SUIVI_TOKEN` : FAIT (le repo privé se remplit : « 4 sources copiées » le 08/12 matin). RESTE : donner l'accès du repo privé à la tâche (08/12 matin : toujours refusé) — action de Maxime, 2 min, gratuit** —
   **nouveau (29/11)** : même avec ce secret, la tâche programmée du suivi qualité n'a **pas accès** au repo privé
   `novastem-suivi` (accès refusé : il n'a pas été ajouté à la tâche). À faire aussi : dans une nouvelle conversation sur
   claude.ai, demander d'ajouter les repos `Application-science` ET `novastem-suivi` à la tâche de suivi qualité (une tâche
@@ -85,6 +89,15 @@
   Settings → Secrets and variables → Actions → New repository secret, nom exact `SUIVI_TOKEN`.
 
 ## Idées d'amélioration de l'application (justifiées par les données)
+
+- **nouveau (08/12 matin)** — **Le filtre de l'encadré « En chiffres » retire les chiffres avec marge d'erreur** : la fiche
+  du micro-levier quantique a perdu son seul chiffre clé, « 1,07 ± 0,04 » (compté comme deux nombres), et s'est retrouvée
+  sans encadré. 1er cas : à surveiller ; s'il revient, petite correction du programme (garder la valeur centrale,
+  « ≈ 1,07 », en retirant « ± … » avant le contrôle).
+- **nouveau (08/12 matin)** — **Fiches de physique fondamentale trop techniques** (suite du 04/12) : fiche micro-levier
+  (« état comprimé », « optomécanique », « classique et conditionnel », titre incompréhensible : Clarté 0,75/2) ;
+  réécrite à la main. Idée : ajouter « comprimé / optomécanique / conditionnel » à la liste des mots de jargon que le
+  relecteur doit expliquer (liste du programme, pas de ligne de consigne).
 
 - **nouveau (07/12 matin)** — **Erreurs reprises d'un média secondaire** : ce matin, première vérification complète sur les
   sources : 4 fiches sur 4 avaient au moins une erreur, presque toutes venues du média lu (Futura : « KAIST » au lieu de
@@ -204,7 +217,7 @@
   hors espace (essais cliniques avec date de résultat, salons tech, éclipses, décisions d'autorisation). Gratuit si
   c'est un tri ; à décider par Maxime (choix éditorial).
 
-- **nouveau (29/11)** — **Fiches sans vraie limite** (**07/12 matin : 6e passage ; fiche du gaz sans bloc « Limites », 2 fiches à une seule limite (dont une passe-partout) ; Limites 0,55 en glissante, en baisse** ; **06/12 soir : 5e passage de suite ; 2 fiches sur 4 à une seule limite (Tianwen-2 : une étape à venir ; carte de la matière : prépublication) et une limite « la source ne donne aucun avis indépendant » (avion) ; Limites 0,66 en glissante (0,70 ce matin)** ; **06/12 matin : 2 fiches sur 4 n'ont qu'une limite (point rouge, Insta360) ; la carte Vikram-I n'a que deux limites passe-partout (« date approximative », « déroulé non détaillé dans les sources ») ; Limites 0,70 en glissante, stable depuis 4 passages : la consigne du 02/12 ne suffit pas, une alerte du programme « 1 seule limite » au relecteur serait l'étape suivante, sans ligne de consigne** ; **05/12 soir : forage laser sans bloc « Limites » (ses vraies limites sont dans « Comment sait-on… »), les 3 autres fiches n'ont qu'une limite ; Limites 0,70 en glissante** ; **03/12 matin : 4 fiches sur 4 ont un bloc « Limites » après la consigne du 02/12, mais 2 limites répètent le chapô** ; **02/12 soir : 2 fiches sur 4 sans aucun bloc « Limites »** : Gaia, sonde échographique du rein ; Limites reste le critère le plus faible, 0,56 en moyenne glissante) : ce matin, la fiche géologie (« la tectonique *aurait* démarré… »,
+- **nouveau (29/11)** — **Fiches sans vraie limite** (**08/12 matin : 8e passage ; les 4 fiches n'ont qu'une limite ; Limites 0,51 en glissante, toujours le critère le plus faible ; l'alerte « 1 seule limite » au relecteur reste l'étape suivante proposée** ; **07/12 matin : 6e passage ; fiche du gaz sans bloc « Limites », 2 fiches à une seule limite (dont une passe-partout) ; Limites 0,55 en glissante, en baisse** ; **06/12 soir : 5e passage de suite ; 2 fiches sur 4 à une seule limite (Tianwen-2 : une étape à venir ; carte de la matière : prépublication) et une limite « la source ne donne aucun avis indépendant » (avion) ; Limites 0,66 en glissante (0,70 ce matin)** ; **06/12 matin : 2 fiches sur 4 n'ont qu'une limite (point rouge, Insta360) ; la carte Vikram-I n'a que deux limites passe-partout (« date approximative », « déroulé non détaillé dans les sources ») ; Limites 0,70 en glissante, stable depuis 4 passages : la consigne du 02/12 ne suffit pas, une alerte du programme « 1 seule limite » au relecteur serait l'étape suivante, sans ligne de consigne** ; **05/12 soir : forage laser sans bloc « Limites » (ses vraies limites sont dans « Comment sait-on… »), les 3 autres fiches n'ont qu'une limite ; Limites 0,70 en glissante** ; **03/12 matin : 4 fiches sur 4 ont un bloc « Limites » après la consigne du 02/12, mais 2 limites répètent le chapô** ; **02/12 soir : 2 fiches sur 4 sans aucun bloc « Limites »** : Gaia, sonde échographique du rein ; Limites reste le critère le plus faible, 0,56 en moyenne glissante) : ce matin, la fiche géologie (« la tectonique *aurait* démarré… »,
   étude qui dit « may have ») n'a aucun bloc « Limites », et la seule limite de la fiche ADN est un projet de l'équipe
   (« L'équipe veut encore augmenter la capacité… », que le programme signale déjà comme « limite générale » mais garde).
   **Récurrent depuis le 29/11 soir** (fiche forêts : seule limite « L'estimation repose sur des données satellitaires »,
