@@ -691,7 +691,7 @@
   "raison": "Disques durs (Tom's Hardware) : « nécessaires après » laissait croire que les 60 premières n'avaient pas suffi ; ce sont 14 essais en plus des 60 déjà faits",
   "avant": "Expériences supplémentaires nécessaires après les 60 initiales",
   "apres": "Expériences supplémentaires menées, en plus de 60 déjà réalisées",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-08",
@@ -699,7 +699,7 @@
   "raison": "Disques durs : la source dit « 480 possible combinations of six deposition parameters » (Tom's Hardware) ; « possibilités de fabrication » était flou",
   "avant": "Possibilités de fabrication examinées grâce à l'IA",
   "apres": "Combinaisons possibles de six paramètres de fabrication, triées par l'IA",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-08",
@@ -707,7 +707,7 @@
   "raison": "Disques durs : « sur film FePt » n'est pas dans la source pour les disques actuels ; la densité de 3 Tb/in² est un potentiel mesuré sur les propriétés magnétiques (communiqué NIMS/JST du 03/12), pas une densité atteinte ; la capacité de 60 To manquait dans le texte alors qu'elle est dans le titre",
   "avant": "Les disques les plus avancés atteignent environ 2,2 Tb/in² et jusqu'à 44 To avec un enregistrement imbriqué, sur film FePt. Le nouveau film visé dépasse 3 Tb/in², densité qui permettrait ce gain de capacité.",
   "apres": "Les disques les plus avancés atteignent environ 2,2 Tb/in², et jusqu'à 44 To quand les pistes sont écrites en se chevauchant. D'après ses propriétés magnétiques, le nouveau film pourrait dépasser 3 Tb/in², de quoi faire des disques d'environ 60 To.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-08",
@@ -715,7 +715,7 @@
   "raison": "Disques durs : la source chiffre le choix des fabricants (« granular media starting at 4 – 6 Tb/in2 »), « plus haute densité » était vague",
   "avant": "Les grands fabricants misent déjà sur des supports granulaires à plus haute densité, et il faudra davantage de calcul pour contrer l'interférence entre pistes adjacentes.",
   "apres": "Les grands fabricants visent déjà des supports granulaires à partir de 4 à 6 Tb/in², et il faudra davantage de calcul pour contrer les interférences entre pistes voisines.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-08",
@@ -723,7 +723,7 @@
   "raison": "Disques durs : l'équipe est celle du NIMS (institut national japonais des matériaux), nommée dans la source et dans le communiqué officiel",
   "avant": "Des chercheurs japonais ont utilisé l'intelligence artificielle",
   "apres": "Des chercheurs de l'institut japonais NIMS ont utilisé l'intelligence artificielle",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-08",
@@ -731,7 +731,7 @@
   "raison": "Disques durs : « exigences de bruit » est incompréhensible ; le communiqué NIMS précise que seules les propriétés magnétiques ont été mesurées",
   "avant": "Pas encore : l'équipe n'a pas démontré d'enregistrement réel à cette densité, car le milieu doit aussi satisfaire des exigences de bruit.",
   "apres": "Pas encore : l'équipe a mesuré les propriétés magnétiques du film, mais n'a écrit aucune donnée réelle à cette densité. Le support doit encore tenir des exigences sur le bruit du signal.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-08",
@@ -739,7 +739,7 @@
   "raison": "Édition de l'ADN (Nature Biotechnology, résumé) : le 3 % concerne une seconde version de l'outil, jamais présentée avant ce chiffre",
   "avant": "Rendement maximal de l'éditeur de cytosine",
   "apres": "Rendement maximal de la seconde version, qui corrige une cytosine",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-08",
@@ -747,7 +747,7 @@
   "raison": "Édition de l'ADN : « précision cible contre dégâts voisins » est du jargon ; la source dit « 160-fold greater target-to-bystander editing accuracy than TadA-based ABE »",
   "avant": "Précision cible contre dégâts voisins, comparée à l'ABE TadA",
   "apres": "Précision gagnée sur les bases voisines, face à l'éditeur de référence ABE TadA",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-08",
@@ -755,7 +755,7 @@
   "raison": "Cellule solaire CIGS (communiqué de l'université de Lund, 07/12) : le communiqué parle de « signes » d'un mouvement coordonné, interprétation de l'équipe ; le titre affirmait plus que la source et contenait un sigle non expliqué",
   "avant": "Matériaux : des électrons filmés se déplacer de façon coordonnée dans le CIGS",
   "apres": "Matériaux : des électrons semblent bouger ensemble dans une cellule solaire",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-08",
@@ -763,7 +763,7 @@
   "raison": "CIGS : la durée des impulsions n'est pas donnée par la source ; 10⁻¹⁸ s est l'échelle de temps que la technique permet d'atteindre",
   "avant": "Durée des éclairs de lumière utilisés",
   "apres": "Échelle de temps atteinte par la technique (un milliardième de milliardième de seconde)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-08",
@@ -771,7 +771,7 @@
   "raison": "CIGS : les oscillations mesurées durent 19 femtosecondes, soit des millionièmes de milliardième de seconde, et non des milliardièmes de milliardième",
   "avant": "en quelques milliardièmes de milliardième de seconde",
   "apres": "à l'échelle du millionième de milliardième de seconde",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-08",
@@ -779,7 +779,7 @@
   "raison": "CIGS : la source dit « another structure with fewer connections that also contains defects » ; « pleine de défauts » en rajoute",
   "avant": "une autre, moins connectée et pleine de défauts",
   "apres": "une autre, moins connectée et contenant des défauts",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-08",
@@ -787,7 +787,7 @@
   "raison": "Conférence de l'ONU sur l'eau : la nutrition n'est pas un thème de la conférence (les six dialogues officiels sont Water for People, Prosperity, Planet, Cooperation, Multilateral Processes, Investments) ; c'est une demande de chercheurs. Chiffre officiel ajouté (page ONU : 2,1 milliards de personnes)",
   "avant": "La conférence s'intéresse notamment au lien entre eau, agriculture et nutrition en Afrique, où la faim progresse.",
   "apres": "Selon l'ONU, 2,1 milliards de personnes n'ont pas accès à une eau potable gérée en toute sécurité. Des chercheurs demandent d'ajouter aux discussions le lien entre eau, agriculture et nutrition, en particulier en Afrique.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-08",
@@ -795,6 +795,6 @@
   "raison": "Conférence de l'ONU sur l'eau : les six dialogues sont publics, donc la limite était fausse ; la vraie limite est l'absence de texte négocié (page ONU : « a summary of proceedings by the Presidents of the Conference »)",
   "avant": "Les sources ne détaillent pas le programme précis des six dialogues ni les annonces finales attendues.",
   "apres": "La conférence ne doit pas produire de texte négocié, mais un résumé des débats par ses présidents : les engagements concrets restent à voir.",
-  "fait": false
+  "fait": true
  }
 ]
