@@ -2,6 +2,31 @@
 
 ## Corrections majeures à demander à Maxime
 
+- **nouveau (08/12 soir)** — **Accès au repo privé `novastem-suivi` manquant pour la tâche programmée** : l'agent y copie
+  bien les textes sources lus (« 4 sources copiées » dans son journal), mais la tâche de suivi qualité reçoit
+  « GitHub access to this repository is not enabled for this session » et ne peut pas l'ouvrir. Conséquence : la
+  vérification se fait entièrement par recherche web, ce qui marche mais rate ce que l'agent a vraiment lu. **Ce que
+  Maxime peut faire** (une seule fois, dans un nouveau chat sur claude.ai) : demander à Claude d'ajouter **les deux**
+  dépôts (`jd136413-lab/Application-science` et `jd136413-lab/novastem-suivi`), puis de **recréer la tâche programmée**
+  depuis ce chat (une tâche garde les dépôts du chat où elle est créée).
+
+- **nouveau (08/12 soir)** — **Répétition entre le chapô et un paragraphe, reformulée** (défaut récurrent) : ce soir,
+  HappyWan dit « là où les modèles courants font surtout de courts clips » dans le chapô et « Les modèles courants
+  produisent surtout de courts clips » dans le paragraphe de comparaison. L'alerte existe déjà mais compare des suites
+  de **6 mots identiques** : une reformulation lui échappe. Proposition (gratuite, quelques lignes, aucune ligne de
+  consigne) : comparer les phrases sur leurs **mots porteurs** (hors mots courants) et alerter à partir de 4 mots
+  porteurs en commun entre le chapô et un paragraphe. À valider, car le seuil peut créer des alertes inutiles.
+
+- **nouveau (08/12 soir) — idée pour l'app** — **Afficher la revue scientifique** : la fiche CIGS ne nomme nulle part
+  *Physical Review X*, la fiche ADAR nomme *Nature Biotechnology* seulement comme « source ». Un petit libellé
+  « Publié dans … » sous le titre, quand l'agent la connaît, rassure sur le sérieux de l'avancée (donnée : 2 fiches sur
+  4 ce soir citent une revue dans le texte, 0 l'affiche comme telle). Demande une colonne et un travail dans `app/`.
+
+- **nouveau (08/12 soir) — idée pour l'app** — **« En chiffres » pour les cartes À venir** : la carte de la conférence ONU
+  n'a aucun encadré, alors que la page officielle donne 2,1 milliards de personnes sans eau potable gérée en sécurité et
+  3,4 milliards sans assainissement géré. Les cartes d'événements non spatiaux (conférences, salons, votes) auraient
+  intérêt à un encadré de 2 chiffres, comme les fiches.
+
 - **nouveau (07/12 soir)** — **Détails non sourcés ou mal traduits** (récurrent : 07/12 matin Futura et Wired, 07/12 soir
   InsideEVs) : « moteur V6 à gaz » (traduction littérale de *gas* = essence), « code reçu sur leur téléphone », vitesse
   d'origine, effet « plus fréquent » inversé (constipation, retatrutide). Idée gratuite et courte (pas de ligne de

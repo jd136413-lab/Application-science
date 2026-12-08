@@ -194,6 +194,16 @@ refusé à la tâche ce soir (voir propositions).
 | ERAS-0015 : doses « élevées », grade absent, congrès sans nom, limite floue | `corrections_texte.json` (4 entrées) | appliqué (4/4) |
 | Aucune correction du programme | — | Effets : Limites 0,54 en glissante (−, toujours en propositions) |
 
+## 08/12/2026 · soir (suivi automatique)
+
+| Défaut visé | Correction | Effet mesuré |
+|---|---|---|
+| Disques durs 60 To : « sur film FePt » absent de la source, 3 Tb/in² donné comme atteint, 60 To absents du texte, « expériences nécessaires après les 60 initiales », « exigences de bruit », institution non nommée | `corrections_texte.json` (6 entrées) : potentiel au lieu d'atteint, 60 To ajoutés, NIMS nommé, encadré et limites reformulés | appliqué (6/6) |
+| Cellule solaire CIGS : durée d'impulsion de 10⁻¹⁸ s inventée, titre plus affirmatif que la source, « pleine de défauts », mauvaise échelle de temps dans le chapô | `corrections_texte.json` (4 entrées) : titre réécrit sans sigle, échelle de temps corrigée, nuances rétablies | appliqué (4/4) |
+| Édition de l'ADN (ADAR) : « éditeur de cytosine » et « précision cible contre dégâts voisins » incompréhensibles | `corrections_texte.json` (2 entrées) | appliqué (2/2) |
+| Conférence ONU sur l'eau : nutrition présentée comme un thème de la conférence, limite fausse sur les six dialogues | `corrections_texte.json` (2 entrées) : demande attribuée aux chercheurs, chiffre officiel (2,1 milliards) ajouté, vraie limite (pas de texte négocié) | appliqué (2/2) |
+| Limites passe-partout ajoutées en plus de vraies limites (récurrent, 9 passages) | Programme : `PASSE_PARTOUT` dans `fiche_blocs.limites_finales` — les limites passe-partout (durée de vie / commercialisation, date et pays de disponibilité, lien de cause, vérification indépendante) sont retirées **seulement** s'il reste au moins une autre limite | à mesurer sur les 4 prochains passages (critère Limites, 0,53 en glissante) |
+
 ## 08/12/2026 · matin (suivi automatique)
 
 | Défaut visé | Correction | Effet mesuré |

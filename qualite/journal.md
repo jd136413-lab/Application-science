@@ -1,5 +1,48 @@
 # Journal qualité (un passage par section, le plus récent en haut)
 
+## 08/12/2026 · soir (18h20)
+
+- Run 48117088102 (succès, 27 min) · **4 fiches** (2 Technologies : disques durs de 60 To mis au point avec une IA 1★,
+  HappyWan d'Alibaba, vidéos de 45 s 2★ ; 2 Sciences : enzyme ADAR qui corrige l'ADN 1★, électrons coordonnés dans une
+  cellule solaire CIGS 1★), 1 ignorée (« none » : robot coréen), 1 doublon (2e article sur Roman → source ajoutée à la
+  fiche existante, bien vu), 0 erreur · 4 articles illisibles (403), 9 sujets en attente · **1 nouvelle carte À venir**
+  (conférence de l'ONU sur l'eau à Abu Dhabi) avec résumé à blocs, 0 carte mise à jour · coût **0,0604 $** (normal).
+  Budget de décembre : **0,89 $** sur 2,30 $ (rythme visé 0,57 $ : toujours au-dessus, déjà en propositions).
+  Injoignables : BMJ, université de Copenhague. 4 notifications.
+- **Vérification sur les sources (priorité n° 1)** : 4 fiches sur 4 **et la carte À venir** lues sur leurs sources par
+  recherche web, toutes **recoupées** sur 2 à 3 sources (Tom's Hardware + communiqué NIMS/JST du 03/12 ; résumé de Nature
+  Biotechnology + The Catalyst Brief + prépublication bioRxiv ; EurekAlert/Lund ; deux articles TechNode ; page ONU
+  sdgs.un.org + Earth Negotiations Bulletin). **14 corrections de texte** écrites et **appliquées** par le workflow
+  gratuit `corriger-cartes` (run 48126192686, 14 sur 14, aucune introuvable).
+  **Repo privé `novastem-suivi` : toujours inaccessible à cette tâche programmée** (« not enabled for this session »),
+  alors que l'agent y copie bien les textes sources (« 4 sources copiées »). À ajouter aux dépôts de la tâche.
+- Erreurs trouvées (toutes corrigées) : **CIGS** : « 10⁻¹⁸ s, durée des éclairs de lumière » **inventé** (le communiqué
+  ne donne aucune durée d'impulsion, seulement l'échelle de temps atteinte), titre plus affirmatif que la source
+  (« filmés se déplacer » pour des signes interprétés par l'équipe), « pleine de défauts », chapô en « milliardièmes de
+  milliardième » pour des oscillations de 19 fs ; **disques durs** : « sur film FePt » ajouté aux disques actuels, 3 Tb/in²
+  présenté comme atteint alors que c'est un potentiel, les 60 To du titre absents du texte, « expériences nécessaires
+  après les 60 initiales » (sens inversé : 14 essais **en plus** de 60), « exigences de bruit » ; **carte ONU eau** : la
+  nutrition présentée comme un sujet de la conférence (ce n'est pas un des six dialogues officiels, c'est une demande de
+  chercheurs) et une limite fausse (les six dialogues sont publics). **HappyWan : aucune erreur** — 45 s, 70 références
+  (50 images, 10 vidéos, 10 audios), 1,2 RMB/s en 1080P et 54 RMB tous exacts.
+- Fiches (notées telles que publiées, avant correction) : moyenne **7,44/10** (8,75 · 8,75 · 6,75 · 5,5), contre 6,56 ce
+  matin ; moyenne glissante sur 6 passages : **7,48** (Exactitude 2,17 · Clarté 1,45 · Questions 1,31 · Chiffres 0,74 ·
+  Limites 0,53 · Économie 0,84 · Titre 0,44). Meilleures : HappyWan et ADAR (8,75). Moins bonne : CIGS (5,5 : chiffre
+  inventé, titre obscur et trop affirmatif).
+- Carte À venir : conférence de l'ONU sur l'eau, **6,75/10** (pas d'encadré « En chiffres » alors que l'ONU donne
+  2,1 milliards de personnes sans accès à une eau potable gérée en sécurité ; rien sur la façon de suivre la conférence).
+- Défauts : **Limites faibles, récurrent** (9e passage : 3 fiches sur 4 à une seule limite, dont une perspective et une
+  passe-partout) → **corrigé dans le programme ce soir** ; **chapô répété dans un paragraphe** (HappyWan : « les modèles
+  courants font surtout de courts clips ») — l'alerte de répétition existe mais compare des suites de 6 mots et ne voit
+  pas une reformulation ; **chiffre invérifiable donné comme mesuré** (CIGS) : nouveau cas du défaut « détails non
+  sourcés », récurrent.
+- Équilibre : 2 Technologies + 2 Sciences ; 0 sujet laissé de côté pour cause de plafond. Images : **0 sur 4**
+  (2e passage de suite). Pas de doublon publié (le 2e article sur Roman a bien été rattaché à la fiche existante).
+- Taille des consignes : inchangée (21 023 · 3 364 · 4 472 · 1 215 car.) ; croissance nette 0.
+- Fait : 14 corrections de texte appliquées ; **1 correction mineure du programme** (limites passe-partout retirées quand
+  une vraie limite reste, branche `verif/qualite-2026-12-08-soir`, vérification verte « 2 issues found », fusionnée en
+  squash ; suppression de la branche refusée par le proxy, comme les fois précédentes) ; propositions mises à jour.
+
 ## 08/12/2026 · matin (8h20)
 
 - Run 48009786566 (succès, 10 min) · **4 fiches** (2 Sciences : premières images du télescope Roman 2★, micro-levier
