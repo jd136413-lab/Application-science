@@ -200,6 +200,14 @@ EXTRAIT_FOURNI = re.compile(
 # inquiète le lecteur sans rien lui apprendre (5 cartes À venir) : on coupe ce bout, la limite reste.
 PEU_FIABLES = re.compile(r"\s*[,;]?\s*(?:et |car )?fond[ée]es? sur des sources (?:jug[ée]es )?peu fiables(?: ou interpr[ée]t[ée]es)?", re.I)
 DANS_LA_SOURCE = re.compile(r"\s+(?:dans|par) (?:la|les|l')\s?(?:sources?|articles?|extraits?)(?= *[.,;]| *$)", re.I)
+# 08/12 soir (suivi qualité) : limites passe-partout ajoutées en plus de vraies limites (défaut récurrent,
+# 9 passages). Elles ne sont retirées que s'il reste au moins une autre limite : une fiche n'est jamais
+# laissée sans limite.
+PASSE_PARTOUT = re.compile(
+    r"ni dur[ée]e de vie ni date de commercialisation|"
+    r"aucune date ni (?:aucun )?pays de (?:disponibilit[ée]|commercialisation)|"
+    r"ne dit pas si le lien observ[ée] est une cause|"
+    r"aucune v[ée]rification ind[ée]pendante n'est mentionn[ée]e", re.I)
 UNITES_US = re.compile(r"\d[\d  ,.]*\s*(?:miles?|mph|pieds|feet|ft\b|pouces|inch|livres? \(|lbs?\b|°\s?F\b|"
                        r"degr[ée]s? fahrenheit|gallons?|onces?)", re.I)
 _MOIS = {m: i + 1 for i, m in enumerate(["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
@@ -247,6 +255,13 @@ def limites_finales(limites, log_al=None) -> list:
                 log_al.append(f"limite retirée : {x[:80]}")
             continue
         garde.append(x)
+    if len(garde) > 1:                                  # 08/12 : au moins une vraie limite doit rester
+        utiles = [x for x in garde if not PASSE_PARTOUT.search(x)]
+        if utiles and len(utiles) < len(garde):
+            for x in garde:
+                if x not in utiles and log_al is not None:
+                    log_al.append(f"limite passe-partout retirée : {x[:80]}")
+            garde = utiles
     return garde
 
 
