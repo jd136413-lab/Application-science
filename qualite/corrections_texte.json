@@ -516,5 +516,173 @@
   "avant": "Aucun groupe de comparaison n'est mentionné.",
   "apres": "L'essai n'a pas de groupe de comparaison : on ne sait pas encore s'il fait mieux que les traitements existants.",
   "fait": true
+ },
+ {
+  "date": "2026-12-08",
+  "table": "advances",
+  "raison": "Faux : la source dit « plus d'un mois » et « télescopes précédents », pas « anciens télescopes de la NASA … au mieux » ; c'est la Carène en 9 h (NASA, Spaceflight Now)",
+  "avant": "dont une nébuleuse photographiée en neuf heures. Les anciens télescopes spatiaux de la NASA auraient demandé environ un mois au mieux pour un cliché de cette taille.",
+  "apres": "dont une mosaïque de la nébuleuse de la Carène réalisée en 9 heures. Les télescopes précédents auraient mis plus d'un mois pour couvrir une zone aussi grande avec la même netteté.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-08",
+  "table": "advances",
+  "raison": "Faux : 19 000 années-lumière CARRÉES (une surface) ; aucune taille donnée pour Webb, qui montre plus de détails (NASA, NASA Science)",
+  "avant": "Sa mosaïque de la nébuleuse de Carina s'étend sur environ 19 000 années-lumière, bien plus que l'image de Webb. Les deux se complètent : une vue large et des vues plus zoomées.",
+  "apres": "Sa mosaïque de la nébuleuse de la Carène couvre environ 19 000 années-lumière carrées, une zone bien plus vaste que celle photographiée par Webb en 2022. Les deux se complètent : Webb montre plus de détails, Roman donne la vue d'ensemble.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-08",
+  "table": "advances",
+  "raison": "Imprécis : « plus de 99,9999 % » selon la NASA (Spaceflight Now)",
+  "avant": "99,9999 %",
+  "apres": "plus de 99,9999 %",
+  "fait": false
+ },
+ {
+  "date": "2026-12-08",
+  "table": "advances",
+  "raison": "Imprécis : Webb a 6 grandes pointes et 2 petites (8 au total) ; Roman 12 (NASA Science)",
+  "avant": "Pointes lumineuses des étoiles, image de Webb",
+  "apres": "Grandes pointes lumineuses des étoiles, image de Webb (plus 2 petites)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-08",
+  "table": "advances",
+  "raison": "Peu clair : « Il » renvoyait au télescope au lieu du coronographe ; « nombreuses heures » (NASA)",
+  "avant": "Il bloque la lumière d'une étoile pour voir de près les objets qui tournent autour, comme des exoplanètes. Des miroirs déformables soustraient cette lumière petit à petit, en plusieurs heures.",
+  "apres": "Le coronographe cache la lumière d'une étoile pour voir les objets qui tournent autour, comme des exoplanètes. Des miroirs déformables, réglés petit à petit pendant de nombreuses heures, effacent la lumière restante.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-08",
+  "table": "advances",
+  "raison": "Précision : l'étoile est Beta Carinae, à 113 années-lumière (NASA, Spaceflight Now)",
+  "avant": "Le test a visé une étoile proche, avec des dizaines d'itérations d'une heure.",
+  "apres": "Le test a visé Beta Carinae, une étoile brillante à 113 années-lumière, avec des dizaines d'essais d'une heure chacun.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-08",
+  "table": "advances",
+  "raison": "Non sourcé : « chambres froides » absent d'Electrek et d'EVBytes",
+  "avant": "lors de tests en chambres froides.",
+  "apres": "lors de la présentation de cette technologie.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-08",
+  "table": "advances",
+  "raison": "Non sourcé : « conditions douces » absent ; la source donne +3 min par grand froid (Electrek)",
+  "avant": "En conditions douces, la recharge de 10 % à 97 % prend 9 minutes.",
+  "apres": "Hors grand froid, BYD annonce 9 minutes pour passer de 10 % à 97 % ; à Mohe, il a fallu environ 3 minutes de plus, de 20 % à 97 %.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-08",
+  "table": "advances",
+  "raison": "Faux pour une voiture : la Da Han a mis 12 min 2 s (Electrek, EVBytes)",
+  "avant": "Chacune a atteint 97 % en 12 minutes ou moins, en partant de 20 %.",
+  "apres": "Partie de 20 %, chacune a atteint 97 % en 10 min 33 s à 12 min 2 s selon le modèle (Denza N9, Fang Cheng Bao Ti 7, Seal 06, Da Han).",
+  "fait": false
+ },
+ {
+  "date": "2026-12-08",
+  "table": "advances",
+  "raison": "Faux : 20 000 STATIONS de recharge, pas bornes (Electrek, EVBytes)",
+  "avant": "Bornes prévues en Chine d'ici fin 2026",
+  "apres": "Stations de recharge Flash prévues en Chine d'ici fin 2026",
+  "fait": false
+ },
+ {
+  "date": "2026-12-08",
+  "table": "advances",
+  "raison": "Faux : 20 000 stations, pas bornes (Electrek, EVBytes)",
+  "avant": "20 000 bornes",
+  "apres": "20 000 stations",
+  "fait": false
+ },
+ {
+  "date": "2026-12-08",
+  "table": "advances",
+  "raison": "Plus clair : test dans une station ouverte à Mohe (Electrek, InsideEVs « real-world test »)",
+  "avant": "Le test a été fait en conditions réelles, pas en chambre froide.",
+  "apres": "Le test a eu lieu dans une vraie station de recharge, en plein froid, et non en laboratoire.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-08",
+  "table": "advances",
+  "raison": "Limite manquante : tous les temps viennent de BYD, aucune mesure indépendante (Electrek, EVBytes)",
+  "avant": "Le test porte sur quatre voitures seulement, toutes équipées de la nouvelle batterie Blade de deuxième génération.",
+  "apres": "Le test porte sur quatre voitures seulement, toutes équipées de la nouvelle batterie Blade de deuxième génération. Les temps viennent de BYD et n'ont pas été mesurés par un organisme indépendant.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-08",
+  "table": "advances",
+  "raison": "Peu clair (« état quantique comprimé » non expliqué) ; MIT, 70 µm, « plus gros objet » avec cette méthode (MIT News via Scientific Frontline)",
+  "avant": "Un micro-levier de 50 ng en arséniure de gallium a été amené près de son état quantique comprimé. Les auteurs y voient une méthode pratique pour les objets macroscopiques.",
+  "apres": "Des physiciens du MIT ont amené un minuscule levier de 50 nanogrammes (70 micromètres de long) tout près d'un état « comprimé » : sa position est connue presque aussi précisément que la physique quantique le permet. Selon eux, c'est le plus gros objet amené aussi près de cet état avec cette méthode.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-08",
+  "table": "advances",
+  "raison": "Jargon (« système optomécanique ») ; précisions de la source : -223 °C, laser qui rebondit un millier de fois, filtrage optimal (MIT News)",
+  "avant": "Les chercheurs prévoyaient qu'un oscillateur peut être comprimé s'il est mesuré en continu, plus vite que sa fréquence de résonance. Un réglage soigneux du système optomécanique et un filtrage optimal des données rendent cette mesure possible.",
+  "apres": "La théorie prévoit qu'un objet qui vibre peut être « comprimé » si l'on mesure sa position en continu, plus vite qu'il n'oscille. Refroidi à -223 °C, le levier renvoie un laser qui rebondit environ mille fois sur lui ; un filtrage mathématique des données donne ensuite sa position au plus juste.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-08",
+  "table": "advances",
+  "raison": "Vague : la source donne 1,07 fois le minimum quantique ; la méthode ne visait jusqu'ici que de minuscules billes (MIT News)",
+  "avant": "Avec le même protocole, les résultats antérieurs restaient bien plus éloignés du niveau minimal d'incertitude.",
+  "apres": "Cette méthode n'avait servi jusqu'ici qu'à de minuscules billes. Ici, l'incertitude descend à 1,07 fois le minimum permis par la physique quantique, bien plus près de ce minimum qu'avant avec la même méthode.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-08",
+  "table": "advances",
+  "raison": "Jargon (« ressource attractive », « macroscopiques ») ; usages cités par la source : capteurs, perte du comportement quantique, gravité (MIT News)",
+  "avant": "Selon les auteurs, les états comprimés sont une ressource attractive pour les mesures de précision. Ils la présentent aussi comme une approche pratique pour préparer des objets macroscopiques dans ces états.",
+  "apres": "Selon les auteurs, ces états permettent des capteurs plus précis et aident à comprendre comment un objet assez gros perd son comportement quantique. À long terme, l'équipe veut tester si la gravité agit sur des objets quantiques.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-08",
+  "table": "advances",
+  "raison": "Jargon (« classique et conditionnel ») (MIT News : « did not fully cross into the quantum squeezed regime »)",
+  "avant": "Le levier n'atteint pas le régime quantique comprimé complet : l'état obtenu reste classique et conditionnel.",
+  "apres": "Le levier n'a pas encore franchi le seuil quantique : son état reste classique, et il n'est « comprimé » que si l'on suit en continu les mesures.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-08",
+  "table": "advances",
+  "raison": "Faux : le gladiolin n'empêche pas les filaments de se former, il accélère le retour à la levure (Warwick)",
+  "avant": "Le gladiolin le pousse à consommer son glucose plus vite. Privé de sucre, il ne peut plus faire pousser ses filaments et redevient levure.",
+  "apres": "Le gladiolin le pousse à brûler bien plus vite le glucose (un sucre) autour de lui. Or ses filaments ont besoin de ce sucre : à court de carburant, le champignon revient plus vite à sa forme de levure.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-08",
+  "table": "advances",
+  "raison": "Précision : l'effet sur l'amphotéricine B vient d'une étude de 2024 de la même équipe (Warwick) ; phrase mal construite",
+  "avant": "Le gladiolin renforce l'action de l'amphotéricine B, l'un des antifongiques, médicaments contre les champignons, les plus importants aujourd'hui. Selon Challis, il pourrait permettre des doses plus faibles, donc moins toxiques.",
+  "apres": "Une étude de la même équipe, en 2024, montrait déjà que le gladiolin renforce l'amphotéricine B, l'un des principaux médicaments contre les champignons. Selon le chimiste Greg Challis, il pourrait permettre des doses plus faibles, donc moins toxiques.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-08",
+  "table": "advances",
+  "raison": "Plus clair : essais sur cellules en laboratoire, étude parue dans Current Biology en août 2026 (EurekAlert, Warwick)",
+  "avant": "Ces résultats concernent le champignon étudié ; le texte ne décrit aucun essai chez l'humain.",
+  "apres": "Les essais ont été faits sur le champignon en laboratoire, sans essai chez l'animal ni chez l'humain ; l'étude est parue dans Current Biology en août 2026.",
+  "fait": false
  }
 ]
