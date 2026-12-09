@@ -214,3 +214,14 @@ refusé à la tâche ce soir (voir propositions).
 | Gladiolin : mécanisme exagéré, résultat de 2024 présenté comme nouveau, phrase bancale, limite floue | `corrections_texte.json` (3 entrées) | appliqué (3/3) |
 | Aucune correction du programme | — | Effets : Limites 0,51 en glissante (−, toujours en propositions) |
 
+
+## 09/12/2026 · matin (suivi automatique)
+
+| Défaut visé | Correction | Effet mesuré |
+|---|---|---|
+| Panneau à eau du MIT : étude de juin 2025 présentée comme nouvelle, humidité « sous 20 % », « encre noire », « ni filtre » | `corrections_texte.json` (3 entrées) : « publiés en juin 2025 dans Nature Water » ajouté au chapô, 21 %, gel noir | appliqué (3/3) |
+| Data center Colossus 2 : date de mise en service, période de la moyenne, référence des « 19 fois », résolution, lieu de la centrale, « première fois par satellite » | `corrections_texte.json` (7 entrées), d'après la prépublication arXiv 2608.22153 | appliqué (7/7) |
+| Robot Honghu-2 : chiffres de la peau électronique obscurs, 360° flou | `corrections_texte.json` (4 entrées) | appliqué (4/4) |
+| Batteries au manganèse : chapô contradictoire (fiche non vérifiable) | `corrections_texte.json` (1 entrée) | appliqué (1/1) |
+| Sujets anciens présentés comme des actualités (4 passages : 05/12, 07/12, 08/12 matin, 09/12 matin) | Programme : `fiche_blocs.etude_ancienne` — si la source date une étude d'une année passée (« Publication Date: … 2025 », « publiée … en 2025 ») et que la fiche ne cite pas cette année, alerte au relecteur : l'écrire dans le chapô. N'écarte aucun sujet, aucune ligne de consigne. | à mesurer sur les 4 prochains passages (part de vieux sujets sans date) |
+| Effet de la correction d'hier soir (limites passe-partout) | — | 1er passage : Limites 0,63 contre 0,53 en glissante ; 3 fiches sur 4 encore à une seule limite (=, à confirmer) |

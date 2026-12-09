@@ -1,5 +1,46 @@
 # Journal qualité (un passage par section, le plus récent en haut)
 
+## 09/12/2026 · matin (8h20)
+
+- Run 48251174474 (succès, 11 min) · **4 fiches** (2 Technologies : robot humanoïde Honghu-2 1★, panneau à eau du MIT 1★ ;
+  2 Sciences : batteries au manganèse 2★, pollution d'un data center vue par satellite 2★), 2 ignorées (« none » : COMAC,
+  microbes et métaux), 3 doublons (2 rattachés comme sources à des fiches existantes : lumière, Roman, micro-levier),
+  0 erreur · 1 sujet en attente (drone chinois, article trop court) · fil Technologies plein (1 sujet reporté) ·
+  **1 nouvelle carte À venir** (Starship, 16/12, Starbase) **sans résumé** (source trop pauvre) · coût **0,0570 $**
+  (normal). Budget de décembre : **0,95 $** sur 2,30 $ (rythme visé 0,62 $ : toujours au-dessus, déjà en propositions).
+  Injoignables : USGS, BMJ, université de Copenhague. 4 notifications.
+- **Vérification sur les sources (priorité n° 1)** : 4 fiches sur 4 cherchées sur le web ; **3 vérifiées** (robot :
+  **recoupé** sur Global Times + originofbots + IT之家/ifeng ; panneau à eau : MIT News + EurekAlert ; data center :
+  prépublication arXiv 2608.22153), **1 non vérifiée** (batteries : page ORNL illisible, aucune autre source trouvée ;
+  notée au plus 2 sur 3 en Exactitude). Pages Futura, Les Numériques, MIT News 2026 et ORNL refusées à la lecture
+  (autorisation restée sans réponse). **Repo privé `novastem-suivi` toujours inaccessible** à cette tâche (déjà en
+  propositions). **15 corrections de texte** écrites et **appliquées** par le workflow gratuit `corriger-cartes`
+  (run 48256914155, 15 sur 15, aucune introuvable).
+- Erreurs trouvées (toutes corrigées) : **panneau à eau** : sujet **ancien** (étude du MIT parue en juin 2025 dans
+  Nature Water, test de novembre 2023) présenté comme nouveau → date ajoutée au chapô ; « sous 20 % d'humidité » (source :
+  21 à 88 %) ; « encre noire » inventée ; « ni filtre » non dit. **Data center** : mise en service « janvier 2026 » (fin
+  2025), moyenne « sur toute la période » (depuis février 2026), « 19 fois une installation aux normes » (19 fois le
+  permis du site), résolution « 4 km² » (2 × 4,5 km), centrale mesurée à Southaven et non au data center, « première
+  fois par satellite » reformulé. **Robot** : chiffres de la peau électronique rendus compréhensibles, 360° attribué au
+  constructeur. **Batteries** : chapô contradictoire reformulé d'après le corps de la fiche (non vérifiée).
+- Carte À venir : Starship du 16/12 sans résumé, rien à noter. **Deux cartes portent le même titre** « Starship : la plus
+  grande fusée du monde repart en test » (vol du 16/12 depuis le Texas et vol estimé au 31/03/2027 depuis la Floride) :
+  ce ne sont pas des doublons (deux lancements distincts), mais c'est déroutant → propositions.
+- Fiches (notées telles que publiées, avant correction) : moyenne **7,19/10** (8,25 · 7,75 · 7 · 5,75), contre 7,44 hier
+  soir ; moyenne glissante sur 6 passages : **7,29** (Exactitude 2,05 · Clarté 1,42 · Questions 1,31 · Chiffres 0,73 ·
+  Limites 0,51 · Économie 0,85 · Titre 0,42). Meilleure : robot Honghu-2 (8,25). Moins bonne : batteries au manganèse
+  (5,75 : non vérifiable, chapô contradictoire, titre vague).
+- Défauts : **sujet ancien présenté comme nouveau** (4e passage : 05/12, 07/12, 08/12 matin, ce matin) → **petite
+  alerte ajoutée au programme ce matin** ; **limites faibles** (3 fiches sur 4 à une seule limite ; effet de la correction
+  d'hier soir : 1er passage, Limites 0,63 ce matin contre 0,53 en glissante, à confirmer) ; **détails non sourcés**
+  (encre noire, humidité : récurrent).
+- Équilibre : 2 Technologies + 2 Sciences ; 1 sujet Technologies reporté (fil plein). Images : **0 sur 4** (3e passage de
+  suite). Aucun doublon publié.
+- Taille des consignes : inchangée (21 023 · 3 364 · 4 472 · 1 215 car.) ; croissance nette 0.
+- Fait : 15 corrections de texte appliquées ; **1 correction mineure du programme** (alerte « étude ancienne » au
+  relecteur, branche `verif/qualite-2026-12-09-matin`, vérification verte, fusionnée en squash ; suppression de la
+  branche refusée par le proxy, comme d'habitude) ; propositions mises à jour.
+
 ## 08/12/2026 · soir (18h20)
 
 - Run 48117088102 (succès, 27 min) · **4 fiches** (2 Technologies : disques durs de 60 To mis au point avec une IA 1★,

@@ -10,6 +10,16 @@
   dépôts (`jd136413-lab/Application-science` et `jd136413-lab/novastem-suivi`), puis de **recréer la tâche programmée**
   depuis ce chat (une tâche garde les dépôts du chat où elle est créée).
 
+- **nouveau (09/12 matin)** — **Deux cartes À venir au même titre** : « Starship : la plus grande fusée du monde repart en
+  test » désigne à la fois le vol du 16/12 (Starbase, Texas) et un vol estimé au 31/03/2027 (Cap Canaveral, Floride). Ce
+  sont deux lancements différents, mais côte à côte dans l'app on croira à un doublon. Idée gratuite (programme, sans
+  ligne de consigne) : quand une nouvelle carte a exactement le titre d'une carte existante, ajouter le lieu ou le mois
+  (« … depuis la Floride »). Une correction de texte ne peut pas le faire aujourd'hui (elle toucherait les deux cartes).
+
+- **nouveau (09/12 matin)** — **Fiches impossibles à vérifier** : la fiche batteries au manganèse (ORNL) n'a pu être
+  vérifiée sur aucune source (page refusée, aucun autre média). C'est précisément le cas où le texte lu par l'agent
+  (repo privé) servirait : même demande que ci-dessous (ajouter `novastem-suivi` à la tâche).
+
 - **nouveau (08/12 soir)** — **Répétition entre le chapô et un paragraphe, reformulée** (défaut récurrent) : ce soir,
   HappyWan dit « là où les modèles courants font surtout de courts clips » dans le chapô et « Les modèles courants
   produisent surtout de courts clips » dans le paragraphe de comparaison. L'alerte existe déjà mais compare des suites
@@ -39,7 +49,10 @@
   workflow gratuit `corriger-cartes` (06/12 18h19) ; depuis le 07/12, le simple envoi sur main le lance tout seul (19
   corrections appliquées ce matin). Plus rien à faire.
 
-- **nouveau (05/12 soir, mis à jour 08/12 matin : RÉCURRENT)** — **Sujets anciens présentés comme des actualités** :
+- **nouveau (05/12 soir, mis à jour 09/12 matin : RÉCURRENT, alerte posée)** — **Sujets anciens présentés comme des actualités** :
+  **09/12 matin : 4e passage** (panneau à eau du MIT : Nature Water, juin 2025, republié par Les Numériques). **Fait en
+  autonomie** : une simple alerte au relecteur (« écris l'année dans le chapô »), qui n'écarte aucun sujet. Reste à
+  décider par Maxime : faut-il **écarter** ces sujets (« none ») plutôt que les dater ?
   **08/12 matin** : gladiolin contre Candida (étude parue dans Current Biology le 20/08/2026, republiée par ScienceDaily en
   décembre ; la fiche dit maintenant « parue en août 2026 »).
   **07/12 matin : 3 fiches sur 4** (superbilles d'or : article paru le 5/1/2026 ; saumons du Klamath : étude d'août 2026 ;
