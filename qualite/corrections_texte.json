@@ -923,7 +923,7 @@
   "raison": "Inflammation : étude publiée le 16/01/2026 dans Nature Communications (communiqué UCL et EurekAlert du 16/01/2026) ; ScienceDaily ne fait que la republier : sujet ancien présenté comme nouveau",
   "avant": "Des chercheurs de l'University College London ont trouvé, dans le corps humain, des molécules grasses qui freinent naturellement l'inflammation.",
   "apres": "Dans une étude parue en janvier 2026 dans Nature Communications, des chercheurs de l'University College London ont trouvé, dans le corps humain, des molécules grasses qui freinent naturellement l'inflammation.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-09",
@@ -931,7 +931,7 @@
   "raison": "Inflammation : le communiqué UCL parle de « monocytes intermédiaires », pas de tous les monocytes (UCL, EurekAlert 16/01/2026)",
   "avant": "qui favorise la transformation des monocytes, cellules immunitaires qui, en excès, entretiennent l'inflammation.",
   "apres": "qui favorise la transformation de certains monocytes, des cellules immunitaires qui, en excès, entretiennent l'inflammation.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-09",
@@ -939,7 +939,7 @@
   "raison": "IMAP : la NASA ne parle pas de la position du Soleil dans la galaxie, mais de l'héliosphère située à la rencontre de deux nuages interstellaires, le G-cloud et le nuage interstellaire local (science.nasa.gov, 08/12/2026)",
   "avant": "Ses premiers résultats affinent aussi la position du Soleil dans la Voie lactée.",
   "apres": "Ses premiers résultats montrent aussi que le système solaire traverse une zone où deux nuages de gaz interstellaire se rencontrent, et non un seul.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-09",
@@ -947,7 +947,7 @@
   "raison": "IMAP : « la ceinture » arrivait sans explication ; la NASA parle d'une large bande vue par Cassini et absente des cartes de la sonde IBEX (science.nasa.gov, 08/12/2026)",
   "avant": "La ceinture, vue par la mission Cassini, n'apparaissait pas dans les observations d'IBEX.",
   "apres": "Une large bande, surnommée « ceinture », vue par la sonde Cassini, n'apparaissait pas sur les cartes de la sonde IBEX.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-09",
@@ -955,7 +955,7 @@
   "raison": "Fusion : rendre 2 keV compréhensible (2 keV ≈ 23 millions de °C selon TheBrief et Wisevoter, 09/12/2026)",
   "avant": "Le seuil fixé par l'agence est de 2 keV, une mesure de l'énergie des particules.",
   "apres": "Le seuil fixé par l'agence est de 2 keV (kiloélectronvolts), une mesure de l'énergie des particules qui correspond à environ 23 millions de degrés.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-09",
@@ -963,7 +963,7 @@
   "raison": "Fusion : « boucle de rétroaction positive » est du jargon ; le patron de Realta dit que la machine « s'améliore en chauffant » (Wisevoter, 09/12/2026)",
   "avant": "Selon Realta, cette boucle de rétroaction positive rend le plasma de plus en plus facile à garder.",
   "apres": "Selon Realta, plus le plasma chauffe, plus il devient facile à garder.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-09",
@@ -971,7 +971,7 @@
   "raison": "Solaire : phrase confuse (le module EST tandem) ; reformulée sans affirmation non vérifiable (article Nature illisible)",
   "avant": "Le module à 28,01 % reste donc sous cette limite ; c'est la version tandem qui vise à la dépasser.",
   "apres": "Ce module tandem, à 28,01 %, reste sous cette limite : son apport tient surtout à sa stabilité sur une grande surface.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-09",
@@ -979,7 +979,7 @@
   "raison": "Solaire : unité écrite à l'anglo-saxonne, peu lisible",
   "avant": "1,19 kWh m⁻² j⁻¹",
   "apres": "1,19 kWh par m² et par jour",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-09",
@@ -987,7 +987,7 @@
   "raison": "Royaume-Uni : les couvre-feux de minuit à 6 h « devraient être activés par défaut » (Siècle Digital 09/12/2026) ; virgule fautive et « Le gouvernement » répété",
   "avant": "Le gouvernement veut instaurer des couvre-feux nocturnes, de minuit à 6 heures, pour les 16 et 17 ans. Le gouvernement compte présenter, d'ici mai, des règles sur les échanges avec des inconnus.",
   "apres": "Pour les 16 et 17 ans, des couvre-feux nocturnes, de minuit à 6 heures, devraient être activés par défaut. Le gouvernement compte aussi présenter, d'ici mai, des règles sur les échanges avec des inconnus.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-09",
@@ -995,7 +995,7 @@
   "raison": "Royaume-Uni : virgule fautive",
   "avant": "Ce sont les plateformes elles-mêmes, qui devront",
   "apres": "Ce sont les plateformes elles-mêmes qui devront",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-09",
@@ -1003,6 +1003,6 @@
   "raison": "Royaume-Uni : les textes doivent encore être débattus et votés par le Parlement début 2027 (Express & Star ; Euronews 15/07/2026) ; amende de 10 % annoncée comme prévue",
   "avant": "La liste définitive des plateformes n'est pas encore connue, donc le nombre exact de services concernés reste incertain.",
   "apres": "La liste définitive des plateformes n'est pas encore connue, et les textes doivent encore être votés par le Parlement début 2027.",
-  "fait": false
+  "fait": true
  }
 ]
