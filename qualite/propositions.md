@@ -10,6 +10,11 @@
   dépôts (`jd136413-lab/Application-science` et `jd136413-lab/novastem-suivi`), puis de **recréer la tâche programmée**
   depuis ce chat (une tâche garde les dépôts du chat où elle est créée).
 
+- **nouveau (09/12 soir)** — **Filtre interne des doublons : un faux voisin** : l'article « diagnostic des maladies rares
+  par une IA » (Nature Medicine, 2★) a été écarté comme doublon du module solaire avec pour indices « abstract, although,
+  here », des mots banals de résumé d'article. Petite correction possible (mineure, à faire si cela se répète) : ajouter
+  ces mots anglais courants à la liste des mots ignorés par le filtre. 1 cas : on surveille.
+
 - **nouveau (09/12 matin)** — **Deux cartes À venir au même titre** : « Starship : la plus grande fusée du monde repart en
   test » désigne à la fois le vol du 16/12 (Starbase, Texas) et un vol estimé au 31/03/2027 (Cap Canaveral, Floride). Ce
   sont deux lancements différents, mais côte à côte dans l'app on croira à un doublon. Idée gratuite (programme, sans
@@ -49,7 +54,9 @@
   workflow gratuit `corriger-cartes` (06/12 18h19) ; depuis le 07/12, le simple envoi sur main le lance tout seul (19
   corrections appliquées ce matin). Plus rien à faire.
 
-- **nouveau (05/12 soir, mis à jour 09/12 matin : RÉCURRENT, alerte posée)** — **Sujets anciens présentés comme des actualités** :
+- **nouveau (05/12 soir, mis à jour 09/12 soir : RÉCURRENT, alerte posée puis complétée)** — **Sujets anciens présentés comme des actualités** :
+  **09/12 soir : 5e passage** (inflammation UCL : Nature Communications du 16/01/2026, republiée par ScienceDaily le
+  02/12). L'alerte de ce matin ne lit qu'une année passée ; complétée en autonomie par l'année du DOI Nature.
   **09/12 matin : 4e passage** (panneau à eau du MIT : Nature Water, juin 2025, republié par Les Numériques). **Fait en
   autonomie** : une simple alerte au relecteur (« écris l'année dans le chapô »), qui n'écarte aucun sujet. Reste à
   décider par Maxime : faut-il **écarter** ces sujets (« none ») plutôt que les dater ?
