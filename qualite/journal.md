@@ -1,5 +1,44 @@
 # Journal qualité (un passage par section, le plus récent en haut)
 
+## 09/12/2026 · soir (18h20)
+
+- Run 48360413632 (succès, 23 min) · **4 fiches**, toutes 2★ (2 Technologies : module solaire tandem pérovskite-silicium
+  pour voitures, plasma de fusion de Realta à 23 millions de degrés ; 2 Sciences : filament vu par la sonde IMAP, molécules
+  grasses qui freinent l'inflammation), 2 ignorées (« none » : salon militaire chinois, vortex IMAP du Journal du Geek),
+  2 doublons (Roman rattaché comme source ; diagnostic par IA écarté par le filtre interne), 0 erreur · 1 sujet 3★ en
+  attente (première immunothérapie à ADN plasmidique autorisée par la FDA, article trop court) · 3 sujets de physique
+  laissés de côté (famille au plafond) · À venir : 2 nouvelles cartes (Royaume-Uni et réseaux sociaux avec résumé ; Game
+  Awards retirée comme doublon), 1 carte incohérente retirée, 4 cartes à source trop pauvre · coût **0,0642 $** (normal).
+  Budget de décembre : **1,01 $** sur 2,30 $ (rythme visé 0,65 $ : toujours au-dessus, déjà en propositions).
+  Injoignables : BMJ, université de Copenhague. 4 notifications. Image : 1 sur 4 (IMAP, image NASA conforme au sujet).
+- **Vérification sur les sources (priorité n° 1)** : 4 fiches sur 4 et la carte À venir cherchées sur le web ; **4
+  recoupées** (fusion : TheBrief + Wisevoter ; IMAP : article NASA du 08/12 + page de la mission ; inflammation : UCL +
+  EurekAlert + News-Medical ; Royaume-Uni : Siècle Digital du 09/12 + CTV/AFP + Express & Star + Euronews), **1 non
+  vérifiée** (module solaire : article Nature introuvable par recherche ; Exactitude limitée à 2). Repo privé
+  `novastem-suivi` toujours inaccessible à cette tâche (déjà en propositions). **11 corrections de texte** écrites et
+  **appliquées** par le workflow gratuit `corriger-cartes` (run 48367763142, 11 sur 11, aucune introuvable).
+- Erreurs trouvées (toutes corrigées) : **inflammation** : **sujet ancien** (étude parue le 16/01/2026 dans Nature
+  Communications, republiée par ScienceDaily le 02/12) → date ajoutée au chapô ; « des monocytes » précisé.
+  **IMAP** : « affinent la position du Soleil dans la Voie lactée » faux (la NASA parle de deux nuages interstellaires
+  qui se rencontrent) ; « la ceinture » arrivait sans explication. **Fusion** : 2 keV traduit en degrés, jargon
+  « rétroaction positive » retiré. **Solaire** : phrase confuse (« c'est la version tandem qui vise à la dépasser »
+  alors que le module est tandem), unité kWh m⁻² j⁻¹ réécrite. **Carte Royaume-Uni** : couvre-feu « activé par défaut »
+  (et non « voulu »), vote du Parlement encore à venir ajouté en limite, virgule fautive et répétition.
+- Fiches (notées telles que publiées, avant correction) : moyenne **7,44/10** (8,5 · 7,5 · 7,25 · 6,5), contre 7,19 ce
+  matin ; moyenne glissante sur 6 passages : **7,15** (Exactitude 1,93 · Clarté 1,39 · Questions 1,32 · Chiffres 0,71 ·
+  Limites 0,51 · Économie 0,86 · Titre 0,43). Meilleure : fusion Realta (8,5). Moins bonne : module solaire (6,5 : non
+  vérifiable, phrase confuse, limite qui n'en est pas une). Carte À venir Royaume-Uni : 7,5.
+- Défauts : **sujet ancien présenté comme nouveau** (5e passage) : l'alerte posée ce matin ne l'a pas vu (l'étude date
+  de janvier de la même année, et ScienceDaily ne donne que « 2026 ») → **petit ajout ce soir** : l'alerte lit aussi
+  l'année du DOI Nature (« s41467-025-… »). **Limites faibles** (3 fiches sur 4 à une seule limite, récurrent ;
+  Limites 0,5 ce soir) ; **jargon** (ségrégation des ions halogénures, keV, rétroaction positive).
+- Équilibre : 2 Technologies + 2 Sciences ; plafond de famille atteint en physique (3 sujets reportés). Aucun doublon
+  publié (le filtre interne a écarté un faux voisin : diagnostic par IA ≠ module solaire, à surveiller, voir propositions).
+- Taille des consignes : inchangée (21 023 · 3 364 · 4 472 · 1 215 car.) ; croissance nette 0.
+- Fait : 11 corrections de texte appliquées ; **1 correction mineure du programme** (DOI dans l'alerte « étude
+  ancienne », branche `verif/qualite-2026-12-09-soir`, vérification verte, fusionnée en squash ; suppression de la
+  branche refusée par le proxy) ; propositions mises à jour.
+
 ## 09/12/2026 · matin (8h20)
 
 - Run 48251174474 (succès, 11 min) · **4 fiches** (2 Technologies : robot humanoïde Honghu-2 1★, panneau à eau du MIT 1★ ;

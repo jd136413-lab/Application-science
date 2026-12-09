@@ -225,3 +225,17 @@ refusé à la tâche ce soir (voir propositions).
 | Batteries au manganèse : chapô contradictoire (fiche non vérifiable) | `corrections_texte.json` (1 entrée) | appliqué (1/1) |
 | Sujets anciens présentés comme des actualités (4 passages : 05/12, 07/12, 08/12 matin, 09/12 matin) | Programme : `fiche_blocs.etude_ancienne` — si la source date une étude d'une année passée (« Publication Date: … 2025 », « publiée … en 2025 ») et que la fiche ne cite pas cette année, alerte au relecteur : l'écrire dans le chapô. N'écarte aucun sujet, aucune ligne de consigne. | à mesurer sur les 4 prochains passages (part de vieux sujets sans date) |
 | Effet de la correction d'hier soir (limites passe-partout) | — | 1er passage : Limites 0,63 contre 0,53 en glissante ; 3 fiches sur 4 encore à une seule limite (=, à confirmer) |
+
+
+## 09/12/2026 · soir (suivi automatique)
+
+| Défaut visé | Correction | Effet mesuré |
+|---|---|---|
+| Inflammation (UCL) : étude de janvier 2026 présentée comme nouvelle ; « des monocytes » trop large | `corrections_texte.json` (2 entrées) : « parue en janvier 2026 dans Nature Communications » dans le chapô ; « certains monocytes » | appliqué (2/2) |
+| IMAP : « position du Soleil dans la Voie lactée » faux ; « la ceinture » non introduite | `corrections_texte.json` (2 entrées), d'après l'article NASA du 08/12 | appliqué (2/2) |
+| Fusion Realta : 2 keV non expliqué, « rétroaction positive » | `corrections_texte.json` (2 entrées) | appliqué (2/2) |
+| Module solaire : phrase confuse, unité anglo-saxonne | `corrections_texte.json` (2 entrées) | appliqué (2/2) |
+| Carte Royaume-Uni : couvre-feu « voulu » au lieu d'« activé par défaut », vote du Parlement absent, ponctuation | `corrections_texte.json` (3 entrées) | appliqué (3/3) |
+| Sujet ancien manqué par l'alerte de ce matin (étude de janvier de la même année) | Programme : `fiche_blocs.etude_ancienne` lit aussi l'année d'un DOI Nature (« 10.1038/s41467-025-… ») d'avril à décembre, et propose « 2025 (DOI) ou du début de 2026 » au relecteur. 8 lignes, aucune ligne de consigne. | à mesurer sur les 4 prochains passages, avec la correction de ce matin |
+| Effet de la correction de ce matin (alerte « étude ancienne ») | — | 1er passage : 1 vieux sujet non signalé (même année) → complétée ce soir (=) |
+

@@ -18,7 +18,8 @@ def _norm(t: str) -> str:
 
 _COMMUNS = set("""The This That These Those With From Into About After Before While Where When What Which Their There
 Scientists Researchers Study Researchers University Universite Institute Science News Les Des Une Dans Pour Avec Selon
-Mais Cette Elle Elles Ils Leur Leurs Sur Par Plus Comme NASA Google Apple Chine China""".split())
+Mais Cette Elle Elles Ils Leur Leurs Sur Par Plus Comme NASA Google Apple Chine China
+Abstract Although Here However Using Results Methods Background Moreover Overall Together""".split())   # 09/12 : mots de résumé Nature
 
 
 # Version C : noms trop courants pour identifier une étude (instruments, lieux, agences)
