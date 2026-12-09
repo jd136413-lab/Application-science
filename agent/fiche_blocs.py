@@ -357,7 +357,22 @@ def nettoyer(f, sources, fil, prof, importance, n_car):
     for x in f.get("limites", []):
         if not SPECIFIQUE.search(x):
             al.append(f"limite générale : {x}")
+    an = etude_ancienne(" ".join(sources))                     # 09/12 : vieux sujets republiés (4 passages)
+    if an and an not in " ".join(t for _, t in tx):
+        al.append(f"la source date une étude de {an} : si c'est celle de la fiche, écris-le dans le chapô (« Étude parue en … »)")
     return al
+
+
+# 09/12 : une source qui republie une étude ancienne (« Publication Date: June 11, 2025 », « paru en 2025 »).
+ETUDE_DATEE = re.compile(r"(?:publi\w*|paru\w*|Publication Date)\W{0,3}(?:\w+\W+){0,5}?((?:19|20)\d\d)\b", re.I)
+
+
+def etude_ancienne(texte_sources: str, annee: int | None = None) -> str:
+    """Année de parution annoncée par la source si elle est antérieure à l'année en cours, sinon ""."""
+    import datetime
+    annee = annee or datetime.date.today().year
+    vieilles = [a for a in ETUDE_DATEE.findall(texte_sources or "") if int(a) < annee]
+    return max(vieilles) if vieilles else ""
 
 # 6) Prix : une seule monnaie écrite par le rédacteur ; la conversion reste redaction.euros()
 def un_seul_prix(t):
