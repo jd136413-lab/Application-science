@@ -796,5 +796,125 @@
   "avant": "Les sources ne détaillent pas le programme précis des six dialogues ni les annonces finales attendues.",
   "apres": "La conférence ne doit pas produire de texte négocié, mais un résumé des débats par ses présidents : les engagements concrets restent à voir.",
   "fait": true
+ },
+ {
+  "date": "2026-12-09",
+  "table": "advances",
+  "raison": "Robot Honghu-2 : « 100 000 unités » de « détection » peu clair ; Global Times et IT之家/ifeng : « 100 000 sensing units per cm² », chiffres du constructeur",
+  "avant": "Détection par centimètre carré de peau électronique",
+  "apres": "Capteurs par centimètre carré de peau électronique, annoncés",
+  "fait": false
+ },
+ {
+  "date": "2026-12-09",
+  "table": "advances",
+  "raison": "Robot Honghu-2 : « 1 500 Hz » expliqué pour un non-spécialiste (Global Times : 1 500 hertz ; originofbots : « read 1,500 times a second »)",
+  "avant": "Fréquence de détection de la peau électronique, annoncée",
+  "apres": "Mesures par seconde de la peau électronique (1 500 fois), annoncées",
+  "fait": false
+ },
+ {
+  "date": "2026-12-09",
+  "table": "advances",
+  "raison": "Robot Honghu-2 : 0,005 N rendu concret (≈ poids d'un demi-gramme) ; valeur confirmée par Global Times, ifeng, originofbots",
+  "avant": "Force la plus faible détectée par la peau électronique, annoncée",
+  "apres": "Force la plus faible détectée par la peau électronique (le poids d'un demi-gramme), annoncée",
+  "fait": false
+ },
+ {
+  "date": "2026-12-09",
+  "table": "advances",
+  "raison": "Robot Honghu-2 : les sources (Global Times, originofbots, ifeng) disent que torse, membres et articulations pivotent à 360°, selon le constructeur ; « la même liberté » était flou",
+  "avant": "Son torse pivote à 360° pour récupérer une charge ou la déposer dans des espaces restreints, et ses autres articulations offrent la même liberté.",
+  "apres": "Son torse, ses membres et ses articulations peuvent pivoter à 360°, selon ses concepteurs, pour récupérer une charge ou la déposer dans des espaces restreints.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-09",
+  "table": "advances",
+  "raison": "Panneau à eau du MIT : étude publiée en juin 2025 dans Nature Water (MIT News 11/06/2025, EurekAlert) : le lecteur doit savoir que ce n'est pas nouveau ; « ni filtre » non dit par la source",
+  "avant": "Un panneau de la taille d'une fenêtre, sans électricité ni filtre, tire de l'eau potable de l'air. Testé dans la Vallée de la Mort, l'un des endroits les plus secs de la planète, il a fonctionné.",
+  "apres": "Un panneau de la taille d'une fenêtre, sans électricité, tire de l'eau potable de l'air. Testé dans la Vallée de la Mort, l'un des endroits les plus secs de la planète, il a fonctionné. Ces travaux du MIT ont été publiés en juin 2025 dans la revue Nature Water.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-09",
+  "table": "advances",
+  "raison": "Panneau à eau : MIT News : « a range of humidities, from 21 to 88 percent » (pas « sous 20 % »)",
+  "avant": "où l'air descend sous 20 % d'humidité",
+  "apres": "où l'humidité de l'air est descendue jusqu'à 21 %",
+  "fait": false
+ },
+ {
+  "date": "2026-12-09",
+  "table": "advances",
+  "raison": "Panneau à eau : aucune « encre noire » dans MIT News/EurekAlert : c'est le panneau d'hydrogel qui est noir (« a black, window-sized vertical panel, made from a water-absorbent hydrogel »)",
+  "avant": "le soleil chauffe l'encre noire et fait évaporer l'eau piégée",
+  "apres": "le soleil chauffe le gel, de couleur noire, et fait évaporer l'eau piégée",
+  "fait": false
+ },
+ {
+  "date": "2026-12-09",
+  "table": "advances",
+  "raison": "Batteries au manganèse : chapô contradictoire avec la fiche (perte de performance niée, puis « le lithium disparaît ») ; reformulé d'après le corps de la fiche (page ORNL illisible : fiche non vérifiée)",
+  "avant": "Des batteries au manganèse, sans cobalt et bon marché, ne présenteraient pas le problème supposé de perte de performance. Des chercheurs américains, testant des batteries complètes, n'ont pas observé ce problème.",
+  "apres": "Des batteries au manganèse, sans cobalt et bon marché, perdent de l'énergie au fil des charges. Testées par des chercheurs américains dans des conditions proches de l'usage réel, elles ne montrent pas la cause supposée, une fragilisation de l'oxygène : la perte viendrait plutôt du lithium consommé.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-09",
+  "table": "advances",
+  "raison": "Data center : la prépublication MIT/Carbon Mapper (arXiv 2608.22153) mesure la centrale au gaz qui alimente Colossus 2, à 1,5 km, à Southaven (Mississippi)",
+  "avant": "Un satellite de la NASA a détecté les rejets d'oxydes d'azote du data center Colossus 2 de SpaceX, à Memphis.",
+  "apres": "Un satellite de la NASA a détecté les rejets d'oxydes d'azote de la centrale au gaz qui alimente Colossus 2, le data center de SpaceX à Memphis (États-Unis).",
+  "fait": false
+ },
+ {
+  "date": "2026-12-09",
+  "table": "advances",
+  "raison": "Data center : l'étude dit « not previously been quantified with atmospheric observations », pas spécifiquement « par satellite » (arXiv 2608.22153)",
+  "avant": "Selon des chercheurs du MIT, c'est la première fois qu'un satellite sert à chiffrer les émissions d'un centre de données.",
+  "apres": "Selon les chercheurs du MIT, c'est la première fois que les rejets d'un centre de données sont chiffrés par des mesures de l'atmosphère.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-09",
+  "table": "advances",
+  "raison": "Data center : 870 kg/h = moyenne « after February 2026 », pas sur toute la période (arXiv 2608.22153)",
+  "avant": "Débit moyen d'oxydes d'azote, sur toute la période",
+  "apres": "Débit moyen d'oxydes d'azote depuis février 2026",
+  "fait": false
+ },
+ {
+  "date": "2026-12-09",
+  "table": "advances",
+  "raison": "Data center : « 19 times higher than expected from the facility's March 2026 permit » (arXiv 2608.22153), pas « une installation aux normes standard »",
+  "avant": "Débit par rapport à une installation aux normes standard",
+  "apres": "Rejets par rapport à ce que prévoit le permis du site",
+  "fait": false
+ },
+ {
+  "date": "2026-12-09",
+  "table": "advances",
+  "raison": "Data center : l'étude dit « began operations in late 2025 » (premier panache en décembre 2025), et les turbines sont à Southaven, à 1,5 km (arXiv 2608.22153)",
+  "avant": "Colossus 2 a commencé à fonctionner en janvier 2026, alimenté surtout par des turbines à gaz temporaires montées sur remorques.",
+  "apres": "Colossus 2 fonctionne depuis fin 2025, alimenté surtout par des turbines à gaz temporaires montées sur remorques, installées à 1,5 km de là, à Southaven (Mississippi).",
+  "fait": false
+ },
+ {
+  "date": "2026-12-09",
+  "table": "advances",
+  "raison": "Data center : résolution de TEMPO « 2×4.5-km² » (arXiv 2608.22153), pas « environ 4 km² »",
+  "avant": "avec une résolution d'environ 4 km²",
+  "apres": "avec des pixels d'environ 2 km sur 4,5 km",
+  "fait": false
+ },
+ {
+  "date": "2026-12-09",
+  "table": "advances",
+  "raison": "Data center : la comparaison de l'étude se fait avec le permis du site de mars 2026 (arXiv 2608.22153)",
+  "avant": "le débit moyen dépasse nettement celui attendu avec des turbines dotées du traitement standard",
+  "apres": "le débit moyen dépasse nettement celui prévu par le permis du site (mars 2026), qui suppose des turbines dotées du traitement standard",
+  "fait": false
  }
 ]
