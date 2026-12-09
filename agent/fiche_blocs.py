@@ -372,7 +372,15 @@ def etude_ancienne(texte_sources: str, annee: int | None = None) -> str:
     import datetime
     annee = annee or datetime.date.today().year
     vieilles = [a for a in ETUDE_DATEE.findall(texte_sources or "") if int(a) < annee]
+    # 09/12 soir : DOI Springer Nature « s41467-025-… » = article enregistré en 2025 (inflammation UCL republiée)
+    if datetime.date.today().month >= 4:
+        doi = [a for a in DOI_NATURE.findall(texte_sources or "") if 2000 + int(a) < annee]
+        if doi and not vieilles:
+            return f"20{max(doi)} (DOI) ou du début de {annee}"
     return max(vieilles) if vieilles else ""
+
+
+DOI_NATURE = re.compile(r"10\.1038/s\d{5}-0(\d\d)-")
 
 # 6) Prix : une seule monnaie écrite par le rédacteur ; la conversion reste redaction.euros()
 def un_seul_prix(t):
