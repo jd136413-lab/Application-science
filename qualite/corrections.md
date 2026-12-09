@@ -238,4 +238,4 @@ refusé à la tâche ce soir (voir propositions).
 | Carte Royaume-Uni : couvre-feu « voulu » au lieu d'« activé par défaut », vote du Parlement absent, ponctuation | `corrections_texte.json` (3 entrées) | appliqué (3/3) |
 | Sujet ancien manqué par l'alerte de ce matin (étude de janvier de la même année) | Programme : `fiche_blocs.etude_ancienne` lit aussi l'année d'un DOI Nature (« 10.1038/s41467-025-… ») d'avril à décembre, et propose « 2025 (DOI) ou du début de 2026 » au relecteur. 8 lignes, aucune ligne de consigne. | à mesurer sur les 4 prochains passages, avec la correction de ce matin |
 | Effet de la correction de ce matin (alerte « étude ancienne ») | — | 1er passage : 1 vieux sujet non signalé (même année) → complétée ce soir (=) |
-
+| Faux doublon du passage : essai d'IA pour maladies rares (Nature Medicine) écarté comme « même sujet » que le module solaire, indices « abstract, although, here » | Programme : `doublons._COMMUNS` — 10 mots de résumé d'article anglais ignorés (Abstract, Although, Here, However…). 2 lignes. | à mesurer : plus aucun « doublon du passage » sur des mots banals |

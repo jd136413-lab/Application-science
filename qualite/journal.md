@@ -33,11 +33,13 @@
   l'année du DOI Nature (« s41467-025-… »). **Limites faibles** (3 fiches sur 4 à une seule limite, récurrent ;
   Limites 0,5 ce soir) ; **jargon** (ségrégation des ions halogénures, keV, rétroaction positive).
 - Équilibre : 2 Technologies + 2 Sciences ; plafond de famille atteint en physique (3 sujets reportés). Aucun doublon
-  publié (le filtre interne a écarté un faux voisin : diagnostic par IA ≠ module solaire, à surveiller, voir propositions).
+  publié, mais le filtre interne a écarté un **faux doublon** (essai d'IA pour maladies rares ≠ module solaire, indices
+  « abstract, although, here ») → corrigé ce soir.
 - Taille des consignes : inchangée (21 023 · 3 364 · 4 472 · 1 215 car.) ; croissance nette 0.
-- Fait : 11 corrections de texte appliquées ; **1 correction mineure du programme** (DOI dans l'alerte « étude
-  ancienne », branche `verif/qualite-2026-12-09-soir`, vérification verte, fusionnée en squash ; suppression de la
-  branche refusée par le proxy) ; propositions mises à jour.
+- Fait : 11 corrections de texte appliquées ; **2 corrections mineures du programme** (DOI dans l'alerte « étude
+  ancienne », branche `verif/qualite-2026-12-09-soir` ; mots de résumé ignorés par le filtre des doublons, branche
+  `verif/qualite-2026-12-09-soir-b` ; vérifications vertes, fusionnées en squash ; suppression des branches refusée par
+  le proxy) ; propositions mises à jour.
 
 ## 09/12/2026 · matin (8h20)
 

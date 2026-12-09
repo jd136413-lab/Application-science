@@ -12,8 +12,9 @@
 
 - **nouveau (09/12 soir)** — **Filtre interne des doublons : un faux voisin** : l'article « diagnostic des maladies rares
   par une IA » (Nature Medicine, 2★) a été écarté comme doublon du module solaire avec pour indices « abstract, although,
-  here », des mots banals de résumé d'article. Petite correction possible (mineure, à faire si cela se répète) : ajouter
-  ces mots anglais courants à la liste des mots ignorés par le filtre. 1 cas : on surveille.
+  here », des mots banals de résumé d'article (un essai randomisé publié dans Nature Medicine perdu). **Fait en
+  autonomie** ce soir : ces mots de résumé (« Abstract », « Although », « Here », « However »…) sont ignorés par le
+  filtre (`doublons.py`). Rien à décider ; on surveille les « doublons du passage » des prochains journaux.
 
 - **nouveau (09/12 matin)** — **Deux cartes À venir au même titre** : « Starship : la plus grande fusée du monde repart en
   test » désigne à la fois le vol du 16/12 (Starbase, Texas) et un vol estimé au 31/03/2027 (Cap Canaveral, Floride). Ce
