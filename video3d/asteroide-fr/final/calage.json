@@ -1,0 +1,745 @@
+{
+ "ips": 30,
+ "plans": [
+  {
+   "id": "p1",
+   "debut_s": 0.0,
+   "images": 82,
+   "debut_image": 0,
+   "rendu": 91
+  },
+  {
+   "id": "p2",
+   "debut_s": 2.74,
+   "images": 157,
+   "debut_image": 82,
+   "rendu": 166
+  },
+  {
+   "id": "p3",
+   "debut_s": 7.98,
+   "images": 135,
+   "debut_image": 239,
+   "rendu": 144
+  },
+  {
+   "id": "p4",
+   "debut_s": 12.48,
+   "images": 133,
+   "debut_image": 374,
+   "rendu": 142
+  },
+  {
+   "id": "p5",
+   "debut_s": 16.9,
+   "images": 213,
+   "debut_image": 507,
+   "rendu": 222
+  },
+  {
+   "id": "p6",
+   "debut_s": 24.0,
+   "images": 145,
+   "debut_image": 720,
+   "rendu": 154
+  },
+  {
+   "id": "p7",
+   "debut_s": 28.82,
+   "images": 115,
+   "debut_image": 865,
+   "rendu": 124
+  },
+  {
+   "id": "p8",
+   "debut_s": 32.64,
+   "images": 248,
+   "debut_image": 980,
+   "rendu": 257
+  }
+ ],
+ "mots": [
+  {
+   "plan": "p1",
+   "mot": "Une",
+   "debut": 0.0,
+   "fin": 0.3
+  },
+  {
+   "plan": "p1",
+   "mot": "sonde",
+   "debut": 0.3,
+   "fin": 0.62
+  },
+  {
+   "plan": "p1",
+   "mot": "vient",
+   "debut": 0.62,
+   "fin": 0.82
+  },
+  {
+   "plan": "p1",
+   "mot": "de",
+   "debut": 0.82,
+   "fin": 0.98
+  },
+  {
+   "plan": "p1",
+   "mot": "prélever",
+   "debut": 0.98,
+   "fin": 1.28
+  },
+  {
+   "plan": "p1",
+   "mot": "un",
+   "debut": 1.28,
+   "fin": 1.5
+  },
+  {
+   "plan": "p1",
+   "mot": "bout",
+   "debut": 1.5,
+   "fin": 1.68
+  },
+  {
+   "plan": "p1",
+   "mot": "de",
+   "debut": 1.68,
+   "fin": 1.84
+  },
+  {
+   "plan": "p1",
+   "mot": "la",
+   "debut": 1.84,
+   "fin": 1.94
+  },
+  {
+   "plan": "p1",
+   "mot": "quasi-lune",
+   "debut": 1.94,
+   "fin": 2.36
+  },
+  {
+   "plan": "p1",
+   "mot": "de",
+   "debut": 2.36,
+   "fin": 2.5
+  },
+  {
+   "plan": "p1",
+   "mot": "la",
+   "debut": 2.5,
+   "fin": 2.64
+  },
+  {
+   "plan": "p1",
+   "mot": "Terre.",
+   "debut": 2.64,
+   "fin": 2.82
+  },
+  {
+   "plan": "p2",
+   "mot": "C'est",
+   "debut": 2.82,
+   "fin": 3.4
+  },
+  {
+   "plan": "p2",
+   "mot": "un",
+   "debut": 3.4,
+   "fin": 3.86
+  },
+  {
+   "plan": "p2",
+   "mot": "caillou",
+   "debut": 3.86,
+   "fin": 4.5
+  },
+  {
+   "plan": "p2",
+   "mot": "à",
+   "debut": 4.5,
+   "fin": 4.7
+  },
+  {
+   "plan": "p2",
+   "mot": "peu",
+   "debut": 4.7,
+   "fin": 5.12
+  },
+  {
+   "plan": "p2",
+   "mot": "près",
+   "debut": 5.12,
+   "fin": 5.3
+  },
+  {
+   "plan": "p2",
+   "mot": "aussi",
+   "debut": 5.3,
+   "fin": 5.6
+  },
+  {
+   "plan": "p2",
+   "mot": "long",
+   "debut": 6.22,
+   "fin": 6.62
+  },
+  {
+   "plan": "p2",
+   "mot": "qu'un",
+   "debut": 6.62,
+   "fin": 6.76
+  },
+  {
+   "plan": "p2",
+   "mot": "court",
+   "debut": 6.76,
+   "fin": 7.48
+  },
+  {
+   "plan": "p2",
+   "mot": "de",
+   "debut": 7.76,
+   "fin": 8.04
+  },
+  {
+   "plan": "p2",
+   "mot": "tennis.",
+   "debut": 8.04,
+   "fin": 8.06
+  },
+  {
+   "plan": "p3",
+   "mot": "Il",
+   "debut": 8.06,
+   "fin": 8.24
+  },
+  {
+   "plan": "p3",
+   "mot": "tourne",
+   "debut": 8.24,
+   "fin": 8.46
+  },
+  {
+   "plan": "p3",
+   "mot": "autour",
+   "debut": 8.46,
+   "fin": 8.58
+  },
+  {
+   "plan": "p3",
+   "mot": "du",
+   "debut": 8.58,
+   "fin": 8.68
+  },
+  {
+   "plan": "p3",
+   "mot": "Soleil",
+   "debut": 8.68,
+   "fin": 8.88
+  },
+  {
+   "plan": "p3",
+   "mot": "juste",
+   "debut": 8.88,
+   "fin": 9.06
+  },
+  {
+   "plan": "p3",
+   "mot": "à",
+   "debut": 9.06,
+   "fin": 9.34
+  },
+  {
+   "plan": "p3",
+   "mot": "côté",
+   "debut": 9.34,
+   "fin": 9.54
+  },
+  {
+   "plan": "p3",
+   "mot": "de",
+   "debut": 9.76,
+   "fin": 9.9
+  },
+  {
+   "plan": "p3",
+   "mot": "la",
+   "debut": 9.9,
+   "fin": 10.14
+  },
+  {
+   "plan": "p3",
+   "mot": "Terre,",
+   "debut": 10.8,
+   "fin": 10.96
+  },
+  {
+   "plan": "p3",
+   "mot": "alors",
+   "debut": 10.96,
+   "fin": 11.18
+  },
+  {
+   "plan": "p3",
+   "mot": "vu",
+   "debut": 11.18,
+   "fin": 11.4
+  },
+  {
+   "plan": "p3",
+   "mot": "d'ici,",
+   "debut": 11.4,
+   "fin": 11.6
+  },
+  {
+   "plan": "p3",
+   "mot": "il",
+   "debut": 11.6,
+   "fin": 11.92
+  },
+  {
+   "plan": "p3",
+   "mot": "semble",
+   "debut": 11.92,
+   "fin": 12.12
+  },
+  {
+   "plan": "p3",
+   "mot": "nous",
+   "debut": 12.12,
+   "fin": 12.28
+  },
+  {
+   "plan": "p3",
+   "mot": "tourner",
+   "debut": 12.28,
+   "fin": 12.42
+  },
+  {
+   "plan": "p3",
+   "mot": "autour.",
+   "debut": 12.42,
+   "fin": 12.56
+  },
+  {
+   "plan": "p4",
+   "mot": "C'est",
+   "debut": 12.56,
+   "fin": 12.66
+  },
+  {
+   "plan": "p4",
+   "mot": "peut-être",
+   "debut": 12.66,
+   "fin": 12.92
+  },
+  {
+   "plan": "p4",
+   "mot": "un",
+   "debut": 13.18,
+   "fin": 13.3
+  },
+  {
+   "plan": "p4",
+   "mot": "éclat",
+   "debut": 13.3,
+   "fin": 13.34
+  },
+  {
+   "plan": "p4",
+   "mot": "de",
+   "debut": 13.34,
+   "fin": 13.44
+  },
+  {
+   "plan": "p4",
+   "mot": "notre",
+   "debut": 13.44,
+   "fin": 13.58
+  },
+  {
+   "plan": "p4",
+   "mot": "Lune,",
+   "debut": 13.58,
+   "fin": 13.74
+  },
+  {
+   "plan": "p4",
+   "mot": "arraché",
+   "debut": 14.14,
+   "fin": 14.24
+  },
+  {
+   "plan": "p4",
+   "mot": "par",
+   "debut": 14.24,
+   "fin": 14.48
+  },
+  {
+   "plan": "p4",
+   "mot": "un",
+   "debut": 14.48,
+   "fin": 14.7
+  },
+  {
+   "plan": "p4",
+   "mot": "impact.",
+   "debut": 14.7,
+   "fin": 14.9
+  },
+  {
+   "plan": "p4",
+   "mot": "Ou",
+   "debut": 14.9,
+   "fin": 15.18
+  },
+  {
+   "plan": "p4",
+   "mot": "juste",
+   "debut": 16.0,
+   "fin": 16.36
+  },
+  {
+   "plan": "p4",
+   "mot": "un",
+   "debut": 16.66,
+   "fin": 16.82
+  },
+  {
+   "plan": "p4",
+   "mot": "astéroïde.",
+   "debut": 16.82,
+   "fin": 16.98
+  },
+  {
+   "plan": "p5",
+   "mot": "Alors",
+   "debut": 16.98,
+   "fin": 17.12
+  },
+  {
+   "plan": "p5",
+   "mot": "la",
+   "debut": 17.12,
+   "fin": 17.26
+  },
+  {
+   "plan": "p5",
+   "mot": "Chine",
+   "debut": 17.26,
+   "fin": 17.54
+  },
+  {
+   "plan": "p5",
+   "mot": "a",
+   "debut": 17.78,
+   "fin": 18.08
+  },
+  {
+   "plan": "p5",
+   "mot": "envoyé",
+   "debut": 18.08,
+   "fin": 18.22
+  },
+  {
+   "plan": "p5",
+   "mot": "Tianwen-2.",
+   "debut": 18.22,
+   "fin": 18.32
+  },
+  {
+   "plan": "p5",
+   "mot": "Un",
+   "debut": 19.5,
+   "fin": 19.62
+  },
+  {
+   "plan": "p5",
+   "mot": "milliard",
+   "debut": 19.62,
+   "fin": 20.18
+  },
+  {
+   "plan": "p5",
+   "mot": "de",
+   "debut": 20.64,
+   "fin": 20.84
+  },
+  {
+   "plan": "p5",
+   "mot": "kilomètres",
+   "debut": 21.02,
+   "fin": 21.24
+  },
+  {
+   "plan": "p5",
+   "mot": "plus",
+   "debut": 21.24,
+   "fin": 21.48
+  },
+  {
+   "plan": "p5",
+   "mot": "tard,",
+   "debut": 21.48,
+   "fin": 21.62
+  },
+  {
+   "plan": "p5",
+   "mot": "elle",
+   "debut": 21.62,
+   "fin": 22.12
+  },
+  {
+   "plan": "p5",
+   "mot": "l'a",
+   "debut": 22.12,
+   "fin": 22.62
+  },
+  {
+   "plan": "p5",
+   "mot": "rattrapé.",
+   "debut": 22.62,
+   "fin": 22.92
+  },
+  {
+   "plan": "p6",
+   "mot": "C'est",
+   "debut": 24.08,
+   "fin": 24.24
+  },
+  {
+   "plan": "p6",
+   "mot": "le",
+   "debut": 24.24,
+   "fin": 24.68
+  },
+  {
+   "plan": "p6",
+   "mot": "plus",
+   "debut": 25.16,
+   "fin": 25.38
+  },
+  {
+   "plan": "p6",
+   "mot": "petit",
+   "debut": 25.38,
+   "fin": 25.58
+  },
+  {
+   "plan": "p6",
+   "mot": "objet",
+   "debut": 25.78,
+   "fin": 25.9
+  },
+  {
+   "plan": "p6",
+   "mot": "jamais",
+   "debut": 25.9,
+   "fin": 26.02
+  },
+  {
+   "plan": "p6",
+   "mot": "échantillonné",
+   "debut": 26.02,
+   "fin": 26.02
+  },
+  {
+   "plan": "p6",
+   "mot": "par",
+   "debut": 26.02,
+   "fin": 26.48
+  },
+  {
+   "plan": "p6",
+   "mot": "une",
+   "debut": 27.98,
+   "fin": 28.44
+  },
+  {
+   "plan": "p6",
+   "mot": "sonde.",
+   "debut": 28.44,
+   "fin": 28.9
+  },
+  {
+   "plan": "p7",
+   "mot": "Le",
+   "debut": 28.9,
+   "fin": 29.0
+  },
+  {
+   "plan": "p7",
+   "mot": "5",
+   "debut": 29.0,
+   "fin": 29.1
+  },
+  {
+   "plan": "p7",
+   "mot": "décembre,",
+   "debut": 29.1,
+   "fin": 29.34
+  },
+  {
+   "plan": "p7",
+   "mot": "elle",
+   "debut": 29.34,
+   "fin": 29.56
+  },
+  {
+   "plan": "p7",
+   "mot": "s'y",
+   "debut": 29.56,
+   "fin": 29.78
+  },
+  {
+   "plan": "p7",
+   "mot": "est",
+   "debut": 29.78,
+   "fin": 30.36
+  },
+  {
+   "plan": "p7",
+   "mot": "posée",
+   "debut": 30.36,
+   "fin": 30.52
+  },
+  {
+   "plan": "p7",
+   "mot": "et",
+   "debut": 30.52,
+   "fin": 30.6
+  },
+  {
+   "plan": "p7",
+   "mot": "a",
+   "debut": 30.6,
+   "fin": 30.9
+  },
+  {
+   "plan": "p7",
+   "mot": "récolté",
+   "debut": 31.48,
+   "fin": 31.74
+  },
+  {
+   "plan": "p7",
+   "mot": "de",
+   "debut": 31.74,
+   "fin": 31.94
+  },
+  {
+   "plan": "p7",
+   "mot": "la",
+   "debut": 31.94,
+   "fin": 32.46
+  },
+  {
+   "plan": "p7",
+   "mot": "poussière.",
+   "debut": 32.64,
+   "fin": 32.72
+  },
+  {
+   "plan": "p8",
+   "mot": "Fin",
+   "debut": 32.72,
+   "fin": 32.86
+  },
+  {
+   "plan": "p8",
+   "mot": "2027,",
+   "debut": 32.86,
+   "fin": 32.9
+  },
+  {
+   "plan": "p8",
+   "mot": "cette",
+   "debut": 32.9,
+   "fin": 32.96
+  },
+  {
+   "plan": "p8",
+   "mot": "poussière",
+   "debut": 32.96,
+   "fin": 33.34
+  },
+  {
+   "plan": "p8",
+   "mot": "arrive",
+   "debut": 33.34,
+   "fin": 33.54
+  },
+  {
+   "plan": "p8",
+   "mot": "sur",
+   "debut": 33.54,
+   "fin": 33.64
+  },
+  {
+   "plan": "p8",
+   "mot": "Terre.",
+   "debut": 33.64,
+   "fin": 34.0
+  },
+  {
+   "plan": "p8",
+   "mot": "Et",
+   "debut": 34.0,
+   "fin": 34.1
+  },
+  {
+   "plan": "p8",
+   "mot": "on",
+   "debut": 34.1,
+   "fin": 34.2
+  },
+  {
+   "plan": "p8",
+   "mot": "saura",
+   "debut": 34.2,
+   "fin": 34.62
+  },
+  {
+   "plan": "p8",
+   "mot": "enfin",
+   "debut": 36.2,
+   "fin": 36.66
+  },
+  {
+   "plan": "p8",
+   "mot": "ce",
+   "debut": 36.66,
+   "fin": 37.12
+  },
+  {
+   "plan": "p8",
+   "mot": "qu'est",
+   "debut": 37.46,
+   "fin": 37.64
+  },
+  {
+   "plan": "p8",
+   "mot": "vraiment",
+   "debut": 37.64,
+   "fin": 38.16
+  },
+  {
+   "plan": "p8",
+   "mot": "cette",
+   "debut": 38.16,
+   "fin": 38.5
+  },
+  {
+   "plan": "p8",
+   "mot": "quasi-lune.",
+   "debut": 38.5,
+   "fin": 38.72
+  }
+ ],
+ "total_images": 1228,
+ "carton_s": 0.0,
+ "marge": 9,
+ "voix_s": 38.72
+}
