@@ -106,7 +106,7 @@ def _paquets(mots):
         cur.append(m)
         lettres = sum(len(x["mot"]) + 1 for x in cur)
         fin_phrase = finit(i)
-        virgule = m["mot"].endswith(",") and len(cur) >= 3
+        virgule = m["mot"].endswith(",") and len(cur) >= 2      # 10/12 : coupe aussi « to Earth, »
         suivant_finit = i + 1 < len(mots) and finit(i + 1)
         if fin_phrase or virgule or ((len(cur) >= 6 or lettres >= 30) and not (suivant_finit and len(cur) < 7)):
             paquets.append(cur)

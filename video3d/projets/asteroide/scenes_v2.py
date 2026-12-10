@@ -278,8 +278,9 @@ def p8(s, D):
     c += groupe(compteur(0, 0, T["retour"], "2027"), 240, 210, pop(s, Dv * 0.12) * (1 - prog(s, Dv * 0.72, Dv * 0.72 + 0.4)))
     # « what this quasi-moon is » : la quasi-lune revient avec un point d'interrogation (boucle vers l'accroche)
     q = pop(s, Dv * 0.74, 0.45)
-    c += groupe(caillou(0, 0, 30, rot=s * 25) + point_interro(52, -20, 44), 285, 440, q)
-    c += anneau(285, 440, s, Dv * 0.8, 56)
+    cache = 1 - prog(s, Dv, Dv + 0.35)                           # s'efface quand le bandeau arrive
+    c += groupe(caillou(0, 0, 30, rot=s * 25) + point_interro(52, -20, 44) + anneau(0, 0, s, Dv * 0.8, 56),
+                285, 440, q, opacite=cache)
     c += mascotte(95, 575, 0.55, s, regard=(1, -1), humeur="surpris")
     if s > Dv:                                                    # bandeau de fin sur une image assombrie
         c += f'<rect width="{W}" height="{H}" fill="#05061a" opacity="{0.55 * prog(s, Dv, Dv + 0.4):.2f}"/>'
