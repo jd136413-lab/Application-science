@@ -89,14 +89,24 @@ def main():
     # calage : Whisper donne l'heure de chaque mot prononcé (le texte lu lui est soufflé pour mieux reconnaître les mots)
     from faster_whisper import WhisperModel
     modele = WhisperModel("small.en" if langue == "en" else "small", device="cpu", compute_type="int8")
-    souffle = " ".join(p.get("dit", p["texte"]) for p in sc["plans"])
+    # seulement le vocabulaire rare (noms propres, mots composés) : le texte entier fait sauter des phrases à Whisper
+    vocab = {m.strip(".,;:!?«»") for p in sc["plans"] for m in p["texte"].split()
+             if "-" in m or (m[:1].isupper() and m not in ("Une", "Un", "Le", "La", "Il", "Et", "Ou", "Alors", "Fin", "C'est"))}
+    souffle = ", ".join(sorted(vocab)) + "."
     import subprocess
     import numpy as np
     pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", voix, "-f", "s16le", "-ac", "1", "-ar", "16000", "-"],
                          capture_output=True, check=True).stdout                # décodage sûr, quelle que soit la version d'av
     audio = np.frombuffer(pcm, np.int16).astype(np.float32) / 32768
     segs, _ = modele.transcribe(audio, word_timestamps=True, language=langue, initial_prompt=souffle)
-    entendus = [(w.word.strip(), w.start, w.end) for s in segs for w in s.words if norm(w.word)]
+    brut = [(w.word.strip(), w.start, w.end) for s in segs for w in s.words]
+    entendus = []
+    for w, d, f in brut:                    # recolle « C' » + « est », « quasi » + « -lune » (mots coupés par Whisper)
+        if entendus and (entendus[-1][0].endswith(("'", "’")) or w.startswith(("-", "'", "’"))):
+            entendus[-1] = (entendus[-1][0] + w, entendus[-1][1], f)
+        else:
+            entendus.append((w, d, f))
+    entendus = [e for e in entendus if norm(e[0])]
 
     # mots attendus (ceux des sous-titres), plan par plan
     attendus = []

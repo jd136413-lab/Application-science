@@ -46,7 +46,10 @@ def lire(moteur: str, texte: str, sortie: str, langue: str = "en") -> None:
         import edge_tts
         mp3 = sortie.rsplit(".", 1)[0] + ".mp3"
         asyncio.run(edge_tts.Communicate(texte, param or "en-US-AndrewMultilingualNeural", rate="+6%").save(mp3))
-        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", mp3, "-ar", "44100", "-ac", "1", sortie], check=True)
+        # 10/12 : les silences entre phrases d'Edge (≈ 1 s) sont ramenés à 0,3 s, rythme des vidéos courtes
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", mp3, "-af",
+                        "silenceremove=stop_periods=-1:stop_duration=0.3:stop_threshold=-45dB:stop_silence=0.3",
+                        "-ar", "44100", "-ac", "1", sortie], check=True)
     elif nom == "chatterbox":
         # phrase par phrase (Chatterbox coupe parfois la fin des textes longs), puis recollage
         import re
