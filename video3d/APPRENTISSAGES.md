@@ -98,3 +98,26 @@ Le catalogue d'exemples se refait avec `apercu/styles.py`.
 - **Grille avant production** (0-2 par critère, produire à partir de 10/14) : accroche, nouveauté, visuel sans son,
   concision, objet du quotidien, boucle, exactitude + étiquette IA. Tardigrade ≈ 8/14, astéroïde ≈ 10/14.
 - Rapports complets : doc « NovaSTEM : de la vidéo à l'installation — plan d'action » (Claude Docs).
+
+## 10/12 — Vidéo « quasi-lune » v2, en anglais ET en français (projets asteroide-en / asteroide-fr)
+- **Revérifier les faits juste avant de produire** : la sonde a mesuré Kamoʻoalewa à ≈ 20 m (pas 40-100 m) et son
+  origine lunaire est devenue incertaine. La v1 (« no bigger than a stadium ») était fausse. Toujours relire
+  les sources de la semaine, pas celles du lancement de la mission.
+- **Deux langues, un seul jeu de plans** : `projets/asteroide/scenes_v2.py` lit `LANGUE` ; chaque projet de langue
+  n'a qu'un `script.json` et un `scenes.py` de 5 lignes. Textes à l'écran dans un dictionnaire `T`.
+- **Champ « dit »** dans un plan : ce que la voix prononce si ça diffère du sous-titre (nombres en lettres,
+  « Tianwen deux », orthographe phonétique). Le sous-titre garde « 2027 », « 5 décembre ».
+- **Chatterbox en français (modèle multilingue) n'est pas fiable** : mots inventés en fin de phrase, phrases
+  qui continuent (jusqu'à 10 s pour 22 caractères), mots écorchés (« échanté », « casérune »), même avec
+  5 essais par phrase. → En français, voix **Edge `fr-FR-RemyMultilingualNeural`** (gratuite, sans clé).
+  Chatterbox reste la voix anglaise.
+- **Contrôle automatique de la voix** (`controle_voix.py`) : Whisper réécoute chaque phrase, score de
+  ressemblance avec le texte + durée plausible ; regénération si besoin. Les nombres font baisser le score
+  (« 2027 » contre « twenty twenty-seven ») : un score de 0,7-0,8 peut être parfait.
+- **Calage robuste** : alignement par ancres (difflib) ; les mots non reconnus sont répartis entre les ancres.
+  L'ancienne méthode « mot suivant » dérivait de plusieurs secondes en français. Whisper reçoit le texte en
+  `initial_prompt`. Audio décodé par ffmpeg (évite un bug de version d'av).
+- **Fin en bandeau** (`"fin": "bandeau"`) : plus de carton fixe ; le dernier plan dure 2,2 s de plus, l'image
+  s'assombrit et une carte « NovaSTEM · free on Google Play · Android » apparaît (logo intégré en base64).
+- Sous-titres coupés aussi aux virgules dès 2 mots (évite « to Earth, so from here it »).
+- Durées obtenues : anglais 31,4 s (100 mots). Le français est plus long (≈ 113 mots).
