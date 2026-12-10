@@ -4,58 +4,58 @@
   {
    "id": "p1",
    "debut_s": 0.0,
-   "images": 78,
+   "images": 97,
    "debut_image": 0,
-   "rendu": 87
+   "rendu": 106
   },
   {
    "id": "p2",
-   "debut_s": 2.6,
-   "images": 130,
-   "debut_image": 78,
-   "rendu": 139
+   "debut_s": 3.22,
+   "images": 91,
+   "debut_image": 97,
+   "rendu": 100
   },
   {
    "id": "p3",
-   "debut_s": 6.94,
-   "images": 138,
-   "debut_image": 208,
-   "rendu": 147
+   "debut_s": 6.24,
+   "images": 158,
+   "debut_image": 188,
+   "rendu": 167
   },
   {
    "id": "p4",
-   "debut_s": 11.54,
-   "images": 210,
-   "debut_image": 346,
-   "rendu": 219
-  },
-  {
-   "id": "p5",
-   "debut_s": 18.54,
+   "debut_s": 11.52,
    "images": 157,
-   "debut_image": 556,
+   "debut_image": 346,
    "rendu": 166
   },
   {
+   "id": "p5",
+   "debut_s": 16.74,
+   "images": 160,
+   "debut_image": 503,
+   "rendu": 169
+  },
+  {
    "id": "p6",
-   "debut_s": 23.76,
-   "images": 129,
-   "debut_image": 713,
-   "rendu": 138
+   "debut_s": 22.06,
+   "images": 92,
+   "debut_image": 663,
+   "rendu": 101
   },
   {
    "id": "p7",
-   "debut_s": 28.06,
-   "images": 125,
-   "debut_image": 842,
-   "rendu": 134
+   "debut_s": 25.14,
+   "images": 98,
+   "debut_image": 755,
+   "rendu": 107
   },
   {
    "id": "p8",
-   "debut_s": 32.24,
-   "images": 238,
-   "debut_image": 967,
-   "rendu": 247
+   "debut_s": 28.42,
+   "images": 241,
+   "debut_image": 853,
+   "rendu": 250
   }
  ],
  "mots": [
@@ -127,7 +127,7 @@
    "mot": "quasi-lune",
    "debut": 1.78,
    "fin": 2.18,
-   "sur": false
+   "sur": true
   },
   {
    "plan": "p1",
@@ -147,712 +147,712 @@
    "plan": "p1",
    "mot": "Terre.",
    "debut": 2.42,
-   "fin": 2.68,
+   "fin": 2.66,
    "sur": true
   },
   {
    "plan": "p2",
    "mot": "C'est",
-   "debut": 2.68,
-   "fin": 3.88,
-   "sur": false
+   "debut": 3.3,
+   "fin": 3.5,
+   "sur": true
   },
   {
    "plan": "p2",
    "mot": "un",
-   "debut": 3.88,
-   "fin": 4.04,
+   "debut": 3.5,
+   "fin": 3.66,
    "sur": true
   },
   {
    "plan": "p2",
    "mot": "caillou",
-   "debut": 4.04,
-   "fin": 4.28,
+   "debut": 3.66,
+   "fin": 3.92,
    "sur": true
   },
   {
    "plan": "p2",
    "mot": "à",
-   "debut": 4.28,
-   "fin": 4.44,
+   "debut": 3.92,
+   "fin": 4.06,
    "sur": true
   },
   {
    "plan": "p2",
    "mot": "peu",
-   "debut": 4.44,
-   "fin": 4.52,
+   "debut": 4.06,
+   "fin": 4.16,
    "sur": true
   },
   {
    "plan": "p2",
    "mot": "près",
-   "debut": 4.52,
-   "fin": 4.7,
+   "debut": 4.16,
+   "fin": 4.34,
    "sur": true
   },
   {
    "plan": "p2",
    "mot": "aussi",
+   "debut": 4.34,
+   "fin": 4.58,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "long",
+   "debut": 4.58,
+   "fin": 4.7,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "qu'un",
    "debut": 4.7,
    "fin": 4.94,
    "sur": true
   },
   {
    "plan": "p2",
-   "mot": "long",
+   "mot": "court",
    "debut": 4.94,
-   "fin": 5.08,
-   "sur": true
-  },
-  {
-   "plan": "p2",
-   "mot": "qu'un",
-   "debut": 5.08,
-   "fin": 5.32,
+   "fin": 5.14,
    "sur": false
   },
   {
    "plan": "p2",
-   "mot": "court",
-   "debut": 5.32,
-   "fin": 5.5,
-   "sur": true
-  },
-  {
-   "plan": "p2",
    "mot": "de",
-   "debut": 5.5,
-   "fin": 5.62,
+   "debut": 5.14,
+   "fin": 5.26,
    "sur": true
   },
   {
    "plan": "p2",
    "mot": "tennis.",
-   "debut": 5.62,
-   "fin": 5.86,
+   "debut": 5.26,
+   "fin": 5.48,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "Il",
-   "debut": 7.02,
-   "fin": 7.2,
+   "debut": 6.32,
+   "fin": 6.48,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "tourne",
-   "debut": 7.2,
-   "fin": 7.48,
+   "debut": 6.48,
+   "fin": 6.74,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "autour",
-   "debut": 7.48,
-   "fin": 7.64,
+   "debut": 6.74,
+   "fin": 6.9,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "du",
+   "debut": 6.9,
+   "fin": 7.12,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "Soleil",
+   "debut": 7.12,
+   "fin": 7.44,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "juste",
+   "debut": 7.44,
+   "fin": 7.64,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "à",
    "debut": 7.64,
    "fin": 7.84,
    "sur": true
   },
   {
    "plan": "p3",
-   "mot": "Soleil",
-   "debut": 7.84,
-   "fin": 8.16,
-   "sur": true
-  },
-  {
-   "plan": "p3",
-   "mot": "juste",
-   "debut": 8.16,
-   "fin": 8.36,
-   "sur": true
-  },
-  {
-   "plan": "p3",
-   "mot": "à",
-   "debut": 8.36,
-   "fin": 8.56,
-   "sur": true
-  },
-  {
-   "plan": "p3",
    "mot": "côté",
-   "debut": 8.56,
-   "fin": 8.76,
+   "debut": 7.84,
+   "fin": 8.0,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "de",
-   "debut": 8.76,
-   "fin": 8.9,
+   "debut": 8.0,
+   "fin": 8.18,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "la",
-   "debut": 8.9,
-   "fin": 9.02,
+   "debut": 8.18,
+   "fin": 8.3,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "Terre,",
-   "debut": 9.02,
-   "fin": 9.3,
+   "debut": 8.3,
+   "fin": 8.56,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "alors",
-   "debut": 9.56,
-   "fin": 9.74,
+   "debut": 8.82,
+   "fin": 9.02,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "vu",
-   "debut": 9.74,
-   "fin": 9.9,
+   "debut": 9.02,
+   "fin": 9.18,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "d'ici,",
-   "debut": 9.9,
-   "fin": 10.56,
-   "sur": false
+   "debut": 9.18,
+   "fin": 9.48,
+   "sur": true
   },
   {
    "plan": "p3",
    "mot": "il",
-   "debut": 10.56,
-   "fin": 10.68,
+   "debut": 9.82,
+   "fin": 9.96,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "semble",
-   "debut": 10.68,
-   "fin": 10.92,
+   "debut": 9.96,
+   "fin": 10.2,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "nous",
-   "debut": 10.92,
-   "fin": 11.12,
+   "debut": 10.2,
+   "fin": 10.4,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "tourner",
-   "debut": 11.12,
-   "fin": 11.38,
+   "debut": 10.4,
+   "fin": 10.66,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "autour.",
-   "debut": 11.38,
-   "fin": 11.62,
+   "debut": 10.66,
+   "fin": 10.86,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "C'est",
-   "debut": 11.62,
-   "fin": 12.18,
-   "sur": false
+   "debut": 11.6,
+   "fin": 11.86,
+   "sur": true
   },
   {
    "plan": "p4",
    "mot": "peut-être",
-   "debut": 12.18,
-   "fin": 13.3,
-   "sur": false
+   "debut": 11.86,
+   "fin": 12.14,
+   "sur": true
   },
   {
    "plan": "p4",
    "mot": "un",
-   "debut": 13.3,
-   "fin": 13.44,
+   "debut": 12.14,
+   "fin": 12.26,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "éclat",
-   "debut": 13.44,
-   "fin": 13.68,
+   "debut": 12.26,
+   "fin": 12.52,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "de",
-   "debut": 13.68,
-   "fin": 13.8,
+   "debut": 12.52,
+   "fin": 12.62,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "notre",
-   "debut": 13.8,
-   "fin": 13.96,
+   "debut": 12.62,
+   "fin": 12.78,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "Lune,",
-   "debut": 13.96,
-   "fin": 14.3,
+   "debut": 12.78,
+   "fin": 13.14,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "arraché",
-   "debut": 14.6,
-   "fin": 14.94,
+   "debut": 13.42,
+   "fin": 13.76,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "par",
-   "debut": 14.94,
-   "fin": 15.1,
+   "debut": 13.76,
+   "fin": 13.94,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "un",
-   "debut": 15.1,
-   "fin": 15.22,
+   "debut": 13.94,
+   "fin": 14.04,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "impact.",
-   "debut": 15.22,
-   "fin": 15.52,
+   "debut": 14.04,
+   "fin": 14.34,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "Ou",
-   "debut": 16.48,
-   "fin": 16.74,
+   "debut": 15.0,
+   "fin": 15.22,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "juste",
-   "debut": 16.74,
-   "fin": 17.0,
+   "debut": 15.22,
+   "fin": 15.46,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "un",
-   "debut": 17.0,
-   "fin": 17.14,
+   "debut": 15.46,
+   "fin": 15.62,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "astéroïde.",
-   "debut": 17.14,
-   "fin": 17.76,
+   "debut": 15.62,
+   "fin": 16.22,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "Alors",
-   "debut": 18.62,
-   "fin": 18.94,
+   "debut": 16.82,
+   "fin": 17.06,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "la",
-   "debut": 18.94,
-   "fin": 19.14,
+   "debut": 17.06,
+   "fin": 17.24,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "Chine",
-   "debut": 19.14,
-   "fin": 19.38,
+   "debut": 17.24,
+   "fin": 17.48,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "a",
-   "debut": 19.38,
-   "fin": 19.48,
+   "debut": 17.48,
+   "fin": 17.58,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "envoyé",
-   "debut": 19.48,
-   "fin": 19.82,
+   "debut": 17.58,
+   "fin": 17.94,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "Tianwen-2.",
-   "debut": 19.82,
-   "fin": 21.26,
-   "sur": false
+   "debut": 17.94,
+   "fin": 18.5,
+   "sur": true
   },
   {
    "plan": "p5",
    "mot": "Un",
-   "debut": 21.26,
-   "fin": 21.48,
+   "debut": 19.08,
+   "fin": 19.24,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "milliard",
-   "debut": 21.48,
-   "fin": 21.8,
+   "debut": 19.24,
+   "fin": 19.58,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "de",
-   "debut": 21.8,
-   "fin": 21.92,
+   "debut": 19.58,
+   "fin": 19.68,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "kilomètres",
-   "debut": 21.92,
-   "fin": 22.34,
+   "debut": 19.68,
+   "fin": 20.1,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "plus",
-   "debut": 22.34,
-   "fin": 22.56,
+   "debut": 20.1,
+   "fin": 20.32,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "tard,",
-   "debut": 22.56,
-   "fin": 22.84,
+   "debut": 20.32,
+   "fin": 20.6,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "elle",
-   "debut": 23.16,
-   "fin": 23.28,
+   "debut": 20.92,
+   "fin": 21.04,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "l'a",
-   "debut": 23.28,
-   "fin": 23.42,
-   "sur": false
+   "debut": 21.04,
+   "fin": 21.16,
+   "sur": true
   },
   {
    "plan": "p5",
    "mot": "rattrapé.",
-   "debut": 23.42,
-   "fin": 23.84,
-   "sur": true
-  },
-  {
-   "plan": "p6",
-   "mot": "C'est",
-   "debut": 23.84,
-   "fin": 24.96,
+   "debut": 21.16,
+   "fin": 22.14,
    "sur": false
   },
   {
    "plan": "p6",
+   "mot": "C'est",
+   "debut": 22.14,
+   "fin": 22.36,
+   "sur": true
+  },
+  {
+   "plan": "p6",
    "mot": "le",
-   "debut": 24.96,
-   "fin": 25.06,
+   "debut": 22.36,
+   "fin": 22.46,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "plus",
-   "debut": 25.06,
-   "fin": 25.2,
+   "debut": 22.46,
+   "fin": 22.6,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "petit",
-   "debut": 25.2,
-   "fin": 25.46,
+   "debut": 22.6,
+   "fin": 22.84,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "objet",
-   "debut": 25.46,
-   "fin": 25.74,
+   "debut": 22.84,
+   "fin": 23.14,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "jamais",
-   "debut": 25.74,
-   "fin": 26.08,
+   "debut": 23.14,
+   "fin": 23.48,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "échantillonné",
-   "debut": 26.08,
-   "fin": 26.72,
+   "debut": 23.48,
+   "fin": 24.12,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "par",
-   "debut": 26.72,
-   "fin": 26.88,
+   "debut": 24.12,
+   "fin": 24.28,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "une",
-   "debut": 26.88,
-   "fin": 27.0,
+   "debut": 24.28,
+   "fin": 24.4,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "sonde.",
-   "debut": 27.0,
-   "fin": 27.26,
+   "debut": 24.4,
+   "fin": 24.62,
    "sur": true
   },
   {
    "plan": "p7",
    "mot": "Le",
-   "debut": 28.14,
-   "fin": 28.42,
+   "debut": 25.22,
+   "fin": 25.46,
    "sur": true
   },
   {
    "plan": "p7",
    "mot": "5",
-   "debut": 28.42,
-   "fin": 28.64,
-   "sur": false
+   "debut": 25.46,
+   "fin": 25.66,
+   "sur": true
   },
   {
    "plan": "p7",
    "mot": "décembre,",
-   "debut": 28.64,
-   "fin": 29.16,
+   "debut": 25.66,
+   "fin": 26.16,
    "sur": true
   },
   {
    "plan": "p7",
    "mot": "elle",
-   "debut": 29.48,
-   "fin": 29.62,
+   "debut": 26.52,
+   "fin": 26.62,
    "sur": true
   },
   {
    "plan": "p7",
    "mot": "s'y",
-   "debut": 29.62,
-   "fin": 29.8,
-   "sur": false
+   "debut": 26.62,
+   "fin": 26.84,
+   "sur": true
   },
   {
    "plan": "p7",
    "mot": "est",
-   "debut": 29.8,
-   "fin": 29.86,
+   "debut": 26.84,
+   "fin": 26.88,
    "sur": true
   },
   {
    "plan": "p7",
    "mot": "posée",
-   "debut": 29.86,
-   "fin": 30.2,
+   "debut": 26.88,
+   "fin": 27.22,
    "sur": true
   },
   {
    "plan": "p7",
    "mot": "et",
-   "debut": 30.2,
-   "fin": 30.32,
+   "debut": 27.22,
+   "fin": 27.36,
    "sur": true
   },
   {
    "plan": "p7",
    "mot": "a",
-   "debut": 30.32,
-   "fin": 30.42,
+   "debut": 27.36,
+   "fin": 27.46,
    "sur": true
   },
   {
    "plan": "p7",
    "mot": "récolté",
-   "debut": 30.42,
-   "fin": 30.86,
+   "debut": 27.46,
+   "fin": 27.88,
    "sur": true
   },
   {
    "plan": "p7",
    "mot": "de",
-   "debut": 30.86,
-   "fin": 30.94,
+   "debut": 27.88,
+   "fin": 27.98,
    "sur": true
   },
   {
    "plan": "p7",
    "mot": "la",
-   "debut": 30.94,
-   "fin": 31.06,
+   "debut": 27.98,
+   "fin": 28.06,
    "sur": true
   },
   {
    "plan": "p7",
    "mot": "poussière.",
-   "debut": 31.06,
-   "fin": 31.52,
+   "debut": 28.06,
+   "fin": 28.5,
    "sur": true
   },
   {
    "plan": "p8",
    "mot": "Fin",
-   "debut": 32.32,
-   "fin": 32.66,
+   "debut": 28.5,
+   "fin": 29.3,
    "sur": true
   },
   {
    "plan": "p8",
    "mot": "2027,",
-   "debut": 32.66,
-   "fin": 33.64,
-   "sur": false
+   "debut": 29.3,
+   "fin": 30.0,
+   "sur": true
   },
   {
    "plan": "p8",
    "mot": "cette",
-   "debut": 33.64,
-   "fin": 33.78,
+   "debut": 30.32,
+   "fin": 30.42,
    "sur": true
   },
   {
    "plan": "p8",
    "mot": "poussière",
-   "debut": 33.78,
-   "fin": 34.14,
+   "debut": 30.42,
+   "fin": 30.78,
    "sur": true
   },
   {
    "plan": "p8",
    "mot": "arrive",
-   "debut": 34.14,
-   "fin": 34.36,
+   "debut": 30.78,
+   "fin": 31.0,
    "sur": true
   },
   {
    "plan": "p8",
    "mot": "sur",
-   "debut": 34.36,
-   "fin": 34.54,
+   "debut": 31.0,
+   "fin": 31.18,
    "sur": true
   },
   {
    "plan": "p8",
    "mot": "Terre.",
-   "debut": 34.54,
-   "fin": 34.8,
+   "debut": 31.18,
+   "fin": 31.44,
    "sur": true
   },
   {
    "plan": "p8",
    "mot": "Et",
-   "debut": 35.68,
-   "fin": 35.94,
+   "debut": 32.0,
+   "fin": 32.22,
    "sur": true
   },
   {
    "plan": "p8",
    "mot": "on",
-   "debut": 35.94,
-   "fin": 36.04,
+   "debut": 32.22,
+   "fin": 32.32,
    "sur": true
   },
   {
    "plan": "p8",
    "mot": "saura",
-   "debut": 36.04,
-   "fin": 36.3,
+   "debut": 32.32,
+   "fin": 32.58,
    "sur": true
   },
   {
    "plan": "p8",
    "mot": "enfin",
-   "debut": 36.3,
-   "fin": 36.56,
+   "debut": 32.58,
+   "fin": 32.84,
    "sur": true
   },
   {
    "plan": "p8",
    "mot": "ce",
-   "debut": 36.56,
-   "fin": 36.74,
+   "debut": 32.84,
+   "fin": 33.02,
    "sur": true
   },
   {
    "plan": "p8",
    "mot": "qu'est",
-   "debut": 36.74,
-   "fin": 36.9,
+   "debut": 33.02,
+   "fin": 33.22,
    "sur": false
   },
   {
    "plan": "p8",
    "mot": "vraiment",
-   "debut": 36.9,
-   "fin": 37.18,
+   "debut": 33.22,
+   "fin": 33.48,
    "sur": true
   },
   {
    "plan": "p8",
    "mot": "cette",
-   "debut": 37.18,
-   "fin": 37.44,
+   "debut": 33.48,
+   "fin": 33.72,
    "sur": true
   },
   {
    "plan": "p8",
    "mot": "quasi-lune.",
-   "debut": 37.44,
-   "fin": 37.96,
-   "sur": false
+   "debut": 33.72,
+   "fin": 34.24,
+   "sur": true
   }
  ],
- "total_images": 1205,
+ "total_images": 1094,
  "carton_s": 0.0,
  "marge": 9,
- "voix_s": 37.96
+ "voix_s": 34.24
 }
