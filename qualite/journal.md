@@ -1,5 +1,44 @@
 # Journal qualité (un passage par section, le plus récent en haut)
 
+## 10/12/2026 · matin (8h20)
+
+- Run 48494799426 (succès, 11 min) · **4 fiches** (2 Sciences : électron et photon intriqués 3★, éléphant découpé il y a
+  2,6 millions d'années 2★ ; 2 Technologies : bras robotisé Neuralink 2★, Hyundai Nexo 1 469 km 2★), 3 ignorées (« none » :
+  Hera, CATL sodium-ion, ferry de Mumbai), 0 doublon, 0 erreur · 1 sujet 3★ toujours en attente (immunothérapie à ADN
+  plasmidique, FDA) · À venir : 0 nouvelle carte, 1 date précisée (Vega-C IRIDE, 31/12 → 23/12), 1 source ajoutée
+  (Géminides), 1 carte incohérente retirée (Haven-1) · coût **0,0577 $** (normal). Budget de décembre : **1,07 $** sur
+  2,30 $ (toujours au-dessus du rythme visé, déjà en propositions). Injoignables : Copenhague, Michigan, BMJ,
+  NASASpaceflight. 4 notifications. Image : 1 sur 4 (Nexo : photo libre de l'intérieur d'une Nexo 2022, ancienne
+  génération → propositions).
+- **Vérification sur les sources (priorité n° 1)** : 4 fiches sur 4 et la carte Vega-C cherchées sur le web ; **2
+  recoupées** (Nexo : Electrek + communiqué Hyundai du 09/12 + Toyota UK ; Vega-C : The Space Devs + spacelaunchschedule
+  + esa.int), **1 vérifiée sur une source** (quantique : prépublication arXiv de la même équipe), **1 vérifiée en
+  partie** (Neuralink : essai LINK et étude CONVOY recoupés ; chiffres 7 mouvements, −40 % et anecdote non trouvés hors
+  The Robot Report, page non lue), **1 non vérifiée** (éléphant : pages Max Planck et Science introuvables par
+  recherche, eLife bloqué ; Exactitude limitée à 2). Carte Géminides : seulement une source ajoutée, déjà vérifiée le 26/11.
+  Repo privé `novastem-suivi` toujours inaccessible à cette tâche (déjà en propositions). **14 corrections de texte**
+  écrites et **appliquées** par le workflow gratuit `corriger-cartes` (run 48500356662, 14 sur 14, aucune introuvable).
+- Erreurs trouvées (toutes corrigées) : **quantique** : « environ 121° » donné comme angle entre polarisations alors que le
+  texte dit « idéalement à angle droit » (c'est un angle sur la sphère de Bloch, idéal 180°) ; jargon (état joint,
+  cohérent, purs, orthogonaux) ; équipe (Göttingen, Max Planck) ajoutée. **Neuralink** : le chapô accolait le bras à
+  l'essai pivot LINK, qui porte sur le contrôle d'appareils numériques (le bras est testé dans l'étude CONVOY). **Nexo** :
+  limite confuse (trois voitures, BMW sans rapport). **Éléphant** : titre au présent, « hominines » expliqué. **Carte
+  Vega-C** : ESA présentée comme lanceur (c'est Avio), IRIDE dite européenne (programme italien mené par l'ESA avec
+  l'ASI), « zone de lancement Ariane », limite qui citait encore l'ancienne date du 31/12, titre corrigé.
+- Fiches (notées telles que publiées, avant correction) : moyenne **7,5/10** (8,5 · 7,75 · 7,25 · 6,5), contre 7,44 hier
+  soir ; moyenne glissante sur 6 passages : **7,31** (Exactitude 2,02 · Clarté 1,41 · Questions 1,35 · Chiffres 0,71 ·
+  Limites 0,50 · Économie 0,89 · Titre 0,44). Meilleure : Hyundai Nexo (8,5). Moins bonne : intrication quantique (6,5 :
+  aucune limite, chiffre mal décrit, jargon, répétition). Carte À venir Vega-C : 6,75.
+- Défauts : **limites faibles** (récurrent : une fiche sans aucune limite, une limite qui n'en est pas une, une seule
+  limite pour l'éléphant ; Limites 0,5 en glissante) ; **jargon en physique fondamentale** (récurrent, déjà en
+  propositions) ; **chapô qui mélange deux annonces** (Neuralink) ; **date d'une limite qui contredit la carte** (2e cas,
+  le 1er le 02/12 → propositions, correction gratuite décrite).
+- Effet des 2 corrections du programme d'hier soir : aucun sujet ancien publié, aucun faux doublon du passage (=, 1er
+  passage). Équilibre : 2 Sciences + 2 Technologies, aucune famille au plafond. Aucun doublon publié.
+- Taille des consignes : inchangée (21 023 · 3 364 · 4 472 · 1 215 car.) ; croissance nette 0.
+- Fait : 14 corrections de texte appliquées ; **aucune correction du programme** ce matin (le seul défaut mécanique
+  nouveau, la date d'une limite, n'a que 2 cas espacés : décrit en propositions) ; propositions mises à jour (2 nouvelles).
+
 ## 09/12/2026 · soir (18h20)
 
 - Run 48360413632 (succès, 23 min) · **4 fiches**, toutes 2★ (2 Technologies : module solaire tandem pérovskite-silicium

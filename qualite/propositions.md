@@ -136,6 +136,15 @@
 
 ## Idées d'amélioration de l'application (justifiées par les données)
 
+- **nouveau (10/12 matin)** — **Image libre d'une autre génération du modèle** : la fiche Hyundai Nexo (record de 1 469 km
+  avec la nouvelle Nexo) montre « 2022 Hyundai Nexo interior » (Wikimedia Commons), l'intérieur de l'ancienne génération.
+  Pas faux (même modèle) mais pas la voiture du record. Idée gratuite : pour une photo libre de véhicule, écarter un
+  fichier dont le nom porte une année antérieure de plus d'un an à la fiche (petit filtre dans `images.py`). 1er cas.
+
+- **nouveau (10/12 matin)** — **Annonce d'entreprise mêlée à un essai officiel** : fiche Neuralink : le chapô accolait la
+  démonstration du bras (étude exploratoire CONVOY) à l'essai pivot LINK autorisé par la FDA, qui porte sur autre chose
+  (contrôle d'appareils numériques). Corrigé à la main. Rejoint « Chapô plus affirmatif que la fiche » (récurrent).
+
 - **nouveau (08/12 matin)** — **Le filtre de l'encadré « En chiffres » retire les chiffres avec marge d'erreur** : la fiche
   du micro-levier quantique a perdu son seul chiffre clé, « 1,07 ± 0,04 » (compté comme deux nombres), et s'est retrouvée
   sans encadré. 1er cas : à surveiller ; s'il revient, petite correction du programme (garder la valeur centrale,
@@ -204,7 +213,12 @@
   précision « avant » et que la limite cite le dernier jour du mois, remplacer « le/du 31 décembre 2026 » par
   « fin décembre 2026 » (petit filtre dans `a_venir_blocs.py`). Pourrait être la prochaine correction mineure.
 
-- **nouveau (02/12 soir)** — **Date d'une limite qui contredit la carte** : carte Astra Rocket 4 : la carte dit « avant
+- **nouveau (02/12 soir, mis à jour 10/12 matin : 2e cas)** — **Date d'une limite qui contredit la carte** : 10/12 matin,
+  carte Vega-C IRIDE : l'agent a avancé la date du 31/12 au 23/12, mais la limite disait encore « La date du 31 décembre
+  2026 n'est qu'une estimation » (corrigé à la main). Cause : quand la date change (`a_venir.py`, `_changement`), le
+  résumé à blocs n'est pas touché. Idée gratuite : à chaque changement de date, remplacer dans les blocs l'ancienne date
+  écrite en toutes lettres par la nouvelle (une dizaine de lignes, aucun appel à Claude). Pourrait être la prochaine
+  correction mineure si un 3e cas apparaît. 1er cas : carte Astra Rocket 4 : la carte dit « avant
   fin mars 2027 », la limite parlait du « 31 janvier 2027 » (corrigé à la main ce soir). Idée gratuite : alerte au
   relecteur quand une date écrite dans la carte n'est ni la date de l'événement ni une date des sources. 1er cas : à
   surveiller.
