@@ -610,6 +610,14 @@ def euros(texte: str) -> str:
                 return m.group(0)
             mult = {"milliard": 1e9, "million": 1e6}.get((m.group(2) or "").rstrip("s"), 1)
             x = v * mult * taux
+            # Fourchette « de 395 à 495 dollars » : convertir les deux bornes, pas seulement la seconde (10/12).
+            b = re.search(r"(\d[\d\u202f\u00a0 ]*(?:,\d+)?)\s*(?:à|et|-|–)\s*$", texte[max(0, m.start() - 25):m.start()])
+            if b and x < 1e6:
+                try:
+                    x0 = float(re.sub(r"[\s\u202f\u00a0]", "", b.group(1)).replace(",", ".")) * mult * taux
+                    return f"{m.group(0)} (environ {_arrondi(x0)} à {_arrondi(x)} €)"
+                except ValueError:
+                    pass
             if x >= 1e9:
                 e = f"{_arrondi(x / 1e9)} milliard{'s' if x >= 2e9 else ''} d’euros"
             elif x >= 1e6:
