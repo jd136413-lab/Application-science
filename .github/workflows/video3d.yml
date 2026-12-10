@@ -160,6 +160,7 @@ jobs:
             || (curl -sSL https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz | tar xJ -C /tmp \
                 && sudo cp /tmp/ffmpeg-*-static/ffmpeg /tmp/ffmpeg-*-static/ffprobe /usr/local/bin/)
           which rsvg-convert || timeout 480 bash -c "sudo apt-get install -y -q librsvg2-bin" || pip install -q cairosvg
+          pip install -q pillow
           mkdir -p ~/.local/share/fonts
           curl -sSL -o ~/.local/share/fonts/Montserrat.ttf "https://github.com/google/fonts/raw/main/ofl/montserrat/Montserrat%5Bwght%5D.ttf"
           fc-cache -f >/dev/null
