@@ -25,7 +25,7 @@ CANDIDATS = [
 ]
 
 
-def lire(moteur: str, texte: str, sortie: str) -> None:
+def lire(moteur: str, texte: str, sortie: str, langue: str = "en") -> None:
     nom, _, param = moteur.partition(":")
     if nom == "edge":
         import edge_tts
@@ -37,15 +37,22 @@ def lire(moteur: str, texte: str, sortie: str) -> None:
         import re
         import torch
         import torchaudio
-        from chatterbox.tts import ChatterboxTTS
         global _CB
         if "_CB" not in globals():
-            _CB = ChatterboxTTS.from_pretrained(device="cpu")
+            if langue == "en":
+                from chatterbox.tts import ChatterboxTTS
+                _CB = ChatterboxTTS.from_pretrained(device="cpu")
+            else:                        # 10/12 : modèle multilingue (français, etc.), même famille de voix
+                from chatterbox.mtl_tts import ChatterboxMultilingualTTS
+                _CB = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
         torch.manual_seed(7)
         phrases = [p.strip() for p in re.split(r"(?<=[.!?…])\s+", texte) if p.strip()]
         morceaux = []
         for ph in phrases:
-            w = _CB.generate(ph, exaggeration=float(param or 0.55), cfg_weight=0.45)
+            if langue == "en":
+                w = _CB.generate(ph, exaggeration=float(param or 0.55), cfg_weight=0.45)
+            else:
+                w = _CB.generate(ph, language_id=langue, exaggeration=float(param or 0.55), cfg_weight=0.45)
             morceaux += [w, torch.zeros(1, int(_CB.sr * (0.08 if ph.endswith("…") else 0.14)))]
         torchaudio.save(sortie, torch.cat(morceaux, dim=1), _CB.sr)
     elif nom == "kokoro":

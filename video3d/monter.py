@@ -14,6 +14,7 @@ import random
 import re
 import statistics
 import subprocess
+import unicodedata
 
 import requests
 from PIL import Image, ImageDraw, ImageFont
@@ -37,7 +38,8 @@ def t_ass(s):
 
 
 def norm(m):
-    return re.sub(r"[^a-z0-9]", "", m.lower())
+    m = unicodedata.normalize("NFKD", m.lower()).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]", "", m)
 
 
 def couleur_ass(hexa):
@@ -190,11 +192,13 @@ def habillage(calage, script, chemin, ancres):
     # 2. titre d'accroche
     if script.get("titre_ecran"):
         f = bornes("p2")[1] - 0.15 if "p2" in plans else bornes("p1")[1]
+        e = script.get("titre_echelle", 100)      # % (titres longs, ex. en français)
         for k, l in enumerate(script["titre_ecran"]):
             c = JAUNE if k == len(script["titre_ecran"]) - 1 else BLANC
             t0 = 0.05 + 0.14 * k
-            evt(2, t0, f, "Titre", f"{{\\fad(80,250)\\pos(540,{235 + 140 * k})\\c{c}\\fscx60\\fscy60"
-                                   f"\\t(0,130,\\fscx108\\fscy108)\\t(130,220,\\fscx100\\fscy100)}}{l}")
+            # 10/12 : centres à y = 330 et 470 (hors des onglets du haut de TikTok, Reels et Shorts)
+            evt(2, t0, f, "Titre", f"{{\\fad(80,250)\\pos(540,{330 + 140 * k})\\c{c}\\fscx{0.6 * e:.0f}\\fscy{0.6 * e:.0f}"
+                                   f"\\t(0,130,\\fscx{1.08 * e:.0f}\\fscy{1.08 * e:.0f})\\t(130,220,\\fscx{e}\\fscy{e})}}{l}")
             sons.append((t0, "pop", 0.3))
 
     # 3. transitions : un souffle à chaque changement de plan
@@ -232,9 +236,9 @@ def habillage(calage, script, chemin, ancres):
         if a:
             _legendes(evt, sons, d, f, a, ips, infos)
 
-    style_mots = (f"Style: Mots,{POLICE},80,&H0020B0FF,&H00FFFFFF,&H00000000,&H90000000,-1,0,0,0,100,100,0,0,1,5,3,2,80,80,330,1"
+    style_mots = (f"Style: Mots,{POLICE},80,&H0020B0FF,&H00FFFFFF,&H00000000,&H90000000,-1,0,0,0,100,100,0,0,1,5,3,2,80,80,540,1"
                   if style_2d else
-                  f"Style: Mots,{POLICE},90,&H0000D4FF,&H00FFFFFF,&H00000000,&H90000000,-1,0,0,0,100,100,0,0,1,6,3,2,70,70,430,1")
+                  f"Style: Mots,{POLICE},90,&H0000D4FF,&H00FFFFFF,&H00000000,&H90000000,-1,0,0,0,100,100,0,0,1,6,3,2,70,70,540,1")
     entete = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {L}
@@ -397,7 +401,7 @@ def carton(chemin_png, logo, police):
 
 
 # ----------------------------------------------------------------------------- musique libre
-def musique(sortie, duree):
+def musique(sortie, duree, langue="en"):
     """Kevin MacLeod (incompetech.com), licence CC BY 4.0 : crédit dans la description."""
     try:
         r = requests.get("https://incompetech.com/music/royalty-free/pieces.json", timeout=60)
@@ -415,6 +419,8 @@ def musique(sortie, duree):
             m = requests.get(url, timeout=120)
             if m.ok and len(m.content) > 500000:
                 open(sortie, "wb").write(m.content)
+                if langue == "fr":
+                    return f"Musique : « {p.get('title')} » de Kevin MacLeod (incompetech.com), licence CC BY 4.0"
                 return f"Music: \"{p.get('title')}\" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0"
     except Exception as ex:
         print("musique indisponible :", ex)
@@ -473,18 +479,22 @@ def main():
         clips.append(clip)
     lw, lh = _taille(clips[0])
 
-    # 2. carton de fin, à la taille des plans
-    carton(os.path.join(tmp, "carton.png"), x.logo, x.police)
-    sh("ffmpeg", "-y", "-v", "error", "-loop", "1", "-framerate", str(ips), "-t", str(calage["carton_s"] + 0.5),
-       "-i", os.path.join(tmp, "carton.png"), "-vf", f"scale={lw}:{lh},format=yuv420p",
-       "-c:v", "libx264", "-crf", "12", os.path.join(tmp, "carton.mp4"))
+    # 2. carton de fin, à la taille des plans (aucun si « fin: bandeau » : le bandeau est dessiné dans le dernier plan)
+    if calage["carton_s"] > 0:
+        carton(os.path.join(tmp, "carton.png"), x.logo, x.police)
+        sh("ffmpeg", "-y", "-v", "error", "-loop", "1", "-framerate", str(ips), "-t", str(calage["carton_s"] + 0.5),
+           "-i", os.path.join(tmp, "carton.png"), "-vf", f"scale={lw}:{lh},format=yuv420p",
+           "-c:v", "libx264", "-crf", "12", os.path.join(tmp, "carton.mp4"))
+        clips_et_carton = clips + [os.path.join(tmp, "carton.mp4")]
+    else:
+        clips_et_carton = clips
 
     # 3. enchaînement par fondus (chaque plan a « marge » images de plus : la voix reste calée)
     defs = {p["id"]: p for p in script["plans"]}
     entrees, filtre, prec = [], [f"[0:v]settb=AVTB,setpts=N/{ips}/TB,fps={ips}[e0]"], "e0"
-    for c in clips + [os.path.join(tmp, "carton.mp4")]:
+    for c in clips_et_carton:
         entrees += ["-i", c]
-    for k in range(1, len(clips) + 1):
+    for k in range(1, len(clips_et_carton)):
         if k < len(clips):
             p = calage["plans"][k]
             tr = defs.get(p["id"], {}).get("transition", {"type": "fade", "duree": 0.2})
@@ -516,7 +526,7 @@ def main():
     # 5. son : voix + musique (baisse sous la voix) + bruitages ; image : 1080 × 1920, vignettage léger
     voix = os.path.join(x.entree, "voix.wav")
     mus = os.path.join(tmp, "musique.mp3")
-    credit = musique(mus, total)
+    credit = musique(mus, total, script.get("langue", "en"))
     final = os.path.join(x.sortie, f"{x.projet}.mp4")
     vf = (f"scale={L}:{H}:flags=lanczos,unsharp=5:5:0.5,vignette=PI/6,eq=saturation=1.06,"
           f"subtitles={ass}:fontsdir={dossier_police}")

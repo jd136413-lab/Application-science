@@ -8,6 +8,7 @@ import json
 import math
 import os
 import re
+import unicodedata
 
 IPS = 30
 AVANT = 0.15          # silence au tout début (secondes)
@@ -18,7 +19,8 @@ MARGE = 9             # images rendues en plus à la fin de chaque plan : le fon
 
 
 def norm(m):
-    return re.sub(r"[^a-z0-9.]", "", m.lower().replace("’", "'").replace("'", ""))
+    m = unicodedata.normalize("NFKD", m.lower()).encode("ascii", "ignore").decode()   # é → e (français)
+    return re.sub(r"[^a-z0-9.]", "", m.replace("’", "'").replace("'", ""))
 
 
 def main():
@@ -34,19 +36,23 @@ def main():
     sc = json.load(open(f"projets/{x.projet}/script.json", encoding="utf-8"))
     os.makedirs(x.sortie, exist_ok=True)
     voix = os.path.join(x.sortie, "voix.wav")
+    langue = sc.get("langue", "en")
+    # 10/12 : « fin: bandeau » = pas de carton fixe ; le dernier plan dure 2 s de plus pour le bandeau NovaSTEM
+    queue, carton = (2.2, 0.0) if sc.get("fin") == "bandeau" else (QUEUE, CARTON)
     if x.etape == "voix":
         from voix import lire
-        texte = " ".join(p["texte"] for p in sc["plans"])
+        # « dit » (facultatif) = ce que la voix prononce si ça diffère du sous-titre (ex. nombres en toutes lettres)
+        texte = " ".join(p.get("dit", p["texte"]) for p in sc["plans"])
         brute = os.path.join(x.sortie, "voix_brute.wav")
-        lire(x.voix, texte, brute)
+        lire(x.voix, texte, brute, langue)
         # petit silence au début
         os.system(f'ffmpeg -y -v error -i "{brute}" -af "adelay={int(AVANT * 1000)}:all=1" "{voix}"')
         return
 
     # calage : Whisper donne l'heure de chaque mot prononcé
     from faster_whisper import WhisperModel
-    modele = WhisperModel("small.en", device="cpu", compute_type="int8")
-    segs, _ = modele.transcribe(voix, word_timestamps=True, language="en")
+    modele = WhisperModel("small.en" if langue == "en" else "small", device="cpu", compute_type="int8")
+    segs, _ = modele.transcribe(voix, word_timestamps=True, language=langue)
     entendus = [(w.word.strip(), w.start, w.end) for s in segs for w in s.words]
 
     # mots attendus, plan par plan, alignés sur les mots entendus (ordre conservé)
@@ -79,7 +85,7 @@ def main():
     plans = []
     for i, pid in enumerate(ids):
         d = 0.0 if i == 0 else debuts[pid] - 0.08
-        f = (debuts[ids[i + 1]] - 0.08) if i + 1 < len(ids) else duree_voix + QUEUE
+        f = (debuts[ids[i + 1]] - 0.08) if i + 1 < len(ids) else duree_voix + queue
         n = max(12, round((f - d) * IPS))
         plans.append({"id": pid, "debut_s": round(d, 3), "images": n})
     # recalage exact : chaque plan commence à la somme des images précédentes
@@ -88,7 +94,7 @@ def main():
         p["debut_image"] = t
         p["rendu"] = p["images"] + MARGE
         t += p["images"]
-    calage = {"ips": IPS, "plans": plans, "mots": mots, "total_images": t, "carton_s": CARTON, "marge": MARGE,
+    calage = {"ips": IPS, "plans": plans, "mots": mots, "total_images": t, "carton_s": carton, "marge": MARGE,
               "voix_s": round(duree_voix, 2)}
     json.dump(calage, open(os.path.join(x.sortie, "calage.json"), "w"), ensure_ascii=False, indent=1)
     morceaux = []

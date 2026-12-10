@@ -1,0 +1,188 @@
+{
+  "titre": "La quasi-lune de la Terre",
+  "fiche": "Espace : Tianwen-2 prélève la quasi-lune Kamoʻoalewa (5/12/2026)",
+  "version": "v2 du 10/12/2026 : nouvelles règles (accroche, zones sûres, bandeau de fin, faits revérifiés)",
+  "sources": [
+    "https://www.planetary.org/articles/tianwen-2-has-collected-asteroid-samples-from-kamooalewa",
+    "https://www.technology.org/2026/12/07/tianwen-2-first-sample-kamooalewa-quasi-moon-china/",
+    "https://www.astronomy.com/space-exploration/tianwen-2-arrives-at-target-asteroid-kamo%CA%BBoalewa/",
+    "https://www.space.com/space-exploration/launches-spacecraft/sampling-a-quasi-moon-whats-next-for-chinas-newly-launched-tianwen-2-mission"
+  ],
+  "moteur": "2d",
+  "langue": "fr",
+  "fin": "bandeau",
+  "titre_ecran": [
+    "LA QUASI-LUNE",
+    "DE LA TERRE"
+  ],
+  "sous_titres": {
+    "style": "2d"
+  },
+  "plans": [
+    {
+      "id": "p1",
+      "texte": "Une sonde vient de prélever un bout de la quasi-lune de la Terre.",
+      "mots_cles": [
+        "sonde",
+        "quasi-lune"
+      ]
+    },
+    {
+      "id": "p2",
+      "texte": "C'est un caillou à peu près aussi long qu'un court de tennis.",
+      "mots_cles": [
+        "tennis"
+      ],
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    },
+    {
+      "id": "p3",
+      "texte": "Il tourne autour du Soleil juste à côté de la Terre, alors vu d'ici, il semble nous tourner autour.",
+      "mots_cles": [
+        "soleil",
+        "tourner"
+      ],
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    },
+    {
+      "id": "p4",
+      "texte": "C'est peut-être un éclat de notre Lune, arraché par un impact. Ou juste un astéroïde.",
+      "mots_cles": [
+        "lune",
+        "astéroïde"
+      ],
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    },
+    {
+      "id": "p5",
+      "texte": "Alors la Chine a envoyé Tianwen-2. Un milliard de kilomètres plus tard, elle l'a rattrapé.",
+      "mots_cles": [
+        "milliard"
+      ],
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      },
+      "dit": "Alors la Chine a envoyé Tianwen deux. Un milliard de kilomètres plus tard, elle l'a rattrapé."
+    },
+    {
+      "id": "p6",
+      "texte": "C'est le plus petit objet jamais échantillonné par une sonde.",
+      "mots_cles": [
+        "petit"
+      ],
+      "transition": {
+        "type": "zoomin",
+        "duree": 0.25
+      }
+    },
+    {
+      "id": "p7",
+      "texte": "Le 5 décembre, elle s'y est posée et a récolté de la poussière.",
+      "mots_cles": [
+        "poussière"
+      ],
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      },
+      "dit": "Le cinq décembre, elle s'y est posée et a récolté de la poussière."
+    },
+    {
+      "id": "p8",
+      "texte": "Fin 2027, cette poussière arrive sur Terre. Et on saura enfin ce qu'est vraiment cette quasi-lune.",
+      "mots_cles": [
+        "2027",
+        "quasi-lune"
+      ],
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      },
+      "dit": "Fin deux mille vingt-sept, cette poussière arrive sur Terre. Et on saura enfin ce qu'est vraiment cette quasi-lune."
+    }
+  ],
+  "sons": [
+    {
+      "plan": "p1",
+      "a": 0.1,
+      "son": "pop"
+    },
+    {
+      "plan": "p1",
+      "a": 0.62,
+      "son": "craquement"
+    },
+    {
+      "plan": "p2",
+      "a": 0.42,
+      "son": "pop"
+    },
+    {
+      "plan": "p2",
+      "a": 0.65,
+      "son": "pop"
+    },
+    {
+      "plan": "p4",
+      "a": 0.24,
+      "son": "boum"
+    },
+    {
+      "plan": "p4",
+      "a": 0.62,
+      "son": "pop"
+    },
+    {
+      "plan": "p5",
+      "a": 0.0,
+      "son": "fusee"
+    },
+    {
+      "plan": "p6",
+      "a": 0.3,
+      "son": "pop"
+    },
+    {
+      "plan": "p6",
+      "a": 0.75,
+      "son": "pop"
+    },
+    {
+      "plan": "p7",
+      "a": 0.58,
+      "son": "craquement"
+    },
+    {
+      "plan": "p7",
+      "a": 0.6,
+      "son": "pop"
+    },
+    {
+      "plan": "p8",
+      "a": 0.0,
+      "son": "souffle"
+    },
+    {
+      "plan": "p8",
+      "a": 0.12,
+      "son": "pop"
+    },
+    {
+      "plan": "p8",
+      "a": 0.55,
+      "son": "pop"
+    }
+  ],
+  "description": "Une sonde vient de prélever un bout de la quasi-lune de la Terre. 🌍🪨 Kamoʻoalewa est un caillou d'environ 20 m qui tourne autour du Soleil juste à côté de nous. C'est peut-être un éclat de notre Lune… ou un simple astéroïde. La sonde chinoise Tianwen-2 l'a échantillonné le 5 décembre 2026, et la poussière arrivera sur Terre fin 2027.\n\nL'actu science expliquée sur NovaSTEM, l'appli Android gratuite des dernières découvertes (cherche « NovaSTEM » sur Google Play).\n\n#espace #astéroïde #science #shorts",
+  "titre_echelle": 82
+}

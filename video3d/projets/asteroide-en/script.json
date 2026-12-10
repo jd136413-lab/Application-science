@@ -1,0 +1,187 @@
+{
+  "titre": "Earth's quasi-moon",
+  "fiche": "Espace : Tianwen-2 prélève la quasi-lune Kamoʻoalewa (5/12/2026)",
+  "version": "v2 du 10/12/2026 : nouvelles règles (accroche, zones sûres, bandeau de fin, faits revérifiés)",
+  "sources": [
+    "https://www.planetary.org/articles/tianwen-2-has-collected-asteroid-samples-from-kamooalewa",
+    "https://www.technology.org/2026/12/07/tianwen-2-first-sample-kamooalewa-quasi-moon-china/",
+    "https://www.astronomy.com/space-exploration/tianwen-2-arrives-at-target-asteroid-kamo%CA%BBoalewa/",
+    "https://www.space.com/space-exploration/launches-spacecraft/sampling-a-quasi-moon-whats-next-for-chinas-newly-launched-tianwen-2-mission"
+  ],
+  "moteur": "2d",
+  "langue": "en",
+  "fin": "bandeau",
+  "titre_ecran": [
+    "EARTH'S",
+    "QUASI-MOON"
+  ],
+  "sous_titres": {
+    "style": "2d"
+  },
+  "plans": [
+    {
+      "id": "p1",
+      "texte": "A probe just grabbed a piece of Earth's quasi-moon.",
+      "mots_cles": [
+        "probe",
+        "quasi-moon"
+      ]
+    },
+    {
+      "id": "p2",
+      "texte": "It's a rock about as long as a tennis court.",
+      "mots_cles": [
+        "tennis"
+      ],
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    },
+    {
+      "id": "p3",
+      "texte": "It circles the Sun right next to Earth, so from here it seems to loop around us.",
+      "mots_cles": [
+        "sun",
+        "loop"
+      ],
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    },
+    {
+      "id": "p4",
+      "texte": "It might be a chunk of our Moon, blasted off by an impact. Or just an asteroid.",
+      "mots_cles": [
+        "moon",
+        "asteroid"
+      ],
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    },
+    {
+      "id": "p5",
+      "texte": "So China sent Tianwen-2. One billion kilometers later, it caught up.",
+      "mots_cles": [
+        "billion"
+      ],
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      },
+      "dit": "So China sent Tianwen two. One billion kilometers later, it caught up."
+    },
+    {
+      "id": "p6",
+      "texte": "It's the smallest object ever sampled by a spacecraft.",
+      "mots_cles": [
+        "smallest"
+      ],
+      "transition": {
+        "type": "zoomin",
+        "duree": 0.25
+      }
+    },
+    {
+      "id": "p7",
+      "texte": "On December 5th, it touched down and scooped up some dust.",
+      "mots_cles": [
+        "dust"
+      ],
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      },
+      "dit": "On December fifth, it touched down and scooped up some dust."
+    },
+    {
+      "id": "p8",
+      "texte": "In late 2027, that dust lands on Earth. And we'll finally know what this quasi-moon is.",
+      "mots_cles": [
+        "2027",
+        "quasi-moon"
+      ],
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      },
+      "dit": "In late twenty twenty-seven, that dust lands on Earth. And we'll finally know what this quasi-moon is."
+    }
+  ],
+  "sons": [
+    {
+      "plan": "p1",
+      "a": 0.1,
+      "son": "pop"
+    },
+    {
+      "plan": "p1",
+      "a": 0.62,
+      "son": "craquement"
+    },
+    {
+      "plan": "p2",
+      "a": 0.42,
+      "son": "pop"
+    },
+    {
+      "plan": "p2",
+      "a": 0.65,
+      "son": "pop"
+    },
+    {
+      "plan": "p4",
+      "a": 0.24,
+      "son": "boum"
+    },
+    {
+      "plan": "p4",
+      "a": 0.62,
+      "son": "pop"
+    },
+    {
+      "plan": "p5",
+      "a": 0.0,
+      "son": "fusee"
+    },
+    {
+      "plan": "p6",
+      "a": 0.3,
+      "son": "pop"
+    },
+    {
+      "plan": "p6",
+      "a": 0.75,
+      "son": "pop"
+    },
+    {
+      "plan": "p7",
+      "a": 0.58,
+      "son": "craquement"
+    },
+    {
+      "plan": "p7",
+      "a": 0.6,
+      "son": "pop"
+    },
+    {
+      "plan": "p8",
+      "a": 0.0,
+      "son": "souffle"
+    },
+    {
+      "plan": "p8",
+      "a": 0.12,
+      "son": "pop"
+    },
+    {
+      "plan": "p8",
+      "a": 0.55,
+      "son": "pop"
+    }
+  ],
+  "description": "A probe just grabbed a piece of Earth's quasi-moon. 🌍🪨 Kamoʻoalewa is a rock about 20 m long that circles the Sun right next to Earth. It might be a chunk of our Moon, or just an asteroid. China's Tianwen-2 sampled it on December 5, 2026, and the dust lands on Earth in late 2027.\n\nScience news explained on NovaSTEM, the free Android app for the latest discoveries (search \"NovaSTEM\" on Google Play).\n\n#space #asteroid #science #shorts"
+}
