@@ -1004,5 +1004,117 @@
   "avant": "La liste définitive des plateformes n'est pas encore connue, donc le nombre exact de services concernés reste incertain.",
   "apres": "La liste définitive des plateformes n'est pas encore connue, et les textes doivent encore être votés par le Parlement début 2027.",
   "fait": true
+ },
+ {
+  "date": "2026-12-10",
+  "table": "advances",
+  "raison": "Quantique : les 121° sont l'angle entre les deux vecteurs de Bloch (idéal 180°), pas un angle de polarisation ; contradiction avec « idéalement à angle droit » (https://arxiv.org/html/2504.13047v1)",
+  "avant": "Angle entre les deux états de polarisation des photons, selon le côté par lequel passe l'électron",
+  "apres": "Écart mesuré entre les deux polarisations des photons, sur une échelle où 180° voudrait dire deux états parfaitement distincts",
+  "fait": false
+ },
+ {
+  "date": "2026-12-10",
+  "table": "advances",
+  "raison": "Quantique : clarté (jargon « cohérent », « purs », « orthogonaux »)",
+  "avant": "Ils obtiennent ainsi un état qui n'est jamais parfait : le faisceau n'est pas totalement cohérent et les photons ne sont pas toujours purs ni orthogonaux.",
+  "apres": "L'état mesuré n'est pas parfait : les ondes du faisceau d'électrons ne restent pas toutes en phase, et les deux polarisations ne sont pas complètement distinctes.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-10",
+  "table": "advances",
+  "raison": "Quantique : clarté (« état joint »)",
+  "avant": "Les chercheurs reconstruisent l'état joint",
+  "apres": "Les chercheurs reconstruisent l'état commun aux deux particules",
+  "fait": false
+ },
+ {
+  "date": "2026-12-10",
+  "table": "advances",
+  "raison": "Quantique : équipe et lieu absents ; en-tête de la prépublication (https://arxiv.org/html/2504.13047v1)",
+  "avant": "Dans un microscope électronique, un électron et le photon qu'il émet",
+  "apres": "Dans un microscope électronique de l'université de Göttingen et de l'institut Max Planck, en Allemagne, un électron et le photon qu'il émet",
+  "fait": false
+ },
+ {
+  "date": "2026-12-10",
+  "table": "advances",
+  "raison": "Neuralink : le chapô laissait croire que le bras faisait partie de l'essai pivot ; LINK = contrôle d'appareils numériques chez des malades de la SLA (Interesting Engineering 25/11/2026), bras = étude de faisabilité CONVOY (pharmaphorum 28/11/2024)",
+  "avant": "L'entreprise annonce un essai pivot autorisé par la FDA, l'agence sanitaire américaine.",
+  "apres": "Le bras reste testé dans une petite étude exploratoire : l'essai pivot LINK, autorisé fin novembre par la FDA (l'agence sanitaire américaine), porte sur le contrôle d'appareils numériques.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-10",
+  "table": "advances",
+  "raison": "Neuralink : même confusion bras / essai pivot (pharmaphorum ; Interesting Engineering)",
+  "avant": "Cette étape reste précoce, et les résultats de l'essai pivot LINK ne sont pas encore connus.",
+  "apres": "Le bras est testé dans l'étude exploratoire CONVOY, pas dans l'essai pivot LINK : son usage à grande échelle n'est pas encore évalué.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-10",
+  "table": "advances",
+  "raison": "Éléphant : titre au présent pour un fait vieux de 2,6 millions d'années",
+  "avant": "Archéologie : des hominines découpent un éléphant il y a 2,6 millions d'années",
+  "apres": "Archéologie : des hominines ont découpé un éléphant il y a 2,6 millions d'années",
+  "fait": false
+ },
+ {
+  "date": "2026-12-10",
+  "table": "advances",
+  "raison": "Éléphant : jargon « hominines » non expliqué",
+  "avant": "des hominines ont découpé un éléphant adulte",
+  "apres": "des hominines (la lignée humaine et ses proches cousins) ont découpé un éléphant adulte",
+  "fait": false
+ },
+ {
+  "date": "2026-12-10",
+  "table": "advances",
+  "raison": "Nexo : la limite mélangeait les trois voitures (1 468,95 / 1 447,74 / 1 411,58 km) et une BMW sans rapport (communiqué Hyundai 09/12/2026 ; Electrek)",
+  "avant": "Le trajet a été réalisé avec trois exemplaires de série, ravitaillés à une station ordinaire ; la BMW iX5 Hydrogen, annoncée avec 750 km WLTP, n'est pas encore sortie.",
+  "apres": "Trois Nexo de série ont fait le trajet et seule la meilleure, à 1 468,95 km, compte pour le record ; une conduite de record ne reflète pas l'usage de tous les jours.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-10",
+  "table": "upcoming_events",
+  "raison": "Vega-C : c'est Avio qui exploite le lancement, pas l'ESA (The Space Devs)",
+  "avant": "L'Agence spatiale européenne doit lancer depuis Kourou la fusée Vega-C. Elle emportera le premier lot de la constellation IRIDE : six satellites d'observation de la Terre.",
+  "apres": "La fusée européenne Vega-C, exploitée par l'italien Avio, doit décoller de Kourou avec le premier lot de la constellation IRIDE : six satellites d'observation de la Terre.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-10",
+  "table": "upcoming_events",
+  "raison": "Vega-C : IRIDE = programme du gouvernement italien mis en œuvre par l'ESA avec l'ASI (esa.int, Introducing IRIDE) ; pas de tir ELV, ex-zone Ariane 1 (The Space Devs)",
+  "avant": "La constellation IRIDE est portée par l'Agence spatiale européenne, et la Vega-C est fournie par Avio S.p.A. Le décollage doit avoir lieu depuis la zone de lancement Ariane du Centre spatial guyanais.",
+  "apres": "IRIDE est un programme italien d'observation de la Terre, mené par l'Agence spatiale européenne avec l'agence spatiale italienne. La Vega-C est construite et exploitée par l'entreprise italienne Avio. Elle décollera du pas de tir Vega du Centre spatial guyanais.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-10",
+  "table": "upcoming_events",
+  "raison": "Vega-C : la limite citait l'ancienne date (31/12) alors que la carte annonce le 23/12 ; satellites arrivés en retard (spacelaunchschedule.com)",
+  "avant": "La date du 31 décembre 2026 n'est encore qu'une estimation : le lancement peut être décalé.",
+  "apres": "La date du 23 décembre 2026 n'est pas encore confirmée : les satellites sont arrivés en retard en Guyane et le lancement peut être décalé.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-10",
+  "table": "upcoming_events",
+  "raison": "Vega-C : IRIDE est italienne (esa.int)",
+  "avant": "C'est le premier lancement dédié à cette constellation européenne, avec une fusée d'Europe.",
+  "apres": "C'est le premier lancement dédié à IRIDE, la constellation d'observation de la Terre de l'Italie, sur une fusée européenne.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-10",
+  "table": "upcoming_events",
+  "raison": "Vega-C : titre inexact (constellation italienne)",
+  "avant": "Fusées : l'Europe lance une constellation d'observation de la Terre",
+  "apres": "Fusées : la Vega-C européenne lance la constellation italienne IRIDE",
+  "fait": false
  }
 ]
