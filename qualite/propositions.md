@@ -2,6 +2,18 @@
 
 ## Corrections majeures à demander à Maxime
 
+- **nouveau (10/12 soir)** — **Titre avec un chiffre qui n'est nulle part dans la fiche** (erreur de fond publiée) :
+  « Géologie : un robot filme des éruptions explosives à plus de 10 000 m » alors que les roches sont à 6 148 m (la
+  fiche ne contenait que « 6 500 m » et « 11 000 m »). Corrigé ce soir à la main. Idée gratuite (programme, sans ligne
+  de consigne, ~6 lignes) : à la relecture, si un nombre du titre n'apparaît ni dans les blocs ni dans le texte source,
+  garder le titre précédent et le signaler dans le journal. Le plafond de 2 corrections était atteint ce soir : à faire
+  au prochain passage si Maxime n'y voit pas d'objection (c'est une correction mineure).
+
+- **nouveau (10/12 soir)** — **Statut « reporté » d'une carte impossible à corriger après coup** : la fausse alerte des
+  Game Awards (corrigée dans le programme ce soir) a laissé la carte au statut « reporté ». `corriger_cartes.py` ne sait
+  remplacer que des textes. Idée gratuite : accepter dans `corrections_texte.json` une entrée
+  `{"table": "upcoming_events", "statut_prevu": "<id>"}` qui remet le statut à « prévu ». Petit ajout au workflow gratuit.
+
 - **nouveau (08/12 soir)** — **Accès au repo privé `novastem-suivi` manquant pour la tâche programmée** : l'agent y copie
   bien les textes sources lus (« 4 sources copiées » dans son journal), mais la tâche de suivi qualité reçoit
   « GitHub access to this repository is not enabled for this session » et ne peut pas l'ouvrir. Conséquence : la

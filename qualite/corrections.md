@@ -245,3 +245,16 @@ refusé à la tâche ce soir (voir propositions).
 | Hyundai Nexo : limite confuse (trois voitures, BMW sans rapport) | `corrections_texte.json` (1 entrée), d'après le communiqué Hyundai du 09/12/2026 | appliqué (1/1) |
 | Carte Vega-C IRIDE : ESA donnée comme lanceur (Avio), IRIDE dite européenne (programme italien), « zone Ariane », limite avec l'ancienne date | `corrections_texte.json` (5 entrées, dont le titre), d'après The Space Devs, esa.int et spacelaunchschedule.com | appliqué (5/5) |
 | Effet des 2 corrections du 09/12 soir (DOI dans l'alerte « étude ancienne » ; mots de résumé ignorés par le filtre des doublons) | — | 1er passage : aucun sujet ancien publié, aucun faux doublon du passage (=, à confirmer) |
+
+## 10/12/2026 · soir (suivi automatique)
+
+| Défaut visé | Correction | Effet mesuré |
+|---|---|---|
+| **Fosse des Mariannes : erreur de fond** — titre « un robot filme des éruptions explosives à plus de 10 000 m » (roches trouvées à 6 148 m sur les parois, aucune éruption filmée), « au fond de la fosse », 300 km au lieu de 550 km, mécanismes est/ouest mal rendus | `corrections_texte.json` (5 entrées, dont le titre), d'après Live Science, Interesting Engineering et Star-Advertiser (Reuters) | appliqué (5/5) |
+| Lunettes Gemini : conversions en euros fausses (« 395 à 495 dollars (environ 420 €) »), question mal formée, comparaison Meta floue, pas d'écran non dit | `corrections_texte.json` (5 entrées), d'après 9to5Google, FourWeekMBA, Digital Trends, KultureGeek | appliqué (5/5) |
+| AlphaFold Kinome : « à Londres » introuvable, entrées du modèle inexactes (il modélise en 3D kinase + protéine + cofacteurs), aucun chiffre, aucune limite | `corrections_texte.json` (4 entrées), d'après EMBL-EBI (10/12) et hol.org | appliqué (4/4) |
+| Embryons de souris : « en Chine, puis aux États-Unis » confus, question sans rapport avec la réponse, « prépublication » non expliqué | `corrections_texte.json` (3 entrées), d'après STAT (10/12) | appliqué (3/3) |
+| Carte Game Awards : limite « heure inconnue » alors que la carte la donne, phrase répétée, heure et lieu absents du chapô | `corrections_texte.json` (3 entrées), d'après Gfinity, Digital Citizen, thegameawards.com | appliqué (3/3) |
+| **Fausse alerte « reporté »** : une carte sans heure (Game Awards, 10/12) reçoit 01:30 heure de Paris, donc le 11/12 → statut « reporté » et notification de report envoyée aux abonnés alors que rien n'a bougé | Programme : `a_venir._changement` — si l'ancienne carte n'avait pas d'heure et que la nouvelle date est le lendemain, ce n'est pas un report (5 lignes). Vérification verte | à mesurer : aucune notification « reporté » sans vrai report |
+| **Conversion en euros d'une fourchette** : seule la borne haute était convertie (« de 395 à 495 dollars (environ 420 €) ») | Programme : `redaction.euros` — une fourchette « de X à Y » / « entre X et Y » est convertie sur ses deux bornes (« environ 340 à 420 € »). 8 lignes, aucune ligne de consigne. Vérification verte | à mesurer |
+| Effet des corrections précédentes | — | aucun sujet ancien signalé à tort, aucun faux doublon (=) ; 1 sujet de 17 jours publié sans alerte (Mariannes, ScienceDaily du 08/12 sur une étude du 23/11 : la source ne date pas l'étude, l'alerte ne pouvait pas la voir) |

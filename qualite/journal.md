@@ -1,5 +1,49 @@
 # Journal qualité (un passage par section, le plus récent en haut)
 
+## 10/12/2026 · soir (18h20)
+
+- Run 48602732111 (succès, 18 min) · **4 fiches** (2 Sciences : embryons de souris hors de l'utérus 2★, éruptions
+  explosives de la fosse des Mariannes 2★ ; 2 Technologies : AlphaFold Kinome 2★, lunettes Gemini de Google 1★),
+  1 ignorée (« none » : GTA 6, rumeurs), 1 doublon du passage (AlphaFold Kinome, 2e article), 0 erreur · en attente :
+  accélérateur HIAF (article trop court), planète naine repérée avec l'aide d'une IA (version lisible attendue) ·
+  À venir : 0 nouvelle carte (8 cette semaine, plafond atteint), 1 carte mise à jour (Game Awards : heure + 2 sources)
+  · coût **0,0536 $** (normal). Budget de décembre : **1,12 $** sur 2,30 $ (rythme visé 0,72 $ : toujours au-dessus,
+  déjà en propositions). Injoignables : Keck, Copenhague, BMJ. 4 notifications. Image : **0 sur 4**.
+- **Vérification sur les sources (priorité n° 1)** : 4 fiches sur 4 et la carte Game Awards cherchées sur le web ;
+  **4 recoupées** (Mariannes : Live Science + Interesting Engineering + Star-Advertiser/Reuters ; lunettes : 9to5Google +
+  FourWeekMBA + Digital Trends + KultureGeek ; AlphaFold Kinome : EMBL-EBI + hol.org + Wisevoter, article de Nature
+  illisible ; Game Awards : thegameawards.com + Gfinity + Digital Citizen), **1 vérifiée sur une source** (embryons :
+  STAT lisible en partie, payant ensuite ; deux autres sites ne font que reprendre STAT ; bioRxiv illisible). Repo privé
+  `novastem-suivi` toujours inaccessible à cette tâche (déjà en propositions). **20 corrections de texte** écrites et
+  **appliquées** par le workflow gratuit `corriger-cartes` (run 48611224782, 20 sur 20, aucune introuvable).
+- **Erreur de fond trouvée et corrigée** : fiche **Mariannes**, titre « un robot filme des éruptions explosives à plus
+  de 10 000 m » : les roches ont été trouvées à **6 148 m**, sur les parois de la fosse (le robot ne descend pas
+  au-delà de 6 500 m), et aucune éruption n'a été filmée ; « au fond de la fosse », « 300 km » (550 km) et les deux
+  mécanismes d'étirement étaient faux aussi. Titre devenu « des traces d'éruptions explosives trouvées à 6 148 m de
+  fond ». La notification de 18h37 portait l'ancien titre (impossible à rattraper). Autres erreurs corrigées :
+  **lunettes** : conversions en euros fausses (« de 395 à 495 dollars (environ 420 €) » : bug du programme, voir plus
+  bas), question mal formée, pas d'écran non dit ; **AlphaFold** : « à Londres » introuvable, fonctionnement inexact,
+  chiffres et limite (modèle non diffusé) ajoutés ; **embryons** : phrase « en Chine, puis aux États-Unis » confuse,
+  question sans rapport ; **Game Awards** : limite « heure inconnue » alors que la carte la donne, heure (2 h à Paris)
+  et lieu ajoutés.
+- Fiches (notées telles que publiées, avant correction) : moyenne **6,44/10** (7,5 · 7,0 · 6,25 · 5,0), contre 7,5 ce
+  matin ; moyenne glissante sur 6 passages : **7,09** (Exactitude 1,96 · Clarté 1,41 · Questions 1,31 · Chiffres 0,65 ·
+  Limites 0,48 · Économie 0,88 · Titre 0,42). Meilleure : embryons (7,5). Moins bonne : Mariannes (5,0, erreur de fond
+  dans le titre). Carte Game Awards : 5,75.
+- Défauts : **titre avec un chiffre absent de la fiche** (nouveau, grave : « 10 000 m » inventé à partir de la profondeur
+  de la fosse → propositions, petit filtre gratuit décrit) ; **limites faibles** (récurrent : 1 seule limite sur 3
+  fiches, aucune sur AlphaFold ; 0,48 en glissante) ; **questions qui ne collent pas à la réponse** (2 cas ce soir) ;
+  **sujet ancien** (Mariannes : étude du 23/11, ScienceDaily du 08/12 sans date d'étude, l'alerte ne pouvait pas la voir).
+- **Fausse alerte « reporté »** : la carte Game Awards n'avait pas d'heure ; le passage lui a donné 01:30 heure de Paris,
+  soit le 11/12 : le programme a pris ça pour un report, a mis le statut « reporté » et a envoyé une notification de
+  report aux abonnés. La correction de texte ne peut pas changer ce statut ; la soirée a lieu cette nuit, la carte
+  passera d'elle-même.
+- Taille des consignes : inchangée (21 023 · 3 364 · 4 472 · 1 215 car.) ; croissance nette 0.
+- Fait : 20 corrections de texte appliquées ; **2 corrections du programme** (vérification verte, fusion squash) :
+  `a_venir._changement` (une heure ajoutée qui fait passer au lendemain en France n'est plus un report) et
+  `redaction.euros` (une fourchette de prix est convertie sur ses deux bornes). Branche `verif/qualite-2026-12-10-soir`
+  non supprimée sur GitHub (suppression refusée par le proxy de la tâche, comme les branches `verif/` précédentes).
+
 ## 10/12/2026 · matin (8h20)
 
 - Run 48494799426 (succès, 11 min) · **4 fiches** (2 Sciences : électron et photon intriqués 3★, éléphant découpé il y a
