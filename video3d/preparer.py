@@ -23,6 +23,43 @@ def norm(m):
     return re.sub(r"[^a-z0-9.]", "", m.replace("’", "'").replace("'", ""))
 
 
+def aligner(attendus, entendus):
+    """10/12 : alignement robuste (difflib). Les mots reconnus tels quels servent d'ancres ; entre deux ancres,
+    les mots attendus sont répartis sur le temps des mots entendus, au prorata de leur longueur.
+    (L'ancienne méthode « mot suivant » dérivait de plusieurs secondes en français.)"""
+    import difflib
+    a = [norm(m) for _, m in attendus]
+    b = [norm(w) for w, _, _ in entendus]
+    sm = difflib.SequenceMatcher(None, a, b, autojunk=False)
+    res = [None] * len(a)
+    for i, j, n in sm.get_matching_blocks():
+        for k in range(n):
+            _, d, f = entendus[j + k]
+            res[i + k] = (d, f, True)
+    # trous : mots attendus non reconnus
+    i = 0
+    while i < len(a):
+        if res[i] is not None:
+            i += 1
+            continue
+        k = i
+        while k < len(a) and res[k] is None:
+            k += 1
+        t0 = res[i - 1][1] if i > 0 else (entendus[0][1] if entendus else 0.0)
+        t1 = res[k][0] if k < len(a) else (entendus[-1][2] if entendus else t0 + 0.4 * (k - i))
+        if t1 <= t0:
+            t1 = t0 + 0.25 * (k - i)
+        poids = [max(2, len(a[q])) for q in range(i, k)]
+        tot, cum = sum(poids), 0
+        for q, w in zip(range(i, k), poids):
+            d = t0 + (t1 - t0) * cum / tot
+            cum += w
+            res[q] = (d, t0 + (t1 - t0) * cum / tot, False)
+        i = k
+    return [{"plan": pl, "mot": m, "debut": round(d, 3), "fin": round(f, 3), "sur": sur}
+            for (pl, m), (d, f, sur) in zip(attendus, res)]
+
+
 def main():
     """Deux temps, lancés dans deux environnements Python séparés (leurs dépendances se gênent) :
     --etape voix  (moteur de voix)  puis  --etape caler  (Whisper)."""
@@ -49,33 +86,27 @@ def main():
         os.system(f'ffmpeg -y -v error -i "{brute}" -af "adelay={int(AVANT * 1000)}:all=1" "{voix}"')
         return
 
-    # calage : Whisper donne l'heure de chaque mot prononcé
+    # calage : Whisper donne l'heure de chaque mot prononcé (le texte lu lui est soufflé pour mieux reconnaître les mots)
     from faster_whisper import WhisperModel
     modele = WhisperModel("small.en" if langue == "en" else "small", device="cpu", compute_type="int8")
-    segs, _ = modele.transcribe(voix, word_timestamps=True, language=langue)
-    entendus = [(w.word.strip(), w.start, w.end) for s in segs for w in s.words]
+    souffle = " ".join(p.get("dit", p["texte"]) for p in sc["plans"])
+    import subprocess
+    import numpy as np
+    pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", voix, "-f", "s16le", "-ac", "1", "-ar", "16000", "-"],
+                         capture_output=True, check=True).stdout                # décodage sûr, quelle que soit la version d'av
+    audio = np.frombuffer(pcm, np.int16).astype(np.float32) / 32768
+    segs, _ = modele.transcribe(audio, word_timestamps=True, language=langue, initial_prompt=souffle)
+    entendus = [(w.word.strip(), w.start, w.end) for s in segs for w in s.words if norm(w.word)]
 
-    # mots attendus, plan par plan, alignés sur les mots entendus (ordre conservé)
+    # mots attendus (ceux des sous-titres), plan par plan
     attendus = []
     for p in sc["plans"]:
         for m in p["texte"].replace("…", " ").split():
             if norm(m):
                 attendus.append((p["id"], m))
-    mots, j = [], 0
-    for (plan, m) in attendus:
-        cible = norm(m)
-        k = j
-        while k < min(len(entendus), j + 4) and norm(entendus[k][0]) != cible:
-            k += 1
-        if k < len(entendus) and k < j + 4 and norm(entendus[k][0]) == cible:
-            j = k
-        if j < len(entendus):
-            _, d, f = entendus[j]
-            mots.append({"plan": plan, "mot": m, "debut": round(d, 3), "fin": round(f, 3)})
-            j += 1
-        else:                                   # sécurité : mot non entendu → collé au précédent
-            d = mots[-1]["fin"] if mots else 0
-            mots.append({"plan": plan, "mot": m, "debut": d, "fin": d + 0.2})
+    mots = aligner(attendus, entendus)
+    ok = sum(1 for m in mots if m.get("sur"))
+    print(f"Calage : {ok}/{len(mots)} mots reconnus tels quels, les autres placés entre eux")
     # bornes des plans : du premier mot du plan au premier mot du suivant
     ids = [p["id"] for p in sc["plans"]]
     debuts = {}

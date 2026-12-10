@@ -25,6 +25,21 @@ CANDIDATS = [
 ]
 
 
+def _controler(liste, langue):
+    """Scores de Whisper pour chaque fichier (1.0 partout si Whisper n'est pas installé à côté)."""
+    import json
+    py = "/tmp/fw/bin/python"
+    if not os.path.exists(py):
+        return {}
+    f = os.path.join(os.path.dirname(liste[0]["wav"]), "controle.json")
+    json.dump([{"wav": e["wav"], "texte": e["texte"]} for e in liste], open(f, "w", encoding="utf-8"), ensure_ascii=False)
+    ici = os.path.dirname(os.path.abspath(__file__))
+    r = subprocess.run([py, os.path.join(ici, "controle_voix.py"), "--langue", langue, "--liste", f])
+    if r.returncode:
+        return {}
+    return {e["wav"]: e["score"] for e in json.load(open(f, encoding="utf-8"))}
+
+
 def lire(moteur: str, texte: str, sortie: str, langue: str = "en") -> None:
     nom, _, param = moteur.partition(":")
     if nom == "edge":
@@ -45,16 +60,41 @@ def lire(moteur: str, texte: str, sortie: str, langue: str = "en") -> None:
             else:                        # 10/12 : modèle multilingue (français, etc.), même famille de voix
                 from chatterbox.mtl_tts import ChatterboxMultilingualTTS
                 _CB = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
-        torch.manual_seed(7)
         phrases = [p.strip() for p in re.split(r"(?<=[.!?…])\s+", texte) if p.strip()]
-        morceaux = []
-        for ph in phrases:
+
+        def generer(ph, graine):
+            torch.manual_seed(graine)
             if langue == "en":
-                w = _CB.generate(ph, exaggeration=float(param or 0.55), cfg_weight=0.45)
-            else:
-                w = _CB.generate(ph, language_id=langue, exaggeration=float(param or 0.55), cfg_weight=0.45)
-            morceaux += [w, torch.zeros(1, int(_CB.sr * (0.08 if ph.endswith("…") else 0.14)))]
-        torchaudio.save(sortie, torch.cat(morceaux, dim=1), _CB.sr)
+                return _CB.generate(ph, exaggeration=float(param or 0.55), cfg_weight=0.45)
+            return _CB.generate(ph, language_id=langue, exaggeration=float(param or 0.55), cfg_weight=0.45)
+
+        # 10/12 : chaque phrase est réécoutée par Whisper (controle_voix.py) ; une phrase où le modèle « délire »
+        # (mots inventés, phrase qui continue, mot mal dit) ou trop longue est regénérée avec une autre graine.
+        dossier = os.path.dirname(os.path.abspath(sortie))
+        meilleures = {}                                   # i -> (score, onde)
+        for tour in range(5):
+            a_faire = [i for i in range(len(phrases)) if meilleures.get(i, (0,))[0] < 0.88]
+            if not a_faire:
+                break
+            liste = []
+            for i in a_faire:
+                w = generer(phrases[i], 7 + 31 * tour)
+                f = os.path.join(dossier, f"phrase_{i:02d}_{tour}.wav")
+                torchaudio.save(f, w, _CB.sr)
+                liste.append({"i": i, "wav": f, "texte": phrases[i], "duree": w.shape[1] / _CB.sr, "onde": None})
+            scores = _controler(liste, langue)
+            for e, w_i in zip(liste, a_faire):
+                trop_long = e["duree"] > len(phrases[w_i]) / 11 + 1.2
+                sc = scores.get(e["wav"], 1.0) - (0.5 if trop_long else 0)
+                print(f"  phrase {w_i + 1}, essai {tour + 1} : score {sc:.2f} ({e['duree']:.1f} s)")
+                if w_i not in meilleures or sc > meilleures[w_i][0]:
+                    meilleures[w_i] = (sc, e["wav"])
+        morceaux = []
+        for i, ph in enumerate(phrases):
+            w, sr = torchaudio.load(meilleures[i][1])
+            morceaux += [w, torch.zeros(1, int(sr * (0.08 if ph.endswith("…") else 0.14)))]
+        print("Voix : scores retenus", [round(meilleures[i][0], 2) for i in range(len(phrases))])
+        torchaudio.save(sortie, torch.cat(morceaux, dim=1), sr)
     elif nom == "kokoro":
         import soundfile as sf
         from kokoro_onnx import Kokoro

@@ -25,7 +25,8 @@
       "mots_cles": [
         "sonde",
         "quasi-lune"
-      ]
+      ],
+      "dit": "Une sonde vient de prélever un bout de la kazi-lune de la Terre."
     },
     {
       "id": "p2",
@@ -108,7 +109,7 @@
         "type": "fade",
         "duree": 0.2
       },
-      "dit": "Fin deux mille vingt-sept, cette poussière arrive sur Terre. Et on saura enfin ce qu'est vraiment cette quasi-lune."
+      "dit": "Fin deux mille vingt-sept, cette poussière arrive sur Terre. Et on saura enfin ce qu'est vraiment cette kazi-lune."
     }
   ],
   "sons": [

@@ -60,7 +60,7 @@ jobs:
   preparer:
     if: github.event.inputs.etape == 'complet'
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 80
     outputs:
       morceaux: ${{ steps.m.outputs.morceaux }}
       moteur: ${{ steps.m.outputs.moteur }}
@@ -85,7 +85,7 @@ jobs:
           fi
           python -m venv /tmp/fw && /tmp/fw/bin/pip install -q faster-whisper
       - name: Voix
-        timeout-minutes: 20
+        timeout-minutes: 55
         working-directory: video3d
         run: python preparer.py --etape voix --projet "$PROJET" --voix "${{ github.event.inputs.voix }}" --sortie sorties
       - name: Calage des mots
