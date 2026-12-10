@@ -1116,5 +1116,165 @@
   "avant": "Fusées : l'Europe lance une constellation d'observation de la Terre",
   "apres": "Fusées : la Vega-C européenne lance la constellation italienne IRIDE",
   "fait": true
+ },
+ {
+  "date": "2026-12-10",
+  "table": "advances",
+  "raison": "Embryons : formulation confuse (« puis ») et stade précisé : de la fécondation au début de la formation des organes (STAT, 10/12 ; The Catalyst Brief)",
+  "avant": "Deux équipes, en Chine, puis aux États-Unis et en Israël, ont fait se développer des embryons de souris entièrement hors de l'utérus jusqu'à la formation des organes.",
+  "apres": "Deux équipes, l'une en Chine, l'autre aux États-Unis et en Israël, ont fait se développer des embryons de souris entièrement hors de l'utérus, de la fécondation jusqu'au début de la formation des organes.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-10",
+  "table": "advances",
+  "raison": "Embryons : la question ne correspondait pas à la réponse (durée de gestation, stade atteint)",
+  "avant": "Par rapport à une grossesse normale, que change cette culture ?",
+  "apres": "Jusqu'où ces embryons se sont-ils développés ?",
+  "fait": false
+ },
+ {
+  "date": "2026-12-10",
+  "table": "advances",
+  "raison": "Embryons : « prépublication » expliqué (STAT : pair of preprints posted to bioRxiv)",
+  "avant": "Les résultats sont des prépublications sur bioRxiv et portent sur des embryons de souris, pas d'humains.",
+  "apres": "Les résultats sont des prépublications sur bioRxiv, pas encore relues par d'autres chercheurs, et portent sur des embryons de souris, pas d'humains.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-10",
+  "table": "advances",
+  "raison": "AlphaFold Kinome : « à Londres » introuvable dans les sources (EMBL-EBI, hol.org, Wisevoter : publication en ligne le 10/12)",
+  "avant": "Google DeepMind a dévoilé à Londres AlphaFold Kinome",
+  "apres": "Google DeepMind a dévoilé le 10 décembre AlphaFold Kinome",
+  "fait": false
+ },
+ {
+  "date": "2026-12-10",
+  "table": "advances",
+  "raison": "AlphaFold Kinome : phrase vague remplacée par les chiffres clés (plus de 150 millions de prédictions, 6 espèces : EMBL-EBI 10/12 + hol.org)",
+  "avant": "Ce travail, non encore relu par d'autres chercheurs, pourrait compléter le schéma des connexions moléculaires.",
+  "apres": "Ce travail, non encore relu par d'autres chercheurs, livre plus de 150 millions de prédictions pour six espèces, dont l'humain et la souris.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-10",
+  "table": "advances",
+  "raison": "AlphaFold Kinome : le modèle ne lit pas que les séquences, il modélise en 3D kinase, protéine entière et cofacteurs avec AlphaFold 3 (EMBL-EBI : Mg2+ et ADP ; hol.org)",
+  "avant": "Il n'utilise que les séquences d'acides aminés des protéines et les sites déjà connus comme modifiés.",
+  "apres": "Il s'appuie sur AlphaFold 3 et modélise ensemble, en 3D, la kinase, la protéine cible entière et les petites molécules nécessaires à la réaction.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-10",
+  "table": "advances",
+  "raison": "AlphaFold Kinome : limite réelle ajoutée, seules les prédictions sont publiées, pas le modèle (EMBL-EBI : base AlphaFold, CC BY-NC ; hol.org : poids et code gardés)",
+  "avant": "Le modèle n'est présenté que comme une composante possible d'une future cellule virtuelle.",
+  "apres": "Le modèle n'est présenté que comme une étape vers une future cellule virtuelle. Seules ses prédictions sont publiées, dans la base AlphaFold, gratuites pour la recherche non commerciale : le modèle lui-même n'est pas diffusé.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-10",
+  "table": "advances",
+  "raison": "Lunettes Gemini : précision utile, pas d'écran (FourWeekMBA, 9to5Google)",
+  "avant": "conçues avec Samsung et deux marques de montures.",
+  "apres": "conçues avec Samsung et deux marques de montures. Elles n'ont pas d'écran : l'assistant répond par de petits haut-parleurs.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-10",
+  "table": "advances",
+  "raison": "Lunettes Gemini : question mal formée",
+  "avant": "Que change-t-on face aux lunettes Meta déjà vendues en France ?",
+  "apres": "Qu'est-ce qui les distingue des lunettes Meta vendues en France ?",
+  "fait": false
+ },
+ {
+  "date": "2026-12-10",
+  "table": "advances",
+  "raison": "Lunettes Gemini : comparaison clarifiée, caméra 12 Mpx et masquage des visages (9to5Google, Digital Trends ; Ray-Ban Meta Audio 349 € : KultureGeek, Mac4Ever)",
+  "avant": "Les Ray-Ban Meta Audio, sans caméra, coûtent à partir de 349 euros. Les lunettes Google ont une caméra, et les visages des passants y sont masqués avant analyse, selon Google.",
+  "apres": "En France, Meta vend notamment les Ray-Ban Meta Audio, sans caméra, à partir de 349 euros. Les lunettes de Google ont, elles, une caméra de 12 mégapixels ; selon Google, les visages des passants sont masqués avant que Gemini analyse l'image.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-10",
+  "table": "advances",
+  "raison": "Lunettes Gemini : conversions en euros fausses (395 $ ≈ 340 €, pas 420 €) et contradictoires ; prix en dollars confirmés (9to5Google, FourWeekMBA)",
+  "avant": "Chez Warby Parker, les montures coûtent de 395 à 495 dollars (environ 420 €), verres correcteurs compris ; chez Gentle Monster, de 449 à 489 dollars (environ 420 €), jusqu'à 549 dollars (environ 470 €) avec verres correcteurs.",
+  "apres": "Chez Warby Parker, elles coûtent de 395 à 495 dollars, verres correcteurs compris ; chez Gentle Monster, de 449 à 489 dollars, et jusqu'à 549 dollars avec verres correcteurs.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-10",
+  "table": "advances",
+  "raison": "Lunettes Gemini : date de mise en vente (10/12, FourWeekMBA + 9to5Google)",
+  "avant": "Elles se vendent en ligne ou en boutique chez Gentle Monster et Warby Parker.",
+  "apres": "Depuis le 10 décembre, elles se vendent en ligne ou en boutique chez Gentle Monster et Warby Parker.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-10",
+  "table": "advances",
+  "raison": "Mariannes : ERREUR DE FOND, les roches sont à 6 148 m (sur les parois), pas à plus de 10 000 m, et aucune éruption n'a été filmée (Live Science, Interesting Engineering, Star-Advertiser/Reuters)",
+  "avant": "Géologie : un robot filme des éruptions explosives à plus de 10 000 m",
+  "apres": "Géologie : des traces d'éruptions explosives trouvées à 6 148 m de fond",
+  "fait": false
+ },
+ {
+  "date": "2026-12-10",
+  "table": "advances",
+  "raison": "Mariannes : pas « au fond » de la fosse mais sur ses parois à 6 148 m ; record = roches pyroclastiques les plus profondes décrites dans l'océan (citation de R. Stern, Interesting Engineering ; Live Science)",
+  "avant": "Au fond de la fosse des Mariannes, un robot sous-marin a trouvé des roches issues d'éruptions explosives, les plus profondes jamais documentées sous l'océan.",
+  "apres": "Sur les parois de la fosse des Mariannes, à 6 148 m de profondeur, un robot sous-marin a trouvé des roches issues d'éruptions explosives : les plus profondes de ce type jamais décrites dans l'océan.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-10",
+  "table": "advances",
+  "raison": "Mariannes : 550 km de zone parcourue, pas 300 (Interesting Engineering : 550 km ; Star-Advertiser : 340 miles)",
+  "avant": "lors de sept plongées couvrant environ 300 km de la zone d'avant-arc",
+  "apres": "lors de sept plongées le long d'environ 550 km de la zone d'avant-arc",
+  "fait": false
+ },
+ {
+  "date": "2026-12-10",
+  "table": "advances",
+  "raison": "Mariannes : mécanismes mal rendus (est : croûte écartée mécaniquement ; ouest : éruptions qui l'élargissent) et chercheur présenté (Live Science, Interesting Engineering)",
+  "avant": "Pour Stern, la zone s'élargit d'est en ouest, mais deux mécanismes diffèrent : à l'est, des roches anciennes étirées, à l'ouest, du magma qui pourrait ajouter de la matière.",
+  "apres": "Pour le géologue Robert Stern (université du Texas à Dallas), qui dirige l'étude, le fond s'étire de deux façons : à l'est, la croûte est simplement écartée ; à l'ouest, ce sont des éruptions volcaniques qui l'élargissent.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-10",
+  "table": "advances",
+  "raison": "Mariannes : question plus claire",
+  "avant": "Que propose l'équipe pour expliquer la dilatation de la zone ?",
+  "apres": "Comment l'équipe explique-t-elle l'étirement du fond marin ?",
+  "fait": false
+ },
+ {
+  "date": "2026-12-10",
+  "table": "upcoming_events",
+  "raison": "Game Awards : heure précise et lieu (17 h à Los Angeles = 2 h en France ; avant-émission 30 min plus tôt ; Peacock Theater : Gfinity, Digital Citizen, thegameawards.com)",
+  "avant": "Le soir à Los Angeles, les meilleurs jeux de l'année reçoivent leurs prix lors des Game Awards.",
+  "apres": "Ce jeudi à 17 h à Los Angeles (2 h du matin en France), les meilleurs jeux de l'année reçoivent leurs prix lors des Game Awards, au Peacock Theater.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-10",
+  "table": "upcoming_events",
+  "raison": "Game Awards : phrase qui répétait le chapô",
+  "avant": " Ces dévoilements concernent les prochains jeux annoncés par les grands studios.",
+  "apres": "",
+  "fait": false
+ },
+ {
+  "date": "2026-12-10",
+  "table": "upcoming_events",
+  "raison": "Game Awards : la limite disait l'heure inconnue alors que la carte la donne ; durée annoncée ≈ 3 h 30 (Digital Citizen)",
+  "avant": "La source ne précise pas l'heure exacte de la cérémonie, ni la liste des jeux nommés.",
+  "apres": "La durée n'est pas officielle : la soirée devrait durer environ trois heures et demie, avant-émission comprise.",
+  "fait": false
  }
 ]
