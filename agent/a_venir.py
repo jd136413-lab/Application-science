@@ -389,6 +389,11 @@ def _changement(db, e: dict, nouveau: dict, statut: str, raison: str, log) -> bo
         notifications.envoyer_changement(e, "annule", log)
         return True
     date_change = nouveau["event_date"] != ancienne
+    # Heure ajoutée à une carte qui n'en avait pas : le soir américain tombe le lendemain en France.
+    # Ce n'est pas un report (Game Awards, 10/12 : fausse alerte « reporté »).
+    if date_change and ancienne and not ancien_utc and nouveau.get("event_utc") and \
+            (date.fromisoformat(str(nouveau["event_date"])[:10]) - date.fromisoformat(str(ancienne)[:10])).days == 1:
+        date_change = False
     # Une date plus précise (mois → jour, « d'ici fin … » → jour) remplace toujours l'ancienne.
     plus_precis = (e.get("precision") or "jour") != "jour" and nouveau["precision"] == "jour"
     heure_change = bool(nouveau.get("event_utc")) and ancien_utc and \
