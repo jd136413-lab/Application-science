@@ -1,17 +1,19 @@
 # Repartir à zéro (25/11/2026) : supprime TOUTES les fiches et vide la mémoire du tri.
-# À la main seulement, avec le mot de confirmation OUI. Irréversible.
+# À la main seulement, avec la phrase de confirmation exacte. Irréversible.
+# 11/12 : phrase plus longue que « OUI » (un jeton GitHub volé ne doit pas pouvoir tout effacer d'un
+# simple appel) ; une sauvegarde est faite juste avant (workflow « Sauvegarde de la base »).
 name: Repartir à zéro (supprimer toutes les fiches)
 
 on:
   workflow_dispatch:
     inputs:
       confirmation:
-        description: "Écris OUI pour supprimer toutes les fiches"
+        description: "Écris exactement : SUPPRIMER TOUTES LES FICHES"
         required: true
 
 jobs:
   zero:
-    if: ${{ github.event.inputs.confirmation == 'OUI' }}
+    if: ${{ github.event.inputs.confirmation == 'SUPPRIMER TOUTES LES FICHES' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -26,6 +28,13 @@ jobs:
           path: agent/memoire_tri.json
           key: memoire-tri-v3-${{ github.run_id }}
           restore-keys: memoire-tri-v3-
+      - name: Sauvegarde juste avant (repo privé novastem-suivi)
+        working-directory: agent
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          SUIVI_TOKEN: ${{ secrets.SUIVI_TOKEN }}
+        run: python sauvegarde.py
       - name: Supprimer les fiches et vider la mémoire
         working-directory: agent
         env:

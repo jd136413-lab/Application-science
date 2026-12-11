@@ -1,0 +1,27 @@
+# Sauvegarde de la base (11/12/2026) : chaque dimanche, copie de toutes les fiches et des
+# statistiques dans le repo PRIVÉ novastem-suivi (sauvegardes/<date>/). Gratuit, aucun appel à
+# Claude. Se lance aussi à la main : onglet Actions → « Sauvegarde de la base » → Run workflow.
+name: Sauvegarde de la base
+
+on:
+  schedule:
+    - cron: "17 3 * * 0"        # dimanche 3 h 17 (heure de Londres)
+  workflow_dispatch:
+
+jobs:
+  sauvegarde:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Copier la base dans le repo privé
+        working-directory: agent
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          SUIVI_TOKEN: ${{ secrets.SUIVI_TOKEN }}
+        run: python sauvegarde.py
