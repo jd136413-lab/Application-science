@@ -46,16 +46,16 @@
   {
    "id": "p7",
    "debut_s": 25.14,
-   "images": 114,
+   "images": 99,
    "debut_image": 754,
-   "rendu": 123
+   "rendu": 108
   },
   {
    "id": "p8",
-   "debut_s": 28.94,
-   "images": 249,
-   "debut_image": 868,
-   "rendu": 258
+   "debut_s": 28.44,
+   "images": 264,
+   "debut_image": 853,
+   "rendu": 273
   }
  ],
  "mots": [
@@ -182,13 +182,13 @@
    "plan": "p2",
    "mot": "peu",
    "debut": 4.06,
-   "fin": 4.14,
+   "fin": 4.16,
    "sur": true
   },
   {
    "plan": "p2",
    "mot": "près",
-   "debut": 4.14,
+   "debut": 4.16,
    "fin": 4.34,
    "sur": true
   },
@@ -287,13 +287,13 @@
    "plan": "p3",
    "mot": "côté",
    "debut": 7.84,
-   "fin": 8.02,
+   "fin": 8.0,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "de",
-   "debut": 8.02,
+   "debut": 8.0,
    "fin": 8.18,
    "sur": true
   },
@@ -335,7 +335,7 @@
   {
    "plan": "p3",
    "mot": "il",
-   "debut": 9.84,
+   "debut": 9.82,
    "fin": 9.96,
    "sur": true
   },
@@ -364,7 +364,7 @@
    "plan": "p3",
    "mot": "autour.",
    "debut": 10.66,
-   "fin": 10.86,
+   "fin": 10.88,
    "sur": true
   },
   {
@@ -455,13 +455,13 @@
    "plan": "p4",
    "mot": "juste",
    "debut": 15.22,
-   "fin": 15.48,
+   "fin": 15.46,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "un",
-   "debut": 15.48,
+   "debut": 15.46,
    "fin": 15.62,
    "sur": true
   },
@@ -517,7 +517,7 @@
   {
    "plan": "p5",
    "mot": "Un",
-   "debut": 19.08,
+   "debut": 19.1,
    "fin": 19.24,
    "sur": true
   },
@@ -525,13 +525,13 @@
    "plan": "p5",
    "mot": "milliard",
    "debut": 19.24,
-   "fin": 19.58,
+   "fin": 19.56,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "de",
-   "debut": 19.58,
+   "debut": 19.56,
    "fin": 19.68,
    "sur": true
   },
@@ -623,13 +623,13 @@
    "plan": "p6",
    "mot": "échantillonné",
    "debut": 23.48,
-   "fin": 24.1,
+   "fin": 24.12,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "par",
-   "debut": 24.1,
+   "debut": 24.12,
    "fin": 24.28,
    "sur": true
   },
@@ -693,13 +693,13 @@
    "plan": "p7",
    "mot": "posée",
    "debut": 26.88,
-   "fin": 27.2,
+   "fin": 27.22,
    "sur": true
   },
   {
    "plan": "p7",
    "mot": "et",
-   "debut": 27.2,
+   "debut": 27.22,
    "fin": 27.36,
    "sur": true
   },
@@ -735,27 +735,27 @@
    "plan": "p7",
    "mot": "poussière.",
    "debut": 28.06,
-   "fin": 28.5,
+   "fin": 28.52,
    "sur": true
   },
   {
    "plan": "p8",
    "mot": "Fin",
-   "debut": 29.02,
-   "fin": 29.28,
+   "debut": 28.52,
+   "fin": 29.3,
    "sur": true
   },
   {
    "plan": "p8",
    "mot": "2027,",
-   "debut": 29.28,
+   "debut": 29.3,
    "fin": 30.02,
    "sur": true
   },
   {
    "plan": "p8",
    "mot": "cette",
-   "debut": 30.3,
+   "debut": 30.32,
    "fin": 30.42,
    "sur": true
   },
@@ -826,20 +826,20 @@
    "plan": "p8",
    "mot": "qu'est",
    "debut": 33.02,
-   "fin": 33.18,
-   "sur": true
+   "fin": 33.22,
+   "sur": false
   },
   {
    "plan": "p8",
    "mot": "vraiment",
-   "debut": 33.18,
-   "fin": 33.46,
+   "debut": 33.22,
+   "fin": 33.48,
    "sur": true
   },
   {
    "plan": "p8",
    "mot": "cette",
-   "debut": 33.46,
+   "debut": 33.48,
    "fin": 33.72,
    "sur": true
   },
