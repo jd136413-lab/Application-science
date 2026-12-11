@@ -182,7 +182,10 @@ def main():
         os.makedirs(x.sortie, exist_ok=True)
         open(os.path.join(x.sortie, "texte.txt"), "w", encoding="utf-8").write(TEXTE)
     os.makedirs(x.sortie, exist_ok=True)
-    MOTEURS[x.moteur](os.path.join(x.sortie, f"{x.moteur}.wav"))
+    if x.moteur == "gemini" and os.environ.get("VOIX_GEMINI"):      # ex. « Puck » : une seule demande
+        gemini(os.path.join(x.sortie, "gemini.wav"), tuple(v.strip() for v in os.environ["VOIX_GEMINI"].split(",")))
+    else:
+        MOTEURS[x.moteur](os.path.join(x.sortie, f"{x.moteur}.wav"))
 
 
 if __name__ == "__main__":

@@ -1,7 +1,7 @@
 {
   "titre": "Plus d'arbres que d'étoiles",
   "fiche": "Pépite (format 3) : Crowther et al., Nature 2015",
-  "version": "v1 du 11/12/2026 : format 3 « pépite méconnue » (test des formats)",
+  "version": "v2 du 11/12/2026 : texte réécrit pour être dit naturellement (voix Gemini Puck)",
   "sources": [
     "https://www.nature.com/articles/nature14967",
     "https://news.yale.edu/2015/09/02/seeing-forest-and-trees-all-3-trillion-them",
@@ -29,12 +29,12 @@
     },
     {
       "id": "p2",
-      "texte": "La Voie lactée compte 100 à 400 milliards d'étoiles. La Terre, environ 3 000 milliards d'arbres.",
+      "texte": "La Voie lactée compte entre 100 et 400 milliards d'étoiles. La Terre, elle, environ 3 000 milliards d'arbres.",
       "mots_cles": [
         "400",
         "3 000"
       ],
-      "dit": "La Voie lactée compte cent à quatre cents milliards d'étoiles. La Terre, environ trois mille milliards d'arbres.",
+      "dit": "La Voie lactée compte entre cent et quatre cents milliards d'étoiles. La Terre, elle, environ trois mille milliards d'arbres.",
       "transition": {
         "type": "fade",
         "duree": 0.2
@@ -42,7 +42,7 @@
     },
     {
       "id": "p3",
-      "texte": "Des nombres trop grands pour les imaginer. Alors comptons, un arbre par seconde.",
+      "texte": "Des nombres bien trop grands pour les imaginer. Alors, comptons : un arbre par seconde.",
       "mots_cles": [
         "seconde"
       ],
@@ -53,12 +53,12 @@
     },
     {
       "id": "p4",
-      "texte": "Mille arbres : 17 minutes. Le temps d'une pause café.",
+      "texte": "Mille arbres ? 17 minutes. Le temps d'une pause café.",
       "mots_cles": [
         "17",
         "café"
       ],
-      "dit": "Mille arbres : dix-sept minutes. Le temps d'une pause café.",
+      "dit": "Mille arbres ? Dix-sept minutes. Le temps d'une pause café.",
       "transition": {
         "type": "fade",
         "duree": 0.2
@@ -66,11 +66,11 @@
     },
     {
       "id": "p5",
-      "texte": "Un million : 12 jours, sans dormir.",
+      "texte": "Un million ? 12 jours, sans dormir.",
       "mots_cles": [
         "12"
       ],
-      "dit": "Un million : douze jours, sans dormir.",
+      "dit": "Un million ? Douze jours, sans dormir.",
       "transition": {
         "type": "fade",
         "duree": 0.2
@@ -78,12 +78,12 @@
     },
     {
       "id": "p6",
-      "texte": "Un milliard : 32 ans. Presque une vie entière à compter.",
+      "texte": "Un milliard ? 32 ans. Presque une vie entière à compter !",
       "mots_cles": [
         "32",
         "vie"
       ],
-      "dit": "Un milliard : trente-deux ans. Presque une vie entière à compter.",
+      "dit": "Un milliard ? Trente-deux ans. Presque une vie entière à compter !",
       "transition": {
         "type": "fade",
         "duree": 0.2
@@ -91,12 +91,12 @@
     },
     {
       "id": "p7",
-      "texte": "Toutes les étoiles de la galaxie : jusqu'à 13 000 ans. Il aurait fallu commencer au temps des mammouths.",
+      "texte": "Toutes les étoiles de la galaxie ? Jusqu'à 13 000 ans. Il aurait fallu commencer au temps des mammouths.",
       "mots_cles": [
         "13 000",
         "mammouths"
       ],
-      "dit": "Toutes les étoiles de la galaxie : jusqu'à treize mille ans. Il aurait fallu commencer au temps des mammouths.",
+      "dit": "Toutes les étoiles de la galaxie ? Jusqu'à treize mille ans. Il aurait fallu commencer au temps des mammouths.",
       "transition": {
         "type": "fade",
         "duree": 0.2
@@ -104,12 +104,12 @@
     },
     {
       "id": "p8",
-      "texte": "Tous les arbres : plus de 90 000 ans. Il aurait fallu commencer quand Néandertal vivait encore en Europe.",
+      "texte": "Et tous les arbres ? Plus de 90 000 ans. Il aurait fallu commencer quand Néandertal vivait encore en Europe !",
       "mots_cles": [
         "90 000",
         "Néandertal"
       ],
-      "dit": "Tous les arbres : plus de quatre-vingt-dix mille ans. Il aurait fallu commencer quand Néandertal vivait encore en Europe.",
+      "dit": "Et tous les arbres ? Plus de quatre-vingt-dix mille ans. Il aurait fallu commencer quand Néandertal vivait encore en Europe !",
       "transition": {
         "type": "fade",
         "duree": 0.2
@@ -117,12 +117,12 @@
     },
     {
       "id": "p9",
-      "texte": "Pour chaque étoile de notre galaxie, la Terre a au moins sept arbres. Et environ 350 pour chacun de nous.",
+      "texte": "Pour chaque étoile de notre galaxie, la Terre a au moins sept arbres. Et environ 350… pour chacun de nous.",
       "mots_cles": [
         "sept",
         "350"
       ],
-      "dit": "Pour chaque étoile de notre galaxie, la Terre a au moins sept arbres. Et environ trois cent cinquante pour chacun de nous.",
+      "dit": "Pour chaque étoile de notre galaxie, la Terre a au moins sept arbres. Et environ trois cent cinquante… pour chacun de nous.",
       "transition": {
         "type": "fade",
         "duree": 0.2

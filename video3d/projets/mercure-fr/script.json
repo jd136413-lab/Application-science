@@ -1,7 +1,7 @@
 {
   "titre": "De la glace sur Mercure",
   "fiche": "Satellites : la sonde BepiColombo se met en orbite autour de Mercure (28/11/2026)",
-  "version": "v1 du 11/12/2026 : format 1 « actu + pépite » (test des formats)",
+  "version": "v2 du 11/12/2026 : texte réécrit pour être dit naturellement (voix Gemini Puck)",
   "sources": [
     "https://www.nature.com/articles/nature.2012.11922",
     "https://nssdc.gsfc.nasa.gov/planetary/text/messenger_pr_20121129.txt",
@@ -28,12 +28,11 @@
     },
     {
       "id": "p2",
-      "texte": "La sonde BepiColombo vient d'arriver en orbite autour de Mercure.",
+      "texte": "La sonde BepiColombo vient tout juste d'arriver en orbite autour de Mercure.",
       "mots_cles": [
         "BepiColombo",
         "Mercure"
       ],
-      "dit": "La sonde Bépi Colombo vient d'arriver en orbite autour de Mercure.",
       "transition": {
         "type": "fade",
         "duree": 0.2
@@ -41,12 +40,12 @@
     },
     {
       "id": "p3",
-      "texte": "En plein soleil, le sol y dépasse 400 degrés : de quoi faire fondre du plomb.",
+      "texte": "En plein soleil, là-bas, le sol dépasse 400 degrés. De quoi faire fondre du plomb !",
       "mots_cles": [
         "400",
         "plomb"
       ],
-      "dit": "En plein soleil, le sol y dépasse quatre cents degrés : de quoi faire fondre du plomb.",
+      "dit": "En plein soleil, là-bas, le sol dépasse quatre cents degrés. De quoi faire fondre du plomb !",
       "transition": {
         "type": "fade",
         "duree": 0.2
@@ -54,7 +53,7 @@
     },
     {
       "id": "p4",
-      "texte": "Mais Mercure ne penche presque pas. Au fond de certains cratères, près des pôles, le Soleil ne se lève jamais.",
+      "texte": "Mais Mercure ne penche presque pas. Alors, au fond de certains cratères, près des pôles, le Soleil ne se lève jamais.",
       "mots_cles": [
         "penche",
         "jamais"
@@ -66,7 +65,7 @@
     },
     {
       "id": "p5",
-      "texte": "Dans cette ombre éternelle, il fait moins 170 degrés.",
+      "texte": "Dans cette ombre éternelle, il fait -170 degrés.",
       "mots_cles": [
         "-170"
       ],
@@ -78,12 +77,12 @@
     },
     {
       "id": "p6",
-      "texte": "En 2012, la sonde MESSENGER y a confirmé de la glace d'eau.",
+      "texte": "En 2012, la sonde MESSENGER l'a confirmé : il y a de la glace d'eau.",
       "mots_cles": [
         "MESSENGER",
         "glace"
       ],
-      "dit": "En deux mille douze, la sonde Messenger y a confirmé de la glace d'eau.",
+      "dit": "En deux mille douze, la sonde Messenger l'a confirmé : il y a de la glace d'eau.",
       "transition": {
         "type": "fade",
         "duree": 0.2
@@ -91,7 +90,7 @@
     },
     {
       "id": "p7",
-      "texte": "Il y en aurait peut-être mille milliards de tonnes.",
+      "texte": "Et pas qu'un peu : peut-être mille milliards de tonnes.",
       "mots_cles": [
         "milliards"
       ],
@@ -102,7 +101,7 @@
     },
     {
       "id": "p8",
-      "texte": "Assez pour enfouir Paris sous une couche de glace dix fois plus haute que la tour Eiffel. Sur la planète la plus proche du Soleil.",
+      "texte": "De quoi enfouir Paris sous une couche de glace dix fois plus haute que la tour Eiffel. Sur la planète la plus proche du Soleil !",
       "mots_cles": [
         "Paris",
         "dix",

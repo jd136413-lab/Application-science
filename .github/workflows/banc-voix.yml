@@ -9,6 +9,9 @@ on:
       moteurs:
         description: "Voix à tester, en liste JSON, ex. [\"gemini\"] (vide = toutes)"
         default: ""
+      voix_gemini:
+        description: "Voix Gemini à utiliser, séparées par des virgules (vide = Charon, Orus, Puck, Kore)"
+        default: ""
       projet:
         description: "Lire le texte final d'une vidéo (ex. geminides-fr) au lieu du texte d'essai"
         default: ""
@@ -46,6 +49,7 @@ jobs:
         timeout-minutes: 100
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          VOIX_GEMINI: ${{ github.event.inputs.voix_gemini }}
         run: python banc_voix_fr.py --moteur ${{ matrix.moteur }} --sortie sorties/banc ${{ github.event.inputs.projet && format('--projet {0}', github.event.inputs.projet) || '' }}
       - uses: actions/upload-artifact@v4
         if: always()
