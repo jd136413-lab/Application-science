@@ -14,7 +14,8 @@
   $("res").innerHTML = `<div class="squelette" style="height:140px"></div><div class="squelette" style="height:140px"></div>`;
 
   // Chaque mot doit apparaître dans le titre ou le résumé (accents compris)
-  const mots = q.replace(/[(),.*%"]/g, " ").split(/\s+/).filter((m) => m.length > 1).slice(0, 5);
+  const mots = q.replace(/[(),.*%"\\:]/g, " ").split(/\s+/).filter((m) => m.length > 1).slice(0, 5);
+  if (!mots.length) { $("res").innerHTML = `<p style="margin:0;color:var(--discret)">Essayez avec des lettres ou des chiffres.</p>`; return; }
   const ou = (cols) => mots.map((m) => `or(${cols.map((c) => `${c}.ilike.*${m}*`).join(",")})`);
   const etA = `(${ou(["title", "summary"]).join(",")})`, etE = `(${ou(["title", "prevu", "pourquoi"]).join(",")})`;
   let av = [], ev = [];
@@ -27,7 +28,8 @@
   const sci = av.filter((a) => a.feed !== "tech"), tech = av.filter((a) => a.feed === "tech");
   const ONG = [["tout", "Tout", av.length + ev.length], ["science", "Sciences", sci.length], ["tech", "Technologies", tech.length], ["agenda", "À venir", ev.length]];
   let ong = "tout", tri = "pertinent";
-  const surligne = (t) => { let h = N.esc(t); for (const m of mots) h = h.replace(new RegExp(`(${m.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "gi"), "<mark>$1</mark>"); return h; };
+  const reQ = new RegExp(mots.map(N.echapRe).join("|"), "gi");
+  const surligne = (t) => N.marquer(t, reQ, (x) => `<mark>${x}</mark>`);
   const score = (a) => mots.filter((m) => a.title.toLowerCase().includes(m.toLowerCase())).length * 3 + a.importance - N.joursDepuis(a.published_at) / 60;
   const evLigne = (e) => `<a class="carte ligne-evt" href="a-venir.html#${e.id}" style="flex-direction:row;gap:14px;padding:16px 18px;align-items:center;text-decoration:none;color:var(--texte)">${N.tuile(e.family, 44)}
     <span style="display:flex;flex-direction:column;gap:4px;min-width:0"><b style="font-size:16.5px;line-height:1.3">${surligne(e.title)}</b><span style="font-size:14px;color:var(--discret);display:inline-flex;gap:6px;align-items:center">${N.ico("calendar", 14)}${e.precision === "avant" ? "au plus tard le " : ""}${N.dateLongue(e.event_date)}</span></span></a>`;

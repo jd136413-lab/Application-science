@@ -17,7 +17,14 @@ PAGES = {
     "favoris.html": ("Mes favoris · NovaSTEM", "Les avancées que vous avez gardées sur cet appareil.", "favoris.js", ""),
     "app.html": ("NovaSTEM : l’appli gratuite (Android)", "Les plus grandes avancées scientifiques et technologiques, résumées en 30 secondes et notées de 1 à 5 étoiles. Gratuit sur Google Play.", "appli.js", ""),
 }
-VERSION = "1"
+# Version des fichiers = empreinte de leur contenu : après chaque modification, les navigateurs
+# rechargent les nouveaux fichiers au lieu de garder les anciens en mémoire.
+import hashlib
+_h = hashlib.sha1()
+for _r, _d, _f in sorted(os.walk(os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets"))):
+    for _n in sorted(_f):
+        if _n.endswith((".css", ".js")): _h.update(open(os.path.join(_r, _n), "rb").read())
+VERSION = _h.hexdigest()[:8]
 
 GABARIT = """<!doctype html>
 <html lang="fr">
@@ -36,8 +43,11 @@ GABARIT = """<!doctype html>
 <link rel="preload" href="assets/polices/bric.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/polices/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/nova.css?v={v}">
-<!-- Adresse et clé PUBLIQUE de Supabase (lecture seule), remplacées à la compilation par app.yml -->
-<script>window.NOVA_CONF = {{ url: "__SUPABASE_URL__", cle: "__SUPABASE_KEY__" }};</script>
+<!-- Sécurité : le navigateur n'exécute que les scripts du site et ne contacte que Supabase -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; font-src 'self'; connect-src 'self' __SUPABASE_URL__; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- Adresse et clé PUBLIQUE de Supabase (lecture seule), remplacées à la publication par site.yml -->
+<meta name="nova-conf" data-url="__SUPABASE_URL__" data-cle="__SUPABASE_KEY__">
 </head>
 <body{classe}>
 <a class="cache" href="#contenu">Aller au contenu</a>
@@ -52,7 +62,7 @@ GABARIT = """<!doctype html>
 
 for fichier, (titre, desc, script, classe) in PAGES.items():
     contenu = open(os.path.join(ICI, "pages", fichier), encoding="utf-8").read().strip()
-    s = f'<script src="assets/{script}?v={VERSION}"></script>' if script else '<script>NOVA.monter("methode");</script>'
+    s = f'<script src="assets/{script}?v={VERSION}"></script>'
     html = GABARIT.format(titre=titre, desc=desc, v=VERSION, contenu=contenu, script=s, classe=f' class="{classe}"' if classe else "")
     open(os.path.join(ICI, fichier), "w", encoding="utf-8").write(html)
     print("écrit", fichier)

@@ -1,9 +1,10 @@
 /* Accueil du site (maquette S1). */
 "use strict";
+const lire = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 (async function (N) {
   N.monter("accueil");
   const $ = (id) => document.getElementById(id);
-  let fil = N.param("fil") === "tech" ? "tech" : (localStorage.getItem("nova_fil") === "tech" ? "tech" : "science");
+  let fil = N.param("fil") === "tech" ? "tech" : (lire("nova_fil") === "tech" ? "tech" : "science");
 
   $("date-jour").textContent = new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).replace(/^./, (c) => c.toUpperCase());
 
@@ -11,12 +12,12 @@
     const f = N.fam(a.family), fonce = f.fg !== "#fff";
     return `<div class="visuel" style="background:${f.tuile}" aria-hidden="true">
       <span class="anneau" style="right:-60px;top:-80px;width:420px;height:420px"></span><span class="anneau" style="right:20px;top:0;width:260px;height:260px"></span>
-      <span class="etiquette" style="color:${f.encre}">À la une · ${N.joursDepuis(a.published_at) < 1.5 ? "aujourd’hui" : "cette semaine"}</span>
+      <span class="etiquette" style="color:${f.encre}">À la une · ${N.joursDepuis(a.published_at) < 1 ? "aujourd’hui" : "cette semaine"}</span>
       <span class="grande-ico">${N.ico(f.ico, 110, fonce ? "rgba(42,19,0,.85)" : "rgba(255,255,255,.9)", 1.4)}</span></div>`;
   }
   function une(a) {
-    const visuel = a.image_url
-      ? `<div class="visuel"><img src="${N.esc(a.image_url)}" alt="">${N.credit(a)}<span class="etiquette" style="color:${N.fam(a.family).encre}">À la une</span></div>`
+    const visuel = N.url(a.image_url)
+      ? `<div class="visuel"><img src="${N.esc(N.url(a.image_url))}" alt="">${N.credit(a)}<span class="etiquette" style="color:${N.fam(a.family).encre}">À la une</span></div>`
       : visuelDomaine(a);
     return `<a class="une" href="${N.lienFiche(a)}">${visuel}<div class="corps"><div class="meta">${N.chipFam(a.family, 14.5, 24)}${N.badge(a.type_etude)}</div>
       <h1>${N.esc(a.title)}</h1><p>${N.esc(N.resumeCourt(a, 320))}</p>
@@ -24,14 +25,14 @@
   }
 
   async function charger() {
-    localStorage.setItem("nova_fil", fil);
+    try { localStorage.setItem("nova_fil", fil); } catch (e) {}
     $("ico-cloche").innerHTML = N.ico("bell", 22, "#F2F1F6"); $("ico-favori").innerHTML = N.ico("bookmark", 22, "#F2F1F6"); $("ico-mots").innerHTML = N.ico("sparkles", 22, "#F2F1F6");
   $("zone-play").insertAdjacentHTML("afterbegin", N.badgePlay(true));
   document.querySelectorAll("#choix-fil button").forEach((b) => b.setAttribute("aria-selected", b.dataset.fil === fil));
     let liste;
     try {
       const depuis = new Date(Date.now() - 40 * 864e5).toISOString().slice(0, 10);
-      liste = await N.api("advances", { select: N.COLS, feed: "eq." + fil, published_at: "gte." + depuis, order: "published_at.desc,created_at.desc", limit: "400" });
+      liste = await N.api("advances", { select: N.COLS, feed: "eq." + fil, published_at: "gte." + depuis, order: "published_at.desc,created_at.desc", limit: "1000" });
     } catch (e) { N.erreur($("zone-une")); return; }
     if (!liste.length) { N.erreur($("zone-une"), "Aucune avancée pour le moment."); return; }
     const semaine = liste.filter((a) => N.joursDepuis(a.published_at) <= 7);
@@ -50,7 +51,7 @@
     // Nouveau cette semaine : celle avec la plus belle image en grand, puis les suivantes
     const deja = new Set([laUne.id]);
     const nouv = semaine.filter((a) => !deja.has(a.id));
-    const avecImg = nouv.find((a) => a.image_url);
+    const avecImg = nouv.find((a) => N.url(a.image_url));
     const reste = nouv.filter((a) => a !== avecImg).slice(0, avecImg ? 4 : 6);
     $("nb-semaine").textContent = `${semaine.length} avancée${semaine.length > 1 ? "s" : ""} ces 7 derniers jours, de la plus récente à la plus ancienne`;
     $("zone-nouveau").innerHTML = (avecImg ? `<div class="span2">${N.carteLarge(avecImg)}</div>` : "") + reste.map((a) => N.carte(a)).join("");

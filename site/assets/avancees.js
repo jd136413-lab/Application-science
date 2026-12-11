@@ -10,8 +10,14 @@
     note: 1, preuves: ["v", "j", "b"], exclus: [], montrer: 30,
   };
   try { Object.assign(etat, JSON.parse(localStorage.getItem("nova_filtres_" + etat.fil) || "{}"), { montrer: 30 }); } catch (e) {}
-  const JOURS = { jour: 1.5, semaine: 7, mois: 31, annee: 366 };
-  let toutes = [];
+  const propre = () => {
+    if (!Array.isArray(etat.exclus)) etat.exclus = [];
+    if (!Array.isArray(etat.preuves)) etat.preuves = ["v", "j", "b"];
+    etat.note = Math.max(1, Math.min(4, +etat.note || 1));
+  };
+  propre();
+  const JOURS = { jour: 1, semaine: 7, mois: 31, annee: 366 };
+  let toutes = [], couvert = 0;
   N.monter(etat.fil);
 
   function garder() {
@@ -56,7 +62,7 @@
     if (!total) {
       $("liste").innerHTML = `<div class="vide">${N.ico("calendar", 22)}<span>${etat.periode === "jour" ? "Rien de nouveau depuis hier avec ces filtres. " : "Aucune avancée avec ces filtres. "}
         <a href="#" id="elargir">${etat.periode === "jour" ? "Voir cette semaine" : "Élargir à toute l’année"}</a></span></div>`;
-      $("elargir").addEventListener("click", (ev) => { ev.preventDefault(); etat.periode = etat.periode === "jour" ? "semaine" : "annee"; maj(); });
+      $("elargir").addEventListener("click", (ev) => { ev.preventDefault(); etat.periode = etat.periode === "jour" ? "semaine" : "annee"; JOURS[etat.periode] > couvert ? charger() : maj(); });
       $("plus").style.display = "none";
       return;
     }
@@ -90,8 +96,10 @@
   async function charger() {
     $("liste").innerHTML = `<div class="squelette" style="height:140px"></div><div class="squelette" style="height:140px"></div>`;
     try {
-      const depuis = new Date(Date.now() - 366 * 864e5).toISOString().slice(0, 10);
-      toutes = await N.api("advances", { select: N.COLS, feed: "eq." + etat.fil, published_at: "gte." + depuis, order: "published_at.desc,created_at.desc", limit: "1000" });
+      // On ne charge l'année entière que si on la demande (plus rapide)
+      couvert = etat.periode === "annee" ? 366 : 31;
+      const depuis = new Date(Date.now() - couvert * 864e5).toISOString();
+      toutes = await N.apiTout("advances", { select: N.COLS, feed: "eq." + etat.fil, published_at: "gte." + depuis, order: "published_at.desc,created_at.desc" });
     } catch (e) { N.erreur($("liste")); return; }
     maj();
   }
@@ -100,9 +108,9 @@
     if (b.dataset.fil === etat.fil) return;
     etat.fil = b.dataset.fil; etat.exclus = []; etat.montrer = 30;
     try { Object.assign(etat, JSON.parse(localStorage.getItem("nova_filtres_" + etat.fil) || "{}")); } catch (e) {}
-    charger();
+    propre(); charger();
   }));
-  document.querySelectorAll("#choix-periode button").forEach((b) => b.addEventListener("click", () => { etat.periode = b.dataset.p; etat.montrer = 30; maj(); }));
+  document.querySelectorAll("#choix-periode button").forEach((b) => b.addEventListener("click", () => { etat.periode = b.dataset.p; etat.montrer = 30; JOURS[etat.periode] > couvert ? charger() : maj(); }));
   document.querySelectorAll("#choix-tri button").forEach((b) => b.addEventListener("click", () => { etat.tri = b.dataset.t; etat.montrer = 30; maj(); }));
   $("plus").addEventListener("click", () => { etat.montrer += 30; liste(); });
   // Sur téléphone, les filtres se replient derrière un bouton

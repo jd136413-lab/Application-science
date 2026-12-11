@@ -31,7 +31,7 @@
         l.push("DTSTART:" + t, "DTEND:" + t2);
       } else l.push("DTSTART;VALUE=DATE:" + d, "DTEND;VALUE=DATE:" + fin);
       l.push("SUMMARY:" + pad((e.precision === "avant" ? "(au plus tard) " : e.precision === "mois" ? "(dans le mois) " : "") + e.title),
-        "DESCRIPTION:" + pad([e.prevu, e.pourquoi, e.source_url].filter(Boolean).join("\n")), "END:VEVENT");
+        "DESCRIPTION:" + pad([e.prevu, e.pourquoi, N.url(e.source_url)].filter(Boolean).join("\n")), "END:VEVENT");
     }
     l.push("END:VCALENDAR");
     const a = document.createElement("a");
@@ -53,9 +53,9 @@
       ${e.prevu ? `<p>${N.esc(e.prevu)}</p>` : ""}
       ${e.pourquoi ? `<p><strong style="color:var(--texte)">Pourquoi c’est important :</strong> ${N.esc(e.pourquoi)}</p>` : ""}
       ${pratique}
-      <div class="meta" style="font-size:14px">${h ? `<span>${N.ico("clock", 15)} ${h} (heure de Paris)</span>` : ""}${e.lieu ? `<span>${N.ico("pin", 15)} ${N.esc(e.lieu)}</span>` : ""}${e.source_url ? `<a href="${N.esc(e.source_url)}" target="_blank" rel="noopener">Source : ${N.esc(e.source_name || "voir")}</a>` : ""}</div>
+      <div class="meta" style="font-size:14px">${h ? `<span>${N.ico("clock", 15)} ${h} (heure de Paris)</span>` : ""}${e.lieu ? `<span>${N.ico("pin", 15)} ${N.esc(e.lieu)}</span>` : ""}${N.url(e.source_url) ? `<a href="${N.esc(N.url(e.source_url))}" target="_blank" rel="noopener">Source : ${N.esc(e.source_name || "voir")}</a>` : ""}</div>
       <div class="actions"><button type="button" class="btn" data-ics="${N.esc(e.id)}">${N.ico("calendar", 16)}Ajouter à mon agenda</button>
-      ${e.lien_direct ? `<a class="btn" href="${N.esc(e.lien_direct)}" target="_blank" rel="noopener">${N.ico("eye", 16)}${N.esc(e.lien_direct_nom || "Suivre en direct")}</a>` : ""}
+      ${N.url(e.lien_direct) ? `<a class="btn" href="${N.esc(N.url(e.lien_direct))}" target="_blank" rel="noopener">${N.ico("eye", 16)}${N.esc(e.lien_direct_nom || "Suivre en direct")}</a>` : ""}
       <a class="btn" href="app.html?s=agenda">${N.ico("bell", 16)}Me prévenir le jour J</a></div></div></article>`;
   }
 

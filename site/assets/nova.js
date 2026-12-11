@@ -8,7 +8,8 @@ NOVA.QR = { n: 37, p: "M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h
 "use strict";
 window.NOVA = window.NOVA || {};
 (function (N) {
-  const CONF = window.NOVA_CONF || {};
+  const m = document.querySelector('meta[name="nova-conf"]');
+  const CONF = window.NOVA_CONF = m ? { url: m.dataset.url, cle: m.dataset.cle } : {};
   N.configOk = CONF.url && CONF.url.indexOf("__") !== 0;
 
   // ------------------------------------------------------------------ données
@@ -18,6 +19,16 @@ window.NOVA = window.NOVA || {};
     const r = await fetch(`${CONF.url}/rest/v1/${table}?${q}`, { headers: { apikey: CONF.cle, Authorization: "Bearer " + CONF.cle } });
     if (!r.ok) throw new Error("HTTP " + r.status);
     return r.json();
+  };
+  // La base renvoie au plus 1000 lignes par demande : on enchaîne les pages si besoin.
+  N.apiTout = async function (table, params, max = 5000) {
+    let tout = [];
+    for (let debut = 0; debut < max; debut += 1000) {
+      const l = await N.api(table, { ...params, limit: "1000", offset: String(debut) });
+      tout = tout.concat(l);
+      if (l.length < 1000) break;
+    }
+    return tout;
   };
   N.COLS = "id,title,summary,family,feed,importance,published_at,source_name,image_url,image_credit,type_etude";
   N.FILS = { science: ["space", "environment", "health", "physics", "life", "earth"],
@@ -63,6 +74,19 @@ window.NOVA = window.NOVA || {};
 
   // ------------------------------------------------------------------ petits outils
   N.esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  // Seuls les liens web (https://…) sont acceptés : jamais « javascript: » ou autre.
+  N.url = (u) => (/^https?:\/\/[^\s"'<>]+$/i.test(String(u || "").trim()) ? String(u).trim() : "");
+  // Met en valeur des passages d'un texte brut sans jamais casser le HTML : le texte est découpé,
+  // chaque morceau est échappé, puis seuls les passages trouvés sont entourés.
+  N.marquer = (texte, re, entourer) => {
+    texte = String(texte ?? ""); let h = "", fin = 0;
+    for (const m of texte.matchAll(re)) {
+      if (!m[0]) continue;
+      h += N.esc(texte.slice(fin, m.index)) + entourer(N.esc(m[0]), m); fin = m.index + m[0].length;
+    }
+    return h + N.esc(texte.slice(fin));
+  };
+  N.echapRe = (t) => String(t).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   N.param = (k) => new URLSearchParams(location.search).get(k);
   N.ico = (nom, t = 20, c = "currentColor", ep = 1.9) =>
     `<svg class="ico" width="${t}" height="${t}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="${ep}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${N.ICONES[nom] || ""}</svg>`;
@@ -81,9 +105,9 @@ window.NOVA = window.NOVA || {};
   };
   N.badge = (code) => { const b = N.TYPES[code]; return b ? `<span class="badge ${b[1]}">${N.esc(b[0])}</span>` : ""; };
   const D = (s) => new Date(s);
-  N.dateCourte = (s) => D(s).toLocaleDateString("fr-FR", { day: "numeric", month: "short", timeZone: "UTC" });
-  N.dateLongue = (s) => D(s).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-  N.jourTitre = (s) => { const t = D(s).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }); return t.charAt(0).toUpperCase() + t.slice(1); };
+  N.dateCourte = (s) => D(s).toLocaleDateString("fr-FR", { day: "numeric", month: "short", timeZone: "Europe/Paris" });
+  N.dateLongue = (s) => D(s).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" });
+  N.jourTitre = (s) => { const t = D(s).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/Paris" }); return t.charAt(0).toUpperCase() + t.slice(1); };
   N.joursDepuis = (s) => (Date.now() - D(s).getTime()) / 864e5;
   // Première phrase du résumé (le résumé complet contient aussi les chiffres et la suite).
   N.resumeCourt = (a, max = 170) => {
@@ -98,7 +122,7 @@ window.NOVA = window.NOVA || {};
 
   // ------------------------------------------------------------------ favoris (sur cet appareil)
   const CLEF_FAV = "nova_favoris";
-  N.favoris = () => { try { return JSON.parse(localStorage.getItem(CLEF_FAV) || "[]"); } catch (e) { return []; } };
+  N.favoris = () => { try { const f = JSON.parse(localStorage.getItem(CLEF_FAV) || "[]"); return Array.isArray(f) ? f.filter((x) => typeof x === "string") : []; } catch (e) { return []; } };
   N.estFavori = (id) => N.favoris().includes(id);
   N.basculeFavori = (id) => {
     let f = N.favoris(); f = f.includes(id) ? f.filter((x) => x !== id) : [id, ...f];
@@ -116,11 +140,11 @@ window.NOVA = window.NOVA || {};
 
   // ------------------------------------------------------------------ cartes
   N.carte = (a, o = {}) => {
-    const img = a.image_url && !o.sansImage ? `<div class="img"><img src="${N.esc(a.image_url)}" alt="" loading="lazy">${N.credit(a)}</div>` : "";
+    const img = N.url(a.image_url) && !o.sansImage ? `<div class="img"><img src="${N.esc(N.url(a.image_url))}" alt="" loading="lazy">${N.credit(a)}</div>` : "";
     return `<a class="carte" href="${N.lienFiche(a)}">${img}<div class="corps"><div class="haut">${N.chipFam(a.family)}${N.badge(a.type_etude)}</div>
       <h3>${N.esc(a.title)}</h3><p>${N.esc(N.resumeCourt(a))}</p><div class="bas">${N.meta(a)}</div></div></a>`;
   };
-  N.carteLarge = (a) => `<a class="carte large" href="${N.lienFiche(a)}"><div class="img"><img src="${N.esc(a.image_url)}" alt="" loading="lazy">${N.credit(a)}</div>
+  N.carteLarge = (a) => `<a class="carte large" href="${N.lienFiche(a)}"><div class="img"><img src="${N.esc(N.url(a.image_url))}" alt="" loading="lazy">${N.credit(a)}</div>
     <div class="corps"><div class="haut">${N.chipFam(a.family)}${N.badge(a.type_etude)}</div><h3>${N.esc(a.title)}</h3><p>${N.esc(N.resumeCourt(a, 220))}</p><div class="bas">${N.meta(a)}</div></div></a>`;
   N.ligne = (a) => `<a class="ligne" href="${N.lienFiche(a)}">${N.tuile(a.family, 34)}<div class="txt"><h3>${N.esc(a.title)}</h3>
     <div class="meta" style="font-size:12.5px">${N.etoiles(a.importance, 13.5, false)}<span>${N.esc(a.source_name || "")} · ${N.dateCourte(a.published_at)}</span></div></div></a>`;
@@ -128,7 +152,7 @@ window.NOVA = window.NOVA || {};
     const f = N.fam(a.family);
     const t = surligner ? surligner(a.title) : N.esc(a.title);
     const r = surligner ? surligner(N.resumeCourt(a, 200)) : N.esc(N.resumeCourt(a, 200));
-    const vig = a.image_url ? `<div class="vignette"><img src="${N.esc(a.image_url)}" alt="" loading="lazy"></div>` : "";
+    const vig = N.url(a.image_url) ? `<div class="vignette"><img src="${N.esc(N.url(a.image_url))}" alt="" loading="lazy"></div>` : "";
     return `<article class="carte rangee">${N.tuile(a.family, 46, 14)}<div class="txt">
       <div class="meta"><span style="font-size:13px;font-weight:800;color:${N.encre(a.family)}">${N.esc(f.nom)}</span>${N.badge(a.type_etude)}</div>
       <h3><a href="${N.lienFiche(a)}">${t}</a></h3><p>${r}</p>${N.meta(a)}</div>${vig}${N.boutonFavori(a.id)}</article>`;

@@ -15,19 +15,24 @@
   if (!a) { N.erreur($("fiche"), `Cette avancée n’existe plus. <a href="./">Voir les avancées du jour</a>`); return; }
 
   const tech = a.feed === "tech", fil = tech ? "tech" : "science";
+  const src = N.url(a.source_url);
   N.monter(fil);
   document.title = a.title + " · NovaSTEM";
   document.querySelector('meta[name="description"]').setAttribute("content", N.resumeCourt(a, 160));
   const f = N.fam(a.family);
   const mots = Array.isArray(a.mots) ? a.mots.filter((m) => m && m.mot) : [];
   // Les mots à connaître sont soulignés là où ils apparaissent (comme dans l'appli)
+  // (une seule fois par mot et par paragraphe, sans jamais toucher au HTML)
+  const reMots = mots.length ? new RegExp(`(?<![\\p{L}])(?:${mots.map((m) => N.echapRe(m.mot)).join("|")})\\p{L}*`, "giu") : null;
   const souligner = (t) => {
-    let h = N.esc(t);
-    for (const m of mots) {
-      const re = new RegExp(`(^|[^\\p{L}])(${m.mot.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\p{L}*)`, "iu");
-      h = h.replace(re, (x, avant, mot) => `${avant}<span class="souligne" style="text-decoration-color:${f.tuile}" title="${N.esc(m.definition)}">${mot}</span>`);
-    }
-    return h;
+    if (!reMots) return N.esc(t);
+    const vus = new Set();
+    return N.marquer(t, reMots, (x, m) => {
+      const def = mots.find((d) => m[0].toLowerCase().startsWith(d.mot.toLowerCase()));
+      if (!def || vus.has(def.mot)) return x;
+      vus.add(def.mot);
+      return `<span class="souligne" style="text-decoration-color:${f.tuile}" title="${N.esc(def.definition)}">${x}</span>`;
+    });
   };
 
   // ---- article
@@ -53,16 +58,16 @@
     for (const [t, v] of [["Avant", a.avant], [tech ? "La nouveauté" : "La découverte", a.decouverte], ["Et après ?", a.apres]])
       if (v) { corps += `<section style="display:flex;flex-direction:column;gap:10px"><h2>${t}</h2><p>${souligner(v)}</p></section>`; texte += v; }
   }
-  if (a.video_url) corps += `<a class="carte" href="${N.esc(a.video_url)}" target="_blank" rel="noopener" style="padding:18px 20px;flex-direction:row;gap:14px;align-items:center">${N.ico("eye", 24)}<span style="display:flex;flex-direction:column"><b>Voir la vidéo du sujet</b><span style="color:var(--discret);font-size:14px">${N.esc(a.video_titre || "")}</span></span></a>`;
+  if (N.url(a.video_url)) corps += `<a class="carte" href="${N.esc(N.url(a.video_url))}" target="_blank" rel="noopener" style="padding:18px 20px;flex-direction:row;gap:14px;align-items:center">${N.ico("eye", 24)}<span style="display:flex;flex-direction:column"><b>Voir la vidéo du sujet</b><span style="color:var(--discret);font-size:14px">${N.esc(a.video_titre || "")}</span></span></a>`;
   corps += `<div class="mention">${N.ico("info", 20)}<span>Ce résumé a été écrit par une IA à partir de l’article de <strong>${N.esc(a.source_name || "la source")}</strong>, puis relu automatiquement. En cas de doute, l’article source fait foi. Une erreur ? <a href="contact.html?sujet=${encodeURIComponent("Erreur : " + a.title)}">Signalez-la</a>.</span></div>`;
   const minutes = Math.max(1, Math.round(texte.split(/\s+/).length / 200));
 
   // ---- colonne
   const niv = (N.TYPES[a.type_etude] || [0, "b"])[1];
-  const autres = (Array.isArray(a.autres_sources) ? a.autres_sources : []).filter((s) => s && s.nom && s.url);
+  const autres = (Array.isArray(a.autres_sources) ? a.autres_sources : []).filter((s) => s && s.nom && N.url(s.url));
   const source = `<section class="carte"><h2>${N.ico("doc", 20)}La source</h2><p>Article publié par <strong>${N.esc(a.source_name || "")}</strong>.</p>
-    <a class="btn plein" href="${N.esc(a.source_url)}" target="_blank" rel="noopener">Lire l’article source ${N.ico("external", 17)}</a>
-    ${autres.length ? `<p style="margin-top:4px"><b>En parlent aussi :</b></p>${autres.map((s) => `<a href="${N.esc(s.url)}" target="_blank" rel="noopener" style="font-size:14.5px">${N.esc(s.nom)}${s.langue && s.langue !== "fr" ? ` (${N.esc(s.langue)})` : ""}</a>`).join("")}` : ""}</section>`;
+    <a class="btn plein" href="${N.esc(src)}" target="_blank" rel="noopener">Lire l’article source ${N.ico("external", 17)}</a>
+    ${autres.length ? `<p style="margin-top:4px"><b>En parlent aussi :</b></p>${autres.map((s) => `<a href="${N.esc(N.url(s.url))}" target="_blank" rel="noopener" style="font-size:14.5px">${N.esc(s.nom)}${s.langue && s.langue !== "fr" ? ` (${N.esc(s.langue)})` : ""}</a>`).join("")}` : ""}</section>`;
   const note = `<section class="carte"><h2>La note NovaSTEM</h2><div style="display:flex;align-items:center;gap:10px">${N.etoiles(a.importance, 22, false)}<span style="font:800 20px var(--titres)">${N.MOTS[a.importance]}</span></div>
     <p>${NOTE[a.importance] || ""}</p>${a.type_etude ? `<div class="meta">${N.badge(a.type_etude)}<span>${NIVEAU[niv]}</span></div>` : ""}<a href="methode.html" style="font-size:14px;font-weight:700">Comment on note les avancées</a></section>`;
   const motsCarte = mots.length ? `<section class="carte"><h2>${N.ico("sparkles", 20)}${mots.length > 1 ? "Les mots à connaître" : "Mot à connaître"}</h2>${mots.map((m) => `<div class="mot"><b>${N.esc(m.mot)}</b><span>${N.esc(m.definition)}</span></div>`).join("")}</section>` : "";
@@ -72,13 +77,13 @@
   const promo = `<section class="promo"><div style="display:flex;flex-direction:column;gap:8px;flex:1"><span class="t">Recevez les avancées de ${N.esc(f.nom)}</span>
     <span class="d">Une notification par jour, rien que vos domaines. Appli gratuite, Android.</span><a href="app.html?s=fiche">Installer NovaSTEM</a></div>${N.qr(96)}</section>`;
 
-  const img = a.image_url ? `<figure class="fiche-img" style="margin:0"><img src="${N.esc(a.image_url)}" alt="">${N.credit(a)}</figure>` : "";
+  const img = N.url(a.image_url) ? `<figure class="fiche-img" style="margin:0"><img src="${N.esc(N.url(a.image_url))}" alt="">${N.credit(a)}</figure>` : "";
   $("fiche").outerHTML = `<header class="fiche-tete">
     <nav class="ariane" aria-label="Fil d’Ariane"><a href="./">Accueil</a> › <a href="avancees.html?fil=${fil}">${tech ? "Technologies" : "Sciences"}</a> › <a href="domaine.html?d=${a.family}">${N.esc(f.nom)}</a></nav>
     <div class="meta">${N.chipFam(a.family, 15, 28)}${N.badge(a.type_etude)}</div>
     <h1>${N.esc(a.title)}</h1>
     <div class="meta" style="font-size:15px">${N.etoiles(a.importance, 18)}<span>·</span><span>${N.esc(a.source_name || "")}</span><span>·</span><span>${N.dateLongue(a.published_at)}</span><span>·</span><span>Lecture : ${minutes} min</span></div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn plein" href="${N.esc(a.source_url)}" target="_blank" rel="noopener">${N.ico("external", 17)}Lire l’article source</a>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn plein" href="${N.esc(src)}" target="_blank" rel="noopener">${N.ico("external", 17)}Lire l’article source</a>
     <button type="button" class="btn" data-fav="${N.esc(a.id)}" aria-pressed="${N.estFavori(a.id)}">${N.ico("bookmark", 17)}Favori</button>
     <button type="button" class="btn" data-copier>${N.ico("share", 17)}Partager</button></div></header>
     ${img}
@@ -88,7 +93,7 @@
   // Barre du bas sur téléphone
   const barre = $("barre-source");
   barre.hidden = false;
-  barre.innerHTML = `<a class="btn plein" href="${N.esc(a.source_url)}" target="_blank" rel="noopener">Lire l’article source ${N.ico("external", 16)}</a>
+  barre.innerHTML = `<a class="btn plein" href="${N.esc(src)}" target="_blank" rel="noopener">Lire l’article source ${N.ico("external", 16)}</a>
     <button type="button" class="favori" style="width:50px;height:50px;border-radius:25px" data-fav="${N.esc(a.id)}" aria-pressed="${N.estFavori(a.id)}" aria-label="Favori">${N.ico("bookmark", 20)}</button>
     <button type="button" class="favori" style="width:50px;height:50px;border-radius:25px" data-copier aria-label="Partager">${N.ico("share", 20)}</button>`;
 

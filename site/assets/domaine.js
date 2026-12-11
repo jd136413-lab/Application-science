@@ -40,7 +40,7 @@
   try {
     const auj = new Date().toISOString().slice(0, 10);
     [toutes, evts] = await Promise.all([
-      N.api("advances", { select: N.COLS, family: "eq." + d, published_at: "gte." + new Date(Date.now() - 366 * 864e5).toISOString().slice(0, 10), order: "published_at.desc", limit: "600" }),
+      N.apiTout("advances", { select: N.COLS, family: "eq." + d, published_at: "gte." + new Date(Date.now() - 366 * 864e5).toISOString(), order: "published_at.desc" }),
       N.api("upcoming_events", { select: "id,title,type,importance,event_date,precision", family: "eq." + d, event_date: "gte." + auj, order: "event_date.asc", limit: "5" }).catch(() => []),
     ]);
   } catch (e) { N.erreur($("liste")); return; }
