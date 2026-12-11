@@ -16,4 +16,9 @@ fi
 mkdir -p "video3d/$PROJET"
 rm -rf "video3d/$PROJET/$NOM"
 cp -r "/tmp/depot/$NOM" "video3d/$PROJET/$NOM"
-git add -A && git commit -qm "$MSG" && git push -q origin rendus-video
+git add -A && git commit -qm "$MSG"
+# 11/12 : plusieurs vidéos peuvent déposer en même temps : on réessaie en se remettant à jour
+for essai in 1 2 3 4 5; do
+  git push -q origin rendus-video && break
+  sleep $((essai * 5)); git pull -q --rebase origin rendus-video
+done
