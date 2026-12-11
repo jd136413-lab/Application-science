@@ -322,10 +322,10 @@ def p1(s, D):
 
 def p2(s, D):
     """« La Voie lactée compte 100 à 400 milliards d'étoiles. La Terre, environ 3 000 milliards d'arbres. »"""
-    c = galaxie(270, 175, 120, rot=s * 6, n=300)
+    c = galaxie(270, 330, 120, rot=s * 6, n=300)
     c = groupe(c, opacite=0.35)
     base = 590
-    hmax = 290
+    hmax = 215
     # barre des étoiles (fourchette 100-400 milliards) puis barre des arbres
     e = sortie(prog(s, 0.2, D * 0.42))
     he = hmax * 400 / 2900 * e
