@@ -34,7 +34,7 @@ jobs:
   voix:
     if: github.event.inputs.etape == 'voix'
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v5
@@ -43,13 +43,15 @@ jobs:
       - name: Installer
         run: |
           which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
-          pip install -q edge-tts kokoro-onnx soundfile
+          pip install -q edge-tts
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
           pip install -q chatterbox-tts || echo "chatterbox indisponible"
-          cd video3d
-          curl -sSLO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
-          curl -sSLO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
+          # 11/12 : Pocket TTS (Kyutai) dans son propre environnement (numpy ≥ 2, Chatterbox veut numpy < 2)
+          python -m venv /tmp/pocket && /tmp/pocket/bin/pip install -q torch --index-url https://download.pytorch.org/whl/cpu \
+            && /tmp/pocket/bin/pip install -q pocket-tts || echo "pocket-tts indisponible"
+          python -m venv /tmp/fw && /tmp/fw/bin/pip install -q faster-whisper
       - name: Générer les extraits
+        timeout-minutes: 70
         working-directory: video3d
         run: python voix.py essai --sortie sorties/voix
       - name: Déposer sur la branche rendus-video
@@ -75,6 +77,10 @@ jobs:
           V="${{ github.event.inputs.voix }}"
           if [[ "$V" == chatterbox* ]]; then
             pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q chatterbox-tts
+          elif [[ "$V" == pocket* ]]; then
+            pip install -q edge-tts
+            python -m venv /tmp/pocket && /tmp/pocket/bin/pip install -q torch --index-url https://download.pytorch.org/whl/cpu \
+              && /tmp/pocket/bin/pip install -q pocket-tts
           elif [[ "$V" == kokoro* ]]; then
             pip install -q kokoro-onnx soundfile
             cd video3d
