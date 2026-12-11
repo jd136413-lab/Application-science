@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Toutes les avancées · NovaSTEM</title>
+<meta name="description" content="Toutes les avancées scientifiques et technologiques, par période, par domaine et par importance.">
+<meta property="og:title" content="Toutes les avancées · NovaSTEM">
+<meta property="og:description" content="Toutes les avancées scientifiques et technologiques, par période, par domaine et par importance.">
+<meta property="og:image" content="https://jd136413-lab.github.io/Application-science/assets/icone.png">
+<meta name="theme-color" content="#F2F1F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F0F14" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/icone.png">
+<link rel="apple-touch-icon" href="assets/icone.png">
+<link rel="preload" href="assets/polices/bric.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/polices/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/nova.css?v=1">
+<!-- Adresse et clé PUBLIQUE de Supabase (lecture seule), remplacées à la compilation par app.yml -->
+<script>window.NOVA_CONF = { url: "__SUPABASE_URL__", cle: "__SUPABASE_KEY__" };</script>
+</head>
+<body>
+<a class="cache" href="#contenu">Aller au contenu</a>
+<header id="entete"></header>
+<main id="contenu" class="conteneur page" style="gap:24px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap">
+<div><nav class="ariane" aria-label="Fil d’Ariane"><a href="./">Accueil</a> › <span id="ariane-fil">Sciences</span></nav>
+<h1 class="h1-page" id="titre-fil" style="margin-top:8px">Sciences</h1>
+<p class="chapo-page" id="desc-fil"></p></div>
+<div class="seg" id="choix-fil" role="tablist" aria-label="Fil"><button type="button" role="tab" data-fil="science">Sciences</button><button type="button" role="tab" data-fil="tech">Technologies</button></div></div>
+<div class="barre-outils">
+<div class="seg" id="choix-periode" role="tablist" aria-label="Période"><button type="button" role="tab" data-p="jour">Aujourd’hui</button><button type="button" role="tab" data-p="semaine">Cette semaine</button><button type="button" role="tab" data-p="mois">Ce mois-ci</button><button type="button" role="tab" data-p="annee">Cette année</button></div>
+<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span style="font-size:14.5px;color:var(--discret);font-weight:600">Trier :</span>
+<div class="seg" id="choix-tri" role="tablist" aria-label="Tri"><button type="button" role="tab" data-t="recent">Plus récent</button><button type="button" role="tab" data-t="important">Plus important</button></div>
+<button type="button" class="btn" id="btn-filtres" aria-controls="filtres" aria-expanded="false" style="display:none"></button></div></div>
+<div class="deux-col">
+<aside class="carte cote filtres" id="filtres" aria-label="Filtres"></aside>
+<div class="principal"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><p style="margin:0;font-size:15.5px" id="nb-res" aria-live="polite"></p></div>
+<div id="liste" style="display:flex;flex-direction:column;gap:14px"><div class="squelette" style="height:140px"></div><div class="squelette" style="height:140px"></div><div class="squelette" style="height:140px"></div></div>
+<button type="button" class="btn grand" id="plus" style="align-self:center;margin-top:12px;display:none"></button></div></div>
+</main>
+<footer id="pied"></footer>
+<script src="assets/nova.js?v=1"></script>
+<script src="assets/avancees.js?v=1"></script>
+</body>
+</html>

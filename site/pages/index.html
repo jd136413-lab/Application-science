@@ -1,0 +1,25 @@
+<main id="contenu" class="conteneur page">
+<div style="display:flex;flex-direction:column;gap:20px">
+<div class="intro"><p style="margin:0"><strong id="date-jour" style="color:var(--texte)"></strong> · Les avancées du jour, résumées en 30 secondes et notées de 1 à 5 étoiles</p>
+<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+<div class="seg" id="choix-fil" role="tablist" aria-label="Fil"><button type="button" role="tab" data-fil="science" aria-selected="true">Sciences</button><button type="button" role="tab" data-fil="tech" aria-selected="false">Technologies</button></div>
+<a class="lien-fleche" href="methode.html" style="font-size:14.5px">Comment on note ?</a></div></div>
+<div class="une-bloc" id="zone-une"><div class="squelette" style="flex:999 1 560px;min-height:560px"></div><div class="squelette" style="flex:1 1 340px;min-height:560px"></div></div>
+</div>
+<section class="sec"><div class="sec-titre"><div><h2>Le top de la semaine</h2><p>Les 5 avancées les mieux notées ces 7 derniers jours</p></div><a class="lien-fleche" id="lien-top" href="avancees.html">Voir le classement →</a></div>
+<div class="top" id="zone-top"></div></section>
+<section class="sec"><div class="sec-titre"><div><h2>Nouveau cette semaine</h2><p id="nb-semaine"></p></div><a class="lien-fleche" id="lien-nouveau" href="avancees.html">Tout voir →</a></div>
+<div class="grille" id="zone-nouveau"></div></section>
+<section class="sec"><div class="sec-titre"><div><h2>Explorer par domaine</h2><p>Choisissez un domaine pour voir toutes ses avancées</p></div></div>
+<div class="doms" id="zone-doms"></div></section>
+<section class="sec"><div class="sec-titre"><div><h2>À venir</h2><p>Lancements, décisions, phénomènes dans le ciel : les dates à retenir</p></div><a class="lien-fleche" href="a-venir.html">Tout l’agenda →</a></div>
+<div class="evts" id="zone-evts"></div></section>
+<section class="bandeau-appli">
+<div class="gauche"><span class="surtitre">L’appli NovaSTEM</span><h2>La science du jour, dans votre poche.</h2>
+<div class="av"><span class="rond" id="ico-cloche"></span><div><b>Une notification par jour</b><p>Seulement les avancées de vos domaines, le matin ou le soir.</p></div></div>
+<div class="av"><span class="rond" id="ico-favori"></span><div><b>Vos favoris</b><p>Gardez une fiche pour la relire plus tard, même sans réseau.</p></div></div>
+<div class="av"><span class="rond" id="ico-mots"></span><div><b>Les mots à connaître</b><p>Chaque terme difficile expliqué, et un carnet pour réviser.</p></div></div>
+<div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap" id="zone-play"><span style="font-size:14.5px;color:#A9A8B6">Gratuite · sans compte · Android<br>Sur iPhone : ce site, ajouté à l’écran d’accueil</span></div></div>
+<div class="captures"><img src="assets/fr_01_avancees.jpg" alt="L’accueil de l’appli NovaSTEM" width="250" height="444" loading="lazy" style="width:250px;height:auto"></div>
+</section>
+</main>

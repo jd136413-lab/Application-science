@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Domaine · NovaSTEM</title>
+<meta name="description" content="Les avancées d’un domaine, résumées et notées par NovaSTEM.">
+<meta property="og:title" content="Domaine · NovaSTEM">
+<meta property="og:description" content="Les avancées d’un domaine, résumées et notées par NovaSTEM.">
+<meta property="og:image" content="https://jd136413-lab.github.io/Application-science/assets/icone.png">
+<meta name="theme-color" content="#F2F1F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F0F14" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/icone.png">
+<link rel="apple-touch-icon" href="assets/icone.png">
+<link rel="preload" href="assets/polices/bric.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/polices/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/nova.css?v=1">
+<!-- Adresse et clé PUBLIQUE de Supabase (lecture seule), remplacées à la compilation par app.yml -->
+<script>window.NOVA_CONF = { url: "__SUPABASE_URL__", cle: "__SUPABASE_KEY__" };</script>
+</head>
+<body>
+<a class="cache" href="#contenu">Aller au contenu</a>
+<header id="entete"></header>
+<section class="domaine-tete" id="tete" style="background:#5B4CF0"><div class="conteneur"><div class="squelette" style="height:180px;opacity:.3"></div></div></section>
+<main id="contenu" class="conteneur page" style="padding-top:32px">
+<div class="deux-col">
+<div class="principal">
+<div class="seg" id="choix-periode" role="tablist" aria-label="Période"><button type="button" role="tab" data-p="31">Ce mois-ci</button><button type="button" role="tab" data-p="366">Cette année</button></div>
+<div id="liste" style="display:flex;flex-direction:column;gap:14px"></div>
+<button type="button" class="btn grand" id="plus" style="align-self:center;display:none"></button></div>
+<aside class="cote"><section class="carte" id="evts" style="padding:20px 22px 8px"></section></aside>
+</div>
+</main>
+<footer id="pied"></footer>
+<script src="assets/nova.js?v=1"></script>
+<script src="assets/domaine.js?v=1"></script>
+</body>
+</html>

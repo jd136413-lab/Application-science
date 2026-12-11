@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Comment NovaSTEM choisit et note les découvertes</title>
+<meta name="description" content="Les sources, le rôle de l’IA, le barème des étoiles et la solidité des preuves.">
+<meta property="og:title" content="Comment NovaSTEM choisit et note les découvertes">
+<meta property="og:description" content="Les sources, le rôle de l’IA, le barème des étoiles et la solidité des preuves.">
+<meta property="og:image" content="https://jd136413-lab.github.io/Application-science/assets/icone.png">
+<meta name="theme-color" content="#F2F1F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F0F14" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/icone.png">
+<link rel="apple-touch-icon" href="assets/icone.png">
+<link rel="preload" href="assets/polices/bric.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/polices/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/nova.css?v=1">
+<!-- Adresse et clé PUBLIQUE de Supabase (lecture seule), remplacées à la compilation par app.yml -->
+<script>window.NOVA_CONF = { url: "__SUPABASE_URL__", cle: "__SUPABASE_KEY__" };</script>
+</head>
+<body>
+<a class="cache" href="#contenu">Aller au contenu</a>
+<header id="entete"></header>
+<main id="contenu" class="conteneur page" style="gap:64px;padding-top:40px">
+<header style="max-width:820px;display:flex;flex-direction:column;gap:16px">
+<span class="surtitre">Notre méthode</span>
+<h1 class="h1-page" style="font-size:clamp(34px,5vw,54px);line-height:1.05">Comment NovaSTEM choisit, résume et note les découvertes</h1>
+<p style="margin:0;font-size:19px;line-height:1.6;color:var(--corps)">Chaque jour, des centaines d’articles scientifiques paraissent. NovaSTEM garde les vraies avancées, les explique en 30 secondes et leur donne une note de 1 à 5 étoiles, pour voir d’un coup d’œil ce qui compte vraiment.</p></header>
+<section class="sec"><div class="sec-titre"><div><h2>De l’article à la fiche, en 4 étapes</h2></div></div>
+<div class="cartes-flex"><div class="carte"><span class="rond" data-ico="doc"></span><h3>1 · Des sources sérieuses</h3><p>Revues scientifiques (Nature, Science, The Lancet…), agences spatiales (NASA, ESA), universités, organismes de recherche (CNRS, Max Planck…) et médias spécialisés. Chaque fiche dit d’où elle vient.</p></div><div class="carte"><span class="rond" data-ico="robot"></span><h3>2 · Une IA lit et trie</h3><p>Chaque jour, une IA lit les nouveaux articles, écarte les simples annonces et réunit en une seule fiche les articles qui parlent de la même découverte.</p></div><div class="carte"><span class="rond" data-ico="sparkles"></span><h3>3 · Un résumé clair en français</h3><p>Ce qui existait avant, ce qui a été trouvé, ce que ça change. Les mots difficiles sont expliqués. Rien n’est copié : seulement un résumé et le lien vers l’article.</p></div><div class="carte"><span class="rond" data-ico="shield"></span><h3>4 · Une note, vérifiée</h3><p>Chaque avancée reçoit de 1 à 5 étoiles. Un second passage relit les chiffres, les dates et les titres, et corrige ce qui ne colle pas avec la source.</p></div></div></section>
+<section class="sec" id="etoiles"><div class="sec-titre"><div><h2>Ce que veulent dire les étoiles</h2><p>Trois critères : la nouveauté réelle, le nombre de personnes concernées et la solidité des preuves. La plupart des avancées ont 2 ou 3 étoiles.</p></div></div>
+<div class="carte tableau"><table><thead><tr><th>Note</th><th>Nom</th><th>Ce que ça veut dire</th><th>Exemple récent</th></tr></thead><tbody><tr><td style="white-space:nowrap" data-etoiles="1"></td><td><span style="font:800 19px var(--titres);color:var(--texte)">Intéressant</span></td><td>Un résultat utile mais très spécialisé, ou une étape modeste.</td><td style="max-width:340px" data-exemple="1"><span style="color:var(--discret)">…</span></td></tr><tr><td style="white-space:nowrap" data-etoiles="2"></td><td><span style="font:800 19px var(--titres);color:var(--texte)">Notable</span></td><td>Un progrès réel dans son domaine, à suivre.</td><td style="max-width:340px" data-exemple="2"><span style="color:var(--discret)">…</span></td></tr><tr><td style="white-space:nowrap" data-etoiles="3"></td><td><span style="font:800 19px var(--titres);color:var(--texte)">Important</span></td><td>Une avancée solide qui compte pour les spécialistes, souvent une première.</td><td style="max-width:340px" data-exemple="3"><span style="color:var(--discret)">…</span></td></tr><tr><td style="white-space:nowrap" data-etoiles="4"></td><td><span style="font:800 19px var(--titres);color:var(--texte)">Majeur</span></td><td>Une première mondiale qui peut toucher beaucoup de monde.</td><td style="max-width:340px" data-exemple="4"><span style="color:var(--discret)">…</span></td></tr><tr><td style="white-space:nowrap" data-etoiles="5"></td><td><span style="font:800 19px var(--titres);color:var(--texte)">Rupture</span></td><td>Exceptionnel, quelques fois par an au plus : par exemple un traitement validé chez l’humain contre une maladie jusqu’ici incurable.</td><td style="max-width:340px" data-exemple="5"><span style="color:var(--discret)">…</span></td></tr></tbody></table></div></section>
+<section class="sec" id="preuves"><div class="sec-titre"><div><h2>La solidité des preuves</h2><p>Sur chaque fiche, une pastille de couleur dit à quel stade en est la découverte.</p></div></div>
+<div class="cartes-flex preuves"><div style="background:#DDF5EC"><h3 style="color:#0B6B53">Le plus solide</h3><p>Testé chez des personnes, ou déjà disponible.</p><div class="puces" style="gap:6px" data-badges="essai_clinique,humain,en_vente"></div></div><div style="background:#FFF1D6"><h3 style="color:#7A4B00">Étape intermédiaire</h3><p>Ça marche en laboratoire ou sur un prototype : il reste du chemin.</p><div class="puces" style="gap:6px" data-badges="animal,cellules,laboratoire,prototype,demonstration"></div></div><div style="background:#E4ECFF"><h3 style="color:#1F4FB8">Observation ou annonce</h3><p>Une mesure, une analyse, un modèle ou une annonce : à confirmer.</p><div class="puces" style="gap:6px" data-badges="observation,donnees,terrain,simulation,annonce"></div></div></div></section>
+<section class="carte" style="padding:32px;gap:24px;display:flex;flex-direction:column"><h2 style="font-size:30px;font-weight:800;letter-spacing:-.02em">Ce que NovaSTEM n’est pas</h2>
+<div style="display:flex;gap:32px;flex-wrap:wrap"><div style="flex:1 1 280px;display:flex;flex-direction:column;gap:8px"><h3 style="font-size:19px;font-weight:800">Une IA peut se tromper</h3><p style="margin:0;font-size:15.5px;line-height:1.55;color:var(--corps)">Chiffres, noms, dates : tout est relu automatiquement, mais une erreur reste possible. L’article source fait foi, et chaque fiche a un lien pour signaler une erreur.</p></div><div style="flex:1 1 280px;display:flex;flex-direction:column;gap:8px"><h3 style="font-size:19px;font-weight:800">Une note n’est pas un avis d’expert</h3><p style="margin:0;font-size:15.5px;line-height:1.55;color:var(--corps)">Les étoiles disent à quel point une avancée compte dans son domaine, selon des critères fixes. Elles ne remplacent pas l’avis d’un spécialiste, ni d’un médecin.</p></div><div style="flex:1 1 280px;display:flex;flex-direction:column;gap:8px"><h3 style="font-size:19px;font-weight:800">Aucun article sponsorisé</h3><p style="margin:0;font-size:15.5px;line-height:1.55;color:var(--corps)">Aucune avancée n’est payée ni mise en avant contre paiement. Le choix et la note ne dépendent que des critères ci-dessus.</p></div></div>
+<p style="margin:0;font-size:15px;color:var(--discret)">Une question, une source à proposer ? <a href="contact.html">Écrivez-nous</a>. Les résumés sont générés par IA, et c’est indiqué sur chaque fiche, comme le demande le règlement européen sur l’IA.</p></section>
+</main>
+<footer id="pied"></footer>
+<script src="assets/nova.js?v=1"></script>
+<script src="assets/methode.js?v=1"></script>
+</body>
+</html>

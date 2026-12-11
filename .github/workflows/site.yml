@@ -1,0 +1,56 @@
+# Publie le site NovaSTEM (dossier site/) sur GitHub Pages, sans recompiler l'appli.
+# Adresse : https://jd136413-lab.github.io/Application-science/
+# Se lance à chaque modification de site/ ou des pages simples (app/web_extra/),
+# ou à la main : onglet Actions → « Publier le site » → Run workflow. Gratuit, environ 1 minute.
+name: Publier le site
+
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", "app/web_extra/**", ".github/workflows/site.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: site
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  construire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Assembler le site
+        env:
+          SB_URL: ${{ secrets.SUPABASE_URL }}
+          SB_CLE: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          python3 site/fabriquer.py
+          mkdir -p publie
+          # 1) pages simples (confidentialité, contact, statistiques, vérification Google…)
+          cp app/web_extra/*.html publie/
+          # 2) le site, qui remplace app.html et avancee.html par les nouvelles versions
+          cp site/*.html site/*.txt site/*.xml site/*.js publie/
+          cp -r site/assets publie/assets
+          # Adresse et clé PUBLIQUE de Supabase (lecture seule), comme dans l'appli
+          sed -i "s#__SUPABASE_URL__#${SB_URL}#g; s#__SUPABASE_KEY__#${SB_CLE}#g" publie/*.html
+          if grep -l "__SUPABASE_" publie/*.html; then echo "::error::Secret Supabase manquant"; exit 1; fi
+          echo "::notice title=Site::$(ls publie/*.html | wc -l) pages, $(du -sh publie | cut -f1) au total"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: publie
+
+  publier:
+    needs: construire
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - id: deploiement
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /stats.html
+Sitemap: https://jd136413-lab.github.io/Application-science/sitemap.xml
