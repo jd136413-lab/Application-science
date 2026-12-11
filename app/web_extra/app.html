@@ -39,7 +39,7 @@
   ul.points { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
   ul.points li { background: var(--carte); border: 1px solid var(--bord); border-radius: 14px; padding: 12px 14px; display: flex; gap: 12px; align-items: center; font-size: 15px; }
   ul.points .ico { font-size: 22px; width: 28px; text-align: center; flex: none; }
-  .etoiles { color: var(--or); letter-spacing: 1px; }
+  .etoiles { color: var(--or); font-size: 24px; line-height: 1; }
   .bouton { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 58px; border-radius: 29px; font-weight: 800; font-size: 17px; text-decoration: none; padding: 0 22px; text-align: center; }
   .play { background: var(--vert); color: #fff; box-shadow: 0 6px 18px rgba(1,135,95,.35); }
   .play svg { width: 24px; height: 24px; flex: none; }
@@ -67,7 +67,7 @@
 
   <ul class="points">
     <li><span class="ico">🔭</span><span data-t="p1">Espace, santé, climat, IA, physique… chaque jour, ce qui a vraiment changé.</span></li>
-    <li><span class="ico etoiles">★★★</span><span data-t="p2">Une note de 1 à 5 étoiles pour savoir ce qui compte vraiment.</span></li>
+    <li><span class="ico"><span class="etoiles">★</span></span><span data-t="p2">Une note de 1 à 5 étoiles pour savoir ce qui compte vraiment.</span></li>
     <li><span class="ico">🔗</span><span data-t="p3">Toujours la source, pour vérifier par soi-même.</span></li>
   </ul>
 
