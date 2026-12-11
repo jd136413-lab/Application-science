@@ -88,6 +88,16 @@ def lire(moteur: str, texte: str, sortie: str, langue: str = "en") -> None:
                                          pitch=o.get("pitch", "+0Hz")).save(mp3))
         # 10/12 : les silences entre phrases d'Edge (≈ 1 s) sont ramenés à 0,3 s ; réglable (« pause ») depuis le 11/12
         _limiter_silences(mp3, sortie, float(o.get("pause", 0.3)))
+    elif nom == "fichier":
+        # 11/12 : voix déjà enregistrée (ex. Gemini TTS, palier gratuit limité : on ne la regénère pas).
+        # fichier:<adresse https ou chemin>@pause=0.9 ; les silences plus longs que « pause » sont raccourcis.
+        src = param if "://" in param else os.path.join(os.path.dirname(os.path.abspath(__file__)), param)
+        if "://" in src:
+            import urllib.request
+            tmp = sortie + ".src.wav"
+            urllib.request.urlretrieve(src, tmp)
+            src = tmp
+        _limiter_silences(src, sortie, float(o.get("pause", 0.9)))
     elif nom == "pocket":
         # 11/12 : Pocket TTS (Kyutai, laboratoire français) : tout le texte d'un coup, intonation suivie d'une phrase
         # à l'autre. Voix prédéfinies (sans clonage) : george, paul, michael, charles, marius, javert, estelle…

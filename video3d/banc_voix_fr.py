@@ -171,7 +171,15 @@ def main():
     a = argparse.ArgumentParser()
     a.add_argument("--moteur", required=True, choices=sorted(MOTEURS))
     a.add_argument("--sortie", default="sorties/banc")
+    a.add_argument("--projet", default="", help="lire le texte final d'une vidéo (projets/<projet>/script.json)")
     x = a.parse_args()
+    if x.projet:                                    # texte exact de la vidéo (champ « dit » s'il existe)
+        global TEXTE
+        import json
+        sc = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "projets", x.projet, "script.json")))
+        TEXTE = " ".join(p.get("dit", p["texte"]) for p in sc["plans"])
+        os.makedirs(x.sortie, exist_ok=True)
+        open(os.path.join(x.sortie, "texte.txt"), "w", encoding="utf-8").write(TEXTE)
     os.makedirs(x.sortie, exist_ok=True)
     MOTEURS[x.moteur](os.path.join(x.sortie, f"{x.moteur}.wav"))
 

@@ -1,7 +1,7 @@
 {
   "titre": "Géminides",
   "fiche": "À venir : Ciel : les Géminides (13/12/2026)",
-  "version": "v1 du 11/12/2026 : format 4 « rendez-vous à ne pas rater » (test des formats)",
+  "version": "v2 du 11/12/2026 : texte réécrit pour être dit naturellement (voix Gemini)",
   "sources": [
     "https://earthsky.org/space/phaethon-asteroid-comet/",
     "https://en.wikipedia.org/wiki/3200_Phaethon",
@@ -21,14 +21,15 @@
   "plans": [
     {
       "id": "p1",
-      "texte": "Dimanche soir, sous un ciel bien noir, jusqu'à cent étoiles filantes par heure.",
+      "texte": "Dimanche soir, levez les yeux : jusqu'à 100 étoiles filantes par heure.",
       "mots_cles": [
-        "cent"
-      ]
+        "100"
+      ],
+      "dit": "Dimanche soir, levez les yeux : jusqu'à cent étoiles filantes par heure."
     },
     {
       "id": "p2",
-      "texte": "C'est la plus belle pluie d'étoiles filantes de l'année : les Géminides.",
+      "texte": "C'est la plus belle pluie de l'année : les Géminides.",
       "mots_cles": [
         "Géminides"
       ],
@@ -39,10 +40,9 @@
     },
     {
       "id": "p3",
-      "texte": "Presque toutes les pluies d'étoiles filantes viennent de comètes, des boules de glace.",
+      "texte": "D'habitude, les pluies d'étoiles filantes, c'est de la poussière de comète.",
       "mots_cles": [
-        "comètes",
-        "glace"
+        "comète"
       ],
       "transition": {
         "type": "fade",
@@ -51,7 +51,7 @@
     },
     {
       "id": "p4",
-      "texte": "Mais celles-ci viennent d'un astéroïde, un caillou de six kilomètres : Phaéton.",
+      "texte": "Mais celles-ci viennent d'un astéroïde : un caillou de 6 kilomètres, appelé Phaéton.",
       "mots_cles": [
         "astéroïde",
         "Phaéton"
@@ -59,16 +59,17 @@
       "transition": {
         "type": "fade",
         "duree": 0.2
-      }
+      },
+      "dit": "Mais celles-ci viennent d'un astéroïde : un caillou de six kilomètres, appelé Phaéton."
     },
     {
       "id": "p5",
-      "texte": "Il passe plus près du Soleil que Mercure, et sa surface dépasse 700 degrés.",
+      "texte": "Il frôle le Soleil, plus près que Mercure, et sa surface dépasse 700 degrés.",
       "mots_cles": [
         "Mercure",
         "700"
       ],
-      "dit": "Il passe plus près du Soleil que Mercure, et sa surface dépasse sept cents degrés.",
+      "dit": "Il frôle le Soleil, plus près que Mercure, et sa surface dépasse sept cents degrés.",
       "transition": {
         "type": "fade",
         "duree": 0.2
@@ -76,7 +77,7 @@
     },
     {
       "id": "p6",
-      "texte": "Chauffé à chaque passage, il s'effrite et sème de la poussière sur sa route.",
+      "texte": "Chauffé à chaque passage, il s'effrite, et laisse une traînée de poussière.",
       "mots_cles": [
         "poussière"
       ],
@@ -87,12 +88,12 @@
     },
     {
       "id": "p7",
-      "texte": "Chaque décembre, la Terre traverse cette poussière. Chaque grain, gros comme du sable, s'embrase à 35 kilomètres par seconde.",
+      "texte": "En décembre, la Terre traverse cette traînée. Chaque grain, pas plus gros qu'un grain de sable, s'embrase à 35 kilomètres par seconde.",
       "mots_cles": [
         "sable",
         "35"
       ],
-      "dit": "Chaque décembre, la Terre traverse cette poussière. Chaque grain, gros comme du sable, s'embrase à trente-cinq kilomètres par seconde.",
+      "dit": "En décembre, la Terre traverse cette traînée. Chaque grain, pas plus gros qu'un grain de sable, s'embrase à trente-cinq kilomètres par seconde.",
       "transition": {
         "type": "fade",
         "duree": 0.2
@@ -100,7 +101,7 @@
     },
     {
       "id": "p8",
-      "texte": "Pour les voir : un coin sombre, les yeux vers le haut, et vingt minutes pour s'habituer au noir.",
+      "texte": "Pour les voir : un coin sombre, la tête vers le ciel, et vingt minutes pour habituer vos yeux.",
       "mots_cles": [
         "sombre",
         "vingt"

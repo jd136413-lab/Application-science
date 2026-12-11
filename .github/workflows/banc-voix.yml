@@ -9,6 +9,9 @@ on:
       moteurs:
         description: "Voix à tester, séparées par des virgules (vide = toutes)"
         default: ""
+      projet:
+        description: "Lire le texte final d'une vidéo (ex. geminides-fr) au lieu du texte d'essai"
+        default: ""
 
 permissions:
   contents: write
@@ -43,7 +46,7 @@ jobs:
         timeout-minutes: 100
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python banc_voix_fr.py --moteur ${{ matrix.moteur }} --sortie sorties/banc
+        run: python banc_voix_fr.py --moteur ${{ matrix.moteur }} --sortie sorties/banc ${{ github.event.inputs.projet && format('--projet {0}', github.event.inputs.projet) || '' }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -72,10 +75,11 @@ jobs:
           which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
           pip install -q faster-whisper numpy
           ls -la sorties/banc
-          python analyse_banc.py --dossier sorties/banc
+          if [ -z "${{ github.event.inputs.projet }}" ]; then python analyse_banc.py --dossier sorties/banc; fi
           for f in sorties/banc/*.wav; do ffmpeg -y -v error -i "$f" -b:a 128k "${f%.wav}.mp3"; done
-          rm -f sorties/banc/*.wav sorties/banc/*.mp3.* 2>/dev/null || true
+          # les .wav restent quand on lit le texte d'une vidéo : ils serviront tels quels au montage (moteur « fichier »)
+          if [ -z "${{ github.event.inputs.projet }}" ]; then rm -f sorties/banc/*.wav; fi
       - name: Déposer sur la branche rendus-video
         env:
           PROJET: banc-voix-fr
-        run: bash video3d/deposer.sh video3d/sorties/banc resultats "Banc d'essai des voix FR"
+        run: bash video3d/deposer.sh video3d/sorties/banc "resultats${{ github.event.inputs.projet && format('-{0}', github.event.inputs.projet) || '' }}" "Banc d'essai des voix FR"
