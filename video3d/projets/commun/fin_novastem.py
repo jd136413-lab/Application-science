@@ -90,10 +90,28 @@ def bandeau(s, t0):
 
 
 def marque(s):
-    """Petite signature NovaSTEM en haut à gauche, sur toute la vidéo (sous la zone de l'interface des réseaux)."""
-    return groupe(logo_img(0, -20, 26) +
-                  '<text x="33" y="-1" font-family="Montserrat" font-weight="800" font-size="15" fill="#fff">NovaSTEM</text>',
-                  20, 140, opacite=0.8)
+    """Signature permanente en haut à gauche (12/12, demande de Maxime) : logo + « NovaSTEM » + « gratuit sur
+    Google Play », dans une pastille semi-transparente. Discrète, mais lisible ; un reflet lumineux la traverse
+    toutes les 8 s pour qu'on la remarque sans être gêné. Sous la zone de l'interface des réseaux, hors du titre."""
+    en = T.get("gratuit", "").startswith("free")
+    L, H = (162 if en else 182), 36
+    t = (s % 8.0) / 0.9                               # reflet : 0,9 s toutes les 8 s
+    reflet = ""
+    if t < 1:
+        x = -30 + (L + 60) * t
+        reflet = (f'<defs><clipPath id="cmq"><rect x="0" y="0" width="{L}" height="{H}" rx="{H / 2}"/></clipPath></defs>'
+                  f'<g clip-path="url(#cmq)"><polygon points="{x:.1f},0 {x + 22:.1f},0 {x + 4:.1f},{H} {x - 18:.1f},{H}" '
+                  f'fill="#fff" opacity="0.28"/></g>')
+    c = (f'<rect x="0" y="0" width="{L}" height="{H}" rx="{H / 2}" fill="#0b0e26" opacity="0.55"/>'
+         f'<rect x="0.5" y="0.5" width="{L - 1}" height="{H - 1}" rx="{H / 2}" fill="none" stroke="#ffffff" stroke-opacity="0.25"/>'
+         + logo_img(5, 5, 26) +
+         '<text x="38" y="16" font-family="Montserrat" font-weight="800" font-size="13.5" fill="#fff">NovaSTEM</text>'
+         '<path d="M39 22 L 39 30 L 46 26 Z" fill="#3FCB6E"/>'
+         '<text x="50" y="30" font-family="Montserrat" font-weight="700" font-size="10.5" fill="#d8dcf0" '
+         'xml:space="preserve">gratuit sur Google Play</text>' + reflet)
+    if en:
+        c = c.replace("gratuit sur Google Play", "free on Google Play")
+    return groupe(c, 14, 98, opacite=0.92)          # 98-134 : sous l'interface des réseaux, au-dessus du titre
 
 
 def _avec_marque(f, dernier):
