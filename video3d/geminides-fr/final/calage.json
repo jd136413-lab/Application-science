@@ -4,64 +4,64 @@
   {
    "id": "p1",
    "debut_s": 0.0,
-   "images": 160,
+   "images": 157,
    "debut_image": 0,
-   "rendu": 169
+   "rendu": 166
   },
   {
    "id": "p2",
-   "debut_s": 5.32,
-   "images": 128,
-   "debut_image": 160,
-   "rendu": 137
+   "debut_s": 5.24,
+   "images": 130,
+   "debut_image": 157,
+   "rendu": 139
   },
   {
    "id": "p3",
    "debut_s": 9.58,
    "images": 143,
-   "debut_image": 288,
+   "debut_image": 287,
    "rendu": 152
   },
   {
    "id": "p4",
    "debut_s": 14.36,
    "images": 149,
-   "debut_image": 431,
+   "debut_image": 430,
    "rendu": 158
   },
   {
    "id": "p5",
    "debut_s": 19.34,
    "images": 157,
-   "debut_image": 580,
+   "debut_image": 579,
    "rendu": 166
   },
   {
    "id": "p6",
-   "debut_s": 24.58,
-   "images": 142,
-   "debut_image": 737,
-   "rendu": 151
+   "debut_s": 24.56,
+   "images": 143,
+   "debut_image": 736,
+   "rendu": 152
   },
   {
    "id": "p7",
-   "debut_s": 29.3,
+   "debut_s": 29.34,
    "images": 278,
    "debut_image": 879,
    "rendu": 287
   },
   {
    "id": "p8",
-   "debut_s": 38.56,
-   "images": 181,
+   "debut_s": 38.6,
+   "images": 179,
    "debut_image": 1157,
-   "rendu": 190
+   "rendu": 188
   },
   {
    "id": "p9",
-   "debut_s": 44.58,
+   "debut_s": 44.56,
    "images": 238,
-   "debut_image": 1338,
+   "debut_image": 1336,
    "rendu": 247
   }
  ],
@@ -91,13 +91,13 @@
    "plan": "p1",
    "mot": "un",
    "debut": 1.54,
-   "fin": 1.8,
+   "fin": 1.78,
    "sur": true
   },
   {
    "plan": "p1",
    "mot": "ciel",
-   "debut": 1.8,
+   "debut": 1.78,
    "fin": 1.94,
    "sur": true
   },
@@ -160,7 +160,7 @@
   {
    "plan": "p2",
    "mot": "C'est",
-   "debut": 5.4,
+   "debut": 5.32,
    "fin": 5.64,
    "sur": true
   },
@@ -223,7 +223,7 @@
   {
    "plan": "p2",
    "mot": "les",
-   "debut": 7.98,
+   "debut": 8.0,
    "fin": 8.14,
    "sur": true
   },
@@ -238,13 +238,13 @@
    "plan": "p3",
    "mot": "Presque",
    "debut": 9.66,
-   "fin": 10.04,
+   "fin": 10.02,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "toutes",
-   "debut": 10.04,
+   "debut": 10.02,
    "fin": 10.22,
    "sur": true
   },
@@ -259,20 +259,20 @@
    "plan": "p3",
    "mot": "pluies",
    "debut": 10.44,
-   "fin": 10.68,
+   "fin": 10.66,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "d'étoiles",
-   "debut": 10.68,
-   "fin": 11.0,
+   "debut": 10.66,
+   "fin": 11.02,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "filantes",
-   "debut": 11.0,
+   "debut": 11.02,
    "fin": 11.42,
    "sur": true
   },
@@ -441,13 +441,13 @@
    "plan": "p5",
    "mot": "Soleil",
    "debut": 20.5,
-   "fin": 20.86,
+   "fin": 20.9,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "que",
-   "debut": 20.86,
+   "debut": 20.9,
    "fin": 21.0,
    "sur": true
   },
@@ -461,7 +461,7 @@
   {
    "plan": "p5",
    "mot": "et",
-   "debut": 21.8,
+   "debut": 21.78,
    "fin": 21.98,
    "sur": true
   },
@@ -469,13 +469,13 @@
    "plan": "p5",
    "mot": "sa",
    "debut": 21.98,
-   "fin": 22.1,
+   "fin": 22.12,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "surface",
-   "debut": 22.1,
+   "debut": 22.12,
    "fin": 22.48,
    "sur": true
   },
@@ -483,13 +483,13 @@
    "plan": "p5",
    "mot": "dépasse",
    "debut": 22.48,
-   "fin": 22.94,
+   "fin": 22.92,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "700",
-   "debut": 22.94,
+   "debut": 22.92,
    "fin": 23.2,
    "sur": true
   },
@@ -503,7 +503,7 @@
   {
    "plan": "p6",
    "mot": "Chauffé",
-   "debut": 24.66,
+   "debut": 24.64,
    "fin": 25.12,
    "sur": true
   },
@@ -539,13 +539,13 @@
    "plan": "p6",
    "mot": "s'effrite",
    "debut": 26.48,
-   "fin": 26.86,
+   "fin": 26.88,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "et",
-   "debut": 26.86,
+   "debut": 26.88,
    "fin": 27.1,
    "sur": true
   },
@@ -595,13 +595,13 @@
    "plan": "p6",
    "mot": "route.",
    "debut": 28.3,
-   "fin": 28.52,
+   "fin": 28.54,
    "sur": true
   },
   {
    "plan": "p7",
    "mot": "Chaque",
-   "debut": 29.38,
+   "debut": 29.42,
    "fin": 29.92,
    "sur": true
   },
@@ -615,7 +615,7 @@
   {
    "plan": "p7",
    "mot": "la",
-   "debut": 30.82,
+   "debut": 30.8,
    "fin": 30.96,
    "sur": true
   },
@@ -630,13 +630,13 @@
    "plan": "p7",
    "mot": "traverse",
    "debut": 31.14,
-   "fin": 31.58,
+   "fin": 31.56,
    "sur": true
   },
   {
    "plan": "p7",
    "mot": "cette",
-   "debut": 31.58,
+   "debut": 31.56,
    "fin": 31.8,
    "sur": true
   },
@@ -650,7 +650,7 @@
   {
    "plan": "p7",
    "mot": "Chaque",
-   "debut": 33.3,
+   "debut": 33.32,
    "fin": 33.68,
    "sur": true
   },
@@ -664,7 +664,7 @@
   {
    "plan": "p7",
    "mot": "gros",
-   "debut": 34.28,
+   "debut": 34.3,
    "fin": 34.56,
    "sur": true
   },
@@ -679,27 +679,27 @@
    "plan": "p7",
    "mot": "du",
    "debut": 34.8,
-   "fin": 34.94,
+   "fin": 34.96,
    "sur": true
   },
   {
    "plan": "p7",
    "mot": "sable,",
-   "debut": 34.94,
+   "debut": 34.96,
    "fin": 35.34,
    "sur": true
   },
   {
    "plan": "p7",
    "mot": "s'embrase",
-   "debut": 35.72,
-   "fin": 36.16,
+   "debut": 35.76,
+   "fin": 36.14,
    "sur": true
   },
   {
    "plan": "p7",
    "mot": "à",
-   "debut": 36.16,
+   "debut": 36.14,
    "fin": 36.26,
    "sur": true
   },
@@ -728,13 +728,13 @@
    "plan": "p7",
    "mot": "seconde.",
    "debut": 37.38,
-   "fin": 37.96,
+   "fin": 37.94,
    "sur": true
   },
   {
    "plan": "p8",
    "mot": "Pour",
-   "debut": 38.64,
+   "debut": 38.68,
    "fin": 38.9,
    "sur": true
   },
@@ -798,13 +798,13 @@
    "plan": "p8",
    "mot": "le",
    "debut": 41.36,
-   "fin": 41.5,
+   "fin": 41.48,
    "sur": true
   },
   {
    "plan": "p8",
    "mot": "haut,",
-   "debut": 41.5,
+   "debut": 41.48,
    "fin": 41.68,
    "sur": true
   },
@@ -833,13 +833,13 @@
    "plan": "p8",
    "mot": "pour",
    "debut": 42.5,
-   "fin": 42.8,
+   "fin": 42.78,
    "sur": true
   },
   {
    "plan": "p8",
    "mot": "s'habituer",
-   "debut": 42.8,
+   "debut": 42.78,
    "fin": 43.3,
    "sur": true
   },
@@ -860,7 +860,7 @@
   {
    "plan": "p9",
    "mot": "Dimanche",
-   "debut": 44.66,
+   "debut": 44.64,
    "fin": 45.1,
    "sur": true
   },
@@ -970,7 +970,7 @@
    "sur": true
   }
  ],
- "total_images": 1576,
+ "total_images": 1574,
  "carton_s": 0.0,
  "marge": 9,
  "voix_s": 49.5
