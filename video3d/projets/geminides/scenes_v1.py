@@ -210,8 +210,8 @@ def p1(s, D):
     c = etoiles_ciel(s) + gemeaux(*RADIANT, a=0.8)
     c += pluie(s, debut=-1.5, par_s=6.0, graine=7, zone=(0, 0, W, 560))
     c += paysage()
-    c += mascotte(400, 790, 0.62, s, regard=(-0.4, -1), humeur="surpris")
-    c += groupe(compteur(0, 0, T["par_h"], str(int(100 * sortie(prog(s, D * 0.45, D * 0.95))))), 120, 560, pop(s, D * 0.4))
+    c += mascotte(455, 905, 0.5, s, regard=(-0.4, -1), humeur="surpris")
+    c += groupe(compteur(0, 0, T["par_h"], str(int(100 * sortie(prog(s, 0.3, D * 0.8))))), 120, 520, pop(s, 0.1))
     return fond(s, n=0) + camera(c, z, 270, 480) + fin()
 
 
@@ -373,7 +373,7 @@ def p8(s, D):
     c += carte_conseil(95, 330, ic_sombre, T["sombre"], pop(s, D * 0.1))
     c += carte_conseil(230, 330, ic_haut, T["haut"], pop(s, D * 0.35))
     c += carte_conseil(365, 330, ic_min, T["minutes"], pop(s, D * 0.6))
-    c += mascotte(95, 700, 0.42, s, regard=(0.3, -1), humeur="content")
+    c += mascotte(70, 905, 0.42, s, regard=(0.3, -1), humeur="content")
     return c + fin()
 
 
@@ -383,7 +383,7 @@ def p9(s, D):
     c = ciel(s, graine=1) + gemeaux(*RADIANT, a=0.9)
     c += pluie(s, debut=-1.5, par_s=6.0, graine=31, zone=(0, 0, W, 560))
     c += paysage()
-    c += mascotte(400, 790, 0.62, s, regard=(-0.4, -1), humeur="surpris")
+    c += mascotte(455, 905, 0.5, s, regard=(-0.4, -1), humeur="surpris")
     # un grain mis en valeur, avec un petit Phaéton fantôme qui rappelle d'où il vient
     q = pop(s, Dv * 0.45, 0.4) * (1 - prog(s, Dv, Dv + 0.3))
     c += groupe(roche(0, 0, 26, s * 30, 0.5) + etiquette(0, 50, "PHAÉTON" if LANGUE == "fr" else "PHAETHON", ORANGE, 15), 140, 330, q)
