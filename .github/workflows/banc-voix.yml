@@ -5,6 +5,10 @@ name: Banc d'essai des voix FR
 
 on:
   workflow_dispatch:
+    inputs:
+      moteurs:
+        description: "Voix à tester, séparées par des virgules (vide = toutes)"
+        default: ""
 
 permissions:
   contents: write
@@ -16,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        moteur: [edge, edge_virgules, kyutai, qwen3, chatterbox3, kokoro, gemini]
+        moteur: ${{ fromJSON(github.event.inputs.moteurs != '' && format('["{0}"]', join(split(github.event.inputs.moteurs, ','), '","')) || '["edge","edge_virgules","kyutai","qwen3","chatterbox3","kokoro","gemini"]') }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v5

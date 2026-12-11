@@ -129,8 +129,9 @@ def kokoro(sortie):
     ecrire_wav(sortie, np.concatenate([a for _, _, a in p(TEXTE, voice="ff_siwis", speed=1.0)]), 24000)
 
 
-def gemini(sortie, voix="Charon"):
-    """Gemini TTS (Google AI Studio, palier gratuit, clé GEMINI_API_KEY) : une seule requête pour tout le texte."""
+def gemini(sortie, voix=("Charon", "Orus", "Puck", "Kore")):
+    """Gemini TTS (Google AI Studio, palier gratuit, clé GEMINI_API_KEY) : une requête par voix pour tout le texte.
+    Charon, Orus, Puck : voix masculines ; Kore : voix féminine."""
     from google import genai
     from google.genai import types
     cle = os.environ.get("GEMINI_API_KEY")
@@ -138,24 +139,28 @@ def gemini(sortie, voix="Charon"):
         print("pas de clé GEMINI_API_KEY : Gemini ignoré")
         return
     c = genai.Client(api_key=cle)
-    for modele in ("gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts"):
-        try:
-            r = c.models.generate_content(
-                model=modele,
-                contents=f"Lis ce texte comme un narrateur de documentaire scientifique français, de façon posée et "
-                         f"naturelle, en marquant bien les pauses aux virgules et aux points : {TEXTE}",
-                config=types.GenerateContentConfig(response_modalities=["AUDIO"], speech_config=types.SpeechConfig(
-                    voice_config=types.VoiceConfig(prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=voix)))))
-            pcm = r.candidates[0].content.parts[0].inline_data.data
-            with wave.open(sortie, "wb") as w:
-                w.setnchannels(1)
-                w.setsampwidth(2)
-                w.setframerate(24000)
-                w.writeframes(pcm)
-            print("Gemini :", modele)
-            return
-        except Exception as e:                      # modèle absent du palier gratuit : on essaie le suivant
-            print(modele, "indisponible :", str(e)[:200])
+    consigne = ("Lis ce texte en français comme un narrateur de documentaire scientifique pour les réseaux sociaux : "
+                "posé, naturel, chaleureux, un peu enthousiaste, en marquant bien les pauses aux virgules et aux points : ")
+    modeles = ["gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts"]
+    for k, v in enumerate(voix):
+        for modele in list(modeles):
+            try:
+                r = c.models.generate_content(
+                    model=modele, contents=consigne + TEXTE,
+                    config=types.GenerateContentConfig(response_modalities=["AUDIO"], speech_config=types.SpeechConfig(
+                        voice_config=types.VoiceConfig(prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=v)))))
+                pcm = r.candidates[0].content.parts[0].inline_data.data
+                nom = sortie.replace(".wav", f"-{v.lower()}.wav")
+                with wave.open(nom, "wb") as w:
+                    w.setnchannels(1)
+                    w.setsampwidth(2)
+                    w.setframerate(24000)
+                    w.writeframes(pcm)
+                print("Gemini", v, ":", modele)
+                break
+            except Exception as e:                  # modèle absent du palier gratuit : on essaie le suivant
+                print(modele, v, "indisponible :", str(e)[:300])
+                modeles.remove(modele)
 
 
 MOTEURS = {"edge": edge, "edge_virgules": edge_virgules, "kyutai": kyutai, "qwen3": qwen3,
