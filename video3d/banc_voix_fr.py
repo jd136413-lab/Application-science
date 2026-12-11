@@ -138,7 +138,7 @@ def gemini(sortie, voix=("Charon", "Orus", "Puck", "Kore")):
     if not cle:
         print("pas de clé GEMINI_API_KEY : Gemini ignoré")
         return
-    c = genai.Client(api_key=cle)
+    c = genai.Client(api_key=cle, http_options=types.HttpOptions(api_version="v1beta"))
     consigne = ("Lis ce texte en français comme un narrateur de documentaire scientifique pour les réseaux sociaux : "
                 "posé, naturel, chaleureux, un peu enthousiaste, en marquant bien les pauses aux virgules et aux points : ")
     modeles = ["gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts"]
@@ -160,7 +160,8 @@ def gemini(sortie, voix=("Charon", "Orus", "Puck", "Kore")):
                 break
             except Exception as e:                  # modèle absent du palier gratuit : on essaie le suivant
                 print(modele, v, "indisponible :", str(e)[:300])
-                modeles.remove(modele)
+                if "404" in str(e) or "not found" in str(e).lower():
+                    modeles.remove(modele)
 
 
 MOTEURS = {"edge": edge, "edge_virgules": edge_virgules, "kyutai": kyutai, "qwen3": qwen3,

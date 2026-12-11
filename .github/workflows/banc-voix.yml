@@ -39,7 +39,7 @@ jobs:
             qwen3) pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q qwen-tts ;;
             chatterbox3) pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q -U chatterbox-tts ;;
             kokoro) sudo apt-get install -y -q espeak-ng && pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q "kokoro>=0.9" soundfile ;;
-            gemini) pip install -q google-genai ;;
+            gemini) pip install -q -U google-genai ;;
           esac
       - name: Lire le texte
         working-directory: video3d
