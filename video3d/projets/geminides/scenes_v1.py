@@ -228,8 +228,7 @@ def p2(s, D):
     c += groupe(cal, 150, 420, k, rotation=-4 * (1 - k))
     c += etiq(150, 525, T["nuit"], s, 0.5, "#fff", 17)
     c += etiq(150, 550, T["heure"], s, 0.7, ORANGE, 16)
-    c += anneau(RADIANT[0] + 4, RADIANT[1] + 36, s, D * 0.55, 62)
-    c += etiq(RADIANT[0] + 4, RADIANT[1] + 128, T["nom"], s, D * 0.6, ORANGE, 24)
+    c += etiq(150, 325, T["nom"], s, D * 0.6, ORANGE, 30)      # sous la bande du titre d'accroche
     return c + fin()
 
 
