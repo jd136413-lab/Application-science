@@ -279,15 +279,25 @@ def p8(s, D):
         H_T = 60                                            # hauteur d'une tour (330 m) dans le monde dessiné
         # la caméra part tout près de la tour et recule à mesure que les tours s'empilent
         n_f = 10 * sortie(prog(s, 0.4, cut * 0.62))
-        z = math.exp(mix(math.log(3.6), math.log(0.66), doux(prog(s, 0.3, cut * 0.7))))
+        # le zoom suit la pile : la tour du haut reste toujours dans l'image (sommet vers y ≈ 170)
+        z_pile = 400 / ((max(1.0, n_f) + 1) * H_T)
+        z = min(2.4, mix(2.4, z_pile, prog(s, 0.3, 0.9)))
+        z = max(0.66, z)
         monde = ville(sol, graine=3)
         monde += tour_eiffel(200, sol, H_T, "#d9b27c")
         for k in range(1, int(n_f) + 1):
             monde += groupe(tour_eiffel(0, 0, H_T, "#f0d3a6"), 200, sol - k * H_T, pop(s, 0.4 + (k - 1) * cut * 0.062, 0.25))
         g = sortie(prog(s, cut * 0.62, cut * 0.95))
         hg = 10 * H_T * g
-        monde += (f'<rect x="-1500" y="{sol - hg:.1f}" width="3500" height="{hg:.1f}" fill="{GLACE}" opacity="0.5"/>'
-                  f'<rect x="-1500" y="{sol - hg:.1f}" width="3500" height="5" fill="#fff" opacity="{0.9 * g:.2f}"/>')
+        monde += (f'<defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6fbff" stop-opacity="0.75"/>'
+                  f'<stop offset="1" stop-color="{GLACE}" stop-opacity="0.5"/></linearGradient></defs>'
+                  f'<rect x="-1500" y="{sol - hg:.1f}" width="3500" height="{hg:.1f}" fill="url(#gl)"/>'
+                  f'<rect x="-1500" y="{sol - hg:.1f}" width="3500" height="6" fill="#fff" opacity="{0.95 * g:.2f}"/>')
+        rr = random.Random(4)
+        for k in range(14):                              # reflets et fissures dans la glace
+            yk = sol - rr.uniform(0.05, 0.95) * hg
+            xk = rr.uniform(-300, 700)
+            monde += f'<path d="M{xk:.1f} {yk:.1f} l {rr.uniform(20, 60):.1f} {rr.uniform(-12, 12):.1f} l {rr.uniform(15, 40):.1f} {rr.uniform(-10, 10):.1f}" stroke="#fff" stroke-width="2" fill="none" opacity="{0.5 * g:.2f}"/>' if hg > 30 else ""
         c = camera(monde, z, 200, sol)
         # textes à l'écran (hors caméra) : compteur de tours, règle, épaisseur
         k10 = min(10, int(n_f + 0.0001))
