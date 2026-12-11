@@ -1283,7 +1283,7 @@
   "raison": "Pérovskite EPFL : communiqué EPFL du 10/12 (EurekAlert 1154374) et article de Science (DOI 10.1126/science.aee1827) : 98 % de la production attendue, pas une production conservée",
   "avant": "Production conservée par les cellules posées à Berlin",
   "apres": "Production attendue fournie par trois cellules sur un toit à Berlin, en huit mois",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-11",
@@ -1291,7 +1291,7 @@
   "raison": "Pérovskite EPFL : communiqué EPFL du 10/12 (EurekAlert 1154374) et article de Science (DOI 10.1126/science.aee1827) : phrase peu claire (quels ions ?)",
   "avant": "Les ions ajoutés jusqu'ici ne se répartissent jamais parfaitement, et leurs irrégularités amorcent la dégradation.",
   "apres": "Pour stabiliser la pérovskite, on y ajoutait jusqu'ici d'autres ions ; ils ne se répartissent jamais parfaitement, et ces irrégularités amorcent la dégradation.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-11",
@@ -1299,7 +1299,7 @@
   "raison": "Pérovskite EPFL : communiqué EPFL du 10/12 (EurekAlert 1154374) et article de Science (DOI 10.1126/science.aee1827) : chiffre précis plutôt que « faible perte »",
   "avant": "ont fonctionné plus de deux mois à 75 °C, avec une faible perte de rendement.",
   "apres": "ont fonctionné plus de deux mois à 75 °C en perdant moins de 4 % de leur rendement.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-11",
@@ -1307,7 +1307,7 @@
   "raison": "Pérovskite EPFL : communiqué EPFL du 10/12 (EurekAlert 1154374) et article de Science (DOI 10.1126/science.aee1827) : les cellules du toit étaient protégées (encapsulées)",
   "avant": "Trois cellules ont été posées sur un toit à Berlin pendant huit mois",
   "apres": "Trois cellules protégées ont été posées sur un toit à Berlin pendant huit mois",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-11",
@@ -1315,7 +1315,7 @@
   "raison": "Canakinumab : OncLive du 06/11 (congrès SITC 2026, résumé 541) : titre peu clair ; recul maximal 26,3 %, aucun recul d'au moins 30 %",
   "avant": "Médecine : un anticorps accompagne le rétrécissement de nodules pulmonaires précancéreux",
   "apres": "Médecine : des nodules pulmonaires précancéreux rétrécissent un peu sous anticorps",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-11",
@@ -1323,7 +1323,7 @@
   "raison": "Canakinumab : OncLive du 06/11 (congrès SITC 2026, résumé 541) : formulation confuse (« critère pour juger l'essai inutile »)",
   "avant": "Le critère prévu pour juger l'essai inutile a été atteint, car aucune réponse partielle n'a été observée.",
   "apres": "Le premier objectif, un net rétrécissement des nodules (au moins 30 %), n'a été atteint chez aucun patient.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-11",
@@ -1331,7 +1331,7 @@
   "raison": "Canakinumab : OncLive du 06/11 (congrès SITC 2026, résumé 541) : 2 arrêts pour neutropénie de grade 2",
   "avant": "l'effet secondaire le plus courant est une baisse légère des globules blancs.",
   "apres": "l'effet secondaire le plus courant est une baisse de certains globules blancs (les neutrophiles), qui a fait arrêter le traitement à 2 patients.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-11",
@@ -1339,7 +1339,7 @@
   "raison": "Canakinumab : OncLive du 06/11 (congrès SITC 2026, résumé 541) : nouvel objectif = non-progression à 24 semaines ; 50 patients recrutés",
   "avant": "Le critère principal a été changé : il s'agit désormais d'empêcher la progression, et l'essai continue.",
   "apres": "L'objectif principal a donc été changé : vérifier que les nodules ne grossissent pas en 24 semaines. L'essai a recruté 50 patients au total.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-11",
@@ -1347,7 +1347,7 @@
   "raison": "Canakinumab : OncLive du 06/11 (congrès SITC 2026, résumé 541) : phrases peu claires, jargon non expliqué",
   "avant": "Dans ces précancers, des cellules immunitaires, surtout des macrophages alvéolaires, produisent une molécule messagère, l'interleukine-1, et s'accumulent. Elle envoie des signaux à des cellules portant un récepteur appelé IL-1R1, ce qui favorise la tumeur.",
   "apres": "Dans ces précancers s'accumulent des cellules immunitaires, surtout des macrophages (des cellules « nettoyeuses » des alvéoles du poumon), qui produisent beaucoup d'une molécule messagère, l'interleukine-1. Celle-ci agit sur des cellules portant son récepteur, IL-1R1, et favorise le passage au cancer.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-11",
@@ -1355,7 +1355,7 @@
   "raison": "Épilepsie : MedLink (07/12) et HealthDay repris par Powers Health (08/12), congrès AES de Denver du 04/12 : titre plus précis",
   "avant": "Génétique : un séquençage rapide trouve la cause de l'épilepsie chez des bébés",
   "apres": "Génétique : un séquençage rapide trouve la cause de l'épilepsie chez 45 % des bébés",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-11",
@@ -1363,7 +1363,7 @@
   "raison": "Épilepsie : MedLink (07/12) et HealthDay repris par Powers Health (08/12), congrès AES de Denver du 04/12 : étude internationale",
   "avant": "Bébés de moins d'un an suivis dans quatre hôpitaux",
   "apres": "Bébés de moins d'un an, dans quatre centres d'Australie, du Canada, du Royaume-Uni et des États-Unis",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-11",
@@ -1371,7 +1371,7 @@
   "raison": "Épilepsie : MedLink (07/12) et HealthDay repris par Powers Health (08/12), congrès AES de Denver du 04/12",
   "avant": "Les résultats, présentés en congrès, ne sont pas encore publiés",
   "apres": "Les résultats, présentés le 4 décembre au congrès de l'American Epilepsy Society, ne sont pas encore publiés",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-11",
@@ -1379,7 +1379,7 @@
   "raison": "Peau : UKPulse (10/12) qui reprend l'étude de Nature Medicine : la maladie est revenue après un an de peau nette, pas « dès » l'arrêt",
   "avant": "relancent l'eczéma et le psoriasis au même endroit dès l'arrêt du traitement.",
   "apres": "relancent l'eczéma et le psoriasis au même endroit après l'arrêt du traitement.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-11",
@@ -1387,7 +1387,7 @@
   "raison": "Peau : UKPulse (10/12) qui reprend l'étude de Nature Medicine : revue ajoutée",
   "avant": "Cette conclusion repose sur une carte détaillée de la peau, établie",
   "apres": "Cette conclusion repose sur une carte détaillée de la peau, publiée dans Nature Medicine et établie",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-11",
@@ -1395,7 +1395,7 @@
   "raison": "Peau : UKPulse (10/12) qui reprend l'étude de Nature Medicine : jargon expliqué",
   "avant": "abritent des cellules immunitaires mémoire qui restent sur place.",
   "apres": "abritent des cellules immunitaires dites « mémoire » (des lymphocytes T qui se souviennent de l'inflammation) qui restent sur place.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-11",
@@ -1403,7 +1403,7 @@
   "raison": "Duskbloods : Nintendo Life, Shacknews, Anime News Network (10/12), TweakTown et Siliconera (29/10) : répétait le chapô ; 8 joueurs en ligne",
   "avant": "C'est un nouveau jeu du studio FromSoftware, connu pour Elden Ring. Les sources le décrivent comme un jeu essentiellement en ligne et multijoueur.",
   "apres": "C'est un jeu d'action sombre, pensé pour jouer en ligne, jusqu'à 8 joueurs à la fois.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-11",
@@ -1411,7 +1411,7 @@
   "raison": "Duskbloods : Nintendo Life, Shacknews, Anime News Network (10/12), TweakTown et Siliconera (29/10) : « l'auteur » renvoyait à un journaliste non nommé",
   "avant": "Un test réseau a eu lieu sur Switch 2 ; l'auteur y a passé un bon moment malgré quelques problèmes.",
   "apres": "Un test en ligne a eu lieu en août 2026, perturbé par des problèmes de serveurs.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-11",
@@ -1419,7 +1419,7 @@
   "raison": "Duskbloods : Nintendo Life, Shacknews, Anime News Network (10/12), TweakTown et Siliconera (29/10) : édition collector et carte Game-Key non confirmées (commentaires de lecteurs seulement)",
   "avant": " Une édition collector sera distribuée sur carte Game-Key, c'est-à-dire une carte physique donnant accès au jeu.",
   "apres": "",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-11",
@@ -1427,7 +1427,7 @@
   "raison": "RE Veronica : Gematsu (10/12) et Nintendo Life (11/12), annonce aux Game Awards : « sorti » au passé pour une sortie future",
   "avant": "Jeux vidéo : Resident Evil Veronica, remake sorti à l'automne 2027",
   "apres": "Jeux vidéo : Resident Evil Veronica, remake prévu pour l'automne 2027",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-11",
@@ -1435,7 +1435,7 @@
   "raison": "RE Veronica : Gematsu (10/12) et Nintendo Life (11/12), annonce aux Game Awards : le chapô ne donnait ni la date ni les plateformes",
   "avant": "Capcom doit lancer le remake de Resident Evil Code: Veronica, jeu d'horreur sorti en 2000, sur toutes les plateformes, Switch 2 comprise.",
   "apres": "Capcom a annoncé aux Game Awards que le remake de Resident Evil Code: Veronica, jeu d'horreur sorti en 2000, sortira à l'automne 2027 sur PlayStation 5, Xbox Series, Switch 2 et PC.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-11",
@@ -1443,7 +1443,7 @@
   "raison": "RE Veronica : Gematsu (10/12) et Nintendo Life (11/12), annonce aux Game Awards : anglicisme et phrase isolée",
   "avant": "Le jeu conserve l'essence du Code: Veronica de 2000, avec un gameplay modernisé et une histoire repensée. Les graphismes sont très détaillés.",
   "apres": "Selon Capcom, le jeu garde l'esprit de l'original, avec une jouabilité modernisée, une histoire repensée et des graphismes très détaillés.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-11",
@@ -1451,7 +1451,7 @@
   "raison": "RE Veronica : Gematsu (10/12) et Nintendo Life (11/12), annonce aux Game Awards : la réponse ne répondait pas à la question",
   "avant": "Pourquoi ce classique revient-il aujourd'hui ?",
   "apres": "De quoi parle le jeu ?",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-11",
@@ -1459,6 +1459,6 @@
   "raison": "RE Veronica : Gematsu (10/12) et Nintendo Life (11/12), annonce aux Game Awards : réponse creuse remplacée par le sujet du jeu",
   "avant": "Code: Veronica est l'un des grands classiques de la saga Resident Evil. Capcom le fait revivre en version entièrement refaite.",
   "apres": "L'histoire se passe trois mois après la catastrophe de Raccoon City, sur l'île de Rockfort. Capcom poursuit ainsi ses remakes des grands épisodes de la saga, après Resident Evil 2, 3 et 4.",
-  "fait": false
+  "fait": true
  }
 ]
