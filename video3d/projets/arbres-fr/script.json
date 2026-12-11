@@ -1,0 +1,232 @@
+{
+  "titre": "Plus d'arbres que d'étoiles",
+  "fiche": "Pépite (format 3) : Crowther et al., Nature 2015",
+  "version": "v1 du 11/12/2026 : format 3 « pépite méconnue » (test des formats)",
+  "sources": [
+    "https://www.nature.com/articles/nature14967",
+    "https://news.yale.edu/2015/09/02/seeing-forest-and-trees-all-3-trillion-them",
+    "https://asd.gsfc.nasa.gov/blueshift/?p=7791",
+    "https://en.wikipedia.org/wiki/Milky_Way"
+  ],
+  "moteur": "2d",
+  "langue": "fr",
+  "fin": "bandeau",
+  "titre_ecran": [
+    "PLUS D'ARBRES",
+    "QUE D'ÉTOILES ?"
+  ],
+  "sous_titres": {
+    "style": "2d"
+  },
+  "plans": [
+    {
+      "id": "p1",
+      "texte": "Il y a plus d'arbres sur Terre que d'étoiles dans toute notre galaxie.",
+      "mots_cles": [
+        "arbres",
+        "étoiles"
+      ]
+    },
+    {
+      "id": "p2",
+      "texte": "La Voie lactée compte 100 à 400 milliards d'étoiles. La Terre, environ 3 000 milliards d'arbres.",
+      "mots_cles": [
+        "400",
+        "3 000"
+      ],
+      "dit": "La Voie lactée compte cent à quatre cents milliards d'étoiles. La Terre, environ trois mille milliards d'arbres.",
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    },
+    {
+      "id": "p3",
+      "texte": "Des nombres trop grands pour les imaginer. Alors comptons, un arbre par seconde.",
+      "mots_cles": [
+        "seconde"
+      ],
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    },
+    {
+      "id": "p4",
+      "texte": "Mille arbres : 17 minutes. Le temps d'une pause café.",
+      "mots_cles": [
+        "17",
+        "café"
+      ],
+      "dit": "Mille arbres : dix-sept minutes. Le temps d'une pause café.",
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    },
+    {
+      "id": "p5",
+      "texte": "Un million : 12 jours, sans dormir.",
+      "mots_cles": [
+        "12"
+      ],
+      "dit": "Un million : douze jours, sans dormir.",
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    },
+    {
+      "id": "p6",
+      "texte": "Un milliard : 32 ans. Presque une vie entière à compter.",
+      "mots_cles": [
+        "32",
+        "vie"
+      ],
+      "dit": "Un milliard : trente-deux ans. Presque une vie entière à compter.",
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    },
+    {
+      "id": "p7",
+      "texte": "Toutes les étoiles de la galaxie : jusqu'à 13 000 ans. Il aurait fallu commencer au temps des mammouths.",
+      "mots_cles": [
+        "13 000",
+        "mammouths"
+      ],
+      "dit": "Toutes les étoiles de la galaxie : jusqu'à treize mille ans. Il aurait fallu commencer au temps des mammouths.",
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    },
+    {
+      "id": "p8",
+      "texte": "Tous les arbres : plus de 90 000 ans. Il aurait fallu commencer quand Néandertal vivait encore en Europe.",
+      "mots_cles": [
+        "90 000",
+        "Néandertal"
+      ],
+      "dit": "Tous les arbres : plus de quatre-vingt-dix mille ans. Il aurait fallu commencer quand Néandertal vivait encore en Europe.",
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    },
+    {
+      "id": "p9",
+      "texte": "Pour chaque étoile de notre galaxie, la Terre a au moins sept arbres. Et environ 350 pour chacun de nous.",
+      "mots_cles": [
+        "sept",
+        "350"
+      ],
+      "dit": "Pour chaque étoile de notre galaxie, la Terre a au moins sept arbres. Et environ trois cent cinquante pour chacun de nous.",
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    }
+  ],
+  "sons": [
+    {
+      "plan": "p1",
+      "a": 0.05,
+      "son": "eveil"
+    },
+    {
+      "plan": "p1",
+      "a": 0.55,
+      "son": "pop"
+    },
+    {
+      "plan": "p2",
+      "a": 0.1,
+      "son": "pop"
+    },
+    {
+      "plan": "p2",
+      "a": 0.55,
+      "son": "souffle"
+    },
+    {
+      "plan": "p3",
+      "a": 0.42,
+      "son": "tic"
+    },
+    {
+      "plan": "p3",
+      "a": 0.62,
+      "son": "tic"
+    },
+    {
+      "plan": "p3",
+      "a": 0.82,
+      "son": "tic"
+    },
+    {
+      "plan": "p4",
+      "a": 0.0,
+      "son": "souffle_zoom"
+    },
+    {
+      "plan": "p4",
+      "a": 0.3,
+      "son": "pop"
+    },
+    {
+      "plan": "p5",
+      "a": 0.0,
+      "son": "souffle_zoom"
+    },
+    {
+      "plan": "p5",
+      "a": 0.3,
+      "son": "pop"
+    },
+    {
+      "plan": "p6",
+      "a": 0.0,
+      "son": "souffle_zoom"
+    },
+    {
+      "plan": "p6",
+      "a": 0.3,
+      "son": "pop"
+    },
+    {
+      "plan": "p7",
+      "a": 0.0,
+      "son": "souffle_zoom"
+    },
+    {
+      "plan": "p7",
+      "a": 0.3,
+      "son": "boum"
+    },
+    {
+      "plan": "p8",
+      "a": 0.0,
+      "son": "souffle_zoom"
+    },
+    {
+      "plan": "p8",
+      "a": 0.3,
+      "son": "boum"
+    },
+    {
+      "plan": "p9",
+      "a": 0.05,
+      "son": "verre"
+    },
+    {
+      "plan": "p9",
+      "a": 0.5,
+      "son": "eveil"
+    }
+  ],
+  "description": "Il y a plus d'arbres sur Terre que d'étoiles dans notre galaxie. 🌳✨ La Voie lactée compte 100 à 400 milliards d'étoiles ; la Terre, environ 3 000 milliards d'arbres (étude Crowther et al., Nature, 2015). Pour te rendre compte : en comptant un arbre par seconde, il te faudrait plus de 90 000 ans.\n\nUne découverte comme ça chaque jour sur NovaSTEM, l'appli Android gratuite (cherche « NovaSTEM » sur Google Play).\n\n#arbres #étoiles #science #lesaviezvous #nature",
+  "titre_echelle": 90,
+  "queue": 3.0
+}

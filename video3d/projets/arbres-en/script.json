@@ -1,0 +1,232 @@
+{
+  "titre": "More trees than stars",
+  "fiche": "Pépite (format 3) : Crowther et al., Nature 2015",
+  "version": "v1 du 11/12/2026 : format 3 « pépite méconnue » (test des formats)",
+  "sources": [
+    "https://www.nature.com/articles/nature14967",
+    "https://news.yale.edu/2015/09/02/seeing-forest-and-trees-all-3-trillion-them",
+    "https://asd.gsfc.nasa.gov/blueshift/?p=7791",
+    "https://en.wikipedia.org/wiki/Milky_Way"
+  ],
+  "moteur": "2d",
+  "langue": "en",
+  "fin": "bandeau",
+  "titre_ecran": [
+    "MORE TREES",
+    "THAN STARS?"
+  ],
+  "sous_titres": {
+    "style": "2d"
+  },
+  "plans": [
+    {
+      "id": "p1",
+      "texte": "There are more trees on Earth than stars in our entire galaxy.",
+      "mots_cles": [
+        "trees",
+        "stars"
+      ]
+    },
+    {
+      "id": "p2",
+      "texte": "The Milky Way has 100 to 400 billion stars. Earth has about 3 trillion trees.",
+      "mots_cles": [
+        "400",
+        "3"
+      ],
+      "dit": "The Milky Way has one hundred to four hundred billion stars. Earth has about three trillion trees.",
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    },
+    {
+      "id": "p3",
+      "texte": "Numbers too big to imagine. So let's count them, one tree per second.",
+      "mots_cles": [
+        "second"
+      ],
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    },
+    {
+      "id": "p4",
+      "texte": "A thousand trees: 17 minutes. About a coffee break.",
+      "mots_cles": [
+        "17",
+        "coffee"
+      ],
+      "dit": "A thousand trees: seventeen minutes. About a coffee break.",
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    },
+    {
+      "id": "p5",
+      "texte": "A million: 12 days, without sleeping.",
+      "mots_cles": [
+        "12"
+      ],
+      "dit": "A million: twelve days, without sleeping.",
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    },
+    {
+      "id": "p6",
+      "texte": "A billion: 32 years. Almost a whole life of counting.",
+      "mots_cles": [
+        "32",
+        "life"
+      ],
+      "dit": "A billion: thirty-two years. Almost a whole life of counting.",
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    },
+    {
+      "id": "p7",
+      "texte": "Every star in our galaxy: up to 13,000 years. You'd have started in the time of mammoths.",
+      "mots_cles": [
+        "13,000",
+        "mammoths"
+      ],
+      "dit": "Every star in our galaxy: up to thirteen thousand years. You'd have started in the time of mammoths.",
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    },
+    {
+      "id": "p8",
+      "texte": "Every tree: over 90,000 years. You'd have started when Neanderthals still roamed Europe.",
+      "mots_cles": [
+        "90,000",
+        "Neanderthals"
+      ],
+      "dit": "Every tree: over ninety thousand years. You'd have started when Neanderthals still roamed Europe.",
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    },
+    {
+      "id": "p9",
+      "texte": "For every star in our galaxy, Earth has at least seven trees. And about 350 for each of us.",
+      "mots_cles": [
+        "seven",
+        "350"
+      ],
+      "dit": "For every star in our galaxy, Earth has at least seven trees. And about three hundred fifty for each of us.",
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    }
+  ],
+  "sons": [
+    {
+      "plan": "p1",
+      "a": 0.05,
+      "son": "eveil"
+    },
+    {
+      "plan": "p1",
+      "a": 0.55,
+      "son": "pop"
+    },
+    {
+      "plan": "p2",
+      "a": 0.1,
+      "son": "pop"
+    },
+    {
+      "plan": "p2",
+      "a": 0.55,
+      "son": "souffle"
+    },
+    {
+      "plan": "p3",
+      "a": 0.42,
+      "son": "tic"
+    },
+    {
+      "plan": "p3",
+      "a": 0.62,
+      "son": "tic"
+    },
+    {
+      "plan": "p3",
+      "a": 0.82,
+      "son": "tic"
+    },
+    {
+      "plan": "p4",
+      "a": 0.0,
+      "son": "souffle_zoom"
+    },
+    {
+      "plan": "p4",
+      "a": 0.3,
+      "son": "pop"
+    },
+    {
+      "plan": "p5",
+      "a": 0.0,
+      "son": "souffle_zoom"
+    },
+    {
+      "plan": "p5",
+      "a": 0.3,
+      "son": "pop"
+    },
+    {
+      "plan": "p6",
+      "a": 0.0,
+      "son": "souffle_zoom"
+    },
+    {
+      "plan": "p6",
+      "a": 0.3,
+      "son": "pop"
+    },
+    {
+      "plan": "p7",
+      "a": 0.0,
+      "son": "souffle_zoom"
+    },
+    {
+      "plan": "p7",
+      "a": 0.3,
+      "son": "boum"
+    },
+    {
+      "plan": "p8",
+      "a": 0.0,
+      "son": "souffle_zoom"
+    },
+    {
+      "plan": "p8",
+      "a": 0.3,
+      "son": "boum"
+    },
+    {
+      "plan": "p9",
+      "a": 0.05,
+      "son": "verre"
+    },
+    {
+      "plan": "p9",
+      "a": 0.5,
+      "son": "eveil"
+    }
+  ],
+  "description": "There are more trees on Earth than stars in our galaxy. 🌳✨ The Milky Way has 100 to 400 billion stars; Earth has about 3 trillion trees (Crowther et al., Nature, 2015). To feel it: counting one tree per second would take you over 90,000 years.\n\nA mind-blowing discovery like this every day on NovaSTEM, the free Android app (search “NovaSTEM” on Google Play).\n\n#trees #stars #science #didyouknow #nature",
+  "titre_echelle": 100,
+  "queue": 3.0
+}
