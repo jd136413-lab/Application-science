@@ -25,19 +25,17 @@ import sys
 # 11/12 : banc d'essai sur le vrai texte de la vidéo quasi-lune (4 premières phrases), en français et en anglais.
 # (langue, nom du fichier, moteur, texte : « dit » = orthographe phonétique pour Edge, « texte » = orthographe normale)
 CANDIDATS = [
-    ("fr", "fr-1-actuelle-remy", "edge:fr-FR-RemyMultilingualNeural", "dit"),
-    ("fr", "fr-2-remy-plus-pose", "edge:fr-FR-RemyMultilingualNeural@rate=-5%,pause=0.5", "dit"),
-    ("fr", "fr-3-henri-pose", "edge:fr-FR-HenriNeural@rate=-3%,pause=0.5", "dit"),
-    ("fr", "fr-4-vivienne-femme", "edge:fr-FR-VivienneMultilingualNeural@rate=-3%,pause=0.5", "dit"),
-    ("fr", "fr-5-kyutai-estelle-femme", "pocket:estelle@lang=french_24l", "texte"),
-    ("fr", "fr-6-kyutai-george-homme", "pocket:george@lang=french_24l", "texte"),
-    ("fr", "fr-7-kyutai-marius-homme", "pocket:marius@lang=french_24l", "texte"),
-    ("en", "en-1-actuelle-chatterbox", "chatterbox:0.55", "dit"),
-    ("en", "en-2-chatterbox-expressif", "chatterbox:0.75@cfg=0.3,pause=0.35", "dit"),
-    ("en", "en-3-chatterbox-pose", "chatterbox:0.5@cfg=0.3,pause=0.4", "dit"),
-    ("en", "en-4-kyutai-george", "pocket:george@lang=english", "texte"),
-    ("en", "en-5-kyutai-marius", "pocket:marius@lang=english", "texte"),
-    ("en", "en-6-edge-andrew-pose", "edge:en-US-AndrewMultilingualNeural@rate=-4%,pause=0.45", "dit"),
+    # 2e série (11/12) : débit ramené vers 175-195 mots/min (la 1re série mesurait 210-280 mots/min)
+    ("fr", "fr-8-remy-lent", "edge:fr-FR-RemyMultilingualNeural@rate=-14%,pause=0.5", "dit"),
+    ("fr", "fr-9-henri-lent", "edge:fr-FR-HenriNeural@rate=-12%,pause=0.5", "dit"),
+    ("fr", "fr-10-kyutai-george-lent", "pocket:george@lang=french_24l,pause=0.5,tempo=0.8", "texte"),
+    ("fr", "fr-11-kyutai-estelle-lent", "pocket:estelle@lang=french_24l,pause=0.5,tempo=0.78", "texte"),
+    ("fr", "fr-12-kyutai-george-vivant", "pocket:george@lang=french_24l,pause=0.5,tempo=0.8,temp=0.7", "texte"),
+    ("en", "en-7-chatterbox-expressif-lent", "chatterbox:0.7@cfg=0.25,pause=0.45,tempo=0.84", "dit"),
+    ("en", "en-8-chatterbox-pose-lent", "chatterbox:0.5@cfg=0.3,pause=0.45,tempo=0.88", "dit"),
+    ("en", "en-9-edge-andrew-lent", "edge:en-US-AndrewMultilingualNeural@rate=-12%,pause=0.5", "dit"),
+    ("en", "en-10-edge-brian-lent", "edge:en-US-BrianMultilingualNeural@rate=-10%,pause=0.5", "dit"),
+    ("en", "en-11-kyutai-marius-lent", "pocket:marius@lang=english,pause=0.5,tempo=0.8", "texte"),
 ]
 
 
