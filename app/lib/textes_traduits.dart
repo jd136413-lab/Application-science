@@ -503,6 +503,7 @@ const Map<String, Map<String, String>> textesTraduits = {
     'Parti le {date}. Le résumé ci-dessous décrit ce qui était prévu.': 'Launched on {date}. The summary below describes what was planned.',
     'Parti le {date}, mais la mission n’a pas atteint son but. Le résumé ci-dessous décrit ce qui était prévu.': 'Launched on {date}, but the mission did not reach its goal. The summary below describes what was planned.',
     'Noter NovaSTEM': 'Rate NovaSTEM',
+    'textes par IA': 'AI-written',
   },
   'es': {
     'Sciences': 'Ciencia',
@@ -1005,6 +1006,7 @@ const Map<String, Map<String, String>> textesTraduits = {
     'Parti le {date}. Le résumé ci-dessous décrit ce qui était prévu.': 'Lanzado el {date}. El resumen de abajo describe lo que estaba previsto.',
     'Parti le {date}, mais la mission n’a pas atteint son but. Le résumé ci-dessous décrit ce qui était prévu.': 'Lanzado el {date}, pero la misión no alcanzó su objetivo. El resumen de abajo describe lo que estaba previsto.',
     'Noter NovaSTEM': 'Valorar NovaSTEM',
+    'textes par IA': 'textos por IA',
   },
   'pt': {
     'Sciences': 'Ciência',
@@ -1507,6 +1509,7 @@ const Map<String, Map<String, String>> textesTraduits = {
     'Parti le {date}. Le résumé ci-dessous décrit ce qui était prévu.': 'Lançado em {date}. O resumo abaixo descreve o que estava previsto.',
     'Parti le {date}, mais la mission n’a pas atteint son but. Le résumé ci-dessous décrit ce qui était prévu.': 'Lançado em {date}, mas a missão não atingiu seu objetivo. O resumo abaixo descreve o que estava previsto.',
     'Noter NovaSTEM': 'Avaliar o NovaSTEM',
+    'textes par IA': 'textos por IA',
   },
   'de': {
     'Sciences': 'Wissenschaft',
@@ -2009,6 +2012,7 @@ const Map<String, Map<String, String>> textesTraduits = {
     'Parti le {date}. Le résumé ci-dessous décrit ce qui était prévu.': 'Gestartet am {date}. Die Zusammenfassung unten beschreibt, was geplant war.',
     'Parti le {date}, mais la mission n’a pas atteint son but. Le résumé ci-dessous décrit ce qui était prévu.': 'Gestartet am {date}, aber die Mission hat ihr Ziel nicht erreicht. Die Zusammenfassung unten beschreibt, was geplant war.',
     'Noter NovaSTEM': 'NovaSTEM bewerten',
+    'textes par IA': 'KI-Texte',
   },
   'it': {
     'Sciences': 'Scienza',
@@ -2511,6 +2515,7 @@ const Map<String, Map<String, String>> textesTraduits = {
     'Parti le {date}. Le résumé ci-dessous décrit ce qui était prévu.': 'Partito il {date}. Il riassunto qui sotto descrive ciò che era previsto.',
     'Parti le {date}, mais la mission n’a pas atteint son but. Le résumé ci-dessous décrit ce qui était prévu.': 'Partito il {date}, ma la missione non ha raggiunto il suo obiettivo. Il riassunto qui sotto descrive ciò che era previsto.',
     'Noter NovaSTEM': 'Valuta NovaSTEM',
+    'textes par IA': 'testi IA',
   },
   'nl': {
     'Sciences': 'Wetenschap',
@@ -3013,6 +3018,7 @@ const Map<String, Map<String, String>> textesTraduits = {
     'Parti le {date}. Le résumé ci-dessous décrit ce qui était prévu.': 'Gelanceerd op {date}. De samenvatting hieronder beschrijft wat gepland was.',
     'Parti le {date}, mais la mission n’a pas atteint son but. Le résumé ci-dessous décrit ce qui était prévu.': 'Gelanceerd op {date}, maar de missie haalde haar doel niet. De samenvatting hieronder beschrijft wat gepland was.',
     'Noter NovaSTEM': 'NovaSTEM beoordelen',
+    'textes par IA': 'AI-teksten',
   },
   'pl': {
     'Sciences': 'Nauka',
@@ -3515,6 +3521,7 @@ const Map<String, Map<String, String>> textesTraduits = {
     'Parti le {date}. Le résumé ci-dessous décrit ce qui était prévu.': 'Start: {date}. Poniższe streszczenie opisuje, co było zaplanowane.',
     'Parti le {date}, mais la mission n’a pas atteint son but. Le résumé ci-dessous décrit ce qui était prévu.': 'Start: {date}, ale misja nie osiągnęła celu. Poniższe streszczenie opisuje, co było zaplanowane.',
     'Noter NovaSTEM': 'Oceń NovaSTEM',
+    'textes par IA': 'teksty AI',
   },
   'ru': {
     'Sciences': 'Наука',
@@ -4017,6 +4024,7 @@ const Map<String, Map<String, String>> textesTraduits = {
     'Parti le {date}. Le résumé ci-dessous décrit ce qui était prévu.': 'Запущен {date}. Ниже описано, что планировалось.',
     'Parti le {date}, mais la mission n’a pas atteint son but. Le résumé ci-dessous décrit ce qui était prévu.': 'Запущен {date}, но миссия не достигла цели. Ниже описано, что планировалось.',
     'Noter NovaSTEM': 'Оценить NovaSTEM',
+    'textes par IA': 'тексты ИИ',
   },
   'uk': {
     'Sciences': 'Наука',
@@ -4519,6 +4527,7 @@ const Map<String, Map<String, String>> textesTraduits = {
     'Parti le {date}. Le résumé ci-dessous décrit ce qui était prévu.': 'Запущено {date}. Нижче описано, що планувалося.',
     'Parti le {date}, mais la mission n’a pas atteint son but. Le résumé ci-dessous décrit ce qui était prévu.': 'Запущено {date}, але місія не досягла мети. Нижче описано, що планувалося.',
     'Noter NovaSTEM': 'Оцінити NovaSTEM',
+    'textes par IA': 'тексти ШІ',
   },
   'tr': {
     'Sciences': 'Bilim',
@@ -5021,6 +5030,7 @@ const Map<String, Map<String, String>> textesTraduits = {
     'Parti le {date}. Le résumé ci-dessous décrit ce qui était prévu.': '{date} tarihinde fırlatıldı. Aşağıdaki özet planlananı anlatıyor.',
     'Parti le {date}, mais la mission n’a pas atteint son but. Le résumé ci-dessous décrit ce qui était prévu.': '{date} tarihinde fırlatıldı ancak görev amacına ulaşamadı. Aşağıdaki özet planlananı anlatıyor.',
     'Noter NovaSTEM': 'NovaSTEM\'i değerlendir',
+    'textes par IA': 'YZ metinleri',
   },
   'ar': {
     'Sciences': 'العلوم',
@@ -5523,6 +5533,7 @@ const Map<String, Map<String, String>> textesTraduits = {
     'Parti le {date}. Le résumé ci-dessous décrit ce qui était prévu.': 'أُطلق في {date}. يصف الملخص أدناه ما كان مخططًا له.',
     'Parti le {date}, mais la mission n’a pas atteint son but. Le résumé ci-dessous décrit ce qui était prévu.': 'أُطلق في {date}، لكن المهمة لم تحقق هدفها. يصف الملخص أدناه ما كان مخططًا له.',
     'Noter NovaSTEM': 'قيّم NovaSTEM',
+    'textes par IA': 'نصوص بالذكاء الاصطناعي',
   },
   'hi': {
     'Sciences': 'विज्ञान',
@@ -6025,6 +6036,7 @@ const Map<String, Map<String, String>> textesTraduits = {
     'Parti le {date}. Le résumé ci-dessous décrit ce qui était prévu.': '{date} को प्रक्षेपित। नीचे का सारांश बताता है कि क्या योजना थी।',
     'Parti le {date}, mais la mission n’a pas atteint son but. Le résumé ci-dessous décrit ce qui était prévu.': '{date} को प्रक्षेपित, लेकिन मिशन अपने लक्ष्य तक नहीं पहुँचा। नीचे का सारांश बताता है कि क्या योजना थी।',
     'Noter NovaSTEM': 'NovaSTEM को रेट करें',
+    'textes par IA': 'AI द्वारा लिखित',
   },
   'bn': {
     'Sciences': 'বিজ্ঞান',
@@ -6527,6 +6539,7 @@ const Map<String, Map<String, String>> textesTraduits = {
     'Parti le {date}. Le résumé ci-dessous décrit ce qui était prévu.': '{date} তারিখে উৎক্ষেপিত। নিচের সারাংশে পরিকল্পনাটি বর্ণনা করা হয়েছে।',
     'Parti le {date}, mais la mission n’a pas atteint son but. Le résumé ci-dessous décrit ce qui était prévu.': '{date} তারিখে উৎক্ষেপিত, কিন্তু মিশন লক্ষ্যে পৌঁছায়নি। নিচের সারাংশে পরিকল্পনাটি বর্ণনা করা হয়েছে।',
     'Noter NovaSTEM': 'NovaSTEM রেট করুন',
+    'textes par IA': 'AI-লিখিত',
   },
   'ur': {
     'Sciences': 'سائنس',
@@ -7029,6 +7042,7 @@ const Map<String, Map<String, String>> textesTraduits = {
     'Parti le {date}. Le résumé ci-dessous décrit ce qui était prévu.': '{date} کو لانچ ہوا۔ نیچے کا خلاصہ بتاتا ہے کہ کیا منصوبہ تھا۔',
     'Parti le {date}, mais la mission n’a pas atteint son but. Le résumé ci-dessous décrit ce qui était prévu.': '{date} کو لانچ ہوا، لیکن مشن اپنے مقصد تک نہیں پہنچا۔ نیچے کا خلاصہ بتاتا ہے کہ کیا منصوبہ تھا۔',
     'Noter NovaSTEM': 'NovaSTEM کی درجہ بندی کریں',
+    'textes par IA': 'AI سے لکھا گیا',
   },
   'zh': {
     'Sciences': '科学',
@@ -7531,6 +7545,7 @@ const Map<String, Map<String, String>> textesTraduits = {
     'Parti le {date}. Le résumé ci-dessous décrit ce qui était prévu.': '已于{date}发射。下方摘要介绍的是原定计划。',
     'Parti le {date}, mais la mission n’a pas atteint son but. Le résumé ci-dessous décrit ce qui était prévu.': '已于{date}发射，但任务未达成目标。下方摘要介绍的是原定计划。',
     'Noter NovaSTEM': '给 NovaSTEM 评分',
+    'textes par IA': 'AI 撰写',
   },
   'ja': {
     'Sciences': '科学',
@@ -8033,6 +8048,7 @@ const Map<String, Map<String, String>> textesTraduits = {
     'Parti le {date}. Le résumé ci-dessous décrit ce qui était prévu.': '{date}に打ち上げ。下の要約は予定されていた内容です。',
     'Parti le {date}, mais la mission n’a pas atteint son but. Le résumé ci-dessous décrit ce qui était prévu.': '{date}に打ち上げられましたが、ミッションは目標を達成できませんでした。下の要約は予定されていた内容です。',
     'Noter NovaSTEM': 'NovaSTEM を評価',
+    'textes par IA': 'AI による文章',
   },
   'ko': {
     'Sciences': '과학',
@@ -8535,6 +8551,7 @@ const Map<String, Map<String, String>> textesTraduits = {
     'Parti le {date}. Le résumé ci-dessous décrit ce qui était prévu.': '{date}에 발사됨. 아래 요약은 원래 계획을 설명합니다.',
     'Parti le {date}, mais la mission n’a pas atteint son but. Le résumé ci-dessous décrit ce qui était prévu.': '{date}에 발사됐지만 임무는 목표를 달성하지 못했습니다. 아래 요약은 원래 계획을 설명합니다.',
     'Noter NovaSTEM': 'NovaSTEM 평가하기',
+    'textes par IA': 'AI 작성',
   },
   'id': {
     'Sciences': 'Sains',
@@ -9037,6 +9054,7 @@ const Map<String, Map<String, String>> textesTraduits = {
     'Parti le {date}. Le résumé ci-dessous décrit ce qui était prévu.': 'Diluncurkan pada {date}. Ringkasan di bawah menjelaskan rencananya.',
     'Parti le {date}, mais la mission n’a pas atteint son but. Le résumé ci-dessous décrit ce qui était prévu.': 'Diluncurkan pada {date}, tetapi misi tidak mencapai tujuannya. Ringkasan di bawah menjelaskan rencananya.',
     'Noter NovaSTEM': 'Beri nilai NovaSTEM',
+    'textes par IA': 'teks oleh AI',
   },
   'vi': {
     'Sciences': 'Khoa học',
@@ -9539,5 +9557,6 @@ const Map<String, Map<String, String>> textesTraduits = {
     'Parti le {date}. Le résumé ci-dessous décrit ce qui était prévu.': 'Đã phóng vào {date}. Phần tóm tắt dưới đây mô tả kế hoạch ban đầu.',
     'Parti le {date}, mais la mission n’a pas atteint son but. Le résumé ci-dessous décrit ce qui était prévu.': 'Đã phóng vào {date}, nhưng sứ mệnh không đạt mục tiêu. Phần tóm tắt dưới đây mô tả kế hoạch ban đầu.',
     'Noter NovaSTEM': 'Đánh giá NovaSTEM',
+    'textes par IA': 'văn bản do AI',
   },
 };

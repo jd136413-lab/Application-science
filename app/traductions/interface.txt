@@ -10522,3 +10522,24 @@ ja NovaSTEM を評価
 ko NovaSTEM 평가하기
 id Beri nilai NovaSTEM
 vi Đánh giá NovaSTEM
+
+@ textes par IA
+en AI-written
+es textos por IA
+pt textos por IA
+de KI-Texte
+it testi IA
+nl AI-teksten
+pl teksty AI
+ru тексты ИИ
+uk тексти ШІ
+tr YZ metinleri
+ar نصوص بالذكاء الاصطناعي
+hi AI द्वारा लिखित
+bn AI-লিখিত
+ur AI سے لکھا گیا
+zh AI 撰写
+ja AI による文章
+ko AI 작성
+id teks oleh AI
+vi văn bản do AI

@@ -355,7 +355,8 @@ Future<void> _afficherUne(Map<String, dynamic> data) async {
       importance: Importance.high,
       priority: Priority.high,
       color: logoEncreRose,
-      subText: nomFil,
+      // Mention IA (AI Act, art. 50), discrète, à côté du nom du fil (11/12).
+      subText: '$nomFil · ${_tr('textes par IA', langue)}',
       styleInformation: style,
       onlyAlertOnce: false,
       actions: [
