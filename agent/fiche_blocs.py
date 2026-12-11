@@ -345,7 +345,9 @@ def nettoyer(f, sources, fil, prof, importance, n_car):
                 al.append(f"nombre {n} répété ({vus[n]} et {k})")
             vus.setdefault(n, k)
     connus = set(nombres(" ".join(sources))) | set(nombres(" ".join(x["fait"] for x in garde)))
-    inconnus = sorted({n for _, t in tx for n in nombres(t)} - connus - {str(i) for i in range(11)})
+    # 11/12 (suivi qualité) : le titre aussi (10/12 soir : « à plus de 10 000 m » inventé, roches à 6 148 m)
+    inconnus = sorted({n for _, t in tx + [("titre", f.get("title", ""))] for n in nombres(t)}
+                      - connus - {str(i) for i in range(11)})
     if inconnus:
         al.append(f"nombres absents des sources : {inconnus}")
     def ng(t):
