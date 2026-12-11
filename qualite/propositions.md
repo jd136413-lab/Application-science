@@ -8,6 +8,8 @@
   de consigne, ~6 lignes) : à la relecture, si un nombre du titre n'apparaît ni dans les blocs ni dans le texte source,
   garder le titre précédent et le signaler dans le journal. Le plafond de 2 corrections était atteint ce soir : à faire
   au prochain passage si Maxime n'y voit pas d'objection (c'est une correction mineure).
+  **Fait en autonomie le 11/12 matin**, en plus simple : l'alerte existante « nombres absents des sources », envoyée
+  au relecteur, regarde aussi le titre (3 lignes dans `fiche_blocs.py`, aucune ligne de consigne). Rien à décider.
 
 - **nouveau (10/12 soir)** — **Statut « reporté » d'une carte impossible à corriger après coup** : la fausse alerte des
   Game Awards (corrigée dans le programme ce soir) a laissé la carte au statut « reporté ». `corriger_cartes.py` ne sait
@@ -147,6 +149,13 @@
   Settings → Secrets and variables → Actions → New repository secret, nom exact `SUIVI_TOKEN`.
 
 ## Idées d'amélioration de l'application (justifiées par les données)
+
+- **nouveau (11/12 matin)** — **À venir : les jeux vidéo prennent les places de la semaine** : ce matin, les 2 seules
+  nouvelles cartes sont des sorties de jeux (The Duskbloods, Resident Evil Veronica), annoncées aux Game Awards, puis le
+  plafond de 8 nouvelles cartes par semaine a refusé un lancement spatial (« la Chine lance un satellite de
+  cartographie »). Idée gratuite (programme, sans ligne de consigne) : au plus 2 sorties de jeux par semaine dans ce
+  plafond, pour garder la place aux événements scientifiques. À surveiller sur les prochains passages avant de décider.
+  Détail lié : une sortie de jeu en boutique reçoit le lieu « En ligne » (Duskbloods) ; mieux vaut « Sur Switch 2 ».
 
 - **nouveau (10/12 matin)** — **Image libre d'une autre génération du modèle** : la fiche Hyundai Nexo (record de 1 469 km
   avec la nouvelle Nexo) montre « 2022 Hyundai Nexo interior » (Wikimedia Commons), l'intérieur de l'ancienne génération.

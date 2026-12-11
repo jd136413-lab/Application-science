@@ -1,5 +1,45 @@
 # Journal qualité (un passage par section, le plus récent en haut)
 
+## 11/12/2026 · matin (8h20)
+
+- Run 48735519947 (succès, 20 min) · **4 fiches** (3 Sciences : nodules pulmonaires et canakinumab 2★, épilepsie des
+  bébés 1★, carte de la peau (eczéma, psoriasis) 2★ ; 1 Technologies : pérovskite EPFL 2★), 6 ignorées (« none » :
+  palmarès des Game Awards, voiture autonome, Mirage 2000D, drone militaire, bateau électrique, locomotive à batterie),
+  0 doublon, 0 erreur · en attente : accélérateur HIAF (article trop court), réseau quantique de Pékin et traitement du
+  choléra (pages illisibles) · À venir : 2 nouvelles cartes (The Duskbloods, Resident Evil Veronica), 1 carte mise à
+  jour, 1 lancement refusé (plafond de 8 par semaine atteint), 1 carte sans résumé (source trop pauvre) · coût
+  **0,0656 $** (normal). Budget de décembre : **1,19 $** sur 2,30 $ (rythme visé 0,76 $ : toujours au-dessus, déjà
+  en propositions). Injoignables : BMJ, Copenhague. 4 notifications. Image : **0 sur 4** (vidéo NASA hors sujet
+  refusée à bon droit).
+- **Vérification sur les sources (priorité n° 1)** : 4 fiches sur 4 et les 2 nouvelles cartes cherchées sur le web ;
+  **5 recoupées** (canakinumab : OncLive, congrès SITC ; épilepsie : MedLink + HealthDay, congrès AES ; peau : UKPulse,
+  l'article du Guardian et Nature Medicine illisibles ; Duskbloods : Nintendo Life + Shacknews + Anime News Network +
+  TweakTown + Siliconera ; Resident Evil : Gematsu + Nintendo Life), **1 vérifiée sur une source** (pérovskite :
+  communiqué EPFL sur EurekAlert, article de Science cité). Repo privé `novastem-suivi` toujours inaccessible à cette
+  tâche (déjà en propositions). **23 corrections de texte** écrites et **appliquées** par le workflow gratuit
+  `corriger-cartes` (run 48740547180, 23 sur 23, aucune introuvable).
+- Aucune erreur de fond. Erreurs corrigées : **pérovskite** : « 98 % de production conservée » (c'est 98 % de la
+  production attendue) ; **canakinumab** : titre confus (« un anticorps accompagne le rétrécissement »), « critère pour
+  juger l'essai inutile », neutropénie dite « légère » alors qu'elle a fait arrêter 2 patients ; **peau** : rechute
+  « dès l'arrêt du traitement » (après un an de peau nette) ; **Duskbloods** : édition collector sur carte Game-Key non
+  confirmée (retirée), « l'auteur » non nommé ; **Resident Evil** : titre au passé (« sorti »), chapô sans date,
+  question sans réponse.
+- Fiches (notées telles que publiées, avant correction) : moyenne **8,31/10** (8,75 · 8,5 · 8,25 · 7,75), contre 6,44
+  hier soir ; moyenne glissante sur 6 passages : **7,39** (Exactitude 2,07 · Clarté 1,44 · Questions 1,34 · Chiffres
+  0,70 · Limites 0,55 · Économie 0,88 · Titre 0,41). Meilleure : épilepsie des bébés (8,75). Moins bonne : canakinumab
+  (7,75, clarté). Cartes : Duskbloods 7,0 ; Resident Evil 6,75.
+- Défauts : **titres vagues ou maladroits** (canakinumab, épilepsie « chez des bébés » : Titre et ★ à 0,41 en
+  glissante, le plus faible critère) ; **questions qui ne collent pas à la réponse** (Resident Evil ; récurrent, 2 cas
+  hier soir) ; **étoiles** : 1★ pour une étude internationale de 622 bébés qui guide déjà le traitement (2★ attendu,
+  cas isolé) ; **À venir** : les 2 places de la semaine prises par des jeux vidéo, un lancement spatial refusé
+  (→ propositions) ; **image** 0 sur 4. Limites en net mieux : 3 fiches sur 4 avec 2 ou 3 vraies limites.
+- Effet des corrections d'hier soir : aucune fausse alerte « reporté » (la carte Game Awards mise à jour reste
+  « prévu ») (+) ; conversion des fourchettes en euros : aucun prix ce matin.
+- Taille des consignes : inchangée (21 023 · 3 364 · 4 472 · 1 215 car.) ; croissance nette 0.
+- Fait : 23 corrections de texte appliquées ; **1 correction du programme** : l'alerte « nombres absents des sources »
+  envoyée au relecteur regarde aussi le titre (`fiche_blocs.py`, 3 lignes ; proposition du 10/12 soir) ; 1 proposition
+  ajoutée (jeux vidéo dans À venir).
+
 ## 10/12/2026 · soir (18h20)
 
 - Run 48602732111 (succès, 18 min) · **4 fiches** (2 Sciences : embryons de souris hors de l'utérus 2★, éruptions
