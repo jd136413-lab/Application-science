@@ -24,38 +24,38 @@
   },
   {
    "id": "p4",
-   "debut_s": 8.82,
-   "images": 140,
+   "debut_s": 8.84,
+   "images": 139,
    "debut_image": 265,
-   "rendu": 149
+   "rendu": 148
   },
   {
    "id": "p5",
    "debut_s": 13.48,
-   "images": 127,
-   "debut_image": 405,
-   "rendu": 136
+   "images": 129,
+   "debut_image": 404,
+   "rendu": 138
   },
   {
    "id": "p6",
-   "debut_s": 17.72,
-   "images": 86,
-   "debut_image": 532,
-   "rendu": 95
+   "debut_s": 17.78,
+   "images": 85,
+   "debut_image": 533,
+   "rendu": 94
   },
   {
    "id": "p7",
-   "debut_s": 20.58,
+   "debut_s": 20.62,
    "images": 97,
    "debut_image": 618,
    "rendu": 106
   },
   {
    "id": "p8",
-   "debut_s": 23.82,
-   "images": 226,
+   "debut_s": 23.84,
+   "images": 251,
    "debut_image": 715,
-   "rendu": 235
+   "rendu": 260
   }
  ],
  "mots": [
@@ -119,8 +119,8 @@
    "plan": "p1",
    "mot": "quasi-moon.",
    "debut": 2.08,
-   "fin": 2.92,
-   "sur": false
+   "fin": 2.48,
+   "sur": true
   },
   {
    "plan": "p2",
@@ -140,13 +140,13 @@
    "plan": "p2",
    "mot": "rock",
    "debut": 3.24,
-   "fin": 3.4,
+   "fin": 3.42,
    "sur": true
   },
   {
    "plan": "p2",
    "mot": "about",
-   "debut": 3.4,
+   "debut": 3.42,
    "fin": 3.64,
    "sur": true
   },
@@ -182,15 +182,15 @@
    "plan": "p2",
    "mot": "tennis",
    "debut": 4.2,
-   "fin": 4.4,
+   "fin": 4.38,
    "sur": true
   },
   {
    "plan": "p2",
    "mot": "court.",
-   "debut": 4.4,
-   "fin": 4.62,
-   "sur": true
+   "debut": 4.38,
+   "fin": 5.04,
+   "sur": false
   },
   {
    "plan": "p3",
@@ -203,13 +203,13 @@
    "plan": "p3",
    "mot": "circles",
    "debut": 5.2,
-   "fin": 5.44,
+   "fin": 5.42,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "the",
-   "debut": 5.44,
+   "debut": 5.42,
    "fin": 5.7,
    "sur": true
   },
@@ -314,7 +314,7 @@
   {
    "plan": "p4",
    "mot": "It",
-   "debut": 8.9,
+   "debut": 8.92,
    "fin": 9.04,
    "sur": true
   },
@@ -370,7 +370,7 @@
   {
    "plan": "p4",
    "mot": "blasted",
-   "debut": 10.4,
+   "debut": 10.38,
    "fin": 10.64,
    "sur": true
   },
@@ -378,13 +378,13 @@
    "plan": "p4",
    "mot": "off",
    "debut": 10.64,
-   "fin": 10.84,
+   "fin": 10.86,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "by",
-   "debut": 10.84,
+   "debut": 10.86,
    "fin": 11.02,
    "sur": true
   },
@@ -392,14 +392,14 @@
    "plan": "p4",
    "mot": "an",
    "debut": 11.02,
-   "fin": 11.14,
+   "fin": 11.12,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "impact.",
-   "debut": 11.14,
-   "fin": 11.52,
+   "debut": 11.12,
+   "fin": 11.54,
    "sur": true
   },
   {
@@ -420,13 +420,13 @@
    "plan": "p4",
    "mot": "an",
    "debut": 12.56,
-   "fin": 12.76,
+   "fin": 12.72,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "asteroid.",
-   "debut": 12.76,
+   "debut": 12.72,
    "fin": 13.14,
    "sur": true
   },
@@ -448,320 +448,320 @@
    "plan": "p5",
    "mot": "sent",
    "debut": 13.98,
-   "fin": 14.26,
+   "fin": 14.28,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "Tianwen-2.",
-   "debut": 14.26,
-   "fin": 15.44,
-   "sur": false
+   "debut": 14.28,
+   "fin": 15.12,
+   "sur": true
   },
   {
    "plan": "p5",
    "mot": "One",
-   "debut": 15.44,
-   "fin": 15.7,
+   "debut": 15.54,
+   "fin": 15.74,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "billion",
-   "debut": 15.7,
-   "fin": 15.96,
+   "debut": 15.74,
+   "fin": 16.0,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "kilometers",
-   "debut": 15.96,
-   "fin": 16.46,
+   "debut": 16.0,
+   "fin": 16.52,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "later,",
-   "debut": 16.46,
-   "fin": 16.86,
+   "debut": 16.52,
+   "fin": 16.92,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "it",
-   "debut": 17.02,
-   "fin": 17.14,
+   "debut": 17.06,
+   "fin": 17.18,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "caught",
-   "debut": 17.14,
-   "fin": 17.34,
+   "debut": 17.18,
+   "fin": 17.38,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "up.",
-   "debut": 17.34,
-   "fin": 17.56,
+   "debut": 17.38,
+   "fin": 17.6,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "It's",
-   "debut": 17.8,
-   "fin": 18.04,
+   "debut": 17.86,
+   "fin": 18.08,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "the",
-   "debut": 18.04,
-   "fin": 18.18,
+   "debut": 18.08,
+   "fin": 18.22,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "smallest",
-   "debut": 18.18,
-   "fin": 18.48,
+   "debut": 18.22,
+   "fin": 18.54,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "object",
-   "debut": 18.48,
-   "fin": 18.9,
+   "debut": 18.54,
+   "fin": 18.94,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "ever",
-   "debut": 18.9,
-   "fin": 19.14,
+   "debut": 18.94,
+   "fin": 19.18,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "sampled",
-   "debut": 19.14,
-   "fin": 19.44,
+   "debut": 19.18,
+   "fin": 19.48,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "by",
-   "debut": 19.44,
-   "fin": 19.66,
+   "debut": 19.48,
+   "fin": 19.7,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "a",
-   "debut": 19.66,
-   "fin": 19.82,
+   "debut": 19.7,
+   "fin": 19.86,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "spacecraft.",
-   "debut": 19.82,
-   "fin": 20.08,
+   "debut": 19.86,
+   "fin": 20.12,
    "sur": true
   },
   {
    "plan": "p7",
    "mot": "On",
-   "debut": 20.66,
-   "fin": 20.82,
+   "debut": 20.7,
+   "fin": 20.86,
    "sur": true
   },
   {
    "plan": "p7",
    "mot": "December",
-   "debut": 20.82,
-   "fin": 21.06,
+   "debut": 20.86,
+   "fin": 21.12,
    "sur": true
   },
   {
    "plan": "p7",
    "mot": "5th,",
-   "debut": 21.06,
-   "fin": 21.7,
-   "sur": false
+   "debut": 21.12,
+   "fin": 21.68,
+   "sur": true
   },
   {
    "plan": "p7",
    "mot": "it",
-   "debut": 21.7,
-   "fin": 21.84,
+   "debut": 21.76,
+   "fin": 21.9,
    "sur": true
   },
   {
    "plan": "p7",
    "mot": "touched",
-   "debut": 21.84,
-   "fin": 22.02,
+   "debut": 21.9,
+   "fin": 22.04,
    "sur": true
   },
   {
    "plan": "p7",
    "mot": "down",
-   "debut": 22.02,
-   "fin": 22.38,
+   "debut": 22.04,
+   "fin": 22.42,
    "sur": true
   },
   {
    "plan": "p7",
    "mot": "and",
-   "debut": 22.38,
-   "fin": 22.58,
+   "debut": 22.42,
+   "fin": 22.62,
    "sur": true
   },
   {
    "plan": "p7",
    "mot": "scooped",
-   "debut": 22.58,
-   "fin": 22.88,
+   "debut": 22.62,
+   "fin": 22.92,
    "sur": true
   },
   {
    "plan": "p7",
    "mot": "up",
-   "debut": 22.88,
-   "fin": 22.96,
+   "debut": 22.92,
+   "fin": 23.0,
    "sur": true
   },
   {
    "plan": "p7",
    "mot": "some",
-   "debut": 22.96,
-   "fin": 23.12,
+   "debut": 23.0,
+   "fin": 23.16,
    "sur": true
   },
   {
    "plan": "p7",
    "mot": "dust.",
-   "debut": 23.12,
-   "fin": 23.4,
+   "debut": 23.16,
+   "fin": 23.44,
    "sur": true
   },
   {
    "plan": "p8",
    "mot": "In",
-   "debut": 23.9,
-   "fin": 24.06,
+   "debut": 23.92,
+   "fin": 24.1,
    "sur": true
   },
   {
    "plan": "p8",
    "mot": "late",
-   "debut": 24.06,
-   "fin": 24.22,
+   "debut": 24.1,
+   "fin": 24.26,
    "sur": true
   },
   {
    "plan": "p8",
    "mot": "2027,",
-   "debut": 24.22,
-   "fin": 25.38,
-   "sur": false
+   "debut": 24.26,
+   "fin": 25.1,
+   "sur": true
   },
   {
    "plan": "p8",
    "mot": "that",
-   "debut": 25.38,
-   "fin": 25.62,
+   "debut": 25.44,
+   "fin": 25.66,
    "sur": true
   },
   {
    "plan": "p8",
    "mot": "dust",
-   "debut": 25.62,
-   "fin": 25.86,
+   "debut": 25.66,
+   "fin": 25.92,
    "sur": true
   },
   {
    "plan": "p8",
    "mot": "lands",
-   "debut": 25.86,
-   "fin": 26.16,
+   "debut": 25.92,
+   "fin": 26.2,
    "sur": true
   },
   {
    "plan": "p8",
    "mot": "on",
-   "debut": 26.16,
-   "fin": 26.44,
+   "debut": 26.2,
+   "fin": 26.5,
    "sur": true
   },
   {
    "plan": "p8",
    "mot": "Earth.",
-   "debut": 26.44,
-   "fin": 26.62,
+   "debut": 26.5,
+   "fin": 26.66,
    "sur": true
   },
   {
    "plan": "p8",
    "mot": "And",
-   "debut": 27.0,
-   "fin": 27.14,
+   "debut": 27.04,
+   "fin": 27.18,
    "sur": true
   },
   {
    "plan": "p8",
    "mot": "we'll",
-   "debut": 27.14,
-   "fin": 27.34,
+   "debut": 27.18,
+   "fin": 27.4,
    "sur": true
   },
   {
    "plan": "p8",
    "mot": "finally",
-   "debut": 27.34,
-   "fin": 27.54,
+   "debut": 27.4,
+   "fin": 27.58,
    "sur": true
   },
   {
    "plan": "p8",
    "mot": "know",
-   "debut": 27.54,
-   "fin": 27.86,
+   "debut": 27.58,
+   "fin": 27.9,
    "sur": true
   },
   {
    "plan": "p8",
    "mot": "what",
-   "debut": 27.86,
-   "fin": 28.06,
+   "debut": 27.9,
+   "fin": 28.1,
    "sur": true
   },
   {
    "plan": "p8",
    "mot": "this",
-   "debut": 28.06,
-   "fin": 28.24,
+   "debut": 28.1,
+   "fin": 28.28,
    "sur": true
   },
   {
    "plan": "p8",
    "mot": "quasi-moon",
-   "debut": 28.24,
-   "fin": 28.76,
-   "sur": false
+   "debut": 28.28,
+   "fin": 28.8,
+   "sur": true
   },
   {
    "plan": "p8",
    "mot": "is.",
-   "debut": 28.76,
-   "fin": 29.16,
+   "debut": 28.8,
+   "fin": 29.2,
    "sur": true
   }
  ],
- "total_images": 941,
+ "total_images": 966,
  "carton_s": 0.0,
  "marge": 9,
- "voix_s": 29.16
+ "voix_s": 29.2
 }
