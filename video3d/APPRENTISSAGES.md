@@ -137,3 +137,17 @@ Le catalogue d'exemples se refait avec `apercu/styles.py`.
 - **Liens** : page `app.html?s=<réseau>&v=<vidéo>` (Android → appli Google Play directement, même depuis le
   navigateur intégré de TikTok/Instagram ; iPhone → version web ; origine transmise à la Play Console par UTM ;
   visite comptée dans les statistiques, migration 027). Active après la prochaine compilation.
+
+## 11/12 — Voix : trop rapide et trop plate → banc d'essai à l'oreille
+- **Mesurer avant de juger** (`/tmp/analyse_voix.py` : Whisper + parselmouth) : débit en mots/min, pauses,
+  variation de hauteur en demi-tons. La voix de la v3 parlait à ≈ 250 mots/min (EN) et 233 (FR) : beaucoup trop vite
+  (un narrateur agréable : 160-190). Cause : Edge à `+6 %`, pauses ramenées à 0,3 s, 0,14 s entre phrases Chatterbox.
+- Réglages désormais dans la chaîne du moteur, après `@` : `rate`, `pitch`, `pause` (Edge), `cfg`, `pause`, `temp`
+  (Chatterbox), `lang`, `temp` (Pocket TTS), `tempo` (tous, ralentit sans changer la hauteur).
+- Chatterbox : moins de `cfg` = débit plus posé ; plus d'`exaggeration` = plus rapide. Variation de hauteur ≈ 5,5
+  demi-tons (expressif). Rémy (Edge) ≈ 3,9, Vivienne ≈ 2,5 (plat).
+- **Pocket TTS (Kyutai)** testé : gratuit, sur processeur, anglais et français, mais très rapide et monotone
+  (george ≈ 1,9 demi-ton) ; à garder en réserve. Il vit dans son propre environnement (`voix_pocket.py`, numpy ≥ 2).
+- **Choix de Maxime à l'oreille** : FR = `edge:fr-FR-RemyMultilingualNeural@rate=-5%,pause=0.5` (≈ 193 mots/min),
+  EN = `chatterbox:0.5@cfg=0.3,pause=0.4` (≈ 218 mots/min). Il a préféré ces vitesses aux versions plus lentes.
+- Banc d'essai : `voix.py essai` lit les 4 premières phrases du script ; `etape=voix` du workflow.
