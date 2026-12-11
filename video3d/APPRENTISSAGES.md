@@ -3,6 +3,35 @@
 Demandé par Maxime le 07/12/2026 : « à chaque fois que tu progresses dans la réalisation de vidéo, tu le notes pour
 mieux l'utiliser ensuite ». À relire AVANT chaque nouvelle vidéo, avec `CONSIGNES.md`. Le plus récent en haut.
 
+## 11/12 (soir) — Le fond avant la forme : test de 3 formats (avis de Maxime sur la vidéo astéroïde)
+- **Diagnostic de Maxime** : le graphisme et la voix vont, mais le *contenu* était trop pauvre. La vidéo racontait une
+  actu sans chute : on reste sur sa faim. Une vidéo courte a besoin d'une **récompense finale**, une révélation qui
+  fait dire « ah ouais ».
+- **Nouvelle règle de choix du sujet** : écrire d'abord la **phrase de fin** (le « waouh »). Si on n'y arrive pas,
+  le sujet est rejeté, même s'il est noté 4 étoiles. Grille : une vraie chute, du contre-intuitif, un lien avec le
+  spectateur (corps, ciel, quotidien), une image.
+- **3 formats en test** (même voix, horaire comparable ; on compare la durée moyenne de visionnage et le taux de
+  vidéos vues jusqu'au bout dans Metricool) :
+  1. *actu + pépite* : l'actu sert d'accroche, une pépite connue et solide sert de chute → **Mercure**
+     (BepiColombo → glace dans les cratères polaires → Paris sous une glace 10 × plus haute que la tour Eiffel) ;
+  2. *pépite méconnue, hors actu* → **plus d'arbres que d'étoiles** ;
+  3. *rendez-vous à ne pas rater* (À venir) → **Géminides**.
+- **Échelle graduelle (demande de Maxime pour les pépites)** : rendre un très grand nombre palpable en le
+  **comptant** (1 arbre = 1 seconde) sur une frise qui dézoome en échelle logarithmique, avec un repère du
+  quotidien à chaque palier (pause café, calendrier, gâteau, mammouths, Néandertal) et une rangée de « souvenirs »
+  des paliers passés. Une caméra qui recule pendant que des objets connus s'empilent (tours Eiffel) marche aussi.
+- **Fin commune réutilisable** : `projets/commun/fin_novastem.py` (logo, signature, bandeau Google Play), à exécuter
+  après `outils_dessin.py` et le dictionnaire `T` (clés gratuit, installer, editeur, cherche).
+- **Pièges vus** :
+  - la mascotte posée vers y = 700-800 passe sous les sous-titres : la mettre sous y ≈ 880 ou en haut ;
+  - rien d'important dans la bande du titre d'accroche (y = 135-270) pendant les plans 1-2 (un chiffre y était caché) ;
+  - `camera()` ne doit pas envelopper le fond (`fond()` ouvre la balise `<svg>`) ;
+  - des étoiles filantes trop rares ne se voient pas : 5-6 par seconde, longues, qui partent du radiant.
+- **Durées réelles** : la voix est plus lente que l'estimation (≈ 2,5 mots/s en français avec les pauses) :
+  130 mots → ≈ 52 s. Viser ≈ 100-110 mots pour 40-45 s.
+- **Temps de fabrication** (GitHub Actions, gratuit) : ≈ 18 min en français (Edge), ≈ 20 min en anglais
+  (Chatterbox). Tester d'abord les plans en local avec un faux calage (`d2/moteur.py --apercu`).
+
 ## 07/12 — Moteur 2D en place (vidéo astéroïde)
 - **Chaîne 2D** : `d2/moteur.py` dessine chaque image en SVG (code du projet `projets/<projet>/scenes.py`,
   `PLANS = {"p1": f(s, D)}`), rsvg-convert → PNG 1080 × 1920, ffmpeg → `seg_<plan>_0001.mp4`. Le montage 3D est
