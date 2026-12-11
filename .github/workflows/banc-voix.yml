@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       moteurs:
-        description: "Voix à tester, séparées par des virgules (vide = toutes)"
+        description: "Voix à tester, en liste JSON, ex. [\"gemini\"] (vide = toutes)"
         default: ""
       projet:
         description: "Lire le texte final d'une vidéo (ex. geminides-fr) au lieu du texte d'essai"
@@ -23,7 +23,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        moteur: ${{ fromJSON(github.event.inputs.moteurs != '' && format('["{0}"]', join(split(github.event.inputs.moteurs, ','), '","')) || '["edge","edge_virgules","kyutai","qwen3","chatterbox3","kokoro","gemini"]') }}
+        moteur: ${{ fromJSON(github.event.inputs.moteurs != '' && github.event.inputs.moteurs || '["edge","edge_virgules","kyutai","qwen3","chatterbox3","kokoro","gemini"]') }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v5
