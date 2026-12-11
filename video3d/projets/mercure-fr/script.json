@@ -1,0 +1,207 @@
+{
+  "titre": "De la glace sur Mercure",
+  "fiche": "Satellites : la sonde BepiColombo se met en orbite autour de Mercure (28/11/2026)",
+  "version": "v1 du 11/12/2026 : format 1 « actu + pépite » (test des formats)",
+  "sources": [
+    "https://www.nature.com/articles/nature.2012.11922",
+    "https://nssdc.gsfc.nasa.gov/planetary/text/messenger_pr_20121129.txt",
+    "https://jpl.nasa.gov/news/nasa-spacecraft-finds-new-mercury-water-ice-evidence",
+    "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo"
+  ],
+  "moteur": "2d",
+  "langue": "fr",
+  "fin": "bandeau",
+  "titre_ecran": [
+    "DE LA GLACE",
+    "SUR MERCURE ?"
+  ],
+  "sous_titres": {
+    "style": "2d"
+  },
+  "plans": [
+    {
+      "id": "p1",
+      "texte": "Sur la planète la plus proche du Soleil, il y a de la glace.",
+      "mots_cles": [
+        "glace"
+      ]
+    },
+    {
+      "id": "p2",
+      "texte": "La sonde BepiColombo vient d'arriver en orbite autour de Mercure.",
+      "mots_cles": [
+        "BepiColombo",
+        "Mercure"
+      ],
+      "dit": "La sonde Bépi Colombo vient d'arriver en orbite autour de Mercure.",
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    },
+    {
+      "id": "p3",
+      "texte": "En plein soleil, le sol y dépasse 400 degrés : de quoi faire fondre du plomb.",
+      "mots_cles": [
+        "400",
+        "plomb"
+      ],
+      "dit": "En plein soleil, le sol y dépasse quatre cents degrés : de quoi faire fondre du plomb.",
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    },
+    {
+      "id": "p4",
+      "texte": "Mais Mercure ne penche presque pas. Au fond de certains cratères, près des pôles, le Soleil ne se lève jamais.",
+      "mots_cles": [
+        "penche",
+        "jamais"
+      ],
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    },
+    {
+      "id": "p5",
+      "texte": "Dans cette ombre éternelle, il fait moins 170 degrés.",
+      "mots_cles": [
+        "-170"
+      ],
+      "dit": "Dans cette ombre éternelle, il fait moins cent soixante-dix degrés.",
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    },
+    {
+      "id": "p6",
+      "texte": "En 2012, la sonde MESSENGER y a confirmé de la glace d'eau.",
+      "mots_cles": [
+        "MESSENGER",
+        "glace"
+      ],
+      "dit": "En deux mille douze, la sonde Messenger y a confirmé de la glace d'eau.",
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    },
+    {
+      "id": "p7",
+      "texte": "Il y en aurait peut-être mille milliards de tonnes.",
+      "mots_cles": [
+        "milliards"
+      ],
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    },
+    {
+      "id": "p8",
+      "texte": "Assez pour enfouir Paris sous une couche de glace dix fois plus haute que la tour Eiffel. Sur la planète la plus proche du Soleil.",
+      "mots_cles": [
+        "Paris",
+        "dix",
+        "Soleil"
+      ],
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    }
+  ],
+  "sons": [
+    {
+      "plan": "p1",
+      "a": 0.05,
+      "son": "eveil"
+    },
+    {
+      "plan": "p1",
+      "a": 0.6,
+      "son": "verre"
+    },
+    {
+      "plan": "p2",
+      "a": 0.0,
+      "son": "souffle"
+    },
+    {
+      "plan": "p2",
+      "a": 0.35,
+      "son": "pop"
+    },
+    {
+      "plan": "p3",
+      "a": 0.25,
+      "son": "pop"
+    },
+    {
+      "plan": "p3",
+      "a": 0.55,
+      "son": "goutte"
+    },
+    {
+      "plan": "p4",
+      "a": 0.1,
+      "son": "pop"
+    },
+    {
+      "plan": "p4",
+      "a": 0.5,
+      "son": "pop"
+    },
+    {
+      "plan": "p4",
+      "a": 0.45,
+      "son": "souffle"
+    },
+    {
+      "plan": "p5",
+      "a": 0.15,
+      "son": "verre"
+    },
+    {
+      "plan": "p6",
+      "a": 0.4,
+      "son": "tic"
+    },
+    {
+      "plan": "p6",
+      "a": 0.6,
+      "son": "verre"
+    },
+    {
+      "plan": "p7",
+      "a": 0.1,
+      "son": "tic"
+    },
+    {
+      "plan": "p7",
+      "a": 0.5,
+      "son": "tic"
+    },
+    {
+      "plan": "p8",
+      "a": 0.1,
+      "son": "pop"
+    },
+    {
+      "plan": "p8",
+      "a": 0.45,
+      "son": "craquement"
+    },
+    {
+      "plan": "p8",
+      "a": 0.62,
+      "son": "souffle_zoom"
+    }
+  ],
+  "description": "Sur Mercure, la planète la plus proche du Soleil, il y a de la glace. 🔥🧊 La sonde BepiColombo vient d'arriver en orbite. En plein soleil, le sol dépasse 400 °C ; mais au fond de certains cratères polaires, le Soleil ne se lève jamais et il fait environ -170 °C. La sonde MESSENGER y a confirmé de la glace d'eau en 2012 : peut-être mille milliards de tonnes.\n\nL'actu science expliquée chaque jour sur NovaSTEM, l'appli Android gratuite (cherche « NovaSTEM » sur Google Play).\n\n#mercure #espace #astronomie #science #glace",
+  "titre_echelle": 95,
+  "queue": 3.0
+}

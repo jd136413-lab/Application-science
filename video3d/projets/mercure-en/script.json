@@ -1,0 +1,207 @@
+{
+  "titre": "Ice on Mercury",
+  "fiche": "Satellites : la sonde BepiColombo se met en orbite autour de Mercure (28/11/2026)",
+  "version": "v1 du 11/12/2026 : format 1 « actu + pépite » (test des formats)",
+  "sources": [
+    "https://www.nature.com/articles/nature.2012.11922",
+    "https://nssdc.gsfc.nasa.gov/planetary/text/messenger_pr_20121129.txt",
+    "https://jpl.nasa.gov/news/nasa-spacecraft-finds-new-mercury-water-ice-evidence",
+    "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo"
+  ],
+  "moteur": "2d",
+  "langue": "en",
+  "fin": "bandeau",
+  "titre_ecran": [
+    "ICE ON",
+    "MERCURY?"
+  ],
+  "sous_titres": {
+    "style": "2d"
+  },
+  "plans": [
+    {
+      "id": "p1",
+      "texte": "On the planet closest to the Sun, there is ice.",
+      "mots_cles": [
+        "ice"
+      ]
+    },
+    {
+      "id": "p2",
+      "texte": "The BepiColombo probe just slipped into orbit around Mercury.",
+      "mots_cles": [
+        "BepiColombo",
+        "Mercury"
+      ],
+      "dit": "The Beppy Colombo probe just slipped into orbit around Mercury.",
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    },
+    {
+      "id": "p3",
+      "texte": "In sunlight, its ground tops 400 degrees Celsius. Hot enough to melt lead.",
+      "mots_cles": [
+        "400",
+        "lead"
+      ],
+      "dit": "In sunlight, its ground tops four hundred degrees Celsius. Hot enough to melt lead.",
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    },
+    {
+      "id": "p4",
+      "texte": "But Mercury barely tilts. Deep inside some craters near its poles, the Sun never rises.",
+      "mots_cles": [
+        "tilts",
+        "never"
+      ],
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    },
+    {
+      "id": "p5",
+      "texte": "In that eternal shadow, it's minus 170 degrees.",
+      "mots_cles": [
+        "-170"
+      ],
+      "dit": "In that eternal shadow, it's minus one hundred seventy degrees.",
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    },
+    {
+      "id": "p6",
+      "texte": "In 2012, NASA's MESSENGER probe confirmed it: water ice.",
+      "mots_cles": [
+        "MESSENGER",
+        "ice"
+      ],
+      "dit": "In twenty twelve, NASA's Messenger probe confirmed it: water ice.",
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    },
+    {
+      "id": "p7",
+      "texte": "Maybe a trillion tonnes of it.",
+      "mots_cles": [
+        "trillion"
+      ],
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    },
+    {
+      "id": "p8",
+      "texte": "Enough to bury Paris under ice ten times taller than the Eiffel Tower. On the planet closest to the Sun.",
+      "mots_cles": [
+        "Paris",
+        "ten",
+        "Sun"
+      ],
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    }
+  ],
+  "sons": [
+    {
+      "plan": "p1",
+      "a": 0.05,
+      "son": "eveil"
+    },
+    {
+      "plan": "p1",
+      "a": 0.6,
+      "son": "verre"
+    },
+    {
+      "plan": "p2",
+      "a": 0.0,
+      "son": "souffle"
+    },
+    {
+      "plan": "p2",
+      "a": 0.35,
+      "son": "pop"
+    },
+    {
+      "plan": "p3",
+      "a": 0.25,
+      "son": "pop"
+    },
+    {
+      "plan": "p3",
+      "a": 0.55,
+      "son": "goutte"
+    },
+    {
+      "plan": "p4",
+      "a": 0.1,
+      "son": "pop"
+    },
+    {
+      "plan": "p4",
+      "a": 0.5,
+      "son": "pop"
+    },
+    {
+      "plan": "p4",
+      "a": 0.45,
+      "son": "souffle"
+    },
+    {
+      "plan": "p5",
+      "a": 0.15,
+      "son": "verre"
+    },
+    {
+      "plan": "p6",
+      "a": 0.4,
+      "son": "tic"
+    },
+    {
+      "plan": "p6",
+      "a": 0.6,
+      "son": "verre"
+    },
+    {
+      "plan": "p7",
+      "a": 0.1,
+      "son": "tic"
+    },
+    {
+      "plan": "p7",
+      "a": 0.5,
+      "son": "tic"
+    },
+    {
+      "plan": "p8",
+      "a": 0.1,
+      "son": "pop"
+    },
+    {
+      "plan": "p8",
+      "a": 0.45,
+      "son": "craquement"
+    },
+    {
+      "plan": "p8",
+      "a": 0.62,
+      "son": "souffle_zoom"
+    }
+  ],
+  "description": "There is ice on Mercury, the planet closest to the Sun. 🔥🧊 The BepiColombo probe just reached orbit. In sunlight the ground tops 400 °C, but deep inside some polar craters the Sun never rises and it's around -170 °C. NASA's MESSENGER confirmed water ice there in 2012: maybe a trillion tonnes.\n\nScience news explained every day on NovaSTEM, the free Android app (search “NovaSTEM” on Google Play).\n\n#mercury #space #astronomy #science #ice",
+  "titre_echelle": 95,
+  "queue": 3.0
+}
