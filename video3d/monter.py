@@ -182,7 +182,9 @@ def habillage(calage, script, chemin, ancres):
     paquets = _paquets(calage["mots"])
     for i, p in enumerate(paquets):
         debut = p[0]["debut"] - 0.06
-        fin = paquets[i + 1][0]["debut"] - 0.06 if i + 1 < len(paquets) else p[-1]["fin"] + 0.6
+        # 11/12 : avec le bandeau de fin, le dernier sous-titre s'arrête avec la voix (il chevauchait la carte).
+        dernier = p[-1]["fin"] + (0.08 if script.get("fin") == "bandeau" else 0.6)
+        fin = paquets[i + 1][0]["debut"] - 0.06 if i + 1 < len(paquets) else dernier
         fin = min(fin, p[-1]["fin"] + 0.8)
         ligne = _karaoke(p, debut)
         if style_2d:            # style 2D : minuscules, comme les vidéos de vulgarisation dessinées
