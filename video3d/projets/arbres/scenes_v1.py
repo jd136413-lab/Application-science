@@ -343,7 +343,8 @@ def p2(s, D):
         for j in range(4):
             c += arbre(262 + j * 26 + rr.uniform(-3, 3), base - 6 - k * 22, 20, rr.choice((0, 1)), 0, rr.randint(0, 3))
     c += groupe(arbre(0, 0, 54, 0, 2 * math.sin(s * 2), 1), 305, base - ha - 12, pop(s, D * 0.5))
-    c += etiq(305, base - ha - 82, T["n_arbres"], s, D * 0.55, VERT, 20)
+    c += etiq(450, base - ha + 24, T["n_arbres"].replace(" milliards", "|milliards").split("|")[0], s, D * 0.55, VERT, 24)
+    c += etiq(450, base - ha + 50, ("milliards" if LANGUE == "fr" else ""), s, D * 0.55, VERT, 20) if LANGUE == "fr" else ""
     c += etiquette(145, base + 28, T["etoiles"], "#c9b2ff", 18) + etiquette(305, base + 28, T["arbres"], VERT, 18)
     c += f'<line x1="70" y1="{base}" x2="385" y2="{base}" stroke="#ffffff66" stroke-width="3"/>'
     return fond_nuit(s, graine=2) + c + fin()
