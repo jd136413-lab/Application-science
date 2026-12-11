@@ -1,0 +1,77 @@
+# Banc d'essai des voix françaises (11/12/2026) : chaque moteur lit le même texte, puis on mesure les pauses.
+# Gratuit (serveurs GitHub). Résultats sur la branche « rendus-video », dossier video3d/banc-voix-fr/.
+# Lancement : onglet Actions → « Banc d'essai des voix FR » → Run workflow.
+name: Banc d'essai des voix FR
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  lire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        moteur: [edge, edge_virgules, kyutai, qwen3, chatterbox3, kokoro, gemini]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Installer
+        run: |
+          which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          pip install -q numpy
+          case "${{ matrix.moteur }}" in
+            edge|edge_virgules) pip install -q edge-tts ;;
+            kyutai) pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q moshi huggingface_hub ;;
+            qwen3) pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q qwen-tts ;;
+            chatterbox3) pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q -U chatterbox-tts ;;
+            kokoro) sudo apt-get install -y -q espeak-ng && pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q "kokoro>=0.9" soundfile ;;
+            gemini) pip install -q google-genai ;;
+          esac
+      - name: Lire le texte
+        working-directory: video3d
+        timeout-minutes: 100
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python banc_voix_fr.py --moteur ${{ matrix.moteur }} --sortie sorties/banc
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: voix-${{ matrix.moteur }}
+          path: video3d/sorties/banc
+          if-no-files-found: ignore
+
+  analyser:
+    needs: lire
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: voix-*
+          path: video3d/sorties/banc
+          merge-multiple: true
+      - name: Mesurer les pauses
+        working-directory: video3d
+        run: |
+          which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          pip install -q faster-whisper numpy
+          ls -la sorties/banc
+          python analyse_banc.py --dossier sorties/banc
+          for f in sorties/banc/*.wav; do ffmpeg -y -v error -i "$f" -b:a 128k "${f%.wav}.mp3"; done
+          rm -f sorties/banc/*.wav sorties/banc/*.mp3.* 2>/dev/null || true
+      - name: Déposer sur la branche rendus-video
+        env:
+          PROJET: banc-voix-fr
+        run: bash video3d/deposer.sh video3d/sorties/banc resultats "Banc d'essai des voix FR"
