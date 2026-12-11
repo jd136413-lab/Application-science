@@ -24,7 +24,7 @@
   },
   {
    "id": "p4",
-   "debut_s": 16.16,
+   "debut_s": 16.18,
    "images": 172,
    "debut_image": 486,
    "rendu": 181
@@ -38,31 +38,31 @@
   },
   {
    "id": "p6",
-   "debut_s": 25.12,
-   "images": 142,
+   "debut_s": 25.14,
+   "images": 141,
    "debut_image": 755,
-   "rendu": 151
+   "rendu": 150
   },
   {
    "id": "p7",
    "debut_s": 29.84,
-   "images": 209,
-   "debut_image": 897,
-   "rendu": 218
+   "images": 208,
+   "debut_image": 896,
+   "rendu": 217
   },
   {
    "id": "p8",
-   "debut_s": 36.8,
-   "images": 214,
-   "debut_image": 1106,
-   "rendu": 223
+   "debut_s": 36.76,
+   "images": 215,
+   "debut_image": 1104,
+   "rendu": 224
   },
   {
    "id": "p9",
-   "debut_s": 43.92,
-   "images": 295,
-   "debut_image": 1320,
-   "rendu": 304
+   "debut_s": 43.94,
+   "images": 294,
+   "debut_image": 1319,
+   "rendu": 303
   }
  ],
  "mots": [
@@ -70,13 +70,13 @@
    "plan": "p1",
    "mot": "Il",
    "debut": 0.0,
-   "fin": 0.46,
+   "fin": 0.48,
    "sur": true
   },
   {
    "plan": "p1",
    "mot": "y",
-   "debut": 0.46,
+   "debut": 0.48,
    "fin": 0.58,
    "sur": true
   },
@@ -203,13 +203,13 @@
    "plan": "p2",
    "mot": "400",
    "debut": 5.7,
-   "fin": 6.06,
+   "fin": 6.04,
    "sur": true
   },
   {
    "plan": "p2",
    "mot": "milliards",
-   "debut": 6.06,
+   "debut": 6.04,
    "fin": 6.4,
    "sur": true
   },
@@ -224,13 +224,13 @@
    "plan": "p2",
    "mot": "La",
    "debut": 7.94,
-   "fin": 8.16,
+   "fin": 8.18,
    "sur": true
   },
   {
    "plan": "p2",
    "mot": "Terre,",
-   "debut": 8.16,
+   "debut": 8.18,
    "fin": 8.44,
    "sur": true
   },
@@ -245,27 +245,27 @@
    "plan": "p2",
    "mot": "3",
    "debut": 9.04,
-   "fin": 9.176,
+   "fin": 9.184,
    "sur": false
   },
   {
    "plan": "p2",
    "mot": "000",
-   "debut": 9.176,
-   "fin": 9.38,
+   "debut": 9.184,
+   "fin": 9.4,
    "sur": false
   },
   {
    "plan": "p2",
    "mot": "milliards",
-   "debut": 9.38,
-   "fin": 9.8,
+   "debut": 9.4,
+   "fin": 9.82,
    "sur": true
   },
   {
    "plan": "p2",
    "mot": "d'arbres.",
-   "debut": 9.8,
+   "debut": 9.82,
    "fin": 10.32,
    "sur": true
   },
@@ -315,13 +315,13 @@
    "plan": "p3",
    "mot": "imaginer.",
    "debut": 12.62,
-   "fin": 13.12,
+   "fin": 13.14,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "Alors",
-   "debut": 14.06,
+   "debut": 14.1,
    "fin": 14.4,
    "sur": true
   },
@@ -357,13 +357,13 @@
    "plan": "p3",
    "mot": "seconde.",
    "debut": 15.72,
-   "fin": 16.24,
+   "fin": 16.26,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "Mille",
-   "debut": 16.24,
+   "debut": 16.26,
    "fin": 17.36,
    "sur": false
   },
@@ -378,20 +378,20 @@
    "plan": "p4",
    "mot": "17",
    "debut": 18.02,
-   "fin": 18.24,
+   "fin": 18.22,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "minutes.",
-   "debut": 18.24,
-   "fin": 18.62,
+   "debut": 18.22,
+   "fin": 18.6,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "Le",
-   "debut": 19.72,
+   "debut": 19.74,
    "fin": 19.94,
    "sur": true
   },
@@ -448,7 +448,7 @@
    "plan": "p5",
    "mot": "jours,",
    "debut": 22.94,
-   "fin": 23.28,
+   "fin": 23.3,
    "sur": true
   },
   {
@@ -468,7 +468,7 @@
   {
    "plan": "p6",
    "mot": "Un",
-   "debut": 25.2,
+   "debut": 25.22,
    "fin": 25.4,
    "sur": true
   },
@@ -518,13 +518,13 @@
    "plan": "p6",
    "mot": "entière",
    "debut": 28.32,
-   "fin": 28.66,
+   "fin": 28.64,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "à",
-   "debut": 28.66,
+   "debut": 28.64,
    "fin": 28.8,
    "sur": true
   },
@@ -608,7 +608,7 @@
   {
    "plan": "p7",
    "mot": "Il",
-   "debut": 34.0,
+   "debut": 33.96,
    "fin": 34.1,
    "sur": true
   },
@@ -658,13 +658,13 @@
    "plan": "p7",
    "mot": "mammouths.",
    "debut": 35.48,
-   "fin": 36.88,
+   "fin": 36.84,
    "sur": false
   },
   {
    "plan": "p8",
    "mot": "Tous",
-   "debut": 36.88,
+   "debut": 36.84,
    "fin": 37.06,
    "sur": true
   },
@@ -700,13 +700,13 @@
    "plan": "p8",
    "mot": "90",
    "debut": 38.22,
-   "fin": 38.6,
+   "fin": 38.58,
    "sur": true
   },
   {
    "plan": "p8",
    "mot": "000",
-   "debut": 38.6,
+   "debut": 38.58,
    "fin": 38.92,
    "sur": true
   },
@@ -714,13 +714,13 @@
    "plan": "p8",
    "mot": "ans.",
    "debut": 38.92,
-   "fin": 39.12,
+   "fin": 39.1,
    "sur": true
   },
   {
    "plan": "p8",
    "mot": "Il",
-   "debut": 40.06,
+   "debut": 40.04,
    "fin": 40.2,
    "sur": true
   },
@@ -763,13 +763,13 @@
    "plan": "p8",
    "mot": "vivait",
    "debut": 41.94,
-   "fin": 42.28,
+   "fin": 42.26,
    "sur": true
   },
   {
    "plan": "p8",
    "mot": "encore",
-   "debut": 42.28,
+   "debut": 42.26,
    "fin": 42.46,
    "sur": true
   },
@@ -790,7 +790,7 @@
   {
    "plan": "p9",
    "mot": "Pour",
-   "debut": 44.0,
+   "debut": 44.02,
    "fin": 44.2,
    "sur": true
   },
@@ -875,13 +875,13 @@
    "plan": "p9",
    "mot": "arbres.",
    "debut": 47.18,
-   "fin": 47.56,
+   "fin": 47.58,
    "sur": true
   },
   {
    "plan": "p9",
    "mot": "Et",
-   "debut": 48.5,
+   "debut": 48.52,
    "fin": 48.6,
    "sur": true
   },
@@ -924,12 +924,12 @@
    "plan": "p9",
    "mot": "nous.",
    "debut": 50.58,
-   "fin": 50.76,
+   "fin": 50.74,
    "sur": true
   }
  ],
- "total_images": 1615,
+ "total_images": 1613,
  "carton_s": 0.0,
  "marge": 9,
- "voix_s": 50.76
+ "voix_s": 50.74
 }
