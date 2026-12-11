@@ -1,0 +1,211 @@
+{
+  "titre": "Géminides",
+  "fiche": "À venir : Ciel : les Géminides (13/12/2026)",
+  "version": "v1 du 11/12/2026 : format 4 « rendez-vous à ne pas rater » (test des formats)",
+  "sources": [
+    "https://earthsky.org/space/phaethon-asteroid-comet/",
+    "https://en.wikipedia.org/wiki/3200_Phaethon",
+    "https://earthsky.org/astronomy-essentials/rock-comet-3200-phaethon-geminid-meteor-shower/",
+    "https://www.amsmeteors.org/meteor-showers/meteor-shower-calendar/"
+  ],
+  "moteur": "2d",
+  "langue": "fr",
+  "fin": "bandeau",
+  "titre_ecran": [
+    "DIMANCHE SOIR,",
+    "LEVEZ LES YEUX"
+  ],
+  "sous_titres": {
+    "style": "2d"
+  },
+  "plans": [
+    {
+      "id": "p1",
+      "texte": "Dimanche soir, sous un ciel bien noir, jusqu'à cent étoiles filantes par heure.",
+      "mots_cles": [
+        "cent"
+      ]
+    },
+    {
+      "id": "p2",
+      "texte": "C'est la plus belle pluie d'étoiles filantes de l'année : les Géminides.",
+      "mots_cles": [
+        "Géminides"
+      ],
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    },
+    {
+      "id": "p3",
+      "texte": "Presque toutes les pluies d'étoiles filantes viennent de comètes, des boules de glace.",
+      "mots_cles": [
+        "comètes",
+        "glace"
+      ],
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    },
+    {
+      "id": "p4",
+      "texte": "Mais celles-ci viennent d'un astéroïde, un caillou de six kilomètres : Phaéton.",
+      "mots_cles": [
+        "astéroïde",
+        "Phaéton"
+      ],
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    },
+    {
+      "id": "p5",
+      "texte": "Il passe plus près du Soleil que Mercure, et sa surface dépasse 700 degrés.",
+      "mots_cles": [
+        "Mercure",
+        "700"
+      ],
+      "dit": "Il passe plus près du Soleil que Mercure, et sa surface dépasse sept cents degrés.",
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    },
+    {
+      "id": "p6",
+      "texte": "Chauffé à chaque passage, il s'effrite et sème de la poussière sur sa route.",
+      "mots_cles": [
+        "poussière"
+      ],
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    },
+    {
+      "id": "p7",
+      "texte": "Chaque décembre, la Terre traverse cette poussière. Chaque grain, gros comme du sable, s'embrase à 35 kilomètres par seconde.",
+      "mots_cles": [
+        "sable",
+        "35"
+      ],
+      "dit": "Chaque décembre, la Terre traverse cette poussière. Chaque grain, gros comme du sable, s'embrase à trente-cinq kilomètres par seconde.",
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    },
+    {
+      "id": "p8",
+      "texte": "Pour les voir : un coin sombre, les yeux vers le haut, et vingt minutes pour s'habituer au noir.",
+      "mots_cles": [
+        "sombre",
+        "vingt"
+      ],
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    },
+    {
+      "id": "p9",
+      "texte": "Dimanche soir, chaque étoile filante sera un grain de cet astéroïde qui a frôlé le Soleil.",
+      "mots_cles": [
+        "grain",
+        "Soleil"
+      ],
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    }
+  ],
+  "sons": [
+    {
+      "plan": "p1",
+      "a": 0.05,
+      "son": "eveil"
+    },
+    {
+      "plan": "p1",
+      "a": 0.45,
+      "son": "pop"
+    },
+    {
+      "plan": "p2",
+      "a": 0.1,
+      "son": "pop"
+    },
+    {
+      "plan": "p2",
+      "a": 0.6,
+      "son": "pop"
+    },
+    {
+      "plan": "p3",
+      "a": 0.0,
+      "son": "souffle"
+    },
+    {
+      "plan": "p3",
+      "a": 0.5,
+      "son": "verre"
+    },
+    {
+      "plan": "p4",
+      "a": 0.1,
+      "son": "boum"
+    },
+    {
+      "plan": "p4",
+      "a": 0.5,
+      "son": "pop"
+    },
+    {
+      "plan": "p5",
+      "a": 0.6,
+      "son": "tic"
+    },
+    {
+      "plan": "p6",
+      "a": 0.15,
+      "son": "craquement"
+    },
+    {
+      "plan": "p7",
+      "a": 0.0,
+      "son": "souffle"
+    },
+    {
+      "plan": "p7",
+      "a": 0.5,
+      "son": "souffle_zoom"
+    },
+    {
+      "plan": "p8",
+      "a": 0.1,
+      "son": "pop"
+    },
+    {
+      "plan": "p8",
+      "a": 0.35,
+      "son": "pop"
+    },
+    {
+      "plan": "p8",
+      "a": 0.6,
+      "son": "pop"
+    },
+    {
+      "plan": "p9",
+      "a": 0.1,
+      "son": "verre"
+    }
+  ],
+  "description": "Dimanche soir 13 décembre, levez les yeux : ce sont les Géminides, jusqu'à une centaine d'étoiles filantes par heure sous un ciel bien noir. ✨ Et elles ne viennent pas d'une comète, mais d'un astéroïde, Phaéton, qui passe plus près du Soleil que Mercure et chauffe à plus de 700 °C.\n\nLe mieux : nuit du 13 au 14 décembre, vers 2 h du matin, loin des lumières, 20 minutes pour habituer vos yeux.\n\nLes rendez-vous du ciel et les découvertes du jour sur NovaSTEM, l'appli Android gratuite (cherche « NovaSTEM » sur Google Play).\n\n#géminides #étoilesfilantes #astronomie #ciel #science",
+  "titre_echelle": 90,
+  "queue": 3.0
+}

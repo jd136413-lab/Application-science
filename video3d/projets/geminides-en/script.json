@@ -1,0 +1,211 @@
+{
+  "titre": "Geminids",
+  "fiche": "À venir : Ciel : les Géminides (13/12/2026)",
+  "version": "v1 du 11/12/2026 : format 4 « rendez-vous à ne pas rater » (test des formats)",
+  "sources": [
+    "https://earthsky.org/space/phaethon-asteroid-comet/",
+    "https://en.wikipedia.org/wiki/3200_Phaethon",
+    "https://earthsky.org/astronomy-essentials/rock-comet-3200-phaethon-geminid-meteor-shower/",
+    "https://www.amsmeteors.org/meteor-showers/meteor-shower-calendar/"
+  ],
+  "moteur": "2d",
+  "langue": "en",
+  "fin": "bandeau",
+  "titre_ecran": [
+    "SUNDAY NIGHT,",
+    "LOOK UP"
+  ],
+  "sous_titres": {
+    "style": "2d"
+  },
+  "plans": [
+    {
+      "id": "p1",
+      "texte": "On Sunday night, up to a hundred shooting stars an hour will streak across a dark sky.",
+      "mots_cles": [
+        "hundred"
+      ]
+    },
+    {
+      "id": "p2",
+      "texte": "It's the best meteor shower of the year: the Geminids.",
+      "mots_cles": [
+        "Geminids"
+      ],
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    },
+    {
+      "id": "p3",
+      "texte": "Almost every meteor shower comes from a comet, a ball of ice.",
+      "mots_cles": [
+        "comet",
+        "ice"
+      ],
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    },
+    {
+      "id": "p4",
+      "texte": "But this one comes from an asteroid, a six-kilometer rock called Phaethon.",
+      "mots_cles": [
+        "asteroid",
+        "Phaethon"
+      ],
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    },
+    {
+      "id": "p5",
+      "texte": "It swings closer to the Sun than Mercury, and its surface tops 700 degrees Celsius.",
+      "mots_cles": [
+        "Mercury",
+        "700"
+      ],
+      "dit": "It swings closer to the Sun than Mercury, and its surface tops seven hundred degrees Celsius.",
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    },
+    {
+      "id": "p6",
+      "texte": "Baked on every pass, it crumbles, leaving a trail of dust along its path.",
+      "mots_cles": [
+        "dust"
+      ],
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    },
+    {
+      "id": "p7",
+      "texte": "Every December, Earth plows through that dust. Each grain, the size of sand, burns up at 35 kilometers per second.",
+      "mots_cles": [
+        "sand",
+        "35"
+      ],
+      "dit": "Every December, Earth plows through that dust. Each grain, the size of sand, burns up at thirty-five kilometers per second.",
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    },
+    {
+      "id": "p8",
+      "texte": "To see them: find a dark spot, look up, and give your eyes twenty minutes to adjust.",
+      "mots_cles": [
+        "dark",
+        "twenty"
+      ],
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    },
+    {
+      "id": "p9",
+      "texte": "On Sunday night, every shooting star you see will be a grain of an asteroid that grazed the Sun.",
+      "mots_cles": [
+        "grain",
+        "Sun"
+      ],
+      "transition": {
+        "type": "fade",
+        "duree": 0.2
+      }
+    }
+  ],
+  "sons": [
+    {
+      "plan": "p1",
+      "a": 0.05,
+      "son": "eveil"
+    },
+    {
+      "plan": "p1",
+      "a": 0.45,
+      "son": "pop"
+    },
+    {
+      "plan": "p2",
+      "a": 0.1,
+      "son": "pop"
+    },
+    {
+      "plan": "p2",
+      "a": 0.6,
+      "son": "pop"
+    },
+    {
+      "plan": "p3",
+      "a": 0.0,
+      "son": "souffle"
+    },
+    {
+      "plan": "p3",
+      "a": 0.5,
+      "son": "verre"
+    },
+    {
+      "plan": "p4",
+      "a": 0.1,
+      "son": "boum"
+    },
+    {
+      "plan": "p4",
+      "a": 0.5,
+      "son": "pop"
+    },
+    {
+      "plan": "p5",
+      "a": 0.6,
+      "son": "tic"
+    },
+    {
+      "plan": "p6",
+      "a": 0.15,
+      "son": "craquement"
+    },
+    {
+      "plan": "p7",
+      "a": 0.0,
+      "son": "souffle"
+    },
+    {
+      "plan": "p7",
+      "a": 0.5,
+      "son": "souffle_zoom"
+    },
+    {
+      "plan": "p8",
+      "a": 0.1,
+      "son": "pop"
+    },
+    {
+      "plan": "p8",
+      "a": 0.35,
+      "son": "pop"
+    },
+    {
+      "plan": "p8",
+      "a": 0.6,
+      "son": "pop"
+    },
+    {
+      "plan": "p9",
+      "a": 0.1,
+      "son": "verre"
+    }
+  ],
+  "description": "Look up on Sunday night, Dec 13: it's the Geminids, up to about a hundred shooting stars an hour under a dark sky. ✨ And they don't come from a comet, but from an asteroid, Phaethon, which swings closer to the Sun than Mercury and heats up past 700 °C.\n\nBest time: night of Dec 13–14, around 2 am, away from city lights, give your eyes 20 minutes.\n\nSky events and new discoveries every day on NovaSTEM, the free Android app (search “NovaSTEM” on Google Play).\n\n#geminids #meteorshower #astronomy #space #science",
+  "titre_echelle": 100,
+  "queue": 3.0
+}
