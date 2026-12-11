@@ -10,58 +10,58 @@
   },
   {
    "id": "p2",
-   "debut_s": 5.08,
-   "images": 104,
+   "debut_s": 5.06,
+   "images": 105,
    "debut_image": 152,
-   "rendu": 113
+   "rendu": 114
   },
   {
    "id": "p3",
    "debut_s": 8.56,
    "images": 116,
-   "debut_image": 256,
+   "debut_image": 257,
    "rendu": 125
   },
   {
    "id": "p4",
    "debut_s": 12.44,
    "images": 142,
-   "debut_image": 372,
+   "debut_image": 373,
    "rendu": 151
   },
   {
    "id": "p5",
    "debut_s": 17.18,
    "images": 178,
-   "debut_image": 514,
+   "debut_image": 515,
    "rendu": 187
   },
   {
    "id": "p6",
    "debut_s": 23.12,
-   "images": 134,
-   "debut_image": 692,
-   "rendu": 143
+   "images": 137,
+   "debut_image": 693,
+   "rendu": 146
   },
   {
    "id": "p7",
-   "debut_s": 27.58,
-   "images": 250,
-   "debut_image": 826,
-   "rendu": 259
+   "debut_s": 27.7,
+   "images": 245,
+   "debut_image": 830,
+   "rendu": 254
   },
   {
    "id": "p8",
-   "debut_s": 35.9,
+   "debut_s": 35.88,
    "images": 139,
-   "debut_image": 1076,
+   "debut_image": 1075,
    "rendu": 148
   },
   {
    "id": "p9",
    "debut_s": 40.52,
    "images": 224,
-   "debut_image": 1215,
+   "debut_image": 1214,
    "rendu": 233
   }
  ],
@@ -133,13 +133,13 @@
    "plan": "p1",
    "mot": "an",
    "debut": 2.46,
-   "fin": 2.66,
+   "fin": 2.68,
    "sur": true
   },
   {
    "plan": "p1",
    "mot": "hour",
-   "debut": 2.66,
+   "debut": 2.68,
    "fin": 2.94,
    "sur": true
   },
@@ -175,20 +175,20 @@
    "plan": "p1",
    "mot": "dark",
    "debut": 3.98,
-   "fin": 4.16,
+   "fin": 4.14,
    "sur": true
   },
   {
    "plan": "p1",
    "mot": "sky.",
-   "debut": 4.16,
+   "debut": 4.14,
    "fin": 4.52,
    "sur": true
   },
   {
    "plan": "p2",
    "mot": "It's",
-   "debut": 5.16,
+   "debut": 5.14,
    "fin": 5.42,
    "sur": true
   },
@@ -301,20 +301,20 @@
    "plan": "p3",
    "mot": "a",
    "debut": 10.46,
-   "fin": 10.84,
+   "fin": 10.62,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "comet,",
-   "debut": 10.84,
-   "fin": 10.84,
+   "debut": 10.62,
+   "fin": 10.82,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "a",
-   "debut": 11.24,
+   "debut": 11.22,
    "fin": 11.28,
    "sur": true
   },
@@ -322,21 +322,21 @@
    "plan": "p3",
    "mot": "ball",
    "debut": 11.28,
-   "fin": 11.38,
+   "fin": 11.4,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "of",
-   "debut": 11.38,
-   "fin": 11.54,
+   "debut": 11.4,
+   "fin": 11.56,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "ice.",
-   "debut": 11.54,
-   "fin": 11.8,
+   "debut": 11.56,
+   "fin": 11.78,
    "sur": true
   },
   {
@@ -406,13 +406,13 @@
    "plan": "p4",
    "mot": "rock",
    "debut": 15.28,
-   "fin": 15.6,
+   "fin": 15.58,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "called",
-   "debut": 15.6,
+   "debut": 15.58,
    "fin": 15.92,
    "sur": true
   },
@@ -482,7 +482,7 @@
   {
    "plan": "p5",
    "mot": "and",
-   "debut": 19.64,
+   "debut": 19.6,
    "fin": 19.78,
    "sur": true
   },
@@ -504,13 +504,13 @@
    "plan": "p5",
    "mot": "tops",
    "debut": 20.28,
-   "fin": 20.64,
+   "fin": 20.62,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "700",
-   "debut": 20.64,
+   "debut": 20.62,
    "fin": 21.42,
    "sur": true
   },
@@ -525,20 +525,20 @@
    "plan": "p5",
    "mot": "Celsius.",
    "debut": 21.74,
-   "fin": 22.16,
+   "fin": 22.2,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "Baked",
    "debut": 23.2,
-   "fin": 23.4,
+   "fin": 23.38,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "on",
-   "debut": 23.4,
+   "debut": 23.38,
    "fin": 23.56,
    "sur": true
   },
@@ -553,13 +553,13 @@
    "plan": "p6",
    "mot": "pass,",
    "debut": 23.86,
-   "fin": 24.14,
+   "fin": 24.12,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "it",
-   "debut": 24.46,
+   "debut": 24.52,
    "fin": 24.62,
    "sur": true
   },
@@ -573,21 +573,21 @@
   {
    "plan": "p6",
    "mot": "leaving",
-   "debut": 25.4,
-   "fin": 25.6,
+   "debut": 25.42,
+   "fin": 25.62,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "a",
-   "debut": 25.6,
-   "fin": 25.84,
+   "debut": 25.62,
+   "fin": 25.82,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "trail",
-   "debut": 25.84,
+   "debut": 25.82,
    "fin": 26.0,
    "sur": true
   },
@@ -602,13 +602,13 @@
    "plan": "p6",
    "mot": "dust",
    "debut": 26.24,
-   "fin": 26.48,
+   "fin": 26.46,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "along",
-   "debut": 26.48,
+   "debut": 26.46,
    "fin": 26.76,
    "sur": true
   },
@@ -629,7 +629,7 @@
   {
    "plan": "p7",
    "mot": "Every",
-   "debut": 27.66,
+   "debut": 27.78,
    "fin": 28.1,
    "sur": true
   },
@@ -643,7 +643,7 @@
   {
    "plan": "p7",
    "mot": "Earth",
-   "debut": 28.86,
+   "debut": 28.88,
    "fin": 28.96,
    "sur": true
   },
@@ -678,7 +678,7 @@
   {
    "plan": "p7",
    "mot": "Each",
-   "debut": 30.92,
+   "debut": 30.88,
    "fin": 31.12,
    "sur": true
   },
@@ -692,7 +692,7 @@
   {
    "plan": "p7",
    "mot": "the",
-   "debut": 31.68,
+   "debut": 31.7,
    "fin": 31.78,
    "sur": true
   },
@@ -769,7 +769,7 @@
   {
    "plan": "p8",
    "mot": "To",
-   "debut": 35.98,
+   "debut": 35.96,
    "fin": 36.1,
    "sur": true
   },
@@ -790,7 +790,7 @@
   {
    "plan": "p8",
    "mot": "find",
-   "debut": 36.66,
+   "debut": 36.68,
    "fin": 36.78,
    "sur": true
   },
@@ -812,7 +812,7 @@
    "plan": "p8",
    "mot": "spot,",
    "debut": 37.08,
-   "fin": 37.36,
+   "fin": 37.38,
    "sur": true
   },
   {
@@ -917,13 +917,13 @@
    "plan": "p9",
    "mot": "shooting",
    "debut": 41.94,
-   "fin": 42.18,
+   "fin": 42.2,
    "sur": true
   },
   {
    "plan": "p9",
    "mot": "star",
-   "debut": 42.18,
+   "debut": 42.2,
    "fin": 42.42,
    "sur": true
   },
@@ -973,13 +973,13 @@
    "plan": "p9",
    "mot": "of",
    "debut": 43.3,
-   "fin": 43.44,
+   "fin": 43.42,
    "sur": true
   },
   {
    "plan": "p9",
    "mot": "an",
-   "debut": 43.44,
+   "debut": 43.42,
    "fin": 43.52,
    "sur": true
   },
@@ -1019,7 +1019,7 @@
    "sur": true
   }
  ],
- "total_images": 1439,
+ "total_images": 1438,
  "carton_s": 0.0,
  "marge": 9,
  "voix_s": 44.98
