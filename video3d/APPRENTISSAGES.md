@@ -121,3 +121,19 @@ Le catalogue d'exemples se refait avec `apercu/styles.py`.
   s'assombrit et une carte « NovaSTEM · free on Google Play · Android » apparaît (logo intégré en base64).
 - Sous-titres coupés aussi aux virgules dès 2 mots (évite « to Earth, so from here it »).
 - Durées obtenues : anglais 31,4 s (100 mots). Le français est plus long (≈ 113 mots).
+
+## 11/12 — Le chemin vidéo → Google Play montré DANS la vidéo
+- **Pourquoi** : TikTok ne rend aucun lien cliquable (ni description, ni commentaires) et le lien de bio
+  demande 1 000 abonnés ou un compte professionnel ; les descriptions de Shorts ne sont pas cliquables non plus.
+  Le seul chemin universel est donc : *voir le nom → le taper dans Google Play*. Il doit être montré à l'écran.
+- **Nouveau bandeau de fin (3 s, `"queue": 3.0` dans script.json, `QUEUE_BANDEAU` dans scenes_v2.py)** :
+  carte NovaSTEM, puis barre de recherche Google Play où « NovaSTEM » se tape lettre par lettre, résultat avec
+  bouton vert « Installer » touché par un doigt (onde), et consigne écrite « Tape « NovaSTEM » dans Google Play »
+  pour ceux qui regardent sans le son. Tout reste hors de la colonne des boutons (x > 390 sous y = 420).
+- **Signature discrète** « NovaSTEM » + logo en haut à gauche (y ≈ 140) sur toute la vidéo, retirée sur le bandeau :
+  le nom est vu pendant 30 s, pas seulement à la fin.
+- La mascotte s'efface quand le bandeau arrive (elle dépassait derrière la carte du résultat).
+- Dans le SVG, échapper `&` (`&amp;`) dans les textes : « Science & tech » faisait planter rsvg-convert.
+- **Liens** : page `app.html?s=<réseau>&v=<vidéo>` (Android → appli Google Play directement, même depuis le
+  navigateur intégré de TikTok/Instagram ; iPhone → version web ; origine transmise à la Play Console par UTM ;
+  visite comptée dans les statistiques, migration 027). Active après la prochaine compilation.
