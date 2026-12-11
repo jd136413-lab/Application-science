@@ -216,6 +216,10 @@ jobs:
           # Notifications : autorisation, petite icône, Firebase (si configuré)
           python3 ../.github/scripts/notifications_android.py
           sed -i 's#<title>novum</title>#<title>NovaSTEM</title>#' web/index.html || true
+          # Version web : vrai nom et vraie description (avant : « novum » / « A new Flutter project. »)
+          sed -i 's#A new Flutter project.#NovaSTEM : les avancées scientifiques et technologiques du moment, notées et résumées.#' web/index.html web/manifest.json || true
+          sed -i 's#"name": "novum"#"name": "NovaSTEM"#; s#"short_name": "novum"#"short_name": "NovaSTEM"#' web/manifest.json || true
+          sed -i 's#content="novum"#content="NovaSTEM"#g' web/index.html || true
           # Diagnostic lisible dans le résumé de l'exécution
           echo "::notice title=Manifeste Android::$(grep -c 'android.permission.INTERNET' android/app/src/main/AndroidManifest.xml) permission(s) INTERNET, Impeller=$(grep -o 'EnableImpeller" android:value="[a-z]*' android/app/src/main/AndroidManifest.xml | tail -c 6)"
           echo "::notice title=Flutter::$(flutter --version | head -1)"

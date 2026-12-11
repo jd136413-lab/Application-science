@@ -232,7 +232,14 @@ class _EcranMagazineState extends State<EcranMagazine> {
   }
 
   /// L'avancée « À la une » : la plus importante des dernières 24 h ; à défaut, des 3 derniers jours.
-  (List<Avancee>, String)? _une(List<Avancee> tout) {
+  /// 11/12 (études) : une avancée majeure (4 ou 5 étoiles) d'un domaine non choisi peut aussi être
+  /// « À la une » : la plus grande avancée du jour ne doit pas échapper à la personne.
+  (List<Avancee>, String)? _une(List<Avancee> choisies) {
+    final ids = {for (final a in choisies) a.id};
+    final tout = [
+      ...choisies,
+      ...filsAvancees.tousDomaines(_fil).where((a) => a.importance >= 4 && !ids.contains(a.id)),
+    ];
     var l = parImportance(tout.where((a) => DateTime.now().difference(a.ajouteLe ?? a.publieLe).inHours < 24).toList());
     var libelle = 'À la une · aujourd’hui';
     if (l.isEmpty) {

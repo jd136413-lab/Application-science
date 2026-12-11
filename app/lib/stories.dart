@@ -268,7 +268,11 @@ class _EcranStoriesState extends State<EcranStories> {
       TexteArticle(a.decouverte,
           maxLines: surImage ? 4 : 8,
           style: police(policeTexte, taille: 15, couleur: texte.withValues(alpha: 0.88), hauteur: 1.45)),
-      const SizedBox(height: 16),
+      const SizedBox(height: 8),
+      // Mention IA (AI Act, art. 50) : aussi dans les stories, pas seulement sur la fiche (11/12).
+      Text(tr(texteMentionResume),
+          style: police(policeTexte, taille: 11.5, couleur: texte.withValues(alpha: 0.65))),
+      const SizedBox(height: 12),
       Row(children: [
         Expanded(
           child: FilledButton(

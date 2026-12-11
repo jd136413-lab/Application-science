@@ -22,7 +22,12 @@ const int limiteImages = 100 * 1024 * 1024;
 const Duration dureeImages = Duration(days: 30);
 
 /// Au-delà de ce délai, le fil est retéléchargé en entier (sinon : seulement les nouveautés).
-const Duration dureeFilComplet = Duration(hours: 24);
+/// 11/12 (étude des coûts) : 7 jours au lieu de 24 h. Un fil complet pèse environ 0,5 Mo ;
+/// le retélécharger chaque jour aurait épuisé le volume gratuit de Supabase vers 200
+/// utilisateurs par mois. Les fiches supprimées disparaissent quand même tout de suite
+/// (liste légère des identifiants, voir donnees.dart) ; une correction de texte arrive
+/// au plus tard 7 jours après.
+const Duration dureeFilComplet = Duration(days: 7);
 
 /// Traductions faites par le téléphone, gardées d'une ouverture à l'autre (texte_article.dart).
 const String cleTraductionsGardees = 'traductions_telephone_v1';

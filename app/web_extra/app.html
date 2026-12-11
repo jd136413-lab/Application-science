@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NovaSTEM : sciences et tech</title>
+<meta name="description" content="Les plus grandes avancées scientifiques et technologiques, résumées en 30 secondes et notées de 1 à 5 étoiles. Gratuit sur Google Play.">
+<meta property="og:title" content="NovaSTEM : sciences et tech">
+<meta property="og:description" content="Les plus grandes avancées scientifiques, résumées en 30 secondes et notées de 1 à 5 étoiles.">
+<meta property="og:image" content="icons/Icon-512.png">
+<meta name="theme-color" content="#F2F1F6">
+<link rel="icon" href="favicon.png">
+<!--
+  Page d'arrivée des vidéos NovaSTEM (11/12/2026).
+  Lien à mettre dans les bios et sous les vidéos :
+    https://jd136413-lab.github.io/Application-science/app.html?s=tiktok&v=quasi-lune
+      s = réseau (tiktok, instagram, youtube, bluesky…), v = vidéo (facultatif), l = en pour forcer l'anglais
+  - Android : un seul bouton qui ouvre directement l'application Google Play (même depuis le
+    navigateur intégré de TikTok ou d'Instagram), avec le réseau d'origine transmis à Google Play
+    (Play Console → Statistiques → Acquisition : canaux suivis par UTM).
+  - iPhone : NovaSTEM n'existe pas encore sur l'App Store → version web.
+  - Ordinateur : les deux, plus le lien à ouvrir sur le téléphone.
+  Chaque visite ajoute un événement « page_app » anonyme (réseau|vidéo) dans les statistiques.
+-->
+<style>
+  :root { --fond:#F2F1F6; --carte:#FFFFFF; --texte:#17161F; --discret:#5E5C6B; --bord:#DDDBE5; --rose:#FF5A8A; --bleu:#3D7BFF; --or:#F5B400; --vert:#01875F; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fond:#0F0F14; --carte:#1A1A22; --texte:#F2F1F6; --discret:#A9A8B6; --bord:#2C2C36; }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin:0; background:var(--fond); color:var(--texte); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 460px; min-height: 100%; margin: 0 auto; padding: 28px 20px calc(28px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 18px; }
+  .tete { display: flex; align-items: center; gap: 14px; }
+  .tete img { width: 72px; height: 72px; border-radius: 18px; box-shadow: 0 4px 16px rgba(0,0,0,.12); background: var(--carte); }
+  .tete h1 { margin: 0; font-size: 24px; line-height: 1.15; }
+  .tete p { margin: 2px 0 0; color: var(--discret); font-size: 14px; }
+  .accroche { font-size: 19px; font-weight: 700; line-height: 1.35; margin: 4px 0 0; }
+  ul.points { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  ul.points li { background: var(--carte); border: 1px solid var(--bord); border-radius: 14px; padding: 12px 14px; display: flex; gap: 12px; align-items: center; font-size: 15px; }
+  ul.points .ico { font-size: 22px; width: 28px; text-align: center; flex: none; }
+  .etoiles { color: var(--or); letter-spacing: 1px; }
+  .bouton { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 58px; border-radius: 29px; font-weight: 800; font-size: 17px; text-decoration: none; padding: 0 22px; text-align: center; }
+  .play { background: var(--vert); color: #fff; box-shadow: 0 6px 18px rgba(1,135,95,.35); }
+  .play svg { width: 24px; height: 24px; flex: none; }
+  .second { background: var(--carte); color: var(--texte); border: 1px solid var(--bord); font-weight: 700; font-size: 15px; min-height: 50px; }
+  .petit { text-align: center; font-size: 13px; color: var(--discret); margin: -6px 0 0; }
+  .petit a { color: var(--discret); }
+  .gratuit { text-align: center; font-size: 13px; color: var(--discret); margin: -8px 0 0; }
+  .pied { margin-top: auto; text-align: center; font-size: 12px; color: var(--discret); }
+  .pied a { color: var(--discret); }
+  [hidden] { display: none !important; }
+  .astuce { background: var(--carte); border: 1px dashed var(--bord); border-radius: 14px; padding: 12px 14px; font-size: 14px; color: var(--discret); }
+</style>
+</head>
+<body>
+<main>
+  <div class="tete">
+    <img src="icons/Icon-192.png" alt="" onerror="this.style.visibility='hidden'">
+    <div>
+      <h1>NovaSTEM</h1>
+      <p data-t="sous">Sciences et tech · gratuit</p>
+    </div>
+  </div>
+
+  <p class="accroche" data-t="accroche">Les plus grandes avancées scientifiques, résumées en 30 secondes.</p>
+
+  <ul class="points">
+    <li><span class="ico">🔭</span><span data-t="p1">Espace, santé, climat, IA, physique… chaque jour, ce qui a vraiment changé.</span></li>
+    <li><span class="ico etoiles">★★★</span><span data-t="p2">Une note de 1 à 5 étoiles pour savoir ce qui compte vraiment.</span></li>
+    <li><span class="ico">🔗</span><span data-t="p3">Toujours la source, pour vérifier par soi-même.</span></li>
+  </ul>
+
+  <!-- Android (et ordinateur) : Google Play -->
+  <a id="b-play" class="bouton play" href="https://play.google.com/store/apps/details?id=fr.novum.novum">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M4 2.6c-.3.3-.4.7-.4 1.2v16.4c0 .5.1.9.4 1.2l9.2-9.4L4 2.6Zm10.6 10.8 2.6 2.6-11.4 6.5c-.4.2-.8.3-1.1.2l9.9-9.3Zm0-2.8L4.7 1.3c.3-.1.7 0 1.1.2l11.4 6.5-2.6 2.6Zm3.9-1.8 3 1.7c.9.5.9 1.4 0 1.9l-3 1.7-2.8-2.7 2.8-2.6Z"/></svg>
+    <span data-t="play">Installer gratuitement</span>
+  </a>
+  <p class="gratuit" id="g-play" data-t="g-play">Sur Google Play · Android · sans compte</p>
+  <p class="petit" id="secours" hidden><a id="l-secours" href="https://play.google.com/store/apps/details?id=fr.novum.novum" target="_blank" rel="noopener" data-t="secours">Google Play ne s’ouvre pas ? Touchez ici</a></p>
+
+  <!-- iPhone : version web -->
+  <a id="b-web" class="bouton second" href="./" data-t="web">Ouvrir la version web</a>
+  <p class="astuce" id="ios" hidden data-t="ios">Pas encore sur l’App Store : la version web marche dans Safari. Astuce : bouton Partager → « Sur l’écran d’accueil » pour l’avoir comme une app.</p>
+
+  <!-- Ordinateur -->
+  <p class="astuce" id="pc" hidden data-t="pc">Sur un téléphone Android, cherchez simplement « NovaSTEM » dans Google Play.</p>
+
+  <p class="pied"><span data-t="pied">Résumés générés par IA · l’article source fait foi.</span><br>
+    <a href="confidentialite.html" data-t="conf">Confidentialité</a> · <a href="contact.html">Contact</a></p>
+</main>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var propre = function (x, n) { return (x || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, n); };
+  var reseau = propre(q.get("s") || q.get("utm_source"), 30) || "direct";
+  var video = propre(q.get("v") || q.get("utm_campaign"), 60);
+  var anglais = q.get("l") === "en" || (q.get("l") !== "fr" && !/^fr/i.test(navigator.language || ""));
+
+  // Textes en anglais
+  if (anglais) {
+    document.documentElement.lang = "en";
+    var EN = {
+      sous: "Science & tech · free",
+      accroche: "The biggest science breakthroughs, explained in 30 seconds.",
+      p1: "Space, health, climate, AI, physics… every day, what really changed.",
+      p2: "A 1 to 5 star rating, so you know what actually matters.",
+      p3: "Always the source, so you can check for yourself.",
+      play: "Install for free", "g-play": "On Google Play · Android · no account needed",
+      secours: "Google Play doesn’t open? Tap here",
+      web: "Open the web version",
+      ios: "Not on the App Store yet: the web version works in Safari. Tip: Share button → “Add to Home Screen” to use it like an app.",
+      pc: "On an Android phone, just search “NovaSTEM” in Google Play.",
+      pied: "AI-generated summaries · the source article prevails.", conf: "Privacy"
+    };
+    document.querySelectorAll("[data-t]").forEach(function (el) { var t = EN[el.dataset.t]; if (t) el.textContent = t; });
+    document.title = "NovaSTEM: science & tech";
+    document.querySelector("a[href='confidentialite.html']").href = "privacy.html";
+  }
+
+  // Lien Google Play avec l'origine (lue par la Play Console, aucune donnée personnelle)
+  var ref = "utm_source=" + reseau + "&utm_medium=video" + (video ? "&utm_campaign=" + video : "");
+  var web = "https://play.google.com/store/apps/details?id=fr.novum.novum&referrer=" + encodeURIComponent(ref);
+  // Lien qui ouvre directement l'application Google Play, y compris depuis le navigateur intégré
+  // de TikTok, d'Instagram ou de YouTube (sinon on resterait sur la page web de Google Play).
+  var intent = "intent://details?id=fr.novum.novum&referrer=" + encodeURIComponent(ref) +
+    "#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=" + encodeURIComponent(web) + ";end";
+
+  var ua = navigator.userAgent || "";
+  var android = /Android/i.test(ua);
+  var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+  var bPlay = document.getElementById("b-play");
+  document.getElementById("l-secours").href = web;
+
+  if (android) {
+    bPlay.href = intent;
+    document.getElementById("b-web").hidden = true;
+    // Si l'application Google Play ne s'est pas ouverte (navigateur intégré qui bloque), le lien de secours apparaît.
+    bPlay.addEventListener("click", function () {
+      setTimeout(function () { document.getElementById("secours").hidden = false; }, 1500);
+    });
+  } else if (ios) {
+    bPlay.hidden = true;
+    document.getElementById("g-play").hidden = true;
+    document.getElementById("ios").hidden = false;
+    var bw = document.getElementById("b-web");
+    bw.className = "bouton play";
+  } else {
+    bPlay.href = web;
+    bPlay.target = "_blank";
+    bPlay.rel = "noopener";
+    document.getElementById("pc").hidden = false;
+  }
+
+  // Statistique anonyme : une visite, avec seulement « réseau|vidéo » (pas d'identifiant).
+  var URL_SB = "__SUPABASE_URL__", CLE = "__SUPABASE_KEY__";
+  try {
+    if (URL_SB.indexOf("__") !== 0 && !sessionStorage.getItem("novastem_page_app")) {
+      sessionStorage.setItem("novastem_page_app", "1");
+      fetch(URL_SB + "/rest/v1/stats", {
+        method: "POST", keepalive: true,
+        headers: { apikey: CLE, Authorization: "Bearer " + CLE, "Content-Type": "application/json", Prefer: "return=minimal" },
+        body: JSON.stringify({ evenement: "page_app", valeur: (reseau + (video ? "|" + video : "") + (android ? "|android" : ios ? "|ios" : "|pc")).slice(0, 200) })
+      }).catch(function () {});
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

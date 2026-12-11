@@ -75,7 +75,8 @@ def main():
     voix = os.path.join(x.sortie, "voix.wav")
     langue = sc.get("langue", "en")
     # 10/12 : « fin: bandeau » = pas de carton fixe ; le dernier plan dure 2 s de plus pour le bandeau NovaSTEM
-    queue, carton = (2.2, 0.0) if sc.get("fin") == "bandeau" else (QUEUE, CARTON)
+    # 11/12 : « queue » réglable dans script.json (3 s pour l'animation « cherche NovaSTEM sur Google Play »)
+    queue, carton = (float(sc.get("queue", 2.2)), 0.0) if sc.get("fin") == "bandeau" else (QUEUE, CARTON)
     if x.etape == "voix":
         from voix import lire
         # « dit » (facultatif) = ce que la voix prononce si ça diffère du sous-titre (ex. nombres en toutes lettres)

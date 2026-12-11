@@ -241,6 +241,24 @@ class EcranReglages extends StatelessWidget {
               ]),
             ),
             const SizedBox(height: 8),
+            // « Noter NovaSTEM » (11/12, étude : aucune note affichée sur Google Play ; la fenêtre
+            // d'avis automatique ne s'ouvre qu'une fois, à la 10e ouverture ou au 5e favori).
+            if (!kIsWeb) ...[
+              bloc(
+                onTap: () {
+                  stat('avis', valeur: 'reglages');
+                  launchUrl(Uri.parse(lienGooglePlay), mode: LaunchMode.externalApplication);
+                },
+                child: Row(children: [
+                  Expanded(
+                    child: Text(tr('Noter NovaSTEM'),
+                        style: police(policeTexte, taille: 16, graisse: FontWeight.w600, couleur: p.texte)),
+                  ),
+                  Icon(Icons.star_outline_rounded, color: p.texte, size: 20),
+                ]),
+              ),
+              const SizedBox(height: 8),
+            ],
             bloc(
               onTap: () => launchUrl(Uri.parse(lienContact), mode: LaunchMode.externalApplication),
               child: Row(children: [

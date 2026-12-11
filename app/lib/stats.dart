@@ -31,10 +31,15 @@ Future<void> detecterAppareilDeTest() async {
   } catch (_) {}
 }
 
+/// Pas de statistiques : web, téléphone de Maxime (« hors statistiques » ou mode admin, 11/12),
+/// robots de Google.
+bool get _horsStats =>
+    !statistiquesActives || !configurationPresente || kIsWeb || etat.statsExclues || etat.admin || appareilDeTest;
+
 void stat(String evenement, {Avancee? a, String? valeur}) {
   // Pas de statistiques depuis la version web (aperçu GitHub Pages) :
   // seuls les vrais téléphones sont comptés.
-  if (!statistiquesActives || !configurationPresente || kIsWeb || etat.statsExclues || appareilDeTest) return;
+  if (_horsStats) return;
   try {
     Supabase.instance.client.from('stats').insert({
       'evenement': evenement,
@@ -55,7 +60,7 @@ void stat(String evenement, {Avancee? a, String? valeur}) {
 void statArticle(Avancee a, {String? valeur}) => _statArticle(a, valeur: valeur).ignore();
 
 Future<void> _statArticle(Avancee a, {String? valeur}) async {
-  if (!statistiquesActives || !configurationPresente || kIsWeb || etat.statsExclues || appareilDeTest) return;
+  if (_horsStats) return;
   try {
     final p = await SharedPreferences.getInstance();
     final deja = p.getStringList('stat_articles') ?? <String>[];
@@ -73,7 +78,7 @@ Future<void> _statArticle(Avancee a, {String? valeur}) async {
 /// par langue, toujours sans aucun identifiant. Si l'envoi échoue (pas de
 /// réseau), on réessaiera à la prochaine ouverture.
 Future<void> statsActivite() async {
-  if (!statistiquesActives || !configurationPresente || kIsWeb || etat.statsExclues || appareilDeTest) return;
+  if (_horsStats) return;
   try {
     final p = await SharedPreferences.getInstance();
     final langue = etat.langue;
@@ -92,5 +97,35 @@ Future<void> statsActivite() async {
       });
       await p.setString(cle, valeur);
     }
+  } catch (_) {}
+}
+
+/// Fidélité (11/12, études) : la personne revient-elle le lendemain (J1), la 2e semaine (J7) et
+/// le 2e mois (J30) après sa première ouverture ? Chaque palier n'est envoyé qu'une fois par
+/// téléphone, avec la version installée au premier lancement, pour comparer les mises à jour.
+Future<void> statsFidelite() async {
+  if (_horsStats) return;
+  final debut = etat.premierLancementLe;
+  if (debut == null) return;
+  try {
+    final p = await SharedPreferences.getInstance();
+    final n = DateTime.now();
+    final jours = DateTime(n.year, n.month, n.day).difference(DateTime(debut.year, debut.month, debut.day)).inDays;
+    final palier = jours == 1
+        ? 'J1'
+        : jours >= 7 && jours < 14
+            ? 'J7'
+            : jours >= 30 && jours < 60
+                ? 'J30'
+                : null;
+    if (palier == null) return;
+    final deja = p.getStringList('stat_fidelite') ?? <String>[];
+    if (deja.contains(palier)) return;
+    await Supabase.instance.client.from('stats').insert({
+      'evenement': 'retour',
+      'version': versionApp,
+      'valeur': palier,
+    });
+    await p.setStringList('stat_fidelite', [...deja, palier]);
   } catch (_) {}
 }

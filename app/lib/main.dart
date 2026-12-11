@@ -75,10 +75,12 @@ class _AppNovaStemState extends State<AppNovaStem> {
     // Notifications : jamais bloquant (Firebase absent, pas de réseau…).
     stat('ouverture', valeur: etat.langue); // statistiques anonymes
     unawaited(statsActivite()); // utilisateurs par langue (une fois par jour et par mois)
+    unawaited(statsFidelite()); // revient-on à J1, J7, J30 ?
     // App restée ouverte en arrière-plan plusieurs jours : comptée aussi à son retour.
     // Retour dans l'app après un moment : nouvelles avancées téléchargées sans tirer la liste.
     _cycle ??= AppLifecycleListener(onResume: () {
       unawaited(statsActivite());
+      unawaited(statsFidelite());
       filsAvancees.rafraichirSiAncien();
     });
     unawaited(limiterImages()); // images gardées : 100 Mo au plus

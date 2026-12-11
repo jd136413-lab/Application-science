@@ -283,6 +283,8 @@ Future<void> _afficherUne(Map<String, dynamic> data) async {
   try {
     final actives = await _local.getActiveNotifications();
     encoreLa = actives.any((n) => n.id == idNotif);
+    // Notification de la nuit repoussée au matin (voir _montrer) : on la complète aussi.
+    if (!encoreLa) encoreLa = (await _local.pendingNotificationRequests()).any((n) => n.id == idNotif);
   } catch (_) {}
   final liste = <Map<String, dynamic>>[];
   if (encoreLa) {
@@ -364,13 +366,25 @@ Future<void> _afficherUne(Map<String, dynamic> data) async {
     iOS: DarwinNotificationDetails(threadIdentifier: 'novastem_$fil'),
   );
 
-  await _local.show(
-    idNotif,
-    titreNotif,
-    corps,
-    details,
-    payload: 'grp|$fil|${vedette['id']}|$nb',
-  );
+  await _montrer(idNotif, titreNotif, corps, details, 'grp|$fil|${vedette['id']}|$nb');
+}
+
+/// 11/12 (étude « nouvel utilisateur ») : les nouvelles avancées partent à 8 h 30 et 18 h 30 heure de
+/// Paris, donc en pleine nuit pour un Américain ou un Asiatique. Entre 22 h et 8 h à l'heure du
+/// téléphone, la notification n'est pas montrée tout de suite : elle est programmée pour 8 h.
+Future<void> _montrer(int id, String titre, String corps, NotificationDetails details, String payload) async {
+  final n = DateTime.now();
+  if (n.hour >= 8 && n.hour < 22) {
+    await _local.show(id, titre, corps, details, payload: payload);
+    return;
+  }
+  final matin = n.hour >= 22 ? DateTime(n.year, n.month, n.day + 1, 8) : DateTime(n.year, n.month, n.day, 8);
+  if (!_fuseauxPrets) {
+    tz_donnees.initializeTimeZones();
+    _fuseauxPrets = true;
+  }
+  await _local.zonedSchedule(id, titre, corps, tz.TZDateTime.from(matin.toUtc(), tz.UTC), details,
+      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle, payload: payload);
 }
 
 

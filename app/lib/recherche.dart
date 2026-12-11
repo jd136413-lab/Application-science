@@ -113,8 +113,12 @@ class _EcranRechercheMagState extends State<EcranRechercheMag> {
     for (final a in [...(filsAvancees.fils[fil] ?? const <Avancee>[]), ..._enLigne.where((a) => a.fil == fil)]) {
       if (etat.estMasquee(a) || !vus.add(a.id)) continue;
       final textes = [a.titre, a.resume, a.avant, a.decouverte, a.apres, a.source, tr(familleDe(a.famille).nom)];
-      final traduit = traductionImmediate(a.titre);
-      if (traduit != null) textes.add(traduit);
+      // Titre ET résumé dans la langue de l'app (11/12 : un Anglais tapait « black hole » et ne
+      // trouvait que les fiches dont le titre traduit contenait les mots).
+      for (final t in [a.titre, a.resume]) {
+        final traduit = traductionImmediate(t);
+        if (traduit != null) textes.add(traduit);
+      }
       if (_correspond(textes)) res.add(a);
     }
     res.sort((a, b) => b.publieLe.compareTo(a.publieLe));

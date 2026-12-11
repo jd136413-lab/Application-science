@@ -33,6 +33,7 @@ Une nouvelle migration prend le numéro suivant (prochaine : **027**).
 | `migration_023_validation_admin.sql` | 18/11 | Les résumés des lecteurs attendent ta validation (« Publier » dans la boîte à idées) |
 | `migration_024_blocs.sql` | 25/11 | Nouveau résumé « à blocs » (plan D) : colonne `blocs` |
 | `migration_025_a_venir_blocs.sql` | 25/11 | Résumé « à blocs » des cartes À venir : colonne `blocs` |
+| `migration_027_fidelite_videos.sql` | 11/12 | Fidélité J1/J7/J30 et visites venues des vidéos (page app.html) |
 | `reset.sql` | — | ⚠️ **Remise à zéro irréversible** (phase de test seulement) : ne pas lancer |
 
 Il n'y a pas de 010 (numéro sauté), et deux 004 / deux 005 (créées le même jour) : c'est normal.

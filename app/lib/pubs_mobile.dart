@@ -84,6 +84,10 @@ Future<void> demarrerPubs() async {
   prechargerPubs();
   // Déjà prêtes (préchargées pendant le démarrage) : pas d'écran de chargement du tout.
   if (pubsPretes.value && _accueilsPrets()) return;
+  // 11/12 (étude « nouvel utilisateur ») : pas d'attente pendant les 24 premières heures. La
+  // première impression compte le plus ; les pubs arrivent quand elles sont prêtes.
+  final debut = etat.premierLancementLe;
+  if (debut != null && DateTime.now().difference(debut) < const Duration(hours: 24)) return;
   // Sinon, écran de chargement jusqu'à ce que les pubs des 2 accueils soient prêtes, 4 s au plus.
   ecranChargementPubs.value = true;
   Timer(const Duration(seconds: 4), _finChargement); // 4 s au plus (choix de Maxime, 10/11)

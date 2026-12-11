@@ -177,6 +177,13 @@ details summary { cursor: pointer; font-weight: 700; font-size: 14px; }
   </div>
 
   <section>
+    <h2>Fidélité et vidéos (90 derniers jours)</h2>
+    <div class="puces" id="fidelite"></div>
+    <div id="pages-app"></div>
+    <p class="note">Fidélité : nombre de téléphones revenus le lendemain de leur première ouverture (J1), la 2e semaine (J7) et le 2e mois (J30), à comparer au nombre d’installations. Vidéos : visites de la page app.html (le lien sous les vidéos), par réseau. Compté à partir de la version qui suit le 11/12/2026.</p>
+  </section>
+
+  <section>
     <h2>Langues</h2>
     <div id="langues"></div>
     <p class="note">Nombre de téléphones qui ont ouvert l’app ce jour-là, par langue de l’app (chaque téléphone compté une fois par jour, sans aucun identifiant). Compté à partir de la version 1.0.42.</p>
@@ -532,7 +539,25 @@ details summary { cursor: pointer; font-weight: 700; font-size: 14px; }
       band.textContent = "Aperçu avec des données d’EXEMPLE : les vrais chiffres s’affichent sur la page publiée par GitHub.";
       document.getElementById("etat").textContent = "Exemple";
     } else band.hidden = true;
-    majNavigation(); chargerJour(); chargerJours();
+    majNavigation(); chargerJour(); chargerJours(); chargerFidelite();
+  }
+  function chargerFidelite() {
+    if (DEMO) return;
+    var pc = function (n, t) { return t ? " (" + Math.round(100 * n / t) + " %)" : ""; };
+    appelRpc("stats_fidelite", { jours: 90 })
+      .then(function (f) {
+        puces("fidelite", [[fmt(f.installations), "installations"],
+          [fmt(f.j1) + pc(f.j1, f.installations), "revenus à J1"],
+          [fmt(f.j7) + pc(f.j7, f.installations), "revenus à J7"],
+          [fmt(f.j30) + pc(f.j30, f.installations), "revenus à J30"]]);
+        var l = (f.pages || []).map(function (x) { return { motif: x.origine, n: x.n }; });
+        document.getElementById("pages-app").innerHTML =
+          petiteTable("Visites de la page des vidéos (réseau | vidéo | téléphone)", l, function (x) { return x.motif; });
+      })
+      .catch(function () {
+        document.getElementById("fidelite").innerHTML =
+          '<span class="puce">Lance database/migration_027_fidelite_videos.sql dans Supabase pour voir ces chiffres.</span>';
+      });
   }
   document.getElementById("j-prec").addEventListener("click", function () { choisir(decaler(jourChoisi, -1)); });
   document.getElementById("j-suiv").addEventListener("click", function () { choisir(decaler(jourChoisi, 1)); });

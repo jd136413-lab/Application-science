@@ -10501,3 +10501,24 @@ ja {date}に打ち上げられましたが、ミッションは目標を達成�
 ko {date}에 발사됐지만 임무는 목표를 달성하지 못했습니다. 아래 요약은 원래 계획을 설명합니다.
 id Diluncurkan pada {date}, tetapi misi tidak mencapai tujuannya. Ringkasan di bawah menjelaskan rencananya.
 vi Đã phóng vào {date}, nhưng sứ mệnh không đạt mục tiêu. Phần tóm tắt dưới đây mô tả kế hoạch ban đầu.
+
+@ Noter NovaSTEM
+en Rate NovaSTEM
+es Valorar NovaSTEM
+pt Avaliar o NovaSTEM
+de NovaSTEM bewerten
+it Valuta NovaSTEM
+nl NovaSTEM beoordelen
+pl Oceń NovaSTEM
+ru Оценить NovaSTEM
+uk Оцінити NovaSTEM
+tr NovaSTEM'i değerlendir
+ar قيّم NovaSTEM
+hi NovaSTEM को रेट करें
+bn NovaSTEM রেট করুন
+ur NovaSTEM کی درجہ بندی کریں
+zh 给 NovaSTEM 评分
+ja NovaSTEM を評価
+ko NovaSTEM 평가하기
+id Beri nilai NovaSTEM
+vi Đánh giá NovaSTEM

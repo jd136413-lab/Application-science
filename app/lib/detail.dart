@@ -1,6 +1,7 @@
 // Écran de détail d'une avancée.
 
 import 'package:flutter/material.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'admin_suppression.dart';
@@ -106,6 +107,14 @@ class EcranDetail extends StatelessWidget {
           },
         );
 
+    // Bouton Partager sur la fiche ouverte (11/12, étude « canaux » : la boucle de partage est le canal
+    // gratuit le plus rentable ; avant, il n'existait que dans le menu de l'appui long sur une carte).
+    Widget partager() => boutonRond(Icons.share_outlined, tr('Partager'), () async {
+          final r = await SharePlus.instance.share(ShareParams(
+              text: '${texteDansLaLangue(avancee.titre)}\n${lienPartage(avancee.id)}\n\n${tr('Découvert sur NovaSTEM')}'));
+          if (r.status == ShareResultStatus.success) stat('partage', a: avancee, valeur: 'fiche');
+        });
+
     final contenu = Padding(
       padding: const EdgeInsets.fromLTRB(24, 20, 24, 24),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -160,7 +169,10 @@ class EcranDetail extends StatelessWidget {
                         left: 12,
                         child: boutonRond(Icons.arrow_back_rounded, tr('Retour'), () => Navigator.of(context).pop()),
                       ),
-                      Positioned(top: 12, right: 12, child: favori()),
+                      Positioned(
+                          top: 12,
+                          right: 12,
+                          child: Row(mainAxisSize: MainAxisSize.min, children: [partager(), const SizedBox(width: 8), favori()])),
                     ]),
                   )
                 else
@@ -168,7 +180,7 @@ class EcranDetail extends StatelessWidget {
                     padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
                     child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                       boutonRond(Icons.arrow_back_rounded, tr('Retour'), () => Navigator.of(context).pop()),
-                      favori(),
+                      Row(mainAxisSize: MainAxisSize.min, children: [partager(), const SizedBox(width: 8), favori()]),
                     ]),
                   ),
                 contenu,
