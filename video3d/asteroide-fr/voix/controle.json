@@ -1,0 +1,32 @@
+[
+ {
+  "wav": "/home/runner/work/Application-science/Application-science/video3d/sorties/voix/phrase_00_0.wav",
+  "texte": "A probe just grabbed a piece of Earth's quasi-moon.",
+  "entendu": "A probe just grabbed a piece of Earth's quasi-moon.",
+  "score": 1.0
+ },
+ {
+  "wav": "/home/runner/work/Application-science/Application-science/video3d/sorties/voix/phrase_01_0.wav",
+  "texte": "It's a rock about as long as a tennis court.",
+  "entendu": "It's a rock about as long as a tennis court.",
+  "score": 1.0
+ },
+ {
+  "wav": "/home/runner/work/Application-science/Application-science/video3d/sorties/voix/phrase_02_0.wav",
+  "texte": "It circles the Sun right next to Earth, so from here it seems to loop around us.",
+  "entendu": "It circles the Sun right next to Earth, so from here it seems to loop around us.",
+  "score": 1.0
+ },
+ {
+  "wav": "/home/runner/work/Application-science/Application-science/video3d/sorties/voix/phrase_03_0.wav",
+  "texte": "It might be a chunk of our Moon, blasted off by an impact.",
+  "entendu": "It might be a chunk of our moon, blasted off by an impact.",
+  "score": 1.0
+ },
+ {
+  "wav": "/home/runner/work/Application-science/Application-science/video3d/sorties/voix/phrase_04_0.wav",
+  "texte": "Or just an asteroid.",
+  "entendu": "or just an asteroid.",
+  "score": 1.0
+ }
+]
