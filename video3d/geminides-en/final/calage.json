@@ -1,0 +1,1026 @@
+{
+ "ips": 30,
+ "plans": [
+  {
+   "id": "p1",
+   "debut_s": 0.0,
+   "images": 152,
+   "debut_image": 0,
+   "rendu": 161
+  },
+  {
+   "id": "p2",
+   "debut_s": 5.08,
+   "images": 104,
+   "debut_image": 152,
+   "rendu": 113
+  },
+  {
+   "id": "p3",
+   "debut_s": 8.56,
+   "images": 116,
+   "debut_image": 256,
+   "rendu": 125
+  },
+  {
+   "id": "p4",
+   "debut_s": 12.44,
+   "images": 142,
+   "debut_image": 372,
+   "rendu": 151
+  },
+  {
+   "id": "p5",
+   "debut_s": 17.18,
+   "images": 178,
+   "debut_image": 514,
+   "rendu": 187
+  },
+  {
+   "id": "p6",
+   "debut_s": 23.12,
+   "images": 134,
+   "debut_image": 692,
+   "rendu": 143
+  },
+  {
+   "id": "p7",
+   "debut_s": 27.58,
+   "images": 250,
+   "debut_image": 826,
+   "rendu": 259
+  },
+  {
+   "id": "p8",
+   "debut_s": 35.9,
+   "images": 139,
+   "debut_image": 1076,
+   "rendu": 148
+  },
+  {
+   "id": "p9",
+   "debut_s": 40.52,
+   "images": 224,
+   "debut_image": 1215,
+   "rendu": 233
+  }
+ ],
+ "mots": [
+  {
+   "plan": "p1",
+   "mot": "On",
+   "debut": 0.0,
+   "fin": 0.38,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "Sunday",
+   "debut": 0.38,
+   "fin": 0.7,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "night,",
+   "debut": 0.7,
+   "fin": 1.06,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "up",
+   "debut": 1.38,
+   "fin": 1.48,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "to",
+   "debut": 1.48,
+   "fin": 1.6,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "a",
+   "debut": 1.6,
+   "fin": 1.7,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "hundred",
+   "debut": 1.7,
+   "fin": 1.94,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "shooting",
+   "debut": 1.94,
+   "fin": 2.22,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "stars",
+   "debut": 2.22,
+   "fin": 2.46,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "an",
+   "debut": 2.46,
+   "fin": 2.66,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "hour",
+   "debut": 2.66,
+   "fin": 2.94,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "will",
+   "debut": 2.94,
+   "fin": 3.16,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "streak",
+   "debut": 3.16,
+   "fin": 3.4,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "across",
+   "debut": 3.4,
+   "fin": 3.72,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "a",
+   "debut": 3.72,
+   "fin": 3.98,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "dark",
+   "debut": 3.98,
+   "fin": 4.16,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "sky.",
+   "debut": 4.16,
+   "fin": 4.52,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "It's",
+   "debut": 5.16,
+   "fin": 5.42,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "the",
+   "debut": 5.42,
+   "fin": 5.56,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "best",
+   "debut": 5.56,
+   "fin": 5.82,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "meteor",
+   "debut": 5.82,
+   "fin": 6.12,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "shower",
+   "debut": 6.12,
+   "fin": 6.38,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "of",
+   "debut": 6.38,
+   "fin": 6.66,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "the",
+   "debut": 6.66,
+   "fin": 6.8,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "year:",
+   "debut": 6.8,
+   "fin": 7.02,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "the",
+   "debut": 7.36,
+   "fin": 7.44,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "Geminids.",
+   "debut": 7.44,
+   "fin": 7.94,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "Almost",
+   "debut": 8.64,
+   "fin": 8.88,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "every",
+   "debut": 8.88,
+   "fin": 9.26,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "meteor",
+   "debut": 9.26,
+   "fin": 9.58,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "shower",
+   "debut": 9.58,
+   "fin": 9.94,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "comes",
+   "debut": 9.94,
+   "fin": 10.22,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "from",
+   "debut": 10.22,
+   "fin": 10.46,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "a",
+   "debut": 10.46,
+   "fin": 10.84,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "comet,",
+   "debut": 10.84,
+   "fin": 10.84,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "a",
+   "debut": 11.24,
+   "fin": 11.28,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "ball",
+   "debut": 11.28,
+   "fin": 11.38,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "of",
+   "debut": 11.38,
+   "fin": 11.54,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "ice.",
+   "debut": 11.54,
+   "fin": 11.8,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "But",
+   "debut": 12.52,
+   "fin": 12.82,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "this",
+   "debut": 12.82,
+   "fin": 13.06,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "one",
+   "debut": 13.06,
+   "fin": 13.28,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "comes",
+   "debut": 13.28,
+   "fin": 13.46,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "from",
+   "debut": 13.46,
+   "fin": 13.68,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "an",
+   "debut": 13.68,
+   "fin": 13.82,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "asteroid,",
+   "debut": 13.82,
+   "fin": 14.26,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "a",
+   "debut": 14.66,
+   "fin": 14.72,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "six-kilometer",
+   "debut": 14.72,
+   "fin": 15.28,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "rock",
+   "debut": 15.28,
+   "fin": 15.6,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "called",
+   "debut": 15.6,
+   "fin": 15.92,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "Phaethon.",
+   "debut": 15.92,
+   "fin": 16.62,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "It",
+   "debut": 17.26,
+   "fin": 17.5,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "swings",
+   "debut": 17.5,
+   "fin": 17.76,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "closer",
+   "debut": 17.76,
+   "fin": 18.1,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "to",
+   "debut": 18.1,
+   "fin": 18.4,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "the",
+   "debut": 18.4,
+   "fin": 18.58,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "Sun",
+   "debut": 18.58,
+   "fin": 18.72,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "than",
+   "debut": 18.72,
+   "fin": 18.9,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "Mercury,",
+   "debut": 18.9,
+   "fin": 19.2,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "and",
+   "debut": 19.64,
+   "fin": 19.78,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "its",
+   "debut": 19.78,
+   "fin": 19.94,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "surface",
+   "debut": 19.94,
+   "fin": 20.28,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "tops",
+   "debut": 20.28,
+   "fin": 20.64,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "700",
+   "debut": 20.64,
+   "fin": 21.42,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "degrees",
+   "debut": 21.42,
+   "fin": 21.74,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "Celsius.",
+   "debut": 21.74,
+   "fin": 22.16,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "Baked",
+   "debut": 23.2,
+   "fin": 23.4,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "on",
+   "debut": 23.4,
+   "fin": 23.56,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "every",
+   "debut": 23.56,
+   "fin": 23.86,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "pass,",
+   "debut": 23.86,
+   "fin": 24.14,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "it",
+   "debut": 24.46,
+   "fin": 24.62,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "crumbles,",
+   "debut": 24.62,
+   "fin": 24.96,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "leaving",
+   "debut": 25.4,
+   "fin": 25.6,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "a",
+   "debut": 25.6,
+   "fin": 25.84,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "trail",
+   "debut": 25.84,
+   "fin": 26.0,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "of",
+   "debut": 26.0,
+   "fin": 26.24,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "dust",
+   "debut": 26.24,
+   "fin": 26.48,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "along",
+   "debut": 26.48,
+   "fin": 26.76,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "its",
+   "debut": 26.76,
+   "fin": 26.94,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "path.",
+   "debut": 26.94,
+   "fin": 27.22,
+   "sur": true
+  },
+  {
+   "plan": "p7",
+   "mot": "Every",
+   "debut": 27.66,
+   "fin": 28.1,
+   "sur": true
+  },
+  {
+   "plan": "p7",
+   "mot": "December,",
+   "debut": 28.1,
+   "fin": 28.5,
+   "sur": true
+  },
+  {
+   "plan": "p7",
+   "mot": "Earth",
+   "debut": 28.86,
+   "fin": 28.96,
+   "sur": true
+  },
+  {
+   "plan": "p7",
+   "mot": "plows",
+   "debut": 28.96,
+   "fin": 29.34,
+   "sur": true
+  },
+  {
+   "plan": "p7",
+   "mot": "through",
+   "debut": 29.34,
+   "fin": 29.56,
+   "sur": true
+  },
+  {
+   "plan": "p7",
+   "mot": "that",
+   "debut": 29.56,
+   "fin": 29.76,
+   "sur": true
+  },
+  {
+   "plan": "p7",
+   "mot": "dust.",
+   "debut": 29.76,
+   "fin": 30.08,
+   "sur": true
+  },
+  {
+   "plan": "p7",
+   "mot": "Each",
+   "debut": 30.92,
+   "fin": 31.12,
+   "sur": true
+  },
+  {
+   "plan": "p7",
+   "mot": "grain,",
+   "debut": 31.12,
+   "fin": 31.42,
+   "sur": true
+  },
+  {
+   "plan": "p7",
+   "mot": "the",
+   "debut": 31.68,
+   "fin": 31.78,
+   "sur": true
+  },
+  {
+   "plan": "p7",
+   "mot": "size",
+   "debut": 31.78,
+   "fin": 31.96,
+   "sur": true
+  },
+  {
+   "plan": "p7",
+   "mot": "of",
+   "debut": 31.96,
+   "fin": 32.12,
+   "sur": true
+  },
+  {
+   "plan": "p7",
+   "mot": "sand,",
+   "debut": 32.12,
+   "fin": 32.44,
+   "sur": true
+  },
+  {
+   "plan": "p7",
+   "mot": "burns",
+   "debut": 32.84,
+   "fin": 33.04,
+   "sur": true
+  },
+  {
+   "plan": "p7",
+   "mot": "up",
+   "debut": 33.04,
+   "fin": 33.28,
+   "sur": true
+  },
+  {
+   "plan": "p7",
+   "mot": "at",
+   "debut": 33.28,
+   "fin": 33.44,
+   "sur": true
+  },
+  {
+   "plan": "p7",
+   "mot": "35",
+   "debut": 33.44,
+   "fin": 33.9,
+   "sur": true
+  },
+  {
+   "plan": "p7",
+   "mot": "kilometers",
+   "debut": 33.9,
+   "fin": 34.26,
+   "sur": true
+  },
+  {
+   "plan": "p7",
+   "mot": "per",
+   "debut": 34.26,
+   "fin": 34.6,
+   "sur": true
+  },
+  {
+   "plan": "p7",
+   "mot": "second.",
+   "debut": 34.6,
+   "fin": 34.94,
+   "sur": true
+  },
+  {
+   "plan": "p8",
+   "mot": "To",
+   "debut": 35.98,
+   "fin": 36.1,
+   "sur": true
+  },
+  {
+   "plan": "p8",
+   "mot": "see",
+   "debut": 36.1,
+   "fin": 36.28,
+   "sur": true
+  },
+  {
+   "plan": "p8",
+   "mot": "them:",
+   "debut": 36.28,
+   "fin": 36.46,
+   "sur": true
+  },
+  {
+   "plan": "p8",
+   "mot": "find",
+   "debut": 36.66,
+   "fin": 36.78,
+   "sur": true
+  },
+  {
+   "plan": "p8",
+   "mot": "a",
+   "debut": 36.78,
+   "fin": 36.96,
+   "sur": true
+  },
+  {
+   "plan": "p8",
+   "mot": "dark",
+   "debut": 36.96,
+   "fin": 37.08,
+   "sur": true
+  },
+  {
+   "plan": "p8",
+   "mot": "spot,",
+   "debut": 37.08,
+   "fin": 37.36,
+   "sur": true
+  },
+  {
+   "plan": "p8",
+   "mot": "look",
+   "debut": 37.68,
+   "fin": 37.78,
+   "sur": true
+  },
+  {
+   "plan": "p8",
+   "mot": "up,",
+   "debut": 37.78,
+   "fin": 37.98,
+   "sur": true
+  },
+  {
+   "plan": "p8",
+   "mot": "and",
+   "debut": 38.24,
+   "fin": 38.26,
+   "sur": true
+  },
+  {
+   "plan": "p8",
+   "mot": "give",
+   "debut": 38.26,
+   "fin": 38.38,
+   "sur": true
+  },
+  {
+   "plan": "p8",
+   "mot": "your",
+   "debut": 38.38,
+   "fin": 38.54,
+   "sur": true
+  },
+  {
+   "plan": "p8",
+   "mot": "eyes",
+   "debut": 38.54,
+   "fin": 38.72,
+   "sur": true
+  },
+  {
+   "plan": "p8",
+   "mot": "twenty",
+   "debut": 38.72,
+   "fin": 39.02,
+   "sur": false
+  },
+  {
+   "plan": "p8",
+   "mot": "minutes",
+   "debut": 39.02,
+   "fin": 39.3,
+   "sur": true
+  },
+  {
+   "plan": "p8",
+   "mot": "to",
+   "debut": 39.3,
+   "fin": 39.5,
+   "sur": true
+  },
+  {
+   "plan": "p8",
+   "mot": "adjust.",
+   "debut": 39.5,
+   "fin": 39.78,
+   "sur": true
+  },
+  {
+   "plan": "p9",
+   "mot": "On",
+   "debut": 40.6,
+   "fin": 40.76,
+   "sur": true
+  },
+  {
+   "plan": "p9",
+   "mot": "Sunday",
+   "debut": 40.76,
+   "fin": 41.0,
+   "sur": true
+  },
+  {
+   "plan": "p9",
+   "mot": "night,",
+   "debut": 41.0,
+   "fin": 41.32,
+   "sur": true
+  },
+  {
+   "plan": "p9",
+   "mot": "every",
+   "debut": 41.72,
+   "fin": 41.94,
+   "sur": true
+  },
+  {
+   "plan": "p9",
+   "mot": "shooting",
+   "debut": 41.94,
+   "fin": 42.18,
+   "sur": true
+  },
+  {
+   "plan": "p9",
+   "mot": "star",
+   "debut": 42.18,
+   "fin": 42.42,
+   "sur": true
+  },
+  {
+   "plan": "p9",
+   "mot": "you",
+   "debut": 42.42,
+   "fin": 42.6,
+   "sur": true
+  },
+  {
+   "plan": "p9",
+   "mot": "see",
+   "debut": 42.6,
+   "fin": 42.78,
+   "sur": true
+  },
+  {
+   "plan": "p9",
+   "mot": "will",
+   "debut": 42.78,
+   "fin": 42.92,
+   "sur": true
+  },
+  {
+   "plan": "p9",
+   "mot": "be",
+   "debut": 42.92,
+   "fin": 43.02,
+   "sur": true
+  },
+  {
+   "plan": "p9",
+   "mot": "a",
+   "debut": 43.02,
+   "fin": 43.16,
+   "sur": true
+  },
+  {
+   "plan": "p9",
+   "mot": "grain",
+   "debut": 43.16,
+   "fin": 43.3,
+   "sur": true
+  },
+  {
+   "plan": "p9",
+   "mot": "of",
+   "debut": 43.3,
+   "fin": 43.44,
+   "sur": true
+  },
+  {
+   "plan": "p9",
+   "mot": "an",
+   "debut": 43.44,
+   "fin": 43.52,
+   "sur": true
+  },
+  {
+   "plan": "p9",
+   "mot": "asteroid",
+   "debut": 43.52,
+   "fin": 43.96,
+   "sur": true
+  },
+  {
+   "plan": "p9",
+   "mot": "that",
+   "debut": 43.96,
+   "fin": 44.24,
+   "sur": true
+  },
+  {
+   "plan": "p9",
+   "mot": "grazed",
+   "debut": 44.24,
+   "fin": 44.66,
+   "sur": true
+  },
+  {
+   "plan": "p9",
+   "mot": "the",
+   "debut": 44.66,
+   "fin": 44.78,
+   "sur": true
+  },
+  {
+   "plan": "p9",
+   "mot": "Sun.",
+   "debut": 44.78,
+   "fin": 44.98,
+   "sur": true
+  }
+ ],
+ "total_images": 1439,
+ "carton_s": 0.0,
+ "marge": 9,
+ "voix_s": 44.98
+}
