@@ -18,44 +18,44 @@
   {
    "id": "p3",
    "debut_s": 9.8,
-   "images": 122,
+   "images": 121,
    "debut_image": 294,
-   "rendu": 131
+   "rendu": 130
   },
   {
    "id": "p4",
-   "debut_s": 13.88,
-   "images": 188,
-   "debut_image": 416,
-   "rendu": 197
+   "debut_s": 13.82,
+   "images": 190,
+   "debut_image": 415,
+   "rendu": 199
   },
   {
    "id": "p5",
    "debut_s": 20.14,
    "images": 182,
-   "debut_image": 604,
+   "debut_image": 605,
    "rendu": 191
   },
   {
    "id": "p6",
-   "debut_s": 26.2,
-   "images": 144,
-   "debut_image": 786,
-   "rendu": 153
+   "debut_s": 26.22,
+   "images": 143,
+   "debut_image": 787,
+   "rendu": 152
   },
   {
    "id": "p7",
    "debut_s": 31.0,
-   "images": 286,
+   "images": 287,
    "debut_image": 930,
-   "rendu": 295
+   "rendu": 296
   },
   {
    "id": "p8",
-   "debut_s": 40.54,
-   "images": 181,
-   "debut_image": 1216,
-   "rendu": 190
+   "debut_s": 40.56,
+   "images": 180,
+   "debut_image": 1217,
+   "rendu": 189
   },
   {
    "id": "p9",
@@ -83,7 +83,7 @@
   {
    "plan": "p1",
    "mot": "levez",
-   "debut": 1.84,
+   "debut": 1.8,
    "fin": 2.18,
    "sur": true
   },
@@ -91,20 +91,20 @@
    "plan": "p1",
    "mot": "les",
    "debut": 2.18,
-   "fin": 2.38,
+   "fin": 2.36,
    "sur": true
   },
   {
    "plan": "p1",
    "mot": "yeux",
-   "debut": 2.38,
-   "fin": 2.6,
-   "sur": true
+   "debut": 2.36,
+   "fin": 3.14,
+   "sur": false
   },
   {
    "plan": "p1",
    "mot": "jusqu'à",
-   "debut": 3.18,
+   "debut": 3.14,
    "fin": 3.7,
    "sur": true
   },
@@ -161,13 +161,13 @@
    "plan": "p2",
    "mot": "plus",
    "debut": 6.6,
-   "fin": 6.78,
+   "fin": 6.8,
    "sur": true
   },
   {
    "plan": "p2",
    "mot": "belle",
-   "debut": 6.78,
+   "debut": 6.8,
    "fin": 7.2,
    "sur": true
   },
@@ -210,7 +210,7 @@
    "plan": "p3",
    "mot": "D'habitude,",
    "debut": 9.88,
-   "fin": 10.38,
+   "fin": 10.36,
    "sur": true
   },
   {
@@ -238,13 +238,13 @@
    "plan": "p3",
    "mot": "filantes,",
    "debut": 11.5,
-   "fin": 11.9,
+   "fin": 11.92,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "c'est",
-   "debut": 12.02,
+   "debut": 12.0,
    "fin": 12.3,
    "sur": true
   },
@@ -280,13 +280,13 @@
    "plan": "p3",
    "mot": "comète.",
    "debut": 13.12,
-   "fin": 13.46,
-   "sur": true
+   "fin": 13.9,
+   "sur": false
   },
   {
    "plan": "p4",
    "mot": "Mais",
-   "debut": 13.96,
+   "debut": 13.9,
    "fin": 14.22,
    "sur": true
   },
@@ -301,13 +301,13 @@
    "plan": "p4",
    "mot": "viennent",
    "debut": 14.74,
-   "fin": 15.18,
+   "fin": 15.2,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "d'un",
-   "debut": 15.18,
+   "debut": 15.2,
    "fin": 15.48,
    "sur": true
   },
@@ -315,13 +315,13 @@
    "plan": "p4",
    "mot": "astéroïde",
    "debut": 15.48,
-   "fin": 16.26,
-   "sur": true
+   "fin": 16.58,
+   "sur": false
   },
   {
    "plan": "p4",
    "mot": "un",
-   "debut": 16.56,
+   "debut": 16.58,
    "fin": 16.84,
    "sur": true
   },
@@ -357,13 +357,13 @@
    "plan": "p4",
    "mot": "appelé",
    "debut": 17.96,
-   "fin": 18.8,
+   "fin": 18.82,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "Phaéton.",
-   "debut": 18.8,
+   "debut": 18.82,
    "fin": 19.5,
    "sur": true
   },
@@ -398,7 +398,7 @@
   {
    "plan": "p5",
    "mot": "plus",
-   "debut": 21.88,
+   "debut": 21.84,
    "fin": 22.08,
    "sur": true
   },
@@ -426,7 +426,7 @@
   {
    "plan": "p5",
    "mot": "et",
-   "debut": 23.2,
+   "debut": 23.18,
    "fin": 23.42,
    "sur": true
   },
@@ -468,14 +468,14 @@
   {
    "plan": "p6",
    "mot": "Chauffé",
-   "debut": 26.28,
-   "fin": 26.84,
+   "debut": 26.3,
+   "fin": 26.86,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "à",
-   "debut": 26.84,
+   "debut": 26.86,
    "fin": 26.98,
    "sur": true
   },
@@ -574,13 +574,13 @@
    "plan": "p7",
    "mot": "Terre",
    "debut": 32.32,
-   "fin": 32.56,
+   "fin": 32.58,
    "sur": true
   },
   {
    "plan": "p7",
    "mot": "traverse",
-   "debut": 32.56,
+   "debut": 32.58,
    "fin": 33.18,
    "sur": true
   },
@@ -706,7 +706,7 @@
   {
    "plan": "p8",
    "mot": "Pour",
-   "debut": 40.62,
+   "debut": 40.64,
    "fin": 40.88,
    "sur": true
   },
@@ -798,13 +798,13 @@
    "plan": "p8",
    "mot": "minutes",
    "debut": 44.44,
-   "fin": 44.74,
+   "fin": 44.76,
    "sur": true
   },
   {
    "plan": "p8",
    "mot": "pour",
-   "debut": 44.74,
+   "debut": 44.76,
    "fin": 45.04,
    "sur": true
   },
@@ -846,14 +846,14 @@
   {
    "plan": "p9",
    "mot": "chaque",
-   "debut": 48.04,
-   "fin": 48.32,
+   "debut": 47.96,
+   "fin": 48.24,
    "sur": true
   },
   {
    "plan": "p9",
    "mot": "étoile",
-   "debut": 48.32,
+   "debut": 48.24,
    "fin": 48.62,
    "sur": true
   },
@@ -868,27 +868,27 @@
    "plan": "p9",
    "mot": "sera",
    "debut": 49.08,
-   "fin": 49.48,
+   "fin": 49.46,
    "sur": true
   },
   {
    "plan": "p9",
    "mot": "un",
-   "debut": 49.48,
-   "fin": 49.66,
+   "debut": 49.46,
+   "fin": 49.68,
    "sur": true
   },
   {
    "plan": "p9",
    "mot": "grain",
-   "debut": 49.66,
-   "fin": 49.92,
+   "debut": 49.68,
+   "fin": 49.9,
    "sur": true
   },
   {
    "plan": "p9",
    "mot": "de",
-   "debut": 49.92,
+   "debut": 49.9,
    "fin": 50.1,
    "sur": true
   },
@@ -924,13 +924,13 @@
    "plan": "p9",
    "mot": "frôlé",
    "debut": 51.36,
-   "fin": 51.84,
+   "fin": 51.82,
    "sur": true
   },
   {
    "plan": "p9",
    "mot": "le",
-   "debut": 51.84,
+   "debut": 51.82,
    "fin": 51.96,
    "sur": true
   },
