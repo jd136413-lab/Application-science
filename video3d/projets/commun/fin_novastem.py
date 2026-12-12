@@ -90,28 +90,32 @@ def bandeau(s, t0):
 
 
 def marque(s):
-    """Signature permanente en haut à gauche (12/12, demande de Maxime) : logo + « NovaSTEM » + « gratuit sur
-    Google Play », dans une pastille semi-transparente. Discrète, mais lisible ; un reflet lumineux la traverse
-    toutes les 8 s pour qu'on la remarque sans être gêné. Sous la zone de l'interface des réseaux, hors du titre."""
+    """Signature permanente en haut à gauche (12/12, version B choisie par Maxime, planche 114) : logo rond cerclé
+    de blanc, « NovaSTEM » et « ▶ gratuit sur Google Play », SANS pastille, avec une ombre douce pour rester
+    lisible sur tous les fonds. Un reflet traverse le logo toutes les 8 s pour qu'on la remarque sans être gêné.
+    Sous la zone de l'interface des réseaux (y 96-132), hors du titre."""
     en = T.get("gratuit", "").startswith("free")
-    L, H = (162 if en else 182), 36
-    t = (s % 8.0) / 0.9                               # reflet : 0,9 s toutes les 8 s
+    sous = "free on Google Play" if en else "gratuit sur Google Play"
+    t = (s % 8.0) / 0.9                               # reflet : 0,9 s toutes les 8 s, sur le logo
     reflet = ""
     if t < 1:
-        x = -30 + (L + 60) * t
-        reflet = (f'<defs><clipPath id="cmq"><rect x="0" y="0" width="{L}" height="{H}" rx="{H / 2}"/></clipPath></defs>'
-                  f'<g clip-path="url(#cmq)"><polygon points="{x:.1f},0 {x + 22:.1f},0 {x + 4:.1f},{H} {x - 18:.1f},{H}" '
-                  f'fill="#fff" opacity="0.28"/></g>')
-    c = (f'<rect x="0" y="0" width="{L}" height="{H}" rx="{H / 2}" fill="#0b0e26" opacity="0.55"/>'
-         f'<rect x="0.5" y="0.5" width="{L - 1}" height="{H - 1}" rx="{H / 2}" fill="none" stroke="#ffffff" stroke-opacity="0.25"/>'
-         + logo_img(5, 5, 26) +
-         '<text x="38" y="16" font-family="Montserrat" font-weight="800" font-size="13.5" fill="#fff">NovaSTEM</text>'
-         '<path d="M39 22 L 39 30 L 46 26 Z" fill="#3FCB6E"/>'
-         '<text x="50" y="30" font-family="Montserrat" font-weight="700" font-size="10.5" fill="#d8dcf0" '
-         'xml:space="preserve">gratuit sur Google Play</text>' + reflet)
-    if en:
-        c = c.replace("gratuit sur Google Play", "free on Google Play")
-    return groupe(c, 14, 98, opacite=0.92)          # 98-134 : sous l'interface des réseaux, au-dessus du titre
+        x = -10 + 50 * t
+        reflet = (f'<g clip-path="url(#cmlogo)"><polygon points="{x:.1f},0 {x + 9:.1f},0 {x - 3:.1f},36 {x - 12:.1f},36" '
+                  'fill="#fff" opacity="0.45"/></g>')
+    ombre = ('<filter id="cmombre" x="-20%" y="-40%" width="140%" height="180%">'
+             '<feGaussianBlur in="SourceAlpha" stdDeviation="1.6"/><feOffset dy="1" result="o"/>'
+             '<feComponentTransfer><feFuncA type="linear" slope="0.85"/></feComponentTransfer>'
+             '<feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>')
+    c = ('<defs><clipPath id="cmlogo"><circle cx="18" cy="18" r="15"/></clipPath>' + ombre + '</defs>'
+         '<g filter="url(#cmombre)">'
+         '<circle cx="18" cy="18" r="15.5" fill="#f2f2f6"/>'
+         '<g clip-path="url(#cmlogo)">' + logo_img(0, 0, 36) + '</g>'
+         '<circle cx="18" cy="18" r="15.2" fill="none" stroke="#ffffff" stroke-width="1.6"/>'
+         '<text x="41" y="17" font-family="Montserrat" font-weight="800" font-size="15" fill="#fff">NovaSTEM</text>'
+         '<path d="M42 23.5 L 42 31.5 L 49 27.5 Z" fill="#3FCB6E"/>'
+         '<text x="53" y="31.5" font-family="Montserrat" font-weight="700" font-size="10.5" fill="#e6e9f7" '
+         f'xml:space="preserve">{sous}</text></g>' + reflet)
+    return groupe(c, 14, 96, opacite=0.95)          # 96-132 : sous l'interface des réseaux, au-dessus du titre
 
 
 def _avec_marque(f, dernier):
