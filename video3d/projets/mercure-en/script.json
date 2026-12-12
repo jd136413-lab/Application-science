@@ -33,7 +33,7 @@
         "BepiColombo",
         "Mercury"
       ],
-      "dit": "The Beppy Colombo probe just slipped into orbit around Mercury.",
+      "dit": "The BepiColombo probe just slipped into orbit around Mercury.",
       "transition": {
         "type": "fade",
         "duree": 0.2

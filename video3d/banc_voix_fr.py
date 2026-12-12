@@ -129,6 +129,9 @@ def kokoro(sortie):
     ecrire_wav(sortie, np.concatenate([a for _, _, a in p(TEXTE, voice="ff_siwis", speed=1.0)]), 24000)
 
 
+ANGLAIS = False
+
+
 def gemini(sortie, voix=("Charon", "Orus", "Puck", "Kore")):
     """Gemini TTS (Google AI Studio, palier gratuit, clé GEMINI_API_KEY) : une requête par voix pour tout le texte.
     Charon, Orus, Puck : voix masculines ; Kore : voix féminine."""
@@ -141,6 +144,9 @@ def gemini(sortie, voix=("Charon", "Orus", "Puck", "Kore")):
     c = genai.Client(api_key=cle, http_options=types.HttpOptions(api_version="v1beta"))
     consigne = ("Lis ce texte en français comme un narrateur de documentaire scientifique pour les réseaux sociaux : "
                 "posé, naturel, chaleureux, un peu enthousiaste, en marquant bien les pauses aux virgules et aux points : ")
+    if ANGLAIS:                                     # projets « -en » (12/12 : Puck aussi en anglais)
+        consigne = ("Read this text in English like a science documentary narrator for social media: calm, natural, "
+                    "warm, a little enthusiastic, with clear pauses at commas and full stops: ")
     modeles = ["gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts"]
     for k, v in enumerate(voix):
         for modele in list(modeles):
@@ -175,7 +181,8 @@ def main():
     a.add_argument("--projet", default="", help="lire le texte final d'une vidéo (projets/<projet>/script.json)")
     x = a.parse_args()
     if x.projet:                                    # texte exact de la vidéo (champ « dit » s'il existe)
-        global TEXTE
+        global TEXTE, ANGLAIS
+        ANGLAIS = x.projet.endswith("-en")
         import json
         sc = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "projets", x.projet, "script.json")))
         TEXTE = " ".join(p.get("dit", p["texte"]) for p in sc["plans"])
