@@ -2,6 +2,17 @@
 
 ## Corrections majeures à demander à Maxime
 
+- **nouveau (12/12 matin)** — **Projection ou hypothèse présentée comme une mesure** (récurrent, voisin du « chapô plus
+  affirmatif que la source » des 03/12 et 06/12) : fiche batterie lithium-soufre : « dans des conditions réalistes, elle
+  perd 20 % après 500 cycles » alors que la source dit « en supposant » des conditions réelles (projection), et « les
+  essais de charge ont duré 60 minutes » pour une vitesse équivalente. Idée gratuite (programme, sans ligne de consigne) :
+  si le texte source contient « assuming », « projected », « could reach », « equivalent » près d'un nombre repris dans
+  la fiche, alerte au relecteur « ce chiffre est une projection : le dire ». Correction mineure, à faire si le défaut
+  revient au prochain passage.
+- **nouveau (12/12 matin)** — **Passage du soir non traité par le suivi qualité** : aucune trace du passage du 11/12 au
+  soir (run 48835147894, 4 fiches non vérifiées : hélicoptère d'attaque, laser noué, ocre des Néandertaliens, lunes de
+  Webb). À vérifier côté tâche programmée du soir (a-t-elle tourné ?). Si Maxime veut, la tâche suivante peut
+  vérifier en plus un passage resté sans section dans le journal.
 - **nouveau (10/12 soir)** — **Titre avec un chiffre qui n'est nulle part dans la fiche** (erreur de fond publiée) :
   « Géologie : un robot filme des éruptions explosives à plus de 10 000 m » alors que les roches sont à 6 148 m (la
   fiche ne contenait que « 6 500 m » et « 11 000 m »). Corrigé ce soir à la main. Idée gratuite (programme, sans ligne

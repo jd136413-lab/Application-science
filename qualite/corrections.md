@@ -271,3 +271,13 @@ refusé à la tâche ce soir (voir propositions).
 | Carte Resident Evil Veronica : « sorti » au passé dans le titre, chapô sans date ni plateformes, question sans réponse, répétitions | `corrections_texte.json` (5 entrées, dont le titre), d'après Gematsu et Nintendo Life | appliqué (5/5) |
 | **Titre avec un nombre absent des sources** (10/12 soir : « à plus de 10 000 m » inventé) | Programme : `fiche_blocs.nettoyer` — l'alerte « nombres absents des sources » envoyée au relecteur regarde aussi le titre. 3 lignes, aucune ligne de consigne. Vérification : voir journal | à mesurer : plus aucun nombre de titre absent des sources |
 | Effet des 2 corrections du 10/12 soir | — | report : aucune fausse notification « reporté » ce matin (la carte Game Awards mise à jour garde le statut « prévu ») (+, 1er passage) ; euros : aucun prix ce matin, pas mesurable |
+
+## 12/12/2026 · matin (suivi automatique)
+
+| Défaut visé | Correction | Effet mesuré |
+|---|---|---|
+| Kindosys (FDA) : « touche surtout les nourrissons », enzyme défectueuse non nommée et effet exagéré (« les cellules retrouvent leur production »), test génétique peu clair, question « pour qui a-t-il été approuvé » ambiguë, effets chez l'animal pendant la grossesse non dits | `corrections_texte.json` (6 entrées), d'après le communiqué FDA du 11/12 et NeurologyLive | appliqué (6/6) |
+| CANOS (DeepMind) : « réseau de 15 interrupteurs » (grand réseau, 15 interrupteurs pilotés) ×2, « 17 milliards » sans « plus de » ni attribution | `corrections_texte.json` (3 entrées), d'après The Next Web et explainx.ai | appliqué (3/3) |
+| Galaxie « morte » (ALMA) : citation tronquée de Valentino, « gaz moléculaire » au lieu de part de gaz, rayon non précisé, « décalage vers le rouge » non expliqué | `corrections_texte.json` (4 entrées), d'après l'article arXiv 2606.21361 et les communiqués ESO/DTU | appliqué (4/4) |
+| Batterie lithium-soufre : « essais de charge de 60 minutes » (vitesse équivalente), perte de 20 % présentée comme mesurée (projection) ×2, double « selon » | `corrections_texte.json` (4 entrées), d'après Stanford News et Interesting Engineering | appliqué (4/4) |
+| Effet de la correction du 11/12 matin (alerte sur les nombres du titre) | — | aucun titre avec un nombre absent ce matin (=, pas de cas à tester) |

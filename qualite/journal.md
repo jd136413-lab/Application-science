@@ -1,5 +1,47 @@
 # Journal qualité (un passage par section, le plus récent en haut)
 
+## 12/12/2026 · matin (8h20)
+
+- Run 48946406881 (succès, 14 min) · **4 fiches** (2 Sciences : premier traitement du déficit en pyruvate
+  déshydrogénase (FDA) 3★, galaxie « morte » qui garde son gaz (ALMA) 2★ ; 2 Technologies : modèles d'IA CANOS contre
+  les congestions du réseau électrique (DeepMind) 1★, batterie lithium-soufre de Stanford/SLAC 1★), 3 ignorées
+  (« none » : palmarès des Game Awards, récit OpenAI/Mozilla, vraquier à voiles), 0 doublon, 0 erreur · en attente :
+  plasma de 19 835 s du tokamak HH70 (pré-noté 3★, page illisible), réseau quantique de Pékin, cyclone de l'océan
+  Indien · À venir : 0 nouvelle carte (8 cette semaine), 1 date mise à jour (Starship), 1 source ajoutée (Géminides),
+  1 carte sans résumé (source trop pauvre) · coût **0,0512 $** (normal). Budget de décembre : **1,30 $** sur 2,30 $
+  (rythme visé 0,84 $ : toujours au-dessus, déjà en propositions). Injoignables : BMJ, Copenhague. 4 notifications.
+  Image : **0 sur 4** de communiqué (1 image de vidéo ALMA, qui montre bien la galaxie).
+- **Passage du 11/12 au soir (run 48835147894) non traité** : la tâche du soir n'a laissé aucune trace (4 fiches :
+  hélicoptère d'attaque, laser noué, Néandertaliens et ocre, lunes candidates de Webb) ; elles ne sont ni vérifiées ni
+  notées.
+- Clé publique : `main.dart.js` du site GitHub Pages renvoie 404 ; clé lue dans `app.html` (protocole mis à jour).
+- **Vérification sur les sources (priorité n° 1)** : 4 fiches sur 4, **4 recoupées** (FDA : communiqué FDA +
+  NeurologyLive + RARE Daily ; DeepMind : The Next Web + explainx, billet DeepMind illisible pour la tâche ; galaxie :
+  article arXiv 2606.21361 + communiqués ESO et DTU + INAF ; batterie : Stanford News + Interesting Engineering,
+  electrive illisible). Repo privé `novastem-suivi` toujours inaccessible (déjà en propositions). **17 corrections de
+  texte** écrites et **appliquées** par le workflow gratuit `corriger-cartes` (run 48950126655, 17 sur 17, aucune
+  introuvable).
+- Aucune erreur de fond. Erreurs corrigées : **batterie** : « essais de charge de 60 minutes » (c'est une vitesse
+  équivalant à une recharge en 60 min) ; perte de 20 % après 500 cycles présentée comme mesurée (c'est une projection en
+  conditions supposées) ; **DeepMind** : « réseau de 15 interrupteurs » (grand réseau où 15 interrupteurs sont pilotés),
+  « plus de » 17 milliards ; **galaxie** : citation de Valentino tronquée, « gaz moléculaire » au lieu de part de gaz,
+  « décalage vers le rouge » expliqué, rayon précisé ; **FDA** : enzyme non nommée et effet exagéré, question ambiguë,
+  effets chez l'animal pendant la grossesse.
+- Fiches (notées telles que publiées, avant correction) : moyenne **7,94/10** (8,25 · 8 · 8 · 7,5), contre 8,31 hier
+  matin ; moyenne glissante sur 6 passages : **7,47** (Exactitude 2,05 · Clarté 1,46 · Questions 1,34 · Chiffres 0,73 ·
+  Limites 0,59 · Économie 0,88 · Titre 0,42). Meilleure : CANOS (8,25). Moins bonne : batterie au soufre (7,5,
+  exactitude).
+- Défauts : **projection ou condition présentée comme un fait mesuré** (batterie ; récurrent : chapô plus affirmatif
+  que la source, 03/12 et 06/12) ; **sens d'un chiffre mal traduit** (« réseau de 15 interrupteurs », « gaz
+  moléculaire ») ; **titre vague** (FDA : Titre et ★ reste le critère le plus faible) ; nombre répété entre « En
+  chiffres » et un paragraphe (3 fiches sur 4, signalé par le programme mais laissé) ; 1 seule limite (galaxie).
+  Étoiles cohérentes ; équilibre correct (santé, espace, IA, énergie).
+- Effet de la correction d'hier (alerte « nombres absents des sources » sur le titre) : aucun titre avec chiffre
+  absent ce matin (=, pas de cas à tester).
+- Taille des consignes : inchangée (21 023 · 3 364 · 4 472 · 1 215 car.) ; croissance nette 0.
+- Fait : 17 corrections de texte appliquées ; aucune correction du programme (aucun défaut récurrent corrigeable par un
+  petit filtre sans risque ce matin) ; 1 proposition ajoutée (projections présentées comme des mesures).
+
 ## 11/12/2026 · matin (8h20)
 
 - Run 48735519947 (succès, 20 min) · **4 fiches** (3 Sciences : nodules pulmonaires et canakinumab 2★, épilepsie des

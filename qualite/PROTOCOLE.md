@@ -10,7 +10,7 @@ programmée, qui lit et note les fiches. Aucun workflow payant n'est lancé.
    S'il tourne encore, attendre (jusqu'à 30 min). S'il n'existe pas ou a échoué : le noter dans le journal et s'arrêter.
 2. Le journal : `gh run view <id> --log` → nombre de fiches, ignorées, erreurs, coût, alertes du relecteur.
 3. Les fiches ajoutées par ce passage (lecture publique, clé publishable lue dans
-   `https://jd136413-lab.github.io/Application-science/main.dart.js`, motif `sb_publishable_…`) :
+   `https://jd136413-lab.github.io/Application-science/app.html` (main.dart.js renvoie 404 depuis le 12/12), motif `sb_publishable_…`) :
    `https://seqpmcovknfgppdolhns.supabase.co/rest/v1/advances?select=*&created_at=gte.<début du run>&order=created_at.asc`
 4. Les cartes À venir réécrites ou créées : `upcoming_events?select=*&updated_at=gte.<début du run>` (si la colonne
    n'existe pas : `blocs=neq.[]&event_date=gte.<aujourd'hui>`).
