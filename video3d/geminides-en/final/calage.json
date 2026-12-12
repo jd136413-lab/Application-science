@@ -4,65 +4,65 @@
   {
    "id": "p1",
    "debut_s": 0.0,
-   "images": 152,
+   "images": 237,
    "debut_image": 0,
-   "rendu": 161
+   "rendu": 246
   },
   {
    "id": "p2",
-   "debut_s": 5.08,
-   "images": 104,
-   "debut_image": 152,
-   "rendu": 113
+   "debut_s": 7.9,
+   "images": 151,
+   "debut_image": 237,
+   "rendu": 160
   },
   {
    "id": "p3",
-   "debut_s": 8.56,
-   "images": 116,
-   "debut_image": 256,
-   "rendu": 125
+   "debut_s": 12.94,
+   "images": 148,
+   "debut_image": 388,
+   "rendu": 157
   },
   {
    "id": "p4",
-   "debut_s": 12.44,
-   "images": 142,
-   "debut_image": 372,
-   "rendu": 151
+   "debut_s": 17.86,
+   "images": 174,
+   "debut_image": 536,
+   "rendu": 183
   },
   {
    "id": "p5",
-   "debut_s": 17.18,
-   "images": 178,
-   "debut_image": 514,
-   "rendu": 187
-  },
-  {
-   "id": "p6",
-   "debut_s": 23.12,
-   "images": 134,
-   "debut_image": 692,
-   "rendu": 143
-  },
-  {
-   "id": "p7",
-   "debut_s": 27.58,
+   "debut_s": 23.66,
    "images": 250,
-   "debut_image": 826,
+   "debut_image": 710,
    "rendu": 259
   },
   {
+   "id": "p6",
+   "debut_s": 31.98,
+   "images": 197,
+   "debut_image": 960,
+   "rendu": 206
+  },
+  {
+   "id": "p7",
+   "debut_s": 38.56,
+   "images": 305,
+   "debut_image": 1157,
+   "rendu": 314
+  },
+  {
    "id": "p8",
-   "debut_s": 35.9,
-   "images": 139,
-   "debut_image": 1076,
-   "rendu": 148
+   "debut_s": 48.74,
+   "images": 229,
+   "debut_image": 1462,
+   "rendu": 238
   },
   {
    "id": "p9",
-   "debut_s": 40.52,
-   "images": 224,
-   "debut_image": 1215,
-   "rendu": 233
+   "debut_s": 56.36,
+   "images": 297,
+   "debut_image": 1691,
+   "rendu": 306
   }
  ],
  "mots": [
@@ -70,957 +70,957 @@
    "plan": "p1",
    "mot": "On",
    "debut": 0.0,
-   "fin": 0.38,
+   "fin": 0.6,
    "sur": true
   },
   {
    "plan": "p1",
    "mot": "Sunday",
-   "debut": 0.38,
-   "fin": 0.7,
+   "debut": 0.6,
+   "fin": 1.14,
    "sur": true
   },
   {
    "plan": "p1",
    "mot": "night,",
-   "debut": 0.7,
-   "fin": 1.06,
-   "sur": true
-  },
-  {
-   "plan": "p1",
-   "mot": "up",
-   "debut": 1.38,
-   "fin": 1.48,
-   "sur": true
-  },
-  {
-   "plan": "p1",
-   "mot": "to",
-   "debut": 1.48,
+   "debut": 1.14,
    "fin": 1.6,
    "sur": true
   },
   {
    "plan": "p1",
+   "mot": "up",
+   "debut": 2.0,
+   "fin": 2.1,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "to",
+   "debut": 2.1,
+   "fin": 2.34,
+   "sur": true
+  },
+  {
+   "plan": "p1",
    "mot": "a",
-   "debut": 1.6,
-   "fin": 1.7,
+   "debut": 2.34,
+   "fin": 2.52,
    "sur": true
   },
   {
    "plan": "p1",
    "mot": "hundred",
-   "debut": 1.7,
-   "fin": 1.94,
+   "debut": 2.52,
+   "fin": 2.98,
    "sur": true
   },
   {
    "plan": "p1",
    "mot": "shooting",
-   "debut": 1.94,
-   "fin": 2.22,
+   "debut": 2.98,
+   "fin": 3.48,
    "sur": true
   },
   {
    "plan": "p1",
    "mot": "stars",
-   "debut": 2.22,
-   "fin": 2.46,
+   "debut": 3.48,
+   "fin": 3.88,
    "sur": true
   },
   {
    "plan": "p1",
    "mot": "an",
-   "debut": 2.46,
-   "fin": 2.66,
+   "debut": 3.88,
+   "fin": 4.2,
    "sur": true
   },
   {
    "plan": "p1",
    "mot": "hour",
-   "debut": 2.66,
-   "fin": 2.94,
+   "debut": 4.2,
+   "fin": 4.68,
    "sur": true
   },
   {
    "plan": "p1",
    "mot": "will",
-   "debut": 2.94,
-   "fin": 3.16,
+   "debut": 4.68,
+   "fin": 5.04,
    "sur": true
   },
   {
    "plan": "p1",
    "mot": "streak",
-   "debut": 3.16,
-   "fin": 3.4,
+   "debut": 5.04,
+   "fin": 5.66,
    "sur": true
   },
   {
    "plan": "p1",
    "mot": "across",
-   "debut": 3.4,
-   "fin": 3.72,
+   "debut": 5.66,
+   "fin": 6.14,
    "sur": true
   },
   {
    "plan": "p1",
    "mot": "a",
-   "debut": 3.72,
-   "fin": 3.98,
+   "debut": 6.14,
+   "fin": 6.4,
    "sur": true
   },
   {
    "plan": "p1",
    "mot": "dark",
-   "debut": 3.98,
-   "fin": 4.16,
+   "debut": 6.4,
+   "fin": 6.66,
    "sur": true
   },
   {
    "plan": "p1",
    "mot": "sky.",
-   "debut": 4.16,
-   "fin": 4.52,
+   "debut": 6.66,
+   "fin": 7.1,
    "sur": true
   },
   {
    "plan": "p2",
    "mot": "It's",
-   "debut": 5.16,
-   "fin": 5.42,
+   "debut": 7.98,
+   "fin": 8.24,
    "sur": true
   },
   {
    "plan": "p2",
    "mot": "the",
-   "debut": 5.42,
-   "fin": 5.56,
+   "debut": 8.24,
+   "fin": 8.4,
    "sur": true
   },
   {
    "plan": "p2",
    "mot": "best",
-   "debut": 5.56,
-   "fin": 5.82,
+   "debut": 8.4,
+   "fin": 8.9,
    "sur": true
   },
   {
    "plan": "p2",
    "mot": "meteor",
-   "debut": 5.82,
-   "fin": 6.12,
+   "debut": 8.9,
+   "fin": 9.28,
    "sur": true
   },
   {
    "plan": "p2",
    "mot": "shower",
-   "debut": 6.12,
-   "fin": 6.38,
+   "debut": 9.28,
+   "fin": 9.62,
    "sur": true
   },
   {
    "plan": "p2",
    "mot": "of",
-   "debut": 6.38,
-   "fin": 6.66,
+   "debut": 9.62,
+   "fin": 9.88,
    "sur": true
   },
   {
    "plan": "p2",
    "mot": "the",
-   "debut": 6.66,
-   "fin": 6.8,
+   "debut": 9.88,
+   "fin": 10.06,
    "sur": true
   },
   {
    "plan": "p2",
    "mot": "year:",
-   "debut": 6.8,
-   "fin": 7.02,
+   "debut": 10.06,
+   "fin": 10.44,
    "sur": true
   },
   {
    "plan": "p2",
    "mot": "the",
-   "debut": 7.36,
-   "fin": 7.44,
+   "debut": 11.02,
+   "fin": 11.18,
    "sur": true
   },
   {
    "plan": "p2",
    "mot": "Geminids.",
-   "debut": 7.44,
-   "fin": 7.94,
+   "debut": 11.18,
+   "fin": 11.92,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "Almost",
-   "debut": 8.64,
-   "fin": 8.88,
+   "debut": 13.02,
+   "fin": 13.28,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "every",
-   "debut": 8.88,
-   "fin": 9.26,
+   "debut": 13.28,
+   "fin": 13.94,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "meteor",
-   "debut": 9.26,
-   "fin": 9.58,
+   "debut": 13.94,
+   "fin": 14.26,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "shower",
-   "debut": 9.58,
-   "fin": 9.94,
+   "debut": 14.26,
+   "fin": 14.64,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "comes",
-   "debut": 9.94,
-   "fin": 10.22,
+   "debut": 14.64,
+   "fin": 14.98,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "from",
-   "debut": 10.22,
-   "fin": 10.46,
+   "debut": 14.98,
+   "fin": 15.32,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "a",
-   "debut": 10.46,
-   "fin": 10.84,
+   "debut": 15.32,
+   "fin": 15.6,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "comet,",
-   "debut": 10.84,
-   "fin": 10.84,
+   "debut": 15.6,
+   "fin": 15.8,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "a",
-   "debut": 11.24,
-   "fin": 11.28,
+   "debut": 16.34,
+   "fin": 16.46,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "ball",
-   "debut": 11.28,
-   "fin": 11.38,
+   "debut": 16.46,
+   "fin": 16.62,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "of",
-   "debut": 11.38,
-   "fin": 11.54,
+   "debut": 16.62,
+   "fin": 16.82,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "ice.",
-   "debut": 11.54,
-   "fin": 11.8,
+   "debut": 16.82,
+   "fin": 17.14,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "But",
-   "debut": 12.52,
-   "fin": 12.82,
+   "debut": 17.94,
+   "fin": 18.08,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "this",
-   "debut": 12.82,
-   "fin": 13.06,
+   "debut": 18.08,
+   "fin": 18.42,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "one",
-   "debut": 13.06,
-   "fin": 13.28,
+   "debut": 18.42,
+   "fin": 18.72,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "comes",
-   "debut": 13.28,
-   "fin": 13.46,
+   "debut": 18.72,
+   "fin": 19.28,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "from",
-   "debut": 13.46,
-   "fin": 13.68,
+   "debut": 19.28,
+   "fin": 19.58,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "an",
-   "debut": 13.68,
-   "fin": 13.82,
+   "debut": 19.58,
+   "fin": 19.72,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "asteroid,",
-   "debut": 13.82,
-   "fin": 14.26,
+   "debut": 19.72,
+   "fin": 20.44,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "a",
-   "debut": 14.66,
-   "fin": 14.72,
+   "debut": 21.08,
+   "fin": 21.22,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "six-kilometer",
-   "debut": 14.72,
-   "fin": 15.28,
+   "debut": 21.22,
+   "fin": 22.22,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "rock",
-   "debut": 15.28,
-   "fin": 15.6,
+   "debut": 22.22,
+   "fin": 22.7,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "called",
-   "debut": 15.6,
-   "fin": 15.92,
+   "debut": 22.7,
+   "fin": 23.12,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "Phaethon.",
-   "debut": 15.92,
-   "fin": 16.62,
+   "debut": 23.12,
+   "fin": 23.74,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "It",
-   "debut": 17.26,
-   "fin": 17.5,
+   "debut": 23.74,
+   "fin": 24.62,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "swings",
-   "debut": 17.5,
-   "fin": 17.76,
+   "debut": 24.62,
+   "fin": 25.0,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "closer",
-   "debut": 17.76,
-   "fin": 18.1,
+   "debut": 25.0,
+   "fin": 25.44,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "to",
-   "debut": 18.1,
-   "fin": 18.4,
+   "debut": 25.44,
+   "fin": 25.74,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "the",
-   "debut": 18.4,
-   "fin": 18.58,
+   "debut": 25.74,
+   "fin": 25.86,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "Sun",
-   "debut": 18.58,
-   "fin": 18.72,
+   "debut": 25.86,
+   "fin": 26.16,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "than",
-   "debut": 18.72,
-   "fin": 18.9,
+   "debut": 26.16,
+   "fin": 26.5,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "Mercury,",
-   "debut": 18.9,
-   "fin": 19.2,
+   "debut": 26.5,
+   "fin": 27.1,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "and",
-   "debut": 19.64,
-   "fin": 19.78,
+   "debut": 27.72,
+   "fin": 27.76,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "its",
-   "debut": 19.78,
-   "fin": 19.94,
+   "debut": 27.76,
+   "fin": 27.94,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "surface",
-   "debut": 19.94,
-   "fin": 20.28,
+   "debut": 27.94,
+   "fin": 28.32,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "tops",
-   "debut": 20.28,
-   "fin": 20.64,
+   "debut": 28.32,
+   "fin": 28.74,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "700",
-   "debut": 20.64,
-   "fin": 21.42,
+   "debut": 28.74,
+   "fin": 29.9,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "degrees",
-   "debut": 21.42,
-   "fin": 21.74,
+   "debut": 29.9,
+   "fin": 30.32,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "Celsius.",
-   "debut": 21.74,
-   "fin": 22.16,
+   "debut": 30.32,
+   "fin": 31.0,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "Baked",
-   "debut": 23.2,
-   "fin": 23.4,
+   "debut": 32.06,
+   "fin": 32.36,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "on",
-   "debut": 23.4,
-   "fin": 23.56,
+   "debut": 32.36,
+   "fin": 32.62,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "every",
-   "debut": 23.56,
-   "fin": 23.86,
+   "debut": 32.62,
+   "fin": 33.16,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "pass,",
-   "debut": 23.86,
-   "fin": 24.14,
+   "debut": 33.16,
+   "fin": 33.54,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "it",
-   "debut": 24.46,
-   "fin": 24.62,
+   "debut": 33.96,
+   "fin": 34.06,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "crumbles,",
-   "debut": 24.62,
-   "fin": 24.96,
+   "debut": 34.06,
+   "fin": 34.62,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "leaving",
-   "debut": 25.4,
-   "fin": 25.6,
+   "debut": 35.14,
+   "fin": 35.42,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "a",
-   "debut": 25.6,
-   "fin": 25.84,
+   "debut": 35.42,
+   "fin": 35.76,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "trail",
-   "debut": 25.84,
-   "fin": 26.0,
+   "debut": 35.76,
+   "fin": 35.94,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "of",
-   "debut": 26.0,
-   "fin": 26.24,
+   "debut": 35.94,
+   "fin": 36.28,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "dust",
-   "debut": 26.24,
-   "fin": 26.48,
+   "debut": 36.28,
+   "fin": 36.74,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "along",
-   "debut": 26.48,
-   "fin": 26.76,
+   "debut": 36.74,
+   "fin": 37.12,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "its",
-   "debut": 26.76,
-   "fin": 26.94,
+   "debut": 37.12,
+   "fin": 37.32,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "path.",
-   "debut": 26.94,
-   "fin": 27.22,
+   "debut": 37.32,
+   "fin": 37.62,
    "sur": true
   },
   {
    "plan": "p7",
    "mot": "Every",
-   "debut": 27.66,
-   "fin": 28.1,
+   "debut": 38.64,
+   "fin": 39.02,
    "sur": true
   },
   {
    "plan": "p7",
    "mot": "December,",
-   "debut": 28.1,
-   "fin": 28.5,
+   "debut": 39.02,
+   "fin": 39.54,
    "sur": true
   },
   {
    "plan": "p7",
    "mot": "Earth",
-   "debut": 28.86,
-   "fin": 28.96,
+   "debut": 40.18,
+   "fin": 40.3,
    "sur": true
   },
   {
    "plan": "p7",
    "mot": "plows",
-   "debut": 28.96,
-   "fin": 29.34,
+   "debut": 40.3,
+   "fin": 41.0,
    "sur": true
   },
   {
    "plan": "p7",
    "mot": "through",
-   "debut": 29.34,
-   "fin": 29.56,
+   "debut": 41.0,
+   "fin": 41.34,
    "sur": true
   },
   {
    "plan": "p7",
    "mot": "that",
-   "debut": 29.56,
-   "fin": 29.76,
+   "debut": 41.34,
+   "fin": 41.52,
    "sur": true
   },
   {
    "plan": "p7",
    "mot": "dust.",
-   "debut": 29.76,
-   "fin": 30.08,
+   "debut": 41.52,
+   "fin": 41.9,
    "sur": true
   },
   {
    "plan": "p7",
    "mot": "Each",
-   "debut": 30.92,
-   "fin": 31.12,
+   "debut": 42.66,
+   "fin": 42.86,
    "sur": true
   },
   {
    "plan": "p7",
    "mot": "grain,",
-   "debut": 31.12,
-   "fin": 31.42,
+   "debut": 42.86,
+   "fin": 43.24,
    "sur": true
   },
   {
    "plan": "p7",
    "mot": "the",
-   "debut": 31.68,
-   "fin": 31.78,
+   "debut": 43.64,
+   "fin": 43.76,
    "sur": true
   },
   {
    "plan": "p7",
    "mot": "size",
-   "debut": 31.78,
-   "fin": 31.96,
+   "debut": 43.76,
+   "fin": 44.06,
    "sur": true
   },
   {
    "plan": "p7",
    "mot": "of",
-   "debut": 31.96,
-   "fin": 32.12,
+   "debut": 44.06,
+   "fin": 44.22,
    "sur": true
   },
   {
    "plan": "p7",
    "mot": "sand,",
-   "debut": 32.12,
-   "fin": 32.44,
+   "debut": 44.22,
+   "fin": 44.72,
    "sur": true
   },
   {
    "plan": "p7",
    "mot": "burns",
-   "debut": 32.84,
-   "fin": 33.04,
+   "debut": 45.3,
+   "fin": 45.52,
    "sur": true
   },
   {
    "plan": "p7",
    "mot": "up",
-   "debut": 33.04,
-   "fin": 33.28,
+   "debut": 45.52,
+   "fin": 45.82,
    "sur": true
   },
   {
    "plan": "p7",
    "mot": "at",
-   "debut": 33.28,
-   "fin": 33.44,
+   "debut": 45.82,
+   "fin": 46.06,
    "sur": true
   },
   {
    "plan": "p7",
    "mot": "35",
-   "debut": 33.44,
-   "fin": 33.9,
+   "debut": 46.06,
+   "fin": 46.84,
    "sur": true
   },
   {
    "plan": "p7",
    "mot": "kilometers",
-   "debut": 33.9,
-   "fin": 34.26,
+   "debut": 46.84,
+   "fin": 47.28,
    "sur": true
   },
   {
    "plan": "p7",
    "mot": "per",
-   "debut": 34.26,
-   "fin": 34.6,
+   "debut": 47.28,
+   "fin": 47.76,
    "sur": true
   },
   {
    "plan": "p7",
    "mot": "second.",
-   "debut": 34.6,
-   "fin": 34.94,
+   "debut": 47.76,
+   "fin": 48.2,
    "sur": true
   },
   {
    "plan": "p8",
    "mot": "To",
-   "debut": 35.98,
-   "fin": 36.1,
+   "debut": 48.82,
+   "fin": 49.42,
    "sur": true
   },
   {
    "plan": "p8",
    "mot": "see",
-   "debut": 36.1,
-   "fin": 36.28,
+   "debut": 49.42,
+   "fin": 49.62,
    "sur": true
   },
   {
    "plan": "p8",
    "mot": "them:",
-   "debut": 36.28,
-   "fin": 36.46,
+   "debut": 49.62,
+   "fin": 49.86,
    "sur": true
   },
   {
    "plan": "p8",
    "mot": "find",
-   "debut": 36.66,
-   "fin": 36.78,
+   "debut": 50.58,
+   "fin": 50.66,
    "sur": true
   },
   {
    "plan": "p8",
    "mot": "a",
-   "debut": 36.78,
-   "fin": 36.96,
+   "debut": 50.66,
+   "fin": 50.84,
    "sur": true
   },
   {
    "plan": "p8",
    "mot": "dark",
-   "debut": 36.96,
-   "fin": 37.08,
+   "debut": 50.84,
+   "fin": 51.0,
    "sur": true
   },
   {
    "plan": "p8",
    "mot": "spot,",
-   "debut": 37.08,
-   "fin": 37.36,
+   "debut": 51.0,
+   "fin": 51.3,
    "sur": true
   },
   {
    "plan": "p8",
    "mot": "look",
-   "debut": 37.68,
-   "fin": 37.78,
+   "debut": 51.9,
+   "fin": 52.1,
    "sur": true
   },
   {
    "plan": "p8",
    "mot": "up,",
-   "debut": 37.78,
-   "fin": 37.98,
+   "debut": 52.1,
+   "fin": 52.32,
    "sur": true
   },
   {
    "plan": "p8",
    "mot": "and",
-   "debut": 38.24,
-   "fin": 38.26,
+   "debut": 52.84,
+   "fin": 52.92,
    "sur": true
   },
   {
    "plan": "p8",
    "mot": "give",
-   "debut": 38.26,
-   "fin": 38.38,
+   "debut": 52.92,
+   "fin": 53.18,
    "sur": true
   },
   {
    "plan": "p8",
    "mot": "your",
-   "debut": 38.38,
-   "fin": 38.54,
+   "debut": 53.18,
+   "fin": 53.38,
    "sur": true
   },
   {
    "plan": "p8",
    "mot": "eyes",
-   "debut": 38.54,
-   "fin": 38.72,
+   "debut": 53.38,
+   "fin": 53.66,
    "sur": true
   },
   {
    "plan": "p8",
    "mot": "twenty",
-   "debut": 38.72,
-   "fin": 39.02,
+   "debut": 53.66,
+   "fin": 54.28,
    "sur": false
   },
   {
    "plan": "p8",
    "mot": "minutes",
-   "debut": 39.02,
-   "fin": 39.3,
+   "debut": 54.28,
+   "fin": 54.72,
    "sur": true
   },
   {
    "plan": "p8",
    "mot": "to",
-   "debut": 39.3,
-   "fin": 39.5,
+   "debut": 54.72,
+   "fin": 54.98,
    "sur": true
   },
   {
    "plan": "p8",
    "mot": "adjust.",
-   "debut": 39.5,
-   "fin": 39.78,
+   "debut": 54.98,
+   "fin": 55.32,
    "sur": true
   },
   {
    "plan": "p9",
    "mot": "On",
-   "debut": 40.6,
-   "fin": 40.76,
+   "debut": 56.44,
+   "fin": 56.6,
    "sur": true
   },
   {
    "plan": "p9",
    "mot": "Sunday",
-   "debut": 40.76,
-   "fin": 41.0,
+   "debut": 56.6,
+   "fin": 57.04,
    "sur": true
   },
   {
    "plan": "p9",
    "mot": "night,",
-   "debut": 41.0,
-   "fin": 41.32,
+   "debut": 57.04,
+   "fin": 57.38,
    "sur": true
   },
   {
    "plan": "p9",
    "mot": "every",
-   "debut": 41.72,
-   "fin": 41.94,
+   "debut": 57.92,
+   "fin": 58.3,
    "sur": true
   },
   {
    "plan": "p9",
    "mot": "shooting",
-   "debut": 41.94,
-   "fin": 42.18,
+   "debut": 58.3,
+   "fin": 58.68,
    "sur": true
   },
   {
    "plan": "p9",
    "mot": "star",
-   "debut": 42.18,
-   "fin": 42.42,
+   "debut": 58.68,
+   "fin": 58.98,
    "sur": true
   },
   {
    "plan": "p9",
    "mot": "you",
-   "debut": 42.42,
-   "fin": 42.6,
+   "debut": 58.98,
+   "fin": 59.18,
    "sur": true
   },
   {
    "plan": "p9",
    "mot": "see",
-   "debut": 42.6,
-   "fin": 42.78,
+   "debut": 59.18,
+   "fin": 59.52,
    "sur": true
   },
   {
    "plan": "p9",
    "mot": "will",
-   "debut": 42.78,
-   "fin": 42.92,
+   "debut": 59.52,
+   "fin": 59.84,
    "sur": true
   },
   {
    "plan": "p9",
    "mot": "be",
-   "debut": 42.92,
-   "fin": 43.02,
+   "debut": 59.84,
+   "fin": 59.98,
    "sur": true
   },
   {
    "plan": "p9",
    "mot": "a",
-   "debut": 43.02,
-   "fin": 43.16,
+   "debut": 59.98,
+   "fin": 60.22,
    "sur": true
   },
   {
    "plan": "p9",
    "mot": "grain",
-   "debut": 43.16,
-   "fin": 43.3,
+   "debut": 60.22,
+   "fin": 60.58,
    "sur": true
   },
   {
    "plan": "p9",
    "mot": "of",
-   "debut": 43.3,
-   "fin": 43.44,
+   "debut": 60.58,
+   "fin": 60.84,
    "sur": true
   },
   {
    "plan": "p9",
    "mot": "an",
-   "debut": 43.44,
-   "fin": 43.52,
+   "debut": 60.84,
+   "fin": 61.0,
    "sur": true
   },
   {
    "plan": "p9",
    "mot": "asteroid",
-   "debut": 43.52,
-   "fin": 43.96,
+   "debut": 61.0,
+   "fin": 61.72,
    "sur": true
   },
   {
    "plan": "p9",
    "mot": "that",
-   "debut": 43.96,
-   "fin": 44.24,
+   "debut": 61.72,
+   "fin": 62.14,
    "sur": true
   },
   {
    "plan": "p9",
    "mot": "grazed",
-   "debut": 44.24,
-   "fin": 44.66,
+   "debut": 62.14,
+   "fin": 62.82,
    "sur": true
   },
   {
    "plan": "p9",
    "mot": "the",
-   "debut": 44.66,
-   "fin": 44.78,
+   "debut": 62.82,
+   "fin": 62.96,
    "sur": true
   },
   {
    "plan": "p9",
    "mot": "Sun.",
-   "debut": 44.78,
-   "fin": 44.98,
+   "debut": 62.96,
+   "fin": 63.26,
    "sur": true
   }
  ],
- "total_images": 1439,
+ "total_images": 1988,
  "carton_s": 0.0,
  "marge": 9,
- "voix_s": 44.98
+ "voix_s": 63.26
 }
