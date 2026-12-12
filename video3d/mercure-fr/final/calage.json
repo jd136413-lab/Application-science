@@ -10,7 +10,7 @@
   },
   {
    "id": "p2",
-   "debut_s": 5.26,
+   "debut_s": 5.28,
    "images": 169,
    "debut_image": 158,
    "rendu": 178
@@ -32,29 +32,29 @@
   {
    "id": "p5",
    "debut_s": 25.46,
-   "images": 163,
+   "images": 162,
    "debut_image": 763,
-   "rendu": 172
+   "rendu": 171
   },
   {
    "id": "p6",
-   "debut_s": 30.88,
+   "debut_s": 30.86,
    "images": 158,
-   "debut_image": 926,
+   "debut_image": 925,
    "rendu": 167
   },
   {
    "id": "p7",
    "debut_s": 36.14,
    "images": 106,
-   "debut_image": 1084,
+   "debut_image": 1083,
    "rendu": 115
   },
   {
    "id": "p8",
    "debut_s": 39.66,
    "images": 329,
-   "debut_image": 1190,
+   "debut_image": 1189,
    "rendu": 338
   }
  ],
@@ -118,7 +118,7 @@
   {
    "plan": "p1",
    "mot": "il",
-   "debut": 3.2,
+   "debut": 3.3,
    "fin": 3.5,
    "sur": true
   },
@@ -160,7 +160,7 @@
   {
    "plan": "p2",
    "mot": "La",
-   "debut": 5.34,
+   "debut": 5.36,
    "fin": 5.62,
    "sur": true
   },
@@ -294,13 +294,13 @@
    "plan": "p3",
    "mot": "400",
    "debut": 13.8,
-   "fin": 14.38,
+   "fin": 14.4,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "degrés.",
-   "debut": 14.38,
+   "debut": 14.4,
    "fin": 15.14,
    "sur": true
   },
@@ -398,7 +398,7 @@
   {
    "plan": "p4",
    "mot": "au",
-   "debut": 20.82,
+   "debut": 20.88,
    "fin": 20.96,
    "sur": true
   },
@@ -420,20 +420,20 @@
    "plan": "p4",
    "mot": "certains",
    "debut": 21.4,
-   "fin": 21.66,
+   "fin": 21.68,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "cratères,",
-   "debut": 21.66,
+   "debut": 21.68,
    "fin": 22.34,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "près",
-   "debut": 22.56,
+   "debut": 22.6,
    "fin": 22.76,
    "sur": true
   },
@@ -552,7 +552,7 @@
   {
    "plan": "p6",
    "mot": "En",
-   "debut": 30.96,
+   "debut": 30.94,
    "fin": 31.18,
    "sur": true
   },
@@ -595,13 +595,13 @@
    "plan": "p6",
    "mot": "confirmé",
    "debut": 33.34,
-   "fin": 34.38,
+   "fin": 34.3,
    "sur": false
   },
   {
    "plan": "p6",
    "mot": "il",
-   "debut": 34.38,
+   "debut": 34.3,
    "fin": 34.56,
    "sur": true
   },
@@ -693,13 +693,13 @@
    "plan": "p7",
    "mot": "milliards",
    "debut": 38.1,
-   "fin": 38.56,
+   "fin": 38.64,
    "sur": true
   },
   {
    "plan": "p7",
    "mot": "de",
-   "debut": 38.56,
+   "debut": 38.64,
    "fin": 38.94,
    "sur": true
   },
@@ -854,13 +854,13 @@
    "plan": "p8",
    "mot": "la",
    "debut": 46.14,
-   "fin": 46.32,
+   "fin": 46.3,
    "sur": true
   },
   {
    "plan": "p8",
    "mot": "plus",
-   "debut": 46.32,
+   "debut": 46.3,
    "fin": 46.52,
    "sur": true
   },
@@ -886,7 +886,7 @@
    "sur": false
   }
  ],
- "total_images": 1519,
+ "total_images": 1518,
  "carton_s": 0.0,
  "marge": 9,
  "voix_s": 47.62
