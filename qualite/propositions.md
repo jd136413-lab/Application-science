@@ -75,6 +75,9 @@
   effets indésirables, alerte quand la fiche dit « plus fréquent » sans aucun pourcentage dans la source. À valider.
   **08/12 matin : 3e passage de suite** (BYD : « tests en chambres froides » et « conditions douces » absents des sources ;
   gladiolin : résultat de 2024 présenté comme nouveau ; Roman : « un mois au mieux » au lieu de « plus d'un mois »).
+  **12/12 soir : toujours là** — une limite inventée (« robustesse à des milieux plus épais non établie », absente de
+  l'étude sur les skyrmions), un mécanisme déformé (peau électronique : la chaleur attribuée à l'orientation des
+  atomes), une « première application médicale » non sourcée. Corrigés à la main ce soir (20 corrections).
 
 - **FAIT (07/12)** — **Corrections de texte en attente** : les 5 corrections du 05/12 et du 06/12 ont été appliquées par le
   workflow gratuit `corriger-cartes` (06/12 18h19) ; depuis le 07/12, le simple envoi sur main le lance tout seul (19
@@ -185,6 +188,11 @@
   (« état comprimé », « optomécanique », « classique et conditionnel », titre incompréhensible : Clarté 0,75/2) ;
   réécrite à la main. Idée : ajouter « comprimé / optomécanique / conditionnel » à la liste des mots de jargon que le
   relecteur doit expliquer (liste du programme, pas de ligne de consigne).
+  **12/12 soir : 3e cas** — fiche skyrmions (Nature Communications) : titre « lumière topologique… milieu aléatoire »,
+  « inhomogénéités d'indice de réfraction », « biréfringents », aucun mot à connaître (Clarté 0,5/2, note 5,5). Comme
+  le programme n'a pas de liste de mots de jargon, idée concrète et courte : une petite liste (topologique, skyrmion,
+  biréfringent, indice de réfraction, optomécanique, comprimé, décalage vers le rouge…) ; si un de ces mots apparaît
+  sans être dans « mots » ni expliqué entre parenthèses, alerte « jargon » au relecteur. Aucune ligne de consigne.
 
 - **nouveau (07/12 matin)** — **Erreurs reprises d'un média secondaire** : ce matin, première vérification complète sur les
   sources : 4 fiches sur 4 avaient au moins une erreur, presque toutes venues du média lu (Futura : « KAIST » au lieu de

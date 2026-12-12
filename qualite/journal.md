@@ -1,5 +1,47 @@
 # Journal qualité (un passage par section, le plus récent en haut)
 
+## 12/12/2026 · soir (18h20)
+
+- Run 49003125998 (succès, 17 min) · **4 fiches** (2 Sciences : armure de fer du mausolée de Qin (Live Science) 2★,
+  skyrmions optiques à travers des milieux brouillés (Nature Communications) 2★ ; 2 Technologies : GPT-6.3 Astra
+  (The Decoder) 2★, peau électronique en silicium (Journal du Geek) 1★), 2 ignorées (« none » : palmarès des Game
+  Awards, retour de contact de Voyager 1), 4 doublons écartés, 0 erreur · en attente : 10 sujets dont le plasma de
+  19 835 s du tokamak HH70 (3★, toujours illisible) et la thérapie CRISPR de Beam (3★, STAT+ payant) · À venir :
+  0 nouvelle carte (plafond de 8 par semaine atteint), 1 carte retirée par le programme (texte incohérent avec le
+  lancement NILA III), 0 carte réécrite : rien à vérifier côté À venir · coût **0,0581 $** (normal). Budget de
+  décembre : **1,36 $** sur 2,30 $ (toujours au-dessus du rythme visé, déjà en propositions). Injoignables : BMJ,
+  Copenhague. 4 notifications. Image : **0 sur 4** de communiqué (1 image de vidéo OpenAI pour GPT-6.3).
+  Vidéo de la semaine lancée par l'agent (samedi soir, prévu).
+- **Vérification sur les sources (priorité n° 1)** : 4 fiches sur 4 cherchées sur le web ; **2 recoupées** (peau :
+  Rice News + News-Medical + EurekAlert, Science Advances ; armure : Archaeology Magazine + Ancient Origins + Gizmodo +
+  Archaeology.org + The Debrief, Antiquity), **1 vérifiée sur une source** (skyrmions : préprint arXiv 2508.12305 de
+  Wits ; version publiée illisible), **1 non vérifiée** (GPT-6.3 Astra : article The Decoder refusé deux fois, les seules
+  pages lisibles datent du 10/12 et disent le modèle pas encore annoncé ; le lancement du 11/12 est probable, vidéo
+  OpenAI à l'appui, mais aucun chiffre n'a pu être recoupé). Repo privé `novastem-suivi` toujours inaccessible (déjà
+  en propositions). **20 corrections de texte** écrites et **appliquées** par le workflow gratuit `corriger-cartes`
+  (run 49007427665, 20 sur 20, aucune introuvable).
+- Erreurs corrigées (aucune erreur de fond qui oblige à supprimer) : **peau** : la chaleur n'est pas lue « par
+  l'orientation des atomes » (l'orientation sert à la déformation, d'autres éléments captent la chaleur) ; 95 % /
+  72 % = trois signaux contre un seul signal mélangé ; institutions ajoutées ; usages envisagés au lieu de « premières
+  applications médicales » ; **armure** : traces de cinabre (pas une décoration affirmée), durée de fabrication au
+  conditionnel, microscope électronique, Xiuzhen Li présentée ; **skyrmions** : limite inventée (épaisseur des milieux)
+  remplacée par les vraies limites de l'étude, titre, chapô et explication réécrits sans jargon ; **GPT-6.3** : clarté
+  seulement (jetons, phrase obscure, limite floue), le sens n'est pas touché faute de source lisible. Gardé : « plus de
+  8 000 » guerriers (chiffre courant, Wikipédia), Wertmann et la reconstruction virtuelle (sans doute dans Live Science,
+  illisible).
+- Fiches (notées telles que publiées, avant correction) : moyenne **7,25/10** (8,25 · 7,75 · 7,5 · 5,5), contre 7,94
+  ce matin ; moyenne glissante sur 6 passages : **7,48** (Exactitude 2,09 · Clarté 1,41 · Questions 1,33 · Chiffres
+  0,73 · Limites 0,59 · Économie 0,90 · Titre 0,43). Meilleure : peau électronique (8,25). Moins bonne : skyrmions
+  (5,5 : jargon, titre incompréhensible, limite inventée, pas d'« En chiffres »).
+- Défauts : **physique fondamentale trop technique** (04/12, 08/12, ce soir : déjà en propositions, 3e cas) ;
+  **détail non sourcé** (limite d'épaisseur, mécanisme de la chaleur, « premières applications ») : récurrent, déjà en
+  propositions ; **une seule limite** (armure, skyrmions) ; « En chiffres » avec des chiffres de contexte hors sujet
+  (armure). Étoiles cohérentes ; équilibre correct (IA, robotique, archéologie, physique), pas de santé ce soir (un
+  article de santé laissé de côté car la famille était au plafond).
+- Taille des consignes : inchangée (21 023 · 3 364 · 4 472 · 1 215 car.) ; croissance nette 0.
+- Fait : 20 corrections de texte appliquées ; aucune correction du programme (le jargon de physique n'a pas de liste
+  de mots dans le programme : un filtre serait une nouveauté, pas un petit réglage) ; 2 propositions mises à jour.
+
 ## 12/12/2026 · matin (8h20)
 
 - Run 48946406881 (succès, 14 min) · **4 fiches** (2 Sciences : premier traitement du déficit en pyruvate

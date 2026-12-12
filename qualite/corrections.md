@@ -281,3 +281,10 @@ refusé à la tâche ce soir (voir propositions).
 | Galaxie « morte » (ALMA) : citation tronquée de Valentino, « gaz moléculaire » au lieu de part de gaz, rayon non précisé, « décalage vers le rouge » non expliqué | `corrections_texte.json` (4 entrées), d'après l'article arXiv 2606.21361 et les communiqués ESO/DTU | appliqué (4/4) |
 | Batterie lithium-soufre : « essais de charge de 60 minutes » (vitesse équivalente), perte de 20 % présentée comme mesurée (projection) ×2, double « selon » | `corrections_texte.json` (4 entrées), d'après Stanford News et Interesting Engineering | appliqué (4/4) |
 | Effet de la correction du 11/12 matin (alerte sur les nombres du titre) | — | aucun titre avec un nombre absent ce matin (=, pas de cas à tester) |
+
+## 12/12/2026 · soir (suivi automatique)
+
+| Défaut visé | Correction | Effet mesuré |
+|---|---|---|
+| Fiches du passage (texte) | 20 corrections de texte via `corrections_texte.json` (peau électronique 7, armure de Qin 4, skyrmions 6, GPT-6.3 Astra 3), appliquées par `corriger-cartes` (run 49007427665, 20 sur 20) | — |
+| Programme | Aucune correction ce soir | — |
