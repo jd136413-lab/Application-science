@@ -1603,7 +1603,7 @@
   "raison": "Rice News (30/11) + News-Medical + EurekAlert (Science Advances, 10.1126/sciadv.aek1093) : institutions non nommées",
   "avant": "Une peau électronique en silicium distingue la flexion",
   "apres": "Une peau électronique en silicium, mise au point par l’université Rice (États-Unis) et l’université Sungkyunkwan (Corée du Sud), distingue la flexion",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-12",
@@ -1611,7 +1611,7 @@
   "raison": "Rice News (30/11) + News-Medical + EurekAlert (Science Advances, 10.1126/sciadv.aek1093) : l’orientation cristalline concerne la réponse à la déformation, la chaleur est captée par des éléments orientés autrement",
   "avant": "La chaleur est repérée par la résistance du silicium, qui dépend de l’orientation de ses atomes.",
   "apres": "Le silicium réagit différemment selon son orientation par rapport à ses cristaux : certains éléments sont placés pour réagir surtout à la déformation, d’autres surtout à la chaleur.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-12",
@@ -1619,7 +1619,7 @@
   "raison": "Rice News (30/11) + News-Medical + EurekAlert (Science Advances, 10.1126/sciadv.aek1093) : « all three sensing channels »",
   "avant": "Objets reconnus, avec signaux électriques séparés",
   "apres": "Objets reconnus avec les trois signaux séparés",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-12",
@@ -1627,7 +1627,7 @@
   "raison": "Rice News (30/11) + News-Medical + EurekAlert (Science Advances, 10.1126/sciadv.aek1093) : « a single mixed sensing signal »",
   "avant": "Objets reconnus, avec signaux confondus",
   "apres": "Objets reconnus avec un seul signal mélangé",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-12",
@@ -1635,7 +1635,7 @@
   "raison": "Rice News (30/11) + News-Medical + EurekAlert (Science Advances, 10.1126/sciadv.aek1093) : liste des huit objets",
   "avant": "L’équipe a testé la reconnaissance sur huit stimuli, dont un doigt, une éponge et une gomme,",
   "apres": "L’équipe a testé la reconnaissance sur huit objets, dont un doigt, une éponge, une gomme et des plaques de métal chaudes ou froides,",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-12",
@@ -1643,7 +1643,7 @@
   "raison": "Rice News (30/11) + News-Medical + EurekAlert (Science Advances, 10.1126/sciadv.aek1093)",
   "avant": "Elle a comparé deux versions : avec des signaux séparés, puis avec des signaux confondus.",
   "apres": "Elle a comparé deux versions : avec les trois signaux séparés, puis avec un seul signal mélangé.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-12",
@@ -1651,7 +1651,7 @@
   "raison": "Rice News (30/11) + News-Medical + EurekAlert (Science Advances, 10.1126/sciadv.aek1093) : aucune « première application » nommée",
   "avant": "les premières applications visées sont médicales ou prothétiques.",
   "apres": "les usages envisagés vont des robots souples aux prothèses et aux capteurs de santé portés sur soi.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-12",
@@ -1659,7 +1659,7 @@
   "raison": "Archaeology Magazine (27/11) + Ancient Origins + Gizmodo + Archaeology.org + The Debrief (Antiquity, 26/11) : traces trouvées, décoration non affirmée",
   "avant": "puis les ont décorées de cinabre, un pigment rouge à base de mercure, et peut-être d'un vernis noir.",
   "apres": "Des traces de cinabre, un pigment rouge à base de mercure, restent sur des écailles, avec une couche noire qui pourrait être de la laque.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-12",
@@ -1667,7 +1667,7 @@
   "raison": "Archaeology Magazine (27/11) + Ancient Origins + Gizmodo + Archaeology.org + The Debrief (Antiquity, 26/11) : estimation prudente (« might have kept a small workshop busy »)",
   "avant": "Selon l'étude, une petite équipe aurait mis un an ou plus pour la finir.",
   "apres": "Selon l'étude, un petit atelier aurait pu y consacrer un an ou plus.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-12",
@@ -1675,7 +1675,7 @@
   "raison": "Archaeology Magazine (27/11) + Ancient Origins + Gizmodo + Archaeology.org + The Debrief (Antiquity, 26/11) : radiographie, fluorescence X, microscope électronique à balayage",
   "avant": "Les chercheurs l'ont examinée aux rayons X et au microscope puissant.",
   "apres": "Les chercheurs ont analysé les écailles aux rayons X et au microscope électronique.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-12",
@@ -1683,7 +1683,7 @@
   "raison": "Archaeology Magazine (27/11) + Ancient Origins + Gizmodo + Archaeology.org + The Debrief (Antiquity, 26/11) : « Li » non présentée",
   "avant": "Li rappelle que le bronze restait essentiel",
   "apres": "Xiuzhen Li, coautrice de l'étude, rappelle que le bronze restait essentiel",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-12",
@@ -1691,7 +1691,7 @@
   "raison": "Préprint arXiv 2508.12305 (Wits, Forbes) ; version Nature Communications illisible : clarté seulement, sens conservé : titre jargonneux",
   "avant": "Physique : la lumière topologique traverse un milieu aléatoire sans correction",
   "apres": "Physique : un motif de lumière garde son message à travers des milieux brouillés",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-12",
@@ -1699,7 +1699,7 @@
   "raison": "Préprint arXiv 2508.12305 (Wits, Forbes) ; version Nature Communications illisible : clarté seulement, sens conservé",
   "avant": "Des chercheurs font passer une lumière structurée à travers des milieux brouillés sans la corriger.",
   "apres": "Des chercheurs font passer un faisceau dont la polarisation dessine un motif, un « skyrmion optique », à travers des milieux qui brouillent la lumière, et lisent encore son message sans rien corriger.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-12",
@@ -1707,7 +1707,7 @@
   "raison": "Préprint arXiv 2508.12305 (Wits, Forbes) ; version Nature Communications illisible : clarté seulement, sens conservé : jargon",
   "avant": "Les tests portent sur des masques numériques, des milieux biréfringents, du tissu biologique et des matériaux fortement diffusants.",
   "apres": "Les tests portent sur des brouillages simulés sur ordinateur, des matériaux qui modifient la polarisation, des échantillons biologiques et des matériaux très diffusants.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-12",
@@ -1715,7 +1715,7 @@
   "raison": "Préprint arXiv 2508.12305 (Wits, Forbes) ; version Nature Communications illisible : clarté seulement, sens conservé : jargon",
   "avant": "Les inhomogénéités d'indice de réfraction déforment la structure spatiale de la lumière par diffusions multiples.",
   "apres": "Dans un milieu irrégulier, la lumière est déviée de nombreuses fois et la forme du faisceau se brouille.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-12",
@@ -1723,7 +1723,7 @@
   "raison": "Préprint arXiv 2508.12305 (Wits, Forbes) ; version Nature Communications illisible : clarté seulement, sens conservé : nombre d'enroulement (« skyrmion or wrapping number »)",
   "avant": "Les skyrmions optiques, structures topologiques de la lumière, gardent néanmoins leur information malgré ces déformations.",
   "apres": "Mais le motif de polarisation d'un skyrmion s'enroule un nombre entier de fois, et ce nombre ne change pas quand le faisceau se déforme : l'information qu'il porte survit.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-12",
@@ -1731,7 +1731,7 @@
   "raison": "Préprint arXiv 2508.12305 (Wits, Forbes) ; version Nature Communications illisible : clarté seulement, sens conservé : limite sur l'épaisseur absente de l'étude ; limites réelles : « degradation of the higher order topological structures », « which complex random media satisfy this condition is yet unknown »",
   "avant": "Les essais portent sur des milieux minces et des matériaux de laboratoire ; la robustesse à des milieux plus épais n'est pas établie.",
   "apres": "Quand le brouillage devient très fort, les motifs les plus complexes commencent à se dégrader ; on ne sait pas encore quels milieux réels respectent les conditions de la méthode.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-12",
@@ -1739,7 +1739,7 @@
   "raison": "Clarté (source The Decoder illisible ; sens conservé) : jargon",
   "avant": "en jetons comme le texte,",
   "apres": "découpé en petits morceaux (des « jetons ») comme le texte,",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-12",
@@ -1747,7 +1747,7 @@
   "raison": "Clarté (source The Decoder illisible ; sens conservé)",
   "avant": "Artificial Analysis y voit une mauvaise habitude pour une IA, les suppositions fausses étant plus assurées.",
   "apres": "Pour Artificial Analysis, c'est une mauvaise habitude : le modèle devine avec assurance au lieu d'admettre qu'il ne sait pas.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-12",
@@ -1755,6 +1755,6 @@
   "raison": "Clarté (source The Decoder illisible ; sens conservé)",
   "avant": "Artificial Analysis n'a pas couvert les tâches les plus longues possibles, faute de délais assez longs.",
   "apres": "Les tests d'Artificial Analysis n'ont pas laissé au modèle assez de temps pour mesurer les tâches les plus longues.",
-  "fait": false
+  "fait": true
  }
 ]
