@@ -1467,7 +1467,7 @@
   "raison": "FDA, communiqué du 11/12/2026 (fda.gov) + NeurologyLive (04/08/2026) : « generally develops in infancy or early childhood »",
   "avant": "qui touche surtout les nourrissons",
   "apres": "qui apparaît en général chez le nourrisson ou le jeune enfant",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-12",
@@ -1475,7 +1475,7 @@
   "raison": "FDA, communiqué du 11/12/2026 (fda.gov) + NeurologyLive (04/08/2026) : « blocks an enzyme that normally suppresses PDC activity » ; « l'enzyme défectueuse » n'était pas nommée et « retrouvent leur production » exagérait",
   "avant": "L'enzyme défectueuse ne fait pas son travail, si bien que le cerveau et les nerfs manquent d'énergie. Kindosys bloque une autre enzyme, qui freine normalement cette activité, et les cellules retrouvent leur production d'énergie.",
   "apres": "Dans cette maladie, le complexe d'enzymes qui transforme le sucre en énergie (la pyruvate déshydrogénase) fonctionne mal, si bien que le cerveau et les nerfs manquent d'énergie. Kindosys bloque une autre enzyme qui freine normalement ce complexe, ce qui relance son activité.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-12",
@@ -1483,7 +1483,7 @@
   "raison": "FDA, communiqué du 11/12/2026 (fda.gov) + NeurologyLive (04/08/2026) : test pour savoir « how their body processes the drug » (clarté)",
   "avant": "Un test génétique est recommandé avant traitement, car il change la posologie.",
   "apres": "Un test génétique, qui montre comment le corps élimine le médicament, est recommandé avant traitement pour ajuster la dose.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-12",
@@ -1491,7 +1491,7 @@
   "raison": "question ambiguë (« pour qui » = patients ?) alors que la réponse nomme l'entreprise",
   "avant": "Comment se prend le médicament, et pour qui a-t-il été approuvé ?",
   "apres": "Comment se prend le médicament, et qui le commercialise ?",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-12",
@@ -1499,7 +1499,7 @@
   "raison": "FDA, communiqué du 11/12/2026 (fda.gov) + NeurologyLive (04/08/2026) : Fast Track, Priority Review, Orphan Drug, Rare Pediatric Disease (clarté)",
   "avant": "La FDA l'a approuvé pour la société Saol Therapeutics Inc., et il a reçu plusieurs désignations destinées à accélérer son examen.",
   "apres": "L'autorisation a été accordée à l'entreprise Saol Therapeutics. Le médicament a bénéficié de procédures accélérées, dont un examen prioritaire.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-12",
@@ -1507,7 +1507,7 @@
   "raison": "FDA, communiqué du 11/12/2026 (fda.gov) + NeurologyLive (04/08/2026) : « Animal studies have shown adverse effects on fetal development »",
   "avant": "Les effets pendant la grossesse ne sont connus que par des études menées chez l'animal.",
   "apres": "Chez l'animal, le médicament a nui au développement du fœtus ; aucune donnée chez la femme enceinte n'est citée.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-12",
@@ -1515,7 +1515,7 @@
   "raison": "The Next Web (11/12) + explainx.ai (11/12), billet DeepMind cité par les deux : « large synthetic network with 15 switches » (ce n'est pas un réseau de 15 interrupteurs)",
   "avant": "en simulation sur un autre réseau synthétique de 15 interrupteurs",
   "apres": "en simulation sur un grand réseau synthétique, en pilotant 15 interrupteurs",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-12",
@@ -1523,7 +1523,7 @@
   "raison": "The Next Web (11/12) + explainx.ai (11/12), billet DeepMind cité par les deux : même raison",
   "avant": "réduit les surcharges de 21 % sur un réseau de 15 interrupteurs",
   "apres": "réduit les surcharges de 21 % en pilotant 15 interrupteurs",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-12",
@@ -1531,7 +1531,7 @@
   "raison": "The Next Web (11/12) + explainx.ai (11/12), billet DeepMind cité par les deux : « more than $17B in 2025, DeepMind says »",
   "avant": "Coût des congestions du réseau américain en 2025",
   "apres": "Coût des congestions du réseau américain en 2025, selon DeepMind (plus de 17 milliards)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-12",
@@ -1539,7 +1539,7 @@
   "raison": "arXiv 2606.21361 (Valentino et al., A&A) + communiqués ESO et DTU (EurekAlert, 10/12) : citation exacte « should not have had time to grow and then shut down so early » ; Valentino est le premier auteur",
   "avant": "Une galaxie aussi massive ne devrait pas avoir eu le temps de grandir, selon Francesco Valentino, astronome de l'équipe.",
   "apres": "Une galaxie aussi massive n'aurait pas dû avoir le temps de grandir puis de s'éteindre si tôt, selon Francesco Valentino, qui dirige l'étude.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-12",
@@ -1547,7 +1547,7 @@
   "raison": "arXiv 2606.21361 (Valentino et al., A&A) + communiqués ESO et DTU (EurekAlert, 10/12) : « ≈10x more gas-poor than typical star-forming galaxies at fixed redshift, stellar mass »",
   "avant": "Gaz moléculaire par rapport aux galaxies typiques qui forment encore des étoiles à la même époque",
   "apres": "Part de gaz, comparée aux galaxies de même masse qui forment encore des étoiles à la même époque",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-12",
@@ -1555,7 +1555,7 @@
   "raison": "arXiv 2606.21361 (Valentino et al., A&A) + communiqués ESO et DTU (EurekAlert, 10/12) : rayon effectif 8 ± 3 kpc ; ESO : « some 40 times farther out than the galaxy's stars »",
   "avant": "Distance atteinte par le gaz autour de la galaxie",
   "apres": "Rayon du nuage de gaz autour de la galaxie, environ 40 fois l'étendue de ses étoiles",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-12",
@@ -1563,7 +1563,7 @@
   "raison": "arXiv 2606.21361 (Valentino et al., A&A) + communiqués ESO et DTU (EurekAlert, 10/12) : la raie « independently confirms the spectroscopic redshift from JWST » (jargon expliqué)",
   "avant": "et ALMA confirme le décalage vers le rouge mesuré par James Webb.",
   "apres": "et il confirme la distance de la galaxie mesurée par James Webb.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-12",
@@ -1571,7 +1571,7 @@
   "raison": "Stanford News (11/12) + Interesting Engineering : 500 Wh/kg est une projection de Cho (double « selon » supprimé)",
   "avant": "Selon les chercheurs, la version améliorée pourrait atteindre environ 500 Wh/kg à l'échelle industrielle, contre environ 400 Wh/kg pour le meilleur résultat publié, selon Yukio Cho.",
   "apres": "Selon Yukio Cho, auteur principal, la version améliorée pourrait atteindre environ 500 Wh/kg une fois fabriquée en usine, contre environ 400 Wh/kg pour la meilleure batterie de ce type publiée jusqu'ici.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-12",
@@ -1579,7 +1579,7 @@
   "raison": "Stanford News (11/12) + Interesting Engineering : « assuming real-world production and use conditions » (projection, pas une mesure)",
   "avant": "Dans des conditions réalistes, elle perd 20 % de capacité après 500 cycles",
   "apres": "En supposant des conditions réelles de fabrication et d'usage, elle perdrait 20 % de capacité après 500 cycles",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-12",
@@ -1587,7 +1587,7 @@
   "raison": "Stanford News (11/12) + Interesting Engineering : « charged at the equivalent rate of charging an EV in 60 minutes »",
   "avant": "Les essais de charge ont duré environ 60 minutes.",
   "apres": "Les essais ont été faits à une vitesse de charge équivalant à une recharge de voiture électrique en 60 minutes.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-12",
@@ -1595,6 +1595,6 @@
   "raison": "Stanford News (11/12) + Interesting Engineering : même raison",
   "avant": "Perte de capacité après les cycles de charge, dans des conditions réalistes",
   "apres": "Perte de capacité après 500 cycles de charge, en supposant des conditions réelles d'usage",
-  "fait": false
+  "fait": true
  }
 ]
