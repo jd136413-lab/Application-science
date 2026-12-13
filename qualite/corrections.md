@@ -288,3 +288,11 @@ refusé à la tâche ce soir (voir propositions).
 |---|---|---|
 | Fiches du passage (texte) | 20 corrections de texte via `corrections_texte.json` (peau électronique 7, armure de Qin 4, skyrmions 6, GPT-6.3 Astra 3), appliquées par `corriger-cartes` (run 49007427665, 20 sur 20) | — |
 | Programme | Aucune correction ce soir | — |
+
+## 13/12/2026 · matin (suivi automatique)
+
+| Défaut visé | Correction | Effet mesuré |
+|---|---|---|
+| Fiches et cartes du passage (texte) | 14 corrections via `corrections_texte.json` (yeux bioniques 6, message par la gravité 3, moteur sans aimant 1, plastique isolant 1, cartes Themis 1, Starship 1, Géminides 1), appliquées par `corriger-cartes` (run 49084510841, 14 sur 14, aucune introuvable) | — |
+| Faux doublon du passage : « Vénus, un monde d'eau perdu » écarté comme doublon du plastique isolant, avec pour indices « date, december, share, source, summary » (en-têtes de page ScienceDaily) — 3e cas après le 04/12 et le 09/12 | `doublons.py` : en-têtes de communiqués (Date, Source, Summary, Share, Story, Journal, Reference, Credit, Image…) et mois anglais ajoutés aux mots ignorés. Essai : l'en-tête ScienceDaily ne donne plus que les vrais noms (Massachusetts, Amherst). Aucune ligne de consigne. | à mesurer : « doublons du passage » des 4 prochains journaux |
+| Date d'une limite qui contredit la carte À venir après un report (3e et 4e cas : Themis « 31 décembre 2026 » pour une carte fin 2027, Starship « 31 mars 2027 » pour fin 2027 ; avant : Astra, Vega-C) | `a_venir.py` (`_date_dans_blocs`, appelé par `_changement`) : quand la date d'une carte change, l'ancienne date écrite en toutes lettres dans le résumé à blocs est remplacée par la nouvelle. Gratuit, jamais bloquant. Aucune ligne de consigne. | à mesurer au prochain report |

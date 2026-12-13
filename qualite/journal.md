@@ -1,5 +1,48 @@
 # Journal qualité (un passage par section, le plus récent en haut)
 
+## 13/12/2026 · matin (8h20)
+
+- Run 49081285073 (succès, 15 min) · **4 fiches**, toutes 1★ (1 Sciences : plastique isolant (ScienceDaily) ;
+  3 Technologies : moteur sans aimant ni balais ORNL/BorgWarner (electrive), message à travers un mur par la gravité
+  (Live Science), yeux bioniques « inspirés de la carpe » HKUST (Live Science)), 2 ignorées (« none » : Molmo 3, langage
+  secret d'Anthropic), 3 doublons dont **1 faux doublon** (Vénus, écarté à cause de l'en-tête de page ScienceDaily),
+  0 erreur · en attente : 13 sujets dont le plasma de 19 835 s du tokamak HH70 (3★, toujours illisible), la thérapie
+  CRISPR de Beam (STAT+) et 3 essais de phase 3 en hématologie (Medical Xpress, 403) · fil Technologies plein (3 sujets
+  remis) · À venir : 0 nouvelle carte (7 sur 7 jours), 1 date changée (Themis → fin 2027), 1 source ajoutée
+  (Géminides), 3 cartes sans résumé (sources trop pauvres) · coût **0,0510 $** (normal). Budget de décembre : **1,41 $**
+  sur 2,30 $ (rythme visé à ce jour 0,91 $ : toujours au-dessus, déjà en propositions). Injoignables : BMJ, Copenhague.
+  4 notifications. Image : **0 sur 4**.
+- **Vérification sur les sources (priorité n° 1)** : 4 fiches sur 4 cherchées sur le web puis lues ; **3 recoupées**
+  (moteur : communiqué ORNL/EurekAlert + Charged EVs + communiqué BorgWarner + TechRadar ; gravité : communiqué UQ/
+  EurekAlert + préprint arXiv 2511.16710 ; plastique : UMass + EurekAlert + SciTechDaily), **1 vérifiée sur une source**
+  (yeux bioniques : EurekAlert + page HKUST, même origine ; le mot « carpe » et la comparaison iPhone 18 Pro ne viennent
+  que de Live Science, illisible). 3 cartes À venir vérifiées (Themis, Starship vol 17, Géminides). Repo privé
+  `novastem-suivi` toujours inaccessible (déjà en propositions). **14 corrections de texte** écrites et **appliquées**
+  par `corriger-cartes` (run 49084510841, 14 sur 14, aucune introuvable).
+- Erreurs corrigées (aucune erreur de fond qui oblige à supprimer) : **yeux bioniques** : mécanisme inventé (« moins de
+  corrections gourmandes en énergie », « comme dans les rétines de carpe ») réécrit d'après la source ; « 160 » → « plus
+  de 160 degrés » ; HKUST nommée ; 98,6 % et 99,95 % « dans les conditions de test » ; objectif d'un mégapixel donné
+  comme limite remplacé ; **gravité** : « personne n'avait encore… » absent des sources → « façon entièrement nouvelle
+  de communiquer » ; vrai débit ajouté (1 bit par minute, une heure par mot) ; projection de 500 m rattachée aux
+  capteurs quantiques ; **plastique** : le chiffre de 17 % (baisse de conductivité, premier essai, polyuréthane) enfin
+  expliqué ; **moteur** : comparaison de taille = même moteur à balais (92-95 %, 9 demandes de brevet et 15 % confirmés
+  par BorgWarner ; BMW, Renault, Valeo : connaissances générales, exacts) ; **cartes** : dates des limites Themis et
+  Starship périmées, réponse « pourquoi les Gémeaux » qui ne répondait pas (effet de perspective, astéroïde Phaéton).
+- Fiches (notées telles que publiées, avant correction) : moyenne **7,75/10** (8,25 · 8,25 · 7,5 · 7), contre 7,25 hier
+  soir ; moyenne glissante sur 6 passages : **7,53** (Exactitude 2,12 · Clarté 1,45 · Questions 1,32 · Chiffres 0,73 ·
+  Limites 0,59 · Économie 0,89 · Titre 0,43). Meilleures : moteur et gravité (8,25). Moins bonne : yeux bioniques (7 :
+  détails non sourcés, limites faibles).
+- Défauts : **détails non sourcés** (yeux, gravité : récurrent, déjà en propositions) ; **sujets anciens** repris par un
+  média en décembre (plastique de mai, yeux d'août : récurrent, décision de Maxime attendue) ; **limites faibles**
+  (objectif ou projection donnés comme limite, une seule limite générale : moteur) ; plastique sans « En chiffres ».
+  Équilibre : 3 Technologies sur 4, aucune santé (3 essais d'hématologie bloqués en 403). Étoiles cohérentes (1★
+  partout, sujets modestes). Toujours deux cartes Starship au même titre.
+- Taille des consignes : inchangée (21 023 · 3 364 · 4 472 · 1 215 car.) ; croissance nette 0.
+- Fait : 14 corrections de texte ; **2 corrections mineures du programme** (faux doublons : en-têtes ScienceDaily et
+  mois anglais ignorés ; À venir : la date écrite dans le résumé suit un changement de date), vérification verte
+  (« 2 issues found »), fusion squash ; la branche `verif/qualite-2026-12-13` n'a pas pu être supprimée (suppression
+  refusée par le proxy) ; 5 propositions mises à jour.
+
 ## 12/12/2026 · soir (18h20)
 
 - Run 49003125998 (succès, 17 min) · **4 fiches** (2 Sciences : armure de fer du mausolée de Qin (Live Science) 2★,

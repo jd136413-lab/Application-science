@@ -42,6 +42,8 @@
   filtre (`doublons.py`). Rien à décider ; on surveille les « doublons du passage » des prochains journaux.
 
 - **nouveau (09/12 matin)** — **Deux cartes À venir au même titre** : « Starship : la plus grande fusée du monde repart en
+  **13/12 matin** : toujours deux cartes « Starship : la plus grande fusée du monde repart en test » (vol 17 avec résumé,
+  fin 2027 ; l'autre sans résumé, fin 2026). Toujours à décider.
   test » désigne à la fois le vol du 16/12 (Starbase, Texas) et un vol estimé au 31/03/2027 (Cap Canaveral, Floride). Ce
   sont deux lancements différents, mais côte à côte dans l'app on croira à un doublon. Idée gratuite (programme, sans
   ligne de consigne) : quand une nouvelle carte a exactement le titre d'une carte existante, ajouter le lieu ou le mois
@@ -69,6 +71,8 @@
   intérêt à un encadré de 2 chiffres, comme les fiches.
 
 - **nouveau (07/12 soir)** — **Détails non sourcés ou mal traduits** (récurrent : 07/12 matin Futura et Wired, 07/12 soir
+  **13/12 matin** : encore 2 fiches (yeux bioniques : « comme dans les rétines de carpe », « moins de corrections
+  gourmandes en énergie » ; message par la gravité : « personne n'avait encore envoyé de message ainsi »), corrigés.
   InsideEVs) : « moteur V6 à gaz » (traduction littérale de *gas* = essence), « code reçu sur leur téléphone », vitesse
   d'origine, effet « plus fréquent » inversé (constipation, retatrutide). Idée gratuite et courte (pas de ligne de
   consigne) : ajouter « à gaz » / « au gaz » (moteur) à la liste des faux amis signalés au relecteur ; et, pour les
@@ -84,6 +88,9 @@
   corrections appliquées ce matin). Plus rien à faire.
 
 - **nouveau (05/12 soir, mis à jour 09/12 soir : RÉCURRENT, alerte posée puis complétée)** — **Sujets anciens présentés comme des actualités** :
+  **13/12 matin : 2 fiches sur 4** (plastique isolant : Materials Horizons du 18/05/2026, repris par ScienceDaily le
+  09/12 ; yeux bioniques : Nature Materials du 17/08/2026, repris par Live Science). La décision de Maxime (écarter
+  ou dater) reste attendue.
   **09/12 soir : 5e passage** (inflammation UCL : Nature Communications du 16/01/2026, republiée par ScienceDaily le
   02/12). L'alerte de ce matin ne lit qu'une année passée ; complétée en autonomie par l'année du DOI Nature.
   **09/12 matin : 4e passage** (panneau à eau du MIT : Nature Water, juin 2025, republié par Les Numériques). **Fait en
@@ -220,6 +227,10 @@
   courts : excentricité, spin, mouvement propre, F1, MoE…) apparaît sans parenthèse ni « c'est-à-dire ». À essayer si le
   défaut revient au prochain passage.
 - **nouveau (04/12 matin)** — **Faux doublons dans le contrôle du passage** : ce matin, 2 articles sans aucun rapport
+  **13/12 matin : 3e cas** : « Vénus a peut-être été un monde d'eau » (ScienceDaily, 1★) écarté comme doublon du
+  plastique isolant, indices « date, december, share, source, summary » (en-tête de page ScienceDaily). **Fait en
+  autonomie** : ces en-têtes et les mois anglais sont ignorés (`doublons.py`). Si un 4e cas arrive, appliquer l'idée
+  ci-dessous (ne compter que les indices présents aussi dans le titre ou le résumé français).
   avec la fiche « wallabies » ont été écartés comme « doublon du passage » (un drone militaire Boeing et « Une vieille
   arme contre le paludisme pourrait à nouveau marcher », pré-noté 2★, Science News). Probable cause : les mots anglais à
   majuscule (débuts de phrase, mentions de crédit photo) comptent comme « indices rares », car la rareté est mesurée sur
@@ -254,6 +265,9 @@
   « fin décembre 2026 » (petit filtre dans `a_venir_blocs.py`). Pourrait être la prochaine correction mineure.
 
 - **nouveau (02/12 soir, mis à jour 10/12 matin : 2e cas)** — **Date d'une limite qui contredit la carte** : 10/12 matin,
+  **13/12 matin : 3e et 4e cas** (Themis : « 31 décembre 2026 » alors que la carte dit fin 2027 ; Starship vol 17 :
+  « 31 mars 2027 » pour fin 2027), corrigés à la main. **Fait en autonomie** : `a_venir.py` remplace désormais l'ancienne
+  date écrite dans le résumé quand la date de la carte change. Rien à décider.
   carte Vega-C IRIDE : l'agent a avancé la date du 31/12 au 23/12, mais la limite disait encore « La date du 31 décembre
   2026 n'est qu'une estimation » (corrigé à la main). Cause : quand la date change (`a_venir.py`, `_changement`), le
   résumé à blocs n'est pas touché. Idée gratuite : à chaque changement de date, remplacer dans les blocs l'ancienne date
