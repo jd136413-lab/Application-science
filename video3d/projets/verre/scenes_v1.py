@@ -158,21 +158,32 @@ def p3(s, D):
         # zoom dans le verre : les molécules grouillent et se multiplient
         z = mix(1.0, 2.6, doux(prog(s, 0, cut * 0.5)))
         c = camera(verre(270, 560, 300, 0.8, vague=s * 6), z, 270, 420)
-        k = prog(s, cut * 0.35, cut)
+        k = prog(s, cut * 0.3, cut)
         r = random.Random(4)
-        n = int(100 * k)
-        for i in range(n):
-            x, y = r.uniform(40, 500), r.uniform(290, 570)
-            c += molecule(x + 6 * math.sin(s * 3 + i), y + 6 * math.cos(s * 2.5 + i), 9 if i < 20 else 6, s * 80 + i * 40)
-        c += groupe(gros(0, 0, T["mol"], 24 if LANGUE == "fr" else 34, "#fff") + gros(0, 34, T["mol_u"], 20, CYAN),
+        n = int(70 * k)
+        mols = []
+        for i in range(70):
+            x, y, zz = r.uniform(30, 510), r.uniform(240, 600), r.uniform(-150, 500)
+            if i < n:
+                # chaque molécule arrive en grossissant, puis s'agite (agitation thermique)
+                e = pop(s, cut * 0.3 + i / 70 * cut * 0.7, 0.25)
+                mols.append((x + 7 * math.sin(s * 3 + i), y + 7 * math.cos(s * 2.5 + i), zz, 19 * e, 100 + i, "#e8413c"))
+        mols.sort(key=lambda m: -m[2])
+        c += molecules_eau3d(mols, s) if mols else ""
+        c += groupe('<rect x="-235" y="-40" width="470" height="92" rx="22" fill="#0b0e26" opacity="0.82"/>'
+                    + gros(0, 0, T["mol"], 24 if LANGUE == "fr" else 34, "#fff") + gros(0, 34, T["mol_u"], 20, CYAN),
                     270, 330, pop(s, cut * 0.45, 0.35))
         return ouvrir("#0e1a3a", "#1d2f5c", 0, 3, s) + c + fin()
     u = s - cut
     pen = sortie(prog(u, 0.2, 1.0))
-    gauche = verre(0, 0, 60, 0.8) + molecule(26, -70, 9, s * 60)
+    gauche = verre(0, 0, 60, 0.8)
     droite = vagues(0, s, EAU_F, 3, 20, 30, 0).replace("polygon", "polygon transform=\"translate(-40,-20) scale(0.15)\"") + \
         '<path d="M-36 -6 Q -18 -22 0 -6 T 36 -6" stroke="#57B8FF" stroke-width="6" fill="none"/>'
     c = groupe(balance(0, 0, pen, gauche, droite), 270, 380, 1.25)
+    # la molécule au-dessus du plateau de gauche, en 3D (suit l'inclinaison de la balance)
+    a = math.radians(-12 * pen)
+    gx, gy = 270 - math.cos(a) * 130 * 1.25, 380 - math.sin(a) * 130 * 1.25
+    c += molecules_eau3d([(gx + 32, gy - 20, 0, 12, 7, "#e8413c")], s)
     c += etiq(115, 560, T["molecules_verre"], s, cut + 0.3, JAUNE, 18) + etiq(425, 560, T["verres_ocean"], s, cut + 0.3, CYAN, 18)
     c += groupe(gros(0, 0, T["x1600"], 64, ORANGE), 270, 290, pop(u, D * 0.25, 0.4) * zoom_coup(u, D * 0.3, 0.1))
     c += eclat(s, cut + D * 0.25, 270, 280, 130, ORANGE)
@@ -213,7 +224,7 @@ def p5(s, D):
     """« Puis remplis un verre n'importe où sur Terre : il contiendra environ 1 500 molécules du tien. »"""
     cut = D * 0.45
     if s < cut:
-        c = terre(270, 430, 150, rot=s * 40)
+        c = terre3d(270, 430, 150, s, tourne=20, depart=-30, nuages=0.7, villes=0.0, lumiere=(-0.8, -0.5, -0.9))
         r = random.Random(9)
         for i in range(8):
             a = r.uniform(0, 2 * math.pi)

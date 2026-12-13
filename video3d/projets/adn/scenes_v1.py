@@ -82,7 +82,7 @@ def spirale_fil(cx, cy, avance, s, tours=3.0, r0=10, r1=150):
         t = i / 180 * tours * 2 * math.pi
         r = r0 + (r1 - r0) * i / 180
         pts.append((cx + r * math.cos(t + s * 0.6), cy + r * math.sin(t + s * 0.6)))
-    return helice(pts, s, 4)
+    return adn3d(pts[::2], s, 7.0, tour=1.1)
 
 
 # ----------------------------------------------------------------------------- plans
@@ -97,9 +97,10 @@ def p1(s, D):
     u = s - cut
     # le fil tendu à côté de la mascotte : plus grand qu'elle
     h = 330 * sortie(prog(u, 0, 0.5))
-    pts = [(330, 580 - k * h / 60) for k in range(61)]
+    n = max(2, int(41 * h / 330))
+    pts = [(330, 580 - k * 330 / 40) for k in range(n)]
     c = mascotte(200, 580, 1.0, s, regard=(1, -1), humeur="surpris")
-    c += helice(pts, s, 5)
+    c += adn3d(pts, s, 15.0, tour=0.5, vitesse=2.0) if n > 1 else ""
     c += f'<line x1="380" y1="580" x2="380" y2="{580 - h:.1f}" stroke="{JAUNE}" stroke-width="3"/>'
     c += groupe(gros(0, 0, T["m2"], 48, JAUNE), 430, 420, pop(u, 0.35, 0.35))
     c = camera(c, zoom_coup(u, 0.0, 0.07), 270, 450)
@@ -173,12 +174,14 @@ def p5(s, D):
     av = doux(prog(s, 0.2, D))
     dx = -1900 * av
     c = ""
-    c += terre(90 + dx, 430, 40, rot=s * 20) + etiq(90 + dx, 495, T["terre"], s, 0, "#fff", 16)
-    c += (f'<circle cx="{820 + dx:.1f}" cy="430" r="55" fill="#d9a066"/><rect x="{765 + dx:.1f}" y="415" width="110" height="10" fill="#b97a45"/>'
-          + etiq(820 + dx, 510, T["jupiter"], s, 0, "#fff", 16))
-    c += f'<circle cx="{1600 + dx:.1f}" cy="430" r="34" fill="#4f7bff"/>' + etiq(1600 + dx, 490, T["neptune"], s, 0, "#fff", 16)
-    pts = [(x, 430 + 6 * math.sin(x / 40)) for x in range(int(130 + dx), 300, 8)]
-    c += helice(pts, s, 4) if len(pts) > 2 else ""
+    if -80 < 90 + dx < 620:
+        c += terre3d(90 + dx, 430, 40, s, tourne=20, nuages=0.6, villes=0.5, lumiere=(-1, -0.3, -0.5)) + etiq(90 + dx, 495, T["terre"], s, 0, "#fff", 16)
+    if -100 < 820 + dx < 650:
+        c += planete3d(820 + dx, 430, 58, s, "jupiter") + etiq(820 + dx, 512, T["jupiter"], s, 0, "#fff", 16)
+    if -80 < 1600 + dx < 620:
+        c += planete3d(1600 + dx, 430, 36, s, "neptune") + etiq(1600 + dx, 492, T["neptune"], s, 0, "#fff", 16)
+    pts = [(x, 430 + 6 * math.sin((x - dx) / 40)) for x in range(int(max(-20, 130 + dx)), 300, 12)]
+    c += adn3d(pts, s, 6.0, tour=0.9) if len(pts) > 2 else ""
     km = sortie(prog(s, 0.2, D))
     c += groupe(gros(0, 0, T["km"], 34, JAUNE), 270, 320, pop(s, 0.2, 0.3))
     c += f'<rect x="120" y="345" width="{300 * km:.1f}" height="8" rx="4" fill="{JAUNE}"/>'
@@ -190,15 +193,17 @@ def p6(s, D):
     Dv = max(1.0, D - QUEUE_BANDEAU)
     cut = Dv * 0.5
     if s < cut:
-        pts = [(x, 430 + 6 * math.sin(x / 40)) for x in range(0, 300, 8)]
-        c = helice(pts, s, 4) + pluton(360, 430, 70)
+        pts = [(x, 430 + 6 * math.sin(x / 40)) for x in range(-20, 300, 12)]
+        c = adn3d(pts, s, 6.0, tour=0.9) + planete3d(360, 430, 70, s, "pluton", tourne=10)
+        # le « cœur » clair de Pluton, posé en douceur sur la sphère
+        c += (f'<path d="M352 470 C 318 446 324 404 350 414 C 360 396 396 402 388 432 C 384 450 366 462 352 470 Z" '
+              f'fill="#f6ead8" opacity="0.55" filter="url(#flou)"/>')
         c += groupe(gros(0, 0, T["pluton"], 46, "#f3e6d0"), 360, 330, pop(s, 0.1, 0.35))
         c += eclat(s, 0.1, 360, 430, 120, "#f3e6d0")
         return ouvrir("#05061a", "#120c2e", 140, 6, s) + c + fin()
     u = s - cut
     # retour à la mascotte : le fil revient s'enrouler en elle (boucle avec le début)
-    c = mascotte(270, 600, 1.15, s, regard=(0, 0), humeur="content")
-    c += spirale_fil(270, 420, 0.6, s, r1=110)
+    c = spirale_fil(270, 470, 0.75, s, r0=70, r1=175) + mascotte(270, 600, 1.15, s, regard=(0, 0), humeur="content")
     if s < Dv:
         c += groupe(gros(0, 0, T["toi"], 36, JAUNE), 270, 300, pop(u, 0.3, 0.35))
     c = camera(c, mix(0.7, 1.0, sortie(prog(u, 0, 0.8))), 270, 450)

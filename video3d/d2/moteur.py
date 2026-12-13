@@ -43,7 +43,11 @@ def en_png(svg: str, chemin: str, largeur: int):
 
 def _une_image(args):
     plan, i, s, D, chemin = args
-    en_png(PLANS[plan](s, D), chemin, LARGEUR)
+    svg = PLANS[plan](s, D)
+    en_png(svg, chemin, LARGEUR)
+    if "<!--fx" in svg:                  # effets de cinéma demandés par la scène (halo, reflets, chocs…)
+        import postfx
+        postfx.traiter_fichier(chemin, svg)
     return i
 
 
@@ -58,6 +62,7 @@ def main():
     a.add_argument("--plans", default="", help="liste de plans à dessiner (p1,p3…), tous par défaut")
     x = a.parse_args()
     LARGEUR = x.largeur
+    os.environ["R3D_LARGEUR"] = str(LARGEUR)      # le moteur 3D calcule ses images à la bonne finesse
     PLANS = charger(x.projet)
     calage = json.load(open(x.calage))
     ips = calage["ips"]

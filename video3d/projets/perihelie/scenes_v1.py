@@ -31,16 +31,41 @@ exec(open(os.path.join(_COMMUN, "fin_novastem.py"), encoding="utf-8").read())
 
 
 # ----------------------------------------------------------------------------- décors
+def projette(wx, wy, wz, recul=1000.0):
+    """Point 3D (unités de scène, z = profondeur) → position à l'écran et facteur de taille."""
+    k = recul / (recul + wz)
+    return 270 + (wx - 270) * k, 480 + (wy - 480) * k, k
+
+
+SOL = (-30.0, 430.0)          # Soleil (à gauche, en partie hors de l'écran)
+R_ORB, INCL_ORB = 330.0, 16.0  # rayon de l'orbite, inclinaison de la vue
+
+
+def orbite(theta):
+    t = math.radians(theta)
+    wx = SOL[0] + R_ORB * math.cos(t)
+    wy = SOL[1] + R_ORB * math.sin(t) * math.sin(math.radians(INCL_ORB))
+    wz = -R_ORB * math.sin(t) * math.cos(math.radians(INCL_ORB))
+    return wx, wy, wz
+
+
 def espace_soleil_terre(s, avance=0.0, zoom=1.0):
-    """Le Soleil géant à gauche, la Terre qui file sur son orbite au plus près (image d'accroche et de fin)."""
-    c = soleil(-70, 430, 165, s)
-    # orbite (arc d'ellipse) et Terre qui avance dessus, juste au bord du Soleil
-    c += ('<ellipse cx="345" cy="430" rx="200" ry="150" fill="none" stroke="#ffffff" stroke-opacity="0.35" '
-          'stroke-width="2.5" stroke-dasharray="7 9"/>')
-    a = math.radians(205 - 50 * avance)
-    ex, ey = 345 + 200 * math.cos(a), 430 + 150 * math.sin(a)
-    c += terre(ex, ey, 36, rot=s * 30)
-    c += f'<circle cx="{ex:.1f}" cy="{ey:.1f}" r="{52 + 4 * math.sin(s * 5):.1f}" fill="none" stroke="{JAUNE}" stroke-width="3"/>' 
+    """Le Soleil géant (3D) à gauche, la Terre (3D) qui arrive au plus près sur son orbite en perspective :
+    image d'accroche et de fin."""
+    def trace(a0, a1):
+        pts = [projette(*orbite(a)) for a in range(a0, a1 + 1, 3)]
+        return (f'<polyline points="{" ".join(f"{x:.1f},{y:.1f}" for x, y, _ in pts)}" fill="none" stroke="#fff" '
+                f'stroke-opacity="0.38" stroke-width="2.5" stroke-dasharray="7 9" stroke-dashoffset="{-s * 14:.1f}"/>')
+    c = trace(-180, 0)                                   # moitié de l'orbite derrière le Soleil
+    c += soleil3d(SOL[0], SOL[1], 185, s, reflet=0.75)
+    c += trace(0, 180)                                   # moitié devant
+    th = mix(-25, 32, avance)
+    wx, wy, wz = orbite(th)
+    ex, ey, k = projette(wx, wy, wz)
+    # la lumière vient du Soleil : direction Terre → Soleil
+    lx, ly, lz = SOL[0] - wx, SOL[1] - wy, 0 - wz
+    c += terre3d(ex, ey, 40 * k, s, tourne=18, depart=60, lumiere=(lx, ly, lz), nuages=0.7, villes=1.0)
+    c += f'<circle cx="{ex:.1f}" cy="{ey:.1f}" r="{(58 + 4 * math.sin(s * 5)) * k:.1f}" fill="none" stroke="{JAUNE}" stroke-width="3"/>'
     return camera(c, zoom, 200, 430)
 
 
@@ -48,6 +73,30 @@ def sol_neige(teinte="#b9c7ea"):
     """Neige bleutée (assez sombre pour que les sous-titres blancs restent lisibles)."""
     return (f'<path d="M0 560 Q 120 540 250 556 T 540 548 L 540 960 L 0 960 Z" fill="{teinte}"/>'
             '<path d="M0 590 Q 140 575 300 588 T 540 580 L 540 960 L 0 960 Z" fill="#7d90c4"/>')
+
+
+def voie_lactee(s, dy=0.0):
+    """Bande laiteuse en diagonale : nuages très doux + poussière d'étoiles (positions fixes)."""
+    r = random.Random(42)
+    c = ""
+    for i in range(9):
+        t = i / 8
+        x, y = mix(-40, 600, t), mix(520, 40, t) + dy * 0.3
+        c += (f'<ellipse cx="{x:.0f}" cy="{y:.0f}" rx="{r.uniform(70, 110):.0f}" ry="{r.uniform(30, 50):.0f}" '
+              f'transform="rotate(-37 {x:.0f} {y:.0f})" fill="{"#6c5ca8" if i % 2 else "#4b6bb0"}" opacity="0.16" filter="url(#lueur)"/>')
+    for i in range(160):
+        t = r.random()
+        x, y = mix(-40, 600, t) + r.gauss(0, 34), mix(520, 40, t) + r.gauss(0, 30) + dy * 0.3
+        c += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r.uniform(0.5, 1.3):.1f}" fill="#fff" opacity="{0.3 + 0.4 * abs(math.sin(s * 2 + i)):.2f}"/>'
+    return c
+
+
+def montagnes(dy=0.0):
+    """Deux plans de montagnes : le plus loin bouge moins (parallaxe quand la caméra monte)."""
+    return (f'<path d="M0 {540 + dy * 0.5:.1f} L 70 {505 + dy * 0.5:.1f} L 150 {530 + dy * 0.5:.1f} L 240 {490 + dy * 0.5:.1f} '
+            f'L 330 {525 + dy * 0.5:.1f} L 420 {498 + dy * 0.5:.1f} L 540 {528 + dy * 0.5:.1f} L 540 960 L 0 960 Z" fill="#161a3c"/>'
+            f'<path d="M0 {580 + dy:.1f} L 60 {560 + dy:.1f} L 110 {572 + dy:.1f} L 170 {548 + dy:.1f} L 230 {566 + dy:.1f} '
+            f'L 300 {552 + dy:.1f} L 360 {570 + dy:.1f} L 430 {556 + dy:.1f} L 540 {574 + dy:.1f} L 540 960 L 0 960 Z" fill="#070916"/>')
 
 
 def paysage_nuit():
@@ -107,9 +156,10 @@ def p1(s, D):
         c += etiq(300, 330, T["proche"], s, 0.25, JAUNE, 26) + eclat(s, 0.0, 160, 430, 90, JAUNE)
         return ouvrir("#0b0f2e", "#1d1446", 90, 1, s) + c + fin()
     u = s - cut
-    c = sol_neige() + flocons(s, 70, 3, 55)
-    c += grelotte(240, 566, 1.15, s)
+    c = neige_profonde(s, 3, couches=(0,)) + sol_neige() + neige_profonde(s, 3, couches=(1,), zone_y=(0, 700))
+    c += grelotte(240, 566, 1.15, s) + souffle(240, 566, 1.15, s)
     c += thermometre(395, 420, "-3 °C", pop(u, 0.45, 0.3))
+    c += neige_profonde(s, 3, couches=(2,))
     c = camera(c, zoom_coup(u, 0.0, 0.08), 270, 480)
     return ouvrir("#22305e", "#4a5d92", 30, 2, s) + c + fin()
 
@@ -117,20 +167,20 @@ def p1(s, D):
 def p2(s, D):
     """« 5 millions de km de moins, sur 147 millions : ça ne change presque rien. »"""
     c = ""
-    y1, y2 = 330, 430
+    y1, y2 = 320, 450
     for k, (y, lab, km, lon, t0) in enumerate(((y1, T["jan"], T["km147"], 290, 0.0), (y2, T["juil"], T["km152"], 300, 0.5))):
         a = sortie(prog(s, t0, t0 + 0.8))
-        c += soleil(48, y, 22, s) if a > 0 else ""
-        c += f'<rect x="78" y="{y - 9}" width="{lon * a:.1f}" height="18" rx="9" fill="{JAUNE if k == 0 else CYAN}"/>'
-        c += terre(88 + lon * a, y, 20, rot=s * 20) if a > 0 else ""
-        c += etiq(90, y - 28, lab, s, t0 + 0.2, "#fff", 18).replace('text-anchor="middle"', 'text-anchor="start"')
-        c += etiq(240, y + 42, km, s, t0 + 0.6, JAUNE if k == 0 else CYAN, 22)
+        c += soleil3d(52, y, 30, s, couronne=0.8) if a > 0 else ""
+        c += f'<rect x="86" y="{y - 9}" width="{lon * a:.1f}" height="18" rx="9" fill="{JAUNE if k == 0 else CYAN}"/>'
+        c += terre3d(96 + lon * a, y, 26, s, tourne=25, depart=k * 90, lumiere=(-1, 0, -0.35), nuages=0.6, villes=0.6) if a > 0 else ""
+        c += etiq(96, y - 34, lab, s, t0 + 0.2, "#fff", 20).replace('text-anchor="middle"', 'text-anchor="start"')
+        c += etiq(240, y + 50, km, s, t0 + 0.6, JAUNE if k == 0 else CYAN, 24)
     # l'écart minuscule entouré, puis « à peine 3 % »
     t3 = D * 0.55
-    c += anneau(388, 380, s, t3, 40)
+    c += anneau(391, 385, s, t3, 80)
     c += groupe(gros(0, 0, T["pct"], 46, "#fff"), 270, 545, pop(s, t3 + 0.25, 0.4))
     c += eclat(s, t3 + 0.25, 270, 530, 120)
-    c += mascotte(70, 940, 0.45, s, regard=(1, -1), humeur="normal")
+    c += mascotte(70, 600, 0.6, s, regard=(1, -1), humeur="normal")
     return ouvrir("#0b0f2e", "#1d1446", 70, 3, s) + c + fin()
 
 
@@ -141,16 +191,24 @@ def p3(s, D):
         # la Terre penchée de 23° sous des rayons parallèles venus de la gauche : chez nous, ils arrivent de biais
         c = "".join(f'<line x1="0" y1="{y}" x2="{220 + 40 * math.sin((y - 300) / 80):.0f}" y2="{y}" stroke="{JAUNE}" '
                     f'stroke-width="3" opacity="0.7" stroke-dasharray="14 10" stroke-dashoffset="{-s * 60:.0f}"/>' for y in range(300, 560, 32))
-        inc = 23 * sortie(prog(s, 0.0, 0.8))
-        c += groupe(terre(0, 0, 110, rot=s * 25) +
-                    '<line x1="0" y1="-150" x2="0" y2="150" stroke="#fff" stroke-width="4" stroke-dasharray="8 6"/>',
-                    330, 430, 1.0, inc)
-        # repère « toi » sur l'hémisphère nord
-        ang = math.radians(-90 + inc - 48)
-        px, py = 330 + 110 * math.cos(ang + math.pi / 2 - math.pi / 2), 430 + 110 * math.sin(ang)
-        c += f'<circle cx="{px:.1f}" cy="{py:.1f}" r="8" fill="{ROUGE}" stroke="#fff" stroke-width="3"/>'
-        c += etiq(px - 30, py - 26, T["toi"], s, 0.9, "#fff", 18)
-        c += etiq(330, 585, "23°", s, 1.0, JAUNE, 26)
+        inc = 23.4 * sortie(prog(s, 0.0, 0.8))
+        R3 = _r3d()
+        rot = R3.rot_z(inc) @ R3.rot_y(-20 + s * 10)
+        cx, cy, r = 330, 430, 115
+        c += terre3d(cx, cy, r, s, tourne=10, depart=-20, incl=inc, lumiere=(-1, 0, -0.12), nuages=0.6, villes=1.0)
+        # axe des pôles : seulement les bouts qui dépassent de la sphère
+        a = math.radians(inc)
+        ux, uy = math.sin(a), -math.cos(a)
+        for sg in (1, -1):
+            c += (f'<line x1="{cx + sg * ux * r * 1.02:.1f}" y1="{cy + sg * uy * r * 1.02:.1f}" x2="{cx + sg * ux * r * 1.38:.1f}" '
+                  f'y2="{cy + sg * uy * r * 1.38:.1f}" stroke="#fff" stroke-width="4" stroke-linecap="round"/>')
+        c += etiq(cx + ux * r * 1.5, cy + uy * r * 1.5 - 8, "N", s, 0.3, "#fff", 18)
+        # repère « toi » (latitude de la France), sur la face visible
+        px, py, vis = point_sur_sphere(cx, cy, r, 46, 25, rot)
+        if vis:
+            c += f'<circle cx="{px:.1f}" cy="{py:.1f}" r="8" fill="{ROUGE}" stroke="#fff" stroke-width="3"/>'
+            c += etiq(px - 34, py - 22, T["toi"], s, 0.9, "#fff", 18)
+        c += etiq(330, 600, "23°", s, 1.0, JAUNE, 26)
         return ouvrir("#0b0f2e", "#1d1446", 60, 4, s) + c + fin()
     u = s - cut
     # la lampe de poche : droite (tache petite et forte) puis penchée (grande et pâle)
@@ -166,20 +224,31 @@ def p3(s, D):
 
 def p4(s, D):
     """Relance : « Mais ce froid a un cadeau : cette nuit, jusqu'à 100 étoiles filantes par heure. Les Quadrantides. »"""
-    c = pluie(s, debut=-0.5, par_s=2.5 + 6 * prog(s, 0, D * 0.6), graine=11, radiant=(300, 120), zone=(0, 120, W, 520))
-    c += paysage_nuit()
+    dy = 60 * (1 - sortie(prog(s, 0, D)))          # la caméra se lève doucement vers le ciel
+    c = voie_lactee(s, dy)
+    c += pluie(s, debut=-2.0, par_s=2.5 + 6 * prog(s, 0, D * 0.6), graine=11, radiant=(300, 120), zone=(0, 120, W, 520))
+    # un bolide (très grosse étoile filante) au moment où le compteur atteint 100
+    tb = D * 0.7
+    ub = (s - tb + 0.15) / 0.9
+    if 0 < ub < 1:
+        c += filante(120, 150, 32, 330, ub, 7.0, id_="bolide")
+        hx = 120 + math.cos(math.radians(32)) * 330 * ub * 1.4
+        hy = 150 + math.sin(math.radians(32)) * 330 * ub * 1.4
+        fx_ajoute(reflets=[[hx, hy, 0.6 * math.sin(math.pi * ub), "#bfe6ff"]])
+    c += montagnes(dy)
     n = int(100 * sortie(prog(s, D * 0.25, D * 0.7)))
     k = pop(s, D * 0.25, 0.35)
     c += groupe(gros(0, 0, f"{n}", 76, "#fff") + gros(0, 40, T["parh"], 26, CYAN), 270, 400, max(0.01, k) * zoom_coup(s, D * 0.7, 0.12))
     c += eclat(s, D * 0.7, 270, 380, 130, CYAN)
-    c += mascotte(110, 935, 0.42, s, regard=(1, -1), humeur="surpris")
+    c += mascotte(90, 568 + dy, 0.55, s, regard=(1, -1), humeur="surpris")
     return ouvrir("#05071a", "#14123a", 160, 6, s) + c + fin()
 
 
 def p5(s, D):
     """« Le pic ne dure que quelques heures : sors avant l'aube, et regarde vers le nord-est. »"""
-    c = pluie(s, debut=-1, par_s=3.0, graine=12, radiant=(330, 200), zone=(120, 150, W, 520))
-    c += paysage_nuit()
+    c = voie_lactee(s, 0)
+    c += pluie(s, debut=-1, par_s=3.0, graine=12, radiant=(330, 200), zone=(120, 150, W, 520))
+    c += montagnes(0)
     t1, t2 = D * 0.32, D * 0.6
     if s < t2:
         c += groupe(horloge(0, 0, 62, 5, 0), 270, 380, pop(s, 0.05, 0.35))
@@ -191,7 +260,7 @@ def p5(s, D):
         c += f'<circle cx="330" cy="200" r="{12 + 3 * math.sin(s * 6):.1f}" fill="none" stroke="{ORANGE}" stroke-width="3"/>'
         c += groupe(fleche(140, 470, 300, 250, ORANGE, 6), 0, 0, 1.0, opacite=pop(u, 0.0, 0.3))
         c += etiq(200, 505, T["ne"], s, t2 + 0.25, ORANGE, 30)
-    c += mascotte(110, 935, 0.42, s, regard=(1, -1), humeur="content")
+    c += mascotte(90, 568, 0.55, s, regard=(1, -1), humeur="content")
     return ouvrir("#05071a", "#14123a", 160, 7, s) + c + fin()
 
 
@@ -201,9 +270,10 @@ def p6(s, D):
     cut = Dv * 0.5
     if s < cut:
         c = pluie(s, debut=-1, par_s=4.0, graine=13, radiant=(300, 120), zone=(0, 120, W, 500))
-        c += sol_neige() + flocons(s, 40, 8, 40, (0, 560))
-        c += grelotte(240, 566, 1.15, s, regard=(0.3, -1))
+        c += sol_neige() + neige_profonde(s, 8, densite=0.6, couches=(0, 1), zone_y=(0, 700))
+        c += grelotte(240, 566, 1.15, s, regard=(0.3, -1)) + souffle(240, 566, 1.15, s)
         c += bulle(360, 300, T["brr"], pop(s, 0.3, 0.3))
+        c += neige_profonde(s, 8, densite=0.6, couches=(2,))
         return ouvrir("#05071a", "#1c2350", 120, 8, s) + c + fin()
     u = s - cut
     # retour à l'image du début : la Terre collée au Soleil (la boucle passe inaperçue)

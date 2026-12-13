@@ -63,8 +63,18 @@ def etoile_neutrons(x, y, r, s, faisceaux=True):
         a = s * 140
         c += (f'<g transform="translate({x},{y}) rotate({a:.1f})">'
               f'<path d="M0 0 L -24 -320 L 24 -320 Z" fill="{NS}" opacity="0.35"/><path d="M0 0 L -24 320 L 24 320 Z" fill="{NS}" opacity="0.35"/></g>')
-    return c + (f'<circle cx="{x}" cy="{y}" r="{r * 2.4:.1f}" fill="{NS}" opacity="0.35" filter="url(#lueur)"/>'
-                f'<circle cx="{x}" cy="{y}" r="{r}" fill="#eaf7ff"/><circle cx="{x - r * 0.3:.1f}" cy="{y - r * 0.3:.1f}" r="{r * 0.4:.1f}" fill="#fff"/>')
+    # halo en dégradé radial (aucun bord visible), puis la boule en vraie 3D qui tourne très vite
+    gid = f"ns{int(x * 7 + y * 13 + r) % 100000}"
+    rh = r * (2.6 if r < 40 else 1.45)            # une grosse étoile garde un halo serré (la ville reste visible)
+    c += (f'<radialGradient id="{gid}" cx="{x:.1f}" cy="{y:.1f}" r="{rh:.1f}" gradientUnits="userSpaceOnUse">'
+          f'<stop offset="{r / rh * 0.95:.2f}" stop-color="{NS}" stop-opacity="0.55"/><stop offset="1" stop-color="{NS}" stop-opacity="0"/></radialGradient>'
+          f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{rh:.1f}" fill="url(#{gid})"/>')
+    if r < 3:
+        return c + f'<circle cx="{x}" cy="{y}" r="{r}" fill="#eaf7ff"/>'
+    R3 = _r3d()
+    sc = R3.Scene3D(temps=s)
+    sc.sphere(x, y, 0, r, "neutrons", rot=R3.rot_x(20) @ R3.rot_y(s * 140))
+    return c + sc.svg()
 
 
 def skyline(y, e=1.0, coul="#1b2245"):
@@ -78,6 +88,17 @@ def skyline(y, e=1.0, coul="#1b2245"):
                 c += f'<rect x="{x + 6:.1f}" y="{y - h + 10 + k * 22:.1f}" width="6" height="8" fill="#ffd96b" opacity="0.7"/>'
         x += w + 4
     return c
+
+
+def sucre3d(x, y, a, s, e=1.0, tourne=14.0):
+    """Morceau de sucre en volume (cube cristallin aux arêtes brillantes), qui tourne doucement."""
+    if e <= 0.01:
+        return ""
+    R3 = _r3d()
+    sc = R3.Scene3D(temps=s, lumiere=(-0.7, -1.0, -0.8))
+    h = a * 0.62 * e
+    sc.boite(x, y, 0, (h, h, h), "sucre", "#ffffff", rot=R3.rot_x(-24) @ R3.rot_y(38 + s * tourne), arete=h * 0.08)
+    return sc.svg()
 
 
 def sucre(x, y, a, e=1.0):
@@ -110,13 +131,23 @@ def p2(s, D):
     c = ""
     if s < t_b:
         r = 120 + 15 * math.sin(s * 9)
-        c += f'<circle cx="270" cy="430" r="{r * 1.4:.1f}" fill="#ff6a3c" opacity="0.4" filter="url(#lueur)"/><circle cx="270" cy="430" r="{r:.1f}" fill="#ff8a4c"/>'
+        c += soleil3d(270, 430, r, s, couronne=1.2, rotation=12)
     else:
         u = s - t_b
         rr = 40 + 600 * sortie(prog(u, 0, 1.2))
         c += f'<circle cx="270" cy="430" r="{rr:.1f}" fill="none" stroke="#ffd2a0" stroke-width="{max(2, 30 * (1 - prog(u, 0, 1.2))):.1f}" opacity="{1 - prog(u, 0.4, 1.4):.2f}"/>'
         c += f'<rect width="{W}" height="{H}" fill="#fff" opacity="{max(0, 0.8 - u * 3):.2f}"/>'
         c += etoile_neutrons(270, 430, 14 * pop(u, 0.2, 0.4) + 0.1, s)
+        c += eclat(s, t_b, 270, 430, 200, NS)
+        # débris de l'explosion qui filent vers l'extérieur
+        rg = random.Random(3)
+        for i in range(40):
+            a, v = rg.uniform(0, 2 * math.pi), rg.uniform(250, 520)
+            d = v * sortie(prog(u, 0, 1.4))
+            op = 1 - prog(u, 0.5, 1.6)
+            if op > 0:
+                c += (f'<circle cx="{270 + d * math.cos(a):.1f}" cy="{430 + d * math.sin(a):.1f}" r="{rg.uniform(2, 5):.1f}" '
+                      f'fill="{"#ffd2a0" if i % 2 else "#ff8a4c"}" opacity="{op:.2f}"/>')
     return ouvrir("#0a0d28", "#1a1440", 120, 2, s) + camera(c, zoom_coup(s, t_b, 0.12), 270, 430) + fin()
 
 
@@ -125,7 +156,7 @@ def p3(s, D):
     cut = D * 0.45
     if s < cut:
         pen = sortie(prog(s, 0.2, cut))
-        c = balance_pans(270, 330, pen, etoile_neutrons(0, -14, 10, s, False), soleil(0, -40, 46, s))
+        c = balance_pans(270, 330, pen, etoile_neutrons(0, -14, 10, s, False), soleil3d(0, -40, 46, s, couronne=0.7))
         c += etiq(420, 560, T["soleil"], s, 0.2, JAUNE, 22)
         return ouvrir("#0a0d28", "#1a1440", 90, 3, s) + c + fin()
     u = s - cut
@@ -141,24 +172,34 @@ def p4(s, D):
     """« Là-dedans, les atomes sont écrasés : il ne reste presque plus de vide. »"""
     k = doux(prog(s, 0.3, D * 0.75))
     c = ""
+    noyaux = []
     for j in range(3):
         for i in range(3):
             cx0, cy0 = 120 + i * 150, 300 + j * 140
             cx, cy = mix(cx0, 240 + i * 30, k), mix(cy0, 400 + j * 30, k)
-            rn = 10
+            rn = 15
             rc = mix(62, 0, k)
             if rc > 2:
                 c += f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{rc:.1f}" fill="none" stroke="#9fb4ff" stroke-width="2" stroke-dasharray="4 6"/>'
                 a = s * 4 + i + j
                 c += f'<circle cx="{cx + rc * math.cos(a):.1f}" cy="{cy + rc * math.sin(a):.1f}" r="4" fill="{CYAN}"/>'
-            c += f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{mix(rn, 15, k):.1f}" fill="{NS}" stroke="#fff" stroke-width="2"/>'
+            noyaux.append((cx, cy, mix(rn, 17, k)))
+    # chaque noyau : un petit amas de protons (rouges) et de neutrons (bleutés), en volume
+    R3 = _r3d()
+    sc = R3.Scene3D(temps=s, lumiere=(-0.6, -0.9, -1.0))
+    for j, (cx, cy, rr) in enumerate(noyaux):
+        m = R3.rot_y(s * 50 + j * 40) @ R3.rot_x(j * 25)
+        for q, (dx, dy, dz) in enumerate(((0, 0, 0), (1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))):
+            v = m @ [dx * rr * 0.55, dy * rr * 0.55, dz * rr * 0.55]
+            sc.sphere(cx + v[0], cy + v[1], v[2], rr * 0.5, "plastique", "#e8504a" if q % 2 else "#9fc4ff", brillance=0.5)
+    c += sc.svg()
     c += groupe(gros(0, 0, T["vide"], 30, JAUNE), 270, 570 - 20, pop(s, D * 0.75, 0.35))
     return ouvrir("#0a0d28", "#1a1440", 40, 4, s) + camera(c, zoom_coup(s, D * 0.75, 0.08), 270, 420) + fin()
 
 
 def p5(s, D):
     """Relance : « Et à cette densité, tu sais ce qui tiendrait dans un morceau de sucre ? »"""
-    c = sucre(270, 420, 70, pop(s, 0.05, 0.4) * 1.3)
+    c = sucre3d(270, 430, 70, s, pop(s, 0.05, 0.4) * 1.3)
     c += groupe(gros(0, 0, "?", 110, ORANGE), 400, 330, pop(s, D * 0.5, 0.35) * (1 + 0.05 * math.sin(s * 8)))
     c += mascotte(120, 585, 0.8, s, regard=(1, -1), humeur="surpris")
     return ouvrir("#0a0d28", "#1a1440", 60, 5, s) + c + fin()
@@ -177,7 +218,7 @@ def p6(s, D):
         h = 22 * (1 - 0.9 * asp)
         if h > 1.5:
             c += humain(x, y, h, coul[i % 6])
-    c += sucre(270, 430, 60, 1.0 + 0.15 * zoom_coup(s, Dv * 0.85, 1.0, 0.3) - 0.15)
+    c += sucre3d(270, 430, 60, s, 1.0 + 0.15 * zoom_coup(s, Dv * 0.85, 1.0, 0.3) - 0.15)
     if s < Dv:
         c += groupe(gros(0, 0, T["humains"], 46, "#fff") + gros(0, 34, T["u_h"], 24, CYAN), 270, 285, pop(s, 0.1, 0.35))
         c += groupe(gros(0, 0, "= " + T["sucre"], 36, JAUNE), 270, 560, pop(s, Dv * 0.85, 0.35))

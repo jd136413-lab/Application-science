@@ -44,8 +44,7 @@ def ville(y, coul="#141a3a", graine=4):
 def lune_qui_monte(s, monte=1.0, r=150):
     """Grosse Lune orangée qui sort de derrière la ville (image d'accroche et de fin)."""
     y = mix(560, 420, monte)
-    c = f'<circle cx="270" cy="{y:.1f}" r="{r * 1.5:.1f}" fill="#ffcf8a" opacity="0.22" filter="url(#lueur)"/>'
-    c += lune(270, y, r).replace("#efe4bf", "#f7d9a0").replace("#d8cba0", "#e6bf80")
+    c = lune3d(270, y, r, s, lumiere=(-0.25, -0.2, -1.0), teinte="#f4cf96", crateres=1.8, halo=0.8)
     c += ville(600) + mascotte(110, 600, 0.75, s, regard=(1, -1), humeur="surpris")
     return c
 
@@ -61,10 +60,10 @@ def p1(s, D):
 def p2(s, D):
     """« Elle passera à 357 644 km : la pleine Lune la plus proche de 2027. »"""
     c = f'<ellipse cx="300" cy="430" rx="220" ry="120" fill="none" stroke="#ffffff55" stroke-width="2" stroke-dasharray="7 7"/>'
-    c += terre(140, 430, 34, rot=s * 20)
+    c += terre3d(140, 430, 34, s, tourne=20, lumiere=(-1, -0.2, -0.4), nuages=0.6, villes=0.8)
     a = math.pi * mix(0.6, 1.0, sortie(prog(s, 0, D * 0.6)))     # la Lune glisse vers le point le plus proche (à gauche)
     lx, ly = 300 + 220 * math.cos(a), 430 + 120 * math.sin(a)
-    c += lune(lx, ly, 18)
+    c += lune3d(lx, ly, 18, s, lumiere=(-1, -0.2, -0.4), crateres=2.0)
     k = prog(s, D * 0.6, D * 0.75)
     if k > 0:
         c += f'<line x1="140" y1="490" x2="{140 + (lx - 140) * k:.1f}" y2="490" stroke="{JAUNE}" stroke-width="4"/>'
@@ -76,10 +75,9 @@ def p2(s, D):
 def p3(s, D):
     """« 7 % plus grande, 15 % plus lumineuse qu'une pleine Lune moyenne. »"""
     g = sortie(prog(s, 0.2, D * 0.5))
-    c = lune(150, 420, 80) + etiq(150, 540, T["moy"], s, 0.1, "#cfd6ee", 22)
+    c = lune3d(150, 420, 80, s, lumiere=(-0.25, -0.2, -1.0)) + etiq(150, 540, T["moy"], s, 0.1, "#cfd6ee", 22)
     r2 = 80 * mix(1.0, 1.07, g)
-    c += f'<circle cx="390" cy="420" r="{r2 * 1.6:.1f}" fill="#fff6d0" opacity="{0.15 + 0.3 * prog(s, D * 0.5, D * 0.8):.2f}" filter="url(#lueur)"/>'
-    c += lune(390, 420, r2) + etiq(390, 540, T["super"], s, 0.1, JAUNE, 22)
+    c += lune3d(390, 420, r2, s, lumiere=(-0.25, -0.2, -1.0), halo=0.4 + 0.9 * prog(s, D * 0.5, D * 0.8)) + etiq(390, 540, T["super"], s, 0.1, JAUNE, 22)
     c += groupe(gros(0, 0, T["plus7"], 30, "#fff"), 270, 255, pop(s, 0.3, 0.3))
     c += groupe(gros(0, 0, T["plus15"], 30, JAUNE), 270, 300, pop(s, D * 0.5, 0.3))
     return ouvrir("#05061a", "#0d1033", 120, 3, s) + c + fin()
@@ -88,7 +86,7 @@ def p3(s, D):
 def p4(s, D):
     """« Le meilleur moment : quand elle se lève à l'est, au coucher du soleil. Là, elle a l'air énorme. »"""
     f = sortie(prog(s, 0, D))
-    c = soleil(90, mix(470, 540, f), 34) + lune(400, mix(560, 470, f), 42).replace("#efe4bf", "#f7d9a0")
+    c = soleil3d(90, mix(470, 540, f), 34, s, reflet=0.3) + lune3d(400, mix(560, 470, f), 42, s, lumiere=(-1, 0.1, -0.5), teinte="#f4cf96")
     c += '<path d="M0 560 Q 140 540 270 552 T 540 548 L 540 960 L 0 960 Z" fill="#1d1830"/>'
     c += etiq(90, 395, T["ouest"], s, 0.2, "#ffd0a0", 20) + etiq(400, 395, T["est"], s, 0.2, JAUNE, 24)
     c += mascotte(250, 600, 0.8, s, regard=(1, -1), humeur="content")
@@ -106,7 +104,7 @@ def bras(s, tend):
 
 def p5(s, D):
     """Relance : « Mais c'est un piège. Tends le bras, et cache-la avec le bout de ton petit doigt. »"""
-    c = lune(277, 324, 12)
+    c = lune3d(277, 324, 12, s, lumiere=(-0.25, -0.2, -1.0), halo=0.6)
     tend = doux(prog(s, D * 0.3, D * 0.8))
     c += '<path d="M0 600 Q 140 585 270 595 T 540 590 L 540 960 L 0 960 Z" fill="#141a3a"/>'
     c += bras(s, tend)
@@ -120,7 +118,7 @@ def p6(s, D):
     Dv = max(1.0, D - QUEUE_BANDEAU)
     cut = Dv * 0.55
     if s < cut:
-        c = ville(640) + lune(380, 230, 30) + lune(150, 470, 30).replace("#efe4bf", "#f7d9a0")
+        c = ville(640) + lune3d(380, 230, 30, s, lumiere=(-0.25, -0.2, -1.0)) + lune3d(150, 470, 30, s, lumiere=(-0.25, -0.2, -1.0), teinte="#f4cf96")
         k = prog(s, 0.4, cut * 0.7)
         for (x, y) in ((380, 230), (150, 470)):
             c += f'<line x1="{x - 30}" y1="{y + 44}" x2="{x - 30 + 60 * k:.1f}" y2="{y + 44}" stroke="{JAUNE}" stroke-width="4"/>'

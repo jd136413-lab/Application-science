@@ -43,7 +43,7 @@ def rayon(x0, y0, x1, y1, s, larg=40, photons=True):
 
 def visage_soleil(s, zoom=1.0):
     """Image d'accroche et de fin : le Soleil en haut à gauche, un rayon jusqu'au visage de la mascotte."""
-    c = soleil(70, 300, 70, s)
+    c = soleil3d(70, 300, 70, s, reflet=0.45)
     c += rayon(110, 330, 300, 390, s)
     c += mascotte(320, 590, 1.0, s, regard=(-1, -1), humeur="content")
     return camera(c, zoom, 270, 480)
@@ -76,7 +76,7 @@ def p1(s, D):
         return ouvrir("#1b2a5e", "#3c4f8f", 20, 1, s) + c + fin()
     u = s - cut
     # coupe : on remonte dans le Soleil, le gros chiffre claque
-    c = soleil(270, 470, 170, s) + f'<circle cx="270" cy="470" r="60" fill="#fff" opacity="{0.4 + 0.2 * math.sin(s * 8):.2f}"/>'
+    c = soleil3d(270, 470, 170, s, rotation=6)
     c += groupe(gros(0, 0, T["ans"], 58, "#fff"), 270, 330, pop(u, 0.1, 0.35) * zoom_coup(u, 0.4, 0.1))
     c += eclat(s, cut + 0.1, 270, 320, 160)
     c = camera(c, zoom_coup(u, 0.0, 0.1), 270, 470)
@@ -85,13 +85,13 @@ def p1(s, D):
 
 def p2(s, D):
     """« Les 8 minutes, c'est le trajet du Soleil jusqu'à toi : 150 millions de km. »"""
-    c = soleil(40, 430, 60, s)
+    c = soleil3d(40, 430, 60, s)
     f = prog(s, 0.1, D * 0.9)
     c += f'<line x1="100" y1="430" x2="480" y2="430" stroke="#ffffff55" stroke-width="3" stroke-dasharray="8 8"/>'
     px = 100 + 380 * f
     c += f'<line x1="100" y1="430" x2="{px:.1f}" y2="430" stroke="{PHOTON}" stroke-width="4"/>'
     c += f'<circle cx="{px:.1f}" cy="430" r="9" fill="#fff"/><circle cx="{px:.1f}" cy="430" r="20" fill="{PHOTON}" opacity="0.4" filter="url(#flou)"/>'
-    c += terre(490, 430, 26, rot=s * 20)
+    c += terre3d(490, 430, 26, s, tourne=25, lumiere=(-1, 0, -0.3), nuages=0.6, villes=0.8)
     c += chrono(270, 330, 500 * f, pop(s, 0.0, 0.3), JAUNE)
     c += etiq(290, 485, T["km"], s, D * 0.4, "#fff", 24)
     return ouvrir("#05061a", "#140a24", 120, 3, s) + c + fin()
@@ -121,21 +121,23 @@ def marche(s, cx, cy, n, graine=9, pas=16):
 def p3(s, D):
     """« Le vrai voyage, c'est avant. Son énergie naît au cœur du Soleil, serrée comme dans une foule. »"""
     z = mix(1.0, 1.8, doux(prog(s, 0, D * 0.5)))
-    c = (f'<circle cx="270" cy="450" r="230" fill="#FF9A2E"/><circle cx="270" cy="450" r="160" fill="#FFB347"/>'
-         f'<circle cx="270" cy="450" r="80" fill="#FFE07A"/>')
-    c += foule(s, 270, 450, 150)
+    # on plonge dans le Soleil : les couches défilent, puis la foule de particules du cœur en volume
+    c = camera(f'<circle cx="270" cy="450" r="230" fill="#FF9A2E"/><circle cx="270" cy="450" r="160" fill="#FFB347"/>'
+               f'<circle cx="270" cy="450" r="80" fill="#FFE07A"/>', z, 270, 450)
+    c += plasma3d(s, 270, 450, 150, 170, 4, zoom=z, taille=4.5)
     pts = marche(s, 270, 450, int(40 * prog(s, D * 0.3, D)))
-    c += f'<polyline points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in pts)}" fill="none" stroke="#fff" stroke-width="2.5"/>'
+    pts = [(270 + (x - 270) * z, 450 + (y - 450) * z) for x, y in pts]
+    c += f'<polyline points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in pts)}" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>'
     x, y = pts[-1]
-    c += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="7" fill="#fff"/>'
-    c = camera(c, z, 270, 450)
-    c += etiq(270, 300, T["coeur"] + " · " + T["foule"], s, D * 0.35, "#fff", 26)
+    c += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="16" fill="#fff6c8" opacity="0.5" filter="url(#flou)"/><circle cx="{x:.1f}" cy="{y:.1f}" r="7" fill="#fff"/>'
+    c += groupe('<rect x="-150" y="-30" width="300" height="46" rx="16" fill="#3a1206" opacity="0.75"/>'
+                + gros(0, 0, T["coeur"] + " · " + T["foule"], 26, "#fff"), 270, 300, pop(s, D * 0.35, 0.3))
     return ouvrir("#140a24", "#3a1a1a", 0, 4, s) + c + fin()
 
 
 def p4(s, D):
     """« Elle rebondit, recule, repart… Sortir du Soleil lui prend environ 170 000 ans. »"""
-    c = f'<circle cx="270" cy="450" r="250" fill="#FF9A2E" opacity="0.85"/>' + foule(s, 270, 450, 230, 300, 5)
+    c = f'<circle cx="270" cy="450" r="250" fill="#FF9A2E" opacity="0.85"/>' + plasma3d(s, 270, 450, 225, 220, 5, taille=4.0)
     n = int(20 + 400 * prog(s, 0, D * 0.85))
     pts = marche(s, 270, 450, n, 11, 9)
     pts = [(270 + (x - 270) * 0.9, 450 + (y - 450) * 0.9) for x, y in pts]
@@ -153,7 +155,7 @@ def p5(s, D):
     c = '<path d="M0 560 Q 140 530 280 550 T 540 545 L 540 960 L 0 960 Z" fill="#2a2040"/>'
     c += '<path d="M0 520 L 80 470 L 150 500 L 230 440 L 320 490 L 400 450 L 540 500 L 540 560 L 0 560 Z" fill="#3a2d55"/>'
     c += groupe(neandertal(0, 0, s), 200, 560, pop(s, 0.05, 0.35) * 1.4)
-    c += soleil(450, 410, 30, s)
+    c += soleil3d(450, 410, 30, s)
     c += groupe(gros(0, 0, T["neander"], 36, JAUNE), 270, 250, pop(s, D * 0.35, 0.35))
     c = camera(c, mix(1.1, 1.0, sortie(prog(s, 0, D))), 270, 480)
     return ouvrir("#3b2a5e", "#c9765a", 20, 6, s) + c + fin()
