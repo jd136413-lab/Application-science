@@ -1,0 +1,683 @@
+{
+ "ips": 30,
+ "plans": [
+  {
+   "id": "p1",
+   "debut_s": 0.0,
+   "images": 217,
+   "debut_image": 0,
+   "rendu": 226
+  },
+  {
+   "id": "p2",
+   "debut_s": 7.24,
+   "images": 181,
+   "debut_image": 217,
+   "rendu": 190
+  },
+  {
+   "id": "p3",
+   "debut_s": 13.28,
+   "images": 209,
+   "debut_image": 398,
+   "rendu": 218
+  },
+  {
+   "id": "p4",
+   "debut_s": 20.24,
+   "images": 229,
+   "debut_image": 607,
+   "rendu": 238
+  },
+  {
+   "id": "p5",
+   "debut_s": 27.86,
+   "images": 187,
+   "debut_image": 836,
+   "rendu": 196
+  },
+  {
+   "id": "p6",
+   "debut_s": 34.1,
+   "images": 237,
+   "debut_image": 1023,
+   "rendu": 246
+  }
+ ],
+ "mots": [
+  {
+   "plan": "p1",
+   "mot": "Aujourd'hui,",
+   "debut": 0.0,
+   "fin": 1.02,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "la",
+   "debut": 1.4,
+   "fin": 1.64,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "Terre",
+   "debut": 1.64,
+   "fin": 2.0,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "passe",
+   "debut": 2.0,
+   "fin": 2.42,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "au",
+   "debut": 2.42,
+   "fin": 2.66,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "plus",
+   "debut": 2.66,
+   "fin": 3.0,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "près",
+   "debut": 3.0,
+   "fin": 3.32,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "du",
+   "debut": 3.32,
+   "fin": 3.5,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "Soleil.",
+   "debut": 3.5,
+   "fin": 3.94,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "Et",
+   "debut": 4.76,
+   "fin": 4.86,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "pourtant,",
+   "debut": 4.86,
+   "fin": 5.24,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "tu",
+   "debut": 5.8,
+   "fin": 5.9,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "grelottes.",
+   "debut": 5.9,
+   "fin": 7.32,
+   "sur": false
+  },
+  {
+   "plan": "p2",
+   "mot": "5",
+   "debut": 7.32,
+   "fin": 7.76,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "millions",
+   "debut": 7.76,
+   "fin": 8.12,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "de",
+   "debut": 8.12,
+   "fin": 8.32,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "km",
+   "debut": 8.32,
+   "fin": 8.78,
+   "sur": false
+  },
+  {
+   "plan": "p2",
+   "mot": "de",
+   "debut": 8.78,
+   "fin": 8.98,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "moins,",
+   "debut": 8.98,
+   "fin": 9.16,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "sur",
+   "debut": 9.44,
+   "fin": 9.74,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "147",
+   "debut": 9.74,
+   "fin": 10.6,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "millions",
+   "debut": 10.6,
+   "fin": 10.9,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "ça",
+   "debut": 11.42,
+   "fin": 11.66,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "ne",
+   "debut": 11.66,
+   "fin": 11.76,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "change",
+   "debut": 11.76,
+   "fin": 11.9,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "presque",
+   "debut": 11.9,
+   "fin": 12.12,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "rien.",
+   "debut": 12.12,
+   "fin": 12.5,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "L'hiver",
+   "debut": 13.36,
+   "fin": 13.9,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "vient",
+   "debut": 13.9,
+   "fin": 14.42,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "de",
+   "debut": 14.42,
+   "fin": 14.62,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "l'inclinaison",
+   "debut": 14.62,
+   "fin": 15.36,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "de",
+   "debut": 15.36,
+   "fin": 15.54,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "la",
+   "debut": 15.54,
+   "fin": 15.68,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "Terre",
+   "debut": 15.68,
+   "fin": 16.6,
+   "sur": false
+  },
+  {
+   "plan": "p3",
+   "mot": "en",
+   "debut": 16.6,
+   "fin": 16.78,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "janvier,",
+   "debut": 16.78,
+   "fin": 17.18,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "chez",
+   "debut": 17.48,
+   "fin": 17.66,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "nous,",
+   "debut": 17.66,
+   "fin": 17.82,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "le",
+   "debut": 18.38,
+   "fin": 18.54,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "Soleil",
+   "debut": 18.54,
+   "fin": 18.88,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "reste",
+   "debut": 18.88,
+   "fin": 19.12,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "bas.",
+   "debut": 19.12,
+   "fin": 19.42,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "Mais",
+   "debut": 20.32,
+   "fin": 20.58,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "ce",
+   "debut": 20.58,
+   "fin": 20.704,
+   "sur": false
+  },
+  {
+   "plan": "p4",
+   "mot": "froid",
+   "debut": 20.704,
+   "fin": 21.016,
+   "sur": false
+  },
+  {
+   "plan": "p4",
+   "mot": "a",
+   "debut": 21.016,
+   "fin": 21.14,
+   "sur": false
+  },
+  {
+   "plan": "p4",
+   "mot": "un",
+   "debut": 21.14,
+   "fin": 21.44,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "cadeau",
+   "debut": 21.44,
+   "fin": 22.58,
+   "sur": false
+  },
+  {
+   "plan": "p4",
+   "mot": "cette",
+   "debut": 22.58,
+   "fin": 22.86,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "nuit,",
+   "debut": 22.86,
+   "fin": 23.14,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "jusqu'à",
+   "debut": 23.58,
+   "fin": 24.08,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "100",
+   "debut": 24.08,
+   "fin": 24.42,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "étoiles",
+   "debut": 24.42,
+   "fin": 24.84,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "filantes",
+   "debut": 24.84,
+   "fin": 25.2,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "par",
+   "debut": 25.2,
+   "fin": 25.44,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "heure.",
+   "debut": 25.44,
+   "fin": 25.64,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "Les",
+   "debut": 26.28,
+   "fin": 26.42,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "Quadrantides.",
+   "debut": 26.42,
+   "fin": 27.2,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "Le",
+   "debut": 27.94,
+   "fin": 28.42,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "pic",
+   "debut": 28.42,
+   "fin": 28.64,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "ne",
+   "debut": 28.64,
+   "fin": 28.9,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "dure",
+   "debut": 28.9,
+   "fin": 29.1,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "que",
+   "debut": 29.1,
+   "fin": 29.24,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "quelques",
+   "debut": 29.24,
+   "fin": 29.54,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "heures",
+   "debut": 29.54,
+   "fin": 30.5,
+   "sur": false
+  },
+  {
+   "plan": "p5",
+   "mot": "sors",
+   "debut": 30.5,
+   "fin": 30.88,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "avant",
+   "debut": 30.88,
+   "fin": 31.26,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "l'aube,",
+   "debut": 31.26,
+   "fin": 31.6,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "et",
+   "debut": 31.6,
+   "fin": 32.04,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "regarde",
+   "debut": 32.04,
+   "fin": 32.42,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "vers",
+   "debut": 32.42,
+   "fin": 32.7,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "le",
+   "debut": 32.7,
+   "fin": 32.86,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "nord-est.",
+   "debut": 32.86,
+   "fin": 33.28,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "Et",
+   "debut": 34.18,
+   "fin": 34.34,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "si",
+   "debut": 34.34,
+   "fin": 34.56,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "tu",
+   "debut": 34.56,
+   "fin": 34.7,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "grelottes",
+   "debut": 34.7,
+   "fin": 35.16,
+   "sur": false
+  },
+  {
+   "plan": "p6",
+   "mot": "sous",
+   "debut": 35.16,
+   "fin": 35.32,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "les",
+   "debut": 35.32,
+   "fin": 35.42,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "étoiles",
+   "debut": 35.42,
+   "fin": 35.72,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "filantes,",
+   "debut": 35.72,
+   "fin": 36.12,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "rappelle-toi",
+   "debut": 36.12,
+   "fin": 37.76,
+   "sur": false
+  },
+  {
+   "plan": "p6",
+   "mot": "tu",
+   "debut": 37.76,
+   "fin": 37.86,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "n'as",
+   "debut": 37.86,
+   "fin": 38.04,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "jamais",
+   "debut": 38.04,
+   "fin": 38.44,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "été",
+   "debut": 38.44,
+   "fin": 38.8,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "aussi",
+   "debut": 38.8,
+   "fin": 39.04,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "près",
+   "debut": 39.04,
+   "fin": 39.28,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "du",
+   "debut": 39.28,
+   "fin": 39.42,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "Soleil.",
+   "debut": 39.42,
+   "fin": 39.8,
+   "sur": true
+  }
+ ],
+ "total_images": 1260,
+ "carton_s": 0.0,
+ "marge": 9,
+ "voix_s": 39.8
+}
