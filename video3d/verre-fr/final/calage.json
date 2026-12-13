@@ -84,13 +84,13 @@
    "plan": "p1",
    "mot": "molécules",
    "debut": 1.36,
-   "fin": 1.96,
+   "fin": 1.98,
    "sur": true
   },
   {
    "plan": "p1",
    "mot": "dans",
-   "debut": 1.96,
+   "debut": 1.98,
    "fin": 2.18,
    "sur": true
   },
@@ -180,7 +180,7 @@
   },
   {
    "plan": "p2",
-   "mot": "océans",
+   "mot": "océans :",
    "debut": 6.6,
    "fin": 7.02,
    "sur": true
@@ -189,13 +189,13 @@
    "plan": "p2",
    "mot": "environ",
    "debut": 7.5,
-   "fin": 7.88,
+   "fin": 7.86,
    "sur": true
   },
   {
    "plan": "p2",
    "mot": "5",
-   "debut": 7.88,
+   "debut": 7.86,
    "fin": 8.44,
    "sur": true
   },
@@ -250,29 +250,29 @@
   },
   {
    "plan": "p3",
-   "mot": "verre",
+   "mot": "verre :",
    "debut": 11.74,
-   "fin": 12.6,
+   "fin": 12.46,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "8",
-   "debut": 12.6,
-   "fin": 13.04,
+   "debut": 12.62,
+   "fin": 13.02,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "millions",
-   "debut": 13.04,
-   "fin": 13.76,
+   "debut": 13.02,
+   "fin": 13.74,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "de",
-   "debut": 13.76,
+   "debut": 13.74,
    "fin": 13.98,
    "sur": true
   },
@@ -280,13 +280,13 @@
    "plan": "p3",
    "mot": "milliards",
    "debut": 13.98,
-   "fin": 14.6,
+   "fin": 14.58,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "de",
-   "debut": 14.6,
+   "debut": 14.58,
    "fin": 14.92,
    "sur": true
   },
@@ -350,13 +350,13 @@
    "plan": "p4",
    "mot": "voici",
    "debut": 19.34,
-   "fin": 19.7,
+   "fin": 19.68,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "le",
-   "debut": 19.7,
+   "debut": 19.68,
    "fin": 19.82,
    "sur": true
   },
@@ -371,13 +371,13 @@
    "plan": "p4",
    "mot": "fou.",
    "debut": 19.96,
-   "fin": 20.94,
+   "fin": 20.98,
    "sur": false
   },
   {
    "plan": "p4",
    "mot": "Verse",
-   "debut": 20.94,
+   "debut": 20.98,
    "fin": 21.22,
    "sur": true
   },
@@ -385,13 +385,13 @@
    "plan": "p4",
    "mot": "ce",
    "debut": 21.22,
-   "fin": 21.5,
+   "fin": 21.48,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "verre",
-   "debut": 21.5,
+   "debut": 21.48,
    "fin": 21.76,
    "sur": true
   },
@@ -483,13 +483,13 @@
    "plan": "p5",
    "mot": "verre",
    "debut": 26.28,
-   "fin": 26.64,
+   "fin": 26.62,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "n'importe",
-   "debut": 26.64,
+   "debut": 26.62,
    "fin": 27.08,
    "sur": true
   },
@@ -509,7 +509,7 @@
   },
   {
    "plan": "p5",
-   "mot": "Terre",
+   "mot": "Terre :",
    "debut": 27.5,
    "fin": 27.72,
    "sur": false
@@ -532,20 +532,20 @@
    "plan": "p5",
    "mot": "environ",
    "debut": 29.18,
-   "fin": 29.58,
+   "fin": 29.6,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "1",
-   "debut": 29.58,
-   "fin": 29.972,
+   "debut": 29.6,
+   "fin": 29.984,
    "sur": false
   },
   {
    "plan": "p5",
    "mot": "500",
-   "debut": 29.972,
+   "debut": 29.984,
    "fin": 30.56,
    "sur": false
   },
@@ -609,13 +609,13 @@
    "plan": "p6",
    "mot": "mais",
    "debut": 34.06,
-   "fin": 34.58,
+   "fin": 34.6,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "il",
-   "debut": 34.58,
+   "debut": 34.6,
    "fin": 34.78,
    "sur": true
   },
