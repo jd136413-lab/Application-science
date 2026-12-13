@@ -33,6 +33,14 @@ Ces règles valent pour **toutes** les vidéos, présentes et futures. Modèle v
    « PROTEINS »), comme les zones de tension ou le compteur de profondeur des vidéos modèles.
 6. **Fin en boucle** : on revient à l'image du début (l'animal repart), puis le carton.
 
+## Vidéos liées à une date (décision de Maxime du 13/12)
+- **Jamais « aujourd'hui », « demain », « cette nuit »** : on écrit la date (« le 22 janvier », « la nuit du 3 au
+  4 janvier », « début janvier »), dans le texte lu ET dans le titre d'accroche.
+- La vidéo doit rester **intéressante à n'importe quelle date**, même après l'événement : l'événement sert
+  d'accroche, mais le cœur de la vidéo est une explication qui ne se périme pas (ex. l'illusion de la Lune,
+  l'inclinaison de la Terre).
+- Publier **avant** l'événement, assez tôt pour que les gens puissent en profiter (la veille ou l'avant-veille).
+
 ## Image
 - Sujet **grand dans le cadre** (au moins un tiers de la hauteur), caméra qui bouge toujours un peu.
 - Couleurs **vives et contrastées**, formes simples et lisibles sur un téléphone. Pas de scène sombre ou
