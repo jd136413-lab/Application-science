@@ -1,0 +1,676 @@
+{
+ "ips": 30,
+ "plans": [
+  {
+   "id": "p1",
+   "debut_s": 0.0,
+   "images": 198,
+   "debut_image": 0,
+   "rendu": 207
+  },
+  {
+   "id": "p2",
+   "debut_s": 6.6,
+   "images": 154,
+   "debut_image": 198,
+   "rendu": 163
+  },
+  {
+   "id": "p3",
+   "debut_s": 11.74,
+   "images": 184,
+   "debut_image": 352,
+   "rendu": 193
+  },
+  {
+   "id": "p4",
+   "debut_s": 17.86,
+   "images": 176,
+   "debut_image": 536,
+   "rendu": 185
+  },
+  {
+   "id": "p5",
+   "debut_s": 23.72,
+   "images": 109,
+   "debut_image": 712,
+   "rendu": 118
+  },
+  {
+   "id": "p6",
+   "debut_s": 27.34,
+   "images": 215,
+   "debut_image": 821,
+   "rendu": 224
+  }
+ ],
+ "mots": [
+  {
+   "plan": "p1",
+   "mot": "Ce",
+   "debut": 0.0,
+   "fin": 0.62,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "rayon",
+   "debut": 0.62,
+   "fin": 0.94,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "de",
+   "debut": 0.94,
+   "fin": 1.08,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "soleil",
+   "debut": 1.08,
+   "fin": 1.56,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "a",
+   "debut": 1.56,
+   "fin": 1.8,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "mis",
+   "debut": 1.8,
+   "fin": 1.94,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "8",
+   "debut": 1.94,
+   "fin": 2.22,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "minutes",
+   "debut": 2.22,
+   "fin": 2.44,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "à",
+   "debut": 2.44,
+   "fin": 2.7,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "t'atteindre.",
+   "debut": 2.7,
+   "fin": 3.76,
+   "sur": false
+  },
+  {
+   "plan": "p1",
+   "mot": "Mais",
+   "debut": 3.76,
+   "fin": 3.9,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "il",
+   "debut": 3.9,
+   "fin": 4.08,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "est",
+   "debut": 4.08,
+   "fin": 4.2,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "parti",
+   "debut": 4.2,
+   "fin": 4.44,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "il",
+   "debut": 4.44,
+   "fin": 4.66,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "y",
+   "debut": 4.66,
+   "fin": 4.74,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "a",
+   "debut": 4.74,
+   "fin": 4.8,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "170",
+   "debut": 4.8,
+   "fin": 5.18,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "000",
+   "debut": 5.18,
+   "fin": 5.72,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "ans.",
+   "debut": 5.72,
+   "fin": 5.9,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "Les",
+   "debut": 6.68,
+   "fin": 6.88,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "8",
+   "debut": 6.88,
+   "fin": 7.04,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "minutes,",
+   "debut": 7.04,
+   "fin": 7.3,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "c'est",
+   "debut": 7.48,
+   "fin": 7.7,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "le",
+   "debut": 7.7,
+   "fin": 7.8,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "trajet",
+   "debut": 7.8,
+   "fin": 8.1,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "du",
+   "debut": 8.1,
+   "fin": 8.24,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "Soleil",
+   "debut": 8.24,
+   "fin": 8.66,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "jusqu'à",
+   "debut": 8.66,
+   "fin": 9.14,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "toi",
+   "debut": 9.14,
+   "fin": 9.28,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "150",
+   "debut": 9.7,
+   "fin": 10.14,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "millions",
+   "debut": 10.14,
+   "fin": 10.68,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "de",
+   "debut": 10.68,
+   "fin": 10.82,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "km.",
+   "debut": 10.82,
+   "fin": 11.82,
+   "sur": false
+  },
+  {
+   "plan": "p3",
+   "mot": "Le",
+   "debut": 11.82,
+   "fin": 11.98,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "vrai",
+   "debut": 11.98,
+   "fin": 12.2,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "voyage,",
+   "debut": 12.2,
+   "fin": 12.66,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "c'est",
+   "debut": 12.94,
+   "fin": 13.04,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "avant.",
+   "debut": 13.04,
+   "fin": 13.32,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "Son",
+   "debut": 14.02,
+   "fin": 14.16,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "énergie",
+   "debut": 14.16,
+   "fin": 14.58,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "naît",
+   "debut": 14.58,
+   "fin": 14.84,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "au",
+   "debut": 14.84,
+   "fin": 15.04,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "cœur",
+   "debut": 15.04,
+   "fin": 15.18,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "du",
+   "debut": 15.18,
+   "fin": 15.34,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "Soleil,",
+   "debut": 15.34,
+   "fin": 15.72,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "serrée",
+   "debut": 16.04,
+   "fin": 16.48,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "comme",
+   "debut": 16.48,
+   "fin": 16.7,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "dans",
+   "debut": 16.7,
+   "fin": 16.86,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "une",
+   "debut": 16.86,
+   "fin": 17.06,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "foule.",
+   "debut": 17.06,
+   "fin": 17.36,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "Elle",
+   "debut": 17.94,
+   "fin": 18.06,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "rebondit,",
+   "debut": 18.06,
+   "fin": 18.6,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "recule,",
+   "debut": 19.06,
+   "fin": 19.34,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "repart",
+   "debut": 19.34,
+   "fin": 20.58,
+   "sur": false
+  },
+  {
+   "plan": "p4",
+   "mot": "Sortir",
+   "debut": 20.58,
+   "fin": 20.98,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "du",
+   "debut": 20.98,
+   "fin": 21.12,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "Soleil",
+   "debut": 21.12,
+   "fin": 21.52,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "lui",
+   "debut": 21.52,
+   "fin": 21.74,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "prend",
+   "debut": 21.74,
+   "fin": 21.94,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "environ",
+   "debut": 21.94,
+   "fin": 22.18,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "170",
+   "debut": 22.18,
+   "fin": 22.66,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "000",
+   "debut": 22.66,
+   "fin": 23.1,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "ans.",
+   "debut": 23.1,
+   "fin": 23.28,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "Quand",
+   "debut": 23.8,
+   "fin": 24.06,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "elle",
+   "debut": 24.06,
+   "fin": 24.2,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "a",
+   "debut": 24.2,
+   "fin": 24.28,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "commencé",
+   "debut": 24.28,
+   "fin": 24.54,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "ce",
+   "debut": 24.54,
+   "fin": 24.82,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "voyage,",
+   "debut": 24.82,
+   "fin": 25.02,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "Néandertal",
+   "debut": 25.68,
+   "fin": 26.3,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "chassait",
+   "debut": 26.3,
+   "fin": 26.72,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "encore",
+   "debut": 26.72,
+   "fin": 26.98,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "en",
+   "debut": 26.98,
+   "fin": 27.18,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "Europe.",
+   "debut": 27.18,
+   "fin": 27.42,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "Alors",
+   "debut": 27.42,
+   "fin": 28.36,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "le",
+   "debut": 28.36,
+   "fin": 28.58,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "prochain",
+   "debut": 28.58,
+   "fin": 28.88,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "rayon",
+   "debut": 28.88,
+   "fin": 29.18,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "de",
+   "debut": 29.18,
+   "fin": 29.26,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "soleil,",
+   "debut": 29.26,
+   "fin": 29.74,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "savoure-le",
+   "debut": 29.74,
+   "fin": 30.98,
+   "sur": false
+  },
+  {
+   "plan": "p6",
+   "mot": "il",
+   "debut": 30.98,
+   "fin": 31.12,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "ne",
+   "debut": 31.12,
+   "fin": 31.24,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "lui",
+   "debut": 31.24,
+   "fin": 31.34,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "restait",
+   "debut": 31.34,
+   "fin": 31.74,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "que",
+   "debut": 31.74,
+   "fin": 31.84,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "8",
+   "debut": 31.84,
+   "fin": 32.08,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "minutes.",
+   "debut": 32.08,
+   "fin": 32.3,
+   "sur": true
+  }
+ ],
+ "total_images": 1036,
+ "carton_s": 0.0,
+ "marge": 9,
+ "voix_s": 32.3
+}
