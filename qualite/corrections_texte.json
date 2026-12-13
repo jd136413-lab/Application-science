@@ -1756,5 +1756,117 @@
   "avant": "Artificial Analysis n'a pas couvert les tâches les plus longues possibles, faute de délais assez longs.",
   "apres": "Les tests d'Artificial Analysis n'ont pas laissé au modèle assez de temps pour mesurer les tâches les plus longues.",
   "fait": true
+ },
+ {
+  "date": "2026-12-13",
+  "table": "advances",
+  "raison": "Exactitude/clarté : la comparaison est faite avec le même moteur à balais (communiqué ORNL via EurekAlert 1155114 ; BorgWarner 06/11/2025 : 15 %)",
+  "avant": "Réduction de taille, par rapport à une machine comparable à excitation externe",
+  "apres": "Réduction de taille, par rapport au même moteur alimenté par balais",
+  "fait": false
+ },
+ {
+  "date": "2026-12-13",
+  "table": "advances",
+  "raison": "Exactitude : « personne avant eux » absent du communiqué UQ (EurekAlert 1152152) et du préprint arXiv 2511.16710 ; formulation de la source reprise",
+  "avant": "La gravité, elle, ne peut pas être arrêtée par un matériau ordinaire, et, à la connaissance de l'équipe, personne n'avait encore envoyé de message ainsi.",
+  "apres": "La gravité, elle, ne peut pas être arrêtée par un matériau ordinaire : l'équipe parle d'une façon entièrement nouvelle de communiquer.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-13",
+  "table": "advances",
+  "raison": "Exactitude/clarté : capteurs quantiques et hypothèses « rather ambitious » (EurekAlert 1152152) ; la phrase devient une vraie limite",
+  "avant": "Avec des capteurs bien plus sensibles et des hypothèses ambitieuses, la modélisation donne environ 15 bits par minute sur 500 m.",
+  "apres": "Même avec des capteurs quantiques et des hypothèses jugées « plutôt ambitieuses » par l'équipe, la portée plafonnerait vers 500 m, pour environ 15 bits par minute.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-13",
+  "table": "advances",
+  "raison": "Clarté : limite floue remplacée par le chiffre de la source (EurekAlert 1152152 et résumé arXiv 2511.16710 : 1 bit/min)",
+  "avant": "Ce n'est possible qu'en principe, et la transmission reste très lente.",
+  "apres": "Le débit obtenu est minuscule : 1 bit par minute, soit environ une heure pour envoyer un seul mot.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-13",
+  "table": "advances",
+  "raison": "Clarté : le chiffre de 17 % n'était expliqué nulle part dans la fiche (communiqué UMass Amherst et EurekAlert 1133044 : « reduced conductivity by 17% », polyuréthane + THDB-triazole, essai initial)",
+  "avant": "La réduction de 17 % a été mesurée lors des premières expériences en laboratoire, avec un seul polymère.",
+  "apres": "La conductivité thermique n'a baissé que de 17 % lors de ce premier essai, mené sur un seul matériau (un mélange de polyuréthane et d'un autre composé).",
+  "fait": false
+ },
+ {
+  "date": "2026-12-13",
+  "table": "advances",
+  "raison": "Exactitude : « exceeding 160 degrees », institution HKUST (EurekAlert 1151768 ; page HKUST CBE)",
+  "avant": "Des chercheurs de Hong Kong ont conçu des yeux bioniques inspirés de la carpe, avec un champ de vision de 160 degrés.",
+  "apres": "Des chercheurs de l'Université des sciences et technologies de Hong Kong (HKUST) ont conçu des yeux bioniques inspirés de la carpe, avec un champ de vision de plus de 160 degrés.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-13",
+  "table": "advances",
+  "raison": "Exactitude/cohérence avec « En chiffres » : 367 500 pixels (EurekAlert 1151768)",
+  "avant": "sa fabrication 3D au laser a permis de passer de 100 pixels en 2020 à près de 400 000.",
+  "apres": "sa fabrication 3D au laser a permis de passer de 100 pixels en 2020 à 367 500.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-13",
+  "table": "advances",
+  "raison": "Exactitude : « moins de corrections gourmandes en énergie » et « comme dans les rétines de carpe » non sourcés ; mécanisme réécrit d'après EurekAlert 1151768 (rétine hémisphérique à trois couches, détection « event-driven » dans le capteur)",
+  "avant": "Un capteur courbe capte mieux la lumière venant de biais, donc il demande moins de corrections gourmandes en énergie. Trois couches captent séparément le rouge, le vert et le bleu, et les changements de lumière signalent le mouvement, comme dans les rétines de carpe.",
+  "apres": "Courbé comme une rétine, le capteur limite les déformations de l'image sans empiler de lentilles correctrices. Trois couches superposées captent séparément le bleu, le vert et le rouge, et le capteur ne signale que ce qui change dans l'image : c'est ainsi qu'il repère le mouvement.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-13",
+  "table": "advances",
+  "raison": "Exactitude : résultat « under the study's test conditions » (EurekAlert 1151768)",
+  "avant": "L'équipe annonce une précision de 98,6 % pour reconnaître le mouvement.",
+  "apres": "Dans les conditions de test de l'étude, le capteur reconnaît le mouvement avec une précision de 98,6 %.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-13",
+  "table": "advances",
+  "raison": "Limite vague rendue précise (EurekAlert 1151768)",
+  "avant": "Il s'agit d'un prototype ; la validation en conditions réelles reste à faire.",
+  "apres": "Les 98,6 % et 99,95 % ont été obtenus dans les conditions de test de l'étude, pas encore sur un robot en situation réelle.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-13",
+  "table": "advances",
+  "raison": "Un objectif n'est pas une limite ; reformulé en vraie limite (page HKUST CBE : « one-million-pixel devices by 2027 »)",
+  "avant": "L'équipe vise des matrices de plus d'un méga-pixel, avec une meilleure résolution.",
+  "apres": "Avec 367 500 pixels, l'image reste loin de celle d'un appareil photo courant ; l'équipe vise un million de pixels d'ici 2027.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-13",
+  "table": "upcoming_events",
+  "raison": "Date périmée après le report du 13/12 (date de la carte : fin 2027) ; Wikipédia Themis programme citant European Spaceflight du 30/10/2026 : « ESA now targeting June 2027 hop tests »",
+  "avant": "La date du 31 décembre 2026 est une estimation approximative.",
+  "apres": "Le premier saut, plusieurs fois reporté, est désormais visé pour juin 2027 ; la date reste incertaine.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-13",
+  "table": "upcoming_events",
+  "raison": "Incohérence : la carte Starship (vol 17) affiche désormais fin 2027 depuis sa mise à jour",
+  "avant": "La date du 31 mars 2027 est une estimation approximative.",
+  "apres": "La date du vol n'est pas encore fixée ; elle reste une estimation.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-13",
+  "table": "upcoming_events",
+  "raison": "Clarté : la réponse ne répondait pas à la question « pourquoi » (Phaéton, corps parent des Géminides : NASA, IMO)",
+  "avant": "Les traces lumineuses semblent venir de la constellation des Gémeaux.",
+  "apres": "C'est un effet de perspective : la Terre traverse les poussières laissées par l'astéroïde (3200) Phaéton, qui arrivent toutes de la même direction, celle des Gémeaux.",
+  "fait": false
  }
 ]
