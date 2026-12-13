@@ -168,13 +168,13 @@
    "plan": "p1",
    "mot": "170",
    "debut": 4.8,
-   "fin": 5.18,
+   "fin": 5.2,
    "sur": true
   },
   {
    "plan": "p1",
    "mot": "000",
-   "debut": 5.18,
+   "debut": 5.2,
    "fin": 5.72,
    "sur": true
   },
@@ -209,7 +209,7 @@
   {
    "plan": "p2",
    "mot": "c'est",
-   "debut": 7.48,
+   "debut": 7.5,
    "fin": 7.7,
    "sur": true
   },
@@ -250,7 +250,7 @@
   },
   {
    "plan": "p2",
-   "mot": "toi",
+   "mot": "toi :",
    "debut": 9.14,
    "fin": 9.28,
    "sur": true
@@ -258,7 +258,7 @@
   {
    "plan": "p2",
    "mot": "150",
-   "debut": 9.7,
+   "debut": 9.68,
    "fin": 10.14,
    "sur": true
   },
@@ -322,13 +322,13 @@
    "plan": "p3",
    "mot": "Son",
    "debut": 14.02,
-   "fin": 14.16,
+   "fin": 14.14,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "énergie",
-   "debut": 14.16,
+   "debut": 14.14,
    "fin": 14.58,
    "sur": true
   },
@@ -441,13 +441,13 @@
    "plan": "p4",
    "mot": "du",
    "debut": 20.98,
-   "fin": 21.12,
+   "fin": 21.14,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "Soleil",
-   "debut": 21.12,
+   "debut": 21.14,
    "fin": 21.52,
    "sur": true
   },
@@ -614,7 +614,7 @@
   },
   {
    "plan": "p6",
-   "mot": "savoure-le",
+   "mot": "savoure-le :",
    "debut": 29.74,
    "fin": 30.98,
    "sur": false
