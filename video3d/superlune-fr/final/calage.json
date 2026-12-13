@@ -32,16 +32,16 @@
   {
    "id": "p5",
    "debut_s": 24.06,
-   "images": 156,
+   "images": 154,
    "debut_image": 721,
-   "rendu": 165
+   "rendu": 163
   },
   {
    "id": "p6",
-   "debut_s": 29.26,
-   "images": 235,
-   "debut_image": 877,
-   "rendu": 244
+   "debut_s": 29.2,
+   "images": 236,
+   "debut_image": 875,
+   "rendu": 245
   }
  ],
  "mots": [
@@ -56,13 +56,13 @@
    "plan": "p1",
    "mot": "soir,",
    "debut": 0.82,
-   "fin": 1.12,
+   "fin": 1.1,
    "sur": true
   },
   {
    "plan": "p1",
    "mot": "la",
-   "debut": 1.6,
+   "debut": 1.64,
    "fin": 1.86,
    "sur": true
   },
@@ -159,7 +159,7 @@
   },
   {
    "plan": "p2",
-   "mot": "km",
+   "mot": "km :",
    "debut": 7.34,
    "fin": 7.64,
    "sur": true
@@ -167,14 +167,14 @@
   {
    "plan": "p2",
    "mot": "la",
-   "debut": 8.38,
-   "fin": 8.64,
+   "debut": 8.36,
+   "fin": 8.62,
    "sur": true
   },
   {
    "plan": "p2",
    "mot": "pleine",
-   "debut": 8.64,
+   "debut": 8.62,
    "fin": 8.92,
    "sur": true
   },
@@ -222,7 +222,7 @@
   },
   {
    "plan": "p3",
-   "mot": "7",
+   "mot": "7 %",
    "debut": 12.06,
    "fin": 12.46,
    "sur": true
@@ -243,7 +243,7 @@
   },
   {
    "plan": "p3",
-   "mot": "15",
+   "mot": "15 %",
    "debut": 13.6,
    "fin": 14.0,
    "sur": true
@@ -306,7 +306,7 @@
   },
   {
    "plan": "p4",
-   "mot": "moment",
+   "mot": "moment :",
    "debut": 17.92,
    "fin": 18.26,
    "sur": true
@@ -350,20 +350,20 @@
    "plan": "p4",
    "mot": "l'est,",
    "debut": 19.74,
-   "fin": 20.12,
+   "fin": 20.1,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "au",
    "debut": 20.32,
-   "fin": 20.5,
+   "fin": 20.52,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "coucher",
-   "debut": 20.5,
+   "debut": 20.52,
    "fin": 20.86,
    "sur": true
   },
@@ -384,7 +384,7 @@
   {
    "plan": "p4",
    "mot": "Là,",
-   "debut": 21.9,
+   "debut": 21.92,
    "fin": 22.18,
    "sur": true
   },
@@ -504,34 +504,34 @@
    "plan": "p5",
    "mot": "de",
    "debut": 28.14,
-   "fin": 28.44,
+   "fin": 28.28,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "ton",
-   "debut": 28.44,
-   "fin": 28.44,
-   "sur": false
+   "debut": 28.28,
+   "fin": 28.4,
+   "sur": true
   },
   {
    "plan": "p5",
    "mot": "petit",
-   "debut": 28.44,
-   "fin": 28.66,
+   "debut": 28.4,
+   "fin": 28.62,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "doigt.",
-   "debut": 28.66,
-   "fin": 29.0,
+   "debut": 28.62,
+   "fin": 28.9,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "Au",
-   "debut": 29.34,
+   "debut": 29.28,
    "fin": 29.64,
    "sur": true
   },
@@ -559,7 +559,7 @@
   {
    "plan": "p6",
    "mot": "ou",
-   "debut": 30.6,
+   "debut": 30.58,
    "fin": 30.78,
    "sur": true
   },
@@ -581,13 +581,13 @@
    "plan": "p6",
    "mot": "haut,",
    "debut": 31.14,
-   "fin": 31.28,
+   "fin": 31.3,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "elle",
-   "debut": 31.64,
+   "debut": 31.66,
    "fin": 31.76,
    "sur": true
   },
@@ -622,7 +622,7 @@
   {
    "plan": "p6",
    "mot": "C'est",
-   "debut": 33.12,
+   "debut": 33.14,
    "fin": 33.44,
    "sur": true
   },
@@ -637,13 +637,13 @@
    "plan": "p6",
    "mot": "cerveau",
    "debut": 33.6,
-   "fin": 34.28,
+   "fin": 34.26,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "qui",
-   "debut": 34.28,
+   "debut": 34.26,
    "fin": 34.38,
    "sur": true
   },
@@ -662,7 +662,7 @@
    "sur": true
   }
  ],
- "total_images": 1112,
+ "total_images": 1111,
  "carton_s": 0.0,
  "marge": 9,
  "voix_s": 34.88
