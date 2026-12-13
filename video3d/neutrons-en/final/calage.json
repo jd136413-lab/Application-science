@@ -1,0 +1,557 @@
+{
+ "ips": 30,
+ "plans": [
+  {
+   "id": "p1",
+   "debut_s": 0.0,
+   "images": 150,
+   "debut_image": 0,
+   "rendu": 159
+  },
+  {
+   "id": "p2",
+   "debut_s": 5.0,
+   "images": 195,
+   "debut_image": 150,
+   "rendu": 204
+  },
+  {
+   "id": "p3",
+   "debut_s": 11.5,
+   "images": 246,
+   "debut_image": 345,
+   "rendu": 255
+  },
+  {
+   "id": "p4",
+   "debut_s": 19.7,
+   "images": 175,
+   "debut_image": 591,
+   "rendu": 184
+  },
+  {
+   "id": "p5",
+   "debut_s": 25.52,
+   "images": 161,
+   "debut_image": 766,
+   "rendu": 170
+  },
+  {
+   "id": "p6",
+   "debut_s": 30.9,
+   "images": 265,
+   "debut_image": 927,
+   "rendu": 274
+  }
+ ],
+ "mots": [
+  {
+   "plan": "p1",
+   "mot": "This",
+   "debut": 0.0,
+   "fin": 0.78,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "teaspoon",
+   "debut": 0.78,
+   "fin": 1.36,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "weighs",
+   "debut": 1.36,
+   "fin": 2.1,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "as",
+   "debut": 2.1,
+   "fin": 2.48,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "much",
+   "debut": 2.48,
+   "fin": 2.88,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "as",
+   "debut": 2.88,
+   "fin": 3.32,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "Mount",
+   "debut": 3.32,
+   "fin": 3.68,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "Everest.",
+   "debut": 3.68,
+   "fin": 4.28,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "It's",
+   "debut": 5.08,
+   "fin": 5.28,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "full",
+   "debut": 5.28,
+   "fin": 5.66,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "of",
+   "debut": 5.66,
+   "fin": 6.0,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "neutron",
+   "debut": 6.0,
+   "fin": 6.56,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "star:",
+   "debut": 6.56,
+   "fin": 7.68,
+   "sur": false
+  },
+  {
+   "plan": "p2",
+   "mot": "what's",
+   "debut": 7.68,
+   "fin": 7.9,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "left",
+   "debut": 7.9,
+   "fin": 8.22,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "when",
+   "debut": 8.22,
+   "fin": 8.52,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "a",
+   "debut": 8.52,
+   "fin": 8.74,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "giant",
+   "debut": 8.74,
+   "fin": 9.02,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "star",
+   "debut": 9.02,
+   "fin": 9.5,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "explodes.",
+   "debut": 9.5,
+   "fin": 11.58,
+   "sur": false
+  },
+  {
+   "plan": "p3",
+   "mot": "Heavier",
+   "debut": 11.58,
+   "fin": 11.82,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "than",
+   "debut": 11.82,
+   "fin": 12.08,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "the",
+   "debut": 12.08,
+   "fin": 12.28,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "Sun,",
+   "debut": 12.28,
+   "fin": 12.54,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "but",
+   "debut": 12.98,
+   "fin": 13.24,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "squeezed",
+   "debut": 13.24,
+   "fin": 13.86,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "into",
+   "debut": 13.86,
+   "fin": 14.34,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "a",
+   "debut": 14.34,
+   "fin": 14.54,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "ball",
+   "debut": 14.54,
+   "fin": 14.88,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "12",
+   "debut": 14.88,
+   "fin": 15.76,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "miles",
+   "debut": 15.76,
+   "fin": 16.26,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "wide.",
+   "debut": 16.26,
+   "fin": 16.92,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "The",
+   "debut": 17.56,
+   "fin": 17.74,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "size",
+   "debut": 17.74,
+   "fin": 18.08,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "of",
+   "debut": 18.08,
+   "fin": 18.32,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "a",
+   "debut": 18.32,
+   "fin": 18.46,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "city.",
+   "debut": 18.46,
+   "fin": 18.82,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "In",
+   "debut": 19.78,
+   "fin": 19.98,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "there,",
+   "debut": 19.98,
+   "fin": 20.32,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "atoms",
+   "debut": 20.72,
+   "fin": 21.06,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "are",
+   "debut": 21.06,
+   "fin": 21.42,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "crushed:",
+   "debut": 21.42,
+   "fin": 22.66,
+   "sur": false
+  },
+  {
+   "plan": "p4",
+   "mot": "there's",
+   "debut": 22.66,
+   "fin": 22.88,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "almost",
+   "debut": 22.88,
+   "fin": 23.16,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "no",
+   "debut": 23.16,
+   "fin": 23.66,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "empty",
+   "debut": 23.66,
+   "fin": 24.1,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "space",
+   "debut": 24.1,
+   "fin": 24.44,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "left.",
+   "debut": 24.44,
+   "fin": 24.84,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "And",
+   "debut": 25.6,
+   "fin": 25.86,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "at",
+   "debut": 25.86,
+   "fin": 25.98,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "that",
+   "debut": 25.98,
+   "fin": 26.34,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "density,",
+   "debut": 26.34,
+   "fin": 26.94,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "guess",
+   "debut": 27.5,
+   "fin": 27.9,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "what",
+   "debut": 27.9,
+   "fin": 28.16,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "would",
+   "debut": 28.16,
+   "fin": 28.3,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "fit",
+   "debut": 28.3,
+   "fin": 28.58,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "in",
+   "debut": 28.58,
+   "fin": 28.9,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "a",
+   "debut": 28.9,
+   "fin": 29.22,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "sugar",
+   "debut": 29.22,
+   "fin": 29.44,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "cube?",
+   "debut": 29.44,
+   "fin": 29.84,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "All",
+   "debut": 30.98,
+   "fin": 31.28,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "8",
+   "debut": 31.28,
+   "fin": 31.8,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "billion",
+   "debut": 31.8,
+   "fin": 32.64,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "humans.",
+   "debut": 32.64,
+   "fin": 33.28,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "The",
+   "debut": 34.06,
+   "fin": 34.22,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "whole",
+   "debut": 34.22,
+   "fin": 34.62,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "of",
+   "debut": 34.62,
+   "fin": 34.9,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "humanity",
+   "debut": 34.9,
+   "fin": 35.54,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "in",
+   "debut": 35.54,
+   "fin": 36.62,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "a",
+   "debut": 36.62,
+   "fin": 36.96,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "sugar",
+   "debut": 36.96,
+   "fin": 37.12,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "cube.",
+   "debut": 37.12,
+   "fin": 37.54,
+   "sur": true
+  }
+ ],
+ "total_images": 1192,
+ "carton_s": 0.0,
+ "marge": 9,
+ "voix_s": 37.54
+}
