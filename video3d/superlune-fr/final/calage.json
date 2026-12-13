@@ -1,0 +1,669 @@
+{
+ "ips": 30,
+ "plans": [
+  {
+   "id": "p1",
+   "debut_s": 0.0,
+   "images": 142,
+   "debut_image": 0,
+   "rendu": 151
+  },
+  {
+   "id": "p2",
+   "debut_s": 4.74,
+   "images": 217,
+   "debut_image": 142,
+   "rendu": 226
+  },
+  {
+   "id": "p3",
+   "debut_s": 11.98,
+   "images": 155,
+   "debut_image": 359,
+   "rendu": 164
+  },
+  {
+   "id": "p4",
+   "debut_s": 17.16,
+   "images": 207,
+   "debut_image": 514,
+   "rendu": 216
+  },
+  {
+   "id": "p5",
+   "debut_s": 24.06,
+   "images": 156,
+   "debut_image": 721,
+   "rendu": 165
+  },
+  {
+   "id": "p6",
+   "debut_s": 29.26,
+   "images": 235,
+   "debut_image": 877,
+   "rendu": 244
+  }
+ ],
+ "mots": [
+  {
+   "plan": "p1",
+   "mot": "Demain",
+   "debut": 0.0,
+   "fin": 0.82,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "soir,",
+   "debut": 0.82,
+   "fin": 1.12,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "la",
+   "debut": 1.6,
+   "fin": 1.86,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "Lune",
+   "debut": 1.86,
+   "fin": 2.18,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "sera",
+   "debut": 2.18,
+   "fin": 2.5,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "la",
+   "debut": 2.5,
+   "fin": 2.68,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "plus",
+   "debut": 2.68,
+   "fin": 2.92,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "grosse",
+   "debut": 2.92,
+   "fin": 3.34,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "de",
+   "debut": 3.34,
+   "fin": 3.6,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "toute",
+   "debut": 3.6,
+   "fin": 3.9,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "l'année.",
+   "debut": 3.9,
+   "fin": 4.3,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "Elle",
+   "debut": 4.82,
+   "fin": 5.0,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "passera",
+   "debut": 5.0,
+   "fin": 5.42,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "à",
+   "debut": 5.42,
+   "fin": 5.72,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "357",
+   "debut": 5.72,
+   "fin": 7.06,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "644",
+   "debut": 7.06,
+   "fin": 7.34,
+   "sur": false
+  },
+  {
+   "plan": "p2",
+   "mot": "km",
+   "debut": 7.34,
+   "fin": 7.64,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "la",
+   "debut": 8.38,
+   "fin": 8.64,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "pleine",
+   "debut": 8.64,
+   "fin": 8.92,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "Lune",
+   "debut": 8.92,
+   "fin": 9.24,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "la",
+   "debut": 9.24,
+   "fin": 9.5,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "plus",
+   "debut": 9.5,
+   "fin": 9.7,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "proche",
+   "debut": 9.7,
+   "fin": 10.3,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "de",
+   "debut": 10.3,
+   "fin": 10.48,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "2027.",
+   "debut": 10.48,
+   "fin": 11.3,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "7",
+   "debut": 12.06,
+   "fin": 12.46,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "plus",
+   "debut": 12.78,
+   "fin": 13.0,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "grande,",
+   "debut": 13.0,
+   "fin": 13.3,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "15",
+   "debut": 13.6,
+   "fin": 14.0,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "plus",
+   "debut": 14.44,
+   "fin": 14.7,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "lumineuse",
+   "debut": 14.7,
+   "fin": 15.42,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "qu'une",
+   "debut": 15.42,
+   "fin": 15.66,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "pleine",
+   "debut": 15.66,
+   "fin": 15.96,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "Lune",
+   "debut": 15.96,
+   "fin": 16.14,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "moyenne.",
+   "debut": 16.14,
+   "fin": 16.56,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "Le",
+   "debut": 17.24,
+   "fin": 17.56,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "meilleur",
+   "debut": 17.56,
+   "fin": 17.92,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "moment",
+   "debut": 17.92,
+   "fin": 18.26,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "quand",
+   "debut": 18.26,
+   "fin": 18.74,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "elle",
+   "debut": 18.74,
+   "fin": 18.9,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "se",
+   "debut": 18.9,
+   "fin": 19.12,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "lève",
+   "debut": 19.12,
+   "fin": 19.52,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "à",
+   "debut": 19.52,
+   "fin": 19.74,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "l'est,",
+   "debut": 19.74,
+   "fin": 20.12,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "au",
+   "debut": 20.32,
+   "fin": 20.5,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "coucher",
+   "debut": 20.5,
+   "fin": 20.86,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "du",
+   "debut": 20.86,
+   "fin": 21.0,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "soleil.",
+   "debut": 21.0,
+   "fin": 21.38,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "Là,",
+   "debut": 21.9,
+   "fin": 22.18,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "elle",
+   "debut": 22.34,
+   "fin": 22.52,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "a",
+   "debut": 22.52,
+   "fin": 22.66,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "l'air",
+   "debut": 22.66,
+   "fin": 22.86,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "énorme.",
+   "debut": 22.86,
+   "fin": 23.7,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "Mais",
+   "debut": 24.14,
+   "fin": 24.54,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "c'est",
+   "debut": 24.54,
+   "fin": 24.88,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "un",
+   "debut": 24.88,
+   "fin": 25.04,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "piège.",
+   "debut": 25.04,
+   "fin": 25.32,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "Tends",
+   "debut": 25.88,
+   "fin": 26.1,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "le",
+   "debut": 26.1,
+   "fin": 26.24,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "bras,",
+   "debut": 26.24,
+   "fin": 26.44,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "et",
+   "debut": 26.44,
+   "fin": 26.9,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "cache-la",
+   "debut": 26.9,
+   "fin": 27.44,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "avec",
+   "debut": 27.44,
+   "fin": 27.68,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "le",
+   "debut": 27.68,
+   "fin": 27.9,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "bout",
+   "debut": 27.9,
+   "fin": 28.14,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "de",
+   "debut": 28.14,
+   "fin": 28.44,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "ton",
+   "debut": 28.44,
+   "fin": 28.44,
+   "sur": false
+  },
+  {
+   "plan": "p5",
+   "mot": "petit",
+   "debut": 28.44,
+   "fin": 28.66,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "doigt.",
+   "debut": 28.66,
+   "fin": 29.0,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "Au",
+   "debut": 29.34,
+   "fin": 29.64,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "ras",
+   "debut": 29.64,
+   "fin": 29.86,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "de",
+   "debut": 29.86,
+   "fin": 29.96,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "l'horizon",
+   "debut": 29.96,
+   "fin": 30.4,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "ou",
+   "debut": 30.6,
+   "fin": 30.78,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "tout",
+   "debut": 30.78,
+   "fin": 30.96,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "en",
+   "debut": 30.96,
+   "fin": 31.14,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "haut,",
+   "debut": 31.14,
+   "fin": 31.28,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "elle",
+   "debut": 31.64,
+   "fin": 31.76,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "a",
+   "debut": 31.76,
+   "fin": 31.92,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "la",
+   "debut": 31.92,
+   "fin": 32.04,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "même",
+   "debut": 32.04,
+   "fin": 32.34,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "taille.",
+   "debut": 32.34,
+   "fin": 32.78,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "C'est",
+   "debut": 33.12,
+   "fin": 33.44,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "ton",
+   "debut": 33.44,
+   "fin": 33.6,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "cerveau",
+   "debut": 33.6,
+   "fin": 34.28,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "qui",
+   "debut": 34.28,
+   "fin": 34.38,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "la",
+   "debut": 34.38,
+   "fin": 34.52,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "gonfle.",
+   "debut": 34.52,
+   "fin": 34.88,
+   "sur": true
+  }
+ ],
+ "total_images": 1112,
+ "carton_s": 0.0,
+ "marge": 9,
+ "voix_s": 34.88
+}
