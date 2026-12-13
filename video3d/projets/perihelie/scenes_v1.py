@@ -278,8 +278,8 @@ def p6(s, D):
     u = s - cut
     # retour à l'image du début : la Terre collée au Soleil (la boucle passe inaperçue)
     c = espace_soleil_terre(s, 0.5 + 0.5 * prog(u, 0, Dv - cut), mix(1.35, 1.0, sortie(prog(u, 0, 0.9))))
-    if s < Dv:
-        c += groupe(gros(0, 0, T["jamais"], 34, JAUNE), 300, 560, pop(u, 0.5, 0.4))
+    if s < Dv + 0.4:
+        c += fondu_fin(groupe(gros(0, 0, T["jamais"], 34, JAUNE), 300, 560, pop(u, 0.5, 0.4)), s, Dv)
     c += eclat(s, cut + 0.5, 300, 545, 150, JAUNE)
     c, Dv = avec_bandeau(c, s, D)
     return ouvrir("#0b0f2e", "#1d1446", 90, 1, s) + c + fin()

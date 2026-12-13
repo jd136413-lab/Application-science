@@ -199,7 +199,6 @@ def p4(s, D):
         c += groupe(verre(0, 0, 170, 0.8, MARQUE, s * 6), 300, 400, 1.0, inc)
         if inc > 60:
             c += "".join(f'<circle cx="{170 + 12 * math.sin(i):.1f}" cy="{(330 + i * 26 + s * 260) % 230 + 330:.1f}" r="5" fill="{MARQUE}"/>' for i in range(10))
-        c += mascotte(110, 935, 0.42, s, regard=(1, -1), humeur="surpris")
         return ouvrir("#0e1a3a", "#1d2f5c", 30, 4, s) + c + fin()
     u = s - cut
     # vue de dessus : les courants étalent les points orange sur toute la mer
@@ -243,12 +242,12 @@ def p5(s, D):
 def p6(s, D):
     """Chute et boucle : « Ton verre a l'air minuscule… mais il est dans tous les océans. » puis bandeau."""
     Dv = max(1.0, D - QUEUE_BANDEAU)
-    z = mix(0.8, 1.0, sortie(prog(s, 0, Dv)))
+    z = mix(1.18, 1.0, sortie(prog(s, 0, Dv)))      # jamais en dessous de 1 : les bords de la mer restent hors champ
     c = vagues(470, s, EAU_F, 14, 120, 60)
     c += verre(270, 560, 300, 0.8, vague=s * 8, marques=25, graine=5)
     c = camera(c, z, 270, 420)
-    if s < Dv:
-        c += groupe(gros(0, 0, T["partout"], 34, JAUNE), 270, 300, pop(s, Dv * 0.45, 0.4))
+    if s < Dv + 0.4:
+        c += fondu_fin(groupe(gros(0, 0, T["partout"], 34, JAUNE), 270, 300, pop(s, Dv * 0.45, 0.4)), s, Dv)
     c, _ = avec_bandeau(c, s, D)
     return ouvrir("#0e1a3a", "#1d2f5c", 40, 1, s) + c + fin()
 

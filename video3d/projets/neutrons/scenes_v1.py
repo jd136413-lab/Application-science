@@ -219,10 +219,10 @@ def p6(s, D):
         if h > 1.5:
             c += humain(x, y, h, coul[i % 6])
     c += sucre3d(270, 430, 60, s, 1.0 + 0.15 * zoom_coup(s, Dv * 0.85, 1.0, 0.3) - 0.15)
-    if s < Dv:
-        c += groupe(gros(0, 0, T["humains"], 46, "#fff") + gros(0, 34, T["u_h"], 24, CYAN), 270, 285, pop(s, 0.1, 0.35))
-        c += groupe(gros(0, 0, "= " + T["sucre"], 36, JAUNE), 270, 560, pop(s, Dv * 0.85, 0.35))
-        c += eclat(s, Dv * 0.85, 270, 430, 120)
+    if s < Dv + 0.4:
+        c += fondu_fin(groupe(gros(0, 0, T["humains"], 46, "#fff") + gros(0, 34, T["u_h"], 24, CYAN), 270, 285, pop(s, 0.1, 0.35)), s, Dv)
+        c += fondu_fin(groupe(gros(0, 0, "= " + T["sucre"], 36, JAUNE), 270, 560, pop(s, Dv * 0.85, 0.35)), s, Dv)
+        c += fondu_fin(eclat(s, Dv * 0.85, 270, 430, 120), s, Dv)
     c, _ = avec_bandeau(c, s, D)
     return ouvrir("#0a0d28", "#1a1440", 60, 6, s) + c + fin()
 

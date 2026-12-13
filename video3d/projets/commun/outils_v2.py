@@ -364,3 +364,9 @@ def plasma3d(s, cx, cy, R, n=200, graine=4, zoom=1.0, couleurs=("#ff8a3c", "#ffb
     for z, x, y, i in sorted(pts, reverse=True):
         sc.sphere(x, y, z, taille * zoom, "plastique", couleurs[i % len(couleurs)], brillance=0.5)
     return sc.svg()
+
+
+def fondu_fin(svg, s, Dv, duree=0.4):
+    """Fait disparaître en douceur un élément quand le bandeau de fin arrive (au lieu de le couper net)."""
+    a = 1 - prog(s, Dv, Dv + duree)
+    return "" if a <= 0.001 else (svg if a >= 0.999 else f'<g opacity="{a:.3f}">{svg}</g>')

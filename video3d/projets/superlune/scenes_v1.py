@@ -13,7 +13,7 @@ exec(open(os.path.join(_ICI, "..", "asteroide", "outils_dessin.py"), encoding="u
 exec(open(os.path.join(_COMMUN, "outils_v2.py"), encoding="utf-8").read())
 
 T = {
-    "en": {"grosse": "BIGGEST", "annee": "of the year", "km": "221,000 miles", "moy": "average", "super": "super Moon",
+    "en": {"grosse": "BIGGEST", "annee": "of the year", "km": "222,229 miles", "moy": "average", "super": "super Moon",
            "plus7": "+7% bigger", "plus15": "+15% brighter", "est": "EAST", "ouest": "WEST", "piege": "a trap",
            "doigt": "little finger", "meme": "same size", "cerveau": "your brain", "date": "Jan 22",
            "gratuit": "free on Google Play · Android", "installer": "Install", "editeur": "Science &amp; tech news",
@@ -59,16 +59,39 @@ def p1(s, D):
 
 def p2(s, D):
     """« Elle passera à 357 644 km : la pleine Lune la plus proche de 2027. »"""
-    c = f'<ellipse cx="300" cy="430" rx="220" ry="120" fill="none" stroke="#ffffff55" stroke-width="2" stroke-dasharray="7 7"/>'
-    c += terre3d(140, 430, 34, s, tourne=20, lumiere=(-1, -0.2, -0.4), nuages=0.6, villes=0.8)
-    a = math.pi * mix(0.6, 1.0, sortie(prog(s, 0, D * 0.6)))     # la Lune glisse vers le point le plus proche (à gauche)
-    lx, ly = 300 + 220 * math.cos(a), 430 + 120 * math.sin(a)
-    c += lune3d(lx, ly, 18, s, lumiere=(-1, -0.2, -0.4), crateres=2.0)
-    k = prog(s, D * 0.6, D * 0.75)
-    if k > 0:
-        c += f'<line x1="140" y1="490" x2="{140 + (lx - 140) * k:.1f}" y2="490" stroke="{JAUNE}" stroke-width="4"/>'
-    c += groupe(gros(0, 0, T["km"], 44, JAUNE), 270, 280, pop(s, D * 0.6, 0.35))
-    c += eclat(s, D * 0.6, lx, ly, 60)
+    # orbite en perspective autour d'une grande Terre ; la Lune passe derrière, puis arrive devant au plus près
+    cx, cy, R, incl = 270.0, 470.0, 215.0, 14.0
+
+    def orbite(th):
+        t = math.radians(th)
+        wx = cx + R * math.cos(t)
+        wy = cy + R * math.sin(t) * math.sin(math.radians(incl))
+        wz = -R * math.sin(t) * math.cos(math.radians(incl))
+        k = 1000.0 / (1000.0 + wz)
+        return 270 + (wx - 270) * k, 480 + (wy - 480) * k, wz, k
+
+    def trace(a0, a1):
+        pts = [orbite(a)[:2] for a in range(a0, a1 + 1, 3)]
+        return (f'<polyline points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in pts)}" fill="none" stroke="#fff" '
+                f'stroke-opacity="0.35" stroke-width="2.5" stroke-dasharray="7 9" stroke-dashoffset="{-s * 14:.1f}"/>')
+    th = mix(-150, 55, sortie(prog(s, 0, D * 0.7)))
+    lx, ly, lz, k = orbite(th)
+    lune = lune3d(lx, ly, 24 * k, s, lumiere=(-1, -0.2, -0.4), crateres=2.0)
+    c = trace(-180, 0)
+    c += lune if lz > 0 else ""                       # derrière la Terre
+    c += terre3d(cx, cy, 78, s, tourne=15, depart=40, lumiere=(-1, -0.2, -0.4), nuages=0.7, villes=0.9)
+    c += trace(0, 180)
+    c += lune if lz <= 0 else ""                      # devant la Terre
+    # compteur de distance qui descend pendant que la Lune approche
+    km = int(mix(406000, 357644, sortie(prog(s, 0, D * 0.7))))
+    txt = f"{km:,}".replace(",", " " if LANGUE == "fr" else ",") + (" km" if LANGUE == "fr" else " km")
+    if LANGUE == "en":
+        txt = f"{int(mix(252300, 222229, sortie(prog(s, 0, D * 0.7)))):,} miles"
+    c += groupe(gros(0, 0, txt, 44, JAUNE), 270, 255, pop(s, 0.1, 0.35) * zoom_coup(s, D * 0.7, 0.1))
+    if s > D * 0.7:
+        kk = prog(s, D * 0.7, D * 0.85)
+        c += f'<line x1="{cx:.1f}" y1="{cy:.1f}" x2="{cx + (lx - cx) * kk:.1f}" y2="{cy + (ly - cy) * kk:.1f}" stroke="{JAUNE}" stroke-width="3" stroke-dasharray="6 6"/>'
+    c += eclat(s, D * 0.7, lx, ly, 70)
     return ouvrir("#05061a", "#0d1033", 120, 2, s) + c + fin()
 
 
@@ -126,8 +149,8 @@ def p6(s, D):
     else:
         u = s - cut
         c = lune_qui_monte(s, 1.0, 150 * (1 + 0.04 * math.sin(u * 5)))
-        if s < Dv:
-            c += groupe(gros(0, 0, T["cerveau"], 44, "#fff"), 270, 210, pop(u, 0.05, 0.3) * zoom_coup(u, 0.05, 0.1))
+        if s < Dv + 0.4:
+            c += fondu_fin(groupe(gros(0, 0, T["cerveau"], 44, "#fff"), 270, 210, pop(u, 0.05, 0.3) * zoom_coup(u, 0.05, 0.1)), s, Dv)
     c, _ = avec_bandeau(c, s, D)
     return ouvrir("#0d1033", "#3a2a5a", 60, 6, s) + c + fin()
 

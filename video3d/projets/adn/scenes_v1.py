@@ -204,8 +204,8 @@ def p6(s, D):
     u = s - cut
     # retour à la mascotte : le fil revient s'enrouler en elle (boucle avec le début)
     c = spirale_fil(270, 470, 0.75, s, r0=70, r1=175) + mascotte(270, 600, 1.15, s, regard=(0, 0), humeur="content")
-    if s < Dv:
-        c += groupe(gros(0, 0, T["toi"], 36, JAUNE), 270, 300, pop(u, 0.3, 0.35))
+    if s < Dv + 0.4:
+        c += fondu_fin(groupe(gros(0, 0, T["toi"], 36, JAUNE), 270, 300, pop(u, 0.3, 0.35)), s, Dv)
     c = camera(c, mix(0.7, 1.0, sortie(prog(u, 0, 0.8))), 270, 450)
     c, _ = avec_bandeau(c, s, D)
     return ouvrir("#120c2e", "#2a1650", 40, 1, s) + c + fin()

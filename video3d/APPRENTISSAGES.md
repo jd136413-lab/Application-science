@@ -180,3 +180,27 @@ Le catalogue d'exemples se refait avec `apercu/styles.py`.
 - **Choix de Maxime à l'oreille** : FR = `edge:fr-FR-RemyMultilingualNeural@rate=-5%,pause=0.5` (≈ 193 mots/min),
   EN = `chatterbox:0.5@cfg=0.3,pause=0.4` (≈ 218 mots/min). Il a préféré ces vitesses aux versions plus lentes.
 - Banc d'essai : `voix.py essai` lit les 4 premières phrases du script ; `etape=voix` du workflow.
+
+## 13/12 — Passage en « 2,5D » : moteur 3D maison + effets de cinéma
+- **Moteur 3D en C** (`d2/r3d.c`, appelé par `d2/r3d.py`) : lancer de rayons *exact* sur des sphères, capsules et
+  boîtes (pas de maillage, pas de bruit de rendu). Matières procédurales : Soleil (grains qui bouillonnent),
+  Terre (continents, glaces, nuages, villes la nuit, atmosphère), Lune (mers + cratères en relief), étoile à
+  neutrons, planète gazeuse (Jupiter, Neptune), sucre (cristaux, arêtes brillantes), plastique brillant.
+  Les motifs ne dépendent que de la position sur l'objet → **aucun clignotement** d'une image à l'autre.
+  L'image 3D (PNG transparent) est insérée dans le SVG (`<image href="data:…">`) : elle garde sa place entre les
+  calques 2D. Rendu à 1,4 × la résolution pour rester net quand la caméra zoome.
+- **Outils prêts** (`commun/outils_v2.py`) : `soleil3d`, `terre3d`, `lune3d`, `planete3d`, `adn3d` (double
+  hélice en tubes le long de n'importe quel chemin), `molecules_eau3d`, `plasma3d`, `point_sur_sphere` (placer
+  « toi » sur la Terre qui tourne). Lumière = direction VERS la source (ex. la Terre éclairée depuis le Soleil).
+- **Effets** (`d2/postfx.py`, demandés par un commentaire `<!--fx {...}-->` écrit par `fin()`) : halo lumineux
+  (bloom), vignettage, aberration chromatique pendant les `eclat`, flou de zoom pendant les `zoom_coup`, reflets
+  d'objectif. Tout en 8 bits OpenCV, flous calculés en quart de taille.
+- **Pièges rencontrés** : un halo fait d'un cercle flouté a un bord visible quand il est grand → toujours un
+  **dégradé radial** ; le flou de zoom bavait sur la signature NovaSTEM → zone de la signature restaurée après
+  chaque effet de choc ; les reflets d'objectif passaient sur le bandeau de fin → coupés dès que le bandeau
+  arrive ; les fantômes de reflets trop marqués ressemblent à des taches → très discrets ; dans `pluie()`, le
+  décalage aléatoire d'une étoile filante dépendait du nombre d'étoiles déjà parties → petits sauts : chaque
+  étoile tire maintenant ses valeurs de sa propre graine.
+- **Contrôle avant envoi** (`/home/claude/gen/film.py`) : rendu muet complet, détection automatique des images
+  isolées et des sauts brusques hors des coupes voulues, planches d'une image toutes les 0,5 s.
+- **Temps** : ≈ 3 min pour 40 s en 540 px sur 2 cœurs ; GitHub Actions (4 cœurs, 1080 px) ≈ 15-25 min.

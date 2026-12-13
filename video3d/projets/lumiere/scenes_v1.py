@@ -165,9 +165,9 @@ def p6(s, D):
     """Chute et boucle : « Alors le prochain rayon de soleil, savoure-le : il ne lui restait que 8 minutes. »"""
     Dv = max(1.0, D - QUEUE_BANDEAU)
     c = visage_soleil(s, mix(1.25, 1.0, sortie(prog(s, 0, 0.9))))
-    if s < Dv:
-        c += chrono(420, 345, max(0, 480 - 480 * prog(s, 0.3, Dv)), pop(s, 0.2, 0.3), JAUNE)
-        c += etiq(270, 255, T["der"], s, Dv * 0.4, "#fff", 24)
+    if s < Dv + 0.4:
+        c += fondu_fin(chrono(410, 300, max(0, 480 - 480 * prog(s, 0.3, Dv)), pop(s, 0.2, 0.3), JAUNE), s, Dv)
+        c += fondu_fin(etiq(270, 235, T["der"], s, Dv * 0.4, "#fff", 24), s, Dv)
     c, _ = avec_bandeau(c, s, D)
     return ouvrir("#1b2a5e", "#3c4f8f", 20, 1, s) + c + fin()
 
