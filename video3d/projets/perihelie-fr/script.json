@@ -68,7 +68,7 @@
  "plans": [
   {
    "id": "p1",
-   "texte": "Aujourd'hui, la Terre passe au plus près du Soleil. Et pourtant, tu grelottes.",
+   "texte": "Début janvier, la Terre passe au plus près du Soleil. Et pourtant, tu grelottes.",
    "mots_cles": [
     "Soleil",
     "grelottes"
@@ -101,12 +101,12 @@
   },
   {
    "id": "p4",
-   "texte": "Mais ce froid a un cadeau : cette nuit, jusqu'à 100 étoiles filantes par heure. Les Quadrantides.",
+   "texte": "Mais ce froid a un cadeau : la nuit du 3 au 4 janvier, jusqu'à 100 étoiles filantes par heure. Les Quadrantides.",
    "mots_cles": [
     "cadeau",
     "Quadrantides"
    ],
-   "dit": "Mais ce froid a un cadeau : cette nuit, jusqu'à cent étoiles filantes par heure. Les Quadrantides.",
+   "dit": "Mais ce froid a un cadeau : la nuit du trois au quatre janvier, jusqu'à cent étoiles filantes par heure. Les Quadrantides.",
    "transition": {
     "type": "fade",
     "duree": 0.1

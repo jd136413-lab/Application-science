@@ -68,7 +68,7 @@
  "plans": [
   {
    "id": "p1",
-   "texte": "Today, Earth is at its closest to the Sun all year. And yet, you're freezing.",
+   "texte": "In early January, Earth is at its closest to the Sun all year. And yet, you're freezing.",
    "mots_cles": [
     "closest",
     "freezing"
@@ -100,12 +100,12 @@
   },
   {
    "id": "p4",
-   "texte": "But the cold brings a gift: tonight, up to 100 shooting stars an hour. The Quadrantids.",
+   "texte": "But the cold brings a gift: on the night of January 3rd, up to 100 shooting stars an hour. The Quadrantids.",
    "mots_cles": [
     "gift",
     "Quadrantids"
    ],
-   "dit": "But the cold brings a gift: tonight, up to a hundred shooting stars an hour. The Quadrantids.",
+   "dit": "But the cold brings a gift: on the night of January third, up to a hundred shooting stars an hour. The Quadrantids.",
    "transition": {
     "type": "fade",
     "duree": 0.1

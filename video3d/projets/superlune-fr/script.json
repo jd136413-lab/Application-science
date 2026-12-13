@@ -10,7 +10,7 @@
  "langue": "fr",
  "fin": "bandeau",
  "titre_ecran": [
-  "DEMAIN SOIR :",
+  "22 JANVIER :",
   "LA PLUS GROSSE LUNE"
  ],
  "sous_titres": {
@@ -67,10 +67,11 @@
  "plans": [
   {
    "id": "p1",
-   "texte": "Demain soir, la Lune sera la plus grosse de toute l'année.",
+   "texte": "Le 22 janvier, la Lune sera la plus grosse de toute l'année.",
    "mots_cles": [
     "plus grosse"
-   ]
+   ],
+   "dit": "Le vingt-deux janvier, la Lune sera la plus grosse de toute l'année."
   },
   {
    "id": "p2",

@@ -10,7 +10,7 @@
  "langue": "en",
  "fin": "bandeau",
  "titre_ecran": [
-  "TOMORROW NIGHT:",
+  "JANUARY 22:",
   "THE BIGGEST MOON"
  ],
  "sous_titres": {
@@ -67,10 +67,11 @@
  "plans": [
   {
    "id": "p1",
-   "texte": "Tomorrow night, the Moon will be the biggest of the whole year.",
+   "texte": "On January 22nd, the Moon will be the biggest of the whole year.",
    "mots_cles": [
     "biggest"
-   ]
+   ],
+   "dit": "On January twenty-second, the Moon will be the biggest of the whole year."
   },
   {
    "id": "p2",
