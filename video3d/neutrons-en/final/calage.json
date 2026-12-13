@@ -18,20 +18,20 @@
   {
    "id": "p3",
    "debut_s": 11.5,
-   "images": 246,
+   "images": 245,
    "debut_image": 345,
-   "rendu": 255
+   "rendu": 254
   },
   {
    "id": "p4",
-   "debut_s": 19.7,
-   "images": 175,
-   "debut_image": 591,
-   "rendu": 184
+   "debut_s": 19.68,
+   "images": 176,
+   "debut_image": 590,
+   "rendu": 185
   },
   {
    "id": "p5",
-   "debut_s": 25.52,
+   "debut_s": 25.54,
    "images": 161,
    "debut_image": 766,
    "rendu": 170
@@ -147,13 +147,13 @@
    "plan": "p2",
    "mot": "left",
    "debut": 7.9,
-   "fin": 8.22,
+   "fin": 8.24,
    "sur": true
   },
   {
    "plan": "p2",
    "mot": "when",
-   "debut": 8.22,
+   "debut": 8.24,
    "fin": 8.52,
    "sur": true
   },
@@ -224,13 +224,13 @@
    "plan": "p3",
    "mot": "squeezed",
    "debut": 13.24,
-   "fin": 13.86,
+   "fin": 13.84,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "into",
-   "debut": 13.86,
+   "debut": 13.84,
    "fin": 14.34,
    "sur": true
   },
@@ -273,13 +273,13 @@
    "plan": "p3",
    "mot": "The",
    "debut": 17.56,
-   "fin": 17.74,
+   "fin": 17.76,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "size",
-   "debut": 17.74,
+   "debut": 17.76,
    "fin": 18.08,
    "sur": true
   },
@@ -307,7 +307,7 @@
   {
    "plan": "p4",
    "mot": "In",
-   "debut": 19.78,
+   "debut": 19.76,
    "fin": 19.98,
    "sur": true
   },
@@ -321,7 +321,7 @@
   {
    "plan": "p4",
    "mot": "atoms",
-   "debut": 20.72,
+   "debut": 20.74,
    "fin": 21.06,
    "sur": true
   },
@@ -343,13 +343,13 @@
    "plan": "p4",
    "mot": "there's",
    "debut": 22.66,
-   "fin": 22.88,
+   "fin": 22.86,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "almost",
-   "debut": 22.88,
+   "debut": 22.86,
    "fin": 23.16,
    "sur": true
   },
@@ -384,7 +384,7 @@
   {
    "plan": "p5",
    "mot": "And",
-   "debut": 25.6,
+   "debut": 25.62,
    "fin": 25.86,
    "sur": true
   },
@@ -406,7 +406,7 @@
    "plan": "p5",
    "mot": "density,",
    "debut": 26.34,
-   "fin": 26.94,
+   "fin": 26.92,
    "sur": true
   },
   {
@@ -448,13 +448,13 @@
    "plan": "p5",
    "mot": "a",
    "debut": 28.9,
-   "fin": 29.22,
+   "fin": 29.2,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "sugar",
-   "debut": 29.22,
+   "debut": 29.2,
    "fin": 29.44,
    "sur": true
   },
@@ -476,13 +476,13 @@
    "plan": "p6",
    "mot": "8",
    "debut": 31.28,
-   "fin": 31.8,
+   "fin": 31.78,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "billion",
-   "debut": 31.8,
+   "debut": 31.78,
    "fin": 32.64,
    "sur": true
   },
@@ -496,7 +496,7 @@
   {
    "plan": "p6",
    "mot": "The",
-   "debut": 34.06,
+   "debut": 34.14,
    "fin": 34.22,
    "sur": true
   },
@@ -532,13 +532,13 @@
    "plan": "p6",
    "mot": "a",
    "debut": 36.62,
-   "fin": 36.96,
+   "fin": 36.94,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "sugar",
-   "debut": 36.96,
+   "debut": 36.94,
    "fin": 37.12,
    "sur": true
   },
