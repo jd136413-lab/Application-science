@@ -2,6 +2,16 @@
 
 ## Corrections majeures à demander à Maxime
 
+- **nouveau (13/12 soir)** — **Carte À venir créée pour un événement déjà passé** (erreur de fond publiée, corrigée en
+  texte) : « Espace : un astronaute pakistanais s'envole vers la station chinoise », datée du 13/12 et « prévue », alors
+  que Shenzhou-24 a décollé et s'est amarré à Tiangong le 25/11 (Saudi Gazette, China Daily HK). La carte a été créée
+  d'après un reportage rétrospectif de CGTN du 12/12 (« Inside final preparations… »). Ce soir, titre et textes
+  réécrits au passé (« retour sur le vol… ») ; le statut et la date ne peuvent pas être changés par `corriger-cartes`.
+  La date étant le 13/12, la carte quitte À venir cette nuit. **À décider** : supprimer la carte (suppression = majeure)
+  si elle réapparaît en « C'est arrivé ». Idée gratuite pour le programme (mineure, à faire si le cas revient) : avant de
+  créer une carte d'après un article de presse, chercher le nom de la mission dans les fiches et cartes des 30 derniers
+  jours et dans les lancements passés de la source de lancements ; s'il y figure déjà comme parti, ne pas créer la carte.
+
 - **nouveau (12/12 matin)** — **Projection ou hypothèse présentée comme une mesure** (récurrent, voisin du « chapô plus
   affirmatif que la source » des 03/12 et 06/12) : fiche batterie lithium-soufre : « dans des conditions réalistes, elle
   perd 20 % après 500 cycles » alors que la source dit « en supposant » des conditions réelles (projection), et « les
@@ -88,6 +98,9 @@
   corrections appliquées ce matin). Plus rien à faire.
 
 - **nouveau (05/12 soir, mis à jour 09/12 soir : RÉCURRENT, alerte posée puis complétée)** — **Sujets anciens présentés comme des actualités** :
+  **13/12 soir : encore 2 fiches sur 4** (record BYD du 1er novembre, publié par Les Numériques le 13/12 ; interface
+  cérébrale de Columbia parue dans Brain le 22/10, reprise par Futura). 3 passages sur les 4 derniers : défaut très
+  récurrent ; la fiche n'écrit pas la date d'origine.
   **13/12 matin : 2 fiches sur 4** (plastique isolant : Materials Horizons du 18/05/2026, repris par ScienceDaily le
   09/12 ; yeux bioniques : Nature Materials du 17/08/2026, repris par Live Science). La décision de Maxime (écarter
   ou dater) reste attendue.

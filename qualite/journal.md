@@ -1,5 +1,47 @@
 # Journal qualité (un passage par section, le plus récent en haut)
 
+## 13/12/2026 · soir (18h20)
+
+- Run 49139790830 (succès, 14 min) · **4 fiches** (2 Sciences : paire de trous noirs géants (ScienceDaily) 2★,
+  interface cérébrale en réanimation (Futura Sciences) 2★ ; 2 Technologies : record de 503 km/h de la BYD Yangwang U9
+  Xtreme (Les Numériques) 2★, chariot à caméras PRIMS pour Parkinson (New Atlas) 1★), 2 ignorées (« none » : avion
+  électrique chinois, première seulement nationale ; Géminides, article de service), 1 doublon (lunes de Webb, déjà
+  publiées), 0 erreur · en attente : 10 sujets dont la thérapie CRISPR de Beam (3★, STAT+) et 3 essais d'hématologie
+  (Medical Xpress) · À venir : 2 nouvelles cartes (Shenzhou-24, TSIS-2), Starship vol 16 avancé au 20/12, 2 sources
+  ajoutées · coût **0,0563 $** (normal). Budget de décembre : **1,46 $** sur 2,30 $ (au-dessus du rythme visé, déjà en
+  propositions). Injoignables : Copenhague, BMJ, Keck. 4 notifications. Image : **0 sur 4**. Contrôle du dimanche :
+  1 sujet à 3★ raté (voitures électriques devant les thermiques en Chine, Electrek), Roman sous-noté (2★ pour 3★).
+- **Vérification sur les sources (priorité n° 1)** : 4 fiches sur 4 cherchées sur le web puis lues ; **3 recoupées**
+  (BYD : communiqué BYD + EV Central + CarNewsChina ; trous noirs : NASA Chandra + IFLScience ; interface : NewYork-
+  Presbyterian + EurekAlert + News-Medical), **1 vérifiée sur une source** (PRIMS : New Atlas + page MIT Solve de 2024).
+  2 cartes À venir vérifiées et recoupées (Shenzhou-24 : Saudi Gazette + China Daily HK ; TSIS-2 : NASA + LASP + Rocket
+  Lab). Repo privé `novastem-suivi` toujours inaccessible (déjà en propositions). **25 corrections de texte** écrites
+  et **appliquées** par `corriger-cartes` (run 49143753064, 25 sur 25, aucune introuvable).
+- **Erreur de fond (carte)** : « un astronaute pakistanais s'envole vers la station chinoise », prévue le 13/12, alors
+  que Shenzhou-24 est parti le 25/11 (reportage rétrospectif de CGTN pris pour une annonce) ; titre et textes réécrits
+  au passé, la carte quitte À venir cette nuit ; suppression proposée si elle revient (propositions).
+- Autres erreurs corrigées : **BYD** : « la Bugatti, plafond pendant six ans » faux (la même voiture avait fait
+  496,22 km/h en septembre 2025 : BYD bat son propre record) ; SSC Tuatara datée de 2025 au lieu de 2021 ; nom de la
+  voiture, date (1er novembre) et Guinness ajoutés ; limite qui répétait le chapô remplacée ; **trous noirs** :
+  « 11,8 milliards d'années-lumière » absent des sources (titre et « En chiffres » corrigés : âge de l'Univers ~2
+  milliards d'années) ; record reformulé (« paire la plus serrée confirmée à cette époque ») ; fusion des galaxies au
+  conditionnel ; **interface** : chapô trop affirmatif, définition de la dissociation cognitivo-motrice corrigée,
+  « outil pronostique décisif » non sourcé, limite passe-partout « cause ou lien » remplacée, Columbia nommée ;
+  **PRIMS** : PragmaClin (Terre-Neuve) nommée, détail sur Gord Genge expliqué ; **TSIS-2** : 96 % = les deux instruments
+  ensemble, « capteur » → satellite, phrase sur le climat enrichie (série de mesures de plus de 40 ans).
+- Fiches (notées telles que publiées, avant correction) : moyenne **7,44/10** (9,25 · 7,25 · 7 · 6,25), contre 7,75 ce
+  matin ; moyenne glissante sur 6 passages : **7,52** (Exactitude 2,12 · Clarté 1,45 · Questions 1,28 · Chiffres 0,72 ·
+  Limites 0,66 · Économie 0,86 · Titre 0,43). Meilleure : PRIMS (9,25). Moins bonne : record BYD (6,25 : erreur sur
+  le précédent record, répétitions). Cartes : Shenzhou-24 **4** (erreur de fond), TSIS-2 7,5.
+- Défauts : **sujets anciens** (BYD 6 semaines, interface 7 semaines : 3 passages sur 4, décision de Maxime attendue) ;
+  **détail non sourcé** (11,8 milliards, « décisif ») : récurrent ; **limite passe-partout « cause ou lien »** (corrigé
+  dans le programme) ; répétition dans la fiche BYD. Équilibre : 2 Sciences, 2 Technologies, 1 santé (en Sciences) et
+  1 santé en Technologies (PRIMS, fil IA). Étoiles cohérentes. Toujours deux cartes Starship au même titre.
+- Taille des consignes : inchangée (21 023 · 3 364 · 4 472 · 1 215 car.) ; croissance nette 0.
+- Fait : 25 corrections de texte ; **1 correction mineure du programme** (« cause ou lien » seulement si la fiche parle
+  d'un lien), vérification verte (« 2 issues found »), fusion squash ; la branche `verif/qualite-2026-12-13-soir` n'a pas
+  pu être supprimée (refus du proxy) ; 2 propositions mises à jour (carte pour un événement passé, sujets anciens).
+
 ## 13/12/2026 · matin (8h20)
 
 - Run 49081285073 (succès, 15 min) · **4 fiches**, toutes 1★ (1 Sciences : plastique isolant (ScienceDaily) ;
