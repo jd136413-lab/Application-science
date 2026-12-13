@@ -1,0 +1,662 @@
+{
+ "ips": 30,
+ "plans": [
+  {
+   "id": "p1",
+   "debut_s": 0.0,
+   "images": 179,
+   "debut_image": 0,
+   "rendu": 188
+  },
+  {
+   "id": "p2",
+   "debut_s": 5.98,
+   "images": 160,
+   "debut_image": 179,
+   "rendu": 169
+  },
+  {
+   "id": "p3",
+   "debut_s": 11.3,
+   "images": 235,
+   "debut_image": 339,
+   "rendu": 244
+  },
+  {
+   "id": "p4",
+   "debut_s": 19.12,
+   "images": 172,
+   "debut_image": 574,
+   "rendu": 181
+  },
+  {
+   "id": "p5",
+   "debut_s": 24.86,
+   "images": 224,
+   "debut_image": 746,
+   "rendu": 233
+  },
+  {
+   "id": "p6",
+   "debut_s": 32.32,
+   "images": 177,
+   "debut_image": 970,
+   "rendu": 186
+  }
+ ],
+ "mots": [
+  {
+   "plan": "p1",
+   "mot": "Il",
+   "debut": 0.0,
+   "fin": 0.56,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "y",
+   "debut": 0.56,
+   "fin": 0.68,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "a",
+   "debut": 0.68,
+   "fin": 0.76,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "plus",
+   "debut": 0.76,
+   "fin": 1.08,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "de",
+   "debut": 1.08,
+   "fin": 1.36,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "molécules",
+   "debut": 1.36,
+   "fin": 1.96,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "dans",
+   "debut": 1.96,
+   "fin": 2.18,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "ton",
+   "debut": 2.18,
+   "fin": 2.34,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "verre",
+   "debut": 2.34,
+   "fin": 2.7,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "d'eau",
+   "debut": 2.7,
+   "fin": 2.92,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "que",
+   "debut": 2.92,
+   "fin": 3.44,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "de",
+   "debut": 3.44,
+   "fin": 3.64,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "verres",
+   "debut": 3.64,
+   "fin": 4.16,
+   "sur": false
+  },
+  {
+   "plan": "p1",
+   "mot": "d'eau",
+   "debut": 4.16,
+   "fin": 4.36,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "dans",
+   "debut": 4.36,
+   "fin": 4.5,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "tous",
+   "debut": 4.5,
+   "fin": 4.92,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "les",
+   "debut": 4.92,
+   "fin": 5.12,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "océans.",
+   "debut": 5.12,
+   "fin": 5.58,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "Les",
+   "debut": 6.06,
+   "fin": 6.6,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "océans",
+   "debut": 6.6,
+   "fin": 7.02,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "environ",
+   "debut": 7.5,
+   "fin": 7.88,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "5",
+   "debut": 7.88,
+   "fin": 8.44,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "000",
+   "debut": 8.44,
+   "fin": 8.69,
+   "sur": false
+  },
+  {
+   "plan": "p2",
+   "mot": "milliards",
+   "debut": 8.44,
+   "fin": 8.84,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "de",
+   "debut": 8.84,
+   "fin": 9.8,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "milliards",
+   "debut": 9.8,
+   "fin": 10.22,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "de",
+   "debut": 10.22,
+   "fin": 10.54,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "verres.",
+   "debut": 10.54,
+   "fin": 11.38,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "Ton",
+   "debut": 11.38,
+   "fin": 11.74,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "verre",
+   "debut": 11.74,
+   "fin": 12.6,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "8",
+   "debut": 12.6,
+   "fin": 13.04,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "millions",
+   "debut": 13.04,
+   "fin": 13.76,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "de",
+   "debut": 13.76,
+   "fin": 13.98,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "milliards",
+   "debut": 13.98,
+   "fin": 14.6,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "de",
+   "debut": 14.6,
+   "fin": 14.92,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "milliards",
+   "debut": 14.92,
+   "fin": 15.4,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "de",
+   "debut": 15.4,
+   "fin": 15.72,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "molécules.",
+   "debut": 15.72,
+   "fin": 16.933,
+   "sur": false
+  },
+  {
+   "plan": "p3",
+   "mot": "1",
+   "debut": 16.933,
+   "fin": 17.176,
+   "sur": false
+  },
+  {
+   "plan": "p3",
+   "mot": "600",
+   "debut": 17.176,
+   "fin": 17.54,
+   "sur": false
+  },
+  {
+   "plan": "p3",
+   "mot": "fois",
+   "debut": 17.54,
+   "fin": 17.98,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "plus.",
+   "debut": 17.98,
+   "fin": 18.26,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "Et",
+   "debut": 19.2,
+   "fin": 19.34,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "voici",
+   "debut": 19.34,
+   "fin": 19.7,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "le",
+   "debut": 19.7,
+   "fin": 19.82,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "plus",
+   "debut": 19.82,
+   "fin": 19.96,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "fou.",
+   "debut": 19.96,
+   "fin": 20.94,
+   "sur": false
+  },
+  {
+   "plan": "p4",
+   "mot": "Verse",
+   "debut": 20.94,
+   "fin": 21.22,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "ce",
+   "debut": 21.22,
+   "fin": 21.5,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "verre",
+   "debut": 21.5,
+   "fin": 21.76,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "dans",
+   "debut": 21.76,
+   "fin": 21.84,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "la",
+   "debut": 21.84,
+   "fin": 21.96,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "mer,",
+   "debut": 21.96,
+   "fin": 22.22,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "et",
+   "debut": 22.22,
+   "fin": 22.82,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "laisse",
+   "debut": 22.82,
+   "fin": 23.1,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "les",
+   "debut": 23.1,
+   "fin": 23.3,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "courants",
+   "debut": 23.3,
+   "fin": 23.64,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "tout",
+   "debut": 23.64,
+   "fin": 23.96,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "mélanger.",
+   "debut": 23.96,
+   "fin": 24.38,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "Puis",
+   "debut": 24.94,
+   "fin": 25.3,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "remplis",
+   "debut": 25.3,
+   "fin": 26.1,
+   "sur": false
+  },
+  {
+   "plan": "p5",
+   "mot": "un",
+   "debut": 26.1,
+   "fin": 26.28,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "verre",
+   "debut": 26.28,
+   "fin": 26.64,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "n'importe",
+   "debut": 26.64,
+   "fin": 27.08,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "où",
+   "debut": 27.08,
+   "fin": 27.32,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "sur",
+   "debut": 27.32,
+   "fin": 27.5,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "Terre",
+   "debut": 27.5,
+   "fin": 27.72,
+   "sur": false
+  },
+  {
+   "plan": "p5",
+   "mot": "il",
+   "debut": 27.72,
+   "fin": 28.54,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "contiendra",
+   "debut": 28.54,
+   "fin": 29.18,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "environ",
+   "debut": 29.18,
+   "fin": 29.58,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "1",
+   "debut": 29.58,
+   "fin": 29.972,
+   "sur": false
+  },
+  {
+   "plan": "p5",
+   "mot": "500",
+   "debut": 29.972,
+   "fin": 30.56,
+   "sur": false
+  },
+  {
+   "plan": "p5",
+   "mot": "molécules",
+   "debut": 30.56,
+   "fin": 31.34,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "du",
+   "debut": 31.34,
+   "fin": 31.48,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "tien.",
+   "debut": 31.48,
+   "fin": 31.7,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "Ton",
+   "debut": 32.4,
+   "fin": 32.8,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "verre",
+   "debut": 32.8,
+   "fin": 33.1,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "a",
+   "debut": 33.1,
+   "fin": 33.12,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "l'air",
+   "debut": 33.12,
+   "fin": 33.22,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "minuscule",
+   "debut": 33.22,
+   "fin": 33.8,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "mais",
+   "debut": 34.06,
+   "fin": 34.58,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "il",
+   "debut": 34.58,
+   "fin": 34.78,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "est",
+   "debut": 34.78,
+   "fin": 34.88,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "dans",
+   "debut": 34.88,
+   "fin": 35.02,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "tous",
+   "debut": 35.02,
+   "fin": 35.44,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "les",
+   "debut": 35.44,
+   "fin": 35.6,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "océans.",
+   "debut": 35.6,
+   "fin": 36.02,
+   "sur": true
+  }
+ ],
+ "total_images": 1147,
+ "carton_s": 0.0,
+ "marge": 9,
+ "voix_s": 36.02
+}
