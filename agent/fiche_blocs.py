@@ -422,9 +422,14 @@ def pour_la_base(f, prof):
     # sous contrat, réacteur BN-800 en service) : « date de commercialisation » n'y a pas de sens
     # 02/12 matin (suivi qualité) : ni pour un produit déjà en vente (SUV Lucid Gravity, record de 1 000 km)
     deja_produit = deja_produit or f.get("type_etude") in ("demonstration", "en_vente")
+    # 13/12 soir (suivi qualité) : « cause ou lien » seulement si la fiche parle d'un lien statistique (pas pour un
+    # test d'interface cérébrale où rien n'est corrélé : patients en réanimation)
+    sans_lien = not re.search(r"\bli[ée]e?s? à|associ[ée]|corrél|\brisque|\blien\b",
+                              " ".join([f.get("chapo", "")] + [b.get("texte", "") for b in f.get("blocs", [])]), re.I)
     limites = list(f.get("limites", [])) + [NON_PRECISE[k] for k in f.get("absents", []) if k in etoiles and k in NON_PRECISE
                                             and k not in deja and not (k == "avant_le_produit" and deja_produit)
-                                            and not (assez and k in ("cause_ou_lien", "avant_le_produit"))]
+                                            and not (assez and k in ("cause_ou_lien", "avant_le_produit"))
+                                            and not (sans_lien and k == "cause_ou_lien")]
     blocs = [{"cle": "chapo", "texte": f["chapo"]}]
     if f.get("en_chiffres"):
         blocs.append({"cle": "en_chiffres", "items": f["en_chiffres"]})
