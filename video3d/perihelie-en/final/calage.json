@@ -4,16 +4,16 @@
   {
    "id": "p1",
    "debut_s": 0.0,
-   "images": 226,
+   "images": 225,
    "debut_image": 0,
-   "rendu": 235
+   "rendu": 234
   },
   {
    "id": "p2",
-   "debut_s": 7.54,
-   "images": 205,
-   "debut_image": 226,
-   "rendu": 214
+   "debut_s": 7.5,
+   "images": 206,
+   "debut_image": 225,
+   "rendu": 215
   },
   {
    "id": "p3",
@@ -125,7 +125,7 @@
   {
    "plan": "p1",
    "mot": "And",
-   "debut": 5.54,
+   "debut": 5.56,
    "fin": 5.64,
    "sur": true
   },
@@ -140,20 +140,20 @@
    "plan": "p1",
    "mot": "you're",
    "debut": 6.22,
-   "fin": 6.54,
+   "fin": 6.52,
    "sur": true
   },
   {
    "plan": "p1",
    "mot": "freezing.",
-   "debut": 6.54,
-   "fin": 7.62,
+   "debut": 6.52,
+   "fin": 7.58,
    "sur": false
   },
   {
    "plan": "p2",
    "mot": "3",
-   "debut": 7.62,
+   "debut": 7.58,
    "fin": 8.08,
    "sur": true
   },
@@ -189,20 +189,20 @@
    "plan": "p2",
    "mot": "of",
    "debut": 10.18,
-   "fin": 10.32,
+   "fin": 10.34,
    "sur": true
   },
   {
    "plan": "p2",
    "mot": "91",
-   "debut": 10.32,
-   "fin": 10.94,
+   "debut": 10.34,
+   "fin": 10.92,
    "sur": true
   },
   {
    "plan": "p2",
    "mot": "million:",
-   "debut": 10.94,
+   "debut": 10.92,
    "fin": 11.52,
    "sur": true
   },
@@ -231,14 +231,14 @@
    "plan": "p2",
    "mot": "a",
    "debut": 13.06,
-   "fin": 13.28,
+   "fin": 13.26,
    "sur": true
   },
   {
    "plan": "p2",
    "mot": "thing.",
-   "debut": 13.28,
-   "fin": 13.52,
+   "debut": 13.26,
+   "fin": 13.54,
    "sur": true
   },
   {
@@ -259,20 +259,20 @@
    "plan": "p3",
    "mot": "from",
    "debut": 15.26,
-   "fin": 15.56,
+   "fin": 15.54,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "Earth's",
-   "debut": 15.56,
-   "fin": 16.1,
+   "debut": 15.54,
+   "fin": 16.08,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "tilt:",
-   "debut": 16.1,
+   "debut": 16.08,
    "fin": 17.06,
    "sur": false
   },
@@ -301,7 +301,7 @@
    "plan": "p3",
    "mot": "north,",
    "debut": 18.2,
-   "fin": 18.48,
+   "fin": 18.5,
    "sur": true
   },
   {
@@ -357,13 +357,13 @@
    "plan": "p4",
    "mot": "brings",
    "debut": 21.92,
-   "fin": 22.36,
+   "fin": 22.38,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "a",
-   "debut": 22.36,
+   "debut": 22.38,
    "fin": 22.62,
    "sur": true
   },
@@ -490,13 +490,13 @@
    "plan": "p5",
    "mot": "hours:",
    "debut": 31.52,
-   "fin": 32.54,
+   "fin": 32.58,
    "sur": false
   },
   {
    "plan": "p5",
    "mot": "go",
-   "debut": 32.54,
+   "debut": 32.58,
    "fin": 32.7,
    "sur": true
   },
