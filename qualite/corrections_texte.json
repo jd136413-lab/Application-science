@@ -1875,7 +1875,7 @@
   "raison": "Précision : nom de la voiture, date du record (1er novembre) et homologation Guinness (communiqué BYD du 06/11/2026 ; EV Central ; CarNewsChina)",
   "avant": "Une hypercar électrique de BYD atteint 503,17 km/h sur une autoroute fermée d'Abou Dhabi, un chiffre reconnu par la FIA.",
   "apres": "Le 1er novembre, l'hypercar électrique Yangwang U9 Xtreme de BYD a atteint 503,17 km/h sur une autoroute fermée d'Abou Dhabi, un chiffre homologué par le Guinness World Records et reconnu par la FIA.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-13",
@@ -1883,7 +1883,7 @@
   "raison": "Erreur : le chiffre de la Bugatti n'était plus le plafond depuis les 496,22 km/h de la U9 Xtreme à Papenburg en septembre 2025 (communiqué BYD ; EV Central ; CarNewsChina)",
   "avant": "Ce chiffre servait de plafond aux voitures de série pendant six ans. La Bugatti n'avait roulé que dans un sens, elle aussi, et ne représentait qu'un exemplaire de présérie.",
   "apres": "La même voiture l'avait déjà dépassé en septembre 2025, avec 496,22 km/h sur la piste de Papenburg, en Allemagne : BYD bat donc son propre record. La Bugatti n'avait roulé que dans un sens, elle aussi, et c'était un exemplaire de présérie.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-13",
@@ -1891,7 +1891,7 @@
   "raison": "Erreur de date : la moyenne de 455,3 km/h de la SSC Tuatara date de janvier 2021 (connaissance générale) ; phrase clarifiée",
   "avant": "Selon Carscoops, la SSC Tuatara faisait référence en 2025 avec 455,3 km/h de moyenne.",
   "apres": "Sur deux passages en sens opposés, la référence reste la SSC Tuatara, avec 455,3 km/h de moyenne en 2021.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-13",
@@ -1899,7 +1899,7 @@
   "raison": "Limite qui répétait le chapô remplacée par une vraie inconnue (BYD : premier exemplaire « aux normes de production » dévoilé à Pékin, sans lien explicite avec la voiture du record)",
   "avant": "Le record ne vaut que pour un sens de passage, et la comparaison avec les records classiques reste délicate.",
   "apres": "Les sources présentent la voiture comme conforme à la série, sans préciser si l'exemplaire du record est l'un des 30 vendus aux clients.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-13",
@@ -1907,7 +1907,7 @@
   "raison": "Titre : la distance de 11,8 milliards d'années-lumière n'est dans aucune source (NASA, IFLScience donnent seulement l'âge de l'Univers, ~2 milliards d'années) ; le vrai record est l'écart serré",
   "avant": "Astronomie : deux trous noirs géants repérés à 11,8 milliards d'années-lumière",
   "apres": "Astronomie : la paire de trous noirs géants la plus serrée de l'Univers jeune",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-13",
@@ -1915,7 +1915,7 @@
   "raison": "Chiffre non sourcé remplacé par l'âge de l'Univers à l'époque observée (NASA : « about 2 billion years old »)",
   "avant": "Années-lumière séparant le système de la Terre",
   "apres": "Âge de l'Univers à l'époque observée (en années)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-13",
@@ -1923,7 +1923,7 @@
   "raison": "Valeur associée : âge de l'Univers ~2 milliards d'années (NASA Chandra, IFLScience)",
   "avant": "11,8 milliards",
   "apres": "2 milliards",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-13",
@@ -1931,7 +1931,7 @@
   "raison": "Précision et clarté : écart, masses, formulation du record (NASA Chandra 09/12/2026 : « tightest confirmed separation… when the universe was only about two billion years old » ; IFLScience)",
   "avant": "Deux trous noirs géants, les plus proches confirmés pour une époque où l'Univers n'avait que deux milliards d'années, sont séparés de seulement quelques centaines d'années-lumière. Ils pourraient finir par fusionner, ce qui pourrait aider à comprendre comment ces monstres grandissent.",
   "apres": "Deux trous noirs géants, chacun au moins dix millions de fois plus lourd que le Soleil, ne sont séparés que d'environ 570 années-lumière. C'est la paire la plus serrée jamais confirmée à une époque où l'Univers n'avait qu'environ deux milliards d'années. Ils pourraient finir par fusionner.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-13",
@@ -1939,7 +1939,7 @@
   "raison": "Clarté (NASA : la lumière d'un des trous noirs est séparée en deux sources)",
   "avant": "la lentille gravitationnelle dédouble une des images.",
   "apres": "ce phénomène, appelé lentille gravitationnelle, dédouble l'image de l'un des deux trous noirs.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-13",
@@ -1947,7 +1947,7 @@
   "raison": "Scénario présenté comme un fait (NASA : « We think that two large galaxies… collided and merged »)",
   "avant": "Selon les chercheurs, leurs galaxies d'origine ont fusionné, ce qui a rapproché les trous noirs.",
   "apres": "Selon les chercheurs, leurs deux galaxies d'origine se seraient percutées puis auraient fusionné, ce qui a rapproché les trous noirs.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-13",
@@ -1955,7 +1955,7 @@
   "raison": "Clarté (NASA Chandra : « not bound to each other by gravity yet », « much less than 100 light-years apart »)",
   "avant": "Les deux trous noirs ne sont pas encore liés, et la fusion pourrait prendre environ deux milliards d'années selon la source.",
   "apres": "Les deux trous noirs ne sont pas encore liés par la gravité (il faudrait un écart bien inférieur à 100 années-lumière) ; leur fusion pourrait prendre environ deux milliards d'années.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-13",
@@ -1963,7 +1963,7 @@
   "raison": "Chapô trop affirmatif (« conscients mais paralysés » pour tous) ; institution ajoutée (Columbia/NewYork-Presbyterian, revue Brain, 22/10/2026 ; EurekAlert 1148573 ; News-Medical)",
   "avant": "Chez des patients en coma apparent, une interface non invasive a permis à environ un tiers des patients testés de moduler un bip par la pensée. Ces patients, conscients mais paralysés, pourraient ainsi communiquer dès les premiers jours.",
   "apres": "Chez 41 patients sans réaction après une grave lésion du cerveau, une interface testée à l'université Columbia (New York) a permis à environ un tiers d'entre eux de changer la hauteur d'un bip par la pensée. À terme, des patients conscients mais incapables de bouger pourraient ainsi communiquer dès les premiers jours.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-13",
@@ -1971,7 +1971,7 @@
   "raison": "Définition inexacte de la dissociation et réponse qui ne répondait pas à la question (NYP : « including all patients with CMD that was detected through a separate exam »)",
   "avant": "Les patients identifiés avec une dissociation cognitivo-motrice ont tous réussi le défi. Dans cette condition, le cerveau reçoit l'ordre de bouger, mais le signal n'atteint jamais les muscles.",
   "apres": "Un examen séparé avait déjà repéré chez certains patients une « dissociation cognitivo-motrice » : ils comprennent ce qu'on leur dit mais leur corps ne peut pas répondre. Tous ces patients ont réussi à contrôler le bip : les deux méthodes concordent.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-13",
@@ -1979,7 +1979,7 @@
   "raison": "« Décisif » non sourcé ; le lien avec la récupération vient d'études antérieures (NYP, EurekAlert)",
   "avant": "Selon l'équipe, la dissociation pourrait être un outil pronostique décisif : ces patients ont statistiquement de meilleures chances de retrouver conscience et autonomie.",
   "apres": "D'après des études antérieures de l'équipe, les patients atteints de cette dissociation ont plus de chances de reprendre conscience et de retrouver une bonne autonomie : la repérer aiderait les médecins à évaluer les chances de récupération.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-13",
@@ -1987,7 +1987,7 @@
   "raison": "Limite passe-partout sans rapport (résumé) remplacée par une vraie inconnue (aucun chiffre exact dans NYP, EurekAlert, News-Medical)",
   "avant": "aucun canal de communication complet n'est encore disponible. L'étude ne dit pas si le lien observé est une cause.",
   "apres": "aucun canal de communication complet n'est encore disponible. Les communiqués ne donnent ni le nombre exact de réussites ni le risque de fausse détection.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-13",
@@ -1995,7 +1995,7 @@
   "raison": "Précision : entreprise et ville (New Atlas 13/12/2026 ; MIT Solve)",
   "avant": "Mis au point au Canada, le système PRIMS note les symptômes de Parkinson à partir de vidéos.",
   "apres": "Mis au point par la jeune entreprise PragmaClin, à Saint-Jean de Terre-Neuve (Canada), le système PRIMS note les symptômes de Parkinson à partir de vidéos.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-13",
@@ -2003,7 +2003,7 @@
   "raison": "Clarté : pourquoi ce détail compte (New Atlas : « wait four years before his own Parkinson's could be diagnosed by a movement disorder specialist »)",
   "avant": "Cofondateur de l'entreprise, Gord Genge a attendu quatre ans son diagnostic.",
   "apres": "Les spécialistes sont rares : Gord Genge, cofondateur de l'entreprise, a attendu quatre ans avant qu'un spécialiste des mouvements ne diagnostique sa maladie.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-13",
@@ -2011,7 +2011,7 @@
   "raison": "ERREUR DE FOND : lancement déjà eu lieu le 25/11/2026 (Saudi Gazette, China Daily HK 25/11/2026 : amarrage à 11 h 56 heure de Pékin) ; carte créée d'après un reportage rétrospectif",
   "avant": "Le vaisseau Shenzhou-24 doit décoller vers la station spatiale chinoise Tiangong, avec l'astronaute pakistanais Muhammad Zeeshan Ali à bord.",
   "apres": "Déjà fait : le vaisseau Shenzhou-24 a décollé le 25 novembre 2026 et s'est amarré le jour même à la station chinoise Tiangong, avec l'astronaute pakistanais Muhammad Zeeshan Ali à bord. L'article de CGTN du 12/12 revient sur ses préparatifs.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-13",
@@ -2019,7 +2019,7 @@
   "raison": "Lancement passé (25/11) ; répétition retirée ; rôle de « payload specialist » (Saudi Gazette, China Daily HK)",
   "avant": "Muhammad Zeeshan Ali doit devenir le premier astronaute étranger à rejoindre Tiangong. La mission marque aussi la première mission conjointe de la Chine avec un astronaute étranger, un tournant pour son programme spatial habité.",
   "apres": "Muhammad Zeeshan Ali, pilote de l'armée de l'air pakistanaise, est devenu le premier astronaute étranger à bord de Tiangong, pour un court séjour de spécialiste des expériences scientifiques.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-13",
@@ -2027,7 +2027,7 @@
   "raison": "Titre au futur pour un lancement du 25/11/2026 (Saudi Gazette, China Daily HK)",
   "avant": "Espace : un astronaute pakistanais s'envole vers la station chinoise",
   "apres": "Espace : retour sur le vol du premier astronaute pakistanais",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-13",
@@ -2035,7 +2035,7 @@
   "raison": "Lancement passé (25/11/2026 ; Saudi Gazette, China Daily HK)",
   "avant": "L'équipage du Shenzhou-24 décolle vers la station spatiale chinoise Tiangong, avec l'astronaute pakistanais Muhammad Zeeshan Ali à bord, premier astronaute étranger à rejoindre la station chinoise.",
   "apres": "L'équipage du Shenzhou-24 a décollé le 25 novembre 2026 vers la station chinoise Tiangong, avec l'astronaute pakistanais Muhammad Zeeshan Ali à bord, premier astronaute étranger à rejoindre la station.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-13",
@@ -2043,7 +2043,7 @@
   "raison": "Titre : TSIS-2 est un satellite autonome à deux instruments, pas un capteur (NASA 25/06/2026 ; LASP)",
   "avant": "Sciences : la NASA envoie un capteur mesurer le Soleil",
   "apres": "Sciences : la NASA lance un satellite pour mesurer l'énergie du Soleil",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-13",
@@ -2051,7 +2051,7 @@
   "raison": "Les 96 % valent pour les deux instruments ensemble (NASA 25/06/2026 : « Together, they cover a wavelength range that includes 96% of the energy »)",
   "avant": "TIM mesure la luminosité totale du Soleil, et SIM sa lumière répartie selon les longueurs d'onde, sur une plage qui couvre 96 % de l'énergie du spectre solaire.",
   "apres": "TIM mesure la luminosité totale du Soleil, et SIM la répartit entre ultraviolet, visible et infrarouge. Ensemble, ils couvrent des longueurs d'onde qui rassemblent 96 % de l'énergie solaire.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-13",
@@ -2059,7 +2059,7 @@
   "raison": "Clarté et contenu (LASP : « 40-year uninterrupted measurement record » ; NASA : TSIS-1 sur l'ISS, TSIS-2 sur un satellite autonome)",
   "avant": "Cette énergie chauffe notre planète, donc le climat. La mission vise à mieux la connaître.",
   "apres": "Cette énergie chauffe la Terre et pilote son climat. TSIS-2 prend le relais de TSIS-1, installé sur la Station spatiale internationale, pour poursuivre une série de mesures commencée il y a plus de 40 ans.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-13",
@@ -2067,6 +2067,6 @@
   "raison": "Précision (connaissance générale : Rutherford, premier moteur à pompes électriques à atteindre l'orbite) ; non mentionné par les pages NASA/LASP/Rocket Lab",
   "avant": "Elle utilise des moteurs à pompes électriques, une première pour une fusée de sa classe.",
   "apres": "Ses moteurs Rutherford sont alimentés par des pompes électriques, une première pour une fusée orbitale.",
-  "fait": false
+  "fait": true
  }
 ]
