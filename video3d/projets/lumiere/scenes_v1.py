@@ -77,8 +77,8 @@ def p1(s, D):
     u = s - cut
     # coupe : on remonte dans le Soleil, le gros chiffre claque
     c = soleil3d(270, 470, 170, s, rotation=6)
-    c += groupe(gros(0, 0, T["ans"], 58, "#fff"), 270, 330, pop(u, 0.1, 0.35) * zoom_coup(u, 0.4, 0.1))
-    c += eclat(s, cut + 0.1, 270, 320, 160)
+    c += groupe(gros(0, 0, T["ans"], 58, "#fff"), 270, 480, pop(u, 0.1, 0.35) * zoom_coup(u, 0.4, 0.1))
+    c += eclat(s, cut + 0.1, 270, 470, 160)
     c = camera(c, zoom_coup(u, 0.0, 0.1), 270, 470)
     return ouvrir("#140a24", "#3a1a1a", 30, 2, s) + c + fin()
 

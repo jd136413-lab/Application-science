@@ -52,7 +52,7 @@ def lune_qui_monte(s, monte=1.0, r=150):
 def p1(s, D):
     """Accroche : « Demain soir, la Lune sera la plus grosse de toute l'année. »"""
     c = lune_qui_monte(s, sortie(prog(s, 0, D)))
-    c += groupe(gros(0, 0, T["grosse"], 50, JAUNE) + gros(0, 38, T["annee"], 26, "#fff"), 270, 205 + 0, pop(s, 0.25, 0.35))
+    # (pas de texte ici : le titre d'accroche du montage dit déjà « la plus grosse Lune »)
     c = camera(c, zoom_coup(s, 0.02, 0.07) * mix(1.15, 1.0, sortie(prog(s, 0, D))), 270, 480)
     return ouvrir("#0d1033", "#3a2a5a", 60, 1, s) + c + fin()
 
@@ -87,7 +87,7 @@ def p2(s, D):
     txt = f"{km:,}".replace(",", " " if LANGUE == "fr" else ",") + (" km" if LANGUE == "fr" else " km")
     if LANGUE == "en":
         txt = f"{int(mix(252300, 222229, sortie(prog(s, 0, D * 0.7)))):,} miles"
-    c += groupe(gros(0, 0, txt, 44, JAUNE), 270, 255, pop(s, 0.1, 0.35) * zoom_coup(s, D * 0.7, 0.1))
+    c += groupe(gros(0, 0, txt, 44, JAUNE), 270, 335, pop(s, 0.1, 0.35) * zoom_coup(s, D * 0.7, 0.1))
     if s > D * 0.7:
         kk = prog(s, D * 0.7, D * 0.85)
         c += f'<line x1="{cx:.1f}" y1="{cy:.1f}" x2="{cx + (lx - cx) * kk:.1f}" y2="{cy + (ly - cy) * kk:.1f}" stroke="{JAUNE}" stroke-width="3" stroke-dasharray="6 6"/>'
