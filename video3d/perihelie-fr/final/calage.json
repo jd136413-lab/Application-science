@@ -11,37 +11,37 @@
   {
    "id": "p2",
    "debut_s": 7.24,
-   "images": 181,
+   "images": 179,
    "debut_image": 217,
-   "rendu": 190
+   "rendu": 188
   },
   {
    "id": "p3",
-   "debut_s": 13.28,
-   "images": 209,
-   "debut_image": 398,
-   "rendu": 218
+   "debut_s": 13.22,
+   "images": 211,
+   "debut_image": 396,
+   "rendu": 220
   },
   {
    "id": "p4",
    "debut_s": 20.24,
-   "images": 229,
+   "images": 227,
    "debut_image": 607,
-   "rendu": 238
+   "rendu": 236
   },
   {
    "id": "p5",
-   "debut_s": 27.86,
+   "debut_s": 27.82,
    "images": 187,
-   "debut_image": 836,
+   "debut_image": 834,
    "rendu": 196
   },
   {
    "id": "p6",
-   "debut_s": 34.1,
-   "images": 237,
-   "debut_image": 1023,
-   "rendu": 246
+   "debut_s": 34.06,
+   "images": 238,
+   "debut_image": 1021,
+   "rendu": 247
   }
  ],
  "mots": [
@@ -55,7 +55,7 @@
   {
    "plan": "p1",
    "mot": "la",
-   "debut": 1.4,
+   "debut": 1.42,
    "fin": 1.64,
    "sur": true
   },
@@ -98,20 +98,20 @@
    "plan": "p1",
    "mot": "du",
    "debut": 3.32,
-   "fin": 3.5,
+   "fin": 3.48,
    "sur": true
   },
   {
    "plan": "p1",
    "mot": "Soleil.",
-   "debut": 3.5,
+   "debut": 3.48,
    "fin": 3.94,
    "sur": true
   },
   {
    "plan": "p1",
    "mot": "Et",
-   "debut": 4.76,
+   "debut": 4.68,
    "fin": 4.86,
    "sur": true
   },
@@ -175,26 +175,26 @@
    "plan": "p2",
    "mot": "moins,",
    "debut": 8.98,
-   "fin": 9.16,
+   "fin": 9.18,
    "sur": true
   },
   {
    "plan": "p2",
    "mot": "sur",
-   "debut": 9.44,
-   "fin": 9.74,
+   "debut": 9.18,
+   "fin": 9.72,
    "sur": true
   },
   {
    "plan": "p2",
    "mot": "147",
-   "debut": 9.74,
+   "debut": 9.72,
    "fin": 10.6,
    "sur": true
   },
   {
    "plan": "p2",
-   "mot": "millions",
+   "mot": "millions :",
    "debut": 10.6,
    "fin": 10.9,
    "sur": true
@@ -202,7 +202,7 @@
   {
    "plan": "p2",
    "mot": "ça",
-   "debut": 11.42,
+   "debut": 11.26,
    "fin": 11.66,
    "sur": true
   },
@@ -237,7 +237,7 @@
   {
    "plan": "p3",
    "mot": "L'hiver",
-   "debut": 13.36,
+   "debut": 13.3,
    "fin": 13.9,
    "sur": true
   },
@@ -278,7 +278,7 @@
   },
   {
    "plan": "p3",
-   "mot": "Terre",
+   "mot": "Terre :",
    "debut": 15.68,
    "fin": 16.6,
    "sur": false
@@ -314,7 +314,7 @@
   {
    "plan": "p3",
    "mot": "le",
-   "debut": 18.38,
+   "debut": 18.4,
    "fin": 18.54,
    "sur": true
   },
@@ -336,7 +336,7 @@
    "plan": "p3",
    "mot": "bas.",
    "debut": 19.12,
-   "fin": 19.42,
+   "fin": 19.4,
    "sur": true
   },
   {
@@ -350,41 +350,41 @@
    "plan": "p4",
    "mot": "ce",
    "debut": 20.58,
-   "fin": 20.704,
+   "fin": 20.78,
    "sur": false
   },
   {
    "plan": "p4",
    "mot": "froid",
-   "debut": 20.704,
-   "fin": 21.016,
-   "sur": false
-  },
-  {
-   "plan": "p4",
-   "mot": "a",
-   "debut": 21.016,
-   "fin": 21.14,
-   "sur": false
-  },
-  {
-   "plan": "p4",
-   "mot": "un",
-   "debut": 21.14,
-   "fin": 21.44,
+   "debut": 20.78,
+   "fin": 21.04,
    "sur": true
   },
   {
    "plan": "p4",
-   "mot": "cadeau",
-   "debut": 21.44,
-   "fin": 22.58,
+   "mot": "a",
+   "debut": 21.04,
+   "fin": 21.38,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "un",
+   "debut": 21.38,
+   "fin": 21.5,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "cadeau :",
+   "debut": 21.5,
+   "fin": 22.6,
    "sur": false
   },
   {
    "plan": "p4",
    "mot": "cette",
-   "debut": 22.58,
+   "debut": 22.6,
    "fin": 22.86,
    "sur": true
   },
@@ -440,28 +440,28 @@
   {
    "plan": "p4",
    "mot": "Les",
-   "debut": 26.28,
-   "fin": 26.42,
+   "debut": 25.64,
+   "fin": 26.4,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "Quadrantides.",
-   "debut": 26.42,
+   "debut": 26.4,
    "fin": 27.2,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "Le",
-   "debut": 27.94,
-   "fin": 28.42,
+   "debut": 27.9,
+   "fin": 28.44,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "pic",
-   "debut": 28.42,
+   "debut": 28.44,
    "fin": 28.64,
    "sur": true
   },
@@ -490,20 +490,20 @@
    "plan": "p5",
    "mot": "quelques",
    "debut": 29.24,
-   "fin": 29.54,
+   "fin": 29.56,
    "sur": true
   },
   {
    "plan": "p5",
-   "mot": "heures",
-   "debut": 29.54,
-   "fin": 30.5,
+   "mot": "heures :",
+   "debut": 29.56,
+   "fin": 30.44,
    "sur": false
   },
   {
    "plan": "p5",
    "mot": "sors",
-   "debut": 30.5,
+   "debut": 30.44,
    "fin": 30.88,
    "sur": true
   },
@@ -511,13 +511,13 @@
    "plan": "p5",
    "mot": "avant",
    "debut": 30.88,
-   "fin": 31.26,
+   "fin": 31.24,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "l'aube,",
-   "debut": 31.26,
+   "debut": 31.24,
    "fin": 31.6,
    "sur": true
   },
@@ -546,20 +546,20 @@
    "plan": "p5",
    "mot": "le",
    "debut": 32.7,
-   "fin": 32.86,
+   "fin": 32.84,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "nord-est.",
-   "debut": 32.86,
+   "debut": 32.84,
    "fin": 33.28,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "Et",
-   "debut": 34.18,
+   "debut": 34.14,
    "fin": 34.34,
    "sur": true
   },
@@ -567,20 +567,20 @@
    "plan": "p6",
    "mot": "si",
    "debut": 34.34,
-   "fin": 34.56,
+   "fin": 34.58,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "tu",
-   "debut": 34.56,
-   "fin": 34.7,
+   "debut": 34.58,
+   "fin": 34.72,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "grelottes",
-   "debut": 34.7,
+   "debut": 34.72,
    "fin": 35.16,
    "sur": false
   },
@@ -614,15 +614,15 @@
   },
   {
    "plan": "p6",
-   "mot": "rappelle-toi",
+   "mot": "rappelle-toi :",
    "debut": 36.12,
-   "fin": 37.76,
+   "fin": 37.78,
    "sur": false
   },
   {
    "plan": "p6",
    "mot": "tu",
-   "debut": 37.76,
+   "debut": 37.78,
    "fin": 37.86,
    "sur": true
   },
@@ -637,13 +637,13 @@
    "plan": "p6",
    "mot": "jamais",
    "debut": 38.04,
-   "fin": 38.44,
+   "fin": 38.42,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "été",
-   "debut": 38.44,
+   "debut": 38.42,
    "fin": 38.8,
    "sur": true
   },
@@ -676,7 +676,7 @@
    "sur": true
   }
  ],
- "total_images": 1260,
+ "total_images": 1259,
  "carton_s": 0.0,
  "marge": 9,
  "voix_s": 39.8
