@@ -373,6 +373,31 @@ def _complet(ch: dict, type_: str) -> bool:
     return bool(ch.get("visible_regions") or ch.get("visible_partiel")) if type_ == "ciel" else bool(ch.get("lieu"))
 
 
+_MOIS_FR = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()
+
+
+def _date_dans_blocs(db, e: dict, ancienne: str, nouvelle: str, log) -> None:
+    """13/12 (suivi qualité, 4 cas : Astra, Vega-C, Starship, Themis) : quand la date change, le résumé à blocs
+    gardait l'ancienne date écrite en toutes lettres (« La date du 31 décembre 2026… »). On la remplace."""
+    def fr(d):
+        j = int(d[8:10])
+        return [f"{j} {_MOIS_FR[int(d[5:7]) - 1]} {d[:4]}"] + ([f"1er {_MOIS_FR[int(d[5:7]) - 1]} {d[:4]}"] if j == 1 else [])
+    try:
+        r = requests.get(_url(db), headers=db.headers, timeout=30, params={"select": "blocs", "id": f"eq.{e['id']}"})
+        blocs = (r.json() or [{}])[0].get("blocs") if r.status_code < 300 else None
+        if not blocs:
+            return
+        texte = json.dumps(blocs, ensure_ascii=False)
+        neuf = texte
+        for a in fr(ancienne):
+            neuf = neuf.replace(a, fr(nouvelle)[0])
+        if neuf != texte:
+            _modifier(db, e, {"blocs": json.loads(neuf)})
+            log(f"  ✎ À venir : ancienne date remplacée dans le résumé de « {e['title'][:50]} »")
+    except Exception as ex:     # jamais bloquant
+        log(f"  · À venir : date du résumé non mise à jour ({ex})")
+
+
 def _changement(db, e: dict, nouveau: dict, statut: str, raison: str, log) -> bool:
     """Applique une nouvelle date / un nouveau statut à une carte existante. Prévient les téléphones
     qui suivent l'événement (« Me le rappeler ») en cas de report, d'avance ou d'annulation."""
@@ -413,6 +438,8 @@ def _changement(db, e: dict, nouveau: dict, statut: str, raison: str, log) -> bo
     elif heure_change and not date_change:
         report = True                                  # même jour, autre heure
     _modifier(db, e, champs)
+    if date_change and ancienne:
+        _date_dans_blocs(db, e, str(ancienne)[:10], str(nouveau["event_date"])[:10], log)
     log(f"  ⏱ À venir : « {e['title'][:60]} » {ancienne} → {nouveau['event_date']}"
         f"{' ' + str(nouveau.get('event_time')) if nouveau.get('event_time') else ''} ({nouveau['precision']})")
     if precision_avant == "jour" and nouveau["precision"] != "jour":

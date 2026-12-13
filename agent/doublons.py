@@ -20,6 +20,10 @@ _COMMUNS = set("""The This That These Those With From Into About After Before Wh
 Scientists Researchers Study Researchers University Universite Institute Science News Les Des Une Dans Pour Avec Selon
 Mais Cette Elle Elles Ils Leur Leurs Sur Par Plus Comme NASA Google Apple Chine China
 Abstract Although Here However Using Results Methods Background Moreover Overall Together""".split())   # 09/12 : mots de résumé Nature
+# 13/12 (suivi qualité) : en-têtes de page des communiqués (ScienceDaily « Date / Source / Summary / Share ») et
+# mois anglais : ils créaient un faux doublon (plastique isolant ≠ Vénus) au contrôle interne du passage.
+_COMMUNS |= set("""Date Source Summary Share Story Journal Reference Credit Image FULL STORY RELATED
+January February March April June July August September October November December""".split())
 
 
 # Version C : noms trop courants pour identifier une étude (instruments, lieux, agences)
