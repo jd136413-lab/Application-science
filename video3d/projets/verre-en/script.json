@@ -1,0 +1,139 @@
+{
+ "titre": "Ton verre d'eau contre tous les océans",
+ "fiche": "Pépite (format 3) : nombre de molécules d'un verre d'eau, expérience de pensée de Lord Kelvin",
+ "version": "v1 du 13/12/2026 : grille qualité v2 (claude/etude-attention-videos.md)",
+ "sources": [
+  "https://agilescientific.com/blog/2011/3/14/smaller-than-they-look.html",
+  "https://www.ngdc.noaa.gov/mgg/global/etopo1_ocean_volumes.html"
+ ],
+ "moteur": "2d",
+ "langue": "en",
+ "fin": "bandeau",
+ "titre_ecran": [
+  "YOUR GLASS OF WATER",
+  "> ALL THE OCEANS?"
+ ],
+ "sous_titres": {
+  "style": "2d"
+ },
+ "sons": [
+  {
+   "plan": "p1",
+   "a": 0.0,
+   "son": "souffle_zoom"
+  },
+  {
+   "plan": "p1",
+   "a": 0.15,
+   "son": "pop"
+  },
+  {
+   "plan": "p2",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p3",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p4",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p5",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p6",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p4",
+   "a": 0.05,
+   "son": "eveil"
+  },
+  {
+   "plan": "p6",
+   "a": 0.5,
+   "son": "pop"
+  }
+ ],
+ "description": "There are more molecules in your glass of water than glasses of water in all the oceans 💧",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "There are more molecules in your glass of water than glasses of water in all the oceans.",
+   "mots_cles": [
+    "molecules",
+    "oceans"
+   ]
+  },
+  {
+   "id": "p2",
+   "texte": "The oceans: about 5 sextillion glasses.",
+   "mots_cles": [
+    "5 sextillion"
+   ],
+   "dit": "The oceans: about five sextillion glasses.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p3",
+   "texte": "Your glass: 8 septillion molecules. 1,600 times more.",
+   "mots_cles": [
+    "8 septillion",
+    "1,600"
+   ],
+   "dit": "Your glass: eight septillion molecules. Sixteen hundred times more.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p4",
+   "texte": "And here's the crazy part. Pour that glass into the sea, and let the currents mix it all.",
+   "mots_cles": [
+    "crazy",
+    "mix"
+   ],
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p5",
+   "texte": "Then fill a glass anywhere on Earth: it'll hold about 1,500 molecules from yours.",
+   "mots_cles": [
+    "1,500",
+    "yours"
+   ],
+   "dit": "Then fill a glass anywhere on Earth: it'll hold about fifteen hundred molecules from yours.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p6",
+   "texte": "Your glass looks tiny… but it's in every ocean.",
+   "mots_cles": [
+    "tiny",
+    "every"
+   ],
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  }
+ ]
+}

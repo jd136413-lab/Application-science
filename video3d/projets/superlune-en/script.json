@@ -1,0 +1,137 @@
+{
+ "titre": "La plus grosse Lune de 2027",
+ "fiche": "Rendez-vous (format 4) : super Lune du 22/01/2027 (357 644 km)",
+ "version": "v1 du 13/12/2026 : grille qualité v2 (claude/etude-attention-videos.md)",
+ "sources": [
+  "https://earthsky.org/space/what-is-a-supermoon",
+  "https://starwalk.space/en/news/full-moon-january"
+ ],
+ "moteur": "2d",
+ "langue": "en",
+ "fin": "bandeau",
+ "titre_ecran": [
+  "TOMORROW NIGHT:",
+  "THE BIGGEST MOON"
+ ],
+ "sous_titres": {
+  "style": "2d"
+ },
+ "sons": [
+  {
+   "plan": "p1",
+   "a": 0.0,
+   "son": "souffle_zoom"
+  },
+  {
+   "plan": "p1",
+   "a": 0.15,
+   "son": "pop"
+  },
+  {
+   "plan": "p2",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p3",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p4",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p5",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p6",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p4",
+   "a": 0.05,
+   "son": "eveil"
+  },
+  {
+   "plan": "p6",
+   "a": 0.5,
+   "son": "pop"
+  }
+ ],
+ "description": "Tomorrow night, the closest full Moon of 2027 🌕 (and the trick that makes it look huge)",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "Tomorrow night, the Moon will be the biggest of the whole year.",
+   "mots_cles": [
+    "biggest"
+   ]
+  },
+  {
+   "id": "p2",
+   "texte": "It'll pass 222,229 miles away: the closest full Moon of 2027.",
+   "mots_cles": [
+    "222,229"
+   ],
+   "dit": "It'll pass two hundred twenty-two thousand miles away: the closest full Moon of twenty twenty-seven.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p3",
+   "texte": "7% bigger, 15% brighter than an average full Moon.",
+   "mots_cles": [
+    "7%",
+    "15%"
+   ],
+   "dit": "Seven percent bigger, fifteen percent brighter than an average full Moon.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p4",
+   "texte": "Best moment: when it rises in the east at sunset. That's when it looks huge.",
+   "mots_cles": [
+    "rises",
+    "huge"
+   ],
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p5",
+   "texte": "But it's a trick. Stretch out your arm, and cover it with the tip of your little finger.",
+   "mots_cles": [
+    "trick",
+    "little finger"
+   ],
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p6",
+   "texte": "Low on the horizon or high up, it's the same size. Your brain is inflating it.",
+   "mots_cles": [
+    "same size",
+    "brain"
+   ],
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  }
+ ]
+}

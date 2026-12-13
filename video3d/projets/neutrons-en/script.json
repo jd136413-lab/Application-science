@@ -1,0 +1,138 @@
+{
+ "titre": "Une cuillère qui pèse l'Everest",
+ "fiche": "Pépite (format 3) : densité d'une étoile à neutrons (NASA)",
+ "version": "v1 du 13/12/2026 : grille qualité v2 (claude/etude-attention-videos.md)",
+ "sources": [
+  "https://science.nasa.gov/universe/whats-inside-a-dead-star",
+  "https://imagine.gsfc.nasa.gov/science/objects/pulsars1.html"
+ ],
+ "moteur": "2d",
+ "langue": "en",
+ "fin": "bandeau",
+ "titre_ecran": [
+  "A TEASPOON",
+  "THAT WEIGHS EVEREST?"
+ ],
+ "sous_titres": {
+  "style": "2d"
+ },
+ "sons": [
+  {
+   "plan": "p1",
+   "a": 0.0,
+   "son": "souffle_zoom"
+  },
+  {
+   "plan": "p1",
+   "a": 0.15,
+   "son": "pop"
+  },
+  {
+   "plan": "p2",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p3",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p4",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p5",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p6",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p4",
+   "a": 0.05,
+   "son": "eveil"
+  },
+  {
+   "plan": "p6",
+   "a": 0.5,
+   "son": "pop"
+  }
+ ],
+ "description": "A teaspoon of neutron star weighs as much as Mount Everest 🥄",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "This teaspoon weighs as much as Mount Everest.",
+   "mots_cles": [
+    "teaspoon",
+    "Everest"
+   ]
+  },
+  {
+   "id": "p2",
+   "texte": "It's full of neutron star: what's left when a giant star explodes.",
+   "mots_cles": [
+    "neutron",
+    "explodes"
+   ],
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p3",
+   "texte": "Heavier than the Sun, but squeezed into a ball 12 miles wide. The size of a city.",
+   "mots_cles": [
+    "Sun",
+    "city"
+   ],
+   "dit": "Heavier than the Sun, but squeezed into a ball twelve miles wide. The size of a city.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p4",
+   "texte": "In there, atoms are crushed: there's almost no empty space left.",
+   "mots_cles": [
+    "crushed",
+    "empty"
+   ],
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p5",
+   "texte": "And at that density, guess what would fit in a sugar cube?",
+   "mots_cles": [
+    "sugar cube"
+   ],
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p6",
+   "texte": "All 8 billion humans. The whole of humanity… in a sugar cube.",
+   "mots_cles": [
+    "humanity",
+    "sugar"
+   ],
+   "dit": "All eight billion humans. The whole of humanity… in a sugar cube.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  }
+ ]
+}

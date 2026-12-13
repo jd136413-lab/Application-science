@@ -1,0 +1,139 @@
+{
+ "titre": "Le rayon de soleil a 170 000 ans",
+ "fiche": "Pépite (format 3) : temps de sortie de l'énergie du Soleil (NASA, Mitalas et Sills 1992)",
+ "version": "v1 du 13/12/2026 : grille qualité v2 (claude/etude-attention-videos.md)",
+ "sources": [
+  "https://www.sciencealert.com/the-sunlight-on-your-face-took-8-minutes-to-reach-earth-but-first-it-spent-170000-years-escaping-the-sun",
+  "https://scienceblog.com/sun-energy-170000-years-radiative-zone/"
+ ],
+ "moteur": "2d",
+ "langue": "fr",
+ "fin": "bandeau",
+ "titre_ecran": [
+  "8 MINUTES…",
+  "OU 170 000 ANS ?"
+ ],
+ "sous_titres": {
+  "style": "2d"
+ },
+ "sons": [
+  {
+   "plan": "p1",
+   "a": 0.0,
+   "son": "souffle_zoom"
+  },
+  {
+   "plan": "p1",
+   "a": 0.15,
+   "son": "pop"
+  },
+  {
+   "plan": "p2",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p3",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p4",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p5",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p6",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p4",
+   "a": 0.05,
+   "son": "eveil"
+  },
+  {
+   "plan": "p6",
+   "a": 0.5,
+   "son": "pop"
+  }
+ ],
+ "description": "Ce rayon de soleil a mis 8 minutes à t'atteindre… mais il est parti il y a 170 000 ans ☀️",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "Ce rayon de soleil a mis 8 minutes à t'atteindre. Mais il est parti il y a 170 000 ans.",
+   "mots_cles": [
+    "8 minutes",
+    "170 000"
+   ],
+   "dit": "Ce rayon de soleil a mis huit minutes à t'atteindre. Mais il est parti il y a cent soixante-dix mille ans."
+  },
+  {
+   "id": "p2",
+   "texte": "Les 8 minutes, c'est le trajet du Soleil jusqu'à toi : 150 millions de km.",
+   "mots_cles": [
+    "150 millions"
+   ],
+   "dit": "Les huit minutes, c'est le trajet du Soleil jusqu'à toi : cent cinquante millions de kilomètres.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p3",
+   "texte": "Le vrai voyage, c'est avant. Son énergie naît au cœur du Soleil, serrée comme dans une foule.",
+   "mots_cles": [
+    "cœur",
+    "foule"
+   ],
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p4",
+   "texte": "Elle rebondit, recule, repart… Sortir du Soleil lui prend environ 170 000 ans.",
+   "mots_cles": [
+    "rebondit",
+    "170 000"
+   ],
+   "dit": "Elle rebondit, recule, repart… Sortir du Soleil lui prend environ cent soixante-dix mille ans.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p5",
+   "texte": "Quand elle a commencé ce voyage, Néandertal chassait encore en Europe.",
+   "mots_cles": [
+    "Néandertal"
+   ],
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p6",
+   "texte": "Alors le prochain rayon de soleil, savoure-le : il ne lui restait que 8 minutes.",
+   "mots_cles": [
+    "savoure",
+    "8 minutes"
+   ],
+   "dit": "Alors le prochain rayon de soleil, savoure-le : il ne lui restait que huit minutes.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  }
+ ]
+}

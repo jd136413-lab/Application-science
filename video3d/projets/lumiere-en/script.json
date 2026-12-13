@@ -1,0 +1,139 @@
+{
+ "titre": "Le rayon de soleil a 170 000 ans",
+ "fiche": "Pépite (format 3) : temps de sortie de l'énergie du Soleil (NASA, Mitalas et Sills 1992)",
+ "version": "v1 du 13/12/2026 : grille qualité v2 (claude/etude-attention-videos.md)",
+ "sources": [
+  "https://www.sciencealert.com/the-sunlight-on-your-face-took-8-minutes-to-reach-earth-but-first-it-spent-170000-years-escaping-the-sun",
+  "https://scienceblog.com/sun-energy-170000-years-radiative-zone/"
+ ],
+ "moteur": "2d",
+ "langue": "en",
+ "fin": "bandeau",
+ "titre_ecran": [
+  "8 MINUTES…",
+  "OR 170,000 YEARS?"
+ ],
+ "sous_titres": {
+  "style": "2d"
+ },
+ "sons": [
+  {
+   "plan": "p1",
+   "a": 0.0,
+   "son": "souffle_zoom"
+  },
+  {
+   "plan": "p1",
+   "a": 0.15,
+   "son": "pop"
+  },
+  {
+   "plan": "p2",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p3",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p4",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p5",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p6",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p4",
+   "a": 0.05,
+   "son": "eveil"
+  },
+  {
+   "plan": "p6",
+   "a": 0.5,
+   "son": "pop"
+  }
+ ],
+ "description": "This sunbeam took 8 minutes to reach you… but it set off 170,000 years ago ☀️",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "This ray of sunlight took 8 minutes to reach you. But it set off 170,000 years ago.",
+   "mots_cles": [
+    "8 minutes",
+    "170,000"
+   ],
+   "dit": "This ray of sunlight took eight minutes to reach you. But it set off a hundred and seventy thousand years ago."
+  },
+  {
+   "id": "p2",
+   "texte": "The 8 minutes are the trip from the Sun to you: 93 million miles.",
+   "mots_cles": [
+    "93 million"
+   ],
+   "dit": "The eight minutes are the trip from the Sun to you: ninety-three million miles.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p3",
+   "texte": "The real journey comes first. Its energy is born in the Sun's core, packed like a crowd.",
+   "mots_cles": [
+    "core",
+    "crowd"
+   ],
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p4",
+   "texte": "It bounces, goes back, starts again… Escaping the Sun takes about 170,000 years.",
+   "mots_cles": [
+    "bounces",
+    "170,000"
+   ],
+   "dit": "It bounces, goes back, starts again… Escaping the Sun takes about a hundred and seventy thousand years.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p5",
+   "texte": "When it began that journey, Neanderthals were still hunting in Europe.",
+   "mots_cles": [
+    "Neanderthals"
+   ],
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p6",
+   "texte": "So enjoy the next ray of sunlight: it only had 8 minutes left.",
+   "mots_cles": [
+    "enjoy",
+    "8 minutes"
+   ],
+   "dit": "So enjoy the next ray of sunlight: it only had eight minutes left.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  }
+ ]
+}

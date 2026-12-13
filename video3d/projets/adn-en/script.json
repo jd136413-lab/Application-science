@@ -1,0 +1,141 @@
+{
+ "titre": "Ton ADN jusqu'à Pluton",
+ "fiche": "Pépite (format 3) : longueur de l'ADN, nombre de cellules (Sender, Fuchs, Milo 2016)",
+ "version": "v1 du 13/12/2026 : grille qualité v2 (claude/etude-attention-videos.md)",
+ "sources": [
+  "https://pmc.ncbi.nlm.nih.gov/articles/4991899",
+  "https://www.sciencefocus.com/the-human-body/how-long-is-your-dna",
+  "https://science.nasa.gov/dwarf-planets/pluto/facts/"
+ ],
+ "moteur": "2d",
+ "langue": "en",
+ "fin": "bandeau",
+ "titre_ecran": [
+  "6 FEET OF THREAD",
+  "IN ONE CELL?"
+ ],
+ "sous_titres": {
+  "style": "2d"
+ },
+ "sons": [
+  {
+   "plan": "p1",
+   "a": 0.0,
+   "son": "souffle_zoom"
+  },
+  {
+   "plan": "p1",
+   "a": 0.15,
+   "son": "pop"
+  },
+  {
+   "plan": "p2",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p3",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p4",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p5",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p6",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p4",
+   "a": 0.05,
+   "son": "eveil"
+  },
+  {
+   "plan": "p6",
+   "a": 0.5,
+   "son": "pop"
+  }
+ ],
+ "description": "All your DNA laid end to end would reach Pluto 🧬",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "Inside each of your cells, there are 6 feet of thread.",
+   "mots_cles": [
+    "6 feet",
+    "thread"
+   ],
+   "dit": "Inside each of your cells, there are six feet of thread."
+  },
+  {
+   "id": "p2",
+   "texte": "It's your DNA, packed into a nucleus 10 times thinner than a hair.",
+   "mots_cles": [
+    "DNA",
+    "hair"
+   ],
+   "dit": "It's your DNA, packed into a nucleus ten times thinner than a hair.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p3",
+   "texte": "And your body has about 30 trillion cells.",
+   "mots_cles": [
+    "30 trillion"
+   ],
+   "dit": "And your body has about thirty trillion cells.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p4",
+   "texte": "But wait: most of them, your red blood cells, have no DNA at all.",
+   "mots_cles": [
+    "red",
+    "no DNA"
+   ],
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p5",
+   "texte": "Even without them, all your DNA laid end to end would stretch over 4 billion miles.",
+   "mots_cles": [
+    "end to end",
+    "4 billion"
+   ],
+   "dit": "Even without them, all your DNA laid end to end would stretch over four billion miles.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p6",
+   "texte": "Enough to reach Pluto… with what's inside your body, right now.",
+   "mots_cles": [
+    "Pluto",
+    "now"
+   ],
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  }
+ ]
+}

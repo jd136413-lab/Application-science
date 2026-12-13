@@ -1,0 +1,139 @@
+{
+ "titre": "Au plus près du Soleil, et les Quadrantides",
+ "fiche": "Rendez-vous (format 4) : périhélie le 03/01/2027 et Quadrantides la nuit du 3 au 4",
+ "version": "v1 du 13/12/2026 : grille qualité v2 (claude/etude-attention-videos.md)",
+ "sources": [
+  "https://earthsky.org/tonight/earth-comes-closest-to-sun-every-year-in-early-january/",
+  "https://earthsky.org/astronomy-essentials/everything-you-need-to-know-quadrantid-meteor-shower/",
+  "https://starwalk.space/en/news/20056067-5690-9270-BC92-E3218DE7E486"
+ ],
+ "moteur": "2d",
+ "langue": "en",
+ "fin": "bandeau",
+ "titre_ecran": [
+  "CLOSEST TO THE SUN…",
+  "AND YOU'RE FREEZING?"
+ ],
+ "sous_titres": {
+  "style": "2d"
+ },
+ "sons": [
+  {
+   "plan": "p1",
+   "a": 0.0,
+   "son": "souffle_zoom"
+  },
+  {
+   "plan": "p1",
+   "a": 0.15,
+   "son": "pop"
+  },
+  {
+   "plan": "p2",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p3",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p4",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p5",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p6",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p4",
+   "a": 0.05,
+   "son": "eveil"
+  },
+  {
+   "plan": "p6",
+   "a": 0.5,
+   "son": "pop"
+  }
+ ],
+ "description": "Today Earth is closest to the Sun… in the middle of winter. And tonight, the Quadrantids!",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "Today, Earth is at its closest to the Sun all year. And yet, you're freezing.",
+   "mots_cles": [
+    "closest",
+    "freezing"
+   ]
+  },
+  {
+   "id": "p2",
+   "texte": "3 million miles closer, out of 91 million: that barely changes a thing.",
+   "mots_cles": [
+    "barely"
+   ],
+   "dit": "Three million miles closer, out of ninety-one million: that barely changes a thing.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p3",
+   "texte": "Winter comes from Earth's tilt: in January, up north, the Sun stays low.",
+   "mots_cles": [
+    "tilt",
+    "low"
+   ],
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p4",
+   "texte": "But the cold brings a gift: tonight, up to 100 shooting stars an hour. The Quadrantids.",
+   "mots_cles": [
+    "gift",
+    "Quadrantids"
+   ],
+   "dit": "But the cold brings a gift: tonight, up to a hundred shooting stars an hour. The Quadrantids.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p5",
+   "texte": "The peak only lasts a few hours: go out before dawn, and look northeast.",
+   "mots_cles": [
+    "dawn",
+    "northeast"
+   ],
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p6",
+   "texte": "And if you're shivering under the shooting stars, remember: you've never been this close to the Sun.",
+   "mots_cles": [
+    "never",
+    "Sun"
+   ],
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  }
+ ]
+}

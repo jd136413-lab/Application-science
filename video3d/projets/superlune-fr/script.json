@@ -1,0 +1,137 @@
+{
+ "titre": "La plus grosse Lune de 2027",
+ "fiche": "Rendez-vous (format 4) : super Lune du 22/01/2027 (357 644 km)",
+ "version": "v1 du 13/12/2026 : grille qualité v2 (claude/etude-attention-videos.md)",
+ "sources": [
+  "https://earthsky.org/space/what-is-a-supermoon",
+  "https://starwalk.space/en/news/full-moon-january"
+ ],
+ "moteur": "2d",
+ "langue": "fr",
+ "fin": "bandeau",
+ "titre_ecran": [
+  "DEMAIN SOIR :",
+  "LA PLUS GROSSE LUNE"
+ ],
+ "sous_titres": {
+  "style": "2d"
+ },
+ "sons": [
+  {
+   "plan": "p1",
+   "a": 0.0,
+   "son": "souffle_zoom"
+  },
+  {
+   "plan": "p1",
+   "a": 0.15,
+   "son": "pop"
+  },
+  {
+   "plan": "p2",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p3",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p4",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p5",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p6",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p4",
+   "a": 0.05,
+   "son": "eveil"
+  },
+  {
+   "plan": "p6",
+   "a": 0.5,
+   "son": "pop"
+  }
+ ],
+ "description": "Demain soir, la pleine Lune la plus proche de 2027 🌕 (et le piège qui la rend énorme)",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "Demain soir, la Lune sera la plus grosse de toute l'année.",
+   "mots_cles": [
+    "plus grosse"
+   ]
+  },
+  {
+   "id": "p2",
+   "texte": "Elle passera à 357 644 km : la pleine Lune la plus proche de 2027.",
+   "mots_cles": [
+    "357 644"
+   ],
+   "dit": "Elle passera à trois cent cinquante-sept mille kilomètres : la pleine Lune la plus proche de deux mille vingt-sept.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p3",
+   "texte": "7 % plus grande, 15 % plus lumineuse qu'une pleine Lune moyenne.",
+   "mots_cles": [
+    "7 %",
+    "15 %"
+   ],
+   "dit": "Sept pour cent plus grande, quinze pour cent plus lumineuse qu'une pleine Lune moyenne.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p4",
+   "texte": "Le meilleur moment : quand elle se lève à l'est, au coucher du soleil. Là, elle a l'air énorme.",
+   "mots_cles": [
+    "se lève",
+    "énorme"
+   ],
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p5",
+   "texte": "Mais c'est un piège. Tends le bras, et cache-la avec le bout de ton petit doigt.",
+   "mots_cles": [
+    "piège",
+    "petit doigt"
+   ],
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p6",
+   "texte": "Au ras de l'horizon ou tout en haut, elle a la même taille. C'est ton cerveau qui la gonfle.",
+   "mots_cles": [
+    "même taille",
+    "cerveau"
+   ],
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  }
+ ]
+}
