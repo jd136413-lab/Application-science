@@ -124,7 +124,7 @@
   },
   {
    "plan": "p2",
-   "mot": "neutrons",
+   "mot": "neutrons :",
    "debut": 5.08,
    "fin": 5.52,
    "sur": true
@@ -132,7 +132,7 @@
   {
    "plan": "p2",
    "mot": "ce",
-   "debut": 5.9,
+   "debut": 5.88,
    "fin": 6.08,
    "sur": true
   },
@@ -223,7 +223,7 @@
   {
    "plan": "p3",
    "mot": "mais",
-   "debut": 10.74,
+   "debut": 10.76,
    "fin": 10.94,
    "sur": true
   },
@@ -334,7 +334,7 @@
   },
   {
    "plan": "p4",
-   "mot": "écrasés",
+   "mot": "écrasés :",
    "debut": 16.56,
    "fin": 17.431,
    "sur": false
@@ -350,13 +350,13 @@
    "plan": "p4",
    "mot": "ne",
    "debut": 17.68,
-   "fin": 17.8,
+   "fin": 17.82,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "reste",
-   "debut": 17.8,
+   "debut": 17.82,
    "fin": 18.1,
    "sur": false
   },
@@ -481,7 +481,7 @@
   },
   {
    "plan": "p5",
-   "mot": "sucre",
+   "mot": "sucre ?",
    "debut": 22.74,
    "fin": 23.1,
    "sur": true
@@ -517,7 +517,7 @@
   {
    "plan": "p6",
    "mot": "Toute",
-   "debut": 25.74,
+   "debut": 25.76,
    "fin": 25.96,
    "sur": true
   },
