@@ -28,6 +28,25 @@ POLICE = "Montserrat Black"
 FICHIER_POLICE = "Montserrat-Black.ttf"
 
 
+def _echelle_titre(lignes, taille=128, largeur_max=960):
+    """Échelle (%) pour que la ligne la plus longue du titre tienne dans l'écran, même au rebond (108 %)."""
+    import glob
+    try:
+        from PIL import ImageFont
+        polices = (glob.glob(os.path.expanduser("~/.local/share/fonts/Montserrat*.ttf"))
+                   + glob.glob("/usr/share/fonts/**/Montserrat[[]wght[]].ttf", recursive=True))
+        f = ImageFont.truetype(polices[0], taille)
+        try:
+            f.set_variation_by_axes([900])           # Montserrat Black, comme le style « Titre »
+        except Exception:
+            pass
+        # libass dessine une police de taille T plus petite que Pillow (T = hauteur de ligne) : facteur mesuré 0,651
+        w = max(f.getlength(l) * 0.651 + len(l) for l in lignes) + 16      # + espacement + contour
+    except Exception:
+        w = max(len(l) for l in lignes) * taille * 0.47 + 16
+    return min(100, int(100 * largeur_max / w))
+
+
 def sh(*c):
     subprocess.run(list(c), check=True)
 
@@ -108,7 +127,10 @@ def _paquets(mots):
         fin_phrase = finit(i)
         virgule = m["mot"].endswith(",") and len(cur) >= 2      # 10/12 : coupe aussi « to Earth, »
         suivant_finit = i + 1 < len(mots) and finit(i + 1)
-        if fin_phrase or virgule or ((len(cur) >= 6 or lettres >= 30) and not (suivant_finit and len(cur) < 7)):
+        # 13/12 : jamais de coupure au milieu d'un nombre (« 30 | 000 milliards ») ni avant « % »
+        colle = (i + 1 < len(mots) and re.match(r"^\d{1,3}$", m["mot"]) is not None
+                 and re.match(r"^(\d{3}\b|%|°)", mots[i + 1]["mot"]) is not None)
+        if not colle and (fin_phrase or virgule or ((len(cur) >= 6 or lettres >= 30) and not (suivant_finit and len(cur) < 7))):
             paquets.append(cur)
             cur = []
     if cur:
@@ -195,6 +217,7 @@ def habillage(calage, script, chemin, ancres):
     if script.get("titre_ecran"):
         f = bornes("p2")[1] - 0.15 if "p2" in plans else bornes("p1")[1]
         e = script.get("titre_echelle", 100)      # % (titres longs, ex. en français)
+        e = min(e, _echelle_titre(script["titre_ecran"]))   # 13/12 : jamais plus large que l'écran (rebond compris)
         for k, l in enumerate(script["titre_ecran"]):
             c = JAUNE if k == len(script["titre_ecran"]) - 1 else BLANC
             t0 = 0.05 + 0.14 * k

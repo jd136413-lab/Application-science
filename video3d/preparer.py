@@ -115,6 +115,9 @@ def main():
         for m in p["texte"].replace("…", " ").split():
             if norm(m):
                 attendus.append((p["id"], m))
+            elif attendus and attendus[-1][0] == p["id"] and any(ch in m for ch in "%°?!:;»"):
+                # 13/12 : « 7 % », « -3 °C », « grelottes ? » : le signe reste collé au mot d'avant (espace insécable)
+                attendus[-1] = (p["id"], attendus[-1][1] + "\u00a0" + m)
     mots = aligner(attendus, entendus)
     ok = sum(1 for m in mots if m.get("sur"))
     print(f"Calage : {ok}/{len(mots)} mots reconnus tels quels, les autres placés entre eux")

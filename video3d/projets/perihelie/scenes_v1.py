@@ -180,7 +180,7 @@ def p2(s, D):
     c += anneau(391, 385, s, t3, 80)
     c += groupe(gros(0, 0, T["pct"], 46, "#fff"), 270, 545, pop(s, t3 + 0.25, 0.4))
     c += eclat(s, t3 + 0.25, 270, 530, 120)
-    c += mascotte(70, 600, 0.6, s, regard=(1, -1), humeur="normal")
+    c += mascotte(62, 650, 0.5, s, regard=(1, -1), humeur="normal")
     return ouvrir("#0b0f2e", "#1d1446", 70, 3, s) + c + fin()
 
 
@@ -217,7 +217,7 @@ def p3(s, D):
     c += lampe(270, 320, ang, 1.0)
     lab = T["droit"] if ang < 25 else T["biais"]
     c += groupe(gros(0, 0, lab, 34, JAUNE), 270, 300, 1.0)
-    c += etiq(270, 600, T["meme"] + " · " + T["etale"], s, cut + D * 0.42, "#fff", 26) if ang > 40 else ""
+    c += etiq(270, 240, T["meme"] + " · " + T["etale"], s, cut + D * 0.42, "#fff", 26) if ang > 40 else ""
     c = camera(c, zoom_coup(u, 0.0, 0.07), 270, 480)
     return ouvrir("#1a1f3a", "#141830", 0, 5, s) + c + fin()
 
