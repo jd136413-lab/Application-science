@@ -2,6 +2,15 @@
 
 ## Corrections majeures à demander à Maxime
 
+- **nouveau (14/12 matin)** — **Titre qui contredit le texte de la fiche** (erreur de fond publiée, corrigée en texte) :
+  « Biologie : des fragments d'ARN viral protègent les plantes voisines » alors que le chapô et la source parlent de
+  **cellules** voisines d'une même plante. Même famille que le titre au chiffre absent du 10/12. 1er cas de ce type : à
+  surveiller ; si le cas revient, idée gratuite (programme, sans ligne de consigne) : alerte au relecteur quand un nom
+  du titre n'apparaît ni dans le chapô ni dans les blocs.
+- **nouveau (14/12 matin)** — **Fiche sans aucune limite** (canon électromagnétique japonais : bloc « limites » absent
+  alors que la source en donne une : passer à un canon de calibre moyen reste un défi majeur). 1er cas depuis la règle
+  du 02/12 (1 à 3 limites) : à surveiller avant d'agir.
+
 - **nouveau (13/12 soir)** — **Carte À venir créée pour un événement déjà passé** (erreur de fond publiée, corrigée en
   texte) : « Espace : un astronaute pakistanais s'envole vers la station chinoise », datée du 13/12 et « prévue », alors
   que Shenzhou-24 a décollé et s'est amarré à Tiangong le 25/11 (Saudi Gazette, China Daily HK). La carte a été créée
@@ -98,6 +107,9 @@
   corrections appliquées ce matin). Plus rien à faire.
 
 - **nouveau (05/12 soir, mis à jour 09/12 soir : RÉCURRENT, alerte posée puis complétée)** — **Sujets anciens présentés comme des actualités** :
+  **14/12 matin : encore 2 fiches sur 4** (vagues scélérates : étude Ocean Science du 2/02/2026 et vague de novembre
+  2020, reprises par Futura le 13/12 ; canon électromagnétique japonais : essais de mai-juin, résultats donnés à Naval
+  News le 20/11, repris par le Journal du Geek le 14/12). 4 passages sur les 4 derniers. Décision toujours attendue.
   **13/12 soir : encore 2 fiches sur 4** (record BYD du 1er novembre, publié par Les Numériques le 13/12 ; interface
   cérébrale de Columbia parue dans Brain le 22/10, reprise par Futura). 3 passages sur les 4 derniers : défaut très
   récurrent ; la fiche n'écrit pas la date d'origine.

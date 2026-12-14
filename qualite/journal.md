@@ -1,5 +1,43 @@
 # Journal qualité (un passage par section, le plus récent en haut)
 
+## 14/12/2026 · matin (8h20)
+
+- Run 49234365345 (succès, 12 min) · **4 fiches** (3 Sciences : vagues scélérates (Futura) 2★, forêts tempérées et crues
+  (ScienceDaily, université de Leeds) 1★, fragments d'ARN viral chez les plantes (ETH Zurich) 2★ ; 1 Technologies :
+  canon électromagnétique japonais (Journal du Geek) 1★), 2 ignorées (« none » : jeux vidéo des babouins, mémoire HBF
+  pour GPU), 0 doublon, 0 erreur · en attente d'une version lisible : 9 · À venir : 0 nouvelle carte, 2 cartes mises à
+  jour (Starship vol 16 : 20/12 → « avant le 31/12 » ; Vega-C IRIDE : heure 10:44 le 23/12) · coût **0,0490 $** (normal).
+  Budget de décembre : **1,51 $** sur 2,30 $ (rythme visé à ce jour 0,99 $ : toujours au-dessus, déjà en propositions).
+  Injoignables : BMJ, Copenhague, NASASpaceflight. 4 notifications. Image : **0 sur 4**.
+- **Vérification sur les sources (priorité n° 1)** : 4 fiches sur 4 cherchées sur le web ; **3 recoupées** (vagues :
+  Ocean Science 22, 367 + billet USF + ScienceAlert ; forêts : EurekAlert + ITV + Water Magazine ; canon : Defense News +
+  Root-nation), **1 non vérifiée** (ARN viral : page ETH illisible, aucune seconde source trouvée ; corrigée seulement sur
+  la clarté et sur le titre, faux d'après le texte même de la fiche). 2 cartes À venir vérifiées (Starship vol 16 : au
+  plus tôt le 16/12 depuis Starbase, Fox Weather + NewSpace Economy, date « avant le 31/12 » cohérente ; Vega-C IRIDE :
+  23/12 visé mais « à confirmer » (Launch Library), heure 09:44 UTC chez SpaceNexus seulement, la limite le dit déjà).
+  Repo privé `novastem-suivi` toujours inaccessible (déjà en propositions). **24 corrections de texte** écrites et
+  **appliquées** par `corriger-cartes` (run 49240182527, 24 sur 24, aucune introuvable).
+- Erreurs corrigées : **ARN viral** : titre « protègent les plantes voisines » faux (ce sont les cellules voisines) ;
+  « mutualisme » non expliqué remplacé ; rôle des AGO précisé ; **canon** : le petit modèle n'est pas une version à
+  embarquer mais un banc d'essai séparé de l'alimentation par batteries ; vitesses chiffrées (235 à 252 m/s, moyenne
+  245 m/s, cible 240 m/s), cadence de 10 s, Kanagawa, Asuka (40 mm, 8 t) ; « En chiffres » enrichi ; **vagues** : les
+  modèles sous-estiment les vagues extrêmes (pas « l'intensité des vagues scélérates ») ; Draupner « un peu plus de deux
+  fois » ; indicateur crête-creux expliqué, « juste avant l'impact » retiré ; limite passe-partout remplacée ;
+  **forêts** : titre (pics de crue, pas « les crues de 40 % »), scénario des 40 % (88 % de la vallée), bois ordinaire
+  = 22 %, Leeds nommée, limite qui répétait les capteurs remplacée (trois tempêtes, une seule vallée).
+- Fiches (notées telles que publiées, avant correction) : moyenne **6,44/10** (7,25 · 6,5 · 6 · 6), contre 7,44 hier
+  soir ; moyenne glissante sur 6 passages : **7,52** (Exactitude 2,17 · Clarté 1,42 · Questions 1,29 · Chiffres 0,75 ·
+  Limites 0,64 · Économie 0,84 · Titre 0,42). Meilleure : forêts tempérées (7,25). Moins bonnes : canon et ARN viral (6).
+  Carte : Vega-C IRIDE **8** (Starship vol 16 sans résumé, non notée).
+- Défauts : **sujets anciens** (vagues, canon : 4 passages sur 4, décision de Maxime attendue) ; **titre plus affirmatif
+  ou faux** (forêts, ARN viral, vagues : récurrent) ; limite absente (canon) ou qui répète un autre bloc (forêts).
+  Équilibre : 3 Sciences, 1 Technologies (fil Technologies faible ce matin). Étoiles cohérentes (2, 2, 1, 1). Toujours
+  deux cartes Starship au même titre (vol 16 et vol 17), impossible à corriger en texte car le titre est identique.
+- Taille des consignes : inchangée (21 023 · 3 364 · 4 472 · 1 215 car.) ; croissance nette 0.
+- Fait : 24 corrections de texte ; **aucune correction du programme** (pas de défaut récurrent corrigeable par un petit
+  filtre sûr ce matin) ; 2 propositions ajoutées (titre qui contredit la fiche, fiche sans limite), 1 mise à jour
+  (sujets anciens).
+
 ## 13/12/2026 · soir (18h20)
 
 - Run 49139790830 (succès, 14 min) · **4 fiches** (2 Sciences : paire de trous noirs géants (ScienceDaily) 2★,

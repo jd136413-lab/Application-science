@@ -303,3 +303,10 @@ refusé à la tâche ce soir (voir propositions).
 |---|---|---|
 | Fiches et cartes du passage (texte) | 25 corrections via `corrections_texte.json` (record BYD 4, paire de trous noirs 7, interface cérébrale 4, PRIMS Parkinson 2, carte Shenzhou-24 4 (erreur de fond : lancement déjà parti le 25/11), carte TSIS-2 4), appliquées par `corriger-cartes` (run 49143753064, 25 sur 25, aucune introuvable) | — |
 | Limite passe-partout « L'étude ne dit pas si le lien observé est une cause. » ajoutée à une fiche qui ne parle d'aucun lien statistique (interface cérébrale ce soir ; « cause ou lien » déjà visé le 26/11) | `fiche_blocs.py` (`pour_la_base`) : la phrase « cause ou lien » n'est ajoutée que si le chapô ou un paragraphe parle d'un lien (« lié à », « associé », « corrélé », « risque », « lien »). Essai : fiche sans lien → pas de phrase ; « associé à moins de cancers » → phrase gardée. Aucune ligne de consigne. Vérification verte (« 2 issues found »), fusion squash. | à mesurer : limites des fiches santé des 4 prochains passages |
+
+## 14/12/2026 · matin (suivi automatique)
+
+| Défaut visé | Correction | Effet mesuré |
+|---|---|---|
+| Erreurs et passages flous dans les 4 fiches du passage (titre faux « plantes voisines », banc d'essai du canon présenté comme modèle à embarquer, 40 % sans scénario, chapô des vagues trop affirmatif, limites passe-partout ou répétées) | 24 corrections de texte via `corrections_texte.json`, appliquées par `corriger-cartes` (run 49240182527, 24 sur 24) | appliquées en base (+) |
+| Programme | aucune correction ce matin | — |
