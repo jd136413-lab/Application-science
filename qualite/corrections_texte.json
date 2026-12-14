@@ -2068,5 +2068,197 @@
   "avant": "Elle utilise des moteurs à pompes électriques, une première pour une fusée de sa classe.",
   "apres": "Ses moteurs Rutherford sont alimentés par des pompes électriques, une première pour une fusée orbitale.",
   "fait": true
+ },
+ {
+  "date": "2026-12-14",
+  "table": "advances",
+  "raison": "Ocean Science 22, 367 (2 février 2026, Azevedo et al., USF) + ScienceAlert 12/10/2026 : les modèles sous-estiment les vagues EXTRÊMES et ne peuvent pas représenter une vague scélérate isolée",
+  "avant": "Océan : les prévisions sous-estiment les vagues scélérates extrêmes",
+  "apres": "Océan : les modèles de vagues sous-estiment les vagues extrêmes",
+  "fait": false
+ },
+ {
+  "date": "2026-12-14",
+  "table": "advances",
+  "raison": "Ocean Science 22, 367 (2 février 2026, Azevedo et al., USF) + ScienceAlert 12/10/2026",
+  "avant": "Selon une étude de février 2026, les modèles de prévision sous-estiment systématiquement l'intensité des vagues scélérates, ces vagues géantes qui surgissent sans prévenir. La vague record, captée au large du Canada en novembre 2020, illustre ce risque.",
+  "apres": "Selon une étude publiée en février 2026, les modèles mondiaux de vagues sous-estiment systématiquement les vagues extrêmes, et ne peuvent pas représenter une vague scélérate isolée, ces vagues géantes qui surgissent sans prévenir. La plus extrême jamais mesurée a été captée au large du Canada en novembre 2020.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-14",
+  "table": "advances",
+  "raison": "ScienceAlert : les vagues voisines de Draupner faisaient environ 12 m, soit un rapport d'environ 2,1",
+  "avant": "Celle de Draupner, en Norvège, a un rapport de 2 avec des vagues voisines d'environ 12 mètres.",
+  "apres": "Celle de Draupner, en mer du Nord au large de la Norvège, faisait un peu plus de deux fois la hauteur des vagues voisines (environ 12 mètres).",
+  "fait": false
+ },
+ {
+  "date": "2026-12-14",
+  "table": "advances",
+  "raison": "Ocean Science 22, 367 (2 février 2026, Azevedo et al., USF) + ScienceAlert 12/10/2026 : « spectral smoothing and spatial averaging » (clarté)",
+  "avant": "Ces modèles ratent les événements rares et extrêmes que les bouées captent dans la réalité.",
+  "apres": "Ces modèles lissent les extrêmes, car ils calculent des moyennes sur de grandes zones : ils ratent ainsi une partie des vagues rares que les bouées enregistrent.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-14",
+  "table": "advances",
+  "raison": "Ocean Science 22, 367 (2 février 2026, Azevedo et al., USF) + ScienceAlert 12/10/2026 : indicateur = corrélation entre crête et creux des vagues, chute puis remontée (clarté, « juste avant l'impact » trop précis)",
+  "avant": "Dans environ trois quarts des cas analysés, la corrélation entre vagues chute brutalement, puis rebondit juste avant l'impact.",
+  "apres": "Dans environ trois quarts des vagues scélérates étudiées, un indicateur qui relie la crête et le creux des vagues chute, puis remonte, peu avant leur apparition.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-14",
+  "table": "advances",
+  "raison": "Ocean Science 22, 367 (2 février 2026, Azevedo et al., USF) + ScienceAlert 12/10/2026 : signal repéré sur des données passées (limite passe-partout remplacée)",
+  "avant": "Prédire ces vagues reste un défi considérable, et l'alerte précoce n'est encore qu'une piste.",
+  "apres": "Le signal a été repéré après coup, sur des données passées : il reste à le tester en prévision réelle et à compter ses fausses alertes.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-14",
+  "table": "advances",
+  "raison": "Université de Leeds / EurekAlert (Ecological Solutions and Evidence, 8/12/2026) + ITV + Water Magazine : 40 % = pic de débit, scénario maximal",
+  "avant": "Environnement : restaurer les forêts tempérées réduirait les crues de 40 %",
+  "apres": "Environnement : restaurer les forêts tempérées réduirait les pics de crue",
+  "fait": false
+ },
+ {
+  "date": "2026-12-14",
+  "table": "advances",
+  "raison": "Université de Leeds / EurekAlert (Ecological Solutions and Evidence, 8/12/2026) + ITV + Water Magazine : 40 % si la forêt couvre toute la zone adaptée, environ 88 % du bassin (ITV)",
+  "avant": "Réduction maximale des pics de crue, selon le modèle",
+  "apres": "Baisse du pic de crue si la forêt couvrait 88 % de la vallée, selon le modèle",
+  "fait": false
+ },
+ {
+  "date": "2026-12-14",
+  "table": "advances",
+  "raison": "Université de Leeds / EurekAlert (Ecological Solutions and Evidence, 8/12/2026) + ITV + Water Magazine (clarté : « bassin versant » expliqué)",
+  "avant": "Ce résultat vient d'un modèle appliqué à un seul bassin versant.",
+  "apres": "Ce résultat vient d'un modèle appliqué à une seule vallée, celle de la Duddon, dans le nord-ouest de l'Angleterre.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-14",
+  "table": "advances",
+  "raison": "Université de Leeds / EurekAlert (Ecological Solutions and Evidence, 8/12/2026) + ITV + Water Magazine : étude de l'université de Leeds",
+  "avant": "L'équipe a examiné la végétation existante",
+  "apres": "L'équipe de l'université de Leeds a examiné la végétation existante",
+  "fait": false
+ },
+ {
+  "date": "2026-12-14",
+  "table": "advances",
+  "raison": "Université de Leeds / EurekAlert (Ecological Solutions and Evidence, 8/12/2026) + ITV + Water Magazine : ITV, bois de feuillus ordinaire = environ 22 % (contre 40 %)",
+  "avant": "Sans mousses, fougères ni lichens, un boisement n'obtient qu'environ deux fois moins de réduction, selon l'étude.",
+  "apres": "Un bois de feuillus ordinaire, sans cette épaisse couche de mousses, fougères et lichens, réduirait le pic d'environ 22 %, soit presque deux fois moins.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-14",
+  "table": "advances",
+  "raison": "Université de Leeds / EurekAlert (Ecological Solutions and Evidence, 8/12/2026) + ITV + Water Magazine : trois grandes tempêtes modélisées, vallée surtout en prairie (la limite répétait « Comment le sait-on »)",
+  "avant": "Les capteurs posés dans les rivières doivent encore confirmer ce résultat en conditions réelles.",
+  "apres": "Le modèle porte sur trois grosses tempêtes et une seule vallée, surtout couverte de prairies : l'effet pourrait être différent ailleurs, et aucune mesure réelle ne le confirme encore.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-14",
+  "table": "advances",
+  "raison": "Defense News 23/11/2026 (d'après ATLA à Naval News) + Root-nation : 245 m/s en moyenne (235 à 252)",
+  "avant": "La vitesse des projectiles est restée relativement constante.",
+  "apres": "Les projectiles sont sortis à environ 245 m/s (près de 900 km/h), avec peu d’écart d’un tir à l’autre.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-14",
+  "table": "advances",
+  "raison": "Defense News 23/11/2026 (d'après ATLA à Naval News) + Root-nation : l'essai sur batteries est « separate from » le programme naval ; c'est un banc d'essai de l'alimentation, pas un modèle à embarquer",
+  "avant": "Ce nouvel essai a porté sur un petit modèle, plus facile à loger sur un navire.",
+  "apres": "Ce nouvel essai, séparé, utilise un petit canon de 16 mm pour tester une alimentation par batteries, plus compacte que l’énorme banc de condensateurs de l’Asuka.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-14",
+  "table": "advances",
+  "raison": "Defense News 23/11/2026 (d'après ATLA à Naval News) + Root-nation : canon de 40 mm, environ 8 tonnes, juin-juillet 2025",
+  "avant": "Durant l’été 2025, un prototype bien plus imposant",
+  "apres": "Durant l’été 2025, un prototype bien plus imposant (40 mm, environ 8 tonnes)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-14",
+  "table": "advances",
+  "raison": "Defense News 23/11/2026 (d'après ATLA à Naval News) + Root-nation : les batteries chargent des condensateurs qui délivrent l'impulsion",
+  "avant": "visent à réduire cet encombrement.",
+  "apres": "visent à réduire cet encombrement : elles rechargent des condensateurs, qui libèrent d’un coup l’énergie de chaque tir.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-14",
+  "table": "advances",
+  "raison": "Defense News 23/11/2026 (d'après ATLA à Naval News) + Root-nation : 10 tirs à 10 secondes d'intervalle",
+  "avant": "Tirs enchaînés avec un petit modèle expérimental",
+  "apres": "Tirs enchaînés, un toutes les 10 secondes, avec un petit modèle expérimental",
+  "fait": false
+ },
+ {
+  "date": "2026-12-14",
+  "table": "advances",
+  "raison": "Defense News 23/11/2026 (d'après ATLA à Naval News) + Root-nation : chiffre utile à la place d'une période",
+  "avant": "Période des essais dans un centre de recherche au sud de Tokyo",
+  "apres": "Vitesse moyenne des projectiles à la sortie du canon",
+  "fait": false
+ },
+ {
+  "date": "2026-12-14",
+  "table": "advances",
+  "raison": "Defense News 23/11/2026 (d'après ATLA à Naval News) + Root-nation",
+  "avant": "mai-juin",
+  "apres": "245 m/s",
+  "fait": false
+ },
+ {
+  "date": "2026-12-14",
+  "table": "advances",
+  "raison": "Defense News 23/11/2026 (d'après ATLA à Naval News) + Root-nation : 235 à 252 m/s pour une cible de 240 m/s",
+  "avant": "la vitesse des projectiles à la sortie du canon est restée relativement constante pendant les dix tirs.",
+  "apres": "la vitesse des projectiles à la sortie du canon a varié entre 235 et 252 m/s pendant les dix tirs, pour une cible de 240 m/s.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-14",
+  "table": "advances",
+  "raison": "Defense News 23/11/2026 (d'après ATLA à Naval News) + Root-nation : Ground Systems Research Center, Kanagawa ; objectif de six tirs par minute (phrase ambiguë)",
+  "avant": "Les essais ont eu lieu entre mai et juin dans un centre de recherche au sud de Tokyo. C’est précisément ce que l’agence voulait vérifier.",
+  "apres": "Les essais ont eu lieu entre mai et juin 2026, dans un centre de recherche de l’agence situé dans la préfecture de Kanagawa, au sud de Tokyo. L’agence voulait vérifier que les batteries tiennent une cadence de six tirs par minute.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-14",
+  "table": "advances",
+  "raison": "Fiche ETH non lisible ; connaissance générale sur les petits ARN antiviraux : l'effet porte sur les CELLULES voisines d'une même plante, pas sur des plantes voisines (titre faux)",
+  "avant": "Biologie : des fragments d'ARN viral protègent les plantes voisines",
+  "apres": "Biologie : des fragments d'ARN viral protègent les cellules voisines",
+  "fait": false
+ },
+ {
+  "date": "2026-12-14",
+  "table": "advances",
+  "raison": "Fiche ETH non lisible ; connaissance générale sur les petits ARN antiviraux : les petits ARN servent de guides aux Argonautes (clarté)",
+  "avant": "Ces fragments se fixent aux protéines de défense AGO (Argonautes), qui traquent et détruisent le virus.",
+  "apres": "Ces fragments servent de guides aux protéines de défense AGO (Argonautes), qui repèrent et découpent l'ARN du virus.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-14",
+  "table": "advances",
+  "raison": "Fiche ETH non lisible ; connaissance générale sur les petits ARN antiviraux : « mutualisme » non expliqué et non vérifiable (clarté)",
+  "avant": "Les observations portent sur des racines de plantes et un seul virus ; l'équipe doit encore confirmer le mutualisme.",
+  "apres": "Les observations portent sur des racines et un seul virus : reste à savoir si ce mécanisme joue de la même façon ailleurs dans la plante et face à d'autres virus.",
+  "fait": false
  }
 ]
