@@ -1,0 +1,136 @@
+{
+ "titre": "Cléopâtre est plus proche de nous que des pyramides",
+ "fiche": "Pépite : chronologie (grande pyramide ≈ 2560 av. J.-C., Cléopâtre née en 69 av. J.-C., derniers mammouths de l'île Wrangel ≈ 2000 av. J.-C.)",
+ "version": "v1 du 15/12/2026 : grille qualité v2",
+ "sources": [
+  "https://www.worldatlas.com/articles/so-cleopatra-lived-closer-in-time-to-the-first-lunar-landing-than-the-great-pyramids.html",
+  "https://www.businessinsider.in/science/news/a-new-study-reveals-how-the-last-woolly-mammoths-died-out-4000-years-ago-thats-after-the-egyptians-had-built-the-pyramids-/articleshow/71496355.cms"
+ ],
+ "moteur": "2d",
+ "langue": "fr",
+ "fin": "bandeau",
+ "queue": 3.0,
+ "titre_ecran": [
+  "CLÉOPÂTRE",
+  "PLUS PROCHE DE NOUS ?"
+ ],
+ "sous_titres": {
+  "style": "2d"
+ },
+ "sons": [
+  {
+   "plan": "p1",
+   "a": 0.0,
+   "son": "souffle_zoom"
+  },
+  {
+   "plan": "p1",
+   "a": 0.15,
+   "son": "pop"
+  },
+  {
+   "plan": "p2",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p3",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p4",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p5",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p6",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p4",
+   "a": 0.05,
+   "son": "eveil"
+  },
+  {
+   "plan": "p6",
+   "a": 0.5,
+   "son": "pop"
+  }
+ ],
+ "description": "Cléopâtre a vécu plus près de nous que des pyramides 🏛️",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "Cléopâtre a vécu plus près de nous que de la construction de la grande pyramide.",
+   "mots_cles": [
+    "nous",
+    "pyramide"
+   ]
+  },
+  {
+   "id": "p2",
+   "texte": "La grande pyramide a été achevée vers 2560 avant notre ère.",
+   "mots_cles": [
+    "2560"
+   ],
+   "dit": "La grande pyramide a été achevée vers deux mille cinq cent soixante avant notre ère.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p3",
+   "texte": "Cléopâtre est née presque 2 500 ans plus tard. Entre elle et nous ? Environ 2 100 ans.",
+   "mots_cles": [
+    "2 500",
+    "2 100"
+   ],
+   "dit": "Cléopâtre est née presque deux mille cinq cents ans plus tard. Entre elle et nous ? Environ deux mille cent ans.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p4",
+   "texte": "Pour elle, la pyramide était déjà plus vieille qu'elle ne l'est pour nous.",
+   "mots_cles": [
+    "plus vieille"
+   ],
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p5",
+   "texte": "Et quand les Égyptiens ont bâti la grande pyramide…",
+   "mots_cles": [
+    "bâti"
+   ],
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p6",
+   "texte": "… il restait encore des mammouths, sur une île au nord de la Sibérie.",
+   "mots_cles": [
+    "mammouths"
+   ],
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  }
+ ]
+}

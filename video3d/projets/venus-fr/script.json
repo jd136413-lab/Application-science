@@ -1,0 +1,138 @@
+{
+ "titre": "Sur Vénus, un jour dure plus qu'une année",
+ "fiche": "Pépite : rotation de Vénus (243 jours, rétrograde) et révolution (225 jours) — NASA",
+ "version": "v1 du 15/12/2026 : grille qualité v2",
+ "sources": [
+  "https://spaceplace.nasa.gov/all-about-venus/",
+  "https://www.rmg.co.uk/explore/interesting-facts-about-venus"
+ ],
+ "moteur": "2d",
+ "langue": "fr",
+ "fin": "bandeau",
+ "queue": 3.0,
+ "titre_ecran": [
+  "SUR VÉNUS",
+  "1 JOUR > 1 AN ?"
+ ],
+ "sous_titres": {
+  "style": "2d"
+ },
+ "sons": [
+  {
+   "plan": "p1",
+   "a": 0.0,
+   "son": "souffle_zoom"
+  },
+  {
+   "plan": "p1",
+   "a": 0.15,
+   "son": "pop"
+  },
+  {
+   "plan": "p2",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p3",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p4",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p5",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p6",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p4",
+   "a": 0.05,
+   "son": "eveil"
+  },
+  {
+   "plan": "p6",
+   "a": 0.5,
+   "son": "pop"
+  }
+ ],
+ "description": "Sur Vénus, un jour dure plus longtemps qu'une année 🪐",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "Sur Vénus, un jour dure plus longtemps qu'une année.",
+   "mots_cles": [
+    "jour",
+    "année"
+   ]
+  },
+  {
+   "id": "p2",
+   "texte": "Pour faire le tour du Soleil, Vénus met 225 jours terrestres. C'est son année.",
+   "mots_cles": [
+    "225",
+    "année"
+   ],
+   "dit": "Pour faire le tour du Soleil, Vénus met deux cent vingt-cinq jours terrestres. C'est son année.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p3",
+   "texte": "Mais pour faire un seul tour sur elle-même, il lui faut 243 jours. Elle tourne au ralenti.",
+   "mots_cles": [
+    "243",
+    "ralenti"
+   ],
+   "dit": "Mais pour faire un seul tour sur elle-même, il lui faut deux cent quarante-trois jours. Elle tourne au ralenti.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p4",
+   "texte": "Elle a donc fini le tour du Soleil avant d'avoir fini un tour sur elle-même.",
+   "mots_cles": [
+    "avant"
+   ],
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p5",
+   "texte": "Et elle tourne à l'envers : là-bas, le Soleil se lève à l'ouest.",
+   "mots_cles": [
+    "l'envers",
+    "l'ouest"
+   ],
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p6",
+   "texte": "Un jour plus long qu'une année, et un Soleil qui se lève du mauvais côté.",
+   "mots_cles": [
+    "mauvais côté"
+   ],
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  }
+ ]
+}

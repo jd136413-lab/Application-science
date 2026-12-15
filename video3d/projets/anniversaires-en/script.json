@@ -1,0 +1,139 @@
+{
+ "titre": "23 people, same birthday?",
+ "fiche": "Pépite : paradoxe des anniversaires (23 personnes → 50,7 % ; 30 → 70,6 % ; 70 → 99,9 %)",
+ "version": "v1 du 15/12/2026 : grille qualité v2",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Birthday_problem",
+  "https://www.scientificamerican.com/article/bring-science-home-probability-birthday-paradox/"
+ ],
+ "moteur": "2d",
+ "langue": "en",
+ "fin": "bandeau",
+ "queue": 3.0,
+ "titre_ecran": [
+  "23 PEOPLE",
+  "SAME BIRTHDAY?"
+ ],
+ "sous_titres": {
+  "style": "2d"
+ },
+ "sons": [
+  {
+   "plan": "p1",
+   "a": 0.0,
+   "son": "souffle_zoom"
+  },
+  {
+   "plan": "p1",
+   "a": 0.15,
+   "son": "pop"
+  },
+  {
+   "plan": "p2",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p3",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p4",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p5",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p6",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p4",
+   "a": 0.05,
+   "son": "eveil"
+  },
+  {
+   "plan": "p6",
+   "a": 0.5,
+   "son": "pop"
+  }
+ ],
+ "description": "Just 23 people for a 50/50 chance of a shared birthday 🎂",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "In a group of just 23 people, there's a better than even chance that two share a birthday.",
+   "mots_cles": [
+    "23",
+    "birthday"
+   ],
+   "dit": "In a group of just twenty-three people, there's a better than even chance that two share a birthday."
+  },
+  {
+   "id": "p2",
+   "texte": "Sounds impossible: there are 365 days in a year.",
+   "mots_cles": [
+    "365"
+   ],
+   "dit": "Sounds impossible: there are three hundred sixty-five days in a year.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p3",
+   "texte": "The trick: you're not looking for someone born on your birthday. You compare every pair.",
+   "mots_cles": [
+    "trick",
+    "pair"
+   ],
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p4",
+   "texte": "With 23 people, that's already 253 pairs. 253 chances of a match.",
+   "mots_cles": [
+    "253"
+   ],
+   "dit": "With twenty-three people, that's already two hundred fifty-three pairs. Two hundred fifty-three chances of a match.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p5",
+   "texte": "In a class of 30, it's 70%. With 70 people: 99.9%.",
+   "mots_cles": [
+    "70%",
+    "99.9%"
+   ],
+   "dit": "In a class of thirty, it's seventy percent. With seventy people: ninety-nine point nine percent.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p6",
+   "texte": "So, in your class, who shares a birthday with who?",
+   "mots_cles": [
+    "birthday"
+   ],
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  }
+ ]
+}

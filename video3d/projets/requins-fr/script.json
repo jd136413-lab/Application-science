@@ -1,0 +1,138 @@
+{
+ "titre": "Les requins sont plus vieux que les arbres",
+ "fiche": "Pépite : premiers requins ≈ 450 millions d'années (écailles), premiers arbres ≈ 385-390 millions d'années — Live Science",
+ "version": "v1 du 15/12/2026 : grille qualité v2",
+ "sources": [
+  "https://www.livescience.com/animals/sharks/are-sharks-really-older-than-trees",
+  "https://www.discoverwildlife.com/prehistoric-life/are-sharks-older-than-trees"
+ ],
+ "moteur": "2d",
+ "langue": "fr",
+ "fin": "bandeau",
+ "queue": 3.0,
+ "titre_ecran": [
+  "LES REQUINS",
+  "PLUS VIEUX QUE LES ARBRES"
+ ],
+ "sous_titres": {
+  "style": "2d"
+ },
+ "sons": [
+  {
+   "plan": "p1",
+   "a": 0.0,
+   "son": "souffle_zoom"
+  },
+  {
+   "plan": "p1",
+   "a": 0.15,
+   "son": "pop"
+  },
+  {
+   "plan": "p2",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p3",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p4",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p5",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p6",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p4",
+   "a": 0.05,
+   "son": "eveil"
+  },
+  {
+   "plan": "p6",
+   "a": 0.5,
+   "son": "pop"
+  }
+ ],
+ "description": "Les requins sont plus vieux que les arbres 🦈🌳",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "Les requins sont plus vieux que les arbres.",
+   "mots_cles": [
+    "requins",
+    "arbres"
+   ]
+  },
+  {
+   "id": "p2",
+   "texte": "Les premiers requins nageaient déjà il y a environ 450 millions d'années.",
+   "mots_cles": [
+    "450 millions"
+   ],
+   "dit": "Les premiers requins nageaient déjà il y a environ quatre cent cinquante millions d'années.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p3",
+   "texte": "À cette époque, sur la terre ferme, pas un seul arbre. Juste des mousses de quelques centimètres.",
+   "mots_cles": [
+    "pas un seul",
+    "mousses"
+   ],
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p4",
+   "texte": "Les premiers arbres sont apparus environ 60 millions d'années plus tard.",
+   "mots_cles": [
+    "60 millions"
+   ],
+   "dit": "Les premiers arbres sont apparus environ soixante millions d'années plus tard.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p5",
+   "texte": "Depuis, les requins ont survécu à plusieurs extinctions de masse, dont celle des dinosaures.",
+   "mots_cles": [
+    "survécu",
+    "dinosaures"
+   ],
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p6",
+   "texte": "Il y avait des requins dans la mer avant qu'il y ait des forêts sur Terre.",
+   "mots_cles": [
+    "avant",
+    "forêts"
+   ],
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  }
+ ]
+}

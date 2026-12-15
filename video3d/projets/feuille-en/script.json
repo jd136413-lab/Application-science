@@ -1,0 +1,143 @@
+{
+ "titre": "Fold a sheet 42 times",
+ "fiche": "Pépite : croissance exponentielle d'une feuille pliée (Scientific American ; calcul 0,1 mm × 2^n)",
+ "version": "v1 du 15/12/2026 : grille qualité v2",
+ "sources": [
+  "https://www.scientificamerican.com/article/how-many-paper-folds-would-get-you-to-the-moon/",
+  "https://www.iflscience.com/fold-piece-paper-half-103-times-and-it-will-be-thick-universe-25108"
+ ],
+ "moteur": "2d",
+ "langue": "en",
+ "fin": "bandeau",
+ "queue": 3.0,
+ "titre_ecran": [
+  "FOLD A SHEET",
+  "42 TIMES?"
+ ],
+ "sous_titres": {
+  "style": "2d"
+ },
+ "sons": [
+  {
+   "plan": "p1",
+   "a": 0.0,
+   "son": "souffle_zoom"
+  },
+  {
+   "plan": "p1",
+   "a": 0.15,
+   "son": "pop"
+  },
+  {
+   "plan": "p2",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p3",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p4",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p5",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p6",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p4",
+   "a": 0.05,
+   "son": "eveil"
+  },
+  {
+   "plan": "p6",
+   "a": 0.5,
+   "son": "pop"
+  }
+ ],
+ "description": "Fold a sheet of paper 42 times… and it reaches the Moon 📄🌕",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "If you could fold a sheet of paper 42 times, it would reach the Moon.",
+   "mots_cles": [
+    "42",
+    "Moon"
+   ],
+   "dit": "If you could fold a sheet of paper forty-two times, it would reach the Moon."
+  },
+  {
+   "id": "p2",
+   "texte": "A sheet is a tenth of a millimeter thick. But every fold doubles it.",
+   "mots_cles": [
+    "tenth",
+    "doubles"
+   ],
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p3",
+   "texte": "10 folds: 10 centimeters. 23 folds: taller than the tallest tower on Earth.",
+   "mots_cles": [
+    "10",
+    "23"
+   ],
+   "dit": "Ten folds: ten centimeters. Twenty-three folds: taller than the tallest tower on Earth.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p4",
+   "texte": "30 folds: you're in space. 42 folds: 440,000 kilometers. The Moon.",
+   "mots_cles": [
+    "space",
+    "Moon"
+   ],
+   "dit": "Thirty folds: you're in space. Forty-two folds: four hundred and forty thousand kilometers. The Moon.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p5",
+   "texte": "Keep going to 51 folds, and you pass the Sun.",
+   "mots_cles": [
+    "51",
+    "Sun"
+   ],
+   "dit": "Keep going to fifty-one folds, and you pass the Sun.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p6",
+   "texte": "And with 103 folds, your sheet would be thicker than the entire observable universe.",
+   "mots_cles": [
+    "103",
+    "universe"
+   ],
+   "dit": "And with a hundred and three folds, your sheet would be thicker than the entire observable universe.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  }
+ ]
+}

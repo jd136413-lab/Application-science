@@ -1,0 +1,139 @@
+{
+ "titre": "23 personnes, même anniversaire ?",
+ "fiche": "Pépite : paradoxe des anniversaires (23 personnes → 50,7 % ; 30 → 70,6 % ; 70 → 99,9 %)",
+ "version": "v1 du 15/12/2026 : grille qualité v2",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Birthday_problem",
+  "https://www.scientificamerican.com/article/bring-science-home-probability-birthday-paradox/"
+ ],
+ "moteur": "2d",
+ "langue": "fr",
+ "fin": "bandeau",
+ "queue": 3.0,
+ "titre_ecran": [
+  "23 PERSONNES",
+  "MÊME ANNIVERSAIRE ?"
+ ],
+ "sous_titres": {
+  "style": "2d"
+ },
+ "sons": [
+  {
+   "plan": "p1",
+   "a": 0.0,
+   "son": "souffle_zoom"
+  },
+  {
+   "plan": "p1",
+   "a": 0.15,
+   "son": "pop"
+  },
+  {
+   "plan": "p2",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p3",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p4",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p5",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p6",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p4",
+   "a": 0.05,
+   "son": "eveil"
+  },
+  {
+   "plan": "p6",
+   "a": 0.5,
+   "son": "pop"
+  }
+ ],
+ "description": "23 personnes suffisent pour avoir une chance sur deux 🎂",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "Dans un groupe de seulement 23 personnes, il y a plus d'une chance sur deux que deux soient nées le même jour.",
+   "mots_cles": [
+    "23",
+    "même jour"
+   ],
+   "dit": "Dans un groupe de seulement vingt-trois personnes, il y a plus d'une chance sur deux que deux soient nées le même jour."
+  },
+  {
+   "id": "p2",
+   "texte": "Ça paraît impossible : il y a 365 jours dans l'année.",
+   "mots_cles": [
+    "365"
+   ],
+   "dit": "Ça paraît impossible : il y a trois cent soixante-cinq jours dans l'année.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p3",
+   "texte": "Le piège : on ne cherche pas quelqu'un né le même jour que toi. On compare toutes les paires.",
+   "mots_cles": [
+    "piège",
+    "paires"
+   ],
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p4",
+   "texte": "Avec 23 personnes, ça fait déjà 253 paires. Autant de chances de tomber juste.",
+   "mots_cles": [
+    "253"
+   ],
+   "dit": "Avec vingt-trois personnes, ça fait déjà deux cent cinquante-trois paires. Autant de chances de tomber juste.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p5",
+   "texte": "Dans une classe de 30, c'est 70 %. Avec 70 personnes : 99,9 %.",
+   "mots_cles": [
+    "70 %",
+    "99,9 %"
+   ],
+   "dit": "Dans une classe de trente, c'est soixante-dix pour cent. Avec soixante-dix personnes : quatre-vingt-dix-neuf virgule neuf pour cent.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p6",
+   "texte": "Alors, dans ta classe, qui est né le même jour que qui ?",
+   "mots_cles": [
+    "même jour"
+   ],
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  }
+ ]
+}

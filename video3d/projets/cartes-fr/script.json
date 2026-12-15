@@ -1,0 +1,139 @@
+{
+ "titre": "Ce paquet de cartes n'a jamais existé",
+ "fiche": "Pépite : 52! ≈ 8 × 10^67 ordres possibles d'un jeu de 52 cartes",
+ "version": "v1 du 15/12/2026 : grille qualité v2",
+ "sources": [
+  "https://math.hmc.edu/funfacts/?p=226",
+  "https://www.mcgill.ca/oss/node/7151"
+ ],
+ "moteur": "2d",
+ "langue": "fr",
+ "fin": "bandeau",
+ "queue": 3.0,
+ "titre_ecran": [
+  "CE PAQUET DE CARTES",
+  "N'A JAMAIS EXISTÉ"
+ ],
+ "sous_titres": {
+  "style": "2d"
+ },
+ "sons": [
+  {
+   "plan": "p1",
+   "a": 0.0,
+   "son": "souffle_zoom"
+  },
+  {
+   "plan": "p1",
+   "a": 0.15,
+   "son": "pop"
+  },
+  {
+   "plan": "p2",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p3",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p4",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p5",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p6",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p4",
+   "a": 0.05,
+   "son": "eveil"
+  },
+  {
+   "plan": "p6",
+   "a": 0.5,
+   "son": "pop"
+  }
+ ],
+ "description": "Ton paquet de cartes mélangé est sans doute unique dans l'histoire 🃏",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "Quand tu mélanges bien un jeu de cartes, tu crées sans doute un ordre que personne n'a jamais vu.",
+   "mots_cles": [
+    "mélanges",
+    "jamais"
+   ]
+  },
+  {
+   "id": "p2",
+   "texte": "52 cartes : 52 choix pour la première, 51 pour la deuxième, 50 pour la troisième…",
+   "mots_cles": [
+    "52",
+    "51",
+    "50"
+   ],
+   "dit": "Cinquante-deux cartes : cinquante-deux choix pour la première, cinquante et un pour la deuxième, cinquante pour la troisième…",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p3",
+   "texte": "Au total : 8 suivi de 67 zéros façons de les ranger.",
+   "mots_cles": [
+    "67 zéros"
+   ],
+   "dit": "Au total : huit, suivi de soixante-sept zéros, façons de les ranger.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p4",
+   "texte": "Si 8 milliards de personnes mélangeaient un paquet chaque seconde depuis le Big Bang…",
+   "mots_cles": [
+    "8 milliards",
+    "Big Bang"
+   ],
+   "dit": "Si huit milliards de personnes mélangeaient un paquet chaque seconde depuis le Big Bang…",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p5",
+   "texte": "… elles n'auraient même pas essayé une infime partie de tous les ordres possibles.",
+   "mots_cles": [
+    "infime"
+   ],
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p6",
+   "texte": "Ton paquet bien mélangé est sans doute unique dans toute l'histoire de l'Univers.",
+   "mots_cles": [
+    "unique"
+   ],
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  }
+ ]
+}

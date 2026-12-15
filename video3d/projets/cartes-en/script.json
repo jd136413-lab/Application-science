@@ -1,0 +1,139 @@
+{
+ "titre": "This deck has never existed",
+ "fiche": "Pépite : 52! ≈ 8 × 10^67 ordres possibles d'un jeu de 52 cartes",
+ "version": "v1 du 15/12/2026 : grille qualité v2",
+ "sources": [
+  "https://math.hmc.edu/funfacts/?p=226",
+  "https://www.mcgill.ca/oss/node/7151"
+ ],
+ "moteur": "2d",
+ "langue": "en",
+ "fin": "bandeau",
+ "queue": 3.0,
+ "titre_ecran": [
+  "THIS DECK OF CARDS",
+  "HAS NEVER EXISTED"
+ ],
+ "sous_titres": {
+  "style": "2d"
+ },
+ "sons": [
+  {
+   "plan": "p1",
+   "a": 0.0,
+   "son": "souffle_zoom"
+  },
+  {
+   "plan": "p1",
+   "a": 0.15,
+   "son": "pop"
+  },
+  {
+   "plan": "p2",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p3",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p4",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p5",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p6",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p4",
+   "a": 0.05,
+   "son": "eveil"
+  },
+  {
+   "plan": "p6",
+   "a": 0.5,
+   "son": "pop"
+  }
+ ],
+ "description": "Your shuffled deck is probably unique in all of history 🃏",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "When you shuffle a deck of cards well, you probably create an order no one has ever seen.",
+   "mots_cles": [
+    "shuffle",
+    "ever"
+   ]
+  },
+  {
+   "id": "p2",
+   "texte": "52 cards: 52 choices for the first, 51 for the second, 50 for the third…",
+   "mots_cles": [
+    "52",
+    "51",
+    "50"
+   ],
+   "dit": "Fifty-two cards: fifty-two choices for the first, fifty-one for the second, fifty for the third…",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p3",
+   "texte": "In total: an 8 followed by 67 zeros ways to order them.",
+   "mots_cles": [
+    "67 zeros"
+   ],
+   "dit": "In total: an eight, followed by sixty-seven zeros, ways to order them.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p4",
+   "texte": "If 8 billion people shuffled a deck every second since the Big Bang…",
+   "mots_cles": [
+    "8 billion",
+    "Big Bang"
+   ],
+   "dit": "If eight billion people shuffled a deck every second since the Big Bang…",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p5",
+   "texte": "… they wouldn't have tried even a tiny fraction of all possible orders.",
+   "mots_cles": [
+    "tiny"
+   ],
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p6",
+   "texte": "Your well-shuffled deck is probably unique in the whole history of the universe.",
+   "mots_cles": [
+    "unique"
+   ],
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  }
+ ]
+}

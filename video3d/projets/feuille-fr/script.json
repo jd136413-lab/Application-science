@@ -1,0 +1,143 @@
+{
+ "titre": "Plie une feuille 42 fois",
+ "fiche": "Pépite : croissance exponentielle d'une feuille pliée (Scientific American ; calcul 0,1 mm × 2^n)",
+ "version": "v1 du 15/12/2026 : grille qualité v2",
+ "sources": [
+  "https://www.scientificamerican.com/article/how-many-paper-folds-would-get-you-to-the-moon/",
+  "https://www.iflscience.com/fold-piece-paper-half-103-times-and-it-will-be-thick-universe-25108"
+ ],
+ "moteur": "2d",
+ "langue": "fr",
+ "fin": "bandeau",
+ "queue": 3.0,
+ "titre_ecran": [
+  "PLIE UNE FEUILLE",
+  "42 FOIS ?"
+ ],
+ "sous_titres": {
+  "style": "2d"
+ },
+ "sons": [
+  {
+   "plan": "p1",
+   "a": 0.0,
+   "son": "souffle_zoom"
+  },
+  {
+   "plan": "p1",
+   "a": 0.15,
+   "son": "pop"
+  },
+  {
+   "plan": "p2",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p3",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p4",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p5",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p6",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p4",
+   "a": 0.05,
+   "son": "eveil"
+  },
+  {
+   "plan": "p6",
+   "a": 0.5,
+   "son": "pop"
+  }
+ ],
+ "description": "Plie une feuille 42 fois… et elle touche la Lune 📄🌕",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "Si tu pouvais plier une feuille de papier 42 fois, elle toucherait la Lune.",
+   "mots_cles": [
+    "42",
+    "Lune"
+   ],
+   "dit": "Si tu pouvais plier une feuille de papier quarante-deux fois, elle toucherait la Lune."
+  },
+  {
+   "id": "p2",
+   "texte": "Une feuille, c'est un dixième de millimètre. Mais à chaque pli, son épaisseur double.",
+   "mots_cles": [
+    "dixième",
+    "double"
+   ],
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p3",
+   "texte": "10 plis : 10 centimètres. 23 plis : plus haut que la plus haute tour du monde.",
+   "mots_cles": [
+    "10",
+    "23"
+   ],
+   "dit": "Dix plis : dix centimètres. Vingt-trois plis : plus haut que la plus haute tour du monde.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p4",
+   "texte": "30 plis : tu es dans l'espace. 42 plis : 440 000 kilomètres. La Lune.",
+   "mots_cles": [
+    "espace",
+    "Lune"
+   ],
+   "dit": "Trente plis : tu es dans l'espace. Quarante-deux plis : quatre cent quarante mille kilomètres. La Lune.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p5",
+   "texte": "Continue jusqu'à 51 plis, et tu dépasses le Soleil.",
+   "mots_cles": [
+    "51",
+    "Soleil"
+   ],
+   "dit": "Continue jusqu'à cinquante et un plis, et tu dépasses le Soleil.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p6",
+   "texte": "Et avec 103 plis, ta feuille serait plus épaisse que tout l'Univers observable.",
+   "mots_cles": [
+    "103",
+    "Univers"
+   ],
+   "dit": "Et avec cent trois plis, ta feuille serait plus épaisse que tout l'Univers observable.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  }
+ ]
+}
