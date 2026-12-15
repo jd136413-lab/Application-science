@@ -1,7 +1,8 @@
 # 06 — Les tâches programmées Claude (à recréer)
 
-Les tâches programmées tournent dans le cloud, sur le compte claude.ai de Maxime. **Elles ont toutes été désactivées
-le 14/12/2026** quand le projet Claude a été perdu. Pour les recréer : dans une conversation du nouveau projet,
+Les tâches programmées tournent dans le cloud, sur le compte claude.ai de Maxime. Elles ont été désactivées le
+14/12/2026 quand le projet Claude a été perdu, puis **recréées le 15/12/2026** dans le nouveau projet (état dans
+`docs/TACHES_PROGRAMMEES.md`). Si elles disparaissent encore, les recréer ainsi. Pour les recréer : dans une conversation du nouveau projet,
 demander « recrée les tâches programmées NovaSTEM décrites dans docs/claude/06-taches-programmees.md », et donner aux
 sessions l'accès aux deux repos `jd136413-lab/Application-science` et `jd136413-lab/novastem-suivi`.
 Les anciennes (désactivées) peuvent ensuite être supprimées.

@@ -30,9 +30,9 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
   onglet Vocabulaire, Favoris, onglet Soumettre (mode administrateur), notifications Firebase, 20 langues.
 - **Résumé « à blocs »** (depuis le 25/11) : chapô, « En chiffres », questions-réponses, limites.
 - **Pubs AdMob** (scénario D, format B) et achat « Retirer les annonces » : code en place.
-- **Suivi qualité** : une tâche programmée Claude vérifiait chaque passage sur ses sources et corrigeait les fiches
-  (`qualite/PROTOCOLE.md`). **Toutes les tâches programmées sont désactivées depuis le 14/12** (le projet Claude a
-  été perdu) : à recréer, voir `06-taches-programmees.md`.
+- **Suivi qualité** : une tâche programmée Claude vérifie chaque passage sur ses sources et corrige les fiches
+  (`qualite/PROTOCOLE.md`). Tâches arrêtées le 14/12 (projet Claude perdu), **recréées le 15/12** : voir
+  `docs/TACHES_PROGRAMMEES.md`.
 - **Vidéos courtes** verticales (FR + EN) fabriquées par Claude dans GitHub Actions et **publiées via Metricool** : voir `04-videos.md`.
 - **Sauvegarde de la base** chaque dimanche (workflow « Sauvegarde de la base », vers le repo privé).
 
@@ -44,6 +44,14 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
   cron-job.org, Metricool (marque NovaSTEM, id 8527929 : TikTok, Instagram, Facebook, YouTube).
 
 ## Dernières nouvelles
+
+- 15/12 (soir) : **tâches programmées recréées** (suivi qualité 8 h 52 et 18 h 52, seuils de monétisation le lundi,
+  rappels du 18/12 et du 08/01) ; repo `novastem-suivi` ajouté au projet Claude. Écrit `docs/TACHES_PROGRAMMEES.md`
+  et `video3d/PUBLICATION.md`.
+- 15/12 (soir) : **nouvelle règle vidéos** (Maxime) : Claude propose les sujets → Maxime choisit → Claude fabrique →
+  Maxime vérifie → publication seulement après son accord. Fin de l'autonomie complète.
+- 15/12 : agent à 1,70 $ sur 2,30 $ pour décembre ; à ce rythme (≈ 0,11 $ par jour), l'arrêt de sécurité de 3,50 $
+  pourrait être atteint vers le 31/12.
 
 - 15/12 : précisé par Maxime : l'app est **en production** sur Google Play, et les vidéos sont publiées **via Metricool**.
 
@@ -61,8 +69,8 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
    Détails du compte → À propos de vous, puis Contenu de l'appli). Coordonnées publiques dès le 01/03/2027.
 2. **Jeton GitHub de cron-job.org** : lui mettre une date d'expiration (jeton fine-grained limité au repo, droit
    Actions lecture/écriture), remplacer dans cron-job.org, supprimer l'ancien.
-3. **Recréer les tâches programmées** (suivi qualité, seuils de monétisation, rappels) dans le nouveau projet, et
-   donner aux sessions l'accès aux **deux** repos (`Application-science` et `novastem-suivi`).
+3. **Vidéos** : trou dans le calendrier du 17/12 au 01/01 ; sujets proposés à Maxime le 15/12, en attente de son
+   choix. Points de publication à confirmer : `video3d/PUBLICATION.md`.
 4. **Sujets anciens présentés comme des actualités** (récurrent) : écarter (« none ») ou dater ? Décision de Maxime.
 5. Mise à jour « rétention et mesure » de l'app (notifications à l'heure locale, Partager, fils allégés, mesure
    J1/J7/J30…) : prévue début janvier dans la stratégie 2027 ; Maxime dira « compile ».

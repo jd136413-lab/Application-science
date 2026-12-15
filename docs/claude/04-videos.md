@@ -14,6 +14,12 @@ aussi dans Metricool. Le chemin vers l'app est montré dans la vidéo
 (bandeau de fin : on tape « NovaSTEM » dans Google Play), car TikTok et les Shorts n'ont pas de lien cliquable.
 Lien suivi : `app.html?s=<réseau>&v=<vidéo>`.
 
+## Règle de validation (décision de Maxime du 15/12/2026)
+
+Plus d'autonomie complète : Claude **propose les sujets**, Maxime choisit ; Claude **fabrique** les vidéos choisies,
+les **envoie à Maxime** pour vérification, et ne les **programme dans Metricool qu'après son accord**. Détail dans
+`video3d/CONSIGNES.md`. Règles de publication par réseau : `video3d/PUBLICATION.md`.
+
 ## Règles clés
 
 - **Le fond avant la forme** : écrire d'abord la phrase de fin (le « waouh »). Sans vraie chute, sujet rejeté.

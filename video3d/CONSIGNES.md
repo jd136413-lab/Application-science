@@ -20,7 +20,15 @@ Ces règles valent pour **toutes** les vidéos, présentes et futures. Modèle v
 - Durée : 35 à 55 s. Format 1080 × 1920, 30 images/s.
 - Musique libre Kevin MacLeod (incompetech, CC BY 4.0), crédit dans la description. Carton de fin NovaSTEM
   « Free app on Google Play ».
-- Claude choisit le sujet le plus graphique et prend les initiatives de mise en scène, sans attendre de validation.
+- Claude prend les initiatives de mise en scène, mais **ne choisit plus seul les sujets** (voir ci-dessous).
+
+## Validation par Maxime à chaque étape (décision de Maxime du 15/12/2026, remplace l'autonomie)
+1. **Sujets** : Claude propose plusieurs sujets (accroche, phrase de fin « waouh », style, date de publication
+   visée). Maxime choisit.
+2. **Fabrication** : seulement pour les sujets choisis, en FR et en EN.
+3. **Vérification** : Claude envoie les vidéos finies à Maxime (liens vers les fichiers de la branche `rendus-video`
+   et textes de description prévus pour chaque réseau).
+4. **Publication** : Claude ne programme rien dans Metricool avant que Maxime ait dit qu'on peut publier.
 
 ## Raconter clairement (le plus important)
 1. **Accroche en 2 s** : une image surprenante + une phrase choc + un **titre en haut de l'écran** pendant
