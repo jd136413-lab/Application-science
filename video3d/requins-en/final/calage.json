@@ -1,0 +1,515 @@
+{
+ "ips": 30,
+ "plans": [
+  {
+   "id": "p1",
+   "debut_s": 0.0,
+   "images": 100,
+   "debut_image": 0,
+   "rendu": 109
+  },
+  {
+   "id": "p2",
+   "debut_s": 3.34,
+   "images": 168,
+   "debut_image": 100,
+   "rendu": 177
+  },
+  {
+   "id": "p3",
+   "debut_s": 8.94,
+   "images": 209,
+   "debut_image": 268,
+   "rendu": 218
+  },
+  {
+   "id": "p4",
+   "debut_s": 15.9,
+   "images": 131,
+   "debut_image": 477,
+   "rendu": 140
+  },
+  {
+   "id": "p5",
+   "debut_s": 20.28,
+   "images": 178,
+   "debut_image": 608,
+   "rendu": 187
+  },
+  {
+   "id": "p6",
+   "debut_s": 26.22,
+   "images": 234,
+   "debut_image": 786,
+   "rendu": 243
+  }
+ ],
+ "mots": [
+  {
+   "plan": "p1",
+   "mot": "Sharks",
+   "debut": 0.0,
+   "fin": 0.9,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "are",
+   "debut": 0.9,
+   "fin": 1.32,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "older",
+   "debut": 1.32,
+   "fin": 1.72,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "than",
+   "debut": 1.72,
+   "fin": 2.06,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "trees.",
+   "debut": 2.06,
+   "fin": 2.56,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "The",
+   "debut": 3.42,
+   "fin": 3.52,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "first",
+   "debut": 3.52,
+   "fin": 3.88,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "sharks",
+   "debut": 3.88,
+   "fin": 4.2,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "were",
+   "debut": 4.2,
+   "fin": 4.46,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "already",
+   "debut": 4.46,
+   "fin": 4.94,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "swimming",
+   "debut": 4.94,
+   "fin": 5.3,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "about",
+   "debut": 5.3,
+   "fin": 5.58,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "450",
+   "debut": 5.58,
+   "fin": 6.46,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "million",
+   "debut": 6.46,
+   "fin": 7.34,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "years",
+   "debut": 7.34,
+   "fin": 7.9,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "ago.",
+   "debut": 7.9,
+   "fin": 8.28,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "Back",
+   "debut": 9.02,
+   "fin": 9.16,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "then,",
+   "debut": 9.16,
+   "fin": 9.5,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "on",
+   "debut": 9.64,
+   "fin": 9.9,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "land,",
+   "debut": 9.9,
+   "fin": 10.2,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "not",
+   "debut": 10.7,
+   "fin": 11.04,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "a",
+   "debut": 11.04,
+   "fin": 11.24,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "single",
+   "debut": 11.24,
+   "fin": 11.68,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "tree.",
+   "debut": 11.68,
+   "fin": 12.74,
+   "sur": false
+  },
+  {
+   "plan": "p3",
+   "mot": "Just",
+   "debut": 12.74,
+   "fin": 13.0,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "mosses",
+   "debut": 13.0,
+   "fin": 13.8,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "a",
+   "debut": 13.8,
+   "fin": 13.94,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "few",
+   "debut": 13.94,
+   "fin": 14.22,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "centimeters",
+   "debut": 14.22,
+   "fin": 14.7,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "tall.",
+   "debut": 14.7,
+   "fin": 15.24,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "The",
+   "debut": 15.98,
+   "fin": 16.2,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "first",
+   "debut": 16.2,
+   "fin": 16.52,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "trees",
+   "debut": 16.52,
+   "fin": 16.92,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "appeared",
+   "debut": 16.92,
+   "fin": 17.26,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "about",
+   "debut": 17.26,
+   "fin": 17.58,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "60",
+   "debut": 17.58,
+   "fin": 18.14,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "million",
+   "debut": 18.14,
+   "fin": 18.52,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "years",
+   "debut": 18.52,
+   "fin": 19.1,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "later.",
+   "debut": 19.1,
+   "fin": 19.58,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "Since",
+   "debut": 20.36,
+   "fin": 20.5,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "then,",
+   "debut": 20.5,
+   "fin": 20.82,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "sharks",
+   "debut": 21.3,
+   "fin": 21.42,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "have",
+   "debut": 21.42,
+   "fin": 21.64,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "survived",
+   "debut": 21.64,
+   "fin": 22.12,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "several",
+   "debut": 22.12,
+   "fin": 22.78,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "mass",
+   "debut": 22.78,
+   "fin": 23.18,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "extinctions,",
+   "debut": 23.18,
+   "fin": 23.8,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "including",
+   "debut": 24.26,
+   "fin": 24.72,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "the",
+   "debut": 24.72,
+   "fin": 25.0,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "one",
+   "debut": 25.0,
+   "fin": 25.16,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "that",
+   "debut": 25.16,
+   "fin": 25.36,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "killed",
+   "debut": 25.36,
+   "fin": 25.58,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "the",
+   "debut": 25.58,
+   "fin": 25.8,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "dinosaurs.",
+   "debut": 25.8,
+   "fin": 26.3,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "There",
+   "debut": 26.3,
+   "fin": 27.46,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "were",
+   "debut": 27.46,
+   "fin": 27.64,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "sharks",
+   "debut": 27.64,
+   "fin": 28.02,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "in",
+   "debut": 28.02,
+   "fin": 28.26,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "the",
+   "debut": 28.26,
+   "fin": 28.36,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "sea",
+   "debut": 28.36,
+   "fin": 28.7,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "before",
+   "debut": 28.7,
+   "fin": 29.48,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "there",
+   "debut": 29.48,
+   "fin": 29.72,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "were",
+   "debut": 29.72,
+   "fin": 29.86,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "forests",
+   "debut": 29.86,
+   "fin": 30.44,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "on",
+   "debut": 30.44,
+   "fin": 30.76,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "Earth.",
+   "debut": 30.76,
+   "fin": 31.02,
+   "sur": true
+  }
+ ],
+ "total_images": 1020,
+ "carton_s": 0.0,
+ "marge": 9,
+ "voix_s": 31.02
+}
