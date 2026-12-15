@@ -1,0 +1,627 @@
+{
+ "ips": 30,
+ "plans": [
+  {
+   "id": "p1",
+   "debut_s": 0.0,
+   "images": 141,
+   "debut_image": 0,
+   "rendu": 150
+  },
+  {
+   "id": "p2",
+   "debut_s": 4.7,
+   "images": 194,
+   "debut_image": 141,
+   "rendu": 203
+  },
+  {
+   "id": "p3",
+   "debut_s": 11.18,
+   "images": 218,
+   "debut_image": 335,
+   "rendu": 227
+  },
+  {
+   "id": "p4",
+   "debut_s": 18.44,
+   "images": 148,
+   "debut_image": 553,
+   "rendu": 157
+  },
+  {
+   "id": "p5",
+   "debut_s": 23.38,
+   "images": 158,
+   "debut_image": 701,
+   "rendu": 167
+  },
+  {
+   "id": "p6",
+   "debut_s": 28.64,
+   "images": 221,
+   "debut_image": 859,
+   "rendu": 230
+  }
+ ],
+ "mots": [
+  {
+   "plan": "p1",
+   "mot": "Sur",
+   "debut": 0.0,
+   "fin": 0.74,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "Vénus,",
+   "debut": 0.74,
+   "fin": 1.32,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "un",
+   "debut": 1.74,
+   "fin": 1.9,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "jour",
+   "debut": 1.9,
+   "fin": 2.26,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "dure",
+   "debut": 2.26,
+   "fin": 2.76,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "plus",
+   "debut": 2.76,
+   "fin": 3.12,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "longtemps",
+   "debut": 3.12,
+   "fin": 3.56,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "qu'une",
+   "debut": 3.56,
+   "fin": 3.88,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "année.",
+   "debut": 3.88,
+   "fin": 4.1,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "Pour",
+   "debut": 4.78,
+   "fin": 5.12,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "faire",
+   "debut": 5.12,
+   "fin": 5.32,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "le",
+   "debut": 5.32,
+   "fin": 5.5,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "tour",
+   "debut": 5.5,
+   "fin": 5.74,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "du",
+   "debut": 5.74,
+   "fin": 5.9,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "Soleil,",
+   "debut": 5.9,
+   "fin": 6.3,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "Vénus",
+   "debut": 6.66,
+   "fin": 7.16,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "met",
+   "debut": 7.16,
+   "fin": 7.46,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "225",
+   "debut": 7.46,
+   "fin": 8.42,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "jours",
+   "debut": 8.42,
+   "fin": 8.62,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "terrestres.",
+   "debut": 8.62,
+   "fin": 9.22,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "C'est",
+   "debut": 9.58,
+   "fin": 9.84,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "son",
+   "debut": 9.84,
+   "fin": 10.02,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "année.",
+   "debut": 10.02,
+   "fin": 10.28,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "Mais",
+   "debut": 11.26,
+   "fin": 11.38,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "pour",
+   "debut": 11.38,
+   "fin": 11.56,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "faire",
+   "debut": 11.56,
+   "fin": 11.82,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "un",
+   "debut": 11.82,
+   "fin": 12.18,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "seul",
+   "debut": 12.18,
+   "fin": 12.5,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "tour",
+   "debut": 12.5,
+   "fin": 12.76,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "sur",
+   "debut": 12.76,
+   "fin": 13.04,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "elle-même,",
+   "debut": 13.04,
+   "fin": 13.44,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "il",
+   "debut": 13.88,
+   "fin": 14.0,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "lui",
+   "debut": 14.0,
+   "fin": 14.14,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "faut",
+   "debut": 14.14,
+   "fin": 14.4,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "243",
+   "debut": 14.4,
+   "fin": 15.86,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "jours.",
+   "debut": 15.86,
+   "fin": 16.08,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "Elle",
+   "debut": 16.62,
+   "fin": 16.8,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "tourne",
+   "debut": 16.8,
+   "fin": 17.18,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "au",
+   "debut": 17.18,
+   "fin": 17.28,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "ralenti.",
+   "debut": 17.28,
+   "fin": 17.76,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "Elle",
+   "debut": 18.52,
+   "fin": 18.76,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "a",
+   "debut": 18.76,
+   "fin": 18.88,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "donc",
+   "debut": 18.88,
+   "fin": 19.02,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "fini",
+   "debut": 19.02,
+   "fin": 19.46,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "le",
+   "debut": 19.46,
+   "fin": 19.68,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "tour",
+   "debut": 19.68,
+   "fin": 19.98,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "du",
+   "debut": 19.98,
+   "fin": 20.16,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "Soleil",
+   "debut": 20.16,
+   "fin": 20.58,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "avant",
+   "debut": 20.58,
+   "fin": 21.16,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "d'avoir",
+   "debut": 21.16,
+   "fin": 21.52,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "fini",
+   "debut": 21.52,
+   "fin": 21.86,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "un",
+   "debut": 21.86,
+   "fin": 22.04,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "tour",
+   "debut": 22.04,
+   "fin": 22.28,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "sur",
+   "debut": 22.28,
+   "fin": 22.48,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "elle-même.",
+   "debut": 22.48,
+   "fin": 22.84,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "Et",
+   "debut": 23.46,
+   "fin": 23.9,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "elle",
+   "debut": 23.9,
+   "fin": 24.0,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "tourne",
+   "debut": 24.0,
+   "fin": 24.46,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "à",
+   "debut": 24.46,
+   "fin": 24.56,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "l'envers :",
+   "debut": 24.56,
+   "fin": 25.8,
+   "sur": false
+  },
+  {
+   "plan": "p5",
+   "mot": "là-bas,",
+   "debut": 25.8,
+   "fin": 26.12,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "le",
+   "debut": 26.52,
+   "fin": 26.64,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "Soleil",
+   "debut": 26.64,
+   "fin": 27.08,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "se",
+   "debut": 27.08,
+   "fin": 27.3,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "lève",
+   "debut": 27.3,
+   "fin": 27.46,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "à",
+   "debut": 27.46,
+   "fin": 27.6,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "l'ouest.",
+   "debut": 27.6,
+   "fin": 27.96,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "Un",
+   "debut": 28.72,
+   "fin": 29.16,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "jour",
+   "debut": 29.16,
+   "fin": 29.44,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "plus",
+   "debut": 29.44,
+   "fin": 29.86,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "long",
+   "debut": 29.86,
+   "fin": 30.04,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "qu'une",
+   "debut": 30.04,
+   "fin": 30.3,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "année,",
+   "debut": 30.3,
+   "fin": 30.5,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "et",
+   "debut": 30.5,
+   "fin": 31.12,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "un",
+   "debut": 31.12,
+   "fin": 31.28,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "Soleil",
+   "debut": 31.28,
+   "fin": 31.66,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "qui",
+   "debut": 31.66,
+   "fin": 31.84,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "se",
+   "debut": 31.84,
+   "fin": 32.02,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "lève",
+   "debut": 32.02,
+   "fin": 32.24,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "du",
+   "debut": 32.24,
+   "fin": 32.4,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "mauvais",
+   "debut": 32.4,
+   "fin": 32.72,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "côté.",
+   "debut": 32.72,
+   "fin": 33.02,
+   "sur": true
+  }
+ ],
+ "total_images": 1080,
+ "carton_s": 0.0,
+ "marge": 9,
+ "voix_s": 33.02
+}
