@@ -1,0 +1,578 @@
+{
+ "ips": 30,
+ "plans": [
+  {
+   "id": "p1",
+   "debut_s": 0.0,
+   "images": 219,
+   "debut_image": 0,
+   "rendu": 228
+  },
+  {
+   "id": "p2",
+   "debut_s": 7.3,
+   "images": 128,
+   "debut_image": 219,
+   "rendu": 137
+  },
+  {
+   "id": "p3",
+   "debut_s": 11.56,
+   "images": 206,
+   "debut_image": 347,
+   "rendu": 215
+  },
+  {
+   "id": "p4",
+   "debut_s": 18.42,
+   "images": 216,
+   "debut_image": 553,
+   "rendu": 225
+  },
+  {
+   "id": "p5",
+   "debut_s": 25.62,
+   "images": 229,
+   "debut_image": 769,
+   "rendu": 238
+  },
+  {
+   "id": "p6",
+   "debut_s": 33.26,
+   "images": 191,
+   "debut_image": 998,
+   "rendu": 200
+  }
+ ],
+ "mots": [
+  {
+   "plan": "p1",
+   "mot": "In",
+   "debut": 0.0,
+   "fin": 0.56,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "a",
+   "debut": 0.56,
+   "fin": 0.7,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "group",
+   "debut": 0.7,
+   "fin": 0.92,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "of",
+   "debut": 0.92,
+   "fin": 1.14,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "just",
+   "debut": 1.14,
+   "fin": 1.42,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "23",
+   "debut": 1.42,
+   "fin": 2.22,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "people,",
+   "debut": 2.22,
+   "fin": 2.68,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "there's",
+   "debut": 3.18,
+   "fin": 3.32,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "a",
+   "debut": 3.32,
+   "fin": 3.46,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "better",
+   "debut": 3.46,
+   "fin": 3.76,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "than",
+   "debut": 3.76,
+   "fin": 4.02,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "even",
+   "debut": 4.02,
+   "fin": 4.3,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "chance",
+   "debut": 4.3,
+   "fin": 4.82,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "that",
+   "debut": 4.82,
+   "fin": 5.06,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "two",
+   "debut": 5.06,
+   "fin": 5.54,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "share",
+   "debut": 5.54,
+   "fin": 6.02,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "a",
+   "debut": 6.02,
+   "fin": 6.2,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "birthday.",
+   "debut": 6.2,
+   "fin": 6.6,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "Sounds",
+   "debut": 7.38,
+   "fin": 7.52,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "impossible:",
+   "debut": 7.52,
+   "fin": 8.58,
+   "sur": false
+  },
+  {
+   "plan": "p2",
+   "mot": "there",
+   "debut": 8.58,
+   "fin": 8.72,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "are",
+   "debut": 8.72,
+   "fin": 8.9,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "365",
+   "debut": 8.9,
+   "fin": 9.76,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "days",
+   "debut": 9.76,
+   "fin": 10.48,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "in",
+   "debut": 10.48,
+   "fin": 10.72,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "a",
+   "debut": 10.72,
+   "fin": 10.84,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "year.",
+   "debut": 10.84,
+   "fin": 11.08,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "The",
+   "debut": 11.64,
+   "fin": 11.84,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "trick:",
+   "debut": 11.84,
+   "fin": 12.24,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "you're",
+   "debut": 12.74,
+   "fin": 13.06,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "not",
+   "debut": 13.06,
+   "fin": 13.3,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "looking",
+   "debut": 13.3,
+   "fin": 13.64,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "for",
+   "debut": 13.64,
+   "fin": 13.86,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "someone",
+   "debut": 13.86,
+   "fin": 14.2,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "born",
+   "debut": 14.2,
+   "fin": 14.5,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "on",
+   "debut": 14.5,
+   "fin": 14.78,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "your",
+   "debut": 14.78,
+   "fin": 15.18,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "birthday.",
+   "debut": 15.18,
+   "fin": 15.74,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "You",
+   "debut": 16.24,
+   "fin": 16.42,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "compare",
+   "debut": 16.42,
+   "fin": 16.8,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "every",
+   "debut": 16.8,
+   "fin": 17.46,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "pair.",
+   "debut": 17.46,
+   "fin": 17.82,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "With",
+   "debut": 18.5,
+   "fin": 18.66,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "23",
+   "debut": 18.66,
+   "fin": 19.16,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "people,",
+   "debut": 19.16,
+   "fin": 19.56,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "that's",
+   "debut": 19.88,
+   "fin": 20.18,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "already",
+   "debut": 20.18,
+   "fin": 20.56,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "253",
+   "debut": 20.56,
+   "fin": 21.76,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "pairs.",
+   "debut": 21.76,
+   "fin": 22.72,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "253",
+   "debut": 23.36,
+   "fin": 23.82,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "chances",
+   "debut": 23.82,
+   "fin": 24.88,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "of",
+   "debut": 24.88,
+   "fin": 25.24,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "a",
+   "debut": 25.24,
+   "fin": 25.38,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "match.",
+   "debut": 25.38,
+   "fin": 25.7,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "In",
+   "debut": 25.7,
+   "fin": 26.56,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "a",
+   "debut": 26.56,
+   "fin": 26.66,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "class",
+   "debut": 26.66,
+   "fin": 26.86,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "of",
+   "debut": 26.86,
+   "fin": 27.02,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "30,",
+   "debut": 27.02,
+   "fin": 27.4,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "it's",
+   "debut": 27.84,
+   "fin": 28.14,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "70%.",
+   "debut": 28.14,
+   "fin": 29.26,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "With",
+   "debut": 29.26,
+   "fin": 29.74,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "70",
+   "debut": 29.74,
+   "fin": 30.2,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "people:",
+   "debut": 30.2,
+   "fin": 30.56,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "99.9%.",
+   "debut": 30.56,
+   "fin": 33.34,
+   "sur": false
+  },
+  {
+   "plan": "p6",
+   "mot": "So,",
+   "debut": 33.34,
+   "fin": 33.94,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "in",
+   "debut": 34.12,
+   "fin": 34.24,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "your",
+   "debut": 34.24,
+   "fin": 34.52,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "class,",
+   "debut": 34.52,
+   "fin": 34.82,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "who",
+   "debut": 35.28,
+   "fin": 35.46,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "shares",
+   "debut": 35.46,
+   "fin": 35.68,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "a",
+   "debut": 35.68,
+   "fin": 35.86,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "birthday",
+   "debut": 35.86,
+   "fin": 36.08,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "with",
+   "debut": 36.08,
+   "fin": 36.4,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "who?",
+   "debut": 36.4,
+   "fin": 36.64,
+   "sur": true
+  }
+ ],
+ "total_images": 1189,
+ "carton_s": 0.0,
+ "marge": 9,
+ "voix_s": 36.64
+}
