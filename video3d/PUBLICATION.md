@@ -13,6 +13,15 @@ Marque Metricool « ohlalaviral » (id **8527929**, fuseau **Europe/Paris**), 4 
 | TikTok | @ohlalaviral | français, texte court | 18 h |
 | YouTube (Short) | chaîne NovaSTEM | anglais | 22 h |
 
+## Limite de Metricool (rappel de Maxime, 15/12/2026)
+
+- L'offre de Metricool ne permet que **20 publications par mois**. Une vidéo sur 4 réseaux = 4 publications, donc
+  **5 vidéos par mois au maximum** sur 4 réseaux.
+- Décembre 2026 : 20 publications (07, 11, 12, 14 et 16/12) → **complet**. Janvier 2027 : 20 publications déjà
+  programmées (02, 03, 07, 09, 14 et 21/01) → **complet**.
+- Les 6 vidéos fabriquées le 15/12 (feuille, Cléopâtre, anniversaires, cartes, Vénus, requins) partent donc à partir de
+  février, sauf si Maxime choisit de publier moins de réseaux par vidéo ou de libérer des places en janvier.
+
 ## Règles
 
 - Une vidéo = un jour, sur les 4 réseaux. Environ une vidéo par semaine, sans trou dans le calendrier.
