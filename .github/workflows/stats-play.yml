@@ -1,0 +1,32 @@
+# Statistiques officielles Google Play (15/12/2026) : chaque matin, copie des rapports de la Play Console
+# (installations par jour et par pays, langue, téléphone…, notes, plantages, visites de la fiche, avis)
+# dans le repo PRIVÉ novastem-suivi, dossier play/ (résumé lisible : play/resume.md).
+# Gratuit, aucun appel à Claude. Aucun chiffre dans les journaux (repo public).
+# Se lance aussi à la main : onglet Actions → « Statistiques Google Play » → Run workflow.
+name: Statistiques Google Play
+
+on:
+  schedule:
+    - cron: "23 7 * * *"        # tous les jours vers 8 h 23 (heure de Paris en hiver)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests google-auth
+      - name: Copier les rapports Google Play dans le repo privé
+        working-directory: agent
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          PLAY_RAPPORTS_URI: ${{ secrets.PLAY_RAPPORTS_URI }}
+          SUIVI_TOKEN: ${{ secrets.SUIVI_TOKEN }}
+        run: python stats_play.py

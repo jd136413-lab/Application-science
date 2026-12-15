@@ -47,6 +47,7 @@ Commits de Claude : messages clairs en français ; `[skip ci]` sur tout ce qui n
 | `verifier.yml` « Vérifier le code » | push sur une branche `verif/**` | gratuit |
 | `propositions-notif.yml` | toutes les heures : prévient le téléphone administrateur d'une proposition de lecteur | gratuit |
 | `sauvegarde.yml` | dimanche 3 h 17 : sauvegarde de la base vers le repo privé | gratuit |
+| `stats-play.yml` | chaque jour 7 h 23 UTC : copie des rapports officiels Google Play vers `novastem-suivi/play/` (aucun chiffre dans les journaux publics) | gratuit |
 | `decouvrir-sources.yml`, `titres.yml`, `video.yml` | aussi lancés par un push de branche `sources/…`, `titres/…`, `video/…` (essais de Claude) | selon |
 
 **À la main** (Actions → nom → « Run workflow ») : Envoyer une version sur Google Play (`envoyer-play.yml`),
@@ -63,11 +64,12 @@ demande d'écrire « SUPPRIMER TOUTES LES FICHES »).
 | `ANTHROPIC_API_KEY` | agent, soumissions, titres, traductions, vidéo de la semaine, essais |
 | `SUPABASE_URL`, `SUPABASE_SECRET_KEY` | agent et outils (écriture) |
 | `SUPABASE_PUBLISHABLE_KEY` | app et site (lecture seule, injectée par `--dart-define`) |
-| `FIREBASE_SERVICE_ACCOUNT` | notifications (agent) et envoi Google Play |
+| `FIREBASE_SERVICE_ACCOUNT` | notifications (agent), envoi Google Play, lecture des rapports Google Play (droit « rapports groupés » au niveau du compte) |
 | `GOOGLE_SERVICES_JSON` | app (Firebase) |
 | `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD` | signature de l'app (le fichier .p12 est gardé par Maxime) |
 | `ADMOB_APP_ID`, `ADMOB_ACCUEIL`, `ADMOB_LISTE`, `ADMOB_BANDEAU` | publicités |
-| `SUIVI_TOKEN` | écriture dans le repo privé `novastem-suivi` (agent, sauvegarde) |
+| `SUIVI_TOKEN` | écriture dans le repo privé `novastem-suivi` (agent, sauvegarde, statistiques Google Play) |
+| `PLAY_RAPPORTS_URI` | adresse du dossier des rapports Google Play (`gs://pubsite_prod_rev_…`) |
 | `GEMINI_API_KEY` | voix des vidéos (Gemini, banc d'essai) |
 | `ELEVENLABS_API_KEY`, `GOOGLE_TTS_API_KEY` | anciennes voix de la vidéo de la semaine |
 

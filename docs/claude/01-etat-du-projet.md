@@ -35,6 +35,11 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
   `docs/TACHES_PROGRAMMEES.md`.
 - **Vidéos courtes** verticales (FR + EN) fabriquées par Claude dans GitHub Actions et **publiées via Metricool** : voir `04-videos.md`.
 - **Sauvegarde de la base** chaque dimanche (workflow « Sauvegarde de la base », vers le repo privé).
+- **Statistiques officielles Google Play** (depuis le 15/12) : chaque matin, le workflow « Statistiques Google Play »
+  copie les rapports de la Play Console (installations par jour, pays, langue, téléphone, notes, plantages, visites
+  de la fiche, avis) dans `novastem-suivi/play/` (résumé : `play/resume.md`). Quand Maxime demande des chiffres,
+  Claude lit ce dossier et donne la colonne utilisée (« Daily User Installs » = nouveaux utilisateurs) et la date
+  du dernier jour disponible (Google publie avec quelques jours de retard).
 
 ## Budget et comptes
 
@@ -45,6 +50,9 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
 
 ## Dernières nouvelles
 
+- 15/12 (soir) : **statistiques officielles Google Play** : workflow `stats-play.yml` prêt. En attente de Maxime :
+  (A) droit « télécharger les rapports groupés » pour le compte de service dans la Play Console, (B) secret
+  `PLAY_RAPPORTS_URI` (Télécharger les rapports → Statistiques → Copier l'URI Cloud Storage).
 - 15/12 (soir) : **tâches programmées recréées** (suivi qualité 8 h 52 et 18 h 52, seuils de monétisation le lundi,
   rappels du 18/12 et du 08/01) ; repo `novastem-suivi` ajouté au projet Claude. Écrit `docs/TACHES_PROGRAMMEES.md`
   et `video3d/PUBLICATION.md`.
@@ -75,4 +83,5 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
 5. Mise à jour « rétention et mesure » de l'app (notifications à l'heure locale, Partager, fils allégés, mesure
    J1/J7/J30…) : prévue début janvier dans la stratégie 2027 ; Maxime dira « compile ».
 6. Mettre à jour la version de Flutter avant l'été 2027 (exigence annuelle de Google sur la version d'Android visée).
-7. Autres propositions détaillées : `qualite/propositions.md`.
+7. **Statistiques Google Play** (Maxime) : étapes A et B ci-dessus, puis Claude lance le workflow une première fois.
+8. Autres propositions détaillées : `qualite/propositions.md`.
