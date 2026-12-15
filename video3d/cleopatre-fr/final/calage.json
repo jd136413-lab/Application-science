@@ -1,0 +1,599 @@
+{
+ "ips": 30,
+ "plans": [
+  {
+   "id": "p1",
+   "debut_s": 0.0,
+   "images": 188,
+   "debut_image": 0,
+   "rendu": 197
+  },
+  {
+   "id": "p2",
+   "debut_s": 6.26,
+   "images": 166,
+   "debut_image": 188,
+   "rendu": 175
+  },
+  {
+   "id": "p3",
+   "debut_s": 11.78,
+   "images": 237,
+   "debut_image": 354,
+   "rendu": 246
+  },
+  {
+   "id": "p4",
+   "debut_s": 19.68,
+   "images": 137,
+   "debut_image": 591,
+   "rendu": 146
+  },
+  {
+   "id": "p5",
+   "debut_s": 24.24,
+   "images": 88,
+   "debut_image": 728,
+   "rendu": 97
+  },
+  {
+   "id": "p6",
+   "debut_s": 27.18,
+   "images": 228,
+   "debut_image": 816,
+   "rendu": 237
+  }
+ ],
+ "mots": [
+  {
+   "plan": "p1",
+   "mot": "Cléopâtre",
+   "debut": 0.74,
+   "fin": 1.34,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "a",
+   "debut": 1.34,
+   "fin": 1.76,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "vécu",
+   "debut": 1.76,
+   "fin": 2.1,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "plus",
+   "debut": 2.1,
+   "fin": 2.38,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "près",
+   "debut": 2.38,
+   "fin": 2.66,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "de",
+   "debut": 2.66,
+   "fin": 2.84,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "nous",
+   "debut": 2.84,
+   "fin": 3.04,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "que",
+   "debut": 3.04,
+   "fin": 3.42,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "de",
+   "debut": 3.42,
+   "fin": 3.54,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "la",
+   "debut": 3.54,
+   "fin": 3.66,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "construction",
+   "debut": 3.66,
+   "fin": 4.24,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "de",
+   "debut": 4.24,
+   "fin": 4.54,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "la",
+   "debut": 4.54,
+   "fin": 4.68,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "grande",
+   "debut": 4.68,
+   "fin": 4.94,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "pyramide.",
+   "debut": 4.94,
+   "fin": 5.52,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "La",
+   "debut": 6.34,
+   "fin": 6.7,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "grande",
+   "debut": 6.7,
+   "fin": 7.0,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "pyramide",
+   "debut": 7.0,
+   "fin": 7.52,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "a",
+   "debut": 7.52,
+   "fin": 7.82,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "été",
+   "debut": 7.82,
+   "fin": 8.04,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "achevée",
+   "debut": 8.04,
+   "fin": 8.44,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "vers",
+   "debut": 8.44,
+   "fin": 8.66,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "2560",
+   "debut": 8.66,
+   "fin": 9.94,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "avant",
+   "debut": 9.94,
+   "fin": 10.48,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "notre",
+   "debut": 10.48,
+   "fin": 10.74,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "ère.",
+   "debut": 10.74,
+   "fin": 10.98,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "Cléopâtre",
+   "debut": 11.86,
+   "fin": 12.46,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "est",
+   "debut": 12.46,
+   "fin": 12.78,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "née",
+   "debut": 12.78,
+   "fin": 12.92,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "presque",
+   "debut": 12.92,
+   "fin": 13.38,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "2",
+   "debut": 13.38,
+   "fin": 13.708,
+   "sur": false
+  },
+  {
+   "plan": "p3",
+   "mot": "500",
+   "debut": 13.708,
+   "fin": 14.2,
+   "sur": false
+  },
+  {
+   "plan": "p3",
+   "mot": "ans",
+   "debut": 14.2,
+   "fin": 14.68,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "plus",
+   "debut": 14.68,
+   "fin": 14.86,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "tard.",
+   "debut": 14.86,
+   "fin": 15.1,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "Entre",
+   "debut": 16.06,
+   "fin": 16.4,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "elle",
+   "debut": 16.4,
+   "fin": 16.66,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "et",
+   "debut": 16.66,
+   "fin": 16.78,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "nous ?",
+   "debut": 16.78,
+   "fin": 16.92,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "Environ",
+   "debut": 17.42,
+   "fin": 17.76,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "2",
+   "debut": 17.76,
+   "fin": 18.048,
+   "sur": false
+  },
+  {
+   "plan": "p3",
+   "mot": "100",
+   "debut": 18.048,
+   "fin": 18.48,
+   "sur": false
+  },
+  {
+   "plan": "p3",
+   "mot": "ans.",
+   "debut": 18.48,
+   "fin": 18.94,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "Pour",
+   "debut": 19.76,
+   "fin": 20.18,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "elle,",
+   "debut": 20.18,
+   "fin": 20.36,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "la",
+   "debut": 20.72,
+   "fin": 20.9,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "pyramide",
+   "debut": 20.9,
+   "fin": 21.36,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "était",
+   "debut": 21.36,
+   "fin": 21.52,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "déjà",
+   "debut": 21.52,
+   "fin": 21.98,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "plus",
+   "debut": 21.98,
+   "fin": 22.26,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "vieille",
+   "debut": 22.26,
+   "fin": 22.68,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "qu'elle",
+   "debut": 22.68,
+   "fin": 22.9,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "ne",
+   "debut": 22.9,
+   "fin": 23.02,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "l'est",
+   "debut": 23.02,
+   "fin": 23.14,
+   "sur": false
+  },
+  {
+   "plan": "p4",
+   "mot": "pour",
+   "debut": 23.14,
+   "fin": 23.28,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "nous.",
+   "debut": 23.28,
+   "fin": 23.42,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "Et",
+   "debut": 24.32,
+   "fin": 24.62,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "quand",
+   "debut": 24.62,
+   "fin": 24.9,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "les",
+   "debut": 24.9,
+   "fin": 25.1,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "Égyptiens",
+   "debut": 25.1,
+   "fin": 25.68,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "ont",
+   "debut": 25.68,
+   "fin": 25.9,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "bâti",
+   "debut": 25.9,
+   "fin": 26.3,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "la",
+   "debut": 26.3,
+   "fin": 26.46,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "grande",
+   "debut": 26.46,
+   "fin": 26.72,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "pyramide",
+   "debut": 26.72,
+   "fin": 27.26,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "il",
+   "debut": 27.26,
+   "fin": 28.0,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "restait",
+   "debut": 28.0,
+   "fin": 28.5,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "encore",
+   "debut": 28.5,
+   "fin": 28.72,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "des",
+   "debut": 28.72,
+   "fin": 28.98,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "mammouths,",
+   "debut": 28.98,
+   "fin": 30.04,
+   "sur": false
+  },
+  {
+   "plan": "p6",
+   "mot": "sur",
+   "debut": 30.04,
+   "fin": 30.16,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "une",
+   "debut": 30.16,
+   "fin": 30.42,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "île",
+   "debut": 30.42,
+   "fin": 30.74,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "au",
+   "debut": 30.74,
+   "fin": 30.86,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "nord",
+   "debut": 30.86,
+   "fin": 31.12,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "de",
+   "debut": 31.12,
+   "fin": 31.3,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "la",
+   "debut": 31.3,
+   "fin": 31.38,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "Sibérie.",
+   "debut": 31.38,
+   "fin": 31.78,
+   "sur": true
+  }
+ ],
+ "total_images": 1044,
+ "carton_s": 0.0,
+ "marge": 9,
+ "voix_s": 31.78
+}
