@@ -140,7 +140,7 @@ def p4(s, D):
         u = s - cut
         c += f'<rect width="{W}" height="{H}" fill="#fff" opacity="{0.9 * (1 - prog(u, 0, 0.5)):.2f}"/>' if u < 0.5 else ""
         c += groupe('<rect x="-170" y="-36" width="340" height="80" rx="18" fill="#0b0e26" opacity="0.88"/>'
-                    + gros(0, 0, T["bigbang"], 26, ORANGE) + gros(0, 30, T["ans"], 18, "#fff"), 270, 600 - 20, pop(u, 0.2, 0.35))
+                    + gros(0, 0, T["bigbang"], 26, ORANGE) + gros(0, 30, T["ans"], 18, "#fff"), 270, 200, pop(u, 0.2, 0.35))
         fx_ajoute(ca=0.8 * (1 - prog(u, 0, 0.4)))
     return ouvrir("#05071a", "#0e1440", 80, 4, s) + c + fin()
 

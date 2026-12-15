@@ -279,9 +279,9 @@ def p6(s, D):
     # la bulle de l'Univers observable et la colonne qui la traverse de part en part
     g += f'<circle cx="270" cy="420" r="200" fill="none" stroke="{CYAN}" stroke-width="3" stroke-dasharray="10 8" opacity="0.8"/>'
     lg = sortie(prog(s, Dv * 0.3, Dv * 0.75))
-    g += f'<rect x="{270 - 5}" y="{mix(420, 170, lg):.1f}" width="10" height="{mix(0, 500, lg):.1f}" fill="{PAPIER}" opacity="0.95"/>'
+    g += f'<rect x="{270 - 5}" y="{mix(420, 228, lg):.1f}" width="10" height="{mix(0, 384, lg):.1f}" fill="{PAPIER}" opacity="0.95"/>'
     c += fondu_fin(camera(g, z, 270, 420), s, Dv)
-    c += fondu_fin(etiq(270, 650, T["univers"], s, Dv * 0.25, CYAN, 20), s, Dv)
+    c += fondu_fin(etiq(270, 200, T["univers"], s, Dv * 0.25, CYAN, 20), s, Dv)
     c += fondu_fin(groupe('<rect x="-230" y="-52" width="460" height="108" rx="22" fill="#0b0e26" opacity="0.85"/>'
                           + gros(0, 0, "103 " + T["plis"].lower(), 46, ORANGE) + gros(0, 40, T["plus"], 24, "#fff"), 270, 300,
                           pop(s, Dv * 0.65, 0.4)), s, Dv)
