@@ -1,0 +1,52 @@
+# 07 — Historique du projet (grandes étapes)
+
+Une ligne par étape, la plus récente en bas. Détail jour par jour : `docs/JOURNAL.md` (jusqu'au 09/11) puis
+`qualite/journal.md` (chaque passage depuis le 25/11) et l'historique Git. **Claude ajoute une ligne datée ici
+après chaque changement important.**
+
+## Octobre 2026 — construction et publication
+
+- 18/10 — Phase 0 : ménage du premier essai (ancien repo archivé, ancien Supabase supprimé), repo public
+  `Application-science`, projet Supabase, clé Anthropic + limite de dépense.
+- 18/10 — Phase 1 : table `advances`, index, lecture publique (RLS). Phase 2 : agent Python (Haiku par défaut, anti-doublons,
+  sorties JSON garanties). Phase 3 : maquettes, nom **Novum**, logo « No 102 » (case du nobélium), fils Sciences et
+  Technologies, images libres seulement.
+- 19/10 — Phases 4 à 8 : app Flutter compilée dans le cloud (web + APK), onglets par période, filtres, tri, favoris,
+  thème sombre, 20 langues (traduction sur le téléphone par ML Kit), icône, clé de signature fixe, notifications Firebase.
+- 19/10 — Agent automatique 2 fois par jour via **cron-job.org** (l'horaire de GitHub ne se déclenchait pas).
+- 20/10 — Nouvelle marque **NovaSTEM** (recherche INPI/TMview), mention IA (AI Act), compte Play Console vérifié.
+- 21-23/10 — Statistiques anonymes, nouveau barème d'étoiles, écran Notifications, résumé en 3 parties, onglet
+  Vocabulaire, nouvelle stratégie des sources (≈ 160 puis 180 sources), contrôle de la semaine, envoi automatique
+  sur Google Play (tests internes), onglet Nouveautés.
+- 24/10 — **Test fermé ouvert** sur Google Play (version 1.0.40, 12 testeurs, France, Belgique, Canada).
+- 31/10 — Traductions faites par l'agent, familles élargies, plusieurs sources par avancée, nouvel accueil « magazine ».
+
+## Novembre 2026 — qualité, pubs, vidéos
+
+- 01-03/11 — Onglet **À venir** (événements), infos pratiques, plusieurs sources.
+- 03-05/11 — Rédaction en deux temps (réécriture + relecture), traitement par lot (−50 %), essais A/B des consignes,
+  budget fixé à **2 € par mois** (04/11), `economie.py`.
+- 07-08/11 — **Publicités AdMob** (scénario D, format B) et achat « Retirer les annonces » ; vidéos officielles à
+  l'appui des fiches ; bilan qualité sur 15 jours (6,7 → 7,7 / 10).
+- 09-10/11 — Statistiques sans robots ; traductions des événements À venir.
+- 17-18/11 — Onglet **Soumettre** et boîte à idées (propositions des lecteurs, mode administrateur, sécurité).
+- 25/11 — Résumé **« à blocs »** (chapô, En chiffres, questions, limites) pour les fiches et les cartes À venir.
+- 25/11 — Lancement du **suivi qualité automatique** (tâche programmée après chaque passage, `qualite/`).
+
+## Décembre 2026 — vérification des sources, stratégie, vidéos
+
+- 02/12 — Fusion des doublons et corrections de texte via le workflow gratuit `corriger-cartes`.
+- 04/12 — Vidéo tardigrade (3D Blender).
+- 06/12 — Décision : le suivi qualité **vérifie chaque fiche sur ses sources** et corrige (priorité n° 1).
+- 07/12 — Repo privé `novastem-suivi` alimenté par l'agent (secret `SUIVI_TOKEN`) ; études vidéo (styles, de la vidéo à
+  l'installation) ; moteur vidéo 2D, mascotte Nova.
+- 08/12 — **Stratégie 2027** (7 études) ; sauvegarde hebdomadaire de la base ; correctif de l'agent (lecture limitée à
+  1 000 lignes).
+- 10/12 — Vidéo quasi-lune en FR et EN ; voix FR Edge Rémy.
+- 11/12 — Test de 3 formats de vidéo ; bandeau de fin « tape NovaSTEM dans Google Play » ; liens suivis `app.html` ;
+  migration 027 (fidélité J1/J7/J30) ; banc d'essai des voix → **Gemini Puck** ; option B pour le statut de commerçant.
+- 12/12 — Signature vidéo permanente (version B) ; Puck aussi en anglais.
+- 13/12 — Vidéos en **2,5D** (moteur 3D maison en C, effets de cinéma), 6 vidéos de janvier FR + EN ; dates au lieu
+  de « aujourd'hui / demain ».
+- 14/12 — Le projet Claude est perdu ; les tâches programmées sont désactivées.
+- 15/12 — Toute la mémoire du projet est mise dans le repo : `CLAUDE.md` + `docs/claude/`.

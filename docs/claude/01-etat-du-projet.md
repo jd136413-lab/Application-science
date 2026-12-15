@@ -1,0 +1,68 @@
+# 01 — État du projet NovaSTEM (mis à jour le 15/12/2026)
+
+> Fichier à tenir à jour par Claude après chaque changement important (voir `CLAUDE.md`).
+
+## Liens utiles
+
+| Quoi | Où |
+|---|---|
+| App Android (Google Play) | identifiant `fr.novum.novum`, nom « NovaSTEM » ; compte Play Console personnel de Maxime, profil marchand « Jupiter Dynamics » |
+| APK de test (dernière compilation) | https://github.com/jd136413-lab/Application-science/releases/download/apercu/novum.apk |
+| Version web | https://jd136413-lab.github.io/Application-science/ (site vitrine `site/` + app web) |
+| Page de lien des vidéos | `https://jd136413-lab.github.io/Application-science/app.html?s=<réseau>&v=<vidéo>` (Android → Google Play, iPhone → web, visite comptée) |
+| Statistiques anonymes | https://jd136413-lab.github.io/Application-science/stats.html |
+| Base de données | Supabase, projet `seqpmcovknfgppdolhns` (https://seqpmcovknfgppdolhns.supabase.co) |
+| Maquettes (Design) | « Maquettes NovaSTEM 2 » : https://claude.ai/artifact/7YYM3i5pZ339DEbG8kpHG2 (l'ancien « Maquettes Application science » ne s'ouvre plus chez Maxime) |
+| Stratégie 2027 (Docs) | https://claude.ai/artifact/XPyyFiQwxrAE24ajjQpEXe |
+| Modèle vues → installations → revenus (Sheets) | https://claude.ai/artifact/JUM4sKA4LSWsPr7QK1djbz |
+| Plan « de la vidéo à l'installation » (Docs) | https://claude.ai/artifact/JcghcFY1m6UrsG8p8NV78V |
+| Messages aux testeurs (Docs) | https://claude.ai/artifact/4fNwkqdmNQTvJJ8BdqgLQi |
+| Carte des sources | https://claude.ai/artifact/HmV9GQztG8Eh8qkmc2kXwi |
+
+Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
+
+## Ce qui tourne aujourd'hui
+
+- **Agent de collecte** : 2 passages par jour, **8 h 20 et 18 h 20 (Paris)**, déclenchés par **cron-job.org**
+  (tâche « Agent Novum », requête vers l'API GitHub). ≈ 4 fiches par passage, ≈ 0,05 $ par passage (Haiku 5.5).
+  Le dimanche soir il fait aussi le « contrôle de la semaine », le samedi soir il lance la « vidéo de la semaine ».
+- **Contenu** : deux fils, **Sciences** et **Technologies**, + onglet **À venir** (lancements, éclipses, salons…),
+  onglet Vocabulaire, Favoris, onglet Soumettre (mode administrateur), notifications Firebase, 20 langues.
+- **Résumé « à blocs »** (depuis le 25/11) : chapô, « En chiffres », questions-réponses, limites.
+- **Pubs AdMob** (scénario D, format B) et achat « Retirer les annonces » : code en place.
+- **Suivi qualité** : une tâche programmée Claude vérifiait chaque passage sur ses sources et corrigeait les fiches
+  (`qualite/PROTOCOLE.md`). **Toutes les tâches programmées sont désactivées depuis le 14/12** (le projet Claude a
+  été perdu) : à recréer, voir `06-taches-programmees.md`.
+- **Vidéos courtes** verticales (FR + EN) fabriquées par Claude dans GitHub Actions : voir `04-videos.md`.
+- **Sauvegarde de la base** chaque dimanche (workflow « Sauvegarde de la base », vers le repo privé).
+
+## Budget et comptes
+
+- Anthropic : budget agent **2,30 $ par mois** visé (≈ 2 €), arrêt automatique à **3,50 $**. Décembre 2026 : 1,51 $
+  dépensés au 14/12 (au-dessus du rythme visé, suivi dans `qualite/propositions.md`).
+- Comptes de Maxime : GitHub `jd136413-lab`, Supabase, console Anthropic, Firebase, Google Play Console, AdMob,
+  cron-job.org, Metricool (marque NovaSTEM, id 8527929 : TikTok, Instagram, Facebook, YouTube).
+
+## Dernières nouvelles
+
+- 15/12 : projet Claude perdu → toute la mémoire du projet est maintenant dans le repo (`CLAUDE.md` + `docs/claude/`).
+- 14/12 : dernier passage vérifié par le suivi qualité (24 corrections de texte appliquées).
+- 13/12 : vidéos en « 2,5D » (moteur 3D maison + effets), 6 vidéos de janvier préparées en FR et EN (voix Gemini Puck).
+  Règle : jamais « aujourd'hui / demain » dans une vidéo, toujours la date.
+- 11-12/12 : test de 3 formats de vidéo (Mercure, arbres, Géminides) ; signature « NovaSTEM · gratuit sur Google Play ».
+- 11/12 : option B choisie pour le statut de **commerçant** Google Play (garder pubs et achat) : à déclarer dans la
+  Play Console avant le 01/02/2027 (conseillé avant le 15/01).
+
+## Décisions et actions en attente
+
+1. **Statut commerçant Google Play** (Maxime) : déclarer avant le 15/01/2027 (Play Console → Gérer le compte →
+   Détails du compte → À propos de vous, puis Contenu de l'appli). Coordonnées publiques dès le 01/03/2027.
+2. **Jeton GitHub de cron-job.org** : lui mettre une date d'expiration (jeton fine-grained limité au repo, droit
+   Actions lecture/écriture), remplacer dans cron-job.org, supprimer l'ancien.
+3. **Recréer les tâches programmées** (suivi qualité, seuils de monétisation, rappels) dans le nouveau projet, et
+   donner aux sessions l'accès aux **deux** repos (`Application-science` et `novastem-suivi`).
+4. **Sujets anciens présentés comme des actualités** (récurrent) : écarter (« none ») ou dater ? Décision de Maxime.
+5. Mise à jour « rétention et mesure » de l'app (notifications à l'heure locale, Partager, fils allégés, mesure
+   J1/J7/J30…) : prévue début janvier dans la stratégie 2027 ; Maxime dira « compile ».
+6. Mettre à jour la version de Flutter avant l'été 2027 (exigence annuelle de Google sur la version d'Android visée).
+7. Autres propositions détaillées : `qualite/propositions.md`.

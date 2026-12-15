@@ -9,6 +9,8 @@ Application mobile (Android, iOS plus tard) qui recense les avancées scientifiq
 technologiques du moment. Un agent IA les trouve, les résume en français, les note
 et les traduit.
 
+> 🧠 **Pour Claude** : lire d'abord [CLAUDE.md](CLAUDE.md) puis [docs/claude/](docs/claude/).
+
 ## Comment tout s'enchaîne
 
 ```
