@@ -1,0 +1,676 @@
+{
+ "ips": 30,
+ "plans": [
+  {
+   "id": "p1",
+   "debut_s": 0.0,
+   "images": 215,
+   "debut_image": 0,
+   "rendu": 224
+  },
+  {
+   "id": "p2",
+   "debut_s": 7.18,
+   "images": 124,
+   "debut_image": 215,
+   "rendu": 133
+  },
+  {
+   "id": "p3",
+   "debut_s": 11.32,
+   "images": 167,
+   "debut_image": 339,
+   "rendu": 176
+  },
+  {
+   "id": "p4",
+   "debut_s": 16.9,
+   "images": 176,
+   "debut_image": 506,
+   "rendu": 185
+  },
+  {
+   "id": "p5",
+   "debut_s": 22.76,
+   "images": 214,
+   "debut_image": 682,
+   "rendu": 223
+  },
+  {
+   "id": "p6",
+   "debut_s": 29.9,
+   "images": 189,
+   "debut_image": 896,
+   "rendu": 198
+  }
+ ],
+ "mots": [
+  {
+   "plan": "p1",
+   "mot": "Dans",
+   "debut": 0.0,
+   "fin": 0.46,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "un",
+   "debut": 0.46,
+   "fin": 0.72,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "groupe",
+   "debut": 0.72,
+   "fin": 0.96,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "de",
+   "debut": 0.96,
+   "fin": 1.16,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "seulement",
+   "debut": 1.16,
+   "fin": 1.56,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "23",
+   "debut": 1.56,
+   "fin": 2.12,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "personnes,",
+   "debut": 2.12,
+   "fin": 2.76,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "il",
+   "debut": 3.28,
+   "fin": 3.42,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "y",
+   "debut": 3.42,
+   "fin": 3.54,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "a",
+   "debut": 3.54,
+   "fin": 3.62,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "plus",
+   "debut": 3.62,
+   "fin": 3.86,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "d'une",
+   "debut": 3.86,
+   "fin": 4.28,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "chance",
+   "debut": 4.28,
+   "fin": 4.52,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "sur",
+   "debut": 4.52,
+   "fin": 4.8,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "deux",
+   "debut": 4.8,
+   "fin": 5.04,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "que",
+   "debut": 5.04,
+   "fin": 5.48,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "deux",
+   "debut": 5.48,
+   "fin": 5.646,
+   "sur": false
+  },
+  {
+   "plan": "p1",
+   "mot": "soient",
+   "debut": 5.646,
+   "fin": 5.894,
+   "sur": false
+  },
+  {
+   "plan": "p1",
+   "mot": "nées",
+   "debut": 5.894,
+   "fin": 6.06,
+   "sur": false
+  },
+  {
+   "plan": "p1",
+   "mot": "le",
+   "debut": 6.06,
+   "fin": 6.24,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "même",
+   "debut": 6.24,
+   "fin": 6.38,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "jour.",
+   "debut": 6.38,
+   "fin": 6.7,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "Ça",
+   "debut": 7.26,
+   "fin": 7.52,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "paraît",
+   "debut": 7.52,
+   "fin": 7.8,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "impossible :",
+   "debut": 7.8,
+   "fin": 8.9,
+   "sur": false
+  },
+  {
+   "plan": "p2",
+   "mot": "il",
+   "debut": 8.9,
+   "fin": 9.02,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "y",
+   "debut": 9.02,
+   "fin": 9.12,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "a",
+   "debut": 9.12,
+   "fin": 9.16,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "365",
+   "debut": 9.16,
+   "fin": 9.76,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "jours",
+   "debut": 9.76,
+   "fin": 10.3,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "dans",
+   "debut": 10.3,
+   "fin": 10.46,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "l'année.",
+   "debut": 10.46,
+   "fin": 10.7,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "Le",
+   "debut": 11.4,
+   "fin": 11.54,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "piège :",
+   "debut": 11.54,
+   "fin": 11.9,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "on",
+   "debut": 12.44,
+   "fin": 12.54,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "ne",
+   "debut": 12.54,
+   "fin": 12.66,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "cherche",
+   "debut": 12.66,
+   "fin": 12.8,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "pas",
+   "debut": 12.8,
+   "fin": 13.02,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "quelqu'un",
+   "debut": 13.02,
+   "fin": 13.38,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "né",
+   "debut": 13.38,
+   "fin": 13.54,
+   "sur": false
+  },
+  {
+   "plan": "p3",
+   "mot": "le",
+   "debut": 13.54,
+   "fin": 13.64,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "même",
+   "debut": 13.64,
+   "fin": 13.78,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "jour",
+   "debut": 13.78,
+   "fin": 13.96,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "que",
+   "debut": 13.96,
+   "fin": 14.1,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "toi.",
+   "debut": 14.1,
+   "fin": 14.28,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "On",
+   "debut": 14.84,
+   "fin": 14.98,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "compare",
+   "debut": 14.98,
+   "fin": 15.34,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "toutes",
+   "debut": 15.34,
+   "fin": 15.72,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "les",
+   "debut": 15.72,
+   "fin": 16.0,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "paires.",
+   "debut": 16.0,
+   "fin": 16.22,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "Avec",
+   "debut": 16.98,
+   "fin": 17.18,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "23",
+   "debut": 17.18,
+   "fin": 17.48,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "personnes,",
+   "debut": 17.48,
+   "fin": 18.04,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "ça",
+   "debut": 18.38,
+   "fin": 18.6,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "fait",
+   "debut": 18.6,
+   "fin": 18.76,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "déjà",
+   "debut": 18.76,
+   "fin": 19.0,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "253",
+   "debut": 19.0,
+   "fin": 20.2,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "paires.",
+   "debut": 20.2,
+   "fin": 20.54,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "Autant",
+   "debut": 20.88,
+   "fin": 21.26,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "de",
+   "debut": 21.26,
+   "fin": 21.38,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "chances",
+   "debut": 21.38,
+   "fin": 21.56,
+   "sur": false
+  },
+  {
+   "plan": "p4",
+   "mot": "de",
+   "debut": 21.56,
+   "fin": 21.78,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "tomber",
+   "debut": 21.78,
+   "fin": 22.02,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "juste.",
+   "debut": 22.02,
+   "fin": 22.3,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "Dans",
+   "debut": 22.84,
+   "fin": 23.24,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "une",
+   "debut": 23.24,
+   "fin": 23.44,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "classe",
+   "debut": 23.44,
+   "fin": 23.64,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "de",
+   "debut": 23.64,
+   "fin": 23.8,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "30,",
+   "debut": 23.8,
+   "fin": 24.1,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "c'est",
+   "debut": 24.42,
+   "fin": 24.68,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "70",
+   "debut": 24.68,
+   "fin": 25.14,
+   "sur": false
+  },
+  {
+   "plan": "p5",
+   "mot": "%.",
+   "debut": 25.14,
+   "fin": 25.6,
+   "sur": false
+  },
+  {
+   "plan": "p5",
+   "mot": "Avec",
+   "debut": 25.6,
+   "fin": 26.44,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "70",
+   "debut": 26.44,
+   "fin": 26.98,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "personnes :",
+   "debut": 26.98,
+   "fin": 27.4,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "99,9",
+   "debut": 27.4,
+   "fin": 28.948,
+   "sur": false
+  },
+  {
+   "plan": "p5",
+   "mot": "%.",
+   "debut": 28.948,
+   "fin": 29.98,
+   "sur": false
+  },
+  {
+   "plan": "p6",
+   "mot": "Alors,",
+   "debut": 29.98,
+   "fin": 30.6,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "dans",
+   "debut": 31.02,
+   "fin": 31.22,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "ta",
+   "debut": 31.22,
+   "fin": 31.36,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "classe,",
+   "debut": 31.36,
+   "fin": 31.66,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "qui",
+   "debut": 32.08,
+   "fin": 32.26,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "est",
+   "debut": 32.26,
+   "fin": 32.38,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "né",
+   "debut": 32.38,
+   "fin": 32.44,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "le",
+   "debut": 32.44,
+   "fin": 32.56,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "même",
+   "debut": 32.56,
+   "fin": 32.7,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "jour",
+   "debut": 32.7,
+   "fin": 32.88,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "que",
+   "debut": 32.88,
+   "fin": 33.02,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "qui ?",
+   "debut": 33.02,
+   "fin": 33.2,
+   "sur": true
+  }
+ ],
+ "total_images": 1085,
+ "carton_s": 0.0,
+ "marge": 9,
+ "voix_s": 33.2
+}
