@@ -21,8 +21,11 @@ Marque Metricool « ohlalaviral » (id **8527929**, fuseau **Europe/Paris**), 4 
   programmées (02, 03, 07, 09, 14 et 21/01) → **complet**.
 - Les 6 vidéos fabriquées le 15/12 (feuille, Cléopâtre, anniversaires, cartes, Vénus, requins) partent à partir de
   février. Décision de Maxime (15/12) : **on ne touche pas à janvier** (pas de retrait, toujours 4 réseaux).
-- Proposition envoyée le 15/12 (en attente de son OK) : février = feuille, cartes, Cléopâtre, anniversaires, Vénus ;
-  mars = requins. Vidéos : `rendus-video` → `video3d/<projet>-fr|en/final/<projet>-fr|en.mp4`.
+- **Programmé le 15/12 avec l'accord de Maxime** (24 publications, 4 réseaux chacune, heures habituelles
+  IG FR 10 h, FB EN 15 h, TikTok FR 18 h, YT EN 22 h) : 03/02 feuille, 08/02 cartes, 13/02 Cléopâtre,
+  18/02 anniversaires, 23/02 Vénus (février = **20/20, complet**), 03/03 requins (mars : 4/20).
+- Demande de Maxime pour chaque description : **inciter à télécharger l'appli** et **poser une question** qui pousse
+  à commenter (ligne 💬 avant la ligne 📲). Garder ce modèle pour les prochaines vidéos.
 
 ## Règles
 
