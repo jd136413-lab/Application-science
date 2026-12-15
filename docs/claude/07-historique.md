@@ -50,3 +50,4 @@ après chaque changement important.**
   de « aujourd'hui / demain ».
 - 14/12 — Le projet Claude est perdu ; les tâches programmées sont désactivées.
 - 15/12 — Toute la mémoire du projet est mise dans le repo : `CLAUDE.md` + `docs/claude/`.
+- 15/12 — Précisé par Maxime : app **en production** sur Google Play ; vidéos publiées **via Metricool**.

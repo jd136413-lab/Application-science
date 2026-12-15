@@ -6,7 +6,7 @@
 
 | Quoi | Où |
 |---|---|
-| App Android (Google Play) | identifiant `fr.novum.novum`, nom « NovaSTEM » ; compte Play Console personnel de Maxime, profil marchand « Jupiter Dynamics » |
+| App Android (Google Play) | **en production** (publique) ; identifiant `fr.novum.novum`, nom « NovaSTEM » ; compte Play Console personnel de Maxime, profil marchand « Jupiter Dynamics » |
 | APK de test (dernière compilation) | https://github.com/jd136413-lab/Application-science/releases/download/apercu/novum.apk |
 | Version web | https://jd136413-lab.github.io/Application-science/ (site vitrine `site/` + app web) |
 | Page de lien des vidéos | `https://jd136413-lab.github.io/Application-science/app.html?s=<réseau>&v=<vidéo>` (Android → Google Play, iPhone → web, visite comptée) |
@@ -33,7 +33,7 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
 - **Suivi qualité** : une tâche programmée Claude vérifiait chaque passage sur ses sources et corrigeait les fiches
   (`qualite/PROTOCOLE.md`). **Toutes les tâches programmées sont désactivées depuis le 14/12** (le projet Claude a
   été perdu) : à recréer, voir `06-taches-programmees.md`.
-- **Vidéos courtes** verticales (FR + EN) fabriquées par Claude dans GitHub Actions : voir `04-videos.md`.
+- **Vidéos courtes** verticales (FR + EN) fabriquées par Claude dans GitHub Actions et **publiées via Metricool** : voir `04-videos.md`.
 - **Sauvegarde de la base** chaque dimanche (workflow « Sauvegarde de la base », vers le repo privé).
 
 ## Budget et comptes
@@ -44,6 +44,8 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
   cron-job.org, Metricool (marque NovaSTEM, id 8527929 : TikTok, Instagram, Facebook, YouTube).
 
 ## Dernières nouvelles
+
+- 15/12 : précisé par Maxime : l'app est **en production** sur Google Play, et les vidéos sont publiées **via Metricool**.
 
 - 15/12 : projet Claude perdu → toute la mémoire du projet est maintenant dans le repo (`CLAUDE.md` + `docs/claude/`).
 - 14/12 : dernier passage vérifié par le suivi qualité (24 corrections de texte appliquées).

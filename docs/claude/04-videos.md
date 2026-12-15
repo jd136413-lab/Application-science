@@ -7,7 +7,10 @@ Ce fichier résume et ajoute ce qui a changé depuis.
 ## But
 
 Faire connaître l'app : vidéos verticales de 30 à 45 s (FR et EN), sur TikTok, Instagram, Facebook et YouTube Shorts
-(comptes suivis dans Metricool, marque NovaSTEM, id 8527929). Le chemin vers l'app est montré dans la vidéo
+(comptes reliés à Metricool, marque NovaSTEM, id 8527929).
+**La publication se fait par Metricool** : les vidéos finies (branche `rendus-video`) y sont programmées sur chaque
+réseau, avec description, crédit musical, étiquette « contenu IA » et lien suivi. Les statistiques des vidéos se lisent
+aussi dans Metricool. Le chemin vers l'app est montré dans la vidéo
 (bandeau de fin : on tape « NovaSTEM » dans Google Play), car TikTok et les Shorts n'ont pas de lien cliquable.
 Lien suivi : `app.html?s=<réseau>&v=<vidéo>`.
 
@@ -60,4 +63,4 @@ Lien suivi : `app.html?s=<réseau>&v=<vidéo>`.
 
 tardigrade (3D), astéroïde quasi-lune (FR/EN), verre, ADN, lumière, étoiles à neutrons, Mercure, arbres vs étoiles,
 Géminides, périhélie, super Lune. Les 6 vidéos « de janvier » ont été préparées le 13/12 en 2,5D (FR + EN, voix Puck).
-Ce qui a été publié et les résultats par vidéo : à demander à Maxime / lire dans Metricool, puis noter ici.
+Liste des vidéos publiées et résultats : à lire dans Metricool (posts programmés et statistiques), puis à noter ici.
