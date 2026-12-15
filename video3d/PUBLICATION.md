@@ -26,6 +26,18 @@ Marque Metricool « ohlalaviral » (id **8527929**, fuseau **Europe/Paris**), 4 
 - Vidéo liée à une date : publiée avant l'événement (la veille ou l'avant-veille).
 - On compare les formats (durée moyenne de visionnage, vidéos vues jusqu'au bout) avec les statistiques de Metricool.
 
+## Vidéos déjà publiées (relevé Metricool du 15/12/2026)
+
+| Date | Vidéo | Réseaux | Vues TikTok au 15/12 |
+|---|---|---|---|
+| 07/12 | Tardigrade (EN, 3D) | TikTok, Instagram, YouTube, Bluesky | 243 |
+| 11/12 | Quasi-lune Kamoʻoalewa (FR) | TikTok, Instagram, YouTube, Bluesky | 205 |
+| 12/12 | Géminides (FR) | TikTok, Instagram, Facebook, YouTube (versions EN restées en brouillon) | 203 |
+| 14/12 | Glace sur Mercure (FR) | TikTok, Instagram, Facebook, YouTube (versions EN restées en brouillon) | 208 |
+
+**Fabriquées mais jamais programmées** (rendus finaux FR et EN sur la branche `rendus-video`) :
+« Le rayon de soleil a 170 000 ans » (`lumiere`) et « Une cuillère qui pèse l'Everest » (`neutrons`).
+
 ## Calendrier programmé (relevé le 15/12/2026)
 
 | Date | Vidéo | Remarque |
