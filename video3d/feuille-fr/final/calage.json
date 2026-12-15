@@ -11,16 +11,16 @@
   {
    "id": "p2",
    "debut_s": 6.5,
-   "images": 187,
+   "images": 188,
    "debut_image": 195,
-   "rendu": 196
+   "rendu": 197
   },
   {
    "id": "p3",
-   "debut_s": 12.74,
-   "images": 190,
-   "debut_image": 382,
-   "rendu": 199
+   "debut_s": 12.76,
+   "images": 189,
+   "debut_image": 383,
+   "rendu": 198
   },
   {
    "id": "p4",
@@ -31,16 +31,16 @@
   },
   {
    "id": "p5",
-   "debut_s": 26.94,
-   "images": 121,
+   "debut_s": 26.92,
+   "images": 122,
    "debut_image": 808,
-   "rendu": 130
+   "rendu": 131
   },
   {
    "id": "p6",
    "debut_s": 30.98,
    "images": 255,
-   "debut_image": 929,
+   "debut_image": 930,
    "rendu": 264
   }
  ],
@@ -91,20 +91,20 @@
    "plan": "p1",
    "mot": "de",
    "debut": 2.22,
-   "fin": 2.32,
+   "fin": 2.34,
    "sur": true
   },
   {
    "plan": "p1",
    "mot": "papier",
-   "debut": 2.32,
-   "fin": 2.68,
+   "debut": 2.34,
+   "fin": 2.66,
    "sur": true
   },
   {
    "plan": "p1",
    "mot": "42",
-   "debut": 2.68,
+   "debut": 2.66,
    "fin": 3.34,
    "sur": true
   },
@@ -112,7 +112,7 @@
    "plan": "p1",
    "mot": "fois,",
    "debut": 3.34,
-   "fin": 3.8,
+   "fin": 3.82,
    "sur": true
   },
   {
@@ -160,7 +160,7 @@
   {
    "plan": "p2",
    "mot": "c'est",
-   "debut": 7.4,
+   "debut": 7.38,
    "fin": 7.72,
    "sur": true
   },
@@ -168,13 +168,13 @@
    "plan": "p2",
    "mot": "un",
    "debut": 7.72,
-   "fin": 8.02,
+   "fin": 8.0,
    "sur": true
   },
   {
    "plan": "p2",
    "mot": "dixième",
-   "debut": 8.02,
+   "debut": 8.0,
    "fin": 8.4,
    "sur": true
   },
@@ -210,20 +210,20 @@
    "plan": "p2",
    "mot": "chaque",
    "debut": 9.86,
-   "fin": 10.16,
+   "fin": 10.14,
    "sur": true
   },
   {
    "plan": "p2",
    "mot": "pli,",
-   "debut": 10.16,
+   "debut": 10.14,
    "fin": 10.5,
    "sur": true
   },
   {
    "plan": "p2",
    "mot": "son",
-   "debut": 10.86,
+   "debut": 10.78,
    "fin": 11.0,
    "sur": true
   },
@@ -244,7 +244,7 @@
   {
    "plan": "p3",
    "mot": "10",
-   "debut": 12.82,
+   "debut": 12.84,
    "fin": 13.14,
    "sur": true
   },
@@ -266,20 +266,20 @@
    "plan": "p3",
    "mot": "centimètres.",
    "debut": 14.04,
-   "fin": 15.06,
+   "fin": 15.04,
    "sur": false
   },
   {
    "plan": "p3",
    "mot": "23",
-   "debut": 15.06,
-   "fin": 15.58,
+   "debut": 15.04,
+   "fin": 15.56,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "plis :",
-   "debut": 15.58,
+   "debut": 15.56,
    "fin": 16.0,
    "sur": true
   },
@@ -392,20 +392,20 @@
    "plan": "p4",
    "mot": "42",
    "debut": 21.74,
-   "fin": 22.36,
+   "fin": 22.38,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "plis :",
-   "debut": 22.36,
-   "fin": 22.78,
+   "debut": 22.38,
+   "fin": 22.8,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "440",
-   "debut": 23.28,
+   "debut": 23.26,
    "fin": 24.3,
    "sur": true
   },
@@ -413,20 +413,20 @@
    "plan": "p4",
    "mot": "000",
    "debut": 24.3,
-   "fin": 24.583,
+   "fin": 24.587,
    "sur": false
   },
   {
    "plan": "p4",
    "mot": "kilomètres.",
-   "debut": 24.583,
-   "fin": 25.62,
+   "debut": 24.587,
+   "fin": 25.64,
    "sur": false
   },
   {
    "plan": "p4",
    "mot": "La",
-   "debut": 25.62,
+   "debut": 25.64,
    "fin": 25.86,
    "sur": true
   },
@@ -434,13 +434,13 @@
    "plan": "p4",
    "mot": "Lune.",
    "debut": 25.86,
-   "fin": 26.28,
+   "fin": 26.3,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "Continue",
-   "debut": 27.02,
+   "debut": 27.0,
    "fin": 27.38,
    "sur": true
   },
@@ -490,14 +490,14 @@
    "plan": "p5",
    "mot": "le",
    "debut": 29.84,
-   "fin": 29.9,
+   "fin": 29.92,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "Soleil.",
-   "debut": 29.9,
-   "fin": 30.32,
+   "debut": 29.92,
+   "fin": 30.34,
    "sur": true
   },
   {
@@ -518,13 +518,13 @@
    "plan": "p6",
    "mot": "103",
    "debut": 31.38,
-   "fin": 31.9,
+   "fin": 31.88,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "plis,",
-   "debut": 31.9,
+   "debut": 31.88,
    "fin": 32.5,
    "sur": true
   },
@@ -546,13 +546,13 @@
    "plan": "p6",
    "mot": "serait",
    "debut": 33.4,
-   "fin": 33.64,
+   "fin": 33.62,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "plus",
-   "debut": 33.64,
+   "debut": 33.62,
    "fin": 34.0,
    "sur": true
   },
@@ -592,7 +592,7 @@
    "sur": true
   }
  ],
- "total_images": 1184,
+ "total_images": 1185,
  "carton_s": 0.0,
  "marge": 9,
  "voix_s": 36.48
