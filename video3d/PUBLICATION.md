@@ -19,8 +19,10 @@ Marque Metricool « ohlalaviral » (id **8527929**, fuseau **Europe/Paris**), 4 
   **5 vidéos par mois au maximum** sur 4 réseaux.
 - Décembre 2026 : 20 publications (07, 11, 12, 14 et 16/12) → **complet**. Janvier 2027 : 20 publications déjà
   programmées (02, 03, 07, 09, 14 et 21/01) → **complet**.
-- Les 6 vidéos fabriquées le 15/12 (feuille, Cléopâtre, anniversaires, cartes, Vénus, requins) partent donc à partir de
-  février, sauf si Maxime choisit de publier moins de réseaux par vidéo ou de libérer des places en janvier.
+- Les 6 vidéos fabriquées le 15/12 (feuille, Cléopâtre, anniversaires, cartes, Vénus, requins) partent à partir de
+  février. Décision de Maxime (15/12) : **on ne touche pas à janvier** (pas de retrait, toujours 4 réseaux).
+- Proposition envoyée le 15/12 (en attente de son OK) : février = feuille, cartes, Cléopâtre, anniversaires, Vénus ;
+  mars = requins. Vidéos : `rendus-video` → `video3d/<projet>-fr|en/final/<projet>-fr|en.mp4`.
 
 ## Règles
 

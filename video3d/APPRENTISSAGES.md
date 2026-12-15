@@ -204,3 +204,14 @@ Le catalogue d'exemples se refait avec `apercu/styles.py`.
 - **Contrôle avant envoi** (`/home/claude/gen/film.py`) : rendu muet complet, détection automatique des images
   isolées et des sauts brusques hors des coupes voulues, planches d'une image toutes les 0,5 s.
 - **Temps** : ≈ 3 min pour 40 s en 540 px sur 2 cœurs ; GitHub Actions (4 cœurs, 1080 px) ≈ 15-25 min.
+
+## 15/12/2026 — série de 6 vidéos (feuille, Cléopâtre, anniversaires, cartes, Vénus, requins)
+
+- **Vénus** : la matière `lune` du moteur 3D garde des cratères même avec `crateres=0` → utiliser `gazeuse`
+  (couleur #E9C47A, `bandes=1.6`) + voile 2D de nuages à 12 % ; sinon elle ressemble à Jupiter.
+- **Étiquettes** : rien entre y = 595 et 690 (zone des sous-titres). Deux étiquettes posées là (feuille p6, cartes p4)
+  ont dû être remontées vers y = 200 après le rendu final : vérifier une image par plan avant de lancer le rendu.
+- **Banc des voix** : l'étape « analyser » peut rester bloquée (installation de ffmpeg) ; relancer le workflow suffit.
+- **video3d.yml** : un échec à l'étape « Installer » (`xz: File format not recognized`) vient d'un téléchargement raté
+  de ffmpeg ; relancer tel quel.
+- **Rendu** : 12 vidéos lancées en même temps ≈ 8 à 10 min chacune (en parallèle).

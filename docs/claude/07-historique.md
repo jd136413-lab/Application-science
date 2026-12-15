@@ -52,3 +52,4 @@ après chaque changement important.**
 - 15/12 — Toute la mémoire du projet est mise dans le repo : `CLAUDE.md` + `docs/claude/`.
 - 15/12 — Précisé par Maxime : app **en production** sur Google Play ; vidéos publiées **via Metricool**.
 - 15/12 — Tâches programmées recréées ; nouvelle règle vidéos : sujets, puis vidéos validés par Maxime avant publication.
+- 15/12 — 6 nouvelles vidéos (12 versions FR/EN) fabriquées et envoyées à Maxime pour vérification ; janvier inchangé, nouvelles vidéos à partir de février.

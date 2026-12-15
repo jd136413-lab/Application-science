@@ -45,6 +45,11 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
 
 ## Dernières nouvelles
 
+- 15/12 (soir) : **6 nouvelles vidéos fabriquées en FR + EN** (feuille pliée 42 fois, Cléopâtre, paradoxe des
+  anniversaires, paquet de cartes 52!, Vénus jour > année, requins plus vieux que les arbres), envoyées à Maxime pour
+  vérification. Fichiers sur la branche `rendus-video` (`video3d/<projet>/final/`). Rien n'est programmé : janvier
+  reste tel quel (choix de Maxime), proposition de février = feuille, cartes, Cléopâtre, anniversaires, Vénus ; mars =
+  requins. **En attente du OK de Maxime.**
 - 15/12 (soir) : **tâches programmées recréées** (suivi qualité 8 h 52 et 18 h 52, seuils de monétisation le lundi,
   rappels du 18/12 et du 08/01) ; repo `novastem-suivi` ajouté au projet Claude. Écrit `docs/TACHES_PROGRAMMEES.md`
   et `video3d/PUBLICATION.md`.
