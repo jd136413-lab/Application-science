@@ -45,6 +45,11 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
 
 ## Dernières nouvelles
 
+- 16/12 (matin) : suivi qualité : 4 fiches vérifiées, 23 corrections (dont un titre faux « petite souris » pour une
+  musaraigne) ; la relecture des titres garde désormais le titre d'origine si sa version « simplifiée » garde les mêmes
+  noms propres (`agent/titres.py`). La base Supabase est bloquée par le réseau de la session de suivi : lecture via le
+  workflow gratuit « Sauvegarde de la base ». Décision en attente : sujet 4★ (test sanguin multi-cancers) bloqué par le
+  plafond Santé (`qualite/propositions.md`).
 - 15/12 (soir) : **6 nouvelles vidéos fabriquées en FR + EN** (feuille pliée 42 fois, Cléopâtre, paradoxe des
   anniversaires, paquet de cartes 52!, Vénus jour > année, requins plus vieux que les arbres), envoyées à Maxime pour
   vérification. Fichiers sur la branche `rendus-video` (`video3d/<projet>/final/`). Rien n'est programmé : janvier
