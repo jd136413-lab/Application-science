@@ -2444,5 +2444,174 @@
   "avant": "Un tiers des Français ont déjà posé une question de santé à une IA généraliste, parfois avec des réponses trompeuses.",
   "apres": "Selon le ministère de la Santé, un tiers des Français ont déjà posé une question de santé à une IA généraliste, parfois avec des réponses trompeuses.",
   "fait": true
+ },
+ {
+  "date": "2026-12-16",
+  "table": "advances",
+  "raison": "Nature (News and Views d41586-026-03861-y) + Science News (16/12) : équipes nommées",
+  "avant": "Trois études indépendantes décrivent une supraconductivité, courant sans résistance,",
+  "apres": "Trois études indépendantes, de deux équipes de l'université de Jilin (Chine) et d'une équipe de l'Institut Max-Planck de Hambourg (Allemagne), décrivent une supraconductivité, courant sans résistance,",
+  "fait": false
+ },
+ {
+  "date": "2026-12-16",
+  "table": "advances",
+  "raison": "Science News : la supraconductivité apparaît vers 270 kelvins (-3 °C) ; l'ancien « 0 °C = point de fusion de l'eau » ne disait pas la température atteinte",
+  "avant": "Température approximative du point de fusion de l'eau",
+  "apres": "Seuil presque atteint : la supraconductivité apparaît vers -3 °C (270 kelvins), un record",
+  "fait": false
+ },
+ {
+  "date": "2026-12-16",
+  "table": "advances",
+  "raison": "« donc » illogique en début de réponse ; record précédent (lanthane-hydrogène, environ -23 °C) selon Science News",
+  "avant": "Les supraconducteurs habituels exigent donc un refroidissement cryogénique, c'est-à-dire très poussé. Les composés étudiés, à base de lanthane, de scandium et d'hydrogène, atteignent cette transition, mais seulement sous une pression extrême.",
+  "apres": "Les supraconducteurs habituels exigent un refroidissement très poussé. Le record précédent, un composé de lanthane et d'hydrogène, fonctionnait jusqu'à environ -23 °C. Les nouveaux composés de lanthane, de scandium et d'hydrogène deviennent supraconducteurs vers -3 °C, soit 20 degrés plus chaud, mais seulement sous une pression extrême.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-16",
+  "table": "advances",
+  "raison": "Science News : échantillons minuscules, effet Meissner non montré directement, structures différentes selon les équipes (une seule limite auparavant)",
+  "avant": "Les mesures sont faites sous très forte pression, au-delà de deux millions d'atmosphères ; aucun usage à pression normale n'est établi.",
+  "apres": "Les mesures sont faites sous très forte pression, au-delà de deux millions d'atmosphères ; aucun usage à pression normale n'est établi. Les échantillons, serrés entre deux diamants, sont minuscules : l'expulsion du champ magnétique, signe classique de la supraconductivité, n'a pas pu être montrée directement, et les équipes ne trouvent pas toutes la même structure.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-16",
+  "table": "advances",
+  "raison": "Communiqué FDA + Science News : titre ambigu (« pour plusieurs cancers ») : c'est un dépistage",
+  "avant": "une prise de sang approuvée aux États-Unis pour plusieurs cancers",
+  "apres": "une prise de sang approuvée aux États-Unis pour dépister plusieurs cancers",
+  "fait": false
+ },
+ {
+  "date": "2026-12-16",
+  "table": "advances",
+  "raison": "Communiqué FDA : premier test de ce type autorisé ; FDA expliquée ; entreprise Grail",
+  "avant": "La FDA américaine a approuvé Galleri, une prise de sang",
+  "apres": "L'agence américaine du médicament (FDA) a approuvé Galleri, de l'entreprise Grail : c'est la première prise de sang autorisée",
+  "fait": false
+ },
+ {
+  "date": "2026-12-16",
+  "table": "advances",
+  "raison": "Communiqué Grail (8-K du 15/12 : environ 50 % des stades I détectés pour 12 cancers) et ADN/Washington Post (essai NHS-Galleri : objectif principal non atteint ; aucune preuve de baisse des décès) : « les essais ne disent pas » était faux",
+  "avant": "Les cancers avancés sont mieux détectés, et les essais ne disent pas quelle part des cancers précoces le test manque.",
+  "apres": "Les cancers avancés sont mieux détectés que les cancers débutants. Dans le grand essai britannique NHS-Galleri, le test n'a pas réduit le nombre de cancers découverts à un stade avancé, et aucune étude ne montre encore qu'il fait baisser les décès.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-16",
+  "table": "advances",
+  "raison": "ADN (24/09/2026) : vendu aux États-Unis depuis 2021 ; communiqué Grail : prix 949 → 799 dollars. « Aucun pays de disponibilité » était faux",
+  "avant": "Aucune date ni aucun pays de disponibilité n'est annoncé.",
+  "apres": "Le test est déjà vendu aux États-Unis depuis 2021, sur ordonnance, pour 799 dollars ; l'autorisation pourrait ouvrir son remboursement par les assurances, qui n'est pas encore acquis.",
+  "fait": false,
+  "id": "9761f1a2-67ba-479f-aea0-ac6eec922a03"
+ },
+ {
+  "date": "2026-12-16",
+  "table": "advances",
+  "raison": "Tom's Hardware (texte lu par l'agent) : jusqu'à 95 % de l'or, de l'argent et du platine",
+  "avant": "de l'université de Sydney extraient l'or des déchets électroniques",
+  "apres": "de l'université de Sydney récupèrent jusqu'à 95 % de l'or, de l'argent et du platine des déchets électroniques",
+  "fait": false
+ },
+ {
+  "date": "2026-12-16",
+  "table": "advances",
+  "raison": "Tom's Hardware : phrase peu logique (pourquoi le mercure rend le gallium cher)",
+  "avant": "Le gallium coûte toutefois de plus en plus cher, à cause des restrictions croissantes sur le mercure et de la demande de l'industrie technologique.",
+  "apres": "Le gallium coûte toutefois de plus en plus cher : il remplace le mercure, de plus en plus interdit, et l'industrie électronique en consomme beaucoup.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-16",
+  "table": "advances",
+  "raison": "Tom's Hardware : point de fusion du gallium (85 °F, environ 30 °C) ; « sans forge » peu clair",
+  "avant": "Le gallium forme un alliage avec les métaux précieux, sans forge ni chaleur extrême.",
+  "apres": "Le gallium, un métal qui fond vers 30 °C, se mélange aux métaux précieux pour former un alliage, sans four ni forte chaleur.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-16",
+  "table": "advances",
+  "raison": "Aucune publication ni communiqué de l'université de Sydney trouvés (recherche web) : le dire",
+  "avant": "Une étape séparée reste nécessaire pour extraire le gallium des composés où il se trouve dans les appareils électroniques.",
+  "apres": "Une étape séparée reste nécessaire pour extraire le gallium des composés où il se trouve dans les appareils électroniques. Le résultat n'est connu que par un article de presse : la publication scientifique, l'échelle des essais et le coût ne sont pas précisés.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-16",
+  "table": "advances",
+  "raison": "Tom's Hardware (24/08/2026) : le silicium s'arrête vers 250 °C",
+  "avant": "Les puces classiques en silicium ne tiennent pas à cette température.",
+  "apres": "Les puces classiques en silicium cessent de fonctionner vers 250 °C.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-16",
+  "table": "advances",
+  "raison": "« Deux obstacles » n'est pas un chiffre utile ; 600 °C démontrés (université de Kyoto, 24/08/2026)",
+  "avant": "Défauts des anciens transistors que l'équipe a corrigés",
+  "apres": "Température de fonctionnement démontrée",
+  "fait": false
+ },
+ {
+  "date": "2026-12-16",
+  "table": "advances",
+  "raison": "suite de la correction précédente (valeur)",
+  "avant": "Deux obstacles",
+  "apres": "600 °C",
+  "fait": false
+ },
+ {
+  "date": "2026-12-16",
+  "table": "advances",
+  "raison": "Tom's Hardware : écart de tension de déclenchement < 0,1 V à 400 °C contre plus de 2 V ; réponse trop vague",
+  "avant": "Les expériences ont montré que le transistor fonctionne à des températures extrêmes.",
+  "apres": "Les mesures montrent qu'il fonctionne jusqu'à 600 °C. À 400 °C, sa tension de déclenchement s'écarte de moins de 0,1 volt de la valeur prévue, contre plus de 2 volts avec l'ancienne disposition.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-16",
+  "table": "advances",
+  "raison": "Tom's Hardware : la NASA fait déjà tourner des circuits en carbure de silicium à 500 °C depuis plus d'un an (nouveauté à relativiser)",
+  "avant": "sans inventer de nouveau procédé de fabrication.",
+  "apres": "sans inventer de nouveau procédé de fabrication. À titre de comparaison, la NASA fait déjà fonctionner à 500 °C, pendant plus d'un an, des circuits de plus de 175 transistors en carbure de silicium.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-16",
+  "table": "advances",
+  "raison": "Tom's Hardware : transistor « normalement passant » (consomme au repos) ; « tranche » remplacé par un mot clair",
+  "avant": "Les circuits plus complexes, la fabrication à l'échelle de la tranche et le boîtier résistant à la chaleur restent à développer.",
+  "apres": "Les circuits plus complexes, la fabrication sur des plaquettes entières et un boîtier qui résiste à la chaleur restent à développer. Ce transistor laisse aussi passer le courant au repos : il consomme même quand il ne sert pas.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-16",
+  "table": "upcoming_events",
+  "raison": "Worthplaying + MassivelyOP (16/12) : le studio est Cloud Imperium Games ; réalité virtuelle dès la sortie",
+  "avant": "selon les annonces de l'éditeur Roberts Space Industries.",
+  "apres": "selon les annonces du studio Cloud Imperium Games. Le jeu sera jouable en réalité virtuelle dès sa sortie.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-16",
+  "table": "upcoming_events",
+  "raison": "phrase redondante (« performances captées par une capture de performance »)",
+  "avant": "Leurs performances sont captées par une capture de performance complète pour donner vie aux personnages.",
+  "apres": "Leurs gestes et leurs visages ont été enregistrés puis transposés sur les personnages du jeu.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-16",
+  "table": "upcoming_events",
+  "raison": "TechSpot (28/08/2026) + Dexerto : sortie repoussée de 2026 à 2027 après plus de 10 ans de développement ; limite trop mince",
+  "avant": "Les sources ne détaillent pas le prix du jeu.",
+  "apres": "Le prix n'est pas encore annoncé. Le jeu est en développement depuis plus de 10 ans et sa sortie a déjà été repoussée plusieurs fois, la dernière fois de 2026 à 2027.",
+  "fait": false
  }
 ]
