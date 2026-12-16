@@ -82,6 +82,7 @@ def refaire():
 # 27/11 (Maxime : « tu peux appliquer les corrections de fiches en autonomie ») : le suivi qualité inscrit ses
 # corrections de texte dans qualite/corrections_texte.json, puis lance ce workflow (gratuit). Chaque entrée :
 #   {"table": "advances" | "upcoming_events", "avant": "texte exact", "apres": "texte corrigé", "fait": false}
+#   + "id" (facultatif) : ne corriger que cette fiche ou carte (phrase identique ailleurs).
 # Le remplacement touche le titre, les anciens champs et les blocs. Pour une fiche, ses traductions sont
 # vidées : l'agent les refait au passage suivant (quelques dixièmes de centime).
 FICHIER_TEXTES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "qualite", "corrections_texte.json")
@@ -133,6 +134,8 @@ def corriger_textes() -> int:
                          params={"select": "id," + ",".join(champs + ["blocs"]), "order": ordre, "limit": "600"})
         r.raise_for_status()
         trouve = [x["id"] for x in r.json() if c["avant"] in json.dumps(x, ensure_ascii=False)]
+        if c.get("id"):  # 16/12 : phrase présente dans plusieurs fiches → ne corriger que la fiche visée
+            trouve = [i for i in trouve if i == c["id"]]
         for id_ in trouve:
             r = requests.get(url, headers=ENTETES, timeout=30,
                              params={"select": ",".join(champs + ["blocs"]), "id": f"eq.{id_}"})
