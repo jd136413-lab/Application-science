@@ -142,15 +142,19 @@ _CONNUS_TITRE = {"Apple", "Google", "Samsung", "NASA", "SpaceX", "Mars", "Lune",
                  "Chinois", "Japonais", "Français", "Paris", "Londres", "Arctique", "Méditerranée", "Sahara"}
 
 
-def a_relire(titre: str) -> bool:
-    """Vrai si le titre contient un sigle ou un nom propre que le grand public peut ne pas connaître."""
+def _inconnus(titre: str) -> set:
+    """Sigles et noms propres du titre que le grand public peut ne pas connaître."""
     import redaction
-    if any(x not in redaction._SIGLES_CONNUS and not re.fullmatch(r"[IVXL]+", x)
-           for x in re.findall(r"\b[A-Z][A-Z0-9]{1,}[a-z]?\b", titre)):
-        return True
+    sigles = {x for x in re.findall(r"\b[A-Z][A-Z0-9]{1,}[a-z]?\b", titre)
+              if x not in redaction._SIGLES_CONNUS and not re.fullmatch(r"[IVXL]+", x)}
     mots = titre.split(" : ", 1)[-1].split()
     noms = [m.strip(",.;:()«»'\"") for m in mots[1:]]
-    return any(n[:1].isupper() and not n.isupper() and n not in _CONNUS_TITRE for n in noms)
+    return sigles | {n for n in noms if n[:1].isupper() and not n.isupper() and n not in _CONNUS_TITRE}
+
+
+def a_relire(titre: str) -> bool:
+    """Vrai si le titre contient un sigle ou un nom propre que le grand public peut ne pas connaître."""
+    return bool(_inconnus(titre))
 
 
 def passage_agent(db, client, fiches: list[dict], log) -> tuple[int, float]:
@@ -163,6 +167,14 @@ def passage_agent(db, client, fiches: list[dict], log) -> tuple[int, float]:
     if not fiches:
         return 0, 0.0
     changees, cout = relire(client, fiches, log)
+    # 16/12 (suivi qualité) : la relecture n'est lancée qu'à cause d'un nom propre ou d'un sigle. Si le titre
+    # réécrit les garde tous, il a changé autre chose (« musaraigne » → « petite souris », faux ; « dans
+    # l'atmosphère de Titan » → « sur la lune Titan ») : on garde le titre d'origine.
+    for f in list(changees):
+        if _inconnus(f["_ancien_titre"]) and _inconnus(f["_ancien_titre"]) <= _inconnus(f["title"]):
+            log(f"  · titre gardé (la version simplifiée garde les mêmes noms propres) : « {f['_ancien_titre']} »")
+            f["title"] = f.pop("_ancien_titre")
+            changees.remove(f)
     for f in changees:
         try:
             r = requests.patch(db.base, headers=dict(db.headers, Prefer="return=minimal"), timeout=30,
