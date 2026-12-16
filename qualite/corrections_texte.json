@@ -2260,5 +2260,189 @@
   "avant": "Les observations portent sur des racines de plantes et un seul virus ; l'équipe doit encore confirmer le mutualisme.",
   "apres": "Les observations portent sur des racines et un seul virus : reste à savoir si ce mécanisme joue de la même façon ailleurs dans la plante et face à d'autres virus.",
   "fait": true
+ },
+ {
+  "date": "2026-12-16",
+  "table": "advances",
+  "raison": "Newswise (communiqué de CU Boulder, 15/12) + New Atlas : une musaraigne n'est pas une souris (ni un rongeur) ; erreur de fond du titre simplifié",
+  "avant": "Biologie : une petite souris du Colorado devient une nouvelle espèce",
+  "apres": "Biologie : une minuscule musaraigne du Colorado reconnue comme nouvelle espèce",
+  "fait": false
+ },
+ {
+  "date": "2026-12-16",
+  "table": "advances",
+  "raison": "Newswise (communiqué de CU Boulder, 15/12) + New Atlas : « la chercheuse » jamais nommée avant ; phrase réordonnée (clarté)",
+  "avant": "Un premier spécimen, au crâne beaucoup plus petit, d'environ 1,3 cm, a intrigué la chercheuse en 2012 : il semblait appartenir à l'une des 11 espèces connues du Colorado.",
+  "apres": "En 2012, la biologiste Christy McCain, de l'université du Colorado à Boulder, remarque un spécimen rangé parmi les 11 espèces de musaraignes du Colorado, mais au crâne bien plus petit (environ 1,3 cm).",
+  "fait": false
+ },
+ {
+  "date": "2026-12-16",
+  "table": "advances",
+  "raison": "Newswise (communiqué de CU Boulder, 15/12) + New Atlas : phrase illogique (« alors que ») ; vraie raison de la rareté donnée (clarté)",
+  "avant": "Une nouvelle espèce de mammifère est très rare, alors que d'autres espèces ont disparu avant d'être identifiées.",
+  "apres": "Les mammifères des États-Unis sont très bien étudiés : la précédente espèce terrestre décrite était une souris à poche du Texas, en 1938. Celle-ci, longue de 7,6 cm et plus légère qu'une pièce de 5 g, passait facilement inaperçue.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-16",
+  "table": "advances",
+  "raison": "Newswise (communiqué de CU Boulder, 15/12) + New Atlas : fragment de phrase qui répétait la limite ; remplacé par l'information de la source (McCain)",
+  "avant": "dans les montagnes San Juan ; les données restant limitées.",
+  "apres": "dans les montagnes San Juan : sans doute la plus petite aire de vie de tous les mammifères du Colorado.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-16",
+  "table": "advances",
+  "raison": "New Atlas : Perognathus collis, Texas, 1938 (clarté du chiffre)",
+  "avant": "Dernière nouvelle espèce américaine de mammifère terrestre avant celle-ci",
+  "apres": "Précédente nouvelle espèce de mammifère terrestre aux États-Unis (souris à poche, Texas)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-16",
+  "table": "advances",
+  "raison": "Communiqué ALMA/NRAO + résumé arXiv 2611.19063 (astrobiology.com) : la molécule est dans l'atmosphère, pas « sur » Titan, et « utile à la vie » est plus affirmatif que la source",
+  "avant": "Espace : une substance utile à la vie détectée sur la lune Titan",
+  "apres": "Espace : une molécule liée aux briques de la vie détectée dans l'atmosphère de Titan",
+  "fait": false
+ },
+ {
+  "date": "2026-12-16",
+  "table": "advances",
+  "raison": "Communiqué ALMA/NRAO + résumé arXiv 2611.19063 (astrobiology.com) : « méthanimine » est féminin ; Cassini n'avait que des indices indirects",
+  "avant": "Le méthanimine, ingrédient possible de briques de la vie, a été identifié pour la première fois dans l'atmosphère de Titan, la plus grande lune de Saturne.",
+  "apres": "La méthanimine, une molécule qui peut servir à fabriquer des briques de la vie, a été identifiée avec certitude pour la première fois dans l'atmosphère de Titan, la plus grande lune de Saturne. La sonde Cassini n'avait fait que la soupçonner.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-16",
+  "table": "advances",
+  "raison": "Communiqué ALMA/NRAO + résumé arXiv 2611.19063 (astrobiology.com) : accord du féminin ; « raie spectrale » expliquée",
+  "avant": "Trois raies spectrales attendues pour le méthanimine ont été trouvées, ce qui confirme son identité.",
+  "apres": "Trois raies spectrales attendues pour la méthanimine (des fréquences précises, comme une empreinte) ont été trouvées, ce qui confirme son identité.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-16",
+  "table": "advances",
+  "raison": "Communiqué ALMA/NRAO + résumé arXiv 2611.19063 (astrobiology.com) : phrase trop longue et peu claire ; la dernière phrase répétait la limite, remplacée par un fait de la source (« The study did not detect either compound »)",
+  "avant": "Le méthanimine peut être un précurseur, c'est-à-dire une molécule à partir de laquelle d'autres se forment, de la glycine, le plus simple des acides aminés, et de l'adénine, une base de l'ADN et de l'ARN. Selon les auteurs, la détection ne prouve pas que ces réactions ont lieu sur Titan.",
+  "apres": "La méthanimine peut servir de point de départ à la glycine, le plus simple des acides aminés (les briques des protéines), et à l'adénine, une des « lettres » de l'ADN et de l'ARN. L'étude n'a trouvé ni l'une ni l'autre sur Titan.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-16",
+  "table": "advances",
+  "raison": "Communiqué ALMA/NRAO + résumé arXiv 2611.19063 (astrobiology.com) : « boue » inexact pour « slush » ; poches d'eau liquide omises",
+  "avant": "Des données Cassini suggéraient un océan global, mais une réanalyse privilégie un intérieur de glace et de boue.",
+  "apres": "Des données de Cassini suggéraient un océan sous la glace, mais une nouvelle analyse penche pour un intérieur surtout fait de glace et de glace à moitié fondue, avec peut-être des poches d'eau liquide.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-16",
+  "table": "advances",
+  "raison": "Communiqué ALMA/NRAO + résumé arXiv 2611.19063 (astrobiology.com) : description tronquée (commençait par « Spectrale »)",
+  "avant": "Spectrale repérée dans les premières observations ALMA, avant les observations de suivi",
+  "apres": "Raie spectrale repérée dans les premières observations ALMA",
+  "fait": false
+ },
+ {
+  "date": "2026-12-16",
+  "table": "advances",
+  "raison": "Communiqué ALMA/NRAO + résumé arXiv 2611.19063 (astrobiology.com) : description tronquée (commençait par « Supplémentaires »)",
+  "avant": "Supplémentaires obtenues grâce à des observations de suivi faites à une autre longueur d'onde",
+  "apres": "Raies supplémentaires trouvées ensuite, à une autre longueur d'onde",
+  "fait": false
+ },
+ {
+  "date": "2026-12-16",
+  "table": "advances",
+  "raison": "Journal du Geek + TweakTown + Xenospectrum (arXiv 2611.18452) : l'objet n'est qu'un candidat (taille et statut à confirmer) ; titre plus affirmatif que la fiche",
+  "avant": "Espace : une IA déniche une planète naine aux confins du Système solaire",
+  "apres": "Espace : une IA repère une planète naine candidate aux confins du Système solaire",
+  "fait": false
+ },
+ {
+  "date": "2026-12-16",
+  "table": "advances",
+  "raison": "Journal du Geek + TweakTown + Xenospectrum (arXiv 2611.18452) : qui a lancé la recherche (Nolan Koblischke, Toronto) manquait",
+  "avant": "Claude, l'IA d'Anthropic, devait trouver la planète Neuf dans les archives du satellite TESS.",
+  "apres": "À la demande d'un doctorant de l'université de Toronto, Claude, l'IA d'Anthropic, a cherché la planète Neuf dans les archives du satellite TESS.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-16",
+  "table": "advances",
+  "raison": "Journal du Geek + TweakTown + Xenospectrum (arXiv 2611.18452) : découverte indépendante par l'équipe de Te Han (MIT), qui nuance la nouveauté",
+  "avant": "Une image du télescope japonais Subaru confirme sa position sans avoir servi à calculer son orbite.",
+  "apres": "Une image du télescope japonais Subaru confirme sa position sans avoir servi à calculer son orbite. Une équipe du MIT avait repéré le même objet de son côté, la même semaine, parmi 11 nouveaux corps glacés au-delà de Neptune.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-16",
+  "table": "advances",
+  "raison": "Journal du Geek + TweakTown + Xenospectrum (arXiv 2611.18452) : l'équipe du MIT donne ~910 km pour un albédo de 0,08",
+  "avant": "Taille estimée de la planète naine candidate",
+  "apres": "Taille estimée par le doctorant (environ 910 km selon l'équipe du MIT)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-16",
+  "table": "advances",
+  "raison": "Communiqué NVision (The Quantum Insider) ; Optica OPN (NVision, Ulm) : c'est le spin de la molécule qui est lu (titre flou)",
+  "avant": "Physique quantique : une molécule unique lue par la lumière à température ambiante",
+  "apres": "Physique quantique : le spin d'une seule molécule lu par la lumière, sans refroidissement",
+  "fait": false
+ },
+ {
+  "date": "2026-12-16",
+  "table": "advances",
+  "raison": "Communiqué NVision (The Quantum Insider) ; Optica OPN (NVision, Ulm) : « une molécule lue » ne veut rien dire ; c'est son spin qui est lu ; NVision est à Ulm (Allemagne)",
+  "avant": "Une molécule organique unique a été lue par la lumière à température ambiante, selon l'entreprise NVision. Elle pourrait servir à repérer des défauts dans les puces ou à s'orienter sans satellites.",
+  "apres": "L'entreprise allemande NVision dit avoir lu avec de la lumière, à température ambiante, le spin d'une seule molécule organique conçue sur mesure. Ce type de capteur pourrait servir à repérer des défauts dans les puces ou à s'orienter sans satellites.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-16",
+  "table": "advances",
+  "raison": "Communiqué NVision (The Quantum Insider) ; Optica OPN (NVision, Ulm) : formulation maladroite (clarté)",
+  "avant": "Selon son sous-niveau de spin, elle émet alors souvent de la lumière ou non.",
+  "apres": "Selon son sous-niveau de spin, elle émet de la lumière ou reste plutôt sombre.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-16",
+  "table": "advances",
+  "raison": "Communiqué NVision (The Quantum Insider) ; Optica OPN (NVision, Ulm) : jargon expliqué",
+  "avant": "comme ceux à centres NV du diamant,",
+  "apres": "comme ceux qui utilisent des défauts du diamant (centres NV),",
+  "fait": false
+ },
+ {
+  "date": "2026-12-16",
+  "table": "advances",
+  "raison": "Communiqué NVision (The Quantum Insider) ; Optica OPN (NVision, Ulm) : description peu claire (« parmi les plus élevés » sans référence)",
+  "avant": "Lumière émise pour 100 photons absorbés, parmi les plus élevés",
+  "apres": "Rendement lumineux : 27 photons émis pour 100 absorbés, parmi les meilleurs pour ce type de molécule",
+  "fait": false
+ },
+ {
+  "date": "2026-12-16",
+  "table": "advances",
+  "raison": "Communiqué NVision (The Quantum Insider) ; Optica OPN (NVision, Ulm) : communiqué d'entreprise + prépublication arXiv 2612.22258 : à dire",
+  "avant": "Le résultat porte sur une molécule étudiée en laboratoire ; les films et cristaux pour puces ou navigation restent à mettre au point.",
+  "apres": "Le résultat porte sur des molécules étudiées en laboratoire ; les films et cristaux pour puces ou navigation restent à mettre au point. Il est annoncé par l'entreprise et décrit dans une prépublication avec l'université d'Ulm, pas encore relue par d'autres chercheurs.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-16",
+  "table": "upcoming_events",
+  "raison": "Presse-citron + Génération NT : chiffre du ministère (Génération NT cite « près d'un sur deux » pour un autre usage) : l'attribuer",
+  "avant": "Un tiers des Français ont déjà posé une question de santé à une IA généraliste, parfois avec des réponses trompeuses.",
+  "apres": "Selon le ministère de la Santé, un tiers des Français ont déjà posé une question de santé à une IA généraliste, parfois avec des réponses trompeuses.",
+  "fait": false
  }
 ]
