@@ -57,7 +57,7 @@ Familles et couleurs de l'app : `app/lib/reglages.dart`.
 - Protocole complet : `qualite/PROTOCOLE.md` (à appliquer à la lettre).
 - Après chaque passage : récupérer le run, lire les fiches (API Supabase publique), **vérifier chaque fiche et carte
   sur ses sources** (texte privé, sinon recherche web + lecture, recoupement pour les affirmations fortes), écrire les
-  corrections dans `qualite/corrections_texte.json` (`table`, `avant` = texte exact, `apres`, `raison`, `fait`: false),
+  corrections dans `qualite/corrections_texte.json` (`table`, `avant` = texte exact, `apres`, `raison`, `fait`: false ; `id` facultatif depuis le 16/12 pour ne corriger qu'une fiche),
   pousser **sans** `[skip ci]` → le workflow gratuit `corriger-cartes` les applique et met `fait`: true.
 - Noter chaque fiche sur 10 (Exactitude 3, Clarté 2, Questions 1,5, Chiffres 1, Limites 1, Économie 1, Titre 0,5) dans
   `qualite/notes.jsonl` ; journal par passage dans `qualite/journal.md` ; corrections du programme dans

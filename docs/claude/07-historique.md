@@ -55,3 +55,4 @@ après chaque changement important.**
 - 15/12 — 6 nouvelles vidéos (12 versions FR/EN) fabriquées et envoyées à Maxime pour vérification ; janvier inchangé, nouvelles vidéos à partir de février.
 - 15/12 — Accord de Maxime : les 6 vidéos programmées dans Metricool (03, 08, 13, 18, 23/02 et 03/03), descriptions avec question pour les commentaires.
 - 16/12 — Suivi qualité : titre simplifié refusé s'il garde les mêmes noms propres (`titres.py`) ; 23 corrections de fiches.
+- 16/12 soir — Suivi qualité : `corriger_cartes.py` accepte un `id` (corriger une seule fiche quand la phrase existe ailleurs) ; 21 corrections de fiches (dont 2 erreurs de fond sur la fiche Galleri).
