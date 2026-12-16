@@ -2,6 +2,25 @@
 
 ## Corrections majeures à demander à Maxime
 
+- **nouveau (16/12 matin)** — **Sujet majeur manqué à cause du plafond Santé** : « première autorisation par la FDA d'un
+  test sanguin qui dépiste plusieurs cancers chez les plus de 50 ans » (test Galleri de Grail, pré-noté **4★ par 2
+  sources**) n'a pas eu de fiche : le juge l'a noté sous 3★, et la famille Santé était au plafond (22 % sur 7 jours).
+  La décision du 27/11 (« la diversité prime ») vise les 2★ ; ici la présélection voyait un 4★. **À décider** (petit
+  changement gratuit dans `main.py`, ~2 lignes) : laisser passer le plafond à un article pré-noté 4★ ou plus par au
+  moins 2 sources, même si le juge le note ensuite plus bas. Sinon, rien à changer.
+- **nouveau (16/12 matin)** — **Base et site bloqués pour la tâche de suivi qualité** : ce matin, le réseau de la session
+  refuse `seqpmcovknfgppdolhns.supabase.co` et `jd136413-lab.github.io` (erreur 403). Contournement gratuit utilisé :
+  workflow « Sauvegarde de la base » (20 s) puis lecture de la copie dans le repo privé. **Ce que Maxime peut faire**
+  (une fois) : dans le projet Claude, **Paramètres du projet → Environnement** (« Project settings → environment »),
+  menu **Cloud environment → Add cloud environment**, partie **Network access** : ajouter ces deux adresses dans
+  **Allowed domains** (laisser cochée la case des gestionnaires de paquets). Sans cela, le contournement continue de
+  marcher. Bonne nouvelle : le repo privé `novastem-suivi` est désormais lisible (demande du 08/12 réglée).
+- **nouveau (16/12 matin)** — **Trois passages sans suivi qualité** : 14/12 soir, 15/12 matin et 15/12 soir (tâches
+  recréées le 15/12) : 10 fiches jamais vérifiées, dont deux thérapies CRISPR (drépanocytose, thalassémie) et un
+  record du tokamak WEST. Si Maxime le souhaite, un prochain passage pourra les vérifier en plus (gratuit, plus long).
+- **nouveau (16/12 matin)** — **Fil Technologies vide** : 0 fiche Technologies ce matin (4 Sciences), 1 sur 4 le 14/12
+  matin. À surveiller sur 2 passages avant d'agir (le 2e tour devrait combler un fil vide).
+
 - **nouveau (14/12 matin)** — **Titre qui contredit le texte de la fiche** (erreur de fond publiée, corrigée en texte) :
   « Biologie : des fragments d'ARN viral protègent les plantes voisines » alors que le chapô et la source parlent de
   **cellules** voisines d'une même plante. Même famille que le titre au chiffre absent du 10/12. 1er cas de ce type : à
@@ -46,7 +65,7 @@
   remplacer que des textes. Idée gratuite : accepter dans `corrections_texte.json` une entrée
   `{"table": "upcoming_events", "statut_prevu": "<id>"}` qui remet le statut à « prévu ». Petit ajout au workflow gratuit.
 
-- **nouveau (08/12 soir)** — **Accès au repo privé `novastem-suivi` manquant pour la tâche programmée** : l'agent y copie
+- **RÉGLÉ le 16/12 (repo privé lisible par la tâche)** — **Accès au repo privé `novastem-suivi` manquant pour la tâche programmée** : l'agent y copie
   bien les textes sources lus (« 4 sources copiées » dans son journal), mais la tâche de suivi qualité reçoit
   « GitHub access to this repository is not enabled for this session » et ne peut pas l'ouvrir. Conséquence : la
   vérification se fait entièrement par recherche web, ce qui marche mais rate ce que l'agent a vraiment lu. **Ce que

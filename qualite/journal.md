@@ -1,5 +1,52 @@
 # Journal qualité (un passage par section, le plus récent en haut)
 
+## 16/12/2026 · matin (8h20)
+
+- Run 49742835115 (succès, 19 min) · **4 fiches**, toutes en Sciences (planète naine candidate trouvée par une IA
+  (Journal du Geek) 2★, spin d'une molécule lu à température ambiante (NVision, The Quantum Insider) 2★, nouvelle
+  musaraigne du Colorado (New Atlas) 3★, méthanimine sur Titan (ALMA) 2★), 0 fiche Technologies, 3 ignorées (« none » :
+  logiciel Tesla autorisé en Europe, conjecture de Beal par OpenAI, décision des États de l'ESA), 2 doublons (sources
+  ajoutées), 0 erreur · en attente d'une version lisible : 12 · À venir : 1 nouvelle carte avec résumé (IA publique de
+  l'Assurance Maladie), 1 carte Starship retirée par le programme (texte incohérent) · coût **0,0611 $** (normal).
+  Budget de décembre : **1,76 $** sur 2,30 $ (rythme visé à ce jour 1,13 $ : toujours au-dessus, déjà en propositions).
+  Injoignables : Copenhague, The Robot Report. 4 notifications. Image : **1 sur 4** (miniature de la vidéo « CU professor discovers new shrew
+  species » : titre sur le sujet, image non vue).
+- **Passages non traités** : 14/12 soir, 15/12 matin et 15/12 soir n'ont pas de section (tâches programmées recréées le
+  15/12). Leurs 10 fiches n'ont pas été vérifiées (WEST 38 min, omoplate néandertalienne, drépanocytose, PUNCH, Sahure,
+  amibe à 63 °C, AVC 72 h, thalassémie, phosphure de niobium, choc inversé) : voir propositions.
+- **Accès** : la base Supabase et le site GitHub Pages sont **bloqués** par le réseau de cette session (403 du proxy). Les
+  fiches ont été lues dans une sauvegarde fraîche (workflow gratuit « Sauvegarde de la base », run 49747941256, 20 s,
+  copie dans le repo privé). Le repo privé `novastem-suivi` est **enfin accessible** : textes lus par l'agent utilisés.
+- **Vérification sur les sources (priorité n° 1)** : 4 fiches sur 4 vérifiées sur le texte lu par l'agent, **3 recoupées**
+  (musaraigne : communiqué CU Boulder sur Newswise ; Titan : résumé arXiv 2611.19063 ; planète naine : TweakTown +
+  Xenospectrum, article du MIT arXiv 2611.18452), **1 sur une seule source** (NVision : communiqué de l'entreprise ;
+  Optica confirme seulement un résultat antérieur à 4,5 K). Carte Assurance Maladie recoupée (Presse-citron + Génération
+  NT). **23 corrections de texte** écrites et **appliquées** par `corriger-cartes` (run 49748600006, 23 sur 23).
+- **Erreur de fond corrigée** : titre « Biologie : une petite souris du Colorado… » : une musaraigne n'est pas une souris
+  (ni un rongeur). Erreur **ajoutée par la simplification des titres**, comme « sur la lune Titan » (la molécule est dans
+  l'atmosphère, et « utile à la vie » allait plus loin que la source).
+- Autres corrections : **Titan** : « la » méthanimine (féminin) ×4, raie spectrale expliquée, « En chiffres » tronqué
+  réparé, « ne prouve pas » dit 3 fois remplacé par un fait (ni glycine ni adénine trouvées), « boue » → glace à moitié
+  fondue ; **planète naine** : « candidate » dans le titre, doctorant de Toronto nommé, découverte simultanée du MIT
+  ajoutée, ~910 km selon le MIT ; **NVision** : c'est le spin qui est lu, entreprise allemande, centres NV expliqués,
+  prépublication non relue ajoutée aux limites ; **musaraigne** : McCain nommée, phrase illogique sur la rareté réécrite,
+  fragment répété remplacé ; **carte** : chiffre « un tiers des Français » attribué au ministère.
+- Fiches (notées telles que publiées) : moyenne **6,81/10** (8,5 · 7,25 · 6,5 · 5), contre 6,44 le 14/12 matin ;
+  moyenne glissante sur 6 passages : **7,27** (Exactitude 2,05 · Clarté 1,41 · Questions 1,27 · Chiffres 0,72 · Limites
+  0,60 · Économie 0,83 · Titre 0,39). Meilleure : planète naine (8,5). Pire : musaraigne (5, erreur de fond du titre).
+  Carte : Assurance Maladie **8,75**.
+- Défauts : **titre faux ou plus affirmatif** (récurrent : 12/12, 13/12, 14/12, 16/12 ; ce matin causé par la relecture des
+  titres → correction du programme) ; « En chiffres » tronqué ou faible (Titan) ; une seule limite dans 2 fiches sur 4.
+  Étoiles cohérentes (2, 2, 3, 2). **Équilibre** : 4 Sciences, 0 Technologies.
+- **Sujet majeur manqué** : « première autorisation FDA d'un test sanguin de dépistage de plusieurs cancers » (pré-noté
+  4★, 2 sources, test Galleri de Grail) laissé de côté : le juge l'a noté sous 3★ et la famille Santé était au plafond.
+  Voir propositions.
+- Carte « Santé : l'Assurance Maladie… » datée « avant le 01/01/2027 » alors que le premier niveau est visé au printemps
+  2027 (date non corrigeable en texte).
+- Taille des consignes : inchangée (21 023 · 3 364 · 4 472 · 1 215 car.) ; croissance nette 0.
+- Fait : 23 corrections de texte ; **1 correction mineure du programme** (`titres.py`, voir corrections.md ; vérification
+  verte « 2 issues found », fusion squash ; suppression de la branche refusée par le proxy) ; propositions mises à jour.
+
 ## 14/12/2026 · matin (8h20)
 
 - Run 49234365345 (succès, 12 min) · **4 fiches** (3 Sciences : vagues scélérates (Futura) 2★, forêts tempérées et crues

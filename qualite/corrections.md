@@ -310,3 +310,10 @@ refusé à la tâche ce soir (voir propositions).
 |---|---|---|
 | Erreurs et passages flous dans les 4 fiches du passage (titre faux « plantes voisines », banc d'essai du canon présenté comme modèle à embarquer, 40 % sans scénario, chapô des vagues trop affirmatif, limites passe-partout ou répétées) | 24 corrections de texte via `corrections_texte.json`, appliquées par `corriger-cartes` (run 49240182527, 24 sur 24) | appliquées en base (+) |
 | Programme | aucune correction ce matin | — |
+
+## 16/12/2026 · matin (suivi automatique)
+
+| Défaut visé | Correction | Effet mesuré |
+|---|---|---|
+| Erreurs et passages flous dans les 4 fiches et la carte du passage (titre faux « petite souris » pour une musaraigne, « sur la lune Titan » et « méthanimine » au masculin, planète naine non dite « candidate » et découverte simultanée du MIT omise, « molécule lue » au lieu de son spin, « En chiffres » tronqué, chiffre du ministère non attribué) | 23 corrections de texte via `corrections_texte.json`, appliquées par `corriger-cartes` (run 49748600006, 23 sur 23, aucune introuvable) | — |
+| Titre « simplifié » à la relecture qui change le sens alors que seul un nom propre justifiait la relecture (« musaraigne » → « petite souris », faux ; « dans l'atmosphère de Titan » → « sur la lune Titan » ; « la chambre » → « une chambre » de Sahure le 15/12) — défaut récurrent : titres faux ou plus affirmatifs depuis le 12/12 | `titres.py` (`passage_agent`) : si le titre réécrit garde tous les noms propres et sigles inconnus qui ont déclenché la relecture, on garde le titre d'origine (nouvelle fonction `_inconnus`, ~12 lignes, aucune ligne de consigne). Essai sur les 11 titres simplifiés des 14 derniers passages : 3 refusés (les 3 cas ci-dessus), 8 gardés (tous utiles : « tokamak WEST » → « machine à fusion », « AlphaFold Kinome » → « une IA de Google »…). | à mesurer sur les 4 prochains passages (critère Titre et ★, 0,39 en moyenne glissante) |
