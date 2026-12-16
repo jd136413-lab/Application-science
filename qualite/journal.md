@@ -1,5 +1,49 @@
 # Journal qualité (un passage par section, le plus récent en haut)
 
+## 16/12/2026 · soir (18h20)
+
+- Run 49857812908 (succès, 19 min) · **4 fiches** (2 Sciences : supraconductivité vers 0 °C sous très forte pression
+  (Nature, trois articles) 4★, test sanguin Galleri approuvé par la FDA 3★ ; 2 Technologies : transistor en carbure de
+  silicium à 600 °C (ScienceDaily, université de Kyoto) 2★, or des déchets électroniques par le gallium et le soleil
+  (Tom's Hardware) 1★), 2 ignorées (« none » : programme européen de vols habités, conduite assistée Tesla), 1 doublon,
+  0 erreur · illisibles : 6 · À venir : 1 nouvelle carte avec résumé (Squadron 42, 30/06/2027), 3 cartes à source trop
+  pauvre (nouvel essai dans 3 jours) · coût **0,0621 $** (normal). Budget de décembre : **1,82 $** sur 2,30 $ (rythme
+  visé 1,17 $ : toujours au-dessus, déjà en propositions). 4 notifications. Image : **0 sur 4**.
+- Le sujet manqué ce matin (test Galleri, 4★ à la présélection) a eu sa fiche ce soir. Fil Technologies : 2 fiches sur 4.
+- **Accès** : base et site toujours bloqués (403) ; fiches lues dans une sauvegarde fraîche (workflow gratuit
+  « Sauvegarde de la base », run 49864740100) ; textes lus par l'agent dans le repo privé.
+- **Vérification sur les sources (priorité n° 1)** : 4 fiches sur 4 lues sur le texte de l'agent ; **3 recoupées**
+  (supraconductivité : Science News + Physics World ; Galleri : communiqué Grail (SEC) + Anchorage Daily News ;
+  transistor : université de Kyoto + Tom's Hardware), **1 non vérifiée** (gallium : aucune publication ni communiqué de
+  l'université de Sydney trouvés, Tom's Hardware seul). Carte Squadron 42 recoupée (Worthplaying, MassivelyOP, TechSpot).
+  **21 corrections de texte** écrites et **appliquées** par `corriger-cartes` (run 49866190959, 21 sur 21).
+- **Erreurs de fond corrigées (Galleri)** : la limite ajoutée par le programme « Aucune date ni aucun pays de
+  disponibilité n'est annoncé » était fausse (test vendu aux États-Unis depuis 2021, 799 dollars) ; « les essais ne
+  disent pas quelle part des cancers précoces le test manque » aussi (Grail : environ 50 % des stades I pour 12 cancers) ;
+  ajouté : l'essai NHS-Galleri n'a pas atteint son objectif principal et aucune étude ne montre une baisse des décès.
+  Titre précisé (« pour dépister »), « première » autorisée et Grail nommés.
+- Autres corrections : **supraconductivité** : vraie température (-3 °C, 270 K) et record précédent (-23 °C) ajoutés,
+  « donc » illogique retiré, équipes nommées (Jilin ×2, Max-Planck Hambourg), limite enrichie (échantillons minuscules,
+  effet Meissner non montré, structures divergentes) ; **transistor** : « En chiffres » « Deux obstacles » → 600 °C,
+  réponse chiffrée (tension de déclenchement), comparaison NASA (circuits à 500 °C depuis plus d'un an), silicium
+  limité vers 250 °C, transistor qui consomme au repos ; **gallium** : 95 % de l'or, de l'argent et du platine, phrase
+  illogique sur le mercure, point de fusion, limite « connu seulement par la presse » ; **carte** : studio Cloud Imperium
+  Games (et non l'« éditeur RSI »), réalité virtuelle, phrase redondante, report de 2026 à 2027.
+- Fiches (notées telles que publiées) : moyenne **7,25/10** (7,5 · 7,25 · 7,25 · 7), contre 6,81 ce matin ; moyenne
+  glissante sur 6 passages : **7,16** (Exactitude 2,03 · Clarté 1,44 · Questions 1,26 · Chiffres 0,68 · Limites 0,56 ·
+  Économie 0,81 · Titre 0,38). Meilleure : supraconductivité (7,5). Moins bonne : gallium (7, non vérifiable).
+  Carte : Squadron 42 **7,75**.
+- Défauts : **limite passe-partout du programme fausse ou hors sujet** (Galleri : « aucun pays » ; gallium : « durée de
+  vie » pour un procédé de recyclage) ; **« En chiffres » faible** (transistor, supraconductivité : 2 passages de suite) ;
+  **sujet ancien** (transistor : communiqué de Kyoto d'août 2026 republié le 15/12 : 5e passage sur les 6 derniers) ;
+  une seule vraie limite dans 3 fiches sur 4. Titres : 0 simplifié à la relecture, aucun titre faux (1er passage avec la
+  correction de ce matin). Étoiles : 4, 3, 2, 1 (transistor plutôt 1★ vu les circuits NASA). **Équilibre** : 2 Sciences,
+  2 Technologies.
+- Taille des consignes : inchangée (21 023 · 3 364 · 4 472 · 1 215 car.) ; croissance nette 0.
+- Fait : 21 corrections de texte ; **1 correction mineure du programme** (`corriger_cartes.py` : champ `id` facultatif
+  pour ne corriger qu'une fiche quand la phrase existe dans d'autres ; vérification verte, fusion squash ; suppression
+  de la branche refusée par le proxy) ; propositions mises à jour.
+
 ## 16/12/2026 · matin (8h20)
 
 - Run 49742835115 (succès, 19 min) · **4 fiches**, toutes en Sciences (planète naine candidate trouvée par une IA

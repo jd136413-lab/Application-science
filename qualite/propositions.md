@@ -2,12 +2,20 @@
 
 ## Corrections majeures à demander à Maxime
 
+- **nouveau (16/12 soir)** — **Phrase « non précisé » du programme fausse pour un produit déjà vendu** : fiche Galleri :
+  le programme a ajouté « Aucune date ni aucun pays de disponibilité n'est annoncé » alors que le test est vendu aux
+  États-Unis depuis 2021 (les sources de l'agent, FDA et Science News, ne le disaient pas clairement). Corrigé en texte.
+  Même famille que « Ni durée de vie ni date de commercialisation » ajoutée ce soir à un procédé de recyclage (gallium).
+  Cas isolé pour l'instant : à surveiller ; si cela revient, ne plus ajouter la phrase « disponible » quand le chapô
+  parle d'une autorisation (FDA, EMA, Commission européenne), petit filtre gratuit dans `fiche_blocs.py`.
 - **nouveau (16/12 matin)** — **Sujet majeur manqué à cause du plafond Santé** : « première autorisation par la FDA d'un
   test sanguin qui dépiste plusieurs cancers chez les plus de 50 ans » (test Galleri de Grail, pré-noté **4★ par 2
   sources**) n'a pas eu de fiche : le juge l'a noté sous 3★, et la famille Santé était au plafond (22 % sur 7 jours).
   La décision du 27/11 (« la diversité prime ») vise les 2★ ; ici la présélection voyait un 4★. **À décider** (petit
   changement gratuit dans `main.py`, ~2 lignes) : laisser passer le plafond à un article pré-noté 4★ ou plus par au
   moins 2 sources, même si le juge le note ensuite plus bas. Sinon, rien à changer.
+  **16/12 soir** : le sujet est revenu au passage suivant et a eu sa fiche (3★). Décision moins urgente : le second
+  passage a rattrapé l'oubli cette fois.
 - **nouveau (16/12 matin)** — **Base et site bloqués pour la tâche de suivi qualité** : ce matin, le réseau de la session
   refuse `seqpmcovknfgppdolhns.supabase.co` et `jd136413-lab.github.io` (erreur 403). Contournement gratuit utilisé :
   workflow « Sauvegarde de la base » (20 s) puis lecture de la copie dans le repo privé. **Ce que Maxime peut faire**
@@ -20,6 +28,7 @@
   record du tokamak WEST. Si Maxime le souhaite, un prochain passage pourra les vérifier en plus (gratuit, plus long).
 - **nouveau (16/12 matin)** — **Fil Technologies vide** : 0 fiche Technologies ce matin (4 Sciences), 1 sur 4 le 14/12
   matin. À surveiller sur 2 passages avant d'agir (le 2e tour devrait combler un fil vide).
+  **16/12 soir** : 2 fiches Technologies sur 4. Rien à faire pour l'instant.
 
 - **nouveau (14/12 matin)** — **Titre qui contredit le texte de la fiche** (erreur de fond publiée, corrigée en texte) :
   « Biologie : des fragments d'ARN viral protègent les plantes voisines » alors que le chapô et la source parlent de
@@ -126,6 +135,8 @@
   corrections appliquées ce matin). Plus rien à faire.
 
 - **nouveau (05/12 soir, mis à jour 09/12 soir : RÉCURRENT, alerte posée puis complétée)** — **Sujets anciens présentés comme des actualités** :
+  **16/12 soir : encore 1 fiche** (transistor en carbure de silicium : communiqué de l'université de Kyoto du 19/08/2026,
+  repris par ScienceDaily le 15/12 ; la fiche ne date pas le résultat). 5 passages sur les 6 derniers traités.
   **14/12 matin : encore 2 fiches sur 4** (vagues scélérates : étude Ocean Science du 2/02/2026 et vague de novembre
   2020, reprises par Futura le 13/12 ; canon électromagnétique japonais : essais de mai-juin, résultats donnés à Naval
   News le 20/11, repris par le Journal du Geek le 14/12). 4 passages sur les 4 derniers. Décision toujours attendue.

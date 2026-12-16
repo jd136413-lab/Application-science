@@ -317,3 +317,12 @@ refusé à la tâche ce soir (voir propositions).
 |---|---|---|
 | Erreurs et passages flous dans les 4 fiches et la carte du passage (titre faux « petite souris » pour une musaraigne, « sur la lune Titan » et « méthanimine » au masculin, planète naine non dite « candidate » et découverte simultanée du MIT omise, « molécule lue » au lieu de son spin, « En chiffres » tronqué, chiffre du ministère non attribué) | 23 corrections de texte via `corrections_texte.json`, appliquées par `corriger-cartes` (run 49748600006, 23 sur 23, aucune introuvable) | — |
 | Titre « simplifié » à la relecture qui change le sens alors que seul un nom propre justifiait la relecture (« musaraigne » → « petite souris », faux ; « dans l'atmosphère de Titan » → « sur la lune Titan » ; « la chambre » → « une chambre » de Sahure le 15/12) — défaut récurrent : titres faux ou plus affirmatifs depuis le 12/12 | `titres.py` (`passage_agent`) : si le titre réécrit garde tous les noms propres et sigles inconnus qui ont déclenché la relecture, on garde le titre d'origine (nouvelle fonction `_inconnus`, ~12 lignes, aucune ligne de consigne). Essai sur les 11 titres simplifiés des 14 derniers passages : 3 refusés (les 3 cas ci-dessus), 8 gardés (tous utiles : « tokamak WEST » → « machine à fusion », « AlphaFold Kinome » → « une IA de Google »…). | à mesurer sur les 4 prochains passages (critère Titre et ★, 0,39 en moyenne glissante) |
+
+## 16/12/2026 · soir (suivi automatique)
+
+| Défaut visé | Correction | Effet mesuré |
+|---|---|---|
+| Erreurs et passages flous des 4 fiches et de la carte du passage (Galleri : « aucun pays de disponibilité » et « les essais ne disent pas » faux, échec de NHS-Galleri omis ; supraconductivité : vraie température et record précédent absents ; transistor : « En chiffres » vide de sens ; gallium : 95 % absent ; Squadron 42 : studio mal nommé) | 21 corrections de texte via `corrections_texte.json`, appliquées par `corriger-cartes` (run 49866190959, 21 sur 21, aucune introuvable) | appliqué (21/21) |
+| Phrase identique dans plusieurs fiches impossible à corriger dans une seule (« Aucune date ni aucun pays de disponibilité n'est annoncé. » : 6 fiches, fausse seulement pour Galleri) | `corriger_cartes.py` : champ `id` facultatif dans `corrections_texte.json` → seule la fiche ou carte visée est corrigée | ce soir : seule la fiche Galleri corrigée (+) |
+| Titre simplifié qui change le sens (correction `titres.py` de ce matin) | — | 1er passage : 0 titre simplifié, aucun titre faux (=, à suivre 3 passages) |
+
