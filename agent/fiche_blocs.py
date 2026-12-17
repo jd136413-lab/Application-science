@@ -191,6 +191,9 @@ NOTE_REDACTEUR = re.compile(
 FAUSSE_LIMITE = re.compile(
     r"\bcontre\b[^.]*\b(?:pour|chez) (?:une|la|les) (?:puce|technologie|solution|concurren)|"
     r"\bplus (?:rapide|efficace|performant|fiable|l[ée]ger)|\bmoins (?:cher|co[uû]teu)|\brecord\b|\bavantage", re.I)
+# 17/12 (suivi qualité) : « Rivian prévoit de l'ouvrir à tous… d'ici mi-2027 », « L'équipe veut augmenter… » :
+# un projet affiché comme limite (récurrent depuis le 29/11). Simple alerte au relecteur.
+PROJET = re.compile(r"^(?:[\w'’-]+ ){1,3}(?:prévoi\w*|compte\w*|veu\w*|envisag\w*|souhait\w*|ambitionn\w*|vis\w*) (?:de |d'|à |encore |ensuite |d’)", re.I)
 # 28/11 : remarque sur l'accès à la source (« l'article complet n'est pas accessible dans l'extrait fourni ») :
 # le lecteur n'en a que faire. On coupe ce bout de phrase dans les limites, sans jeter la vraie limite.
 EXTRAIT_FOURNI = re.compile(
@@ -233,6 +236,8 @@ def alertes_limites(limites, al) -> None:
             al.append(f"« limite » qui est un avantage ou un fait établi (à supprimer ou déplacer) : {x}")
         elif date_passee(x, date.today()):
             al.append(f"limite sur une étape déjà passée (à supprimer) : {x}")
+        elif PROJET.search(x):
+            al.append(f"« limite » qui est un projet, pas une inconnue (à remplacer par une vraie limite) : {x}")
 
 
 def limites_finales(limites, log_al=None) -> list:

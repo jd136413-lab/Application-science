@@ -24,6 +24,10 @@ Abstract Although Here However Using Results Methods Background Moreover Overall
 # mois anglais : ils créaient un faux doublon (plastique isolant ≠ Vénus) au contrôle interne du passage.
 _COMMUNS |= set("""Date Source Summary Share Story Journal Reference Credit Image FULL STORY RELATED
 January February March April June July August September October November December""".split())
+# 17/12 (suivi qualité) : habillage des pages nature.com (boutons de partage, avis navigateur) : faux doublon
+# antibiotique tuberculose ≠ peptide CGRP (indices « bluesky, explorer, facebook, internet, javascript, linkedin »).
+_COMMUNS |= set("""Bluesky Explorer Facebook Internet JavaScript Javascript LinkedIn Linkedin Twitter Reddit
+WhatsApp Flipboard Instagram Mastodon Email Cookies Newsletter Subscribe Browser""".split())
 
 
 # Version C : noms trop courants pour identifier une étude (instruments, lieux, agences)
