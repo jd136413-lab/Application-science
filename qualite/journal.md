@@ -1,5 +1,48 @@
 # Journal qualité (un passage par section, le plus récent en haut)
 
+## 17/12/2026 · soir (18h20)
+
+- Run 50112477049 (succès, 12 min) · **4 fiches** (2 Sciences : signal radio à 45 MHz autour de l'étoile GJ 725A
+  (Les Numériques, étude Astronomy & Astrophysics) 2★, ADN humain sur des parois de grottes (ScienceDaily, Institut
+  Max-Planck) 2★ ; 2 Technologies, toutes deux « voitures » : record de la Denza Z au Nürburgring (Electrek + Clubic) 1★,
+  aide à la conduite Point to Point de Rivian (InsideEVs) 1★), 0 ignorée, 0 doublon, 0 erreur · illisibles : 3 ·
+  À venir : 1 carte créée (CES) puis retirée comme doublon d'une carte existante, 0 mise à jour, 0 résumé réécrit ·
+  coût **0,0597 $** (normal). Budget de décembre : **1,94 $** sur 2,30 $ (rythme visé 1,24 $ : toujours au-dessus,
+  déjà en propositions). 4 notifications. Image : **1 sur 4** (vignette de la vidéo officielle du Nürburgring).
+- **Accès** : base et site toujours bloqués (403) ; fiches lues dans une sauvegarde fraîche (workflow gratuit
+  « Sauvegarde de la base », run 50119839690) ; textes lus par l'agent dans le repo privé.
+- **Vérification sur les sources (priorité n° 1)** : 4 fiches sur 4 lues sur le texte de l'agent et **4 recoupées**
+  (Denza : elektroquatsch, Mondial de l'Auto, PC Welt (1 604 ch), taux du yuan ; Rivian : Reuters via The Star ;
+  ADN : communiqué Max-Planck + National Geographic ; GJ 725A : article scientifique (arXiv 2611.08719)). Aucune carte
+  À venir à vérifier (aucun résumé écrit ou modifié ce soir ; la carte The Duskbloods réparée ce matin est restée juste).
+  **30 corrections** écrites et **appliquées** par `corriger-cartes` (run 50120605654, 30 sur 30, aucune introuvable).
+- Corrections principales : **Denza** : le temps du tour (6 min 50,964 s) manquait partout, « 1 582 ch » (ce sont des
+  hp : 1 604 ch), 1,18 million de yuans ≈ 160 000 € et non 140 000 €, dates du tour (23/09) et de la validation (17/12),
+  limite remplacée (record des voitures de série, pas record absolu) ; **Rivian** : « Mercedes, seul autre constructeur
+  américain » faux (allemand), « conduit seule » alors que le conducteur surveille, accès réservé au programme d'essai ;
+  **ADN** : étude **de juin 2026** (Nature Communications) republiée en décembre, maintenant datée, « première preuve »
+  ajoutée, 2 phrases vides ou jargon réécrites, question sans réponse ; **GJ 725A** : « 30 étoiles » n'était pas un
+  rang (distance 11,5 années-lumière), 2 phrases incompréhensibles, masse « au moins 2,8 Terres », vraie limite ajoutée
+  (signal capté **une seule fois**, une heure, le 11/12/2020), titre ambigu.
+- Fiches (notées telles que publiées) : moyenne **6,81/10** (7,75 · 6,75 · 6,5 · 6,25), contre 6,5 ce matin ; moyenne
+  glissante sur 6 passages : **6,88** (Exactitude 2,04 · Clarté 1,38 · Questions 1,22 · Chiffres 0,61 · Limites 0,51 ·
+  Économie 0,78 · Titre 0,33). Meilleure : ADN des grottes (7,75). Moins bonne : Denza Z (6,25).
+- Défauts : **sujet ancien présenté comme actualité** (ADN : 6e passage sur les 7 derniers ; l'alerte du programme ne
+  voit qu'une année passée, ici juin 2026) ; **limites qui n'en sont pas** (Rivian : un projet ; Denza : un vote du
+  Congrès ; GJ 725A : une seule limite vague) ; **phrases incompréhensibles** (GJ 725A ×2) ; **chiffre clé absent**
+  (temps du tour) ; conversion d'unité (hp → ch) et de monnaie fausses. Titres : 1 simplifié à la relecture, 2 maladroits.
+  Étoiles : 2, 2, 1, 1 (cohérentes).
+- **Équilibre** : 2 Sciences, 2 Technologies, mais les 2 fiches Tech sont des voitures à 1★ alors que des sujets 2★
+  restaient (catalogue de près de 500 ondes gravitationnelles LIGO-Virgo-KAGRA, briques du vivant dans Bennu) :
+  effet attendu du quota par fil (sujet clos le 27/11, diversité). Microréacteur Kaleidos (pré-noté 3★, noté moins par
+  le juge) laissé au plafond de sa famille : reste candidat.
+- Effet des corrections de ce matin : garde-fou À venir (`_meme_sujet`) : aucune carte bloquée ni modifiée à tort
+  ce soir (aucune mise à jour à juger) ; faux doublons : 0 ce soir.
+- Taille des consignes : inchangée (21 023 · 3 364 · 4 472 · 1 215 car.) ; croissance nette 0.
+- Fait : 30 corrections ; **2 corrections mineures du programme** (mots d'habillage nature.com dans `doublons._COMMUNS`,
+  prévue ce matin ; alerte « limite qui est un projet » dans `fiche_blocs.py`) ; vérification verte (run 50121255642,
+  « 2 issues found » = référence), fusion squash ; suppression de la branche refusée par le proxy ; propositions à jour.
+
 ## 17/12/2026 · matin (8h20)
 
 - Run 49999828190 (succès, 15 min) · **4 fiches**, toutes en Sciences (protéine TDP-43 dans trois maladies du cerveau

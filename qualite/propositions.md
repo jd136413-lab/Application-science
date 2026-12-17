@@ -2,11 +2,12 @@
 
 ## Corrections majeures à demander à Maxime
 
-- **nouveau (17/12 matin)** — **Faux « doublon du passage » sur l'habillage des pages nature.com** (4e cas après le
+- **FAIT (17/12 soir)** — **Faux « doublon du passage » sur l'habillage des pages nature.com** (4e cas après le
   04/12, le 09/12 et le 13/12) : l'antibiotique contre la tuberculose trouvé dans un champ (Nature, pré-noté 2★ par
   2 sources) a été écarté comme « même sujet » que le peptide CGRP, avec pour indices « bluesky, explorer, facebook,
   internet, javascript, linkedin ». **Correction mineure prévue au prochain passage** (plafond de 2 atteint ce matin) :
   ajouter ces mots d'habillage (réseaux sociaux, « Internet Explorer », « JavaScript », « CSS ») à `doublons._COMMUNS`.
+  **17/12 soir : fait** (19 mots ajoutés, voir corrections.md) ; effet à mesurer sur 4 passages.
 - **nouveau (17/12 matin)** — **Carte À venir faussée par l'article d'un autre événement** (erreur de fond, corrigée) :
   un article sur Squadron 42 a changé la date de The Duskbloods et **envoyé une fausse alerte « reporté »** aux
   téléphones qui suivaient la carte. Garde-fou gratuit ajouté ce matin (nom propre de la carte exigé dans l'article).
@@ -148,6 +149,9 @@
   corrections appliquées ce matin). Plus rien à faire.
 
 - **nouveau (05/12 soir, mis à jour 09/12 soir : RÉCURRENT, alerte posée puis complétée)** — **Sujets anciens présentés comme des actualités** :
+  **17/12 soir : encore 1 fiche** (ADN sur les parois de grottes : Nature Communications du 23/06/2026, republié par
+  ScienceDaily le 16/12 ; datée par correction). 6 passages sur les 7 derniers. L'alerte du programme ne repère qu'une
+  **année** passée : une étude de juin de l'année en cours passe. Décision de Maxime toujours attendue (écarter ou dater).
   **16/12 soir : encore 1 fiche** (transistor en carbure de silicium : communiqué de l'université de Kyoto du 19/08/2026,
   repris par ScienceDaily le 15/12 ; la fiche ne date pas le résultat). 5 passages sur les 6 derniers traités.
   **14/12 matin : encore 2 fiches sur 4** (vagues scélérates : étude Ocean Science du 2/02/2026 et vague de novembre
@@ -405,6 +409,9 @@
   **Récurrent depuis le 29/11 soir** (fiche forêts : seule limite « L'estimation repose sur des données satellitaires »,
   signalée « limite générale » par le programme mais gardée ; 2 passages sur 4). À faire au prochain cas : quand une limite commence par « L'équipe veut / prévoit /
   souhaite », la déplacer vers « Et après ? » au lieu des limites (petit filtre, aucune ligne de consigne).
+  **17/12 soir : cas revenu** (« Rivian prévoit de l'ouvrir à tous les modèles… d'ici mi-2027 ») : **fait** sous forme
+  d'alerte au relecteur (« limite qui est un projet »), plus sûre qu'un déplacement automatique. Limites : 0,51 en
+  glissante, toujours le critère le plus faible.
 
 - **nouveau (29/11)** — **Chiffres « de culture générale » dans l'encadré** : « 85 % de la matière de l'univers est
   invisible » (fiche Webb ce matin), chiffres de MESSENGER dans la fiche BepiColombo (28/11) : l'encadré prend des

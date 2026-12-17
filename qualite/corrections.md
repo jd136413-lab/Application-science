@@ -335,3 +335,11 @@ refusé à la tâche ce soir (voir propositions).
 | Champs d'une carte (date, statut, infos pratiques, sources) impossibles à réparer par `corrections_texte.json` | `corriger_cartes.py` : entrée `{"table": "upcoming_events", "id", "champs": {…}}`, liste fermée de champs | ce matin : 2 cartes réparées (+) |
 | Faux doublons du passage (effet de la correction du 13/12) | — | ce matin : 1 faux doublon dû à d'autres mots d'habillage (Bluesky, Facebook, Internet Explorer…) : correction du 13/12 insuffisante (−), voir propositions |
 
+
+## 17/12/2026 · soir (suivi automatique)
+
+| Défaut visé | Correction | Effet mesuré |
+|---|---|---|
+| Erreurs et passages flous des 4 fiches (Denza : temps du tour absent, « 1 582 ch » au lieu de 1 604 ch, yuans mal convertis ; Rivian : « Mercedes, constructeur américain », « conduit seule » ; ADN : étude de juin 2026 non datée, phrases vides, question sans réponse ; GJ 725A : « 30 étoiles » pris pour un rang, 2 phrases incompréhensibles, détection unique non dite) | 30 corrections via `corrections_texte.json`, appliquées par `corriger-cartes` (run 50120605654, 30 sur 30) | appliqué (30/30) |
+| Faux « doublon du passage » sur l'habillage des pages nature.com (4e cas : antibiotique tuberculose ≠ peptide CGRP, indices « bluesky, explorer, facebook, internet, javascript, linkedin ») | `doublons.py` : 19 mots d'habillage (réseaux sociaux, « Internet Explorer », « JavaScript », « Cookies »…) ajoutés à `_COMMUNS`. Aucune ligne de consigne. | à mesurer (faux doublons des 4 prochains passages) |
+| « Limite » qui est un projet (« Rivian prévoit de l'ouvrir… d'ici mi-2027 », « L'équipe veut encore augmenter… » le 29/11) : récurrent | `fiche_blocs.py` (`alertes_limites`) : alerte au relecteur quand une limite commence par « X prévoit / veut / compte / envisage / souhaite / vise de… ». Essai sur les 260 limites en base : 3 signalées, dont 2 vrais projets et 1 limite mixte. Aucune ligne de consigne. | à mesurer (critère Limites, 0,51 en glissante) |
