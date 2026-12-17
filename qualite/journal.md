@@ -1,5 +1,49 @@
 # Journal qualité (un passage par section, le plus récent en haut)
 
+## 17/12/2026 · matin (8h20)
+
+- Run 49999828190 (succès, 15 min) · **4 fiches**, toutes en Sciences (protéine TDP-43 dans trois maladies du cerveau
+  (Institut Weizmann, Nature) 2★, peptide CGRP et cellules souches du sang de souris âgées (Nature, actualité) 1★,
+  benzonitrile dans le noyau L1544 (Nature Astronomy) 2★, tempête solaire d'il y a 14 300 ans confirmée par la glace
+  (Futura Sciences) 2★), 0 Technologies (2 articles IA et 2 « autres technologies » laissés au plafond de famille),
+  3 ignorées (« none » : synthèses et article théorique), 3 doublons dont **1 faux** (voir défauts), 0 erreur ·
+  illisibles : 10 · À venir : 0 nouvelle carte, 1 carte mise à jour (**à tort**) · coût **0,0610 $** (normal). Budget de
+  décembre : **1,88 $** sur 2,30 $ (rythme visé 1,21 $ : toujours au-dessus, déjà en propositions). 4 notifications.
+  Image : **0 sur 4**.
+- **Accès** : base et site toujours bloqués (403) ; fiches lues dans une sauvegarde fraîche (workflow gratuit
+  « Sauvegarde de la base », run 50004708500) ; textes lus par l'agent dans le repo privé.
+- **Vérification sur les sources (priorité n° 1)** : 4 fiches sur 4 lues sur le texte de l'agent ; **3 recoupées**
+  (TDP-43 : prépublication bioRxiv ; benzonitrile : communiqué NRAO + Astrobiology ; tempête : université d'Oulu
+  (Astronomy & Astrophysics 715, L16) + Collège de France), **1 sur sa seule source** (CGRP : actualité Nature sur un
+  résumé de congrès ; étude de 2020 recoupée). Carte The Duskbloods recoupée (Nintendo, RPG Site, VGC, Siliconera).
+  **22 corrections** écrites et **appliquées** par `corriger-cartes` (run 50005692788, 22 sur 22, dont 2 réparations de
+  champs de cartes).
+- **Erreur de fond du programme (À venir)** : un article Clubic sur **Squadron 42** (sortie le 30/06/2027) a été rattaché
+  à la carte **The Duskbloods** (18/03/2027) : date passée au 30 juin, statut « reporté », « Sur PC », chapô faux, et
+  **fausse alerte « reporté » envoyée aux téléphones** qui suivaient la carte (impossible à rattraper). Carte réparée
+  (date, statut, Switch 2, chapô ; source Clubic remise sur Squadron 42) et garde-fou ajouté (voir corrections.md).
+- Autres corrections : **TDP-43** : « en grand nombre » ajouté par la rédaction, limite fausse (« pas chez des patients »
+  alors que des centaines de cerveaux humains ont été analysés), SLA expliquée (maladie de Charcot), Weizmann et Nature
+  nommés, « environ 1 sur 5 » ; **CGRP** : titre « de souris », phrase illogique réécrite (rôle dans la migraine,
+  cellules qui produisent), 2 limites (répétée, « personnes ») remplacées ; **benzonitrile** : « première fois », équipe
+  NRAO, constellation du Taureau, définition complète, détections précédentes (Yebes) et Ryugu précisés ;
+  **tempête** : titre (« la glace confirme »), « arbres découverts en 2023 » faux, réponse « 10 à 100 fois plus
+  intense », « +200 % » de béryllium 10, Holocène et subfossile expliqués.
+- Fiches (notées telles que publiées) : moyenne **6,5/10** (7,5 · 6,5 · 6,25 · 5,75), contre 7,25 hier soir ; moyenne
+  glissante sur 6 passages : **7,03** (Exactitude 2,07 · Clarté 1,45 · Questions 1,25 · Chiffres 0,61 · Limites 0,52 ·
+  Économie 0,77 · Titre 0,35). Meilleure : TDP-43 (7,5). Moins bonne : CGRP (5,75). Carte The Duskbloods : **4,75**.
+- Défauts : **faux « doublon du passage »** (4e cas, récurrent) : l'antibiotique contre la tuberculose (Nature, 2★ ×2)
+  écarté comme doublon du peptide, indices « bluesky, explorer, facebook, internet, javascript, linkedin » (habillage
+  des pages nature.com) ; **fiche sans limites** (benzonitrile ; 2e cas sur 4 passages, après le canon du 14/12) ;
+  **« En chiffres » faible ou absent** (CGRP : 2020 et 13 décembre ; benzonitrile : aucun ; 3e passage) ; fiche tirée
+  d'un résumé payant de 2 900 caractères surtout fait de références (benzonitrile) ; limites répétées (CGRP).
+  Titres : 0 simplifié à la relecture, 1 ambigu (tempête). Étoiles : 2, 2, 2, 1 (cohérentes). **Équilibre** :
+  4 Sciences, 0 Technologies (2e fois en 3 passages : les 4 articles Tech du jour étaient au plafond de famille).
+- Taille des consignes : inchangée (21 023 · 3 364 · 4 472 · 1 215 car.) ; croissance nette 0.
+- Fait : 22 corrections ; **2 corrections mineures du programme** (garde-fou À venir dans `a_venir.py` ; réparation de
+  champs dans `corriger_cartes.py`) ; vérification verte (run 50005324560), fusion squash ; suppression de la branche
+  refusée par le proxy ; propositions mises à jour.
+
 ## 16/12/2026 · soir (18h20)
 
 - Run 49857812908 (succès, 19 min) · **4 fiches** (2 Sciences : supraconductivité vers 0 °C sous très forte pression

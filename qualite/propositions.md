@@ -2,6 +2,19 @@
 
 ## Corrections majeures à demander à Maxime
 
+- **nouveau (17/12 matin)** — **Faux « doublon du passage » sur l'habillage des pages nature.com** (4e cas après le
+  04/12, le 09/12 et le 13/12) : l'antibiotique contre la tuberculose trouvé dans un champ (Nature, pré-noté 2★ par
+  2 sources) a été écarté comme « même sujet » que le peptide CGRP, avec pour indices « bluesky, explorer, facebook,
+  internet, javascript, linkedin ». **Correction mineure prévue au prochain passage** (plafond de 2 atteint ce matin) :
+  ajouter ces mots d'habillage (réseaux sociaux, « Internet Explorer », « JavaScript », « CSS ») à `doublons._COMMUNS`.
+- **nouveau (17/12 matin)** — **Carte À venir faussée par l'article d'un autre événement** (erreur de fond, corrigée) :
+  un article sur Squadron 42 a changé la date de The Duskbloods et **envoyé une fausse alerte « reporté »** aux
+  téléphones qui suivaient la carte. Garde-fou gratuit ajouté ce matin (nom propre de la carte exigé dans l'article).
+  Rien à décider ; si un cas revient, idée : ne pas envoyer d'alerte « reporté » quand la nouvelle date est
+  exactement celle d'une autre carte de la liste.
+- **nouveau (17/12 matin)** — **Fiche sans limites** (benzonitrile ; 2e cas sur les 4 derniers passages, après le canon
+  du 14/12) : la source donnait des limites (signal faible, autres noyaux à vérifier) mais le texte de l'agent était un
+  résumé payant de 2 900 caractères. Idée gratuite (programme) : alerte au relecteur quand le bloc « limites » manque.
 - **nouveau (16/12 soir)** — **Phrase « non précisé » du programme fausse pour un produit déjà vendu** : fiche Galleri :
   le programme a ajouté « Aucune date ni aucun pays de disponibilité n'est annoncé » alors que le test est vendu aux
   États-Unis depuis 2021 (les sources de l'agent, FDA et Science News, ne le disaient pas clairement). Corrigé en texte.

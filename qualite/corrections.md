@@ -326,3 +326,12 @@ refusé à la tâche ce soir (voir propositions).
 | Phrase identique dans plusieurs fiches impossible à corriger dans une seule (« Aucune date ni aucun pays de disponibilité n'est annoncé. » : 6 fiches, fausse seulement pour Galleri) | `corriger_cartes.py` : champ `id` facultatif dans `corrections_texte.json` → seule la fiche ou carte visée est corrigée | ce soir : seule la fiche Galleri corrigée (+) |
 | Titre simplifié qui change le sens (correction `titres.py` de ce matin) | — | 1er passage : 0 titre simplifié, aucun titre faux (=, à suivre 3 passages) |
 
+## 17/12/2026 · matin (suivi automatique)
+
+| Défaut visé | Correction | Effet mesuré |
+|---|---|---|
+| Erreurs et passages flous des 4 fiches et de la carte The Duskbloods (TDP-43 : limite « pas chez des patients » fausse ; CGRP : phrase illogique, limites répétées, titre sans « souris » ; benzonitrile : « première fois » absente ; tempête : « arbres découverts en 2023 » faux, réponse sans réponse ; Duskbloods : date, statut et « Sur PC » d'un autre jeu) | 22 corrections via `corrections_texte.json`, appliquées par `corriger-cartes` (run 50005692788, 22 sur 22) | appliqué (22/22) |
+| Carte À venir modifiée par l'article d'un **autre** événement (Squadron 42 → The Duskbloods : date, statut, fausse alerte « reporté ») — 1er cas, mais erreur de fond envoyée aux téléphones | `a_venir.py` : garde-fou gratuit `_meme_sujet` — au moins un nom propre du titre de la carte (5 premières lettres, sans accent ; noms français traduits ignorés) doit figurer dans l'article, sinon carte inchangée. Essai sur les 76 cartes : aucun blocage à tort repéré. Aucune ligne de consigne. | à mesurer : lignes « ⚠ À venir : … ne nomme pas » et reports des 4 prochains journaux |
+| Champs d'une carte (date, statut, infos pratiques, sources) impossibles à réparer par `corrections_texte.json` | `corriger_cartes.py` : entrée `{"table": "upcoming_events", "id", "champs": {…}}`, liste fermée de champs | ce matin : 2 cartes réparées (+) |
+| Faux doublons du passage (effet de la correction du 13/12) | — | ce matin : 1 faux doublon dû à d'autres mots d'habillage (Bluesky, Facebook, Internet Explorer…) : correction du 13/12 insuffisante (−), voir propositions |
+
