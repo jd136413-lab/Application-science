@@ -87,7 +87,7 @@ def etat(t_video):
 
 
 # ----------------------------------------------------------------------------- dessin
-CX, CY, RC = 270, 432, 172       # centre et rayon du circuit (repère 540 × 960)
+CX, CY, RC = 270, 450, 158       # centre et rayon du circuit (repère 540 × 960) ; 17/12 : plus petit, sous le titre
 LARG = 34
 
 
@@ -118,7 +118,7 @@ def decor(s):
     return c
 
 
-def voiture(xm, v, freine=False, marquee=False, e=1.0):
+def voiture(xm, v, freine=False, marquee=False, e=RC / 172):
     """Petite voiture vue du dessus à la position xm (m) sur le circuit (sens des aiguilles d'une montre)."""
     a = xm / CIRC * 2 * math.pi - math.pi / 2
     px, py = CX + RC * math.cos(a), CY + RC * math.sin(a)
@@ -138,7 +138,7 @@ def voiture(xm, v, freine=False, marquee=False, e=1.0):
     return c
 
 
-def voitures(t, marquer=False, e=1.0):
+def voitures(t, marquer=False, e=RC / 172):
     x, v, fr = etat(t)
     c = ""
     for i in range(NB):
@@ -202,7 +202,7 @@ def p1(s, D):
     c += cv
     hud = etiq(270, 700, T["n"], s, 0.0, "#fff", 20)
     c += mascotte(270, CY + 80, 0.36, s, regard=(0, -1), humeur="surpris")
-    return fond_ciel(s) + camera(c, mix(1.06, 1.0, sortie(prog(s, 0, 1.2))), CX, CY) + hud + fin()
+    return fond_ciel(s) + camera(c, mix(1.03, 1.0, sortie(prog(s, 0, 1.2))), CX, CY) + hud + fin()
 
 
 def p2(s, D):
@@ -269,7 +269,8 @@ def p6(s, D):
     c = decor(s)
     cv, x, v = voitures(t)
     c += cv
-    c += groupe(gros(0, 0, T["distance"], 30, JAUNE), CX, CY, pop(s, 0.15, 0.4))
+    eff = 1 - prog(s, max(1.0, D - QUEUE_BANDEAU) - 0.1, max(1.0, D - QUEUE_BANDEAU) + 0.25)   # 17/12 : effacé avant le bandeau
+    c += groupe(gros(0, 0, T["distance"], 30, JAUNE), CX, CY, pop(s, 0.15, 0.4), opacite=eff)
     c, Dv = avec_bandeau(c, s, D)
     return fond_ciel(s) + c + fin()
 
