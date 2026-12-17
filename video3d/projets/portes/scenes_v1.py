@@ -122,7 +122,7 @@ def p1(s, D):
     """« Une voiture, deux chèvres. Tu choisis la porte un. »"""
     c = plateau(s)
     # coup d'œil derrière les portes pendant la première seconde (on montre l'enjeu), puis elles se ferment
-    ouv = 1 - lisse(prog(s, 0.9, 1.4))
+    ouv = 1 - lisse(prog(s, D * 0.40, D * 0.50))      # 17/12 : ouvertes jusqu'à « deux chèvres »
     derriere = (chevre(PORTES_X[0], Y_PORTE + 60, 0.9), auto(PORTES_X[1], Y_PORTE + 70, 0.95), chevre(PORTES_X[2], Y_PORTE + 60, 0.9))
     for i in range(3):
         c += porte(i, ouv, derriere[i])
@@ -147,11 +147,11 @@ def p2(s, D):
     return c + fin()
 
 
-def compteurs(s, avance):
+def compteurs(s, avance, entete=True):
     """Deux barres qui montent avec le vrai résultat des parties jouées."""
     n = max(1, int(round(avance * len(PARTIES))))
     g, ch = PARTIES[n - 1]
-    c = gros(270, 175, f"{n} {T['parties']}", 34, "#fff")
+    c = gros(270, 175, f"{n} {T['parties']}", 34, "#fff") if entete else ""
     base, hmax = 520, 280
     for x, val, coul, nom in ((165, g, "#3d7bff", T["garder"]), (375, ch, "#ff5a8a", T["changer"])):
         h = hmax * val / 700
@@ -172,11 +172,12 @@ def p3(s, D):
 def p4(s, D):
     """« Changer gagne deux fois sur trois ! »"""
     c = plateau(s)
-    c += compteurs(s, 0.55 + 0.45 * sortie(prog(s, 0, D * 0.5)))
     k = pop(s, D * 0.45, 0.4)
-    c += groupe(f'<rect x="-150" y="-36" width="300" height="72" rx="20" fill="#ff5a8a" stroke="#fff" stroke-width="4"/>'
-                + gros(0, 14, T["deux_tiers"], 34, "#fff"), 375, 640, k * zoom_coup(s, D * 0.45, 0.1))
-    c += eclat(s, D * 0.45, 375, 640, 160, "#ffd84a")
+    # 17/12 : le badge prend la place de l'en-tête « 1000 parties » (plus bas, il passait sur les sous-titres)
+    c += compteurs(s, 0.55 + 0.45 * sortie(prog(s, 0, D * 0.5)), entete=(k < 0.05))
+    c += groupe(f'<rect x="-130" y="-29" width="260" height="58" rx="18" fill="#ff5a8a" stroke="#fff" stroke-width="4"/>'
+                + gros(0, 11, T["deux_tiers"], 30, "#fff"), 270, 162, k * zoom_coup(s, D * 0.45, 0.1))
+    c += eclat(s, D * 0.45, 270, 162, 160, "#ffd84a")
     return c + fin()
 
 
@@ -205,18 +206,20 @@ def p5(s, D):
 def p6(s, D):
     """« En 1990, près de mille docteurs ont écrit que c'était faux. Et toi ? » puis le bandeau."""
     c = plateau(s)
+    Dv0 = max(1.0, D - QUEUE_BANDEAU)
+    eff = 1 - prog(s, Dv0 - 0.1, Dv0 + 0.25)             # 17/12 : tout s'efface avant le bandeau
     r = random.Random(7)
     for k in range(70):                                   # pluie de lettres
         x0, v, t0 = r.uniform(-20, 560), r.uniform(160, 300), r.uniform(-0.5, 2.0)
         y = (s - t0) * v - 40
-        if -40 < y < 980:
+        if -40 < y < 980 and eff > 0:
             rot = r.uniform(-30, 30) + 40 * math.sin(s * 2 + k)
             c += (f'<g transform="translate({x0:.1f},{y:.1f}) rotate({rot:.1f})"><rect x="-16" y="-11" width="32" height="22" '
                   'fill="#fff" stroke="#c8c8d8" stroke-width="1.5"/><path d="M-16 -11 L 0 2 L 16 -11" fill="none" '
                   'stroke="#c8c8d8" stroke-width="1.5"/></g>')
     c += groupe(f'<rect x="-210" y="-40" width="420" height="80" rx="20" fill="#0b0e26" opacity="0.85"/>'
-                + gros(0, 12, T["lettres"], 24, "#fff"), 270, 300, pop(s, 0.2, 0.4))
-    c += groupe(gros(0, 0, T["et_toi"], 52, JAUNE), 270, 430, pop(s, D * 0.45, 0.4))
+                + gros(0, 12, T["lettres"], 24, "#fff"), 270, 300, pop(s, 0.2, 0.4), opacite=eff)
+    c += groupe(gros(0, 0, T["et_toi"], 52, JAUNE), 270, 430, pop(s, D * 0.45, 0.4), opacite=eff)
     c += nova_candidat(s, 72, 905, humeur="content")
     c, Dv = avec_bandeau(c, s, D)
     return c + fin()
