@@ -1,0 +1,522 @@
+{
+ "ips": 30,
+ "plans": [
+  {
+   "id": "p1",
+   "debut_s": 0.0,
+   "images": 137,
+   "debut_image": 0,
+   "rendu": 146
+  },
+  {
+   "id": "p2",
+   "debut_s": 4.56,
+   "images": 174,
+   "debut_image": 137,
+   "rendu": 183
+  },
+  {
+   "id": "p3",
+   "debut_s": 10.36,
+   "images": 134,
+   "debut_image": 311,
+   "rendu": 143
+  },
+  {
+   "id": "p4",
+   "debut_s": 14.84,
+   "images": 117,
+   "debut_image": 445,
+   "rendu": 126
+  },
+  {
+   "id": "p5",
+   "debut_s": 18.74,
+   "images": 134,
+   "debut_image": 562,
+   "rendu": 143
+  },
+  {
+   "id": "p6",
+   "debut_s": 23.2,
+   "images": 128,
+   "debut_image": 696,
+   "rendu": 137
+  }
+ ],
+ "mots": [
+  {
+   "plan": "p1",
+   "mot": "Trois",
+   "debut": 0.0,
+   "fin": 0.82,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "billes.",
+   "debut": 0.82,
+   "fin": 1.66,
+   "sur": false
+  },
+  {
+   "plan": "p1",
+   "mot": "Même",
+   "debut": 1.66,
+   "fin": 1.9,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "départ,",
+   "debut": 1.9,
+   "fin": 2.26,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "même",
+   "debut": 2.94,
+   "fin": 3.04,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "arrivée.",
+   "debut": 3.04,
+   "fin": 3.92,
+   "sur": false
+  },
+  {
+   "plan": "p1",
+   "mot": "Laquelle",
+   "debut": 3.92,
+   "fin": 4.28,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "gagne ?",
+   "debut": 4.28,
+   "fin": 4.64,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "Partez !",
+   "debut": 4.64,
+   "fin": 6.2,
+   "sur": false
+  },
+  {
+   "plan": "p2",
+   "mot": "La",
+   "debut": 6.2,
+   "fin": 6.62,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "droite",
+   "debut": 6.62,
+   "fin": 6.88,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "démarre",
+   "debut": 6.88,
+   "fin": 7.44,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "doucement",
+   "debut": 7.44,
+   "fin": 7.94,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "la",
+   "debut": 8.56,
+   "fin": 8.82,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "plongée",
+   "debut": 8.82,
+   "fin": 9.26,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "fonce",
+   "debut": 9.26,
+   "fin": 9.96,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "et",
+   "debut": 9.96,
+   "fin": 10.44,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "c'est",
+   "debut": 10.44,
+   "fin": 11.28,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "la",
+   "debut": 11.28,
+   "fin": 11.44,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "courbe !",
+   "debut": 11.44,
+   "fin": 12.5,
+   "sur": false
+  },
+  {
+   "plan": "p3",
+   "mot": "Pourtant,",
+   "debut": 12.5,
+   "fin": 12.96,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "elle",
+   "debut": 13.2,
+   "fin": 13.32,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "est",
+   "debut": 13.32,
+   "fin": 13.4,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "plus",
+   "debut": 13.4,
+   "fin": 13.58,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "longue",
+   "debut": 13.58,
+   "fin": 13.82,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "que",
+   "debut": 13.82,
+   "fin": 14.0,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "la",
+   "debut": 14.0,
+   "fin": 14.12,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "droite.",
+   "debut": 14.12,
+   "fin": 14.42,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "Elle",
+   "debut": 14.92,
+   "fin": 15.26,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "plonge",
+   "debut": 15.26,
+   "fin": 15.74,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "tout",
+   "debut": 15.74,
+   "fin": 16.0,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "de",
+   "debut": 16.0,
+   "fin": 16.08,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "suite,",
+   "debut": 16.08,
+   "fin": 16.3,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "alors",
+   "debut": 16.74,
+   "fin": 16.94,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "la",
+   "debut": 16.94,
+   "fin": 17.24,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "bille",
+   "debut": 17.24,
+   "fin": 17.4,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "prend",
+   "debut": 17.4,
+   "fin": 17.6,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "de",
+   "debut": 17.6,
+   "fin": 17.7,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "la",
+   "debut": 17.7,
+   "fin": 17.76,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "vitesse",
+   "debut": 17.76,
+   "fin": 17.98,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "plus",
+   "debut": 17.98,
+   "fin": 18.18,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "tôt.",
+   "debut": 18.18,
+   "fin": 18.4,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "Et",
+   "debut": 18.82,
+   "fin": 19.06,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "le",
+   "debut": 19.06,
+   "fin": 19.16,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "plus",
+   "debut": 19.16,
+   "fin": 19.38,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "fou :",
+   "debut": 19.38,
+   "fin": 19.58,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "sur",
+   "debut": 20.08,
+   "fin": 20.2,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "cette",
+   "debut": 20.2,
+   "fin": 20.42,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "courbe,",
+   "debut": 20.42,
+   "fin": 20.76,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "lâche",
+   "debut": 21.06,
+   "fin": 21.28,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "trois",
+   "debut": 21.28,
+   "fin": 21.56,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "billes",
+   "debut": 21.56,
+   "fin": 21.78,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "de",
+   "debut": 21.78,
+   "fin": 21.94,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "hauteurs",
+   "debut": 21.94,
+   "fin": 22.504,
+   "sur": false
+  },
+  {
+   "plan": "p5",
+   "mot": "différentes",
+   "debut": 22.504,
+   "fin": 23.28,
+   "sur": false
+  },
+  {
+   "plan": "p6",
+   "mot": "elles",
+   "debut": 23.28,
+   "fin": 23.5,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "arrivent",
+   "debut": 23.5,
+   "fin": 23.92,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "toutes",
+   "debut": 23.92,
+   "fin": 24.24,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "en",
+   "debut": 24.24,
+   "fin": 24.6,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "même",
+   "debut": 24.6,
+   "fin": 24.72,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "temps.",
+   "debut": 24.72,
+   "fin": 24.92,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "Alors,",
+   "debut": 25.34,
+   "fin": 25.58,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "tu",
+   "debut": 26.06,
+   "fin": 26.2,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "avais",
+   "debut": 26.2,
+   "fin": 26.32,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "parié",
+   "debut": 26.32,
+   "fin": 26.56,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "sur",
+   "debut": 26.56,
+   "fin": 26.68,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "laquelle ?",
+   "debut": 26.68,
+   "fin": 26.88,
+   "sur": true
+  }
+ ],
+ "total_images": 824,
+ "carton_s": 0.0,
+ "marge": 9,
+ "voix_s": 26.88
+}
