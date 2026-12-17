@@ -164,9 +164,27 @@ def corriger_textes() -> int:
                 c["fait"] = True
         if not c.get("fait"):
             print(f"· introuvable : « {c['avant'][:60]} »")
+    # 17/12 (suivi qualité, carte Duskbloods déplacée au 30/06 par un article sur un autre jeu) :
+    # {"table": "upcoming_events", "id": "<id>", "champs": {"event_date": …}, "fait": false} répare les champs
+    # d'une carte que le texte ne couvre pas (date, statut, infos pratiques, sources). Liste fermée de champs.
+    for c in [c for c in entrees if not c.get("fait") and c.get("champs") and c.get("id")]:
+        maj = {k: v for k, v in c["champs"].items() if k in CHAMPS_REPARABLES.get(c.get("table"), ())}
+        if not maj:
+            continue
+        p = requests.patch(os.environ["SUPABASE_URL"].rstrip("/") + f"/rest/v1/{c['table']}",
+                           headers=dict(ENTETES, Prefer="return=minimal"), timeout=30,
+                           params={"id": f"eq.{c['id']}"}, json=maj)
+        print(f"{'✔' if p.status_code < 300 else '✖ ' + str(p.status_code)} champs réparés {c['id'][:8]} : {', '.join(maj)}")
+        if p.status_code < 300:
+            c["fait"] = True
+            faites += 1
     json.dump(entrees, open(FICHIER_TEXTES, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"{faites} correction(s) de texte appliquée(s).")
     return faites
+
+
+CHAMPS_REPARABLES = {"upcoming_events": ("event_date", "previous_date", "precision", "statut", "statut_raison",
+                                         "pratique", "autres_sources", "lieu")}
 
 
 # 02/12 (Maxime) : doublons à fusionner. qualite/fusions.json, entrées :
