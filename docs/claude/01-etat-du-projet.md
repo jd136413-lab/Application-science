@@ -16,6 +16,7 @@
 | Stratégie 2027 (Docs) | https://claude.ai/artifact/XPyyFiQwxrAE24ajjQpEXe |
 | Modèle vues → installations → revenus (Sheets) | https://claude.ai/artifact/JUM4sKA4LSWsPr7QK1djbz |
 | Plan « de la vidéo à l'installation » (Docs) | https://claude.ai/artifact/JcghcFY1m6UrsG8p8NV78V |
+| Étude « faire beaucoup plus de vues » (Docs, 17/12) | https://claude.ai/artifact/WiJ4uPLdMCSp5W2z8kqmmb |
 | Messages aux testeurs (Docs) | https://claude.ai/artifact/4fNwkqdmNQTvJJ8BdqgLQi |
 | Carte des sources | https://claude.ai/artifact/HmV9GQztG8Eh8qkmc2kXwi |
 

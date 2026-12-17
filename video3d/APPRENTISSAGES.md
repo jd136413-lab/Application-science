@@ -3,6 +3,20 @@
 Demandé par Maxime le 07/12/2026 : « à chaque fois que tu progresses dans la réalisation de vidéo, tu le notes pour
 mieux l'utiliser ensuite ». À relire AVANT chaque nouvelle vidéo, avec `CONSIGNES.md`. Le plus récent en haut.
 
+## 17/12/2026 — Diagnostic chiffré : les 3 premières secondes décident (étude « faire beaucoup plus de vues »)
+- **Relevé Metricool (5 vidéos du 07 au 16/12)** : TikTok ≈ 200-250 vues pour TOUTES (test initial jamais réussi),
+  temps moyen regardé 5-12 s pour des vidéos de 44-58 s, presque personne jusqu'au bout, 0 partage.
+- **Instagram, % qui zappent en 3 s** = le meilleur indicateur : tardigrade 23 % → 1 345 vues ; arbres 35 % → 1 268 ;
+  Géminides 62 % → 144 ; Mercure 61 % → 24 ; quasi-lune 72 % → 26. Écart × 50 pour la même qualité de fabrication.
+- **Les gagnantes** : première image étonnante sans le son (animal qui devient verre, forêt contre galaxie).
+  **Les perdantes** : actualité spatiale, planète sur fond bleu nuit, noms propres et dates (« on dirait un cours »).
+- **Pièges vus** : image 0 souvent vide (titre à 0,5 s) ; signature NovaSTEM dès la 1re image (air de pub) ; même
+  fond bleu nuit partout ; réponse donnée à 5 s puis 50 s d'explication (arbres) ; bandeau final de 3 s qui casse la boucle.
+- **Pistes proposées à Maxime (pas encore validées)** : 15-25 s qui bouclent, réponse à la fin ; format « Devine ! »
+  (choix à l'écran + compte à rebours) ; série « Qui gagne ? » = physique simulée avec le moteur maison (billes,
+  pendules, Galton), sans image IA ; titres écrits comme des recherches. Contrainte de Maxime : **tout reste gratuit**.
+- Étude complète (Claude Docs, privée) : https://claude.ai/artifact/WiJ4uPLdMCSp5W2z8kqmmb
+
 ## 11/12 (soir) — Le fond avant la forme : test de 3 formats (avis de Maxime sur la vidéo astéroïde)
 - **Diagnostic de Maxime** : le graphisme et la voix vont, mais le *contenu* était trop pauvre. La vidéo racontait une
   actu sans chute : on reste sur sa faim. Une vidéo courte a besoin d'une **récompense finale**, une révélation qui
