@@ -2837,5 +2837,275 @@
    ]
   },
   "fait": true
+ },
+ {
+  "date": "2026-12-17",
+  "table": "advances",
+  "id": "134d03dd-f4ac-4cb3-98af-8b3fd14af6d8",
+  "raison": "Electrek (17/12) + Clubic, PC Welt, Mondial de l'Auto (1 604 ch) : titre maladroit",
+  "avant": "Voitures : une Denza Z bat le record de Nürburgring pour voiture de série électrique",
+  "apres": "Voitures : une Denza Z bat le record du Nürburgring des électriques de série",
+  "fait": false
+ },
+ {
+  "date": "2026-12-17",
+  "table": "advances",
+  "id": "134d03dd-f4ac-4cb3-98af-8b3fd14af6d8",
+  "raison": "Electrek (17/12) + Clubic, PC Welt, Mondial de l'Auto (1 604 ch) : le temps du tour et les dates manquaient",
+  "avant": "La Denza Z de BYD a bouclé le circuit allemand du Nürburgring, réputé exigeant, en un temps record pour une voiture de série électrique.",
+  "apres": "La Denza Z Racing de BYD a bouclé la boucle Nord du Nürburgring, en Allemagne, en 6 min 50,964 s : un record pour une voiture électrique de série. Le tour date du 23 septembre ; le circuit l'a validé le 17 décembre.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-17",
+  "table": "advances",
+  "id": "134d03dd-f4ac-4cb3-98af-8b3fd14af6d8",
+  "raison": "Electrek (17/12) + Clubic, PC Welt, Mondial de l'Auto (1 604 ch) : 1 582 hp (chevaux anglais) = 1 604 ch",
+  "avant": "1 582 ch",
+  "apres": "1 604 ch",
+  "fait": false
+ },
+ {
+  "date": "2026-12-17",
+  "table": "advances",
+  "id": "134d03dd-f4ac-4cb3-98af-8b3fd14af6d8",
+  "raison": "1,18 million de yuans ≈ 161 000 € (1 € ≈ 7,31 yuans fin novembre 2026)",
+  "avant": "1,18 million de yuans (environ 140 000 €)",
+  "apres": "1,18 million de yuans (environ 160 000 €)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-17",
+  "table": "advances",
+  "id": "134d03dd-f4ac-4cb3-98af-8b3fd14af6d8",
+  "raison": "Electrek (17/12) + Clubic, PC Welt, Mondial de l'Auto (1 604 ch) : temps de la Porsche et baisse du record",
+  "avant": "Le titre appartenait en avril à la Porsche Taycan Turbo GT, équipée du kit Manthey.",
+  "apres": "Depuis avril, le record appartenait à la Porsche Taycan Turbo GT équipée du kit Manthey (6 min 55,5 s). En un an et demi, il a baissé de 14 s.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-17",
+  "table": "advances",
+  "id": "134d03dd-f4ac-4cb3-98af-8b3fd14af6d8",
+  "raison": "Electrek (17/12) + Clubic, PC Welt, Mondial de l'Auto (1 604 ch) : phrase floue",
+  "avant": "Le Nürburgring a confirmé le temps après coup, le tour ayant été effectué plus tôt.",
+  "apres": "Le circuit du Nürburgring a validé le temps et publié la vidéo complète du tour.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-17",
+  "table": "advances",
+  "id": "134d03dd-f4ac-4cb3-98af-8b3fd14af6d8",
+  "raison": "Electrek (17/12) + Clubic, PC Welt, Mondial de l'Auto (1 604 ch) : mph retiré, lieu précisé",
+  "avant": "a roulé et atteint plus de 330 km/h (209 mph).",
+  "apres": "était au volant : il a dépassé 330 km/h sur la longue ligne droite du circuit.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-17",
+  "table": "advances",
+  "id": "134d03dd-f4ac-4cb3-98af-8b3fd14af6d8",
+  "raison": "Electrek (17/12) + Clubic, PC Welt, Mondial de l'Auto (1 604 ch) : la limite n'en était pas une (politique américaine)",
+  "avant": "Aux États-Unis, la voiture n'est pas vendue, et le Congrès veut prolonger cette interdiction.",
+  "apres": "C'est un record des voitures de série : le record absolu des électriques reste à une voiture de course, la Volkswagen ID.R (6 min 05 s). La Z Racing est la version piste du modèle, pas la Denza Z de tous les jours.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-17",
+  "table": "advances",
+  "id": "32a12299-3f63-4113-9121-3097bc0eb4a0",
+  "raison": "InsideEVs (16/12) + Reuters via The Star (09/12) : système supervisé, accès réservé au programme d'essai",
+  "avant": "Rivian commence à proposer Point to Point, une aide qui conduit seule vers une destination choisie. Le logiciel s'adresse d'abord à certains propriétaires de Californie et de Floride.",
+  "apres": "Rivian commence à proposer Point to Point, une aide à la conduite qui mène la voiture jusqu'à une destination choisie, sous la surveillance du conducteur. Elle arrive d'abord chez quelques propriétaires inscrits à son programme d'essai, en Californie et en Floride.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-17",
+  "table": "advances",
+  "id": "32a12299-3f63-4113-9121-3097bc0eb4a0",
+  "raison": "InsideEVs (16/12) + Reuters via The Star (09/12) : FAUX, Mercedes n'est pas américain (« seuls constructeurs aux États-Unis »)",
+  "avant": "Rivian rejoint Mercedes comme seul autre constructeur américain à déployer un concurrent du logiciel de Tesla. Il ne démarre pas depuis un parking, contrairement à celui de Tesla.",
+  "apres": "Aux États-Unis, Rivian et Mercedes sont les seuls constructeurs à commencer à proposer à leurs clients un rival du système de Tesla (Full Self-Driving supervisé). Celui de Rivian en fait moins : il ne peut pas partir d'un parking, il lui faut d'abord une vraie route.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-17",
+  "table": "advances",
+  "id": "32a12299-3f63-4113-9121-3097bc0eb4a0",
+  "raison": "InsideEVs (16/12) + Reuters via The Star (09/12) : question trompeuse (« seule » alors que le conducteur surveille)",
+  "avant": "Comment la voiture conduit-elle seule jusqu'à destination ?",
+  "apres": "Comment fonctionne cette aide à la conduite ?",
+  "fait": false
+ },
+ {
+  "date": "2026-12-17",
+  "table": "advances",
+  "id": "32a12299-3f63-4113-9121-3097bc0eb4a0",
+  "raison": "InsideEVs (16/12) + Reuters via The Star (09/12) : essai précisé",
+  "avant": "Un journaliste l'a essayé brièvement et le juge fluide, mais le système reste prudent et des erreurs ont été relevées.",
+  "apres": "Un journaliste d'InsideEVs l'a essayé 15 minutes : il le juge fluide, mais le système reste très prudent, et lui comme d'autres essayeurs ont relevé des erreurs.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-17",
+  "table": "advances",
+  "id": "32a12299-3f63-4113-9121-3097bc0eb4a0",
+  "raison": "InsideEVs (16/12) + Reuters via The Star (09/12) : la limite était un projet ; vraie limite = accès réservé",
+  "avant": "Rivian prévoit de l'ouvrir à tous les modèles compatibles d'ici mi-2027.",
+  "apres": "Accès encore très limité : Rivian ne prévoit de l'ouvrir à toutes ses voitures compatibles (construites depuis 2025, avec l'abonnement) que d'ici mi-2027.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-17",
+  "table": "advances",
+  "id": "3afdd90f-e31c-47ed-8c22-b673c2184dd2",
+  "raison": "Institut Max-Planck (communiqué du 24/06/2026) + National Geographic : Nature Communications, 23/06/2026 : étude de juin 2026 republiée en décembre, « première » à dire",
+  "avant": "Les parois peuvent donc conserver des indices sur les personnes venues dans ces lieux.",
+  "apres": "C'est la première preuve que l'ADN humain peut se conserver des milliers d'années sur une paroi. L'étude (Institut Max-Planck, Leipzig) est parue en juin 2026 dans Nature Communications.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-17",
+  "table": "advances",
+  "id": "3afdd90f-e31c-47ed-8c22-b673c2184dd2",
+  "raison": "Institut Max-Planck (communiqué du 24/06/2026) + National Geographic : Nature Communications, 23/06/2026 : phrase vide remplacée par la méthode",
+  "avant": "Les analyses ont séparé les signatures génétiques de chaque échantillon.",
+  "apres": "L'équipe a lu l'ADN des mitochondries, de petites usines à énergie présentes en nombreux exemplaires dans chaque cellule : c'est utile pour un ADN ancien et abîmé.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-17",
+  "table": "advances",
+  "id": "3afdd90f-e31c-47ed-8c22-b673c2184dd2",
+  "raison": "Institut Max-Planck (communiqué du 24/06/2026) + National Geographic : Nature Communications, 23/06/2026 : la source dit « peut-être »",
+  "avant": "probablement apporté par l'eau ou les sédiments",
+  "apres": "peut-être apporté par l'eau ou les sédiments",
+  "fait": false
+ },
+ {
+  "date": "2026-12-17",
+  "table": "advances",
+  "id": "3afdd90f-e31c-47ed-8c22-b673c2184dd2",
+  "raison": "Institut Max-Planck (communiqué du 24/06/2026) + National Geographic : Nature Communications, 23/06/2026 : phrase floue",
+  "avant": "Les parois sans peinture, prélevées comme témoins négatifs, ont donné les résultats les plus inattendus.",
+  "apres": "Surprise : 4 des 5 échantillons positifs venaient de parois sans peinture, prélevées au départ seulement pour comparer.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-17",
+  "table": "advances",
+  "id": "3afdd90f-e31c-47ed-8c22-b673c2184dd2",
+  "raison": "Institut Max-Planck (communiqué du 24/06/2026) + National Geographic : Nature Communications, 23/06/2026 : la réponse ne répondait pas à la question",
+  "avant": "Comment distinguer l'ADN humain de celui des animaux ?",
+  "apres": "Comment sait-on que des humains ont laissé cet ADN ?",
+  "fait": false
+ },
+ {
+  "date": "2026-12-17",
+  "table": "advances",
+  "id": "3afdd90f-e31c-47ed-8c22-b673c2184dd2",
+  "raison": "Institut Max-Planck (communiqué du 24/06/2026) + National Geographic : Nature Communications, 23/06/2026 : 5e échantillon",
+  "avant": "Trois échantillons contenaient surtout de l'ADN féminin, un surtout masculin.",
+  "apres": "Trois échantillons contenaient surtout de l'ADN féminin, un surtout masculin ; le sexe du cinquième n'a pas pu être déterminé.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-17",
+  "table": "advances",
+  "id": "3afdd90f-e31c-47ed-8c22-b673c2184dd2",
+  "raison": "Institut Max-Planck (communiqué du 24/06/2026) + National Geographic : Nature Communications, 23/06/2026 : seuls 2 échantillons de Covarón analysés, jargon",
+  "avant": "Les analyses nucléaires rattachent ces individus aux chasseurs-cueilleurs de l'Ouest, installés en Europe avant la généralisation de l'agriculture.",
+  "apres": "L'ADN du noyau des cellules, lu sur deux échantillons de la grotte de Covarón (nord de l'Espagne), rattache ces personnes aux « chasseurs-cueilleurs de l'Ouest », qui vivaient en Europe avant que l'agriculture ne se répande.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-17",
+  "table": "advances",
+  "id": "3afdd90f-e31c-47ed-8c22-b673c2184dd2",
+  "raison": "Institut Max-Planck (communiqué du 24/06/2026) + National Geographic : Nature Communications, 23/06/2026 : cause complète",
+  "avant": "probablement à cause d'une contamination moderne.",
+  "apres": "sans doute parce qu'il a été manipulé pendant des décennies (ADN moderne) et que très peu de matière a été prélevée.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-17",
+  "table": "advances",
+  "id": "490cbac2-1f74-4310-8463-e6912d4f524c",
+  "raison": "Les Numériques + article (arXiv 2611.08719, Astronomy & Astrophysics) : titre ambigu",
+  "avant": "Astronomie : un signal radio capté près d’une étoile voisine, peut-être une planète",
+  "apres": "Astronomie : un signal radio inédit capté autour d'une étoile voisine",
+  "fait": false
+ },
+ {
+  "date": "2026-12-17",
+  "table": "advances",
+  "id": "490cbac2-1f74-4310-8463-e6912d4f524c",
+  "raison": "Les Numériques + article (arXiv 2611.08719, Astronomy & Astrophysics) : nom de l'étoile, distance, revue",
+  "avant": "Le réseau européen LOFAR a capté autour d'une étoile voisine une émission radio inédite, peut-être l'empreinte magnétique d'une exoplanète. L'étude a été publiée le 16 décembre 2026.",
+  "apres": "Le réseau de radiotélescopes européen LOFAR a capté autour de l'étoile GJ 725A, à 11,5 années-lumière, une émission radio inédite : peut-être l'empreinte magnétique d'une planète. L'étude (CNRS, Observatoire de Paris) est parue le 16 décembre 2026 dans Astronomy & Astrophysics.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-17",
+  "table": "advances",
+  "id": "490cbac2-1f74-4310-8463-e6912d4f524c",
+  "raison": "Les Numériques + article (arXiv 2611.08719, Astronomy & Astrophysics) : « 30 étoiles » n'est pas un rang ; distance 3,53 pc = 11,5 années-lumière",
+  "avant": "30 étoiles",
+  "apres": "11,5 années-lumière",
+  "fait": false
+ },
+ {
+  "date": "2026-12-17",
+  "table": "advances",
+  "id": "490cbac2-1f74-4310-8463-e6912d4f524c",
+  "raison": "Les Numériques + article (arXiv 2611.08719, Astronomy & Astrophysics) : chiffre réécrit",
+  "avant": "Rang de GJ 725A, parmi les plus proches du Système solaire",
+  "apres": "Distance de GJ 725A, une des 30 étoiles les plus proches du Soleil",
+  "fait": false
+ },
+ {
+  "date": "2026-12-17",
+  "table": "advances",
+  "id": "490cbac2-1f74-4310-8463-e6912d4f524c",
+  "raison": "Les Numériques + article (arXiv 2611.08719, Astronomy & Astrophysics) : phrase incompréhensible",
+  "avant": "Les chercheurs ont relié le signal aux mouvements de l'étoile, qui correspondaient parfaitement.",
+  "apres": "Le signal ne collait à aucune source connue, jusqu'à ce que l'équipe tienne compte du déplacement de l'étoile dans le ciel : il correspondait alors parfaitement à GJ 725A.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-17",
+  "table": "advances",
+  "id": "490cbac2-1f74-4310-8463-e6912d4f524c",
+  "raison": "Les Numériques + article (arXiv 2611.08719, Astronomy & Astrophysics) : indices précisés",
+  "avant": "Il évoque un maser, l'équivalent du laser pour les ondes radio.",
+  "apres": "Par sa puissance, sa fréquence et sa polarisation, il ressemble à un maser, l'équivalent du laser pour les ondes radio.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-17",
+  "table": "advances",
+  "id": "490cbac2-1f74-4310-8463-e6912d4f524c",
+  "raison": "Les Numériques + article (arXiv 2611.08719, Astronomy & Astrophysics) : phrase illogique",
+  "avant": "Or l'étoile, une naine rouge, est calme et connaît rarement ses éruptions habituelles.",
+  "apres": "Or GJ 725A, une petite étoile rouge (naine rouge) qui tourne lentement, est calme : elle a rarement les éruptions fréquentes chez ce type d'étoile.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-17",
+  "table": "advances",
+  "id": "490cbac2-1f74-4310-8463-e6912d4f524c",
+  "raison": "Les Numériques + article (arXiv 2611.08719, Astronomy & Astrophysics) : masse minimale 2,8 Terres, période expliquée, autres pistes",
+  "avant": "La piste privilégiée est une interaction magnétique entre l'étoile et GJ 725Ab, planète d'environ trois fois la masse de la Terre. Une réapparition calée sur 11,2 jours la soutiendrait.",
+  "apres": "Piste privilégiée : une interaction magnétique entre l'étoile et sa seule planète connue, GJ 725Ab, au moins 2,8 fois plus massive que la Terre, qui en fait le tour en 11,2 jours. Si le signal revenait tous les 11,2 jours, cette piste serait confortée. Deux autres restent possibles : une planète géante encore inconnue, ou un sursaut de l'étoile elle-même.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-17",
+  "table": "advances",
+  "id": "490cbac2-1f74-4310-8463-e6912d4f524c",
+  "raison": "Les Numériques + article (arXiv 2611.08719, Astronomy & Astrophysics) : vraie limite (une seule détection d'1 h, le 11/12/2020)",
+  "avant": "Le signal doit être revu pour confirmer l'origine de l'énergie.",
+  "apres": "Le signal n'a été capté qu'une fois, pendant une heure, le 11 décembre 2020 ; il avait disparu trois jours plus tard. Tant qu'il n'est pas revu, son origine reste inconnue.",
+  "fait": false
  }
 ]
