@@ -219,7 +219,7 @@ def p6(s, D):
                   'stroke="#c8c8d8" stroke-width="1.5"/></g>')
     c += groupe(f'<rect x="-210" y="-40" width="420" height="80" rx="20" fill="#0b0e26" opacity="0.85"/>'
                 + gros(0, 12, T["lettres"], 24, "#fff"), 270, 300, pop(s, 0.2, 0.4), opacite=eff)
-    c += groupe(gros(0, 0, T["et_toi"], 52, JAUNE), 270, 430, pop(s, D * 0.45, 0.4), opacite=eff)
+    c += groupe(gros(0, 0, T["et_toi"], 52 if len(T["et_toi"]) <= 10 else 38, JAUNE), 270, 430, pop(s, D * 0.45, 0.4), opacite=eff)
     c += nova_candidat(s, 72, 905, humeur="content")
     c, Dv = avec_bandeau(c, s, D)
     return c + fin()
