@@ -16,7 +16,7 @@ from commun import IPS, camera, lumiere, mat_simple, monde, _noeuds
 
 NB, N0 = 15, 30
 ECART = 0.034                  # distance entre deux pendules le long de la poutre (m)
-R_BOULE = 0.0115
+R_BOULE = 0.0135
 Z_POUTRE = 0.20
 D_LACHER = 0.022               # tous lâchés du même plan : même écart sur le côté (comme les vrais montages)
 
@@ -92,9 +92,7 @@ def scene(n_images):
     long_poutre = (NB - 1) * ECART + 0.12
     # portique : une tige fine en métal (vue du dessus, elle ne cache pas les boules) + deux montants + socle blanc
     cylindre((-long_poutre / 2, 0, Z_POUTRE), (long_poutre / 2, 0, Z_POUTRE), 0.0032, metal, "Tige")
-    # la tige continue vers la caméra : le montant du bout le plus proche reste hors de l'image
-    cylindre((long_poutre / 2, 0, Z_POUTRE), (0.75, 0, Z_POUTRE), 0.0032, metal, "Tige2")
-    for xm in (-long_poutre / 2, 0.75):
+    for xm in (-long_poutre / 2, long_poutre / 2):
         cylindre((xm, 0, 0.0), (xm, 0, Z_POUTRE + 0.004), 0.006, metal, "Montant")
     bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 0.01))
     s = bpy.context.active_object
@@ -133,13 +131,24 @@ def scene(n_images):
     l2.rotation_euler = (math.radians(65), 0, math.radians(55))
     l3 = lumiere("Contre", "AREA", (0.2, 1.0, 1.2), 30, (1.0, 0.85, 0.7), taille=1.0)
     l3.rotation_euler = (math.radians(-45), 0, math.radians(175))
-    # caméra : au-dessus du bout de la poutre, qui regarde le long des pendules (la poutre monte dans l'image, les
-    # boules oscillent de gauche à droite : la vague se lit comme un serpent). Léger va-et-vient qui revient au départ.
-    c, vise = camera((0.50, 0.0, 0.46), (-0.04, 0.0, 0.10), focale=32)
-    for f in range(1, n_images + 1):
+    # caméra (17/12, après le brouillon) : vue plongeante de côté, tournée d'un quart de tour : la rangée occupe la
+    # hauteur de l'image, la tige passe à côté des boules (elle ne les cache plus) et la vague se lit en serpent.
+    import os as _os
+    from mathutils import Vector
+    P = [float(v) for v in _os.environ.get("CAMP", "-0.06,-0.378,0.835,-0.06,0.0,0.13,36,1").split(",")]
+    c, vise = camera(tuple(P[0:3]), tuple(P[3:6]), focale=P[6])
+    c.constraints.clear()
+    pos, dirv = Vector(P[0:3]), Vector(P[3:6]) - Vector(P[0:3])
+    c.rotation_mode = "QUATERNION"
+    q = dirv.to_track_quat("-Z", "X")
+    if P[7] < 0:                                  # demi-tour autour de l'axe de visée
+        from mathutils import Quaternion
+        q = q @ Quaternion((0, 0, 1), math.pi)
+    c.rotation_quaternion = q
+    for f in range(1, n_images + 1):              # léger rapprochement-éloignement qui revient au départ (boucle)
         t = t0 + (f - 1) / IPS
         u = 2 * math.pi * t / G
-        c.location = (0.50 - 0.03 * math.sin(u), 0.07 * math.sin(u), 0.46 + 0.02 * math.sin(2 * u))
+        c.location = pos + dirv.normalized() * (0.012 * (1 - math.cos(u)))
         c.keyframe_insert("location", frame=f)
     for o in bpy.data.objects:
         for fc in commun._courbes(o):
