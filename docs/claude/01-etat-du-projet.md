@@ -46,6 +46,9 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
 
 ## Dernières nouvelles
 
+- 17/12 (nuit) : vidéos de mars (nouveau format court, en boucle) choisies par Maxime : billes « qui gagne ? »,
+  bouchon fantôme, 3 portes (Monty Hall), pendules qui dansent. En fabrication (FR + EN), à lui envoyer pour
+  vérification avant toute programmation Metricool (16 publications libres en mars = 4 vidéos).
 - 16/12 (matin) : suivi qualité : 4 fiches vérifiées, 23 corrections (dont un titre faux « petite souris » pour une
   musaraigne) ; la relecture des titres garde désormais le titre d'origine si sa version « simplifiée » garde les mêmes
   noms propres (`agent/titres.py`). La base Supabase est bloquée par le réseau de la session de suivi : lecture via le

@@ -62,6 +62,14 @@ les **envoie à Maxime** pour vérification, et ne les **programme dans Metricoo
   déposés sur la branche **`rendus-video`** (`video3d/<projet>/<nom>/`). ≈ 15-25 min par vidéo 2D/2,5D.
 - 3D Blender (ancienne méthode, tardigrade) : brouillon ≈ 1 h 15, finale 4-6 h seulement après accord de Maxime.
 - Musique libre Kevin MacLeod (CC BY 4.0), crédit dans la description.
+- **Nouveau format (17/12, pour mars)** : options de `script.json` → `"titre_immediat": true` (titre dès l'image 0),
+  `"titre_jusqua": "p2"` (titre retiré à la fin de ce plan), `"fin": "boucle"` (pas de carton, la dernière image
+  rejoint la première ; `"queue"` en s, `"duree_totale"` pour forcer la durée), `"textes"` (étiquettes à l'écran :
+  plan, de/a en fraction du plan ou de_s/a_s, x/y en 1080×1920, couleur, taille, boite, pop), `"musique"` (titre
+  Kevin MacLeod préféré). Les scènes Blender et 2D reçoivent le calage de la voix (`commun.debut_plan()`,
+  `scenes.CALAGE`, `scenes.T0`) pour animer en temps global (course, pendules) au lieu de plan par plan.
+- Voix du nouveau format : Gemini Puck (gratuit) via « Banc d'essai des voix FR » (moteurs `["gemini"]`, voix Puck,
+  projet `<sujet>-fr`), puis « Vidéo 3D et 2D » avec voix `fichier:<lien brut du .wav sur rendus-video>@pause=0.5`.
 - Autre chaîne, plus ancienne : **« Vidéo de la semaine »** (`video.yml`, `agent/video_semaine.py`), lancée
   automatiquement le samedi soir par l'agent ; avancées déjà faites dans `agent/videos_faites.json`.
 
