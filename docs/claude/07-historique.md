@@ -56,3 +56,4 @@ après chaque changement important.**
 - 15/12 — Accord de Maxime : les 6 vidéos programmées dans Metricool (03, 08, 13, 18, 23/02 et 03/03), descriptions avec question pour les commentaires.
 - 16/12 — Suivi qualité : titre simplifié refusé s'il garde les mêmes noms propres (`titres.py`) ; 23 corrections de fiches.
 - 16/12 soir — Suivi qualité : `corriger_cartes.py` accepte un `id` (corriger une seule fiche quand la phrase existe ailleurs) ; 21 corrections de fiches (dont 2 erreurs de fond sur la fiche Galleri).
+- 17/12 matin — Suivi qualité : carte The Duskbloods faussée par un article sur Squadron 42 (date, fausse alerte « reporté ») ; réparée et garde-fou ajouté dans `a_venir.py` (nom propre de la carte exigé dans l'article) ; `corriger_cartes.py` répare aussi les champs d'une carte ; 22 corrections de fiches.
