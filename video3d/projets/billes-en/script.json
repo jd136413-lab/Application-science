@@ -44,7 +44,7 @@
    "texte": "A straight",
    "couleur": "#FFFFFF",
    "boite": "#E0302A",
-   "taille": 44,
+   "taille": 64,
    "son": "pop",
    "jusqua": "p2"
   },
@@ -56,7 +56,7 @@
    "texte": "B curve",
    "couleur": "#FFFFFF",
    "boite": "#E0A000",
-   "taille": 44,
+   "taille": 64,
    "son": "",
    "jusqua": "p2"
   },
@@ -68,7 +68,7 @@
    "texte": "C dip",
    "couleur": "#FFFFFF",
    "boite": "#1FA34A",
-   "taille": 44,
+   "taille": 64,
    "son": "",
    "jusqua": "p2"
   },
@@ -80,7 +80,7 @@
    "y": 1480,
    "texte": "SLOW MOTION",
    "couleur": "#FFFFFF",
-   "taille": 40,
+   "taille": 60,
    "pop": false,
    "son": ""
   },
@@ -93,7 +93,7 @@
    "texte": "B WINS!",
    "couleur": "#FFFFFF",
    "boite": "#E0A000",
-   "taille": 60
+   "taille": 90
   },
   {
    "plan": "p6",
@@ -104,7 +104,7 @@
    "texte": "AT THE SAME TIME!",
    "couleur": "#FFFFFF",
    "boite": "#E0A000",
-   "taille": 56
+   "taille": 80
   }
  ],
  "description": "Three balls, same start, same finish: the straight line, the curve or the dip? 🏁\n\nThe curve wins (a cycloid): it drops steeply right away, so the ball picks up speed sooner. And on this curve, wherever you release a ball, it reaches the bottom at the same moment! Simulated with the real equations (rolling ball, no friction).\n\n💬 Did you bet on A, B or C? 👇\n\n📲 One discovery explained every day in NovaSTEM, the free app: search \"NovaSTEM\" on Google Play (Android).\n\nScript written and voiced with the help of AI.\nSources: brachistochrone and tautochrone curves (Bernoulli 1696, Huygens 1673).\n\n#physics #science #experiment #math #shorts",

@@ -44,7 +44,7 @@
    "texte": "A droite",
    "couleur": "#FFFFFF",
    "boite": "#E0302A",
-   "taille": 44,
+   "taille": 64,
    "son": "pop",
    "jusqua": "p2"
   },
@@ -56,7 +56,7 @@
    "texte": "B courbe",
    "couleur": "#FFFFFF",
    "boite": "#E0A000",
-   "taille": 44,
+   "taille": 64,
    "son": "",
    "jusqua": "p2"
   },
@@ -68,7 +68,7 @@
    "texte": "C plongée",
    "couleur": "#FFFFFF",
    "boite": "#1FA34A",
-   "taille": 44,
+   "taille": 64,
    "son": "",
    "jusqua": "p2"
   },
@@ -80,7 +80,7 @@
    "y": 1480,
    "texte": "RALENTI",
    "couleur": "#FFFFFF",
-   "taille": 40,
+   "taille": 60,
    "pop": false,
    "son": ""
   },
@@ -93,7 +93,7 @@
    "texte": "B GAGNE !",
    "couleur": "#FFFFFF",
    "boite": "#E0A000",
-   "taille": 60
+   "taille": 90
   },
   {
    "plan": "p6",
@@ -104,7 +104,7 @@
    "texte": "EN MÊME TEMPS !",
    "couleur": "#FFFFFF",
    "boite": "#E0A000",
-   "taille": 56
+   "taille": 80
   }
  ],
  "description": "Trois billes, même départ, même arrivée : la droite, la courbe ou la plongée ? 🏁\n\nC'est la courbe qui gagne (une cycloïde) : elle plonge tout de suite, donc la bille prend de la vitesse plus tôt. Et sur cette courbe, d'où que tu lâches une bille, elle arrive en bas au même moment ! Simulation calculée avec les vraies équations (bille qui roule, sans frottement).\n\n💬 Tu avais parié sur A, B ou C ? 👇\n\n📲 Une découverte expliquée chaque jour dans NovaSTEM, l'appli gratuite : lien en bio, ou cherche « NovaSTEM » sur Google Play.\n\nTexte écrit et lu avec l'aide de l'IA.\nSources : courbe brachistochrone et tautochrone (Bernoulli 1696, Huygens 1673).\n\n#physique #science #expérience #lesaviezvous #maths",
