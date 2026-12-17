@@ -1,0 +1,157 @@
+{
+ "titre": "Which ball wins?",
+ "fiche": "Série « Qui gagne ? » : brachistochrone et tautochrone (physique simulée, 17/12/2026)",
+ "version": "v1 du 17/12/2026 : format court en boucle (étude « faire beaucoup plus de vues »)",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Brachistochrone_curve",
+  "https://en.wikipedia.org/wiki/Tautochrone_curve"
+ ],
+ "langue": "en",
+ "fin": "boucle",
+ "queue": 0.6,
+ "titre_ecran": [
+  "WHICH BALL WINS?"
+ ],
+ "titre_immediat": true,
+ "titre_jusqua": "p2",
+ "sous_titres": {
+  "style": "2d"
+ },
+ "musique": "Pixel Peeker Polka",
+ "sons": [
+  {
+   "plan": "p2",
+   "a": 0.04,
+   "son": "pop"
+  },
+  {
+   "plan": "p3",
+   "a": 0.0,
+   "son": "eveil"
+  },
+  {
+   "plan": "p6",
+   "a": 0.48,
+   "son": "tic"
+  }
+ ],
+ "textes": [
+  {
+   "plan": "p1",
+   "de": 0.0,
+   "x": 230,
+   "y": 470,
+   "texte": "A straight",
+   "couleur": "#FFFFFF",
+   "boite": "#E0302A",
+   "taille": 44,
+   "son": "pop",
+   "jusqua": "p2"
+  },
+  {
+   "plan": "p1",
+   "de": 0.08,
+   "x": 540,
+   "y": 470,
+   "texte": "B curve",
+   "couleur": "#FFFFFF",
+   "boite": "#E0A000",
+   "taille": 44,
+   "son": "",
+   "jusqua": "p2"
+  },
+  {
+   "plan": "p1",
+   "de": 0.16,
+   "x": 850,
+   "y": 470,
+   "texte": "C dip",
+   "couleur": "#FFFFFF",
+   "boite": "#1FA34A",
+   "taille": 44,
+   "son": "",
+   "jusqua": "p2"
+  },
+  {
+   "plan": "p2",
+   "de": 0.05,
+   "jusqua": "p3",
+   "x": 540,
+   "y": 1480,
+   "texte": "SLOW MOTION",
+   "couleur": "#FFFFFF",
+   "taille": 40,
+   "pop": false,
+   "son": ""
+  },
+  {
+   "plan": "p3",
+   "de": 0.0,
+   "a": 1.0,
+   "x": 540,
+   "y": 470,
+   "texte": "B WINS!",
+   "couleur": "#FFFFFF",
+   "boite": "#E0A000",
+   "taille": 60
+  },
+  {
+   "plan": "p6",
+   "de": 0.48,
+   "a": 0.95,
+   "x": 540,
+   "y": 470,
+   "texte": "AT THE SAME TIME!",
+   "couleur": "#FFFFFF",
+   "boite": "#E0A000",
+   "taille": 56
+  }
+ ],
+ "description": "Three balls, same start, same finish: the straight line, the curve or the dip? 🏁\n\nThe curve wins (a cycloid): it drops steeply right away, so the ball picks up speed sooner. And on this curve, wherever you release a ball, it reaches the bottom at the same moment! Simulated with the real equations (rolling ball, no friction).\n\n💬 Did you bet on A, B or C? 👇\n\n📲 One discovery explained every day in NovaSTEM, the free app: search \"NovaSTEM\" on Google Play (Android).\n\nScript written and voiced with the help of AI.\nSources: brachistochrone and tautochrone curves (Bernoulli 1696, Huygens 1673).\n\n#physics #science #experiment #math #shorts",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "Three balls. Same start, same finish. Which one wins?"
+  },
+  {
+   "id": "p2",
+   "texte": "Go! The straight one starts slowly… the dip is flying… and…",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p3",
+   "texte": "…it's the curve! Even though it's longer than the straight line.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p4",
+   "texte": "It drops steeply right away, so the ball picks up speed sooner.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p5",
+   "texte": "And here's the crazy part: on this curve, release three balls from different heights…",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p6",
+   "texte": "…they all arrive at the exact same time. So, which one did you bet on?",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  }
+ ]
+}

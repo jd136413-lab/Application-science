@@ -216,12 +216,18 @@ def habillage(calage, script, chemin, ancres):
     # 2. titre d'accroche
     if script.get("titre_ecran"):
         f = bornes("p2")[1] - 0.15 if "p2" in plans else bornes("p1")[1]
+        if script.get("titre_jusqua") in plans:          # 17/12 : titre retiré plus tôt (ex. avant une course)
+            f = bornes(script["titre_jusqua"])[1] - 0.1
+        immediat = script.get("titre_immediat", False)   # 17/12 : titre déjà là sur l'image 0 (pas d'apparition)
         e = script.get("titre_echelle", 100)      # % (titres longs, ex. en français)
         e = min(e, _echelle_titre(script["titre_ecran"]))   # 13/12 : jamais plus large que l'écran (rebond compris)
         for k, l in enumerate(script["titre_ecran"]):
             c = JAUNE if k == len(script["titre_ecran"]) - 1 else BLANC
-            t0 = 0.05 + 0.14 * k
+            t0 = 0.0 if immediat else 0.05 + 0.14 * k
             # 10/12 : centres à y = 330 et 470 (hors des onglets du haut de TikTok, Reels et Shorts)
+            if immediat:
+                evt(2, t0, f, "Titre", f"{{\\fad(0,250)\\pos(540,{330 + 140 * k})\\c{c}\\fscx{e}\\fscy{e}}}{l}")
+                continue
             evt(2, t0, f, "Titre", f"{{\\fad(80,250)\\pos(540,{330 + 140 * k})\\c{c}\\fscx{0.6 * e:.0f}\\fscy{0.6 * e:.0f}"
                                    f"\\t(0,130,\\fscx{1.08 * e:.0f}\\fscy{1.08 * e:.0f})\\t(130,220,\\fscx{e}\\fscy{e})}}{l}")
             sons.append((t0, "pop", 0.3))
@@ -235,7 +241,33 @@ def habillage(calage, script, chemin, ancres):
                 sons.append((coupe - 0.45, "souffle_zoom", 0.55))
             elif tr["duree"] >= 0.2:
                 sons.append((coupe - 0.28, "souffle", 0.18))
-    sons.append((calage["total_images"] / ips - 0.3, "souffle", 0.25))
+    if script.get("fin") != "boucle":          # en boucle, pas de souffle final (la vidéo repart sans coupure)
+        sons.append((calage["total_images"] / ips - 0.3, "souffle", 0.25))
+
+    # 2 bis. textes posés à l'écran (17/12) : choix « A / B / C », podium, « ralenti »… en coordonnées 1080 × 1920.
+    # {"plan": "p1", "de": 0.2, "a": 1.0 (fractions du plan) ou "de_s"/"a_s" (secondes), "jusqua": "p3",
+    #  "x": 540, "y": 1500, "texte": "…", "couleur": "#FFD84A", "taille": 60, "boite": "#0b0e26", "son": "pop"}
+    for t in script.get("textes", []):
+        if t["plan"] not in plans:
+            continue
+        d, f = bornes(t["plan"])
+        t0 = d + (t["de_s"] if "de_s" in t else t.get("de", 0.0) * (f - d))
+        if t.get("jusqua") in plans:
+            t1 = bornes(t["jusqua"])[1]
+        else:
+            t1 = d + (t["a_s"] if "a_s" in t else t.get("a", 1.0) * (f - d))
+        coul = couleur_ass(t.get("couleur", "#FFFFFF").lstrip("#"))
+        taille = t.get("taille", 60)
+        if t.get("boite"):
+            style, extra = "Puce", f"\\3c{couleur_ass(t['boite'].lstrip('#'))}"
+        else:
+            style, extra = "Info", ""
+        k = t.get("echelle", 100)
+        anim = (f"\\fscx{0.6 * k:.0f}\\fscy{0.6 * k:.0f}\\t(0,130,\\fscx{1.08 * k:.0f}\\fscy{1.08 * k:.0f})"
+                f"\\t(130,220,\\fscx{k}\\fscy{k})") if t.get("pop", True) else f"\\fscx{k}\\fscy{k}"
+        evt(3, t0, t1, style, f"{{\\fad(60,180)\\an5\\pos({t['x']},{t['y']})\\fs{taille}\\c{coul}{extra}{anim}}}{t['texte']}")
+        if t.get("son", "pop"):
+            sons.append((t0, t.get("son", "pop"), 0.3))
 
     # 4. bruitages prévus dans le script
     for s in script.get("sons", []):
@@ -282,6 +314,7 @@ Style: SousLegende,{POLICE},46,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,-1,0,
 Style: Trait,{POLICE},20,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,-1,0,0,0,100,100,0,0,1,1.5,2,7,0,0,0,1
 Style: Barre,{POLICE},20,&H0000D4FF,&H0000D4FF,&H00000000,&H90000000,-1,0,0,0,100,100,0,0,1,3,0,7,0,0,0,1
 Style: Cadre,{POLICE},20,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,-1,0,0,0,100,100,0,0,1,3,0,7,0,0,0,1
+Style: Puce,{POLICE},60,&H00FFFFFF,&H00FFFFFF,&H40260E0B,&H90000000,-1,0,0,0,100,100,1,0,3,16,0,5,20,20,20,1
 Style: Eau,{POLICE},20,&H00FFA040,&H00FFA040,&H00000000,&H90000000,-1,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
 
 [Events]
@@ -426,7 +459,7 @@ def carton(chemin_png, logo, police):
 
 
 # ----------------------------------------------------------------------------- musique libre
-def musique(sortie, duree, langue="en"):
+def musique(sortie, duree, langue="en", titre=None):
     """Kevin MacLeod (incompetech.com), licence CC BY 4.0 : crédit dans la description."""
     try:
         r = requests.get("https://incompetech.com/music/royalty-free/pieces.json", timeout=60)
@@ -439,6 +472,8 @@ def musique(sortie, duree, langue="en"):
                 and not any(g in str(p.get("genre", "")).lower() for g in ("holiday", "horror", "comedy", "rock"))]
         random.seed(len(bons))
         random.shuffle(bons)
+        if titre:                              # 17/12 : morceau choisi dans script.json (« musique »)
+            bons = [p for p in pieces if p.get("filename") and titre.lower() in str(p.get("title", "")).lower()] + bons
         for p in bons[:6]:
             url = "https://incompetech.com/music/royalty-free/mp3-royaltyfree/" + requests.utils.quote(p["filename"])
             m = requests.get(url, timeout=120)
@@ -551,13 +586,14 @@ def main():
     # 5. son : voix + musique (baisse sous la voix) + bruitages ; image : 1080 × 1920, vignettage léger
     voix = os.path.join(x.entree, "voix.wav")
     mus = os.path.join(tmp, "musique.mp3")
-    credit = musique(mus, total, script.get("langue", "en"))
+    credit = musique(mus, total, script.get("langue", "en"), script.get("musique"))
+    fondu_musique = "" if script.get("fin") == "boucle" else f",afade=t=out:st={total - 1.2:.2f}:d=1.2"
     final = os.path.join(x.sortie, f"{x.projet}.mp4")
     vf = (f"scale={L}:{H}:flags=lanczos,unsharp=5:5:0.5,vignette=PI/6,eq=saturation=1.06,"
           f"subtitles={ass}:fontsdir={dossier_police}")
     if credit:
         filtre = (f"[1:a]aresample=44100,apad,atrim=0:{total:.2f},asplit=2[v1][v2];"
-                  f"[3:a]aresample=44100,atrim=0:{total:.2f},volume=0.2,afade=t=out:st={total - 1.2:.2f}:d=1.2[m];"
+                  f"[3:a]aresample=44100,atrim=0:{total:.2f},volume=0.2{fondu_musique}[m];"
                   f"[m][v1]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[md];"
                   f"[2:a]aresample=44100,volume=0.6[fx];"
                   f"[md][v2][fx]amix=inputs=3:normalize=0,loudnorm=I=-14:TP=-1.0[a]")

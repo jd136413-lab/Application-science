@@ -1,0 +1,89 @@
+{
+ "titre": "The phantom traffic jam",
+ "fiche": "Série « Qui gagne ? » : bouchon sans cause (Sugiyama et al., New J. Phys. 2008), simulation",
+ "version": "v1 du 17/12/2026 : format court, simulation de trafic (modèle de Bando)",
+ "sources": [
+  "https://iopscience.iop.org/article/10.1088/1367-2630/10/3/033001",
+  "https://www.sciencedaily.com/releases/2008/03/080304075707.htm"
+ ],
+ "moteur": "2d",
+ "langue": "en",
+ "fin": "bandeau",
+ "queue": 3.0,
+ "titre_ecran": [
+  "A TRAFFIC JAM",
+  "WITH NO CAUSE?"
+ ],
+ "titre_immediat": true,
+ "titre_jusqua": "p1",
+ "sous_titres": {
+  "style": "2d"
+ },
+ "musique": "Sneaky Snitch",
+ "sons": [
+  {
+   "plan": "p2",
+   "a": 0.1,
+   "son": "pop"
+  },
+  {
+   "plan": "p4",
+   "a": 0.3,
+   "son": "pop"
+  },
+  {
+   "plan": "p5",
+   "a": 0.05,
+   "son": "pop"
+  }
+ ],
+ "textes": [],
+ "description": "A traffic jam can appear with no accident, no roadworks, no red light 🚗🚗🚗\n\nOne car brakes a little, the one behind brakes harder… and the braking wave grows and moves backwards, while every car moves forward. In 2008, Japanese researchers recreated it with 22 real cars on a 230 m track. Here: a traffic simulation (sped up ×3).\n\n💬 Ever been stuck in one of these? 👇\n\n📲 One discovery explained every day in NovaSTEM, the free app: search \"NovaSTEM\" on Google Play (Android).\n\nScript written and voiced with the help of AI.\nSource: Sugiyama et al., New Journal of Physics, 2008.\n\n#physics #science #traffic #shorts",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "Twenty-two cars, one circle, no obstacles. What happens next?"
+  },
+  {
+   "id": "p2",
+   "texte": "One car brakes, just a little.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p3",
+   "texte": "The car behind brakes harder, then the next one even harder…",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p4",
+   "texte": "And there's a traffic jam. Look: it moves backwards, while every car moves forward!",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p5",
+   "texte": "Japanese researchers filmed this for real in 2008: nobody caused that jam.",
+   "dit": "Japanese researchers filmed this for real in two thousand eight: nobody caused that jam.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p6",
+   "texte": "The fix: keep your distance.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  }
+ ]
+}

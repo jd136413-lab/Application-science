@@ -1,0 +1,65 @@
+{
+ "titre": "Les pendules qui dansent",
+ "fiche": "Série « Qui gagne ? » : vague de pendules (physique simulée, 17/12/2026)",
+ "version": "v1 du 17/12/2026 : boucle parfaite (dernière image = première image)",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Pendulum_wave",
+  "https://sciencedemonstrations.fas.harvard.edu/presentations/pendulum-waves"
+ ],
+ "langue": "fr",
+ "fin": "boucle",
+ "queue": 0.3,
+ "duree_totale": 20.0,
+ "titre_ecran": [
+  "15 PENDULES",
+  "AUCUN N'EST RELIÉ"
+ ],
+ "titre_immediat": true,
+ "titre_jusqua": "p1",
+ "sous_titres": {
+  "style": "2d"
+ },
+ "musique": "Gymnopedie No 1",
+ "sons": [],
+ "textes": [],
+ "description": "15 pendules indépendants, lâchés ensemble… et ils dessinent des vagues, des serpents, du chaos, puis se réalignent ! 🌈\n\nLe secret : chaque pendule est un peu plus court que son voisin, donc il fait un aller-retour de plus pendant le même temps. Ils ne sont reliés par rien. Mouvement calculé avec les vraies équations : la dernière image est identique à la première.\n\n💬 Tu l'as regardée combien de fois ? 👇\n\n📲 Une découverte expliquée chaque jour dans NovaSTEM, l'appli gratuite : lien en bio, ou cherche « NovaSTEM » sur Google Play.\n\nTexte écrit et lu avec l'aide de l'IA.\nSource : « pendulum waves », démonstration de l'université Harvard.\n\n#physique #satisfaisant #science #pendule #lesaviezvous",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "Quinze pendules, lâchés en même temps. Aucun n'est relié aux autres.",
+   "dit": "Quinze pendules, lâchés en même temps. Aucun n'est relié aux autres."
+  },
+  {
+   "id": "p2",
+   "texte": "Regarde : une vague… un serpent…",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p3",
+   "texte": "…puis le chaos. Et d'un coup : deux rangées parfaites !",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p4",
+   "texte": "Chaque pendule est juste un peu plus court que son voisin : il bat un peu plus vite.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p5",
+   "texte": "Et à la fin… ils se réalignent tous, exactement comme au début.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  }
+ ]
+}

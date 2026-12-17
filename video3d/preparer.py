@@ -77,6 +77,9 @@ def main():
     # 10/12 : « fin: bandeau » = pas de carton fixe ; le dernier plan dure 2 s de plus pour le bandeau NovaSTEM
     # 11/12 : « queue » réglable dans script.json (3 s pour l'animation « cherche NovaSTEM sur Google Play »)
     queue, carton = (float(sc.get("queue", 2.2)), 0.0) if sc.get("fin") == "bandeau" else (QUEUE, CARTON)
+    # 17/12 : « fin: boucle » = ni carton ni bandeau, la dernière image rejoint la première (vidéo revue en boucle)
+    if sc.get("fin") == "boucle":
+        queue, carton = float(sc.get("queue", 0.4)), 0.0
     if x.etape == "voix":
         from voix import lire
         # « dit » (facultatif) = ce que la voix prononce si ça diffère du sous-titre (ex. nombres en toutes lettres)
@@ -131,10 +134,15 @@ def main():
     for i, pid in enumerate(ids):
         d = 0.0 if i == 0 else debuts[pid] - 0.08
         f = (debuts[ids[i + 1]] - 0.08) if i + 1 < len(ids) else duree_voix + queue
+        if i + 1 == len(ids) and sc.get("duree_totale"):
+            # 17/12 : durée totale imposée (ex. pendules : 20 s pile pour que la boucle tombe juste)
+            f = max(f, float(sc["duree_totale"]))
         n = max(12, round((f - d) * IPS))
         plans.append({"id": pid, "debut_s": round(d, 3), "images": n})
     # recalage exact : chaque plan commence à la somme des images précédentes
     t = 0
+    if sc.get("duree_totale"):           # le total tombe pile sur la durée voulue (en images)
+        plans[-1]["images"] += max(0, round(float(sc["duree_totale"]) * IPS) - sum(p["images"] for p in plans))
     for p in plans:
         p["debut_image"] = t
         p["rendu"] = p["images"] + MARGE

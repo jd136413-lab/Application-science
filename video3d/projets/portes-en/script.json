@@ -1,0 +1,83 @@
+{
+ "titre": "Stay or switch?",
+ "fiche": "Format « Devine ! » : problème de Monty Hall (1 000 parties jouées pour de vrai)",
+ "version": "v1 du 17/12/2026 : format court",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Monty_Hall_problem",
+  "https://www.nytimes.com/1991/07/21/us/behind-monty-hall-s-doors-puzzle-debate-and-answer.html"
+ ],
+ "moteur": "2d",
+ "langue": "en",
+ "fin": "bandeau",
+ "queue": 3.0,
+ "titre_ecran": [
+  "STAY",
+  "OR SWITCH?"
+ ],
+ "titre_immediat": true,
+ "sous_titres": {
+  "style": "2d"
+ },
+ "musique": "Monkeys Spinning Monkeys",
+ "sons": [
+  {
+   "plan": "p2",
+   "a": 0.08,
+   "son": "craquement"
+  },
+  {
+   "plan": "p4",
+   "a": 0.45,
+   "son": "eveil"
+  }
+ ],
+ "textes": [],
+ "description": "A car behind one door, goats behind the other two. You pick, a door with a goat is opened: do you stay or switch? 🚪🐐\n\nSwitching wins 2 out of 3 times! We played 1,000 games for real: 342 wins by staying, 658 by switching. When a columnist explained it in 1990, she got about 10,000 letters, nearly 1,000 of them signed by PhDs, telling her she was wrong.\n\n💬 Would you have stayed or switched? 👇\n\n📲 One discovery explained every day in NovaSTEM, the free app: search \"NovaSTEM\" on Google Play (Android).\n\nScript written and voiced with the help of AI.\nSources: Monty Hall problem; The New York Times, July 21, 1991.\n\n#math #probability #paradox #science #shorts",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "One car, two goats. You pick door number one."
+  },
+  {
+   "id": "p2",
+   "texte": "I open another door: a goat. Do you stay… or switch?",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p3",
+   "texte": "Let's play a thousand games.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p4",
+   "texte": "Switching wins two times out of three!",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p5",
+   "texte": "With a hundred doors, I'd open ninety-eight empty ones. You'd switch then, right?",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p6",
+   "texte": "In 1990, almost a thousand PhDs wrote in to say this was wrong. What about you?",
+   "dit": "In nineteen ninety, almost a thousand PhDs wrote in to say this was wrong. What about you?",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  }
+ ]
+}

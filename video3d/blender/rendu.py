@@ -22,7 +22,19 @@ a.add_argument("--ancres-seules", action="store_true")
 a.add_argument("--resolution", type=int, default=75)
 x = a.parse_args()
 
-plans = importlib.import_module(f"plans_{x.projet}").PLANS
+# 17/12 : le calage (durée de chaque plan) est lisible par les plans : un mouvement peut continuer d'un plan à
+# l'autre (course de billes, pendules). Projets « nom-fr » / « nom-en » : mêmes plans (plans_nom.py), LANGUE fixée.
+_cal = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "sorties", "calage.json")
+if os.path.exists(_cal):
+    import json as _json
+    commun.CALAGE = _json.load(open(_cal))
+commun.PLAN = x.plan
+_base, _, _langue = x.projet.partition("-")
+commun.LANGUE = _langue or "en"
+try:
+    plans = importlib.import_module(f"plans_{x.projet}").PLANS
+except ModuleNotFoundError:
+    plans = importlib.import_module(f"plans_{_base}").PLANS
 commun.nouvelle_scene(apercu=x.apercu, echantillons=x.echantillons, resolution=x.resolution)
 plans[x.plan](x.images)
 os.makedirs(x.sortie, exist_ok=True)

@@ -1,0 +1,233 @@
+# Plans de la vidéo « Les 3 portes » (problème de Monty Hall), 17/12/2026, format « Devine ! ».
+# Exécuté par projets/portes-<langue>/scenes.py, qui définit LANGUE avant.
+# Les 1 000 parties sont VRAIMENT jouées (tirage au hasard, graine fixe) : les compteurs affichent le vrai résultat.
+# Plateau de jeu télé, couleurs vives (pas de fond bleu nuit), Nova joue le candidat.
+import math
+import os
+import random
+
+_ICI = os.path.dirname(os.path.abspath(__file__))
+_COMMUN = os.path.join(_ICI, "..", "commun")
+exec(open(os.path.join(_ICI, "..", "asteroide", "outils_dessin.py"), encoding="utf-8").read())
+exec(open(os.path.join(_COMMUN, "outils_v2.py"), encoding="utf-8").read())
+
+T = {
+    "en": {"choix": "YOUR PICK", "garder": "STAY", "changer": "SWITCH", "parties": "games", "gagne": "wins",
+           "deux_tiers": "2 out of 3", "cent": "100 doors", "ici": "the car is almost surely here", "toi": "you",
+           "lettres": "Almost 1,000 PhDs: \u201cWRONG!\u201d", "et_toi": "WHAT ABOUT YOU?",
+           "gratuit": "free on Google Play · Android", "installer": "Install", "editeur": "Science &amp; tech news",
+           "cherche": "Search “NovaSTEM” on Google Play"},
+    "fr": {"choix": "TON CHOIX", "garder": "GARDER", "changer": "CHANGER", "parties": "parties", "gagne": "gagne",
+           "deux_tiers": "2 fois sur 3", "cent": "100 portes", "ici": "la voiture est presque sûrement là", "toi": "toi",
+           "lettres": "Près de 1 000 docteurs : « FAUX ! »", "et_toi": "ET TOI ?",
+           "gratuit": "gratuit sur Google Play · Android", "installer": "Installer", "editeur": "Actus sciences et tech",
+           "cherche": "Tape « NovaSTEM » dans Google Play"},
+}[LANGUE]
+
+exec(open(os.path.join(_COMMUN, "fin_novastem.py"), encoding="utf-8").read())
+
+CALAGE, T0 = None, 0.0
+
+# ----------------------------------------------------------------------------- les 1 000 parties, jouées pour de vrai
+def _jouer(n=1000, graine=2026):
+    r = random.Random(graine)
+    garder, changer, hist = 0, 0, []
+    for _ in range(n):
+        voiture, choix = r.randrange(3), r.randrange(3)
+        # le présentateur ouvre une porte vide parmi celles qui restent
+        ouvrables = [p for p in range(3) if p != choix and p != voiture]
+        ouverte = r.choice(ouvrables)
+        autre = next(p for p in range(3) if p not in (choix, ouverte))
+        garder += choix == voiture
+        changer += autre == voiture
+        hist.append((garder, changer))
+    return hist
+
+
+PARTIES = _jouer()
+
+# ----------------------------------------------------------------------------- dessin
+PORTES_X = (110, 270, 430)
+Y_PORTE, L_PORTE, H_PORTE = 375, 120, 220
+COUL_PORTE = ("#ff5a8a", "#3d7bff", "#3fcb6e")
+
+
+def plateau(s):
+    """Plateau de jeu télé : dégradé violet-rose, projecteurs, sol brillant."""
+    c = ouvrir("#6a2bd6", "#ff5aa8", 0, 1, s)
+    for k, x in enumerate((60, 270, 480)):
+        a = 0.10 + 0.05 * math.sin(s * 1.5 + k)
+        c += f'<polygon points="{x - 20},0 {x + 20},0 {x + 150 * (k - 1) + 120},700 {x + 150 * (k - 1) - 120},700" fill="#fff" opacity="{a:.2f}"/>'
+    c += '<rect x="0" y="560" width="540" height="400" fill="#2a0f5c" opacity="0.55"/>'
+    c += '<ellipse cx="270" cy="565" rx="300" ry="26" fill="#ffd84a" opacity="0.25"/>'
+    return c
+
+
+def chevre(x, y, e=1.0):
+    return (f'<g transform="translate({x},{y}) scale({e})">'
+            '<ellipse cx="0" cy="0" rx="30" ry="18" fill="#f4f1ea" stroke="#5b4a3a" stroke-width="2.5"/>'
+            '<rect x="-22" y="12" width="6" height="22" fill="#5b4a3a"/><rect x="-8" y="12" width="6" height="22" fill="#5b4a3a"/>'
+            '<rect x="10" y="12" width="6" height="22" fill="#5b4a3a"/><rect x="20" y="10" width="6" height="22" fill="#5b4a3a"/>'
+            '<ellipse cx="34" cy="-16" rx="14" ry="11" fill="#f4f1ea" stroke="#5b4a3a" stroke-width="2.5"/>'
+            '<path d="M30 -26 Q 26 -40 18 -42" stroke="#5b4a3a" stroke-width="3" fill="none"/>'
+            '<path d="M38 -26 Q 40 -40 48 -42" stroke="#5b4a3a" stroke-width="3" fill="none"/>'
+            '<circle cx="38" cy="-18" r="2.2" fill="#222"/><path d="M42 -6 L 44 4 L 38 2 Z" fill="#d8c8a8"/>'
+            '<path d="M-30 -4 L -40 -12" stroke="#5b4a3a" stroke-width="3"/></g>')
+
+
+def auto(x, y, e=1.0):
+    return (f'<g transform="translate({x},{y}) scale({e})">'
+            '<path d="M-46 8 L -42 -8 Q -30 -12 -20 -24 L 18 -24 Q 30 -12 44 -8 L 48 8 Z" fill="#ff3b3b" stroke="#7a1010" stroke-width="2.5"/>'
+            '<path d="M-16 -20 L 14 -20 L 24 -9 L -26 -9 Z" fill="#bfe6ff"/>'
+            '<circle cx="-26" cy="10" r="9" fill="#222"/><circle cx="28" cy="10" r="9" fill="#222"/>'
+            '<circle cx="-26" cy="10" r="3.5" fill="#bbb"/><circle cx="28" cy="10" r="3.5" fill="#bbb"/>'
+            '<circle cx="44" cy="-2" r="3" fill="#ffd84a"/></g>')
+
+
+def porte(i, ouverture=0.0, contenu="", e=1.0, cx=None, cy=None, numero=True):
+    """Porte i (0, 1, 2) : ouverture 0 → 1 (le battant pivote, on voit derrière)."""
+    x = PORTES_X[i] if cx is None else cx
+    y = Y_PORTE if cy is None else cy
+    w, h = L_PORTE * e, H_PORTE * e
+    c = (f'<rect x="{x - w / 2 - 8 * e:.1f}" y="{y - h / 2 - 8 * e:.1f}" width="{w + 16 * e:.1f}" height="{h + 8 * e:.1f}" '
+         f'rx="{10 * e:.1f}" fill="#ffd84a"/>'
+         f'<rect x="{x - w / 2:.1f}" y="{y - h / 2:.1f}" width="{w:.1f}" height="{h:.1f}" fill="#2a1450"/>')
+    if ouverture > 0 and contenu:
+        c += contenu
+    lb = w * (1 - 0.85 * ouverture)                   # battant vu en perspective
+    if lb > 1:
+        col = COUL_PORTE[i % 3]
+        c += (f'<rect x="{x - w / 2:.1f}" y="{y - h / 2:.1f}" width="{lb:.1f}" height="{h:.1f}" fill="{col}" '
+              f'stroke="#1b0b38" stroke-width="{3 * e:.1f}"/>'
+              f'<circle cx="{x - w / 2 + lb * 0.85:.1f}" cy="{y:.1f}" r="{5 * e:.1f}" fill="#ffd84a"/>')
+        if numero and ouverture < 0.3:
+            c += gros(x - w / 2 + lb / 2, y - h * 0.12 + 18 * e, str(i + 1), 64 * e, "#fff")
+    return c
+
+
+def nova_candidat(s, x=270, y=640, bras=None, humeur="surpris"):
+    return mascotte(x, y, 0.36, s, regard=(1, -1), humeur=humeur, bras=bras)
+
+
+def puce(x, y, texte, coul, k=1.0, taille=24):
+    if k <= 0:
+        return ""
+    w = len(texte) * taille * 0.72 + 34
+    return groupe(f'<rect x="{-w / 2:.1f}" y="-24" width="{w:.1f}" height="48" rx="24" fill="{coul}" stroke="#fff" stroke-width="3"/>'
+                  + gros(0, 9, texte, taille, "#fff"), x, y, k)
+
+
+# ----------------------------------------------------------------------------- plans
+def p1(s, D):
+    """« Une voiture, deux chèvres. Tu choisis la porte un. »"""
+    c = plateau(s)
+    # coup d'œil derrière les portes pendant la première seconde (on montre l'enjeu), puis elles se ferment
+    ouv = 1 - lisse(prog(s, 0.9, 1.4))
+    derriere = (chevre(PORTES_X[0], Y_PORTE + 60, 0.9), auto(PORTES_X[1], Y_PORTE + 70, 0.95), chevre(PORTES_X[2], Y_PORTE + 60, 0.9))
+    for i in range(3):
+        c += porte(i, ouv, derriere[i])
+    k = pop(s, D * 0.55, 0.35)
+    c += puce(PORTES_X[0], Y_PORTE + H_PORTE / 2 + 30, T["choix"], "#ff8a00", k, 18)
+    c += nova_candidat(s, 72, 905)
+    return c + fin()
+
+
+def p2(s, D):
+    """« J'ouvre une autre porte : une chèvre. Tu gardes ta porte… ou tu changes ? »"""
+    c = plateau(s)
+    o = sortie(prog(s, 0.15, 0.75))
+    c += porte(0) + porte(1) + porte(2, o, chevre(PORTES_X[2], Y_PORTE + 60, 0.9))
+    c += puce(PORTES_X[0], Y_PORTE + H_PORTE / 2 + 30, T["choix"], "#ff8a00", 1.0 - prog(s, D * 0.4, D * 0.45), 18)
+    c += eclat(s, 0.75, PORTES_X[2], Y_PORTE, 90, "#fff")
+    k1, k2 = pop(s, D * 0.45, 0.35), pop(s, D * 0.62, 0.35)
+    c += puce(PORTES_X[0], Y_PORTE + H_PORTE / 2 + 30, T["garder"], "#3d7bff", k1, 20)
+    c += puce(PORTES_X[1], Y_PORTE + H_PORTE / 2 + 30, T["changer"], "#ff5a8a", k2, 20)
+    c += nova_candidat(s, 72, 905, humeur="surpris")
+    c += point_interro(130, 760, 54) if s > D * 0.7 else ""
+    return c + fin()
+
+
+def compteurs(s, avance):
+    """Deux barres qui montent avec le vrai résultat des parties jouées."""
+    n = max(1, int(round(avance * len(PARTIES))))
+    g, ch = PARTIES[n - 1]
+    c = gros(270, 175, f"{n} {T['parties']}", 34, "#fff")
+    base, hmax = 520, 280
+    for x, val, coul, nom in ((165, g, "#3d7bff", T["garder"]), (375, ch, "#ff5a8a", T["changer"])):
+        h = hmax * val / 700
+        c += (f'<rect x="{x - 55}" y="{base - hmax}" width="110" height="{hmax}" rx="14" fill="#fff" opacity="0.12"/>'
+              f'<rect x="{x - 55}" y="{base - h:.1f}" width="110" height="{h:.1f}" rx="14" fill="{coul}" stroke="#fff" stroke-width="3"/>')
+        c += gros(x, base - h - 14, str(val), 36, "#fff")
+        c += gros(x, base + 38, nom, 24, coul)
+    return c
+
+
+def p3(s, D):
+    """« On joue mille parties. »"""
+    c = plateau(s)
+    c += compteurs(s, 0.55 * sortie(prog(s, 0, D)))
+    return c + fin()
+
+
+def p4(s, D):
+    """« Changer gagne deux fois sur trois ! »"""
+    c = plateau(s)
+    c += compteurs(s, 0.55 + 0.45 * sortie(prog(s, 0, D * 0.5)))
+    k = pop(s, D * 0.45, 0.4)
+    c += groupe(f'<rect x="-150" y="-36" width="300" height="72" rx="20" fill="#ff5a8a" stroke="#fff" stroke-width="4"/>'
+                + gros(0, 14, T["deux_tiers"], 34, "#fff"), 375, 640, k * zoom_coup(s, D * 0.45, 0.1))
+    c += eclat(s, D * 0.45, 375, 640, 160, "#ffd84a")
+    return c + fin()
+
+
+def p5(s, D):
+    """« Avec cent portes, j'en ouvrirais quatre-vingt-dix-huit vides. Là, tu changerais, non ? »"""
+    c = plateau(s)
+    c += gros(270, 175, T["cent"], 36, "#fff")
+    ouv = prog(s, D * 0.2, D * 0.75)
+    choisie, reste = 0, 73
+    for k in range(100):
+        r, q = divmod(k, 10)
+        x, y = 75 + q * 43, 225 + r * 40
+        ordre = (k * 37) % 100 / 100                      # ordre d'ouverture mélangé
+        o = 1.0 if (k not in (choisie, reste) and ordre < ouv) else 0.0
+        c += porte(k % 3, o * 0.9, chevre(x, y + 6, 0.22) if o else "", 0.16, x, y, numero=False)
+    if s > D * 0.75:
+        k = pop(s, D * 0.75, 0.35)
+        x, y = 75 + (reste % 10) * 43, 225 + (reste // 10) * 40
+        c += f'<circle cx="{x}" cy="{y}" r="{26 * k:.1f}" fill="none" stroke="#ffd84a" stroke-width="5"/>'
+        c += etiq(270, 650, T["ici"], s, D * 0.75, "#ffd84a", 18)
+    c += f'<circle cx="75" cy="225" r="24" fill="none" stroke="#ff8a00" stroke-width="4"/>'
+    c += etiq(75, 192, T["toi"], s, 0.1, "#ff8a00", 15)
+    return c + fin()
+
+
+def p6(s, D):
+    """« En 1990, près de mille docteurs ont écrit que c'était faux. Et toi ? » puis le bandeau."""
+    c = plateau(s)
+    r = random.Random(7)
+    for k in range(70):                                   # pluie de lettres
+        x0, v, t0 = r.uniform(-20, 560), r.uniform(160, 300), r.uniform(-0.5, 2.0)
+        y = (s - t0) * v - 40
+        if -40 < y < 980:
+            rot = r.uniform(-30, 30) + 40 * math.sin(s * 2 + k)
+            c += (f'<g transform="translate({x0:.1f},{y:.1f}) rotate({rot:.1f})"><rect x="-16" y="-11" width="32" height="22" '
+                  'fill="#fff" stroke="#c8c8d8" stroke-width="1.5"/><path d="M-16 -11 L 0 2 L 16 -11" fill="none" '
+                  'stroke="#c8c8d8" stroke-width="1.5"/></g>')
+    c += groupe(f'<rect x="-210" y="-40" width="420" height="80" rx="20" fill="#0b0e26" opacity="0.85"/>'
+                + gros(0, 12, T["lettres"], 24, "#fff"), 270, 300, pop(s, 0.2, 0.4))
+    c += groupe(gros(0, 0, T["et_toi"], 52, JAUNE), 270, 430, pop(s, D * 0.45, 0.4))
+    c += nova_candidat(s, 72, 905, humeur="content")
+    c, Dv = avec_bandeau(c, s, D)
+    return c + fin()
+
+
+def _marque_apres_3s(f, dernier):
+    g = _avec_marque(f, dernier)
+
+    def plan(s, D):
+        return g(s, D) if T0 + s >= 3.0 else f(s, D)
+    return plan
+
+
+PLANS = {f"p{i}": _marque_apres_3s(globals()[f"p{i}"], i == 6) for i in range(1, 7)}

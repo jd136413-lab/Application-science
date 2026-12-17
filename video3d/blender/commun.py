@@ -13,6 +13,16 @@ from mathutils import Vector
 addon_utils.enable("cycles", default_set=True)
 
 LARGEUR, HAUTEUR, IPS = 720, 1280, 30
+CALAGE, PLAN, LANGUE = None, None, "en"      # remplis par rendu.py (17/12)
+
+
+def debut_plan(pid=None):
+    """Début du plan (secondes depuis le début de la vidéo) et sa durée, d'après le calage."""
+    pid = pid or PLAN
+    if not CALAGE:
+        return 0.0, 4.0
+    p = next(q for q in CALAGE["plans"] if q["id"] == pid)
+    return p["debut_image"] / CALAGE["ips"], p["images"] / CALAGE["ips"]
 
 
 # ----------------------------------------------------------------------------- scène et rendu

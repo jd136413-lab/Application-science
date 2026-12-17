@@ -1,0 +1,89 @@
+{
+ "titre": "Le bouchon fantôme",
+ "fiche": "Série « Qui gagne ? » : bouchon sans cause (Sugiyama et al., New J. Phys. 2008), simulation",
+ "version": "v1 du 17/12/2026 : format court, simulation de trafic (modèle de Bando)",
+ "sources": [
+  "https://iopscience.iop.org/article/10.1088/1367-2630/10/3/033001",
+  "https://www.sciencedaily.com/releases/2008/03/080304075707.htm"
+ ],
+ "moteur": "2d",
+ "langue": "fr",
+ "fin": "bandeau",
+ "queue": 3.0,
+ "titre_ecran": [
+  "UN BOUCHON",
+  "SANS ACCIDENT ?"
+ ],
+ "titre_immediat": true,
+ "titre_jusqua": "p1",
+ "sous_titres": {
+  "style": "2d"
+ },
+ "musique": "Sneaky Snitch",
+ "sons": [
+  {
+   "plan": "p2",
+   "a": 0.1,
+   "son": "pop"
+  },
+  {
+   "plan": "p4",
+   "a": 0.3,
+   "son": "pop"
+  },
+  {
+   "plan": "p5",
+   "a": 0.05,
+   "son": "pop"
+  }
+ ],
+ "textes": [],
+ "description": "Un bouchon peut apparaître sans accident, sans travaux, sans feu rouge 🚗🚗🚗\n\nUne seule voiture freine un peu, celle de derrière freine plus fort… et la vague de freinage grossit et recule, alors que toutes les voitures avancent. En 2008, des chercheurs japonais l'ont reproduit avec 22 vraies voitures sur un circuit de 230 m. Ici : simulation de la circulation (accélérée ×3).\n\n💬 Ça t'est déjà arrivé sur l'autoroute ? 👇\n\n📲 Une découverte expliquée chaque jour dans NovaSTEM, l'appli gratuite : lien en bio, ou cherche « NovaSTEM » sur Google Play.\n\nTexte écrit et lu avec l'aide de l'IA.\nSource : Sugiyama et al., New Journal of Physics, 2008.\n\n#physique #science #circulation #bouchon #lesaviezvous",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "Vingt-deux voitures, un cercle, aucun obstacle. Que va-t-il se passer ?"
+  },
+  {
+   "id": "p2",
+   "texte": "Une seule voiture freine, à peine.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p3",
+   "texte": "Celle de derrière freine plus fort, puis la suivante encore plus…",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p4",
+   "texte": "Et voilà un bouchon. Regarde : il recule, alors que toutes les voitures avancent !",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p5",
+   "texte": "Des chercheurs japonais l'ont filmé en vrai en 2008 : personne n'avait causé ce bouchon.",
+   "dit": "Des chercheurs japonais l'ont filmé en vrai en deux mille huit : personne n'avait causé ce bouchon.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p6",
+   "texte": "Le remède : garder ses distances.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  }
+ ]
+}

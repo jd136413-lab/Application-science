@@ -1,0 +1,157 @@
+{
+ "titre": "Quelle bille gagne ?",
+ "fiche": "Série « Qui gagne ? » : brachistochrone et tautochrone (physique simulée, 17/12/2026)",
+ "version": "v1 du 17/12/2026 : format court en boucle (étude « faire beaucoup plus de vues »)",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Brachistochrone_curve",
+  "https://en.wikipedia.org/wiki/Tautochrone_curve"
+ ],
+ "langue": "fr",
+ "fin": "boucle",
+ "queue": 0.6,
+ "titre_ecran": [
+  "QUELLE BILLE GAGNE ?"
+ ],
+ "titre_immediat": true,
+ "titre_jusqua": "p2",
+ "sous_titres": {
+  "style": "2d"
+ },
+ "musique": "Pixel Peeker Polka",
+ "sons": [
+  {
+   "plan": "p2",
+   "a": 0.04,
+   "son": "pop"
+  },
+  {
+   "plan": "p3",
+   "a": 0.0,
+   "son": "eveil"
+  },
+  {
+   "plan": "p6",
+   "a": 0.48,
+   "son": "tic"
+  }
+ ],
+ "textes": [
+  {
+   "plan": "p1",
+   "de": 0.0,
+   "x": 230,
+   "y": 470,
+   "texte": "A droite",
+   "couleur": "#FFFFFF",
+   "boite": "#E0302A",
+   "taille": 44,
+   "son": "pop",
+   "jusqua": "p2"
+  },
+  {
+   "plan": "p1",
+   "de": 0.08,
+   "x": 540,
+   "y": 470,
+   "texte": "B courbe",
+   "couleur": "#FFFFFF",
+   "boite": "#E0A000",
+   "taille": 44,
+   "son": "",
+   "jusqua": "p2"
+  },
+  {
+   "plan": "p1",
+   "de": 0.16,
+   "x": 850,
+   "y": 470,
+   "texte": "C plongée",
+   "couleur": "#FFFFFF",
+   "boite": "#1FA34A",
+   "taille": 44,
+   "son": "",
+   "jusqua": "p2"
+  },
+  {
+   "plan": "p2",
+   "de": 0.05,
+   "jusqua": "p3",
+   "x": 540,
+   "y": 1480,
+   "texte": "RALENTI",
+   "couleur": "#FFFFFF",
+   "taille": 40,
+   "pop": false,
+   "son": ""
+  },
+  {
+   "plan": "p3",
+   "de": 0.0,
+   "a": 1.0,
+   "x": 540,
+   "y": 470,
+   "texte": "B GAGNE !",
+   "couleur": "#FFFFFF",
+   "boite": "#E0A000",
+   "taille": 60
+  },
+  {
+   "plan": "p6",
+   "de": 0.48,
+   "a": 0.95,
+   "x": 540,
+   "y": 470,
+   "texte": "EN MÊME TEMPS !",
+   "couleur": "#FFFFFF",
+   "boite": "#E0A000",
+   "taille": 56
+  }
+ ],
+ "description": "Trois billes, même départ, même arrivée : la droite, la courbe ou la plongée ? 🏁\n\nC'est la courbe qui gagne (une cycloïde) : elle plonge tout de suite, donc la bille prend de la vitesse plus tôt. Et sur cette courbe, d'où que tu lâches une bille, elle arrive en bas au même moment ! Simulation calculée avec les vraies équations (bille qui roule, sans frottement).\n\n💬 Tu avais parié sur A, B ou C ? 👇\n\n📲 Une découverte expliquée chaque jour dans NovaSTEM, l'appli gratuite : lien en bio, ou cherche « NovaSTEM » sur Google Play.\n\nTexte écrit et lu avec l'aide de l'IA.\nSources : courbe brachistochrone et tautochrone (Bernoulli 1696, Huygens 1673).\n\n#physique #science #expérience #lesaviezvous #maths",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "Trois billes. Même départ, même arrivée. Laquelle gagne ?"
+  },
+  {
+   "id": "p2",
+   "texte": "Partez ! La droite démarre doucement… la plongée fonce… et…",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p3",
+   "texte": "…c'est la courbe ! Pourtant, elle est plus longue que la droite.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p4",
+   "texte": "Elle plonge tout de suite, alors la bille prend de la vitesse plus tôt.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p5",
+   "texte": "Et le plus fou : sur cette courbe, lâche trois billes de hauteurs différentes…",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p6",
+   "texte": "…elles arrivent toutes en même temps. Alors, tu avais parié sur laquelle ?",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  }
+ ]
+}

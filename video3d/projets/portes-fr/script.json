@@ -1,0 +1,83 @@
+{
+ "titre": "Tu gardes ou tu changes ?",
+ "fiche": "Format « Devine ! » : problème de Monty Hall (1 000 parties jouées pour de vrai)",
+ "version": "v1 du 17/12/2026 : format court",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Monty_Hall_problem",
+  "https://www.nytimes.com/1991/07/21/us/behind-monty-hall-s-doors-puzzle-debate-and-answer.html"
+ ],
+ "moteur": "2d",
+ "langue": "fr",
+ "fin": "bandeau",
+ "queue": 3.0,
+ "titre_ecran": [
+  "TU GARDES",
+  "OU TU CHANGES ?"
+ ],
+ "titre_immediat": true,
+ "sous_titres": {
+  "style": "2d"
+ },
+ "musique": "Monkeys Spinning Monkeys",
+ "sons": [
+  {
+   "plan": "p2",
+   "a": 0.08,
+   "son": "craquement"
+  },
+  {
+   "plan": "p4",
+   "a": 0.45,
+   "son": "eveil"
+  }
+ ],
+ "textes": [],
+ "description": "Une voiture derrière une porte, des chèvres derrière les deux autres. Tu choisis, on t'ouvre une porte avec une chèvre : tu gardes ou tu changes ? 🚪🐐\n\nChanger gagne 2 fois sur 3 ! On a joué 1 000 parties pour de vrai : 342 victoires en gardant, 658 en changeant. Quand une journaliste l'a expliqué en 1990, elle a reçu environ 10 000 lettres, dont près de 1 000 signées par des docteurs, pour lui dire qu'elle se trompait.\n\n💬 Toi, tu aurais gardé ou changé ? 👇\n\n📲 Une découverte expliquée chaque jour dans NovaSTEM, l'appli gratuite : lien en bio, ou cherche « NovaSTEM » sur Google Play.\n\nTexte écrit et lu avec l'aide de l'IA.\nSources : problème de Monty Hall ; New York Times, 21/07/1991.\n\n#maths #probabilités #paradoxe #science #lesaviezvous",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "Une voiture, deux chèvres. Tu choisis la porte un."
+  },
+  {
+   "id": "p2",
+   "texte": "J'ouvre une autre porte : une chèvre. Tu gardes ta porte… ou tu changes ?",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p3",
+   "texte": "On joue mille parties.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p4",
+   "texte": "Changer gagne deux fois sur trois !",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p5",
+   "texte": "Avec cent portes, j'en ouvrirais quatre-vingt-dix-huit vides. Là, tu changerais, non ?",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p6",
+   "texte": "En 1990, près de mille docteurs ont écrit que c'était faux. Et toi ?",
+   "dit": "En mille neuf cent quatre-vingt-dix, près de mille docteurs ont écrit que c'était faux. Et toi ?",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  }
+ ]
+}

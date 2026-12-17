@@ -72,6 +72,10 @@ def main():
         if voulus and p["id"] not in voulus:
             continue
         D = p["images"] / ips
+        # 17/12 : les scènes peuvent lire le calage et le début du plan (mouvement continu d'un plan à l'autre)
+        mod = sys.modules.get("scenes")
+        if mod is not None:
+            mod.CALAGE, mod.T0 = calage, p["debut_image"] / ips
         n = p.get("rendu", p["images"])
         tmp = tempfile.mkdtemp()
         if x.apercu:

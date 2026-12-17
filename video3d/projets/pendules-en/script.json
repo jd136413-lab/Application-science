@@ -1,0 +1,64 @@
+{
+ "titre": "The dancing pendulums",
+ "fiche": "Série « Qui gagne ? » : vague de pendules (physique simulée, 17/12/2026)",
+ "version": "v1 du 17/12/2026 : boucle parfaite (dernière image = première image)",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Pendulum_wave",
+  "https://sciencedemonstrations.fas.harvard.edu/presentations/pendulum-waves"
+ ],
+ "langue": "en",
+ "fin": "boucle",
+ "queue": 0.3,
+ "duree_totale": 20.0,
+ "titre_ecran": [
+  "15 PENDULUMS",
+  "NOT CONNECTED"
+ ],
+ "titre_immediat": true,
+ "titre_jusqua": "p1",
+ "sous_titres": {
+  "style": "2d"
+ },
+ "musique": "Gymnopedie No 1",
+ "sons": [],
+ "textes": [],
+ "description": "15 independent pendulums, released together… and they draw waves, snakes, chaos, then line up again! 🌈\n\nThe secret: each pendulum is a bit shorter than its neighbor, so it makes one extra swing in the same time. Nothing connects them. Motion computed with the real equations: the last frame is identical to the first.\n\n💬 How many times did you watch it? 👇\n\n📲 One discovery explained every day in NovaSTEM, the free app: search \"NovaSTEM\" on Google Play (Android).\n\nScript written and voiced with the help of AI.\nSource: pendulum waves, Harvard Natural Sciences Lecture Demonstrations.\n\n#physics #satisfying #science #pendulum #shorts",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "Fifteen pendulums, released at the same time. None of them are connected."
+  },
+  {
+   "id": "p2",
+   "texte": "Look: a wave… a snake…",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p3",
+   "texte": "…then chaos. And suddenly: two perfect rows!",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p4",
+   "texte": "Each pendulum is just a bit shorter than its neighbor, so it swings a bit faster.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p5",
+   "texte": "And at the end… they all line up again, exactly like at the start.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  }
+ ]
+}
