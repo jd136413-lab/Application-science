@@ -39,6 +39,7 @@ import json
 import os
 import re
 import sys
+import unicodedata
 from datetime import date, datetime, timedelta, timezone
 
 try:
@@ -257,6 +258,26 @@ def _inserer(db, ligne: dict) -> dict | None:
                       json=ligne, timeout=30, params={"select": "*", "on_conflict": "source_url"})
     p.raise_for_status()
     return p.json()[0] if p.json() else None
+
+
+def _meme_sujet(e: dict, art: dict) -> bool:
+    """17/12 (suivi qualité) : un article sur Squadron 42 a été rattaché à la carte The Duskbloods (date changée,
+    fausse alerte « reporté »). Garde-fou gratuit : au moins un nom propre du titre de la carte doit figurer dans
+    l'article. Titre sans nom propre : pas de contrôle."""
+    def norm(t):
+        return "".join(c for c in unicodedata.normalize("NFD", t or "") if unicodedata.category(c) != "Mn").lower()
+    titre = (e.get("title") or "").split(" : ", 1)[-1]
+    # début du nom (5 lettres, sans accent) : « Géminides » trouve « Geminids », « Mercure » « Mercury »
+    noms = {norm(m)[:5] for m in re.findall(r"\b[A-ZÀ-Ý][\w\-]{3,}", titre)} - _NOMS_TRADUITS
+    if not noms:
+        return True
+    texte = norm(f"{art.get('title', '')} {art.get('text', '')[:3500]}")
+    return any(n in texte for n in noms)
+
+
+# Noms français dont l'anglais commence autrement (China, Japan, Sun, Moon…) : ne servent pas au contrôle
+_NOMS_TRADUITS = {"chine", "japon", "turqu", "solei", "lune", "terre", "allem", "hongr", "royau", "afriq", "ameri",
+                  "inde", "espag", "itali", "austr", "coree", "suede", "corea"}
 
 
 def _ajouter_source(db, e: dict, art: dict, log) -> None:
@@ -1069,6 +1090,9 @@ def passage_agent(db, client, modele_id: str, ajoutes: list[dict], log, sans_et_
             k = r.get("meme_que", -1)
             if isinstance(k, int) and 0 <= k < len(futurs):
                 e = futurs[k]
+                if not _meme_sujet(e, art):
+                    log(f"  ⚠ À venir : « {art['title'][:50]} » ne nomme pas « {e['title'][:50]} » : carte inchangée")
+                    continue
                 _ajouter_source(db, e, art, log)    # même événement, autre média (planche 82)
                 # Report, avance, annulation ou date enfin précise (choix de Maxime, 02/11).
                 if d is None and statut != "annule":
