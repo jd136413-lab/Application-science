@@ -38,7 +38,7 @@
   },
   {
    "id": "p6",
-   "debut_s": 24.28,
+   "debut_s": 24.26,
    "images": 145,
    "debut_image": 729,
    "rendu": 154
@@ -70,13 +70,13 @@
    "plan": "p1",
    "mot": "cercle,",
    "debut": 2.08,
-   "fin": 3.0,
+   "fin": 2.98,
    "sur": false
   },
   {
    "plan": "p1",
    "mot": "aucun",
-   "debut": 3.0,
+   "debut": 2.98,
    "fin": 3.38,
    "sur": true
   },
@@ -112,7 +112,7 @@
    "plan": "p1",
    "mot": "passer ?",
    "debut": 5.02,
-   "fin": 5.22,
+   "fin": 5.24,
    "sur": true
   },
   {
@@ -202,7 +202,7 @@
   {
    "plan": "p3",
    "mot": "puis",
-   "debut": 11.1,
+   "debut": 11.06,
    "fin": 11.22,
    "sur": true
   },
@@ -217,7 +217,7 @@
    "plan": "p3",
    "mot": "suivante",
    "debut": 11.44,
-   "fin": 11.92,
+   "fin": 11.9,
    "sur": true
   },
   {
@@ -265,14 +265,14 @@
   {
    "plan": "p4",
    "mot": "Regarde :",
-   "debut": 14.94,
+   "debut": 14.96,
    "fin": 15.32,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "il",
-   "debut": 15.72,
+   "debut": 15.7,
    "fin": 15.86,
    "sur": true
   },
@@ -287,13 +287,13 @@
    "plan": "p4",
    "mot": "alors",
    "debut": 16.38,
-   "fin": 16.78,
+   "fin": 16.76,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "que",
-   "debut": 16.78,
+   "debut": 16.76,
    "fin": 16.96,
    "sur": true
   },
@@ -392,13 +392,13 @@
    "plan": "p5",
    "mot": "personne",
    "debut": 22.24,
-   "fin": 22.82,
+   "fin": 22.8,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "n'avait",
-   "debut": 22.82,
+   "debut": 22.8,
    "fin": 23.08,
    "sur": true
   },
@@ -426,7 +426,7 @@
   {
    "plan": "p6",
    "mot": "Le",
-   "debut": 24.36,
+   "debut": 24.34,
    "fin": 24.5,
    "sur": true
   },
