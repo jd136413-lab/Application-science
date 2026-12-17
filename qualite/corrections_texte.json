@@ -2621,7 +2621,7 @@
   "raison": "communiqué de l'Institut Weizmann (16/12) + prépublication bioRxiv 10.1101/2025.04.20.648873 : SLA non expliquée, institution et revue absentes",
   "avant": "Une protéine, TDP-43, perturbe les cellules nerveuses dans trois maladies du cerveau : Alzheimer, la SLA et la démence frontotemporale.",
   "apres": "Une protéine, TDP-43, perturbe les cellules nerveuses dans trois maladies du cerveau : Alzheimer, la SLA (maladie de Charcot) et la démence frontotemporale, selon une étude de l'Institut Weizmann (Israël) publiée dans Nature.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-17",
@@ -2630,7 +2630,7 @@
   "raison": "communiqué de l'Institut Weizmann (16/12) + prépublication bioRxiv 10.1101/2025.04.20.648873 : « Many of these errors were also found in the other two diseases » (pas « en grand nombre »)",
   "avant": "Ces erreurs se retrouvent aussi, en grand nombre, dans les deux autres maladies.",
   "apres": "Beaucoup de ces erreurs se retrouvent aussi dans la SLA et la démence frontotemporale.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-17",
@@ -2639,7 +2639,7 @@
   "raison": "communiqué de l'Institut Weizmann (16/12) + prépublication bioRxiv 10.1101/2025.04.20.648873 : « roughly a fifth »",
   "avant": "1 sur 5",
   "apres": "Environ 1 sur 5",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-17",
@@ -2648,7 +2648,7 @@
   "raison": "communiqué de l'Institut Weizmann (16/12) + prépublication bioRxiv 10.1101/2025.04.20.648873 : « hundreds of human brain samples » ; neurones dérivés de cellules souches (iPSC) selon la prépublication",
   "avant": "Les chercheurs ont analysé des centaines de cerveaux humains, dont ceux de personnes atteintes d'Alzheimer. En laboratoire, sur des cellules nerveuses,",
   "apres": "Les chercheurs ont analysé des centaines d'échantillons de cerveaux humains, dont ceux de personnes atteintes d'Alzheimer. En laboratoire, sur des neurones humains obtenus à partir de cellules souches,",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-17",
@@ -2657,7 +2657,7 @@
   "raison": "communiqué de l'Institut Weizmann (16/12) + prépublication bioRxiv 10.1101/2025.04.20.648873 : la limite disait « pas chez des patients » alors que des centaines de cerveaux humains ont été analysés",
   "avant": "Les expériences ont été faites sur des cellules nerveuses en laboratoire, pas chez des patients, et le lien avec les plaques reste à confirmer.",
   "apres": "Le rôle de TDP-43 sur la protéine APP a été montré sur des neurones en laboratoire ; dans les cerveaux de malades, on ne voit qu'une association avec la bêta-amyloïde, qui reste à confirmer.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-17",
@@ -2666,7 +2666,7 @@
   "raison": "Nature (actualité du 16/12, résultats présentés au congrès de l'American Society of Hematology le 13/12) ; étude de 2020 recoupée (NIDDK) : résultat chez la souris seulement, titre trop général",
   "avant": "Biologie : un peptide des nerfs rajeunit les cellules souches du sang",
   "apres": "Biologie : un peptide des nerfs rajeunit les cellules souches du sang de souris",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-17",
@@ -2675,7 +2675,7 @@
   "raison": "Nature (actualité du 16/12, résultats présentés au congrès de l'American Society of Hematology le 13/12) ; étude de 2020 recoupée (NIDDK) : phrase illogique (« dont les nerfs comme le peptide diminuent ») ; « Il produit » (c'est la cellule souche qui produit) ; migraine non dite",
   "avant": "Des nerfs de la moelle osseuse libèrent le CGRP, un peptide dont les nerfs comme le peptide diminuent avec l'âge. Chez les souris âgées, un supplément de CGRP rapproche l'activité des gènes de celle de cellules plus jeunes. Il produit aussi davantage de globules blancs, qui donnent les lymphocytes B et T, cellules immunitaires qui ciblent les microbes.",
   "apres": "Dans la moelle osseuse, des nerfs sensibles à la douleur libèrent le CGRP, un peptide surtout connu pour son rôle dans la migraine. Chez la souris, ces nerfs et le CGRP diminuent avec l'âge, et les cellules souches du sang fonctionnent moins bien. Avec un supplément de CGRP, l'activité des gènes de ces cellules ressemble à celle de cellules jeunes, et elles fabriquent davantage des globules blancs qui donnent les lymphocytes B et T, des cellules immunitaires qui visent des microbes précis et gardent la mémoire des infections.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-17",
@@ -2684,7 +2684,7 @@
   "raison": "Nature (actualité du 16/12, résultats présentés au congrès de l'American Society of Hematology le 13/12) ; étude de 2020 recoupée (NIDDK) : « dans le texte » est une note de rédaction",
   "avant": "Ils ont été présentés lors d'un congrès, et leur taille d'échantillon n'est pas donnée dans le texte.",
   "apres": "Les résultats ont été présentés à un congrès, pas encore dans une revue relue par d'autres chercheurs.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-17",
@@ -2693,7 +2693,7 @@
   "raison": "Nature (actualité du 16/12, résultats présentés au congrès de l'American Society of Hematology le 13/12) ; étude de 2020 recoupée (NIDDK) : limite répétée et fausse (« personnes » : étude chez la souris)",
   "avant": "Le nombre de personnes ou d'échantillons étudiés n'est pas précisé.",
   "apres": "Le nombre de souris traitées et la durée de l'effet ne sont pas connus.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-17",
@@ -2702,7 +2702,7 @@
   "raison": "Nature Astronomy (résumé de Scibelli et al., 2026) + communiqué de l'observatoire NRAO (Newswise, 09/12) : « for the first time » dans un nuage en effondrement ; équipe et lieu absents",
   "avant": "Des chercheurs ont repéré une molécule aromatique, le benzonitrile, dans le noyau L1544, un nuage qui s'effondre pour former une étoile.",
   "apres": "Une équipe menée par l'observatoire radio américain NRAO a repéré pour la première fois une molécule aromatique, le benzonitrile, au cœur d'un nuage qui s'effondre pour former une étoile : le noyau L1544, dans la constellation du Taureau.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-17",
@@ -2711,7 +2711,7 @@
   "raison": "Nature Astronomy (résumé de Scibelli et al., 2026) + communiqué de l'observatoire NRAO (Newswise, 09/12) : définition incomplète (groupe nitrile absent)",
   "avant": "Il s'agit d'une molécule en anneau d'atomes de carbone, dite aromatique.",
   "apres": "C'est un anneau de six atomes de carbone, comme le benzène, auquel est accroché un atome de carbone lié à un atome d'azote. Ces molécules en anneau sont dites aromatiques.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-17",
@@ -2720,7 +2720,7 @@
   "raison": "Nature Astronomy (résumé de Scibelli et al., 2026) + communiqué de l'observatoire NRAO (Newswise, 09/12) : références Burkhardt 2021 (GBT), Agúndez 2023 (Yebes 40 m), Zeichner 2023 (Ryugu) ; « survivent au milieu interstellaire » ambigu",
   "avant": "Oui, dans d'autres nuages froids, avec le même télescope. Des hydrocarbures aromatiques trouvés dans l'astéroïde Ryugu suggèrent qu'ils survivent au milieu interstellaire.",
   "apres": "Oui, dans d'autres nuages froids, avec le même télescope puis avec celui de Yebes en Espagne, mais pas encore au cœur d'un nuage en train de s'effondrer. Des molécules aromatiques de l'astéroïde Ryugu, dont une partie s'est formée dans l'espace entre les étoiles, montrent qu'elles peuvent survivre jusqu'à la formation des planètes.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-17",
@@ -2729,7 +2729,7 @@
   "raison": "Futura Sciences (16/12) + communiqué de l'université d'Oulu (STT, 03/12 : Astronomy & Astrophysics 715, L16, béryllium 10 +200 %) + Collège de France (2023) : « tempête de 14 300 ans » ambigu (durée ?) ; la datation date de 2023, la nouveauté est la confirmation",
   "avant": "Astronomie : des chercheurs datent une tempête solaire de 14 300 ans",
   "apres": "Astronomie : la glace confirme une tempête solaire d'il y a 14 300 ans",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-17",
@@ -2738,7 +2738,7 @@
   "raison": "Futura Sciences (16/12) + communiqué de l'université d'Oulu (STT, 03/12 : Astronomy & Astrophysics 715, L16, béryllium 10 +200 %) + Collège de France (2023)",
   "avant": "Tempêtes extrêmes identifiées par cette méthode jusqu'ici",
   "apres": "Tempêtes solaires extrêmes repérées avant celle-ci, toutes plus récentes",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-17",
@@ -2747,7 +2747,7 @@
   "raison": "Futura Sciences (16/12) + communiqué de l'université d'Oulu (STT, 03/12 : Astronomy & Astrophysics 715, L16, béryllium 10 +200 %) + Collège de France (2023) : chiffre plus utile (hausse du béryllium 10 en quelques années)",
   "avant": "11 600 ans",
   "apres": "+200 %",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-17",
@@ -2756,7 +2756,7 @@
   "raison": "Futura Sciences (16/12) + communiqué de l'université d'Oulu (STT, 03/12 : Astronomy & Astrophysics 715, L16, béryllium 10 +200 %) + Collège de France (2023)",
   "avant": "Période couverte par ces reconstitutions",
   "apres": "Hausse du béryllium 10 en quelques années dans la glace de l'Antarctique",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-17",
@@ -2765,7 +2765,7 @@
   "raison": "Futura Sciences (16/12) + communiqué de l'université d'Oulu (STT, 03/12 : Astronomy & Astrophysics 715, L16, béryllium 10 +200 %) + Collège de France (2023) : la réponse ne répondait pas à la question (« un à deux ordres de grandeur plus intense »)",
   "avant": "Les mesures directes du Soleil sont trop récentes pour servir de référence fiable. La tempête la plus connue de l'ère instrumentale, celle de mars 1989, a coupé l'électricité au Québec.",
   "apres": "Selon le Collège de France, elle aurait été 10 à 100 fois plus intense que les tempêtes mesurées depuis qu'on observe le Soleil avec des instruments. Pour comparer : celle de mars 1989 avait déjà provoqué une grande panne d'électricité au Québec.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-17",
@@ -2774,7 +2774,7 @@
   "raison": "Futura Sciences (16/12) + communiqué de l'université d'Oulu (STT, 03/12 : Astronomy & Astrophysics 715, L16, béryllium 10 +200 %) + Collège de France (2023) : les arbres n'ont pas été découverts en 2023 (c'est la tempête qui a été repérée en 2023) ; subfossile non expliqué",
   "avant": "Des chercheurs ont d'abord trouvé un pic de ce carbone dans des arbres subfossiles découverts en 2023 dans le bassin de la Durance, près de Gap. Un signal équivalent a ensuite été recherché dans une carotte de glace antarctique (dôme Talos), où le béryllium 10 a donné le même résultat.",
   "apres": "En 2023, des chercheurs du Cerege et de l'Imbe avaient trouvé un pic de carbone 14 dans des arbres subfossiles (pas encore entièrement fossilisés) du bassin de la Durance, près de Gap. Deux nouvelles études confirment ce pic : le béryllium 10 d'une carotte de glace du dôme Talos, en Antarctique, et de nouveaux bois des Alpes.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-17",
@@ -2783,7 +2783,7 @@
   "raison": "Futura Sciences (16/12) + communiqué de l'université d'Oulu (STT, 03/12 : Astronomy & Astrophysics 715, L16, béryllium 10 +200 %) + Collège de France (2023) : « Holocène » non expliqué",
   "avant": "Au-delà de l'Holocène, la méthode reste difficile à appliquer, donc la fréquence de ces tempêtes reste mal connue.",
   "apres": "Au-delà des 11 600 dernières années, ces archives sont rares et difficiles à dater : on connaît mal la fréquence de ces tempêtes extrêmes.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-17",
@@ -2792,7 +2792,7 @@
   "raison": "Nintendo (communiqué), RPG Site, VGC, Siliconera : The Duskbloods sort le 18/03/2027 sur Switch 2. Le 17/12, l'agent a rattaché à cette carte un article Clubic sur Squadron 42 (30/06/2027) : date, statut, « Sur PC » et chapô faussés",
   "avant": "doit sortir The Duskbloods le 30 juin 2027, exclusivement sur Switch 2",
   "apres": "doit sortir The Duskbloods le 18 mars 2027, exclusivement sur Switch 2",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-17",
@@ -2813,7 +2813,7 @@
    ],
    "autres_sources": []
   },
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-17",
@@ -2836,6 +2836,6 @@
     }
    ]
   },
-  "fait": false
+  "fait": true
  }
 ]
