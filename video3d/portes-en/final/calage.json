@@ -17,24 +17,24 @@
   },
   {
    "id": "p3",
-   "debut_s": 9.58,
+   "debut_s": 9.6,
    "images": 66,
    "debut_image": 288,
    "rendu": 75
   },
   {
    "id": "p4",
-   "debut_s": 11.78,
-   "images": 77,
+   "debut_s": 11.8,
+   "images": 76,
    "debut_image": 354,
-   "rendu": 86
+   "rendu": 85
   },
   {
    "id": "p5",
-   "debut_s": 14.36,
-   "images": 158,
-   "debut_image": 431,
-   "rendu": 167
+   "debut_s": 14.34,
+   "images": 159,
+   "debut_image": 430,
+   "rendu": 168
   },
   {
    "id": "p6",
@@ -133,13 +133,13 @@
    "plan": "p2",
    "mot": "door:",
    "debut": 5.34,
-   "fin": 6.16,
-   "sur": false
+   "fin": 5.66,
+   "sur": true
   },
   {
    "plan": "p2",
    "mot": "a",
-   "debut": 6.16,
+   "debut": 6.12,
    "fin": 6.28,
    "sur": true
   },
@@ -147,7 +147,7 @@
    "plan": "p2",
    "mot": "goat.",
    "debut": 6.28,
-   "fin": 6.52,
+   "fin": 6.54,
    "sur": true
   },
   {
@@ -174,7 +174,7 @@
   {
    "plan": "p2",
    "mot": "or",
-   "debut": 8.3,
+   "debut": 7.84,
    "fin": 8.5,
    "sur": true
   },
@@ -188,7 +188,7 @@
   {
    "plan": "p3",
    "mot": "Let's",
-   "debut": 9.66,
+   "debut": 9.68,
    "fin": 9.92,
    "sur": true
   },
@@ -217,13 +217,13 @@
    "plan": "p3",
    "mot": "games.",
    "debut": 10.58,
-   "fin": 11.04,
+   "fin": 11.06,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "Switching",
-   "debut": 11.86,
+   "debut": 11.88,
    "fin": 12.22,
    "sur": true
   },
@@ -231,13 +231,13 @@
    "plan": "p4",
    "mot": "wins",
    "debut": 12.22,
-   "fin": 12.5,
+   "fin": 12.52,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "two",
-   "debut": 12.5,
+   "debut": 12.52,
    "fin": 12.92,
    "sur": true
   },
@@ -266,13 +266,13 @@
    "plan": "p4",
    "mot": "three!",
    "debut": 13.62,
-   "fin": 14.44,
+   "fin": 14.42,
    "sur": false
   },
   {
    "plan": "p5",
    "mot": "With",
-   "debut": 14.44,
+   "debut": 14.42,
    "fin": 14.68,
    "sur": true
   },
@@ -294,13 +294,13 @@
    "plan": "p5",
    "mot": "doors,",
    "debut": 15.18,
-   "fin": 15.48,
+   "fin": 15.5,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "I'd",
-   "debut": 15.86,
+   "debut": 15.88,
    "fin": 16.1,
    "sur": true
   },
@@ -308,13 +308,13 @@
    "plan": "p5",
    "mot": "open",
    "debut": 16.1,
-   "fin": 16.24,
+   "fin": 16.26,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "ninety-eight",
-   "debut": 16.24,
+   "debut": 16.26,
    "fin": 16.96,
    "sur": true
   },
