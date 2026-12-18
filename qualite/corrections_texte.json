@@ -3115,7 +3115,7 @@
   "raison": "Physics World (23/10) + Physics Today (02/11) : résultats publiés en 2026 dans Physical Review A (ETH) et Physical Review Letters (Yale), pas une nouveauté de décembre",
   "avant": "Les chocs qui font la pression d’un gaz peuvent désormais être comptés un par un.",
   "apres": "Les chocs qui font la pression d’un gaz peuvent désormais être comptés un par un. Les deux études sont parues cet automne dans Physical Review A et Physical Review Letters.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-18",
@@ -3124,7 +3124,7 @@
   "raison": "Pour la Science : la phrase sur Yale ne répondait pas à la question « En quoi cela change-t-il ce qu'on savait ? »",
   "avant": "Le mouvement brownien ne montre que la moyenne d’un très grand nombre de chocs. À l’université Yale, l’équipe n’envoie pas d’atomes : elle injecte du xénon, du krypton ou de l’hexafluorure de soufre, dont les chocs aléatoires donnent une pression concordant avec un capteur classique.",
   "apres": "Jusqu’ici, on ne voyait que l’effet moyen d’un nombre gigantesque de chocs, comme dans le mouvement brownien : un grain de pollen dans l’eau s’agite parce que les molécules d’eau le heurtent sans arrêt. Voir chaque choc à part ouvre la voie à des capteurs ultrasensibles : à Yale, une bille frappée au hasard par un gaz très dilué (xénon, krypton ou hexafluorure de soufre) a donné la même pression qu’un capteur classique.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-18",
@@ -3133,7 +3133,7 @@
   "raison": "Pour la Science : « 1 millier d'événements » par seconde au sommet du pic (contre 4 par seconde sans xénon)",
   "avant": "jusqu’à environ 1 000 événements au sommet du pic.",
   "apres": "jusqu’à environ 1 000 chocs par seconde au sommet du pic, contre 4 par seconde sans xénon.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-18",
@@ -3142,7 +3142,7 @@
   "raison": "Pour la Science : vraies limites (nombre d'atomes par bouffée non contrôlé ; température de la bille 300 K contre 1 000 K par d'autres méthodes, écart inexpliqué)",
   "avant": "Le capteur ne voit les chocs que dans la direction du laser ; l’équipe veut augmenter sa sensibilité pour détecter les collisions en trois dimensions.",
   "apres": "Le capteur ne voit les chocs que dans la direction du laser, pas en trois dimensions. L’équipe de Zurich ne contrôle pas non plus le nombre d’atomes dans chaque bouffée de xénon. À Yale, la température de la bille déduite des chocs (environ 300 kelvins, soit 27 °C) ne colle pas avec d’autres mesures (environ 1 000 kelvins) : l’écart reste à expliquer.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-18",
@@ -3151,7 +3151,7 @@
   "raison": "AMNH (communiqué 07/12) + National Geographic : l'étude découpe V. mongoliensis (une autre espèce, V. osmolskae, existe depuis 2008) en 3 espèces + un nouveau genre",
   "avant": "Dinosaures : le Velociraptor compterait trois espèces au lieu d’une",
   "apres": "Dinosaures : le Velociraptor de Mongolie cachait trois espèces",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-18",
@@ -3160,7 +3160,7 @@
   "raison": "AMNH + National Geographic : V. osmolskae (Chine, 2008) existait déjà ; publication PNAS du 07/12/2026",
   "avant": "Une étude propose de découper le Velociraptor, reconnu pendant plus d’un siècle comme une seule espèce, en plusieurs espèces distinctes.",
   "apres": "Une étude parue le 7 décembre dans la revue PNAS propose de découper Velociraptor mongoliensis, l’espèce de Mongolie décrite en 1924, en trois espèces de Velociraptor, plus un proche cousin rangé dans un nouveau genre.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-18",
@@ -3169,7 +3169,7 @@
   "raison": "Presse-citron : ce ne sont pas 4 crânes mais des crânes répartis entre 4 espèces",
   "avant": "Crânes distincts classés sous un seul nom",
   "apres": "Espèces trouvées parmi les crânes classés sous un seul nom",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-18",
@@ -3178,7 +3178,7 @@
   "raison": "Presse-citron : valeur cohérente avec le sens corrigé",
   "avant": "4 animaux",
   "apres": "4 espèces",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-18",
@@ -3187,7 +3187,7 @@
   "raison": "Presse-citron : précision (la 4e espèce forme un genre à part)",
   "avant": "Velociraptor distincts selon cette étude",
   "apres": "Espèces de Velociraptor parmi elles (la 4e forme un genre à part)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-18",
@@ -3196,7 +3196,7 @@
   "raison": "Presse-citron + AMNH : quel musée, d'où viennent les crânes",
   "avant": "James Napoli et ses collègues ont réexaminé les crânes du musée avec PRION,",
   "apres": "James Napoli (université Stony Brook) et ses collègues ont réexaminé les crânes du Muséum américain d’histoire naturelle de New York, trouvés pour la plupart dans le désert de Gobi entre 1991 et 1998, avec PRION,",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-18",
@@ -3205,7 +3205,7 @@
   "raison": "Presse-citron : ce ne sont pas « quatre crânes »",
   "avant": "Les quatre crânes se répartissent entre",
   "apres": "Ces crânes se répartissent en quatre espèces :",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-18",
@@ -3214,7 +3214,7 @@
   "raison": "Presse-citron : c'est la profession (« nous avons surcorrigé ») et non l'équipe de Napoli qui s'est trompée ; phrase peu claire réécrite",
   "avant": "Selon Napoli, les paléontologues ont longtemps tracé les frontières entre espèces de manière subjective. En voulant éviter de nommer des espèces sur des indices fragiles, son équipe suggère avoir interprété à tort des différences normales comme des différences d’espèce.",
   "apres": "Selon Napoli, les paléontologues ont longtemps tracé à l’œil les frontières entre espèces. Par prudence, pour ne pas créer d’espèces sur des indices fragiles, ils auraient pris de vraies différences d’espèce pour de simples variations entre individus : une erreur comparable, dit-il, à ranger lions, tigres et léopards dans une seule espèce.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-18",
@@ -3223,7 +3223,7 @@
   "raison": "Presse-citron + National Geographic : affiliation de Holtz",
   "avant": "Thomas R. Holtz Jr. note que PRION",
   "apres": "Thomas R. Holtz Jr., paléontologue à l’université du Maryland, note que PRION",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-18",
@@ -3232,7 +3232,7 @@
   "raison": "ScienceDaily + communiqué Concordia (EurekAlert, 03/11) : étude parue le 26/09/2026 ; preuves génétiques seulement ; CO2 dissous dans l'eau, pas « de l'air »",
   "avant": "Une bactérie découverte dans l'océan Arctique utilise l'acétone pour capter le CO2 de l'air, tout en profitant de la lumière.",
   "apres": "D'après ses gènes, une bactérie de l'océan Arctique, Porticoccus arcticus, utiliserait l'acétone présente dans l'eau de mer pour fixer du CO2, tout en tirant de l'énergie de la lumière. L'étude, de l'université Concordia (Canada), est parue en septembre 2026 dans Nature Communications.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-18",
@@ -3241,7 +3241,7 @@
   "raison": "ScienceDaily : réaction déduite des gènes (pas mesurée)",
   "avant": "Elle combine l'acétone et le CO2 dans une réaction appelée carboxylation de l'acétone,",
   "apres": "Ses gènes indiquent qu'elle combine l'acétone et le CO2 dans une réaction appelée carboxylation de l'acétone,",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-18",
@@ -3250,7 +3250,7 @@
   "raison": "ScienceDaily : ce sont des gènes de protéorhodopsines, protéines qui captent la lumière",
   "avant": "Elle capte aussi la lumière grâce à des protéorhodopsines, des protéines qui produisent de l'énergie pour la cellule.",
   "apres": "Elle possède aussi des gènes de protéorhodopsines, des protéines qui captent la lumière pour fournir de l'énergie à la cellule.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-18",
@@ -3259,7 +3259,7 @@
   "raison": "ScienceDaily : lieu (mer de Beaufort, au nord du Yukon)",
   "avant": "dans certains sites.",
   "apres": "dans certains sites de la mer de Beaufort, au nord du Yukon.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-18",
@@ -3268,7 +3268,7 @@
   "raison": "ScienceDaily : phrase incompréhensible (« ne cherchait pas des bactéries capables d'utiliser la lumière pour la découvrir »)",
   "avant": "Cette voie-ci est différente, et l'équipe ne cherchait pas des bactéries capables d'utiliser la lumière pour la découvrir.",
   "apres": "Cette voie-ci est différente, car elle fixe en plus du CO2. L'équipe ne la cherchait pas : elle l'a trouvée par surprise en lisant le génome de la bactérie.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-18",
@@ -3277,7 +3277,7 @@
   "raison": "Communiqué Concordia + astrobiology.com : aucune expérience sur cette bactérie, tout repose sur ses gènes et leur activité",
   "avant": "Il reste inconnu si cette stratégie existe ailleurs que dans l'Arctique, et comment la bactérie réagira au réchauffement de l'océan.",
   "apres": "La réaction n'a pas été mesurée directement chez cette bactérie : elle est déduite de ses gènes et de leur activité. On ignore aussi si cette stratégie existe ailleurs que dans l'Arctique, et comment la bactérie réagira au réchauffement de l'océan.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-18",
@@ -3286,7 +3286,7 @@
   "raison": "Space.com (18/12, « NASA targeting Jan. 19 ») : date du 19 janvier ; la carte disait encore « date pas fixée »",
   "avant": "doit décoller au plus tôt en janvier 2027 sur une fusée Atlas V",
   "apres": "doit décoller au plus tôt le 19 janvier 2027 sur une fusée Atlas V",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-18",
@@ -3295,7 +3295,7 @@
   "raison": "Space.com + NASA (page « Under Review ») : date visée mais pas encore officielle",
   "avant": "La date de lancement n'a pas encore été fixée par les équipes de mission.",
   "apres": "La NASA vise le 19 janvier 2027, mais cette date n'est pas encore inscrite à son calendrier officiel et peut glisser.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-18",
@@ -3304,7 +3304,7 @@
   "raison": "electrive (17/12) : seuil de plus de 25 % jusqu'au 31/12/2029, puis 20 %",
   "avant": "Seuil de participation chinoise jusqu'en 2029",
   "apres": "Part d'actionnaires chinois au-delà de laquelle une marque est visée, jusqu'à fin 2029 (20 % ensuite)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-18",
@@ -3313,7 +3313,7 @@
   "raison": "electrive : il s'agit de Mercedes-Benz (BAIC 9,98 % + Li Shufu 9,69 %)",
   "avant": "Participation cumulée de deux actionnaires chinois",
   "apres": "Part de Mercedes-Benz détenue par deux actionnaires chinois (BAIC et Li Shufu), juste sous le futur seuil de 20 %",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-18",
@@ -3322,6 +3322,6 @@
   "raison": "electrive : vote du 17/12 annoncé mais pas une limite et désormais passé ; vraie inconnue = adoption finale",
   "avant": "Le vote de la Chambre des représentants est attendu le 17 décembre 2026.",
   "apres": "La loi n'est pas encore adoptée : la Chambre des représentants devait revoter le texte modifié le 17 décembre 2026, puis le président doit le signer.",
-  "fait": false
+  "fait": true
  }
 ]
