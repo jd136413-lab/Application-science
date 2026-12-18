@@ -1,0 +1,138 @@
+{
+ "titre": "Sharks are older than trees",
+ "fiche": "Pépite : premiers requins ≈ 450 millions d'années (écailles), premiers arbres ≈ 385-390 millions d'années — Live Science",
+ "version": "v1 du 15/12/2026 : grille qualité v2",
+ "sources": [
+  "https://www.livescience.com/animals/sharks/are-sharks-really-older-than-trees",
+  "https://www.discoverwildlife.com/prehistoric-life/are-sharks-older-than-trees"
+ ],
+ "moteur": "2d",
+ "langue": "en",
+ "fin": "bandeau",
+ "queue": 3.0,
+ "titre_ecran": [
+  "SHARKS ARE",
+  "OLDER THAN TREES"
+ ],
+ "sous_titres": {
+  "style": "2d"
+ },
+ "sons": [
+  {
+   "plan": "p1",
+   "a": 0.0,
+   "son": "souffle_zoom"
+  },
+  {
+   "plan": "p1",
+   "a": 0.15,
+   "son": "pop"
+  },
+  {
+   "plan": "p2",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p3",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p4",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p5",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p6",
+   "a": 0.0,
+   "son": "souffle"
+  },
+  {
+   "plan": "p4",
+   "a": 0.05,
+   "son": "eveil"
+  },
+  {
+   "plan": "p6",
+   "a": 0.5,
+   "son": "pop"
+  }
+ ],
+ "description": "Sharks are older than trees 🦈🌳",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "Sharks are older than trees.",
+   "mots_cles": [
+    "Sharks",
+    "trees"
+   ]
+  },
+  {
+   "id": "p2",
+   "texte": "The first sharks were already swimming about 450 million years ago.",
+   "mots_cles": [
+    "450 million"
+   ],
+   "dit": "The first sharks were already swimming about four hundred fifty million years ago.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p3",
+   "texte": "Back then, on land, not a single tree. Just mosses a few centimeters tall.",
+   "mots_cles": [
+    "single",
+    "mosses"
+   ],
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p4",
+   "texte": "The first trees appeared about 60 million years later.",
+   "mots_cles": [
+    "60 million"
+   ],
+   "dit": "The first trees appeared about sixty million years later.",
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p5",
+   "texte": "Since then, sharks have survived several mass extinctions, including the one that killed the dinosaurs.",
+   "mots_cles": [
+    "survived",
+    "dinosaurs"
+   ],
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  },
+  {
+   "id": "p6",
+   "texte": "There were sharks in the sea before there were forests on Earth.",
+   "mots_cles": [
+    "before",
+    "forests"
+   ],
+   "transition": {
+    "type": "fade",
+    "duree": 0.1
+   }
+  }
+ ]
+}
