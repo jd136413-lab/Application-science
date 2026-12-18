@@ -28,6 +28,13 @@ def cm(v_m, langue):
     return f"{v:.0f} cm" if v < 99.5 else f"{nombre(v_m, 2, langue)} m"
 
 
+def _fad(t0, t1, fad):
+    """18/12 : pas de fondu sur un morceau trop court (dessins refaits à chaque image) : sinon tout clignote."""
+    if not fad or (fad[0] == 0 and fad[1] == 0) or t1 - t0 < (fad[0] + fad[1]) / 1000 + 0.1:
+        return ""
+    return f"\\fad({fad[0]},{fad[1]})"
+
+
 class Dessin:
     """Petites fonctions de dessin ASS : tout est posé dans un repère 1080 × 1920 (\\an7\\pos(0,0))."""
 
@@ -35,8 +42,9 @@ class Dessin:
         self.evt = evt
 
     def texte(self, t0, t1, x, y, s, taille=48, coul=BLANC, an=5, fad=(80, 120), pop=False, couche=4, extra=""):
-        anim = r"\fscx60\fscy60\t(0,120,\fscx108\fscy108)\t(120,200,\fscx100\fscy100)" if pop else ""
-        self.evt(couche, t0, t1, "Txt", f"{{\\fad({fad[0]},{fad[1]})\\an{an}\\pos({x:.0f},{y:.0f})\\fs{taille}"
+        anim = (r"\fscx60\fscy60\t(0,120,\fscx108\fscy108)\t(120,200,\fscx100\fscy100)"
+                if pop and t1 - t0 > 0.3 else "")
+        self.evt(couche, t0, t1, "Txt", f"{{{_fad(t0, t1, fad)}\\an{an}\\pos({x:.0f},{y:.0f})\\fs{taille}"
                                        f"\\c{c_ass(coul)}{anim}{extra}}}{s}")
 
     def puce(self, t0, t1, x, y, s, fond, taille=56, coul=BLANC, couche=5):
@@ -50,7 +58,7 @@ class Dessin:
             return
         aller = [f"{x:.1f} {y:.1f}" for x, y in pts]
         chemin = "m " + aller[0] + " l " + " ".join(aller[1:] + aller[-2::-1])
-        self.evt(couche, t0, t1, "Trace", f"{{\\fad({fad[0]},{fad[1]})\\an7\\pos(0,0)\\bord{ep}\\3c{c_ass(coul)}"
+        self.evt(couche, t0, t1, "Trace", f"{{{_fad(t0, t1, fad)}\\an7\\pos(0,0)\\bord{ep}\\3c{c_ass(coul)}"
                                           f"\\3a&H{alpha}&\\p1}}{chemin}{{\\p0}}")
 
     def pointilles(self, t0, t1, p0, p1, coul=BLANC, ep=2.5, pas=16, couche=3, fad=(0, 0)):
@@ -63,7 +71,7 @@ class Dessin:
 
     def poly(self, t0, t1, pts, coul=BLANC, alpha="00", couche=2, fad=(0, 0)):
         chemin = "m " + " l ".join(f"{x:.1f} {y:.1f}" for x, y in pts)
-        self.evt(couche, t0, t1, "Plein", f"{{\\fad({fad[0]},{fad[1]})\\an7\\pos(0,0)\\c{c_ass(coul)}\\1a&H{alpha}&"
+        self.evt(couche, t0, t1, "Plein", f"{{{_fad(t0, t1, fad)}\\an7\\pos(0,0)\\c{c_ass(coul)}\\1a&H{alpha}&"
                                           f"\\p1}}{chemin}{{\\p0}}")
 
     def rond(self, t0, t1, x, y, r, coul, couche=4):
@@ -90,7 +98,7 @@ class Dessin:
         chemin = (f"m {x0 + r} {y0} l {x1 - r} {y0} b {x1} {y0} {x1} {y0} {x1} {y0 + r} l {x1} {y1 - r} "
                   f"b {x1} {y1} {x1} {y1} {x1 - r} {y1} l {x0 + r} {y1} b {x0} {y1} {x0} {y1} {x0} {y1 - r} "
                   f"l {x0} {y0 + r} b {x0} {y0} {x0} {y0} {x0 + r} {y0}")
-        self.evt(1, t0, t1, "Plein", f"{{\\fad({fad[0]},{fad[1]})\\an7\\pos(0,0)\\c{c_ass(NOIR)}\\1a&H50&\\p1}}"
+        self.evt(1, t0, t1, "Plein", f"{{{_fad(t0, t1, fad)}\\an7\\pos(0,0)\\c{c_ass(NOIR)}\\1a&H50&\\p1}}"
                                      f"{chemin}{{\\p0}}")
 
 

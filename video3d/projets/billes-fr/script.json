@@ -15,7 +15,8 @@
  "titre_immediat": true,
  "titre_jusqua": "p1",
  "sous_titres": {
-  "style": "2d"
+  "style": "2d",
+  "marge_bas": 420
  },
  "musique": "Pixel Peeker Polka",
  "sons": [],

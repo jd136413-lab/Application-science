@@ -133,9 +133,10 @@ def generer(evt, sons, calage, script):
                     D.texte(t0, t1, 1000, y, T["rangs"][rang[k]], 30, JAUNE, an=6)
 
     fin_course = d4
+    d5 = plans["p5"][0]
+    axes(d2, d5)                    # 18/12 : panneau et axes posés une seule fois (refaits à chaque image, ils clignotaient)
     for ta, tb in images(d2, fin_course):
         tau = tm.tau_course(ta)
-        axes(ta, tb)
         courbes(ta, tb, tau)
         chronos(ta, tb, tau)
         if -0.05 < tau < P[ordre[-1]].duree + 0.15:
@@ -151,7 +152,6 @@ def generer(evt, sons, calage, script):
     k_r, t_r = tm.ralenti_replay()
     for ta, tb in images(d4, d5):
         tau = tm.tau_replay(ta)
-        axes(ta, tb)
         courbes(ta, tb, tau)
         chronos(ta, tb, tau, vitesses=True)
         for k in "ABC":
@@ -188,13 +188,14 @@ def generer(evt, sons, calage, script):
         sons.append((t0, "pop", 0.25))
     t_arr = t_lach + bc.T_BAS * k_t
     fin = calage["total_images"] / IPS
+    D.cadre(d6, fin, 200, 250, 880, 560)
+    for i, k in enumerate("ABC"):
+        D.rond(d6, fin, 420, 330 + 92 * i, 15, bc.COUL_HEX[k], couche=3)
     for ta, tb in images(d6, fin):
         tau = (ta - t_lach) / k_t
-        D.cadre(ta, tb, 200, 250, 880, 560)
         for i, k in enumerate("ABC"):
             y = 330 + 92 * i
             tt = max(0.0, min(tau, bc.T_BAS))
-            D.rond(ta, tb, 420, y, 15, bc.COUL_HEX[k], couche=3)
             D.texte(ta, tb, 455, y, f"{nombre(tt, 2, langue)} s", 50, bc.COUL_HEX[k] if tau >= bc.T_BAS else BLANC,
                     an=4)
     D.puce(t_arr + 0.05, fin - 0.4, 540, 650, T["ensemble"], "#E0A000", 58)
