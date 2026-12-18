@@ -311,9 +311,11 @@ def habillage(calage, script, chemin, ancres):
         styles_sup = mod.generer(evt, sons, calage, script) or []
 
     styles_txt = "\n".join(st.replace("{POLICE}", POLICE) for st in styles_sup)
-    style_mots = (f"Style: Mots,{POLICE},80,&H0020B0FF,&H00FFFFFF,&H00000000,&H90000000,-1,0,0,0,100,100,0,0,1,5,3,2,80,80,540,1"
+    # 18/12 : « sous_titres.marge_bas » descend ou monte les sous-titres (défaut 540 px depuis le bas)
+    mb = int(script.get("sous_titres", {}).get("marge_bas", 540))
+    style_mots = (f"Style: Mots,{POLICE},80,&H0020B0FF,&H00FFFFFF,&H00000000,&H90000000,-1,0,0,0,100,100,0,0,1,5,3,2,80,80,{mb},1"
                   if style_2d else
-                  f"Style: Mots,{POLICE},90,&H0000D4FF,&H00FFFFFF,&H00000000,&H90000000,-1,0,0,0,100,100,0,0,1,6,3,2,70,70,540,1")
+                  f"Style: Mots,{POLICE},90,&H0000D4FF,&H00FFFFFF,&H00000000,&H90000000,-1,0,0,0,100,100,0,0,1,6,3,2,70,70,{mb},1")
     entete = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {L}
