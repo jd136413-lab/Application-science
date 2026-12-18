@@ -20,12 +20,20 @@ T = {
            "avancent": "cars move forward", "japon": "Japan, 2008", "vraies": "real cars, real drivers",
            "personne": "nobody caused it", "distance": "KEEP YOUR DISTANCE", "vite": "fast", "arret": "stopped",
            "gratuit": "free on Google Play · Android", "installer": "Install", "editeur": "Science &amp; tech news",
-           "cherche": "Search “NovaSTEM” on Google Play"},
+           "cherche": "Search “NovaSTEM” on Google Play",
+           "ecart": "1 car every 10 m · {v} km/h", "graphe": "speed of the white car", "kmh": "km/h",
+           "recule_v": "the jam moves back", "recule_v2": "at {v} km/h", "avancent_v": "cars move forward",
+           "avancent_v2": "up to {v} km/h",
+           "temps": "time (×3)", "plus_fort": "brakes harder", "blanche": "the white car"},
     "fr": {"n": "22 voitures · 230 m", "accel": "ACCÉLÉRÉ ×3", "freine": "FREINE", "recule": "le bouchon recule",
            "avancent": "les voitures avancent", "japon": "Japon, 2008", "vraies": "vraies voitures, vrais conducteurs",
            "personne": "personne ne l'a causé", "distance": "GARDE TES DISTANCES", "vite": "rapide", "arret": "à l'arrêt",
            "gratuit": "gratuit sur Google Play · Android", "installer": "Installer", "editeur": "Actus sciences et tech",
-           "cherche": "Tape « NovaSTEM » dans Google Play"},
+           "cherche": "Tape « NovaSTEM » dans Google Play",
+           "ecart": "1 voiture tous les 10 m · {v} km/h", "graphe": "vitesse de la voiture blanche", "kmh": "km/h",
+           "recule_v": "le bouchon recule", "recule_v2": "à {v} km/h", "avancent_v": "les voitures avancent",
+           "avancent_v2": "jusqu'à {v} km/h",
+           "temps": "temps (×3)", "plus_fort": "freine plus fort", "blanche": "la voiture blanche"},
 }[LANGUE]
 
 exec(open(os.path.join(_COMMUN, "fin_novastem.py"), encoding="utf-8").read())
@@ -87,7 +95,7 @@ def etat(t_video):
 
 
 # ----------------------------------------------------------------------------- dessin
-CX, CY, RC = 270, 450, 158       # centre et rayon du circuit (repère 540 × 960) ; 17/12 : plus petit, sous le titre
+CX, CY, RC = 270, 490, 136       # centre et rayon du circuit (repère 540 × 960) ; 18/12 : sous le panneau du haut
 LARG = 34
 
 
@@ -118,12 +126,13 @@ def decor(s):
     return c
 
 
-def voiture(xm, v, freine=False, marquee=False, e=RC / 172):
-    """Petite voiture vue du dessus à la position xm (m) sur le circuit (sens des aiguilles d'une montre)."""
+def voiture(xm, v, freine=False, marquee=False, e=RC / 172, blanche=False):
+    """Petite voiture vue du dessus à la position xm (m) sur le circuit (sens des aiguilles d'une montre).
+    18/12 : la voiture n° 0 est blanche (on suit sa vitesse dans le graphique du haut)."""
     a = xm / CIRC * 2 * math.pi - math.pi / 2
     px, py = CX + RC * math.cos(a), CY + RC * math.sin(a)
     rot = math.degrees(a) + 90
-    col = couleur_vitesse(v)
+    col = "#ffffff" if blanche else couleur_vitesse(v)
     c = (f'<g transform="translate({px:.1f},{py:.1f}) rotate({rot:.1f}) scale({e:.2f})">'
          '<rect x="-7.5" y="-13" width="15" height="26" rx="5" fill="#000" opacity="0.25" transform="translate(1.5,2)"/>'
          f'<rect x="-7.5" y="-13" width="15" height="26" rx="5" fill="{col}" stroke="#1d2233" stroke-width="1.5"/>'
@@ -142,7 +151,8 @@ def voitures(t, marquer=False, e=RC / 172):
     x, v, fr = etat(t)
     c = ""
     for i in range(NB):
-        c += voiture(x[i], v[i], freine=(fr and i == 0) or (v[i] < 3.0 and t > _debut("p2")), marquee=marquer and i == 0, e=e)
+        c += voiture(x[i], v[i], freine=(fr and i == 0) or (v[i] < 3.0 and t > _debut("p2")), marquee=marquer and i == 0, e=e,
+                     blanche=(i == 0))
     return c, x, v
 
 
@@ -193,6 +203,61 @@ def angle_bouchon(x, v):
     return x[i] / CIRC * 360
 
 
+def t_sim(t_video):
+    return max(0.0, (t_video - _debut("p2")) * ACCEL)
+
+
+def _fin_video():
+    if CALAGE:
+        return CALAGE["total_images"] / CALAGE["ips"]
+    return 24.0
+
+
+def panneau(t, s, t0=0.0):
+    """18/12 : graphique en direct de la vitesse de la voiture blanche (km/h) : elle roule, s'arrête, repart."""
+    k = fondu(s, t0, 0.3)
+    if k <= 0:
+        return ""
+    S = simulation()
+    ts = t_sim(t)
+    tmax = max(10.0, (_fin_video() - QUEUE_BANDEAU - _debut("p2")) * ACCEL)
+    gx0, gx1, gy0, gy1, vmax = 62, 372, 172, 290, 45.0
+    c = '<rect x="22" y="134" width="496" height="186" rx="18" fill="#0b0e26" opacity="0.72"/>'
+    c += f'<text x="40" y="158" font-family="Montserrat" font-weight="800" font-size="15" fill="#fff">{T["graphe"]} ({T["kmh"]})</text>'
+    for vv in (10, 20, 30, 40):
+        y = gy1 - (gy1 - gy0) * vv / vmax
+        c += (f'<line x1="{gx0}" y1="{y:.1f}" x2="{gx1}" y2="{y:.1f}" stroke="#8890b0" stroke-width="1" stroke-dasharray="4 5"/>'
+              f'<text x="{gx0 - 6}" y="{y + 4:.1f}" text-anchor="end" font-family="Montserrat" font-weight="700" font-size="11" fill="#c8cce0">{vv}</text>')
+    c += f'<polyline points="{gx0},{gy0 - 6} {gx0},{gy1} {gx1 + 6},{gy1}" fill="none" stroke="#fff" stroke-width="2"/>'
+    c += f'<text x="{gx1}" y="{gy1 + 18}" text-anchor="end" font-family="Montserrat" font-weight="700" font-size="11" fill="#c8cce0">{T["temps"]}</text>'
+    n = int(ts / DT)
+    v0 = S["v"][:max(1, n), 0] * 3.6
+    pas = max(1, len(v0) // 300)
+    pts = " ".join(f"{gx0 + (gx1 - gx0) * (i * DT) / tmax:.1f},{gy1 - (gy1 - gy0) * min(vmax, vv) / vmax:.1f}"
+                   for i, vv in list(enumerate(v0))[::pas])
+    if n > 1:
+        c += f'<polyline points="{pts}" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>'
+    _, vv, _ = etat(t)
+    vk = float(vv[0]) * 3.6
+    c += (f'<text x="452" y="232" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="54" '
+          f'fill="{couleur_vitesse(vv[0])}" stroke="#0b0e26" stroke-width="3" paint-order="stroke">{vk:.0f}</text>'
+          f'<text x="452" y="260" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="16" fill="#fff">{T["kmh"]}</text>')
+    return groupe(c, opacite=k)
+
+
+def vitesse_bouchon():
+    """Vitesse (km/h) à laquelle le bouchon recule dans la simulation (mesurée, pas posée à la main)."""
+    S = simulation()
+    xs, vs = S["x"], S["v"]
+    ts, ps = [], []
+    for k in range(int(30 / DT), len(xs), 25):
+        i = int(np.argmin(vs[k]))
+        ts.append(k * DT)
+        ps.append(xs[k][i])
+    p = np.unwrap(np.array(ps) / CIRC * 2 * np.pi) * CIRC / (2 * np.pi)
+    return abs(float(np.polyfit(np.array(ts), p, 1)[0])) * 3.6
+
+
 # ----------------------------------------------------------------------------- plans
 def p1(s, D):
     """« Vingt-deux voitures, un cercle, aucun obstacle. Que va-t-il se passer ? »"""
@@ -201,6 +266,7 @@ def p1(s, D):
     cv, _, _ = voitures(t)
     c += cv
     hud = etiq(270, 700, T["n"], s, 0.0, "#fff", 20)
+    hud += etiq(270, 728, T["ecart"].format(v=f"{float(v_opt(CIRC / NB)) * 3.6:.0f}"), s, 1.2, JAUNE, 17)
     c += mascotte(270, CY + 80, 0.36, s, regard=(0, -1), humeur="surpris")
     return fond_ciel(s) + camera(c, mix(1.03, 1.0, sortie(prog(s, 0, 1.2))), CX, CY) + hud + fin()
 
@@ -214,9 +280,9 @@ def p2(s, D):
     a = x[0] / CIRC * 2 * math.pi - math.pi / 2
     px, py = CX + (RC + 52) * math.cos(a), CY + (RC + 52) * math.sin(a)
     c += etiq(px, py, T["freine"], s, 0.15, "#ff4a4a", 20)
-    hud = legende(s, 0.3) + badge_accel(s, 0.2)
+    hud = legende(s, 0.3) + badge_accel(s, 0.2) + panneau(t, s, 0.2)
     zx, zy = CX + RC * math.cos(a), CY + RC * math.sin(a)
-    return fond_ciel(s) + camera(c, mix(1.0, 1.25, lisse(prog(s, 0, D))), zx, zy) + hud + fin()
+    return fond_ciel(s) + camera(c, mix(1.0, 1.2, lisse(prog(s, 0, D))), zx, zy) + hud + fin()
 
 
 def p3(s, D):
@@ -225,11 +291,15 @@ def p3(s, D):
     c = decor(s)
     cv, x, v = voitures(t)
     c += cv
-    hud = legende(s) + badge_accel(s)
+    hud = legende(s) + badge_accel(s) + panneau(t, s)
     ab = angle_bouchon(x, v)
     a = math.radians(ab - 90)
     zx, zy = CX + RC * math.cos(a), CY + RC * math.sin(a)
-    return fond_ciel(s) + camera(c, mix(1.25, 1.15, lisse(prog(s, 0, D))), zx, zy) + hud + fin()
+    # 18/12 : la voiture qui freine le plus fort en ce moment est montrée du doigt
+    i = int(np.argmin(v))
+    ai = x[i] / CIRC * 2 * math.pi - math.pi / 2
+    c += etiq(CX + (RC + 50) * math.cos(ai), CY + (RC + 50) * math.sin(ai), T["plus_fort"], s, 0.3, "#ff6a6a", 17)
+    return fond_ciel(s) + camera(c, mix(1.2, 1.12, lisse(prog(s, 0, D))), zx, zy) + hud + fin()
 
 
 def p4(s, D):
@@ -238,16 +308,18 @@ def p4(s, D):
     c = decor(s)
     cv, x, v = voitures(t)
     c += cv
-    hud = legende(s) + badge_accel(s)
+    hud = legende(s) + badge_accel(s) + panneau(t, s)
     ab = angle_bouchon(x, v)
     k = fondu(s, D * 0.3, 0.3)
     if k > 0:
         c += groupe(arc_fleche(RC - 42, ab + 10, ab - 50, ROUGE, 6), opacite=k)
         c += groupe(arc_fleche(RC + 42, ab - 40, ab + 30, VERT, 6), opacite=fondu(s, D * 0.5, 0.3))
-        c += groupe(f'<rect x="-118" y="-48" width="236" height="96" rx="16" fill="#0b0e26" opacity="0.7"/>', CX, CY,
+        c += groupe(f'<rect x="-112" y="-66" width="224" height="132" rx="16" fill="#0b0e26" opacity="0.8"/>', CX, CY,
                     opacite=k)
-        c += etiq(CX, CY - 18, T["recule"], s, D * 0.3, "#ff7a7a", 17)
-        c += etiq(CX, CY + 20, T["avancent"], s, D * 0.5, "#6cf08f", 17)
+        c += etiq(CX, CY - 44, T["recule_v"], s, D * 0.3, "#ff7a7a", 15)
+        c += etiq(CX, CY - 18, T["recule_v2"].format(v=f"{vitesse_bouchon():.0f}"), s, D * 0.3, "#ff7a7a", 20)
+        c += etiq(CX, CY + 18, T["avancent_v"], s, D * 0.5, "#6cf08f", 15)
+        c += etiq(CX, CY + 44, T["avancent_v2"].format(v=f"{float(VMAX) * 3.6:.0f}"), s, D * 0.5, "#6cf08f", 20)
     return fond_ciel(s) + camera(c, mix(1.15, 1.0, sortie(prog(s, 0, 0.8))), CX, CY) + hud + fin()
 
 
@@ -256,11 +328,14 @@ def p5(s, D):
     t = T0 + s
     c = decor(s)
     cv, x, v = voitures(t)
-    c += cv + badge_accel(s)
-    c += groupe(f'<rect x="-150" y="-62" width="300" height="124" rx="18" fill="#0b0e26" opacity="0.82"/>'
-                + gros(0, -18, T["japon"], 30, JAUNE) + gros(0, 14, T["vraies"], 15, "#fff")
-                + gros(0, 44, T["personne"], 19, "#ff8a8a"), CX, CY, pop(s, 0.2, 0.4))
-    return fond_ciel(s) + c + fin()
+    i0 = x[0] / CIRC * 2 * math.pi - math.pi / 2           # la voiture blanche, montrée du doigt
+    c += etiq(CX + (RC + 52) * math.cos(i0), CY + (RC + 52) * math.sin(i0), T["blanche"], s, 0.2, "#fff", 16)
+    c += cv + badge_accel(s) + legende(s)
+    k = pop(s, D * 0.5, 0.4)
+    c += groupe(f'<rect x="-128" y="-56" width="256" height="112" rx="18" fill="#0b0e26" opacity="0.85"/>'
+                + gros(0, -16, T["japon"], 28, JAUNE) + gros(0, 14, T["vraies"], 13, "#fff")
+                + gros(0, 40, T["personne"], 17, "#ff8a8a"), CX, CY, k)
+    return fond_ciel(s) + c + panneau(t, s) + fin()
 
 
 def p6(s, D):

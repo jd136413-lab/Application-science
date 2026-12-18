@@ -1,7 +1,7 @@
 {
  "titre": "Le bouchon fantôme",
  "fiche": "Série « Qui gagne ? » : bouchon sans cause (Sugiyama et al., New J. Phys. 2008), simulation",
- "version": "v1 du 17/12/2026 : format court, simulation de trafic (modèle de Bando)",
+ "version": "v2 du 18/12/2026 : graphique de vitesse de la voiture blanche, écart et vitesses mesurées, vitesse du bouchon",
  "sources": [
   "https://iopscience.iop.org/article/10.1088/1367-2630/10/3/033001",
   "https://www.sciencedaily.com/releases/2008/03/080304075707.htm"
@@ -33,20 +33,21 @@
   },
   {
    "plan": "p5",
-   "a": 0.05,
+   "a": 0.5,
    "son": "pop"
   }
  ],
  "textes": [],
- "description": "Un bouchon peut apparaître sans accident, sans travaux, sans feu rouge 🚗🚗🚗\n\nUne seule voiture freine un peu, celle de derrière freine plus fort… et la vague de freinage grossit et recule, alors que toutes les voitures avancent. En 2008, des chercheurs japonais l'ont reproduit avec 22 vraies voitures sur un circuit de 230 m. Ici : simulation de la circulation (accélérée ×3).\n\n💬 Ça t'est déjà arrivé sur l'autoroute ? 👇\n\n📲 Une découverte expliquée chaque jour dans NovaSTEM, l'appli gratuite : lien en bio, ou cherche « NovaSTEM » sur Google Play.\n\nTexte écrit et lu avec l'aide de l'IA.\nSource : Sugiyama et al., New Journal of Physics, 2008.\n\n#physique #science #circulation #bouchon #lesaviezvous",
+ "description": "Un bouchon peut apparaître sans accident, sans travaux, sans feu rouge 🚗🚗🚗\n\n22 voitures sur un cercle de 230 m, une tous les 10 m. Une seule freine un peu : celle de derrière réagit en retard et freine plus fort, la suivante encore plus… La vague de freinage grossit et recule (ici à environ 9 km/h), alors que toutes les voitures avancent. La voiture blanche roule, s'arrête, repart à chaque tour. En 2008, des chercheurs japonais l'ont reproduit avec de vraies voitures. Ici : simulation de la circulation (modèle de « vitesse optimale », accélérée ×3).\n\n💬 Ça t'est déjà arrivé sur l'autoroute ? 👇\n\n📲 Une découverte expliquée chaque jour dans NovaSTEM, l'appli gratuite : lien en bio, ou cherche « NovaSTEM » sur Google Play.\n\nTexte écrit et lu avec l'aide de l'IA.\nSource : Sugiyama et al., New Journal of Physics, 2008.\n\n#physique #science #circulation #bouchon #lesaviezvous",
  "plans": [
   {
    "id": "p1",
-   "texte": "Vingt-deux voitures, un cercle, aucun obstacle. Que va-t-il se passer ?"
+   "texte": "Vingt-deux voitures sur un cercle de 230 mètres : une tous les dix mètres. Aucun obstacle. Que va-t-il se passer ?",
+   "dit": "Vingt-deux voitures sur un cercle de deux cent trente mètres : une tous les dix mètres. Aucun obstacle. Que va-t-il se passer ?"
   },
   {
    "id": "p2",
-   "texte": "Une seule voiture freine, à peine.",
+   "texte": "Une seule voiture freine, à peine, pendant une seconde.",
    "transition": {
     "type": "fade",
     "duree": 0.1
@@ -54,7 +55,7 @@
   },
   {
    "id": "p3",
-   "texte": "Celle de derrière freine plus fort, puis la suivante encore plus…",
+   "texte": "Celle de derrière réagit avec un temps de retard : elle doit freiner plus fort. La suivante, encore plus fort…",
    "transition": {
     "type": "fade",
     "duree": 0.1
@@ -62,7 +63,7 @@
   },
   {
    "id": "p4",
-   "texte": "Et voilà un bouchon. Regarde : il recule, alors que toutes les voitures avancent !",
+   "texte": "Et voilà un bouchon ! Il recule, alors que toutes les voitures avancent.",
    "transition": {
     "type": "fade",
     "duree": 0.1
@@ -70,8 +71,8 @@
   },
   {
    "id": "p5",
-   "texte": "Des chercheurs japonais l'ont filmé en vrai en 2008 : personne n'avait causé ce bouchon.",
-   "dit": "Des chercheurs japonais l'ont filmé en vrai en deux mille huit : personne n'avait causé ce bouchon.",
+   "texte": "Regarde la voiture blanche : elle roule, s'arrête, repart, à chaque tour. Des chercheurs japonais l'ont vu en vrai, en 2008.",
+   "dit": "Regarde la voiture blanche : elle roule, s'arrête, repart, à chaque tour. Des chercheurs japonais l'ont vu en vrai, en deux mille huit.",
    "transition": {
     "type": "fade",
     "duree": 0.1
@@ -79,7 +80,7 @@
   },
   {
    "id": "p6",
-   "texte": "Le remède : garder ses distances.",
+   "texte": "Le remède : garder ses distances, pour ne jamais devoir piler.",
    "transition": {
     "type": "fade",
     "duree": 0.1
