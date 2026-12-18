@@ -165,6 +165,13 @@
   corrections appliquées ce matin). Plus rien à faire.
 
 - **nouveau (05/12 soir, mis à jour 09/12 soir : RÉCURRENT, alerte posée puis complétée)** — **Sujets anciens présentés comme des actualités** :
+  **18/12 soir : encore 1 fiche** (vitamine B3 contre le déficit en NAXD : Journal of Inherited Metabolic Disease,
+  communiqué du 29/07/2026, republié par ScienceDaily le 17/12 ; datée par correction). 8 passages sur les 9 derniers.
+  **Piste gratuite (nouveau)** : 5 des derniers cas viennent de ScienceDaily (ADN, bactérie, transistor, plastique,
+  vitamine B3). Son texte donne toujours la référence de l'article (DOI) mais jamais sa date. Le programme pourrait
+  demander la date de mise en ligne du DOI à Crossref (service public et gratuit, sans Claude) et dater la fiche ou
+  l'écarter au-delà de 2 mois. C'est un nouvel appel réseau dans l'agent : à valider par Maxime avec la décision
+  « écarter ou dater ».
   **18/12 matin : encore 2 fiches sur 3** (bactérie arctique : Nature Communications du 26/09/2026, communiqué du 03/11,
   republié par ScienceDaily le 17/12 ; bille en lévitation : articles de l'automne, repris par Pour la Science). Datées
   par correction. 7 passages sur les 8 derniers. Décision de Maxime toujours attendue (écarter ou dater).

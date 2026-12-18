@@ -1,5 +1,51 @@
 # Journal qualité (un passage par section, le plus récent en haut)
 
+## 18/12/2026 · soir (18h20)
+
+- Run 50348212880 (succès, 14 min) · **4 fiches** (3 Sciences : galaxie UMP-DLA-1 presque sans éléments lourds (Wired ;
+  Nature, 16/12) 3★, vitamine B3 contre le déficit en NAXD (ScienceDaily ; institut Murdoch) 1★, sélénium et
+  inflammation de l'intestin (New Atlas ; Penn State, Science Advances) 1★ ; 1 Technologies : plasma de 5,5 heures
+  dans le tokamak HH70 d'Energy Singularity (Live Science) 2★), 2 ignorées (Claude et l'ADN, Alice & Bob RSA-2048 :
+  « none »), 0 doublon, 0 erreur · illisibles : 4 (dont la thérapie de la vision « gain de 100 fois », en attente) ·
+  À venir : 1 carte créée avec résumé (Nintendo Direct du film Zelda, 22/12) · coût **0,0625 $** (normal). Budget de
+  décembre : **2,06 $** sur 2,30 $ (rythme visé 1,31 $ : toujours au-dessus, déjà en propositions). 4 notifications.
+  Image : **0 sur 4**.
+- **Accès** : base et site toujours bloqués (403) ; fiches lues dans une sauvegarde fraîche (workflow gratuit
+  « Sauvegarde de la base », run 50354277345, resté 11 min en file d'attente derrière 8 rendus vidéo) ; textes lus par
+  l'agent dans le repo privé.
+- **Vérification sur les sources (priorité n° 1)** : 4 fiches sur 4 lues sur le texte de l'agent et **4 recoupées**
+  (galaxie : communiqué NOIRLab/MPIA sur EurekAlert + Sci.News ; plasma : Interesting Engineering ; vitamine B3 :
+  Scimex + News-Medical ; sélénium : communiqué Penn State + fiche NIH sur le sélénium). Carte **Zelda** vérifiée (VGC
+  ×3, GosuGamers). **39 corrections** écrites (voir corrections.md).
+- Corrections principales : **galaxie** : 1,1 milliard d'années (et non « plus d'un milliard »), carbone 11 000 fois
+  plus rare, GHOST / Gemini Sud / Sarah Bosman présentés, contradiction « que H et He… avec des traces » levée,
+  raisonnement des premières étoiles complété, vraie limite (étoiles jamais vues, moins de 10 000), titre ;
+  **plasma** : « les atomes sont arrachés » faux (les électrons), réponse vide « Oui, selon l'entreprise » remplacée
+  (861 s de plus, TRIAM-1M de Kyushu, aimants supraconducteurs), essai du 8/12 daté, ni électricité ni gain net,
+  durées en heures ; **vitamine B3** : étude de **fin juillet 2026** maintenant datée, institut nommé, mutation
+  expliquée, formes de la maladie chiffrées, vraie limite (pas d'essai comparatif) ; **sélénium** : « 55 µg = apport
+  maximal » **faux** (apport conseillé, limite 400 µg, NIH), noix du Brésil 68 à 91 µg et non 60, « biomarqueur pour
+  traiter », « coupes » expliquées, 2 limites remplacées, titre « chez la souris » ; **Zelda** : « premières images »
+  faux (photos officielles publiées le 17/11/2025 : ce sont les premiers extraits vidéo), Ganondorf seulement rapporté
+  par Deadline, heure ajoutée, vraie limite.
+- Fiches (notées telles que publiées) : moyenne **6,63/10** (6,75 · 6,75 · 6,75 · 6,25), contre 6,58 ce matin ; moyenne
+  glissante sur 6 passages : **6,77** (Exactitude 2,02 · Clarté 1,32 · Questions 1,21 · Chiffres 0,58 · Limites 0,53 ·
+  Économie 0,78 · Titre 0,34). Moins bonne : sélénium (6,25). Carte Zelda : 5,75.
+- Défauts : **sujet ancien présenté comme actualité** (vitamine B3, republiée par ScienceDaily ; 8e passage sur les 9
+  derniers, 5e cas venu de ScienceDaily depuis le 09/12) ; **erreur reprise d'un média secondaire** (55 µg « maximum »
+  de New Atlas) ; **phrases incompréhensibles ou fausses en traduisant** (atomes arrachés, « coupes », « que… avec des
+  traces ») ; **réponse vide** à la question posée (plasma) ; **personne ou instrument non présentés** (Bosman, GHOST,
+  « l'institut ») ; limite du programme « nombre de personnes » sur une étude chez la souris (isolé : 3 fois depuis le
+  25/11). Titres : 2 flous. Étoiles : 3, 2, 1, 1 (cohérentes).
+- **Équilibre** : 3 Sciences, 1 Technologies (quantique dans des cellules humaines et son « révolutionnaire » laissés au
+  plafond tech_other). Pas de doublon, pas de faux doublon ce soir.
+- Effet des corrections de ce matin : sens du changement de date « d'ici fin … » : aucune carte mise à jour ce soir
+  (pas encore mesurable) ; noms d'institutions dans les doublons : 0 faux doublon (+).
+- Taille des consignes : inchangée (21 023 · 3 364 · 4 472 · 1 215 car.) ; croissance nette 0.
+- Fait : 39 corrections de texte ; **aucune correction du programme** (pas de défaut récurrent corrigeable par un petit
+  filtre : la date d'origine des études ScienceDaily n'est pas dans le texte lu ; piste ajoutée en propositions) ;
+  propositions à jour.
+
 ## 18/12/2026 · matin (8h20)
 
 - Run 50247304048 (succès, 16 min) · **3 fiches**, toutes en Sciences (atomes uniques sur une bille en lévitation

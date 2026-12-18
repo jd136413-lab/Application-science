@@ -353,3 +353,11 @@ refusé à la tâche ce soir (voir propositions).
 | Faux « doublon du passage » sur des noms d'institutions (5e cas : semi-conducteur inspiré du téflon ≠ Velociraptor, indices « academy, national, natural ») | `doublons.py` : 9 mots d'institutions (Academy, National, Natural, Sciences, Proceedings, Foundation, Museum, Society, Council) ajoutés à `_COMMUNS`. Aucune ligne de consigne. | à mesurer (faux doublons des 4 prochains passages) |
 | Mots d'habillage nature.com (correction du 17/12 soir) | — | 1er passage : plus de faux doublon dû à ces mots (+), mais un autre sur des noms d'institutions (complété ci-dessus) |
 | Alerte « limite qui est un projet » (17/12 soir) | — | 1er passage : aucune limite qui commence par un projet (+) ; 1 limite mixte (« Le capteur ne voit… ; l'équipe veut… ») non vue (=) |
+
+## 18/12/2026 · soir (suivi automatique)
+
+| Défaut visé | Correction | Effet mesuré |
+|---|---|---|
+| Erreurs et passages flous des 4 fiches et de la carte Zelda (galaxie : « plus d'un milliard », GHOST et Bosman non présentés, contradiction, chiffre clé absent ; plasma : « atomes arrachés », réponse vide, essai précédent ambigu ; vitamine B3 : étude de juillet non datée, institut non nommé ; sélénium : « 55 µg = maximum » faux, noix du Brésil 60 µg au lieu de 68 à 91, « biomarqueur pour traiter » ; Zelda : « premières images » alors que des photos sont sorties en novembre 2025, Ganondorf non officiel) | 39 corrections via `corrections_texte.json`, appliquées par `corriger-cartes` (run 50357098930) | voir journal du workflow |
+| Faux doublons sur des noms d'institutions (correction de ce matin) | — | 1er passage : 0 faux doublon (+) |
+| Sens du changement des échéances « d'ici fin … » (correction de ce matin) | — | 1er passage : aucune carte mise à jour, pas encore mesurable (=) |
