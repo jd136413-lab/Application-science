@@ -28,6 +28,9 @@ January February March April June July August September October November Decembe
 # antibiotique tuberculose ≠ peptide CGRP (indices « bluesky, explorer, facebook, internet, javascript, linkedin »).
 _COMMUNS |= set("""Bluesky Explorer Facebook Internet JavaScript Javascript LinkedIn Linkedin Twitter Reddit
 WhatsApp Flipboard Instagram Mastodon Email Cookies Newsletter Subscribe Browser""".split())
+# 18/12 (suivi qualité) : noms d'institutions (PNAS, muséum, fondation nationale chinoise) : faux doublon
+# Velociraptor ≠ semi-conducteur au téflon (indices « academy, national, natural »).
+_COMMUNS |= set("""Academy National Natural Sciences Proceedings Foundation Museum Society Council""".split())
 
 
 # Version C : noms trop courants pour identifier une étude (instruments, lieux, agences)

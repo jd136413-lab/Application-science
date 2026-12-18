@@ -458,6 +458,9 @@ def _changement(db, e: dict, nouveau: dict, statut: str, raison: str, log) -> bo
         champs["statut_raison"] = raison or None
     elif heure_change and not date_change:
         report = True                                  # même jour, autre heure
+    elif date_change and ancienne and not plus_precis:
+        # 18/12 (suivi qualité) : « d'ici fin 2026 » → « d'ici fin 2027 » envoyait « avance » (Nebula-1, Hyperbola-3).
+        report = str(nouveau["event_date"])[:10] > str(ancienne)[:10]
     _modifier(db, e, champs)
     if date_change and ancienne:
         _date_dans_blocs(db, e, str(ancienne)[:10], str(nouveau["event_date"])[:10], log)
