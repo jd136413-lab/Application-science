@@ -8,6 +8,18 @@
   internet, javascript, linkedin ». **Correction mineure prévue au prochain passage** (plafond de 2 atteint ce matin) :
   ajouter ces mots d'habillage (réseaux sociaux, « Internet Explorer », « JavaScript », « CSS ») à `doublons._COMMUNS`.
   **17/12 soir : fait** (19 mots ajoutés, voir corrections.md) ; effet à mesurer sur 4 passages.
+  **18/12 matin : 5e cas**, sur d'autres mots : le semi-conducteur inspiré du téflon (Nature Communications, 1★) écarté
+  comme doublon du Velociraptor, indices « academy, national, natural » (PNAS, Muséum d'histoire naturelle, fondation
+  nationale chinoise). **Fait** : 9 noms d'institutions ajoutés. Si un 6e cas arrive, changer de méthode plutôt que
+  d'allonger la liste : ne compter que les indices présents aussi dans le **titre** de l'article (petite correction).
+- **FAIT (18/12 matin) — nouveau** — **Fausse alerte « avance » pour une échéance repoussée** : Nebula-1 (Deep Blue
+  Aerospace) et Hyperbola-3 (i-Space) sont passées de « d'ici fin 2026 » à « d'ici fin 2027 », et les téléphones qui
+  les suivaient ont reçu « avancé ». Corrigé dans `a_venir.py` (le sens est maintenant calculé pour toutes les dates).
+  Les 2 alertes déjà envoyées ne se rattrapent pas.
+- **nouveau (18/12 matin)** — **Résumé de carte pas mis à jour quand la date devient précise** : Starliner est passée
+  de « janvier 2027 » au 19/01, mais le résumé disait encore « au plus tôt en janvier » et « date pas encore fixée »
+  (corrigé en texte). Le programme ne remplace que les dates écrites en entier. Idée gratuite : quand une carte passe
+  au jour près, retirer du résumé les limites « date pas fixée / estimation » (filtre de mots, sans appel à Claude).
 - **nouveau (17/12 matin)** — **Carte À venir faussée par l'article d'un autre événement** (erreur de fond, corrigée) :
   un article sur Squadron 42 a changé la date de The Duskbloods et **envoyé une fausse alerte « reporté »** aux
   téléphones qui suivaient la carte. Garde-fou gratuit ajouté ce matin (nom propre de la carte exigé dans l'article).
@@ -43,6 +55,10 @@
 - **nouveau (16/12 matin)** — **Fil Technologies vide** : 0 fiche Technologies ce matin (4 Sciences), 1 sur 4 le 14/12
   matin. À surveiller sur 2 passages avant d'agir (le 2e tour devrait combler un fil vide).
   **16/12 soir** : 2 fiches Technologies sur 4. Rien à faire pour l'instant.
+  **18/12 matin : 0 Technologies sur 3** (5 sujets Tech à 2★ laissés au plafond de leur famille : fusion chinoise,
+  microréacteur Kaleidos, Gemini, taxi volant Joby, Waymo). 2 passages sans Tech sur les 3 derniers jours traités.
+  **À décider par Maxime** (touche la règle « diversité » du 27/11) : quand le fil Technologies est vide à la fin du
+  tri, laisser passer le meilleur sujet Tech à 2★ même si sa famille est au plafond (aucun coût en plus : 1 fiche).
 
 - **nouveau (14/12 matin)** — **Titre qui contredit le texte de la fiche** (erreur de fond publiée, corrigée en texte) :
   « Biologie : des fragments d'ARN viral protègent les plantes voisines » alors que le chapô et la source parlent de
@@ -149,6 +165,9 @@
   corrections appliquées ce matin). Plus rien à faire.
 
 - **nouveau (05/12 soir, mis à jour 09/12 soir : RÉCURRENT, alerte posée puis complétée)** — **Sujets anciens présentés comme des actualités** :
+  **18/12 matin : encore 2 fiches sur 3** (bactérie arctique : Nature Communications du 26/09/2026, communiqué du 03/11,
+  republié par ScienceDaily le 17/12 ; bille en lévitation : articles de l'automne, repris par Pour la Science). Datées
+  par correction. 7 passages sur les 8 derniers. Décision de Maxime toujours attendue (écarter ou dater).
   **17/12 soir : encore 1 fiche** (ADN sur les parois de grottes : Nature Communications du 23/06/2026, republié par
   ScienceDaily le 16/12 ; datée par correction). 6 passages sur les 7 derniers. L'alerte du programme ne repère qu'une
   **année** passée : une étude de juin de l'année en cours passe. Décision de Maxime toujours attendue (écarter ou dater).

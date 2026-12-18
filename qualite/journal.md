@@ -1,5 +1,52 @@
 # Journal qualité (un passage par section, le plus récent en haut)
 
+## 18/12/2026 · matin (8h20)
+
+- Run 50247304048 (succès, 16 min) · **3 fiches**, toutes en Sciences (atomes uniques sur une bille en lévitation
+  (Pour la Science ; ETH Zurich et Yale) 2★, Velociraptor découpé en plusieurs espèces (Presse-citron ; PNAS) 1★,
+  bactérie arctique qui fixe le CO2 grâce à l'acétone (ScienceDaily ; Concordia, Nature Communications) 2★),
+  0 Technologies (fusion, microréacteur Kaleidos, Gemini, taxi volant Joby, Waymo laissés au plafond de famille),
+  0 ignorée, 2 doublons dont **1 faux** (voir défauts), 0 erreur · illisibles : 2 · À venir : 1 carte créée (loi
+  américaine contre les voitures chinoises connectées, avec résumé), 3 mises à jour (Nebula-1 et Hyperbola-3 repoussées
+  à « fin 2027 », Starliner au 19/01/2027) · coût **0,0608 $** (normal). Budget de décembre : **2,00 $** sur 2,30 $
+  (rythme visé 1,28 $ : toujours au-dessus, déjà en propositions). 3 notifications. Image : **0 sur 3**.
+- **Accès** : base et site toujours bloqués (403) ; fiches lues dans une sauvegarde fraîche (workflow gratuit
+  « Sauvegarde de la base », run 50252160457) ; textes lus par l'agent dans le repo privé.
+- **Vérification sur les sources (priorité n° 1)** : 3 fiches sur 3 lues sur le texte de l'agent et **3 recoupées**
+  (bille : Physics World + Physics Today ; Velociraptor : communiqué AMNH + National Geographic ; bactérie : communiqué
+  Concordia (EurekAlert) + astrobiology.com). Cartes vérifiées : **Starliner** (NASA, Boeing, Space.com) et **voitures
+  chinoises** (electrive ; vote du 17/12 non confirmé). **24 corrections** écrites (voir corrections.md).
+- Corrections principales : **bille** : résultats de l'automne datés (Physical Review A et Letters), réponse hors sujet
+  réécrite (Yale), « 1 000 chocs par seconde » contre 4, 2 vraies limites ajoutées (bouffées non contrôlées, écart de
+  température 300 K / 1 000 K) ; **Velociraptor** : « quatre crânes » faux (4 espèces), « son équipe s'est trompée »
+  faux (c'est la profession selon Napoli), titre et chapô « une seule espèce pendant un siècle » inexacts (V. osmolskae
+  existe depuis 2008), musée, PNAS et date ajoutés ; **bactérie** : étude de **septembre 2026** datée, « CO2 de l'air »
+  faux (eau de mer), conditionnel (tout repose sur les gènes), phrase incompréhensible réécrite, vraie limite ajoutée ;
+  **Starliner** : la carte passée au 19/01 disait encore « janvier » et « date pas fixée » ; **voitures** : 19,67 % =
+  part de Mercedes-Benz, seuil de 25 % expliqué, vote du 17/12 sorti des limites.
+- **Erreur du programme (À venir)** : Nebula-1 et Hyperbola-3 passées de « d'ici fin 2026 » à « d'ici fin 2027 » ont
+  envoyé une alerte **« avance »** aux téléphones (c'est un report d'un an). Cause : le sens du changement n'était
+  calculé que pour deux dates au jour près. Corrigé (voir corrections.md) ; les 2 alertes envoyées ne se rattrapent pas.
+- Fiches (notées telles que publiées) : moyenne **6,58/10** (7,25 · 6,25 · 6,25), contre 6,81 hier soir ; moyenne
+  glissante sur 6 passages : **6,74** (Exactitude 2,01 · Clarté 1,33 · Questions 1,22 · Chiffres 0,58 · Limites 0,50 ·
+  Économie 0,78 · Titre 0,33). Meilleure : bille en lévitation (7,25). Moins bonnes : Velociraptor et bactérie (6,25).
+  Cartes : Starliner 6,75, voitures 6,75.
+- Défauts : **sujet ancien présenté comme actualité** (bactérie : étude du 26/09 ; bille : articles de l'automne ;
+  7e passage sur les 8 derniers) ; **faux « doublon du passage »** (5e cas : semi-conducteur inspiré du téflon écarté
+  comme doublon du Velociraptor, indices « academy, national, natural » = noms d'institutions) ; **chiffre mal décrit**
+  (« 4 animaux » pour 4 espèces, 19,67 % sans entreprise) ; **phrases incompréhensibles** (bactérie, bille) ; **limite
+  mêlée à un projet** (bille ; l'alerte d'hier ne la voit pas car la phrase commence par « Le capteur ») ; affirmation
+  plus forte que la source (« utilise » pour une déduction génétique). Titres : 1 trompeur (« au lieu d'une »).
+  Étoiles : 2, 1, 2 (cohérentes).
+- **Équilibre** : 3 Sciences, 0 Technologies (5 sujets Tech 2★ au plafond de leur famille : fusion chinoise, Kaleidos,
+  Gemini, Joby, Waymo) ; 2e passage sans Tech sur les 3 derniers (déjà en propositions, « Fil Technologies vide »).
+- Effet des corrections d'hier : mots d'habillage nature.com : plus de faux doublon dû à ces mots (+), mais un nouveau
+  faux doublon sur des noms d'institutions (complété ce matin) ; alerte « limite qui est un projet » : 0 limite qui
+  commence par un projet (+), 1 limite mixte non vue (=) ; garde-fou `_meme_sujet` : aucune carte modifiée à tort (+).
+- Taille des consignes : inchangée (21 023 · 3 364 · 4 472 · 1 215 car.) ; croissance nette 0.
+- Fait : 24 corrections de texte ; **2 corrections mineures du programme** (sens du changement de date pour les
+  échéances « d'ici fin … » dans `a_venir.py` ; noms d'institutions dans `doublons._COMMUNS`) ; propositions à jour.
+
 ## 17/12/2026 · soir (18h20)
 
 - Run 50112477049 (succès, 12 min) · **4 fiches** (2 Sciences : signal radio à 45 MHz autour de l'étoile GJ 725A
