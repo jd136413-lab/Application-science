@@ -1,6 +1,6 @@
-15 pendules indépendants, lâchés ensemble… et ils dessinent des vagues, des serpents, du chaos, puis se réalignent ! 🌈
+15 pendules indépendants, lâchés ensemble… vague, serpent, chaos, rangées parfaites, puis ils se réalignent ! 🌈
 
-Le secret : chaque pendule est un peu plus court que son voisin, donc il fait un aller-retour de plus pendant le même temps. Ils ne sont reliés par rien. Mouvement calculé avec les vraies équations : la dernière image est identique à la première.
+Le secret : leurs longueurs (de 56 cm à 19 cm). Le plus long fait 20 allers-retours en 30 secondes, le suivant 21, … le plus court 34. Au bout de 30 s, tous ont fini un nombre entier d'allers-retours : ils sont de nouveau alignés. À 10 s (un tiers) on voit 3 rangées, à 15 s (la moitié) 2 rangées. Mouvement calculé avec les vraies équations : la dernière image est identique à la première.
 
 💬 Tu l'as regardée combien de fois ? 👇
 
