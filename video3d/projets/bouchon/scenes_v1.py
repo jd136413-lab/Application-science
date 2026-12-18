@@ -95,7 +95,7 @@ def etat(t_video):
 
 
 # ----------------------------------------------------------------------------- dessin
-CX, CY, RC = 270, 478, 120       # centre et rayon du circuit (repère 540 × 960) ; 18/12 v2 : plus petit, entre le panneau et les sous-titres
+CX, CY, RC = 270, 492, 116       # centre et rayon du circuit (repère 540 × 960) ; 18/12 v2 : plus petit, entre le panneau et les sous-titres
 LARG = 34
 
 
@@ -173,7 +173,7 @@ def badge_accel(s, t0=0.0):
     k = fondu(s, t0, 0.3)
     return groupe(f'<rect x="-62" y="-15" width="124" height="30" rx="15" fill="#0b0e26" opacity="0.75"/>'
                   f'<text x="0" y="6" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="15" '
-                  f'fill="{JAUNE}">{T["accel"]}</text>', 452, 298, opacite=k) if k > 0 else ""
+                  f'fill="{JAUNE}">{T["accel"]}</text>', 452, 322, opacite=k) if k > 0 else ""
 
 
 def fond_ciel(s):
@@ -221,9 +221,9 @@ def panneau(t, s, t0=0.0):
     S = simulation()
     ts = t_sim(t)
     tmax = max(10.0, (_fin_video() - QUEUE_BANDEAU - _debut("p2")) * ACCEL)
-    gx0, gx1, gy0, gy1, vmax = 62, 372, 172, 290, 45.0
-    c = '<rect x="22" y="134" width="496" height="186" rx="18" fill="#0b0e26" opacity="0.72"/>'
-    c += f'<text x="40" y="158" font-family="Montserrat" font-weight="800" font-size="15" fill="#fff">{T["graphe"]} ({T["kmh"]})</text>'
+    gx0, gx1, gy0, gy1, vmax = 62, 372, 204, 316, 45.0
+    c = '<rect x="22" y="168" width="496" height="176" rx="18" fill="#0b0e26" opacity="0.72"/>'
+    c += f'<text x="40" y="191" font-family="Montserrat" font-weight="800" font-size="15" fill="#fff">{T["graphe"]} ({T["kmh"]})</text>'
     for vv in (10, 20, 30, 40):
         y = gy1 - (gy1 - gy0) * vv / vmax
         c += (f'<line x1="{gx0}" y1="{y:.1f}" x2="{gx1}" y2="{y:.1f}" stroke="#8890b0" stroke-width="1" stroke-dasharray="4 5"/>'
@@ -239,9 +239,9 @@ def panneau(t, s, t0=0.0):
         c += f'<polyline points="{pts}" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>'
     _, vv, _ = etat(t)
     vk = float(vv[0]) * 3.6
-    c += (f'<text x="452" y="232" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="54" '
+    c += (f'<text x="452" y="262" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="54" '
           f'fill="{couleur_vitesse(vv[0])}" stroke="#0b0e26" stroke-width="3" paint-order="stroke">{vk:.0f}</text>'
-          f'<text x="452" y="260" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="16" fill="#fff">{T["kmh"]}</text>')
+          f'<text x="452" y="290" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="16" fill="#fff">{T["kmh"]}</text>')
     # 18/12 v2 : « accéléré ×3 » rangé dans le panneau (la légende du bas gênait les sous-titres)
     return groupe(c, opacite=k) + badge_accel(s, t0)
 
@@ -352,12 +352,20 @@ def p6(s, D):
 
 
 def _marque_apres_3s(f, dernier):
-    """Signature NovaSTEM seulement après les 3 premières secondes (étude du 17/12 : l'air de pub fait zapper)."""
+    """Signature NovaSTEM seulement après le plan 1 (18/12 : elle prendrait la place du titre d'accroche, qui
+    descend jusqu'à y ≈ 260 ; étude du 17/12 : l'air de pub au début fait zapper)."""
     g = _avec_marque(f, dernier)
 
     def plan(s, D):
-        return g(s, D) if T0 + s >= 3.0 else f(s, D)
+        return g(s, D) if T0 + s >= _fin_p1() else f(s, D)
     return plan
+
+
+def _fin_p1():
+    if not CALAGE:
+        return 3.0
+    p = next(q for q in CALAGE["plans"] if q["id"] == "p1")
+    return (p["debut_image"] + p["images"]) / CALAGE["ips"] - 0.05
 
 
 PLANS = {f"p{i}": _marque_apres_3s(globals()[f"p{i}"], i == 6) for i in range(1, 7)}

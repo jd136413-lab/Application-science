@@ -68,5 +68,6 @@
    }
   }
  ],
- "incrustations": "projets/billes/incrustations.py"
+ "incrustations": "projets/billes/incrustations.py",
+ "marque": true
 }

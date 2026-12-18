@@ -63,5 +63,6 @@
    }
   }
  ],
- "incrustations": "projets/pendules/incrustations.py"
+ "incrustations": "projets/pendules/incrustations.py",
+ "marque": true
 }

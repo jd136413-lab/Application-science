@@ -42,15 +42,15 @@ def generer(evt, sons, calage, script):
     dernier = {n: -1 for n in range(pc.NB)}
     for ta, tb in images(d2, fin):
         # chrono de la vidéo et barre de progression
-        D.cadre(ta, tb, 250, 240, 830, 400, fad=(0, 0))
-        D.texte(ta, tb, 540, 292, f"{nombre(min(ta, G), 1, langue)} s / {nombre(G, 0, langue)} s", 50, BLANC)
-        x0, x1, yb = 300, 780, 352
+        D.cadre(ta, tb, 250, 335, 830, 455, fad=(0, 0))     # 18/12 : sous la signature NovaSTEM (y 252-324)
+        D.texte(ta, tb, 540, 375, f"{nombre(min(ta, G), 1, langue)} s / {nombre(G, 0, langue)} s", 50, BLANC)
+        x0, x1, yb = 300, 780, 425
         D.trait(ta, tb, [(x0, yb), (x1, yb)], "#5A6080", 8, couche=2)
         D.trait(ta, tb, [(x0, yb), (x0 + (x1 - x0) * min(1.0, ta / G), yb)], JAUNE, 8, couche=3)
         y_haut = min(repos(n, ta)[1] for n in range(pc.NB))
-        D.texte(ta, tb, 850, y_haut - 58, T["ar"], 32, BLANC)
+        D.texte(ta, tb, 850, y_haut - 46, T["ar"], 32, BLANC)
         if ta >= t_long:
-            D.texte(ta, tb, 220, y_haut - 58, T["long"], 32, BLANC)
+            D.texte(ta, tb, 220, y_haut - 46, T["long"], 32, BLANC)
         for n in range(pc.NB):
             x, y = repos(n, ta)
             c = pc.couleur_hex(n)
@@ -71,12 +71,12 @@ def generer(evt, sons, calage, script):
             D.trait(ta, tb, [(x - 330, y - 30), (x + 360, y - 30), (x + 360, y + 30), (x - 330, y + 30), (x - 330, y - 30)],
                     pc.couleur_hex(n), 3)
         sons.append((t0, "pop", 0.3))
-    D.texte(max(d4 + 2.4, G / 2 + 1.0), d4 + D4, 540, 455, T["plus"], 38, JAUNE, pop=True)
+    D.texte(max(d4 + 2.4, G / 2 + 1.0), d4 + D4, 540, 497, T["plus"], 38, JAUNE, pop=True)
     # les motifs tombent à des instants exacts : k rangées à G / k (calculé, pas posé à la main)
     for k in (3, 2):
         tk = G / k
-        D.puce(tk - 0.45, tk + 0.7, 540, 470, T["rangees"].format(k=k), "#7A3CF0", 54)
+        D.puce(tk - 0.45, tk + 0.7, 540, 497, T["rangees"].format(k=k), "#7A3CF0", 54)
         sons.append((tk - 0.45, "pop", 0.3))
-    D.puce(t_fin, fin, 540, 470, T["tous"], "#E0A000", 58)
+    D.puce(t_fin, fin, 540, 497, T["tous"], "#E0A000", 58)
     sons.append((t_fin, "eveil", 0.35))
     return STYLES

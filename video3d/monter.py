@@ -462,6 +462,39 @@ def _legendes(evt, sons, d, f, a, ips, infos):
 
 
 # ----------------------------------------------------------------------------- carton de fin
+def marque_png(chemin_png, logo, police, langue):
+    """18/12 : signature NovaSTEM (logo rond + « NovaSTEM » + « ▶ gratuit sur Google Play ») pour les vidéos 3D,
+    même dessin que la signature des vidéos 2D (projets/commun/fin_novastem.py), sur une image 1080 × 1920
+    transparente. Placée à y = 252-324 : SOUS la zone cachée par l'interface de TikTok (« Pour toi », en haut,
+    ≈ 240 px), remarque de Maxime du 18/12."""
+    from PIL import ImageFilter
+    im = Image.new("RGBA", (L, H), (0, 0, 0, 0))
+    x0, y0, k = 28, 252, 2.0
+    calque = Image.new("RGBA", (L, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(calque)
+    cx, cy, r = x0 + 18 * k, y0 + 18 * k, 15.5 * k
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(242, 242, 246, 255))
+    try:
+        lg = Image.open(logo).convert("RGBA").resize((int(30 * k), int(30 * k)))
+        masque = Image.new("L", lg.size, 0)
+        ImageDraw.Draw(masque).ellipse([0, 0, lg.size[0] - 1, lg.size[1] - 1], fill=255)
+        calque.paste(lg, (int(cx - lg.size[0] / 2), int(cy - lg.size[1] / 2)), masque)
+    except Exception:
+        pass
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=(255, 255, 255, 255), width=3)
+    f1, f2 = ImageFont.truetype(police, int(15 * k)), ImageFont.truetype(police, int(10.5 * k))
+    d.text((x0 + 41 * k, y0 + 17 * k), "NovaSTEM", font=f1, fill=(255, 255, 255, 255), anchor="ls")
+    d.polygon([(x0 + 42 * k, y0 + 23.5 * k), (x0 + 42 * k, y0 + 31.5 * k), (x0 + 49 * k, y0 + 27.5 * k)], fill=(63, 203, 110, 255))
+    sous = "gratuit sur Google Play" if langue == "fr" else "free on Google Play"
+    d.text((x0 + 53 * k, y0 + 31.5 * k), sous, font=f2, fill=(230, 233, 247, 255), anchor="ls")
+    ombre = Image.new("RGBA", (L, H), (0, 0, 0, 0))
+    ombre.putalpha(calque.getchannel("A").point(lambda a: int(a * 0.85)))
+    ombre = ombre.filter(ImageFilter.GaussianBlur(3.2))
+    im.alpha_composite(ombre, (0, 2))
+    im.alpha_composite(calque)
+    im.save(chemin_png)
+
+
 def carton(chemin_png, logo, police):
     im = Image.new("RGB", (L, H), (14, 14, 20))
     d = ImageDraw.Draw(im)
@@ -623,8 +656,21 @@ def main():
         filtre = (f"[1:a]aresample=44100,apad,atrim=0:{total:.2f}[v];[2:a]aresample=44100,volume=0.6[fx];"
                   f"[v][fx]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.0[a]")
         sons = ["-i", voix, "-i", sfx]
-    sh("ffmpeg", "-y", "-v", "error", "-i", os.path.join(tmp, "image.mp4"), *sons,
-       "-filter_complex", f"[0:v]{vf}[vo];" + filtre, "-map", "[vo]", "-map", "[a]", "-c:v", "libx264", "-preset", "slow",
+    marque = []
+    vfin = f"[0:v]{vf}[vo];"
+    if script.get("marque"):          # 18/12 : signature NovaSTEM sur les vidéos 3D (les vidéos 2D la dessinent elles-mêmes)
+        png = os.path.join(tmp, "marque.png")
+        marque_png(png, x.logo, x.police, script.get("langue", "en"))
+        p = {q["id"]: q for q in calage["plans"]}
+        q = p.get(script.get("titre_jusqua", "p1"), calage["plans"][0])
+        t_on = (q["debut_image"] + q["images"]) / ips
+        t_off = total - (script.get("queue", 3.0) if script.get("fin") == "bandeau" else 0.0)
+        marque = ["-loop", "1", "-framerate", str(ips), "-t", f"{total:.2f}", "-i", png]
+        n_in = 1 + len(sons) // 2
+        vfin = (f"[0:v]{vf}[v0];[{n_in}:v]format=rgba,fade=t=in:st={t_on:.2f}:d=0.3:alpha=1,"
+                f"fade=t=out:st={max(t_on, t_off - 0.3):.2f}:d=0.3:alpha=1[mq];[v0][mq]overlay=0:0:shortest=1[vo];")
+    sh("ffmpeg", "-y", "-v", "error", "-i", os.path.join(tmp, "image.mp4"), *sons, *marque,
+       "-filter_complex", vfin + filtre, "-map", "[vo]", "-map", "[a]", "-c:v", "libx264", "-preset", "slow",
        "-crf", "17", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",
        "-t", f"{total:.2f}", final)
     desc = script.get("description", "") + ("\n\n" + credit if credit else "")

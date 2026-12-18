@@ -87,14 +87,14 @@ def generer(evt, sons, calage, script):
     d3, D3 = plans["p3"]
     d4, D4 = plans["p4"]
     k_lent, t_dep = tm.ralenti_course()
-    gx0, gx1, gy0, gy1 = 150, 690, 300, 560
+    gx0, gx1, gy0, gy1 = 150, 690, 385, 595      # 18/12 : tout descend sous la signature NovaSTEM (y 252-324)
     TMAX, VMAX = 0.75, 14.0
 
     def gpt(tau, v_kmh):
         return gx0 + (gx1 - gx0) * min(tau, TMAX) / TMAX, gy1 - (gy1 - gy0) * min(v_kmh, VMAX) / VMAX
 
     def axes(t0, t1, titre_droite=True):
-        D.cadre(t0, t1, 60, 240, 1020, 600)
+        D.cadre(t0, t1, 60, 335, 1020, 650)
         D.trait(t0, t1, [(gx0, gy0 - 10), (gx0, gy1), (gx1 + 10, gy1)], BLANC, 2.5, couche=2)
         for v in (5, 10):
             y = gpt(0, v)[1]
@@ -118,7 +118,7 @@ def generer(evt, sons, calage, script):
 
     def chronos(t0, t1, tau, vitesses=False):
         for i, k in enumerate("ABC"):
-            y = 330 + 92 * i
+            y = 412 + 80 * i
             p = P[k]
             D.rond(t0, t1, 752, y, 15, bc.COUL_HEX[k], couche=3)
             D.texte(t0, t1, 752, y, k, 22, NOIR, extra=r"\bord0")
@@ -140,11 +140,11 @@ def generer(evt, sons, calage, script):
         courbes(ta, tb, tau)
         chronos(ta, tb, tau)
         if -0.05 < tau < P[ordre[-1]].duree + 0.15:
-            D.texte(ta, tb, 540, 632, T["ralenti"].format(k=round(k_lent)), 36, JAUNE)
+            D.texte(ta, tb, 540, 678, T["ralenti"].format(k=round(k_lent)), 36, JAUNE)
     for k in "ABC":                                         # un « tic » à chaque arrivée
         sons.append((t_dep + P[k].duree * k_lent, "tic", 0.35))
     t_b = t_dep + P["B"].duree * k_lent
-    D.puce(t_b + 0.05, min(d4, t_b + 2.6), 540, 700, T["gagne"], "#E0A000", 64)
+    D.puce(t_b + 0.05, min(d4, t_b + 2.6), 540, 750, T["gagne"], "#E0A000", 64)
     sons.append((t_b + 0.05, "pop", 0.4))
 
     # ------------------------------------------------------------------ p4 : rejeu, flèches de vitesse
@@ -169,7 +169,7 @@ def generer(evt, sons, calage, script):
     x, y = proj(P["B"].centre_bille(P["B"].longueur * 0.30), t_cy)
     D.texte(t_cy, d5, x - 30, y + 60, T["cyclo"], 44, bc.COUL_HEX["B"], pop=True, extra=r"\frz-38")
     sons.append((t_cy, "pop", 0.3))
-    D.texte(d4 + 0.3, d5, 540, 632, T["secret"], 36, JAUNE)
+    D.texte(d4 + 0.3, d5, 540, 678, T["secret"], 36, JAUNE)
 
     # ------------------------------------------------------------------ p5-p6 : tautochrone
     d6, D6 = plans["p6"]
@@ -188,16 +188,16 @@ def generer(evt, sons, calage, script):
         sons.append((t0, "pop", 0.25))
     t_arr = t_lach + bc.T_BAS * k_t
     fin = calage["total_images"] / IPS
-    D.cadre(d6, fin, 200, 250, 880, 560)
+    D.cadre(d6, fin, 200, 340, 880, 625)
     for i, k in enumerate("ABC"):
-        D.rond(d6, fin, 420, 330 + 92 * i, 15, bc.COUL_HEX[k], couche=3)
+        D.rond(d6, fin, 420, 400 + 80 * i, 15, bc.COUL_HEX[k], couche=3)
     for ta, tb in images(d6, fin):
         tau = (ta - t_lach) / k_t
         for i, k in enumerate("ABC"):
-            y = 330 + 92 * i
+            y = 400 + 80 * i
             tt = max(0.0, min(tau, bc.T_BAS))
             D.texte(ta, tb, 455, y, f"{nombre(tt, 2, langue)} s", 50, bc.COUL_HEX[k] if tau >= bc.T_BAS else BLANC,
                     an=4)
-    D.puce(t_arr + 0.05, fin - 0.4, 540, 650, T["ensemble"], "#E0A000", 58)
+    D.puce(t_arr + 0.05, fin - 0.4, 540, 695, T["ensemble"], "#E0A000", 58)
     sons.append((t_arr + 0.02, "tic", 0.5))
     return STYLES

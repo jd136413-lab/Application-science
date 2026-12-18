@@ -197,14 +197,14 @@ def p3(s, D):
     """« Les trois cas possibles : si la voiture est derrière ta porte, garder gagne. Si elle est derrière la deux ou
     la trois, l'animateur ouvre l'autre, et changer gagne ! » — tableau des 3 cas, ligne par ligne."""
     c = plateau(s)
-    c += '<rect x="18" y="140" width="504" height="440" rx="20" fill="#0b0e26" opacity="0.6"/>'
-    c += gros(270, 178, T["cas"], 26, "#fff")
-    c += gros(360, 222, T["garder"], 17, "#7fb0ff") + gros(462, 222, T["changer"], 17, "#ff8ab0")
+    c += '<rect x="18" y="172" width="504" height="410" rx="20" fill="#0b0e26" opacity="0.6"/>'
+    c += gros(270, 206, T["cas"], 26, "#fff")
+    c += gros(360, 244, T["garder"], 17, "#7fb0ff") + gros(462, 244, T["changer"], 17, "#ff8ab0")
     for r in range(3):
         k = pop(s, 0.3 + r * D * 0.22, 0.35)
         if k <= 0:
             continue
-        y = 290 + r * 100
+        y = 300 + r * 95
         lig = ""
         for i in range(3):
             x = 60 + i * 72
@@ -216,7 +216,7 @@ def p3(s, D):
         c += groupe(lig, opacite=min(1.0, k))
         c += coche(360, y, r == 0, k) + coche(462, y, r != 0, k)
     kt = pop(s, D * 0.82, 0.4)
-    c += proba(352, 545, T["un_sur_3"], "#7fb0ff", kt, 17) + proba(470, 545, T["deux_sur_3"], "#ff8ab0", kt, 17)
+    c += proba(352, 550, T["un_sur_3"], "#7fb0ff", kt, 17) + proba(470, 550, T["deux_sur_3"], "#ff8ab0", kt, 17)
     return c + fin()
 
 
@@ -224,8 +224,8 @@ def compteurs(s, avance, entete=True):
     """Deux barres qui montent avec le vrai résultat des parties jouées."""
     n = max(1, int(round(avance * len(PARTIES))))
     g, ch = PARTIES[n - 1]
-    c = gros(270, 175, f"{n} {T['parties']}", 34, "#fff") if entete else ""
-    base, hmax = 520, 280
+    c = gros(285, 196, f"{n} {T['parties']}", 34, "#fff") if entete else ""
+    base, hmax = 530, 255         # 18/12 : barres un peu plus basses (place du badge « 2 fois sur 3 » sous la signature)
     for x, val, coul, nom in ((165, g, "#3d7bff", T["garder"]), (375, ch, "#ff5a8a", T["changer"])):
         h = hmax * val / 700
         c += (f'<rect x="{x - 55}" y="{base - hmax}" width="110" height="{hmax}" rx="14" fill="#fff" opacity="0.12"/>'
@@ -243,19 +243,19 @@ def p4(s, D):
     n = max(1, int(round(sortie(prog(s, 0.2, D * 0.7)) * len(PARTIES))))
     g, ch = PARTIES[n - 1]
     for x, val in ((165, g), (375, ch)):                   # pourcentage dans la barre
-        h = 280 * val / 700
+        h = 255 * val / 700
         if h > 50:
-            c += gros(x, 520 - h + 34, T["pct"].format(p=round(100 * val / n)), 22, "#fff")
+            c += gros(x, 530 - h + 34, T["pct"].format(p=round(100 * val / n)), 22, "#fff")
     c += groupe(f'<rect x="-130" y="-29" width="260" height="58" rx="18" fill="#ff5a8a" stroke="#fff" stroke-width="4"/>'
-                + gros(0, 11, T["deux_tiers"], 30, "#fff"), 270, 162, k * zoom_coup(s, D * 0.72, 0.1))
-    c += eclat(s, D * 0.72, 270, 162, 160, "#ffd84a")
+                + gros(0, 11, T["deux_tiers"], 30, "#fff"), 270, 200, k * zoom_coup(s, D * 0.72, 0.1))
+    c += eclat(s, D * 0.72, 270, 200, 160, "#ffd84a")
     return c + fin()
 
 
 def p5(s, D):
     """« Avec cent portes, j'en ouvrirais quatre-vingt-dix-huit vides. Là, tu changerais, non ? »"""
     c = plateau(s)
-    c += gros(270, 175, T["cent"], 36, "#fff")
+    c += gros(290, 192, T["cent"], 36, "#fff")
     ouv = prog(s, D * 0.2, D * 0.75)
     choisie, reste = 0, 73
     for k in range(100):
@@ -299,11 +299,20 @@ def p6(s, D):
 
 
 def _marque_apres_3s(f, dernier):
+    """Signature NovaSTEM seulement après le plan 1 (18/12 : elle prendrait la place du titre d'accroche, qui
+    descend jusqu'à y ≈ 260 ; étude du 17/12 : l'air de pub au début fait zapper)."""
     g = _avec_marque(f, dernier)
 
     def plan(s, D):
-        return g(s, D) if T0 + s >= 3.0 else f(s, D)
+        return g(s, D) if T0 + s >= _fin_p1() else f(s, D)
     return plan
+
+
+def _fin_p1():
+    if not CALAGE:
+        return 3.0
+    p = next(q for q in CALAGE["plans"] if q["id"] == "p1")
+    return (p["debut_image"] + p["images"]) / CALAGE["ips"] - 0.05
 
 
 PLANS = {f"p{i}": _marque_apres_3s(globals()[f"p{i}"], i == 6) for i in range(1, 7)}

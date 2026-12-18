@@ -93,7 +93,7 @@ def marque(s):
     """Signature permanente en haut à gauche (12/12, version B choisie par Maxime, planche 114) : logo rond cerclé
     de blanc, « NovaSTEM » et « ▶ gratuit sur Google Play », SANS pastille, avec une ombre douce pour rester
     lisible sur tous les fonds. Un reflet traverse le logo toutes les 8 s pour qu'on la remarque sans être gêné.
-    Sous la zone de l'interface des réseaux (y 96-132), hors du titre."""
+    Sous la zone de l'interface des réseaux (y 126-162 depuis le 18/12), hors du titre."""
     en = T.get("gratuit", "").startswith("free")
     sous = "free on Google Play" if en else "gratuit sur Google Play"
     t = (s % 8.0) / 0.9                               # reflet : 0,9 s toutes les 8 s, sur le logo
@@ -115,7 +115,9 @@ def marque(s):
          '<path d="M42 23.5 L 42 31.5 L 49 27.5 Z" fill="#3FCB6E"/>'
          '<text x="53" y="31.5" font-family="Montserrat" font-weight="700" font-size="10.5" fill="#e6e9f7" '
          f'xml:space="preserve">{sous}</text></g>' + reflet)
-    return groupe(c, 14, 96, opacite=0.95)          # 96-132 : sous l'interface des réseaux, au-dessus du titre
+    # 18/12 : 126-162 (= 252-324 px en 1080 × 1920) : l'ancienne place (96-132) était cachée par le haut de TikTok
+    # (« Pour toi »), remarque de Maxime. Le contenu des plans commence sous y = 166.
+    return groupe(c, 14, 126, opacite=0.95)
 
 
 def _avec_marque(f, dernier):
