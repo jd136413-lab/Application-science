@@ -1,6 +1,6 @@
 A traffic jam can appear with no accident, no roadworks, no red light 🚗🚗🚗
 
-One car brakes a little, the one behind brakes harder… and the braking wave grows and moves backwards, while every car moves forward. In 2008, Japanese researchers recreated it with 22 real cars on a 230 m track. Here: a traffic simulation (sped up ×3).
+22 cars on a 230 m circle, one every 10 m. One brakes a little: the one behind reacts late and brakes harder, the next one even harder… The braking wave grows and moves backwards (about 9 km/h here), while every car moves forward. The white car drives, stops and starts again every lap. In 2008, Japanese researchers recreated it with real cars. Here: a traffic simulation ("optimal velocity" model, sped up ×3).
 
 💬 Ever been stuck in one of these? 👇
 

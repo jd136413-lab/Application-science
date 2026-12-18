@@ -4,44 +4,44 @@
   {
    "id": "p1",
    "debut_s": 0.0,
-   "images": 176,
+   "images": 250,
    "debut_image": 0,
-   "rendu": 185
+   "rendu": 259
   },
   {
    "id": "p2",
-   "debut_s": 5.88,
-   "images": 86,
-   "debut_image": 176,
-   "rendu": 95
+   "debut_s": 8.32,
+   "images": 115,
+   "debut_image": 250,
+   "rendu": 124
   },
   {
    "id": "p3",
-   "debut_s": 8.76,
-   "images": 137,
-   "debut_image": 262,
-   "rendu": 146
+   "debut_s": 12.14,
+   "images": 190,
+   "debut_image": 365,
+   "rendu": 199
   },
   {
    "id": "p4",
-   "debut_s": 13.32,
-   "images": 206,
-   "debut_image": 399,
-   "rendu": 215
+   "debut_s": 18.48,
+   "images": 169,
+   "debut_image": 555,
+   "rendu": 178
   },
   {
    "id": "p5",
-   "debut_s": 20.2,
-   "images": 170,
-   "debut_image": 605,
-   "rendu": 179
+   "debut_s": 24.1,
+   "images": 280,
+   "debut_image": 724,
+   "rendu": 289
   },
   {
    "id": "p6",
-   "debut_s": 25.88,
-   "images": 152,
-   "debut_image": 775,
-   "rendu": 161
+   "debut_s": 33.42,
+   "images": 214,
+   "debut_image": 1004,
+   "rendu": 223
   }
  ],
  "mots": [
@@ -49,404 +49,607 @@
    "plan": "p1",
    "mot": "Twenty-two",
    "debut": 0.0,
-   "fin": 1.16,
+   "fin": 0.98,
    "sur": true
   },
   {
    "plan": "p1",
-   "mot": "cars,",
-   "debut": 1.16,
-   "fin": 1.48,
+   "mot": "cars",
+   "debut": 0.98,
+   "fin": 1.28,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "on",
+   "debut": 1.28,
+   "fin": 1.7,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "a",
+   "debut": 1.7,
+   "fin": 1.88,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "230-metre",
+   "debut": 1.88,
+   "fin": 3.28,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "circle:",
+   "debut": 3.28,
+   "fin": 3.64,
    "sur": true
   },
   {
    "plan": "p1",
    "mot": "one",
-   "debut": 1.86,
-   "fin": 2.22,
+   "debut": 4.0,
+   "fin": 4.34,
    "sur": true
   },
   {
    "plan": "p1",
-   "mot": "circle,",
-   "debut": 2.22,
-   "fin": 2.68,
+   "mot": "every",
+   "debut": 4.34,
+   "fin": 4.72,
    "sur": true
   },
   {
    "plan": "p1",
-   "mot": "no",
-   "debut": 3.02,
-   "fin": 3.42,
-   "sur": true
-  },
-  {
-   "plan": "p1",
-   "mot": "obstacles.",
-   "debut": 3.42,
-   "fin": 3.94,
-   "sur": true
-  },
-  {
-   "plan": "p1",
-   "mot": "What",
-   "debut": 4.56,
-   "fin": 4.78,
-   "sur": true
-  },
-  {
-   "plan": "p1",
-   "mot": "happens",
-   "debut": 4.78,
+   "mot": "ten",
+   "debut": 4.72,
    "fin": 5.02,
    "sur": true
   },
   {
    "plan": "p1",
-   "mot": "next?",
+   "mot": "metres.",
    "debut": 5.02,
-   "fin": 5.4,
+   "fin": 5.9,
+   "sur": false
+  },
+  {
+   "plan": "p1",
+   "mot": "No",
+   "debut": 5.9,
+   "fin": 6.16,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "obstacles.",
+   "debut": 6.16,
+   "fin": 7.06,
+   "sur": false
+  },
+  {
+   "plan": "p1",
+   "mot": "What",
+   "debut": 7.06,
+   "fin": 7.4,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "will",
+   "debut": 7.4,
+   "fin": 7.56,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "happen?",
+   "debut": 7.56,
+   "fin": 7.84,
    "sur": true
   },
   {
    "plan": "p2",
-   "mot": "One",
-   "debut": 5.96,
-   "fin": 6.32,
+   "mot": "Just",
+   "debut": 8.4,
+   "fin": 8.56,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "one",
+   "debut": 8.56,
+   "fin": 8.98,
    "sur": true
   },
   {
    "plan": "p2",
    "mot": "car",
-   "debut": 6.32,
-   "fin": 6.62,
+   "debut": 8.98,
+   "fin": 9.32,
    "sur": true
   },
   {
    "plan": "p2",
    "mot": "brakes,",
-   "debut": 6.62,
-   "fin": 7.64,
+   "debut": 9.32,
+   "fin": 10.16,
    "sur": false
   },
   {
    "plan": "p2",
-   "mot": "just",
-   "debut": 7.64,
-   "fin": 7.86,
+   "mot": "barely,",
+   "debut": 10.16,
+   "fin": 10.62,
    "sur": true
   },
   {
    "plan": "p2",
-   "mot": "a",
-   "debut": 7.86,
-   "fin": 8.08,
+   "mot": "for",
+   "debut": 10.92,
+   "fin": 11.02,
    "sur": true
   },
   {
    "plan": "p2",
-   "mot": "little.",
-   "debut": 8.08,
-   "fin": 8.3,
+   "mot": "one",
+   "debut": 11.02,
+   "fin": 11.3,
    "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "second.",
+   "debut": 11.3,
+   "fin": 12.22,
+   "sur": false
   },
   {
    "plan": "p3",
    "mot": "The",
-   "debut": 8.84,
-   "fin": 9.02,
-   "sur": true
-  },
-  {
-   "plan": "p3",
-   "mot": "car",
-   "debut": 9.02,
-   "fin": 9.18,
-   "sur": true
-  },
-  {
-   "plan": "p3",
-   "mot": "behind",
-   "debut": 9.18,
-   "fin": 9.62,
-   "sur": true
-  },
-  {
-   "plan": "p3",
-   "mot": "brakes",
-   "debut": 9.62,
-   "fin": 10.24,
-   "sur": false
-  },
-  {
-   "plan": "p3",
-   "mot": "harder,",
-   "debut": 10.24,
-   "fin": 10.86,
-   "sur": false
-  },
-  {
-   "plan": "p3",
-   "mot": "then",
-   "debut": 10.86,
-   "fin": 11.04,
-   "sur": true
-  },
-  {
-   "plan": "p3",
-   "mot": "the",
-   "debut": 11.04,
-   "fin": 11.18,
-   "sur": true
-  },
-  {
-   "plan": "p3",
-   "mot": "next",
-   "debut": 11.18,
-   "fin": 11.4,
+   "debut": 12.22,
+   "fin": 12.46,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "one",
-   "debut": 11.4,
-   "fin": 11.66,
+   "debut": 12.46,
+   "fin": 12.6,
    "sur": true
   },
   {
    "plan": "p3",
-   "mot": "even",
-   "debut": 11.96,
-   "fin": 12.24,
+   "mot": "behind",
+   "debut": 12.6,
+   "fin": 12.96,
    "sur": true
   },
   {
    "plan": "p3",
-   "mot": "harder",
-   "debut": 12.24,
-   "fin": 13.4,
-   "sur": false
-  },
-  {
-   "plan": "p4",
-   "mot": "And",
-   "debut": 13.4,
-   "fin": 13.74,
+   "mot": "reacts",
+   "debut": 12.96,
+   "fin": 13.52,
    "sur": true
   },
   {
-   "plan": "p4",
-   "mot": "there's",
-   "debut": 14.06,
-   "fin": 14.58,
-   "sur": true
-  },
-  {
-   "plan": "p4",
+   "plan": "p3",
    "mot": "a",
-   "debut": 14.58,
-   "fin": 14.72,
+   "debut": 13.52,
+   "fin": 13.78,
    "sur": true
   },
   {
-   "plan": "p4",
-   "mot": "traffic",
-   "debut": 14.72,
+   "plan": "p3",
+   "mot": "little",
+   "debut": 13.78,
+   "fin": 13.96,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "late:",
+   "debut": 13.96,
+   "fin": 14.28,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "it",
+   "debut": 14.7,
+   "fin": 14.84,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "has",
+   "debut": 14.84,
+   "fin": 14.96,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "to",
+   "debut": 14.96,
    "fin": 15.08,
    "sur": true
   },
   {
-   "plan": "p4",
-   "mot": "jam.",
+   "plan": "p3",
+   "mot": "brake",
    "debut": 15.08,
-   "fin": 15.32,
+   "fin": 15.572,
+   "sur": false
+  },
+  {
+   "plan": "p3",
+   "mot": "harder.",
+   "debut": 15.572,
+   "fin": 16.26,
+   "sur": false
+  },
+  {
+   "plan": "p3",
+   "mot": "The",
+   "debut": 16.26,
+   "fin": 16.46,
    "sur": true
   },
   {
-   "plan": "p4",
-   "mot": "Look:",
-   "debut": 15.92,
-   "fin": 16.14,
-   "sur": true
-  },
-  {
-   "plan": "p4",
-   "mot": "it",
-   "debut": 16.38,
+   "plan": "p3",
+   "mot": "next",
+   "debut": 16.46,
    "fin": 16.62,
    "sur": true
   },
   {
-   "plan": "p4",
-   "mot": "moves",
+   "plan": "p3",
+   "mot": "one,",
    "debut": 16.62,
    "fin": 16.92,
    "sur": true
   },
   {
-   "plan": "p4",
-   "mot": "backwards,",
-   "debut": 16.92,
-   "fin": 17.5,
+   "plan": "p3",
+   "mot": "even",
+   "debut": 17.22,
+   "fin": 17.46,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "harder",
+   "debut": 17.46,
+   "fin": 17.88,
    "sur": true
   },
   {
    "plan": "p4",
-   "mot": "while",
-   "debut": 17.8,
-   "fin": 18.02,
+   "mot": "And",
+   "debut": 18.56,
+   "fin": 18.84,
    "sur": true
   },
   {
    "plan": "p4",
-   "mot": "every",
-   "debut": 18.02,
-   "fin": 18.52,
+   "mot": "there's",
+   "debut": 18.84,
+   "fin": 19.26,
    "sur": true
   },
   {
    "plan": "p4",
-   "mot": "car",
-   "debut": 18.52,
-   "fin": 18.8,
+   "mot": "a",
+   "debut": 19.26,
+   "fin": 19.44,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "traffic",
+   "debut": 19.44,
+   "fin": 19.86,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "jam!",
+   "debut": 19.86,
+   "fin": 20.14,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "It",
+   "debut": 20.6,
+   "fin": 20.8,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "moves",
-   "debut": 18.8,
-   "fin": 19.12,
+   "debut": 20.8,
+   "fin": 21.1,
    "sur": true
   },
   {
    "plan": "p4",
-   "mot": "forward!",
-   "debut": 19.12,
-   "fin": 20.28,
+   "mot": "backwards,",
+   "debut": 21.1,
+   "fin": 21.66,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "while",
+   "debut": 21.66,
+   "fin": 22.14,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "every",
+   "debut": 22.14,
+   "fin": 22.52,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "car",
+   "debut": 22.52,
+   "fin": 22.8,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "moves",
+   "debut": 22.8,
+   "fin": 23.14,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "forward.",
+   "debut": 23.14,
+   "fin": 24.18,
    "sur": false
   },
   {
    "plan": "p5",
-   "mot": "Japanese",
-   "debut": 20.28,
-   "fin": 20.58,
+   "mot": "Watch",
+   "debut": 24.18,
+   "fin": 24.42,
    "sur": true
   },
   {
    "plan": "p5",
-   "mot": "researchers",
-   "debut": 20.58,
-   "fin": 21.0,
-   "sur": true
-  },
-  {
-   "plan": "p5",
-   "mot": "filmed",
-   "debut": 21.0,
-   "fin": 21.46,
-   "sur": true
-  },
-  {
-   "plan": "p5",
-   "mot": "this",
-   "debut": 21.46,
-   "fin": 21.68,
-   "sur": true
-  },
-  {
-   "plan": "p5",
-   "mot": "for",
-   "debut": 21.68,
-   "fin": 21.9,
-   "sur": true
-  },
-  {
-   "plan": "p5",
-   "mot": "real",
-   "debut": 21.9,
-   "fin": 22.26,
-   "sur": true
-  },
-  {
-   "plan": "p5",
-   "mot": "in",
-   "debut": 22.26,
-   "fin": 22.58,
-   "sur": true
-  },
-  {
-   "plan": "p5",
-   "mot": "2008:",
-   "debut": 22.58,
-   "fin": 24.32,
-   "sur": false
-  },
-  {
-   "plan": "p5",
-   "mot": "nobody",
-   "debut": 24.32,
+   "mot": "the",
+   "debut": 24.42,
    "fin": 24.6,
    "sur": true
   },
   {
    "plan": "p5",
-   "mot": "caused",
+   "mot": "white",
    "debut": 24.6,
-   "fin": 24.92,
+   "fin": 24.76,
    "sur": true
   },
   {
    "plan": "p5",
-   "mot": "that",
-   "debut": 24.92,
-   "fin": 25.18,
+   "mot": "car:",
+   "debut": 24.76,
+   "fin": 24.98,
    "sur": true
   },
   {
    "plan": "p5",
-   "mot": "jam.",
-   "debut": 25.18,
-   "fin": 25.4,
+   "mot": "it",
+   "debut": 25.48,
+   "fin": 25.64,
    "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "drives,",
+   "debut": 25.64,
+   "fin": 26.06,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "stops,",
+   "debut": 26.48,
+   "fin": 26.76,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "starts",
+   "debut": 27.28,
+   "fin": 27.44,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "again,",
+   "debut": 27.44,
+   "fin": 27.8,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "every",
+   "debut": 28.3,
+   "fin": 28.62,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "lap.",
+   "debut": 28.62,
+   "fin": 30.16,
+   "sur": false
+  },
+  {
+   "plan": "p5",
+   "mot": "Japanese",
+   "debut": 30.16,
+   "fin": 30.16,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "researchers",
+   "debut": 30.16,
+   "fin": 30.52,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "saw",
+   "debut": 30.52,
+   "fin": 30.96,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "this",
+   "debut": 30.96,
+   "fin": 31.12,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "for",
+   "debut": 31.12,
+   "fin": 31.34,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "real",
+   "debut": 31.34,
+   "fin": 31.66,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "in",
+   "debut": 31.66,
+   "fin": 32.02,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "2008.",
+   "debut": 32.02,
+   "fin": 33.5,
+   "sur": false
   },
   {
    "plan": "p6",
    "mot": "The",
-   "debut": 25.96,
-   "fin": 26.1,
+   "debut": 33.5,
+   "fin": 33.7,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "fix:",
-   "debut": 26.1,
-   "fin": 26.3,
+   "debut": 33.7,
+   "fin": 33.88,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "keep",
-   "debut": 27.0,
-   "fin": 27.2,
+   "debut": 34.64,
+   "fin": 34.76,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "your",
-   "debut": 27.2,
-   "fin": 27.54,
+   "debut": 34.76,
+   "fin": 34.94,
    "sur": true
   },
   {
    "plan": "p6",
-   "mot": "distance.",
-   "debut": 27.54,
-   "fin": 27.94,
+   "mot": "distance,",
+   "debut": 34.94,
+   "fin": 35.3,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "so",
+   "debut": 35.3,
+   "fin": 35.82,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "you",
+   "debut": 35.82,
+   "fin": 35.94,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "never",
+   "debut": 35.94,
+   "fin": 36.3,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "have",
+   "debut": 36.3,
+   "fin": 36.54,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "to",
+   "debut": 36.54,
+   "fin": 36.7,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "slam",
+   "debut": 36.7,
+   "fin": 37.04,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "on",
+   "debut": 37.04,
+   "fin": 37.24,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "the",
+   "debut": 37.24,
+   "fin": 37.32,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "brakes.",
+   "debut": 37.32,
+   "fin": 37.54,
    "sur": true
   }
  ],
- "total_images": 927,
+ "total_images": 1218,
  "carton_s": 0.0,
  "marge": 9,
- "voix_s": 27.94
+ "voix_s": 37.54
 }
