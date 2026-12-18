@@ -22,6 +22,9 @@ les **envoie à Maxime** pour vérification, et ne les **programme dans Metricoo
 
 ## Règles clés
 
+- **Consigne du 18/12 pour toutes les vidéos** : plus d'explication (le pourquoi, avec des chiffres), meilleur angle
+  de caméra, légendes, mesures écrites (cotes, chronos, compteurs, graphiques) et une idée nouvelle à chaque vidéo.
+  Détail dans `video3d/CONSIGNES.md`.
 - **Le fond avant la forme** : écrire d'abord la phrase de fin (le « waouh »). Sans vraie chute, sujet rejeté.
 - Une question par vidéo, accroche en 2 s avec titre en haut, une image par phrase, fin qui boucle sur le début.
 - Échelle avec un objet connu, mécanisme pas à pas, comparaison du quotidien, infographies dans l'image.

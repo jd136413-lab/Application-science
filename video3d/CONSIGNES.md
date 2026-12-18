@@ -41,6 +41,23 @@ Ces règles valent pour **toutes** les vidéos, présentes et futures. Modèle v
    « PROTEINS »), comme les zones de tension ou le compteur de profondeur des vidéos modèles.
 6. **Fin en boucle** : on revient à l'image du début (l'animal repart), puis le carton.
 
+## Expliquer et mesurer à l'écran (consigne de Maxime du 18/12/2026, pour TOUTES les vidéos)
+Maxime a demandé « plus d'explication, un meilleur angle de caméra, des légendes, des mesures écrites, innove » et
+veut que ce soit la règle pour toutes les vidéos à venir. Modèle : les vidéos de mars v2 (billes, pendules,
+bouchon, portes).
+- **Plus d'explication** : le texte dit le *pourquoi* (le mécanisme), pas seulement le *quoi*, avec des chiffres
+  concrets (0,59 s, 9 km/h, 2 fois sur 3…).
+- **Le meilleur angle de caméra** pour comprendre : vue de profil pour une course, vue de dessus pour une rangée,
+  plan large puis rapproché ; rien ne doit cacher le sujet.
+- **Légendes** sur les objets (nom, rôle, couleur de l'objet).
+- **Mesures écrites** : cotes (hauteurs, longueurs), chronos, compteurs, vitesses, pourcentages, calculés avec la
+  vraie physique et affichés en direct (`video3d/incrust.py` + `projets/<sujet>/incrustations.py`).
+- **Graphiques et tableaux** quand ils aident : courbe de vitesse en direct, tableau des cas possibles, barres.
+- **Innover** à chaque vidéo : au moins une idée visuelle nouvelle (ralenti avec flèches de vitesse, compteur qui
+  s'allume, image fantôme du trajet…).
+- Lisibilité : sous-titres jamais posés sur le sujet ni sur une légende (`sous_titres.marge_bas`), rien coupé au
+  bord, pas de fondu sur un dessin refait à chaque image (sinon il clignote). Contrôle image par image avant envoi.
+
 ## Vidéos liées à une date (décision de Maxime du 13/12)
 - **Jamais « aujourd'hui », « demain », « cette nuit »** : on écrit la date (« le 22 janvier », « la nuit du 3 au
   4 janvier », « début janvier »), dans le texte lu ET dans le titre d'accroche.
