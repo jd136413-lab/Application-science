@@ -1,13 +1,14 @@
-Trois billes, même départ, même arrivée : la droite, la courbe ou la plongée ? 🏁
+Trois billes, même départ, même arrivée : la ligne droite, la courbe ou la plongée ? 🏁
 
-C'est la courbe qui gagne (une cycloïde) : elle plonge tout de suite, donc la bille prend de la vitesse plus tôt. Et sur cette courbe, d'où que tu lâches une bille, elle arrive en bas au même moment ! Simulation calculée avec les vraies équations (bille qui roule, sans frottement).
+La courbe gagne en 0,59 s, alors que son chemin (1,00 m) est plus long que la ligne droite (93 cm) ! Elle plonge tout de suite, donc la bille prend de la vitesse très tôt : c'est une cycloïde, la « brachistochrone » trouvée par Bernoulli en 1696. Et sur cette courbe, d'où que tu lâches une bille, elle arrive en bas au même moment (tautochrone, Huygens 1673).
+Simulation calculée avec les vraies équations : bille pleine qui roule, sans frottement, 50 cm de dénivelé.
 
 💬 Tu avais parié sur A, B ou C ? 👇
 
 📲 Une découverte expliquée chaque jour dans NovaSTEM, l'appli gratuite : lien en bio, ou cherche « NovaSTEM » sur Google Play.
 
 Texte écrit et lu avec l'aide de l'IA.
-Sources : courbe brachistochrone et tautochrone (Bernoulli 1696, Huygens 1673).
+Sources : courbes brachistochrone (Bernoulli, 1696) et tautochrone (Huygens, 1673).
 
 #physique #science #expérience #lesaviezvous #maths
 
