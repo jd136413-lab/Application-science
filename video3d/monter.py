@@ -14,6 +14,7 @@ import random
 import re
 import statistics
 import subprocess
+import sys
 import unicodedata
 
 import requests
@@ -293,6 +294,20 @@ def habillage(calage, script, chemin, ancres):
         if a:
             _legendes(evt, sons, d, f, a, ips, infos)
 
+    # 6. incrustations calculées image par image (18/12) : chronos, cotes, flèches, graphiques. Le module nommé dans
+    # script.json (« incrustations » : chemin depuis video3d/) reçoit evt, sons, le calage et le script, et peut
+    # renvoyer des styles ASS en plus. Pour la 3D, il reprend la physique et la caméra de la scène (ex. billes_calc).
+    styles_sup = []
+    if script.get("incrustations"):
+        import importlib.util
+        ici = os.path.dirname(os.path.abspath(__file__))
+        sys.path.insert(0, os.path.join(ici, "blender"))
+        spec = importlib.util.spec_from_file_location("incrustations", os.path.join(ici, script["incrustations"]))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        styles_sup = mod.generer(evt, sons, calage, script) or []
+
+    styles_txt = "\n".join(st.replace("{POLICE}", POLICE) for st in styles_sup)
     style_mots = (f"Style: Mots,{POLICE},80,&H0020B0FF,&H00FFFFFF,&H00000000,&H90000000,-1,0,0,0,100,100,0,0,1,5,3,2,80,80,540,1"
                   if style_2d else
                   f"Style: Mots,{POLICE},90,&H0000D4FF,&H00FFFFFF,&H00000000,&H90000000,-1,0,0,0,100,100,0,0,1,6,3,2,70,70,540,1")
@@ -316,6 +331,7 @@ Style: Barre,{POLICE},20,&H0000D4FF,&H0000D4FF,&H00000000,&H90000000,-1,0,0,0,10
 Style: Cadre,{POLICE},20,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,-1,0,0,0,100,100,0,0,1,3,0,7,0,0,0,1
 Style: Puce,{POLICE},60,&H00FFFFFF,&H00FFFFFF,&H40260E0B,&H90000000,-1,0,0,0,100,100,1,0,3,16,0,5,20,20,20,1
 Style: Eau,{POLICE},20,&H00FFA040,&H00FFA040,&H00000000,&H90000000,-1,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
+{styles_txt}
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text

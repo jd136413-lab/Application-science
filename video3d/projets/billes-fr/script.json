@@ -1,7 +1,7 @@
 {
  "titre": "Quelle bille gagne ?",
  "fiche": "Série « Qui gagne ? » : brachistochrone et tautochrone (physique simulée, 17/12/2026)",
- "version": "v1 du 17/12/2026 : format court en boucle (étude « faire beaucoup plus de vues »)",
+ "version": "v2 du 18/12/2026 : vue de profil, cotes, chronos, graphique de vitesse, flèches (demande de Maxime)",
  "sources": [
   "https://en.wikipedia.org/wiki/Brachistochrone_curve",
   "https://en.wikipedia.org/wiki/Tautochrone_curve"
@@ -13,109 +13,21 @@
   "QUELLE BILLE GAGNE ?"
  ],
  "titre_immediat": true,
- "titre_jusqua": "p2",
+ "titre_jusqua": "p1",
  "sous_titres": {
   "style": "2d"
  },
  "musique": "Pixel Peeker Polka",
- "sons": [
-  {
-   "plan": "p2",
-   "a": 0.04,
-   "son": "pop"
-  },
-  {
-   "plan": "p3",
-   "a": 0.0,
-   "son": "eveil"
-  },
-  {
-   "plan": "p6",
-   "a": 0.48,
-   "son": "tic"
-  }
- ],
- "textes": [
-  {
-   "plan": "p1",
-   "de": 0.0,
-   "x": 230,
-   "y": 470,
-   "texte": "A droite",
-   "couleur": "#FFFFFF",
-   "boite": "#E0302A",
-   "taille": 64,
-   "son": "pop",
-   "jusqua": "p2"
-  },
-  {
-   "plan": "p1",
-   "de": 0.08,
-   "x": 540,
-   "y": 470,
-   "texte": "B courbe",
-   "couleur": "#FFFFFF",
-   "boite": "#E0A000",
-   "taille": 64,
-   "son": "",
-   "jusqua": "p2"
-  },
-  {
-   "plan": "p1",
-   "de": 0.16,
-   "x": 850,
-   "y": 470,
-   "texte": "C plongée",
-   "couleur": "#FFFFFF",
-   "boite": "#1FA34A",
-   "taille": 64,
-   "son": "",
-   "jusqua": "p2"
-  },
-  {
-   "plan": "p2",
-   "de": 0.05,
-   "jusqua": "p3",
-   "x": 540,
-   "y": 1480,
-   "texte": "RALENTI",
-   "couleur": "#FFFFFF",
-   "taille": 60,
-   "pop": false,
-   "son": ""
-  },
-  {
-   "plan": "p3",
-   "de": 0.0,
-   "a": 1.0,
-   "x": 540,
-   "y": 470,
-   "texte": "B GAGNE !",
-   "couleur": "#FFFFFF",
-   "boite": "#E0A000",
-   "taille": 90
-  },
-  {
-   "plan": "p6",
-   "de": 0.48,
-   "a": 0.95,
-   "x": 540,
-   "y": 470,
-   "texte": "EN MÊME TEMPS !",
-   "couleur": "#FFFFFF",
-   "boite": "#E0A000",
-   "taille": 80
-  }
- ],
- "description": "Trois billes, même départ, même arrivée : la droite, la courbe ou la plongée ? 🏁\n\nC'est la courbe qui gagne (une cycloïde) : elle plonge tout de suite, donc la bille prend de la vitesse plus tôt. Et sur cette courbe, d'où que tu lâches une bille, elle arrive en bas au même moment ! Simulation calculée avec les vraies équations (bille qui roule, sans frottement).\n\n💬 Tu avais parié sur A, B ou C ? 👇\n\n📲 Une découverte expliquée chaque jour dans NovaSTEM, l'appli gratuite : lien en bio, ou cherche « NovaSTEM » sur Google Play.\n\nTexte écrit et lu avec l'aide de l'IA.\nSources : courbe brachistochrone et tautochrone (Bernoulli 1696, Huygens 1673).\n\n#physique #science #expérience #lesaviezvous #maths",
+ "sons": [],
+ "description": "Trois billes, même départ, même arrivée : la ligne droite, la courbe ou la plongée ? 🏁\n\nLa courbe gagne en 0,59 s, alors que son chemin (1,00 m) est plus long que la ligne droite (93 cm) ! Elle plonge tout de suite, donc la bille prend de la vitesse très tôt : c'est une cycloïde, la « brachistochrone » trouvée par Bernoulli en 1696. Et sur cette courbe, d'où que tu lâches une bille, elle arrive en bas au même moment (tautochrone, Huygens 1673).\nSimulation calculée avec les vraies équations : bille pleine qui roule, sans frottement, 50 cm de dénivelé.\n\n💬 Tu avais parié sur A, B ou C ? 👇\n\n📲 Une découverte expliquée chaque jour dans NovaSTEM, l'appli gratuite : lien en bio, ou cherche « NovaSTEM » sur Google Play.\n\nTexte écrit et lu avec l'aide de l'IA.\nSources : courbes brachistochrone (Bernoulli, 1696) et tautochrone (Huygens, 1673).\n\n#physique #science #expérience #lesaviezvous #maths",
  "plans": [
   {
    "id": "p1",
-   "texte": "Trois billes. Même départ, même arrivée. Laquelle gagne ?"
+   "texte": "Trois billes, même départ, même arrivée, cinquante centimètres plus bas. Laquelle gagne ?"
   },
   {
    "id": "p2",
-   "texte": "Partez ! La droite démarre doucement… la plongée fonce… et…",
+   "texte": "Partez ! Au ralenti : la droite démarre doucement, la plongée fonce… mais elle doit remonter.",
    "transition": {
     "type": "fade",
     "duree": 0.1
@@ -123,7 +35,8 @@
   },
   {
    "id": "p3",
-   "texte": "…c'est la courbe ! Pourtant, elle est plus longue que la droite.",
+   "texte": "Et c'est la courbe qui gagne : 0,59 seconde ! Pourtant, son chemin est plus long que la ligne droite.",
+   "dit": "Et c'est la courbe qui gagne : zéro virgule cinquante-neuf seconde ! Pourtant, son chemin est plus long que la ligne droite.",
    "transition": {
     "type": "fade",
     "duree": 0.1
@@ -131,7 +44,7 @@
   },
   {
    "id": "p4",
-   "texte": "Elle plonge tout de suite, alors la bille prend de la vitesse plus tôt.",
+   "texte": "Son secret : elle plonge tout de suite. La bille prend de la vitesse très tôt, sans faire un trop grand détour. Cette courbe, c'est une cycloïde.",
    "transition": {
     "type": "fade",
     "duree": 0.1
@@ -139,7 +52,7 @@
   },
   {
    "id": "p5",
-   "texte": "Et le plus fou : sur cette courbe, lâche trois billes de hauteurs différentes…",
+   "texte": "Plus fou encore : sur cette courbe, lâche trois billes de trois hauteurs différentes…",
    "transition": {
     "type": "fade",
     "duree": 0.1
@@ -147,11 +60,12 @@
   },
   {
    "id": "p6",
-   "texte": "…elles arrivent toutes en même temps. Alors, tu avais parié sur laquelle ?",
+   "texte": "…elles arrivent toutes en même temps ! Alors, tu avais parié sur laquelle ?",
    "transition": {
     "type": "fade",
     "duree": 0.1
    }
   }
- ]
+ ],
+ "incrustations": "projets/billes/incrustations.py"
 }
