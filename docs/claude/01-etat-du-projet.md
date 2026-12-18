@@ -46,6 +46,10 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
 
 ## Dernières nouvelles
 
+- 18/12 (matin) : Maxime a demandé de refaire les 4 vidéos de mars « avec plus d'explication, meilleur angle, légendes,
+  mesures écrites ». Version 2 faite : incrustations calculées image par image (cotes, chronos, graphiques de vitesse,
+  compteurs, tableau des 3 cas…), textes plus explicatifs, nouvelles voix. FR envoyée pour vérification (3D billes et
+  pendules en qualité brouillon) ; anglais et 3D finale après son accord, puis programmation Metricool.
 - 17/12 (nuit) : vidéos de mars (nouveau format court, en boucle) choisies par Maxime : billes « qui gagne ? »,
   bouchon fantôme, 3 portes (Monty Hall), pendules qui dansent. En fabrication (FR + EN), à lui envoyer pour
   vérification avant toute programmation Metricool (16 publications libres en mars = 4 vidéos).
