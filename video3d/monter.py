@@ -158,9 +158,12 @@ def _karaoke(p, debut):
         meilleur, cumul = None, 0
         for i, m in enumerate(mots[:-1]):
             cumul += len(m) + 1
+            # 18/12 : jamais de retour à la ligne au milieu d'un nombre (« 1 | 000 parties »)
+            if re.match(r"^\d{1,3}$", m) and re.match(r"^(\d{3}\b|%|°)", mots[i + 1]):
+                continue
             if meilleur is None or abs(cumul - total / 2) < abs(meilleur[1] - total / 2):
                 meilleur = (i + 1, cumul)
-        coupe = meilleur[0]
+        coupe = meilleur[0] if meilleur else None
     s, pos = "", 0          # pos : centisecondes déjà décrites depuis le début de la ligne
     for i, (m, mot) in enumerate(zip(p, mots)):
         a = round((m["debut"] - debut) * 100)
