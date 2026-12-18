@@ -3323,5 +3323,356 @@
   "avant": "Le vote de la Chambre des représentants est attendu le 17 décembre 2026.",
   "apres": "La loi n'est pas encore adoptée : la Chambre des représentants devait revoter le texte modifié le 17 décembre 2026, puis le président doit le signer.",
   "fait": true
+ },
+ {
+  "date": "2026-12-18",
+  "table": "advances",
+  "id": "0eb3c8d1-4f4c-4876-a441-39ed0e0c17ee",
+  "raison": "Étude ancienne présentée comme actualité : communiqué Scimex du 29/07/2026 et News-Medical du 28/07/2026 (Journal of Inherited Metabolic Disease, vol. 49 n° 4) ; ScienceDaily l'a republiée le 17/12",
+  "avant": "Chez des enfants atteints d'une maladie génétique rare, de fortes doses",
+  "apres": "Selon une étude publiée en juillet 2026 par l'institut de recherche pour enfants Murdoch (Melbourne, Australie) et l'université du Luxembourg, chez des enfants atteints d'une maladie génétique rare, de fortes doses",
+  "fait": false
+ },
+ {
+  "date": "2026-12-18",
+  "table": "advances",
+  "id": "0eb3c8d1-4f4c-4876-a441-39ed0e0c17ee",
+  "raison": "« l'institut » jamais présenté ; ScienceDaily / Scimex : 9 enfants diagnostiqués",
+  "avant": "Diagnostiqués après orientation vers l'institut",
+  "apres": "Enfants chez qui l'étude a confirmé la maladie",
+  "fait": false
+ },
+ {
+  "date": "2026-12-18",
+  "table": "advances",
+  "id": "0eb3c8d1-4f4c-4876-a441-39ed0e0c17ee",
+  "raison": "Phrase calquée sur l'anglais (« for further investigation ») et institut non nommé",
+  "avant": "porte sur neuf enfants orientés vers l'institut pour investigation",
+  "apres": "porte sur neuf enfants chez qui l'institut Murdoch a confirmé la maladie",
+  "fait": false
+ },
+ {
+  "date": "2026-12-18",
+  "table": "advances",
+  "id": "0eb3c8d1-4f4c-4876-a441-39ed0e0c17ee",
+  "raison": "Le lien gène-maladie manquait (ScienceDaily : « Mutations in this gene cause NAXD deficiency », enfants en bonne santé à la naissance)",
+  "avant": "Le gène NAXD aide les cellules à produire l'énergie du corps. Chez les enfants touchés, la grippe",
+  "apres": "La maladie vient d'une mutation du gène NAXD, qui aide les cellules à produire leur énergie. Les enfants semblent en bonne santé à la naissance, mais la grippe",
+  "fait": false
+ },
+ {
+  "date": "2026-12-18",
+  "table": "advances",
+  "id": "0eb3c8d1-4f4c-4876-a441-39ed0e0c17ee",
+  "raison": "Phrase vague ; chiffres de l'étude (ScienceDaily, Scimex) : 4 formes nerveuses, 4 cardiaques, 1 mort-né",
+  "avant": "Des variations de différentes régions du gène NAXD sont associées à des formes distinctes, touchant le système nerveux, le cœur, voire le développement avant la naissance.",
+  "apres": "Selon l'endroit du gène où se trouve la mutation, la maladie prend des formes différentes : 4 enfants ont eu des troubles nerveux (convulsions, retard de développement), 4 des complications graves du cœur, et dans un cas les nerfs ont dégénéré avant la naissance, avec un enfant mort-né.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-18",
+  "table": "advances",
+  "id": "0eb3c8d1-4f4c-4876-a441-39ed0e0c17ee",
+  "raison": "Vraie limite : série de cas, pas d'essai contrôlé ; « Scientists believe vitamin B3 may help » (ScienceDaily)",
+  "avant": "Le mécanisme par lequel la vitamine B3 agit n'est pas établi.",
+  "apres": "Ce n'est pas un essai comparatif : sans groupe d'enfants non traités, on ne peut pas prouver que la vitamine B3 seule les a sauvés, et son mode d'action reste supposé.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-18",
+  "table": "advances",
+  "id": "23f4629f-cbe1-4720-b64c-91025c3482c9",
+  "raison": "Date et lieu manquants (Live Science : annonce du 11/12 ; Interesting Engineering : Shanghai)",
+  "avant": "son réacteur HH70 a maintenu un plasma de fusion surchauffé pendant 5,5 heures, un nouveau record.",
+  "apres": "son réacteur HH70, installé à Shanghai, a maintenu un plasma de fusion pendant 5,5 heures, un record de durée annoncé le 11 décembre 2026.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-18",
+  "table": "advances",
+  "id": "23f4629f-cbe1-4720-b64c-91025c3482c9",
+  "raison": "Durée en secondes difficile à lire ; 19 835 s = 5 h 30 min 35 s",
+  "avant": "19 835 s",
+  "apres": "19 835 s (5 h 30 min)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-18",
+  "table": "advances",
+  "id": "23f4629f-cbe1-4720-b64c-91025c3482c9",
+  "raison": "18 974 s = 5 h 16 min (Interesting Engineering)",
+  "avant": "18 974 s",
+  "apres": "18 974 s (5 h 16 min)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-18",
+  "table": "advances",
+  "id": "23f4629f-cbe1-4720-b64c-91025c3482c9",
+  "raison": "Faux et incompréhensible : dans un plasma ce sont les électrons qui sont arrachés aux atomes (Live Science : « atoms ... torn apart, creating a soup of positive ions and electrons »)",
+  "avant": "un état où les atomes sont arrachés",
+  "apres": "un gaz si chaud que les électrons sont arrachés aux atomes",
+  "fait": false
+ },
+ {
+  "date": "2026-12-18",
+  "table": "advances",
+  "id": "23f4629f-cbe1-4720-b64c-91025c3482c9",
+  "raison": "Réponse vide (« oui, selon l'entreprise ») ; écart calculé (19 835 − 18 974 s), Kyushu et aimants : Live Science + Interesting Engineering ; la non-vérification passe dans les limites",
+  "avant": "Oui, selon l'entreprise, qui affirme avoir dépassé le précédent record, établi en 2003 par le réacteur japonais TRIAM-1M. L'entreprise ne dit pas que ce chiffre a été vérifié par un organisme indépendant.",
+  "apres": "Oui, de 861 secondes (environ 14 minutes). L'ancien record était détenu depuis 2003 par le réacteur japonais TRIAM-1M de l'université de Kyushu. HH70 est un tokamak, un anneau où de puissants aimants retiennent le plasma ; c'est le premier dont tous les aimants sont supraconducteurs « à haute température » : ils conduisent le courant sans perte et demandent un froid moins extrême que les aimants classiques.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-18",
+  "table": "advances",
+  "id": "23f4629f-cbe1-4720-b64c-91025c3482c9",
+  "raison": "« L'essai précédent » ambigu ; Live Science : essai du 8/12, 11 339 s à 10 millions °C ; Interesting Engineering : ni électricité ni gain net",
+  "avant": "L'essai précédent, à 10 millions de degrés Celsius, reste très en dessous des températures nécessaires à une production industrielle.",
+  "apres": "Un essai précédent du même réacteur, le 8 décembre (11 339 secondes), s'est déroulé à 10 millions de degrés Celsius, bien en dessous des températures nécessaires pour produire de l'électricité. Le réacteur n'a produit ni électricité ni plus d'énergie qu'il n'en consomme.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-18",
+  "table": "advances",
+  "id": "23f4629f-cbe1-4720-b64c-91025c3482c9",
+  "raison": "Vraie limite déplacée depuis le paragraphe de comparaison (Interesting Engineering : chiffres de l'entreprise seule)",
+  "avant": "La température de ce dernier essai n'a pas été divulguée.",
+  "apres": "La température de ce dernier essai n'a pas été divulguée, et le record, annoncé par l'entreprise, n'a pas été vérifié par un organisme indépendant.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-18",
+  "table": "advances",
+  "id": "4f64ae39-2d99-462b-8552-e97771285325",
+  "raison": "Titre plus affirmatif que l'étude (souris et cellules), formulation lourde",
+  "avant": "Biologie : le sélénium active le nettoyage qui éteint l'inflammation intestinale",
+  "apres": "Biologie : chez la souris, le sélénium aide à éteindre l'inflammation de l'intestin",
+  "fait": false
+ },
+ {
+  "date": "2026-12-18",
+  "table": "advances",
+  "id": "4f64ae39-2d99-462b-8552-e97771285325",
+  "raison": "Institution et revue (communiqué Penn State sur EurekAlert, 11/12/2026)",
+  "avant": "Des chercheurs de Pennsylvanie ont trouvé",
+  "apres": "Des chercheurs de l'université d'État de Pennsylvanie (États-Unis) ont trouvé, dans la revue Science Advances,",
+  "fait": false
+ },
+ {
+  "date": "2026-12-18",
+  "table": "advances",
+  "id": "4f64ae39-2d99-462b-8552-e97771285325",
+  "raison": "Faux : 55 µg est l'apport conseillé, pas un maximum ; limite haute 400 µg/jour (NIH, Office of Dietary Supplements)",
+  "avant": "Apport maximal de sélénium conseillé par jour, adultes",
+  "apres": "Apport de sélénium conseillé par jour à un adulte (la limite à ne pas dépasser est de 400 µg)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-18",
+  "table": "advances",
+  "id": "4f64ae39-2d99-462b-8552-e97771285325",
+  "raison": "NIH : une noix du Brésil contient 68 à 91 µg de sélénium (New Atlas disait « environ 60 »)",
+  "avant": "60 µg",
+  "apres": "68 à 91 µg",
+  "fait": false
+ },
+ {
+  "date": "2026-12-18",
+  "table": "advances",
+  "id": "4f64ae39-2d99-462b-8552-e97771285325",
+  "raison": "Formulation floue",
+  "avant": "laissent des débris qui freinent l'apaisement",
+  "apres": "laissent des débris qui empêchent l'inflammation de se calmer",
+  "fait": false
+ },
+ {
+  "date": "2026-12-18",
+  "table": "advances",
+  "id": "4f64ae39-2d99-462b-8552-e97771285325",
+  "raison": "« en formant des coupes » incompréhensible (communiqué : les macrophages forment des « cups » pour engloutir les cellules mortes)",
+  "avant": "ces cellules éliminent les débris en formant des « coupes ».",
+  "apres": "ces cellules avalent les débris en les entourant de replis en forme de coupe.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-18",
+  "table": "advances",
+  "id": "4f64ae39-2d99-462b-8552-e97771285325",
+  "raison": "Un biomarqueur ne traite pas : il sert à mesurer (New Atlas : « potential biomarker »)",
+  "avant": "Selon les chercheurs, la protéine pourrait servir de biomarqueur, c'est-à-dire d'indicateur mesurable, pour traiter l'inflammation.",
+  "apres": "Selon les chercheurs, mesurer cette protéine pourrait servir de biomarqueur, c'est-à-dire d'indicateur mesurable, pour suivre l'inflammation et mieux choisir le traitement.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-18",
+  "table": "advances",
+  "id": "4f64ae39-2d99-462b-8552-e97771285325",
+  "raison": "Limite précisée (données humaines = simple association, communiqué Penn State)",
+  "avant": "Les résultats ne sont pas encore démontrés chez l'humain, et un excès de sélénium peut devenir toxique.",
+  "apres": "Le rôle de cette protéine n'est pas démontré chez l'humain : chez les malades, on observe seulement un lien, pas une cause.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-18",
+  "table": "advances",
+  "id": "4f64ae39-2d99-462b-8552-e97771285325",
+  "raison": "« nombre non précisé » est une remarque sur l'article, pas une limite de l'étude ; vraie inconnue + mise en garde (NIH)",
+  "avant": "Le nombre de personnes ou d'échantillons étudiés n'est pas précisé.",
+  "apres": "L'étude ne dit pas si manger plus de sélénium aide les malades ; or un excès de sélénium est toxique.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-18",
+  "table": "advances",
+  "id": "c56ffc18-86a9-4950-8c74-baf379397256",
+  "raison": "« presque pure » flou ; communiqué NOIRLab/MPIA (16/12) : galaxie la plus pure chimiquement jamais observée",
+  "avant": "Astronomie : une galaxie presque pure bouscule la formation des étoiles",
+  "apres": "Astronomie : la galaxie la plus pure jamais observée bouscule les idées sur les étoiles",
+  "fait": false
+ },
+ {
+  "date": "2026-12-18",
+  "table": "advances",
+  "id": "c56ffc18-86a9-4950-8c74-baf379397256",
+  "raison": "Communiqué (EurekAlert 16/12) et Sci.News : Univers âgé de 1,1 milliard d'années ; date de Nature ajoutée",
+  "avant": "Elle a commencé à se former plus d'un milliard d'années après le Big Bang, alors que les galaxies pures sont censées être les plus anciennes.",
+  "apres": "On la voit telle qu'elle était 1,1 milliard d'années après le Big Bang, bien après les premières étoiles : à cette époque, un gaz aussi pur était censé avoir disparu. L'étude est parue dans Nature le 16 décembre 2026.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-18",
+  "table": "advances",
+  "id": "c56ffc18-86a9-4950-8c74-baf379397256",
+  "raison": "Chiffre précis du communiqué",
+  "avant": "Plus d'un milliard d'années",
+  "apres": "1,1 milliard d'années",
+  "fait": false
+ },
+ {
+  "date": "2026-12-18",
+  "table": "advances",
+  "id": "c56ffc18-86a9-4950-8c74-baf379397256",
+  "raison": "On observe la galaxie à cette époque (communiqué)",
+  "avant": "Âge de l'Univers quand la galaxie a commencé à se former",
+  "apres": "Âge de l'Univers au moment où l'on voit la galaxie",
+  "fait": false
+ },
+ {
+  "date": "2026-12-18",
+  "table": "advances",
+  "id": "c56ffc18-86a9-4950-8c74-baf379397256",
+  "raison": "Personne et instrument non présentés ; communiqué EurekAlert + Sci.News (Gemini Sud, GHOST, quasar)",
+  "avant": "Les chercheurs étudiaient le réseau de matière de l'espace avec le spectrographe GHOST. Sarah Bosman a suggéré de chercher aussi des galaxies en formation. Une galaxie si lointaine ne se voit que si une source très brillante, souvent un trou noir, est parfaitement alignée derrière elle.",
+  "apres": "L'équipe de l'astronome Sarah Bosman (université de Heidelberg et Institut Max-Planck d'astronomie, Allemagne) étudiait les filaments de gaz entre les galaxies avec GHOST, un instrument du télescope Gemini Sud, au Chili, qui décompose la lumière. Elle a proposé de chercher aussi des galaxies en formation. Trop faible pour être vue, la galaxie a été repérée car elle se trouve devant un quasar, le cœur très brillant d'une galaxie plus lointaine : son gaz absorbe une partie de cette lumière.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-18",
+  "table": "advances",
+  "id": "c56ffc18-86a9-4950-8c74-baf379397256",
+  "raison": "Contradiction (« que » … « avec des traces ») ; chiffre clé du communiqué et de Sci.News",
+  "avant": "Il ne montre que de l'hydrogène et de l'hélium, avec des traces d'autres éléments.",
+  "apres": "Il montre presque uniquement de l'hydrogène et de l'hélium : le carbone y est environ 11 000 fois plus rare que dans le Système solaire.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-18",
+  "table": "advances",
+  "id": "c56ffc18-86a9-4950-8c74-baf379397256",
+  "raison": "Raisonnement incomplet ; Wired (Bosman) : premières étoiles entre 100 et 250 millions d'années, dispersion par les supernovas",
+  "avant": "On pensait que les premières étoiles diffusaient les éléments lourds, permettant aux suivantes de se former plus efficacement. UMP-DLA-1 est plus jeune que ces premières étoiles et pourtant reste pure.",
+  "apres": "Les premières étoiles sont nées 100 à 250 millions d'années après le Big Bang. En explosant, elles ont dispersé des éléments plus lourds, comme le carbone et l'oxygène. On pensait donc qu'après elles, plus aucune galaxie ne naissait d'un gaz pur. UMP-DLA-1 s'est formée bien plus tard, et son coin d'Univers est pourtant resté pur.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-18",
+  "table": "advances",
+  "id": "c56ffc18-86a9-4950-8c74-baf379397256",
+  "raison": "2e phrase hors sujet de la question ; Wired + communiqué (formation des petites étoiles freinée)",
+  "avant": "Selon les chercheurs, les éléments lourds comme le carbone et l'oxygène évacuent la chaleur plus efficacement lors de la contraction du gaz. Ils proposent que les étoiles dispersent mal ces éléments hors de leur galaxie.",
+  "apres": "Pour devenir une étoile, un nuage de gaz doit se contracter, donc évacuer sa chaleur, et le carbone et l'oxygène l'aident beaucoup. Sans eux, les étoiles naissent plus grosses : selon l'équipe, cette galaxie formerait peu de petites étoiles. Sa pureté suggère aussi que les étoiles dispersent mal ces éléments hors de leur galaxie.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-18",
+  "table": "advances",
+  "id": "c56ffc18-86a9-4950-8c74-baf379397256",
+  "raison": "Vraie limite ajoutée (communiqué : moins de 10 000 étoiles estimées ; Wired : demande de temps au JWST)",
+  "avant": "On ignore combien de galaxies aussi pures existent ; si d'autres existent, elles seraient probablement anciennes et lointaines, donc plus difficiles à chercher.",
+  "apres": "On ne voit que l'ombre de son gaz devant un seul quasar : ses étoiles, probablement moins de 10 000, n'ont pas été observées. On ignore aussi combien de galaxies aussi pures existent ; l'équipe a demandé du temps sur le télescope spatial James Webb.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-18",
+  "table": "upcoming_events",
+  "id": "520b1442-501d-46a6-8909-c709027ee28a",
+  "raison": "Faux : les premières photos officielles ont été publiées le 17/11/2025 (VGC) ; le Direct montrera des images animées pour la première fois (VGC 18/12)",
+  "avant": "Nintendo dévoile les premières images du film Zelda",
+  "apres": "Nintendo montre les premiers extraits vidéo du film Zelda",
+  "fait": false
+ },
+ {
+  "date": "2026-12-18",
+  "table": "upcoming_events",
+  "id": "520b1442-501d-46a6-8909-c709027ee28a",
+  "raison": "Idem (photos déjà publiées en novembre 2025)",
+  "avant": "Nintendo présente pour la première fois des images du film live",
+  "apres": "Nintendo présente pour la première fois des extraits vidéo du film live",
+  "fait": false
+ },
+ {
+  "date": "2026-12-18",
+  "table": "upcoming_events",
+  "id": "520b1442-501d-46a6-8909-c709027ee28a",
+  "raison": "Idem",
+  "avant": "Premier aperçu officiel du film",
+  "apres": "Premières images animées officielles du film",
+  "fait": false
+ },
+ {
+  "date": "2026-12-18",
+  "table": "upcoming_events",
+  "id": "520b1442-501d-46a6-8909-c709027ee28a",
+  "raison": "VGC (18/12) : Direct le 22/12 à 14 h GMT, images du film « pour la première fois » ; photos officielles déjà publiées en novembre 2025",
+  "avant": "Nintendo doit présenter en ligne les premières images du film live The Legend of Zelda,",
+  "apres": "Nintendo doit montrer les premiers extraits vidéo du film live The Legend of Zelda dans un Nintendo Direct, une émission en ligne, le mardi 22 décembre à 15 h (heure de Paris). Seules des photos avaient été publiées jusqu'ici. Le film est",
+  "fait": false
+ },
+ {
+  "date": "2026-12-18",
+  "table": "upcoming_events",
+  "id": "520b1442-501d-46a6-8909-c709027ee28a",
+  "raison": "Choix rapporté par Deadline, non officialisé (GosuGamers, août 2026)",
+  "avant": "Uli Latukefu interprète Ganondorf.",
+  "apres": "Selon le site Deadline (août 2026), Uli Latukefu jouerait Ganondorf, le grand méchant de la série ; Nintendo ne l'a pas confirmé.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-18",
+  "table": "upcoming_events",
+  "id": "520b1442-501d-46a6-8909-c709027ee28a",
+  "raison": "Titre français",
+  "avant": "la trilogie The Maze Runner",
+  "apres": "la trilogie Le Labyrinthe (The Maze Runner)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-18",
+  "table": "upcoming_events",
+  "id": "520b1442-501d-46a6-8909-c709027ee28a",
+  "raison": "Phrase calquée sur l'anglais ; VGC 08/09/2026 (propos de Miyamoto)",
+  "avant": "Il s'agit d'un film original, fondé sur les nombreuses histoires, idées et concepts de la série, construits à travers les jeux pendant 40 ans. Shigeru Miyamoto indique",
+  "apres": "C'est une histoire originale : elle n'adapte pas un jeu précis mais reprend les idées de la série, née il y a 40 ans. Shigeru Miyamoto, créateur de la série, indique",
+  "fait": false
+ },
+ {
+  "date": "2026-12-18",
+  "table": "upcoming_events",
+  "id": "520b1442-501d-46a6-8909-c709027ee28a",
+  "raison": "Vraie inconnue ajoutée (VGC 18/12 : durée et format non précisés) ; Triforce expliquée",
+  "avant": "Nintendo n'a pas encore précisé le rôle de la Triforce dans le film, et promet de donner plus de détails plus tard.",
+  "apres": "Nintendo n'a pas dit combien de temps durera la présentation ni s'il s'agira d'une vraie bande-annonce. Le rôle de la Triforce, le symbole sacré de la série, reste aussi secret.",
+  "fait": false
  }
 ]
