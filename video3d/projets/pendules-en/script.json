@@ -1,7 +1,7 @@
 {
  "titre": "The dancing pendulums",
  "fiche": "Série « Qui gagne ? » : vague de pendules (physique simulée, 17/12/2026)",
- "version": "v1 du 17/12/2026 : boucle parfaite (dernière image = première image)",
+ "version": "v2 du 18/12/2026 : pendules plus grands, vue 3/4 puis de dessus, compteurs et longueurs incrustés",
  "sources": [
   "https://en.wikipedia.org/wiki/Pendulum_wave",
   "https://sciencedemonstrations.fas.harvard.edu/presentations/pendulum-waves"
@@ -9,7 +9,7 @@
  "langue": "en",
  "fin": "boucle",
  "queue": 0.3,
- "duree_totale": 20.0,
+ "duree_totale": 31.5,
  "titre_ecran": [
   "15 PENDULUMS",
   "NOT CONNECTED"
@@ -21,16 +21,15 @@
  },
  "musique": "Gymnopedie No 1",
  "sons": [],
- "textes": [],
- "description": "15 independent pendulums, released together… and they draw waves, snakes, chaos, then line up again! 🌈\n\nThe secret: each pendulum is a bit shorter than its neighbor, so it makes one extra swing in the same time. Nothing connects them. Motion computed with the real equations: the last frame is identical to the first.\n\n💬 How many times did you watch it? 👇\n\n📲 One discovery explained every day in NovaSTEM, the free app: search \"NovaSTEM\" on Google Play (Android).\n\nScript written and voiced with the help of AI.\nSource: pendulum waves, Harvard Natural Sciences Lecture Demonstrations.\n\n#physics #satisfying #science #pendulum #shorts",
+ "description": "15 independent pendulums, released together… a wave, a snake, chaos, perfect rows, then they line up again! 🌈\n\nThe secret: their lengths (from 56 cm to 19 cm). The longest swings 20 times in 30 seconds, the next one 21, … the shortest 34. After 30 s, each has finished a whole number of swings, so they're aligned again. At 10 s (one third) you see 3 rows, at 15 s (half) 2 rows. Motion computed with the real equations: the last frame is identical to the first.\n\n💬 How many times did you watch it? 👇\n\n📲 One discovery explained every day in NovaSTEM, the free app: search \"NovaSTEM\" on Google Play (Android).\n\nScript written and voiced with the help of AI.\nSource: \"pendulum waves\", Harvard University demonstration.\n\n#physics #satisfying #science #pendulum #shorts",
  "plans": [
   {
    "id": "p1",
-   "texte": "Fifteen pendulums, released at the same time. None of them are connected."
+   "texte": "Fifteen pendulums. None of them are connected. We release them all at the same time."
   },
   {
    "id": "p2",
-   "texte": "Look: a wave… a snake…",
+   "texte": "Look: a wave… a snake… then chaos.",
    "transition": {
     "type": "fade",
     "duree": 0.1
@@ -38,7 +37,7 @@
   },
   {
    "id": "p3",
-   "texte": "…then chaos. And suddenly: two perfect rows!",
+   "texte": "And yet, perfect rows appear!",
    "transition": {
     "type": "fade",
     "duree": 0.1
@@ -46,7 +45,8 @@
   },
   {
    "id": "p4",
-   "texte": "Each pendulum is just a bit shorter than its neighbor, so it swings a bit faster.",
+   "texte": "The secret: their lengths. The longest swings 20 times in 30 seconds, the next one 21… the shortest, 34.",
+   "dit": "The secret: their lengths. The longest swings twenty times in thirty seconds, the next one twenty-one… the shortest, thirty-four.",
    "transition": {
     "type": "fade",
     "duree": 0.1
@@ -54,11 +54,13 @@
   },
   {
    "id": "p5",
-   "texte": "And at the end… they all line up again, exactly like at the start.",
+   "texte": "After 30 seconds, every pendulum has finished a whole number of swings: they line up again, just like at the start.",
+   "dit": "After thirty seconds, every pendulum has finished a whole number of swings: they line up again, just like at the start.",
    "transition": {
     "type": "fade",
     "duree": 0.1
    }
   }
- ]
+ ],
+ "incrustations": "projets/pendules/incrustations.py"
 }

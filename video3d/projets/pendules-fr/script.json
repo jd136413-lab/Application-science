@@ -1,7 +1,7 @@
 {
  "titre": "Les pendules qui dansent",
  "fiche": "Série « Qui gagne ? » : vague de pendules (physique simulée, 17/12/2026)",
- "version": "v1 du 17/12/2026 : boucle parfaite (dernière image = première image)",
+ "version": "v2 du 18/12/2026 : pendules plus grands, vue 3/4 puis de dessus, compteurs et longueurs incrustés",
  "sources": [
   "https://en.wikipedia.org/wiki/Pendulum_wave",
   "https://sciencedemonstrations.fas.harvard.edu/presentations/pendulum-waves"
@@ -9,7 +9,7 @@
  "langue": "fr",
  "fin": "boucle",
  "queue": 0.3,
- "duree_totale": 20.0,
+ "duree_totale": 31.5,
  "titre_ecran": [
   "15 PENDULES",
   "AUCUN N'EST RELIÉ"
@@ -21,17 +21,15 @@
  },
  "musique": "Gymnopedie No 1",
  "sons": [],
- "textes": [],
- "description": "15 pendules indépendants, lâchés ensemble… et ils dessinent des vagues, des serpents, du chaos, puis se réalignent ! 🌈\n\nLe secret : chaque pendule est un peu plus court que son voisin, donc il fait un aller-retour de plus pendant le même temps. Ils ne sont reliés par rien. Mouvement calculé avec les vraies équations : la dernière image est identique à la première.\n\n💬 Tu l'as regardée combien de fois ? 👇\n\n📲 Une découverte expliquée chaque jour dans NovaSTEM, l'appli gratuite : lien en bio, ou cherche « NovaSTEM » sur Google Play.\n\nTexte écrit et lu avec l'aide de l'IA.\nSource : « pendulum waves », démonstration de l'université Harvard.\n\n#physique #satisfaisant #science #pendule #lesaviezvous",
+ "description": "15 pendules indépendants, lâchés ensemble… vague, serpent, chaos, rangées parfaites, puis ils se réalignent ! 🌈\n\nLe secret : leurs longueurs (de 56 cm à 19 cm). Le plus long fait 20 allers-retours en 30 secondes, le suivant 21, … le plus court 34. Au bout de 30 s, tous ont fini un nombre entier d'allers-retours : ils sont de nouveau alignés. À 10 s (un tiers) on voit 3 rangées, à 15 s (la moitié) 2 rangées. Mouvement calculé avec les vraies équations : la dernière image est identique à la première.\n\n💬 Tu l'as regardée combien de fois ? 👇\n\n📲 Une découverte expliquée chaque jour dans NovaSTEM, l'appli gratuite : lien en bio, ou cherche « NovaSTEM » sur Google Play.\n\nTexte écrit et lu avec l'aide de l'IA.\nSource : « pendulum waves », démonstration de l'université Harvard.\n\n#physique #satisfaisant #science #pendule #lesaviezvous",
  "plans": [
   {
    "id": "p1",
-   "texte": "Quinze pendules, lâchés en même temps. Aucun n'est relié aux autres.",
-   "dit": "Quinze pendules, lâchés en même temps. Aucun n'est relié aux autres."
+   "texte": "Quinze pendules. Aucun n'est relié aux autres. On les lâche tous en même temps."
   },
   {
    "id": "p2",
-   "texte": "Regarde : une vague… un serpent…",
+   "texte": "Regarde : une vague… un serpent… puis le chaos.",
    "transition": {
     "type": "fade",
     "duree": 0.1
@@ -39,7 +37,7 @@
   },
   {
    "id": "p3",
-   "texte": "…puis le chaos. Et d'un coup : deux rangées parfaites !",
+   "texte": "Et pourtant, des rangées parfaites apparaissent !",
    "transition": {
     "type": "fade",
     "duree": 0.1
@@ -47,7 +45,8 @@
   },
   {
    "id": "p4",
-   "texte": "Chaque pendule est juste un peu plus court que son voisin : il bat un peu plus vite.",
+   "texte": "Le secret : leurs longueurs. Le plus long fait 20 allers-retours en 30 secondes, le suivant 21… le plus court, 34.",
+   "dit": "Le secret : leurs longueurs. Le plus long fait vingt allers-retours en trente secondes, le suivant vingt et un… le plus court, trente-quatre.",
    "transition": {
     "type": "fade",
     "duree": 0.1
@@ -55,11 +54,13 @@
   },
   {
    "id": "p5",
-   "texte": "Et à la fin… ils se réalignent tous, exactement comme au début.",
+   "texte": "Au bout de 30 secondes, tous ont fini un nombre entier d'allers-retours : ils se réalignent, comme au début.",
+   "dit": "Au bout de trente secondes, tous ont fini un nombre entier d'allers-retours : ils se réalignent, comme au début.",
    "transition": {
     "type": "fade",
     "duree": 0.1
    }
   }
- ]
+ ],
+ "incrustations": "projets/pendules/incrustations.py"
 }
