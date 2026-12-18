@@ -1,0 +1,63 @@
+# 08 — Fidélisation : les 8 idées choisies par Maxime (18/12/2026)
+
+Maxime a choisi le 18/12/2026, parmi les maquettes 115 à 133 du canevas « Maquettes NovaSTEM 2 » :
+
+| Planche | Idée | Ce que Maxime a demandé en plus |
+|---|---|---|
+| 116 | Partager une découverte en image | — |
+| 118 | Un rendez-vous fixé dès le premier lancement | — |
+| 121 | « Les 3 du jour » et « Tu es à jour ✓ » | — |
+| 122 | Une série bienveillante, avec Nova | — |
+| 123 | Les widgets de l'écran d'accueil du téléphone | **personnalisation complète et claire** des widgets |
+| 124 | Le Juste Chiffre | **pas sur les fiches** : des questions d'estimation générales, style du jeu « make an educated guess », recherchées et vérifiées |
+| 126 | Réactions | **réactions discrètes** |
+| 129 | Le tableau périodique des découvertes | **innover : quelque chose qui prend vraiment longtemps à compléter** |
+| 132 | Ce jour-là en science | **sous forme de quiz, au même endroit que le Juste Chiffre** |
+
+Exigences générales de Maxime : appli toujours **claire et ergonomique** ; **très beau rendu** ; tout tester ;
+**100 % gratuit** (aucun service payant, aucun appel IA payant, aucun compte nouveau) ; garder la version d'avant.
+
+**Version d'avant sauvegardée** : branche `sauvegarde/avant-fidelisation-18-12` (= `main` au commit `9287718`,
+le 18/12/2026 vers 19 h). Pour revenir en arrière : recompiler depuis cette branche (voir « Revenir en arrière »).
+
+## Principes communs (à respecter par toutes les parties)
+
+- **Rien n'est envoyé ni payé** : tout est calculé sur le téléphone (`shared_preferences`), sauf les statistiques
+  anonymes existantes (`stat()` dans `stats.dart`, table `stats` déjà en place : aucune migration nécessaire).
+- **Journal de fidélité** `lib/fidelite/journal.dart` (`journal`) : chaque action y est notée
+  (`journal.noter('lecture', avancee: a)`…). Les lectures et partages y arrivent déjà tout seuls via `stat()`.
+  Série, 3 du jour, tableau périodique et jeux lisent ce journal.
+- **Design** : celui de l'appli. Couleurs et polices via `palette(context)` et `police(...)` (`widgets.dart`),
+  couleurs des familles déjà définies dans le code ; thème clair ET sombre ; Material Icons arrondies.
+  Pas de nouvel onglet en bas : la barre reste Actualités · Favoris · Vocabulaire · Réglages.
+- **Où vont les nouveautés** (ergonomie) :
+  - Accueil : rubrique « Les 3 du jour » (en premier), rubrique « Le jeu du jour » (Juste Chiffre + quiz
+    Ce jour-là, même carte), toutes deux masquables et déplaçables dans « Personnaliser l'accueil » comme les autres.
+  - En-tête de l'accueil : petite pastille de série (flamme + nombre) à côté de la loupe → écran « Mon parcours »
+    (série, Nova, calendrier, tableau périodique, jeux joués).
+  - Fiche : le bouton partager existant ouvre le choix « Image / Lien » ; réactions discrètes en bas de la fiche.
+  - Réglages : « Rendez-vous quotidien » (heure) et « Widgets de l'écran d'accueil » (réglages + aperçu).
+- **Textes** : chaque texte d'interface passe par `tr('…')` et a ses 19 traductions dans un fichier
+  `app/traductions/<sujet>.txt` (même format que `interface.txt`), puis `python3 app/traductions/generer.py`.
+  Les questions des jeux sont en français et en anglais (fichiers JSON dans `app/assets/jeux/`) ; les autres
+  langues affichent l'anglais.
+
+## Les fichiers de chaque partie
+
+| Partie | Fichiers |
+|---|---|
+| Journal commun | `lib/fidelite/journal.dart` |
+| Jeux (124, 132) | `lib/fidelite/jeux/…`, `assets/jeux/juste_chiffre.json`, `assets/jeux/ce_jour_la.json` |
+| Habitude (121, 122, 129) | `lib/fidelite/trois_du_jour.dart`, `serie.dart`, `nova.dart`, `parcours.dart`, `tableau_periodique.dart` |
+| Partage, rendez-vous, réactions (116, 118, 126) | `lib/fidelite/partage_image.dart`, `rendez_vous.dart`, `reactions.dart` |
+| Widgets (123) | `lib/fidelite/widgets_accueil.dart`, `app/android_extra/…` (copié par `app.yml`) |
+
+## Banc d'essai (pour Claude)
+
+Version web compilée localement + fausse base remplie avec les vraies fiches (sauvegarde du repo privé) :
+voir `docs/claude/02-compilation-et-automatisation.md` et le script de banc d'essai de la session.
+
+## Revenir en arrière
+
+Si Maxime veut l'ancienne version : Actions → « Compiler l'app » → Run workflow → « Use workflow from » :
+choisir la branche `sauvegarde/avant-fidelisation-18-12` → Run workflow. (Ou Claude remet `main` à cet état.)

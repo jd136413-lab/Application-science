@@ -13,21 +13,11 @@ CIBLE = ICI.parent / "lib" / "textes_traduits.dart"
 
 
 def lire():
-    blocs, cle = {}, None
-    for n, ligne in enumerate(SOURCE.read_text(encoding="utf-8").splitlines(), 1):
-        ligne = ligne.rstrip()
-        if not ligne or ligne.startswith("#"):
-            continue
-        if ligne.startswith("@ "):
-            cle = ligne[2:]
-            if cle in blocs:
-                raise SystemExit(f"ligne {n} : texte en double « {cle} »")
-            blocs[cle] = {}
-            continue
-        code, _, texte = ligne.partition(" ")
-        if cle is None or code not in LANGUES or not texte:
-            raise SystemExit(f"ligne {n} illisible : {ligne!r}")
-        blocs[cle][code] = texte
+    blocs = {}
+    # interface.txt d'abord, puis les autres fichiers .txt du dossier, un par sujet
+    # (ex. fidelite_jeux.txt, 18/12/2026) : chaque texte français n'existe qu'une fois en tout.
+    for fichier in [SOURCE] + sorted(p for p in ICI.glob("*.txt") if p != SOURCE):
+        lire_fichier(fichier, blocs)
     for cle, tr in blocs.items():
         manque = [c for c in LANGUES if c not in tr]
         if manque:
@@ -37,6 +27,24 @@ def lire():
             if sans:
                 raise SystemExit(f"« {cle} » : {{n}} oublié en {sans}")
     return blocs
+
+
+def lire_fichier(fichier, blocs):
+    cle = None
+    for n, ligne in enumerate(fichier.read_text(encoding="utf-8").splitlines(), 1):
+        ligne = ligne.rstrip()
+        if not ligne or ligne.startswith("#"):
+            continue
+        if ligne.startswith("@ "):
+            cle = ligne[2:]
+            if cle in blocs:
+                raise SystemExit(f"{fichier.name} ligne {n} : texte en double « {cle} »")
+            blocs[cle] = {}
+            continue
+        code, _, texte = ligne.partition(" ")
+        if cle is None or code not in LANGUES or not texte:
+            raise SystemExit(f"{fichier.name} ligne {n} illisible : {ligne!r}")
+        blocs[cle][code] = texte
 
 
 def dart(s: str) -> str:

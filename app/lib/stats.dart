@@ -13,6 +13,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'donnees.dart';
 import 'etat.dart';
+import 'fidelite/journal.dart';
 import 'modele.dart';
 import 'reglages.dart';
 
@@ -37,6 +38,8 @@ bool get _horsStats =>
     !statistiquesActives || !configurationPresente || kIsWeb || etat.statsExclues || etat.admin || appareilDeTest;
 
 void stat(String evenement, {Avancee? a, String? valeur}) {
+  // Journal de fidélité (sur le téléphone seulement, 18/12) : série, 3 du jour, tableau périodique…
+  if (a != null && (evenement == 'lecture' || evenement == 'partage')) journal.noter(evenement, avancee: a, detail: valeur);
   // Pas de statistiques depuis la version web (aperçu GitHub Pages) :
   // seuls les vrais téléphones sont comptés.
   if (_horsStats) return;

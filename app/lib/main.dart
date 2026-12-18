@@ -16,6 +16,7 @@ import 'accueil_magazine.dart' show EcranNotifiees;
 import 'coquille.dart';
 import 'detail.dart';
 import 'donnees.dart';
+import 'fidelite/journal.dart';
 import 'etat.dart';
 import 'fils.dart';
 import 'langues.dart';
@@ -64,6 +65,7 @@ class _AppNovaStemState extends State<AppNovaStem> {
           'ne sont pas arrivés jusqu’à la compilation.';
     }
     await etat.charger(); // mémoire du téléphone : domaines, favoris, thème, langue
+    await journal.charger(); // journal de fidélité (série, 3 du jour, jeux…), sur le téléphone seulement
     // Pubs préparées dès maintenant (consentement, AdMob, préchargement), en parallèle du reste.
     if (etat.premierLancementFait) prechargerPubs();
     await chargerTraductionsGardees(); // traductions déjà faites par le téléphone
@@ -73,6 +75,7 @@ class _AppNovaStemState extends State<AppNovaStem> {
     await initialiserSupabase().timeout(const Duration(seconds: 15));
     await detecterAppareilDeTest(); // robots de Google : pas de statistiques
     // Notifications : jamais bloquant (Firebase absent, pas de réseau…).
+    journal.noter('ouverture');
     stat('ouverture', valeur: etat.langue); // statistiques anonymes
     unawaited(statsActivite()); // utilisateurs par langue (une fois par jour et par mois)
     unawaited(statsFidelite()); // revient-on à J1, J7, J30 ?
