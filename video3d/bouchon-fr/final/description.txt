@@ -1,6 +1,6 @@
 Un bouchon peut apparaître sans accident, sans travaux, sans feu rouge 🚗🚗🚗
 
-Une seule voiture freine un peu, celle de derrière freine plus fort… et la vague de freinage grossit et recule, alors que toutes les voitures avancent. En 2008, des chercheurs japonais l'ont reproduit avec 22 vraies voitures sur un circuit de 230 m. Ici : simulation de la circulation (accélérée ×3).
+22 voitures sur un cercle de 230 m, une tous les 10 m. Une seule freine un peu : celle de derrière réagit en retard et freine plus fort, la suivante encore plus… La vague de freinage grossit et recule (ici à environ 9 km/h), alors que toutes les voitures avancent. La voiture blanche roule, s'arrête, repart à chaque tour. En 2008, des chercheurs japonais l'ont reproduit avec de vraies voitures. Ici : simulation de la circulation (modèle de « vitesse optimale », accélérée ×3).
 
 💬 Ça t'est déjà arrivé sur l'autoroute ? 👇
 
@@ -10,5 +10,3 @@ Texte écrit et lu avec l'aide de l'IA.
 Source : Sugiyama et al., New Journal of Physics, 2008.
 
 #physique #science #circulation #bouchon #lesaviezvous
-
-Musique : « Sneaky Snitch » de Kevin MacLeod (incompetech.com), licence CC BY 4.0

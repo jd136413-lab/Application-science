@@ -4,44 +4,44 @@
   {
    "id": "p1",
    "debut_s": 0.0,
-   "images": 185,
+   "images": 248,
    "debut_image": 0,
-   "rendu": 194
+   "rendu": 257
   },
   {
    "id": "p2",
-   "debut_s": 6.16,
-   "images": 82,
-   "debut_image": 185,
-   "rendu": 91
+   "debut_s": 8.28,
+   "images": 115,
+   "debut_image": 248,
+   "rendu": 124
   },
   {
    "id": "p3",
-   "debut_s": 8.88,
-   "images": 125,
-   "debut_image": 267,
-   "rendu": 134
+   "debut_s": 12.12,
+   "images": 196,
+   "debut_image": 363,
+   "rendu": 205
   },
   {
    "id": "p4",
-   "debut_s": 13.04,
-   "images": 174,
-   "debut_image": 392,
-   "rendu": 183
+   "debut_s": 18.64,
+   "images": 136,
+   "debut_image": 559,
+   "rendu": 145
   },
   {
    "id": "p5",
-   "debut_s": 18.84,
-   "images": 163,
-   "debut_image": 566,
-   "rendu": 172
+   "debut_s": 23.18,
+   "images": 275,
+   "debut_image": 695,
+   "rendu": 284
   },
   {
    "id": "p6",
-   "debut_s": 24.26,
-   "images": 145,
-   "debut_image": 729,
-   "rendu": 154
+   "debut_s": 32.34,
+   "images": 203,
+   "debut_image": 970,
+   "rendu": 212
   }
  ],
  "mots": [
@@ -49,418 +49,628 @@
    "plan": "p1",
    "mot": "Vingt-deux",
    "debut": 0.0,
-   "fin": 1.02,
+   "fin": 0.92,
    "sur": true
   },
   {
    "plan": "p1",
-   "mot": "voitures,",
-   "debut": 1.02,
-   "fin": 1.8,
-   "sur": false
+   "mot": "voitures",
+   "debut": 0.92,
+   "fin": 1.38,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "sur",
+   "debut": 1.38,
+   "fin": 1.72,
+   "sur": true
   },
   {
    "plan": "p1",
    "mot": "un",
-   "debut": 1.8,
-   "fin": 2.08,
+   "debut": 1.72,
+   "fin": 1.88,
    "sur": true
   },
   {
    "plan": "p1",
-   "mot": "cercle,",
-   "debut": 2.08,
-   "fin": 2.98,
+   "mot": "cercle",
+   "debut": 1.88,
+   "fin": 2.22,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "de",
+   "debut": 2.22,
+   "fin": 2.38,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "230",
+   "debut": 2.38,
+   "fin": 3.12,
    "sur": false
   },
   {
    "plan": "p1",
-   "mot": "aucun",
-   "debut": 2.98,
-   "fin": 3.38,
+   "mot": "mètres :",
+   "debut": 3.12,
+   "fin": 3.46,
    "sur": true
   },
   {
    "plan": "p1",
-   "mot": "obstacle.",
-   "debut": 3.38,
-   "fin": 3.64,
+   "mot": "une",
+   "debut": 3.86,
+   "fin": 4.12,
    "sur": true
   },
   {
    "plan": "p1",
-   "mot": "Que",
-   "debut": 4.32,
+   "mot": "tous",
+   "debut": 4.12,
+   "fin": 4.36,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "les",
+   "debut": 4.36,
    "fin": 4.5,
    "sur": true
   },
   {
    "plan": "p1",
-   "mot": "va-t-il",
+   "mot": "dix",
    "debut": 4.5,
-   "fin": 4.86,
+   "fin": 4.6,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "mètres.",
+   "debut": 4.6,
+   "fin": 4.88,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "Aucun",
+   "debut": 5.28,
+   "fin": 5.6,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "obstacle.",
+   "debut": 5.6,
+   "fin": 5.82,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "Que",
+   "debut": 6.4,
+   "fin": 6.68,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "va-t-il",
+   "debut": 6.68,
+   "fin": 7.02,
    "sur": true
   },
   {
    "plan": "p1",
    "mot": "se",
-   "debut": 4.86,
-   "fin": 5.02,
+   "debut": 7.02,
+   "fin": 7.18,
    "sur": true
   },
   {
    "plan": "p1",
    "mot": "passer ?",
-   "debut": 5.02,
-   "fin": 5.24,
+   "debut": 7.18,
+   "fin": 7.38,
    "sur": true
   },
   {
    "plan": "p2",
    "mot": "Une",
-   "debut": 6.24,
-   "fin": 6.44,
+   "debut": 8.36,
+   "fin": 8.54,
    "sur": true
   },
   {
    "plan": "p2",
    "mot": "seule",
-   "debut": 6.44,
-   "fin": 6.7,
+   "debut": 8.54,
+   "fin": 8.76,
    "sur": true
   },
   {
    "plan": "p2",
    "mot": "voiture",
-   "debut": 6.7,
-   "fin": 7.0,
+   "debut": 8.76,
+   "fin": 9.06,
    "sur": true
   },
   {
    "plan": "p2",
    "mot": "freine,",
-   "debut": 7.0,
-   "fin": 7.9,
-   "sur": false
-  },
-  {
-   "plan": "p2",
-   "mot": "à",
-   "debut": 7.9,
-   "fin": 8.02,
+   "debut": 9.06,
+   "fin": 9.58,
    "sur": true
   },
   {
    "plan": "p2",
-   "mot": "peine.",
-   "debut": 8.02,
-   "fin": 8.16,
+   "mot": "à",
+   "debut": 9.88,
+   "fin": 10.04,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "peine,",
+   "debut": 10.04,
+   "fin": 10.2,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "pendant",
+   "debut": 10.58,
+   "fin": 10.72,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "une",
+   "debut": 10.72,
+   "fin": 11.04,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "seconde.",
+   "debut": 11.04,
+   "fin": 11.5,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "Celle",
-   "debut": 8.96,
-   "fin": 9.18,
+   "debut": 12.2,
+   "fin": 12.46,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "de",
-   "debut": 9.18,
-   "fin": 9.3,
+   "debut": 12.46,
+   "fin": 12.6,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "derrière",
-   "debut": 9.3,
-   "fin": 9.54,
+   "debut": 12.6,
+   "fin": 12.88,
    "sur": true
   },
   {
    "plan": "p3",
-   "mot": "freine",
-   "debut": 9.54,
-   "fin": 10.14,
+   "mot": "réagit",
+   "debut": 12.88,
+   "fin": 13.54,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "avec",
+   "debut": 13.54,
+   "fin": 13.72,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "un",
+   "debut": 13.72,
+   "fin": 13.9,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "temps",
+   "debut": 13.9,
+   "fin": 14.1,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "de",
+   "debut": 14.1,
+   "fin": 14.2,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "retard :",
+   "debut": 14.2,
+   "fin": 14.96,
+   "sur": false
+  },
+  {
+   "plan": "p3",
+   "mot": "elle",
+   "debut": 14.96,
+   "fin": 15.04,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "doit",
+   "debut": 15.04,
+   "fin": 15.2,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "freiner",
+   "debut": 15.2,
+   "fin": 15.44,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "plus",
-   "debut": 10.14,
-   "fin": 10.34,
+   "debut": 15.44,
+   "fin": 15.7,
    "sur": true
   },
   {
    "plan": "p3",
-   "mot": "fort,",
-   "debut": 10.34,
-   "fin": 10.66,
+   "mot": "fort.",
+   "debut": 15.7,
+   "fin": 15.92,
    "sur": true
   },
   {
    "plan": "p3",
-   "mot": "puis",
-   "debut": 11.06,
-   "fin": 11.22,
+   "mot": "La",
+   "debut": 16.62,
+   "fin": 16.74,
    "sur": true
   },
   {
    "plan": "p3",
-   "mot": "la",
-   "debut": 11.22,
-   "fin": 11.44,
-   "sur": true
-  },
-  {
-   "plan": "p3",
-   "mot": "suivante",
-   "debut": 11.44,
-   "fin": 11.9,
+   "mot": "suivante,",
+   "debut": 16.74,
+   "fin": 17.16,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "encore",
-   "debut": 12.08,
-   "fin": 12.26,
+   "debut": 17.44,
+   "fin": 17.68,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "plus",
-   "debut": 12.26,
-   "fin": 13.12,
+   "debut": 17.68,
+   "fin": 17.96,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "fort",
+   "debut": 17.96,
+   "fin": 18.72,
    "sur": false
   },
   {
    "plan": "p4",
    "mot": "Et",
-   "debut": 13.12,
-   "fin": 13.26,
+   "debut": 18.72,
+   "fin": 18.84,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "voilà",
-   "debut": 13.26,
-   "fin": 13.64,
+   "debut": 18.84,
+   "fin": 19.04,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "un",
-   "debut": 13.64,
-   "fin": 13.98,
+   "debut": 19.52,
+   "fin": 19.7,
    "sur": true
   },
   {
    "plan": "p4",
-   "mot": "bouchon.",
-   "debut": 13.98,
-   "fin": 14.32,
-   "sur": true
+   "mot": "bouchon !",
+   "debut": 19.7,
+   "fin": 20.42,
+   "sur": false
   },
   {
    "plan": "p4",
-   "mot": "Regarde :",
-   "debut": 14.96,
-   "fin": 15.32,
-   "sur": true
-  },
-  {
-   "plan": "p4",
-   "mot": "il",
-   "debut": 15.7,
-   "fin": 15.86,
+   "mot": "Il",
+   "debut": 20.42,
+   "fin": 20.56,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "recule,",
-   "debut": 15.86,
-   "fin": 16.38,
+   "debut": 20.56,
+   "fin": 21.06,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "alors",
-   "debut": 16.38,
-   "fin": 16.76,
+   "debut": 21.06,
+   "fin": 21.46,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "que",
-   "debut": 16.76,
-   "fin": 16.96,
+   "debut": 21.46,
+   "fin": 21.66,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "toutes",
-   "debut": 16.96,
-   "fin": 17.24,
+   "debut": 21.66,
+   "fin": 21.92,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "les",
-   "debut": 17.24,
-   "fin": 17.44,
+   "debut": 21.92,
+   "fin": 22.12,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "voitures",
-   "debut": 17.44,
-   "fin": 17.78,
+   "debut": 22.12,
+   "fin": 22.4,
    "sur": true
   },
   {
    "plan": "p4",
-   "mot": "avancent !",
-   "debut": 17.78,
-   "fin": 18.92,
+   "mot": "avancent.",
+   "debut": 22.4,
+   "fin": 22.78,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "Regarde",
+   "debut": 23.26,
+   "fin": 23.64,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "la",
+   "debut": 23.64,
+   "fin": 23.76,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "voiture",
+   "debut": 23.76,
+   "fin": 23.94,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "blanche :",
+   "debut": 23.94,
+   "fin": 24.78,
    "sur": false
   },
   {
    "plan": "p5",
+   "mot": "elle",
+   "debut": 24.78,
+   "fin": 24.92,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "roule,",
+   "debut": 24.92,
+   "fin": 25.28,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "s'arrête,",
+   "debut": 25.66,
+   "fin": 26.18,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "repart,",
+   "debut": 26.78,
+   "fin": 27.12,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "à",
+   "debut": 27.58,
+   "fin": 27.72,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "chaque",
+   "debut": 27.72,
+   "fin": 27.94,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "tour.",
+   "debut": 27.94,
+   "fin": 28.2,
+   "sur": true
+  },
+  {
+   "plan": "p5",
    "mot": "Des",
-   "debut": 18.92,
-   "fin": 19.16,
+   "debut": 28.2,
+   "fin": 29.26,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "chercheurs",
-   "debut": 19.16,
-   "fin": 19.52,
+   "debut": 29.26,
+   "fin": 29.62,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "japonais",
-   "debut": 19.52,
-   "fin": 19.86,
+   "debut": 29.62,
+   "fin": 29.98,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "l'ont",
-   "debut": 19.86,
-   "fin": 20.06,
+   "debut": 29.98,
+   "fin": 30.12,
    "sur": true
   },
   {
    "plan": "p5",
-   "mot": "filmé",
-   "debut": 20.06,
-   "fin": 20.42,
-   "sur": true
-  },
-  {
-   "plan": "p5",
-   "mot": "en",
-   "debut": 20.42,
-   "fin": 20.62,
-   "sur": true
-  },
-  {
-   "plan": "p5",
-   "mot": "vrai",
-   "debut": 20.62,
-   "fin": 20.9,
+   "mot": "vu",
+   "debut": 30.12,
+   "fin": 30.28,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "en",
-   "debut": 20.9,
-   "fin": 21.18,
+   "debut": 30.28,
+   "fin": 30.48,
    "sur": true
   },
   {
    "plan": "p5",
-   "mot": "2008 :",
-   "debut": 21.18,
-   "fin": 22.24,
-   "sur": false
-  },
-  {
-   "plan": "p5",
-   "mot": "personne",
-   "debut": 22.24,
-   "fin": 22.8,
+   "mot": "vrai,",
+   "debut": 30.48,
+   "fin": 30.76,
    "sur": true
   },
   {
    "plan": "p5",
-   "mot": "n'avait",
-   "debut": 22.8,
-   "fin": 23.08,
+   "mot": "en",
+   "debut": 31.04,
+   "fin": 31.1,
    "sur": true
   },
   {
    "plan": "p5",
-   "mot": "causé",
-   "debut": 23.08,
-   "fin": 23.48,
-   "sur": true
-  },
-  {
-   "plan": "p5",
-   "mot": "ce",
-   "debut": 23.48,
-   "fin": 23.62,
-   "sur": true
-  },
-  {
-   "plan": "p5",
-   "mot": "bouchon.",
-   "debut": 23.62,
-   "fin": 23.88,
+   "mot": "2008.",
+   "debut": 31.1,
+   "fin": 31.56,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "Le",
-   "debut": 24.34,
-   "fin": 24.5,
+   "debut": 32.42,
+   "fin": 32.72,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "remède :",
-   "debut": 24.5,
-   "fin": 24.8,
+   "debut": 32.72,
+   "fin": 33.04,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "garder",
-   "debut": 24.8,
-   "fin": 25.74,
-   "sur": false
+   "debut": 33.48,
+   "fin": 33.92,
+   "sur": true
   },
   {
    "plan": "p6",
    "mot": "ses",
-   "debut": 25.74,
-   "fin": 25.86,
+   "debut": 33.92,
+   "fin": 34.14,
    "sur": true
   },
   {
    "plan": "p6",
-   "mot": "distances.",
-   "debut": 25.86,
-   "fin": 26.1,
+   "mot": "distances,",
+   "debut": 34.14,
+   "fin": 34.56,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "pour",
+   "debut": 34.78,
+   "fin": 35.02,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "ne",
+   "debut": 35.02,
+   "fin": 35.16,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "jamais",
+   "debut": 35.16,
+   "fin": 35.54,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "devoir",
+   "debut": 35.54,
+   "fin": 35.78,
+   "sur": true
+  },
+  {
+   "plan": "p6",
+   "mot": "piler.",
+   "debut": 35.78,
+   "fin": 36.1,
    "sur": true
   }
  ],
- "total_images": 874,
+ "total_images": 1173,
  "carton_s": 0.0,
  "marge": 9,
- "voix_s": 26.1
+ "voix_s": 36.1
 }
