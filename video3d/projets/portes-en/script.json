@@ -1,7 +1,7 @@
 {
  "titre": "Stay or switch?",
  "fiche": "Format « Devine ! » : problème de Monty Hall (1 000 parties jouées pour de vrai)",
- "version": "v1 du 17/12/2026 : format court",
+ "version": "v2 du 18/12/2026 : chances affichées (1/3 contre 2/3), tableau des 3 cas, pourcentages",
  "sources": [
   "https://en.wikipedia.org/wiki/Monty_Hall_problem",
   "https://www.nytimes.com/1991/07/21/us/behind-monty-hall-s-doors-puzzle-debate-and-answer.html"
@@ -31,16 +31,15 @@
    "son": "eveil"
   }
  ],
- "textes": [],
- "description": "A car behind one door, goats behind the other two. You pick, a door with a goat is opened: do you stay or switch? 🚪🐐\n\nSwitching wins 2 out of 3 times! We played 1,000 games for real: 342 wins by staying, 658 by switching. When a columnist explained it in 1990, she got about 10,000 letters, nearly 1,000 of them signed by PhDs, telling her she was wrong.\n\n💬 Would you have stayed or switched? 👇\n\n📲 One discovery explained every day in NovaSTEM, the free app: search \"NovaSTEM\" on Google Play (Android).\n\nScript written and voiced with the help of AI.\nSources: Monty Hall problem; The New York Times, July 21, 1991.\n\n#math #probability #paradox #science #shorts",
+ "description": "One car, two goats. You pick a door, the host opens another one (a goat): do you stay or switch? 🚪🐐\n\nSwitching wins 2 times out of 3! Your door only has a 1 in 3 chance. The other two together have 2 in 3, and since the host knows where the car is and always opens an empty door, those 2 in 3 chances move to the remaining door. The 3 possible cases show it: staying only wins if you already had the car. We really played 1,000 games: 342 wins by staying, 658 by switching. When a columnist explained it in 1990, she got about 10,000 letters, nearly 1,000 of them signed by PhDs, telling her she was wrong.\n\n💬 Would you have stayed or switched? 👇\n\n📲 One discovery explained every day in NovaSTEM, the free app: search \"NovaSTEM\" on Google Play (Android).\n\nScript written and voiced with the help of AI.\nSources: Monty Hall problem; New York Times, 21/07/1991.\n\n#maths #probability #paradox #science #shorts",
  "plans": [
   {
    "id": "p1",
-   "texte": "One car, two goats. You pick door number one."
+   "texte": "One car, two goats. You pick door number one: a one in three chance."
   },
   {
    "id": "p2",
-   "texte": "I open another door: a goat. Do you stay… or switch?",
+   "texte": "The host, who knows where the car is, opens another door: a goat. Do you stay, or switch?",
    "transition": {
     "type": "fade",
     "duree": 0.1
@@ -48,7 +47,7 @@
   },
   {
    "id": "p3",
-   "texte": "Let's play a thousand games.",
+   "texte": "Look at the three possible cases. If the car is behind your door, staying wins. But if it's behind door two or three, switching wins!",
    "transition": {
     "type": "fade",
     "duree": 0.1
@@ -56,7 +55,8 @@
   },
   {
    "id": "p4",
-   "texte": "Switching wins two times out of three!",
+   "texte": "So switching wins two times out of three. We played 1,000 games to check.",
+   "dit": "So switching wins two times out of three. We played a thousand games to check.",
    "transition": {
     "type": "fade",
     "duree": 0.1
@@ -64,7 +64,7 @@
   },
   {
    "id": "p5",
-   "texte": "With a hundred doors, I'd open ninety-eight empty ones. You'd switch then, right?",
+   "texte": "With a hundred doors, I'd open ninety-eight empty ones. Then you'd switch, right?",
    "transition": {
     "type": "fade",
     "duree": 0.1
@@ -72,8 +72,8 @@
   },
   {
    "id": "p6",
-   "texte": "In 1990, almost a thousand PhDs wrote in to say this was wrong. What about you?",
-   "dit": "In nineteen ninety, almost a thousand PhDs wrote in to say this was wrong. What about you?",
+   "texte": "In 1990, almost a thousand PhDs wrote in to say it was wrong. What about you?",
+   "dit": "In nineteen ninety, almost a thousand PhDs wrote in to say it was wrong. What about you?",
    "transition": {
     "type": "fade",
     "duree": 0.1

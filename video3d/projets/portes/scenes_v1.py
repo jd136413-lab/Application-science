@@ -15,11 +15,17 @@ T = {
     "en": {"choix": "YOUR PICK", "garder": "STAY", "changer": "SWITCH", "parties": "games", "gagne": "wins",
            "deux_tiers": "2 out of 3", "cent": "100 doors", "ici": "the car is almost surely here", "toi": "you",
            "lettres": "Almost 1,000 PhDs: \u201cWRONG!\u201d", "et_toi": "WHAT ABOUT YOU?",
+           "cas": "the 3 possible cases", "voiture_en": "car behind", "gagne_g": "STAY wins", "gagne_c": "SWITCH wins",
+           "un_sur_3": "1 in 3", "deux_sur_3": "2 in 3", "sait": "the host knows", "pct": "{p} %",
+           "toi_pct": "you: 1 %", "elle_pct": "this one: 99 %",
            "gratuit": "free on Google Play · Android", "installer": "Install", "editeur": "Science &amp; tech news",
            "cherche": "Search “NovaSTEM” on Google Play"},
     "fr": {"choix": "TON CHOIX", "garder": "GARDER", "changer": "CHANGER", "parties": "parties", "gagne": "gagne",
            "deux_tiers": "2 fois sur 3", "cent": "100 portes", "ici": "la voiture est presque sûrement là", "toi": "toi",
            "lettres": "Près de 1 000 docteurs : « FAUX ! »", "et_toi": "ET TOI ?",
+           "cas": "les 3 cas possibles", "voiture_en": "voiture derrière", "gagne_g": "GARDER gagne",
+           "gagne_c": "CHANGER gagne", "un_sur_3": "1 sur 3", "deux_sur_3": "2 sur 3", "sait": "l'animateur sait",
+           "pct": "{p} %", "toi_pct": "toi : 1 %", "elle_pct": "celle-ci : 99 %",
            "gratuit": "gratuit sur Google Play · Android", "installer": "Installer", "editeur": "Actus sciences et tech",
            "cherche": "Tape « NovaSTEM » dans Google Play"},
 }[LANGUE]
@@ -132,18 +138,85 @@ def p1(s, D):
     return c + fin()
 
 
+def proba(x, y, texte, coul, k=1.0, taille=26):
+    """Étiquette de probabilité (« 1 sur 3 ») au-dessus d'une porte."""
+    if k <= 0:
+        return ""
+    w = len(texte) * taille * 0.66 + 30
+    return groupe(f'<rect x="{-w / 2:.1f}" y="-22" width="{w:.1f}" height="44" rx="12" fill="#0b0e26" opacity="0.85" '
+                  f'stroke="{coul}" stroke-width="3"/>' + gros(0, 9, texte, taille, coul), x, y, k)
+
+
+def accolade(x0, x1, y, coul, k=1.0):
+    """Accolade horizontale au-dessus des portes x0 → x1 (pointe vers le haut)."""
+    if k <= 0:
+        return ""
+    xm = (x0 + x1) / 2
+    d = (f"M{x0} {y + 14} Q {x0} {y} {x0 + 16} {y} L {xm - 14} {y} Q {xm} {y} {xm} {y - 14} "
+         f"Q {xm} {y} {xm + 14} {y} L {x1 - 16} {y} Q {x1} {y} {x1} {y + 14}")
+    return groupe(f'<path d="{d}" fill="none" stroke="{coul}" stroke-width="5" stroke-linecap="round"/>', opacite=k)
+
+
 def p2(s, D):
-    """« J'ouvre une autre porte : une chèvre. Tu gardes ta porte… ou tu changes ? »"""
+    """« L'animateur, qui sait où est la voiture, ouvre une autre porte : une chèvre. Tu gardes ou tu changes ? »
+    18/12 : les chances s'affichent. Ta porte : 1 sur 3. Les deux autres ensemble : 2 sur 3. Quand la porte 3 s'ouvre
+    (chèvre), ses chances passent à la porte 2 : l'accolade « 2 sur 3 » se resserre sur elle."""
     c = plateau(s)
-    o = sortie(prog(s, 0.15, 0.75))
+    t_ouv = D * 0.38
+    o = sortie(prog(s, t_ouv, t_ouv + 0.6))
     c += porte(0) + porte(1) + porte(2, o, chevre(PORTES_X[2], Y_PORTE + 60, 0.9))
-    c += puce(PORTES_X[0], Y_PORTE + H_PORTE / 2 + 30, T["choix"], "#ff8a00", 1.0 - prog(s, D * 0.4, D * 0.45), 18)
-    c += eclat(s, 0.75, PORTES_X[2], Y_PORTE, 90, "#fff")
-    k1, k2 = pop(s, D * 0.45, 0.35), pop(s, D * 0.62, 0.35)
+    c += eclat(s, t_ouv + 0.6, PORTES_X[2], Y_PORTE, 90, "#fff")
+    yp = Y_PORTE - H_PORTE / 2 - 34
+    c += proba(PORTES_X[0], yp - 20, T["un_sur_3"], "#ff8a00", pop(s, 0.1, 0.35))
+    # accolade sur les portes 2 et 3, qui se resserre sur la porte 2 après l'ouverture
+    r = lisse(prog(s, t_ouv + 0.7, t_ouv + 1.4))
+    x0 = PORTES_X[1] - L_PORTE / 2
+    x1 = mix(PORTES_X[2] + L_PORTE / 2, PORTES_X[1] + L_PORTE / 2, r)
+    k2 = pop(s, 0.5, 0.35)
+    c += accolade(x0, x1, yp, "#ff5a8a", k2)
+    c += proba((x0 + x1) / 2, yp - 40, T["deux_sur_3"], "#ff5a8a", k2)
+    c += etiq(PORTES_X[2], Y_PORTE + H_PORTE / 2 + 30, T["sait"], s, t_ouv, "#fff", 15)
+    k1, k3 = pop(s, D * 0.62, 0.35), pop(s, D * 0.74, 0.35)
     c += puce(PORTES_X[0], Y_PORTE + H_PORTE / 2 + 30, T["garder"], "#3d7bff", k1, 20)
-    c += puce(PORTES_X[1], Y_PORTE + H_PORTE / 2 + 30, T["changer"], "#ff5a8a", k2, 20)
+    c += puce(PORTES_X[1], Y_PORTE + H_PORTE / 2 + 30, T["changer"], "#ff5a8a", k3, 20)
     c += nova_candidat(s, 72, 905, humeur="surpris")
-    c += point_interro(130, 760, 54) if s > D * 0.7 else ""
+    return c + fin()
+
+
+def coche(x, y, ok, k=1.0):
+    if k <= 0:
+        return ""
+    if ok:
+        dessin = '<circle r="17" fill="#3fcb6e" stroke="#fff" stroke-width="3"/><path d="M-8 0 L -2 7 L 9 -7" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
+    else:
+        dessin = '<circle r="17" fill="#ff4646" stroke="#fff" stroke-width="3"/><path d="M-7 -7 L 7 7 M7 -7 L -7 7" stroke="#fff" stroke-width="5" stroke-linecap="round"/>'
+    return groupe(dessin, x, y, k)
+
+
+def p3(s, D):
+    """« Les trois cas possibles : si la voiture est derrière ta porte, garder gagne. Si elle est derrière la deux ou
+    la trois, l'animateur ouvre l'autre, et changer gagne ! » — tableau des 3 cas, ligne par ligne."""
+    c = plateau(s)
+    c += '<rect x="18" y="140" width="504" height="440" rx="20" fill="#0b0e26" opacity="0.6"/>'
+    c += gros(270, 178, T["cas"], 26, "#fff")
+    c += gros(360, 222, T["garder"], 17, "#7fb0ff") + gros(462, 222, T["changer"], 17, "#ff8ab0")
+    for r in range(3):
+        k = pop(s, 0.3 + r * D * 0.22, 0.35)
+        if k <= 0:
+            continue
+        y = 290 + r * 100
+        lig = ""
+        for i in range(3):
+            x = 60 + i * 72
+            ouverte = (r == 0 and i == 2) or (r != 0 and i not in (0, r))      # porte vide ouverte par l'animateur
+            cont = auto(x, y + 14, 0.34) if i == r else chevre(x, y + 14, 0.3)
+            lig += porte(i, 0.9 if (i == r or ouverte) else 0.0, cont, 0.36, x, y, numero=(i != r and not ouverte))
+            if i == 0:
+                lig += f'<circle cx="{x}" cy="{y + 50}" r="6" fill="#ff8a00"/>'
+        c += groupe(lig, opacite=min(1.0, k))
+        c += coche(360, y, r == 0, k) + coche(462, y, r != 0, k)
+    kt = pop(s, D * 0.82, 0.4)
+    c += proba(352, 545, T["un_sur_3"], "#7fb0ff", kt, 17) + proba(470, 545, T["deux_sur_3"], "#ff8ab0", kt, 17)
     return c + fin()
 
 
@@ -162,22 +235,20 @@ def compteurs(s, avance, entete=True):
     return c
 
 
-def p3(s, D):
-    """« On joue mille parties. »"""
-    c = plateau(s)
-    c += compteurs(s, 0.55 * sortie(prog(s, 0, D)))
-    return c + fin()
-
-
 def p4(s, D):
-    """« Changer gagne deux fois sur trois ! »"""
+    """« Changer gagne donc deux fois sur trois. On a joué 1 000 parties pour vérifier. » (vrais tirages au hasard)"""
     c = plateau(s)
-    k = pop(s, D * 0.45, 0.4)
-    # 17/12 : le badge prend la place de l'en-tête « 1000 parties » (plus bas, il passait sur les sous-titres)
-    c += compteurs(s, 0.55 + 0.45 * sortie(prog(s, 0, D * 0.5)), entete=(k < 0.05))
+    k = pop(s, D * 0.72, 0.4)
+    c += compteurs(s, sortie(prog(s, 0.2, D * 0.7)), entete=(k < 0.05))
+    n = max(1, int(round(sortie(prog(s, 0.2, D * 0.7)) * len(PARTIES))))
+    g, ch = PARTIES[n - 1]
+    for x, val in ((165, g), (375, ch)):                   # pourcentage dans la barre
+        h = 280 * val / 700
+        if h > 50:
+            c += gros(x, 520 - h + 34, T["pct"].format(p=round(100 * val / n)), 22, "#fff")
     c += groupe(f'<rect x="-130" y="-29" width="260" height="58" rx="18" fill="#ff5a8a" stroke="#fff" stroke-width="4"/>'
-                + gros(0, 11, T["deux_tiers"], 30, "#fff"), 270, 162, k * zoom_coup(s, D * 0.45, 0.1))
-    c += eclat(s, D * 0.45, 270, 162, 160, "#ffd84a")
+                + gros(0, 11, T["deux_tiers"], 30, "#fff"), 270, 162, k * zoom_coup(s, D * 0.72, 0.1))
+    c += eclat(s, D * 0.72, 270, 162, 160, "#ffd84a")
     return c + fin()
 
 
@@ -198,8 +269,10 @@ def p5(s, D):
         x, y = 75 + (reste % 10) * 43, 225 + (reste // 10) * 40
         c += f'<circle cx="{x}" cy="{y}" r="{26 * k:.1f}" fill="none" stroke="#ffd84a" stroke-width="5"/>'
         c += etiq(270, 650, T["ici"], s, D * 0.75, "#ffd84a", 18)
+        c += etiq(x, y + 34, T["elle_pct"], s, D * 0.8, "#ffd84a", 15)
     c += f'<circle cx="75" cy="225" r="24" fill="none" stroke="#ff8a00" stroke-width="4"/>'
-    c += etiq(75, 192, T["toi"], s, 0.1, "#ff8a00", 15)
+    c += etiq(75, 192, T["toi"], s, 0.1, "#ff8a00", 15, t1=D * 0.5)
+    c += etiq(110, 192, T["toi_pct"], s, D * 0.5, "#ff8a00", 15)
     return c + fin()
 
 
