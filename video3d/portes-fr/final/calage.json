@@ -4,44 +4,44 @@
   {
    "id": "p1",
    "debut_s": 0.0,
-   "images": 136,
+   "images": 171,
    "debut_image": 0,
-   "rendu": 145
+   "rendu": 180
   },
   {
    "id": "p2",
-   "debut_s": 4.54,
-   "images": 140,
-   "debut_image": 136,
-   "rendu": 149
+   "debut_s": 5.7,
+   "images": 210,
+   "debut_image": 171,
+   "rendu": 219
   },
   {
    "id": "p3",
-   "debut_s": 9.2,
-   "images": 44,
-   "debut_image": 276,
-   "rendu": 53
+   "debut_s": 12.7,
+   "images": 270,
+   "debut_image": 381,
+   "rendu": 279
   },
   {
    "id": "p4",
-   "debut_s": 10.66,
-   "images": 73,
-   "debut_image": 320,
-   "rendu": 82
+   "debut_s": 21.7,
+   "images": 143,
+   "debut_image": 651,
+   "rendu": 152
   },
   {
    "id": "p5",
-   "debut_s": 13.1,
-   "images": 151,
-   "debut_image": 393,
-   "rendu": 160
+   "debut_s": 26.46,
+   "images": 154,
+   "debut_image": 794,
+   "rendu": 163
   },
   {
    "id": "p6",
-   "debut_s": 18.14,
-   "images": 220,
-   "debut_image": 544,
-   "rendu": 229
+   "debut_s": 31.58,
+   "images": 226,
+   "debut_image": 948,
+   "rendu": 235
   }
  ],
  "mots": [
@@ -49,397 +49,691 @@
    "plan": "p1",
    "mot": "Une",
    "debut": 0.0,
-   "fin": 0.86,
+   "fin": 0.5,
    "sur": true
   },
   {
    "plan": "p1",
    "mot": "voiture,",
-   "debut": 0.86,
-   "fin": 1.26,
+   "debut": 0.5,
+   "fin": 0.88,
    "sur": true
   },
   {
    "plan": "p1",
    "mot": "deux",
-   "debut": 1.9,
-   "fin": 2.18,
+   "debut": 1.44,
+   "fin": 1.74,
    "sur": true
   },
   {
    "plan": "p1",
    "mot": "chèvres.",
-   "debut": 2.18,
-   "fin": 3.02,
-   "sur": false
+   "debut": 1.74,
+   "fin": 2.14,
+   "sur": true
   },
   {
    "plan": "p1",
    "mot": "Tu",
-   "debut": 3.02,
-   "fin": 3.22,
+   "debut": 2.8,
+   "fin": 3.08,
    "sur": true
   },
   {
    "plan": "p1",
    "mot": "choisis",
-   "debut": 3.22,
-   "fin": 3.52,
+   "debut": 3.08,
+   "fin": 3.34,
    "sur": true
   },
   {
    "plan": "p1",
    "mot": "la",
-   "debut": 3.52,
-   "fin": 3.66,
+   "debut": 3.34,
+   "fin": 3.48,
    "sur": true
   },
   {
    "plan": "p1",
    "mot": "porte",
-   "debut": 3.66,
-   "fin": 3.8,
+   "debut": 3.48,
+   "fin": 3.58,
    "sur": true
   },
   {
    "plan": "p1",
-   "mot": "un.",
-   "debut": 3.8,
-   "fin": 4.62,
+   "mot": "un :",
+   "debut": 3.58,
+   "fin": 4.44,
    "sur": false
   },
   {
-   "plan": "p2",
-   "mot": "J'ouvre",
+   "plan": "p1",
+   "mot": "une",
+   "debut": 4.44,
+   "fin": 4.62,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "chance",
    "debut": 4.62,
+   "fin": 4.78,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "sur",
+   "debut": 4.78,
    "fin": 4.98,
    "sur": true
   },
   {
-   "plan": "p2",
-   "mot": "une",
+   "plan": "p1",
+   "mot": "trois.",
    "debut": 4.98,
-   "fin": 5.12,
+   "fin": 5.14,
    "sur": true
   },
   {
    "plan": "p2",
-   "mot": "autre",
-   "debut": 5.12,
-   "fin": 5.28,
+   "mot": "L'animateur,",
+   "debut": 5.78,
+   "fin": 6.58,
    "sur": true
   },
   {
    "plan": "p2",
-   "mot": "porte :",
-   "debut": 5.28,
-   "fin": 5.62,
+   "mot": "qui",
+   "debut": 6.68,
+   "fin": 6.82,
    "sur": true
   },
   {
    "plan": "p2",
-   "mot": "une",
-   "debut": 6.04,
-   "fin": 6.16,
+   "mot": "sait",
+   "debut": 6.82,
+   "fin": 7.08,
    "sur": true
   },
   {
    "plan": "p2",
-   "mot": "chèvre.",
-   "debut": 6.16,
-   "fin": 7.02,
-   "sur": false
-  },
-  {
-   "plan": "p2",
-   "mot": "Tu",
-   "debut": 7.02,
-   "fin": 7.1,
+   "mot": "où",
+   "debut": 7.08,
+   "fin": 7.3,
    "sur": true
   },
   {
    "plan": "p2",
-   "mot": "gardes",
-   "debut": 7.1,
+   "mot": "est",
+   "debut": 7.3,
    "fin": 7.38,
    "sur": true
   },
   {
    "plan": "p2",
-   "mot": "ta",
+   "mot": "la",
    "debut": 7.38,
-   "fin": 7.5,
+   "fin": 7.46,
    "sur": true
   },
   {
    "plan": "p2",
-   "mot": "porte",
-   "debut": 7.5,
+   "mot": "voiture,",
+   "debut": 7.46,
    "fin": 7.76,
    "sur": true
   },
   {
    "plan": "p2",
+   "mot": "ouvre",
+   "debut": 8.08,
+   "fin": 8.48,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "une",
+   "debut": 8.48,
+   "fin": 8.62,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "autre",
+   "debut": 8.62,
+   "fin": 8.78,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "porte :",
+   "debut": 8.78,
+   "fin": 9.6,
+   "sur": false
+  },
+  {
+   "plan": "p2",
+   "mot": "une",
+   "debut": 9.6,
+   "fin": 9.74,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "chèvre.",
+   "debut": 9.74,
+   "fin": 10.04,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "Tu",
+   "debut": 10.6,
+   "fin": 10.68,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "gardes",
+   "debut": 10.68,
+   "fin": 10.98,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "ta",
+   "debut": 10.98,
+   "fin": 11.1,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "porte,",
+   "debut": 11.1,
+   "fin": 11.38,
+   "sur": true
+  },
+  {
+   "plan": "p2",
    "mot": "ou",
-   "debut": 7.76,
-   "fin": 8.14,
+   "debut": 11.58,
+   "fin": 11.82,
    "sur": true
   },
   {
    "plan": "p2",
    "mot": "tu",
-   "debut": 8.14,
-   "fin": 8.26,
+   "debut": 11.82,
+   "fin": 11.94,
    "sur": true
   },
   {
    "plan": "p2",
    "mot": "changes ?",
-   "debut": 8.26,
-   "fin": 9.28,
+   "debut": 11.94,
+   "fin": 12.78,
    "sur": false
   },
   {
    "plan": "p3",
-   "mot": "On",
-   "debut": 9.28,
-   "fin": 9.4,
+   "mot": "Regarde",
+   "debut": 12.78,
+   "fin": 13.18,
    "sur": true
   },
   {
    "plan": "p3",
-   "mot": "joue",
-   "debut": 9.4,
-   "fin": 9.58,
+   "mot": "les",
+   "debut": 13.18,
+   "fin": 13.34,
    "sur": true
   },
   {
    "plan": "p3",
-   "mot": "mille",
-   "debut": 9.58,
-   "fin": 10.026,
+   "mot": "trois",
+   "debut": 13.34,
+   "fin": 13.58,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "cas",
+   "debut": 13.58,
+   "fin": 13.7,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "possibles.",
+   "debut": 13.7,
+   "fin": 14.08,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "Si",
+   "debut": 14.64,
+   "fin": 14.84,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "la",
+   "debut": 14.84,
+   "fin": 14.96,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "voiture",
+   "debut": 14.96,
+   "fin": 15.18,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "est",
+   "debut": 15.18,
+   "fin": 15.36,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "derrière",
+   "debut": 15.36,
+   "fin": 15.54,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "ta",
+   "debut": 15.54,
+   "fin": 15.76,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "porte,",
+   "debut": 15.76,
+   "fin": 16.0,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "garder",
+   "debut": 16.0,
+   "fin": 16.94,
    "sur": false
   },
   {
    "plan": "p3",
-   "mot": "parties.",
-   "debut": 10.026,
-   "fin": 10.74,
+   "mot": "gagne.",
+   "debut": 16.94,
+   "fin": 17.26,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "Mais",
+   "debut": 17.84,
+   "fin": 18.08,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "si",
+   "debut": 18.08,
+   "fin": 18.26,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "elle",
+   "debut": 18.26,
+   "fin": 18.34,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "est",
+   "debut": 18.34,
+   "fin": 18.38,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "derrière",
+   "debut": 18.38,
+   "fin": 18.56,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "la",
+   "debut": 18.56,
+   "fin": 18.8,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "deux",
+   "debut": 18.8,
+   "fin": 19.04,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "ou",
+   "debut": 19.04,
+   "fin": 19.36,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "la",
+   "debut": 19.36,
+   "fin": 19.48,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "trois,",
+   "debut": 19.48,
+   "fin": 19.72,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "changer",
+   "debut": 19.72,
+   "fin": 20.922,
+   "sur": false
+  },
+  {
+   "plan": "p3",
+   "mot": "gagne !",
+   "debut": 20.922,
+   "fin": 21.78,
    "sur": false
   },
   {
    "plan": "p4",
    "mot": "Changer",
-   "debut": 10.74,
-   "fin": 11.16,
+   "debut": 21.78,
+   "fin": 22.26,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "gagne",
-   "debut": 11.16,
-   "fin": 11.58,
+   "debut": 22.38,
+   "fin": 22.5,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "donc",
+   "debut": 22.5,
+   "fin": 22.82,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "deux",
-   "debut": 11.58,
-   "fin": 11.86,
+   "debut": 22.82,
+   "fin": 23.22,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "fois",
-   "debut": 11.86,
-   "fin": 12.12,
+   "debut": 23.22,
+   "fin": 23.48,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "sur",
-   "debut": 12.12,
-   "fin": 12.28,
+   "debut": 23.48,
+   "fin": 23.66,
    "sur": true
   },
   {
    "plan": "p4",
-   "mot": "trois !",
-   "debut": 12.28,
-   "fin": 13.18,
+   "mot": "trois.",
+   "debut": 23.66,
+   "fin": 23.86,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "On",
+   "debut": 24.36,
+   "fin": 24.5,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "a",
+   "debut": 24.5,
+   "fin": 24.6,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "joué",
+   "debut": 24.6,
+   "fin": 24.76,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "1",
+   "debut": 24.76,
+   "fin": 24.856,
    "sur": false
+  },
+  {
+   "plan": "p4",
+   "mot": "000",
+   "debut": 24.856,
+   "fin": 25.0,
+   "sur": false
+  },
+  {
+   "plan": "p4",
+   "mot": "parties",
+   "debut": 25.0,
+   "fin": 25.22,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "pour",
+   "debut": 25.22,
+   "fin": 25.42,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "vérifier.",
+   "debut": 25.42,
+   "fin": 25.76,
+   "sur": true
   },
   {
    "plan": "p5",
    "mot": "Avec",
-   "debut": 13.18,
-   "fin": 13.36,
+   "debut": 26.54,
+   "fin": 26.78,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "cent",
-   "debut": 13.36,
-   "fin": 13.66,
+   "debut": 26.78,
+   "fin": 27.02,
    "sur": false
   },
   {
    "plan": "p5",
    "mot": "portes,",
-   "debut": 13.66,
-   "fin": 14.1,
+   "debut": 27.02,
+   "fin": 27.44,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "j'en",
-   "debut": 14.3,
-   "fin": 14.4,
+   "debut": 27.58,
+   "fin": 27.8,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "ouvrirais",
-   "debut": 14.4,
-   "fin": 14.747,
+   "debut": 27.8,
+   "fin": 28.113,
    "sur": false
   },
   {
    "plan": "p5",
    "mot": "quatre-vingt-dix-huit",
-   "debut": 14.747,
-   "fin": 15.44,
+   "debut": 28.113,
+   "fin": 28.74,
    "sur": false
   },
   {
    "plan": "p5",
    "mot": "vides.",
-   "debut": 15.44,
-   "fin": 15.86,
+   "debut": 28.74,
+   "fin": 29.2,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "Là,",
-   "debut": 16.38,
-   "fin": 16.56,
+   "debut": 29.2,
+   "fin": 29.9,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "tu",
-   "debut": 16.84,
-   "fin": 16.94,
+   "debut": 30.12,
+   "fin": 30.22,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "changerais,",
-   "debut": 16.94,
-   "fin": 17.28,
+   "debut": 30.22,
+   "fin": 30.62,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "non ?",
-   "debut": 17.44,
-   "fin": 17.52,
+   "debut": 30.78,
+   "fin": 30.88,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "En",
-   "debut": 18.22,
-   "fin": 18.38,
+   "debut": 31.66,
+   "fin": 31.88,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "1990,",
-   "debut": 18.38,
-   "fin": 19.08,
+   "debut": 31.88,
+   "fin": 32.6,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "près",
-   "debut": 19.68,
-   "fin": 19.74,
+   "debut": 33.32,
+   "fin": 33.42,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "de",
-   "debut": 19.74,
-   "fin": 19.88,
+   "debut": 33.42,
+   "fin": 33.58,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "mille",
-   "debut": 19.88,
-   "fin": 20.16,
-   "sur": false
+   "debut": 33.58,
+   "fin": 34.02,
+   "sur": true
   },
   {
    "plan": "p6",
    "mot": "docteurs",
-   "debut": 20.16,
-   "fin": 20.64,
+   "debut": 34.02,
+   "fin": 34.4,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "ont",
-   "debut": 20.64,
-   "fin": 20.8,
+   "debut": 34.4,
+   "fin": 34.58,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "écrit",
-   "debut": 20.8,
-   "fin": 21.04,
+   "debut": 34.58,
+   "fin": 34.78,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "que",
-   "debut": 21.04,
-   "fin": 21.2,
+   "debut": 34.78,
+   "fin": 34.96,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "c'était",
-   "debut": 21.2,
-   "fin": 21.42,
+   "debut": 34.96,
+   "fin": 35.16,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "faux.",
-   "debut": 21.42,
-   "fin": 21.74,
+   "debut": 35.16,
+   "fin": 35.44,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "Et",
-   "debut": 22.24,
-   "fin": 22.32,
+   "debut": 35.94,
+   "fin": 36.02,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "toi ?",
-   "debut": 22.32,
-   "fin": 22.48,
+   "debut": 36.02,
+   "fin": 36.12,
    "sur": true
   }
  ],
- "total_images": 764,
+ "total_images": 1174,
  "carton_s": 0.0,
  "marge": 9,
- "voix_s": 22.48
+ "voix_s": 36.12
 }

@@ -1,6 +1,6 @@
-Une voiture derrière une porte, des chèvres derrière les deux autres. Tu choisis, on t'ouvre une porte avec une chèvre : tu gardes ou tu changes ? 🚪🐐
+Une voiture, deux chèvres. Tu choisis une porte, l'animateur en ouvre une autre (une chèvre) : tu gardes ou tu changes ? 🚪🐐
 
-Changer gagne 2 fois sur 3 ! On a joué 1 000 parties pour de vrai : 342 victoires en gardant, 658 en changeant. Quand une journaliste l'a expliqué en 1990, elle a reçu environ 10 000 lettres, dont près de 1 000 signées par des docteurs, pour lui dire qu'elle se trompait.
+Changer gagne 2 fois sur 3 ! Ta porte n'a qu'1 chance sur 3. Les deux autres ensemble en ont 2 sur 3, et comme l'animateur sait où est la voiture et ouvre toujours une porte vide, ces 2 chances sur 3 se reportent sur la porte qui reste. Les 3 cas possibles le montrent : garder ne gagne que si tu avais déjà la voiture. On a joué 1 000 parties pour de vrai : 342 victoires en gardant, 658 en changeant. Quand une journaliste l'a expliqué en 1990, elle a reçu environ 10 000 lettres, dont près de 1 000 signées par des docteurs, pour lui dire qu'elle se trompait.
 
 💬 Toi, tu aurais gardé ou changé ? 👇
 
