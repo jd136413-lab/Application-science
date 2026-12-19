@@ -3,6 +3,8 @@
 import 'package:flutter/material.dart';
 
 import 'etat.dart';
+import 'fidelite/ecran_rendez_vous.dart';
+import 'fidelite/rendez_vous.dart';
 import 'langues.dart';
 import 'reglages.dart';
 import 'widgets.dart';
@@ -21,7 +23,20 @@ class _EcranDomainesState extends State<EcranDomaines> {
 
   void _valider() {
     if (widget.premierLancement) {
-      etat.terminerPremierLancement(_choix);
+      // 19/12 (planche 118) : dernière étape « Ton rendez-vous science » (heure de la notification
+      // quotidienne), sauf sur la version web (pas de notifications).
+      final choix = {..._choix};
+      if (rendezVousPossible) {
+        Navigator.of(context).push(MaterialPageRoute(
+            builder: (_) => EcranRendezVous(
+                premierLancement: true,
+                onFini: () {
+                  Navigator.of(context).popUntil((r) => r.isFirst);
+                  etat.terminerPremierLancement(choix);
+                })));
+      } else {
+        etat.terminerPremierLancement(choix);
+      }
     } else {
       etat.changerDomaines(_choix);
       Navigator.of(context).pop();

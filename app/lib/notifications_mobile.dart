@@ -433,6 +433,60 @@ Future<bool> programmerRappel({
   }
 }
 
+/// Rendez-vous quotidien (fidelite/rendez_vous.dart, 19/12/2026) : notification locale à l'heure
+/// choisie, sur son propre canal « Rendez-vous quotidien » (réglable à part dans Android).
+/// [quand] : heure locale du téléphone. Toucher la notification ouvre l'accueil.
+Future<bool> programmerRendezVous({
+  required int id,
+  required DateTime quand,
+  required String titre,
+  required String texte,
+}) async {
+  if (!notificationsPossibles) return false;
+  try {
+    if (!_fuseauxPrets) {
+      tz_donnees.initializeTimeZones();
+      _fuseauxPrets = true;
+    }
+    final langue = _langue(await SharedPreferences.getInstance());
+    await _local.zonedSchedule(
+      id,
+      titre,
+      texte,
+      tz.TZDateTime.from(quand.toUtc(), tz.UTC),
+      NotificationDetails(
+        android: AndroidNotificationDetails(
+          'rendez_vous',
+          _tr('Rendez-vous quotidien', langue),
+          channelDescription: _tr('Ta dose de science, à l’heure que tu as choisie', langue),
+          importance: Importance.defaultImportance,
+          priority: Priority.defaultPriority,
+          color: logoEncreBleue,
+          styleInformation: BigTextStyleInformation(texte),
+        ),
+        iOS: const DarwinNotificationDetails(),
+      ),
+      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      payload: 'rdv',
+    );
+    return true;
+  } catch (_) {
+    return false;
+  }
+}
+
+/// Le téléphone autorise-t-il les notifications de l'appli ? null si on ne sait pas.
+Future<bool?> notificationsAutorisees() async {
+  if (!notificationsPossibles) return null;
+  try {
+    return await _local
+        .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
+        ?.areNotificationsEnabled();
+  } catch (_) {
+    return null;
+  }
+}
+
 Future<void> annulerRappel(int id) async {
   if (!notificationsPossibles) return;
   try {
