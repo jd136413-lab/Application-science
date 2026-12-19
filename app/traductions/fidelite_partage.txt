@@ -1,0 +1,1032 @@
+# Traductions de la partie « partage, rendez-vous, réactions » de la fidélisation (19/12/2026) :
+# partage d'une fiche en image, rendez-vous quotidien (notification locale), réactions discrètes.
+# Même format que interface.txt.
+
+@ Partager cette découverte
+en Share this discovery
+es Compartir este descubrimiento
+pt Partilhar esta descoberta
+de Diese Entdeckung teilen
+it Condividi questa scoperta
+nl Deze ontdekking delen
+pl Udostępnij to odkrycie
+ru Поделиться открытием
+uk Поділитися відкриттям
+tr Bu keşfi paylaş
+ar شارك هذا الاكتشاف
+hi यह खोज साझा करें
+bn এই আবিষ্কারটি শেয়ার করুন
+ur یہ دریافت شیئر کریں
+zh 分享这项发现
+ja この発見をシェア
+ko 이 발견 공유하기
+id Bagikan penemuan ini
+vi Chia sẻ khám phá này
+
+@ Image
+en Image
+es Imagen
+pt Imagem
+de Bild
+it Immagine
+nl Afbeelding
+pl Obraz
+ru Картинка
+uk Зображення
+tr Görsel
+ar صورة
+hi तस्वीर
+bn ছবি
+ur تصویر
+zh 图片
+ja 画像
+ko 이미지
+id Gambar
+vi Hình ảnh
+
+@ Recommandé
+en Recommended
+es Recomendado
+pt Recomendado
+de Empfohlen
+it Consigliato
+nl Aanbevolen
+pl Polecane
+ru Рекомендуем
+uk Рекомендуємо
+tr Önerilen
+ar موصى به
+hi सुझाया गया
+bn প্রস্তাবিত
+ur تجویز کردہ
+zh 推荐
+ja おすすめ
+ko 추천
+id Disarankan
+vi Nên dùng
+
+@ Une belle carte à envoyer sur WhatsApp, Instagram, Snapchat…
+en A nice card to send on WhatsApp, Instagram, Snapchat…
+es Una tarjeta bonita para enviar por WhatsApp, Instagram, Snapchat…
+pt Um cartão bonito para enviar no WhatsApp, Instagram, Snapchat…
+de Eine schöne Karte für WhatsApp, Instagram, Snapchat…
+it Una bella card da inviare su WhatsApp, Instagram, Snapchat…
+nl Een mooie kaart om te sturen via WhatsApp, Instagram, Snapchat…
+pl Ładna karta do wysłania na WhatsAppie, Instagramie, Snapchacie…
+ru Красивая карточка для WhatsApp, Instagram, Snapchat…
+uk Гарна картка для WhatsApp, Instagram, Snapchat…
+tr WhatsApp, Instagram, Snapchat… için güzel bir kart
+ar بطاقة جميلة لإرسالها على واتساب وإنستغرام وسناب شات…
+hi WhatsApp, Instagram, Snapchat… पर भेजने के लिए सुंदर कार्ड
+bn WhatsApp, Instagram, Snapchat…-এ পাঠানোর জন্য সুন্দর কার্ড
+ur WhatsApp، Instagram، Snapchat… پر بھیجنے کے لیے خوبصورت کارڈ
+zh 一张漂亮的卡片，可发到微信、WhatsApp、Instagram…
+ja WhatsApp、Instagram、Snapchat… に送れるきれいなカード
+ko WhatsApp, Instagram, Snapchat…에 보낼 예쁜 카드
+id Kartu cantik untuk dikirim lewat WhatsApp, Instagram, Snapchat…
+vi Một tấm thiệp đẹp để gửi qua WhatsApp, Instagram, Snapchat…
+
+@ Lien
+en Link
+es Enlace
+pt Link
+de Link
+it Link
+nl Link
+pl Link
+ru Ссылка
+uk Посилання
+tr Bağlantı
+ar رابط
+hi लिंक
+bn লিংক
+ur لنک
+zh 链接
+ja リンク
+ko 링크
+id Tautan
+vi Liên kết
+
+@ Le lien vers la fiche, à coller où tu veux.
+en The link to the article, to paste wherever you like.
+es El enlace a la ficha, para pegarlo donde quieras.
+pt O link para a ficha, para colar onde quiseres.
+de Der Link zum Beitrag, zum Einfügen, wo du willst.
+it Il link alla scheda, da incollare dove vuoi.
+nl De link naar het artikel, om te plakken waar je wilt.
+pl Link do artykułu, do wklejenia, gdzie chcesz.
+ru Ссылка на карточку — вставь, куда хочешь.
+uk Посилання на картку — встав, куди хочеш.
+tr Habere giden bağlantı, istediğin yere yapıştır.
+ar رابط البطاقة، لتلصقه أينما تريد.
+hi लेख का लिंक, जहाँ चाहें चिपकाएँ।
+bn নিবন্ধের লিংক, যেখানে খুশি পেস্ট করুন।
+ur مضمون کا لنک، جہاں چاہیں پیسٹ کریں۔
+zh 这篇文章的链接，想贴哪儿就贴哪儿。
+ja 記事へのリンク。好きな場所に貼り付けられます。
+ko 기사 링크, 원하는 곳에 붙여 넣으세요.
+id Tautan ke artikel, tempel di mana saja.
+vi Liên kết tới bài, dán ở đâu tùy bạn.
+
+@ Partager en image
+en Share as an image
+es Compartir como imagen
+pt Partilhar como imagem
+de Als Bild teilen
+it Condividi come immagine
+nl Delen als afbeelding
+pl Udostępnij jako obraz
+ru Поделиться картинкой
+uk Поділитися зображенням
+tr Görsel olarak paylaş
+ar المشاركة كصورة
+hi तस्वीर के रूप में साझा करें
+bn ছবি হিসেবে শেয়ার করুন
+ur تصویر کے طور پر شیئر کریں
+zh 以图片分享
+ja 画像でシェア
+ko 이미지로 공유
+id Bagikan sebagai gambar
+vi Chia sẻ dạng hình ảnh
+
+@ Carré
+en Square
+es Cuadrado
+pt Quadrado
+de Quadrat
+it Quadrato
+nl Vierkant
+pl Kwadrat
+ru Квадрат
+uk Квадрат
+tr Kare
+ar مربّع
+hi वर्गाकार
+bn বর্গাকার
+ur مربع
+zh 方形
+ja 正方形
+ko 정사각형
+id Persegi
+vi Vuông
+
+@ Vertical
+en Vertical
+es Vertical
+pt Vertical
+de Hochformat
+it Verticale
+nl Staand
+pl Pionowy
+ru Вертикально
+uk Вертикально
+tr Dikey
+ar عمودي
+hi खड़ा
+bn খাড়া
+ur عمودی
+zh 竖版
+ja 縦長
+ko 세로형
+id Vertikal
+vi Dọc
+
+@ L’image est créée sur ton téléphone, dans la langue de l’appli.
+en The image is created on your phone, in the app’s language.
+es La imagen se crea en tu teléfono, en el idioma de la app.
+pt A imagem é criada no teu telemóvel, no idioma da app.
+de Das Bild wird auf deinem Handy erstellt, in der Sprache der App.
+it L’immagine viene creata sul tuo telefono, nella lingua dell’app.
+nl De afbeelding wordt op je telefoon gemaakt, in de taal van de app.
+pl Obraz powstaje na twoim telefonie, w języku aplikacji.
+ru Картинка создаётся на твоём телефоне, на языке приложения.
+uk Зображення створюється на твоєму телефоні, мовою застосунку.
+tr Görsel, telefonunda uygulamanın dilinde oluşturulur.
+ar تُنشأ الصورة على هاتفك، بلغة التطبيق.
+hi तस्वीर आपके फ़ोन पर, ऐप की भाषा में बनती है।
+bn ছবিটি আপনার ফোনেই, অ্যাপের ভাষায় তৈরি হয়।
+ur تصویر آپ کے فون پر، ایپ کی زبان میں بنتی ہے۔
+zh 图片在你的手机上生成，使用应用的语言。
+ja 画像はスマホの中で、アプリの言語で作られます。
+ko 이미지는 휴대폰에서 앱 언어로 만들어집니다.
+id Gambar dibuat di ponselmu, dalam bahasa aplikasi.
+vi Hình được tạo ngay trên điện thoại, bằng ngôn ngữ của ứng dụng.
+
+@ Partager l’image
+en Share the image
+es Compartir la imagen
+pt Partilhar a imagem
+de Bild teilen
+it Condividi l’immagine
+nl Afbeelding delen
+pl Udostępnij obraz
+ru Поделиться картинкой
+uk Поділитися зображенням
+tr Görseli paylaş
+ar شارك الصورة
+hi तस्वीर साझा करें
+bn ছবি শেয়ার করুন
+ur تصویر شیئر کریں
+zh 分享图片
+ja 画像をシェア
+ko 이미지 공유
+id Bagikan gambar
+vi Chia sẻ hình
+
+@ Télécharger l’image
+en Download the image
+es Descargar la imagen
+pt Descarregar a imagem
+de Bild herunterladen
+it Scarica l’immagine
+nl Afbeelding downloaden
+pl Pobierz obraz
+ru Скачать картинку
+uk Завантажити зображення
+tr Görseli indir
+ar تنزيل الصورة
+hi तस्वीर डाउनलोड करें
+bn ছবি ডাউনলোড করুন
+ur تصویر ڈاؤن لوڈ کریں
+zh 下载图片
+ja 画像をダウンロード
+ko 이미지 다운로드
+id Unduh gambar
+vi Tải hình về
+
+@ Image téléchargée
+en Image downloaded
+es Imagen descargada
+pt Imagem descarregada
+de Bild heruntergeladen
+it Immagine scaricata
+nl Afbeelding gedownload
+pl Obraz pobrany
+ru Картинка скачана
+uk Зображення завантажено
+tr Görsel indirildi
+ar تم تنزيل الصورة
+hi तस्वीर डाउनलोड हो गई
+bn ছবি ডাউনলোড হয়েছে
+ur تصویر ڈاؤن لوڈ ہو گئی
+zh 图片已下载
+ja 画像をダウンロードしました
+ko 이미지를 다운로드했어요
+id Gambar diunduh
+vi Đã tải hình về
+
+@ Impossible de créer l’image
+en Couldn’t create the image
+es No se pudo crear la imagen
+pt Não foi possível criar a imagem
+de Bild konnte nicht erstellt werden
+it Impossibile creare l’immagine
+nl Kan de afbeelding niet maken
+pl Nie udało się utworzyć obrazu
+ru Не удалось создать картинку
+uk Не вдалося створити зображення
+tr Görsel oluşturulamadı
+ar تعذّر إنشاء الصورة
+hi तस्वीर नहीं बन सकी
+bn ছবি তৈরি করা যায়নি
+ur تصویر نہیں بن سکی
+zh 无法生成图片
+ja 画像を作成できませんでした
+ko 이미지를 만들 수 없어요
+id Gagal membuat gambar
+vi Không tạo được hình
+
+@ Disponible sur Google Play
+en Get it on Google Play
+es Disponible en Google Play
+pt Disponível no Google Play
+de Jetzt bei Google Play
+it Disponibile su Google Play
+nl Ontdek het op Google Play
+pl Pobierz z Google Play
+ru Доступно в Google Play
+uk Доступно в Google Play
+tr Google Play’de
+ar متوفر على Google Play
+hi Google Play पर उपलब्ध
+bn Google Play-তে পাওয়া যাচ্ছে
+ur Google Play پر دستیاب
+zh 在 Google Play 下载
+ja Google Play で手に入れよう
+ko Google Play에서 받기
+id Tersedia di Google Play
+vi Có trên Google Play
+
+@ Ta réaction
+en Your reaction
+es Tu reacción
+pt A tua reação
+de Deine Reaktion
+it La tua reazione
+nl Jouw reactie
+pl Twoja reakcja
+ru Твоя реакция
+uk Твоя реакція
+tr Tepkin
+ar تفاعلك
+hi आपकी प्रतिक्रिया
+bn আপনার প্রতিক্রিয়া
+ur آپ کا ردِعمل
+zh 你的反应
+ja あなたの反応
+ko 내 반응
+id Reaksimu
+vi Cảm nhận của bạn
+
+@ Bluffant
+en Mind-blowing
+es Alucinante
+pt Impressionante
+de Verblüffend
+it Sbalorditivo
+nl Verbluffend
+pl Niesamowite
+ru Потрясающе
+uk Вражає
+tr Müthiş
+ar مذهل
+hi कमाल
+bn অসাধারণ
+ur زبردست
+zh 震撼
+ja すごい
+ko 놀라워요
+id Keren
+vi Ấn tượng
+
+@ J’ai appris
+en I learned
+es Aprendí algo
+pt Aprendi
+de Was gelernt
+it Ho imparato
+nl Geleerd
+pl Dowiedziałem się
+ru Узнал новое
+uk Дізнався нове
+tr Öğrendim
+ar تعلّمت
+hi सीखा
+bn শিখলাম
+ur سیکھا
+zh 学到了
+ja 勉強になった
+ko 배웠어요
+id Jadi tahu
+vi Học được
+
+@ À suivre
+en To watch
+es A seguir
+pt A seguir
+de Im Auge behalten
+it Da seguire
+nl Volgen
+pl Do śledzenia
+ru Следить
+uk Стежити
+tr Takipte
+ar للمتابعة
+hi नज़र रखें
+bn নজর রাখব
+ur نظر رکھیں
+zh 值得关注
+ja 注目
+ko 지켜볼래요
+id Patut diikuti
+vi Theo dõi
+
+@ Sceptique
+en Skeptical
+es Escéptico
+pt Cético
+de Skeptisch
+it Scettico
+nl Sceptisch
+pl Sceptycznie
+ru Сомневаюсь
+uk Сумніваюся
+tr Şüpheli
+ar متشكّك
+hi संदेह है
+bn সন্দেহ আছে
+ur شک ہے
+zh 存疑
+ja 半信半疑
+ko 글쎄요
+id Ragu
+vi Hoài nghi
+
+@ Rendez-vous quotidien
+en Daily science break
+es Cita diaria
+pt Encontro diário
+de Tägliche Verabredung
+it Appuntamento quotidiano
+nl Dagelijkse afspraak
+pl Codzienne spotkanie
+ru Ежедневная встреча
+uk Щоденна зустріч
+tr Günlük buluşma
+ar الموعد اليومي
+hi रोज़ का समय
+bn প্রতিদিনের সময়
+ur روزانہ کا وقت
+zh 每日之约
+ja 毎日のお知らせ
+ko 매일 알림
+id Jadwal harian
+vi Hẹn hằng ngày
+
+@ Ta dose de science, à l’heure que tu as choisie
+en Your daily dose of science, at the time you chose
+es Tu dosis de ciencia, a la hora que elegiste
+pt A tua dose de ciência, à hora que escolheste
+de Deine Portion Wissenschaft, zu deiner Wunschzeit
+it La tua dose di scienza, all’ora che hai scelto
+nl Je dosis wetenschap, op het tijdstip dat jij kiest
+pl Twoja dawka nauki o wybranej godzinie
+ru Твоя доза науки в выбранное время
+uk Твоя доза науки в обраний час
+tr Bilim dozun, seçtiğin saatte
+ar جرعتك من العلم في الوقت الذي اخترته
+hi आपकी विज्ञान की खुराक, आपके चुने समय पर
+bn আপনার বিজ্ঞানের ডোজ, আপনার বেছে নেওয়া সময়ে
+ur آپ کی سائنس کی خوراک، آپ کے چنے ہوئے وقت پر
+zh 你的科学时间，在你选定的时刻
+ja 選んだ時間に、あなたの科学のひととき
+ko 내가 고른 시간에 받는 과학 한 스푼
+id Dosis sainsmu, di jam pilihanmu
+vi Liều khoa học của bạn, vào giờ bạn chọn
+
+@ Ta dose de science, c’est quand ?
+en When do you want your dose of science?
+es ¿Cuándo quieres tu dosis de ciencia?
+pt Quando queres a tua dose de ciência?
+de Wann willst du deine Portion Wissenschaft?
+it Quando vuoi la tua dose di scienza?
+nl Wanneer wil je je dosis wetenschap?
+pl Kiedy chcesz swoją dawkę nauki?
+ru Когда тебе удобна доза науки?
+uk Коли тобі зручна доза науки?
+tr Bilim dozunu ne zaman istersin?
+ar متى تريد جرعتك من العلم؟
+hi विज्ञान की खुराक कब चाहिए?
+bn বিজ্ঞানের ডোজ কখন চান?
+ur سائنس کی خوراک کب چاہیے؟
+zh 你想什么时候来点科学？
+ja 科学のひととき、いつにする？
+ko 과학 한 스푼, 언제 받을까요?
+id Kapan kamu mau dosis sainsmu?
+vi Bạn muốn nhận khoa học lúc nào?
+
+@ Une notification par jour pour tes 3 découvertes du jour. Jamais si tu es déjà passé ce jour-là.
+en One notification a day for your 3 discoveries of the day. Never if you’ve already stopped by that day.
+es Una notificación al día para tus 3 descubrimientos del día. Nunca si ya pasaste ese día.
+pt Uma notificação por dia para as tuas 3 descobertas do dia. Nunca se já tiveres passado por cá nesse dia.
+de Eine Benachrichtigung pro Tag für deine 3 Entdeckungen des Tages. Nie, wenn du an dem Tag schon da warst.
+it Una notifica al giorno per le tue 3 scoperte del giorno. Mai se sei già passato quel giorno.
+nl Eén melding per dag voor je 3 ontdekkingen van de dag. Nooit als je die dag al langs bent geweest.
+pl Jedno powiadomienie dziennie o 3 odkryciach dnia. Nigdy, jeśli już tego dnia zajrzałeś.
+ru Одно уведомление в день о 3 открытиях дня. Никогда, если ты уже заходил в этот день.
+uk Одне сповіщення на день про 3 відкриття дня. Ніколи, якщо ти вже заходив цього дня.
+tr Günün 3 keşfi için günde bir bildirim. O gün zaten uğradıysan asla.
+ar إشعار واحد يوميًا لاكتشافاتك الثلاثة. ولا شيء إن كنت قد زرت التطبيق ذلك اليوم.
+hi दिन की 3 खोजों के लिए रोज़ एक सूचना। उस दिन पहले ही आ चुके हों तो कभी नहीं।
+bn দিনের ৩টি আবিষ্কারের জন্য দিনে একটি বিজ্ঞপ্তি। সেদিন আগেই এসে থাকলে কখনো নয়।
+ur دن کی 3 دریافتوں کے لیے روزانہ ایک اطلاع۔ اگر اس دن پہلے ہی آ چکے ہوں تو کبھی نہیں۔
+zh 每天一条通知，提醒你看当天的 3 项发现。当天已经来过就不打扰。
+ja 1日1回、今日の3つの発見をお知らせ。その日すでに来ていれば届きません。
+ko 오늘의 발견 3가지를 하루 한 번 알려 드려요. 이미 들어온 날에는 보내지 않아요.
+id Satu notifikasi sehari untuk 3 penemuan hari ini. Tidak dikirim jika kamu sudah mampir hari itu.
+vi Mỗi ngày một thông báo cho 3 khám phá trong ngày. Không gửi nếu hôm đó bạn đã ghé.
+
+@ Matin
+en Morning
+es Mañana
+pt Manhã
+de Morgens
+it Mattina
+nl Ochtend
+pl Rano
+ru Утро
+uk Ранок
+tr Sabah
+ar الصباح
+hi सुबह
+bn সকাল
+ur صبح
+zh 早上
+ja 朝
+ko 아침
+id Pagi
+vi Buổi sáng
+
+@ Avec le petit-déjeuner
+en With breakfast
+es Con el desayuno
+pt Ao pequeno-almoço
+de Zum Frühstück
+it A colazione
+nl Bij het ontbijt
+pl Przy śniadaniu
+ru За завтраком
+uk За сніданком
+tr Kahvaltıyla
+ar مع الفطور
+hi नाश्ते के साथ
+bn নাশতার সঙ্গে
+ur ناشتے کے ساتھ
+zh 配早餐
+ja 朝ごはんのおともに
+ko 아침 식사와 함께
+id Sambil sarapan
+vi Cùng bữa sáng
+
+@ Midi
+en Midday
+es Mediodía
+pt Meio-dia
+de Mittags
+it Mezzogiorno
+nl Middag
+pl Południe
+ru Полдень
+uk Полудень
+tr Öğle
+ar الظهر
+hi दोपहर
+bn দুপুর
+ur دوپہر
+zh 中午
+ja 昼
+ko 점심
+id Siang
+vi Buổi trưa
+
+@ À la pause de midi
+en On your lunch break
+es En la pausa del mediodía
+pt Na pausa do almoço
+de In der Mittagspause
+it Nella pausa pranzo
+nl Tijdens de lunchpauze
+pl W przerwie obiadowej
+ru В обеденный перерыв
+uk В обідню перерву
+tr Öğle arasında
+ar في استراحة الغداء
+hi दोपहर के ब्रेक में
+bn দুপুরের বিরতিতে
+ur دوپہر کے وقفے میں
+zh 午休时
+ja お昼休みに
+ko 점심시간에
+id Saat istirahat siang
+vi Giờ nghỉ trưa
+
+@ Soir
+en Evening
+es Noche
+pt Noite
+de Abends
+it Sera
+nl Avond
+pl Wieczór
+ru Вечер
+uk Вечір
+tr Akşam
+ar المساء
+hi शाम
+bn সন্ধ্যা
+ur شام
+zh 晚上
+ja 夜
+ko 저녁
+id Malam
+vi Buổi tối
+
+@ En rentrant le soir
+en When you get home
+es Al volver a casa
+pt Ao chegar a casa
+de Wenn du nach Hause kommst
+it Quando torni a casa
+nl Als je thuiskomt
+pl Po powrocie do domu
+ru Вечером дома
+uk Увечері вдома
+tr Eve dönünce
+ar عند عودتك إلى البيت
+hi घर लौटकर
+bn বাড়ি ফিরে
+ur گھر لوٹ کر
+zh 下班回家时
+ja 帰り道や家で
+ko 집에 돌아와서
+id Saat pulang ke rumah
+vi Khi về nhà
+
+@ Autre heure
+en Another time
+es Otra hora
+pt Outra hora
+de Andere Uhrzeit
+it Altro orario
+nl Ander tijdstip
+pl Inna godzina
+ru Другое время
+uk Інший час
+tr Başka saat
+ar وقت آخر
+hi कोई और समय
+bn অন্য সময়
+ur کوئی اور وقت
+zh 其他时间
+ja 別の時間
+ko 다른 시간
+id Jam lain
+vi Giờ khác
+
+@ Choisis l’heure qui te va
+en Pick the time that suits you
+es Elige la hora que te venga bien
+pt Escolhe a hora que te dá jeito
+de Wähle die Uhrzeit, die dir passt
+it Scegli l’ora che preferisci
+nl Kies het tijdstip dat jou past
+pl Wybierz godzinę, która ci pasuje
+ru Выбери удобное время
+uk Обери зручний час
+tr Sana uyan saati seç
+ar اختر الوقت الذي يناسبك
+hi अपनी सुविधा का समय चुनें
+bn আপনার সুবিধামতো সময় বেছে নিন
+ur اپنی پسند کا وقت چنیں
+zh 选一个适合你的时间
+ja 都合のいい時間を選んでね
+ko 편한 시간을 골라요
+id Pilih jam yang cocok untukmu
+vi Chọn giờ hợp với bạn
+
+@ Ce que tu recevras
+en What you’ll get
+es Lo que recibirás
+pt O que vais receber
+de Das bekommst du
+it Cosa riceverai
+nl Wat je krijgt
+pl Co dostaniesz
+ru Что ты получишь
+uk Що ти отримаєш
+tr Alacağın bildirim
+ar ما ستتلقاه
+hi आपको क्या मिलेगा
+bn আপনি যা পাবেন
+ur آپ کو کیا ملے گا
+zh 你将收到
+ja 届くお知らせ
+ko 받게 될 알림
+id Yang akan kamu terima
+vi Bạn sẽ nhận được
+
+@ Chaque jour à {heure}
+en Every day at {heure}
+es Cada día a las {heure}
+pt Todos os dias às {heure}
+de Jeden Tag um {heure}
+it Ogni giorno alle {heure}
+nl Elke dag om {heure}
+pl Codziennie o {heure}
+ru Каждый день в {heure}
+uk Щодня о {heure}
+tr Her gün {heure}
+ar كل يوم الساعة {heure}
+hi हर दिन {heure} बजे
+bn প্রতিদিন {heure}-এ
+ur ہر روز {heure} بجے
+zh 每天 {heure}
+ja 毎日 {heure}
+ko 매일 {heure}
+id Setiap hari pukul {heure}
+vi Mỗi ngày lúc {heure}
+
+@ Pas de rappel
+en No reminder
+es Sin recordatorio
+pt Sem lembrete
+de Keine Erinnerung
+it Nessun promemoria
+nl Geen herinnering
+pl Bez przypomnienia
+ru Без напоминания
+uk Без нагадування
+tr Hatırlatma yok
+ar بلا تذكير
+hi कोई रिमाइंडर नहीं
+bn কোনো রিমাইন্ডার নয়
+ur کوئی یاد دہانی نہیں
+zh 不提醒
+ja お知らせなし
+ko 알림 받지 않기
+id Tanpa pengingat
+vi Không nhắc
+
+@ Pas de rappel. Tu pourras en choisir un dans Réglages → Notifications.
+en No reminder. You can pick one later in Settings → Notifications.
+es Sin recordatorio. Podrás elegir uno en Ajustes → Notificaciones.
+pt Sem lembrete. Podes escolher um em Definições → Notificações.
+de Keine Erinnerung. Du kannst sie in Einstellungen → Benachrichtigungen wählen.
+it Nessun promemoria. Potrai sceglierne uno in Impostazioni → Notifiche.
+nl Geen herinnering. Je kunt er een kiezen in Instellingen → Meldingen.
+pl Bez przypomnienia. Możesz je wybrać w Ustawienia → Powiadomienia.
+ru Без напоминания. Его можно выбрать в Настройки → Уведомления.
+uk Без нагадування. Його можна вибрати в Налаштування → Сповіщення.
+tr Hatırlatma yok. Ayarlar → Bildirimler’den seçebilirsin.
+ar بلا تذكير. يمكنك اختياره لاحقًا من الإعدادات ← الإشعارات.
+hi कोई रिमाइंडर नहीं। बाद में सेटिंग्स → सूचनाएँ में चुन सकते हैं।
+bn কোনো রিমাইন্ডার নয়। পরে সেটিংস → বিজ্ঞপ্তি থেকে বেছে নিতে পারবেন।
+ur کوئی یاد دہانی نہیں۔ بعد میں ترتیبات ← اطلاعات میں چن سکتے ہیں۔
+zh 不提醒。之后可在“设置 → 通知”中选择。
+ja お知らせなし。あとで「設定 → 通知」から選べます。
+ko 알림 없음. 나중에 설정 → 알림에서 고를 수 있어요.
+id Tanpa pengingat. Kamu bisa memilihnya di Pengaturan → Notifikasi.
+vi Không nhắc. Bạn có thể chọn sau trong Cài đặt → Thông báo.
+
+@ C’est noté : rendez-vous chaque jour à {heure}.
+en Got it: see you every day at {heure}.
+es Anotado: nos vemos cada día a las {heure}.
+pt Combinado: até amanhã às {heure}, todos os dias.
+de Notiert: bis jeden Tag um {heure}.
+it Fatto: appuntamento ogni giorno alle {heure}.
+nl Genoteerd: elke dag om {heure}.
+pl Zapisane: widzimy się codziennie o {heure}.
+ru Готово: встречаемся каждый день в {heure}.
+uk Готово: зустрічаємося щодня о {heure}.
+tr Tamam: her gün {heure} buluşuyoruz.
+ar تم: موعدنا كل يوم الساعة {heure}.
+hi हो गया: हर दिन {heure} बजे मिलते हैं।
+bn হয়ে গেছে: প্রতিদিন {heure}-এ দেখা হবে।
+ur ہو گیا: ہر روز {heure} بجے ملاقات ہوگی۔
+zh 好的：每天 {heure} 见。
+ja 了解：毎日 {heure} にお知らせします。
+ko 좋아요: 매일 {heure}에 만나요.
+id Siap: sampai jumpa setiap hari pukul {heure}.
+vi Đã ghi nhận: hẹn bạn mỗi ngày lúc {heure}.
+
+@ Les notifications sont bloquées : autorise-les dans les réglages du téléphone.
+en Notifications are blocked: allow them in your phone’s settings.
+es Las notificaciones están bloqueadas: actívalas en los ajustes del teléfono.
+pt As notificações estão bloqueadas: autoriza-as nas definições do telemóvel.
+de Benachrichtigungen sind blockiert: Erlaube sie in den Handy-Einstellungen.
+it Le notifiche sono bloccate: consentile nelle impostazioni del telefono.
+nl Meldingen zijn geblokkeerd: sta ze toe in de instellingen van je telefoon.
+pl Powiadomienia są zablokowane: zezwól na nie w ustawieniach telefonu.
+ru Уведомления заблокированы: разреши их в настройках телефона.
+uk Сповіщення заблоковано: дозволь їх у налаштуваннях телефона.
+tr Bildirimler engelli: telefon ayarlarından izin ver.
+ar الإشعارات محظورة: اسمح بها من إعدادات الهاتف.
+hi सूचनाएँ बंद हैं: फ़ोन की सेटिंग्स में इन्हें चालू करें।
+bn বিজ্ঞপ্তি বন্ধ আছে: ফোনের সেটিংসে চালু করুন।
+ur اطلاعات بند ہیں: فون کی ترتیبات میں اجازت دیں۔
+zh 通知已被关闭：请在手机设置中允许。
+ja 通知がオフです。スマホの設定で許可してください。
+ko 알림이 꺼져 있어요: 휴대폰 설정에서 허용해 주세요.
+id Notifikasi diblokir: izinkan di pengaturan ponsel.
+vi Thông báo đang bị chặn: hãy cho phép trong cài đặt điện thoại.
+
+@ Ton rendez-vous science
+en Your science break
+es Tu cita con la ciencia
+pt O teu encontro com a ciência
+de Deine Wissenschafts-Pause
+it Il tuo appuntamento con la scienza
+nl Jouw wetenschapsmoment
+pl Twoje spotkanie z nauką
+ru Твоя встреча с наукой
+uk Твоя зустріч із наукою
+tr Bilim buluşman
+ar موعدك مع العلم
+hi आपका विज्ञान का समय
+bn আপনার বিজ্ঞানের সময়
+ur آپ کا سائنس کا وقت
+zh 你的科学时间
+ja あなたの科学タイム
+ko 나의 과학 시간
+id Waktu sainsmu
+vi Giờ khoa học của bạn
+
+@ À quelle heure veux-tu tes 3 découvertes du jour ?
+en What time would you like your 3 discoveries of the day?
+es ¿A qué hora quieres tus 3 descubrimientos del día?
+pt A que horas queres as tuas 3 descobertas do dia?
+de Um wie viel Uhr möchtest du deine 3 Entdeckungen des Tages?
+it A che ora vuoi le tue 3 scoperte del giorno?
+nl Hoe laat wil je je 3 ontdekkingen van de dag?
+pl O której chcesz dostawać 3 odkrycia dnia?
+ru Во сколько присылать 3 открытия дня?
+uk О котрій надсилати 3 відкриття дня?
+tr Günün 3 keşfini saat kaçta istersin?
+ar في أي ساعة تريد اكتشافاتك الثلاثة لليوم؟
+hi दिन की 3 खोजें किस समय चाहिए?
+bn দিনের ৩টি আবিষ্কার কখন চান?
+ur دن کی 3 دریافتیں کس وقت چاہییں؟
+zh 你想几点收到当天的 3 项发现？
+ja 今日の3つの発見、何時に届けましょう？
+ko 오늘의 발견 3가지, 몇 시에 받을까요?
+id Jam berapa kamu mau 3 penemuan hari ini?
+vi Bạn muốn nhận 3 khám phá trong ngày lúc mấy giờ?
+
+@ Tes 3 découvertes du jour sont prêtes
+en Your 3 discoveries of the day are ready
+es Tus 3 descubrimientos del día están listos
+pt As tuas 3 descobertas do dia estão prontas
+de Deine 3 Entdeckungen des Tages sind da
+it Le tue 3 scoperte del giorno sono pronte
+nl Je 3 ontdekkingen van de dag staan klaar
+pl Twoje 3 odkrycia dnia są gotowe
+ru Твои 3 открытия дня готовы
+uk Твої 3 відкриття дня готові
+tr Günün 3 keşfi hazır
+ar اكتشافاتك الثلاثة لليوم جاهزة
+hi आज की आपकी 3 खोजें तैयार हैं
+bn আজকের ৩টি আবিষ্কার তৈরি
+ur آج کی آپ کی 3 دریافتیں تیار ہیں
+zh 今天的 3 项发现已备好
+ja 今日の3つの発見が届きました
+ko 오늘의 발견 3가지가 준비됐어요
+id 3 penemuan hari ini sudah siap
+vi 3 khám phá hôm nay đã sẵn sàng
+
+@ Deux minutes pour savoir ce qui a vraiment avancé.
+en Two minutes to find out what really moved forward.
+es Dos minutos para saber qué ha avanzado de verdad.
+pt Dois minutos para saber o que avançou mesmo.
+de Zwei Minuten, um zu wissen, was wirklich vorangeht.
+it Due minuti per sapere cosa è davvero avanzato.
+nl Twee minuten om te weten wat er echt vooruitging.
+pl Dwie minuty, by wiedzieć, co naprawdę się zmieniło.
+ru Две минуты, чтобы узнать, что действительно продвинулось.
+uk Дві хвилини, щоб дізнатися, що справді просунулося.
+tr Gerçekten neyin ilerlediğini öğrenmek için iki dakika.
+ar دقيقتان لتعرف ما الذي تقدّم فعلًا.
+hi दो मिनट में जानिए असल में क्या आगे बढ़ा।
+bn দুই মিনিটে জানুন আসলে কী এগোল।
+ur دو منٹ میں جانیں کہ واقعی کیا آگے بڑھا۔
+zh 两分钟，看看真正有了哪些进展。
+ja 2分で、本当に進んだことがわかります。
+ko 2분이면 정말 무엇이 발전했는지 알 수 있어요.
+id Dua menit untuk tahu apa yang benar-benar maju.
+vi Hai phút để biết điều gì thật sự tiến bộ.
+
+@ C’est l’heure de ta dose de science
+en Time for your dose of science
+es Es la hora de tu dosis de ciencia
+pt É hora da tua dose de ciência
+de Zeit für deine Portion Wissenschaft
+it È l’ora della tua dose di scienza
+nl Tijd voor je dosis wetenschap
+pl Czas na twoją dawkę nauki
+ru Время для твоей дозы науки
+uk Час для твоєї дози науки
+tr Bilim dozunun vakti geldi
+ar حان وقت جرعتك من العلم
+hi विज्ञान की खुराक का समय
+bn বিজ্ঞানের ডোজের সময় হলো
+ur سائنس کی خوراک کا وقت
+zh 来点科学的时间到了
+ja 科学のひとときの時間です
+ko 과학 한 스푼의 시간이에요
+id Saatnya dosis sainsmu
+vi Đến giờ liều khoa học của bạn
+
+@ Les avancées les plus importantes du jour t’attendent.
+en Today’s most important breakthroughs are waiting for you.
+es Los avances más importantes del día te esperan.
+pt Os avanços mais importantes do dia esperam por ti.
+de Die wichtigsten Fortschritte des Tages warten auf dich.
+it I progressi più importanti del giorno ti aspettano.
+nl De belangrijkste doorbraken van vandaag wachten op je.
+pl Czekają na ciebie najważniejsze postępy dnia.
+ru Тебя ждут самые важные достижения дня.
+uk На тебе чекають найважливіші досягнення дня.
+tr Günün en önemli gelişmeleri seni bekliyor.
+ar أهم تقدّمات اليوم في انتظارك.
+hi आज की सबसे अहम प्रगति आपका इंतज़ार कर रही है।
+bn আজকের সবচেয়ে গুরুত্বপূর্ণ অগ্রগতি আপনার অপেক্ষায়।
+ur آج کی سب سے اہم پیش رفت آپ کی منتظر ہے۔
+zh 今天最重要的进展正等着你。
+ja 今日いちばん大事な進歩が待っています。
+ko 오늘 가장 중요한 발전들이 기다리고 있어요.
+id Kemajuan terpenting hari ini menunggumu.
+vi Những tiến bộ quan trọng nhất hôm nay đang chờ bạn.
+
+@ Quoi de neuf dans la science ?
+en What’s new in science?
+es ¿Qué hay de nuevo en la ciencia?
+pt O que há de novo na ciência?
+de Was gibt’s Neues in der Wissenschaft?
+it Che novità ci sono nella scienza?
+nl Wat is er nieuw in de wetenschap?
+pl Co nowego w nauce?
+ru Что нового в науке?
+uk Що нового в науці?
+tr Bilimde neler yeni?
+ar ما الجديد في العلم؟
+hi विज्ञान में नया क्या है?
+bn বিজ্ঞানে নতুন কী?
+ur سائنس میں نیا کیا ہے؟
+zh 科学界有什么新鲜事？
+ja 科学の世界で何が新しい？
+ko 과학계엔 무슨 새 소식이 있을까요?
+id Apa yang baru di dunia sains?
+vi Khoa học có gì mới?
+
+@ Tes 3 du jour sont prêtes, triées par importance.
+en Your 3 of the day are ready, sorted by importance.
+es Tus 3 del día están listos, ordenados por importancia.
+pt As tuas 3 do dia estão prontas, por ordem de importância.
+de Deine 3 des Tages sind da, nach Wichtigkeit sortiert.
+it Le tue 3 del giorno sono pronte, in ordine di importanza.
+nl Je 3 van de dag staan klaar, op belangrijkheid gesorteerd.
+pl Twoje 3 dnia są gotowe, ułożone według ważności.
+ru Твои 3 дня готовы, по важности.
+uk Твої 3 дня готові, за важливістю.
+tr Günün 3’ü hazır, önem sırasına göre.
+ar ثلاثيتك لليوم جاهزة، مرتّبة حسب الأهمية.
+hi आज की 3 तैयार हैं, अहमियत के क्रम में।
+bn আজকের ৩টি তৈরি, গুরুত্ব অনুযায়ী সাজানো।
+ur آج کی 3 تیار ہیں، اہمیت کے لحاظ سے۔
+zh 今日 3 选已备好，按重要性排序。
+ja 今日の3つ、重要度順にそろいました。
+ko 오늘의 3가지가 중요도 순으로 준비됐어요.
+id 3 pilihan hari ini siap, diurutkan menurut pentingnya.
+vi 3 tin hôm nay đã sẵn sàng, xếp theo mức quan trọng.
+
+@ Trois découvertes et le jeu du jour t’attendent.
+en Three discoveries and today’s game are waiting for you.
+es Tres descubrimientos y el juego del día te esperan.
+pt Três descobertas e o jogo do dia esperam por ti.
+de Drei Entdeckungen und das Spiel des Tages warten auf dich.
+it Tre scoperte e il gioco del giorno ti aspettano.
+nl Drie ontdekkingen en het spel van de dag wachten op je.
+pl Czekają trzy odkrycia i gra dnia.
+ru Тебя ждут три открытия и игра дня.
+uk На тебе чекають три відкриття і гра дня.
+tr Üç keşif ve günün oyunu seni bekliyor.
+ar ثلاثة اكتشافات ولعبة اليوم في انتظارك.
+hi तीन खोजें और आज का खेल आपका इंतज़ार कर रहे हैं।
+bn তিনটি আবিষ্কার আর আজকের খেলা আপনার অপেক্ষায়।
+ur تین دریافتیں اور آج کا کھیل آپ کے منتظر ہیں۔
+zh 三项发现和今日小游戏正等着你。
+ja 3つの発見と今日のゲームが待っています。
+ko 발견 3가지와 오늘의 게임이 기다리고 있어요.
+id Tiga penemuan dan permainan hari ini menunggumu.
+vi Ba khám phá và trò chơi hôm nay đang chờ bạn.
+
+@ Une minute de science ?
+en A minute of science?
+es ¿Un minuto de ciencia?
+pt Um minuto de ciência?
+de Eine Minute Wissenschaft?
+it Un minuto di scienza?
+nl Een minuutje wetenschap?
+pl Minuta nauki?
+ru Минутка науки?
+uk Хвилинка науки?
+tr Bir dakika bilim?
+ar دقيقة من العلم؟
+hi एक मिनट विज्ञान?
+bn এক মিনিট বিজ্ঞান?
+ur ایک منٹ سائنس؟
+zh 来一分钟科学？
+ja 1分だけ科学はいかが？
+ko 1분 과학 어때요?
+id Semenit sains?
+vi Một phút khoa học nhé?
+
+@ Les 3 découvertes du jour, expliquées simplement.
+en The 3 discoveries of the day, explained simply.
+es Los 3 descubrimientos del día, explicados con sencillez.
+pt As 3 descobertas do dia, explicadas de forma simples.
+de Die 3 Entdeckungen des Tages, einfach erklärt.
+it Le 3 scoperte del giorno, spiegate in modo semplice.
+nl De 3 ontdekkingen van de dag, eenvoudig uitgelegd.
+pl 3 odkrycia dnia, prosto wyjaśnione.
+ru 3 открытия дня простыми словами.
+uk 3 відкриття дня простими словами.
+tr Günün 3 keşfi, sade bir dille.
+ar اكتشافات اليوم الثلاثة، مشروحة ببساطة.
+hi दिन की 3 खोजें, आसान भाषा में।
+bn দিনের ৩টি আবিষ্কার, সহজ ভাষায়।
+ur دن کی 3 دریافتیں، آسان زبان میں۔
+zh 当天 3 项发现，简单讲明白。
+ja 今日の3つの発見を、やさしく解説。
+ko 오늘의 발견 3가지, 쉽게 풀어 드려요.
+id 3 penemuan hari ini, dijelaskan dengan sederhana.
+vi 3 khám phá trong ngày, giải thích dễ hiểu.

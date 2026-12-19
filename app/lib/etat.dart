@@ -103,15 +103,29 @@ class EtatApp extends ChangeNotifier {
           for (final x in rub)
             if (rubriquesParDefaut.any((r) => r.$1 == x.split(':').first)) (x.split(':').first, x.endsWith(':1')),
         ];
-        // Rubrique ajoutée dans une version plus récente : à la fin, avec son état par défaut.
-        for (final r in rubriquesParDefaut) {
-          if (!lues.any((x) => x.$1 == r.$1)) lues.add(r);
+        // Rubrique ajoutée dans une version plus récente : à sa place par défaut (juste après la
+        // rubrique qui la précède dans rubriquesParDefaut, ou en tête), avec son état par défaut.
+        // 19/12 : « Les 3 du jour » arrive ainsi en premier, même pour qui a déjà changé l'ordre.
+        for (var i = 0; i < rubriquesParDefaut.length; i++) {
+          final r = rubriquesParDefaut[i];
+          if (lues.any((x) => x.$1 == r.$1)) continue;
+          var pos = 0;
+          for (var j = i - 1; j >= 0; j--) {
+            final k = lues.indexWhere((x) => x.$1 == rubriquesParDefaut[j].$1);
+            if (k >= 0) {
+              pos = k + 1;
+              break;
+            }
+          }
+          lues.insert(pos, r);
         }
         rubriques = lues;
         // 22/11 (maquette 108 A) : si l'ordre n'a jamais été changé, passer au nouvel ordre par
         // défaut, une seule fois. « À venir » s'active seulement si personne ne l'avait touché.
         if (p.getBool('ordre_accueil_108') != true) {
-          if ([for (final r in rubriques) r.$1].join(',') == ancienOrdreRubriques.join(',')) {
+          // (Les rubriques plus récentes que cet ancien ordre sont ignorées dans la comparaison.)
+          if ([for (final r in rubriques) if (ancienOrdreRubriques.contains(r.$1)) r.$1].join(',') ==
+              ancienOrdreRubriques.join(',')) {
             final avenirTouche = rubriques.any((r) => r.$1 == 'avenir' && r.$2);
             rubriques = [
               for (final (c, on) in rubriquesParDefaut)

@@ -15,6 +15,14 @@ import 'a_venir.dart';
 import 'carte.dart';
 import 'detail.dart';
 import 'etat.dart';
+import 'fidelite/habitude.dart';
+import 'fidelite/journal.dart';
+import 'fidelite/ecran_rendez_vous.dart';
+import 'fidelite/parcours.dart';
+import 'fidelite/rendez_vous.dart';
+import 'fidelite/serie.dart';
+import 'fidelite/trois_du_jour.dart';
+import 'fidelite/jeux/ecran_jeux.dart';
 import 'fils.dart';
 import 'langues.dart';
 import 'modele.dart';
@@ -141,7 +149,7 @@ class _EcranMagazineState extends State<EcranMagazine> {
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: Listenable.merge([etat, filsAvancees]),
+      listenable: Listenable.merge([etat, filsAvancees, rendezVous]),
       builder: (context, _) {
         final chargee = filsAvancees.fils.containsKey(_fil);
         Widget corps;
@@ -194,28 +202,44 @@ class _EcranMagazineState extends State<EcranMagazine> {
     final tout = filsAvancees.visibles(_fil);
     final res = <Widget>[];
     var pubPlacee = false;
+    var rubriquesComptees = 0;
+    // Rendez-vous quotidien : une seule fois, pour les personnes installées avant (19/12). Placée juste
+    // après « Les 3 du jour » (dont elle parle) pour que la rubrique reste la première chose vue.
+    var carteRdvPlacee = _carteNotif || !rendezVous.carteDue;
     for (final (code, active) in etat.rubriques) {
       if (!active) continue;
       final w = switch (code) {
+        'trois' => (troisDuJour()?.fiches.isNotEmpty ?? false) ? const RubriqueTroisDuJour() : null, // 19/12/2026
         'une' => _rubriqueUne(context, tout),
         'nouveau' => _rubriqueNouveau(context, tout),
         'top' => _rubriqueTop(context, tout),
         'domaines' => _rubriqueDomaines(context, tout),
         'suivis' => _rubriqueSuivis(context, tout),
+        'jeux' => RubriqueJeux(titre: (t, action, onAction) => _TitreRubrique(titre: t, action: action, onAction: onAction)),
         'avenir' => rubriqueAVenir(context, _fil, () => setState(() => _fil = 'avenir'),
             (t, action, onAction) => _TitreRubrique(titre: t, action: action, onAction: onAction)),
         _ => null,
       };
+      if (w != null && !carteRdvPlacee && code != 'trois') {
+        res.add(const CarteRendezVous());
+        carteRdvPlacee = true;
+      }
       if (w != null) res.add(Padding(padding: const EdgeInsets.only(bottom: 22), child: w));
+      if (w != null && !carteRdvPlacee) {
+        res.add(const CarteRendezVous());
+        carteRdvPlacee = true;
+      }
       // Bloc d'annonce de l'accueil : après la 2e rubrique affichée (22/11). Ordre par défaut :
       // À la une, Mes domaines suivis, annonce, Nouveau pour vous ; sans bulles : après Nouveau.
-      if (w != null && !pubPlacee && res.length == 2) {
+      // (« Les 3 du jour », petite et en tête, ne compte pas : 19/12.)
+      if (w != null && code != 'trois') rubriquesComptees++;
+      if (w != null && !pubPlacee && rubriquesComptees == 2) {
         res.add(const BlocPub(accueil: true));
         pubPlacee = true;
       }
     }
     // Une seule rubrique affichée : l'annonce vient après elle (jamais en tête).
-    if (!pubPlacee && res.isNotEmpty) res.add(const BlocPub(accueil: true));
+    if (!pubPlacee && rubriquesComptees > 0) res.add(const BlocPub(accueil: true));
     if (res.isEmpty) {
       res.add(Padding(
         padding: const EdgeInsets.only(top: 60),
@@ -508,6 +532,18 @@ class _EnTete extends StatelessWidget {
               padding: const EdgeInsets.only(right: 6),
               child: SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: p.texteDiscret)),
             ),
+          // Pastille de série (flamme + nombre) → « Mon parcours » ; cachée si la série est à 0 (19/12).
+          ListenableBuilder(
+            listenable: Listenable.merge([habitude, journal]),
+            builder: (context, _) {
+              final s = habitude.serie;
+              if (s.serie == 0) return const SizedBox.shrink();
+              return Padding(
+                padding: const EdgeInsets.only(right: 2),
+                child: PastilleSerie(serie: s, onTap: () => ouvrirParcours(context)),
+              );
+            },
+          ),
           IconButton(
             tooltip: tr('Rechercher'),
             icon: Icon(Icons.search_rounded, color: p.texte),
@@ -1452,7 +1488,9 @@ class EcranAnneeMag extends StatelessWidget {
 // ------------------------------------------------------------------ personnaliser
 
 const Map<String, (String, String)> _nomsRubriques = {
+  'trois': ('Les 3 du jour', 'Trois découvertes choisies pour toi chaque jour'),
   'une': ('À la une', 'La plus grande avancée du jour'),
+  'jeux': ('Le jeu du jour', 'Le Juste Chiffre et un quiz'),
   'nouveau': ('À découvrir', 'Les nouveautés des domaines que vous ne suivez pas'),   // ex-« Nouveau pour vous » (25/11)
   'top': ('Le top de la semaine', 'Les 3 plus importantes'),
   'domaines': ('Ce mois-ci par domaine', 'Les tuiles de couleur'),
@@ -1471,7 +1509,8 @@ void ouvrirPersonnalisation(BuildContext context) {
     backgroundColor: p.carte,
     builder: (context) => StatefulBuilder(
       builder: (context, majFeuille) => SafeArea(
-        child: Padding(
+        // 19/12 : plus de rubriques (3 du jour, jeu du jour) → la feuille défile sur les petits écrans.
+        child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             Text(tr('Personnaliser l’accueil'),
@@ -1480,11 +1519,11 @@ void ouvrirPersonnalisation(BuildContext context) {
             Text(tr('Glisser ≡ pour changer l’ordre des rubriques.'),
                 style: police(policeTexte, taille: 13, couleur: p.texteDiscret)),
             const SizedBox(height: 8),
-            SizedBox(
-              height: 72.0 * liste.length,
+            // Flexible + shrinkWrap (18/12) : la liste défile si l'écran est trop petit pour toutes les rubriques.
+            Flexible(
               child: ReorderableListView(
                 buildDefaultDragHandles: false,
-                physics: const NeverScrollableScrollPhysics(),
+                shrinkWrap: true,
                 onReorder: (de, vers) => majFeuille(() {
                   if (vers > de) vers -= 1;
                   final x = liste.removeAt(de);

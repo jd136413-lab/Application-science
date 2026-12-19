@@ -45,6 +45,12 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
 
 ## Dernières nouvelles
 
+- 19/12 (23 h 30) : **fidélisation** (choix de Maxime du 18/12 : planches 116, 118, 121, 122, 123, 124, 126, 129, 132)
+  fusionnée sur `main` et compilée à sa demande : Les 3 du jour, série + Nova + Mon parcours, tableau périodique
+  au long cours, jeux du jour (Juste Chiffre 200 questions, quiz « Ce jour-là » 366 jours), partage en image,
+  rendez-vous quotidien, réactions discrètes, 3 widgets Android réglables. Détail : `08-fidelisation.md`.
+  Ancienne version : branche `sauvegarde/avant-fidelisation-18-12`. À vérifier sur téléphone : notification du
+  rendez-vous, widgets posés, partage vers WhatsApp/Instagram.
 - 16/12 (matin) : suivi qualité : 4 fiches vérifiées, 23 corrections (dont un titre faux « petite souris » pour une
   musaraigne) ; la relecture des titres garde désormais le titre d'origine si sa version « simplifiée » garde les mêmes
   noms propres (`agent/titres.py`). La base Supabase est bloquée par le réseau de la session de suivi : lecture via le

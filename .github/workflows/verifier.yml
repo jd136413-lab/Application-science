@@ -55,3 +55,40 @@ jobs:
           print(f"::notice title=Analyse::{erreurs} erreur(s)")
           sys.exit(1 if erreurs else 0)
           PY
+
+  # 19/12/2026 (widgets de l'écran d'accueil) : compilation Android D'ESSAI, sans signature,
+  # sans secrets, sans rien publier (ni Releases, ni Pages, ni Google Play). Reprend
+  # exactement l'étape « Compléter le projet » de app.yml pour vérifier le code Kotlin
+  # et le manifeste avant de toucher à main. Gratuit, ~10 min.
+  android-essai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.47.9
+          cache: true
+      - name: Compléter le projet comme app.yml
+        working-directory: app
+        run: |
+          python3 - <<'PY'
+          import yaml
+          w = yaml.safe_load(open("../.github/workflows/app.yml", encoding="utf-8"))
+          etapes = w["jobs"]["compiler"]["steps"]
+          s = next(e for e in etapes if e.get("name", "").startswith("Compléter le projet"))
+          open("/tmp/completer.sh", "w", encoding="utf-8").write(s["run"])
+          PY
+          bash -e /tmp/completer.sh
+      - name: Compiler un APK d'essai (debug, non publié)
+        working-directory: app
+        run: |
+          flutter pub get
+          flutter build apk --debug --dart-define=SUPABASE_URL=https://essai.invalid --dart-define=SUPABASE_KEY=essai
+          ls -la build/app/outputs/flutter-apk/
+          grep -c "AppWidgetProvider\|appwidget" android/app/src/main/AndroidManifest.xml || true

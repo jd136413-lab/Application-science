@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textes des widgets dans la liste « Widgets » du téléphone et dans les aperçus (anglais par défaut,
+     français dans values-fr). Les textes affichés une fois le widget posé viennent de l'appli (20 langues). -->
+<resources>
+    <string name="nw_nom_une">Top story</string>
+    <string name="nw_nom_trois">Today\'s 3</string>
+    <string name="nw_nom_jeu">Daily game</string>
+    <string name="nw_nom_avenir">Coming up</string>
+    <string name="nw_desc_une">The most important discovery of the day, with its picture and stars.</string>
+    <string name="nw_desc_trois">Your 3 picks of the day, from 0/3 to 3/3.</string>
+    <string name="nw_desc_jeu">Guess the Number and the On this day quiz: to play or done, and your streak.</string>
+    <string name="nw_desc_avenir">Countdown to the next science and tech events.</string>
+    <string name="nw_ex_titre">A lossless current at almost 0 °C</string>
+    <string name="nw_ex_famille">Physics &amp; chemistry</string>
+    <string name="nw_ex_source">Nature</string>
+    <string name="nw_ex_trois_1">Superconductivity under pressure</string>
+    <string name="nw_ex_trois_2">A new exoplanet in the habitable zone</string>
+    <string name="nw_ex_trois_3">A battery that charges in 5 minutes</string>
+    <string name="nw_ex_suivante">Next: a new exoplanet in the habitable zone</string>
+    <string name="nw_ex_chiffre">Guess the Number</string>
+    <string name="nw_ex_quiz">On this day</string>
+    <string name="nw_ex_a_jouer">To play</string>
+    <string name="nw_ex_fait">Done ✓</string>
+    <string name="nw_ex_question">How far away is the Moon, in km?</string>
+    <string name="nw_ex_compte">3 d</string>
+    <string name="nw_ex_evenement">Starship test flight</string>
+    <string name="nw_ex_date">Sun 22 Dec</string>
+    <string name="nw_vide">Open NovaSTEM once to fill this widget.</string>
+</resources>

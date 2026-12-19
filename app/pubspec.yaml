@@ -33,9 +33,13 @@ dependencies:
   # Publicités (AdMob + consentement RGPD) et achat « Retirer les annonces » (07/11/2026)
   google_mobile_ads: any
   in_app_purchase: any
+  home_widget: ^0.10.0           # widgets de l'écran d'accueil Android (19/12/2026)
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/jeux/   # questions du « jeu du jour » (Juste Chiffre, Ce jour-là), 18/12/2026
+    - assets/icone/icone.png   # logo dans l'aperçu des widgets de l'écran d'accueil (19/12/2026)
 
 # ---------------------------------------------------------------------------
 # Phase 8 — icône et écran de démarrage (générés à chaque compilation)
@@ -43,6 +47,8 @@ flutter:
 # en gardant exactement les mêmes noms de fichiers.
 # ---------------------------------------------------------------------------
 dev_dependencies:
+  flutter_test:          # tests unitaires (app/test/), 18/12/2026
+    sdk: flutter
   flutter_launcher_icons: ^0.14.3
   flutter_native_splash: ^2.4.4
 

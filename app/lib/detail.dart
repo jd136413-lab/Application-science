@@ -1,13 +1,14 @@
 // Écran de détail d'une avancée.
 
 import 'package:flutter/material.dart';
-import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'admin_suppression.dart';
 import 'carte.dart';
 import 'echelle_importance.dart';
 import 'etat.dart';
+import 'fidelite/partage_image.dart';
+import 'fidelite/reactions.dart';
 import 'fils.dart' show filsAvancees;
 import 'langues.dart';
 import 'modele.dart';
@@ -109,11 +110,8 @@ class EcranDetail extends StatelessWidget {
 
     // Bouton Partager sur la fiche ouverte (11/12, étude « canaux » : la boucle de partage est le canal
     // gratuit le plus rentable ; avant, il n'existait que dans le menu de l'appui long sur une carte).
-    Widget partager() => boutonRond(Icons.share_outlined, tr('Partager'), () async {
-          final r = await SharePlus.instance.share(ShareParams(
-              text: '${texteDansLaLangue(avancee.titre)}\n${lienPartage(avancee.id)}\n\n${tr('Découvert sur NovaSTEM')}'));
-          if (r.status == ShareResultStatus.success) stat('partage', a: avancee, valeur: 'fiche');
-        });
+    // 19/12 (planche 116) : il ouvre le choix « Image » (carte dessinée sur le téléphone) / « Lien ».
+    Widget partager() => boutonRond(Icons.share_outlined, tr('Partager'), () => ouvrirPartage(context, avancee));
 
     final contenu = Padding(
       padding: const EdgeInsets.fromLTRB(24, 20, 24, 24),
@@ -133,7 +131,10 @@ class EcranDetail extends StatelessWidget {
           const SizedBox(height: 18),
           BoutonVideo(lien: avancee.video!, titre: avancee.videoTitre),
         ],
-        const SizedBox(height: 18),
+        // Réactions discrètes (planche 126, 19/12) : après le contenu, avant les sources.
+        const SizedBox(height: 26),
+        LigneReactions(avancee: avancee),
+        const SizedBox(height: 22),
         BlocSources(source: avancee.source, lien: avancee.lien, autres: avancee.autresSources, avancee: avancee),
       ]),
     );

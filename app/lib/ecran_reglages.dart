@@ -8,6 +8,8 @@ import 'echelle_importance.dart';
 import 'ecran_notifications.dart';
 import 'boite_idees.dart';
 import 'etat.dart';
+import 'fidelite/ecran_rendez_vous.dart';
+import 'fidelite/ecran_widgets.dart';
 import 'langues.dart';
 import 'memoire.dart';
 import 'notifications.dart';
@@ -101,6 +103,8 @@ class EcranReglages extends StatelessWidget {
                 Icon(Icons.chevron_right_rounded, color: p.texte),
               ]),
             ),
+            const LigneRendezVousReglages(), // rendez-vous quotidien (planche 118, 19/12)
+            const LigneWidgetsReglages(), // widgets de l'écran d'accueil Android (planche 123, 19/12)
             titreSection('Langue'),
             bloc(
               onTap: () => Navigator.of(context).push(

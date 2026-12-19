@@ -21,6 +21,16 @@ Future<bool> programmerRappel({
 
 Future<void> annulerRappel(int id) async {}
 
+Future<bool> programmerRendezVous({
+  required int id,
+  required DateTime quand,
+  required String titre,
+  required String texte,
+}) async =>
+    false;
+
+Future<bool?> notificationsAutorisees() async => null;
+
 int idRappelEvenement(String id) => 0;
 
 Future<void> abonnerEvenement(String id) async {}

@@ -1,0 +1,2293 @@
+# Traductions de la partie « habitude » de la fidélisation (19/12/2026) :
+# 3 du jour, série et Nova, Mon parcours, tableau périodique des découvertes.
+# Même format que interface.txt. Les noms des éléments sont en français et en anglais
+# dans lib/fidelite/elements.dart (les autres langues affichent l’anglais).
+
+@ {nom} maîtrisé
+en {nom} mastered
+es {nom} dominado
+pt {nom} dominado
+de {nom} gemeistert
+it {nom} padroneggiato
+nl {nom} beheerst
+pl {nom} opanowany
+ru {nom} освоен
+uk {nom} освоєно
+tr {nom} ustalaşıldı
+ar تم إتقان {nom}
+hi {nom} में महारत
+bn {nom} আয়ত্ত হয়েছে
+ur {nom} پر عبور
+zh 已掌握{nom}
+ja {nom}をマスター
+ko {nom} 마스터
+id {nom} dikuasai
+vi Đã thành thạo {nom}
+
+@ Nouvel élément : {nom}
+en New element: {nom}
+es Nuevo elemento: {nom}
+pt Novo elemento: {nom}
+de Neues Element: {nom}
+it Nuovo elemento: {nom}
+nl Nieuw element: {nom}
+pl Nowy pierwiastek: {nom}
+ru Новый элемент: {nom}
+uk Новий елемент: {nom}
+tr Yeni element: {nom}
+ar عنصر جديد: {nom}
+hi नया तत्व: {nom}
+bn নতুন মৌল: {nom}
+ur نیا عنصر: {nom}
+zh 新元素：{nom}
+ja 新しい元素：{nom}
+ko 새 원소: {nom}
+id Unsur baru: {nom}
+vi Nguyên tố mới: {nom}
+
+@ Et {n} autres progrès dans ton tableau
+en And {n} more steps forward in your table
+es Y {n} avances más en tu tabla
+pt E mais {n} avanços na sua tabela
+de Und {n} weitere Fortschritte in deiner Tabelle
+it E altri {n} progressi nella tua tavola
+nl En nog {n} stappen vooruit in je tabel
+pl I jeszcze {n} postępy w twojej tablicy
+ru И ещё {n} шагов вперёд в твоей таблице
+uk І ще {n} кроків уперед у твоїй таблиці
+tr Ve tablonda {n} ilerleme daha
+ar و{n} تقدمات أخرى في جدولك
+hi और आपकी तालिका में {n} और प्रगति
+bn আর তোমার সারণিতে আরও {n}টি অগ্রগতি
+ur اور آپ کی جدول میں {n} مزید پیش رفت
+zh 你的周期表还有 {n} 项进展
+ja さらに表で {n} 件の進歩
+ko 표에서 {n}개의 진전이 더 있어요
+id Dan {n} kemajuan lain di tabelmu
+vi Và thêm {n} tiến bộ trong bảng của bạn
+
+@ {n} éléments sur 118 dans ton tableau
+en {n} of 118 elements in your table
+es {n} de 118 elementos en tu tabla
+pt {n} de 118 elementos na sua tabela
+de {n} von 118 Elementen in deiner Tabelle
+it {n} elementi su 118 nella tua tavola
+nl {n} van de 118 elementen in je tabel
+pl {n} z 118 pierwiastków w twojej tablicy
+ru {n} из 118 элементов в твоей таблице
+uk {n} із 118 елементів у твоїй таблиці
+tr Tablonda 118 elementten {n} tanesi
+ar {n} من 118 عنصرًا في جدولك
+hi आपकी तालिका में 118 में से {n} तत्व
+bn তোমার সারণিতে 118টির মধ্যে {n}টি মৌল
+ur آپ کی جدول میں 118 میں سے {n} عناصر
+zh 你的周期表：{n}/118 个元素
+ja 表の元素 {n}/118
+ko 표의 원소 {n}/118
+id {n} dari 118 unsur di tabelmu
+vi {n}/118 nguyên tố trong bảng của bạn
+
+@ {n} jours d’affilée !
+en {n} days in a row!
+es ¡{n} días seguidos!
+pt {n} dias seguidos!
+de {n} Tage am Stück!
+it {n} giorni di fila!
+nl {n} dagen op rij!
+pl {n} dni z rzędu!
+ru {n} дней подряд!
+uk {n} днів поспіль!
+tr Üst üste {n} gün!
+ar {n} أيام متتالية!
+hi लगातार {n} दिन!
+bn টানা {n} দিন!
+ur لگاتار {n} دن!
+zh 连续 {n} 天！
+ja {n}日連続！
+ko {n}일 연속!
+id {n} hari berturut-turut!
+vi {n} ngày liên tiếp!
+
+@ Nova est fière de ta curiosité.
+en Nova is proud of your curiosity.
+es Nova está orgullosa de tu curiosidad.
+pt A Nova está orgulhosa da sua curiosidade.
+de Nova ist stolz auf deine Neugier.
+it Nova è fiera della tua curiosità.
+nl Nova is trots op je nieuwsgierigheid.
+pl Nova jest dumna z twojej ciekawości.
+ru Нова гордится твоим любопытством.
+uk Нова пишається твоєю допитливістю.
+tr Nova merakınla gurur duyuyor.
+ar نوفا فخورة بفضولك.
+hi नोवा को आपकी जिज्ञासा पर गर्व है।
+bn নোভা তোমার কৌতূহলে গর্বিত।
+ur نووا کو آپ کے تجسس پر فخر ہے۔
+zh Nova 为你的好奇心感到骄傲。
+ja Novaはあなたの好奇心を誇りに思っています。
+ko Nova는 당신의 호기심이 자랑스러워요.
+id Nova bangga dengan rasa ingin tahumu.
+vi Nova tự hào về sự tò mò của bạn.
+
+@ Série : {n} jours. Ouvrir Mon parcours
+en Streak: {n} days. Open My journey
+es Racha: {n} días. Abrir Mi recorrido
+pt Sequência: {n} dias. Abrir Meu percurso
+de Serie: {n} Tage. Mein Weg öffnen
+it Serie: {n} giorni. Apri Il mio percorso
+nl Reeks: {n} dagen. Mijn traject openen
+pl Seria: {n} dni. Otwórz Moją drogę
+ru Серия: {n} дней. Открыть «Мой путь»
+uk Серія: {n} днів. Відкрити «Мій шлях»
+tr Seri: {n} gün. Yolculuğum’u aç
+ar السلسلة: {n} أيام. افتح مساري
+hi लगातार: {n} दिन। मेरी यात्रा खोलें
+bn ধারা: {n} দিন। আমার যাত্রা খুলুন
+ur سلسلہ: {n} دن۔ میرا سفر کھولیں
+zh 连续：{n} 天。打开我的历程
+ja 連続：{n}日。マイジャーニーを開く
+ko 연속: {n}일. 나의 여정 열기
+id Rangkaian: {n} hari. Buka Perjalananku
+vi Chuỗi: {n} ngày. Mở Hành trình của tôi
+
+@ Tu es à jour
+en You’re all caught up
+es Estás al día
+pt Você está em dia
+de Du bist auf dem neuesten Stand
+it Sei in pari
+nl Je bent helemaal bij
+pl Jesteś na bieżąco
+ru Ты в курсе всего
+uk Ти в курсі всього
+tr Her şeyi okudun
+ar أنت مطّلع على كل جديد
+hi आप पूरी तरह अपडेट हैं
+bn তুমি সব পড়ে ফেলেছ
+ur آپ بالکل اپ ڈیٹ ہیں
+zh 你已全部读完
+ja すべて読み終えました
+ko 모두 읽었어요
+id Kamu sudah terbaru
+vi Bạn đã đọc hết
+
+@ Les 3 du jour sont lues · série de {n} jours
+en Today’s 3 are read · {n}-day streak
+es Las 3 del día leídas · racha de {n} días
+pt As 3 do dia lidas · sequência de {n} dias
+de Die 3 des Tages gelesen · {n} Tage am Stück
+it Le 3 del giorno lette · serie di {n} giorni
+nl De 3 van vandaag gelezen · reeks van {n} dagen
+pl 3 dnia przeczytane · seria {n} dni
+ru 3 дня прочитаны · серия {n} дней
+uk 3 дня прочитано · серія {n} днів
+tr Günün 3’ü okundu · {n} günlük seri
+ar تمت قراءة ثلاثية اليوم · سلسلة {n} أيام
+hi आज के 3 पढ़ लिए · {n} दिन लगातार
+bn আজকের ৩টি পড়া হয়েছে · টানা {n} দিন
+ur آج کے 3 پڑھ لیے · {n} دن کا سلسلہ
+zh 今日 3 篇已读 · 连续 {n} 天
+ja 今日の3本を読了 · {n}日連続
+ko 오늘의 3개 완료 · {n}일 연속
+id 3 hari ini sudah dibaca · {n} hari berturut-turut
+vi Đã đọc 3 bài hôm nay · chuỗi {n} ngày
+
+@ Les 3 du jour sont lues · à demain
+en Today’s 3 are read · see you tomorrow
+es Las 3 del día leídas · hasta mañana
+pt As 3 do dia lidas · até amanhã
+de Die 3 des Tages gelesen · bis morgen
+it Le 3 del giorno lette · a domani
+nl De 3 van vandaag gelezen · tot morgen
+pl 3 dnia przeczytane · do jutra
+ru 3 дня прочитаны · до завтра
+uk 3 дня прочитано · до завтра
+tr Günün 3’ü okundu · yarın görüşürüz
+ar تمت قراءة ثلاثية اليوم · إلى الغد
+hi आज के 3 पढ़ लिए · कल मिलते हैं
+bn আজকের ৩টি পড়া হয়েছে · কাল দেখা হবে
+ur آج کے 3 پڑھ لیے · کل ملتے ہیں
+zh 今日 3 篇已读 · 明天见
+ja 今日の3本を読了 · また明日
+ko 오늘의 3개 완료 · 내일 만나요
+id 3 hari ini sudah dibaca · sampai besok
+vi Đã đọc 3 bài hôm nay · hẹn mai gặp
+
+@ Les 3 du jour
+en Today’s 3
+es Las 3 del día
+pt As 3 do dia
+de Die 3 des Tages
+it Le 3 del giorno
+nl De 3 van vandaag
+pl 3 dnia
+ru 3 дня
+uk 3 дня
+tr Günün 3’ü
+ar ثلاثية اليوم
+hi आज के 3
+bn আজকের ৩টি
+ur آج کے 3
+zh 今日 3 篇
+ja 今日の3本
+ko 오늘의 3개
+id 3 hari ini
+vi 3 bài hôm nay
+
+@ Trois découvertes choisies pour toi chaque jour
+en Three discoveries picked for you every day
+es Tres descubrimientos elegidos para ti cada día
+pt Três descobertas escolhidas para você todos os dias
+de Jeden Tag drei Entdeckungen für dich ausgewählt
+it Tre scoperte scelte per te ogni giorno
+nl Elke dag drie ontdekkingen voor jou gekozen
+pl Trzy odkrycia wybrane dla ciebie każdego dnia
+ru Три открытия, выбранные для тебя каждый день
+uk Три відкриття, вибрані для тебе щодня
+tr Her gün senin için seçilen üç keşif
+ar ثلاثة اكتشافات مختارة لك كل يوم
+hi हर दिन आपके लिए चुनी गई तीन खोजें
+bn প্রতিদিন তোমার জন্য বাছাই করা তিনটি আবিষ্কার
+ur ہر روز آپ کے لیے چنی گئی تین دریافتیں
+zh 每天为你挑选的三项发现
+ja 毎日あなたのために選んだ3つの発見
+ko 매일 당신을 위해 고른 세 가지 발견
+id Tiga penemuan pilihan untukmu setiap hari
+vi Ba khám phá được chọn cho bạn mỗi ngày
+
+@ {i} sur {n}
+en {i} of {n}
+es {i} de {n}
+pt {i} de {n}
+de {i} von {n}
+it {i} di {n}
+nl {i} van {n}
+pl {i} z {n}
+ru {i} из {n}
+uk {i} з {n}
+tr {i}/{n}
+ar {i} من {n}
+hi {n} में से {i}
+bn {n}টির মধ্যে {i}
+ur {n} میں سے {i}
+zh 第 {i}/{n} 篇
+ja {i}/{n}
+ko {i}/{n}
+id {i} dari {n}
+vi {i}/{n}
+
+@ Terminer
+en Finish
+es Terminar
+pt Concluir
+de Fertig
+it Fine
+nl Afronden
+pl Zakończ
+ru Готово
+uk Готово
+tr Bitir
+ar إنهاء
+hi समाप्त
+bn শেষ
+ur ختم
+zh 完成
+ja 完了
+ko 완료
+id Selesai
+vi Hoàn tất
+
+@ Suivante
+en Next
+es Siguiente
+pt Próxima
+de Weiter
+it Successiva
+nl Volgende
+pl Następna
+ru Далее
+uk Далі
+tr Sonraki
+ar التالي
+hi अगला
+bn পরেরটি
+ur اگلا
+zh 下一篇
+ja 次へ
+ko 다음
+id Berikutnya
+vi Tiếp
+
+@ Presque à jour
+en Almost caught up
+es Casi al día
+pt Quase em dia
+de Fast geschafft
+it Quasi in pari
+nl Bijna bij
+pl Prawie na bieżąco
+ru Почти всё
+uk Майже все
+tr Neredeyse bitti
+ar اقتربت من النهاية
+hi लगभग पूरा
+bn প্রায় শেষ
+ur تقریباً مکمل
+zh 快读完了
+ja あと少し
+ko 거의 다 읽었어요
+id Hampir selesai
+vi Sắp xong rồi
+
+@ Les 3 découvertes du jour sont lues. Les prochaines arrivent demain.
+en Today’s 3 discoveries are read. The next ones arrive tomorrow.
+es Has leído los 3 descubrimientos del día. Los próximos llegan mañana.
+pt As 3 descobertas do dia foram lidas. As próximas chegam amanhã.
+de Die 3 Entdeckungen des Tages sind gelesen. Die nächsten kommen morgen.
+it Le 3 scoperte del giorno sono lette. Le prossime arrivano domani.
+nl De 3 ontdekkingen van vandaag zijn gelezen. De volgende komen morgen.
+pl 3 odkrycia dnia przeczytane. Kolejne pojawią się jutro.
+ru 3 открытия дня прочитаны. Следующие появятся завтра.
+uk 3 відкриття дня прочитано. Наступні з’являться завтра.
+tr Günün 3 keşfi okundu. Yenileri yarın geliyor.
+ar قرأت اكتشافات اليوم الثلاثة. التالية تصل غدًا.
+hi आज की 3 खोजें पढ़ ली गईं। अगली कल आएंगी।
+bn আজকের ৩টি আবিষ্কার পড়া হয়েছে। পরেরগুলো কাল আসবে।
+ur آج کی 3 دریافتیں پڑھ لی گئیں۔ اگلی کل آئیں گی۔
+zh 今日的 3 项发现已读完。下一批明天到来。
+ja 今日の3つの発見を読み終えました。次は明日届きます。
+ko 오늘의 발견 3개를 다 읽었어요. 다음 발견은 내일 와요.
+id 3 penemuan hari ini sudah dibaca. Berikutnya datang besok.
+vi Đã đọc 3 khám phá hôm nay. Những khám phá tiếp theo sẽ đến vào ngày mai.
+
+@ Il te reste une découverte du jour à lire, sur l’accueil.
+en One of today’s discoveries is still waiting on the home screen.
+es Te queda un descubrimiento del día por leer, en el inicio.
+pt Ainda falta uma descoberta do dia para ler, na página inicial.
+de Eine Entdeckung des Tages wartet noch auf der Startseite.
+it Ti resta una scoperta del giorno da leggere, nella home.
+nl Er wacht nog één ontdekking van vandaag op het beginscherm.
+pl Zostało ci jedno odkrycie dnia do przeczytania na stronie głównej.
+ru Тебе осталось прочитать одно открытие дня на главной.
+uk Тобі залишилося прочитати одне відкриття дня на головній.
+tr Ana sayfada okunacak bir günlük keşfin kaldı.
+ar بقي لك اكتشاف واحد من اكتشافات اليوم في الصفحة الرئيسية.
+hi आज की एक खोज होम पर पढ़ना बाकी है।
+bn হোমে আজকের একটি আবিষ্কার পড়া বাকি।
+ur ہوم پر آج کی ایک دریافت پڑھنا باقی ہے۔
+zh 首页还有 1 项今日发现待读。
+ja ホームに今日の発見があと1つあります。
+ko 홈에 읽을 오늘의 발견이 1개 남았어요.
+id Masih ada satu penemuan hari ini di beranda.
+vi Còn một khám phá hôm nay chờ bạn ở trang chủ.
+
+@ Il te reste {n} découvertes du jour à lire, sur l’accueil.
+en {n} of today’s discoveries are still waiting on the home screen.
+es Te quedan {n} descubrimientos del día por leer, en el inicio.
+pt Ainda faltam {n} descobertas do dia para ler, na página inicial.
+de {n} Entdeckungen des Tages warten noch auf der Startseite.
+it Ti restano {n} scoperte del giorno da leggere, nella home.
+nl Er wachten nog {n} ontdekkingen van vandaag op het beginscherm.
+pl Zostały ci {n} odkrycia dnia do przeczytania na stronie głównej.
+ru Тебе осталось прочитать {n} открытия дня на главной.
+uk Тобі залишилося прочитати {n} відкриття дня на головній.
+tr Ana sayfada okunacak {n} günlük keşfin kaldı.
+ar بقي لك {n} من اكتشافات اليوم في الصفحة الرئيسية.
+hi आज की {n} खोजें होम पर पढ़ना बाकी हैं।
+bn হোমে আজকের {n}টি আবিষ্কার পড়া বাকি।
+ur ہوم پر آج کی {n} دریافتیں پڑھنا باقی ہیں۔
+zh 首页还有 {n} 项今日发现待读。
+ja ホームに今日の発見があと{n}つあります。
+ko 홈에 읽을 오늘의 발견이 {n}개 남았어요.
+id Masih ada {n} penemuan hari ini di beranda.
+vi Còn {n} khám phá hôm nay chờ bạn ở trang chủ.
+
+@ {n} jours de curiosité
+en {n} days of curiosity
+es {n} días de curiosidad
+pt {n} dias de curiosidade
+de {n} Tage Neugier
+it {n} giorni di curiosità
+nl {n} dagen nieuwsgierigheid
+pl {n} dni ciekawości
+ru {n} дней любопытства
+uk {n} днів допитливості
+tr {n} günlük merak
+ar {n} أيام من الفضول
+hi जिज्ञासा के {n} दिन
+bn কৌতূহলের {n} দিন
+ur تجسس کے {n} دن
+zh 好奇心 {n} 天
+ja 好奇心 {n}日
+ko 호기심 {n}일
+id {n} hari rasa ingin tahu
+vi {n} ngày tò mò
+
+@ Tableau : {n}
+en Table: {n}
+es Tabla: {n}
+pt Tabela: {n}
+de Tabelle: {n}
+it Tavola: {n}
+nl Tabel: {n}
+pl Tablica: {n}
+ru Таблица: {n}
+uk Таблиця: {n}
+tr Tablo: {n}
+ar الجدول: {n}
+hi तालिका: {n}
+bn সারণি: {n}
+ur جدول: {n}
+zh 周期表：{n}
+ja 周期表：{n}
+ko 주기율표: {n}
+id Tabel: {n}
+vi Bảng: {n}
+
+@ Jouer au jeu du jour
+en Play the game of the day
+es Jugar al juego del día
+pt Jogar o jogo do dia
+de Spiel des Tages spielen
+it Gioca al gioco del giorno
+nl Speel het spel van vandaag
+pl Zagraj w grę dnia
+ru Сыграть в игру дня
+uk Зіграти в гру дня
+tr Günün oyununu oyna
+ar العب لعبة اليوم
+hi आज का खेल खेलें
+bn আজকের খেলা খেলো
+ur آج کا کھیل کھیلیں
+zh 玩今日游戏
+ja 今日のゲームをする
+ko 오늘의 게임 하기
+id Main gim hari ini
+vi Chơi trò chơi hôm nay
+
+@ Continuer à explorer
+en Keep exploring
+es Seguir explorando
+pt Continuar explorando
+de Weiter entdecken
+it Continua a esplorare
+nl Verder ontdekken
+pl Odkrywaj dalej
+ru Продолжить
+uk Продовжити
+tr Keşfetmeye devam et
+ar تابع الاستكشاف
+hi खोजना जारी रखें
+bn অন্বেষণ চালিয়ে যাও
+ur دریافت جاری رکھیں
+zh 继续探索
+ja 探索を続ける
+ko 계속 둘러보기
+id Lanjut menjelajah
+vi Tiếp tục khám phá
+
+@ Mon parcours
+en My journey
+es Mi recorrido
+pt Meu percurso
+de Mein Weg
+it Il mio percorso
+nl Mijn traject
+pl Moja droga
+ru Мой путь
+uk Мій шлях
+tr Yolculuğum
+ar مساري
+hi मेरी यात्रा
+bn আমার যাত্রা
+ur میرا سفر
+zh 我的历程
+ja マイジャーニー
+ko 나의 여정
+id Perjalananku
+vi Hành trình của tôi
+
+@ Tout reste sur ton téléphone. Rien n’est envoyé.
+en Everything stays on your phone. Nothing is sent.
+es Todo se queda en tu teléfono. No se envía nada.
+pt Tudo fica no seu celular. Nada é enviado.
+de Alles bleibt auf deinem Handy. Nichts wird gesendet.
+it Tutto resta sul tuo telefono. Non viene inviato nulla.
+nl Alles blijft op je telefoon. Er wordt niets verzonden.
+pl Wszystko zostaje na twoim telefonie. Nic nie jest wysyłane.
+ru Всё остаётся на твоём телефоне. Ничего не отправляется.
+uk Усе залишається на твоєму телефоні. Нічого не надсилається.
+tr Her şey telefonunda kalır. Hiçbir şey gönderilmez.
+ar يبقى كل شيء على هاتفك. لا يُرسل أي شيء.
+hi सब कुछ आपके फ़ोन पर रहता है। कुछ भी भेजा नहीं जाता।
+bn সবকিছু তোমার ফোনেই থাকে। কিছুই পাঠানো হয় না।
+ur سب کچھ آپ کے فون پر رہتا ہے۔ کچھ نہیں بھیجا جاتا۔
+zh 所有数据都留在你的手机上，不会发送任何内容。
+ja すべてスマホの中に残り、何も送信されません。
+ko 모든 것이 휴대폰에만 남고 아무것도 전송되지 않아요.
+id Semua tetap di ponselmu. Tidak ada yang dikirim.
+vi Mọi thứ ở lại trên điện thoại của bạn. Không gì được gửi đi.
+
+@ Aujourd’hui compte déjà. À demain !
+en Today already counts. See you tomorrow!
+es Hoy ya cuenta. ¡Hasta mañana!
+pt Hoje já conta. Até amanhã!
+de Heute zählt schon. Bis morgen!
+it Oggi conta già. A domani!
+nl Vandaag telt al. Tot morgen!
+pl Dzisiaj już się liczy. Do jutra!
+ru Сегодня уже засчитано. До завтра!
+uk Сьогодні вже зараховано. До завтра!
+tr Bugün sayıldı bile. Yarın görüşürüz!
+ar يوم اليوم محسوب بالفعل. إلى الغد!
+hi आज गिना जा चुका है। कल मिलते हैं!
+bn আজকের দিন গোনা হয়ে গেছে। কাল দেখা হবে!
+ur آج کا دن شمار ہو چکا۔ کل ملتے ہیں!
+zh 今天已经算数了。明天见！
+ja 今日はもうカウントされました。また明日！
+ko 오늘은 이미 기록됐어요. 내일 만나요!
+id Hari ini sudah terhitung. Sampai besok!
+vi Hôm nay đã được tính. Hẹn mai gặp!
+
+@ Une fiche lue ou un jeu joué suffit pour compter aujourd’hui.
+en One article read or one game played is enough for today to count.
+es Basta con leer una ficha o jugar un juego para que hoy cuente.
+pt Basta ler uma ficha ou jogar um jogo para hoje contar.
+de Ein gelesener Beitrag oder ein gespieltes Spiel reicht, damit heute zählt.
+it Basta leggere una scheda o fare un gioco perché oggi conti.
+nl Eén gelezen artikel of één gespeeld spel is genoeg om vandaag mee te tellen.
+pl Wystarczy przeczytać jeden wpis albo zagrać w grę, by dzisiaj się liczył.
+ru Достаточно прочитать одну карточку или сыграть в игру, чтобы сегодня засчиталось.
+uk Досить прочитати одну картку або зіграти в гру, щоб сьогодні зарахувалося.
+tr Bugünün sayılması için bir yazı okumak ya da bir oyun oynamak yeter.
+ar تكفي قراءة بطاقة واحدة أو لعب لعبة ليُحتسب اليوم.
+hi आज गिनने के लिए एक लेख पढ़ना या एक खेल खेलना काफ़ी है।
+bn আজকের দিন গোনার জন্য একটি লেখা পড়া বা একটি খেলা খেলাই যথেষ্ট।
+ur آج شمار ہونے کے لیے ایک تحریر پڑھنا یا ایک کھیل کھیلنا کافی ہے۔
+zh 读一篇或玩一局游戏，今天就算数。
+ja 1本読むか、ゲームを1回すれば今日がカウントされます。
+ko 글 하나를 읽거나 게임 하나만 해도 오늘이 기록돼요.
+id Cukup baca satu artikel atau main satu gim agar hari ini terhitung.
+vi Chỉ cần đọc một bài hoặc chơi một trò là hôm nay được tính.
+
+@ Une fiche lue ou un jeu joué suffit pour commencer une série.
+en One article read or one game played is enough to start a streak.
+es Basta con leer una ficha o jugar un juego para empezar una racha.
+pt Basta ler uma ficha ou jogar um jogo para começar uma sequência.
+de Ein gelesener Beitrag oder ein gespieltes Spiel reicht für den Start einer Serie.
+it Basta leggere una scheda o fare un gioco per iniziare una serie.
+nl Eén gelezen artikel of één gespeeld spel is genoeg om een reeks te beginnen.
+pl Wystarczy przeczytać jeden wpis albo zagrać w grę, by zacząć serię.
+ru Достаточно прочитать одну карточку или сыграть в игру, чтобы начать серию.
+uk Досить прочитати одну картку або зіграти в гру, щоб почати серію.
+tr Seri başlatmak için bir yazı okumak ya da bir oyun oynamak yeter.
+ar تكفي قراءة بطاقة واحدة أو لعب لعبة لبدء سلسلة.
+hi सिलसिला शुरू करने के लिए एक लेख पढ़ना या एक खेल खेलना काफ़ी है।
+bn ধারা শুরু করতে একটি লেখা পড়া বা একটি খেলা খেলাই যথেষ্ট।
+ur سلسلہ شروع کرنے کے لیے ایک تحریر پڑھنا یا ایک کھیل کھیلنا کافی ہے۔
+zh 读一篇或玩一局游戏，就能开始连续记录。
+ja 1本読むか、ゲームを1回すれば連続記録が始まります。
+ko 글 하나를 읽거나 게임 하나만 해도 연속 기록이 시작돼요.
+id Cukup baca satu artikel atau main satu gim untuk memulai rangkaian.
+vi Chỉ cần đọc một bài hoặc chơi một trò để bắt đầu chuỗi.
+
+@ jour d’affilée
+en day in a row
+es día seguido
+pt dia seguido
+de Tag am Stück
+it giorno di fila
+nl dag op rij
+pl dzień z rzędu
+ru день подряд
+uk день поспіль
+tr gün üst üste
+ar يوم متتالٍ
+hi दिन लगातार
+bn দিন টানা
+ur دن لگاتار
+zh 天连续
+ja 日連続
+ko 일 연속
+id hari berturut-turut
+vi ngày liên tiếp
+
+@ jours d’affilée
+en days in a row
+es días seguidos
+pt dias seguidos
+de Tage am Stück
+it giorni di fila
+nl dagen op rij
+pl dni z rzędu
+ru дней подряд
+uk днів поспіль
+tr gün üst üste
+ar أيام متتالية
+hi दिन लगातार
+bn দিন টানা
+ur دن لگاتار
+zh 天连续
+ja 日連続
+ko 일 연속
+id hari berturut-turut
+vi ngày liên tiếp
+
+@ Record : {n} jours
+en Best: {n} days
+es Récord: {n} días
+pt Recorde: {n} dias
+de Rekord: {n} Tage
+it Record: {n} giorni
+nl Record: {n} dagen
+pl Rekord: {n} dni
+ru Рекорд: {n} дней
+uk Рекорд: {n} днів
+tr Rekor: {n} gün
+ar الرقم القياسي: {n} أيام
+hi रिकॉर्ड: {n} दिन
+bn রেকর্ড: {n} দিন
+ur ریکارڈ: {n} دن
+zh 最高纪录：{n} 天
+ja 最高記録：{n}日
+ko 최고 기록: {n}일
+id Rekor: {n} hari
+vi Kỷ lục: {n} ngày
+
+@ Prochain palier : {n} jours
+en Next milestone: {n} days
+es Próxima meta: {n} días
+pt Próxima meta: {n} dias
+de Nächstes Etappenziel: {n} Tage
+it Prossimo traguardo: {n} giorni
+nl Volgende mijlpaal: {n} dagen
+pl Następny próg: {n} dni
+ru Следующий рубеж: {n} дней
+uk Наступний рубіж: {n} днів
+tr Sonraki hedef: {n} gün
+ar المرحلة التالية: {n} أيام
+hi अगला पड़ाव: {n} दिन
+bn পরের ধাপ: {n} দিন
+ur اگلا سنگِ میل: {n} دن
+zh 下一个里程碑：{n} 天
+ja 次の節目：{n}日
+ko 다음 목표: {n}일
+id Pencapaian berikutnya: {n} hari
+vi Mốc tiếp theo: {n} ngày
+
+@ Jokers : {n} sur {max}
+en Shields: {n} of {max}
+es Comodines: {n} de {max}
+pt Curingas: {n} de {max}
+de Joker: {n} von {max}
+it Jolly: {n} su {max}
+nl Jokers: {n} van {max}
+pl Jokery: {n} z {max}
+ru Джокеры: {n} из {max}
+uk Джокери: {n} з {max}
+tr Jokerler: {n}/{max}
+ar البطاقات الحامية: {n} من {max}
+hi जोकर: {max} में से {n}
+bn জোকার: {max}টির মধ্যে {n}
+ur جوکر: {max} میں سے {n}
+zh 护盾：{n}/{max}
+ja ジョーカー：{n}/{max}
+ko 보호막: {n}/{max}
+id Joker: {n} dari {max}
+vi Thẻ bảo vệ: {n}/{max}
+
+@ Un joker par semaine complète. Il protège ta série tout seul si tu manques un jour.
+en One shield per full week. It protects your streak automatically if you miss a day.
+es Un comodín por cada semana completa. Protege tu racha solo si te saltas un día.
+pt Um curinga por semana completa. Ele protege sua sequência sozinho se você perder um dia.
+de Ein Joker pro vollständiger Woche. Er schützt deine Serie automatisch, wenn du einen Tag verpasst.
+it Un jolly per ogni settimana completa. Protegge la tua serie da solo se salti un giorno.
+nl Eén joker per volledige week. Hij beschermt je reeks vanzelf als je een dag mist.
+pl Jeden joker za każdy pełny tydzień. Sam chroni twoją serię, gdy opuścisz dzień.
+ru Один джокер за каждую полную неделю. Он сам защитит серию, если пропустишь день.
+uk Один джокер за кожен повний тиждень. Він сам захистить серію, якщо пропустиш день.
+tr Her tam hafta için bir joker. Bir günü kaçırırsan serini kendiliğinden korur.
+ar بطاقة حامية عن كل أسبوع كامل. تحمي سلسلتك تلقائيًا إن فاتك يوم.
+hi हर पूरे हफ़्ते पर एक जोकर। एक दिन छूटने पर यह अपने आप आपकी लय बचाता है।
+bn প্রতি পূর্ণ সপ্তাহে একটি জোকার। একদিন বাদ পড়লে এটি নিজে থেকেই তোমার ধারা রক্ষা করে।
+ur ہر مکمل ہفتے پر ایک جوکر۔ ایک دن چھوٹ جائے تو یہ خود آپ کا سلسلہ بچاتا ہے۔
+zh 每完整一周得一个护盾。错过一天时，它会自动保护你的连续记录。
+ja 1週間続けるごとにジョーカー1枚。1日休んでも自動で連続記録を守ります。
+ko 한 주를 채울 때마다 보호막 1개. 하루를 놓치면 자동으로 연속 기록을 지켜 줘요.
+id Satu joker untuk tiap minggu penuh. Joker otomatis melindungi rangkaianmu jika kamu terlewat sehari.
+vi Mỗi tuần trọn vẹn được một thẻ bảo vệ. Thẻ tự động giữ chuỗi nếu bạn lỡ một ngày.
+
+@ {n} jours actifs ce mois-ci
+en {n} active days this month
+es {n} días activos este mes
+pt {n} dias ativos este mês
+de {n} aktive Tage in diesem Monat
+it {n} giorni attivi questo mese
+nl {n} actieve dagen deze maand
+pl {n} aktywnych dni w tym miesiącu
+ru {n} активных дней в этом месяце
+uk {n} активних днів цього місяця
+tr Bu ay {n} aktif gün
+ar {n} أيام نشطة هذا الشهر
+hi इस महीने {n} सक्रिय दिन
+bn এ মাসে {n} সক্রিয় দিন
+ur اس مہینے {n} فعال دن
+zh 本月活跃 {n} 天
+ja 今月のアクティブ日数：{n}日
+ko 이번 달 활동한 날 {n}일
+id {n} hari aktif bulan ini
+vi {n} ngày hoạt động trong tháng này
+
+@ jour actif
+en active day
+es día activo
+pt dia ativo
+de aktiver Tag
+it giorno attivo
+nl actieve dag
+pl aktywny dzień
+ru активный день
+uk активний день
+tr aktif gün
+ar يوم نشط
+hi सक्रिय दिन
+bn সক্রিয় দিন
+ur فعال دن
+zh 活跃日
+ja アクティブな日
+ko 활동한 날
+id hari aktif
+vi ngày hoạt động
+
+@ joker utilisé
+en shield used
+es comodín usado
+pt curinga usado
+de Joker eingesetzt
+it jolly usato
+nl joker gebruikt
+pl użyty joker
+ru джокер использован
+uk джокер використано
+tr joker kullanıldı
+ar بطاقة حامية مستخدمة
+hi जोकर इस्तेमाल हुआ
+bn জোকার ব্যবহৃত
+ur جوکر استعمال ہوا
+zh 已用护盾
+ja ジョーカー使用
+ko 보호막 사용
+id joker dipakai
+vi đã dùng thẻ bảo vệ
+
+@ Paliers
+en Milestones
+es Metas
+pt Metas
+de Etappenziele
+it Traguardi
+nl Mijlpalen
+pl Progi
+ru Рубежи
+uk Рубежі
+tr Hedefler
+ar المراحل
+hi पड़ाव
+bn ধাপসমূহ
+ur سنگِ میل
+zh 里程碑
+ja 節目
+ko 목표
+id Pencapaian
+vi Các mốc
+
+@ Atteints au moins une fois (meilleure série).
+en Reached at least once (best streak).
+es Alcanzadas al menos una vez (mejor racha).
+pt Alcançadas pelo menos uma vez (melhor sequência).
+de Mindestens einmal erreicht (beste Serie).
+it Raggiunti almeno una volta (serie migliore).
+nl Minstens één keer bereikt (beste reeks).
+pl Osiągnięte co najmniej raz (najlepsza seria).
+ru Достигнуты хотя бы раз (лучшая серия).
+uk Досягнуті хоча б раз (найкраща серія).
+tr En az bir kez ulaşıldı (en iyi seri).
+ar تم بلوغها مرة واحدة على الأقل (أفضل سلسلة).
+hi कम से कम एक बार पहुंचे (सबसे अच्छा सिलसिला)।
+bn অন্তত একবার পৌঁছেছ (সেরা ধারা)।
+ur کم از کم ایک بار پہنچے (بہترین سلسلہ)۔
+zh 至少达成过一次（最佳连续记录）。
+ja 一度でも達成（最高記録）。
+ko 한 번 이상 달성 (최고 기록).
+id Tercapai setidaknya sekali (rangkaian terbaik).
+vi Đã đạt ít nhất một lần (chuỗi tốt nhất).
+
+@ {n} j
+en {n} d
+es {n} d
+pt {n} d
+de {n} T
+it {n} g
+nl {n} d
+pl {n} d
+ru {n} д
+uk {n} д
+tr {n} g
+ar {n} ي
+hi {n} दि
+bn {n} দি
+ur {n} د
+zh {n} 天
+ja {n}日
+ko {n}일
+id {n} h
+vi {n} ng
+
+@ Tableau périodique des découvertes
+en Periodic table of discoveries
+es Tabla periódica de los descubrimientos
+pt Tabela periódica das descobertas
+de Periodensystem der Entdeckungen
+it Tavola periodica delle scoperte
+nl Periodiek systeem van ontdekkingen
+pl Układ okresowy odkryć
+ru Периодическая таблица открытий
+uk Періодична таблиця відкриттів
+tr Keşiflerin periyodik tablosu
+ar الجدول الدوري للاكتشافات
+hi खोजों की आवर्त सारणी
+bn আবিষ্কারের পর্যায় সারণি
+ur دریافتوں کی دوری جدول
+zh 发现周期表
+ja 発見の周期表
+ko 발견의 주기율표
+id Tabel periodik penemuan
+vi Bảng tuần hoàn khám phá
+
+@ Fusion prête
+en Fusion ready
+es Fusión lista
+pt Fusão pronta
+de Fusion bereit
+it Fusione pronta
+nl Fusie klaar
+pl Fuzja gotowa
+ru Синтез готов
+uk Синтез готовий
+tr Füzyon hazır
+ar الاندماج جاهز
+hi संलयन तैयार
+bn সংযোজন প্রস্তুত
+ur فیوژن تیار
+zh 可以聚变
+ja 融合できます
+ko 융합 준비 완료
+id Fusi siap
+vi Sẵn sàng hợp hạch
+
+@ {d} éléments découverts sur 118 · {m} maîtrisés
+en {d} of 118 elements discovered · {m} mastered
+es {d} de 118 elementos descubiertos · {m} dominados
+pt {d} de 118 elementos descobertos · {m} dominados
+de {d} von 118 Elementen entdeckt · {m} gemeistert
+it {d} elementi scoperti su 118 · {m} padroneggiati
+nl {d} van de 118 elementen ontdekt · {m} beheerst
+pl Odkryto {d} z 118 pierwiastków · opanowano {m}
+ru Открыто {d} из 118 элементов · освоено {m}
+uk Відкрито {d} із 118 елементів · освоєно {m}
+tr 118 elementten {d} tanesi keşfedildi · {m} ustalaşıldı
+ar اكتُشف {d} من 118 عنصرًا · أُتقن {m}
+hi 118 में से {d} तत्व खोजे · {m} में महारत
+bn 118টির মধ্যে {d}টি মৌল আবিষ্কৃত · {m}টি আয়ত্ত
+ur 118 میں سے {d} عناصر دریافت · {m} پر عبور
+zh 已发现 {d}/118 个元素 · 掌握 {m} 个
+ja 発見 {d}/118 元素 · マスター {m}
+ko 원소 {d}/118 발견 · {m}개 마스터
+id {d} dari 118 unsur ditemukan · {m} dikuasai
+vi Đã khám phá {d}/118 nguyên tố · thành thạo {m}
+
+@ fiches lues
+en articles read
+es fichas leídas
+pt fichas lidas
+de gelesene Beiträge
+it schede lette
+nl gelezen artikels
+pl przeczytane wpisy
+ru прочитанных карточек
+uk прочитаних карток
+tr okunan yazı
+ar بطاقات مقروءة
+hi पढ़े गए लेख
+bn পড়া লেখা
+ur پڑھی گئی تحریریں
+zh 已读文章
+ja 読んだ記事
+ko 읽은 글
+id artikel dibaca
+vi bài đã đọc
+
+@ « 3 du jour » terminées
+en “Today’s 3” completed
+es «3 del día» completadas
+pt “3 do dia” concluídas
+de „3 des Tages“ abgeschlossen
+it «3 del giorno» completate
+nl “3 van vandaag” voltooid
+pl ukończone „3 dnia”
+ru завершённых «3 дня»
+uk завершених «3 дня»
+tr tamamlanan “Günün 3’ü”
+ar «ثلاثية اليوم» مكتملة
+hi पूरे हुए “आज के 3”
+bn সম্পূর্ণ “আজকের ৩টি”
+ur مکمل “آج کے 3”
+zh 完成“今日 3 篇”
+ja 「今日の3本」完了
+ko 완료한 “오늘의 3개”
+id “3 hari ini” selesai
+vi “3 bài hôm nay” đã xong
+
+@ Juste Chiffre joués
+en Guess the Number games played
+es Partidas de Número Justo
+pt Partidas de Número Certo
+de Gespielte Zahlenschätzungen
+it Partite a Numero Giusto
+nl Gespeelde Juiste Getal
+pl Rozegrane „Trafna liczba”
+ru Сыграно в «Точное число»
+uk Зіграно в «Точне число»
+tr Oynanan Doğru Sayı
+ar جولات «الرقم الصحيح»
+hi खेले गए “सही अंक”
+bn খেলা “সঠিক সংখ্যা”
+ur کھیلے گئے “صحیح عدد”
+zh 已玩“猜数字”
+ja 「ぴったり数字」プレイ数
+ko “정확한 숫자” 플레이
+id Tebak Angka dimainkan
+vi Lượt chơi Đoán số
+
+@ quiz « Ce jour-là »
+en “On this day” quizzes
+es cuestionarios «Un día como hoy»
+pt quizzes “Neste dia”
+de Quiz „An diesem Tag“
+it quiz «Accadde oggi»
+nl “Op deze dag”-quizzen
+pl quizy „Tego dnia”
+ru викторин «В этот день»
+uk вікторин «Цього дня»
+tr “Bugün tarihte” testi
+ar اختبارات «في مثل هذا اليوم»
+hi “इस दिन” क्विज़
+bn “এই দিনে” কুইজ
+ur “اس دن” کوئز
+zh “历史上的今天”测验
+ja 「今日は何の日」クイズ
+ko “오늘의 역사” 퀴즈
+id kuis “Hari ini dulu”
+vi câu đố “Ngày này năm xưa”
+
+@ Jours actifs au total : {n}
+en Active days in total: {n}
+es Días activos en total: {n}
+pt Dias ativos no total: {n}
+de Aktive Tage insgesamt: {n}
+it Giorni attivi in totale: {n}
+nl Actieve dagen in totaal: {n}
+pl Aktywne dni łącznie: {n}
+ru Всего активных дней: {n}
+uk Усього активних днів: {n}
+tr Toplam aktif gün: {n}
+ar إجمالي الأيام النشطة: {n}
+hi कुल सक्रिय दिन: {n}
+bn মোট সক্রিয় দিন: {n}
+ur کل فعال دن: {n}
+zh 累计活跃天数：{n}
+ja アクティブ日数の合計：{n}
+ko 총 활동한 날: {n}
+id Total hari aktif: {n}
+vi Tổng số ngày hoạt động: {n}
+
+@ Prochain : {nom}
+en Next: {nom}
+es Siguiente: {nom}
+pt Próximo: {nom}
+de Als Nächstes: {nom}
+it Prossimo: {nom}
+nl Volgende: {nom}
+pl Następny: {nom}
+ru Следующий: {nom}
+uk Наступний: {nom}
+tr Sıradaki: {nom}
+ar التالي: {nom}
+hi अगला: {nom}
+bn পরেরটি: {nom}
+ur اگلا: {nom}
+zh 下一个：{nom}
+ja 次：{nom}
+ko 다음: {nom}
+id Berikutnya: {nom}
+vi Tiếp theo: {nom}
+
+@ à la prochaine fiche lue
+en with your next article
+es con la próxima ficha leída
+pt na próxima ficha lida
+de mit dem nächsten Beitrag
+it alla prossima scheda letta
+nl bij je volgende artikel
+pl przy następnym wpisie
+ru со следующей карточкой
+uk з наступною карткою
+tr bir sonraki yazıda
+ar مع البطاقة التالية
+hi अगला लेख पढ़ते ही
+bn পরের লেখা পড়লেই
+ur اگلی تحریر پڑھتے ہی
+zh 再读一篇即可
+ja 次の記事で
+ko 다음 글을 읽으면
+id di artikel berikutnya
+vi ở bài đọc tiếp theo
+
+@ encore {n} fiches
+en {n} more articles
+es {n} fichas más
+pt mais {n} fichas
+de noch {n} Beiträge
+it ancora {n} schede
+nl nog {n} artikels
+pl jeszcze {n} wpisy
+ru ещё {n} карточек
+uk ще {n} карток
+tr {n} yazı daha
+ar {n} بطاقات أخرى
+hi {n} और लेख
+bn আরও {n}টি লেখা
+ur {n} مزید تحریریں
+zh 还需 {n} 篇
+ja あと{n}本
+ko {n}개 더
+id {n} artikel lagi
+vi thêm {n} bài
+
+@ encore {n} jours actifs
+en {n} more active days
+es {n} días activos más
+pt mais {n} dias ativos
+de noch {n} aktive Tage
+it ancora {n} giorni attivi
+nl nog {n} actieve dagen
+pl jeszcze {n} aktywnych dni
+ru ещё {n} активных дней
+uk ще {n} активних днів
+tr {n} aktif gün daha
+ar {n} أيام نشطة أخرى
+hi {n} और सक्रिय दिन
+bn আরও {n} সক্রিয় দিন
+ur {n} مزید فعال دن
+zh 还需活跃 {n} 天
+ja あと{n}日のアクティブ
+ko 활동 {n}일 더
+id {n} hari aktif lagi
+vi thêm {n} ngày hoạt động
+
+@ encore {n} éclats
+en {n} more shards
+es {n} fragmentos más
+pt mais {n} fragmentos
+de noch {n} Splitter
+it ancora {n} frammenti
+nl nog {n} scherven
+pl jeszcze {n} odłamków
+ru ещё {n} осколков
+uk ще {n} уламків
+tr {n} parça daha
+ar {n} شظايا أخرى
+hi {n} और टुकड़े
+bn আরও {n}টি টুকরো
+ur {n} مزید ٹکڑے
+zh 还需 {n} 块碎片
+ja あと{n}個のかけら
+ko 조각 {n}개 더
+id {n} serpihan lagi
+vi thêm {n} mảnh
+
+@ fusion dans {n} jours
+en fusion in {n} days
+es fusión en {n} días
+pt fusão em {n} dias
+de Fusion in {n} Tagen
+it fusione tra {n} giorni
+nl fusie over {n} dagen
+pl fuzja za {n} dni
+ru синтез через {n} дн.
+uk синтез через {n} дн.
+tr {n} gün sonra füzyon
+ar اندماج بعد {n} أيام
+hi {n} दिनों में संलयन
+bn {n} দিনে সংযোজন
+ur {n} دن میں فیوژن
+zh {n} 天后可聚变
+ja {n}日後に融合
+ko {n}일 후 융합
+id fusi dalam {n} hari
+vi hợp hạch sau {n} ngày
+
+@ Tableau périodique
+en Periodic table
+es Tabla periódica
+pt Tabela periódica
+de Periodensystem
+it Tavola periodica
+nl Periodiek systeem
+pl Układ okresowy
+ru Периодическая таблица
+uk Періодична таблиця
+tr Periyodik tablo
+ar الجدول الدوري
+hi आवर्त सारणी
+bn পর্যায় সারণি
+ur دوری جدول
+zh 周期表
+ja 周期表
+ko 주기율표
+id Tabel periodik
+vi Bảng tuần hoàn
+
+@ Tout maîtriser demande environ deux ans et demi de visites presque quotidiennes.
+en Mastering everything takes about two and a half years of near-daily visits.
+es Dominarlo todo requiere unos dos años y medio de visitas casi diarias.
+pt Dominar tudo leva cerca de dois anos e meio de visitas quase diárias.
+de Alles zu meistern dauert etwa zweieinhalb Jahre mit fast täglichen Besuchen.
+it Padroneggiare tutto richiede circa due anni e mezzo di visite quasi quotidiane.
+nl Alles beheersen kost ongeveer tweeënhalf jaar met bijna dagelijkse bezoeken.
+pl Opanowanie wszystkiego to około dwóch i pół roku niemal codziennych wizyt.
+ru Чтобы освоить всё, нужно около двух с половиной лет почти ежедневных визитов.
+uk Щоб освоїти все, потрібно близько двох із половиною років майже щоденних відвідин.
+tr Hepsinde ustalaşmak, neredeyse her gün gelerek yaklaşık iki buçuk yıl sürer.
+ar إتقان كل شيء يتطلب نحو سنتين ونصف من الزيارات شبه اليومية.
+hi सब में महारत के लिए लगभग ढाई साल तक लगभग रोज़ आना होगा।
+bn সব আয়ত্ত করতে প্রায় রোজ এসে আড়াই বছরের মতো লাগে।
+ur سب پر عبور کے لیے تقریباً روزانہ آ کر لگ بھگ ڈھائی سال لگتے ہیں۔
+zh 全部掌握需要大约两年半几乎每天的访问。
+ja すべてマスターするには、ほぼ毎日の訪問で約2年半かかります。
+ko 모두 마스터하려면 거의 매일 방문해서 약 2년 반이 걸려요.
+id Menguasai semuanya butuh sekitar dua setengah tahun kunjungan hampir setiap hari.
+vi Thành thạo tất cả cần khoảng hai năm rưỡi ghé thăm gần như mỗi ngày.
+
+@ Écarte deux doigts pour zoomer · touche une case
+en Spread two fingers to zoom · tap a square
+es Separa dos dedos para ampliar · toca una casilla
+pt Afaste dois dedos para ampliar · toque numa casa
+de Mit zwei Fingern zoomen · Feld antippen
+it Allarga due dita per ingrandire · tocca una casella
+nl Spreid twee vingers om te zoomen · tik op een vakje
+pl Rozsuń dwa palce, aby powiększyć · dotknij pola
+ru Разведи два пальца для увеличения · коснись клетки
+uk Розведи два пальці для збільшення · торкнись клітинки
+tr Yakınlaştırmak için iki parmağını aç · bir kareye dokun
+ar باعد إصبعين للتكبير · المس خانة
+hi ज़ूम के लिए दो उंगलियां फैलाएं · किसी खाने को छुएं
+bn জুম করতে দুই আঙুল ছড়াও · একটি ঘরে ছোঁও
+ur زوم کے لیے دو انگلیاں پھیلائیں · کسی خانے کو چھوئیں
+zh 双指张开可放大 · 点一下方格
+ja 2本指で拡大 · マスをタップ
+ko 두 손가락으로 확대 · 칸을 눌러 보세요
+id Rentangkan dua jari untuk zoom · sentuh kotak
+vi Dùng hai ngón để phóng to · chạm vào một ô
+
+@ à trouver
+en to find
+es por encontrar
+pt a encontrar
+de zu finden
+it da trovare
+nl te vinden
+pl do znalezienia
+ru не найден
+uk не знайдено
+tr bulunacak
+ar للعثور عليه
+hi खोजना है
+bn খুঁজতে হবে
+ur تلاش باقی
+zh 待发现
+ja 未発見
+ko 찾을 원소
+id belum ditemukan
+vi chưa tìm thấy
+
+@ découvert
+en discovered
+es descubierto
+pt descoberto
+de entdeckt
+it scoperto
+nl ontdekt
+pl odkryty
+ru открыт
+uk відкрито
+tr keşfedildi
+ar مكتشَف
+hi खोजा गया
+bn আবিষ্কৃত
+ur دریافت شدہ
+zh 已发现
+ja 発見
+ko 발견
+id ditemukan
+vi đã khám phá
+
+@ étudié
+en studied
+es estudiado
+pt estudado
+de erforscht
+it studiato
+nl bestudeerd
+pl zbadany
+ru изучен
+uk вивчено
+tr incelendi
+ar مدروس
+hi अध्ययन किया
+bn অধ্যয়ন করা
+ur مطالعہ شدہ
+zh 已研究
+ja 研究済み
+ko 연구
+id dipelajari
+vi đã nghiên cứu
+
+@ maîtrisé
+en mastered
+es dominado
+pt dominado
+de gemeistert
+it padroneggiato
+nl beheerst
+pl opanowany
+ru освоен
+uk освоєно
+tr ustalaşıldı
+ar متقَن
+hi महारत
+bn আয়ত্ত
+ur عبور
+zh 已掌握
+ja マスター
+ko 마스터
+id dikuasai
+vi thành thạo
+
+@ Tableau complet !
+en Table complete!
+es ¡Tabla completa!
+pt Tabela completa!
+de Tabelle komplett!
+it Tavola completa!
+nl Tabel compleet!
+pl Tablica ukończona!
+ru Таблица заполнена!
+uk Таблицю заповнено!
+tr Tablo tamamlandı!
+ar اكتمل الجدول!
+hi तालिका पूरी!
+bn সারণি সম্পূর্ণ!
+ur جدول مکمل!
+zh 周期表已集齐！
+ja 周期表コンプリート！
+ko 주기율표 완성!
+id Tabel lengkap!
+vi Hoàn thành bảng!
+
+@ Tu as maîtrisé les 118 éléments. Nova n’en revient pas.
+en You’ve mastered all 118 elements. Nova can’t believe it.
+es Has dominado los 118 elementos. Nova no se lo puede creer.
+pt Você dominou os 118 elementos. A Nova nem acredita.
+de Du hast alle 118 Elemente gemeistert. Nova ist sprachlos.
+it Hai padroneggiato tutti i 118 elementi. Nova non ci crede.
+nl Je beheerst alle 118 elementen. Nova kan het niet geloven.
+pl Opanowałeś wszystkie 118 pierwiastków. Nova nie może uwierzyć.
+ru Ты освоил все 118 элементов. Нова не верит своим глазам.
+uk Ти освоїв усі 118 елементів. Нова не вірить своїм очам.
+tr 118 elementin hepsinde ustalaştın. Nova inanamıyor.
+ar أتقنت العناصر الـ118 كلها. نوفا لا تصدّق.
+hi आपने सभी 118 तत्वों में महारत पा ली। नोवा को यकीन नहीं हो रहा।
+bn তুমি ১১৮টি মৌলই আয়ত্ত করেছ। নোভা বিশ্বাসই করতে পারছে না।
+ur آپ نے تمام 118 عناصر پر عبور پا لیا۔ نووا کو یقین نہیں آ رہا۔
+zh 你已掌握全部 118 个元素。Nova 简直不敢相信。
+ja 118元素すべてをマスターしました。Novaもびっくり。
+ko 118개 원소를 모두 마스터했어요. Nova도 믿기지 않아요.
+id Kamu sudah menguasai 118 unsur. Nova sampai tak percaya.
+vi Bạn đã thành thạo cả 118 nguyên tố. Nova không tin nổi.
+
+@ Le plus proche
+en Closest
+es Lo más cercano
+pt O mais próximo
+de Am nächsten
+it Il più vicino
+nl Het dichtstbij
+pl Najbliżej
+ru Ближе всего
+uk Найближче
+tr En yakın
+ar الأقرب
+hi सबसे नज़दीक
+bn সবচেয়ে কাছের
+ur سب سے قریب
+zh 最接近
+ja もうすぐ
+ko 가장 가까운 목표
+id Paling dekat
+vi Gần nhất
+
+@ En étude · {f} sur {t} rencontres
+en Being studied · {f} of {t} encounters
+es En estudio · {f} de {t} encuentros
+pt Em estudo · {f} de {t} encontros
+de Wird erforscht · {f} von {t} Begegnungen
+it In studio · {f} di {t} incontri
+nl In onderzoek · {f} van {t} ontmoetingen
+pl W badaniu · {f} z {t} spotkań
+ru Изучается · {f} из {t} встреч
+uk Вивчається · {f} з {t} зустрічей
+tr İnceleniyor · {t} karşılaşmadan {f}
+ar قيد الدراسة · {f} من {t} لقاءات
+hi अध्ययन जारी · {t} में से {f} मुलाक़ातें
+bn অধ্যয়ন চলছে · {t}টির মধ্যে {f}টি সাক্ষাৎ
+ur زیرِ مطالعہ · {t} میں سے {f} ملاقاتیں
+zh 研究中 · {f}/{t} 次相遇
+ja 研究中 · 出会い {f}/{t}
+ko 연구 중 · 만남 {f}/{t}
+id Sedang dipelajari · {f} dari {t} pertemuan
+vi Đang nghiên cứu · {f}/{t} lần gặp
+
+@ Vers la maîtrise · {f} sur {t} rencontres
+en Towards mastery · {f} of {t} encounters
+es Hacia el dominio · {f} de {t} encuentros
+pt Rumo ao domínio · {f} de {t} encontros
+de Auf dem Weg zur Meisterschaft · {f} von {t} Begegnungen
+it Verso la padronanza · {f} di {t} incontri
+nl Op weg naar meesterschap · {f} van {t} ontmoetingen
+pl Ku mistrzostwu · {f} z {t} spotkań
+ru К мастерству · {f} из {t} встреч
+uk До майстерності · {f} з {t} зустрічей
+tr Ustalığa doğru · {t} karşılaşmadan {f}
+ar نحو الإتقان · {f} من {t} لقاءات
+hi महारत की ओर · {t} में से {f} मुलाक़ातें
+bn আয়ত্তের পথে · {t}টির মধ্যে {f}টি সাক্ষাৎ
+ur عبور کی جانب · {t} میں سے {f} ملاقاتیں
+zh 迈向掌握 · {f}/{t} 次相遇
+ja マスターまで · 出会い {f}/{t}
+ko 마스터까지 · 만남 {f}/{t}
+id Menuju penguasaan · {f} dari {t} pertemuan
+vi Hướng tới thành thạo · {f}/{t} lần gặp
+
+@ Laboratoire de fusion
+en Fusion lab
+es Laboratorio de fusión
+pt Laboratório de fusão
+de Fusionslabor
+it Laboratorio di fusione
+nl Fusielab
+pl Laboratorium fuzji
+ru Лаборатория синтеза
+uk Лабораторія синтезу
+tr Füzyon laboratuvarı
+ar مختبر الاندماج
+hi संलयन प्रयोगशाला
+bn সংযোজন গবেষণাগার
+ur فیوژن لیبارٹری
+zh 聚变实验室
+ja 融合ラボ
+ko 융합 실험실
+id Laboratorium fusi
+vi Phòng thí nghiệm hợp hạch
+
+@ Découvre d’autres éléments pour préparer une fusion.
+en Discover more elements to prepare a fusion.
+es Descubre más elementos para preparar una fusión.
+pt Descubra mais elementos para preparar uma fusão.
+de Entdecke weitere Elemente, um eine Fusion vorzubereiten.
+it Scopri altri elementi per preparare una fusione.
+nl Ontdek meer elementen om een fusie voor te bereiden.
+pl Odkryj więcej pierwiastków, aby przygotować fuzję.
+ru Открой больше элементов, чтобы подготовить синтез.
+uk Відкрий більше елементів, щоб підготувати синтез.
+tr Füzyon hazırlamak için daha fazla element keşfet.
+ar اكتشف عناصر أخرى لتحضير اندماج.
+hi संलयन की तैयारी के लिए और तत्व खोजें।
+bn সংযোজনের প্রস্তুতির জন্য আরও মৌল আবিষ্কার করো।
+ur فیوژن کی تیاری کے لیے مزید عناصر دریافت کریں۔
+zh 发现更多元素来准备一次聚变。
+ja 融合の準備のために、もっと元素を発見しよう。
+ko 융합을 준비하려면 원소를 더 발견해 보세요.
+id Temukan lebih banyak unsur untuk menyiapkan fusi.
+vi Khám phá thêm nguyên tố để chuẩn bị hợp hạch.
+
+@ Une fusion possible cette semaine : choisis-la.
+en One fusion available this week: pick it.
+es Una fusión posible esta semana: elígela.
+pt Uma fusão possível esta semana: escolha-a.
+de Diese Woche ist eine Fusion möglich: Wähle sie aus.
+it Una fusione possibile questa settimana: sceglila.
+nl Deze week is er één fusie mogelijk: kies hem.
+pl W tym tygodniu możliwa jest jedna fuzja: wybierz ją.
+ru На этой неделе доступен один синтез: выбери его.
+uk Цього тижня доступний один синтез: обери його.
+tr Bu hafta bir füzyon yapabilirsin: seç.
+ar اندماج واحد متاح هذا الأسبوع: اختره.
+hi इस हफ़्ते एक संलयन संभव है: उसे चुनें।
+bn এ সপ্তাহে একটি সংযোজন সম্ভব: বেছে নাও।
+ur اس ہفتے ایک فیوژن ممکن ہے: اسے چنیں۔
+zh 本周可进行一次聚变：选一个吧。
+ja 今週は1回融合できます。選んでください。
+ko 이번 주에 융합 1회가 가능해요. 골라 보세요.
+id Satu fusi tersedia minggu ini: pilihlah.
+vi Tuần này có thể hợp hạch một lần: hãy chọn.
+
+@ Prochaine fusion possible dans {n} jours.
+en Next fusion available in {n} days.
+es Próxima fusión posible en {n} días.
+pt Próxima fusão possível em {n} dias.
+de Nächste Fusion in {n} Tagen möglich.
+it Prossima fusione possibile tra {n} giorni.
+nl Volgende fusie mogelijk over {n} dagen.
+pl Następna fuzja możliwa za {n} dni.
+ru Следующий синтез — через {n} дн.
+uk Наступний синтез — через {n} дн.
+tr Sonraki füzyon {n} gün sonra.
+ar الاندماج التالي ممكن بعد {n} أيام.
+hi अगला संलयन {n} दिनों में संभव है।
+bn পরের সংযোজন {n} দিনে সম্ভব।
+ur اگلا فیوژن {n} دن میں ممکن ہے۔
+zh {n} 天后可进行下一次聚变。
+ja 次の融合は{n}日後にできます。
+ko 다음 융합은 {n}일 후에 가능해요.
+id Fusi berikutnya tersedia dalam {n} hari.
+vi Có thể hợp hạch tiếp sau {n} ngày.
+
+@ Chaque élément a trois niveaux : découvert, étudié, maîtrisé. Chaque visite fait avancer quelque chose.
+en Each element has three levels: discovered, studied, mastered. Every visit moves something forward.
+es Cada elemento tiene tres niveles: descubierto, estudiado, dominado. Cada visita hace avanzar algo.
+pt Cada elemento tem três níveis: descoberto, estudado, dominado. Cada visita faz algo avançar.
+de Jedes Element hat drei Stufen: entdeckt, erforscht, gemeistert. Jeder Besuch bringt etwas voran.
+it Ogni elemento ha tre livelli: scoperto, studiato, padroneggiato. Ogni visita fa avanzare qualcosa.
+nl Elk element heeft drie niveaus: ontdekt, bestudeerd, beheerst. Elk bezoek brengt iets vooruit.
+pl Każdy pierwiastek ma trzy poziomy: odkryty, zbadany, opanowany. Każda wizyta coś posuwa naprzód.
+ru У каждого элемента три уровня: открыт, изучен, освоен. Каждый визит что-то продвигает.
+uk Кожен елемент має три рівні: відкрито, вивчено, освоєно. Кожен візит щось просуває.
+tr Her elementin üç seviyesi var: keşfedildi, incelendi, ustalaşıldı. Her ziyaret bir şeyi ilerletir.
+ar لكل عنصر ثلاثة مستويات: مكتشَف، مدروس، متقَن. كل زيارة تُحرز تقدمًا.
+hi हर तत्व के तीन स्तर हैं: खोजा गया, अध्ययन किया, महारत। हर बार आने से कुछ आगे बढ़ता है।
+bn প্রতিটি মৌলের তিনটি স্তর: আবিষ্কৃত, অধ্যয়ন করা, আয়ত্ত। প্রতিবার এলে কিছু না কিছু এগোয়।
+ur ہر عنصر کے تین درجے ہیں: دریافت، مطالعہ، عبور۔ ہر بار آنے سے کچھ آگے بڑھتا ہے۔
+zh 每个元素有三个等级：已发现、已研究、已掌握。每次访问都会有进展。
+ja 各元素には3つのレベル（発見・研究済み・マスター）があります。訪れるたびに何かが進みます。
+ko 각 원소는 발견, 연구, 마스터의 3단계가 있어요. 방문할 때마다 무언가가 나아가요.
+id Setiap unsur punya tiga tingkat: ditemukan, dipelajari, dikuasai. Setiap kunjungan memajukan sesuatu.
+vi Mỗi nguyên tố có ba cấp: đã khám phá, đã nghiên cứu, thành thạo. Mỗi lần ghé đều có tiến triển.
+
+@ Fusionner
+en Fuse
+es Fusionar
+pt Fundir
+de Fusionieren
+it Fondi
+nl Fuseren
+pl Połącz
+ru Синтез
+uk Синтез
+tr Birleştir
+ar ادمج
+hi संलयन करें
+bn সংযোজন
+ur فیوژن کریں
+zh 聚变
+ja 融合
+ko 융합
+id Fusikan
+vi Hợp hạch
+
+@ Étudier et maîtriser
+en Study and master
+es Estudiar y dominar
+pt Estudar e dominar
+de Erforschen und meistern
+it Studiare e padroneggiare
+nl Bestuderen en beheersen
+pl Badaj i opanuj
+ru Изучать и осваивать
+uk Вивчати й освоювати
+tr İncele ve ustalaş
+ar ادرس وأتقن
+hi अध्ययन और महारत
+bn অধ্যয়ন ও আয়ত্ত
+ur مطالعہ اور عبور
+zh 研究与掌握
+ja 研究してマスター
+ko 연구하고 마스터하기
+id Pelajari dan kuasai
+vi Nghiên cứu và thành thạo
+
+@ Les « 3 du jour » terminées et chaque jeu du jour donnent une rencontre à un élément déjà découvert (le moins avancé d’abord). Plus l’atome est lourd, plus il faut de rencontres.
+en Completing “Today’s 3” and each daily game gives an encounter to an element you’ve already discovered (the least advanced first). The heavier the atom, the more encounters it needs.
+es Completar las «3 del día» y cada juego del día da un encuentro a un elemento ya descubierto (primero el menos avanzado). Cuanto más pesado es el átomo, más encuentros necesita.
+pt Concluir as “3 do dia” e cada jogo do dia dá um encontro a um elemento já descoberto (o menos avançado primeiro). Quanto mais pesado o átomo, mais encontros são necessários.
+de Abgeschlossene „3 des Tages“ und jedes Tagesspiel geben einem bereits entdeckten Element eine Begegnung (dem am wenigsten fortgeschrittenen zuerst). Je schwerer das Atom, desto mehr Begegnungen braucht es.
+it Completare le «3 del giorno» e ogni gioco del giorno dà un incontro a un elemento già scoperto (prima il meno avanzato). Più l’atomo è pesante, più incontri servono.
+nl Voltooide “3 van vandaag” en elk dagelijks spel geven een ontmoeting aan een al ontdekt element (het minst gevorderde eerst). Hoe zwaarder het atoom, hoe meer ontmoetingen nodig.
+pl Ukończone „3 dnia” i każda gra dnia dają spotkanie już odkrytemu pierwiastkowi (najpierw najmniej zaawansowanemu). Im cięższy atom, tym więcej spotkań potrzeba.
+ru Завершённые «3 дня» и каждая игра дня дают встречу уже открытому элементу (сначала наименее продвинутому). Чем тяжелее атом, тем больше встреч нужно.
+uk Завершені «3 дня» і кожна гра дня дають зустріч уже відкритому елементу (спочатку найменш просунутому). Що важчий атом, то більше зустрічей потрібно.
+tr Tamamlanan “Günün 3’ü” ve her günlük oyun, zaten keşfedilmiş bir elemente bir karşılaşma kazandırır (önce en az ilerleyene). Atom ne kadar ağırsa o kadar çok karşılaşma gerekir.
+ar إكمال «ثلاثية اليوم» وكل لعبة يومية يمنح لقاءً لعنصر مكتشَف بالفعل (الأقل تقدمًا أولًا). كلما كانت الذرة أثقل احتاجت لقاءات أكثر.
+hi “आज के 3” पूरे करने और हर दैनिक खेल से पहले से खोजे गए तत्व को एक मुलाक़ात मिलती है (सबसे कम आगे वाले को पहले)। परमाणु जितना भारी, उतनी ज़्यादा मुलाक़ातें चाहिए।
+bn “আজকের ৩টি” শেষ করলে ও প্রতিটি দৈনিক খেলায় আগে আবিষ্কৃত একটি মৌল একটি সাক্ষাৎ পায় (সবচেয়ে কম এগোনোটি আগে)। পরমাণু যত ভারী, তত বেশি সাক্ষাৎ লাগে।
+ur “آج کے 3” مکمل کرنے اور ہر روزانہ کھیل سے پہلے سے دریافت شدہ عنصر کو ایک ملاقات ملتی ہے (سب سے کم آگے والے کو پہلے)۔ ایٹم جتنا بھاری، اتنی زیادہ ملاقاتیں درکار۔
+zh 完成“今日 3 篇”和每个每日游戏，都会给一个已发现的元素一次相遇（先给进度最少的）。原子越重，需要的相遇越多。
+ja 「今日の3本」の完了と毎日のゲームで、発見済みの元素に出会いが1回加わります（進みの遅いものから）。重い原子ほど多くの出会いが必要です。
+ko “오늘의 3개”를 끝내거나 오늘의 게임을 할 때마다 이미 발견한 원소가 만남 1회를 얻어요(가장 덜 진행된 원소부터). 원자가 무거울수록 더 많은 만남이 필요해요.
+id Menyelesaikan “3 hari ini” dan tiap gim harian memberi satu pertemuan bagi unsur yang sudah ditemukan (yang paling sedikit kemajuannya dulu). Makin berat atomnya, makin banyak pertemuan yang dibutuhkan.
+vi Hoàn thành “3 bài hôm nay” và mỗi trò chơi trong ngày cho một lần gặp tới nguyên tố đã khám phá (ưu tiên nguyên tố ít tiến bộ nhất). Nguyên tử càng nặng càng cần nhiều lần gặp.
+
+@ Découvert le {date}
+en Discovered on {date}
+es Descubierto el {date}
+pt Descoberto em {date}
+de Entdeckt am {date}
+it Scoperto il {date}
+nl Ontdekt op {date}
+pl Odkryty {date}
+ru Открыт {date}
+uk Відкрито {date}
+tr {date} tarihinde keşfedildi
+ar اكتُشف في {date}
+hi {date} को खोजा गया
+bn {date} তারিখে আবিষ্কৃত
+ur {date} کو دریافت ہوا
+zh 发现于 {date}
+ja {date}に発見
+ko {date}에 발견
+id Ditemukan pada {date}
+vi Khám phá ngày {date}
+
+@ Les « 3 du jour » terminées, les jeux du jour et les fiches qui le citent le font progresser.
+en Completing “Today’s 3”, daily games and articles that mention it help it progress.
+es Las «3 del día» completadas, los juegos del día y las fichas que lo mencionan lo hacen avanzar.
+pt As “3 do dia” concluídas, os jogos do dia e as fichas que o citam fazem-no avançar.
+de Abgeschlossene „3 des Tages“, Tagesspiele und Beiträge, die es erwähnen, bringen es voran.
+it Le «3 del giorno» completate, i giochi del giorno e le schede che lo citano lo fanno progredire.
+nl Voltooide “3 van vandaag”, dagelijkse spellen en artikels die het noemen laten het groeien.
+pl Ukończone „3 dnia”, gry dnia i wpisy, które o nim wspominają, pomagają mu robić postępy.
+ru Завершённые «3 дня», игры дня и карточки, где он упоминается, продвигают его.
+uk Завершені «3 дня», ігри дня й картки, де він згадується, просувають його.
+tr Tamamlanan “Günün 3’ü”, günlük oyunlar ve ondan bahseden yazılar onu ilerletir.
+ar «ثلاثية اليوم» المكتملة والألعاب اليومية والبطاقات التي تذكره تجعله يتقدم.
+hi पूरे हुए “आज के 3”, दैनिक खेल और उसका ज़िक्र करने वाले लेख उसे आगे बढ़ाते हैं।
+bn সম্পূর্ণ “আজকের ৩টি”, দৈনিক খেলা আর যে লেখায় এর উল্লেখ আছে, সেগুলো একে এগিয়ে নেয়।
+ur مکمل “آج کے 3”، روزانہ کھیل اور اس کا ذکر کرنے والی تحریریں اسے آگے بڑھاتی ہیں۔
+zh 完成“今日 3 篇”、每日游戏以及提到它的文章都会让它进步。
+ja 「今日の3本」の完了、毎日のゲーム、この元素に触れた記事で進みます。
+ko “오늘의 3개” 완료, 오늘의 게임, 이 원소를 언급한 글이 진행을 도와요.
+id “3 hari ini” yang selesai, gim harian, dan artikel yang menyebutnya membuatnya maju.
+vi “3 bài hôm nay” đã xong, trò chơi trong ngày và các bài nhắc tới nó giúp nó tiến bộ.
+
+@ Maîtrisé
+en Mastered
+es Dominado
+pt Dominado
+de Gemeistert
+it Padroneggiato
+nl Beheerst
+pl Opanowany
+ru Освоен
+uk Освоєно
+tr Ustalaşıldı
+ar متقَن
+hi महारत हासिल
+bn আয়ত্ত
+ur عبور حاصل
+zh 已掌握
+ja マスター済み
+ko 마스터 완료
+id Dikuasai
+vi Đã thành thạo
+
+@ Bravo : cet élément n’a plus de secret pour toi.
+en Well done: this element holds no more secrets for you.
+es Bravo: este elemento ya no tiene secretos para ti.
+pt Parabéns: este elemento já não tem segredos para você.
+de Bravo: Dieses Element hat keine Geheimnisse mehr für dich.
+it Bravo: questo elemento non ha più segreti per te.
+nl Goed zo: dit element heeft geen geheimen meer voor je.
+pl Brawo: ten pierwiastek nie ma już przed tobą tajemnic.
+ru Браво: у этого элемента больше нет от тебя секретов.
+uk Браво: цей елемент більше не має від тебе таємниць.
+tr Bravo: bu elementin senden saklayacak sırrı kalmadı.
+ar أحسنت: لم يعد لهذا العنصر أسرار عليك.
+hi शाबाश: इस तत्व का अब आपसे कोई राज़ नहीं।
+bn দারুণ: এই মৌলের আর কোনো রহস্য তোমার অজানা নয়।
+ur شاباش: اس عنصر کا اب آپ سے کوئی راز نہیں۔
+zh 太棒了：这个元素对你已经毫无秘密。
+ja お見事！この元素にもう秘密はありません。
+ko 훌륭해요! 이 원소는 이제 비밀이 없어요.
+id Hebat: unsur ini tak punya rahasia lagi bagimu.
+vi Tuyệt vời: nguyên tố này không còn bí mật gì với bạn.
+
+@ Chaque fiche lue fait découvrir le prochain élément du tableau.
+en Each article you read reveals the next element in the table.
+es Cada ficha leída descubre el siguiente elemento de la tabla.
+pt Cada ficha lida revela o próximo elemento da tabela.
+de Jeder gelesene Beitrag lässt dich das nächste Element der Tabelle entdecken.
+it Ogni scheda letta fa scoprire il prossimo elemento della tavola.
+nl Elk gelezen artikel onthult het volgende element van de tabel.
+pl Każdy przeczytany wpis odkrywa kolejny pierwiastek tablicy.
+ru Каждая прочитанная карточка открывает следующий элемент таблицы.
+uk Кожна прочитана картка відкриває наступний елемент таблиці.
+tr Okuduğun her yazı tablodaki bir sonraki elementi keşfettirir.
+ar كل بطاقة تقرؤها تكشف العنصر التالي في الجدول.
+hi हर पढ़ा गया लेख तालिका का अगला तत्व खोलता है।
+bn প্রতিটি পড়া লেখা সারণির পরের মৌলটি আবিষ্কার করায়।
+ur ہر پڑھی گئی تحریر جدول کا اگلا عنصر کھولتی ہے۔
+zh 每读一篇文章，就会发现周期表中的下一个元素。
+ja 記事を1本読むごとに、表の次の元素が見つかります。
+ko 글을 하나 읽을 때마다 표의 다음 원소를 발견해요.
+id Setiap artikel yang kamu baca mengungkap unsur berikutnya di tabel.
+vi Mỗi bài bạn đọc giúp khám phá nguyên tố tiếp theo trong bảng.
+
+@ C’est le prochain : encore une fiche.
+en It’s next: one more article.
+es Es el siguiente: una ficha más.
+pt É o próximo: só mais uma ficha.
+de Es ist das nächste: noch ein Beitrag.
+it È il prossimo: ancora una scheda.
+nl Het is de volgende: nog één artikel.
+pl To następny: jeszcze jeden wpis.
+ru Он следующий: ещё одна карточка.
+uk Він наступний: ще одна картка.
+tr Sıradaki bu: bir yazı daha.
+ar إنه التالي: بطاقة واحدة أخرى.
+hi यही अगला है: बस एक और लेख।
+bn এটিই পরেরটি: আর একটি লেখা।
+ur یہی اگلا ہے: بس ایک اور تحریر۔
+zh 下一个就是它：再读一篇。
+ja 次はこれ：あと1本。
+ko 바로 다음 차례예요: 글 하나만 더.
+id Ini yang berikutnya: satu artikel lagi.
+vi Đây là nguyên tố tiếp theo: thêm một bài nữa.
+
+@ Encore environ {n} fiches.
+en About {n} more articles.
+es Unas {n} fichas más.
+pt Mais umas {n} fichas.
+de Noch etwa {n} Beiträge.
+it Ancora circa {n} schede.
+nl Nog ongeveer {n} artikels.
+pl Jeszcze około {n} wpisów.
+ru Ещё примерно {n} карточек.
+uk Ще приблизно {n} карток.
+tr Yaklaşık {n} yazı daha.
+ar نحو {n} بطاقات أخرى.
+hi लगभग {n} और लेख।
+bn আরও প্রায় {n}টি লেখা।
+ur تقریباً {n} مزید تحریریں۔
+zh 大约还需 {n} 篇。
+ja あと約{n}本。
+ko 약 {n}개 더.
+id Sekitar {n} artikel lagi.
+vi Khoảng {n} bài nữa.
+
+@ Une fiche qui parle du {nom} le fait découvrir tout de suite.
+en An article that mentions {nom} reveals it right away.
+es Una ficha que hable de {nom} lo descubre al instante.
+pt Uma ficha que fale de {nom} revela-o na hora.
+de Ein Beitrag, der {nom} erwähnt, lässt es sofort entdecken.
+it Una scheda che parla di {nom} lo fa scoprire subito.
+nl Een artikel dat {nom} noemt, onthult het meteen.
+pl Wpis, który wspomina {nom}, od razu go odkrywa.
+ru Карточка, где упоминается {nom}, сразу его откроет.
+uk Картка, де згадується {nom}, одразу його відкриє.
+tr {nom} geçen bir yazı onu hemen keşfettirir.
+ar بطاقة تذكر {nom} تكشفه فورًا.
+hi {nom} का ज़िक्र करने वाला लेख उसे तुरंत खोल देता है।
+bn {nom}-এর উল্লেখ থাকা লেখা সঙ্গে সঙ্গে এটি আবিষ্কার করায়।
+ur {nom} کا ذکر کرنے والی تحریر اسے فوراً کھول دیتی ہے۔
+zh 提到{nom}的文章会让你立刻发现它。
+ja {nom}に触れた記事を読むと、すぐに発見できます。
+ko {nom}을(를) 언급한 글을 읽으면 바로 발견해요.
+id Artikel yang menyebut {nom} langsung mengungkapnya.
+vi Bài viết nhắc tới {nom} sẽ giúp khám phá ngay.
+
+@ Il arrive après {j} jours actifs au total (tu en es à {k}). Ces jours ne se perdent jamais.
+en It arrives after {j} active days in total (you’re at {k}). These days are never lost.
+es Llega tras {j} días activos en total (llevas {k}). Esos días nunca se pierden.
+pt Chega após {j} dias ativos no total (você está em {k}). Esses dias nunca se perdem.
+de Es kommt nach insgesamt {j} aktiven Tagen (du hast {k}). Diese Tage gehen nie verloren.
+it Arriva dopo {j} giorni attivi in totale (sei a {k}). Questi giorni non si perdono mai.
+nl Het komt na {j} actieve dagen in totaal (je zit op {k}). Die dagen gaan nooit verloren.
+pl Pojawi się po {j} aktywnych dniach łącznie (masz {k}). Te dni nigdy nie przepadają.
+ru Появится после {j} активных дней всего (у тебя {k}). Эти дни никогда не теряются.
+uk З’явиться після {j} активних днів загалом (у тебе {k}). Ці дні ніколи не втрачаються.
+tr Toplam {j} aktif günden sonra gelir (şu an {k}). Bu günler asla kaybolmaz.
+ar يصل بعد {j} يومًا نشطًا إجمالًا (وصلت إلى {k}). هذه الأيام لا تضيع أبدًا.
+hi यह कुल {j} सक्रिय दिनों के बाद आता है (आप {k} पर हैं)। ये दिन कभी खोते नहीं।
+bn মোট {j} সক্রিয় দিনের পরে এটি আসে (তুমি {k}-এ আছ)। এই দিনগুলো কখনো হারায় না।
+ur یہ کل {j} فعال دنوں کے بعد آتا ہے (آپ {k} پر ہیں)۔ یہ دن کبھی ضائع نہیں ہوتے۔
+zh 累计活跃 {j} 天后出现（你已有 {k} 天）。这些天数永远不会丢失。
+ja 合計{j}日アクティブになると登場（現在{k}日）。この日数は決して失われません。
+ko 총 {j}일 활동하면 나타나요(현재 {k}일). 이 날들은 절대 사라지지 않아요.
+id Muncul setelah total {j} hari aktif (kamu di {k}). Hari-hari ini tak pernah hilang.
+vi Xuất hiện sau tổng cộng {j} ngày hoạt động (bạn đang ở {k}). Những ngày này không bao giờ mất.
+
+@ Élément rare : lis des fiches importantes (3 étoiles ou plus) pour gagner des éclats. Encore {n} éclats pour celui-ci (tu en as {e}).
+en Rare element: read important articles (3 stars or more) to earn shards. {n} more shards for this one (you have {e}).
+es Elemento raro: lee fichas importantes (3 estrellas o más) para ganar fragmentos. Faltan {n} fragmentos para este (tienes {e}).
+pt Elemento raro: leia fichas importantes (3 estrelas ou mais) para ganhar fragmentos. Faltam {n} fragmentos para este (você tem {e}).
+de Seltenes Element: Lies wichtige Beiträge (3 Sterne oder mehr), um Splitter zu sammeln. Noch {n} Splitter für dieses (du hast {e}).
+it Elemento raro: leggi schede importanti (3 stelle o più) per ottenere frammenti. Mancano {n} frammenti per questo (ne hai {e}).
+nl Zeldzaam element: lees belangrijke artikels (3 sterren of meer) om scherven te verdienen. Nog {n} scherven voor dit element (je hebt er {e}).
+pl Rzadki pierwiastek: czytaj ważne wpisy (3 gwiazdki lub więcej), by zdobywać odłamki. Brakuje {n} odłamków (masz {e}).
+ru Редкий элемент: читай важные карточки (3 звезды и больше), чтобы получать осколки. Для этого нужно ещё {n} (у тебя {e}).
+uk Рідкісний елемент: читай важливі картки (3 зірки й більше), щоб отримувати уламки. Для цього потрібно ще {n} (у тебе {e}).
+tr Nadir element: parça kazanmak için önemli yazılar (3 yıldız ve üzeri) oku. Bunun için {n} parça daha gerek ({e} parçan var).
+ar عنصر نادر: اقرأ بطاقات مهمة (3 نجوم أو أكثر) لتكسب شظايا. يلزمه {n} شظايا أخرى (لديك {e}).
+hi दुर्लभ तत्व: टुकड़े पाने के लिए अहम लेख (3 सितारे या ज़्यादा) पढ़ें। इसके लिए {n} और टुकड़े चाहिए (आपके पास {e} हैं)।
+bn বিরল মৌল: টুকরো পেতে গুরুত্বপূর্ণ লেখা (৩ তারা বা বেশি) পড়ো। এর জন্য আরও {n}টি টুকরো লাগবে (তোমার আছে {e})।
+ur نایاب عنصر: ٹکڑے کمانے کے لیے اہم تحریریں (3 ستارے یا زیادہ) پڑھیں۔ اس کے لیے {n} مزید ٹکڑے چاہییں (آپ کے پاس {e} ہیں)۔
+zh 稀有元素：阅读重要文章（3 星及以上）可获得碎片。这个还需 {n} 块（你有 {e} 块）。
+ja 希少元素：重要な記事（星3つ以上）を読んでかけらを集めよう。あと{n}個必要です（所持{e}個）。
+ko 희귀 원소: 중요한 글(별 3개 이상)을 읽어 조각을 모으세요. 이 원소는 {n}개 더 필요해요(보유 {e}개).
+id Unsur langka: baca artikel penting (3 bintang atau lebih) untuk mengumpulkan serpihan. Butuh {n} serpihan lagi (kamu punya {e}).
+vi Nguyên tố hiếm: đọc bài quan trọng (3 sao trở lên) để nhận mảnh. Cần thêm {n} mảnh (bạn có {e}).
+
+@ Fusion de deux noyaux : {a} ({za}) + {b} ({zb}) = {nom} ({z}). Une fusion par semaine au plus.
+en Fusing two nuclei: {a} ({za}) + {b} ({zb}) = {nom} ({z}). At most one fusion per week.
+es Fusión de dos núcleos: {a} ({za}) + {b} ({zb}) = {nom} ({z}). Como máximo una fusión por semana.
+pt Fusão de dois núcleos: {a} ({za}) + {b} ({zb}) = {nom} ({z}). No máximo uma fusão por semana.
+de Fusion zweier Kerne: {a} ({za}) + {b} ({zb}) = {nom} ({z}). Höchstens eine Fusion pro Woche.
+it Fusione di due nuclei: {a} ({za}) + {b} ({zb}) = {nom} ({z}). Al massimo una fusione a settimana.
+nl Fusie van twee kernen: {a} ({za}) + {b} ({zb}) = {nom} ({z}). Hoogstens één fusie per week.
+pl Fuzja dwóch jąder: {a} ({za}) + {b} ({zb}) = {nom} ({z}). Najwyżej jedna fuzja w tygodniu.
+ru Синтез двух ядер: {a} ({za}) + {b} ({zb}) = {nom} ({z}). Не больше одного синтеза в неделю.
+uk Синтез двох ядер: {a} ({za}) + {b} ({zb}) = {nom} ({z}). Не більше одного синтезу на тиждень.
+tr İki çekirdeğin füzyonu: {a} ({za}) + {b} ({zb}) = {nom} ({z}). Haftada en fazla bir füzyon.
+ar اندماج نواتين: {a} ({za}) + {b} ({zb}) = {nom} ({z}). اندماج واحد أسبوعيًا على الأكثر.
+hi दो नाभिकों का संलयन: {a} ({za}) + {b} ({zb}) = {nom} ({z})। हफ़्ते में अधिकतम एक संलयन।
+bn দুটি নিউক্লিয়াসের সংযোজন: {a} ({za}) + {b} ({zb}) = {nom} ({z})। সপ্তাহে সর্বোচ্চ একটি সংযোজন।
+ur دو مرکزوں کا فیوژن: {a} ({za}) + {b} ({zb}) = {nom} ({z})۔ ہفتے میں زیادہ سے زیادہ ایک فیوژن۔
+zh 两个原子核聚变：{a}（{za}）+ {b}（{zb}）= {nom}（{z}）。每周最多一次。
+ja 2つの原子核の融合：{a}（{za}）+ {b}（{zb}）= {nom}（{z}）。融合は週1回まで。
+ko 두 원자핵의 융합: {a}({za}) + {b}({zb}) = {nom}({z}). 융합은 일주일에 최대 1회.
+id Fusi dua inti: {a} ({za}) + {b} ({zb}) = {nom} ({z}). Paling banyak satu fusi per minggu.
+vi Hợp hạch hai hạt nhân: {a} ({za}) + {b} ({zb}) = {nom} ({z}). Tối đa một lần mỗi tuần.
+
+@ {f} sur {t} rencontres pour le niveau suivant
+en {f} of {t} encounters for the next level
+es {f} de {t} encuentros para el siguiente nivel
+pt {f} de {t} encontros para o próximo nível
+de {f} von {t} Begegnungen bis zur nächsten Stufe
+it {f} di {t} incontri per il livello successivo
+nl {f} van {t} ontmoetingen voor het volgende niveau
+pl {f} z {t} spotkań do następnego poziomu
+ru {f} из {t} встреч до следующего уровня
+uk {f} з {t} зустрічей до наступного рівня
+tr Sonraki seviye için {t} karşılaşmadan {f}
+ar {f} من {t} لقاءات للمستوى التالي
+hi अगले स्तर के लिए {t} में से {f} मुलाक़ातें
+bn পরের স্তরের জন্য {t}টির মধ্যে {f}টি সাক্ষাৎ
+ur اگلے درجے کے لیے {t} میں سے {f} ملاقاتیں
+zh 距下一级：{f}/{t} 次相遇
+ja 次のレベルまで：出会い {f}/{t}
+ko 다음 단계까지 만남 {f}/{t}
+id {f} dari {t} pertemuan untuk tingkat berikutnya
+vi {f}/{t} lần gặp để lên cấp tiếp theo
+
+@ Il te manque : {liste}
+en Still missing: {liste}
+es Te falta: {liste}
+pt Falta: {liste}
+de Dir fehlt noch: {liste}
+it Ti manca: {liste}
+nl Je mist nog: {liste}
+pl Brakuje ci: {liste}
+ru Не хватает: {liste}
+uk Бракує: {liste}
+tr Eksik: {liste}
+ar ينقصك: {liste}
+hi अभी चाहिए: {liste}
+bn এখনো লাগবে: {liste}
+ur ابھی درکار: {liste}
+zh 还缺：{liste}
+ja 足りないもの：{liste}
+ko 아직 필요해요: {liste}
+id Masih kurang: {liste}
+vi Còn thiếu: {liste}
+
+@ Lancer la fusion
+en Start the fusion
+es Iniciar la fusión
+pt Iniciar a fusão
+de Fusion starten
+it Avvia la fusione
+nl Start de fusie
+pl Rozpocznij fuzję
+ru Запустить синтез
+uk Запустити синтез
+tr Füzyonu başlat
+ar ابدأ الاندماج
+hi संलयन शुरू करें
+bn সংযোজন শুরু করো
+ur فیوژن شروع کریں
+zh 开始聚变
+ja 融合を始める
+ko 융합 시작
+id Mulai fusi
+vi Bắt đầu hợp hạch
+
+@ {a} + {b} : {z} protons. {usage}.
+en {a} + {b}: {z} protons. {usage}.
+es {a} + {b}: {z} protones. {usage}.
+pt {a} + {b}: {z} prótons. {usage}.
+de {a} + {b}: {z} Protonen. {usage}.
+it {a} + {b}: {z} protoni. {usage}.
+nl {a} + {b}: {z} protonen. {usage}.
+pl {a} + {b}: {z} protonów. {usage}.
+ru {a} + {b}: {z} протонов. {usage}.
+uk {a} + {b}: {z} протонів. {usage}.
+tr {a} + {b}: {z} proton. {usage}.
+ar {a} + {b}: {z} بروتونًا. {usage}.
+hi {a} + {b}: {z} प्रोटॉन। {usage}।
+bn {a} + {b}: {z}টি প্রোটন। {usage}।
+ur {a} + {b}: {z} پروٹون۔ {usage}۔
+zh {a} + {b}：{z} 个质子。{usage}。
+ja {a} + {b}：陽子{z}個。{usage}。
+ko {a} + {b}: 양성자 {z}개. {usage}.
+id {a} + {b}: {z} proton. {usage}.
+vi {a} + {b}: {z} proton. {usage}.
+
+@ Super !
+en Great!
+es ¡Genial!
+pt Ótimo!
+de Super!
+it Fantastico!
+nl Super!
+pl Super!
+ru Супер!
+uk Супер!
+tr Harika!
+ar رائع!
+hi बढ़िया!
+bn দারুণ!
+ur زبردست!
+zh 太棒了！
+ja やった！
+ko 좋아요!
+id Mantap!
+vi Tuyệt!
+
+@ Métaux alcalins
+en Alkali metals
+es Metales alcalinos
+pt Metais alcalinos
+de Alkalimetalle
+it Metalli alcalini
+nl Alkalimetalen
+pl Litowce
+ru Щелочные металлы
+uk Лужні метали
+tr Alkali metaller
+ar الفلزات القلوية
+hi क्षार धातुएं
+bn ক্ষার ধাতু
+ur القلی دھاتیں
+zh 碱金属
+ja アルカリ金属
+ko 알칼리 금속
+id Logam alkali
+vi Kim loại kiềm
+
+@ Alcalino-terreux
+en Alkaline earth
+es Alcalinotérreos
+pt Alcalino-terrosos
+de Erdalkalimetalle
+it Alcalino-terrosi
+nl Aardalkalimetalen
+pl Berylowce
+ru Щёлочноземельные
+uk Лужноземельні
+tr Toprak alkali
+ar الفلزات القلوية الترابية
+hi क्षारीय मृदा धातुएं
+bn মৃৎক্ষার ধাতু
+ur الکلائن ارتھ
+zh 碱土金属
+ja アルカリ土類金属
+ko 알칼리 토금속
+id Alkali tanah
+vi Kim loại kiềm thổ
+
+@ Métaux de transition
+en Transition metals
+es Metales de transición
+pt Metais de transição
+de Übergangsmetalle
+it Metalli di transizione
+nl Overgangsmetalen
+pl Metale przejściowe
+ru Переходные металлы
+uk Перехідні метали
+tr Geçiş metalleri
+ar الفلزات الانتقالية
+hi संक्रमण धातुएं
+bn অবস্থান্তর ধাতু
+ur عبوری دھاتیں
+zh 过渡金属
+ja 遷移金属
+ko 전이 금속
+id Logam transisi
+vi Kim loại chuyển tiếp
+
+@ Métaux pauvres
+en Post-transition metals
+es Metales del bloque p
+pt Metais pós-transição
+de Metalle der p-Gruppe
+it Metalli post-transizione
+nl Hoofdgroepmetalen
+pl Metale bloku p
+ru Постпереходные металлы
+uk Постперехідні метали
+tr Geçiş sonrası metaller
+ar فلزات ما بعد الانتقالية
+hi उत्तर-संक्रमण धातुएं
+bn উত্তর-অবস্থান্তর ধাতু
+ur بعد از عبوری دھاتیں
+zh 后过渡金属
+ja 典型金属
+ko 전이후 금속
+id Logam pascatransisi
+vi Kim loại yếu
+
+@ Métalloïdes
+en Metalloids
+es Metaloides
+pt Semimetais
+de Halbmetalle
+it Metalloidi
+nl Metalloïden
+pl Półmetale
+ru Металлоиды
+uk Металоїди
+tr Yarı metaller
+ar أشباه الفلزات
+hi उपधातुएं
+bn উপধাতু
+ur نیم دھاتیں
+zh 类金属
+ja 半金属
+ko 준금속
+id Metaloid
+vi Á kim
+
+@ Non-métaux
+en Nonmetals
+es No metales
+pt Não metais
+de Nichtmetalle
+it Non metalli
+nl Niet-metalen
+pl Niemetale
+ru Неметаллы
+uk Неметали
+tr Ametaller
+ar اللافلزات
+hi अधातुएं
+bn অধাতু
+ur غیر دھاتیں
+zh 非金属
+ja 非金属
+ko 비금속
+id Nonlogam
+vi Phi kim
+
+@ Halogènes
+en Halogens
+es Halógenos
+pt Halogênios
+de Halogene
+it Alogeni
+nl Halogenen
+pl Fluorowce
+ru Галогены
+uk Галогени
+tr Halojenler
+ar الهالوجينات
+hi हैलोजन
+bn হ্যালোজেন
+ur ہیلوجن
+zh 卤素
+ja ハロゲン
+ko 할로젠
+id Halogen
+vi Halogen
+
+@ Gaz nobles
+en Noble gases
+es Gases nobles
+pt Gases nobres
+de Edelgase
+it Gas nobili
+nl Edelgassen
+pl Gazy szlachetne
+ru Благородные газы
+uk Благородні гази
+tr Soy gazlar
+ar الغازات النبيلة
+hi उत्कृष्ट गैसें
+bn নিষ্ক্রিয় গ্যাস
+ur نوبل گیسیں
+zh 稀有气体
+ja 貴ガス
+ko 비활성 기체
+id Gas mulia
+vi Khí hiếm
+
+@ Lanthanides
+en Lanthanides
+es Lantánidos
+pt Lantanídeos
+de Lanthanoide
+it Lantanidi
+nl Lanthaniden
+pl Lantanowce
+ru Лантаноиды
+uk Лантаноїди
+tr Lantanitler
+ar اللانثانيدات
+hi लैन्थेनाइड
+bn ল্যান্থানাইড
+ur لینتھینائڈز
+zh 镧系元素
+ja ランタノイド
+ko 란타넘족
+id Lantanida
+vi Họ Lantan
+
+@ Actinides
+en Actinides
+es Actínidos
+pt Actinídeos
+de Actinoide
+it Attinidi
+nl Actiniden
+pl Aktynowce
+ru Актиноиды
+uk Актиноїди
+tr Aktinitler
+ar الأكتينيدات
+hi एक्टिनाइड
+bn অ্যাক্টিনাইড
+ur ایکٹینائڈز
+zh 锕系元素
+ja アクチノイド
+ko 악티늄족
+id Aktinida
+vi Họ Actini
+
+@ Superlourds
+en Superheavy
+es Superpesados
+pt Superpesados
+de Superschwere
+it Superpesanti
+nl Superzware
+pl Superciężkie
+ru Сверхтяжёлые
+uk Надважкі
+tr Süper ağır
+ar فائقة الثقل
+hi अतिभारी
+bn অতিভারী
+ur انتہائی بھاری
+zh 超重元素
+ja 超重元素
+ko 초중원소
+id Superberat
+vi Siêu nặng
+
+@ Par la lecture
+en By reading
+es Leyendo
+pt Pela leitura
+de Durch Lesen
+it Con la lettura
+nl Door te lezen
+pl Przez czytanie
+ru Чтением
+uk Читанням
+tr Okuyarak
+ar بالقراءة
+hi पढ़कर
+bn পড়ে
+ur پڑھ کر
+zh 通过阅读
+ja 読んで
+ko 읽어서
+id Dengan membaca
+vi Nhờ đọc
+
+@ Chaque fiche lue fait découvrir le prochain élément du tableau. Une fiche qui cite un élément par son nom le fait découvrir tout de suite.
+en Each article you read reveals the next element in the table. An article that names an element reveals it right away.
+es Cada ficha leída descubre el siguiente elemento de la tabla. Una ficha que nombra un elemento lo descubre al instante.
+pt Cada ficha lida revela o próximo elemento da tabela. Uma ficha que cita um elemento pelo nome revela-o na hora.
+de Jeder gelesene Beitrag lässt dich das nächste Element entdecken. Ein Beitrag, der ein Element beim Namen nennt, lässt es sofort entdecken.
+it Ogni scheda letta fa scoprire il prossimo elemento della tavola. Una scheda che nomina un elemento lo fa scoprire subito.
+nl Elk gelezen artikel onthult het volgende element. Een artikel dat een element bij naam noemt, onthult het meteen.
+pl Każdy przeczytany wpis odkrywa kolejny pierwiastek. Wpis, który wymienia pierwiastek z nazwy, od razu go odkrywa.
+ru Каждая прочитанная карточка открывает следующий элемент. Карточка, где элемент назван по имени, открывает его сразу.
+uk Кожна прочитана картка відкриває наступний елемент. Картка, де елемент названо на ім’я, відкриває його одразу.
+tr Okuduğun her yazı bir sonraki elementi keşfettirir. Bir elementin adını geçiren yazı onu hemen keşfettirir.
+ar كل بطاقة تقرؤها تكشف العنصر التالي. والبطاقة التي تذكر عنصرًا باسمه تكشفه فورًا.
+hi हर पढ़ा गया लेख अगला तत्व खोलता है। जो लेख किसी तत्व का नाम लेता है, वह उसे तुरंत खोल देता है।
+bn প্রতিটি পড়া লেখা পরের মৌলটি আবিষ্কার করায়। যে লেখায় কোনো মৌলের নাম আছে, সেটি তাকে সঙ্গে সঙ্গে আবিষ্কার করায়।
+ur ہر پڑھی گئی تحریر اگلا عنصر کھولتی ہے۔ جو تحریر کسی عنصر کا نام لے، وہ اسے فوراً کھول دیتی ہے۔
+zh 每读一篇文章就会发现下一个元素。文章中提到某个元素的名字时，会立刻发现它。
+ja 記事を読むごとに次の元素が見つかります。元素の名前が出てくる記事なら、その元素がすぐ見つかります。
+ko 글을 읽을 때마다 다음 원소를 발견해요. 원소 이름이 나오는 글을 읽으면 그 원소를 바로 발견해요.
+id Setiap artikel yang dibaca mengungkap unsur berikutnya. Artikel yang menyebut nama suatu unsur langsung mengungkapnya.
+vi Mỗi bài bạn đọc giúp khám phá nguyên tố tiếp theo. Bài nào nêu tên một nguyên tố sẽ giúp khám phá nó ngay.
+
+@ Par la fidélité
+en Through loyalty
+es Con la constancia
+pt Pela constância
+de Durch Treue
+it Con la costanza
+nl Door trouw
+pl Przez wytrwałość
+ru Постоянством
+uk Постійністю
+tr Sadakatle
+ar بالمواظبة
+hi नियमितता से
+bn নিয়মিত থেকে
+ur باقاعدگی سے
+zh 通过坚持
+ja 続けることで
+ko 꾸준함으로
+id Dengan setia
+vi Nhờ đều đặn
+
+@ Les gaz nobles arrivent après 3, 7, 30, 100 et 365 jours actifs au total. Ces jours ne se perdent jamais.
+en Noble gases arrive after 3, 7, 30, 100 and 365 active days in total. These days are never lost.
+es Los gases nobles llegan tras 3, 7, 30, 100 y 365 días activos en total. Esos días nunca se pierden.
+pt Os gases nobres chegam após 3, 7, 30, 100 e 365 dias ativos no total. Esses dias nunca se perdem.
+de Die Edelgase kommen nach insgesamt 3, 7, 30, 100 und 365 aktiven Tagen. Diese Tage gehen nie verloren.
+it I gas nobili arrivano dopo 3, 7, 30, 100 e 365 giorni attivi in totale. Questi giorni non si perdono mai.
+nl Edelgassen komen na 3, 7, 30, 100 en 365 actieve dagen in totaal. Die dagen gaan nooit verloren.
+pl Gazy szlachetne pojawiają się po 3, 7, 30, 100 i 365 aktywnych dniach łącznie. Te dni nigdy nie przepadają.
+ru Благородные газы появляются после 3, 7, 30, 100 и 365 активных дней всего. Эти дни никогда не теряются.
+uk Благородні гази з’являються після 3, 7, 30, 100 і 365 активних днів загалом. Ці дні ніколи не втрачаються.
+tr Soy gazlar toplam 3, 7, 30, 100 ve 365 aktif günden sonra gelir. Bu günler asla kaybolmaz.
+ar تصل الغازات النبيلة بعد 3 و7 و30 و100 و365 يومًا نشطًا إجمالًا. هذه الأيام لا تضيع أبدًا.
+hi उत्कृष्ट गैसें कुल 3, 7, 30, 100 और 365 सक्रिय दिनों के बाद आती हैं। ये दिन कभी खोते नहीं।
+bn নিষ্ক্রিয় গ্যাসগুলো মোট ৩, ৭, ৩০, ১০০ ও ৩৬৫ সক্রিয় দিনের পরে আসে। এই দিনগুলো কখনো হারায় না।
+ur نوبل گیسیں کل 3، 7، 30، 100 اور 365 فعال دنوں کے بعد آتی ہیں۔ یہ دن کبھی ضائع نہیں ہوتے۔
+zh 稀有气体会在累计活跃 3、7、30、100 和 365 天后出现。这些天数永远不会丢失。
+ja 貴ガスは合計3・7・30・100・365日のアクティブで登場します。この日数は決して失われません。
+ko 비활성 기체는 총 3, 7, 30, 100, 365일 활동하면 나타나요. 이 날들은 절대 사라지지 않아요.
+id Gas mulia muncul setelah total 3, 7, 30, 100, dan 365 hari aktif. Hari-hari ini tak pernah hilang.
+vi Khí hiếm xuất hiện sau tổng cộng 3, 7, 30, 100 và 365 ngày hoạt động. Những ngày này không bao giờ mất.
+
+@ Éléments rares
+en Rare elements
+es Elementos raros
+pt Elementos raros
+de Seltene Elemente
+it Elementi rari
+nl Zeldzame elementen
+pl Rzadkie pierwiastki
+ru Редкие элементы
+uk Рідкісні елементи
+tr Nadir elementler
+ar عناصر نادرة
+hi दुर्लभ तत्व
+bn বিরল মৌল
+ur نایاب عناصر
+zh 稀有元素
+ja 希少元素
+ko 희귀 원소
+id Unsur langka
+vi Nguyên tố hiếm
+
+@ Les fiches importantes donnent des éclats : 1 pour 3 étoiles, 2 pour 4 étoiles, 4 pour 5 étoiles. Les éclats révèlent l’or, le platine et 12 autres raretés.
+en Important articles give shards: 1 for 3 stars, 2 for 4 stars, 4 for 5 stars. Shards reveal gold, platinum and 12 other rarities.
+es Las fichas importantes dan fragmentos: 1 por 3 estrellas, 2 por 4, 4 por 5. Los fragmentos revelan el oro, el platino y otras 12 rarezas.
+pt As fichas importantes dão fragmentos: 1 por 3 estrelas, 2 por 4, 4 por 5. Os fragmentos revelam o ouro, a platina e mais 12 raridades.
+de Wichtige Beiträge geben Splitter: 1 für 3 Sterne, 2 für 4, 4 für 5. Splitter enthüllen Gold, Platin und 12 weitere Raritäten.
+it Le schede importanti danno frammenti: 1 per 3 stelle, 2 per 4, 4 per 5. I frammenti rivelano l’oro, il platino e altre 12 rarità.
+nl Belangrijke artikels geven scherven: 1 voor 3 sterren, 2 voor 4, 4 voor 5. Scherven onthullen goud, platina en 12 andere zeldzaamheden.
+pl Ważne wpisy dają odłamki: 1 za 3 gwiazdki, 2 za 4, 4 za 5. Odłamki odkrywają złoto, platynę i 12 innych rzadkości.
+ru Важные карточки дают осколки: 1 за 3 звезды, 2 за 4, 4 за 5. Осколки открывают золото, платину и ещё 12 редкостей.
+uk Важливі картки дають уламки: 1 за 3 зірки, 2 за 4, 4 за 5. Уламки відкривають золото, платину й ще 12 рідкостей.
+tr Önemli yazılar parça verir: 3 yıldıza 1, 4 yıldıza 2, 5 yıldıza 4. Parçalar altını, platini ve 12 nadir elementi daha ortaya çıkarır.
+ar البطاقات المهمة تمنح شظايا: 1 لثلاث نجوم، 2 لأربع، 4 لخمس. تكشف الشظايا الذهب والبلاتين و12 عنصرًا نادرًا آخر.
+hi अहम लेख टुकड़े देते हैं: 3 सितारों पर 1, 4 पर 2, 5 पर 4। टुकड़े सोना, प्लैटिनम और 12 अन्य दुर्लभ तत्व खोलते हैं।
+bn গুরুত্বপূর্ণ লেখা টুকরো দেয়: ৩ তারায় ১, ৪ তারায় ২, ৫ তারায় ৪। টুকরোগুলো সোনা, প্লাটিনাম ও আরও ১২টি বিরল মৌল খুলে দেয়।
+ur اہم تحریریں ٹکڑے دیتی ہیں: 3 ستاروں پر 1، 4 پر 2، 5 پر 4۔ ٹکڑے سونا، پلاٹینم اور 12 دیگر نایاب عناصر کھولتے ہیں۔
+zh 重要文章会给碎片：3 星 1 块，4 星 2 块，5 星 4 块。碎片可揭开金、铂和另外 12 种稀有元素。
+ja 重要な記事でかけらがもらえます：星3つで1個、4つで2個、5つで4個。かけらで金、白金など14の希少元素が現れます。
+ko 중요한 글은 조각을 줘요: 별 3개는 1개, 4개는 2개, 5개는 4개. 조각으로 금, 백금 등 희귀 원소 14개가 드러나요.
+id Artikel penting memberi serpihan: 1 untuk 3 bintang, 2 untuk 4, 4 untuk 5. Serpihan mengungkap emas, platina, dan 12 unsur langka lain.
+vi Bài quan trọng cho mảnh: 3 sao được 1, 4 sao được 2, 5 sao được 4. Các mảnh hé lộ vàng, bạch kim và 12 nguyên tố hiếm khác.
+
+@ Par fusion
+en By fusion
+es Por fusión
+pt Por fusão
+de Durch Fusion
+it Per fusione
+nl Door fusie
+pl Przez fuzję
+ru Синтезом
+uk Синтезом
+tr Füzyonla
+ar بالاندماج
+hi संलयन से
+bn সংযোজনে
+ur فیوژن سے
+zh 通过聚变
+ja 融合で
+ko 융합으로
+id Dengan fusi
+vi Nhờ hợp hạch
+
+@ Les éléments artificiels se créent en fusionnant deux éléments découverts : leurs numéros atomiques s’additionnent, comme dans les vrais laboratoires. Une fusion par semaine.
+en Artificial elements are created by fusing two discovered elements: their atomic numbers add up, just like in real labs. One fusion per week.
+es Los elementos artificiales se crean fusionando dos elementos descubiertos: sus números atómicos se suman, como en los laboratorios reales. Una fusión por semana.
+pt Os elementos artificiais são criados fundindo dois elementos descobertos: os números atômicos somam-se, como nos laboratórios de verdade. Uma fusão por semana.
+de Künstliche Elemente entstehen durch die Fusion zweier entdeckter Elemente: Ihre Ordnungszahlen addieren sich, wie in echten Laboren. Eine Fusion pro Woche.
+it Gli elementi artificiali si creano fondendo due elementi scoperti: i numeri atomici si sommano, come nei veri laboratori. Una fusione a settimana.
+nl Kunstmatige elementen ontstaan door twee ontdekte elementen te fuseren: hun atoomnummers tellen op, zoals in echte labs. Eén fusie per week.
+pl Sztuczne pierwiastki powstają z fuzji dwóch odkrytych: ich liczby atomowe się sumują, jak w prawdziwych laboratoriach. Jedna fuzja w tygodniu.
+ru Искусственные элементы создаются синтезом двух открытых элементов: их атомные номера складываются, как в настоящих лабораториях. Один синтез в неделю.
+uk Штучні елементи створюються синтезом двох відкритих елементів: їхні атомні номери додаються, як у справжніх лабораторіях. Один синтез на тиждень.
+tr Yapay elementler, keşfedilmiş iki elementi birleştirerek oluşur: atom numaraları toplanır, tıpkı gerçek laboratuvarlardaki gibi. Haftada bir füzyon.
+ar تُصنع العناصر الاصطناعية بدمج عنصرين مكتشفين: تُجمع أعدادهما الذرية كما في المختبرات الحقيقية. اندماج واحد أسبوعيًا.
+hi कृत्रिम तत्व दो खोजे गए तत्वों के संलयन से बनते हैं: उनकी परमाणु संख्याएं जुड़ती हैं, असली प्रयोगशालाओं की तरह। हफ़्ते में एक संलयन।
+bn কৃত্রিম মৌল তৈরি হয় দুটি আবিষ্কৃত মৌলের সংযোজনে: তাদের পারমাণবিক সংখ্যা যোগ হয়, ঠিক আসল গবেষণাগারের মতো। সপ্তাহে একটি সংযোজন।
+ur مصنوعی عناصر دو دریافت شدہ عناصر کے فیوژن سے بنتے ہیں: ان کے ایٹمی نمبر جمع ہوتے ہیں، بالکل اصلی لیبارٹریوں کی طرح۔ ہفتے میں ایک فیوژن۔
+zh 人造元素由两个已发现的元素聚变而成：原子序数相加，就像真正的实验室一样。每周一次。
+ja 人工元素は発見済みの2元素を融合して作ります。原子番号が足し算され、本物の研究所と同じです。融合は週1回。
+ko 인공 원소는 발견한 원소 두 개를 융합해 만들어요. 실제 실험실처럼 원자 번호가 더해져요. 일주일에 한 번.
+id Unsur buatan dibuat dengan memfusikan dua unsur yang sudah ditemukan: nomor atomnya dijumlahkan, seperti di laboratorium sungguhan. Satu fusi per minggu.
+vi Nguyên tố nhân tạo được tạo bằng cách hợp hạch hai nguyên tố đã khám phá: số hiệu nguyên tử cộng lại, như trong phòng thí nghiệm thật. Mỗi tuần một lần.
