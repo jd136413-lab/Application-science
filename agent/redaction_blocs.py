@@ -249,9 +249,28 @@ def question_valide(q: dict, f: dict) -> bool:
     return t.lower() not in generiques
 
 
+# 19/12 soir (suivi qualité) : fiche sans bloc « limites » alors que la réserve est écrite dans un autre bloc
+# (étude pas encore relue dans « avant_le_produit », modèle simplifié dans « par_rapport_a_quoi ») : on la déplace.
+RESERVE = re.compile(r"comité de lecture|pas encore (?:été )?(?:relue?s?|publiée?s?|soumise?s?)\b|prépublication|"
+                     r"modèle (?:simplifié|jouet)|chez (?:la|des) souris|seulement en laboratoire", re.I)
+
+
+def limite_deplacee(f: dict) -> None:
+    if f.get("limites"):
+        return
+    for b in f.get("blocs", []):
+        phrases = re.split(r"(?<=[.!?])\s+", (b.get("texte") or "").strip())
+        for p in phrases:
+            if len(phrases) > 1 and RESERVE.search(p):
+                b["texte"] = " ".join(x for x in phrases if x is not p)
+                f["limites"] = [p]
+                return
+
+
 def finaliser(f: dict, fil: str, prof: str) -> dict:
     """Prix : une seule monnaie, convertie par le programme ; question-clé validée ; base."""
     f["limites"] = fb.limites_finales(f.get("limites"))          # 25/11 : jamais de note pour l'équipe
+    limite_deplacee(f)
     for b in f.get("blocs", []):
         b["texte"] = redaction.euros(fb.un_seul_prix(fb.sans_note_redacteur(b["texte"])))
     f["blocs"] = [b for b in f.get("blocs", []) if b["texte"]]
