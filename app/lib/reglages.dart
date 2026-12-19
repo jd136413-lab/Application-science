@@ -225,6 +225,7 @@ const int periodeParDefaut = 1; // 0 = Nouveautés, 1 = Cette semaine…
 /// sont affichées. L'ordre et l'affichage se changent dans « Personnaliser l'accueil ».
 const List<(String, bool)> rubriquesParDefaut = [
   // Ordre « du jour au futur » (maquette 108 A, choix de Maxime 22/11) : on descend dans le temps.
+  ('trois', true), // Les 3 du jour (maquette 121, 19/12/2026) : en premier
   ('une', true), // À la une : la plus grande avancée du jour
   ('suivis', true), // Mes domaines suivis (bulles) ; l'annonce de l'accueil vient juste après
   ('nouveau', true), // Nouveau pour vous (sans les domaines suivis, maquette 107 A)

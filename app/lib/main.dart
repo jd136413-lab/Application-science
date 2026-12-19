@@ -16,7 +16,9 @@ import 'accueil_magazine.dart' show EcranNotifiees;
 import 'coquille.dart';
 import 'detail.dart';
 import 'donnees.dart';
+import 'fidelite/habitude.dart';
 import 'fidelite/journal.dart';
+import 'fidelite/parcours.dart' show ouvrirDepuisBandeau;
 import 'etat.dart';
 import 'fils.dart';
 import 'langues.dart';
@@ -66,6 +68,8 @@ class _AppNovaStemState extends State<AppNovaStem> {
     }
     await etat.charger(); // mémoire du téléphone : domaines, favoris, thème, langue
     await journal.charger(); // journal de fidélité (série, 3 du jour, jeux…), sur le téléphone seulement
+    await habitude.charger(); // 3 du jour, série, tableau périodique (19/12/2026)
+    Habitude.ouvrir = ouvrirDepuisBandeau; // bandeaux de célébration → Mon parcours / tableau
     // Pubs préparées dès maintenant (consentement, AdMob, préchargement), en parallèle du reste.
     if (etat.premierLancementFait) prechargerPubs();
     await chargerTraductionsGardees(); // traductions déjà faites par le téléphone

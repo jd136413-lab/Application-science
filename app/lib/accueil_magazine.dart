@@ -15,6 +15,11 @@ import 'a_venir.dart';
 import 'carte.dart';
 import 'detail.dart';
 import 'etat.dart';
+import 'fidelite/habitude.dart';
+import 'fidelite/journal.dart';
+import 'fidelite/parcours.dart';
+import 'fidelite/serie.dart';
+import 'fidelite/trois_du_jour.dart';
 import 'fils.dart';
 import 'langues.dart';
 import 'modele.dart';
@@ -194,9 +199,11 @@ class _EcranMagazineState extends State<EcranMagazine> {
     final tout = filsAvancees.visibles(_fil);
     final res = <Widget>[];
     var pubPlacee = false;
+    var rubriquesComptees = 0;
     for (final (code, active) in etat.rubriques) {
       if (!active) continue;
       final w = switch (code) {
+        'trois' => const RubriqueTroisDuJour(), // Les 3 du jour (19/12/2026)
         'une' => _rubriqueUne(context, tout),
         'nouveau' => _rubriqueNouveau(context, tout),
         'top' => _rubriqueTop(context, tout),
@@ -209,13 +216,15 @@ class _EcranMagazineState extends State<EcranMagazine> {
       if (w != null) res.add(Padding(padding: const EdgeInsets.only(bottom: 22), child: w));
       // Bloc d'annonce de l'accueil : après la 2e rubrique affichée (22/11). Ordre par défaut :
       // À la une, Mes domaines suivis, annonce, Nouveau pour vous ; sans bulles : après Nouveau.
-      if (w != null && !pubPlacee && res.length == 2) {
+      // (« Les 3 du jour », petite et en tête, ne compte pas : 19/12.)
+      if (w != null && code != 'trois') rubriquesComptees++;
+      if (w != null && !pubPlacee && rubriquesComptees == 2) {
         res.add(const BlocPub(accueil: true));
         pubPlacee = true;
       }
     }
     // Une seule rubrique affichée : l'annonce vient après elle (jamais en tête).
-    if (!pubPlacee && res.isNotEmpty) res.add(const BlocPub(accueil: true));
+    if (!pubPlacee && rubriquesComptees > 0) res.add(const BlocPub(accueil: true));
     if (res.isEmpty) {
       res.add(Padding(
         padding: const EdgeInsets.only(top: 60),
@@ -508,6 +517,18 @@ class _EnTete extends StatelessWidget {
               padding: const EdgeInsets.only(right: 6),
               child: SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: p.texteDiscret)),
             ),
+          // Pastille de série (flamme + nombre) → « Mon parcours » ; cachée si la série est à 0 (19/12).
+          ListenableBuilder(
+            listenable: Listenable.merge([habitude, journal]),
+            builder: (context, _) {
+              final s = habitude.serie;
+              if (s.serie == 0) return const SizedBox.shrink();
+              return Padding(
+                padding: const EdgeInsets.only(right: 2),
+                child: PastilleSerie(serie: s, onTap: () => ouvrirParcours(context)),
+              );
+            },
+          ),
           IconButton(
             tooltip: tr('Rechercher'),
             icon: Icon(Icons.search_rounded, color: p.texte),
@@ -1452,6 +1473,7 @@ class EcranAnneeMag extends StatelessWidget {
 // ------------------------------------------------------------------ personnaliser
 
 const Map<String, (String, String)> _nomsRubriques = {
+  'trois': ('Les 3 du jour', 'Trois découvertes choisies pour toi chaque jour'),
   'une': ('À la une', 'La plus grande avancée du jour'),
   'nouveau': ('À découvrir', 'Les nouveautés des domaines que vous ne suivez pas'),   // ex-« Nouveau pour vous » (25/11)
   'top': ('Le top de la semaine', 'Les 3 plus importantes'),
