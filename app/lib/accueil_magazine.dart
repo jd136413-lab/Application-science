@@ -203,7 +203,7 @@ class _EcranMagazineState extends State<EcranMagazine> {
     for (final (code, active) in etat.rubriques) {
       if (!active) continue;
       final w = switch (code) {
-        'trois' => const RubriqueTroisDuJour(), // Les 3 du jour (19/12/2026)
+        'trois' => (troisDuJour()?.fiches.isNotEmpty ?? false) ? const RubriqueTroisDuJour() : null, // 19/12/2026
         'une' => _rubriqueUne(context, tout),
         'nouveau' => _rubriqueNouveau(context, tout),
         'top' => _rubriqueTop(context, tout),
@@ -1493,7 +1493,8 @@ void ouvrirPersonnalisation(BuildContext context) {
     backgroundColor: p.carte,
     builder: (context) => StatefulBuilder(
       builder: (context, majFeuille) => SafeArea(
-        child: Padding(
+        // 19/12 : plus de rubriques (3 du jour, jeu du jour) → la feuille défile sur les petits écrans.
+        child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             Text(tr('Personnaliser l’accueil'),

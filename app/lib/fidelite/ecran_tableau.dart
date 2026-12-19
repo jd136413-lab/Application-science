@@ -283,11 +283,11 @@ class _EcranTableauState extends State<EcranTableau> {
     final p = palette(context);
     final exemple = parSymbole['Fe']!;
     Widget item(Niveau n, String texte) => Row(mainAxisSize: MainAxisSize.min, children: [
-          CaseMini(element: exemple, niveau: n, taille: 22),
-          const SizedBox(width: 6),
-          Text(texte, style: police(policeTexte, taille: 12.5, graisse: FontWeight.w600, couleur: p.texteDiscret)),
+          CaseMini(element: exemple, niveau: n, taille: 20),
+          const SizedBox(width: 5),
+          Text(texte, style: police(policeTexte, taille: 12, graisse: FontWeight.w600, couleur: p.texteDiscret)),
         ]);
-    return Wrap(alignment: WrapAlignment.center, spacing: 14, runSpacing: 8, children: [
+    return Wrap(alignment: WrapAlignment.center, spacing: 10, runSpacing: 8, children: [
       item(Niveau.verrouille, tr('à trouver')),
       item(Niveau.decouvert, tr('découvert')),
       item(Niveau.etudie, tr('étudié')),

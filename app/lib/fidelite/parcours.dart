@@ -413,7 +413,7 @@ class _EcranParcoursState extends State<EcranParcours> {
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Text(tr('En chiffres'), style: police(policeTitres, taille: 18, graisse: FontWeight.w800, couleur: p.texte)),
         const SizedBox(height: 2),
-        Text(tr('{n} jours actifs au total', n: s.joursActifs.length),
+        Text(tr('Jours actifs au total : {n}', n: s.joursActifs.length),
             style: police(policeTexte, taille: 12.5, couleur: p.texteDiscret)),
         const SizedBox(height: 12),
         Row(children: [Expanded(child: cases[0]), const SizedBox(width: 8), Expanded(child: cases[1])]),

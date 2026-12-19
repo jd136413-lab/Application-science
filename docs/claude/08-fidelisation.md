@@ -61,3 +61,27 @@ voir `docs/claude/02-compilation-et-automatisation.md` et le script de banc d'es
 
 Si Maxime veut l'ancienne version : Actions → « Compiler l'app » → Run workflow → « Use workflow from » :
 choisir la branche `sauvegarde/avant-fidelisation-18-12` → Run workflow. (Ou Claude remet `main` à cet état.)
+
+## Partie « habitude » (121, 122, 129) — écrite le 19/12/2026
+
+Fichiers : `lib/fidelite/habitude.dart` (mémoire `fidelite_habitude` + écoute du journal + bandeaux de célébration),
+`trois_du_jour.dart`, `serie.dart`, `nova.dart`, `parcours.dart`, `tableau_periodique.dart` (règles),
+`ecran_tableau.dart` (écran), `elements.dart` (118 éléments : nom fr/en, usage fr/en), traductions
+`traductions/fidelite_habitude.txt`, tests `test/fidelite_habitude_test.dart`.
+
+- **Les 3 du jour** (rubrique `'trois'`, en tête de l'accueil, masquable) : les plus importantes des dernières 24 h
+  dans les domaines choisis, une par famille, jamais déjà lues ; jour pauvre → 7 derniers jours. Choix figé pour la
+  journée. On glisse d'une fiche à l'autre (« 2 sur 3 · Suivante »), puis écran « Tu es à jour ✓ ». À 3/3, la rubrique
+  se replie en une ligne avec Nova. `troisDuJour()` sert aussi au widget Android. `ouvrirJeuDuJour` (à brancher par
+  la partie jeux) ajoute le bouton « Jouer au jeu du jour » sur l'écran de fin.
+- **Série** : un jour compte avec une fiche lue ou un jeu du jour joué. Un joker par semaine complète (2 au plus),
+  utilisé tout seul. Jamais de message culpabilisant ; Nova « fait la sieste » tant qu'aujourd'hui ne compte pas.
+  Paliers 3, 7, 30, 100, 365 jours fêtés par un petit bandeau. Pastille flamme + nombre dans l'en-tête (cachée à 0).
+- **Mon parcours** : série, record, jokers, calendrier du mois, paliers, aperçu du tableau, chiffres des jeux.
+- **Tableau périodique des découvertes** (l'innovation demandée) : 118 éléments × 3 niveaux (découvert, étudié,
+  maîtrisé). 4 façons de découvrir : lecture (70 éléments, dans l'ordre ; une fiche qui cite « lithium » le fait
+  découvrir aussitôt), fidélité (gaz nobles à 3, 7, 30, 100, 365 jours actifs, jamais perdus), éclats des fiches
+  importantes (14 rares dont l'or), fusion (29 éléments artificiels : deux éléments découverts dont les numéros
+  atomiques s'additionnent, vraies réactions des laboratoires, une fusion par semaine). Les 3 du jour terminées et les
+  jeux font progresser les éléments déjà découverts. **Durée simulée** (3 fiches/jour, un jeu un jour sur deux) :
+  30 éléments en 15 jours, tous découverts en 1 an, 50 % en 450 jours, **100 % en 910 jours (≈ 2 ans et demi)**.

@@ -990,26 +990,26 @@ ko “오늘의 역사” 퀴즈
 id kuis “Hari ini dulu”
 vi câu đố “Ngày này năm xưa”
 
-@ {n} jours actifs au total
-en {n} active days in total
-es {n} días activos en total
-pt {n} dias ativos no total
-de {n} aktive Tage insgesamt
-it {n} giorni attivi in totale
-nl {n} actieve dagen in totaal
-pl {n} aktywnych dni łącznie
-ru {n} активных дней всего
-uk {n} активних днів загалом
-tr Toplam {n} aktif gün
-ar {n} أيام نشطة إجمالًا
-hi कुल {n} सक्रिय दिन
-bn মোট {n} সক্রিয় দিন
-ur کل {n} فعال دن
-zh 共活跃 {n} 天
-ja アクティブ日数：合計{n}日
-ko 총 활동한 날 {n}일
-id Total {n} hari aktif
-vi Tổng cộng {n} ngày hoạt động
+@ Jours actifs au total : {n}
+en Active days in total: {n}
+es Días activos en total: {n}
+pt Dias ativos no total: {n}
+de Aktive Tage insgesamt: {n}
+it Giorni attivi in totale: {n}
+nl Actieve dagen in totaal: {n}
+pl Aktywne dni łącznie: {n}
+ru Всего активных дней: {n}
+uk Усього активних днів: {n}
+tr Toplam aktif gün: {n}
+ar إجمالي الأيام النشطة: {n}
+hi कुल सक्रिय दिन: {n}
+bn মোট সক্রিয় দিন: {n}
+ur کل فعال دن: {n}
+zh 累计活跃天数：{n}
+ja アクティブ日数の合計：{n}
+ko 총 활동한 날: {n}
+id Total hari aktif: {n}
+vi Tổng số ngày hoạt động: {n}
 
 @ Prochain : {nom}
 en Next: {nom}
