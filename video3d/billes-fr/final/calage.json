@@ -11,36 +11,36 @@
   {
    "id": "p2",
    "debut_s": 5.24,
-   "images": 171,
+   "images": 170,
    "debut_image": 157,
-   "rendu": 180
+   "rendu": 179
   },
   {
    "id": "p3",
-   "debut_s": 10.94,
-   "images": 185,
-   "debut_image": 328,
-   "rendu": 194
+   "debut_s": 10.9,
+   "images": 187,
+   "debut_image": 327,
+   "rendu": 196
   },
   {
    "id": "p4",
    "debut_s": 17.12,
    "images": 227,
-   "debut_image": 513,
+   "debut_image": 514,
    "rendu": 236
   },
   {
    "id": "p5",
    "debut_s": 24.68,
    "images": 114,
-   "debut_image": 740,
+   "debut_image": 741,
    "rendu": 123
   },
   {
    "id": "p6",
    "debut_s": 28.47,
    "images": 127,
-   "debut_image": 854,
+   "debut_image": 855,
    "rendu": 136
   }
  ],
@@ -84,27 +84,27 @@
    "plan": "p1",
    "mot": "arrivée,",
    "debut": 2.2,
-   "fin": 2.58,
-   "sur": true
+   "fin": 2.537,
+   "sur": false
   },
   {
    "plan": "p1",
    "mot": "cinquante",
-   "debut": 2.58,
-   "fin": 3.16,
+   "debut": 2.537,
+   "fin": 2.97,
    "sur": false
   },
   {
    "plan": "p1",
    "mot": "centimètres",
-   "debut": 3.16,
-   "fin": 3.66,
-   "sur": true
+   "debut": 2.97,
+   "fin": 3.5,
+   "sur": false
   },
   {
    "plan": "p1",
    "mot": "plus",
-   "debut": 3.66,
+   "debut": 3.5,
    "fin": 3.84,
    "sur": true
   },
@@ -133,13 +133,13 @@
    "plan": "p2",
    "mot": "Partez !",
    "debut": 5.32,
-   "fin": 5.64,
+   "fin": 5.66,
    "sur": true
   },
   {
    "plan": "p2",
    "mot": "Au",
-   "debut": 6.1,
+   "debut": 6.12,
    "fin": 6.28,
    "sur": true
   },
@@ -147,27 +147,27 @@
    "plan": "p2",
    "mot": "ralenti :",
    "debut": 6.28,
-   "fin": 7.1,
-   "sur": false
+   "fin": 6.62,
+   "sur": true
   },
   {
    "plan": "p2",
    "mot": "la",
-   "debut": 7.1,
-   "fin": 7.2,
+   "debut": 7.04,
+   "fin": 7.22,
    "sur": true
   },
   {
    "plan": "p2",
    "mot": "droite",
-   "debut": 7.2,
-   "fin": 7.44,
+   "debut": 7.22,
+   "fin": 7.46,
    "sur": true
   },
   {
    "plan": "p2",
    "mot": "démarre",
-   "debut": 7.44,
+   "debut": 7.46,
    "fin": 7.86,
    "sur": true
   },
@@ -196,7 +196,7 @@
    "plan": "p2",
    "mot": "fonce",
    "debut": 9.12,
-   "fin": 9.62,
+   "fin": 9.64,
    "sur": true
   },
   {
@@ -224,13 +224,13 @@
    "plan": "p2",
    "mot": "remonter.",
    "debut": 10.18,
-   "fin": 10.54,
-   "sur": true
+   "fin": 10.98,
+   "sur": false
   },
   {
    "plan": "p3",
    "mot": "Et",
-   "debut": 11.02,
+   "debut": 10.98,
    "fin": 11.14,
    "sur": true
   },
@@ -273,21 +273,21 @@
    "plan": "p3",
    "mot": "0,59",
    "debut": 12.14,
-   "fin": 12.878,
+   "fin": 12.872,
    "sur": false
   },
   {
    "plan": "p3",
    "mot": "seconde !",
-   "debut": 12.878,
-   "fin": 14.6,
+   "debut": 12.872,
+   "fin": 14.58,
    "sur": false
   },
   {
    "plan": "p3",
    "mot": "Pourtant,",
-   "debut": 14.6,
-   "fin": 14.96,
+   "debut": 14.58,
+   "fin": 14.94,
    "sur": true
   },
   {
@@ -370,7 +370,7 @@
   {
    "plan": "p4",
    "mot": "elle",
-   "debut": 18.06,
+   "debut": 18.08,
    "fin": 18.2,
    "sur": true
   },
@@ -378,13 +378,13 @@
    "plan": "p4",
    "mot": "plonge",
    "debut": 18.2,
-   "fin": 18.52,
+   "fin": 18.5,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "tout",
-   "debut": 18.52,
+   "debut": 18.5,
    "fin": 18.74,
    "sur": true
   },
@@ -392,13 +392,13 @@
    "plan": "p4",
    "mot": "de",
    "debut": 18.74,
-   "fin": 18.84,
+   "fin": 18.82,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "suite.",
-   "debut": 18.84,
+   "debut": 18.82,
    "fin": 19.02,
    "sur": true
   },
@@ -441,13 +441,13 @@
    "plan": "p4",
    "mot": "vitesse",
    "debut": 20.2,
-   "fin": 20.42,
+   "fin": 20.44,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "très",
-   "debut": 20.42,
+   "debut": 20.44,
    "fin": 20.74,
    "sur": true
   },
@@ -461,7 +461,7 @@
   {
    "plan": "p4",
    "mot": "sans",
-   "debut": 21.16,
+   "debut": 21.12,
    "fin": 21.34,
    "sur": true
   },
@@ -497,7 +497,7 @@
    "plan": "p4",
    "mot": "détour.",
    "debut": 21.94,
-   "fin": 22.22,
+   "fin": 22.24,
    "sur": true
   },
   {
@@ -517,7 +517,7 @@
   {
    "plan": "p4",
    "mot": "c'est",
-   "debut": 23.46,
+   "debut": 23.44,
    "fin": 23.62,
    "sur": true
   },
@@ -559,7 +559,7 @@
   {
    "plan": "p5",
    "mot": "sur",
-   "debut": 25.84,
+   "debut": 25.82,
    "fin": 25.92,
    "sur": true
   },
@@ -595,13 +595,13 @@
    "plan": "p5",
    "mot": "billes",
    "debut": 27.12,
-   "fin": 27.36,
+   "fin": 27.34,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "de",
-   "debut": 27.36,
+   "debut": 27.34,
    "fin": 27.48,
    "sur": true
   },
@@ -665,13 +665,13 @@
    "plan": "p6",
    "mot": "temps !",
    "debut": 29.96,
-   "fin": 30.5,
+   "fin": 30.54,
    "sur": false
   },
   {
    "plan": "p6",
    "mot": "Alors,",
-   "debut": 30.5,
+   "debut": 30.54,
    "fin": 30.9,
    "sur": true
   },
@@ -711,7 +711,7 @@
    "sur": true
   }
  ],
- "total_images": 981,
+ "total_images": 982,
  "carton_s": 0.0,
  "marge": 9,
  "voix_s": 32.1
