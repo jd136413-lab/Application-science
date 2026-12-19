@@ -36,6 +36,8 @@ dependencies:
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/jeux/   # questions du « jeu du jour » (Juste Chiffre, Ce jour-là), 18/12/2026
 
 # ---------------------------------------------------------------------------
 # Phase 8 — icône et écran de démarrage (générés à chaque compilation)
@@ -43,6 +45,8 @@ flutter:
 # en gardant exactement les mêmes noms de fichiers.
 # ---------------------------------------------------------------------------
 dev_dependencies:
+  flutter_test:          # tests unitaires (app/test/), 18/12/2026
+    sdk: flutter
   flutter_launcher_icons: ^0.14.3
   flutter_native_splash: ^2.4.4
 
