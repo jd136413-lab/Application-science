@@ -17,7 +17,9 @@ import 'detail.dart';
 import 'etat.dart';
 import 'fidelite/habitude.dart';
 import 'fidelite/journal.dart';
+import 'fidelite/ecran_rendez_vous.dart';
 import 'fidelite/parcours.dart';
+import 'fidelite/rendez_vous.dart';
 import 'fidelite/serie.dart';
 import 'fidelite/trois_du_jour.dart';
 import 'fidelite/jeux/ecran_jeux.dart';
@@ -147,7 +149,7 @@ class _EcranMagazineState extends State<EcranMagazine> {
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: Listenable.merge([etat, filsAvancees]),
+      listenable: Listenable.merge([etat, filsAvancees, rendezVous]),
       builder: (context, _) {
         final chargee = filsAvancees.fils.containsKey(_fil);
         Widget corps;
@@ -179,6 +181,8 @@ class _EcranMagazineState extends State<EcranMagazine> {
               children: [
                 if (filsAvancees.horsLigne.contains(_fil)) const _BandeauHorsLigneMag(),
                 if (_carteNotif) CarteNotifs(onFermer: () => setState(() => _carteNotif = false)),
+                // Rendez-vous quotidien : une seule fois, pour les personnes installées avant (19/12)
+                if (!_carteNotif && rendezVous.carteDue) const CarteRendezVous(),
                 ..._rubriques(context),
               ],
             ),

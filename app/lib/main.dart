@@ -18,6 +18,8 @@ import 'detail.dart';
 import 'donnees.dart';
 import 'fidelite/habitude.dart';
 import 'fidelite/journal.dart';
+import 'fidelite/reactions.dart';
+import 'fidelite/rendez_vous.dart';
 import 'fidelite/jeux/ecran_jeux.dart' show ouvrirJeux;
 import 'fidelite/parcours.dart' show ouvrirDepuisBandeau;
 import 'fidelite/trois_du_jour.dart' show ouvrirJeuDuJour;
@@ -71,6 +73,8 @@ class _AppNovaStemState extends State<AppNovaStem> {
     await etat.charger(); // mémoire du téléphone : domaines, favoris, thème, langue
     await journal.charger(); // journal de fidélité (série, 3 du jour, jeux…), sur le téléphone seulement
     await habitude.charger(); // 3 du jour, série, tableau périodique (19/12/2026)
+    await rendezVous.charger(); // heure du rendez-vous quotidien (19/12/2026)
+    unawaited(reactions.charger()); // réactions discrètes des fiches (19/12/2026)
     Habitude.ouvrir = ouvrirDepuisBandeau; // bandeaux de célébration → Mon parcours / tableau
     ouvrirJeuDuJour = (context) => ouvrirJeux(context); // bouton « Jouer au jeu du jour » après les 3 du jour
     // Pubs préparées dès maintenant (consentement, AdMob, préchargement), en parallèle du reste.
@@ -91,12 +95,16 @@ class _AppNovaStemState extends State<AppNovaStem> {
     _cycle ??= AppLifecycleListener(onResume: () {
       unawaited(statsActivite());
       unawaited(statsFidelite());
+      unawaited(rendezVous.reprogrammer()); // rendez-vous : aujourd'hui sauté, 7 jours devant
       filsAvancees.rafraichirSiAncien();
     });
     unawaited(limiterImages()); // images gardées : 100 Mo au plus
     unawaited(etat.verifierDemandeAvis());
     demandeOuverture.addListener(_ouvrirDepuisNotification);
-    unawaited(initialiserNotifications().then((_) => synchroniserSujets(etat.sujetsNotif)));
+    unawaited(initialiserNotifications().then((_) {
+      unawaited(rendezVous.reprogrammer()); // notifications locales du rendez-vous quotidien
+      return synchroniserSujets(etat.sujetsNotif);
+    }));
   }
 
   /// Une notification a été touchée : ouvre l'avancée, ou le fil « Aujourd'hui ».
@@ -110,6 +118,12 @@ class _AppNovaStemState extends State<AppNovaStem> {
     final nav = navigateur.currentState;
     if (nav == null || !etat.premierLancementFait) return;
     nav.popUntil((r) => r.isFirst);
+    if (contenu == payloadRendezVous) {
+      // Rendez-vous quotidien (19/12) : l'accueil, remis en haut (les 3 du jour sont en tête).
+      stat('notif_ouverte', valeur: 'rendez_vous');
+      demandeHautDuFil.value++;
+      return;
+    }
     if (contenu.startsWith('avenir:')) {
       // Rappel « Me le rappeler » de l'onglet « À venir »
       final id = contenu.substring(7);
