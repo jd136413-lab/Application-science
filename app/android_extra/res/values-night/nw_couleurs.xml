@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Couleurs des widgets NovaSTEM (thème sombre). -->
+<resources>
+    <color name="nw_fond">#1A1A22</color>
+    <color name="nw_texte">#F2F1F6</color>
+    <color name="nw_discret">#A9A8B6</color>
+    <color name="nw_piste">#262630</color>
+    <color name="nw_etoile">#E0A800</color>
+    <color name="nw_vert">#3CC79F</color>
+    <color name="nw_orange">#FF8A3D</color>
+    <color name="nw_bleu">#6E9BFF</color>
+    <color name="nw_ocre">#FFA36B</color>
+</resources>

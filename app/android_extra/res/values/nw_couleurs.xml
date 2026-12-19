@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Couleurs des widgets NovaSTEM (thème clair) : les mêmes que l'appli (reglages.dart). -->
+<resources>
+    <color name="nw_fond">#FFFFFF</color>
+    <color name="nw_texte">#17161F</color>
+    <color name="nw_discret">#5E5C6B</color>
+    <color name="nw_piste">#F2F1F6</color>
+    <color name="nw_etoile">#E0A800</color>
+    <color name="nw_vert">#12A37F</color>
+    <color name="nw_orange">#FF7A1A</color>
+    <color name="nw_bleu">#3D7BFF</color>
+    <color name="nw_ocre">#C2571A</color>
+</resources>

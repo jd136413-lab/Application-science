@@ -33,6 +33,7 @@ dependencies:
   # Publicités (AdMob + consentement RGPD) et achat « Retirer les annonces » (07/11/2026)
   google_mobile_ads: any
   in_app_purchase: any
+  home_widget: ^0.10.0           # widgets de l'écran d'accueil Android (19/12/2026)
 
 flutter:
   uses-material-design: true
