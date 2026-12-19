@@ -3682,7 +3682,7 @@
   "raison": "Chapô : équipe et nature de l'étude absentes ; prépublication arXiv 2612.25583 (RMIT, Melbourne, Wollongong, Oxford), Quantum Zeitgeist 17/12 et The Quantum Insider 18/12",
   "avant": "Des chercheurs ont contrôlé des spins d'électrons, de minuscules propriétés magnétiques, dans des cellules humaines vivantes, à température ambiante.",
   "apres": "Une équipe australienne et britannique (universités RMIT, de Melbourne, de Wollongong et d'Oxford) a contrôlé des spins d'électrons, de minuscules aimants, dans des cellules humaines vivantes, à température ambiante. Le résultat est une prépublication, pas encore relue par d'autres scientifiques.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-19",
@@ -3691,7 +3691,7 @@
   "raison": "« électron voisin » flou : l'électron vient d'un acide aminé de la protéine (une tyrosine) ; The Quantum Insider",
   "avant": "Parfois, elle capte un électron voisin, créant deux groupes porteurs chacun d'un électron non apparié.",
   "apres": "Parfois, une petite molécule de la protéine arrache un électron à un acide aminé voisin (une brique de la protéine). Il reste alors deux électrons « célibataires », un de chaque côté.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-19",
@@ -3700,7 +3700,7 @@
   "raison": "« contre » laisse croire à une différence alors que les deux valeurs concordent ; The Quantum Insider",
   "avant": "La méthode de Ramsey donne deux fréquences séparées d'environ 30 mégahertz dans la protéine purifiée, contre 31 mégahertz dans quatre cellules, ce qui suggère un arrangement moléculaire resté intact.",
   "apres": "Une autre mesure, la méthode de Ramsey (aussi utilisée dans les horloges atomiques), donne un écart de 30 mégahertz entre deux fréquences dans la protéine purifiée, et de 31 mégahertz dans quatre cellules : presque la même valeur. La protéine garde donc sa forme à l'intérieur de la cellule.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-19",
@@ -3709,7 +3709,7 @@
   "raison": "Exemple concret de biologie quantique (cryptochromes et boussole des oiseaux) ; The Quantum Insider",
   "avant": "Ils pourraient aussi aider à savoir si les effets quantiques jouent un rôle en biologie.",
   "apres": "Ils pourraient aussi aider à savoir si des effets quantiques jouent un rôle dans le vivant, par exemple dans la « boussole » des oiseaux migrateurs, qui fait intervenir des protéines du même genre.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-19",
@@ -3718,7 +3718,7 @@
   "raison": "Limite : unité expliquée et objectif réel (environ 2 nm) ; The Quantum Insider",
   "avant": "Démonstration précoce : sur protéines purifiées, les spins ne gardent leur information qu'environ 10 ns, et détecter les molécules voisines reste un objectif lointain.",
   "apres": "Démonstration précoce : les spins ne gardent leur information qu'environ 10 nanosecondes (milliardièmes de seconde) sans correction ; il faudrait atteindre la microseconde, 100 fois plus, pour mesurer les molécules voisines, ce qui n'a pas encore été fait.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-19",
@@ -3727,7 +3727,7 @@
   "raison": "Chiffre : unité écrite en toutes lettres",
   "avant": "Durée de conservation des spins après correction, dans les protéines purifiées",
   "apres": "Durée pendant laquelle les spins gardent leur information (en nanosecondes, milliardièmes de seconde), avec une technique de correction, dans la protéine purifiée",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-19",
@@ -3736,7 +3736,7 @@
   "raison": "Sujet ambigu après l'ajout d'une phrase au chapô",
   "avant": "Ils envisagent des capteurs quantiques",
   "apres": "Les chercheurs envisagent des capteurs quantiques",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-19",
@@ -3745,7 +3745,7 @@
   "raison": "Jargon (« goulot d'étranglement ») ; Caltech",
   "avant": "Le goulot d'étranglement qui limitait les grandes simulations est contourné.",
   "apres": "Le principal frein des grandes simulations, préparer les particules avant le choc, est levé.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-19",
@@ -3754,7 +3754,7 @@
   "raison": "Description du chiffre précisée (portes à deux qubits, arXiv 2505.03111)",
   "avant": "Portes logiques exécutées, briques de base du circuit",
   "apres": "Opérations de base du calcul (portes logiques à deux qubits) exécutées",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-19",
@@ -3763,7 +3763,7 @@
   "raison": "Chapô : équipe, revue et date absentes ; Nature 17/12, communiqué AAAS (Science, DOI 10.1126/science.aeg9511), Sci.News",
   "avant": "Selon une équipe, elle pourrait avoir fait partie d'une migration hors d'Afrique, freinée par un climat devenu plus sec.",
   "apres": "Selon l'équipe de l'archéologue Jeffrey Rose (université d'Algarve, Portugal), qui publie l'étude le 17 décembre dans Science, ce groupe venu d'Afrique se serait arrêté quand la région s'est asséchée.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-19",
@@ -3772,7 +3772,7 @@
   "raison": "Valeur ambiguë (âge ou durée ?)",
   "avant": "109 000 ans",
   "apres": "Il y a 109 000 ans",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-19",
@@ -3781,7 +3781,7 @@
   "raison": "Valeur ambiguë (âge ou durée ?)",
   "avant": "95 000 ans",
   "apres": "Il y a 95 000 ans",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-19",
@@ -3790,7 +3790,7 @@
   "raison": "Répétition du chapô ; ajout du passage par la mer Rouge (Nature : 30 km → moins de 5 km vers 110 000 ans) et des dates de l'aridité (Nature : pic 99 000-95 000 ans)",
   "avant": "Pour l'équipe, ces fabricants faisaient peut-être partie d'une migration hors d'Afrique, stoppée quand le sud de l'Arabie, autrefois couvert d'herbes, s'est asséché. Un pic d'aridité est survenu à peu près au moment où les outils disparaissent.",
   "apres": "Vers 110 000 ans, la mer était plus basse : le bras de mer entre l'Afrique et l'Arabie, au sud de la mer Rouge, passait d'environ 30 km à moins de 5 km, ce qui facilitait la traversée. Le sud de l'Arabie était alors couvert d'herbes. Puis la sécheresse a culminé entre 99 000 et 95 000 ans, au moment où ces outils disparaissent de la région.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-19",
@@ -3799,7 +3799,7 @@
   "raison": "Question qui ne correspond pas à la réponse",
   "avant": "Comment date-t-on des outils posés à même le sol ?",
   "apres": "Comment date-t-on ces outils ?",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-19",
@@ -3808,7 +3808,7 @@
   "raison": "Erreur de fond reprise de Nature : le quartz ne stocke pas l'énergie du soleil, il l'accumule sous terre (radioactivité naturelle) et le soleil le remet à zéro ; laboratoire de datation de Baylor ; 3 sites et 578 outils (Sci.News)",
   "avant": "Ces outils sont souvent en surface, donc difficiles à relier à une couche datable. Les chercheurs éclairent en laboratoire des grains de quartz. Ces grains stockent de l'énergie au soleil : la lueur mesurée indique quand ils ont été exposés pour la dernière fois.",
   "apres": "Beaucoup d'outils traînent en surface, donc on date plutôt le sable où ils étaient pris, sur 3 sites (578 outils). Enfouis, les grains de quartz accumulent peu à peu de l'énergie venue de la radioactivité naturelle ; le soleil remet ce compteur à zéro. En laboratoire, on les éclaire : la lueur qu'ils libèrent indique depuis quand ils sont à l'abri de la lumière.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-19",
@@ -3817,7 +3817,7 @@
   "raison": "Question qui ne correspond pas à la réponse",
   "avant": "Cette migration ressemble-t-elle aux autres sorties d'Afrique ?",
   "apres": "Que sait-on des autres sorties d'Afrique ?",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-19",
@@ -3826,7 +3826,7 @@
   "raison": "Temps du verbe (présent pour un fait passé) ; Nature",
   "avant": "Ces premiers migrants ne laissent aucune trace génétique détectable chez les humains actuels hors d'Afrique.",
   "apres": "Ces premiers migrants n'ont laissé aucune trace détectable dans l'ADN des humains actuels hors d'Afrique : on ignore ce qu'ils sont devenus, d'où l'intérêt de suivre ce groupe.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-19",
@@ -3835,7 +3835,7 @@
   "raison": "Limite : Rose présenté ; dates précisées ; Alice Leplongeon (CNRS) citée par Nature",
   "avant": "Des archéologues débattent encore de la valeur de la répartition des outils pour mesurer les migrations.",
   "apres": "Des archéologues, comme Alice Leplongeon (CNRS), doutent qu'un style d'outil suffise à suivre le déplacement d'un peuple : d'autres groupes ont pu l'adopter.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-19",
@@ -3844,7 +3844,7 @@
   "raison": "« Première » affirmée sans attribution ; équipe incomplète ; Caltech, Nature Physics (DOI 10.1038/s41567-026-03436-8), arXiv 2505.03111",
   "avant": "Des chercheurs de Caltech ont simulé pour la première fois sur un ordinateur quantique une collision de particules assez violente pour créer de la matière.",
   "apres": "Des physiciens de Caltech et de l'université de Washington ont simulé sur un ordinateur quantique d'IBM une collision de particules assez violente pour créer de la matière : une première selon Caltech. L'étude paraît dans Nature Physics.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-19",
@@ -3853,7 +3853,7 @@
   "raison": "Chiffre exact (5 589 portes à deux qubits, arXiv 2505.03111)",
   "avant": "Plus de 5 500 portes",
   "apres": "5 589 portes",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-19",
@@ -3862,7 +3862,7 @@
   "raison": "Modèle simplifié nommé et expliqué ; arXiv 2505.03111 (théorie d'Ising à une dimension)",
   "avant": "Ces résultats restent toutefois issus de modèles simplifiés : des ordinateurs quantiques plus grands",
   "apres": "Mais la collision simulée se passe dans un monde-jouet à une seule dimension (le « modèle d'Ising »), bien plus simple que la réalité : des ordinateurs quantiques plus grands",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-19",
@@ -3871,7 +3871,7 @@
   "raison": "Réponse vide à la question posée ; arXiv 2505.03111 (particule lourde repérée par l'asymétrie de la densité d'énergie)",
   "avant": "Malgré le bruit du matériel, les chercheurs ont relevé des signes indiquant qu'une particule plus lourde avait été produite lors de la collision.",
   "apres": "Après le choc, les chercheurs mesurent comment l'énergie se répartit le long de la chaîne de qubits. Sa forme, inégale d'un côté à l'autre, trahit une particule plus lourde que celles de départ : l'énergie du choc s'est changée en matière. Les erreurs de la machine brouillent le signal, d'où le mot prudent de « signes ».",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-19",
@@ -3880,7 +3880,7 @@
   "raison": "Chapô : étude non située ; communiqué de l'université de Hambourg (EurekAlert 15/12), Nature Geoscience",
   "avant": "Selon une nouvelle étude, ce décalage pourrait accentuer le réchauffement climatique.",
   "apres": "Selon une étude de l'université de Hambourg et de l'institut Max Planck de météorologie, parue le 15 décembre dans Nature Geoscience, ce décalage accentue le réchauffement climatique.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-19",
@@ -3889,7 +3889,7 @@
   "raison": "Mécanisme incomplet : la nuit le nuage ne fait pas que perdre son effet, il retient la chaleur du sol ; Nature World News 16/12, communiqué de Hambourg",
   "avant": "La nuit, cet effet disparaît et les régions tropicales se réchauffent davantage.",
   "apres": "La nuit, il n'y a plus de soleil à bloquer : le nuage agit au contraire comme une couverture qui retient la chaleur du sol. Moins d'orages le jour et plus la nuit, c'est donc moins de fraîcheur et plus de chaleur.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-19",
@@ -3898,7 +3898,7 @@
   "raison": "Question mieux ciblée sur le sujet",
   "avant": "Pourquoi les orages tropicaux refroidissent-ils surtout le jour ?",
   "apres": "Pourquoi l'heure des orages compte-t-elle pour le climat ?",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-19",
@@ -3907,7 +3907,7 @@
   "raison": "Chiffres et méthode absents, phrase redondante ; communiqué de Hambourg (2000-2024, apprentissage automatique, 0,11 W/m² par °C)",
   "avant": "Des observations par satellite menées dans les régions tropicales montrent que le comportement des nuages d'orages a changé. Elles permettent de suivre à quel moment de la journée les plus grands nuages se forment.",
   "apres": "L'équipe a analysé 25 ans d'images satellites des tropiques (2000 à 2024), triées par un programme d'apprentissage automatique pour repérer l'heure de formation des gros nuages d'orage. Résultat : 0,11 watt de chaleur en plus par mètre carré pour chaque degré de réchauffement de la planète.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-19",
@@ -3916,6 +3916,6 @@
   "raison": "Limite faible remplacée par une vraie inconnue ; communiqué de Hambourg (modèles à mailles de 100 km, nuages de 5 à 15 km)",
   "avant": "Les prévisions de formation de ces orages restent très incertaines dans les modèles météo.",
   "apres": "Les modèles du climat découpent la Terre en cases d'environ 100 km, trop grandes pour ces nuages de 5 à 15 km : cet effet manque donc encore dans les prévisions.",
-  "fait": false
+  "fait": true
  }
 ]
