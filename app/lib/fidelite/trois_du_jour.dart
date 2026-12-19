@@ -25,6 +25,7 @@ import 'journal.dart';
 import 'nova.dart';
 import 'parcours.dart';
 import 'serie.dart';
+import 'tableau_periodique.dart';
 
 const Color _vert = Color(0xFF12A37F);
 
@@ -365,7 +366,7 @@ class _EcranTroisDuJourState extends State<EcranTroisDuJour> {
             onPageChanged: _changement,
             itemBuilder: (context, i) => i < n
                 ? EcranDetail(avancee: widget.fiches[i], apprendreAuto: false)
-                : const FinTroisDuJour(),
+                : FinTroisDuJour(fiches: widget.fiches),
           ),
         ),
         if (!fin)
@@ -419,16 +420,18 @@ class _EcranTroisDuJourState extends State<EcranTroisDuJour> {
 
 /// Écran de fin : « Tu es à jour ✓ », avec Nova et la série.
 class FinTroisDuJour extends StatelessWidget {
-  const FinTroisDuJour({super.key});
+  final List<Avancee> fiches;
+  const FinTroisDuJour({super.key, required this.fiches});
 
   @override
   Widget build(BuildContext context) {
     final p = palette(context);
     return ListenableBuilder(
-      listenable: habitude,
+      listenable: Listenable.merge([habitude, etat]),
       builder: (context, _) {
         final s = habitude.serie;
         final t = habitude.tableau;
+        final reste = fiches.where((a) => !etat.estLue(a.id)).length;
         return SafeArea(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(24, 12, 24, 20),
@@ -446,13 +449,18 @@ class FinTroisDuJour extends StatelessWidget {
                 ),
               ),
               const Spacer(flex: 2),
-              const Nova(taille: 120, humeur: HumeurNova.fiere),
+              Nova(taille: 120, humeur: reste == 0 ? HumeurNova.fiere : HumeurNova.contente),
               const SizedBox(height: 18),
-              Text('${tr('Tu es à jour')} ✓',
+              Text(reste == 0 ? '${tr('Tu es à jour')} ✓' : tr('Presque à jour'),
                   textAlign: TextAlign.center,
                   style: police(policeTitres, taille: 30, graisse: FontWeight.w800, couleur: p.texte)),
               const SizedBox(height: 8),
-              Text(tr('Les 3 découvertes du jour sont lues. Les prochaines arrivent demain.'),
+              Text(
+                  reste == 0
+                      ? tr('Les 3 découvertes du jour sont lues. Les prochaines arrivent demain.')
+                      : (reste == 1
+                          ? tr('Il te reste une découverte du jour à lire, sur l’accueil.')
+                          : tr('Il te reste {n} découvertes du jour à lire, sur l’accueil.', n: reste)),
                   textAlign: TextAlign.center,
                   style: police(policeTexte, taille: 15, couleur: p.texteDiscret, hauteur: 1.45)),
               const SizedBox(height: 16),
@@ -466,7 +474,7 @@ class FinTroisDuJour extends StatelessWidget {
                 _Pastille(
                   icone: Icons.grid_view_rounded,
                   couleur: bleuNova,
-                  texte: trv('Tableau : {n} %', {'n': (t.avancement * 100).toStringAsFixed(t.avancement < 0.1 ? 1 : 0)}),
+                  texte: trv('Tableau : {n}', {'n': texteAvancement(t.avancement)}),
                   onTap: () => ouvrirTableau(context),
                 ),
               ]),

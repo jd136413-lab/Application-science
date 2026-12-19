@@ -87,11 +87,11 @@ class _PeintreApercu extends CustomPainter {
         case Niveau.maitrise:
           canvas.drawRRect(r, Paint()..color = e.couleur);
           canvas.drawRRect(
-              r.deflate(c * 0.06),
+              r.deflate(c * 0.045),
               Paint()
                 ..color = couleurEtoiles
                 ..style = PaintingStyle.stroke
-                ..strokeWidth = c * 0.12);
+                ..strokeWidth = c * 0.09);
       }
     }
   }
@@ -173,13 +173,12 @@ class _EcranTableauState extends State<EcranTableau> {
 
   Widget _avancement(BuildContext context, Tableau t) {
     final p = palette(context);
-    final pc = t.avancement * 100;
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
       decoration: BoxDecoration(color: p.carte, borderRadius: BorderRadius.circular(22)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
-          Text('${pc.toStringAsFixed(pc < 10 ? 1 : 0)} %',
+          Text(texteAvancement(t.avancement),
               style: police(policeTitres, taille: 34, graisse: FontWeight.w800, couleur: p.texte, hauteur: 1)),
           const SizedBox(width: 10),
           Expanded(
@@ -319,7 +318,7 @@ class _EcranTableauState extends State<EcranTableau> {
             element: proche.$1,
             niveau: t.niveau(proche.$1),
             titre: proche.$1.nom,
-            texte: texteProchain(proche),
+            texte: '${tr(_infosVoie(proche.$2).$3)} · ${texteReste(proche)}',
             progres: _progresProche(t, proche),
             onTap: () => ouvrirCase(context, proche.$1),
           ),
@@ -334,8 +333,8 @@ class _EcranTableauState extends State<EcranTableau> {
               niveau: n,
               titre: etude.nom,
               texte: n == Niveau.decouvert
-                  ? trv('En étude : {f} sur {t} rencontres', {'f': '$fait', 't': '$total'})
-                  : trv('Vers la maîtrise : {f} sur {t} rencontres', {'f': '$fait', 't': '$total'}),
+                  ? trv('En étude · {f} sur {t} rencontres', {'f': '$fait', 't': '$total'})
+                  : trv('Vers la maîtrise · {f} sur {t} rencontres', {'f': '$fait', 't': '$total'}),
               progres: fait / total,
               onTap: () => ouvrirCase(context, etude),
             );
@@ -475,7 +474,7 @@ class _Case extends StatelessWidget {
           color: fusionPrete ? bleuNova : (prochain ? e.couleur.withValues(alpha: 0.8) : p.bordure),
           width: fusionPrete || prochain ? c * 0.07 : 0.8);
     } else if (niveau == Niveau.maitrise) {
-      bord = Border.all(color: couleurEtoiles, width: c * 0.07);
+      bord = Border.all(color: couleurEtoiles, width: c * 0.055);
     }
     return Semantics(
       button: true,
@@ -628,7 +627,9 @@ class _CarteInfo extends StatelessWidget {
     final p = palette(context);
     return Container(
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(color: p.carte, borderRadius: BorderRadius.circular(22)),
+      decoration: BoxDecoration(
+          color: Color.alphaBlend(couleur.withValues(alpha: estSombre(context) ? 0.14 : 0.1), p.carte),
+          borderRadius: BorderRadius.circular(18)),
       child: Row(children: [
         Icon(icone, color: couleur, size: 28),
         const SizedBox(width: 12),

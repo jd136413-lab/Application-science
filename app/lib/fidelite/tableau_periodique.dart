@@ -22,6 +22,9 @@
 //      déjà découverts, comme dans les vrais laboratoires (calcium + californium = oganesson),
 //      au plus une fusion par semaine.
 
+import 'package:intl/intl.dart';
+
+import '../etat.dart';
 import 'elements.dart';
 
 /// Nombre de jours entre deux clés de jour (2026-12-19), sans souci d'heure d'été.
@@ -32,6 +35,13 @@ int ecartJours(String de, String a) {
   }
 
   return lire(a).difference(lire(de)).inDays;
+}
+
+/// « 0,4 % », « 29 % » : avancement écrit dans la langue de l'appli (une décimale sous 10 %).
+String texteAvancement(double fraction) {
+  final v = fraction * 100;
+  final f = NumberFormat.decimalPatternDigits(locale: etat.langue, decimalDigits: v < 10 ? 1 : 0);
+  return '${f.format(v)} %';
 }
 
 /// Façon de découvrir un élément.

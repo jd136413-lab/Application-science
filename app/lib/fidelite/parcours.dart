@@ -104,7 +104,6 @@ class _EcranParcoursState extends State<EcranParcours> {
             ? tr('Une fiche lue ou un jeu joué suffit pour compter aujourd’hui.')
             : tr('Une fiche lue ou un jeu joué suffit pour commencer une série.');
     final prochain = s.prochainPalier;
-    final precedent = paliersSerie.lastWhere((x) => x <= s.serie, orElse: () => 0);
     return _carte(
       context,
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -142,7 +141,7 @@ class _EcranParcoursState extends State<EcranParcours> {
           ClipRRect(
             borderRadius: BorderRadius.circular(4),
             child: LinearProgressIndicator(
-              value: ((s.serie - precedent) / (prochain - precedent)).clamp(0.0, 1.0),
+              value: (s.serie / prochain).clamp(0.0, 1.0),
               minHeight: 6,
               color: orangeSerie,
               backgroundColor: p.pastille,
@@ -335,7 +334,6 @@ class _EcranParcoursState extends State<EcranParcours> {
   Widget _carteTableau(BuildContext context) {
     final p = palette(context);
     final t = habitude.tableau;
-    final pourcent = t.avancement * 100;
     final proche = t.prochainProche(cleJour(journal.maintenant()));
     return Material(
       color: p.carte,
@@ -365,7 +363,7 @@ class _EcranParcoursState extends State<EcranParcours> {
             ApercuTableau(tableau: t),
             const SizedBox(height: 12),
             Row(crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
-              Text('${pourcent.toStringAsFixed(pourcent < 10 ? 1 : 0)} %',
+              Text(texteAvancement(t.avancement),
                   style: police(policeTitres, taille: 24, graisse: FontWeight.w800, couleur: p.texte)),
               const SizedBox(width: 8),
               Expanded(
@@ -426,21 +424,20 @@ class _EcranParcoursState extends State<EcranParcours> {
   }
 }
 
-/// Texte « le plus proche » : « Prochain : Bore, encore 1 lecture ».
-String texteProchain((ElementChimique, Voie, int) proche) {
-  final (e, voie, reste) = proche;
-  final nom = e.nom;
+/// Ce qu'il reste à faire pour le prochain élément : « encore 7 fiches », « fusion dans 3 jours ».
+String texteReste((ElementChimique, Voie, int) proche) {
+  final (_, voie, reste) = proche;
   return switch (voie) {
-    Voie.lecture => reste <= 1
-        ? trv('Prochain : {nom}, à la prochaine fiche lue', {'nom': nom})
-        : trv('Prochain : {nom}, encore {n} fiches', {'nom': nom, 'n': '$reste'}),
-    Voie.noble => trv('Prochain : {nom}, encore {n} jours actifs', {'nom': nom, 'n': '$reste'}),
-    Voie.rare => trv('Prochain : {nom}, encore {n} éclats', {'nom': nom, 'n': '$reste'}),
-    Voie.fusion => reste <= 0
-        ? trv('Fusion prête : {nom}', {'nom': nom})
-        : trv('Prochaine fusion ({nom}) dans {n} jours', {'nom': nom, 'n': '$reste'}),
+    Voie.lecture => reste <= 1 ? tr('à la prochaine fiche lue') : tr('encore {n} fiches', n: reste),
+    Voie.noble => tr('encore {n} jours actifs', n: reste),
+    Voie.rare => tr('encore {n} éclats', n: reste),
+    Voie.fusion => reste <= 0 ? tr('Fusion prête') : tr('fusion dans {n} jours', n: reste),
   };
 }
+
+/// « Prochain : Bore · à la prochaine fiche lue » (Mon parcours).
+String texteProchain((ElementChimique, Voie, int) proche) =>
+    '${trv('Prochain : {nom}', {'nom': proche.$1.nom})} · ${texteReste(proche)}';
 
 /// En-tête commun des écrans de fidélité : bouton retour rond + titre.
 class EnTeteEcran extends StatelessWidget {

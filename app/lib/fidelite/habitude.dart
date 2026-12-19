@@ -221,7 +221,7 @@ class _BandeauState extends State<_Bandeau> with SingleTickerProviderStateMixin 
   void initState() {
     super.initState();
     _a.forward();
-    _minuteur = Timer(const Duration(milliseconds: 3600), _fermer);
+    _minuteur = Timer(const Duration(milliseconds: 3200), _fermer);
   }
 
   Future<void> _fermer() async {
