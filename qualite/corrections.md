@@ -371,3 +371,12 @@ refusé à la tâche ce soir (voir propositions).
 | Alerte « limite qui est un projet » (17/12 soir) | — | 2e passage : aucune limite-projet (+) |
 | Sens du changement des échéances « d'ici fin … » (18/12 matin) | — | aucune carte mise à jour, pas encore mesurable (=) |
 
+## 19/12/2026 · soir (suivi automatique)
+
+| Défaut visé | Correction | Effet mesuré |
+|---|---|---|
+| Erreurs et passages flous des 4 fiches et de la carte Foundayo (chien robot : « les neurones apprennent » faux, chiffres d'une autre expérience (Honda), Brett Kagan non présenté ; cosmologie : chapô faux (DES seul reste compatible), titre trop affirmatif, 3 sigma absent, limite passe-partout ; phages : limite fausse, capsules non expliquées ; réacteur : sens de chiffre incomplet, limite d'échelle ; Foundayo : comparaison vague et trop favorable, limite-prédiction) | 28 corrections via `corrections_texte.json`, appliquées par `corriger-cartes` (run 50520633520, 28 sur 28) | appliqué (28/28, aucune introuvable) |
+| Cartes À venir supprimées à tort (faux doublon entre deux lancements différents ; carte « incohérente » avec raison « rien de contradictoire ») | `a_venir.py` : deux lancements de la base aux adresses différentes ne sont jamais un doublon ; raison « rien de contradictoire / aucune contradiction » ignorée (et ces refus ne bloquent plus la carte) | à mesurer |
+| Fiche sans bloc limites alors que la réserve est écrite ailleurs (récurrent : 19/12 matin et soir) | `redaction_blocs.py` : `limite_deplacee` déplace dans les limites la phrase de réserve (non relue, prépublication, modèle simplifié, chez la souris) quand le bloc manque ; aucune ligne de consigne | à mesurer |
+| Faux doublons sur noms d'institutions et habillage nature.com | — | 3e passage : 0 faux doublon (+) |
+| Sens du changement des échéances « d'ici fin … » | — | aucune échéance changée, pas encore mesurable (=) |

@@ -1,5 +1,48 @@
 # Journal qualité (un passage par section, le plus récent en haut)
 
+## 19/12/2026 · soir (18h20)
+
+- Run 50516578743 (succès, 21 min) · **4 fiches** (2 Sciences : relevé DES et modèle standard de la cosmologie (Wired,
+  reprise de Quanta) 3★, phages contre une bactérie résistante chez un adolescent (Nature Communications) 1★ ;
+  2 Technologies : neurones humains qui guident un chien robot (Futura ; Cortical Labs) 2★, réacteur Ward 250 de Valar
+  Atomics qui alimente une IA hors réseau (Les Numériques) 2★), 0 ignorée, 0 doublon, 0 erreur · illisible : 1 ·
+  À venir : 1 carte créée avec résumé (Foundayo, pilule anti-obésité en pharmacie le 21/12), 3 sources trop pauvres,
+  **2 cartes supprimées à tort** (fusée allemande « doublon » d'Epsilon S, puis Epsilon S « incohérente » avec pour
+  raison « Rien de contradictoire ») · coût **0,0579 $** (normal). Budget de décembre : **2,18 $** sur 2,30 $ (rythme visé
+  1,39 $ : toujours au-dessus, déjà en propositions). 4 notifications. Image : **0 sur 4**.
+- **Accès** : base et site toujours bloqués ; fiches et cartes lues dans une sauvegarde fraîche (workflow gratuit
+  « Sauvegarde de la base », run 50519960872) ; textes lus par l'agent dans le repo privé.
+- **Vérification sur les sources (priorité n° 1)** : 4 fiches sur 4 lues sur le texte de l'agent, **3 recoupées**
+  (cosmologie : article Quanta d'origine + communiqué UCL du 22/01 ; chien robot : Daily Galaxy + Techno-Science ;
+  réacteur : SMR Intel + Tom's Hardware), 1 vérifiée sur sa source seule (phages : résumé de l'article, aucun autre
+  média trouvé). Carte Foundayo recoupée (Quotidien du pharmacien, ctol.digital, Économie Matin). **28 corrections**
+  écrites (23 sur les fiches, 5 sur la carte), **28 appliquées** (run 50520633520).
+- Corrections principales : **chien robot** : « les neurones apprennent à interpréter la puce » **faux** (ce sont les
+  chercheurs), « 4 000 heures » et « 1 300 combinaisons » **faux** (chiffres de l'essai virtuel avec Honda, pas du
+  robot), titre simplifié (« guident un chien robot »), Brett Kagan présenté ; **cosmologie** : chapô **faux** (DES seul
+  reste à peu près compatible avec le modèle standard ; l'écart vient de la combinaison avec DESI et le fond diffus),
+  titre adouci (« semblent fissurer »), 3 sigma et seuil de 5 sigma ajoutés, lentille gravitationnelle expliquée ;
+  **phages** : limite fausse (« nombre de personnes non précisé » pour un seul patient) remplacée, capsules expliquées,
+  21 jours de cicatrisation en chiffre ; **réacteur** : « 3 milliards sur 30 milliards » complété, limite d'échelle
+  (240 W contre 30 MW) ; **Foundayo** : comparaison chiffrée avec le Wegovy oral (13,6 % contre 11,2 %, jamais comparés
+  directement), date du 21/12 dans le chapô, limite-prédiction remplacée.
+- Fiches (notées telles que publiées) : moyenne **6,44/10** (7,5 · 7 · 5,75 · 5,5), contre 6,75 ce matin ; moyenne
+  glissante sur 6 passages : **6,62** (Exactitude 2,03 · Clarté 1,25 · Questions 1,16 · Chiffres 0,54 · Limites 0,46 ·
+  Économie 0,77 · Titre 0,40). Meilleure : réacteur (7,5). Moins bonne : chien robot (5,5, deux erreurs de fond).
+  Carte Foundayo : 7,5.
+- Défauts : **chiffres attribués à la mauvaise expérience** (chien robot, l'article de Futura mélangeait les deux
+  essais) ; **sujet ancien** noté 3★ (cosmologie, résultats de mai 2026) ; **chapô plus fort que la source**
+  (cosmologie) ; **fiche sans bloc limites** (chien robot : **récurrent**, 2 passages sur les 4 derniers) ; limite
+  fausse ou passe-partout (phages, cosmologie) ; comparaison trop favorable dans une carte santé. Titres : clairs sauf
+  cosmologie (trop affirmatif). Étoiles : 3, 2, 2, 1 (cohérentes, sauf 3★ discutable pour un sujet ancien).
+- **Équilibre** : 2 Sciences, 2 Technologies (+). Sujets laissés : Pallas-1 (essai de fusée chinoise), femme de
+  23 000 ans à l'ADN sibérien, ciment au micro-ondes, preuve mathématique avec Gemini (2★, plafonds).
+- Effet des corrections précédentes : faux doublons de fiches (institutions, habillage nature.com) : 0 doublon (+,
+  3e passage) ; sens des échéances « d'ici fin … » : aucune échéance changée (=).
+- Taille des consignes : inchangée (21 023 · 3 364 · 4 472 · 1 215 car.) ; croissance nette 0.
+- Fait : 28 corrections de texte ; **2 corrections du programme** (cartes À venir supprimées à tort ; limite déplacée
+  quand le bloc manque), vérification verte (run 50520537941), fusion squash sur main ; propositions à jour.
+
 ## 19/12/2026 · matin (8h20)
 
 - Run 50459223681 (succès, 15 min) · **4 fiches** (3 Sciences : contrôle de spins dans des cellules humaines vivantes

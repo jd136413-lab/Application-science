@@ -16,6 +16,18 @@
   Aerospace) et Hyperbola-3 (i-Space) sont passées de « d'ici fin 2026 » à « d'ici fin 2027 », et les téléphones qui
   les suivaient ont reçu « avancé ». Corrigé dans `a_venir.py` (le sens est maintenant calculé pour toutes les dates).
   Les 2 alertes déjà envoyées ne se rattrapent pas.
+- **FAIT (19/12 soir) — nouveau** — **Deux cartes À venir supprimées à tort par le contrôle des doublons** :
+  « l'Allemagne reporte le test de sa fusée réutilisable » retirée comme « doublon » du lanceur japonais Epsilon S
+  (deux pays, deux fusées), puis Epsilon S elle-même retirée comme « incohérente » alors que le juge écrivait « Rien
+  de contradictoire ». Corrigé dans `a_venir.py` (deux lancements de la base aux adresses différentes ne sont jamais un
+  doublon ; une raison « rien de contradictoire » ne retire plus rien). Epsilon S pourra revenir seule. **À faire
+  par Maxime, seulement s'il le souhaite** : la carte allemande reste bloquée dans la table `upcoming_refus` ; pour
+  la rendre, Supabase → **Table Editor** → `upcoming_refus` → ligne dont la raison commence par « doublon de « Fusées :
+  le Japon teste » → **Delete** (sinon rien de grave : elle ne réapparaîtra pas).
+- **nouveau (19/12 soir)** — **Sujet ancien présenté comme une nouvelle (3★)** : fiche cosmologie DES, tirée d'une
+  reprise par Wired (19/12) d'un article de Quanta du 16/11 sur des résultats publiés en janvier et mai 2026. La fiche
+  le dit (« parus en 2026 ») mais garde 3★. Cas isolé ce mois-ci ; à surveiller (idée gratuite si cela revient : alerte
+  au juge quand la seule date de résultat citée a plus de 3 mois).
 - **nouveau (19/12 matin)** — **Réponse vide à la question posée** (récurrent : plasma le 18/12 soir « Oui, selon
   l'entreprise » ; collision quantique le 19/12 matin, où « Comment repère-t-on une particule plus lourde ? » recevait
   seulement « ils ont relevé des signes »). Corrigé en texte les deux fois. Pas de filtre mécanique sûr ; idée gratuite :
@@ -39,6 +51,9 @@
   **19/12 matin : 3e cas** (collision quantique de Caltech : la limite « modèle simplifié à une dimension » était écrite,
   mais dans le paragraphe « par rapport à quoi »). Toujours 1 passage sur les 4 derniers : si un cas revient d'ici le
   21/12, poser l'alerte (petite correction du programme, aucune ligne de consigne).
+  **19/12 soir : 4e cas → récurrent** (chien robot de Cortical Labs : « pas encore relue » rangée dans
+  « avant_le_produit »). **Fait** (petite correction) : quand le bloc limites manque, le programme y déplace la phrase
+  de réserve écrite ailleurs (étude non relue, prépublication, modèle simplifié, chez la souris). Effet à mesurer.
 - **nouveau (16/12 soir)** — **Phrase « non précisé » du programme fausse pour un produit déjà vendu** : fiche Galleri :
   le programme a ajouté « Aucune date ni aucun pays de disponibilité n'est annoncé » alors que le test est vendu aux
   États-Unis depuis 2021 (les sources de l'agent, FDA et Science News, ne le disaient pas clairement). Corrigé en texte.
