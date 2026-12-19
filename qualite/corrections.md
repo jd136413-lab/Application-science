@@ -361,3 +361,13 @@ refusé à la tâche ce soir (voir propositions).
 | Erreurs et passages flous des 4 fiches et de la carte Zelda (galaxie : « plus d'un milliard », GHOST et Bosman non présentés, contradiction, chiffre clé absent ; plasma : « atomes arrachés », réponse vide, essai précédent ambigu ; vitamine B3 : étude de juillet non datée, institut non nommé ; sélénium : « 55 µg = maximum » faux, noix du Brésil 60 µg au lieu de 68 à 91, « biomarqueur pour traiter » ; Zelda : « premières images » alors que des photos sont sorties en novembre 2025, Ganondorf non officiel) | 39 corrections via `corrections_texte.json`, appliquées par `corriger-cartes` (run 50357098930, 39 sur 39) | appliqué (39/39, aucune introuvable) |
 | Faux doublons sur des noms d'institutions (correction de ce matin) | — | 1er passage : 0 faux doublon (+) |
 | Sens du changement des échéances « d'ici fin … » (correction de ce matin) | — | 1er passage : aucune carte mise à jour, pas encore mesurable (=) |
+
+## 19/12/2026 · matin (suivi automatique)
+
+| Défaut visé | Correction | Effet mesuré |
+|---|---|---|
+| Erreurs et passages flous des 4 fiches (outils d'Arabie : datation par luminescence fausse, reprise de Nature, dates ambiguës, questions décalées ; collision quantique : réponse vide, « première » non attribuée, modèle simplifié caché ; orages : mécanisme de nuit incomplet, aucun chiffre, étude non située ; spins : prépublication non signalée, « contre 31 MHz ») | 27 corrections via `corrections_texte.json`, appliquées par `corriger-cartes` (run 50485230007, 27 sur 27) | appliqué (27/27, aucune introuvable) |
+| Faux doublons sur noms d'institutions et habillage nature.com (17/12 soir, 18/12 matin) | — | 2e passage : 0 faux doublon (+) |
+| Alerte « limite qui est un projet » (17/12 soir) | — | 2e passage : aucune limite-projet (+) |
+| Sens du changement des échéances « d'ici fin … » (18/12 matin) | — | aucune carte mise à jour, pas encore mesurable (=) |
+

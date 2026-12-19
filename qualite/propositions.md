@@ -16,6 +16,14 @@
   Aerospace) et Hyperbola-3 (i-Space) sont passées de « d'ici fin 2026 » à « d'ici fin 2027 », et les téléphones qui
   les suivaient ont reçu « avancé ». Corrigé dans `a_venir.py` (le sens est maintenant calculé pour toutes les dates).
   Les 2 alertes déjà envoyées ne se rattrapent pas.
+- **nouveau (19/12 matin)** — **Réponse vide à la question posée** (récurrent : plasma le 18/12 soir « Oui, selon
+  l'entreprise » ; collision quantique le 19/12 matin, où « Comment repère-t-on une particule plus lourde ? » recevait
+  seulement « ils ont relevé des signes »). Corrigé en texte les deux fois. Pas de filtre mécanique sûr ; idée gratuite :
+  alerte au relecteur quand la réponse d'un bloc « comment » fait moins de 25 mots ou ne contient aucun verbe d'action
+  (« mesurent », « comparent »…). À décider si un 3e cas arrive.
+- **nouveau (19/12 matin)** — **Bloc retiré avec ses chiffres** : fiche orages tropicaux : le programme a retiré le
+  paragraphe « par rapport à quoi » (« sans fait du bon type ») et la fiche est restée sans aucun chiffre alors que la
+  source donnait 0,11 W/m² par °C et 25 ans de données (rajoutés en texte). Cas isolé : à surveiller.
 - **nouveau (18/12 matin)** — **Résumé de carte pas mis à jour quand la date devient précise** : Starliner est passée
   de « janvier 2027 » au 19/01, mais le résumé disait encore « au plus tôt en janvier » et « date pas encore fixée »
   (corrigé en texte). Le programme ne remplace que les dates écrites en entier. Idée gratuite : quand une carte passe
@@ -28,6 +36,9 @@
 - **nouveau (17/12 matin)** — **Fiche sans limites** (benzonitrile ; 2e cas sur les 4 derniers passages, après le canon
   du 14/12) : la source donnait des limites (signal faible, autres noyaux à vérifier) mais le texte de l'agent était un
   résumé payant de 2 900 caractères. Idée gratuite (programme) : alerte au relecteur quand le bloc « limites » manque.
+  **19/12 matin : 3e cas** (collision quantique de Caltech : la limite « modèle simplifié à une dimension » était écrite,
+  mais dans le paragraphe « par rapport à quoi »). Toujours 1 passage sur les 4 derniers : si un cas revient d'ici le
+  21/12, poser l'alerte (petite correction du programme, aucune ligne de consigne).
 - **nouveau (16/12 soir)** — **Phrase « non précisé » du programme fausse pour un produit déjà vendu** : fiche Galleri :
   le programme a ajouté « Aucune date ni aucun pays de disponibilité n'est annoncé » alors que le test est vendu aux
   États-Unis depuis 2021 (les sources de l'agent, FDA et Science News, ne le disaient pas clairement). Corrigé en texte.

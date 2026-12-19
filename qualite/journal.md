@@ -1,5 +1,49 @@
 # Journal qualité (un passage par section, le plus récent en haut)
 
+## 19/12/2026 · matin (8h20)
+
+- Run 50459223681 (succès, 15 min) · **4 fiches** (3 Sciences : contrôle de spins dans des cellules humaines vivantes
+  (The Quantum Insider ; prépublication RMIT, Melbourne, Wollongong, Oxford) 2★, outils de pierre et migration stoppée en
+  Arabie (Nature ; Science, 17/12) 2★, orages tropicaux de plus en plus nocturnes (Futura ; Nature Geoscience, 15/12) 2★ ;
+  1 Technologies : collision de particules simulée sur ordinateur quantique (Caltech ; Nature Physics) 2★), 3 ignorées
+  (fusion FLARE en simulation, préparation de Starship, capteur quantique du MIT : « none », à raison), 0 doublon,
+  0 erreur · illisibles : 3 (dont tétraquarks et puce « cerveau », en attente) · À venir : 0 carte créée, 0 mise à jour
+  (plafond de 8 nouvelles cartes sur 7 jours atteint) · coût **0,0595 $** (normal). Budget de décembre : **2,12 $** sur
+  2,30 $ (rythme visé 1,36 $ : toujours au-dessus, déjà en propositions). 4 notifications. Image : **0 sur 4**.
+- **Accès** : base et site toujours bloqués ; fiches lues dans une sauvegarde fraîche (workflow gratuit « Sauvegarde de
+  la base », run 50484874684) ; textes lus par l'agent dans le repo privé. (Le premier essai de ce suivi, vers 8h50,
+  s'est interrompu ; repris à 13h.)
+- **Vérification sur les sources (priorité n° 1)** : 4 fiches sur 4 lues sur le texte de l'agent et **4 recoupées**
+  (spins : Quantum Zeitgeist ; outils : communiqué AAAS sur EurekAlert + Sci.News ; collision : prépublication arXiv
+  2505.03111 + Bioengineer ; orages : communiqué de l'université de Hambourg sur EurekAlert + Nature World News ; principe
+  de la datation par luminescence : laboratoire de Baylor). **27 corrections** écrites, **27 appliquées** (run
+  50485230007).
+- Corrections principales : **outils** : « les grains de quartz stockent l'énergie du soleil » **faux** (erreur reprise
+  de Nature : ils l'accumulent enfouis, par la radioactivité naturelle, et le soleil remet le compteur à zéro), dates
+  écrites « il y a 109 000 ans », Jeffrey Rose / Science / 17/12 présentés, passage de la mer Rouge (30 km → moins de
+  5 km) et dates de la sécheresse ajoutés, 2 questions recalées, Alice Leplongeon (CNRS) citée ; **collision** : réponse
+  vide remplacée (la forme de la répartition d'énergie trahit la particule lourde), « première » attribuée à Caltech,
+  université de Washington et IBM ajoutés, monde-jouet à une dimension dit clairement, 5 589 portes ; **orages** :
+  mécanisme complété (la nuit, le nuage retient la chaleur comme une couverture), 25 ans de données et 0,11 W/m² par °C
+  ajoutés, étude située, vraie limite (modèles à cases de 100 km) ; **spins** : prépublication non relue signalée,
+  équipe nommée, « contre 31 MHz » corrigé (les deux valeurs concordent), électron « voisin » expliqué, limite chiffrée.
+- Fiches (notées telles que publiées) : moyenne **6,75/10** (7,25 · 6,75 · 6,5 · 6,5), contre 6,63 hier soir ; moyenne
+  glissante sur 6 passages : **6,76** (Exactitude 2,08 · Clarté 1,30 · Questions 1,17 · Chiffres 0,55 · Limites 0,49 ·
+  Économie 0,77 · Titre 0,39). Meilleure : spins (7,25). Moins bonnes : outils et orages (6,5).
+- Défauts : **erreur reprise d'un média** (Nature, sur la luminescence ; 2e passage de suite après le sélénium de New
+  Atlas) ; **réponse vide à la question posée** (collision ; **récurrent** : plasma hier soir) ; **fiche sans bloc
+  limites** (collision : la limite « modèle simplifié » glissée dans « par rapport à quoi » ; 3e cas depuis le 14/12,
+  1 sur les 4 derniers passages) ; **aucun chiffre** alors que la source en donnait (orages : le bloc qui les portait a
+  été retiré par le programme, « sans fait du bon type ») ; questions qui ne collent pas à la réponse (2, outils) ;
+  prépublication non signalée (spins). Titres : clairs. Étoiles : 2, 2, 2, 2 (cohérentes).
+- **Équilibre** : 3 Sciences, 1 Technologies (Mistral 5 Flash, preuve mathématique Gemini, batterie 4 min, muscles
+  artificiels laissés au plafond de famille). Pas de sujet ancien ce matin (+).
+- Effet des corrections précédentes : faux doublons (institutions, habillage nature.com) : 0 doublon (+, 2e passage) ;
+  alerte « limite qui est un projet » : aucune (+) ; sens des échéances « d'ici fin … » : aucune carte mise à jour (=).
+- Taille des consignes : inchangée (21 023 · 3 364 · 4 472 · 1 215 car.) ; croissance nette 0.
+- Fait : 27 corrections de texte ; **aucune correction du programme** (la réponse vide n'a pas de filtre mécanique sûr ;
+  la fiche sans limites n'est pas encore récurrente au sens du protocole) ; propositions à jour.
+
 ## 18/12/2026 · soir (18h20)
 
 - Run 50348212880 (succès, 14 min) · **4 fiches** (3 Sciences : galaxie UMP-DLA-1 presque sans éléments lourds (Wired ;
