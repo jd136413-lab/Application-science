@@ -540,38 +540,48 @@ class CarteImagePartage extends StatelessWidget {
           decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(10)),
           child: Theme(
             data: ThemeData(brightness: Brightness.light),
-            child: LogoNovaStem(taille: vertical ? 17 : 14),
+            // Le logo se lit toujours de gauche à droite (« Nova », jamais « va No »).
+            child: Directionality(
+              textDirection: TextDirection.ltr,
+              child: LogoNovaStem(taille: vertical ? 19 : 14),
+            ),
           ),
         ),
-        const Spacer(),
-        Flexible(
-          flex: 3,
-          child: Container(
-            padding: const EdgeInsets.fromLTRB(6, 5, 10, 5),
-            decoration: BoxDecoration(
-              color: encre.withValues(alpha: 0.12),
-              borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: encre.withValues(alpha: 0.35)),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(Icons.play_arrow_rounded, size: vertical ? 22 : 18, color: encre),
-                const SizedBox(width: 3),
-                Flexible(
-                  child: Text(
-                    tr('Disponible sur Google Play'),
-                    maxLines: 2,
-                    style: police(
-                      policeTexte,
-                      taille: vertical ? 12 : 10.5,
-                      graisse: FontWeight.w700,
-                      couleur: encre,
-                      hauteur: 1.15,
+        const SizedBox(width: 12),
+        // « Disponible sur Google Play » sur UNE ligne, rapetissé si la traduction est longue.
+        Expanded(
+          child: Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: Container(
+              padding: EdgeInsets.fromLTRB(6, vertical ? 8 : 6, 10, vertical ? 8 : 6),
+              decoration: BoxDecoration(
+                color: encre.withValues(alpha: 0.12),
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(color: encre.withValues(alpha: 0.35)),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(Icons.play_arrow_rounded, size: vertical ? 22 : 18, color: encre),
+                  const SizedBox(width: 3),
+                  Flexible(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        tr('Disponible sur Google Play'),
+                        maxLines: 1,
+                        style: police(
+                          policeTexte,
+                          taille: vertical ? 13.5 : 11,
+                          graisse: FontWeight.w700,
+                          couleur: encre,
+                          hauteur: 1.15,
+                        ),
+                      ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
@@ -638,33 +648,38 @@ class CarteImagePartage extends StatelessWidget {
       ];
     }
 
-    return MediaQuery(
-      data: MediaQuery.of(context).copyWith(textScaler: TextScaler.noScaling),
-      // Style de base neutre (pas celui du thème) : la même image partout.
-      child: DefaultTextStyle(
-        style: const TextStyle(),
-        child: SizedBox(
-          width: taille.width,
-          height: taille.height,
-          child: DecoratedBox(
-            decoration: fond,
-            child: Stack(
-              children: [
-                // Grande icône de la famille, très pâle, en filigrane
-                PositionedDirectional(
-                  end: -taille.width * 0.16,
-                  top: vertical ? taille.height * 0.08 : -taille.width * 0.12,
-                  child: Icon(
-                    f.symbole,
-                    size: taille.width * (vertical ? 0.95 : 0.7),
-                    color: encre.withValues(alpha: 0.08),
+    // Sens d'écriture : celui du CONTENU de la fiche (arabe, ourdou… seulement si le titre est vraiment
+    // dans ces écritures) ; une fiche pas encore traduite reste de gauche à droite, même appli en arabe.
+    return Directionality(
+      textDirection: _ecritureDroiteGauche.hasMatch(c.titre) ? TextDirection.rtl : TextDirection.ltr,
+      child: MediaQuery(
+        data: MediaQuery.of(context).copyWith(textScaler: TextScaler.noScaling),
+        // Style de base neutre (pas celui du thème) : la même image partout.
+        child: DefaultTextStyle(
+          style: const TextStyle(),
+          child: SizedBox(
+            width: taille.width,
+            height: taille.height,
+            child: DecoratedBox(
+              decoration: fond,
+              child: Stack(
+                children: [
+                  // Grande icône de la famille, très pâle, en filigrane
+                  PositionedDirectional(
+                    end: -taille.width * 0.16,
+                    top: vertical ? taille.height * 0.08 : -taille.width * 0.12,
+                    child: Icon(
+                      f.symbole,
+                      size: taille.width * (vertical ? 0.95 : 0.7),
+                      color: encre.withValues(alpha: 0.08),
+                    ),
                   ),
-                ),
-                Padding(
-                  padding: EdgeInsets.fromLTRB(marge, marge, marge, marge - 4),
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [enTete, ...milieu, pied]),
-                ),
-              ],
+                  Padding(
+                    padding: EdgeInsets.fromLTRB(marge, marge, marge, marge - 4),
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [enTete, ...milieu, pied]),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
@@ -674,6 +689,9 @@ class CarteImagePartage extends StatelessWidget {
 }
 
 // ---------------------------------------------------------------------------------- texte ajusté
+
+/// Écritures de droite à gauche (arabe, ourdou, hébreu…).
+final RegExp _ecritureDroiteGauche = RegExp(r'[\u0590-\u08ff\ufb1d-\ufdff\ufe70-\ufeff]');
 
 /// Écritures sans espaces entre les mots (chinois, japonais, coréen…) : on peut couper n'importe où.
 final RegExp _sansEspaces = RegExp(r'[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af\uf900-\ufaff]');

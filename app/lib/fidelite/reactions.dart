@@ -130,7 +130,8 @@ class _LigneReactionsState extends State<LigneReactions> {
           Text(tr('Ta réaction').toUpperCase(),
               style: police(policeTexte, taille: 12, graisse: FontWeight.w800, couleur: p.texteDiscret)),
           const SizedBox(height: 10),
-          Row(children: [
+          // Icônes alignées en haut, même si un libellé traduit passe sur 2 lignes.
+          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             for (final t in typesReactions)
               Expanded(
                 child: _BoutonReaction(

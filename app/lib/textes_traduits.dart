@@ -694,7 +694,7 @@ const Map<String, Map<String, String>> textesTraduits = {
     'Ta réaction': 'Your reaction',
     'Bluffant': 'Mind-blowing',
     'J’ai appris': 'I learned',
-    'À suivre': 'Worth following',
+    'À suivre': 'To watch',
     'Sceptique': 'Skeptical',
     'Rendez-vous quotidien': 'Daily science break',
     'Ta dose de science, à l’heure que tu as choisie': 'Your daily dose of science, at the time you chose',
