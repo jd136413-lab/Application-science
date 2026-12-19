@@ -1088,9 +1088,22 @@ class _DialogueFusionState extends State<_DialogueFusion> with SingleTickerProvi
                       ]),
                     ),
                   ),
+                  // Halo doux qui reste derrière le nouvel élément.
+                  Container(
+                    width: 130 * apparition,
+                    height: 130 * apparition,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      gradient: RadialGradient(colors: [
+                        widget.cible.couleur.withValues(alpha: 0.35),
+                        widget.cible.couleur.withValues(alpha: 0),
+                      ]),
+                    ),
+                  ),
                   Transform.scale(
                     scale: apparition,
-                    child: CaseMini(element: widget.cible, niveau: Niveau.decouvert, taille: 84),
+                    // Montré en couleur pleine pour la révélation (il commence au niveau « découvert »).
+                    child: CaseMini(element: widget.cible, niveau: Niveau.etudie, taille: 84),
                   ),
                 ]);
               },
