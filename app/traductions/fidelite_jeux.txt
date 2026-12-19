@@ -1,0 +1,1326 @@
+# Traductions du « jeu du jour » (Juste Chiffre et Ce jour-là), 18/12/2026.
+# Même format que interface.txt : « @ » + texte français, puis une ligne par langue.
+# {n}, {x}, {min}, {max}, {temps}, {pts} : valeurs remplacées par l'appli, à garder telles quelles.
+
+@ Le jeu du jour
+en Game of the day
+es El juego del día
+pt O jogo do dia
+de Das Spiel des Tages
+it Il gioco del giorno
+nl Het spel van de dag
+pl Gra dnia
+ru Игра дня
+uk Гра дня
+tr Günün oyunu
+ar لعبة اليوم
+hi आज का खेल
+bn আজকের খেলা
+ur آج کا کھیل
+zh 每日游戏
+ja 今日のゲーム
+ko 오늘의 게임
+id Permainan hari ini
+vi Trò chơi hôm nay
+
+@ Le Juste Chiffre et un quiz
+en Guess the Number and a quiz
+es La Cifra Exacta y un quiz
+pt O Número Certo e um quiz
+de Die richtige Zahl und ein Quiz
+it Il Numero Giusto e un quiz
+nl Het Juiste Getal en een quiz
+pl Dokładna liczba i quiz
+ru «Точное число» и викторина
+uk «Точне число» і вікторина
+tr Doğru Sayı ve bir test
+ar الرقم الصحيح واختبار
+hi सही संख्या और एक क्विज़
+bn সঠিক সংখ্যা আর একটি কুইজ
+ur درست عدد اور ایک کوئز
+zh 猜数字和一道问答
+ja 数字当てとクイズ
+ko 숫자 맞히기와 퀴즈
+id Angka yang Tepat dan kuis
+vi Con số chính xác và câu đố
+
+@ Le Juste Chiffre
+en Guess the Number
+es La Cifra Exacta
+pt O Número Certo
+de Die richtige Zahl
+it Il Numero Giusto
+nl Het Juiste Getal
+pl Dokładna liczba
+ru Точное число
+uk Точне число
+tr Doğru Sayı
+ar الرقم الصحيح
+hi सही संख्या
+bn সঠিক সংখ্যা
+ur درست عدد
+zh 猜数字
+ja 数字当て
+ko 숫자 맞히기
+id Angka yang Tepat
+vi Con số chính xác
+
+@ Ce jour-là
+en On this day
+es Un día como hoy
+pt Neste dia
+de An diesem Tag
+it Accadde oggi
+nl Op deze dag
+pl Tego dnia
+ru В этот день
+uk Цього дня
+tr Bugün tarihte
+ar في مثل هذا اليوم
+hi आज के दिन
+bn এই দিনে
+ur آج کے دن
+zh 历史上的今天
+ja 今日は何の日
+ko 오늘의 역사
+id Hari ini dalam sejarah
+vi Ngày này năm xưa
+
+@ Ce jour-là en science
+en On this day in science
+es Un día como hoy en la ciencia
+pt Neste dia na ciência
+de An diesem Tag in der Wissenschaft
+it Accadde oggi nella scienza
+nl Op deze dag in de wetenschap
+pl Tego dnia w nauce
+ru В этот день в науке
+uk Цього дня в науці
+tr Bilimde bugün
+ar في مثل هذا اليوم في العلم
+hi विज्ञान में आज के दिन
+bn বিজ্ঞানে এই দিনে
+ur سائنس میں آج کے دن
+zh 科学史上的今天
+ja 科学史の今日
+ko 과학사 속 오늘
+id Hari ini dalam sejarah sains
+vi Ngày này trong lịch sử khoa học
+
+@ À jouer
+en Play
+es Jugar
+pt Jogar
+de Spielen
+it Gioca
+nl Spelen
+pl Zagraj
+ru Играть
+uk Грати
+tr Oyna
+ar العب
+hi खेलें
+bn খেলুন
+ur کھیلیں
+zh 去玩
+ja 遊ぶ
+ko 플레이
+id Main
+vi Chơi
+
+@ {n} pts
+en {n} pts
+es {n} pts
+pt {n} pts
+de {n} Pkt.
+it {n} pt
+nl {n} ptn
+pl {n} pkt
+ru {n} очк.
+uk {n} бал.
+tr {n} puan
+ar {n} نقطة
+hi {n} अंक
+bn {n} পয়েন্ট
+ur {n} پوائنٹس
+zh {n} 分
+ja {n} 点
+ko {n}점
+id {n} poin
+vi {n} điểm
+
+@ Fait
+en Done
+es Hecho
+pt Feito
+de Erledigt
+it Fatto
+nl Klaar
+pl Gotowe
+ru Готово
+uk Готово
+tr Bitti
+ar تم
+hi हो गया
+bn হয়েছে
+ur ہو گیا
+zh 已完成
+ja 完了
+ko 완료
+id Selesai
+vi Xong
+
+@ Bonne réponse
+en Correct
+es Correcta
+pt Certa
+de Richtig
+it Giusta
+nl Goed
+pl Dobrze
+ru Верно
+uk Правильно
+tr Doğru
+ar إجابة صحيحة
+hi सही जवाब
+bn সঠিক উত্তর
+ur درست جواب
+zh 答对了
+ja 正解
+ko 정답
+id Benar
+vi Đúng
+
+@ Bonne réponse !
+en Correct!
+es ¡Respuesta correcta!
+pt Resposta certa!
+de Richtig!
+it Risposta giusta!
+nl Goed antwoord!
+pl Dobra odpowiedź!
+ru Верно!
+uk Правильно!
+tr Doğru cevap!
+ar إجابة صحيحة!
+hi सही जवाब!
+bn সঠিক উত্তর!
+ur درست جواب!
+zh 答对了！
+ja 正解！
+ko 정답이에요!
+id Jawaban benar!
+vi Chính xác!
+
+@ Pas cette fois… voici l’histoire.
+en Not this time… here's the story.
+es Esta vez no… esta es la historia.
+pt Desta vez não… eis a história.
+de Diesmal nicht … hier die Geschichte.
+it Non questa volta… ecco la storia.
+nl Deze keer niet… dit is het verhaal.
+pl Tym razem nie… oto ta historia.
+ru Не в этот раз… вот как всё было.
+uk Не цього разу… ось як усе було.
+tr Bu sefer olmadı… işte hikâyesi.
+ar ليس هذه المرة… إليك القصة.
+hi इस बार नहीं… कहानी यह रही।
+bn এবার হলো না… গল্পটা এই।
+ur اس بار نہیں… کہانی یہ ہے۔
+zh 这次没答对……来看看故事吧。
+ja 今回は残念…こんなお話です。
+ko 이번엔 아쉬워요… 이야기를 들어 보세요.
+id Belum kali ini… ini ceritanya.
+vi Lần này chưa đúng… câu chuyện là thế này.
+
+@ Bonnes réponses
+en Correct answers
+es Aciertos
+pt Acertos
+de Richtige Antworten
+it Risposte giuste
+nl Goede antwoorden
+pl Dobre odpowiedzi
+ru Верных ответов
+uk Правильних відповідей
+tr Doğru cevaplar
+ar إجابات صحيحة
+hi सही जवाब
+bn সঠিক উত্তর
+ur درست جوابات
+zh 答对
+ja 正解数
+ko 정답 수
+id Jawaban benar
+vi Câu trả lời đúng
+
+@ Bonus
+en Bonus
+es Bonus
+pt Bônus
+de Bonus
+it Bonus
+nl Bonus
+pl Bonus
+ru Бонус
+uk Бонус
+tr Bonus
+ar سؤال إضافي
+hi बोनस
+bn বোনাস
+ur بونس
+zh 附加题
+ja ボーナス
+ko 보너스
+id Bonus
+vi Câu thưởng
+
+@ Une question bonus
+en A bonus question
+es Una pregunta extra
+pt Uma pergunta bônus
+de Eine Bonusfrage
+it Una domanda bonus
+nl Een bonusvraag
+pl Pytanie dodatkowe
+ru Бонусный вопрос
+uk Бонусне питання
+tr Bir bonus soru
+ar سؤال إضافي
+hi एक बोनस सवाल
+bn একটি বোনাস প্রশ্ন
+ur ایک بونس سوال
+zh 一道附加题
+ja ボーナス問題
+ko 보너스 문제
+id Satu pertanyaan bonus
+vi Một câu hỏi thưởng
+
+@ il y a {n} ans
+en {n} years ago
+es hace {n} años
+pt há {n} anos
+de vor {n} Jahren
+it {n} anni fa
+nl {n} jaar geleden
+pl {n} lat temu
+ru {n} лет назад
+uk {n} років тому
+tr {n} yıl önce
+ar منذ {n} سنة
+hi {n} साल पहले
+bn {n} বছর আগে
+ur {n} سال پہلے
+zh {n} 年前
+ja {n} 年前
+ko {n}년 전
+id {n} tahun lalu
+vi {n} năm trước
+
+@ Choisir ce nombre
+en Use this number
+es Elegir este número
+pt Escolher este número
+de Diese Zahl nehmen
+it Scegli questo numero
+nl Dit getal kiezen
+pl Wybierz tę liczbę
+ru Выбрать это число
+uk Вибрати це число
+tr Bu sayıyı seç
+ar اختر هذا الرقم
+hi यह संख्या चुनें
+bn এই সংখ্যাটি নিন
+ur یہ عدد چنیں
+zh 选这个数
+ja この数にする
+ko 이 숫자로 정하기
+id Pilih angka ini
+vi Chọn số này
+
+@ Écrire un nombre exact
+en Type an exact number
+es Escribir un número exacto
+pt Escrever um número exato
+de Genaue Zahl eingeben
+it Scrivi un numero esatto
+nl Een exact getal typen
+pl Wpisz dokładną liczbę
+ru Ввести точное число
+uk Ввести точне число
+tr Tam bir sayı yaz
+ar اكتب رقمًا دقيقًا
+hi सटीक संख्या लिखें
+bn সঠিক সংখ্যা লিখুন
+ur درست عدد لکھیں
+zh 输入准确数字
+ja 正確な数を入力
+ko 정확한 숫자 입력
+id Ketik angka persis
+vi Nhập số chính xác
+
+@ Entre {min} et {max}
+en Between {min} and {max}
+es Entre {min} y {max}
+pt Entre {min} e {max}
+de Zwischen {min} und {max}
+it Tra {min} e {max}
+nl Tussen {min} en {max}
+pl Od {min} do {max}
+ru От {min} до {max}
+uk Від {min} до {max}
+tr {min} ile {max} arasında
+ar بين {min} و{max}
+hi {min} और {max} के बीच
+bn {min} থেকে {max}-এর মধ্যে
+ur {min} اور {max} کے درمیان
+zh 在 {min} 到 {max} 之间
+ja {min}〜{max} の間
+ko {min}~{max} 사이
+id Antara {min} dan {max}
+vi Từ {min} đến {max}
+
+@ Défi n° {n}
+en Challenge #{n}
+es Reto n.º {n}
+pt Desafio n.º {n}
+de Aufgabe Nr. {n}
+it Sfida n. {n}
+nl Uitdaging nr. {n}
+pl Wyzwanie nr {n}
+ru Задание № {n}
+uk Завдання № {n}
+tr Görev {n}
+ar التحدي رقم {n}
+hi चुनौती #{n}
+bn চ্যালেঞ্জ #{n}
+ur چیلنج نمبر {n}
+zh 第 {n} 题
+ja 第 {n} 問
+ko 도전 #{n}
+id Tantangan #{n}
+vi Thử thách số {n}
+
+@ Entraînement
+en Practice
+es Práctica
+pt Treino
+de Training
+it Allenamento
+nl Oefenen
+pl Trening
+ru Тренировка
+uk Тренування
+tr Alıştırma
+ar تدريب
+hi अभ्यास
+bn অনুশীলন
+ur مشق
+zh 练习
+ja 練習
+ko 연습
+id Latihan
+vi Luyện tập
+
+@ {n} questions de plus
+en {n} more questions
+es {n} preguntas más
+pt mais {n} perguntas
+de {n} weitere Fragen
+it altre {n} domande
+nl nog {n} vragen
+pl {n} dodatkowe pytania
+ru ещё {n} вопроса
+uk ще {n} питання
+tr {n} soru daha
+ar {n} أسئلة إضافية
+hi {n} और सवाल
+bn আরও {n}টি প্রশ্ন
+ur {n} مزید سوالات
+zh 再来 {n} 题
+ja あと {n} 問
+ko {n}문제 더
+id {n} pertanyaan lagi
+vi thêm {n} câu hỏi
+
+@ Entraînement terminé
+en Practice complete
+es Práctica terminada
+pt Treino concluído
+de Training beendet
+it Allenamento finito
+nl Oefening klaar
+pl Trening ukończony
+ru Тренировка окончена
+uk Тренування завершено
+tr Alıştırma bitti
+ar انتهى التدريب
+hi अभ्यास पूरा
+bn অনুশীলন শেষ
+ur مشق مکمل
+zh 练习完成
+ja 練習おわり
+ko 연습 완료
+id Latihan selesai
+vi Đã luyện tập xong
+
+@ Entraînement terminé · à demain
+en Practice done · see you tomorrow
+es Práctica hecha · hasta mañana
+pt Treino feito · até amanhã
+de Training erledigt · bis morgen
+it Allenamento fatto · a domani
+nl Oefening klaar · tot morgen
+pl Trening zrobiony · do jutra
+ru Тренировка пройдена · до завтра
+uk Тренування пройдено · до завтра
+tr Alıştırma tamam · yarın görüşürüz
+ar انتهى التدريب · إلى الغد
+hi अभ्यास हो गया · कल मिलते हैं
+bn অনুশীলন শেষ · কাল দেখা হবে
+ur مشق ہو گئی · کل ملتے ہیں
+zh 练习完成 · 明天见
+ja 練習完了 · また明日
+ko 연습 완료 · 내일 만나요
+id Latihan selesai · sampai besok
+vi Đã luyện tập · hẹn mai nhé
+
+@ Moyenne : {pts} points. Trois nouvelles questions demain !
+en Average: {pts} points. Three new questions tomorrow!
+es Media: {pts} puntos. ¡Tres preguntas nuevas mañana!
+pt Média: {pts} pontos. Três novas perguntas amanhã!
+de Durchschnitt: {pts} Punkte. Morgen gibt es drei neue Fragen!
+it Media: {pts} punti. Tre nuove domande domani!
+nl Gemiddeld: {pts} punten. Morgen drie nieuwe vragen!
+pl Średnio: {pts} pkt. Jutro trzy nowe pytania!
+ru В среднем: {pts} очков. Завтра — три новых вопроса!
+uk У середньому: {pts} балів. Завтра — три нові питання!
+tr Ortalama: {pts} puan. Yarın üç yeni soru!
+ar المتوسط: {pts} نقطة. ثلاثة أسئلة جديدة غدًا!
+hi औसत: {pts} अंक। कल तीन नए सवाल!
+bn গড়: {pts} পয়েন্ট। কাল তিনটি নতুন প্রশ্ন!
+ur اوسط: {pts} پوائنٹس۔ کل تین نئے سوال!
+zh 平均 {pts} 分。明天还有三道新题！
+ja 平均 {pts} 点。明日また3問！
+ko 평균 {pts}점. 내일 새 문제 3개!
+id Rata-rata: {pts} poin. Tiga pertanyaan baru besok!
+vi Trung bình: {pts} điểm. Mai có ba câu hỏi mới!
+
+@ Et vous, vous diriez combien ?
+en What would you guess?
+es Y tú, ¿cuánto dirías?
+pt E você, quanto diria?
+de Und du, was schätzt du?
+it E tu, quanto diresti?
+nl En jij, wat zou jij zeggen?
+pl A ty, ile byś obstawił?
+ru А вы сколько скажете?
+uk А ви скільки скажете?
+tr Peki sen kaç derdin?
+ar وأنت، كم تقدّر؟
+hi आप क्या अंदाज़ा लगाएँगे?
+bn আপনি কত বলবেন?
+ur آپ کا اندازہ کیا ہے؟
+zh 你会猜多少？
+ja あなたならいくつと答える？
+ko 당신이라면 얼마라고 할까요?
+id Kalau kamu, berapa tebakanmu?
+vi Còn bạn, bạn đoán bao nhiêu?
+
+@ Excellent !
+en Excellent!
+es ¡Excelente!
+pt Excelente!
+de Ausgezeichnet!
+it Eccellente!
+nl Uitstekend!
+pl Świetnie!
+ru Отлично!
+uk Чудово!
+tr Mükemmel!
+ar ممتاز!
+hi बेहतरीन!
+bn দারুণ!
+ur بہترین!
+zh 太棒了！
+ja すばらしい！
+ko 훌륭해요!
+id Luar biasa!
+vi Xuất sắc!
+
+@ Incroyable !
+en Incredible!
+es ¡Increíble!
+pt Incrível!
+de Unglaublich!
+it Incredibile!
+nl Ongelooflijk!
+pl Niesamowite!
+ru Невероятно!
+uk Неймовірно!
+tr İnanılmaz!
+ar مذهل!
+hi अविश्वसनीय!
+bn অবিশ্বাস্য!
+ur ناقابلِ یقین!
+zh 难以置信！
+ja 信じられない！
+ko 믿을 수 없어요!
+id Luar biasa sekali!
+vi Không thể tin nổi!
+
+@ Très bien !
+en Very good!
+es ¡Muy bien!
+pt Muito bem!
+de Sehr gut!
+it Molto bene!
+nl Heel goed!
+pl Bardzo dobrze!
+ru Очень хорошо!
+uk Дуже добре!
+tr Çok iyi!
+ar جيد جدًا!
+hi बहुत बढ़िया!
+bn খুব ভালো!
+ur بہت خوب!
+zh 很好！
+ja とてもいい！
+ko 아주 좋아요!
+id Bagus sekali!
+vi Rất tốt!
+
+@ Pas mal !
+en Not bad!
+es ¡Nada mal!
+pt Nada mau!
+de Nicht schlecht!
+it Niente male!
+nl Niet slecht!
+pl Nieźle!
+ru Неплохо!
+uk Непогано!
+tr Fena değil!
+ar ليس سيئًا!
+hi बुरा नहीं!
+bn মন্দ নয়!
+ur برا نہیں!
+zh 还不错！
+ja なかなか！
+ko 나쁘지 않아요!
+id Lumayan!
+vi Không tệ!
+
+@ Pas facile, celle-là !
+en That was a tough one!
+es ¡Esta no era fácil!
+pt Essa não era fácil!
+de Die war nicht leicht!
+it Questa non era facile!
+nl Die was niet makkelijk!
+pl To nie było łatwe!
+ru Непростой вопрос!
+uk Непросте питання!
+tr Bu kolay değildi!
+ar لم يكن هذا سهلًا!
+hi यह आसान नहीं था!
+bn এটা সহজ ছিল না!
+ur یہ آسان نہیں تھا!
+zh 这题可不简单！
+ja これは難しかった！
+ko 쉽지 않은 문제였어요!
+id Yang ini tidak mudah!
+vi Câu này không dễ!
+
+@ Pile dans le mille !
+en Bang on!
+es ¡En el blanco!
+pt Na mosca!
+de Volltreffer!
+it Centro perfetto!
+nl Precies raak!
+pl W dziesiątkę!
+ru В яблочко!
+uk Влучно!
+tr Tam isabet!
+ar إصابة دقيقة!
+hi बिल्कुल सही!
+bn একদম ঠিক!
+ur بالکل درست!
+zh 正中靶心！
+ja ぴったり！
+ko 정확히 맞혔어요!
+id Tepat sasaran!
+vi Chính xác tuyệt đối!
+
+@ {n} % de trop
+en {n}% too high
+es {n} % de más
+pt {n}% a mais
+de {n} % zu hoch
+it {n}% in più
+nl {n}% te hoog
+pl o {n}% za dużo
+ru на {n} % больше
+uk на {n} % більше
+tr %{n} fazla
+ar أكثر بنسبة {n}٪
+hi {n}% ज़्यादा
+bn {n}% বেশি
+ur {n}% زیادہ
+zh 多了 {n}%
+ja {n}% 多い
+ko {n}% 많음
+id {n}% terlalu tinggi
+vi cao hơn {n}%
+
+@ {n} % de moins
+en {n}% too low
+es {n} % de menos
+pt {n}% a menos
+de {n} % zu niedrig
+it {n}% in meno
+nl {n}% te laag
+pl o {n}% za mało
+ru на {n} % меньше
+uk на {n} % менше
+tr %{n} eksik
+ar أقل بنسبة {n}٪
+hi {n}% कम
+bn {n}% কম
+ur {n}% کم
+zh 少了 {n}%
+ja {n}% 少ない
+ko {n}% 적음
+id {n}% terlalu rendah
+vi thấp hơn {n}%
+
+@ {x} fois trop grand
+en {x}× too high
+es {x} veces demasiado
+pt {x} vezes a mais
+de {x}-mal zu hoch
+it {x} volte troppo
+nl {x} keer te hoog
+pl {x} razy za dużo
+ru в {x} раза больше
+uk у {x} раза більше
+tr {x} kat fazla
+ar أكبر بـ{x} مرات
+hi {x} गुना ज़्यादा
+bn {x} গুণ বেশি
+ur {x} گنا زیادہ
+zh 大了 {x} 倍
+ja {x} 倍大きい
+ko {x}배 많음
+id {x}× terlalu tinggi
+vi lớn gấp {x} lần
+
+@ {x} fois trop petit
+en {x}× too low
+es {x} veces demasiado poco
+pt {x} vezes a menos
+de {x}-mal zu niedrig
+it {x} volte troppo poco
+nl {x} keer te laag
+pl {x} razy za mało
+ru в {x} раза меньше
+uk у {x} раза менше
+tr {x} kat eksik
+ar أصغر بـ{x} مرات
+hi {x} गुना कम
+bn {x} গুণ কম
+ur {x} گنا کم
+zh 小了 {x} 倍
+ja {x} 分の 1
+ko {x}배 적음
+id {x}× terlalu rendah
+vi nhỏ hơn {x} lần
+
+@ Faites glisser la réglette, ou touchez le nombre pour l’écrire.
+en Slide the ruler, or tap the number to type it.
+es Desliza la regla o toca el número para escribirlo.
+pt Deslize a régua ou toque no número para escrevê-lo.
+de Schiebe den Regler oder tippe auf die Zahl, um sie einzugeben.
+it Fai scorrere il cursore o tocca il numero per scriverlo.
+nl Schuif de liniaal of tik op het getal om het te typen.
+pl Przesuń suwak albo dotknij liczby, by ją wpisać.
+ru Сдвиньте шкалу или нажмите на число, чтобы ввести его.
+uk Посуньте шкалу або торкніться числа, щоб ввести його.
+tr Cetveli kaydır ya da yazmak için sayıya dokun.
+ar حرّك المسطرة أو المس الرقم لكتابته.
+hi पट्टी खिसकाएँ, या लिखने के लिए संख्या पर टैप करें।
+bn স্কেলটি টানুন, অথবা লিখতে সংখ্যায় ট্যাপ করুন।
+ur پٹی کھسکائیں، یا لکھنے کے لیے عدد پر ٹیپ کریں۔
+zh 拖动标尺，或点数字直接输入。
+ja 目盛りをスライドするか、数字をタップして入力。
+ko 눈금을 밀거나 숫자를 눌러 직접 입력하세요.
+id Geser penggaris, atau ketuk angka untuk mengetiknya.
+vi Kéo thước, hoặc chạm vào số để nhập.
+
+@ Une seule réponse : prenez votre temps !
+en Only one answer: take your time!
+es Solo una respuesta: ¡tómate tu tiempo!
+pt Só uma resposta: sem pressa!
+de Nur eine Antwort: Lass dir Zeit!
+it Una sola risposta: prenditi il tuo tempo!
+nl Maar één antwoord: neem je tijd!
+pl Tylko jedna odpowiedź: nie spiesz się!
+ru Ответ только один: не торопитесь!
+uk Відповідь лише одна: не поспішайте!
+tr Tek cevap hakkın var: acele etme!
+ar إجابة واحدة فقط: خذ وقتك!
+hi सिर्फ़ एक जवाब: आराम से सोचें!
+bn উত্তর একটাই: সময় নিন!
+ur صرف ایک جواب: آرام سے سوچیں!
+zh 只有一次机会：慢慢来！
+ja 答えは一度だけ。ゆっくり考えて！
+ko 답은 한 번뿐이에요. 천천히 생각하세요!
+id Hanya satu jawaban: santai saja!
+vi Chỉ một lần trả lời: cứ từ từ!
+
+@ Jours joués
+en Days played
+es Días jugados
+pt Dias jogados
+de Gespielte Tage
+it Giorni giocati
+nl Dagen gespeeld
+pl Dni gry
+ru Дней сыграно
+uk Днів зіграно
+tr Oynanan gün
+ar أيام اللعب
+hi खेले गए दिन
+bn খেলা দিন
+ur کھیلے گئے دن
+zh 游戏天数
+ja プレイ日数
+ko 플레이한 날
+id Hari bermain
+vi Số ngày chơi
+
+@ Jours d’affilée
+en Days in a row
+es Días seguidos
+pt Dias seguidos
+de Tage am Stück
+it Giorni di fila
+nl Dagen op rij
+pl Dni z rzędu
+ru Дней подряд
+uk Днів поспіль
+tr Üst üste gün
+ar أيام متتالية
+hi लगातार दिन
+bn টানা দিন
+ur مسلسل دن
+zh 连续天数
+ja 連続日数
+ko 연속 일수
+id Hari berturut-turut
+vi Ngày liên tiếp
+
+@ Le saviez-vous ?
+en Did you know?
+es ¿Sabías que…?
+pt Você sabia?
+de Schon gewusst?
+it Lo sapevi?
+nl Wist je dat?
+pl Czy wiesz, że…?
+ru А вы знали?
+uk А ви знали?
+tr Biliyor muydun?
+ar هل تعلم؟
+hi क्या आप जानते हैं?
+bn আপনি কি জানেন?
+ur کیا آپ جانتے ہیں؟
+zh 你知道吗？
+ja 知ってた？
+ko 알고 계셨나요?
+id Tahukah kamu?
+vi Bạn có biết?
+
+@ Meilleur
+en Best
+es Mejor
+pt Melhor
+de Bestwert
+it Migliore
+nl Beste
+pl Najlepszy
+ru Лучший
+uk Найкращий
+tr En iyi
+ar الأفضل
+hi सर्वश्रेष्ठ
+bn সেরা
+ur بہترین اسکور
+zh 最高
+ja ベスト
+ko 최고
+id Terbaik
+vi Cao nhất
+
+@ Mes scores
+en My scores
+es Mis puntuaciones
+pt Minhas pontuações
+de Meine Punkte
+it I miei punteggi
+nl Mijn scores
+pl Moje wyniki
+ru Мои результаты
+uk Мої результати
+tr Puanlarım
+ar نتائجي
+hi मेरे स्कोर
+bn আমার স্কোর
+ur میرے اسکور
+zh 我的成绩
+ja マイスコア
+ko 내 점수
+id Skor saya
+vi Điểm của tôi
+
+@ Moyenne
+en Average
+es Media
+pt Média
+de Schnitt
+it Media
+nl Gemiddeld
+pl Średnia
+ru Среднее
+uk Середнє
+tr Ortalama
+ar المتوسط
+hi औसत
+bn গড়
+ur اوسط
+zh 平均
+ja 平均
+ko 평균
+id Rata-rata
+vi Trung bình
+
+@ Facile
+en Easy
+es Fácil
+pt Fácil
+de Leicht
+it Facile
+nl Makkelijk
+pl Łatwe
+ru Легко
+uk Легко
+tr Kolay
+ar سهل
+hi आसान
+bn সহজ
+ur آسان
+zh 简单
+ja かんたん
+ko 쉬움
+id Mudah
+vi Dễ
+
+@ Moyen
+en Medium
+es Medio
+pt Médio
+de Mittel
+it Medio
+nl Gemiddeld niveau
+pl Średnie
+ru Средне
+uk Середньо
+tr Orta
+ar متوسط
+hi मध्यम
+bn মাঝারি
+ur درمیانہ
+zh 中等
+ja ふつう
+ko 보통
+id Sedang
+vi Trung bình khá
+
+@ Difficile
+en Hard
+es Difícil
+pt Difícil
+de Schwer
+it Difficile
+nl Moeilijk
+pl Trudne
+ru Сложно
+uk Складно
+tr Zor
+ar صعب
+hi कठिन
+bn কঠিন
+ur مشکل
+zh 困难
+ja むずかしい
+ko 어려움
+id Sulit
+vi Khó
+
+@ Nouveau défi dans {temps}
+en New challenge in {temps}
+es Nuevo reto en {temps}
+pt Novo desafio em {temps}
+de Neue Aufgabe in {temps}
+it Nuova sfida tra {temps}
+nl Nieuwe uitdaging over {temps}
+pl Nowe wyzwanie za {temps}
+ru Новое задание через {temps}
+uk Нове завдання через {temps}
+tr Yeni görev {temps} sonra
+ar تحدٍّ جديد بعد {temps}
+hi नई चुनौती {temps} में
+bn নতুন চ্যালেঞ্জ {temps} পরে
+ur نیا چیلنج {temps} میں
+zh 新题目将在 {temps} 后出现
+ja 次の問題まで {temps}
+ko 새 도전까지 {temps}
+id Tantangan baru dalam {temps}
+vi Thử thách mới sau {temps}
+
+@ Nouvelle question dans {temps}
+en New question in {temps}
+es Nueva pregunta en {temps}
+pt Nova pergunta em {temps}
+de Neue Frage in {temps}
+it Nuova domanda tra {temps}
+nl Nieuwe vraag over {temps}
+pl Nowe pytanie za {temps}
+ru Новый вопрос через {temps}
+uk Нове питання через {temps}
+tr Yeni soru {temps} sonra
+ar سؤال جديد بعد {temps}
+hi नया सवाल {temps} में
+bn নতুন প্রশ্ন {temps} পরে
+ur نیا سوال {temps} میں
+zh 新问题将在 {temps} 后出现
+ja 次の問題まで {temps}
+ko 새 문제까지 {temps}
+id Pertanyaan baru dalam {temps}
+vi Câu hỏi mới sau {temps}
+
+@ NovaSTEM · Le Juste Chiffre n° {n}
+en NovaSTEM · Guess the Number #{n}
+es NovaSTEM · La Cifra Exacta n.º {n}
+pt NovaSTEM · O Número Certo n.º {n}
+de NovaSTEM · Die richtige Zahl Nr. {n}
+it NovaSTEM · Il Numero Giusto n. {n}
+nl NovaSTEM · Het Juiste Getal nr. {n}
+pl NovaSTEM · Dokładna liczba nr {n}
+ru NovaSTEM · Точное число № {n}
+uk NovaSTEM · Точне число № {n}
+tr NovaSTEM · Doğru Sayı {n}
+ar NovaSTEM · الرقم الصحيح رقم {n}
+hi NovaSTEM · सही संख्या #{n}
+bn NovaSTEM · সঠিক সংখ্যা #{n}
+ur NovaSTEM · درست عدد نمبر {n}
+zh NovaSTEM · 猜数字 第 {n} 题
+ja NovaSTEM · 数字当て 第 {n} 問
+ko NovaSTEM · 숫자 맞히기 #{n}
+id NovaSTEM · Angka yang Tepat #{n}
+vi NovaSTEM · Con số chính xác số {n}
+
+@ Partager mon résultat
+en Share my result
+es Compartir mi resultado
+pt Compartilhar meu resultado
+de Mein Ergebnis teilen
+it Condividi il mio risultato
+nl Mijn resultaat delen
+pl Udostępnij mój wynik
+ru Поделиться результатом
+uk Поділитися результатом
+tr Sonucumu paylaş
+ar شارك نتيجتي
+hi मेरा नतीजा शेयर करें
+bn আমার ফল শেয়ার করুন
+ur میرا نتیجہ شیئر کریں
+zh 分享我的成绩
+ja 結果をシェア
+ko 내 결과 공유
+id Bagikan hasil saya
+vi Chia sẻ kết quả
+
+@ Pas de défi aujourd’hui. Revenez demain !
+en No challenge today. Come back tomorrow!
+es Hoy no hay reto. ¡Vuelve mañana!
+pt Sem desafio hoje. Volte amanhã!
+de Heute keine Aufgabe. Komm morgen wieder!
+it Nessuna sfida oggi. Torna domani!
+nl Vandaag geen uitdaging. Kom morgen terug!
+pl Dziś brak wyzwania. Wróć jutro!
+ru Сегодня заданий нет. Возвращайтесь завтра!
+uk Сьогодні завдань немає. Повертайтеся завтра!
+tr Bugün görev yok. Yarın tekrar gel!
+ar لا يوجد تحدٍّ اليوم. عُد غدًا!
+hi आज कोई चुनौती नहीं। कल फिर आइए!
+bn আজ কোনো চ্যালেঞ্জ নেই। কাল আবার আসুন!
+ur آج کوئی چیلنج نہیں۔ کل دوبارہ آئیں!
+zh 今天没有题目，明天再来吧！
+ja 今日の問題はありません。また明日！
+ko 오늘은 도전이 없어요. 내일 다시 오세요!
+id Tidak ada tantangan hari ini. Kembali besok ya!
+vi Hôm nay chưa có thử thách. Mai quay lại nhé!
+
+@ Pas de question pour cette date. Revenez demain !
+en No question for this date. Come back tomorrow!
+es No hay pregunta para esta fecha. ¡Vuelve mañana!
+pt Sem pergunta para esta data. Volte amanhã!
+de Für dieses Datum gibt es keine Frage. Komm morgen wieder!
+it Nessuna domanda per questa data. Torna domani!
+nl Geen vraag voor deze datum. Kom morgen terug!
+pl Brak pytania na ten dzień. Wróć jutro!
+ru На эту дату вопроса нет. Возвращайтесь завтра!
+uk На цю дату питання немає. Повертайтеся завтра!
+tr Bu tarih için soru yok. Yarın tekrar gel!
+ar لا يوجد سؤال لهذا التاريخ. عُد غدًا!
+hi इस तारीख़ के लिए कोई सवाल नहीं। कल फिर आइए!
+bn এই তারিখের কোনো প্রশ্ন নেই। কাল আবার আসুন!
+ur اس تاریخ کا کوئی سوال نہیں۔ کل دوبارہ آئیں!
+zh 这一天还没有题目，明天再来吧！
+ja この日の問題はありません。また明日！
+ko 이 날짜의 문제가 없어요. 내일 다시 오세요!
+id Belum ada pertanyaan untuk tanggal ini. Kembali besok ya!
+vi Chưa có câu hỏi cho ngày này. Mai quay lại nhé!
+
+@ Revenez demain pour un nouveau défi.
+en Come back tomorrow for a new challenge.
+es Vuelve mañana para un nuevo reto.
+pt Volte amanhã para um novo desafio.
+de Komm morgen für eine neue Aufgabe wieder.
+it Torna domani per una nuova sfida.
+nl Kom morgen terug voor een nieuwe uitdaging.
+pl Wróć jutro po nowe wyzwanie.
+ru Возвращайтесь завтра за новым заданием.
+uk Повертайтеся завтра по нове завдання.
+tr Yeni bir görev için yarın gel.
+ar عُد غدًا لتحدٍّ جديد.
+hi नई चुनौती के लिए कल आइए।
+bn নতুন চ্যালেঞ্জের জন্য কাল আসুন।
+ur نئے چیلنج کے لیے کل آئیں۔
+zh 明天再来挑战新题目。
+ja 明日また新しい問題に挑戦しよう。
+ko 내일 새로운 도전을 하러 오세요.
+id Kembali besok untuk tantangan baru.
+vi Mai quay lại để nhận thử thách mới.
+
+@ Question suivante
+en Next question
+es Siguiente pregunta
+pt Próxima pergunta
+de Nächste Frage
+it Domanda successiva
+nl Volgende vraag
+pl Następne pytanie
+ru Следующий вопрос
+uk Наступне питання
+tr Sonraki soru
+ar السؤال التالي
+hi अगला सवाल
+bn পরের প্রশ্ন
+ur اگلا سوال
+zh 下一题
+ja 次の問題
+ko 다음 문제
+id Pertanyaan berikutnya
+vi Câu tiếp theo
+
+@ Question {n}
+en Question {n}
+es Pregunta {n}
+pt Pergunta {n}
+de Frage {n}
+it Domanda {n}
+nl Vraag {n}
+pl Pytanie {n}
+ru Вопрос {n}
+uk Питання {n}
+tr Soru {n}
+ar السؤال {n}
+hi सवाल {n}
+bn প্রশ্ন {n}
+ur سوال {n}
+zh 第 {n} 题
+ja 問題 {n}
+ko 문제 {n}
+id Pertanyaan {n}
+vi Câu {n}
+
+@ hors classement
+en just for fun
+es sin puntuación
+pt sem pontuação
+de ohne Wertung
+it fuori classifica
+nl telt niet mee
+pl poza rankingiem
+ru вне зачёта
+uk поза заліком
+tr puana sayılmaz
+ar خارج الترتيب
+hi गिनती से बाहर
+bn হিসাবের বাইরে
+ur شمار نہیں ہوگا
+zh 不计分
+ja 記録なし
+ko 기록 제외
+id tidak dihitung
+vi không tính điểm
+
+@ Retour au jeu du jour
+en Back to the game of the day
+es Volver al juego del día
+pt Voltar ao jogo do dia
+de Zurück zum Spiel des Tages
+it Torna al gioco del giorno
+nl Terug naar het spel van de dag
+pl Wróć do gry dnia
+ru Вернуться к игре дня
+uk Повернутися до гри дня
+tr Günün oyununa dön
+ar العودة إلى لعبة اليوم
+hi आज के खेल पर लौटें
+bn আজকের খেলায় ফিরুন
+ur آج کے کھیل پر واپس جائیں
+zh 返回每日游戏
+ja 今日のゲームに戻る
+ko 오늘의 게임으로 돌아가기
+id Kembali ke permainan hari ini
+vi Quay lại trò chơi hôm nay
+
+@ Réponse
+en Answer
+es Respuesta
+pt Resposta
+de Antwort
+it Risposta
+nl Antwoord
+pl Odpowiedź
+ru Ответ
+uk Відповідь
+tr Cevap
+ar الإجابة
+hi जवाब
+bn উত্তর
+ur جواب
+zh 答案
+ja 正解
+ko 정답
+id Jawaban
+vi Đáp án
+
+@ Vous
+en You
+es Tú
+pt Você
+de Du
+it Tu
+nl Jij
+pl Ty
+ru Вы
+uk Ви
+tr Sen
+ar أنت
+hi आप
+bn আপনি
+ur آپ
+zh 你
+ja あなた
+ko 나
+id Kamu
+vi Bạn
+
+@ Valider
+en Submit
+es Validar
+pt Confirmar
+de Bestätigen
+it Conferma
+nl Bevestigen
+pl Zatwierdź
+ru Подтвердить
+uk Підтвердити
+tr Onayla
+ar تأكيد
+hi पक्का करें
+bn নিশ্চিত করুন
+ur تصدیق کریں
+zh 确定
+ja 決定
+ko 확인
+id Kirim
+vi Xác nhận
+
+@ Voir le bilan
+en See summary
+es Ver el resumen
+pt Ver o resumo
+de Zusammenfassung ansehen
+it Vedi il riepilogo
+nl Overzicht bekijken
+pl Zobacz podsumowanie
+ru Посмотреть итог
+uk Переглянути підсумок
+tr Özeti gör
+ar عرض الملخص
+hi सारांश देखें
+bn সারাংশ দেখুন
+ur خلاصہ دیکھیں
+zh 查看总结
+ja 結果を見る
+ko 결과 보기
+id Lihat ringkasan
+vi Xem tổng kết
+
+@ Votre estimation
+en Your guess
+es Tu estimación
+pt Sua estimativa
+de Deine Schätzung
+it La tua stima
+nl Jouw schatting
+pl Twoja ocena
+ru Ваша оценка
+uk Ваша оцінка
+tr Tahminin
+ar تقديرك
+hi आपका अनुमान
+bn আপনার অনুমান
+ur آپ کا اندازہ
+zh 你的估计
+ja あなたの予想
+ko 내 추정값
+id Tebakanmu
+vi Ước lượng của bạn
+
+@ points
+en points
+es puntos
+pt pontos
+de Punkte
+it punti
+nl punten
+pl pkt
+ru очков
+uk балів
+tr puan
+ar نقطة
+hi अंक
+bn পয়েন্ট
+ur پوائنٹس
+zh 分
+ja 点
+ko 점
+id poin
+vi điểm

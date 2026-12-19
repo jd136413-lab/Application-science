@@ -18,7 +18,9 @@ import 'detail.dart';
 import 'donnees.dart';
 import 'fidelite/habitude.dart';
 import 'fidelite/journal.dart';
+import 'fidelite/jeux/ecran_jeux.dart' show ouvrirJeux;
 import 'fidelite/parcours.dart' show ouvrirDepuisBandeau;
+import 'fidelite/trois_du_jour.dart' show ouvrirJeuDuJour;
 import 'etat.dart';
 import 'fils.dart';
 import 'langues.dart';
@@ -70,6 +72,7 @@ class _AppNovaStemState extends State<AppNovaStem> {
     await journal.charger(); // journal de fidélité (série, 3 du jour, jeux…), sur le téléphone seulement
     await habitude.charger(); // 3 du jour, série, tableau périodique (19/12/2026)
     Habitude.ouvrir = ouvrirDepuisBandeau; // bandeaux de célébration → Mon parcours / tableau
+    ouvrirJeuDuJour = (context) => ouvrirJeux(context); // bouton « Jouer au jeu du jour » après les 3 du jour
     // Pubs préparées dès maintenant (consentement, AdMob, préchargement), en parallèle du reste.
     if (etat.premierLancementFait) prechargerPubs();
     await chargerTraductionsGardees(); // traductions déjà faites par le téléphone
