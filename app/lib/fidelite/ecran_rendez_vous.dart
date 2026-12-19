@@ -258,7 +258,6 @@ class _Avertissement extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final p = palette(context);
     final sombre = estSombre(context);
     return Container(
       padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
