@@ -462,6 +462,3744 @@
     "explication": "8,294,400 pixels, 4 times as many as a Full HD screen (1920 × 1080)."
    },
    "source": "https://en.wikipedia.org/wiki/4K_resolution"
+  },
+  {
+   "id": "jc0023",
+   "reponse": 8.95,
+   "min": 0,
+   "max": 20,
+   "echelle": "lin",
+   "decimales": 2,
+   "famille": "other",
+   "difficulte": 1,
+   "fr": {
+    "question": "Quel est le record du monde de saut en longueur masculin ?",
+    "unite": "m",
+    "explication": "8,95 m, par Mike Powell le 30 août 1991 à Tokyo ; Bob Beamon avait sauté 8,90 m en 1968."
+   },
+   "en": {
+    "question": "What is the men's long jump world record?",
+    "unite": "m",
+    "explication": "8.95 m, by Mike Powell on 30 August 1991 in Tokyo; Bob Beamon had jumped 8.90 m in 1968."
+   },
+   "source": "https://en.wikipedia.org/wiki/Men%27s_long_jump_world_record_progression"
+  },
+  {
+   "id": "jc0024",
+   "reponse": 687,
+   "min": 100,
+   "max": 2000,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "space",
+   "difficulte": 1,
+   "fr": {
+    "question": "Combien de jours terrestres dure une année sur Mars ?",
+    "unite": "jours",
+    "explication": "687 jours : une année martienne dure presque deux années terrestres."
+   },
+   "en": {
+    "question": "How many Earth days does a year on Mars last?",
+    "unite": "days",
+    "explication": "687 days: a Martian year lasts almost two Earth years."
+   },
+   "source": "https://en.wikipedia.org/wiki/Mars"
+  },
+  {
+   "id": "jc0025",
+   "reponse": 1900,
+   "min": 1820,
+   "max": 2000,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "mobility",
+   "difficulte": 1,
+   "fr": {
+    "question": "En quelle année la première ligne du métro de Paris a-t-elle ouvert ?",
+    "unite": "",
+    "explication": "Le 19 juillet 1900 ; en 2024, le métro a transporté 1,476 milliard de voyageurs."
+   },
+   "en": {
+    "question": "In what year did the first Paris Métro line open?",
+    "unite": "",
+    "explication": "On 19 July 1900; in 2024, the Métro carried 1.476 billion passengers."
+   },
+   "source": "https://en.wikipedia.org/wiki/Paris_M%C3%A9tro"
+  },
+  {
+   "id": "jc0026",
+   "reponse": 17,
+   "min": 0,
+   "max": 25,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "health",
+   "difficulte": 1,
+   "fr": {
+    "question": "Combien de fois par minute un adulte cligne-t-il des yeux, en moyenne ?",
+    "unite": "fois",
+    "explication": "Environ 17 fois par minute, mais seulement 4 à 5 fois en lisant. Un bébé ne cligne que 1 à 2 fois par minute."
+   },
+   "en": {
+    "question": "On average, how many times a minute does an adult blink?",
+    "unite": "times",
+    "explication": "About 17 times a minute, but only 4 to 5 times while reading. A baby blinks just 1 to 2 times a minute."
+   },
+   "source": "https://en.wikipedia.org/wiki/Blinking"
+  },
+  {
+   "id": "jc0027",
+   "reponse": 1228,
+   "min": 0,
+   "max": 3000,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "mobility",
+   "difficulte": 2,
+   "fr": {
+    "question": "Quel est le record de vitesse terrestre, établi par la voiture ThrustSSC en 1997 ?",
+    "unite": "km/h",
+    "explication": "1 228 km/h, le 15 octobre 1997 : plus vite que le son."
+   },
+   "en": {
+    "question": "What is the land speed record, set by the ThrustSSC car in 1997?",
+    "unite": "km/h",
+    "explication": "1,228 km/h, on 15 October 1997: faster than sound."
+   },
+   "source": "https://en.wikipedia.org/wiki/ThrustSSC"
+  },
+  {
+   "id": "jc0028",
+   "reponse": 0.06,
+   "min": 0.0001,
+   "max": 1000,
+   "echelle": "log",
+   "decimales": 2,
+   "famille": "earth",
+   "difficulte": 3,
+   "fr": {
+    "question": "De combien de microsecondes le barrage des Trois-Gorges allonge-t-il la durée du jour, selon un calcul de la NASA ?",
+    "unite": "µs",
+    "explication": "0,06 microseconde : l'eau retenue en hauteur ralentit très légèrement la rotation de la Terre."
+   },
+   "en": {
+    "question": "By how many microseconds does the Three Gorges Dam lengthen the day, according to a NASA calculation?",
+    "unite": "µs",
+    "explication": "0.06 microseconds: the water held up high very slightly slows the Earth's rotation."
+   },
+   "source": "https://en.wikipedia.org/wiki/Three_Gorges_Dam"
+  },
+  {
+   "id": "jc0029",
+   "reponse": 1687,
+   "min": 1500,
+   "max": 2000,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "physics",
+   "difficulte": 2,
+   "fr": {
+    "question": "En quelle année Newton a-t-il publié sa loi de la gravitation universelle ?",
+    "unite": "",
+    "explication": "En 1687, dans ses Principia."
+   },
+   "en": {
+    "question": "In what year did Newton publish his law of universal gravitation?",
+    "unite": "",
+    "explication": "In 1687, in his Principia."
+   },
+   "source": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries"
+  },
+  {
+   "id": "jc0030",
+   "reponse": 15,
+   "min": 0.01,
+   "max": 1000,
+   "echelle": "log",
+   "decimales": 0,
+   "famille": "environment",
+   "difficulte": 3,
+   "fr": {
+    "question": "Combien d'arbres l'humanité abat-elle chaque année ?",
+    "unite": "milliards",
+    "explication": "Environ 15 milliards par an : depuis les débuts de l'agriculture, le nombre d'arbres sur Terre a baissé de 46 %."
+   },
+   "en": {
+    "question": "How many trees does humanity cut down every year?",
+    "unite": "billion",
+    "explication": "About 15 billion a year: since the dawn of agriculture, the number of trees on Earth has fallen by 46%."
+   },
+   "source": "https://en.wikipedia.org/wiki/Tree"
+  },
+  {
+   "id": "jc0031",
+   "reponse": -273,
+   "min": -400,
+   "max": 0,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "physics",
+   "difficulte": 1,
+   "fr": {
+    "question": "Quelle est la température la plus basse possible (le zéro absolu) ?",
+    "unite": "°C",
+    "explication": "−273,15 °C, soit 0 kelvin. En laboratoire, on s'en est approché à quelques dizaines de picokelvins près."
+   },
+   "en": {
+    "question": "What is the lowest possible temperature (absolute zero)?",
+    "unite": "°C",
+    "explication": "−273.15 °C, or 0 kelvin. In the lab, scientists have come within a few tens of picokelvins of it."
+   },
+   "source": "https://en.wikipedia.org/wiki/Absolute_zero"
+  },
+  {
+   "id": "jc0032",
+   "reponse": 75,
+   "min": 0,
+   "max": 300,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "space",
+   "difficulte": 1,
+   "fr": {
+    "question": "Tous les combien d'années la comète de Halley revient-elle près du Soleil ?",
+    "unite": "ans",
+    "explication": "Environ tous les 75 ans : passée en 1986, elle reviendra en 2061."
+   },
+   "en": {
+    "question": "Roughly how often, in years, does Halley's Comet return near the Sun?",
+    "unite": "years",
+    "explication": "About every 75 years: it passed in 1986 and will be back in 2061."
+   },
+   "source": "https://en.wikipedia.org/wiki/Halley%27s_Comet"
+  },
+  {
+   "id": "jc0033",
+   "reponse": 120,
+   "min": 0.1,
+   "max": 10000,
+   "echelle": "log",
+   "decimales": 0,
+   "famille": "health",
+   "difficulte": 3,
+   "fr": {
+    "question": "Quelle vitesse peut atteindre l'influx dans les nerfs les plus rapides ?",
+    "unite": "m/s",
+    "explication": "Jusqu'à 120 m/s, soit plus de 430 km/h ; certaines fibres de la douleur ne dépassent pas 2 m/s."
+   },
+   "en": {
+    "question": "How fast can signals travel in the fastest nerves?",
+    "unite": "m/s",
+    "explication": "Up to 120 m/s, more than 430 km/h; some pain fibres manage no more than 2 m/s."
+   },
+   "source": "https://en.wikipedia.org/wiki/Nerve_conduction_velocity"
+  },
+  {
+   "id": "jc0034",
+   "reponse": 50.5,
+   "min": 0,
+   "max": 80,
+   "echelle": "lin",
+   "decimales": 1,
+   "famille": "mobility",
+   "difficulte": 1,
+   "fr": {
+    "question": "Quelle est la longueur du tunnel sous la Manche ?",
+    "unite": "km",
+    "explication": "50,5 km, dont 37,9 km sous la mer : le plus long tunnel sous-marin du monde, ouvert en 1994."
+   },
+   "en": {
+    "question": "How long is the Channel Tunnel?",
+    "unite": "km",
+    "explication": "50.5 km, 37.9 km of it under the sea: the world's longest undersea tunnel, opened in 1994."
+   },
+   "source": "https://en.wikipedia.org/wiki/Channel_Tunnel"
+  },
+  {
+   "id": "jc0035",
+   "reponse": 65,
+   "min": 0,
+   "max": 100,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "health",
+   "difficulte": 2,
+   "fr": {
+    "question": "Quel pourcentage de la masse du corps humain est fait d'oxygène ?",
+    "unite": "%",
+    "explication": "Environ 65 %, surtout dans l'eau qui nous compose. Le carbone ne vient qu'en deuxième, avec 18,5 %."
+   },
+   "en": {
+    "question": "What percentage of the human body's mass is oxygen?",
+    "unite": "%",
+    "explication": "About 65%, mostly in the water we are made of. Carbon comes second, at just 18.5%."
+   },
+   "source": "https://en.wikipedia.org/wiki/Composition_of_the_human_body"
+  },
+  {
+   "id": "jc0036",
+   "reponse": 20,
+   "min": 0,
+   "max": 24,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "life",
+   "difficulte": 1,
+   "fr": {
+    "question": "Combien d'heures par jour un koala peut-il dormir ?",
+    "unite": "heures",
+    "explication": "Jusqu'à 20 heures par jour : il ne mange que des feuilles d'eucalyptus, jusqu'à 400 g par jour."
+   },
+   "en": {
+    "question": "How many hours a day can a koala sleep?",
+    "unite": "hours",
+    "explication": "Up to 20 hours a day: it eats only eucalyptus leaves, up to 400 g a day."
+   },
+   "source": "https://en.wikipedia.org/wiki/Koala"
+  },
+  {
+   "id": "jc0037",
+   "reponse": 135,
+   "min": 0,
+   "max": 500,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "mobile",
+   "difficulte": 1,
+   "fr": {
+    "question": "Combien pesait le tout premier iPhone (2007) ?",
+    "unite": "g",
+    "explication": "135 g, pour un écran de 3,5 pouces de 480 × 320 pixels."
+   },
+   "en": {
+    "question": "How much did the very first iPhone (2007) weigh?",
+    "unite": "g",
+    "explication": "135 g, with a 3.5-inch screen of 480 × 320 pixels."
+   },
+   "source": "https://en.wikipedia.org/wiki/IPhone_(1st_generation)"
+  },
+  {
+   "id": "jc0038",
+   "reponse": 30.5,
+   "min": 0,
+   "max": 40,
+   "echelle": "lin",
+   "decimales": 1,
+   "famille": "life",
+   "difficulte": 1,
+   "fr": {
+    "question": "Quelle longueur atteint la plus grande dent de T. rex connue, racine comprise ?",
+    "unite": "cm",
+    "explication": "Environ 30,5 cm, la longueur d'une règle d'écolier : de quoi broyer les os de ses proies."
+   },
+   "en": {
+    "question": "How long is the largest known T. rex tooth, root included?",
+    "unite": "cm",
+    "explication": "About 30.5 cm, the length of a school ruler: enough to crush its prey's bones."
+   },
+   "source": "https://en.wikipedia.org/wiki/Tyrannosaurus"
+  },
+  {
+   "id": "jc0039",
+   "reponse": 61,
+   "min": 0,
+   "max": 100,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "environment",
+   "difficulte": 2,
+   "fr": {
+    "question": "Quel pourcentage de toute l'eau douce de la Terre est stocké dans la glace de l'Antarctique ?",
+    "unite": "%",
+    "explication": "Environ 61 %, dans une calotte épaisse de 2,2 km en moyenne."
+   },
+   "en": {
+    "question": "What percentage of all the Earth's fresh water is stored in the Antarctic ice?",
+    "unite": "%",
+    "explication": "About 61%, in an ice sheet 2.2 km thick on average."
+   },
+   "source": "https://en.wikipedia.org/wiki/Antarctic_ice_sheet"
+  },
+  {
+   "id": "jc0040",
+   "reponse": 110000,
+   "min": 100,
+   "max": 10000000,
+   "echelle": "log",
+   "decimales": 0,
+   "famille": "health",
+   "difficulte": 2,
+   "fr": {
+    "question": "Combien de cheveux a en moyenne une personne aux cheveux bruns ?",
+    "unite": "cheveux",
+    "explication": "Environ 110 000 ; les blonds en ont environ 150 000 et les roux 90 000. On en perd 50 à 100 par jour."
+   },
+   "en": {
+    "question": "On average, how many hairs does a brown-haired person have?",
+    "unite": "hairs",
+    "explication": "About 110,000; blondes have about 150,000 and redheads 90,000. We lose 50 to 100 a day."
+   },
+   "source": "https://en.wikipedia.org/wiki/Hair_growth"
+  },
+  {
+   "id": "jc0041",
+   "reponse": 389,
+   "min": 0,
+   "max": 1000,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "life",
+   "difficulte": 2,
+   "fr": {
+    "question": "Quelle vitesse a été mesurée pour un faucon pèlerin en piqué ?",
+    "unite": "km/h",
+    "explication": "Environ 389 km/h (mesure de 2005), ce qui en ferait l'animal le plus rapide. Les mesures radar les plus sûres donnent tout de même 184 km/h."
+   },
+   "en": {
+    "question": "What speed has been recorded for a peregrine falcon in a dive?",
+    "unite": "km/h",
+    "explication": "About 389 km/h (a 2005 recording), which would make it the fastest animal. The most reliable radar measurements still give 184 km/h."
+   },
+   "source": "https://en.wikipedia.org/wiki/Peregrine_falcon"
+  },
+  {
+   "id": "jc0042",
+   "reponse": 20000,
+   "min": 10,
+   "max": 1000000,
+   "echelle": "log",
+   "decimales": 0,
+   "famille": "health",
+   "difficulte": 1,
+   "fr": {
+    "question": "Quel est le son le plus aigu (fréquence maximale) que peut entendre un humain ?",
+    "unite": "Hz",
+    "explication": "Environ 20 000 Hz chez un jeune adulte ; un chat entend jusqu'à 79 000 Hz."
+   },
+   "en": {
+    "question": "What is the highest-pitched sound (maximum frequency) a human can hear?",
+    "unite": "Hz",
+    "explication": "About 20,000 Hz in a young adult; a cat can hear up to 79,000 Hz."
+   },
+   "source": "https://en.wikipedia.org/wiki/Hearing_range"
+  },
+  {
+   "id": "jc0043",
+   "reponse": 35786,
+   "min": 100,
+   "max": 1000000,
+   "echelle": "log",
+   "decimales": 0,
+   "famille": "aerospace",
+   "difficulte": 2,
+   "fr": {
+    "question": "À quelle altitude un satellite semble-t-il immobile dans le ciel (orbite géostationnaire) ?",
+    "unite": "km",
+    "explication": "35 786 km : à cette altitude, il tourne exactement à la vitesse de la Terre. Idée popularisée par Arthur C. Clarke en 1945."
+   },
+   "en": {
+    "question": "At what altitude does a satellite appear to stand still in the sky (geostationary orbit)?",
+    "unite": "km",
+    "explication": "35,786 km: at that height it turns exactly as fast as the Earth. The idea was popularised by Arthur C. Clarke in 1945."
+   },
+   "source": "https://en.wikipedia.org/wiki/Geostationary_orbit"
+  },
+  {
+   "id": "jc0044",
+   "reponse": 60,
+   "min": 0,
+   "max": 100,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "health",
+   "difficulte": 1,
+   "fr": {
+    "question": "Quel pourcentage du corps d'un homme adulte est constitué d'eau ?",
+    "unite": "%",
+    "explication": "Environ 60 %, soit quelque 42 litres d'eau."
+   },
+   "en": {
+    "question": "What percentage of an adult man's body is water?",
+    "unite": "%",
+    "explication": "About 60%, or some 42 litres of water."
+   },
+   "source": "https://en.wikipedia.org/wiki/Human_body"
+  },
+  {
+   "id": "jc0045",
+   "reponse": 380,
+   "min": 1,
+   "max": 10000,
+   "echelle": "log",
+   "decimales": 0,
+   "famille": "aerospace",
+   "difficulte": 2,
+   "fr": {
+    "question": "Combien de kilos de roches lunaires les six missions Apollo ont-elles rapportés au total ?",
+    "unite": "kg",
+    "explication": "Environ 380 kg, en 2 200 échantillons. Les sondes soviétiques Luna n'en ont rapporté que 301 grammes."
+   },
+   "en": {
+    "question": "How many kilograms of Moon rock did the six Apollo missions bring back in total?",
+    "unite": "kg",
+    "explication": "About 380 kg, in 2,200 samples. The Soviet Luna probes brought back just 301 grams."
+   },
+   "source": "https://en.wikipedia.org/wiki/Moon_rock"
+  },
+  {
+   "id": "jc0046",
+   "reponse": 30,
+   "min": 0,
+   "max": 40,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "life",
+   "difficulte": 1,
+   "fr": {
+    "question": "Quelle longueur peut atteindre une baleine bleue ?",
+    "unite": "m",
+    "explication": "Environ 30 m : elle est considérée comme le plus grand animal ayant jamais vécu."
+   },
+   "en": {
+    "question": "How long can a blue whale grow?",
+    "unite": "m",
+    "explication": "About 30 m: it is thought to be the largest animal that has ever lived."
+   },
+   "source": "https://en.wikipedia.org/wiki/Blue_whale"
+  },
+  {
+   "id": "jc0047",
+   "reponse": 107000,
+   "min": 100,
+   "max": 10000000,
+   "echelle": "log",
+   "decimales": 0,
+   "famille": "earth",
+   "difficulte": 2,
+   "fr": {
+    "question": "À quelle vitesse la Terre file-t-elle autour du Soleil ?",
+    "unite": "km/h",
+    "explication": "Environ 107 000 km/h (29,8 km/s) : le temps de lire cette phrase, vous avez parcouru plus de 100 km."
+   },
+   "en": {
+    "question": "How fast does the Earth travel around the Sun?",
+    "unite": "km/h",
+    "explication": "About 107,000 km/h (29.8 km/s): in the time it takes to read this sentence, you have travelled over 100 km."
+   },
+   "source": "https://en.wikipedia.org/wiki/Earth"
+  },
+  {
+   "id": "jc0048",
+   "reponse": 2250,
+   "min": 10,
+   "max": 100000,
+   "echelle": "log",
+   "decimales": 0,
+   "famille": "life",
+   "difficulte": 2,
+   "fr": {
+    "question": "Jusqu'à quelle profondeur un cachalot peut-il plonger ?",
+    "unite": "m",
+    "explication": "Jusqu'à 2 250 m, dans le noir complet, et ses plongées peuvent durer jusqu'à 2 heures."
+   },
+   "en": {
+    "question": "How deep can a sperm whale dive?",
+    "unite": "m",
+    "explication": "Down to 2,250 m, in total darkness, and its dives can last up to 2 hours."
+   },
+   "source": "https://en.wikipedia.org/wiki/Sperm_whale"
+  },
+  {
+   "id": "jc0049",
+   "reponse": 4.3,
+   "min": 0.01,
+   "max": 100000,
+   "echelle": "log",
+   "decimales": 1,
+   "famille": "space",
+   "difficulte": 3,
+   "fr": {
+    "question": "Le trou noir au centre de notre galaxie pèse combien de fois la masse du Soleil ?",
+    "unite": "millions de fois",
+    "explication": "Environ 4,3 millions de masses solaires, à 27 000 années-lumière de nous. Sa première image a été publiée en 2022."
+   },
+   "en": {
+    "question": "The black hole at the centre of our galaxy weighs how many times as much as the Sun?",
+    "unite": "million times",
+    "explication": "About 4.3 million solar masses, 27,000 light-years from us. Its first image was released in 2022."
+   },
+   "source": "https://en.wikipedia.org/wiki/Sagittarius_A*"
+  },
+  {
+   "id": "jc0050",
+   "reponse": 1.4,
+   "min": 0,
+   "max": 10,
+   "echelle": "lin",
+   "decimales": 1,
+   "famille": "life",
+   "difficulte": 1,
+   "fr": {
+    "question": "Combien pèse un œuf d'autruche ?",
+    "unite": "kg",
+    "explication": "Environ 1,4 kg, l'équivalent d'une vingtaine d'œufs de poule."
+   },
+   "en": {
+    "question": "How much does an ostrich egg weigh?",
+    "unite": "kg",
+    "explication": "About 1.4 kg, the equivalent of some twenty hen's eggs."
+   },
+   "source": "https://en.wikipedia.org/wiki/Common_ostrich"
+  },
+  {
+   "id": "jc0051",
+   "reponse": 829,
+   "min": 1,
+   "max": 10000,
+   "echelle": "log",
+   "decimales": 0,
+   "famille": "earth",
+   "difficulte": 3,
+   "fr": {
+    "question": "Quelle était la longueur du plus long éclair jamais observé ?",
+    "unite": "km",
+    "explication": "829 km, entre le Texas et le Kansas en octobre 2017 : plus que Paris–Marseille à vol d'oiseau."
+   },
+   "en": {
+    "question": "How long was the longest lightning flash ever observed?",
+    "unite": "km",
+    "explication": "829 km, across Texas and Kansas in October 2017: more than Paris to Marseille as the crow flies."
+   },
+   "source": "https://en.wikipedia.org/wiki/Lightning"
+  },
+  {
+   "id": "jc0052",
+   "reponse": 70900,
+   "min": 100,
+   "max": 1000000,
+   "echelle": "log",
+   "decimales": 0,
+   "famille": "life",
+   "difficulte": 2,
+   "fr": {
+    "question": "Quelle distance parcourt chaque année une sterne arctique lors de sa migration ?",
+    "unite": "km",
+    "explication": "Environ 70 900 km aller-retour entre l'Arctique et l'Antarctique, presque deux fois le tour de la Terre. Sur toute sa vie : 2,4 millions de km."
+   },
+   "en": {
+    "question": "How far does an Arctic tern fly each year on its migration?",
+    "unite": "km",
+    "explication": "About 70,900 km round trip between the Arctic and Antarctica, almost twice around the Earth. Over its life: 2.4 million km."
+   },
+   "source": "https://en.wikipedia.org/wiki/Arctic_tern"
+  },
+  {
+   "id": "jc0053",
+   "reponse": 2.5,
+   "min": 0.01,
+   "max": 100,
+   "echelle": "log",
+   "decimales": 1,
+   "famille": "space",
+   "difficulte": 2,
+   "fr": {
+    "question": "À quelle distance se trouve la galaxie d'Andromède ?",
+    "unite": "millions d'années-lumière",
+    "explication": "Environ 2,5 millions d'années-lumière : sa lumière est partie à l'époque des premiers représentants du genre humain."
+   },
+   "en": {
+    "question": "How far away is the Andromeda Galaxy?",
+    "unite": "million light-years",
+    "explication": "About 2.5 million light-years: its light set off around the time of the first members of the human genus."
+   },
+   "source": "https://en.wikipedia.org/wiki/Andromeda_Galaxy"
+  },
+  {
+   "id": "jc0054",
+   "reponse": 9.5,
+   "min": 0,
+   "max": 12,
+   "echelle": "lin",
+   "decimales": 1,
+   "famille": "earth",
+   "difficulte": 2,
+   "fr": {
+    "question": "Quelle était la magnitude du plus puissant séisme jamais enregistré (Chili, 1960) ?",
+    "unite": "",
+    "explication": "Environ 9,5 (entre 9,4 et 9,6), le 22 mai 1960 à Valdivia ; la secousse a duré 10 minutes."
+   },
+   "en": {
+    "question": "What was the magnitude of the most powerful earthquake ever recorded (Chile, 1960)?",
+    "unite": "",
+    "explication": "About 9.5 (between 9.4 and 9.6), on 22 May 1960 in Valdivia; the shaking lasted 10 minutes."
+   },
+   "source": "https://en.wikipedia.org/wiki/1960_Valdivia_earthquake"
+  },
+  {
+   "id": "jc0055",
+   "reponse": 690000,
+   "min": 1000,
+   "max": 100000000,
+   "echelle": "log",
+   "decimales": 0,
+   "famille": "space",
+   "difficulte": 3,
+   "fr": {
+    "question": "Quelle vitesse record la sonde Parker a-t-elle atteinte en frôlant le Soleil en décembre 2024 ?",
+    "unite": "km/h",
+    "explication": "Environ 690 000 km/h (191 km/s), record pour un objet fabriqué par l'humain : Paris–New York en 30 secondes."
+   },
+   "en": {
+    "question": "What record speed did the Parker probe reach while grazing the Sun in December 2024?",
+    "unite": "km/h",
+    "explication": "About 690,000 km/h (191 km/s), a record for a human-made object: Paris to New York in 30 seconds."
+   },
+   "source": "https://en.wikipedia.org/wiki/Parker_Solar_Probe"
+  },
+  {
+   "id": "jc0056",
+   "reponse": 93,
+   "min": 0,
+   "max": 150,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "mobility",
+   "difficulte": 3,
+   "fr": {
+    "question": "En 1914, combien de minutes fallait-il pour assembler une Ford T sur la chaîne de montage ?",
+    "unite": "minutes",
+    "explication": "93 minutes, contre 12 h 30 avant la chaîne de montage."
+   },
+   "en": {
+    "question": "In 1914, how many minutes did it take to assemble a Ford Model T on the assembly line?",
+    "unite": "minutes",
+    "explication": "93 minutes, versus 12 h 30 before the assembly line."
+   },
+   "source": "https://en.wikipedia.org/wiki/Ford_Model_T"
+  },
+  {
+   "id": "jc0057",
+   "reponse": 9.9,
+   "min": 0,
+   "max": 50,
+   "echelle": "lin",
+   "decimales": 1,
+   "famille": "space",
+   "difficulte": 2,
+   "fr": {
+    "question": "Combien d'heures dure une journée sur Jupiter ?",
+    "unite": "heures",
+    "explication": "9 h 56 min : la plus grosse planète est aussi celle qui tourne le plus vite sur elle-même, au point d'être aplatie aux pôles."
+   },
+   "en": {
+    "question": "How many hours does a day last on Jupiter?",
+    "unite": "hours",
+    "explication": "9 h 56 min: the biggest planet also spins the fastest, so fast that it is flattened at the poles."
+   },
+   "source": "https://en.wikipedia.org/wiki/Jupiter"
+  },
+  {
+   "id": "jc0058",
+   "reponse": 1953,
+   "min": 1850,
+   "max": 2020,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "life",
+   "difficulte": 1,
+   "fr": {
+    "question": "En quelle année la structure en double hélice de l'ADN a-t-elle été découverte ?",
+    "unite": "",
+    "explication": "En 1953, par James Watson et Francis Crick, grâce notamment aux clichés de Rosalind Franklin."
+   },
+   "en": {
+    "question": "In what year was the double-helix structure of DNA discovered?",
+    "unite": "",
+    "explication": "In 1953, by James Watson and Francis Crick, helped notably by Rosalind Franklin's images."
+   },
+   "source": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries"
+  },
+  {
+   "id": "jc0059",
+   "reponse": 1610,
+   "min": 1400,
+   "max": 2000,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "space",
+   "difficulte": 2,
+   "fr": {
+    "question": "En quelle année Galilée a-t-il publié ses premières observations au télescope ?",
+    "unite": "",
+    "explication": "En 1610 : montagnes de la Lune, satellites de Jupiter, étoiles innombrables de la Voie lactée."
+   },
+   "en": {
+    "question": "In what year did Galileo publish his first telescope observations?",
+    "unite": "",
+    "explication": "In 1610: mountains on the Moon, the moons of Jupiter, countless stars in the Milky Way."
+   },
+   "source": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries"
+  },
+  {
+   "id": "jc0060",
+   "reponse": 1,
+   "min": 0,
+   "max": 1.5,
+   "echelle": "lin",
+   "decimales": 1,
+   "famille": "health",
+   "difficulte": 1,
+   "fr": {
+    "question": "De combien de centimètres poussent les cheveux en un mois, en moyenne ?",
+    "unite": "cm",
+    "explication": "Environ 1 cm par mois, de 0,6 à 3,4 cm selon les personnes."
+   },
+   "en": {
+    "question": "On average, how many centimetres does hair grow in a month?",
+    "unite": "cm",
+    "explication": "About 1 cm a month, from 0.6 to 3.4 cm depending on the person."
+   },
+   "source": "https://en.wikipedia.org/wiki/Hair_growth"
+  },
+  {
+   "id": "jc0061",
+   "reponse": 11,
+   "min": 0,
+   "max": 50,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "life",
+   "difficulte": 2,
+   "fr": {
+    "question": "Combien de kilos pèse le cœur d'une girafe ?",
+    "unite": "kg",
+    "explication": "Environ 11 kg, 40 fois le nôtre : il faut une pression énorme pour envoyer le sang jusqu'à la tête, 2 m plus haut."
+   },
+   "en": {
+    "question": "How many kilograms does a giraffe's heart weigh?",
+    "unite": "kg",
+    "explication": "About 11 kg, 40 times ours: it takes enormous pressure to push blood up to a head 2 m higher."
+   },
+   "source": "https://en.wikipedia.org/wiki/Giraffe"
+  },
+  {
+   "id": "jc0062",
+   "reponse": 2.02,
+   "min": 0,
+   "max": 3,
+   "echelle": "lin",
+   "decimales": 2,
+   "famille": "aerospace",
+   "difficulte": 2,
+   "fr": {
+    "question": "À combien de fois la vitesse du son le Concorde volait-il en croisière ?",
+    "unite": "Mach",
+    "explication": "Mach 2,02, environ 2 150 km/h à 18 000 m d'altitude : Paris–New York en moins de 3 h 30."
+   },
+   "en": {
+    "question": "At how many times the speed of sound did Concorde cruise?",
+    "unite": "Mach",
+    "explication": "Mach 2.02, about 2,150 km/h at 18,000 m: Paris to New York in under 3 h 30."
+   },
+   "source": "https://en.wikipedia.org/wiki/Concorde"
+  },
+  {
+   "id": "jc0063",
+   "reponse": 117,
+   "min": 1,
+   "max": 100000,
+   "echelle": "log",
+   "decimales": 0,
+   "famille": "life",
+   "difficulte": 3,
+   "fr": {
+    "question": "Combien d'êtres humains sont nés depuis l'apparition de notre espèce (estimation de 2022) ?",
+    "unite": "milliards",
+    "explication": "Environ 117 milliards : les 8 milliards de vivants représentent donc moins de 7 % de tous les humains ayant existé."
+   },
+   "en": {
+    "question": "How many humans have ever been born since our species appeared (2022 estimate)?",
+    "unite": "billion",
+    "explication": "About 117 billion: the 8 billion people alive today are less than 7% of all humans who have ever lived."
+   },
+   "source": "https://prb.org/articles/how-many-people-have-ever-lived-on-earth/"
+  },
+  {
+   "id": "jc0064",
+   "reponse": 2400000,
+   "min": 1,
+   "max": 1000000000,
+   "echelle": "log",
+   "decimales": 0,
+   "famille": "health",
+   "difficulte": 3,
+   "fr": {
+    "question": "Combien de globules rouges notre corps fabrique-t-il chaque seconde ?",
+    "unite": "globules rouges",
+    "explication": "Environ 2,4 millions par seconde, pour remplacer ceux qui s'usent. Le sang en contient 20 000 à 30 000 milliards."
+   },
+   "en": {
+    "question": "How many red blood cells does our body make every second?",
+    "unite": "red blood cells",
+    "explication": "About 2.4 million a second, to replace worn-out ones. The blood holds 20,000 to 30,000 billion of them."
+   },
+   "source": "https://en.wikipedia.org/wiki/Red_blood_cell"
+  },
+  {
+   "id": "jc0065",
+   "reponse": 18,
+   "min": 0,
+   "max": 80,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "computing",
+   "difficulte": 2,
+   "fr": {
+    "question": "Quel âge avait Blaise Pascal quand il a commencé à inventer sa machine à calculer, en 1642 ?",
+    "unite": "ans",
+    "explication": "18 ans ; une vingtaine de « Pascalines » ont été construites et neuf existent encore."
+   },
+   "en": {
+    "question": "How old was Blaise Pascal when he started inventing his calculating machine in 1642?",
+    "unite": "years old",
+    "explication": "18; around twenty “Pascalines” were built and nine still exist."
+   },
+   "source": "https://en.wikipedia.org/wiki/Pascal%27s_calculator"
+  },
+  {
+   "id": "jc0066",
+   "reponse": 22500,
+   "min": 10,
+   "max": 1000000,
+   "echelle": "log",
+   "decimales": 0,
+   "famille": "energy_home",
+   "difficulte": 2,
+   "fr": {
+    "question": "Quelle est la puissance du barrage des Trois-Gorges (Chine), la plus grande centrale électrique du monde ?",
+    "unite": "MW",
+    "explication": "22 500 MW, plus de 13 fois le réacteur EPR de Flamanville (1 650 MW)."
+   },
+   "en": {
+    "question": "What is the power output of the Three Gorges Dam (China), the world's largest power station?",
+    "unite": "MW",
+    "explication": "22,500 MW, more than 13 times the Flamanville EPR reactor (1,650 MW)."
+   },
+   "source": "https://en.wikipedia.org/wiki/Three_Gorges_Dam"
+  },
+  {
+   "id": "jc0067",
+   "reponse": 18,
+   "min": 0,
+   "max": 25,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "health",
+   "difficulte": 2,
+   "fr": {
+    "question": "Combien de jours a survécu le patient de la toute première greffe de cœur, en 1967 ?",
+    "unite": "jours",
+    "explication": "18 jours : Louis Washkansky, opéré par Christiaan Barnard au Cap, est mort d'une pneumonie. Aujourd'hui, on réalise environ 5 000 greffes de cœur par an."
+   },
+   "en": {
+    "question": "How many days did the patient of the very first heart transplant, in 1967, survive?",
+    "unite": "days",
+    "explication": "18 days: Louis Washkansky, operated on by Christiaan Barnard in Cape Town, died of pneumonia. Today about 5,000 heart transplants are done each year."
+   },
+   "source": "https://en.wikipedia.org/wiki/Heart_transplantation"
+  },
+  {
+   "id": "jc0068",
+   "reponse": 109,
+   "min": 1,
+   "max": 3000,
+   "echelle": "log",
+   "decimales": 0,
+   "famille": "space",
+   "difficulte": 2,
+   "fr": {
+    "question": "Combien de Terres faudrait-il aligner pour couvrir le diamètre du Soleil ?",
+    "unite": "Terres",
+    "explication": "Environ 109 : le Soleil mesure 1,39 million de km de diamètre. En volume, il pourrait contenir 1,3 million de Terres."
+   },
+   "en": {
+    "question": "How many Earths lined up side by side would span the Sun's diameter?",
+    "unite": "Earths",
+    "explication": "About 109: the Sun is 1.39 million km across. By volume, it could hold 1.3 million Earths."
+   },
+   "source": "https://en.wikipedia.org/wiki/Sun"
+  },
+  {
+   "id": "jc0069",
+   "reponse": 70,
+   "min": 0,
+   "max": 200,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "life",
+   "difficulte": 1,
+   "fr": {
+    "question": "À quelle vitesse une autruche peut-elle courir ?",
+    "unite": "km/h",
+    "explication": "Environ 70 km/h, avec des foulées de 3 à 5 m : c'est l'oiseau le plus rapide sur terre ferme."
+   },
+   "en": {
+    "question": "How fast can an ostrich run?",
+    "unite": "km/h",
+    "explication": "About 70 km/h, with strides of 3 to 5 m: the fastest bird on land."
+   },
+   "source": "https://en.wikipedia.org/wiki/Common_ostrich"
+  },
+  {
+   "id": "jc0070",
+   "reponse": 1928,
+   "min": 1800,
+   "max": 2000,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "health",
+   "difficulte": 1,
+   "fr": {
+    "question": "En quelle année Alexander Fleming a-t-il découvert la pénicilline ?",
+    "unite": "",
+    "explication": "En 1928, grâce à une moisissure qui tuait ses bactéries ; le premier patient américain a été soigné en 1942."
+   },
+   "en": {
+    "question": "In what year did Alexander Fleming discover penicillin?",
+    "unite": "",
+    "explication": "In 1928, thanks to a mould that killed his bacteria; the first American patient was treated in 1942."
+   },
+   "source": "https://en.wikipedia.org/wiki/Penicillin"
+  },
+  {
+   "id": "jc0071",
+   "reponse": 10000,
+   "min": 1,
+   "max": 1000000,
+   "echelle": "log",
+   "decimales": 0,
+   "famille": "computing",
+   "difficulte": 2,
+   "fr": {
+    "question": "Combien de bitcoins ont été payés pour deux pizzas le 22 mai 2010, premier achat connu en bitcoin ?",
+    "unite": "bitcoins",
+    "explication": "10 000 bitcoins pour deux pizzas : une fortune au cours actuel du bitcoin."
+   },
+   "en": {
+    "question": "How many bitcoins were paid for two pizzas on 22 May 2010, the first known bitcoin purchase?",
+    "unite": "bitcoins",
+    "explication": "10,000 bitcoins for two pizzas: a fortune at today's bitcoin prices."
+   },
+   "source": "https://en.wikipedia.org/wiki/Bitcoin"
+  },
+  {
+   "id": "jc0072",
+   "reponse": 11872,
+   "min": 10,
+   "max": 1000000,
+   "echelle": "log",
+   "decimales": 0,
+   "famille": "earth",
+   "difficulte": 3,
+   "fr": {
+    "question": "Combien de millimètres de pluie tombent en moyenne chaque année à Mawsynram (Inde), l'un des lieux les plus arrosés du monde ?",
+    "unite": "mm",
+    "explication": "Environ 11 872 mm, soit près de 12 mètres d'eau par an : 18 fois plus qu'à Paris."
+   },
+   "en": {
+    "question": "How many millimetres of rain fall on average each year in Mawsynram (India), one of the wettest places on Earth?",
+    "unite": "mm",
+    "explication": "About 11,872 mm, nearly 12 metres of water a year: 18 times more than in Paris."
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_weather_records"
+  },
+  {
+   "id": "jc0073",
+   "reponse": 111,
+   "min": 0,
+   "max": 150,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "aerospace",
+   "difficulte": 2,
+   "fr": {
+    "question": "Quelle était la hauteur de la fusée Saturn V qui a emmené les astronautes vers la Lune ?",
+    "unite": "m",
+    "explication": "111 m, plus haut que la statue de la Liberté avec son socle (93 m)."
+   },
+   "en": {
+    "question": "How tall was the Saturn V rocket that took astronauts to the Moon?",
+    "unite": "m",
+    "explication": "111 m, taller than the Statue of Liberty including its pedestal (93 m)."
+   },
+   "source": "https://en.wikipedia.org/wiki/Saturn_V"
+  },
+  {
+   "id": "jc0074",
+   "reponse": 66,
+   "min": 0,
+   "max": 500,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "earth",
+   "difficulte": 1,
+   "fr": {
+    "question": "Il y a combien de millions d'années les dinosaures (non aviens) ont-ils disparu ?",
+    "unite": "millions d'années",
+    "explication": "Environ 66 millions d'années : un astéroïde de 10 à 15 km frappe la Terre et environ 75 % des espèces disparaissent."
+   },
+   "en": {
+    "question": "How many million years ago did the non-avian dinosaurs die out?",
+    "unite": "million years",
+    "explication": "About 66 million years ago: an asteroid 10 to 15 km wide hit the Earth and about 75% of species vanished."
+   },
+   "source": "https://en.wikipedia.org/wiki/Cretaceous%E2%80%93Paleogene_extinction_event"
+  },
+  {
+   "id": "jc0075",
+   "reponse": 828,
+   "min": 0,
+   "max": 2000,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "tech_other",
+   "difficulte": 1,
+   "fr": {
+    "question": "Quelle est la hauteur de Burj Khalifa (Dubaï), le plus haut gratte-ciel du monde ?",
+    "unite": "m",
+    "explication": "828 m jusqu'au toit (829,8 m en tout), plus de deux fois et demie la tour Eiffel."
+   },
+   "en": {
+    "question": "How tall is the Burj Khalifa (Dubai), the world's tallest skyscraper?",
+    "unite": "m",
+    "explication": "828 m to the roof (829.8 m in total), more than two and a half times the Eiffel Tower."
+   },
+   "source": "https://en.wikipedia.org/wiki/Burj_Khalifa"
+  },
+  {
+   "id": "jc0076",
+   "reponse": 408,
+   "min": 0,
+   "max": 1000,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "earth",
+   "difficulte": 2,
+   "fr": {
+    "question": "Quelle est la plus forte rafale de vent jamais mesurée hors tornade ?",
+    "unite": "km/h",
+    "explication": "408 km/h, sur l'île Barrow (Australie) en 1996, pendant le cyclone Olivia : plus vite qu'un TGV en service."
+   },
+   "en": {
+    "question": "What is the strongest wind gust ever measured outside a tornado?",
+    "unite": "km/h",
+    "explication": "408 km/h, on Barrow Island (Australia) in 1996, during Cyclone Olivia: faster than a high-speed train in service."
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_weather_records"
+  },
+  {
+   "id": "jc0077",
+   "reponse": 1827,
+   "min": 1700,
+   "max": 2000,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "tech_other",
+   "difficulte": 2,
+   "fr": {
+    "question": "En quelle année Nicéphore Niépce a-t-il réalisé la plus ancienne photographie conservée ?",
+    "unite": "",
+    "explication": "En 1827 : une vue de sa fenêtre qui aurait demandé au moins 8 heures de pose, peut-être plusieurs jours."
+   },
+   "en": {
+    "question": "In what year did Nicéphore Niépce take the oldest surviving photograph?",
+    "unite": "",
+    "explication": "In 1827: a view from his window that needed at least 8 hours of exposure, perhaps several days."
+   },
+   "source": "https://en.wikipedia.org/wiki/View_from_the_Window_at_Le_Gras"
+  },
+  {
+   "id": "jc0078",
+   "reponse": 12262,
+   "min": 10,
+   "max": 100000,
+   "echelle": "log",
+   "decimales": 0,
+   "famille": "earth",
+   "difficulte": 2,
+   "fr": {
+    "question": "Quelle profondeur a atteint le forage de Kola, le trou le plus profond creusé par l'humain ?",
+    "unite": "m",
+    "explication": "12 262 m, atteints en 1989 après près de 20 ans de forage : à peine 0,2 % du rayon de la Terre."
+   },
+   "en": {
+    "question": "How deep did the Kola borehole, the deepest hole ever dug by humans, go?",
+    "unite": "m",
+    "explication": "12,262 m, reached in 1989 after nearly 20 years of drilling: barely 0.2% of the Earth's radius."
+   },
+   "source": "https://en.wikipedia.org/wiki/Kola_Superdeep_Borehole"
+  },
+  {
+   "id": "jc0079",
+   "reponse": 330,
+   "min": 0,
+   "max": 500,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "tech_other",
+   "difficulte": 1,
+   "fr": {
+    "question": "Quelle est la hauteur de la tour Eiffel (antennes comprises) ?",
+    "unite": "m",
+    "explication": "330 m depuis l'ajout d'une antenne en 2022 ; elle a été la plus haute structure du monde pendant 41 ans."
+   },
+   "en": {
+    "question": "How tall is the Eiffel Tower (antennas included)?",
+    "unite": "m",
+    "explication": "330 m since an antenna was added in 2022; it was the world's tallest structure for 41 years."
+   },
+   "source": "https://en.wikipedia.org/wiki/Eiffel_Tower"
+  },
+  {
+   "id": "jc0080",
+   "reponse": -2,
+   "min": -20,
+   "max": 10,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "earth",
+   "difficulte": 1,
+   "fr": {
+    "question": "À quelle température l'eau de mer gèle-t-elle ?",
+    "unite": "°C",
+    "explication": "Vers −2 °C : le sel abaisse la température de congélation."
+   },
+   "en": {
+    "question": "At what temperature does seawater freeze?",
+    "unite": "°C",
+    "explication": "Around −2 °C: the salt lowers the freezing point."
+   },
+   "source": "https://en.wikipedia.org/wiki/Seawater"
+  },
+  {
+   "id": "jc0081",
+   "reponse": 15,
+   "min": -30,
+   "max": 50,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "environment",
+   "difficulte": 1,
+   "fr": {
+    "question": "Quelle est la température moyenne à la surface de la Terre ?",
+    "unite": "°C",
+    "explication": "Environ 15 °C (14,76 °C) en moyenne sur toute la planète et toute l'année."
+   },
+   "en": {
+    "question": "What is the average temperature at the Earth's surface?",
+    "unite": "°C",
+    "explication": "About 15 °C (14.76 °C) averaged over the whole planet and the whole year."
+   },
+   "source": "https://en.wikipedia.org/wiki/Earth"
+  },
+  {
+   "id": "jc0082",
+   "reponse": 2012,
+   "min": 1950,
+   "max": 2040,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "physics",
+   "difficulte": 2,
+   "fr": {
+    "question": "En quelle année le boson de Higgs a-t-il été découvert au CERN ?",
+    "unite": "",
+    "explication": "En 2012, au LHC, près de 50 ans après sa prédiction théorique (1964)."
+   },
+   "en": {
+    "question": "In what year was the Higgs boson discovered at CERN?",
+    "unite": "",
+    "explication": "In 2012, at the LHC, nearly 50 years after it was predicted in theory (1964)."
+   },
+   "source": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries"
+  },
+  {
+   "id": "jc0083",
+   "reponse": 3040,
+   "min": 1,
+   "max": 1000000,
+   "echelle": "log",
+   "decimales": 0,
+   "famille": "environment",
+   "difficulte": 2,
+   "fr": {
+    "question": "Combien d'arbres pousse-t-il sur Terre (estimation de 2015) ?",
+    "unite": "milliards",
+    "explication": "Environ 3 040 milliards, soit environ 400 par humain ; leur nombre a baissé de 46 % depuis les débuts de l'agriculture."
+   },
+   "en": {
+    "question": "How many trees grow on Earth (2015 estimate)?",
+    "unite": "billion",
+    "explication": "About 3,040 billion (3 trillion), roughly 400 per person; their number has fallen by 46% since farming began."
+   },
+   "source": "https://en.wikipedia.org/wiki/Tree"
+  },
+  {
+   "id": "jc0084",
+   "reponse": 26.7,
+   "min": 0,
+   "max": 100,
+   "echelle": "lin",
+   "decimales": 1,
+   "famille": "physics",
+   "difficulte": 2,
+   "fr": {
+    "question": "Quelle est la circonférence du LHC, le grand accélérateur de particules du CERN ?",
+    "unite": "km",
+    "explication": "26,7 km, enterré entre 50 et 175 m sous la frontière franco-suisse, près de Genève."
+   },
+   "en": {
+    "question": "What is the circumference of the LHC, CERN's big particle accelerator?",
+    "unite": "km",
+    "explication": "26.7 km, buried 50 to 175 m below the French–Swiss border, near Geneva."
+   },
+   "source": "https://en.wikipedia.org/wiki/Large_Hadron_Collider"
+  },
+  {
+   "id": "jc0085",
+   "reponse": 7089,
+   "min": 10,
+   "max": 1000000,
+   "echelle": "log",
+   "decimales": 0,
+   "famille": "computing",
+   "difficulte": 3,
+   "fr": {
+    "question": "Combien de chiffres au maximum peut contenir un seul QR code ?",
+    "unite": "chiffres",
+    "explication": "Jusqu'à 7 089 chiffres dans un QR code de 177 × 177 cases. Il a été inventé en 1994 au Japon pour suivre des pièces automobiles."
+   },
+   "en": {
+    "question": "How many digits can a single QR code hold at most?",
+    "unite": "digits",
+    "explication": "Up to 7,089 digits in a 177 × 177 QR code. It was invented in 1994 in Japan to track car parts."
+   },
+   "source": "https://en.wikipedia.org/wiki/QR_code"
+  },
+  {
+   "id": "jc0086",
+   "reponse": 18,
+   "min": 0,
+   "max": 25,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "tech_other",
+   "difficulte": 3,
+   "fr": {
+    "question": "Sous l'effet de la chaleur du soleil, de combien de centimètres le sommet de la tour Eiffel peut-il se déplacer ?",
+    "unite": "cm",
+    "explication": "Jusqu'à 18 cm : le fer se dilate du côté ensoleillé et le sommet s'écarte du soleil."
+   },
+   "en": {
+    "question": "Under the heat of the sun, by how many centimetres can the top of the Eiffel Tower move?",
+    "unite": "cm",
+    "explication": "Up to 18 cm: the iron expands on the sunny side and the top leans away from the sun."
+   },
+   "source": "https://en.wikipedia.org/wiki/Eiffel_Tower"
+  },
+  {
+   "id": "jc0087",
+   "reponse": 200000,
+   "min": 100,
+   "max": 10000000,
+   "echelle": "log",
+   "decimales": 0,
+   "famille": "physics",
+   "difficulte": 3,
+   "fr": {
+    "question": "À quelle vitesse la lumière se déplace-t-elle dans le verre ?",
+    "unite": "km/s",
+    "explication": "Environ 200 000 km/s : elle ralentit d'un tiers dans le verre, ce qui la fait dévier (la réfraction)."
+   },
+   "en": {
+    "question": "How fast does light travel through glass?",
+    "unite": "km/s",
+    "explication": "About 200,000 km/s: it slows down by a third in glass, which bends it (refraction)."
+   },
+   "source": "https://en.wikipedia.org/wiki/Speed_of_light"
+  },
+  {
+   "id": "jc0088",
+   "reponse": 116,
+   "min": 0,
+   "max": 300,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "life",
+   "difficulte": 1,
+   "fr": {
+    "question": "Quelle est la hauteur d'Hyperion, l'arbre le plus haut connu ?",
+    "unite": "m",
+    "explication": "Environ 116 m : ce séquoia de Californie, découvert en 2006, dépasse la statue de la Liberté avec son socle."
+   },
+   "en": {
+    "question": "How tall is Hyperion, the tallest known tree?",
+    "unite": "m",
+    "explication": "About 116 m: this Californian redwood, found in 2006, is taller than the Statue of Liberty with its pedestal."
+   },
+   "source": "https://en.wikipedia.org/wiki/Hyperion_(tree)"
+  },
+  {
+   "id": "jc0089",
+   "reponse": 120,
+   "min": 1,
+   "max": 3000,
+   "echelle": "log",
+   "decimales": 0,
+   "famille": "health",
+   "difficulte": 2,
+   "fr": {
+    "question": "Combien de jours vit un globule rouge, au maximum ?",
+    "unite": "jours",
+    "explication": "100 à 120 jours : chaque seconde, la moelle osseuse en fabrique environ 2,4 millions pour remplacer ceux qui s'usent."
+   },
+   "en": {
+    "question": "How many days does a red blood cell live, at most?",
+    "unite": "days",
+    "explication": "100 to 120 days: every second, bone marrow makes about 2.4 million new ones to replace the worn-out cells."
+   },
+   "source": "https://en.wikipedia.org/wiki/Red_blood_cell"
+  },
+  {
+   "id": "jc0090",
+   "reponse": 18000,
+   "min": 10,
+   "max": 1000000,
+   "echelle": "log",
+   "decimales": 0,
+   "famille": "computing",
+   "difficulte": 2,
+   "fr": {
+    "question": "Combien de tubes à vide comptait l'ENIAC, l'un des premiers ordinateurs (1945) ?",
+    "unite": "tubes",
+    "explication": "Environ 18 000 tubes, 27 tonnes et 150 kW consommés, pour 5 000 additions par seconde."
+   },
+   "en": {
+    "question": "How many vacuum tubes did ENIAC, one of the first computers (1945), contain?",
+    "unite": "tubes",
+    "explication": "About 18,000 tubes, 27 tonnes and 150 kW, for 5,000 additions per second."
+   },
+   "source": "https://en.wikipedia.org/wiki/ENIAC"
+  },
+  {
+   "id": "jc0091",
+   "reponse": 1.3,
+   "min": 0,
+   "max": 2,
+   "echelle": "lin",
+   "decimales": 1,
+   "famille": "health",
+   "difficulte": 1,
+   "fr": {
+    "question": "Combien pèse le cerveau d'un adulte ?",
+    "unite": "kg",
+    "explication": "Entre 1,2 et 1,4 kg, environ 2 % du poids du corps."
+   },
+   "en": {
+    "question": "How much does an adult brain weigh?",
+    "unite": "kg",
+    "explication": "Between 1.2 and 1.4 kg, about 2% of body weight."
+   },
+   "source": "https://en.wikipedia.org/wiki/Human_brain"
+  },
+  {
+   "id": "jc0092",
+   "reponse": 9.2,
+   "min": 0,
+   "max": 50,
+   "echelle": "lin",
+   "decimales": 1,
+   "famille": "earth",
+   "difficulte": 2,
+   "fr": {
+    "question": "Quelle est la superficie du Sahara ?",
+    "unite": "millions de km²",
+    "explication": "Environ 9,2 millions de km², près de 17 fois la France métropolitaine."
+   },
+   "en": {
+    "question": "What is the area of the Sahara?",
+    "unite": "million km²",
+    "explication": "About 9.2 million km², nearly 17 times the size of mainland France."
+   },
+   "source": "https://en.wikipedia.org/wiki/Sahara"
+  },
+  {
+   "id": "jc0093",
+   "reponse": 6.5,
+   "min": 0,
+   "max": 10,
+   "echelle": "lin",
+   "decimales": 1,
+   "famille": "space",
+   "difficulte": 2,
+   "fr": {
+    "question": "Quel est le diamètre du miroir principal du télescope spatial James Webb ?",
+    "unite": "m",
+    "explication": "6,5 m, formé de 18 segments hexagonaux dorés, contre 2,4 m pour Hubble."
+   },
+   "en": {
+    "question": "What is the diameter of the James Webb Space Telescope's main mirror?",
+    "unite": "m",
+    "explication": "6.5 m, made of 18 gold-coated hexagonal segments, versus 2.4 m for Hubble."
+   },
+   "source": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope"
+  },
+  {
+   "id": "jc0094",
+   "reponse": 150,
+   "min": 0,
+   "max": 500,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "life",
+   "difficulte": 3,
+   "fr": {
+    "question": "À quel âge le requin du Groenland devient-il adulte (maturité sexuelle) ?",
+    "unite": "ans",
+    "explication": "Vers 150 ans ! Ce requin vit au moins 272 ans et grandit de moins de 1 cm par an."
+   },
+   "en": {
+    "question": "At what age does the Greenland shark become an adult (sexually mature)?",
+    "unite": "years",
+    "explication": "Around 150 years! This shark lives at least 272 years and grows less than 1 cm a year."
+   },
+   "source": "https://en.wikipedia.org/wiki/Greenland_shark"
+  },
+  {
+   "id": "jc0095",
+   "reponse": 243,
+   "min": 1,
+   "max": 10000,
+   "echelle": "log",
+   "decimales": 0,
+   "famille": "space",
+   "difficulte": 2,
+   "fr": {
+    "question": "Combien de jours terrestres Vénus met-elle pour faire un tour sur elle-même ?",
+    "unite": "jours",
+    "explication": "243 jours, plus que son année (225 jours) ! Et elle tourne dans le sens inverse des autres planètes."
+   },
+   "en": {
+    "question": "How many Earth days does Venus take to spin once on its axis?",
+    "unite": "days",
+    "explication": "243 days, longer than its year (225 days)! And it spins the opposite way to the other planets."
+   },
+   "source": "https://en.wikipedia.org/wiki/Venus"
+  },
+  {
+   "id": "jc0096",
+   "reponse": 30,
+   "min": 0,
+   "max": 40,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "health",
+   "difficulte": 2,
+   "fr": {
+    "question": "Grâce à ses replis, quelle surface d'absorption offre l'intestin grêle ?",
+    "unite": "m²",
+    "explication": "Environ 30 m², la surface d'un studio."
+   },
+   "en": {
+    "question": "Thanks to its folds, what absorbing surface area does the small intestine have?",
+    "unite": "m²",
+    "explication": "About 30 m², the floor area of a studio flat."
+   },
+   "source": "https://en.wikipedia.org/wiki/Small_intestine"
+  },
+  {
+   "id": "jc0097",
+   "reponse": 5.4,
+   "min": 0.001,
+   "max": 1000,
+   "echelle": "log",
+   "decimales": 1,
+   "famille": "tech_other",
+   "difficulte": 3,
+   "fr": {
+    "question": "Déroulée, quelle longueur ferait la spirale gravée sur un CD ?",
+    "unite": "km",
+    "explication": "Environ 5,4 km de spirale sur un disque de 12 cm de diamètre, lue du centre vers l'extérieur."
+   },
+   "en": {
+    "question": "Unwound, how long would the spiral track on a CD be?",
+    "unite": "km",
+    "explication": "About 5.4 km of spiral on a 12 cm disc, read from the centre outwards."
+   },
+   "source": "https://en.wikipedia.org/wiki/Compact_disc"
+  },
+  {
+   "id": "jc0098",
+   "reponse": 574.8,
+   "min": 0,
+   "max": 1000,
+   "echelle": "lin",
+   "decimales": 1,
+   "famille": "mobility",
+   "difficulte": 1,
+   "fr": {
+    "question": "Quel est le record du monde de vitesse d'un train sur rail, établi par un TGV en 2007 ?",
+    "unite": "km/h",
+    "explication": "574,8 km/h, le 3 avril 2007."
+   },
+   "en": {
+    "question": "What is the world speed record for a train on rails, set by a French TGV in 2007?",
+    "unite": "km/h",
+    "explication": "574.8 km/h, on 3 April 2007."
+   },
+   "source": "https://en.wikipedia.org/wiki/TGV_world_speed_record"
+  },
+  {
+   "id": "jc0099",
+   "reponse": 30,
+   "min": 0,
+   "max": 100,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "aerospace",
+   "difficulte": 3,
+   "fr": {
+    "question": "Chauffé par le frottement de l'air, de combien de centimètres le Concorde s'allongeait-il en vol ?",
+    "unite": "cm",
+    "explication": "Jusqu'à 30 cm : le fuselage se dilatait sous l'effet de la chaleur."
+   },
+   "en": {
+    "question": "Heated by air friction, by how many centimetres did Concorde stretch in flight?",
+    "unite": "cm",
+    "explication": "Up to 30 cm: the fuselage expanded with the heat."
+   },
+   "source": "https://en.wikipedia.org/wiki/Concorde"
+  },
+  {
+   "id": "jc0100",
+   "reponse": 180,
+   "min": 0,
+   "max": 250,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "earth",
+   "difficulte": 2,
+   "fr": {
+    "question": "Quel est le diamètre du cratère de Chicxulub, laissé par l'astéroïde qui a tué les dinosaures ?",
+    "unite": "km",
+    "explication": "Environ 180 km ; le cratère est aujourd'hui enfoui sous la péninsule du Yucatán, au Mexique."
+   },
+   "en": {
+    "question": "What is the diameter of the Chicxulub crater, left by the asteroid that killed the dinosaurs?",
+    "unite": "km",
+    "explication": "About 180 km; the crater is now buried under the Yucatán Peninsula, in Mexico."
+   },
+   "source": "https://en.wikipedia.org/wiki/Cretaceous%E2%80%93Paleogene_extinction_event"
+  },
+  {
+   "id": "jc0101",
+   "reponse": -89.2,
+   "min": -150,
+   "max": 0,
+   "echelle": "lin",
+   "decimales": 1,
+   "famille": "environment",
+   "difficulte": 1,
+   "fr": {
+    "question": "Quelle est la température la plus basse jamais mesurée directement sur Terre ?",
+    "unite": "°C",
+    "explication": "−89,2 °C, le 21 juillet 1983 à la station Vostok, en Antarctique. Un satellite a même relevé −92 °C au sol en 2010."
+   },
+   "en": {
+    "question": "What is the lowest temperature ever directly measured on Earth?",
+    "unite": "°C",
+    "explication": "−89.2 °C, on 21 July 1983 at Vostok Station, Antarctica. A satellite even picked up −92 °C at ground level in 2010."
+   },
+   "source": "https://en.wikipedia.org/wiki/Lowest_temperature_recorded_on_Earth"
+  },
+  {
+   "id": "jc0102",
+   "reponse": 118,
+   "min": 0,
+   "max": 300,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "physics",
+   "difficulte": 1,
+   "fr": {
+    "question": "Combien d'éléments chimiques compte le tableau périodique ?",
+    "unite": "éléments",
+    "explication": "118, dont 94 existent à l'état naturel sur Terre. Les derniers ont été nommés en 2016."
+   },
+   "en": {
+    "question": "How many chemical elements are there in the periodic table?",
+    "unite": "elements",
+    "explication": "118, of which 94 occur naturally on Earth. The last ones were named in 2016."
+   },
+   "source": "https://en.wikipedia.org/wiki/Periodic_table"
+  },
+  {
+   "id": "jc0103",
+   "reponse": 4.54,
+   "min": 0,
+   "max": 6,
+   "echelle": "lin",
+   "decimales": 2,
+   "famille": "earth",
+   "difficulte": 1,
+   "fr": {
+    "question": "Quel est l'âge de la Terre ?",
+    "unite": "milliards d'années",
+    "explication": "4,54 milliards d'années (à 50 millions près). Les plus vieux cristaux terrestres connus ont 4,4 milliards d'années."
+   },
+   "en": {
+    "question": "How old is the Earth?",
+    "unite": "billion years",
+    "explication": "4.54 billion years (give or take 50 million). The oldest known Earth crystals are 4.4 billion years old."
+   },
+   "source": "https://en.wikipedia.org/wiki/Age_of_Earth"
+  },
+  {
+   "id": "jc0104",
+   "reponse": 20000,
+   "min": 100,
+   "max": 1000000,
+   "echelle": "log",
+   "decimales": 0,
+   "famille": "health",
+   "difficulte": 3,
+   "fr": {
+    "question": "Combien de gènes codant des protéines compte le génome humain ?",
+    "unite": "gènes",
+    "explication": "Environ 20 000, à peine plus qu'un ver de terre ! Ces gènes n'occupent que 1 à 2 % de notre ADN."
+   },
+   "en": {
+    "question": "How many protein-coding genes does the human genome contain?",
+    "unite": "genes",
+    "explication": "About 20,000, barely more than an earthworm! These genes take up only 1 to 2% of our DNA."
+   },
+   "source": "https://en.wikipedia.org/wiki/Human_genome"
+  },
+  {
+   "id": "jc0105",
+   "reponse": 3422,
+   "min": 0,
+   "max": 10000,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "physics",
+   "difficulte": 2,
+   "fr": {
+    "question": "À quelle température fond le tungstène, le métal le plus résistant à la chaleur ?",
+    "unite": "°C",
+    "explication": "3 422 °C, le point de fusion le plus élevé de tous les éléments : d'où son usage dans les filaments des anciennes ampoules."
+   },
+   "en": {
+    "question": "At what temperature does tungsten, the most heat-resistant metal, melt?",
+    "unite": "°C",
+    "explication": "3,422 °C, the highest melting point of any element: hence its use in old light-bulb filaments."
+   },
+   "source": "https://en.wikipedia.org/wiki/Tungsten"
+  },
+  {
+   "id": "jc0106",
+   "reponse": 1895,
+   "min": 1750,
+   "max": 2000,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "health",
+   "difficulte": 2,
+   "fr": {
+    "question": "En quelle année Wilhelm Röntgen a-t-il découvert les rayons X ?",
+    "unite": "",
+    "explication": "En 1895 ; il recevra le tout premier prix Nobel de physique en 1901."
+   },
+   "en": {
+    "question": "In what year did Wilhelm Röntgen discover X-rays?",
+    "unite": "",
+    "explication": "In 1895; he went on to win the very first Nobel Prize in Physics in 1901."
+   },
+   "source": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries"
+  },
+  {
+   "id": "jc0107",
+   "reponse": 44,
+   "min": 0,
+   "max": 60,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "earth",
+   "difficulte": 2,
+   "fr": {
+    "question": "Combien d'éclairs frappent la Terre chaque seconde, en moyenne ?",
+    "unite": "éclairs",
+    "explication": "Environ 44 par seconde, soit près de 4 millions par jour."
+   },
+   "en": {
+    "question": "On average, how many lightning flashes occur on Earth every second?",
+    "unite": "flashes",
+    "explication": "About 44 a second, or nearly 4 million a day."
+   },
+   "source": "https://en.wikipedia.org/wiki/Lightning"
+  },
+  {
+   "id": "jc0108",
+   "reponse": 9,
+   "min": 0,
+   "max": 50,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "health",
+   "difficulte": 1,
+   "fr": {
+    "question": "Combien de kilocalories apporte 1 gramme de graisse ?",
+    "unite": "kcal",
+    "explication": "9 kcal par gramme, plus du double des sucres et des protéines (4 kcal). L'alcool en apporte 7."
+   },
+   "en": {
+    "question": "How many kilocalories does 1 gram of fat provide?",
+    "unite": "kcal",
+    "explication": "9 kcal per gram, more than twice as much as sugars and proteins (4 kcal). Alcohol provides 7."
+   },
+   "source": "https://en.wikipedia.org/wiki/Food_energy"
+  },
+  {
+   "id": "jc0109",
+   "reponse": 10,
+   "min": 0,
+   "max": 15,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "space",
+   "difficulte": 1,
+   "fr": {
+    "question": "Sur la Lune, combien de kilos afficherait une balance pour une personne qui pèse 60 kg sur Terre ?",
+    "unite": "kg",
+    "explication": "Environ 10 kg : la pesanteur lunaire (1,62 m/s²) vaut à peu près 1/6 de celle de la Terre. La masse, elle, ne change pas."
+   },
+   "en": {
+    "question": "On the Moon, how many kilos would a scale show for a person who weighs 60 kg on Earth?",
+    "unite": "kg",
+    "explication": "About 10 kg: lunar gravity (1.62 m/s²) is roughly 1/6 of Earth's. The mass itself does not change."
+   },
+   "source": "https://en.wikipedia.org/wiki/Moon"
+  },
+  {
+   "id": "jc0110",
+   "reponse": 44.4,
+   "min": 0,
+   "max": 100,
+   "echelle": "lin",
+   "decimales": 1,
+   "famille": "other",
+   "difficulte": 1,
+   "fr": {
+    "question": "Quelle vitesse de pointe Usain Bolt a-t-il atteinte lors de son record du 100 m ?",
+    "unite": "km/h",
+    "explication": "Environ 44,4 km/h (12,32 m/s), pour un record de 9,58 s établi en 2009."
+   },
+   "en": {
+    "question": "What top speed did Usain Bolt reach during his 100 m world record?",
+    "unite": "km/h",
+    "explication": "About 44.4 km/h (12.32 m/s), for a record of 9.58 s set in 2009."
+   },
+   "source": "https://en.wikipedia.org/wiki/Usain_Bolt"
+  },
+  {
+   "id": "jc0111",
+   "reponse": 108,
+   "min": 0,
+   "max": 600,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "space",
+   "difficulte": 1,
+   "fr": {
+    "question": "Combien de minutes a duré le vol de Youri Gagarine, premier humain dans l'espace (1961) ?",
+    "unite": "minutes",
+    "explication": "108 minutes pour un seul tour de la Terre, le 12 avril 1961 : moins qu'un film d'aujourd'hui."
+   },
+   "en": {
+    "question": "How many minutes did Yuri Gagarin's flight, the first human in space (1961), last?",
+    "unite": "minutes",
+    "explication": "108 minutes for a single orbit of the Earth on 12 April 1961: shorter than most films today."
+   },
+   "source": "https://en.wikipedia.org/wiki/Vostok_1"
+  },
+  {
+   "id": "jc0112",
+   "reponse": 368,
+   "min": 1,
+   "max": 10000,
+   "echelle": "log",
+   "decimales": 0,
+   "famille": "environment",
+   "difficulte": 2,
+   "fr": {
+    "question": "Combien de millions de tonnes de plastique ont été produites dans le monde en 2019 ?",
+    "unite": "millions de tonnes",
+    "explication": "Environ 368 millions de tonnes ; seulement 9 % de tout le plastique produit depuis les années 1950 a été recyclé."
+   },
+   "en": {
+    "question": "How many million tonnes of plastic were produced worldwide in 2019?",
+    "unite": "million tonnes",
+    "explication": "About 368 million tonnes; only 9% of all plastic made since the 1950s has been recycled."
+   },
+   "source": "https://en.wikipedia.org/wiki/Plastic_pollution"
+  },
+  {
+   "id": "jc0113",
+   "reponse": 1650,
+   "min": 0,
+   "max": 2500,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "energy_home",
+   "difficulte": 2,
+   "fr": {
+    "question": "Quelle est la puissance du réacteur EPR de Flamanville, raccordé au réseau fin 2024 ?",
+    "unite": "MW",
+    "explication": "1 650 MW ; raccordé le 21 décembre 2024, 17 ans après le début du chantier (2007)."
+   },
+   "en": {
+    "question": "What is the power output of the Flamanville EPR reactor, connected to the grid in late 2024?",
+    "unite": "MW",
+    "explication": "1,650 MW; connected on 21 December 2024, 17 years after construction began (2007)."
+   },
+   "source": "https://en.wikipedia.org/wiki/Flamanville_Nuclear_Power_Plant"
+  },
+  {
+   "id": "jc0114",
+   "reponse": 74,
+   "min": 0,
+   "max": 300,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "tech_other",
+   "difficulte": 1,
+   "fr": {
+    "question": "Combien de minutes de musique contient un CD audio standard ?",
+    "unite": "minutes",
+    "explication": "74 minutes, soit environ 650 Mo de données, sur un disque de 12 cm."
+   },
+   "en": {
+    "question": "How many minutes of music does a standard audio CD hold?",
+    "unite": "minutes",
+    "explication": "74 minutes, or about 650 MB of data, on a 12 cm disc."
+   },
+   "source": "https://en.wikipedia.org/wiki/Compact_disc"
+  },
+  {
+   "id": "jc0115",
+   "reponse": 2.45,
+   "min": 0.01,
+   "max": 100,
+   "echelle": "log",
+   "decimales": 2,
+   "famille": "energy_home",
+   "difficulte": 2,
+   "fr": {
+    "question": "À quelle fréquence fonctionne un four à micro-ondes ?",
+    "unite": "GHz",
+    "explication": "2,45 GHz, soit une onde de 12,2 cm. L'effet a été découvert par hasard en 1945 par Percy Spencer."
+   },
+   "en": {
+    "question": "At what frequency does a microwave oven work?",
+    "unite": "GHz",
+    "explication": "2.45 GHz, a wavelength of 12.2 cm. The effect was discovered by accident in 1945 by Percy Spencer."
+   },
+   "source": "https://en.wikipedia.org/wiki/Microwave_oven"
+  },
+  {
+   "id": "jc0116",
+   "reponse": 3.8,
+   "min": 0.01,
+   "max": 100,
+   "echelle": "log",
+   "decimales": 1,
+   "famille": "space",
+   "difficulte": 2,
+   "fr": {
+    "question": "De combien de centimètres la Lune s'éloigne-t-elle de la Terre chaque année ?",
+    "unite": "cm",
+    "explication": "Environ 3,8 cm par an, à peu près la vitesse à laquelle poussent nos ongles."
+   },
+   "en": {
+    "question": "By how many centimetres does the Moon move away from the Earth each year?",
+    "unite": "cm",
+    "explication": "About 3.8 cm a year, roughly the speed at which our fingernails grow."
+   },
+   "source": "https://en.wikipedia.org/wiki/Moon"
+  },
+  {
+   "id": "jc0117",
+   "reponse": 5700,
+   "min": 1,
+   "max": 1000000,
+   "echelle": "log",
+   "decimales": 0,
+   "famille": "physics",
+   "difficulte": 2,
+   "fr": {
+    "question": "Quelle est la demi-vie du carbone 14, utilisé pour dater les fossiles récents ?",
+    "unite": "ans",
+    "explication": "Environ 5 700 ans : au-delà de 50 000 ans, il n'en reste presque plus à mesurer."
+   },
+   "en": {
+    "question": "What is the half-life of carbon-14, used to date recent remains?",
+    "unite": "years",
+    "explication": "About 5,700 years: beyond 50,000 years, almost none is left to measure."
+   },
+   "source": "https://en.wikipedia.org/wiki/Radiocarbon_dating"
+  },
+  {
+   "id": "jc0118",
+   "reponse": 225,
+   "min": 1,
+   "max": 10000,
+   "echelle": "log",
+   "decimales": 0,
+   "famille": "space",
+   "difficulte": 2,
+   "fr": {
+    "question": "Combien de millions d'années le Soleil met-il pour faire le tour de notre galaxie ?",
+    "unite": "millions d'années",
+    "explication": "Environ 225 millions d'années, à 230 km/s : au dernier passage au même endroit, les premiers dinosaures apparaissaient à peine."
+   },
+   "en": {
+    "question": "How many million years does the Sun take to orbit our galaxy once?",
+    "unite": "million years",
+    "explication": "About 225 million years, at 230 km/s: the last time it was at the same spot, the first dinosaurs were appearing."
+   },
+   "source": "https://en.wikipedia.org/wiki/Galactic_year"
+  },
+  {
+   "id": "jc0119",
+   "reponse": 35,
+   "min": 0,
+   "max": 50,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "earth",
+   "difficulte": 1,
+   "fr": {
+    "question": "Combien de grammes de sel contient en moyenne un litre d'eau de mer ?",
+    "unite": "g",
+    "explication": "Environ 35 g par litre (3,5 %), surtout du chlorure de sodium."
+   },
+   "en": {
+    "question": "On average, how many grams of salt are there in a litre of seawater?",
+    "unite": "g",
+    "explication": "About 35 g per litre (3.5%), mostly sodium chloride."
+   },
+   "source": "https://en.wikipedia.org/wiki/Seawater"
+  },
+  {
+   "id": "jc0120",
+   "reponse": 2,
+   "min": 0,
+   "max": 10,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "computing",
+   "difficulte": 1,
+   "fr": {
+    "question": "Selon la « loi de Moore » (1975), tous les combien d'années le nombre de transistors d'une puce double-t-il ?",
+    "unite": "ans",
+    "explication": "Environ tous les 2 ans ; en 1965, Gordon Moore parlait même d'un doublement chaque année."
+   },
+   "en": {
+    "question": "According to “Moore's law” (1975), how many years does it take for the number of transistors on a chip to double?",
+    "unite": "years",
+    "explication": "About every 2 years; in 1965, Gordon Moore even spoke of doubling every year."
+   },
+   "source": "https://en.wikipedia.org/wiki/Moore%27s_law"
+  },
+  {
+   "id": "jc0121",
+   "reponse": 33,
+   "min": 0,
+   "max": 50,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "earth",
+   "difficulte": 1,
+   "fr": {
+    "question": "Au sommet de l'Everest, la pression de l'air représente quel pourcentage de celle au niveau de la mer ?",
+    "unite": "%",
+    "explication": "Environ un tiers : chaque inspiration y apporte trois fois moins d'oxygène."
+   },
+   "en": {
+    "question": "At the top of Everest, the air pressure is what percentage of that at sea level?",
+    "unite": "%",
+    "explication": "About one third: each breath brings in three times less oxygen."
+   },
+   "source": "https://en.wikipedia.org/wiki/Mount_Everest"
+  },
+  {
+   "id": "jc0122",
+   "reponse": 1796,
+   "min": 1500,
+   "max": 2000,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "health",
+   "difficulte": 2,
+   "fr": {
+    "question": "En quelle année Edward Jenner a-t-il réalisé la première vaccination contre la variole ?",
+    "unite": "",
+    "explication": "En 1796, avec la « vaccine » des vaches : le mot vaccin vient du latin vacca, la vache."
+   },
+   "en": {
+    "question": "In what year did Edward Jenner carry out the first smallpox vaccination?",
+    "unite": "",
+    "explication": "In 1796, using cowpox: the word vaccine comes from the Latin vacca, cow."
+   },
+   "source": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries"
+  },
+  {
+   "id": "jc0123",
+   "reponse": 23.4,
+   "min": 0,
+   "max": 90,
+   "echelle": "lin",
+   "decimales": 1,
+   "famille": "earth",
+   "difficulte": 1,
+   "fr": {
+    "question": "De combien de degrés l'axe de la Terre est-il incliné ?",
+    "unite": "°",
+    "explication": "Environ 23,4° : c'est cette inclinaison, et non la distance au Soleil, qui crée les saisons."
+   },
+   "en": {
+    "question": "By how many degrees is the Earth's axis tilted?",
+    "unite": "°",
+    "explication": "About 23.4°: this tilt, not the distance to the Sun, is what causes the seasons."
+   },
+   "source": "https://en.wikipedia.org/wiki/Earth"
+  },
+  {
+   "id": "jc0124",
+   "reponse": 2300,
+   "min": 10,
+   "max": 10000000,
+   "echelle": "log",
+   "decimales": 0,
+   "famille": "computing",
+   "difficulte": 2,
+   "fr": {
+    "question": "Combien de transistors comptait l'Intel 4004 (1971), le premier microprocesseur commercial ?",
+    "unite": "transistors",
+    "explication": "2 300 transistors, cadencés à 740 kHz, pour un prix de 60 dollars."
+   },
+   "en": {
+    "question": "How many transistors did the Intel 4004 (1971), the first commercial microprocessor, have?",
+    "unite": "transistors",
+    "explication": "2,300 transistors, running at 740 kHz, for a price of 60 dollars."
+   },
+   "source": "https://en.wikipedia.org/wiki/Intel_4004"
+  },
+  {
+   "id": "jc0125",
+   "reponse": 5.5,
+   "min": 0.1,
+   "max": 1000,
+   "echelle": "log",
+   "decimales": 1,
+   "famille": "earth",
+   "difficulte": 3,
+   "fr": {
+    "question": "En dessous de quelle altitude se trouve la moitié de toute la masse de l'atmosphère ?",
+    "unite": "km",
+    "explication": "5,5 km : la moitié de l'air de la planète se trouve plus bas que le sommet du Kilimandjaro (5 895 m)."
+   },
+   "en": {
+    "question": "Below what altitude is half of the entire mass of the atmosphere found?",
+    "unite": "km",
+    "explication": "5.5 km: half of the planet's air lies lower than the summit of Kilimanjaro (5,895 m)."
+   },
+   "source": "https://en.wikipedia.org/wiki/Atmosphere_of_Earth"
+  },
+  {
+   "id": "jc0126",
+   "reponse": 5120,
+   "min": 0,
+   "max": 8000,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "physics",
+   "difficulte": 2,
+   "fr": {
+    "question": "À quelle vitesse le son se propage-t-il dans le fer ?",
+    "unite": "m/s",
+    "explication": "Environ 5 120 m/s, 15 fois plus vite que dans l'air : d'où l'oreille collée au rail dans les westerns."
+   },
+   "en": {
+    "question": "How fast does sound travel through iron?",
+    "unite": "m/s",
+    "explication": "About 5,120 m/s, 15 times faster than in air: hence the ear pressed to the rail in westerns."
+   },
+   "source": "https://en.wikipedia.org/wiki/Speed_of_sound"
+  },
+  {
+   "id": "jc0127",
+   "reponse": 277,
+   "min": 0,
+   "max": 1000,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "life",
+   "difficulte": 2,
+   "fr": {
+    "question": "Combien de tentatives a-t-il fallu pour obtenir la brebis Dolly, premier mammifère cloné à partir d'une cellule adulte ?",
+    "unite": "tentatives",
+    "explication": "277 tentatives pour un seul agneau arrivé à l'âge adulte : Dolly, née le 5 juillet 1996."
+   },
+   "en": {
+    "question": "How many attempts did it take to produce Dolly the sheep, the first mammal cloned from an adult cell?",
+    "unite": "attempts",
+    "explication": "277 attempts for a single lamb that survived to adulthood: Dolly, born on 5 July 1996."
+   },
+   "source": "https://en.wikipedia.org/wiki/Dolly_(sheep)"
+  },
+  {
+   "id": "jc0128",
+   "reponse": 100,
+   "min": 0,
+   "max": 150,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "aerospace",
+   "difficulte": 1,
+   "fr": {
+    "question": "À quelle altitude commence officiellement l'espace (ligne de Kármán) ?",
+    "unite": "km",
+    "explication": "100 km : c'est la limite conventionnelle entre l'atmosphère et l'espace."
+   },
+   "en": {
+    "question": "At what altitude does space officially begin (the Kármán line)?",
+    "unite": "km",
+    "explication": "100 km: the conventional boundary between the atmosphere and space."
+   },
+   "source": "https://en.wikipedia.org/wiki/Atmosphere_of_Earth"
+  },
+  {
+   "id": "jc0129",
+   "reponse": 148,
+   "min": 0,
+   "max": 600,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "environment",
+   "difficulte": 2,
+   "fr": {
+    "question": "Combien de litres d'eau du robinet un Français utilise-t-il en moyenne par jour chez lui ?",
+    "unite": "litres",
+    "explication": "Environ 148 litres par jour ; dans le réseau, environ 1 litre sur 5 est perdu par des fuites."
+   },
+   "en": {
+    "question": "On average, how many litres of tap water does a person in France use at home each day?",
+    "unite": "litres",
+    "explication": "About 148 litres a day; in the network, about 1 litre in 5 is lost through leaks."
+   },
+   "source": "https://www.services.eaufrance.fr/chiffres"
+  },
+  {
+   "id": "jc0130",
+   "reponse": 400,
+   "min": 0,
+   "max": 600,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "space",
+   "difficulte": 1,
+   "fr": {
+    "question": "À quelle altitude environ vole la Station spatiale internationale ?",
+    "unite": "km",
+    "explication": "Environ 400 km, à peu près la distance Paris–Lyon à vol d'oiseau, mais à la verticale."
+   },
+   "en": {
+    "question": "At roughly what altitude does the International Space Station fly?",
+    "unite": "km",
+    "explication": "About 400 km, roughly the distance from Paris to Lyon as the crow flies, but straight up."
+   },
+   "source": "https://en.wikipedia.org/wiki/International_Space_Station"
+  },
+  {
+   "id": "jc0131",
+   "reponse": 1361,
+   "min": 1,
+   "max": 100000,
+   "echelle": "log",
+   "decimales": 0,
+   "famille": "energy_home",
+   "difficulte": 3,
+   "fr": {
+    "question": "Quelle puissance solaire reçoit chaque mètre carré au sommet de l'atmosphère ?",
+    "unite": "W/m²",
+    "explication": "Environ 1 361 W/m² ; au sol, par ciel clair à midi, il en reste environ 1 000."
+   },
+   "en": {
+    "question": "How much solar power reaches each square metre at the top of the atmosphere?",
+    "unite": "W/m²",
+    "explication": "About 1,361 W/m²; at ground level, under a clear midday sky, about 1,000 remain."
+   },
+   "source": "https://en.wikipedia.org/wiki/Solar_irradiance"
+  },
+  {
+   "id": "jc0132",
+   "reponse": 7.4,
+   "min": 0,
+   "max": 50,
+   "echelle": "lin",
+   "decimales": 1,
+   "famille": "environment",
+   "difficulte": 2,
+   "fr": {
+    "question": "De combien de mètres le niveau des mers monterait-il si toute la glace du Groenland fondait ?",
+    "unite": "m",
+    "explication": "Environ 7,4 m : la calotte couvre 1,7 million de km² et dépasse 3 km d'épaisseur."
+   },
+   "en": {
+    "question": "By how many metres would sea level rise if all of Greenland's ice melted?",
+    "unite": "m",
+    "explication": "About 7.4 m: the ice sheet covers 1.7 million km² and is more than 3 km thick."
+   },
+   "source": "https://en.wikipedia.org/wiki/Greenland_ice_sheet"
+  },
+  {
+   "id": "jc0133",
+   "reponse": 122,
+   "min": 50,
+   "max": 150,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "health",
+   "difficulte": 1,
+   "fr": {
+    "question": "Quel est l'âge record jamais atteint par un être humain (vérifié) ?",
+    "unite": "ans",
+    "explication": "122 ans et 164 jours : Jeanne Calment (1875–1997), d'Arles."
+   },
+   "en": {
+    "question": "What is the oldest verified age ever reached by a human?",
+    "unite": "years",
+    "explication": "122 years and 164 days: Jeanne Calment (1875–1997), from Arles in France."
+   },
+   "source": "https://en.wikipedia.org/wiki/Jeanne_Calment"
+  },
+  {
+   "id": "jc0134",
+   "reponse": 20,
+   "min": 0,
+   "max": 30,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "mobility",
+   "difficulte": 1,
+   "fr": {
+    "question": "Combien de canots de sauvetage le Titanic avait-il à bord ?",
+    "unite": "canots",
+    "explication": "20 canots seulement pour 2 208 personnes à bord ; environ 1 500 ont péri."
+   },
+   "en": {
+    "question": "How many lifeboats did the Titanic carry?",
+    "unite": "lifeboats",
+    "explication": "Only 20 lifeboats for 2,208 people on board; about 1,500 died."
+   },
+   "source": "https://en.wikipedia.org/wiki/Titanic"
+  },
+  {
+   "id": "jc0135",
+   "reponse": 1,
+   "min": 0.01,
+   "max": 1000,
+   "echelle": "log",
+   "decimales": 0,
+   "famille": "physics",
+   "difficulte": 3,
+   "fr": {
+    "question": "Sur combien de mètres carrés peut-on étaler 1 gramme d'or battu en feuille ?",
+    "unite": "m²",
+    "explication": "Environ 1 m² ! L'or est si malléable que la feuille obtenue ne fait que 0,05 micromètre d'épaisseur, plus de 1 000 fois plus fine qu'un cheveu."
+   },
+   "en": {
+    "question": "Over how many square metres can 1 gram of gold be beaten into leaf?",
+    "unite": "m²",
+    "explication": "About 1 m²! Gold is so malleable that the resulting leaf is only 0.05 micrometres thick, over 1,000 times thinner than a hair."
+   },
+   "source": "https://en.wikipedia.org/wiki/Gold"
+  },
+  {
+   "id": "jc0136",
+   "reponse": 21.9,
+   "min": 1,
+   "max": 100,
+   "echelle": "log",
+   "decimales": 1,
+   "famille": "space",
+   "difficulte": 2,
+   "fr": {
+    "question": "Quelle est la hauteur d'Olympus Mons, le grand volcan de Mars ?",
+    "unite": "km",
+    "explication": "Environ 21,9 km, près de 2,5 fois l'altitude de l'Everest. Sa base est grande comme l'Italie."
+   },
+   "en": {
+    "question": "How tall is Olympus Mons, the great volcano on Mars?",
+    "unite": "km",
+    "explication": "About 21.9 km, nearly 2.5 times the height of Everest. Its base is the size of Italy."
+   },
+   "source": "https://en.wikipedia.org/wiki/Mars"
+  },
+  {
+   "id": "jc0137",
+   "reponse": 1642,
+   "min": 0,
+   "max": 5000,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "earth",
+   "difficulte": 2,
+   "fr": {
+    "question": "Quelle est la profondeur maximale du lac Baïkal, le lac le plus profond du monde ?",
+    "unite": "m",
+    "explication": "1 642 m ; il contient environ 19 % de l'eau douce liquide de surface de la planète."
+   },
+   "en": {
+    "question": "What is the maximum depth of Lake Baikal, the deepest lake in the world?",
+    "unite": "m",
+    "explication": "1,642 m; it holds about 19% of the planet's unfrozen surface fresh water."
+   },
+   "source": "https://en.wikipedia.org/wiki/Lake_Baikal"
+  },
+  {
+   "id": "jc0138",
+   "reponse": 120,
+   "min": 1,
+   "max": 3000,
+   "echelle": "log",
+   "decimales": 0,
+   "famille": "life",
+   "difficulte": 3,
+   "fr": {
+    "question": "Tous les combien d'années certains bambous (Phyllostachys bambusoides) fleurissent-ils, tous en même temps dans le monde ?",
+    "unite": "ans",
+    "explication": "Environ tous les 120 ans ! Toutes les plantes de l'espèce fleurissent ensemble, où qu'elles soient, puis meurent."
+   },
+   "en": {
+    "question": "How often, in years, do some bamboos (Phyllostachys bambusoides) flower, all at once worldwide?",
+    "unite": "years",
+    "explication": "About every 120 years! All plants of the species flower together, wherever they are, and then die."
+   },
+   "source": "https://en.wikipedia.org/wiki/Bamboo"
+  },
+  {
+   "id": "jc0139",
+   "reponse": 38,
+   "min": 0.01,
+   "max": 10000,
+   "echelle": "log",
+   "decimales": 0,
+   "famille": "aerospace",
+   "difficulte": 3,
+   "fr": {
+    "question": "À cause de la relativité, de combien de microsecondes par jour les horloges des satellites GPS avancent-elles par rapport au sol ?",
+    "unite": "µs",
+    "explication": "38 microsecondes par jour : sans correction, la position GPS se tromperait d'une dizaine de kilomètres chaque jour."
+   },
+   "en": {
+    "question": "Because of relativity, by how many microseconds per day do GPS satellite clocks run ahead of clocks on the ground?",
+    "unite": "µs",
+    "explication": "38 microseconds a day: without correction, GPS positions would drift by about ten kilometres every day."
+   },
+   "source": "https://en.wikipedia.org/wiki/Global_Positioning_System"
+  },
+  {
+   "id": "jc0140",
+   "reponse": 92,
+   "min": 0.1,
+   "max": 10000,
+   "echelle": "log",
+   "decimales": 0,
+   "famille": "space",
+   "difficulte": 2,
+   "fr": {
+    "question": "La pression au sol de Vénus vaut combien de fois celle de la Terre ?",
+    "unite": "fois",
+    "explication": "Environ 92 fois : sur Terre, il faudrait plonger à environ 900 m sous la mer pour la ressentir."
+   },
+   "en": {
+    "question": "The air pressure on the ground on Venus is how many times that on Earth?",
+    "unite": "times",
+    "explication": "About 92 times: on Earth, you would have to dive about 900 m under the sea to feel it."
+   },
+   "source": "https://en.wikipedia.org/wiki/Venus"
+  },
+  {
+   "id": "jc0141",
+   "reponse": 1500,
+   "min": 10,
+   "max": 1000000,
+   "echelle": "log",
+   "decimales": 0,
+   "famille": "life",
+   "difficulte": 2,
+   "fr": {
+    "question": "Combien d'espèces de chauves-souris sont connues ?",
+    "unite": "espèces",
+    "explication": "Au moins 1 500, environ 20 % de toutes les espèces de mammifères."
+   },
+   "en": {
+    "question": "How many bat species are known?",
+    "unite": "species",
+    "explication": "At least 1,500, about 20% of all mammal species."
+   },
+   "source": "https://en.wikipedia.org/wiki/Bat"
+  },
+  {
+   "id": "jc0142",
+   "reponse": 12,
+   "min": 0,
+   "max": 20,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "aerospace",
+   "difficulte": 1,
+   "fr": {
+    "question": "Combien de secondes a duré le premier vol motorisé des frères Wright, en 1903 ?",
+    "unite": "secondes",
+    "explication": "12 secondes pour 37 m, le 17 décembre 1903 : moins que l'envergure d'un Airbus A380."
+   },
+   "en": {
+    "question": "How many seconds did the Wright brothers' first powered flight in 1903 last?",
+    "unite": "seconds",
+    "explication": "12 seconds for 37 m, on 17 December 1903: shorter than the wingspan of an Airbus A380."
+   },
+   "source": "https://en.wikipedia.org/wiki/Wright_Flyer"
+  },
+  {
+   "id": "jc0143",
+   "reponse": 1859,
+   "min": 1600,
+   "max": 2000,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "life",
+   "difficulte": 1,
+   "fr": {
+    "question": "En quelle année Charles Darwin a-t-il publié « L'Origine des espèces » ?",
+    "unite": "",
+    "explication": "En 1859 : il y explique l'évolution par la sélection naturelle."
+   },
+   "en": {
+    "question": "In what year did Charles Darwin publish “On the Origin of Species”?",
+    "unite": "",
+    "explication": "In 1859: in it he explains evolution by natural selection."
+   },
+   "source": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries"
+  },
+  {
+   "id": "jc0144",
+   "reponse": 1.44,
+   "min": 0.0001,
+   "max": 1000,
+   "echelle": "log",
+   "decimales": 2,
+   "famille": "computing",
+   "difficulte": 1,
+   "fr": {
+    "question": "Quelle était la capacité d'une disquette 3,5 pouces haute densité ?",
+    "unite": "Mo",
+    "explication": "1,44 Mo : il en faudrait plus de 450 pour remplir un seul CD."
+   },
+   "en": {
+    "question": "What was the capacity of a 3.5-inch high-density floppy disk?",
+    "unite": "MB",
+    "explication": "1.44 MB: you would need more than 450 of them to fill a single CD."
+   },
+   "source": "https://en.wikipedia.org/wiki/Floppy_disk"
+  },
+  {
+   "id": "jc0145",
+   "reponse": -196,
+   "min": -300,
+   "max": 0,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "physics",
+   "difficulte": 1,
+   "fr": {
+    "question": "À quelle température l'azote liquide se met-il à bouillir ?",
+    "unite": "°C",
+    "explication": "Environ −196 °C (77 K). En s'évaporant, 1 litre de liquide donne 694 litres de gaz."
+   },
+   "en": {
+    "question": "At what temperature does liquid nitrogen boil?",
+    "unite": "°C",
+    "explication": "About −196 °C (77 K). When it evaporates, 1 litre of liquid turns into 694 litres of gas."
+   },
+   "source": "https://en.wikipedia.org/wiki/Liquid_nitrogen"
+  },
+  {
+   "id": "jc0146",
+   "reponse": 1114112,
+   "min": 1000,
+   "max": 10000000000,
+   "echelle": "log",
+   "decimales": 0,
+   "famille": "computing",
+   "difficulte": 3,
+   "fr": {
+    "question": "Combien de caractères différents la norme Unicode peut-elle coder au maximum ?",
+    "unite": "caractères",
+    "explication": "1 114 112 « places », dont environ 160 000 sont utilisées : toutes les écritures du monde, des hiéroglyphes aux emoji."
+   },
+   "en": {
+    "question": "How many different characters can the Unicode standard encode at most?",
+    "unite": "characters",
+    "explication": "1,114,112 \"slots\", of which about 160,000 are used: every script in the world, from hieroglyphs to emoji."
+   },
+   "source": "https://en.wikipedia.org/wiki/Unicode"
+  },
+  {
+   "id": "jc0147",
+   "reponse": 67,
+   "min": 0,
+   "max": 100,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "energy_home",
+   "difficulte": 1,
+   "fr": {
+    "question": "Quelle part de l'électricité produite en France venait du nucléaire en 2024 ?",
+    "unite": "%",
+    "explication": "Environ 67 % (361,7 TWh) ; avec les renouvelables, 95 % de l'électricité française a été bas carbone en 2024."
+   },
+   "en": {
+    "question": "What share of the electricity produced in France came from nuclear power in 2024?",
+    "unite": "%",
+    "explication": "About 67% (361.7 TWh); with renewables, 95% of French electricity was low-carbon in 2024."
+   },
+   "source": "https://www.connaissancedesenergies.org/electricite-rte-annonce-un-nouveau-record-en-france-en-2024"
+  },
+  {
+   "id": "jc0148",
+   "reponse": 1260,
+   "min": 0,
+   "max": 3000,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "life",
+   "difficulte": 2,
+   "fr": {
+    "question": "Combien de battements par minute peut atteindre le cœur d'un colibri ?",
+    "unite": "battements/min",
+    "explication": "Jusqu'à 1 260 par minute, soit 21 par seconde ; le nôtre bat 60 à 100 fois par minute au repos."
+   },
+   "en": {
+    "question": "How many beats per minute can a hummingbird's heart reach?",
+    "unite": "beats/min",
+    "explication": "Up to 1,260 a minute, or 21 a second; ours beats 60 to 100 times a minute at rest."
+   },
+   "source": "https://en.wikipedia.org/wiki/Hummingbird"
+  },
+  {
+   "id": "jc0149",
+   "reponse": 1989,
+   "min": 1940,
+   "max": 2020,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "computing",
+   "difficulte": 1,
+   "fr": {
+    "question": "En quelle année Tim Berners-Lee a-t-il proposé le World Wide Web au CERN ?",
+    "unite": "",
+    "explication": "En mars 1989 ; le web est devenu libre de droits le 30 avril 1993."
+   },
+   "en": {
+    "question": "In what year did Tim Berners-Lee propose the World Wide Web at CERN?",
+    "unite": "",
+    "explication": "In March 1989; the web became royalty-free on 30 April 1993."
+   },
+   "source": "https://en.wikipedia.org/wiki/World_Wide_Web"
+  },
+  {
+   "id": "jc0150",
+   "reponse": 4,
+   "min": 0,
+   "max": 20,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "life",
+   "difficulte": 2,
+   "fr": {
+    "question": "Combien de tonnes de krill une baleine bleue peut-elle avaler en une journée ?",
+    "unite": "tonnes",
+    "explication": "Jusqu'à environ 4 tonnes de ces minuscules crevettes par jour : le poids de trois voitures."
+   },
+   "en": {
+    "question": "How many tonnes of krill can a blue whale swallow in a single day?",
+    "unite": "tonnes",
+    "explication": "Up to about 4 tonnes of these tiny shrimp a day: the weight of three cars."
+   },
+   "source": "https://en.wikipedia.org/wiki/Blue_whale"
+  },
+  {
+   "id": "jc0151",
+   "reponse": 464,
+   "min": -200,
+   "max": 800,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "space",
+   "difficulte": 2,
+   "fr": {
+    "question": "Quelle est la température moyenne au sol de Vénus ?",
+    "unite": "°C",
+    "explication": "Environ 464 °C, plus que Mercure pourtant plus proche du Soleil : son épaisse atmosphère de CO₂ piège la chaleur. Le plomb y fondrait."
+   },
+   "en": {
+    "question": "What is the average surface temperature on Venus?",
+    "unite": "°C",
+    "explication": "About 464 °C, hotter than Mercury even though Mercury is closer to the Sun: its thick CO₂ atmosphere traps heat. Lead would melt there."
+   },
+   "source": "https://en.wikipedia.org/wiki/Venus"
+  },
+  {
+   "id": "jc0152",
+   "reponse": 10.49,
+   "min": 8,
+   "max": 15,
+   "echelle": "lin",
+   "decimales": 2,
+   "famille": "other",
+   "difficulte": 1,
+   "fr": {
+    "question": "Quel est le record du monde du 100 m féminin ?",
+    "unite": "secondes",
+    "explication": "10,49 s, par Florence Griffith Joyner le 16 juillet 1988 : un record qui tient toujours."
+   },
+   "en": {
+    "question": "What is the women's 100 m world record?",
+    "unite": "seconds",
+    "explication": "10.49 s, by Florence Griffith Joyner on 16 July 1988: a record that still stands."
+   },
+   "source": "https://en.wikipedia.org/wiki/Women%27s_100_metres_world_record_progression"
+  },
+  {
+   "id": "jc0153",
+   "reponse": 22,
+   "min": 0,
+   "max": 30,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "life",
+   "difficulte": 1,
+   "fr": {
+    "question": "Combien de mois dure la gestation d'une éléphante d'Afrique ?",
+    "unite": "mois",
+    "explication": "Environ 22 mois, la plus longue gestation de tous les mammifères. Le petit pèse ensuite environ 100 kg."
+   },
+   "en": {
+    "question": "How many months does an African elephant's pregnancy last?",
+    "unite": "months",
+    "explication": "About 22 months, the longest pregnancy of any mammal. The calf then weighs about 100 kg."
+   },
+   "source": "https://en.wikipedia.org/wiki/African_bush_elephant"
+  },
+  {
+   "id": "jc0154",
+   "reponse": 56.7,
+   "min": 0,
+   "max": 100,
+   "echelle": "lin",
+   "decimales": 1,
+   "famille": "environment",
+   "difficulte": 1,
+   "fr": {
+    "question": "Quelle est la température de l'air la plus élevée jamais mesurée officiellement sur Terre ?",
+    "unite": "°C",
+    "explication": "56,7 °C, le 10 juillet 1913 à Furnace Creek, dans la Vallée de la Mort (Californie), selon l'Organisation météorologique mondiale."
+   },
+   "en": {
+    "question": "What is the highest air temperature ever officially recorded on Earth?",
+    "unite": "°C",
+    "explication": "56.7 °C, on 10 July 1913 at Furnace Creek, Death Valley (California), according to the World Meteorological Organization."
+   },
+   "source": "https://en.wikipedia.org/wiki/Highest_temperature_recorded_on_Earth"
+  },
+  {
+   "id": "jc0155",
+   "reponse": 500000000,
+   "min": 100000,
+   "max": 100000000000,
+   "echelle": "log",
+   "decimales": 0,
+   "famille": "life",
+   "difficulte": 3,
+   "fr": {
+    "question": "Combien de neurones possède une pieuvre ?",
+    "unite": "neurones",
+    "explication": "Environ 500 millions, et les deux tiers se trouvent dans ses bras, qui « réfléchissent » presque seuls."
+   },
+   "en": {
+    "question": "How many neurons does an octopus have?",
+    "unite": "neurons",
+    "explication": "About 500 million, and two-thirds sit in its arms, which almost \"think\" on their own."
+   },
+   "source": "https://en.wikipedia.org/wiki/Octopus"
+  },
+  {
+   "id": "jc0156",
+   "reponse": 32,
+   "min": 0,
+   "max": 100,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "health",
+   "difficulte": 1,
+   "fr": {
+    "question": "Combien de dents a un adulte (dents de sagesse comprises) ?",
+    "unite": "dents",
+    "explication": "32 dents définitives, contre 20 dents de lait."
+   },
+   "en": {
+    "question": "How many teeth does an adult have (wisdom teeth included)?",
+    "unite": "teeth",
+    "explication": "32 permanent teeth, versus 20 baby teeth."
+   },
+   "source": "https://en.wikipedia.org/wiki/Human_tooth"
+  },
+  {
+   "id": "jc0157",
+   "reponse": 437,
+   "min": 0,
+   "max": 600,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "space",
+   "difficulte": 2,
+   "fr": {
+    "question": "Quel est le record du plus long séjour d'affilée dans l'espace, détenu par Valeri Poliakov ?",
+    "unite": "jours",
+    "explication": "437 jours à bord de la station Mir (1994–1995), plus de 14 mois : une bonne préparation pour un voyage vers Mars."
+   },
+   "en": {
+    "question": "What is the record for the longest single stay in space, held by Valeri Polyakov?",
+    "unite": "days",
+    "explication": "437 days aboard the Mir station (1994–1995), more than 14 months: good practice for a trip to Mars."
+   },
+   "source": "https://en.wikipedia.org/wiki/Valeri_Polyakov"
+  },
+  {
+   "id": "jc0158",
+   "reponse": 200,
+   "min": 0.01,
+   "max": 100000,
+   "echelle": "log",
+   "decimales": 0,
+   "famille": "ai_software",
+   "difficulte": 2,
+   "fr": {
+    "question": "Combien de positions d'échecs l'ordinateur Deep Blue évaluait-il par seconde ?",
+    "unite": "millions",
+    "explication": "200 millions par seconde : Deep Blue a battu le champion du monde Garry Kasparov 3,5 à 2,5 en 1997."
+   },
+   "en": {
+    "question": "How many chess positions could the Deep Blue computer evaluate per second?",
+    "unite": "million",
+    "explication": "200 million a second: Deep Blue beat world champion Garry Kasparov 3.5 to 2.5 in 1997."
+   },
+   "source": "https://en.wikipedia.org/wiki/Deep_Blue_(chess_computer)"
+  },
+  {
+   "id": "jc0159",
+   "reponse": 160,
+   "min": 0,
+   "max": 600,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "mobility",
+   "difficulte": 2,
+   "fr": {
+    "question": "Combien de minutes le Titanic a-t-il mis à couler après avoir heurté l'iceberg ?",
+    "unite": "minutes",
+    "explication": "Environ 2 h 40, soit 160 minutes. Il n'avait que 20 canots pour 2 208 personnes : environ 1 500 ont péri."
+   },
+   "en": {
+    "question": "How many minutes did the Titanic take to sink after hitting the iceberg?",
+    "unite": "minutes",
+    "explication": "About 2 h 40 min, i.e. 160 minutes. It carried only 20 lifeboats for 2,208 people: about 1,500 died."
+   },
+   "source": "https://en.wikipedia.org/wiki/Titanic"
+  },
+  {
+   "id": "jc0160",
+   "reponse": 36.5,
+   "min": 0,
+   "max": 50,
+   "echelle": "lin",
+   "decimales": 1,
+   "famille": "aerospace",
+   "difficulte": 2,
+   "fr": {
+    "question": "Combien de minutes a duré la première traversée de la Manche en avion par Louis Blériot (1909) ?",
+    "unite": "minutes",
+    "explication": "36,5 minutes, le 25 juillet 1909, de Calais à Douvres, avec un moteur de 25 chevaux."
+   },
+   "en": {
+    "question": "How many minutes did Louis Blériot's first flight across the Channel (1909) take?",
+    "unite": "minutes",
+    "explication": "36.5 minutes, on 25 July 1909, from Calais to Dover, with a 25-horsepower engine."
+   },
+   "source": "https://en.wikipedia.org/wiki/Bl%C3%A9riot_XI"
+  },
+  {
+   "id": "jc0161",
+   "reponse": 57,
+   "min": 0,
+   "max": 200,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "mobility",
+   "difficulte": 2,
+   "fr": {
+    "question": "Quelle est la longueur du tunnel ferroviaire de base du Saint-Gothard (Suisse), le plus long du monde ?",
+    "unite": "km",
+    "explication": "57,1 km, ouvert en 2016 ; il passe jusqu'à 2 450 m sous la montagne."
+   },
+   "en": {
+    "question": "How long is the Gotthard Base Tunnel (Switzerland), the world's longest railway tunnel?",
+    "unite": "km",
+    "explication": "57.1 km, opened in 2016; it runs up to 2,450 m below the mountain."
+   },
+   "source": "https://en.wikipedia.org/wiki/Gotthard_Base_Tunnel"
+  },
+  {
+   "id": "jc0162",
+   "reponse": 11,
+   "min": 0.01,
+   "max": 1000,
+   "echelle": "log",
+   "decimales": 0,
+   "famille": "physics",
+   "difficulte": 3,
+   "fr": {
+    "question": "À masse égale, l'essence contient combien de fois plus d'énergie que le TNT ?",
+    "unite": "fois",
+    "explication": "Environ 11 fois (46,4 MJ/kg contre 4,2) : un explosif libère son énergie très vite, mais n'en contient pas tant."
+   },
+   "en": {
+    "question": "Mass for mass, how many times more energy does petrol contain than TNT?",
+    "unite": "times",
+    "explication": "About 11 times (46.4 MJ/kg versus 4.2): an explosive releases its energy very fast, but does not hold that much."
+   },
+   "source": "https://en.wikipedia.org/wiki/Energy_density"
+  },
+  {
+   "id": "jc0163",
+   "reponse": 300,
+   "min": 0,
+   "max": 400,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "health",
+   "difficulte": 1,
+   "fr": {
+    "question": "Combien pèse le cœur d'un adulte ?",
+    "unite": "g",
+    "explication": "Entre 250 et 350 g, à peu près la taille d'un poing fermé."
+   },
+   "en": {
+    "question": "How much does an adult heart weigh?",
+    "unite": "g",
+    "explication": "Between 250 and 350 g, about the size of a clenched fist."
+   },
+   "source": "https://en.wikipedia.org/wiki/Heart"
+  },
+  {
+   "id": "jc0164",
+   "reponse": 853,
+   "min": 0,
+   "max": 2000,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "aerospace",
+   "difficulte": 1,
+   "fr": {
+    "question": "Combien de passagers au maximum un Airbus A380 est-il autorisé à transporter ?",
+    "unite": "passagers",
+    "explication": "853 passagers ; 254 exemplaires ont été construits entre 2005 et 2021."
+   },
+   "en": {
+    "question": "What is the maximum number of passengers an Airbus A380 is certified to carry?",
+    "unite": "passengers",
+    "explication": "853 passengers; 254 were built between 2005 and 2021."
+   },
+   "source": "https://en.wikipedia.org/wiki/Airbus_A380"
+  },
+  {
+   "id": "jc0165",
+   "reponse": 500,
+   "min": 0.1,
+   "max": 100000,
+   "echelle": "log",
+   "decimales": 0,
+   "famille": "ai_software",
+   "difficulte": 2,
+   "fr": {
+    "question": "En 2019, combien d'heures de vidéo étaient mises en ligne sur YouTube chaque minute ?",
+    "unite": "heures",
+    "explication": "Plus de 500 heures par minute, soit 30 000 heures de vidéo chaque heure. La première vidéo date du 23 avril 2005."
+   },
+   "en": {
+    "question": "In 2019, how many hours of video were uploaded to YouTube every minute?",
+    "unite": "hours",
+    "explication": "Over 500 hours a minute, or 30,000 hours of video every hour. The first video dates from 23 April 2005."
+   },
+   "source": "https://en.wikipedia.org/wiki/YouTube"
+  },
+  {
+   "id": "jc0166",
+   "reponse": 20,
+   "min": 0,
+   "max": 100,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "health",
+   "difficulte": 2,
+   "fr": {
+    "question": "Quelle part de l'énergie du corps le cerveau consomme-t-il ?",
+    "unite": "%",
+    "explication": "Jusqu'à 20 %, pour à peine 2 % du poids du corps : c'est l'organe le plus gourmand."
+   },
+   "en": {
+    "question": "What share of the body's energy does the brain use?",
+    "unite": "%",
+    "explication": "Up to 20%, for barely 2% of body weight: it is the hungriest organ."
+   },
+   "source": "https://en.wikipedia.org/wiki/Human_brain"
+  },
+  {
+   "id": "jc0167",
+   "reponse": 16,
+   "min": 0,
+   "max": 25,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "other",
+   "difficulte": 1,
+   "fr": {
+    "question": "Combien de feuilles A4 faut-il pour couvrir exactement 1 m² ?",
+    "unite": "feuilles",
+    "explication": "16 : le format A0 mesure exactement 1 m², et chaque format suivant est la moitié du précédent (A4 = 210 × 297 mm)."
+   },
+   "en": {
+    "question": "How many A4 sheets does it take to cover exactly 1 m²?",
+    "unite": "sheets",
+    "explication": "16: the A0 size is exactly 1 m², and each next size is half the previous one (A4 = 210 × 297 mm)."
+   },
+   "source": "https://en.wikipedia.org/wiki/Paper_size"
+  },
+  {
+   "id": "jc0168",
+   "reponse": 2.72,
+   "min": 1,
+   "max": 4,
+   "echelle": "lin",
+   "decimales": 2,
+   "famille": "health",
+   "difficulte": 1,
+   "fr": {
+    "question": "Combien mesurait l'homme le plus grand jamais mesuré, Robert Wadlow ?",
+    "unite": "m",
+    "explication": "2,72 m : Robert Wadlow (1918–1940) est mort à 22 ans."
+   },
+   "en": {
+    "question": "How tall was the tallest man ever measured, Robert Wadlow?",
+    "unite": "m",
+    "explication": "2.72 m: Robert Wadlow (1918–1940) died aged 22."
+   },
+   "source": "https://en.wikipedia.org/wiki/Robert_Wadlow"
+  },
+  {
+   "id": "jc0169",
+   "reponse": 1674,
+   "min": 0,
+   "max": 5000,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "earth",
+   "difficulte": 2,
+   "fr": {
+    "question": "À l'équateur, à quelle vitesse le sol tourne-t-il avec la rotation de la Terre ?",
+    "unite": "km/h",
+    "explication": "Environ 1 674 km/h, plus vite qu'un avion de ligne ; aux pôles, presque rien."
+   },
+   "en": {
+    "question": "At the equator, how fast does the ground move as the Earth spins?",
+    "unite": "km/h",
+    "explication": "About 1,674 km/h, faster than an airliner; at the poles, almost nothing."
+   },
+   "source": "https://en.wikipedia.org/wiki/Earth"
+  },
+  {
+   "id": "jc0170",
+   "reponse": 33.5,
+   "min": 0,
+   "max": 50,
+   "echelle": "lin",
+   "decimales": 1,
+   "famille": "aerospace",
+   "difficulte": 2,
+   "fr": {
+    "question": "Combien d'heures a duré la première traversée de l'Atlantique en solitaire et sans escale, par Charles Lindbergh (1927) ?",
+    "unite": "heures",
+    "explication": "33 h 30 min, les 20 et 21 mai 1927, sur environ 5 800 km de New York à Paris."
+   },
+   "en": {
+    "question": "How many hours did Charles Lindbergh's first solo non-stop flight across the Atlantic (1927) take?",
+    "unite": "hours",
+    "explication": "33 h 30 min, on 20–21 May 1927, over about 5,800 km from New York to Paris."
+   },
+   "source": "https://en.wikipedia.org/wiki/Spirit_of_St._Louis"
+  },
+  {
+   "id": "jc0171",
+   "reponse": 21.7,
+   "min": 0,
+   "max": 150,
+   "echelle": "lin",
+   "decimales": 1,
+   "famille": "physics",
+   "difficulte": 3,
+   "fr": {
+    "question": "Tout l'or existant en surface (environ 201 000 tonnes en 2020) formerait un cube de quel côté ?",
+    "unite": "m",
+    "explication": "Environ 21,7 m de côté, à peine plus haut qu'un immeuble de 7 étages."
+   },
+   "en": {
+    "question": "All the gold above ground (about 201,000 tonnes in 2020) would form a cube with what side length?",
+    "unite": "m",
+    "explication": "About 21.7 m per side, barely taller than a 7-storey building."
+   },
+   "source": "https://en.wikipedia.org/wiki/Gold"
+  },
+  {
+   "id": "jc0172",
+   "reponse": 45,
+   "min": 0,
+   "max": 60,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "life",
+   "difficulte": 1,
+   "fr": {
+    "question": "Combien mesure la langue d'une girafe ?",
+    "unite": "cm",
+    "explication": "Environ 45 cm, de quoi attraper les feuilles entre les épines."
+   },
+   "en": {
+    "question": "How long is a giraffe's tongue?",
+    "unite": "cm",
+    "explication": "About 45 cm, long enough to reach leaves between the thorns."
+   },
+   "source": "https://en.wikipedia.org/wiki/Giraffe"
+  },
+  {
+   "id": "jc0173",
+   "reponse": 43,
+   "min": 0.001,
+   "max": 10000,
+   "echelle": "log",
+   "decimales": 0,
+   "famille": "other",
+   "difficulte": 3,
+   "fr": {
+    "question": "Combien de combinaisons différentes possède un Rubik's Cube ?",
+    "unite": "milliards de milliards",
+    "explication": "43 252 003 274 489 856 000, environ 43 milliards de milliards… et pourtant, on peut toujours le résoudre en 20 mouvements au plus."
+   },
+   "en": {
+    "question": "How many different combinations does a Rubik's Cube have?",
+    "unite": "quintillion",
+    "explication": "43,252,003,274,489,856,000, about 43 quintillion… yet it can always be solved in 20 moves or fewer."
+   },
+   "source": "https://en.wikipedia.org/wiki/Rubik%27s_Cube"
+  },
+  {
+   "id": "jc0174",
+   "reponse": 2400,
+   "min": 0.1,
+   "max": 100000,
+   "echelle": "log",
+   "decimales": 0,
+   "famille": "health",
+   "difficulte": 3,
+   "fr": {
+    "question": "Mises bout à bout, les voies aériennes des poumons mesureraient combien de kilomètres ?",
+    "unite": "km",
+    "explication": "Environ 2 400 km, presque la distance Paris–Moscou."
+   },
+   "en": {
+    "question": "Laid end to end, how many kilometres long would the airways of the lungs be?",
+    "unite": "km",
+    "explication": "About 2,400 km, almost the distance from Paris to Moscow."
+   },
+   "source": "https://en.wikipedia.org/wiki/Lung"
+  },
+  {
+   "id": "jc0175",
+   "reponse": 91,
+   "min": 0.1,
+   "max": 1000,
+   "echelle": "log",
+   "decimales": 0,
+   "famille": "life",
+   "difficulte": 2,
+   "fr": {
+    "question": "Combien de centimètres certains bambous peuvent-ils pousser en 24 heures ?",
+    "unite": "cm",
+    "explication": "Jusqu'à 91 cm en un jour, près de 4 cm par heure : on pourrait presque le voir grandir."
+   },
+   "en": {
+    "question": "How many centimetres can some bamboos grow in 24 hours?",
+    "unite": "cm",
+    "explication": "Up to 91 cm in a day, almost 4 cm an hour: you could nearly watch it grow."
+   },
+   "source": "https://en.wikipedia.org/wiki/Bamboo"
+  },
+  {
+   "id": "jc0176",
+   "reponse": 1825,
+   "min": 1,
+   "max": 100000,
+   "echelle": "log",
+   "decimales": 0,
+   "famille": "earth",
+   "difficulte": 3,
+   "fr": {
+    "question": "Quel est le record de pluie tombée en 24 heures, détenu par La Réunion (Cilaos, 1966) ?",
+    "unite": "mm",
+    "explication": "1 825 mm les 7 et 8 janvier 1966 : près de trois ans de pluie parisienne en une journée."
+   },
+   "en": {
+    "question": "What is the record rainfall in 24 hours, held by Réunion Island (Cilaos, 1966)?",
+    "unite": "mm",
+    "explication": "1,825 mm on 7–8 January 1966: nearly three years of Paris rainfall in a single day."
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_weather_records"
+  },
+  {
+   "id": "jc0177",
+   "reponse": 27,
+   "min": 0,
+   "max": 100,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "physics",
+   "difficulte": 2,
+   "fr": {
+    "question": "Combien de « secondes intercalaires » ont été ajoutées aux horloges mondiales depuis 1972 ?",
+    "unite": "secondes",
+    "explication": "27, la dernière le 31 décembre 2016, pour suivre la rotation irrégulière de la Terre."
+   },
+   "en": {
+    "question": "How many “leap seconds” have been added to the world's clocks since 1972?",
+    "unite": "seconds",
+    "explication": "27, the last on 31 December 2016, to keep up with the Earth's irregular rotation."
+   },
+   "source": "https://en.wikipedia.org/wiki/Leap_second"
+  },
+  {
+   "id": "jc0178",
+   "reponse": 1969,
+   "min": 1900,
+   "max": 2020,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "space",
+   "difficulte": 1,
+   "fr": {
+    "question": "En quelle année l'être humain a-t-il marché pour la première fois sur la Lune ?",
+    "unite": "",
+    "explication": "En 1969 : Apollo 11 se pose le 20 juillet et les astronautes restent 2 h 31 dehors."
+   },
+   "en": {
+    "question": "In what year did humans first walk on the Moon?",
+    "unite": "",
+    "explication": "In 1969: Apollo 11 landed on 20 July and the astronauts spent 2 h 31 outside."
+   },
+   "source": "https://en.wikipedia.org/wiki/Apollo_11"
+  },
+  {
+   "id": "jc0179",
+   "reponse": 20,
+   "min": 0.001,
+   "max": 10000,
+   "echelle": "log",
+   "decimales": 0,
+   "famille": "life",
+   "difficulte": 3,
+   "fr": {
+    "question": "Combien de fourmis vivent sur Terre (estimation de 2022) ?",
+    "unite": "millions de milliards",
+    "explication": "Environ 20 millions de milliards selon une estimation prudente, soit environ 2,5 millions de fourmis par humain."
+   },
+   "en": {
+    "question": "How many ants live on Earth (2022 estimate)?",
+    "unite": "quadrillion",
+    "explication": "About 20 quadrillion according to a cautious estimate, or roughly 2.5 million ants per human."
+   },
+   "source": "https://en.wikipedia.org/wiki/Ant"
+  },
+  {
+   "id": "jc0180",
+   "reponse": 12,
+   "min": 0,
+   "max": 20,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "space",
+   "difficulte": 1,
+   "fr": {
+    "question": "Combien de personnes ont marché sur la Lune ?",
+    "unite": "personnes",
+    "explication": "12 astronautes, tous américains, lors de six missions Apollo entre 1969 et 1972."
+   },
+   "en": {
+    "question": "How many people have walked on the Moon?",
+    "unite": "people",
+    "explication": "12 astronauts, all American, during six Apollo missions between 1969 and 1972."
+   },
+   "source": "https://en.wikipedia.org/wiki/Moon"
+  },
+  {
+   "id": "jc0181",
+   "reponse": 3,
+   "min": 0,
+   "max": 10,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "life",
+   "difficulte": 1,
+   "fr": {
+    "question": "Combien de cœurs possède une pieuvre ?",
+    "unite": "cœurs",
+    "explication": "3 : un cœur principal et deux cœurs qui pompent le sang vers les branchies."
+   },
+   "en": {
+    "question": "How many hearts does an octopus have?",
+    "unite": "hearts",
+    "explication": "3: one main heart and two hearts that pump blood to the gills."
+   },
+   "source": "https://en.wikipedia.org/wiki/Octopus"
+  },
+  {
+   "id": "jc0182",
+   "reponse": 21,
+   "min": 0,
+   "max": 30,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "computing",
+   "difficulte": 1,
+   "fr": {
+    "question": "Combien de bitcoins existeront au maximum ?",
+    "unite": "millions",
+    "explication": "21 millions, pas un de plus : la récompense des « mineurs » est divisée par deux tous les 210 000 blocs."
+   },
+   "en": {
+    "question": "What is the maximum number of bitcoins that will ever exist?",
+    "unite": "million",
+    "explication": "21 million, not one more: the miners' reward is halved every 210,000 blocks."
+   },
+   "source": "https://en.wikipedia.org/wiki/Bitcoin"
+  },
+  {
+   "id": "jc0183",
+   "reponse": 150,
+   "min": 1,
+   "max": 5000,
+   "echelle": "log",
+   "decimales": 0,
+   "famille": "life",
+   "difficulte": 2,
+   "fr": {
+    "question": "Combien de kilos de nourriture un éléphant d'Afrique mange-t-il par jour ?",
+    "unite": "kg",
+    "explication": "Jusqu'à environ 150 kg de végétaux par jour, et il boit environ 230 litres d'eau : de quoi remplir une baignoire et demie."
+   },
+   "en": {
+    "question": "How many kilograms of food does an African elephant eat per day?",
+    "unite": "kg",
+    "explication": "Up to about 150 kg of plants a day, and it drinks around 230 litres of water: enough to fill one and a half bathtubs."
+   },
+   "source": "https://en.wikipedia.org/wiki/African_bush_elephant"
+  },
+  {
+   "id": "jc0184",
+   "reponse": 343,
+   "min": 0,
+   "max": 1000,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "tech_other",
+   "difficulte": 2,
+   "fr": {
+    "question": "Quelle est la hauteur de la plus haute pile du viaduc de Millau ?",
+    "unite": "m",
+    "explication": "343 m : le viaduc de Millau (2004) dépasse la tour Eiffel."
+   },
+   "en": {
+    "question": "How tall is the highest pier of the Millau Viaduct?",
+    "unite": "m",
+    "explication": "343 m: the Millau Viaduct (2004) is taller than the Eiffel Tower."
+   },
+   "source": "https://en.wikipedia.org/wiki/Millau_Viaduct"
+  },
+  {
+   "id": "jc0185",
+   "reponse": 41.4,
+   "min": 0,
+   "max": 60,
+   "echelle": "lin",
+   "decimales": 1,
+   "famille": "aerospace",
+   "difficulte": 3,
+   "fr": {
+    "question": "De quelle altitude Alan Eustace a-t-il sauté en parachute en 2014, un record ?",
+    "unite": "km",
+    "explication": "41,4 km, le 24 octobre 2014 : il a dépassé 1 300 km/h pendant une chute libre de 4 min 27 s."
+   },
+   "en": {
+    "question": "From what altitude did Alan Eustace make his record parachute jump in 2014?",
+    "unite": "km",
+    "explication": "41.4 km, on 24 October 2014: he passed 1,300 km/h during a 4 min 27 s free fall."
+   },
+   "source": "https://en.wikipedia.org/wiki/Alan_Eustace"
+  },
+  {
+   "id": "jc0186",
+   "reponse": 120,
+   "min": -100,
+   "max": 400,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "space",
+   "difficulte": 2,
+   "fr": {
+    "question": "Quelle température peut atteindre le sol de la Lune en plein soleil ?",
+    "unite": "°C",
+    "explication": "Jusqu'à 120 °C, et −171 °C la nuit : sans atmosphère, rien ne retient la chaleur."
+   },
+   "en": {
+    "question": "How hot can the Moon's surface get in full sunlight?",
+    "unite": "°C",
+    "explication": "Up to 120 °C, and −171 °C at night: with no atmosphere, nothing holds the heat in."
+   },
+   "source": "https://en.wikipedia.org/wiki/Moon"
+  },
+  {
+   "id": "jc0187",
+   "reponse": 2048,
+   "min": 10,
+   "max": 100000000,
+   "echelle": "log",
+   "decimales": 0,
+   "famille": "aerospace",
+   "difficulte": 3,
+   "fr": {
+    "question": "Combien de « mots » de mémoire vive avait l'ordinateur de bord des missions Apollo ?",
+    "unite": "mots de 16 bits",
+    "explication": "2 048 mots, soit environ 4 Ko : des millions de fois moins qu'un smartphone. L'ordinateur pesait 32 kg."
+   },
+   "en": {
+    "question": "How many “words” of RAM did the Apollo missions' onboard computer have?",
+    "unite": "16-bit words",
+    "explication": "2,048 words, about 4 KB: millions of times less than a smartphone. The computer weighed 32 kg."
+   },
+   "source": "https://en.wikipedia.org/wiki/Apollo_Guidance_Computer"
+  },
+  {
+   "id": "jc0188",
+   "reponse": 1.02,
+   "min": 0.001,
+   "max": 100,
+   "echelle": "log",
+   "decimales": 2,
+   "famille": "earth",
+   "difficulte": 2,
+   "fr": {
+    "question": "Combien pesait le plus gros grêlon officiellement pesé ?",
+    "unite": "kg",
+    "explication": "1,02 kg, tombé au Bangladesh le 14 avril 1986 : le poids d'une bouteille d'eau d'un litre."
+   },
+   "en": {
+    "question": "How much did the heaviest officially weighed hailstone weigh?",
+    "unite": "kg",
+    "explication": "1.02 kg, which fell in Bangladesh on 14 April 1986: the weight of a one-litre bottle of water."
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_weather_records"
+  },
+  {
+   "id": "jc0189",
+   "reponse": 230,
+   "min": 0,
+   "max": 1000,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "energy_home",
+   "difficulte": 1,
+   "fr": {
+    "question": "Quelle est la tension des prises électriques en France ?",
+    "unite": "V",
+    "explication": "230 V (à 50 Hz) ; aux États-Unis, c'est 120 V (à 60 Hz)."
+   },
+   "en": {
+    "question": "What is the voltage of household sockets in France?",
+    "unite": "V",
+    "explication": "230 V (at 50 Hz); in the United States it is 120 V (at 60 Hz)."
+   },
+   "source": "https://en.wikipedia.org/wiki/Mains_electricity_by_country"
+  },
+  {
+   "id": "jc0190",
+   "reponse": 634000,
+   "min": 100,
+   "max": 100000000,
+   "echelle": "log",
+   "decimales": 0,
+   "famille": "health",
+   "difficulte": 2,
+   "fr": {
+    "question": "Selon l'OMS, combien de personnes sont mortes du paludisme dans le monde en 2025 ?",
+    "unite": "décès",
+    "explication": "Environ 634 000 (pour 287 millions de cas), dont 95 % en Afrique, surtout des enfants de moins de 5 ans."
+   },
+   "en": {
+    "question": "According to the WHO, how many people died of malaria worldwide in 2025?",
+    "unite": "deaths",
+    "explication": "About 634,000 (out of 287 million cases), 95% of them in Africa, mostly children under 5."
+   },
+   "source": "https://www.who.int/news-room/fact-sheets/detail/malaria"
+  },
+  {
+   "id": "jc0191",
+   "reponse": 90,
+   "min": 40,
+   "max": 100,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "earth",
+   "difficulte": 1,
+   "fr": {
+    "question": "Quel pourcentage du volume d'un iceberg se trouve sous l'eau ?",
+    "unite": "%",
+    "explication": "Environ 90 % : seul un dixième dépasse, d'où l'expression « la partie émergée de l'iceberg »."
+   },
+   "en": {
+    "question": "What percentage of an iceberg's volume lies under water?",
+    "unite": "%",
+    "explication": "About 90%: only a tenth sticks out, hence the phrase “the tip of the iceberg”."
+   },
+   "source": "https://en.wikipedia.org/wiki/Iceberg"
+  },
+  {
+   "id": "jc0192",
+   "reponse": 0.69,
+   "min": 0.05,
+   "max": 50,
+   "echelle": "log",
+   "decimales": 2,
+   "famille": "space",
+   "difficulte": 3,
+   "fr": {
+    "question": "Quelle est la densité moyenne de Saturne (eau = 1) ?",
+    "unite": "",
+    "explication": "Environ 0,69 : moins que l'eau ! Dans une baignoire assez grande, Saturne flotterait."
+   },
+   "en": {
+    "question": "What is Saturn's average density (water = 1)?",
+    "unite": "",
+    "explication": "About 0.69: less than water! In a big enough bathtub, Saturn would float."
+   },
+   "source": "https://en.wikipedia.org/wiki/Saturn"
+  },
+  {
+   "id": "jc0193",
+   "reponse": 29.8,
+   "min": -50,
+   "max": 150,
+   "echelle": "lin",
+   "decimales": 1,
+   "famille": "physics",
+   "difficulte": 2,
+   "fr": {
+    "question": "À quelle température fond le gallium, un métal ?",
+    "unite": "°C",
+    "explication": "Environ 29,8 °C : il fond dans le creux de la main."
+   },
+   "en": {
+    "question": "At what temperature does gallium, a metal, melt?",
+    "unite": "°C",
+    "explication": "About 29.8 °C: it melts in the palm of your hand."
+   },
+   "source": "https://en.wikipedia.org/wiki/Gallium"
+  },
+  {
+   "id": "jc0194",
+   "reponse": 3.75,
+   "min": 0.0001,
+   "max": 1000,
+   "echelle": "log",
+   "decimales": 2,
+   "famille": "computing",
+   "difficulte": 2,
+   "fr": {
+    "question": "Quelle était la capacité du premier disque dur, l'IBM 350 (1956) ?",
+    "unite": "Mo",
+    "explication": "3,75 Mo, à peine une photo de smartphone, dans une armoire d'environ une tonne contenant 52 disques de 61 cm."
+   },
+   "en": {
+    "question": "What was the capacity of the first hard drive, the IBM 350 (1956)?",
+    "unite": "MB",
+    "explication": "3.75 MB, barely one smartphone photo, in a cabinet weighing about a tonne holding 52 disks 61 cm across."
+   },
+   "source": "https://en.wikipedia.org/wiki/IBM_350"
+  },
+  {
+   "id": "jc0195",
+   "reponse": 0.53,
+   "min": 0.01,
+   "max": 10,
+   "echelle": "log",
+   "decimales": 2,
+   "famille": "physics",
+   "difficulte": 3,
+   "fr": {
+    "question": "Quelle est la densité du lithium, le métal des batteries (eau = 1) ?",
+    "unite": "",
+    "explication": "Environ 0,53 : c'est le métal le plus léger, il flotterait sur l'eau… s'il ne réagissait pas violemment avec elle."
+   },
+   "en": {
+    "question": "What is the density of lithium, the battery metal (water = 1)?",
+    "unite": "",
+    "explication": "About 0.53: it is the lightest metal and would float on water… if it didn't react violently with it."
+   },
+   "source": "https://en.wikipedia.org/wiki/Lithium"
+  },
+  {
+   "id": "jc0196",
+   "reponse": 83.6,
+   "min": 0,
+   "max": 100,
+   "echelle": "lin",
+   "decimales": 1,
+   "famille": "space",
+   "difficulte": 2,
+   "fr": {
+    "question": "Quelle était la masse de Spoutnik 1, le premier satellite artificiel (1957) ?",
+    "unite": "kg",
+    "explication": "83,6 kg, une boule de 58 cm de diamètre : son « bip-bip » a été capté dans le monde entier pendant 22 jours."
+   },
+   "en": {
+    "question": "What was the mass of Sputnik 1, the first artificial satellite (1957)?",
+    "unite": "kg",
+    "explication": "83.6 kg, a 58 cm sphere: its “beep-beep” was picked up all over the world for 22 days."
+   },
+   "source": "https://en.wikipedia.org/wiki/Sputnik_1"
+  },
+  {
+   "id": "jc0197",
+   "reponse": 104,
+   "min": 0,
+   "max": 300,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "life",
+   "difficulte": 1,
+   "fr": {
+    "question": "Quelle est la vitesse maximale mesurée d'un guépard ?",
+    "unite": "km/h",
+    "explication": "104 km/h, la plus grande vitesse mesurée de façon fiable ; il passe de 0 à 97 km/h en moins de 3 secondes."
+   },
+   "en": {
+    "question": "What is the highest measured speed of a cheetah?",
+    "unite": "km/h",
+    "explication": "104 km/h, the highest reliably measured speed; it goes from 0 to 97 km/h in under 3 seconds."
+   },
+   "source": "https://en.wikipedia.org/wiki/Cheetah"
+  },
+  {
+   "id": "jc0198",
+   "reponse": 333000,
+   "min": 100,
+   "max": 10000000,
+   "echelle": "log",
+   "decimales": 0,
+   "famille": "space",
+   "difficulte": 3,
+   "fr": {
+    "question": "Combien de fois le Soleil est-il plus massif que la Terre ?",
+    "unite": "fois",
+    "explication": "Environ 333 000 fois : à lui seul, le Soleil contient 99,86 % de la masse du Système solaire."
+   },
+   "en": {
+    "question": "How many times more massive than the Earth is the Sun?",
+    "unite": "times",
+    "explication": "About 333,000 times: the Sun alone holds 99.86% of the mass of the Solar System."
+   },
+   "source": "https://en.wikipedia.org/wiki/Sun"
+  },
+  {
+   "id": "jc0199",
+   "reponse": 2.45,
+   "min": 1,
+   "max": 3.5,
+   "echelle": "lin",
+   "decimales": 2,
+   "famille": "other",
+   "difficulte": 1,
+   "fr": {
+    "question": "Quel est le record du monde de saut en hauteur masculin ?",
+    "unite": "m",
+    "explication": "2,45 m, par Javier Sotomayor le 27 juillet 1993 : un record jamais battu depuis."
+   },
+   "en": {
+    "question": "What is the men's high jump world record?",
+    "unite": "m",
+    "explication": "2.45 m, by Javier Sotomayor on 27 July 1993: never beaten since."
+   },
+   "source": "https://en.wikipedia.org/wiki/Men%27s_high_jump_world_record_progression"
+  },
+  {
+   "id": "jc0200",
+   "reponse": 165,
+   "min": 0,
+   "max": 250,
+   "echelle": "lin",
+   "decimales": 0,
+   "famille": "earth",
+   "difficulte": 2,
+   "fr": {
+    "question": "Quelle est la superficie de l'océan Pacifique ?",
+    "unite": "millions de km²",
+    "explication": "Environ 165 millions de km², plus que toutes les terres émergées réunies (149 millions)."
+   },
+   "en": {
+    "question": "What is the area of the Pacific Ocean?",
+    "unite": "million km²",
+    "explication": "About 165 million km², more than all the land on Earth put together (149 million)."
+   },
+   "source": "https://en.wikipedia.org/wiki/Pacific_Ocean"
   }
  ]
 }
