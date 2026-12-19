@@ -346,7 +346,7 @@ private class DessinWidgets(private val ctx: Context, private val type: String, 
         val nouveauJour = !duJour || n == 0
         val fini = !nouveauJour && lues >= n
         val compte = if (nouveauJour) "0/3" else "$lues/$n"
-        v.entete(c, texte("trois", ctx.getString(R.string.nw_nom_trois)), if (taille == "petit") null else compte, if (taille == "petit") 0 else serie())
+        v.entete(c, texte("trois", ctx.getString(R.string.nw_nom_trois)), if (taille == "moyen") compte else null, if (taille == "petit") 0 else serie())
         v.setOnClickPendingIntent(R.id.racine, if (ouvrirAccueil) lien("accueil") else lien("trois/${prochaine ?: 0}"))
         // Barre de progression en 3 segments.
         val segments = listOf(R.id.seg1, R.id.seg2, R.id.seg3)
@@ -410,13 +410,14 @@ private class DessinWidgets(private val ctx: Context, private val type: String, 
         v.entete(c, texte("jeu", ctx.getString(R.string.nw_nom_jeu)), null, if (taille == "grand") 0 else s)
         v.setOnClickPendingIntent(R.id.racine, lien(if (ouvrirAccueil) "accueil" else if (quels == "quiz") "jeu/1" else if (quels == "chiffre" || !chiffreFait) "jeu/0" else "jeu/1"))
         val tuiles = listOf(
-            arrayOf("chiffre", R.id.t1, R.id.t1_icone, R.id.t1_nom, R.id.t1_etat, R.id.t1_carte),
-            arrayOf("quiz", R.id.t2, R.id.t2_icone, R.id.t2_nom, R.id.t2_etat, R.id.t2_carte),
+            Pair("chiffre", intArrayOf(R.id.t1, R.id.t1_icone, R.id.t1_nom, R.id.t1_etat, R.id.t1_carte)),
+            Pair("quiz", intArrayOf(R.id.t2, R.id.t2_icone, R.id.t2_nom, R.id.t2_etat, R.id.t2_carte)),
         )
         for ((i, tu) in tuiles.withIndex()) {
-            val jeu = tu[0] as String
+            val jeu = tu.first
+            val ids = tu.second
             val montree = quels == "les_deux" || quels == jeu
-            v.visible(tu[1] as Int, montree)
+            v.visible(ids[0], montree)
             if (!montree) continue
             val fait = if (jeu == "chiffre") chiffreFait else quizFait
             val etat = when {
@@ -425,12 +426,12 @@ private class DessinWidgets(private val ctx: Context, private val type: String, 
                 j.optBoolean("quiz_juste") -> texte("juste")
                 else -> texte("faux")
             }
-            v.teinte(tu[5] as Int, c.carte)
-            v.setInt(tu[2] as Int, "setColorFilter", if (fait) c.vert else c.orange)
-            v.setImageViewResource(tu[2] as Int, if (fait) R.drawable.nw_coche else if (jeu == "chiffre") R.drawable.nw_regle else R.drawable.nw_quiz)
-            v.texte(tu[3] as Int, texte(jeu), 13f, c.texte)
-            v.texte(tu[4] as Int, etat, 12f, if (fait) c.vert else c.orange)
-            v.setOnClickPendingIntent(tu[1] as Int, lien(if (ouvrirAccueil) "accueil" else "jeu/$i"))
+            v.teinte(ids[4], c.carte)
+            v.setInt(ids[1], "setColorFilter", if (fait) c.vert else c.orange)
+            v.setImageViewResource(ids[1], if (fait) R.drawable.nw_coche else if (jeu == "chiffre") R.drawable.nw_regle else R.drawable.nw_quiz)
+            v.texte(ids[2], texte(jeu), if (taille == "petit") 12.5f else 13f, c.texte)
+            v.texte(ids[3], etat, 12f, if (fait) c.vert else c.orange)
+            v.setOnClickPendingIntent(ids[0], lien(if (ouvrirAccueil) "accueil" else "jeu/$i"))
         }
         if (taille == "grand") {
             // Question du Juste Chiffre du jour (jamais la réponse) et série en bas.

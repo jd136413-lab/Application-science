@@ -23,6 +23,7 @@ import 'fidelite/rendez_vous.dart';
 import 'fidelite/jeux/ecran_jeux.dart' show ouvrirJeux;
 import 'fidelite/parcours.dart' show ouvrirDepuisBandeau;
 import 'fidelite/trois_du_jour.dart' show ouvrirJeuDuJour;
+import 'fidelite/widgets_accueil.dart' show widgetsAccueil;
 import 'etat.dart';
 import 'fils.dart';
 import 'langues.dart';
@@ -90,6 +91,7 @@ class _AppNovaStemState extends State<AppNovaStem> {
     stat('ouverture', valeur: etat.langue); // statistiques anonymes
     unawaited(statsActivite()); // utilisateurs par langue (une fois par jour et par mois)
     unawaited(statsFidelite()); // revient-on à J1, J7, J30 ?
+    unawaited(widgetsAccueil.demarrer()); // widgets de l'écran d'accueil : à jour à chaque ouverture (19/12)
     // App restée ouverte en arrière-plan plusieurs jours : comptée aussi à son retour.
     // Retour dans l'app après un moment : nouvelles avancées téléchargées sans tirer la liste.
     _cycle ??= AppLifecycleListener(onResume: () {
@@ -97,6 +99,7 @@ class _AppNovaStemState extends State<AppNovaStem> {
       unawaited(statsFidelite());
       unawaited(rendezVous.reprogrammer()); // rendez-vous : aujourd'hui sauté, 7 jours devant
       filsAvancees.rafraichirSiAncien();
+      widgetsAccueil.planifier(); // widgets de l'écran d'accueil remis à jour au retour dans l'appli
     });
     unawaited(limiterImages()); // images gardées : 100 Mo au plus
     unawaited(etat.verifierDemandeAvis());

@@ -39,6 +39,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/jeux/   # questions du « jeu du jour » (Juste Chiffre, Ce jour-là), 18/12/2026
+    - assets/icone/icone.png   # logo dans l'aperçu des widgets de l'écran d'accueil (19/12/2026)
 
 # ---------------------------------------------------------------------------
 # Phase 8 — icône et écran de démarrage (générés à chaque compilation)

@@ -1,0 +1,1032 @@
+# Traductions des widgets de l'écran d'accueil Android (19/12/2026) : écran de réglages des widgets
+# (lib/fidelite/ecran_widgets.dart) et textes affichés par les widgets eux-mêmes (widgets_accueil.dart).
+# Même format que interface.txt.
+
+@ Widgets de l’écran d’accueil
+en Home screen widgets
+es Widgets de la pantalla de inicio
+pt Widgets da tela inicial
+de Startbildschirm-Widgets
+it Widget della schermata Home
+nl Widgets op het startscherm
+pl Widżety na ekranie głównym
+ru Виджеты главного экрана
+uk Віджети головного екрана
+tr Ana ekran widget’ları
+ar أدوات الشاشة الرئيسية
+hi होम स्क्रीन विजेट
+bn হোম স্ক্রিন উইজেট
+ur ہوم اسکرین ویجیٹس
+zh 主屏幕小组件
+ja ホーム画面のウィジェット
+ko 홈 화면 위젯
+id Widget layar utama
+vi Tiện ích màn hình chính
+
+@ À la une, Les 3 du jour, Le jeu du jour
+en Top story, Today’s 3, Game of the day
+es Destacado, Los 3 del día, El juego del día
+pt Destaque, Os 3 do dia, O jogo do dia
+de Topmeldung, Die 3 des Tages, Spiel des Tages
+it In primo piano, Le 3 del giorno, Il gioco del giorno
+nl Uitgelicht, De 3 van vandaag, Spel van de dag
+pl Na czołówce, 3 na dziś, Gra dnia
+ru Главное, 3 за день, Игра дня
+uk Головне, 3 за день, Гра дня
+tr Manşet, Günün 3’ü, Günün oyunu
+ar الأبرز، ثلاثة اليوم، لعبة اليوم
+hi मुख्य खबर, आज की 3, आज का खेल
+bn প্রধান খবর, আজকের ৩টি, আজকের খেলা
+ur نمایاں، آج کی 3، آج کا کھیل
+zh 头条、今日 3 篇、每日游戏
+ja トップ記事・今日の3本・今日のゲーム
+ko 주요 소식, 오늘의 3개, 오늘의 게임
+id Utama, 3 hari ini, Permainan hari ini
+vi Nổi bật, 3 bài hôm nay, Trò chơi hôm nay
+
+@ Ajouter à l’écran d’accueil
+en Add to home screen
+es Añadir a la pantalla de inicio
+pt Adicionar à tela inicial
+de Zum Startbildschirm hinzufügen
+it Aggiungi alla schermata Home
+nl Toevoegen aan startscherm
+pl Dodaj do ekranu głównego
+ru Добавить на главный экран
+uk Додати на головний екран
+tr Ana ekrana ekle
+ar إضافة إلى الشاشة الرئيسية
+hi होम स्क्रीन पर जोड़ें
+bn হোম স্ক্রিনে যোগ করুন
+ur ہوم اسکرین پر شامل کریں
+zh 添加到主屏幕
+ja ホーム画面に追加
+ko 홈 화면에 추가
+id Tambahkan ke layar utama
+vi Thêm vào màn hình chính
+
+@ Contenu
+en Content
+es Contenido
+pt Conteúdo
+de Inhalt
+it Contenuto
+nl Inhoud
+pl Treść
+ru Содержание
+uk Вміст
+tr İçerik
+ar المحتوى
+hi सामग्री
+bn বিষয়বস্তু
+ur مواد
+zh 内容
+ja 内容
+ko 내용
+id Konten
+vi Nội dung
+
+@ Apparence
+en Appearance
+es Apariencia
+pt Aparência
+de Aussehen
+it Aspetto
+nl Uiterlijk
+pl Wygląd
+ru Внешний вид
+uk Вигляд
+tr Görünüm
+ar المظهر
+hi रूप
+bn চেহারা
+ur ظاہری شکل
+zh 外观
+ja 見た目
+ko 모양
+id Tampilan
+vi Giao diện
+
+@ Auto
+en Auto
+es Auto
+pt Auto
+de Auto
+it Auto
+nl Auto
+pl Auto
+ru Авто
+uk Авто
+tr Otomatik
+ar تلقائي
+hi स्वतः
+bn স্বয়ং
+ur خودکار
+zh 自动
+ja 自動
+ko 자동
+id Otomatis
+vi Tự động
+
+@ Couleur
+en Colour
+es Color
+pt Cor
+de Farbe
+it Colore
+nl Kleur
+pl Kolor
+ru Цвет
+uk Колір
+tr Renk
+ar ملوّن
+hi रंगीन
+bn রঙিন
+ur رنگین
+zh 彩色
+ja カラー
+ko 컬러
+id Warna
+vi Màu
+
+@ Fond violet NovaSTEM
+en NovaSTEM purple background
+es Fondo violeta de NovaSTEM
+pt Fundo roxo do NovaSTEM
+de Violetter NovaSTEM-Hintergrund
+it Sfondo viola NovaSTEM
+nl Paarse NovaSTEM-achtergrond
+pl Fioletowe tło NovaSTEM
+ru Фиолетовый фон NovaSTEM
+uk Фіолетове тло NovaSTEM
+tr NovaSTEM mor arka planı
+ar خلفية NovaSTEM البنفسجية
+hi NovaSTEM बैंगनी पृष्ठभूमि
+bn NovaSTEM-এর বেগুনি পটভূমি
+ur NovaSTEM کا بنفشی پس منظر
+zh NovaSTEM 紫色背景
+ja NovaSTEM の紫の背景
+ko NovaSTEM 보라색 배경
+id Latar ungu NovaSTEM
+vi Nền tím NovaSTEM
+
+@ Fond de la couleur du domaine de la fiche
+en Background in the colour of the story’s field
+es Fondo del color del área de la ficha
+pt Fundo na cor da área da ficha
+de Hintergrund in der Farbe des Fachgebiets
+it Sfondo del colore dell’ambito della scheda
+nl Achtergrond in de kleur van het vakgebied
+pl Tło w kolorze dziedziny artykułu
+ru Фон цвета области статьи
+uk Тло кольору галузі статті
+tr Haberin alanının renginde arka plan
+ar خلفية بلون مجال البطاقة
+hi कहानी के क्षेत्र के रंग की पृष्ठभूमि
+bn খবরের বিষয়ের রঙে পটভূমি
+ur خبر کے شعبے کے رنگ کا پس منظر
+zh 背景为该篇所属领域的颜色
+ja 記事の分野の色の背景
+ko 기사 분야 색상의 배경
+id Latar sesuai warna bidang berita
+vi Nền theo màu lĩnh vực của bài
+
+@ Suit le mode clair ou sombre du téléphone
+en Follows the phone’s light or dark mode
+es Sigue el modo claro u oscuro del teléfono
+pt Segue o modo claro ou escuro do telefone
+de Folgt dem hellen oder dunklen Modus des Telefons
+it Segue la modalità chiara o scura del telefono
+nl Volgt de lichte of donkere modus van de telefoon
+pl Tak jak tryb jasny lub ciemny telefonu
+ru Как светлая или тёмная тема телефона
+uk Як світла чи темна тема телефона
+tr Telefonun açık veya koyu modunu izler
+ar يتبع الوضع الفاتح أو الداكن للهاتف
+hi फ़ोन के लाइट या डार्क मोड के अनुसार
+bn ফোনের লাইট বা ডার্ক মোড অনুসারে
+ur فون کے لائٹ یا ڈارک موڈ کے مطابق
+zh 跟随手机的浅色或深色模式
+ja スマホのライト／ダークモードに合わせます
+ko 휴대폰의 라이트 또는 다크 모드를 따릅니다
+id Mengikuti mode terang atau gelap ponsel
+vi Theo chế độ sáng hoặc tối của điện thoại
+
+@ Opacité du fond
+en Background opacity
+es Opacidad del fondo
+pt Opacidade do fundo
+de Deckkraft des Hintergrunds
+it Opacità dello sfondo
+nl Dekking van de achtergrond
+pl Krycie tła
+ru Непрозрачность фона
+uk Непрозорість тла
+tr Arka plan opaklığı
+ar عتامة الخلفية
+hi पृष्ठभूमि की अपारदर्शिता
+bn পটভূমির অস্বচ্ছতা
+ur پس منظر کی دھندلاہٹ
+zh 背景不透明度
+ja 背景の不透明度
+ko 배경 불투명도
+id Opasitas latar
+vi Độ mờ đục của nền
+
+@ Fond presque transparent : le texte dépend du fond d’écran
+en Almost see-through background: readability depends on your wallpaper
+es Fondo casi transparente: la lectura depende del fondo de pantalla
+pt Fundo quase transparente: a leitura depende do papel de parede
+de Fast durchsichtiger Hintergrund: Lesbarkeit hängt vom Hintergrundbild ab
+it Sfondo quasi trasparente: la leggibilità dipende dallo sfondo
+nl Bijna doorzichtige achtergrond: leesbaarheid hangt af van je achtergrond
+pl Prawie przezroczyste tło: czytelność zależy od tapety
+ru Почти прозрачный фон: читаемость зависит от обоев
+uk Майже прозоре тло: читабельність залежить від шпалер
+tr Neredeyse saydam arka plan: okunabilirlik duvar kağıdına bağlı
+ar خلفية شبه شفافة: وضوح النص يعتمد على خلفية الشاشة
+hi लगभग पारदर्शी पृष्ठभूमि: पढ़ना वॉलपेपर पर निर्भर है
+bn প্রায় স্বচ্ছ পটভূমি: পড়া যাবে কি না তা ওয়ালপেপারের ওপর নির্ভর করে
+ur تقریباً شفاف پس منظر: پڑھنا وال پیپر پر منحصر ہے
+zh 背景几乎透明：文字是否清楚取决于壁纸
+ja 背景がほぼ透明：読みやすさは壁紙しだいです
+ko 배경이 거의 투명합니다: 가독성은 배경화면에 따라 달라집니다
+id Latar hampir transparan: keterbacaan tergantung wallpaper
+vi Nền gần như trong suốt: độ dễ đọc tùy hình nền
+
+@ Plus de réglages
+en More settings
+es Más ajustes
+pt Mais ajustes
+de Weitere Einstellungen
+it Altre impostazioni
+nl Meer instellingen
+pl Więcej ustawień
+ru Другие настройки
+uk Інші налаштування
+tr Diğer ayarlar
+ar إعدادات أخرى
+hi और सेटिंग
+bn আরও সেটিংস
+ur مزید ترتیبات
+zh 更多设置
+ja その他の設定
+ko 설정 더보기
+id Pengaturan lain
+vi Thêm cài đặt
+
+@ Remettre par défaut
+en Reset to default
+es Restablecer
+pt Restaurar padrão
+de Zurücksetzen
+it Ripristina predefiniti
+nl Standaard herstellen
+pl Przywróć domyślne
+ru Сбросить
+uk Скинути
+tr Varsayılana dön
+ar استعادة الإعدادات الافتراضية
+hi डिफ़ॉल्ट पर लौटाएँ
+bn ডিফল্টে ফেরান
+ur ڈیفالٹ پر واپس
+zh 恢复默认
+ja 初期設定に戻す
+ko 기본값으로 되돌리기
+id Kembalikan ke bawaan
+vi Khôi phục mặc định
+
+@ Mis à jour à chaque ouverture de NovaSTEM, puis toutes les 3 heures environ, sans réseau ni batterie en plus.
+en Updated each time you open NovaSTEM, then about every 3 hours, with no extra data or battery use.
+es Se actualiza cada vez que abres NovaSTEM y luego cada 3 horas aprox., sin gastar datos ni batería extra.
+pt Atualizado sempre que você abre o NovaSTEM e depois a cada 3 horas, sem gastar dados nem bateria extra.
+de Wird bei jedem Öffnen von NovaSTEM aktualisiert, dann etwa alle 3 Stunden – ohne zusätzliche Daten oder Akku.
+it Aggiornato a ogni apertura di NovaSTEM, poi circa ogni 3 ore, senza consumare dati o batteria in più.
+nl Bijgewerkt telkens als je NovaSTEM opent, daarna ongeveer elke 3 uur, zonder extra data of batterij.
+pl Aktualizowany przy każdym otwarciu NovaSTEM, potem co ok. 3 godziny, bez dodatkowych danych i baterii.
+ru Обновляется при каждом открытии NovaSTEM, затем примерно раз в 3 часа, без лишнего трафика и заряда.
+uk Оновлюється щоразу, коли ти відкриваєш NovaSTEM, потім приблизно кожні 3 години, без зайвого трафіку й заряду.
+tr NovaSTEM’i her açtığında, sonra yaklaşık 3 saatte bir güncellenir; ek veri veya pil harcamaz.
+ar يُحدَّث عند كل فتح لتطبيق NovaSTEM، ثم كل 3 ساعات تقريبًا، دون استهلاك إضافي للبيانات أو البطارية.
+hi हर बार NovaSTEM खोलने पर, फिर लगभग हर 3 घंटे में अपडेट होता है, बिना अतिरिक्त डेटा या बैटरी के।
+bn প্রতিবার NovaSTEM খুললে, তারপর প্রায় ৩ ঘণ্টা পরপর হালনাগাদ হয়, বাড়তি ডেটা বা ব্যাটারি ছাড়াই।
+ur ہر بار NovaSTEM کھولنے پر، پھر تقریباً ہر 3 گھنٹے بعد اپ ڈیٹ ہوتا ہے، بغیر اضافی ڈیٹا یا بیٹری کے۔
+zh 每次打开 NovaSTEM 时更新，之后约每 3 小时更新一次，不额外耗流量或电量。
+ja NovaSTEM を開くたびに、その後は約3時間ごとに更新。通信量や電池を余分に使いません。
+ko NovaSTEM을 열 때마다, 그 후 약 3시간마다 업데이트되며 데이터나 배터리를 더 쓰지 않습니다.
+id Diperbarui setiap kali NovaSTEM dibuka, lalu sekitar tiap 3 jam, tanpa data atau baterai tambahan.
+vi Cập nhật mỗi lần bạn mở NovaSTEM, sau đó khoảng 3 giờ một lần, không tốn thêm dữ liệu hay pin.
+
+@ Dernière mise à jour : {heure}
+en Last update: {heure}
+es Última actualización: {heure}
+pt Última atualização: {heure}
+de Zuletzt aktualisiert: {heure}
+it Ultimo aggiornamento: {heure}
+nl Laatst bijgewerkt: {heure}
+pl Ostatnia aktualizacja: {heure}
+ru Последнее обновление: {heure}
+uk Останнє оновлення: {heure}
+tr Son güncelleme: {heure}
+ar آخر تحديث: {heure}
+hi पिछला अपडेट: {heure}
+bn শেষ হালনাগাদ: {heure}
+ur آخری اپ ڈیٹ: {heure}
+zh 上次更新：{heure}
+ja 最終更新：{heure}
+ko 마지막 업데이트: {heure}
+id Terakhir diperbarui: {heure}
+vi Cập nhật lần cuối: {heure}
+
+@ Petit
+en Small
+es Pequeño
+pt Pequeno
+de Klein
+it Piccolo
+nl Klein
+pl Mały
+ru Маленький
+uk Малий
+tr Küçük
+ar صغير
+hi छोटा
+bn ছোট
+ur چھوٹا
+zh 小
+ja 小
+ko 작게
+id Kecil
+vi Nhỏ
+
+@ Grand
+en Large
+es Grande
+pt Grande
+de Groß
+it Grande
+nl Groot
+pl Duży
+ru Большой
+uk Великий
+tr Büyük
+ar كبير
+hi बड़ा
+bn বড়
+ur بڑا
+zh 大
+ja 大
+ko 크게
+id Besar
+vi Lớn
+
+@ Fil
+en Feed
+es Sección
+pt Seção
+de Rubrik
+it Sezione
+nl Rubriek
+pl Dział
+ru Раздел
+uk Розділ
+tr Bölüm
+ar القسم
+hi खंड
+bn বিভাগ
+ur حصہ
+zh 栏目
+ja 分類
+ko 구분
+id Kanal
+vi Mục
+
+@ {n} étoiles et plus
+en {n} stars and up
+es {n} estrellas o más
+pt {n} estrelas ou mais
+de Ab {n} Sternen
+it {n} stelle o più
+nl {n} sterren of meer
+pl {n} gwiazdki i więcej
+ru От {n} звёзд
+uk Від {n} зірок
+tr {n} yıldız ve üzeri
+ar {n} نجوم فأكثر
+hi {n} सितारे और ऊपर
+bn {n} তারা বা তার বেশি
+ur {n} ستارے اور زیادہ
+zh {n} 星及以上
+ja 星{n}つ以上
+ko 별 {n}개 이상
+id {n} bintang ke atas
+vi Từ {n} sao trở lên
+
+@ Avec plus d’étoiles, le widget montre moins de fiches, mais les plus marquantes
+en More stars means fewer stories, but only the most striking ones
+es Con más estrellas, el widget muestra menos fichas, pero las más destacadas
+pt Com mais estrelas, o widget mostra menos fichas, mas as mais marcantes
+de Mit mehr Sternen zeigt das Widget weniger, aber die wichtigsten Meldungen
+it Con più stelle, il widget mostra meno schede, ma le più notevoli
+nl Met meer sterren toont de widget minder, maar de opvallendste berichten
+pl Więcej gwiazdek to mniej artykułów, ale najważniejsze
+ru Чем больше звёзд, тем меньше статей, но самые яркие
+uk Що більше зірок, то менше статей, але найяскравіші
+tr Daha çok yıldız, daha az ama en çarpıcı haberler demek
+ar نجوم أكثر تعني بطاقات أقل، لكنها الأبرز
+hi ज़्यादा सितारे यानी कम, पर सबसे खास खबरें
+bn বেশি তারা মানে কম খবর, তবে সবচেয়ে উল্লেখযোগ্যগুলো
+ur زیادہ ستارے یعنی کم مگر سب سے نمایاں خبریں
+zh 星级越高，显示的内容越少，但都是最重要的
+ja 星を増やすと記事は減りますが、より注目のものだけになります
+ko 별이 많을수록 기사는 줄지만 가장 눈에 띄는 것만 보여요
+id Makin banyak bintang, makin sedikit berita, tapi yang paling penting
+vi Càng nhiều sao, ít bài hơn nhưng là những bài nổi bật nhất
+
+@ Les mêmes 3 fiches que l’accueil : les plus importantes du jour dans tes domaines, jamais déjà lues.
+en The same 3 stories as on the home page: the day’s most important in your fields, never ones you’ve read.
+es Las mismas 3 fichas que en el inicio: las más importantes del día en tus áreas, nunca ya leídas.
+pt As mesmas 3 fichas do início: as mais importantes do dia nas suas áreas, nunca já lidas.
+de Dieselben 3 Meldungen wie auf der Startseite: die wichtigsten des Tages in deinen Bereichen, nie schon gelesene.
+it Le stesse 3 schede della home: le più importanti del giorno nei tuoi ambiti, mai già lette.
+nl Dezelfde 3 berichten als op de startpagina: de belangrijkste van de dag in jouw vakgebieden, nooit al gelezen.
+pl Te same 3 artykuły co na stronie głównej: najważniejsze z dnia w twoich dziedzinach, nigdy już przeczytane.
+ru Те же 3 статьи, что на главной: самые важные за день в твоих областях, без уже прочитанных.
+uk Ті самі 3 статті, що на головній: найважливіші за день у твоїх галузях, без уже прочитаних.
+tr Ana sayfadaki 3 haberin aynısı: alanlarındaki günün en önemlileri, daha önce okunmamış.
+ar البطاقات الثلاث نفسها في الصفحة الرئيسية: الأهم في اليوم ضمن مجالاتك، ولم تقرأها من قبل.
+hi होम पेज वाली वही 3 खबरें: आपके क्षेत्रों में दिन की सबसे अहम, जो पहले न पढ़ी हों।
+bn হোম পেজের সেই ৩টি খবরই: তোমার বিষয়ে দিনের সবচেয়ে গুরুত্বপূর্ণ, আগে পড়া নয়।
+ur ہوم پیج والی وہی 3 خبریں: آپ کے شعبوں میں دن کی اہم ترین، پہلے نہ پڑھی ہوئی۔
+zh 与首页相同的 3 篇：你所选领域当天最重要、且尚未读过的内容。
+ja ホームと同じ3本：あなたの分野で今日いちばん重要な、まだ読んでいない記事です。
+ko 홈과 같은 3개: 내 분야에서 오늘 가장 중요하고 아직 읽지 않은 기사예요.
+id 3 berita yang sama dengan beranda: terpenting hari ini di bidangmu, belum pernah dibaca.
+vi 3 bài giống trang chủ: quan trọng nhất trong ngày ở lĩnh vực của bạn, chưa từng đọc.
+
+@ Jeux montrés
+en Games shown
+es Juegos mostrados
+pt Jogos exibidos
+de Angezeigte Spiele
+it Giochi mostrati
+nl Getoonde spellen
+pl Pokazywane gry
+ru Какие игры показывать
+uk Які ігри показувати
+tr Gösterilen oyunlar
+ar الألعاب المعروضة
+hi दिखाए गए खेल
+bn দেখানো খেলা
+ur دکھائے گئے کھیل
+zh 显示的游戏
+ja 表示するゲーム
+ko 표시할 게임
+id Permainan yang ditampilkan
+vi Trò chơi hiển thị
+
+@ La fiche
+en The story
+es La ficha
+pt A ficha
+de Die Meldung
+it La scheda
+nl Het bericht
+pl Artykuł
+ru Статью
+uk Статтю
+tr Haberi
+ar البطاقة
+hi खबर
+bn খবরটি
+ur خبر
+zh 该篇内容
+ja 記事
+ko 기사
+id Beritanya
+vi Bài viết
+
+@ L’accueil
+en Home page
+es El inicio
+pt O início
+de Die Startseite
+it La home
+nl De startpagina
+pl Stronę główną
+ru Главную
+uk Головну
+tr Ana sayfayı
+ar الصفحة الرئيسية
+hi होम पेज
+bn হোম পেজ
+ur ہوم پیج
+zh 首页
+ja ホーム
+ko 홈
+id Beranda
+vi Trang chủ
+
+@ Le jeu
+en The game
+es El juego
+pt O jogo
+de Das Spiel
+it Il gioco
+nl Het spel
+pl Grę
+ru Игру
+uk Гру
+tr Oyunu
+ar اللعبة
+hi खेल
+bn খেলা
+ur کھیل
+zh 游戏
+ja ゲーム
+ko 게임
+id Permainannya
+vi Trò chơi
+
+@ Aucun choisi : les domaines de ton accueil
+en None selected: the fields from your home page
+es Ninguno elegido: las áreas de tu inicio
+pt Nenhuma escolhida: as áreas do seu início
+de Keiner gewählt: die Bereiche deiner Startseite
+it Nessuno scelto: gli ambiti della tua home
+nl Niets gekozen: de vakgebieden van je startpagina
+pl Nic nie wybrano: dziedziny ze strony głównej
+ru Ничего не выбрано: области с твоей главной
+uk Нічого не вибрано: галузі з твоєї головної
+tr Seçim yok: ana sayfandaki alanlar
+ar لا شيء محدد: مجالات صفحتك الرئيسية
+hi कुछ नहीं चुना: आपके होम पेज के क्षेत्र
+bn কিছু বাছাই নয়: তোমার হোম পেজের বিষয়গুলো
+ur کچھ منتخب نہیں: آپ کے ہوم پیج کے شعبے
+zh 未选择：使用首页的领域
+ja 未選択：ホームの分野を使います
+ko 선택 안 함: 홈의 분야를 사용해요
+id Tidak ada yang dipilih: bidang di berandamu
+vi Không chọn: dùng lĩnh vực ở trang chủ
+
+@ Domaines
+en Fields
+es Áreas
+pt Áreas
+de Bereiche
+it Ambiti
+nl Vakgebieden
+pl Dziedziny
+ru Области
+uk Галузі
+tr Alanlar
+ar المجالات
+hi क्षेत्र
+bn বিষয়
+ur شعبے
+zh 领域
+ja 分野
+ko 분야
+id Bidang
+vi Lĩnh vực
+
+@ Coins
+en Corners
+es Esquinas
+pt Cantos
+de Ecken
+it Angoli
+nl Hoeken
+pl Rogi
+ru Углы
+uk Кути
+tr Köşeler
+ar الزوايا
+hi कोने
+bn কোণ
+ur کونے
+zh 圆角
+ja 角
+ko 모서리
+id Sudut
+vi Góc
+
+@ Carrés
+en Square
+es Rectas
+pt Retos
+de Eckig
+it Squadrati
+nl Recht
+pl Proste
+ru Прямые
+uk Прямі
+tr Keskin
+ar حادة
+hi सीधे
+bn সোজা
+ur سیدھے
+zh 直角
+ja 四角
+ko 직각
+id Siku
+vi Vuông
+
+@ Légers
+en Slight
+es Suaves
+pt Suaves
+de Leicht
+it Leggeri
+nl Licht
+pl Lekkie
+ru Слегка
+uk Злегка
+tr Hafif
+ar خفيفة
+hi हल्के
+bn হালকা
+ur ہلکے
+zh 微圆
+ja 少し
+ko 약간
+id Tipis
+vi Nhẹ
+
+@ Arrondis
+en Rounded
+es Redondeadas
+pt Arredondados
+de Rund
+it Arrotondati
+nl Rond
+pl Zaokrąglone
+ru Скруглённые
+uk Заокруглені
+tr Yuvarlak
+ar مستديرة
+hi गोल
+bn গোল
+ur گول
+zh 圆角
+ja 丸
+ko 둥글게
+id Bulat
+vi Bo tròn
+
+@ Très ronds
+en Very round
+es Muy redondas
+pt Bem redondos
+de Sehr rund
+it Molto tondi
+nl Heel rond
+pl Bardzo okrągłe
+ru Очень круглые
+uk Дуже круглі
+tr Çok yuvarlak
+ar مستديرة جدًا
+hi बहुत गोल
+bn খুব গোল
+ur بہت گول
+zh 大圆角
+ja とても丸
+ko 아주 둥글게
+id Sangat bulat
+vi Rất tròn
+
+@ Taille du texte
+en Text size
+es Tamaño del texto
+pt Tamanho do texto
+de Textgröße
+it Dimensione del testo
+nl Tekstgrootte
+pl Rozmiar tekstu
+ru Размер текста
+uk Розмір тексту
+tr Yazı boyutu
+ar حجم النص
+hi टेक्स्ट का आकार
+bn লেখার আকার
+ur متن کا سائز
+zh 文字大小
+ja 文字の大きさ
+ko 글자 크기
+id Ukuran teks
+vi Cỡ chữ
+
+@ Petite
+en Small
+es Pequeño
+pt Pequeno
+de Klein
+it Piccolo
+nl Klein
+pl Mały
+ru Мелкий
+uk Дрібний
+tr Küçük
+ar صغير
+hi छोटा
+bn ছোট
+ur چھوٹا
+zh 小
+ja 小
+ko 작게
+id Kecil
+vi Nhỏ
+
+@ Normale
+en Normal
+es Normal
+pt Normal
+de Normal
+it Normale
+nl Normaal
+pl Normalny
+ru Обычный
+uk Звичайний
+tr Normal
+ar عادي
+hi सामान्य
+bn সাধারণ
+ur عام
+zh 标准
+ja 標準
+ko 보통
+id Normal
+vi Vừa
+
+@ Grande
+en Large
+es Grande
+pt Grande
+de Groß
+it Grande
+nl Groot
+pl Duży
+ru Крупный
+uk Великий
+tr Büyük
+ar كبير
+hi बड़ा
+bn বড়
+ur بڑا
+zh 大
+ja 大
+ko 크게
+id Besar
+vi Lớn
+
+@ Étoiles
+en Stars
+es Estrellas
+pt Estrelas
+de Sterne
+it Stelle
+nl Sterren
+pl Gwiazdki
+ru Звёзды
+uk Зірки
+tr Yıldızlar
+ar النجوم
+hi सितारे
+bn তারা
+ur ستارے
+zh 星级
+ja 星
+ko 별점
+id Bintang
+vi Số sao
+
+@ Série (flamme et nombre de jours)
+en Streak (flame and number of days)
+es Racha (llama y número de días)
+pt Sequência (chama e número de dias)
+de Serie (Flamme und Anzahl der Tage)
+it Serie (fiamma e numero di giorni)
+nl Reeks (vlam en aantal dagen)
+pl Seria (płomień i liczba dni)
+ru Серия (огонёк и число дней)
+uk Серія (вогник і кількість днів)
+tr Seri (alev ve gün sayısı)
+ar السلسلة (شعلة وعدد الأيام)
+hi सिलसिला (लौ और दिनों की संख्या)
+bn ধারা (শিখা ও দিনের সংখ্যা)
+ur سلسلہ (شعلہ اور دنوں کی تعداد)
+zh 连续天数（火焰和天数）
+ja 連続記録（炎と日数）
+ko 연속 기록(불꽃과 일수)
+id Rentetan (api dan jumlah hari)
+vi Chuỗi ngày (ngọn lửa và số ngày)
+
+@ Toucher le widget ouvre
+en Tapping the widget opens
+es Al tocar el widget se abre
+pt Tocar no widget abre
+de Tippen auf das Widget öffnet
+it Toccando il widget si apre
+nl Tikken op de widget opent
+pl Dotknięcie widżetu otwiera
+ru Нажатие на виджет открывает
+uk Дотик до віджета відкриває
+tr Widget’a dokununca açılan
+ar لمس الأداة يفتح
+hi विजेट छूने पर खुलता है
+bn উইজেট ছুঁলে খোলে
+ur ویجیٹ چھونے پر کھلتا ہے
+zh 点按小组件时打开
+ja ウィジェットをタップして開く画面
+ko 위젯을 누르면 열리는 화면
+id Mengetuk widget membuka
+vi Chạm vào tiện ích để mở
+
+@ Appui long sur un espace vide de l’écran d’accueil.
+en Long-press an empty spot on your home screen.
+es Mantén pulsado un espacio vacío de la pantalla de inicio.
+pt Toque e segure um espaço vazio da tela inicial.
+de Halte eine freie Stelle auf dem Startbildschirm gedrückt.
+it Tieni premuto su uno spazio vuoto della schermata Home.
+nl Houd een lege plek op je startscherm ingedrukt.
+pl Przytrzymaj puste miejsce na ekranie głównym.
+ru Удерживай палец на пустом месте главного экрана.
+uk Утримуй палець на порожньому місці головного екрана.
+tr Ana ekranda boş bir yere uzun bas.
+ar اضغط مطولًا على مكان فارغ في الشاشة الرئيسية.
+hi होम स्क्रीन पर किसी खाली जगह को देर तक दबाएँ।
+bn হোম স্ক্রিনের ফাঁকা জায়গায় চেপে ধরে রাখো।
+ur ہوم اسکرین پر کسی خالی جگہ کو دیر تک دبائیں۔
+zh 长按主屏幕上的空白处。
+ja ホーム画面の何もない所を長押しします。
+ko 홈 화면의 빈 곳을 길게 누르세요.
+id Tekan lama area kosong di layar utama.
+vi Nhấn giữ một chỗ trống trên màn hình chính.
+
+@ Touche « Widgets », puis cherche NovaSTEM.
+en Tap “Widgets”, then look for NovaSTEM.
+es Toca «Widgets» y busca NovaSTEM.
+pt Toque em “Widgets” e procure NovaSTEM.
+de Tippe auf „Widgets“ und suche NovaSTEM.
+it Tocca «Widget», poi cerca NovaSTEM.
+nl Tik op ‘Widgets’ en zoek NovaSTEM.
+pl Dotknij „Widżety”, a potem znajdź NovaSTEM.
+ru Нажми «Виджеты» и найди NovaSTEM.
+uk Торкнись «Віджети» й знайди NovaSTEM.
+tr “Widget’lar”a dokun, ardından NovaSTEM’i bul.
+ar المس «الأدوات» ثم ابحث عن NovaSTEM.
+hi “विजेट” पर टैप करें, फिर NovaSTEM खोजें।
+bn “উইজেট”-এ ট্যাপ করো, তারপর NovaSTEM খোঁজো।
+ur “ویجیٹس” پر ٹیپ کریں، پھر NovaSTEM تلاش کریں۔
+zh 点按“小组件”，然后找到 NovaSTEM。
+ja 「ウィジェット」をタップし、NovaSTEM を探します。
+ko ‘위젯’을 누른 뒤 NovaSTEM을 찾으세요.
+id Ketuk “Widget”, lalu cari NovaSTEM.
+vi Chạm “Tiện ích”, rồi tìm NovaSTEM.
+
+@ Fais glisser « {nom} » où tu veux. Pour l’agrandir : appui long, puis tire les bords.
+en Drag “{nom}” wherever you like. To resize it: long-press, then pull the edges.
+es Arrastra «{nom}» donde quieras. Para agrandarlo: mantén pulsado y estira los bordes.
+pt Arraste “{nom}” para onde quiser. Para aumentar: toque e segure, depois puxe as bordas.
+de Ziehe „{nom}“ an die gewünschte Stelle. Zum Vergrößern: gedrückt halten, dann die Ränder ziehen.
+it Trascina «{nom}» dove vuoi. Per ingrandirlo: tieni premuto, poi tira i bordi.
+nl Sleep ‘{nom}’ waar je wilt. Groter maken: ingedrukt houden en de randen trekken.
+pl Przeciągnij „{nom}” w dowolne miejsce. Aby powiększyć: przytrzymaj i pociągnij krawędzie.
+ru Перетащи «{nom}» куда хочешь. Чтобы увеличить: удерживай и потяни за края.
+uk Перетягни «{nom}» куди хочеш. Щоб збільшити: утримуй і потягни за краї.
+tr “{nom}” öğesini istediğin yere sürükle. Büyütmek için: uzun bas, sonra kenarları çek.
+ar اسحب «{nom}» إلى المكان الذي تريده. لتكبيرها: اضغط مطولًا ثم اسحب الحواف.
+hi “{nom}” को जहाँ चाहें खींचें। बड़ा करने के लिए: देर तक दबाएँ, फिर किनारे खींचें।
+bn “{nom}” যেখানে খুশি টেনে আনো। বড় করতে: চেপে ধরে কিনারা টানো।
+ur “{nom}” کو جہاں چاہیں گھسیٹیں۔ بڑا کرنے کے لیے: دیر تک دبائیں، پھر کنارے کھینچیں۔
+zh 把“{nom}”拖到任意位置。要放大：长按后拖动边缘。
+ja 「{nom}」を好きな場所にドラッグします。大きくするには：長押しして端を引っぱります。
+ko ‘{nom}’을(를) 원하는 곳으로 끌어다 놓으세요. 크기 조절: 길게 누른 뒤 가장자리를 당기세요.
+id Seret “{nom}” ke mana saja. Untuk memperbesar: tekan lama, lalu tarik tepinya.
+vi Kéo “{nom}” tới chỗ bạn muốn. Để phóng to: nhấn giữ rồi kéo các cạnh.
+
+@ Tes réglages s’appliquent tout seuls au widget posé.
+en Your settings apply to the widget automatically.
+es Tus ajustes se aplican solos al widget.
+pt Seus ajustes são aplicados sozinhos ao widget.
+de Deine Einstellungen gelten automatisch für das Widget.
+it Le tue impostazioni si applicano da sole al widget.
+nl Je instellingen gelden automatisch voor de widget.
+pl Twoje ustawienia zastosują się do widżetu same.
+ru Твои настройки применятся к виджету сами.
+uk Твої налаштування застосуються до віджета самі.
+tr Ayarların widget’a kendiliğinden uygulanır.
+ar تُطبَّق إعداداتك على الأداة تلقائيًا.
+hi आपकी सेटिंग विजेट पर अपने-आप लागू हो जाती हैं।
+bn তোমার সেটিংস উইজেটে নিজে থেকেই লাগবে।
+ur آپ کی ترتیبات ویجیٹ پر خود بخود لاگو ہو جاتی ہیں۔
+zh 你的设置会自动应用到小组件。
+ja 設定はウィジェットに自動で反映されます。
+ko 설정은 위젯에 자동으로 적용돼요.
+id Pengaturanmu otomatis berlaku di widget.
+vi Cài đặt của bạn tự áp dụng cho tiện ích.
+
+@ Aucune fiche avec ces réglages
+en No stories with these settings
+es Ninguna ficha con estos ajustes
+pt Nenhuma ficha com esses ajustes
+de Keine Meldungen mit diesen Einstellungen
+it Nessuna scheda con queste impostazioni
+nl Geen berichten met deze instellingen
+pl Brak artykułów przy tych ustawieniach
+ru Нет статей с такими настройками
+uk Немає статей із такими налаштуваннями
+tr Bu ayarlarla haber yok
+ar لا توجد بطاقات بهذه الإعدادات
+hi इन सेटिंग के साथ कोई खबर नहीं
+bn এই সেটিংসে কোনো খবর নেই
+ur ان ترتیبات کے ساتھ کوئی خبر نہیں
+zh 按这些设置没有内容
+ja この設定に合う記事はありません
+ko 이 설정에 맞는 기사가 없어요
+id Tidak ada berita dengan pengaturan ini
+vi Không có bài nào với cài đặt này
+
+@ Joué ✓
+en Played ✓
+es Jugado ✓
+pt Jogado ✓
+de Gespielt ✓
+it Giocato ✓
+nl Gespeeld ✓
+pl Zagrano ✓
+ru Сыграно ✓
+uk Зіграно ✓
+tr Oynandı ✓
+ar تم اللعب ✓
+hi खेला ✓
+bn খেলা হয়েছে ✓
+ur کھیلا ✓
+zh 已玩 ✓
+ja プレイ済み ✓
+ko 완료 ✓
+id Sudah main ✓
+vi Đã chơi ✓
+
+@ Nouvelle sélection : touche pour la découvrir
+en New picks: tap to see them
+es Nueva selección: toca para descubrirla
+pt Nova seleção: toque para descobrir
+de Neue Auswahl: tippe, um sie zu sehen
+it Nuova selezione: tocca per scoprirla
+nl Nieuwe selectie: tik om te bekijken
+pl Nowy wybór: dotknij, aby zobaczyć
+ru Новая подборка: нажми, чтобы открыть
+uk Нова добірка: торкнись, щоб відкрити
+tr Yeni seçki: görmek için dokun
+ar اختيار جديد: المس لاكتشافه
+hi नया चयन: देखने के लिए टैप करें
+bn নতুন বাছাই: দেখতে ট্যাপ করো
+ur نیا انتخاب: دیکھنے کے لیے ٹیپ کریں
+zh 新的精选：点按查看
+ja 新しいセレクション：タップして見る
+ko 새로운 추천: 눌러서 확인하세요
+id Pilihan baru: ketuk untuk melihat
+vi Lựa chọn mới: chạm để xem
+
+@ Ouvre NovaSTEM une fois pour remplir ce widget.
+en Open NovaSTEM once to fill this widget.
+es Abre NovaSTEM una vez para llenar este widget.
+pt Abra o NovaSTEM uma vez para preencher este widget.
+de Öffne NovaSTEM einmal, um dieses Widget zu füllen.
+it Apri NovaSTEM una volta per riempire questo widget.
+nl Open NovaSTEM één keer om deze widget te vullen.
+pl Otwórz NovaSTEM raz, aby wypełnić ten widżet.
+ru Открой NovaSTEM один раз, чтобы заполнить виджет.
+uk Відкрий NovaSTEM один раз, щоб заповнити віджет.
+tr Bu widget’ı doldurmak için NovaSTEM’i bir kez aç.
+ar افتح NovaSTEM مرة واحدة لملء هذه الأداة.
+hi इस विजेट को भरने के लिए एक बार NovaSTEM खोलें।
+bn এই উইজেট ভরাতে একবার NovaSTEM খোলো।
+ur اس ویجیٹ کو بھرنے کے لیے ایک بار NovaSTEM کھولیں۔
+zh 打开一次 NovaSTEM 即可填充此小组件。
+ja このウィジェットを表示するには NovaSTEM を一度開いてください。
+ko 이 위젯을 채우려면 NovaSTEM을 한 번 여세요.
+id Buka NovaSTEM sekali untuk mengisi widget ini.
+vi Mở NovaSTEM một lần để hiển thị tiện ích này.
+
+@ 1 jour d’affilée
+en 1 day in a row
+es 1 día seguido
+pt 1 dia seguido
+de 1 Tag in Folge
+it 1 giorno di fila
+nl 1 dag op rij
+pl 1 dzień z rzędu
+ru 1 день подряд
+uk 1 день поспіль
+tr Üst üste 1 gün
+ar يوم واحد متتالٍ
+hi लगातार 1 दिन
+bn টানা ১ দিন
+ur لگاتار 1 دن
+zh 连续 1 天
+ja 1日連続
+ko 1일 연속
+id 1 hari berturut-turut
+vi 1 ngày liên tiếp
