@@ -902,18 +902,20 @@ SCHEMA_DOUBLONS = {
 
 REFUS: set[str] = set()            # adresses des cartes déjà retirées (table upcoming_refus, migration 016)
 REFUS_TABLE = True
+PAS_CONTRADICTION = re.compile(r"rien de contradictoire|aucune contradiction|pas de contradiction|correspond (?:bien )?au", re.I)
 
 
 def lire_refus(db, log) -> None:
     global REFUS_TABLE
     try:
         r = requests.get(db.base.rsplit("/", 1)[0] + "/upcoming_refus", headers=db.headers, timeout=30,
-                         params={"select": "source_url", "limit": "5000"})
+                         params={"select": "source_url,raison", "limit": "5000"})
         if r.status_code >= 400:
             REFUS_TABLE = False
             log("ℹ À venir : liste des doublons retirés absente (lancer database/migration_016_a_venir_refus.sql).")
             return
-        REFUS.update(x["source_url"] for x in r.json() if x.get("source_url"))
+        REFUS.update(x["source_url"] for x in r.json() if x.get("source_url")
+                     and not PAS_CONTRADICTION.search(x.get("raison") or ""))   # 19/12 : refus donnés à tort
     except Exception:
         REFUS_TABLE = False
 
@@ -992,6 +994,11 @@ def verifier_doublons(db, client, futurs: list[dict], log) -> float:
             jours = sorted(date.fromisoformat(str(cartes[n].get("event_date"))[:10]) for n in nums if cartes[n].get("event_date"))
             if len(jours) >= 2 and (jours[-1] - jours[0]).days > 180:
                 continue
+            # 19/12 soir (suivi qualité) : deux lancements de la base aux adresses différentes sont deux vols
+            # différents (fusée allemande et Epsilon S japonaise retirées comme « doublon »).
+            if all(str(cartes[n].get("source_url", "")).startswith(LL2) for n in nums) \
+                    and len({cartes[n].get("source_url") for n in nums}) == len(nums):
+                continue
             garder = g.get("garder") if g.get("garder") in nums else nums[0]
             # Une carte du calendrier (choisi à la main) est toujours celle qu'on garde.
             du_cal = [n for n in nums if str(cartes[n].get("source_url", "")) in CALENDRIER_URLS]
@@ -1006,6 +1013,9 @@ def verifier_doublons(db, client, futurs: list[dict], log) -> float:
         for x in r.get("incoherentes") or []:
             n = x.get("carte")
             # Seulement les lancements de la base, dont on peut comparer le texte au nom officiel.
+            # 19/12 soir : le juge liste parfois une carte tout en écrivant « rien de contradictoire » (Epsilon S retirée)
+            if PAS_CONTRADICTION.search(x.get("raison") or ""):
+                continue
             if isinstance(n, int) and 0 <= n < len(cartes) and str(cartes[n].get("source_url", "")).startswith(LL2):
                 a_retirer.setdefault(n, f"texte incohérent avec le lancement ({x.get('raison', '')[:80]})")
         retirees = 0
