@@ -38,19 +38,22 @@ class _JeuQuizState extends State<JeuQuiz> {
     final r = widget.reponse;
     final ocre = ocreJeu(context);
     final annee = q.annee;
+    // Années avant notre ère (ex. -585) : « 585 av. J.-C. », et pas d'an 0 dans le calcul de l'écart.
+    final anneeTexte = annee == null ? '' : (annee < 0 ? ' ${tr('{n} av. J.-C.', n: -annee)}' : ' $annee');
+    final ecartAns = annee == null ? 0 : widget.jour.year - annee - (annee < 0 ? 1 : 0);
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       if (!widget.bonus)
         Padding(
           padding: const EdgeInsets.only(left: 4, bottom: 2),
           child: Wrap(crossAxisAlignment: WrapCrossAlignment.end, spacing: 10, children: [
             Text(
-              '${DateFormat('d MMM', etat.langue).format(widget.jour)}${annee != null ? ' $annee' : ''}',
+              '${DateFormat('d MMM', etat.langue).format(widget.jour)}$anneeTexte',
               style: police(policeTitres, taille: 34, graisse: FontWeight.w800, couleur: ocre, hauteur: 1.1),
             ),
-            if (annee != null && widget.jour.year - annee > 0)
+            if (annee != null && ecartAns > 0)
               Padding(
                 padding: const EdgeInsets.only(bottom: 6),
-                child: Text(tr('il y a {n} ans', n: widget.jour.year - annee),
+                child: Text(tr('il y a {n} ans', n: ecartAns),
                     style: police(policeTexte, taille: 14, couleur: p.texteDiscret)),
               ),
           ]),

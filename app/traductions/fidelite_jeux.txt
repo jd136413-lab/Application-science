@@ -1324,3 +1324,24 @@ ja 点
 ko 점
 id poin
 vi điểm
+
+@ {n} av. J.-C.
+en {n} BC
+es {n} a. C.
+pt {n} a.C.
+de {n} v. Chr.
+it {n} a.C.
+nl {n} v.Chr.
+pl {n} p.n.e.
+ru {n} до н. э.
+uk {n} до н. е.
+tr MÖ {n}
+ar {n} ق.م
+hi {n} ई.पू.
+bn খ্রিস্টপূর্ব {n}
+ur {n} قبل مسیح
+zh 公元前{n}年
+ja 紀元前{n}年
+ko 기원전 {n}년
+id {n} SM
+vi {n} TCN
