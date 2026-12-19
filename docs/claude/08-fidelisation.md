@@ -85,3 +85,22 @@ Fichiers : `lib/fidelite/habitude.dart` (mémoire `fidelite_habitude` + écoute 
   atomiques s'additionnent, vraies réactions des laboratoires, une fusion par semaine). Les 3 du jour terminées et les
   jeux font progresser les éléments déjà découverts. **Durée simulée** (3 fiches/jour, un jeu un jour sur deux) :
   30 éléments en 15 jours, tous découverts en 1 an, 50 % en 450 jours, **100 % en 910 jours (≈ 2 ans et demi)**.
+
+## Partie « widgets de l'écran d'accueil » (123) — écrite le 19/12/2026
+
+Fichiers : `lib/fidelite/widgets_accueil.dart` (réglages `widgets_reglages`, données envoyées en un seul JSON
+`nw_donnees` via le plugin `home_widget`, ouverture depuis un widget), `lib/fidelite/ecran_widgets.dart` (écran
+Réglages → « Widgets de l'écran d'accueil », aperçu en direct), `app/android_extra/` (code Kotlin
+`WidgetsNovaSTEM.kt`, 9 mises en page `res/layout/nw_*`, fiches `res/xml/nw_info_*`), traductions
+`traductions/fidelite_widgets.txt`, tests `test/fidelite_widgets_test.dart`.
+
+- **3 widgets** : « À la une », « Les 3 du jour » (0/3 → 3/3), « Le jeu du jour » (Juste Chiffre + Ce jour-là, série).
+  Chacun a 3 mises en page choisies selon sa taille sur le bureau (petit 2×2, moyen 4×2, grand 4×4).
+- **Réglages par widget** : contenu (fil, importance minimale, domaines ; jeux montrés), apparence (thème
+  auto/clair/sombre/couleur, opacité, coins, taille du texte, image/étoiles/source/série), comportement (ouvrir la
+  fiche ou l'accueil). Essentiel visible, le reste dans « Plus de réglages ». « Remettre par défaut ».
+- **Mise à jour** : à chaque ouverture, à chaque changement (lecture, jeu, fiches chargées, langue) et toutes les
+  3 h par Android sans réseau (changement de jour montré : nouvelle sélection, jeux « à jouer »).
+- **Compilation** : `app.yml` copie `android_extra/` dans le projet Android et déclare les 3 récepteurs dans le
+  manifeste (étape « Compléter le projet »). Pas encore compilé pour Android dans la session Claude (serveur
+  dl.google.com bloqué dans la session) : la première compilation GitHub servira de vérification.
