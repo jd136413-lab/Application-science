@@ -255,7 +255,7 @@ class _EcranWidgetsState extends State<EcranWidgets> {
                 customBorder: const StadiumBorder(),
                 onTap: () => setState(() => _taille = t),
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                  padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 8),
                   child: Text('${tr(nom)} · $cases',
                       style: TextStyle(
                           fontSize: 12.5,
