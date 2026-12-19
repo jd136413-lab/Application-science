@@ -3917,5 +3917,257 @@
   "avant": "Les prévisions de formation de ces orages restent très incertaines dans les modèles météo.",
   "apres": "Les modèles du climat découpent la Terre en cases d'environ 100 km, trop grandes pour ces nuages de 5 à 15 km : cet effet manque donc encore dans les prévisions.",
   "fait": true
+ },
+ {
+  "date": "2026-12-19",
+  "table": "advances",
+  "id": "188efeec-1f47-4833-ba7e-4e3c637de3a9",
+  "raison": "Chapô flou (« le jour même » de quoi ?), phages non nommés, jargon ; article Nature Communications (résumé, Zhu et al., 2026) : fistule traumatique, financements de Shanghai",
+  "avant": "des virus tueurs de bactéries ont été administrés le jour même. Une fistule bronchopleurale, une communication anormale entre poumon et plèvre, s'est refermée.",
+  "apres": "une équipe chinoise a administré des phages, des virus tueurs de bactéries, le jour même où le traitement a été décidé. Sa fistule, un trou anormal entre une bronche et l'enveloppe du poumon (la plèvre) apparu après un traumatisme, s'est refermée.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-19",
+  "table": "advances",
+  "id": "188efeec-1f47-4833-ba7e-4e3c637de3a9",
+  "raison": "« types capsulaires » non expliqué, pourquoi c'est rapide absent ; article Nature Communications (résumé, Zhu et al., 2026) (test classique trop lent, prédiction épidémiologique)",
+  "avant": "Les chercheurs ont prédit, à partir de données épidémiologiques, les trois types capsulaires les plus probables de la bactérie. Un cocktail de quatre phages ciblant ces types, et des mutants résistants potentiels, a été tiré d'un stock prêt à l'emploi.",
+  "apres": "Chaque phage ne s'accroche qu'à certaines « capsules », l'enveloppe de sucres qui entoure la bactérie. Sans attendre les tests de laboratoire, qui prennent des jours, l'équipe a deviné les trois capsules les plus probables d'après les souches qui circulent le plus. Elle a pris dans un stock prêt à l'emploi quatre phages visant ces capsules, et aussi les bactéries qui pourraient résister aux premiers.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-19",
+  "table": "advances",
+  "id": "188efeec-1f47-4833-ba7e-4e3c637de3a9",
+  "raison": "Clarté (« type KL2 ») ; article Nature Communications (résumé, Zhu et al., 2026)",
+  "avant": "Les tests classiques ont ensuite confirmé le type KL2, l'une des prédictions.",
+  "apres": "Les tests classiques ont ensuite confirmé que la bactérie portait la capsule KL2, l'une des trois prévues.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-19",
+  "table": "advances",
+  "id": "188efeec-1f47-4833-ba7e-4e3c637de3a9",
+  "raison": "Chiffre plus parlant ; article Nature Communications (résumé, Zhu et al., 2026) (fistule cicatrisée au 21e jour)",
+  "avant": "Doses de phages en aérosol reçues en 2 jours",
+  "apres": "Délai pour que la fistule soit entièrement refermée",
+  "fait": false
+ },
+ {
+  "date": "2026-12-19",
+  "table": "advances",
+  "id": "188efeec-1f47-4833-ba7e-4e3c637de3a9",
+  "raison": "Va avec le sens corrigé ; article Nature Communications (résumé, Zhu et al., 2026)",
+  "avant": "2 doses",
+  "apres": "21 jours",
+  "fait": false
+ },
+ {
+  "date": "2026-12-19",
+  "table": "advances",
+  "id": "188efeec-1f47-4833-ba7e-4e3c637de3a9",
+  "raison": "Limite fausse (il y a un seul patient, dit juste avant) remplacée par une vraie ; article Nature Communications (résumé, Zhu et al., 2026) (stock prêt à l'emploi)",
+  "avant": "Le nombre de personnes ou d'échantillons étudiés n'est pas précisé.",
+  "apres": "La méthode suppose un stock de phages prêts et des données sur les souches locales, ce que peu d'hôpitaux possèdent ; elle doit encore être reproduite ailleurs.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-19",
+  "table": "advances",
+  "id": "5b51367b-a46c-4736-8934-55ca58566d98",
+  "raison": "Phrase incomplète (« sur le total » sans le total) ; Les Numériques ; recoupé PC Gamer, Tom's Hardware, SMR Intel (DGX Spark ≈ 240 W, centre de 30 MW)",
+  "avant": "Paramètres utilisés pour chaque unité de texte, sur le total du modèle de langage Nemotron 3.5 Lightning",
+  "apres": "Paramètres (réglages internes) utilisés pour chaque morceau de texte, sur 30 milliards au total dans le modèle d'IA Nemotron 3.5 Lightning",
+  "fait": false
+ },
+ {
+  "date": "2026-12-19",
+  "table": "advances",
+  "id": "5b51367b-a46c-4736-8934-55ca58566d98",
+  "raison": "Phrase maladroite ; Les Numériques ; recoupé PC Gamer, Tom's Hardware, SMR Intel (DGX Spark ≈ 240 W, centre de 30 MW)",
+  "avant": "Le petit ordinateur DGX Spark de Nvidia fait lui-même les calculs de l'IA, Nemotron 3.5 Lightning, sur place.",
+  "apres": "Le petit ordinateur DGX Spark de Nvidia fait tourner sur place le modèle d'IA Nemotron 3.5 Lightning, sans passer par des serveurs distants.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-19",
+  "table": "advances",
+  "id": "5b51367b-a46c-4736-8934-55ca58566d98",
+  "raison": "Limite d'échelle manquante ; Les Numériques ; recoupé PC Gamer, Tom's Hardware, SMR Intel (DGX Spark ≈ 240 W, centre de 30 MW)",
+  "avant": "la source ne donne ni durée d'exploitation ni évaluation indépendante.",
+  "apres": "la source ne donne ni durée d'exploitation ni évaluation indépendante. Et ce petit ordinateur ne consomme qu'environ 240 watts : le centre de données de 30 mégawatts envisagé demanderait plus de 100 000 fois plus.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-19",
+  "table": "advances",
+  "id": "c555721c-3845-4a1b-83a1-84ffc8e16394",
+  "raison": "Titre plus affirmatif que la source (« suggèrent », « semblent ») ; Wired (reprise de Quanta, 16/11/2026 : 3 sigma, seuil de 5 sigma) ; communiqué UCL du 22/01/2026 (DES seul à peu près compatible avec Lambda-CDM, 140 millions de galaxies)",
+  "avant": "Cosmologie : des données d'un grand télescope fissurent le modèle standard de l'univers",
+  "apres": "Cosmologie : 20 ans de relevés du ciel semblent fissurer le modèle standard",
+  "fait": false
+ },
+ {
+  "date": "2026-12-19",
+  "table": "advances",
+  "id": "c555721c-3845-4a1b-83a1-84ffc8e16394",
+  "raison": "Faux : DES seul reste à peu près compatible, l'écart vient de la combinaison ; « ses chercheurs y voient des fissures » est la phrase d'un chercheur extérieur (Ferraro) ; Wired (reprise de Quanta, 16/11/2026 : 3 sigma, seuil de 5 sigma) ; communiqué UCL du 22/01/2026 (DES seul à peu près compatible avec Lambda-CDM, 140 millions de galaxies)",
+  "avant": "Les données de l'expérience DES, partagées en mai 2026, ne collent plus avec le modèle standard de la cosmologie. Ses chercheurs y voient des fissures, sans savoir encore ce qui cloche.",
+  "apres": "Le grand relevé du ciel DES (Dark Energy Survey), dont les résultats finaux sont parus en 2026, a été combiné à d'autres expériences : ensemble, elles collent mal avec le modèle standard de la cosmologie. L'énergie noire, qui accélère l'expansion de l'univers, semblerait s'affaiblir avec le temps.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-19",
+  "table": "advances",
+  "id": "c555721c-3845-4a1b-83a1-84ffc8e16394",
+  "raison": "Pourquoi mesurer des déformations : non expliqué ; Wired (reprise de Quanta, 16/11/2026 : 3 sigma, seuil de 5 sigma) ; communiqué UCL du 22/01/2026 (DES seul à peu près compatible avec Lambda-CDM, 140 millions de galaxies)",
+  "avant": "En comparant des paires de galaxies, l'équipe repère de minuscules déformations de leurs positions et formes.",
+  "apres": "La matière invisible dévie un peu la lumière des galaxies lointaines et déforme leur image : en mesurant ces déformations sur 140 millions de galaxies, l'équipe dresse une carte de la matière à différentes époques et en déduit la force de l'énergie noire.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-19",
+  "table": "advances",
+  "id": "c555721c-3845-4a1b-83a1-84ffc8e16394",
+  "raison": "Phrase obscure, « matière sombre » (terme usuel : matière noire), « froide » non expliqué ; Wired (reprise de Quanta, 16/11/2026 : 3 sigma, seuil de 5 sigma) ; communiqué UCL du 22/01/2026 (DES seul à peu près compatible avec Lambda-CDM, 140 millions de galaxies)",
+  "avant": "Ce modèle, appelé Lambda-CDM, suppose une énergie du vide qui reste constante et une matière sombre froide. En 2024, DESI l'a trouvé moins bien ajusté qu'une énergie qui s'affaiblit avec le temps : une théorie qui colle un peu mieux, pas une preuve.",
+  "apres": "Ce modèle, appelé Lambda-CDM, suppose une énergie noire constante, propriété du vide lui-même, et une matière noire « froide », qui se déplace lentement. Dès 2024, l'expérience DESI, en Arizona, a trouvé qu'une énergie noire qui faiblit avec le temps expliquait un peu mieux les données.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-19",
+  "table": "advances",
+  "id": "c555721c-3845-4a1b-83a1-84ffc8e16394",
+  "raison": "Résultat chiffré absent ; Wired (reprise de Quanta, 16/11/2026 : 3 sigma, seuil de 5 sigma) ; communiqué UCL du 22/01/2026 (DES seul à peu près compatible avec Lambda-CDM, 140 millions de galaxies)",
+  "avant": "Le modèle standard s'ajuste mal à l'ensemble de ces données.",
+  "apres": "Une énergie noire qui faiblit colle mieux à l'ensemble, avec une confiance de « 3 sigma » ; retirer l'une des séries de données ne fait pas disparaître l'écart.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-19",
+  "table": "advances",
+  "id": "c555721c-3845-4a1b-83a1-84ffc8e16394",
+  "raison": "Limite passe-partout remplacée par la vraie réserve ; Wired (reprise de Quanta, 16/11/2026 : 3 sigma, seuil de 5 sigma) ; communiqué UCL du 22/01/2026 (DES seul à peu près compatible avec Lambda-CDM, 140 millions de galaxies)",
+  "avant": "Ce qui cloche dans le modèle n'est pas encore identifié.",
+  "apres": "3 sigma reste loin des « 5 sigma » qu'exigent les physiciens pour parler de découverte : l'écart pourrait encore s'effacer.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-19",
+  "table": "advances",
+  "id": "c555721c-3845-4a1b-83a1-84ffc8e16394",
+  "raison": "Plus clair, jargon expliqué ; Wired (reprise de Quanta, 16/11/2026 : 3 sigma, seuil de 5 sigma) ; communiqué UCL du 22/01/2026 (DES seul à peu près compatible avec Lambda-CDM, 140 millions de galaxies)",
+  "avant": "Les données viennent de DES et DESI, et la conclusion dépend de leur combinaison avec l'image du fond diffus cosmologique.",
+  "apres": "Seules, les données de DES restent à peu près compatibles avec le modèle standard : l'écart n'apparaît qu'en les combinant avec DESI et le fond diffus cosmologique, la plus vieille lumière de l'univers.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-19",
+  "table": "advances",
+  "id": "fef3af0c-ec90-46ee-b775-d0b8f842ae7b",
+  "raison": "Titre plus simple ; Futura ; recoupé Daily Galaxy (04/11) et Techno-Science (05/11) : 4 000 h et ~1 300 réglages appartiennent à l'essai virtuel avec Honda ; prépublication arXiv 2605.13315",
+  "avant": "Informatique : des neurones humains pilotent un robot quadrupède",
+  "apres": "Informatique : des neurones humains guident un chien robot",
+  "fait": false
+ },
+ {
+  "date": "2026-12-19",
+  "table": "advances",
+  "id": "fef3af0c-ec90-46ee-b775-d0b8f842ae7b",
+  "raison": "Phrase attribuée aux chercheurs alors qu'elle est du journaliste ; acteur et date absents ; Futura ; recoupé Daily Galaxy (04/11) et Techno-Science (05/11) : 4 000 h et ~1 300 réglages appartiennent à l'essai virtuel avec Honda ; prépublication arXiv 2605.13315",
+  "avant": "Le robot ne fait qu'attester la faisabilité du concept, selon les chercheurs.",
+  "apres": "C'est une démonstration de principe, menée fin octobre 2026 par l'entreprise australienne Cortical Labs.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-19",
+  "table": "advances",
+  "id": "fef3af0c-ec90-46ee-b775-d0b8f842ae7b",
+  "raison": "Faux : ce sont les chercheurs qui ont appris à interpréter les réponses de la puce, pas les neurones ; Futura ; recoupé Daily Galaxy (04/11) et Techno-Science (05/11) : 4 000 h et ~1 300 réglages appartiennent à l'essai virtuel avec Honda ; prépublication arXiv 2605.13315",
+  "avant": "Ce dialogue traduit l'activité neuronale en instructions de mouvement, et les neurones apprennent à interpréter les réponses de la puce.",
+  "apres": "Un programme traduit l'activité des neurones en ordres de mouvement. En variant les signaux envoyés et en renvoyant aux neurones des informations sur les pas du robot, les chercheurs ont peu à peu appris à lire leurs réponses.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-19",
+  "table": "advances",
+  "id": "fef3af0c-ec90-46ee-b775-d0b8f842ae7b",
+  "raison": "Faux : ce chiffre vient de l'essai virtuel avec le Honda Research Institute, pas du chien robot ; Futura ; recoupé Daily Galaxy (04/11) et Techno-Science (05/11) : 4 000 h et ~1 300 réglages appartiennent à l'essai virtuel avec Honda ; prépublication arXiv 2605.13315",
+  "avant": "Durée cumulée des interactions avec la puce",
+  "apres": "Durée cumulée des essais d'un test voisin, mené en virtuel avec Honda",
+  "fait": false
+ },
+ {
+  "date": "2026-12-19",
+  "table": "advances",
+  "id": "fef3af0c-ec90-46ee-b775-d0b8f842ae7b",
+  "raison": "Faux : même confusion d'expérience ; Futura ; recoupé Daily Galaxy (04/11) et Techno-Science (05/11) : 4 000 h et ~1 300 réglages appartiennent à l'essai virtuel avec Honda ; prépublication arXiv 2605.13315",
+  "avant": "Combinaisons de signaux électriques testées",
+  "apres": "Réglages de signaux testés dans ce même essai virtuel avec Honda",
+  "fait": false
+ },
+ {
+  "date": "2026-12-19",
+  "table": "advances",
+  "id": "fef3af0c-ec90-46ee-b775-d0b8f842ae7b",
+  "raison": "Phrase floue ; Futura ; recoupé Daily Galaxy (04/11) et Techno-Science (05/11) : 4 000 h et ~1 300 réglages appartiennent à l'essai virtuel avec Honda ; prépublication arXiv 2605.13315",
+  "avant": "La mémoire de ces puces reste sans réponse définitive.",
+  "apres": "On ne sait pas encore comment ces neurones retiennent ce qu'ils ont appris.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-19",
+  "table": "advances",
+  "id": "fef3af0c-ec90-46ee-b775-d0b8f842ae7b",
+  "raison": "« elle » sans antécédent, Brett Kagan non présenté ; Futura ; recoupé Daily Galaxy (04/11) et Techno-Science (05/11) : 4 000 h et ~1 300 réglages appartiennent à l'essai virtuel avec Honda ; prépublication arXiv 2605.13315",
+  "avant": "Selon Brett Kagan, elle pourrait soutenir des robots autonomes face à des environnements imprévisibles.",
+  "apres": "Selon Brett Kagan, cofondateur et patron de Cortical Labs, cette approche pourrait servir à des robots qui doivent décider seuls dans des lieux imprévisibles.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-19",
+  "table": "upcoming_events",
+  "id": "7da18a21-c69e-4bab-a570-c63e7d781f33",
+  "raison": "Date : Wegovy oral lancé en France le 02/11/2026 (7 semaines) ; Presse-citron ; Le Quotidien du pharmacien (commercialisé dès le 21/12) ; ctol.digital (ATTAIN-1 : 11,2 % contre 2,1 %) ; Économie Matin (Wegovy oral lancé le 02/11/2026, 13,6 % en 64 semaines, non remboursé)",
+  "avant": "face au Wegovy oral de Novo Nordisk lancé deux mois plus tôt",
+  "apres": "face au Wegovy oral de Novo Nordisk lancé début novembre",
+  "fait": false
+ },
+ {
+  "date": "2026-12-19",
+  "table": "upcoming_events",
+  "id": "7da18a21-c69e-4bab-a570-c63e7d781f33",
+  "raison": "Date absente du chapô ; Presse-citron ; Le Quotidien du pharmacien (commercialisé dès le 21/12) ; ctol.digital (ATTAIN-1 : 11,2 % contre 2,1 %) ; Économie Matin (Wegovy oral lancé le 02/11/2026, 13,6 % en 64 semaines, non remboursé)",
+  "avant": "Le laboratoire américain Eli Lilly lance en France le Foundayo,",
+  "apres": "Le laboratoire américain Eli Lilly lance en France, le 21 décembre, le Foundayo,",
+  "fait": false
+ },
+ {
+  "date": "2026-12-19",
+  "table": "upcoming_events",
+  "id": "7da18a21-c69e-4bab-a570-c63e7d781f33",
+  "raison": "Réponse vague à la question posée, plus favorable que les chiffres ; Presse-citron ; Le Quotidien du pharmacien (commercialisé dès le 21/12) ; ctol.digital (ATTAIN-1 : 11,2 % contre 2,1 %) ; Économie Matin (Wegovy oral lancé le 02/11/2026, 13,6 % en 64 semaines, non remboursé)",
+  "avant": "Selon l'essai ATTAIN-1, une étude de phase 3 (la dernière étape des essais cliniques) menée sur 72 semaines, le Foundayo soutient la comparaison avec le Wegovy oral.",
+  "apres": "Aucun essai ne les a comparés directement. Dans des essais séparés de phase 3 (la dernière étape avant l'autorisation), le Wegovy oral a fait perdre un peu plus de poids : 13,6 % en 64 semaines, contre 11,2 % en 72 semaines pour le Foundayo.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-19",
+  "table": "upcoming_events",
+  "id": "7da18a21-c69e-4bab-a570-c63e7d781f33",
+  "raison": "Phrase incorrecte ; Presse-citron ; Le Quotidien du pharmacien (commercialisé dès le 21/12) ; ctol.digital (ATTAIN-1 : 11,2 % contre 2,1 %) ; Économie Matin (Wegovy oral lancé le 02/11/2026, 13,6 % en 64 semaines, non remboursé)",
+  "avant": "Le Wegovy doit être avalé à jeun, puis attendre trente minutes",
+  "apres": "Le Wegovy, lui, doit être avalé à jeun, puis il faut attendre trente minutes",
+  "fait": false
+ },
+ {
+  "date": "2026-12-19",
+  "table": "upcoming_events",
+  "id": "7da18a21-c69e-4bab-a570-c63e7d781f33",
+  "raison": "Prédiction présentée comme une limite, remplacée par une vraie inconnue ; Presse-citron ; Le Quotidien du pharmacien (commercialisé dès le 21/12) ; ctol.digital (ATTAIN-1 : 11,2 % contre 2,1 %) ; Économie Matin (Wegovy oral lancé le 02/11/2026, 13,6 % en 64 semaines, non remboursé)",
+  "avant": "Le coût entièrement à la charge des patients réduira forcément le nombre de patients réellement traités.",
+  "apres": "Aucun remboursement n'est décidé : on ignore si l'Assurance maladie le prendra un jour en charge, et pour quels patients.",
+  "fait": false
  }
 ]
