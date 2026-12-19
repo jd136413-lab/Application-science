@@ -1,13 +1,13 @@
-15 independent pendulums, released together… and they draw waves, snakes, chaos, then line up again! 🌈
+15 independent pendulums, released together… a wave, a snake, chaos, perfect rows, then they line up again! 🌈
 
-The secret: each pendulum is a bit shorter than its neighbor, so it makes one extra swing in the same time. Nothing connects them. Motion computed with the real equations: the last frame is identical to the first.
+The secret: their lengths (from 56 cm to 19 cm). The longest swings 20 times in 30 seconds, the next one 21, … the shortest 34. After 30 s, each has finished a whole number of swings, so they're aligned again. At 10 s (one third) you see 3 rows, at 15 s (half) 2 rows. Motion computed with the real equations: the last frame is identical to the first.
 
 💬 How many times did you watch it? 👇
 
 📲 One discovery explained every day in NovaSTEM, the free app: search "NovaSTEM" on Google Play (Android).
 
 Script written and voiced with the help of AI.
-Source: pendulum waves, Harvard Natural Sciences Lecture Demonstrations.
+Source: "pendulum waves", Harvard University demonstration.
 
 #physics #satisfying #science #pendulum #shorts
 

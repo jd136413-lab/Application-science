@@ -4,37 +4,37 @@
   {
    "id": "p1",
    "debut_s": 0.0,
-   "images": 173,
+   "images": 181,
    "debut_image": 0,
-   "rendu": 182
+   "rendu": 190
   },
   {
    "id": "p2",
-   "debut_s": 5.78,
-   "images": 100,
-   "debut_image": 173,
-   "rendu": 109
+   "debut_s": 6.02,
+   "images": 161,
+   "debut_image": 181,
+   "rendu": 170
   },
   {
    "id": "p3",
-   "debut_s": 9.1,
-   "images": 157,
-   "debut_image": 273,
-   "rendu": 166
+   "debut_s": 11.38,
+   "images": 69,
+   "debut_image": 342,
+   "rendu": 78
   },
   {
    "id": "p4",
-   "debut_s": 14.34,
-   "images": 150,
-   "debut_image": 430,
-   "rendu": 159
+   "debut_s": 13.68,
+   "images": 274,
+   "debut_image": 411,
+   "rendu": 283
   },
   {
    "id": "p5",
-   "debut_s": 19.34,
-   "images": 145,
-   "debut_image": 580,
-   "rendu": 154
+   "debut_s": 22.82,
+   "images": 260,
+   "debut_image": 685,
+   "rendu": 269
   }
  ],
  "mots": [
@@ -42,383 +42,474 @@
    "plan": "p1",
    "mot": "Fifteen",
    "debut": 0.0,
-   "fin": 1.12,
+   "fin": 1.08,
    "sur": true
   },
   {
    "plan": "p1",
-   "mot": "pendulums,",
-   "debut": 1.12,
-   "fin": 1.74,
-   "sur": true
-  },
-  {
-   "plan": "p1",
-   "mot": "released",
-   "debut": 1.74,
-   "fin": 2.4,
-   "sur": true
-  },
-  {
-   "plan": "p1",
-   "mot": "at",
-   "debut": 2.4,
-   "fin": 2.72,
-   "sur": true
-  },
-  {
-   "plan": "p1",
-   "mot": "the",
-   "debut": 2.72,
-   "fin": 2.84,
-   "sur": true
-  },
-  {
-   "plan": "p1",
-   "mot": "same",
-   "debut": 2.84,
-   "fin": 3.2,
-   "sur": true
-  },
-  {
-   "plan": "p1",
-   "mot": "time.",
-   "debut": 3.2,
-   "fin": 3.74,
+   "mot": "pendulums.",
+   "debut": 1.08,
+   "fin": 1.7,
    "sur": true
   },
   {
    "plan": "p1",
    "mot": "None",
-   "debut": 4.32,
-   "fin": 4.48,
+   "debut": 2.4,
+   "fin": 2.52,
    "sur": true
   },
   {
    "plan": "p1",
    "mot": "of",
-   "debut": 4.48,
-   "fin": 4.62,
+   "debut": 2.52,
+   "fin": 2.66,
    "sur": true
   },
   {
    "plan": "p1",
    "mot": "them",
-   "debut": 4.62,
-   "fin": 4.72,
+   "debut": 2.66,
+   "fin": 2.82,
    "sur": true
   },
   {
    "plan": "p1",
    "mot": "are",
-   "debut": 4.72,
-   "fin": 4.82,
+   "debut": 2.82,
+   "fin": 3.06,
    "sur": true
   },
   {
    "plan": "p1",
    "mot": "connected.",
-   "debut": 4.82,
-   "fin": 5.14,
+   "debut": 3.06,
+   "fin": 3.38,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "We",
+   "debut": 4.0,
+   "fin": 4.16,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "release",
+   "debut": 4.16,
+   "fin": 4.52,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "them",
+   "debut": 4.52,
+   "fin": 4.74,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "all",
+   "debut": 4.74,
+   "fin": 5.06,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "at",
+   "debut": 5.06,
+   "fin": 5.28,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "the",
+   "debut": 5.28,
+   "fin": 5.44,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "same",
+   "debut": 5.44,
+   "fin": 5.68,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "time.",
+   "debut": 5.68,
+   "fin": 6.1,
    "sur": true
   },
   {
    "plan": "p2",
    "mot": "Look:",
-   "debut": 5.86,
-   "fin": 6.0,
-   "sur": true
+   "debut": 6.1,
+   "fin": 7.2,
+   "sur": false
   },
   {
    "plan": "p2",
    "mot": "a",
-   "debut": 6.52,
-   "fin": 6.78,
+   "debut": 7.2,
+   "fin": 7.42,
    "sur": true
   },
   {
    "plan": "p2",
    "mot": "wave",
-   "debut": 6.78,
-   "fin": 7.9,
-   "sur": false
+   "debut": 7.42,
+   "fin": 7.74,
+   "sur": true
   },
   {
    "plan": "p2",
    "mot": "a",
-   "debut": 7.9,
-   "fin": 8.0,
+   "debut": 8.38,
+   "fin": 8.58,
    "sur": true
   },
   {
    "plan": "p2",
    "mot": "snake",
-   "debut": 8.0,
-   "fin": 9.18,
-   "sur": false
-  },
-  {
-   "plan": "p3",
-   "mot": "then",
-   "debut": 9.18,
-   "fin": 9.44,
+   "debut": 8.58,
+   "fin": 9.02,
    "sur": true
   },
   {
-   "plan": "p3",
+   "plan": "p2",
+   "mot": "then",
+   "debut": 9.7,
+   "fin": 9.98,
+   "sur": true
+  },
+  {
+   "plan": "p2",
    "mot": "chaos.",
-   "debut": 9.44,
-   "fin": 10.52,
+   "debut": 9.98,
+   "fin": 10.68,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "And",
-   "debut": 11.28,
-   "fin": 11.38,
+   "debut": 11.46,
+   "fin": 11.64,
    "sur": true
   },
   {
    "plan": "p3",
-   "mot": "suddenly:",
-   "debut": 11.38,
-   "fin": 11.84,
-   "sur": true
-  },
-  {
-   "plan": "p3",
-   "mot": "two",
-   "debut": 12.4,
-   "fin": 12.72,
+   "mot": "yet,",
+   "debut": 11.64,
+   "fin": 11.9,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "perfect",
-   "debut": 12.72,
-   "fin": 13.4,
+   "debut": 12.24,
+   "fin": 12.6,
    "sur": true
   },
   {
    "plan": "p3",
-   "mot": "rows!",
-   "debut": 13.4,
-   "fin": 14.42,
+   "mot": "rows",
+   "debut": 12.6,
+   "fin": 12.94,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "appear!",
+   "debut": 12.94,
+   "fin": 13.76,
    "sur": false
   },
   {
    "plan": "p4",
-   "mot": "Each",
-   "debut": 14.42,
-   "fin": 14.62,
+   "mot": "The",
+   "debut": 13.76,
+   "fin": 13.98,
    "sur": true
   },
   {
    "plan": "p4",
-   "mot": "pendulum",
-   "debut": 14.62,
-   "fin": 15.02,
+   "mot": "secret:",
+   "debut": 13.98,
+   "fin": 14.3,
    "sur": true
   },
   {
    "plan": "p4",
-   "mot": "is",
-   "debut": 15.02,
-   "fin": 15.22,
+   "mot": "their",
+   "debut": 14.82,
+   "fin": 15.04,
    "sur": true
   },
   {
    "plan": "p4",
-   "mot": "just",
-   "debut": 15.22,
-   "fin": 15.6,
+   "mot": "lengths.",
+   "debut": 15.04,
+   "fin": 15.4,
    "sur": true
   },
   {
    "plan": "p4",
-   "mot": "a",
-   "debut": 15.6,
-   "fin": 15.8,
+   "mot": "The",
+   "debut": 15.98,
+   "fin": 16.22,
    "sur": true
   },
   {
    "plan": "p4",
-   "mot": "bit",
-   "debut": 15.8,
-   "fin": 16.1,
-   "sur": true
-  },
-  {
-   "plan": "p4",
-   "mot": "shorter",
-   "debut": 16.1,
-   "fin": 16.48,
-   "sur": true
-  },
-  {
-   "plan": "p4",
-   "mot": "than",
-   "debut": 16.48,
-   "fin": 16.7,
-   "sur": true
-  },
-  {
-   "plan": "p4",
-   "mot": "its",
-   "debut": 16.7,
-   "fin": 16.84,
-   "sur": true
-  },
-  {
-   "plan": "p4",
-   "mot": "neighbor,",
-   "debut": 16.84,
-   "fin": 17.08,
-   "sur": true
-  },
-  {
-   "plan": "p4",
-   "mot": "so",
-   "debut": 17.42,
-   "fin": 17.62,
-   "sur": true
-  },
-  {
-   "plan": "p4",
-   "mot": "it",
-   "debut": 17.62,
-   "fin": 17.7,
+   "mot": "longest",
+   "debut": 16.22,
+   "fin": 16.62,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "swings",
-   "debut": 17.7,
-   "fin": 17.98,
+   "debut": 16.62,
+   "fin": 17.02,
    "sur": true
   },
   {
    "plan": "p4",
-   "mot": "a",
-   "debut": 17.98,
-   "fin": 18.2,
+   "mot": "20",
+   "debut": 17.02,
+   "fin": 17.44,
+   "sur": false
+  },
+  {
+   "plan": "p4",
+   "mot": "times",
+   "debut": 17.44,
+   "fin": 18.0,
    "sur": true
   },
   {
    "plan": "p4",
-   "mot": "bit",
-   "debut": 18.2,
-   "fin": 18.4,
+   "mot": "in",
+   "debut": 18.0,
+   "fin": 18.22,
    "sur": true
   },
   {
    "plan": "p4",
-   "mot": "faster.",
-   "debut": 18.4,
-   "fin": 18.84,
-   "sur": true
+   "mot": "30",
+   "debut": 18.22,
+   "fin": 18.473,
+   "sur": false
   },
   {
-   "plan": "p5",
-   "mot": "And",
-   "debut": 19.42,
-   "fin": 19.52,
-   "sur": true
+   "plan": "p4",
+   "mot": "seconds,",
+   "debut": 18.473,
+   "fin": 19.36,
+   "sur": false
   },
   {
-   "plan": "p5",
-   "mot": "at",
-   "debut": 19.52,
-   "fin": 19.62,
-   "sur": true
-  },
-  {
-   "plan": "p5",
+   "plan": "p4",
    "mot": "the",
-   "debut": 19.62,
-   "fin": 19.74,
+   "debut": 19.36,
+   "fin": 19.56,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "next",
+   "debut": 19.56,
+   "fin": 19.7,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "one",
+   "debut": 19.7,
+   "fin": 19.96,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "21",
+   "debut": 19.96,
+   "fin": 21.24,
+   "sur": false
+  },
+  {
+   "plan": "p4",
+   "mot": "the",
+   "debut": 21.24,
+   "fin": 21.38,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "shortest,",
+   "debut": 21.38,
+   "fin": 21.64,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "34.",
+   "debut": 21.64,
+   "fin": 22.9,
+   "sur": false
+  },
+  {
+   "plan": "p5",
+   "mot": "After",
+   "debut": 22.9,
+   "fin": 23.92,
    "sur": true
   },
   {
    "plan": "p5",
-   "mot": "end",
-   "debut": 19.74,
-   "fin": 19.94,
+   "mot": "30",
+   "debut": 23.92,
+   "fin": 24.36,
+   "sur": false
+  },
+  {
+   "plan": "p5",
+   "mot": "seconds,",
+   "debut": 24.36,
+   "fin": 24.76,
    "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "every",
+   "debut": 25.12,
+   "fin": 25.42,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "pendulum",
+   "debut": 25.42,
+   "fin": 25.84,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "has",
+   "debut": 25.84,
+   "fin": 26.06,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "finished",
+   "debut": 26.06,
+   "fin": 26.3,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "a",
+   "debut": 26.3,
+   "fin": 26.52,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "whole",
+   "debut": 26.52,
+   "fin": 26.82,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "number",
+   "debut": 26.82,
+   "fin": 27.1,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "of",
+   "debut": 27.1,
+   "fin": 27.3,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "swings:",
+   "debut": 27.3,
+   "fin": 28.18,
+   "sur": false
   },
   {
    "plan": "p5",
    "mot": "they",
-   "debut": 20.42,
-   "fin": 20.62,
-   "sur": true
-  },
-  {
-   "plan": "p5",
-   "mot": "all",
-   "debut": 20.62,
-   "fin": 21.02,
+   "debut": 28.18,
+   "fin": 28.3,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "line",
-   "debut": 21.02,
-   "fin": 21.56,
+   "debut": 28.3,
+   "fin": 28.58,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "up",
-   "debut": 21.56,
-   "fin": 21.74,
+   "debut": 28.58,
+   "fin": 28.76,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "again,",
-   "debut": 21.74,
-   "fin": 22.94,
-   "sur": false
+   "debut": 28.76,
+   "fin": 29.02,
+   "sur": true
   },
   {
    "plan": "p5",
-   "mot": "exactly",
-   "debut": 22.94,
-   "fin": 23.08,
+   "mot": "just",
+   "debut": 29.38,
+   "fin": 29.54,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "like",
-   "debut": 23.08,
-   "fin": 23.46,
+   "debut": 29.54,
+   "fin": 29.72,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "at",
-   "debut": 23.46,
-   "fin": 23.6,
+   "debut": 29.72,
+   "fin": 29.84,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "the",
-   "debut": 23.6,
-   "fin": 23.68,
+   "debut": 29.84,
+   "fin": 29.94,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "start.",
-   "debut": 23.68,
-   "fin": 23.88,
+   "debut": 29.94,
+   "fin": 30.12,
    "sur": true
   }
  ],
- "total_images": 725,
+ "total_images": 945,
  "carton_s": 0.0,
  "marge": 9,
- "voix_s": 23.88
+ "voix_s": 30.12
 }
