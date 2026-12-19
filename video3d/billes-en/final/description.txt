@@ -1,14 +1,15 @@
-Three balls, same start, same finish: the straight line, the curve or the dip? 🏁
+Three balls, same start, same finish: straight, curve or dip? 🏁
 
-The curve wins (a cycloid): it drops steeply right away, so the ball picks up speed sooner. And on this curve, wherever you release a ball, it reaches the bottom at the same moment! Simulated with the real equations (rolling ball, no friction).
+The curve wins in 0.59 s, even though its path (1.00 m) is longer than the straight line (93 cm)! It drops steeply right away, so the ball picks up speed very early: it's a cycloid, the "brachistochrone" found by Bernoulli in 1696. And on this curve, wherever you release a ball, it reaches the bottom at the same moment (tautochrone, Huygens 1673).
+Simulated with the real equations: solid rolling ball, no friction, 50 cm drop.
 
 💬 Did you bet on A, B or C? 👇
 
 📲 One discovery explained every day in NovaSTEM, the free app: search "NovaSTEM" on Google Play (Android).
 
 Script written and voiced with the help of AI.
-Sources: brachistochrone and tautochrone curves (Bernoulli 1696, Huygens 1673).
+Sources: brachistochrone (Bernoulli, 1696) and tautochrone (Huygens, 1673) curves.
 
-#physics #science #experiment #math #shorts
+#physics #science #experiment #maths #shorts
 
 Music: "Pixel Peeker Polka - faster" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0

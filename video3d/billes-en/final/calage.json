@@ -4,44 +4,44 @@
   {
    "id": "p1",
    "debut_s": 0.0,
-   "images": 130,
+   "images": 185,
    "debut_image": 0,
-   "rendu": 139
+   "rendu": 194
   },
   {
    "id": "p2",
-   "debut_s": 4.32,
-   "images": 182,
-   "debut_image": 130,
-   "rendu": 191
+   "debut_s": 6.18,
+   "images": 263,
+   "debut_image": 185,
+   "rendu": 272
   },
   {
    "id": "p3",
-   "debut_s": 10.4,
-   "images": 125,
-   "debut_image": 312,
-   "rendu": 134
+   "debut_s": 14.94,
+   "images": 214,
+   "debut_image": 448,
+   "rendu": 223
   },
   {
    "id": "p4",
-   "debut_s": 14.58,
-   "images": 125,
-   "debut_image": 437,
-   "rendu": 134
+   "debut_s": 22.08,
+   "images": 274,
+   "debut_image": 662,
+   "rendu": 283
   },
   {
    "id": "p5",
-   "debut_s": 18.74,
-   "images": 146,
-   "debut_image": 562,
-   "rendu": 155
+   "debut_s": 31.2,
+   "images": 140,
+   "debut_image": 936,
+   "rendu": 149
   },
   {
    "id": "p6",
-   "debut_s": 23.6,
-   "images": 149,
-   "debut_image": 708,
-   "rendu": 158
+   "debut_s": 35.86,
+   "images": 139,
+   "debut_image": 1076,
+   "rendu": 148
   }
  ],
  "mots": [
@@ -49,20 +49,20 @@
    "plan": "p1",
    "mot": "Three",
    "debut": 0.0,
-   "fin": 0.8,
+   "fin": 0.78,
    "sur": true
   },
   {
    "plan": "p1",
-   "mot": "balls.",
-   "debut": 0.8,
-   "fin": 1.1,
+   "mot": "balls,",
+   "debut": 0.78,
+   "fin": 1.08,
    "sur": true
   },
   {
    "plan": "p1",
-   "mot": "Same",
-   "debut": 1.78,
+   "mot": "same",
+   "debut": 1.7,
    "fin": 1.84,
    "sur": true
   },
@@ -70,488 +70,670 @@
    "plan": "p1",
    "mot": "start,",
    "debut": 1.84,
-   "fin": 2.18,
+   "fin": 2.2,
    "sur": true
   },
   {
    "plan": "p1",
    "mot": "same",
-   "debut": 2.58,
-   "fin": 2.84,
+   "debut": 2.64,
+   "fin": 2.9,
    "sur": true
   },
   {
    "plan": "p1",
-   "mot": "finish.",
-   "debut": 2.84,
-   "fin": 3.24,
+   "mot": "finish,",
+   "debut": 2.9,
+   "fin": 3.32,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "fifty",
+   "debut": 3.82,
+   "fin": 4.16,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "centimetres",
+   "debut": 4.16,
+   "fin": 4.74,
+   "sur": true
+  },
+  {
+   "plan": "p1",
+   "mot": "lower.",
+   "debut": 4.74,
+   "fin": 5.1,
    "sur": true
   },
   {
    "plan": "p1",
    "mot": "Which",
-   "debut": 3.88,
-   "fin": 4.0,
+   "debut": 5.74,
+   "fin": 5.84,
    "sur": true
   },
   {
    "plan": "p1",
    "mot": "one",
-   "debut": 4.0,
-   "fin": 4.18,
+   "debut": 5.84,
+   "fin": 6.02,
    "sur": true
   },
   {
    "plan": "p1",
    "mot": "wins?",
-   "debut": 4.18,
-   "fin": 4.4,
+   "debut": 6.02,
+   "fin": 6.26,
    "sur": true
   },
   {
    "plan": "p2",
    "mot": "Go!",
-   "debut": 4.4,
-   "fin": 5.92,
+   "debut": 6.26,
+   "fin": 7.66,
    "sur": false
   },
   {
    "plan": "p2",
-   "mot": "The",
-   "debut": 5.92,
-   "fin": 6.02,
+   "mot": "In",
+   "debut": 7.66,
+   "fin": 7.76,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "slow",
+   "debut": 7.76,
+   "fin": 8.16,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "motion:",
+   "debut": 8.16,
+   "fin": 8.56,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "the",
+   "debut": 8.94,
+   "fin": 9.08,
    "sur": true
   },
   {
    "plan": "p2",
    "mot": "straight",
-   "debut": 6.02,
-   "fin": 6.48,
+   "debut": 9.08,
+   "fin": 9.44,
    "sur": true
   },
   {
    "plan": "p2",
    "mot": "one",
-   "debut": 6.48,
-   "fin": 6.76,
+   "debut": 9.44,
+   "fin": 9.72,
    "sur": true
   },
   {
    "plan": "p2",
    "mot": "starts",
-   "debut": 6.76,
-   "fin": 7.18,
+   "debut": 9.72,
+   "fin": 10.06,
    "sur": true
   },
   {
    "plan": "p2",
-   "mot": "slowly",
-   "debut": 7.18,
-   "fin": 7.7,
-   "sur": true
+   "mot": "slowly,",
+   "debut": 10.06,
+   "fin": 11.06,
+   "sur": false
   },
   {
    "plan": "p2",
    "mot": "the",
-   "debut": 8.24,
-   "fin": 8.5,
+   "debut": 11.06,
+   "fin": 11.22,
    "sur": true
   },
   {
    "plan": "p2",
    "mot": "dip",
-   "debut": 8.5,
-   "fin": 8.72,
+   "debut": 11.22,
+   "fin": 11.44,
    "sur": true
   },
   {
    "plan": "p2",
-   "mot": "is",
-   "debut": 8.72,
-   "fin": 8.98,
+   "mot": "one",
+   "debut": 11.44,
+   "fin": 11.68,
    "sur": true
   },
   {
    "plan": "p2",
-   "mot": "flying",
-   "debut": 8.98,
-   "fin": 9.62,
+   "mot": "speeds",
+   "debut": 11.68,
+   "fin": 12.24,
    "sur": true
   },
   {
    "plan": "p2",
-   "mot": "and",
-   "debut": 10.1,
-   "fin": 10.48,
+   "mot": "off",
+   "debut": 12.24,
+   "fin": 12.58,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "but",
+   "debut": 12.92,
+   "fin": 13.16,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "it",
+   "debut": 13.16,
+   "fin": 13.3,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "has",
+   "debut": 13.3,
+   "fin": 13.5,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "to",
+   "debut": 13.5,
+   "fin": 13.72,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "climb",
+   "debut": 13.72,
+   "fin": 13.96,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "back",
+   "debut": 13.96,
+   "fin": 14.22,
+   "sur": true
+  },
+  {
+   "plan": "p2",
+   "mot": "up.",
+   "debut": 14.22,
+   "fin": 14.7,
    "sur": true
   },
   {
    "plan": "p3",
-   "mot": "it's",
-   "debut": 10.48,
-   "fin": 11.44,
+   "mot": "And",
+   "debut": 15.02,
+   "fin": 15.3,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "the",
-   "debut": 11.44,
-   "fin": 11.6,
+   "debut": 15.3,
+   "fin": 16.1,
    "sur": true
   },
   {
    "plan": "p3",
-   "mot": "curve!",
-   "debut": 11.6,
-   "fin": 12.02,
+   "mot": "curve",
+   "debut": 16.1,
+   "fin": 16.56,
    "sur": true
   },
   {
    "plan": "p3",
-   "mot": "Even",
-   "debut": 12.56,
-   "fin": 12.78,
+   "mot": "wins:",
+   "debut": 16.56,
+   "fin": 16.92,
    "sur": true
   },
   {
    "plan": "p3",
-   "mot": "though",
-   "debut": 12.78,
-   "fin": 12.92,
+   "mot": "0.59",
+   "debut": 16.92,
+   "fin": 18.62,
+   "sur": false
+  },
+  {
+   "plan": "p3",
+   "mot": "seconds!",
+   "debut": 18.62,
+   "fin": 19.06,
    "sur": true
   },
   {
    "plan": "p3",
-   "mot": "it's",
-   "debut": 12.92,
-   "fin": 13.08,
+   "mot": "Yet",
+   "debut": 19.4,
+   "fin": 19.82,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "its",
+   "debut": 19.82,
+   "fin": 20.04,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "path",
+   "debut": 20.04,
+   "fin": 20.36,
+   "sur": true
+  },
+  {
+   "plan": "p3",
+   "mot": "is",
+   "debut": 20.36,
+   "fin": 20.58,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "longer",
-   "debut": 13.08,
-   "fin": 13.44,
+   "debut": 20.58,
+   "fin": 20.9,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "than",
-   "debut": 13.44,
-   "fin": 13.7,
+   "debut": 20.9,
+   "fin": 21.16,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "the",
-   "debut": 13.7,
-   "fin": 13.82,
+   "debut": 21.16,
+   "fin": 21.3,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "straight",
-   "debut": 13.82,
-   "fin": 14.02,
+   "debut": 21.3,
+   "fin": 21.5,
    "sur": true
   },
   {
    "plan": "p3",
    "mot": "line.",
-   "debut": 14.02,
-   "fin": 14.28,
+   "debut": 21.5,
+   "fin": 21.76,
    "sur": true
   },
   {
    "plan": "p4",
-   "mot": "It",
-   "debut": 14.66,
-   "fin": 14.88,
+   "mot": "Its",
+   "debut": 22.16,
+   "fin": 22.4,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "secret:",
+   "debut": 22.4,
+   "fin": 22.72,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "it",
+   "debut": 23.08,
+   "fin": 23.32,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "drops",
-   "debut": 14.88,
-   "fin": 15.18,
+   "debut": 23.32,
+   "fin": 23.66,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "steeply",
-   "debut": 15.18,
-   "fin": 15.88,
+   "debut": 23.66,
+   "fin": 24.22,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "right",
-   "debut": 15.88,
-   "fin": 16.22,
+   "debut": 24.22,
+   "fin": 24.52,
    "sur": true
   },
   {
    "plan": "p4",
-   "mot": "away,",
-   "debut": 16.22,
-   "fin": 16.54,
+   "mot": "away.",
+   "debut": 24.52,
+   "fin": 24.82,
    "sur": true
   },
   {
    "plan": "p4",
-   "mot": "so",
-   "debut": 16.74,
-   "fin": 16.9,
-   "sur": true
-  },
-  {
-   "plan": "p4",
-   "mot": "the",
-   "debut": 16.9,
-   "fin": 16.98,
+   "mot": "The",
+   "debut": 25.26,
+   "fin": 25.4,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "ball",
-   "debut": 16.98,
-   "fin": 17.12,
+   "debut": 25.4,
+   "fin": 25.54,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "picks",
-   "debut": 17.12,
-   "fin": 17.38,
+   "debut": 25.54,
+   "fin": 25.86,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "up",
-   "debut": 17.38,
-   "fin": 17.56,
+   "debut": 25.86,
+   "fin": 26.06,
    "sur": true
   },
   {
    "plan": "p4",
    "mot": "speed",
-   "debut": 17.56,
-   "fin": 17.86,
+   "debut": 26.06,
+   "fin": 26.32,
    "sur": true
   },
   {
    "plan": "p4",
-   "mot": "sooner.",
-   "debut": 17.86,
-   "fin": 18.32,
+   "mot": "very",
+   "debut": 26.32,
+   "fin": 26.7,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "early,",
+   "debut": 26.7,
+   "fin": 27.12,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "without",
+   "debut": 27.3,
+   "fin": 27.54,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "a",
+   "debut": 27.54,
+   "fin": 27.7,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "big",
+   "debut": 27.7,
+   "fin": 27.82,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "detour.",
+   "debut": 27.82,
+   "fin": 28.2,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "This",
+   "debut": 28.68,
+   "fin": 28.98,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "curve",
+   "debut": 28.98,
+   "fin": 29.28,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "is",
+   "debut": 29.28,
+   "fin": 29.56,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "called",
+   "debut": 29.56,
+   "fin": 29.82,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "a",
+   "debut": 29.82,
+   "fin": 30.08,
+   "sur": true
+  },
+  {
+   "plan": "p4",
+   "mot": "cycloid.",
+   "debut": 30.08,
+   "fin": 30.72,
    "sur": true
   },
   {
    "plan": "p5",
-   "mot": "And",
-   "debut": 18.82,
-   "fin": 18.9,
+   "mot": "Even",
+   "debut": 31.28,
+   "fin": 31.42,
    "sur": true
   },
   {
    "plan": "p5",
-   "mot": "here's",
-   "debut": 18.9,
-   "fin": 19.2,
+   "mot": "crazier:",
+   "debut": 31.42,
+   "fin": 31.9,
    "sur": true
-  },
-  {
-   "plan": "p5",
-   "mot": "the",
-   "debut": 19.2,
-   "fin": 19.32,
-   "sur": true
-  },
-  {
-   "plan": "p5",
-   "mot": "crazy",
-   "debut": 19.32,
-   "fin": 19.52,
-   "sur": true
-  },
-  {
-   "plan": "p5",
-   "mot": "part:",
-   "debut": 19.52,
-   "fin": 20.3,
-   "sur": false
   },
   {
    "plan": "p5",
    "mot": "on",
-   "debut": 20.3,
-   "fin": 20.46,
+   "debut": 32.3,
+   "fin": 32.44,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "this",
-   "debut": 20.46,
-   "fin": 20.74,
+   "debut": 32.44,
+   "fin": 32.68,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "curve,",
-   "debut": 20.74,
-   "fin": 21.08,
+   "debut": 32.68,
+   "fin": 33.0,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "release",
-   "debut": 21.42,
-   "fin": 21.66,
+   "debut": 33.14,
+   "fin": 33.44,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "three",
-   "debut": 21.66,
-   "fin": 22.1,
+   "debut": 33.44,
+   "fin": 33.84,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "balls",
-   "debut": 22.1,
-   "fin": 22.42,
+   "debut": 33.84,
+   "fin": 34.1,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "from",
-   "debut": 22.42,
-   "fin": 22.64,
+   "debut": 34.1,
+   "fin": 34.4,
+   "sur": true
+  },
+  {
+   "plan": "p5",
+   "mot": "three",
+   "debut": 34.4,
+   "fin": 34.7,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "different",
-   "debut": 22.64,
-   "fin": 23.02,
+   "debut": 34.7,
+   "fin": 35.14,
    "sur": true
   },
   {
    "plan": "p5",
    "mot": "heights",
-   "debut": 23.02,
-   "fin": 23.34,
+   "debut": 35.14,
+   "fin": 35.42,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "they",
-   "debut": 23.68,
-   "fin": 23.96,
+   "debut": 35.94,
+   "fin": 36.14,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "all",
-   "debut": 23.96,
-   "fin": 24.38,
+   "debut": 36.14,
+   "fin": 36.5,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "arrive",
-   "debut": 24.38,
-   "fin": 24.84,
+   "debut": 36.5,
+   "fin": 36.86,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "at",
-   "debut": 24.84,
-   "fin": 25.04,
+   "debut": 36.86,
+   "fin": 37.16,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "the",
-   "debut": 25.04,
-   "fin": 25.16,
-   "sur": true
-  },
-  {
-   "plan": "p6",
-   "mot": "exact",
-   "debut": 25.16,
-   "fin": 25.56,
+   "debut": 37.16,
+   "fin": 37.28,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "same",
-   "debut": 25.56,
-   "fin": 25.94,
+   "debut": 37.28,
+   "fin": 37.62,
    "sur": true
   },
   {
    "plan": "p6",
-   "mot": "time.",
-   "debut": 25.94,
-   "fin": 26.34,
-   "sur": true
+   "mot": "time!",
+   "debut": 37.62,
+   "fin": 38.46,
+   "sur": false
   },
   {
    "plan": "p6",
    "mot": "So,",
-   "debut": 26.78,
-   "fin": 27.06,
+   "debut": 38.46,
+   "fin": 38.66,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "which",
-   "debut": 27.06,
-   "fin": 27.34,
+   "debut": 39.04,
+   "fin": 39.22,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "one",
-   "debut": 27.34,
-   "fin": 27.48,
+   "debut": 39.22,
+   "fin": 39.36,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "did",
-   "debut": 27.48,
-   "fin": 27.58,
+   "debut": 39.36,
+   "fin": 39.5,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "you",
-   "debut": 27.58,
-   "fin": 27.68,
+   "debut": 39.5,
+   "fin": 39.62,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "bet",
-   "debut": 27.68,
-   "fin": 27.8,
+   "debut": 39.62,
+   "fin": 39.74,
    "sur": true
   },
   {
    "plan": "p6",
    "mot": "on?",
-   "debut": 27.8,
-   "fin": 27.96,
+   "debut": 39.74,
+   "fin": 39.9,
    "sur": true
   }
  ],
- "total_images": 857,
+ "total_images": 1215,
  "carton_s": 0.0,
  "marge": 9,
- "voix_s": 27.96
+ "voix_s": 39.9
 }
