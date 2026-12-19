@@ -24,6 +24,9 @@ Marque Metricool « ohlalaviral » (id **8527929**, fuseau **Europe/Paris**), 4 
 - **Programmé le 15/12 avec l'accord de Maxime** (24 publications, 4 réseaux chacune, heures habituelles
   IG FR 10 h, FB EN 15 h, TikTok FR 18 h, YT EN 22 h) : 03/02 feuille, 08/02 cartes, 13/02 Cléopâtre,
   18/02 anniversaires, 23/02 Vénus (février = **20/20, complet**), 03/03 requins (mars : 4/20).
+- **Programmé le 19/12 avec l'accord de Maxime (18/12)** : vidéos de mars v2 (nouveau format court en boucle,
+  mesures écrites) : 08/03 billes, 13/03 portes, 18/03 pendules, 23/03 bouchon (mars = **20/20, complet**). Vidéos
+  envoyées par lien direct vers la branche `rendus-video` (commit figé).
 - Demande de Maxime pour chaque description : **inciter à télécharger l'appli** et **poser une question** qui pousse
   à commenter (ligne 💬 avant la ligne 📲). Garder ce modèle pour les prochaines vidéos.
 
