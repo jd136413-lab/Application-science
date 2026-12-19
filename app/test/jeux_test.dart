@@ -5,6 +5,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:novum/fidelite/jeux/ecran_jeux.dart' show texteResultat;
 import 'package:novum/fidelite/jeux/jeux_logique.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -184,6 +185,14 @@ void main() {
       expect(q('e', rep: 8849, min: 1000, max: 20000, log: false).arrondir(8849), 8850);
       expect(q('p', rep: 71, min: 0, max: 100, log: false).arrondir(70.6), 71);
     });
+  });
+
+  test('partage façon Wordle : le score, jamais la réponse', () {
+    final t = texteResultat(12, 82);
+    expect(t, contains('82/100'));
+    expect(t, contains('🟩🟩🟩🟩⬜'));
+    expect(t, contains('12'));
+    expect(texteResultat(1, 30), contains('🟧🟧⬜⬜⬜'));
   });
 
   group('mémoire des résultats', () {

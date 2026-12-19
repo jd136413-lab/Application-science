@@ -1455,7 +1455,7 @@ class EcranAnneeMag extends StatelessWidget {
 
 const Map<String, (String, String)> _nomsRubriques = {
   'une': ('À la une', 'La plus grande avancée du jour'),
-  'jeux': ('Le jeu du jour', 'Le Juste Chiffre et le quiz « Ce jour-là »'),
+  'jeux': ('Le jeu du jour', 'Le Juste Chiffre et un quiz'),
   'nouveau': ('À découvrir', 'Les nouveautés des domaines que vous ne suivez pas'),   // ex-« Nouveau pour vous » (25/11)
   'top': ('Le top de la semaine', 'Les 3 plus importantes'),
   'domaines': ('Ce mois-ci par domaine', 'Les tuiles de couleur'),

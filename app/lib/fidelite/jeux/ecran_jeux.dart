@@ -20,7 +20,7 @@ void _ouvrirJeux(BuildContext context, int onglet) =>
 // ------------------------------------------------------------------ rubrique de l'accueil
 
 /// Rubrique « Le jeu du jour » de l'accueil magazine : une seule carte, compacte, avec les deux
-/// jeux et leur état (« À jouer », « Fait · 82 pts », « Bonne réponse ✓ »).
+/// jeux et leur état (« À jouer », « ✓ 82 pts », « ✓ Bonne réponse »).
 /// [titre] : le titre de rubrique de l'accueil (même signature que la rubrique « À venir »).
 class RubriqueJeux extends StatefulWidget {
   final Widget Function(String titre, String? action, VoidCallback? onAction) titre;
@@ -65,7 +65,7 @@ class _RubriqueJeuxState extends State<RubriqueJeux> {
                           : pc == null
                               ? _Pastille.aJouer(bleuJeu)
                               : _Pastille(
-                                  texte: tr('Fait · {n} pts', n: pc.points),
+                                  texte: tr('{n} pts', n: pc.points),
                                   icone: Icons.check_rounded,
                                   couleur: couleurPoints(pc.points)),
                       onTap: () => _ouvrirJeux(context, 0),
@@ -77,7 +77,7 @@ class _RubriqueJeuxState extends State<RubriqueJeux> {
                     _LigneJeu(
                       icone: Icons.history_edu_rounded,
                       couleur: ocre,
-                      titre: '${tr('Ce jour-là')} · ${DateFormat('d MMM', etat.langue).format(jeux.maintenant())}',
+                      titre: tr('Ce jour-là'), // la date est déjà au début de la question
                       sousTitre: quiz.isEmpty ? tr('Revenez demain pour un nouveau défi.') : insecables(quiz.first.texte(langue).question),
                       etat: quiz.isEmpty
                           ? null

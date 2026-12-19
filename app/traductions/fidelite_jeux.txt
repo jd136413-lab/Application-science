@@ -23,26 +23,26 @@ ko 오늘의 게임
 id Permainan hari ini
 vi Trò chơi hôm nay
 
-@ Le Juste Chiffre et le quiz « Ce jour-là »
-en Guess the Number and the "On this day" quiz
-es La Cifra Exacta y el quiz «Un día como hoy»
-pt O Número Certo e o quiz «Neste dia»
-de Die richtige Zahl und das Quiz „An diesem Tag“
-it Il Numero Giusto e il quiz «Accadde oggi»
-nl Het Juiste Getal en de quiz 'Op deze dag'
-pl Dokładna liczba i quiz „Tego dnia”
-ru «Точное число» и викторина «В этот день»
-uk «Точне число» і вікторина «Цього дня»
-tr Doğru Sayı ve "Bugün tarihte" testi
-ar الرقم الصحيح واختبار «في مثل هذا اليوم»
-hi सही संख्या और «आज के दिन» क्विज़
-bn সঠিক সংখ্যা আর «এই দিনে» কুইজ
-ur درست عدد اور «آج کے دن» کوئز
-zh 猜数字和「历史上的今天」问答
-ja 数字当てと「今日は何の日」クイズ
-ko 숫자 맞히기와 '오늘의 역사' 퀴즈
-id Angka yang Tepat dan kuis "Hari ini dalam sejarah"
-vi Con số chính xác và câu đố "Ngày này năm xưa"
+@ Le Juste Chiffre et un quiz
+en Guess the Number and a quiz
+es La Cifra Exacta y un quiz
+pt O Número Certo e um quiz
+de Die richtige Zahl und ein Quiz
+it Il Numero Giusto e un quiz
+nl Het Juiste Getal en een quiz
+pl Dokładna liczba i quiz
+ru «Точное число» и викторина
+uk «Точне число» і вікторина
+tr Doğru Sayı ve bir test
+ar الرقم الصحيح واختبار
+hi सही संख्या और एक क्विज़
+bn সঠিক সংখ্যা আর একটি কুইজ
+ur درست عدد اور ایک کوئز
+zh 猜数字和一道问答
+ja 数字当てとクイズ
+ko 숫자 맞히기와 퀴즈
+id Angka yang Tepat dan kuis
+vi Con số chính xác và câu đố
 
 @ Le Juste Chiffre
 en Guess the Number
@@ -128,26 +128,26 @@ ko 플레이
 id Main
 vi Chơi
 
-@ Fait · {n} pts
-en Done · {n} pts
-es Hecho · {n} pts
-pt Feito · {n} pts
-de Erledigt · {n} Pkt.
-it Fatto · {n} pt
-nl Klaar · {n} ptn
-pl Gotowe · {n} pkt
-ru Готово · {n} очк.
-uk Готово · {n} бал.
-tr Bitti · {n} puan
-ar تم · {n} نقطة
-hi हो गया · {n} अंक
-bn হয়েছে · {n} পয়েন্ট
-ur ہو گیا · {n} پوائنٹس
-zh 已完成 · {n} 分
-ja 完了 · {n} 点
-ko 완료 · {n}점
-id Selesai · {n} poin
-vi Xong · {n} điểm
+@ {n} pts
+en {n} pts
+es {n} pts
+pt {n} pts
+de {n} Pkt.
+it {n} pt
+nl {n} ptn
+pl {n} pkt
+ru {n} очк.
+uk {n} бал.
+tr {n} puan
+ar {n} نقطة
+hi {n} अंक
+bn {n} পয়েন্ট
+ur {n} پوائنٹس
+zh {n} 分
+ja {n} 点
+ko {n}점
+id {n} poin
+vi {n} điểm
 
 @ Fait
 en Done

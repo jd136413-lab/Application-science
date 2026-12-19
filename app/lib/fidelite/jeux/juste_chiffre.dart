@@ -585,7 +585,7 @@ Future<double?> _demanderNombre(BuildContext context, QuestionChiffre q) {
     if (q.max >= 1e5 && q.min < 1e6) (1e3, fr ? 'mille' : 'thousand'),
     if (q.max >= 1e7 && q.min < 1e9) (1e6, fr ? 'millions' : 'million'),
     if (q.max >= 1e10 && q.min < 1e12) (1e9, fr ? 'milliards' : 'billion'),
-    if (q.max >= 1e13) (1e12, fr ? '000 milliards' : 'trillion'),
+    if (q.max >= 1e13) (1e12, fr ? 'mille milliards' : 'trillion'),
   ];
   final champ = TextEditingController();
   var mult = 1.0;
@@ -642,17 +642,12 @@ Future<double?> _demanderNombre(BuildContext context, QuestionChiffre q) {
             ],
             const SizedBox(height: 12),
             Text(
-              v == null
-                  ? trv('Entre {min} et {max}', {
-                      'min': ecrireAvecUnite(q.min, unite, langue, decimales: 2),
+              v != null && dedans
+                  ? '= ${ecrireAvecUnite(v, unite, langue, decimales: math.max(q.decimales, 2))}'
+                  : trv('Entre {min} et {max}', {
+                      'min': ecrireGrandCourt(q.min, langue),
                       'max': ecrireAvecUnite(q.max, unite, langue, decimales: 2),
-                    })
-                  : dedans
-                      ? '= ${ecrireAvecUnite(v, unite, langue, decimales: math.max(q.decimales, 2))}'
-                      : trv('Entre {min} et {max}', {
-                          'min': ecrireAvecUnite(q.min, unite, langue, decimales: 2),
-                          'max': ecrireAvecUnite(q.max, unite, langue, decimales: 2),
-                        }),
+                    }),
               style: police(policeTexte,
                   taille: 14,
                   graisse: FontWeight.w600,
