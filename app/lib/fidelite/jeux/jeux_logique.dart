@@ -85,6 +85,14 @@ class QuestionChiffre {
     }
   }
 
+  /// Position de départ du curseur : le milieu, sauf si la réponse est tout près du milieu
+  /// (on ne donne pas la réponse à qui valide sans bouger).
+  double get positionDepart {
+    final r = positionDe(reponse);
+    if ((r - 0.5).abs() >= 0.12) return 0.5;
+    return r < 0.5 ? 0.72 : 0.28;
+  }
+
   /// Valeur de la réglette à la position [t] (0 = min, 1 = max).
   double valeurA(double t) {
     t = t.clamp(0.0, 1.0);
@@ -320,7 +328,9 @@ int pointsPour(QuestionChiffre q, double proposition) {
 
 // ------------------------------------------------------------------ écrire les nombres
 
-const _espaceFine = '\u202F'; // espace fine insécable (séparateur des milliers en français)
+// Séparateur des milliers en français : espace insécable (l'espace fine U+202F n'existe pas
+// dans toutes les polices : elle s'affichait sans largeur).
+const _espaceFine = '\u00A0';
 
 /// Écrit un nombre « à la française » ou « à l'anglaise », avec au plus [decimales] décimales
 /// (les zéros inutiles sont retirés) : 384 400 · 13,8 · 0,05 / 384,400 · 13.8.

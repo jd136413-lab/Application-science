@@ -226,6 +226,7 @@ const int periodeParDefaut = 1; // 0 = Nouveautés, 1 = Cette semaine…
 const List<(String, bool)> rubriquesParDefaut = [
   // Ordre « du jour au futur » (maquette 108 A, choix de Maxime 22/11) : on descend dans le temps.
   ('une', true), // À la une : la plus grande avancée du jour
+  ('jeux', true), // Le jeu du jour : Juste Chiffre + quiz « Ce jour-là » (18/12/2026)
   ('suivis', true), // Mes domaines suivis (bulles) ; l'annonce de l'accueil vient juste après
   ('nouveau', true), // Nouveau pour vous (sans les domaines suivis, maquette 107 A)
   ('top', true), // Le top de la semaine

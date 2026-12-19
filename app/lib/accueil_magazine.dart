@@ -15,6 +15,7 @@ import 'a_venir.dart';
 import 'carte.dart';
 import 'detail.dart';
 import 'etat.dart';
+import 'fidelite/jeux/ecran_jeux.dart';
 import 'fils.dart';
 import 'langues.dart';
 import 'modele.dart';
@@ -202,6 +203,7 @@ class _EcranMagazineState extends State<EcranMagazine> {
         'top' => _rubriqueTop(context, tout),
         'domaines' => _rubriqueDomaines(context, tout),
         'suivis' => _rubriqueSuivis(context, tout),
+        'jeux' => RubriqueJeux(titre: (t, action, onAction) => _TitreRubrique(titre: t, action: action, onAction: onAction)),
         'avenir' => rubriqueAVenir(context, _fil, () => setState(() => _fil = 'avenir'),
             (t, action, onAction) => _TitreRubrique(titre: t, action: action, onAction: onAction)),
         _ => null,
@@ -1453,6 +1455,7 @@ class EcranAnneeMag extends StatelessWidget {
 
 const Map<String, (String, String)> _nomsRubriques = {
   'une': ('À la une', 'La plus grande avancée du jour'),
+  'jeux': ('Le jeu du jour', 'Le Juste Chiffre et le quiz « Ce jour-là »'),
   'nouveau': ('À découvrir', 'Les nouveautés des domaines que vous ne suivez pas'),   // ex-« Nouveau pour vous » (25/11)
   'top': ('Le top de la semaine', 'Les 3 plus importantes'),
   'domaines': ('Ce mois-ci par domaine', 'Les tuiles de couleur'),
@@ -1480,11 +1483,11 @@ void ouvrirPersonnalisation(BuildContext context) {
             Text(tr('Glisser ≡ pour changer l’ordre des rubriques.'),
                 style: police(policeTexte, taille: 13, couleur: p.texteDiscret)),
             const SizedBox(height: 8),
-            SizedBox(
-              height: 72.0 * liste.length,
+            // Flexible + shrinkWrap (18/12) : la liste défile si l'écran est trop petit pour toutes les rubriques.
+            Flexible(
               child: ReorderableListView(
                 buildDefaultDragHandles: false,
-                physics: const NeverScrollableScrollPhysics(),
+                shrinkWrap: true,
                 onReorder: (de, vers) => majFeuille(() {
                   if (vers > de) vers -= 1;
                   final x = liste.removeAt(de);

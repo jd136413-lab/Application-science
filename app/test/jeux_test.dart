@@ -157,7 +157,7 @@ void main() {
   });
 
   group('écrire les nombres', () {
-    const fine = '\u202F';
+    const fine = '\u00A0';
     test('français', () {
       expect(ecrireNombre(384400, 'fr'), '384${fine}400');
       expect(ecrireNombre(13.8, 'fr', decimales: 1), '13,8');
