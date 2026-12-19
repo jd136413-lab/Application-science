@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- « Le jeu du jour », moyen (4×2) : deux tuiles côte à côte. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/racine" android:layout_width="match_parent" android:layout_height="match_parent">
+<ImageView android:id="@+id/fond" android:layout_width="match_parent" android:layout_height="match_parent" android:importantForAccessibility="no" android:src="@drawable/nw_fond_16" android:scaleType="fitXY" android:tint="@color/nw_fond" />
+<LinearLayout android:id="@+id/contenu" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="12dp">
+<include layout="@layout/nw_entete" />
+<LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="8dp" android:orientation="horizontal">
+<FrameLayout android:id="@+id/t1" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" >
+<ImageView android:id="@+id/t1_carte" android:layout_width="match_parent" android:layout_height="match_parent" android:importantForAccessibility="no" android:src="@drawable/nw_piste" android:scaleType="fitXY" android:tint="@color/nw_piste" />
+<LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center_vertical" android:orientation="vertical" android:padding="10dp">
+<ImageView android:id="@+id/t1_icone" android:layout_width="22dp" android:layout_height="22dp" android:importantForAccessibility="no" android:src="@drawable/nw_regle"  />
+<TextView android:id="@+id/t1_nom" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:singleLine="true" android:fontFamily="sans-serif-medium" android:textStyle="bold" android:text="@string/nw_ex_chiffre" android:textColor="@color/nw_texte" android:textSize="13sp" android:layout_marginTop="6dp" />
+<TextView android:id="@+id/t1_etat" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:singleLine="true" android:fontFamily="sans-serif-medium" android:textStyle="bold" android:text="@string/nw_ex_a_jouer" android:textColor="@color/nw_orange" android:textSize="12sp" android:layout_marginTop="1dp" />
+</LinearLayout>
+</FrameLayout>
+<FrameLayout android:id="@+id/t2" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="8dp">
+<ImageView android:id="@+id/t2_carte" android:layout_width="match_parent" android:layout_height="match_parent" android:importantForAccessibility="no" android:src="@drawable/nw_piste" android:scaleType="fitXY" android:tint="@color/nw_piste" />
+<LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center_vertical" android:orientation="vertical" android:padding="10dp">
+<ImageView android:id="@+id/t2_icone" android:layout_width="22dp" android:layout_height="22dp" android:importantForAccessibility="no" android:src="@drawable/nw_quiz"  />
+<TextView android:id="@+id/t2_nom" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:singleLine="true" android:fontFamily="sans-serif-medium" android:textStyle="bold" android:text="@string/nw_ex_quiz" android:textColor="@color/nw_texte" android:textSize="13sp" android:layout_marginTop="6dp" />
+<TextView android:id="@+id/t2_etat" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:singleLine="true" android:fontFamily="sans-serif-medium" android:textStyle="bold" android:text="@string/nw_ex_a_jouer" android:textColor="@color/nw_orange" android:textSize="12sp" android:layout_marginTop="1dp" />
+</LinearLayout>
+</FrameLayout>
+</LinearLayout>
+</LinearLayout>
+<TextView android:id="@+id/vide" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:padding="14dp" android:text="@string/nw_vide" android:textColor="@color/nw_discret" android:textSize="13sp" android:visibility="gone" />
+</FrameLayout>

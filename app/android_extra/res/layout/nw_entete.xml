@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- En-tête commun des widgets : logo, nom du widget, série (flamme + nombre). -->
+<!-- En-tête commun des widgets : logo, nom du widget, puis à droite la série (flamme + nombre) ou une info (heure, 1/3). -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/entete"
     android:layout_width="match_parent"
@@ -28,6 +28,16 @@
         android:textColor="@color/nw_discret"
         android:textSize="10.5sp"
         android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/entete_info"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="6dp"
+        android:singleLine="true"
+        android:textColor="@color/nw_discret"
+        android:textSize="10.5sp"
+        android:visibility="gone" />
 
     <ImageView
         android:id="@+id/serie_flamme"
