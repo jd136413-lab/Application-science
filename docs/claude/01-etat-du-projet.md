@@ -50,7 +50,7 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
   branche de travail (`[skip ci]`) : 6 raretés réelles, fiche éducative par élément, une pochette par semaine pour
   tous + pochettes gagnées par 3 défis de la semaine et 14 grands défis (80 paliers), doubles → poussière d'étoile
   pour fabriquer. ≈ 3 ans pour tout compléter en venant chaque jour. Détails : `08-fidelisation.md`.
-  **Attendre son avis puis « compile ».**
+  **Compilé le 20/12 vers 11h45 (« compile ») : version 1.0.85 envoyée en test interne Google Play (commit `d52fb49`).**
 - 20/12 (nuit, demande de Maxime) : jeu de vocabulaire **une partie par jour**, 1 question pour 10 mots appris
   (5 au maximum dès 50 mots), un mot vu la veille ne revient pas, un mot raté revient 2 parties plus tard. Durée de
   complétion du tableau **retirée de l'appli**. Branche de travail, `[skip ci]`. Maquettes à choisir sur le canevas :

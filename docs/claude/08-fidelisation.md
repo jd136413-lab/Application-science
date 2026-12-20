@@ -279,4 +279,4 @@ progressifs ; clair ; très long à compléter ». Maquettes : planches 142 (poc
 - Fichiers : `tableau_periodique.dart` (règles), `raretes.dart`, `pochettes_ui.dart` (ouverture), `ecran_defis.dart`,
   `ecran_tableau.dart` ; traductions `app/traductions/fidelite_pochettes.txt`. Captures :
   `/mnt/project-files/fidelisation/tableau-v3-20-12/` (dossier du projet claude.ai).
-- Branche de travail, `[skip ci]` : attendre « compile ».
+- Compilé le 20/12 (« compile ») : version 1.0.85, commit `d52fb49`.
