@@ -380,3 +380,12 @@ refusé à la tâche ce soir (voir propositions).
 | Fiche sans bloc limites alors que la réserve est écrite ailleurs (récurrent : 19/12 matin et soir) | `redaction_blocs.py` : `limite_deplacee` déplace dans les limites la phrase de réserve (non relue, prépublication, modèle simplifié, chez la souris) quand le bloc manque ; aucune ligne de consigne | à mesurer |
 | Faux doublons sur noms d'institutions et habillage nature.com | — | 3e passage : 0 faux doublon (+) |
 | Sens du changement des échéances « d'ici fin … » | — | aucune échéance changée, pas encore mesurable (=) |
+
+## 20/12/2026 · matin (suivi automatique)
+
+| Défaut visé | Correction | Effet mesuré |
+|---|---|---|
+| Erreurs et passages flous des 4 fiches et de la carte Epsilon S (Meta : titre et chapô faux, « c'est le porteur qui voit l'avatar », affirmation de Meta non attribuée, jargon, limite unique ; clinker : réacteur « qui traite déjà 100 kg » faux, chapô sans les 20 secondes, « mix électrique » ; Beal : preuve informatique différente du manuscrit non signalée, manuscrit non relu, conjecture sans exemple ; boucliers : ablation non expliquée, chapô flou, limite qui décrivait la méthode ; Epsilon S : « succède à la M-V » faux, réponse hors sujet, limite = horaire) | 26 corrections via `corrections_texte.json`, appliquées par `corriger-cartes` (run 50599339567, 26 sur 26) | appliqué (26/26, aucune introuvable) |
+| Cartes À venir supprimées à tort (19/12 soir) | — | 1er passage : Epsilon S recréée, aucune carte supprimée (+) |
+| Fiche sans bloc limites (19/12 soir, `limite_deplacee`) | — | 1er passage : 4 fiches sur 4 avec un bloc limites (+) |
+| Faux doublons sur noms d'institutions et habillage nature.com | — | 4e passage : 0 faux doublon (+) |

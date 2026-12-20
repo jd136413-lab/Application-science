@@ -28,6 +28,13 @@
   reprise par Wired (19/12) d'un article de Quanta du 16/11 sur des résultats publiés en janvier et mai 2026. La fiche
   le dit (« parus en 2026 ») mais garde 3★. Cas isolé ce mois-ci ; à surveiller (idée gratuite si cela revient : alerte
   au juge quand la seule date de résultat citée a plus de 3 mois).
+  **20/12 matin : 2e cas** (récurrent, 2 passages sur les 4 derniers) : boucliers thermiques, étude parue en 2025 et
+  communiqué de Berkeley Lab du 24/09/2026, repris par Techno-Science le 20/12. La fiche le dit dès le chapô et reste
+  à 2★ (acceptable). Au 3e cas : appliquer l'alerte ci-dessus (correction mineure, aucune ligne de consigne).
+- **nouveau (20/12 matin)** — **Limite de carte À venir qui n'est que l'horaire** : Epsilon S, seule limite « Le
+  lancement est prévu le 1er février 2027, entre 03h30 et 08h00 UTC » (déjà vu le 26/11 : Ariane 62, H3). Corrigée en
+  texte. Idée gratuite si cela revient : dans `a_venir_blocs.py`, alerte au relecteur pour une limite qui ne contient
+  qu'une date ou une fenêtre de tir, sans mot d'incertitude (glisser, report, météo, confirmé…).
 - **nouveau (19/12 matin)** — **Réponse vide à la question posée** (récurrent : plasma le 18/12 soir « Oui, selon
   l'entreprise » ; collision quantique le 19/12 matin, où « Comment repère-t-on une particule plus lourde ? » recevait
   seulement « ils ont relevé des signes »). Corrigé en texte les deux fois. Pas de filtre mécanique sûr ; idée gratuite :

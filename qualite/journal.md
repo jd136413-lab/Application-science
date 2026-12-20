@@ -1,5 +1,52 @@
 # Journal qualité (un passage par section, le plus récent en haut)
 
+## 20/12/2026 · matin (8h20)
+
+- Run 50595856262 (succès, 18 min) · **4 fiches** (2 Sciences : preuve de la conjecture de Beal par une IA d'OpenAI
+  (Techno-Science) 3★, rayons X dans des boucliers thermiques (Techno-Science ; étude 2025, communiqué de Berkeley Lab du
+  24/09) 2★ ; 2 Technologies : clinker au micro-ondes en 20 secondes (Journal du Geek ; Nature) 1★, avatar « Hologram »
+  des lunettes Meta Ray-Ban Display (UploadVR) 2★), 0 ignorée, 0 doublon, 0 erreur · illisibles : 2 · À venir :
+  1 carte créée avec résumé (Epsilon S, 1er vol le 01/02/2027 : **revenue** après sa suppression à tort d'hier),
+  1 carte mise à jour (Starship vol 16 déplacée au 21/12 à 4h, statut « reporté ») · coût **0,0531 $** (normal).
+  Budget de décembre : **2,23 $** sur 2,30 $ (rythme visé 1,43 $ : toujours au-dessus, déjà en propositions).
+  4 notifications. Image : **0 sur 4**.
+- **Accès** : base et site toujours bloqués ; fiches et cartes lues dans une sauvegarde fraîche (workflow gratuit
+  « Sauvegarde de la base », run 50598950494) ; textes lus par l'agent dans le repo privé.
+- **Vérification sur les sources (priorité n° 1)** : 4 fiches sur 4 lues sur le texte de l'agent et **4 recoupées**
+  (Beal : xenospectrum + Unite.AI ; boucliers : communiqué Berkeley Lab + Universe Today ; clinker : Stanford Report du
+  16/12 ; Meta : Android Central du 16/12). Carte Epsilon S recoupée (space-connect.jp + Nation Thailand).
+  **26 corrections** écrites (23 sur les fiches, 3 sur la carte), voir ci-dessous pour leur application.
+- Corrections principales : **Meta** : titre et chapô **faux** (« les lunettes affichent un avatar » : c'est
+  l'interlocuteur qui voit l'avatar du porteur), « première étape concrète » attribuée à Meta, jargon retiré (modèle
+  de diffusion, capteur inertiel), vraie limite ajoutée (expressions devinées par la voix, sans caméra vers le visage) ;
+  **clinker** : « leur réacteur traite déjà des lots jusqu'à 100 kg » **faux** et contradictoire avec « quelques grammes »
+  (réacteur conçu pour 100 kg, l'équipe vise d'abord le kilogramme), 20 secondes et Nature dans le chapô, 2,5 GJ contre
+  3 GJ ; **Beal** : nuance essentielle ajoutée (la preuve vérifiée par ordinateur suit un autre raisonnement que le
+  manuscrit, non relu ; modèle non public), exemple 2³ + 2³ = 2⁴ et lien avec Fermat, limite précisée ; **boucliers** :
+  principe de l'ablation expliqué, équipe et instrument nommés, limite-méthode remplacée (chauffés à 900 °C seulement,
+  contre plus de 1 600 °C en vraie rentrée) ; **Epsilon S** : « succède à la M-V » **faux** (version améliorée d'Epsilon),
+  réponse complétée (échec d'Epsilon-6 en 2022, explosions du 2e étage en 2023 et 2024), charge d'essai de 400 kg à
+  20 réflecteurs, limite-horaire remplacée (2e étage de secours moins puissant).
+- **Starship** : la date du 21/12 à 4h (heure de Paris) vient de la base de lancements ; les médias lus (jusqu'au 19/12
+  au soir) donnaient le 20/12, fenêtre à 22h (heure de Paris). Écart non tranché (la base est souvent plus récente) :
+  carte laissée telle quelle, sa limite dit déjà « pas encore officiellement confirmée ».
+- Fiches (notées telles que publiées) : moyenne **6,69/10** (7 · 7 · 6,75 · 6), contre 6,44 hier soir ; moyenne
+  glissante sur 6 passages : **6,65** (Exactitude 2,00 · Clarté 1,23 · Questions 1,18 · Chiffres 0,61 · Limites 0,48 ·
+  Économie 0,77 · Titre 0,38). Meilleures : Beal et clinker (7). Moins bonne : Meta (6, titre faux).
+  Carte Epsilon S : 5,25.
+- Défauts : **titre et chapô faux sur « qui voit quoi »** (Meta) ; **chiffre déformé** (clinker, 100 kg) ; **sujet ancien**
+  (boucliers : étude 2025, communiqué de septembre ; **récurrent** : cosmologie hier soir, 2 passages sur les 4 derniers ;
+  la fiche le dit et reste à 2★) ; **« limite » qui n'en est pas une** (méthode pour les boucliers, horaire pour
+  Epsilon S ; **récurrent**) ; nuance perdue (Beal) ; jargon (Meta) ; étoiles : 1★ sévère pour le clinker (Nature,
+  −90 % de CO2 possible). Titres : clairs sauf Meta (faux) et Beal (sans le nom du problème).
+- **Équilibre** : 2 Sciences, 2 Technologies (+). Sujets laissés : ondes gravitationnelles, femme de 23 000 ans à l'ADN
+  sibérien, batterie « nouille » comestible, langage Rattle d'Anthropic (2★, plafonds).
+- Effet des corrections précédentes : cartes À venir supprimées à tort (19/12 soir) : Epsilon S est revenue, aucune
+  carte supprimée (+) ; limite déplacée quand le bloc manque : toutes les fiches ont un bloc limites (+, 1er passage).
+- Taille des consignes : inchangée (21 023 · 3 364 · 4 472 · 1 215 car.) ; croissance nette 0.
+- Fait : 26 corrections de texte ; **0 correction du programme** (défauts isolés ou déjà suivis en propositions) ;
+  propositions à jour.
+
 ## 19/12/2026 · soir (18h20)
 
 - Run 50516578743 (succès, 21 min) · **4 fiches** (2 Sciences : relevé DES et modèle standard de la cosmologie (Wired,
