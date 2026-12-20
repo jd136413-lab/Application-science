@@ -47,7 +47,7 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
 ## Dernières nouvelles
 
 - 20/12 (18h20) : Maxime choisit l'option F (production mondiale + cube) pour remplacer « Dans 1 tonne de roche » et dit
-  « compile » : tableau v4 + rendez-vous retiré + production mondiale fusionnés sur main → version 1.0.86.
+  « compile » : tableau v4 + rendez-vous retiré + production mondiale fusionnés sur main (`51af779`) → **version 1.0.86 envoyée en test interne Google Play** (compilation verte).
 
 - 20/12 (soir) : **tableau v4** sur la branche de travail (`[skip ci]`) : progression linéaire (au plus 1 nouvel
   élément par pochette, garanti à la 10e ; 8 éléments au bout d'1 mois, 47 au bout d'1 an, ≈ 3 ans au total),
