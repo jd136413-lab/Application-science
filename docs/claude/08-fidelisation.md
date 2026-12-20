@@ -314,3 +314,16 @@ Données : `app/lib/fidelite/production.dart` (≈ 65 éléments, ordres de gran
 minerai signalé pour B, Cr, Sr, Zr, Ba ; graphite pour C). Lanthanides : total des terres rares (≈ 390 000 t).
 Sans chiffre : « Très peu », « Presque rien » (fugaces), « Quelques atomes » (Z ≥ 99). L'année de découverte
 passe en pastille « Découvert : … ». Captures : /mnt/project-files/fidelisation/production-20-12/.
+
+## Cartes à collectionner « comme WikiMasters » : 6 idées (21/12, 0 h 20, en attente du choix de Maxime)
+
+Demande : un système de cartes à collectionner avec des milliers voire des millions de cartes, scientifique, dans le style
+de l'appli, en gardant ou non le tableau. Planches 147 à 149 du canevas (2 écrans par idée) :
+1. Encyclopédie : chaque article de science de Wikipédia (≈ 1,3 million) = une carte ; rareté = qualité + lectures ; séries courtes.
+2. Vivant : 2,2 millions d'espèces (GBIF, photos iNaturalist) ; rareté = statut UICN ; rangement dans l'arbre du vivant.
+3. Ciel : Gaia (1,8 milliard d'étoiles), ≈ 6 000 exoplanètes ; carte du ciel, une étoile unique par personne.
+4. Molécules (PubChem, 111 millions) fabriquées avec les doubles du tableau des éléments (garde le tableau).
+5. Découvertes : chaque fiche NovaSTEM = carte du jour (édition limitée) + frise de l'histoire des sciences (Wikidata).
+6. Duel des chiffres : objets Wikidata avec masse, taille, âge, vitesse ; deck de 5 cartes contre Nova.
+Tout est gratuit (services publics appelés depuis le téléphone, licences libres, source écrite sur la carte).
+Mon conseil : un seul jeu « Cartes NovaSTEM » qui mélange, le tableau comme premier album, le duel pour jouer, la carte du jour pour revenir.

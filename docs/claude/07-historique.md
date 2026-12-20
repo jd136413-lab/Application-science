@@ -74,3 +74,4 @@ après chaque changement important.**
 - 20/12 (11h45) — « compile » : tableau v3 et vocabulaire une partie par jour fusionnés sur main (`d52fb49`), version 1.0.85 envoyée en test interne Google Play.
 - 20/12 (soir) — Tableau v4 : progression linéaire (1 nouvel élément max par pochette, garanti à la 10e), 17 grands défis (≈ 160 paliers), rendez-vous quotidien retiré ; maquettes 144 (« 1 tonne de roche ») et 145 (clarté, ergonomie) en attente. Branche de travail, pas compilé. Avant : commit `3064b60`.
 - 20/12 (18h20) — « F, compile » : cartes des éléments avec la production mondiale par an et la taille du cube ; tableau v4 et retrait du rendez-vous quotidien compilés (1.0.86).
+- 21/12 (0h20) — Maquettes 147 à 149 : 6 idées de cartes à collectionner scientifiques (millions de cartes, sources gratuites), en attente du choix de Maxime.
