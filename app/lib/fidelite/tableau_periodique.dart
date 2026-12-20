@@ -5,24 +5,33 @@
 // les cas, mais si on fait des défis on peut en débloquer plus ; plein de défis progressifs ; garde une certaine
 // clarté et équilibre le jeu pour qu'on mette vraiment beaucoup de temps à le compléter. »
 //
+// Version 4 (20/12, 17 h 15, demande de Maxime) : « on débloque les premiers trop vite, il faudrait une
+// progression plus linéaire ; défis progressifs encore plus longs pour les derniers, et un peu plus de défis ».
+//
 // LA RÈGLE, en trois phrases (écran « Comment ça marche ? ») :
 //  1. Chaque lundi, une pochette t'attend. Les défis t'en font gagner d'autres.
-//  2. Une pochette = 3 cartes. Les éléments qui te manquent sortent plus souvent.
+//  2. Une pochette = 3 cartes, avec parfois un nouvel élément ; au plus tard à la 10e pochette, il y en a un.
 //  3. Les doubles deviennent de la poussière d'étoile pour fabriquer un élément qui manque.
 //
-// Détails (équilibrés par simulation, voir test/tableau_pochettes_test.dart) :
-//  • Raretés = vraie abondance sur Terre (raretes.dart). Chance par carte : commun 48 %, peu commun 29 %,
-//    rare 16 %, très rare 6 %, fugace 1 %. Les artificiels ne sortent que des pochettes Laboratoire.
-//  • Moins de doubles : dans une rareté, un élément qui manque a 2 fois plus de chances de sortir.
+// Détails (équilibrés par simulation, voir test/fidelite_habitude_test.dart) :
+//  • Raretés = vraie abondance sur Terre (raretes.dart).
+//  • Progression LINÉAIRE : une pochette ordinaire contient AU PLUS un nouvel élément (chance 10 %, garanti
+//    à la 10e pochette sans nouveauté). Le nombre d'éléments gagnés dépend donc du nombre de pochettes, pas de
+//    la taille de la collection : on avance au même rythme au début et à la fin. Le nouvel élément est tiré
+//    selon la rareté (commun 96, peu commun 58, rare 32, très rare 12, fugace 2, artificiel 1) parmi les
+//    raretés où il en manque encore ; les deux autres cartes sont des doubles (de la poussière).
+//  • Pochette de bienvenue : 3 nouveaux éléments. Pochette rare : un très rare ou fugace nouveau une fois sur deux.
+//    Pochette Laboratoire : un artificiel nouveau garanti.
 //  • Pochette de la semaine : une par semaine (lundi), elle attend jusqu'à la suivante sans s'accumuler.
-//  • Défis de la semaine : 3, renouvelés chaque lundi, choisis selon ce que fait la personne ; chacun
-//    rapporte 10 poussières, les 3 réussis une pochette de plus.
-//  • 14 grands défis à paliers (80 paliers) : chaque palier donne une pochette ; à partir de la moitié des
-//    paliers, une pochette rare (une carte très rare ou fugace garantie) ; les derniers, une pochette
-//    Laboratoire (un élément artificiel nouveau garanti). Chaque famille chimique complète : Laboratoire.
-//  • Poussière d'un double : 1, 2, 3, 6, 15, 30 selon la rareté. Fabriquer : 20, 50, 150, 400, 900, 2 000.
-//  • Équilibre simulé (jamais affiché dans l'appli) : très assidu ≈ 30 éléments en 10 jours, la moitié en
-//    2 mois, tout en ≈ 3 ans ; régulier (4 jours sur 7) ≈ 5 ans.
+//  • Défis de la semaine : 3, renouvelés chaque lundi ; chacun rapporte 5 poussières, les 3 réussis une
+//    pochette de plus.
+//  • 17 grands défis à paliers (150 paliers) espacés de plus en plus : le premier vient après 2 semaines
+//    environ, les derniers après 3 ans et plus. Chaque palier donne une pochette (rare pour les 2 avant-derniers,
+//    Laboratoire pour le dernier).
+//  • Poussière d'un double : 1, 2, 3, 6, 15, 30 selon la rareté. Fabriquer : 80, 150, 300, 700, 1 500, 3 000.
+//  • Équilibre simulé (jamais affiché dans l'appli), en venant chaque jour : 8 éléments après 1 mois, 18 après
+//    3 mois, 47 après 1 an, 78 après 2 ans, tout en ≈ 3 ans ; 5 jours sur 7 ≈ 3 ans et 8 mois ; 3 jours sur 7
+//    ≈ 5 ans et demi.
 //
 // Ce qui avait été gagné avant (versions 1 et 2) est GARDÉ : les éléments restent gagnés, les atomes en
 // réserve deviennent de la poussière (10 atomes = 1 poussière), et les compteurs (fiches lues, parties,
@@ -64,17 +73,27 @@ String texteAvancement(double fraction) {
 
 const int cartesParPochette = 3;
 
-/// Chance (en %) de chaque rareté pour une carte ordinaire (les artificiels n'y sont pas).
-const List<int> chancesRaretes = [48, 29, 16, 6, 1];
+/// Poids de chaque rareté pour le tirage d'une carte (commun → artificiel). Le nouvel élément d'une pochette
+/// est tiré parmi les raretés où il en manque encore.
+const List<int> chancesRaretes = [96, 58, 32, 12, 2, 1];
+
+/// Chance (en %) qu'une pochette ordinaire contienne un nouvel élément…
+const int chanceNouveau = 10;
+
+/// Chance (en %) qu'une pochette rare contienne un nouvel élément très rare ou fugace.
+const int chanceNouveauRare = 50;
+
+/// … garanti à la [garantieNouveau]e pochette ordinaire de suite sans nouveauté.
+const int garantieNouveau = 10;
 
 /// Poussière d'étoile donnée par un double, selon la rareté.
 const List<int> poussiereDouble = [1, 2, 3, 6, 15, 30];
 
 /// Prix de fabrication d'un élément manquant, selon la rareté.
-const List<int> prixFabrication = [20, 50, 150, 400, 1200, 3000];
+const List<int> prixFabrication = [80, 150, 300, 700, 1500, 3000];
 
 /// Poussière d'un défi de la semaine réussi.
-const int poussiereDefiSemaine = 10;
+const int poussiereDefiSemaine = 5;
 
 /// « Pile dans le mille » au Juste Chiffre : 99 points ou plus.
 const int pointsPile = 99;
@@ -136,6 +155,9 @@ enum Compteur {
   partages, // découvertes partagées
   collection, // éléments dans le tableau
   familles, // familles chimiques complètes
+  semainesReussies, // semaines où les 3 défis de la semaine ont été réussis
+  fabriques, // éléments fabriqués avec la poussière
+  ouvertes, // pochettes ouvertes
 }
 
 class GrandDefi {
@@ -152,25 +174,36 @@ class GrandDefi {
 
 const _n = TypePochette.normale, _r = TypePochette.rare, _l = TypePochette.labo;
 
-/// Les 14 grands défis (80 paliers).
-const List<GrandDefi> grandsDefis = [
-  GrandDefi('lecteur', 'Lecteur', 'Fiches lues', Compteur.fiches, [10, 50, 150, 300, 500, 750, 1000, 1500], [_n, _n, _n, _n, _r, _r, _l, _l]),
-  GrandDefi('decouvertes', 'Grandes découvertes', 'Fiches de 4 étoiles ou plus lues', Compteur.fiches4, [5, 25, 60, 120, 200], [_n, _n, _r, _r, _l]),
-  GrandDefi('fidele', 'Fidèle', 'Jours de visite', Compteur.joursActifs, [7, 30, 60, 100, 150, 200, 300, 400, 500],
-      [_n, _n, _n, _n, _r, _r, _r, _l, _l]),
-  GrandDefi('serie', 'Série', 'Jours d’affilée (record)', Compteur.serie, [7, 30, 60, 100, 200, 365], [_n, _n, _n, _r, _r, _l]),
-  GrandDefi('semaines', 'Semaines complètes', 'Semaines avec 5 jours de visite', Compteur.semaines, [2, 8, 20, 40, 70, 104],
-      [_n, _n, _n, _r, _r, _l]),
-  GrandDefi('chiffre', 'Juste Chiffre', 'Parties jouées', Compteur.jcJoues, [5, 30, 80, 150, 250, 365], [_n, _n, _n, _r, _r, _l]),
-  GrandDefi('viser', 'Viser juste', 'Parties à 80 points ou plus', Compteur.jc80, [3, 20, 60, 120], [_n, _n, _r, _l]),
-  GrandDefi('pile', 'Pile dans le mille', 'Parties à 99 points ou plus', Compteur.piles, [1, 5, 15], [_r, _l, _l]),
-  GrandDefi('historien', 'Historien', 'Bonnes réponses à Ce jour-là', Compteur.quizJustes, [5, 30, 80, 150, 250], [_n, _n, _r, _r, _l]),
-  GrandDefi('mots', 'Mots en vrac', 'Parties jouées', Compteur.vocParties, [5, 30, 80, 150, 250], [_n, _n, _r, _r, _l]),
-  GrandDefi('maitrises', 'Mots maîtrisés', 'Mots maîtrisés', Compteur.motsMaitrises, [5, 20, 50, 100], [_n, _n, _r, _l]),
-  GrandDefi('partageur', 'Partageur', 'Découvertes partagées', Compteur.partages, [1, 5, 20], [_n, _r, _l]),
-  GrandDefi('collection', 'Collectionneur', 'Éléments dans ton tableau', Compteur.collection, [25, 50, 75, 100, 110], [_n, _r, _r, _l, _r]),
+/// Récompenses d'un défi à [n] paliers : pochettes ordinaires, puis rares pour les 2 avant-derniers paliers,
+/// Laboratoire pour le dernier.
+List<TypePochette> _recompenses(int n) => [for (var i = 0; i < n; i++) i == n - 1 ? _l : (i >= n - 3 ? _r : _n)];
+
+GrandDefi _defi(String id, String titre, String quoi, Compteur c, List<int> paliers) =>
+    GrandDefi(id, titre, quoi, c, paliers, _recompenses(paliers.length));
+
+/// Les 17 grands défis. Paliers espacés de plus en plus (pour quelqu'un qui vient chaque jour : le premier
+/// vers 2 semaines, puis 1, 3, 5, 7, 10 mois… les derniers après 3 ans et plus).
+final List<GrandDefi> grandsDefis = [
+  _defi('lecteur', 'Lecteur', 'Fiches lues', Compteur.fiches, [40, 120, 250, 400, 600, 850, 1100, 1400, 1800, 2200, 2700, 3300]),
+  _defi('decouvertes', 'Grandes découvertes', 'Fiches de 4 étoiles ou plus lues', Compteur.fiches4,
+      [15, 50, 100, 180, 270, 380, 520, 680, 860, 1100]),
+  _defi('fidele', 'Fidèle', 'Jours de visite', Compteur.joursActifs, [14, 45, 90, 150, 225, 320, 430, 560, 710, 880, 1070, 1300]),
+  _defi('serie', 'Série', 'Jours d’affilée (record)', Compteur.serie, [7, 21, 45, 90, 150, 250, 365, 500, 730, 1000]),
+  _defi('semaines', 'Semaines complètes', 'Semaines avec 5 jours de visite', Compteur.semaines,
+      [2, 6, 13, 21, 32, 46, 62, 80, 100, 125, 155]),
+  _defi('hebdo', 'Semaines réussies', 'Semaines avec les 3 défis réussis', Compteur.semainesReussies, [2, 6, 12, 20, 30, 45, 62, 82, 105, 130]),
+  _defi('chiffre', 'Juste Chiffre', 'Parties jouées', Compteur.jcJoues, [14, 45, 90, 150, 225, 320, 430, 560, 710, 880, 1100]),
+  _defi('viser', 'Viser juste', 'Parties à 80 points ou plus', Compteur.jc80, [5, 15, 30, 50, 80, 120, 170, 230, 300]),
+  _defi('pile', 'Pile dans le mille', 'Parties à 99 points ou plus', Compteur.piles, [1, 3, 6, 10, 15, 22]),
+  _defi('historien', 'Historien', 'Bonnes réponses à Ce jour-là', Compteur.quizJustes, [10, 30, 60, 100, 150, 210, 280, 370, 470, 600]),
+  _defi('mots', 'Mots en vrac', 'Parties jouées', Compteur.vocParties, [10, 40, 90, 150, 225, 320, 430, 560, 720]),
+  _defi('maitrises', 'Mots maîtrisés', 'Mots maîtrisés', Compteur.motsMaitrises, [5, 15, 30, 50, 80, 120, 170, 230]),
+  _defi('partageur', 'Partageur', 'Découvertes partagées', Compteur.partages, [1, 3, 7, 15, 30, 50]),
+  _defi('ouvreur', 'Ouvreur', 'Pochettes ouvertes', Compteur.ouvertes, [10, 30, 60, 100, 150, 220, 300, 400, 520]),
+  _defi('artisan', 'Artisan', 'Éléments fabriqués', Compteur.fabriques, [1, 3, 6, 10, 15, 21, 28]),
+  _defi('collection', 'Collectionneur', 'Éléments dans ton tableau', Compteur.collection, [20, 40, 60, 80, 95, 105, 112, 116]),
   GrandDefi('familles', 'Familles complètes', 'Familles chimiques complètes', Compteur.familles, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
-      [_l, _l, _l, _l, _l, _l, _l, _l, _l, _l, _l]),
+      [_r, _r, _r, _r, _r, _l, _r, _l, _r, _l, _l]),
 ];
 
 final Map<String, GrandDefi> grandDefiDe = {for (final d in grandsDefis) d.id: d};
@@ -270,6 +303,16 @@ class Tableau {
   /// Première ouverture faite (pochette de bienvenue, lectures d'avant comptées).
   bool amorce = false;
 
+  /// Pochettes ordinaires ouvertes de suite sans nouvel élément (au bout de [garantieNouveau] - 1, le
+  /// suivant est garanti).
+  int sansNouveau = 0;
+
+  /// Chance (en %) que la prochaine pochette ordinaire contienne un nouvel élément.
+  int get chanceProchaine => sansNouveau >= garantieNouveau - 1 ? 100 : chanceNouveau;
+
+  /// Pochettes ordinaires au plus avant un nouvel élément garanti (1 = la prochaine).
+  int get garantieDans => (garantieNouveau - sansNouveau).clamp(1, garantieNouveau);
+
   /// Ce que la dernière ouverture a rapporté en plus (paliers « Collectionneur », familles complètes).
   Gain gainOuverture = Gain.rien;
 
@@ -306,7 +349,11 @@ class Tableau {
   /// Avancement d'un grand défi : (paliers atteints, valeur, objectif du prochain palier ou null si fini).
   (int, int, int?) etatDefi(GrandDefi d) {
     final p = paliers[d.id] ?? 0;
-    final v = d.compteur == Compteur.collection ? nombreGagnes : c(d.compteur);
+    final v = switch (d.compteur) {
+      Compteur.collection => nombreGagnes,
+      Compteur.ouvertes => pochettesOuvertes,
+      _ => c(d.compteur),
+    };
     return (p, v, p < d.paliers.length ? d.paliers[p] : null);
   }
 
@@ -427,6 +474,7 @@ class Tableau {
     }
     if (!bonusSemaineDonne && defisDeLaSemaine.isNotEmpty && defisSemaineFaits.length >= defisDeLaSemaine.length) {
       bonusSemaineDonne = true;
+      _plus(Compteur.semainesReussies);
       ps.add(Pochette(TypePochette.normale, 'defis_semaine', jour));
     }
     poussiere += pous;
@@ -539,22 +587,38 @@ class Tableau {
     p ??= aOuvrir.isEmpty ? null : aOuvrir.first;
     if (p == null || !aOuvrir.remove(p)) return const [];
     pochettesOuvertes++;
-    final cartes = <Carte>[];
-    final dejaTires = <String>{};
-    switch (p.type) {
-      case TypePochette.labo:
-        final manquants = elements.where((e) => rareteDe(e.z) == Rarete.artificiel && !gagne(e.symbole)).toList();
-        cartes.add(manquants.isEmpty
-            ? _carte(_tirerDans(Rarete.tresRare, dejaTires), jour)
-            : _carte(manquants[hasard.nextInt(manquants.length)], jour));
-      case TypePochette.rare:
-        cartes.add(_carte(_tirerDans(hasard.nextInt(100) < 80 ? Rarete.tresRare : Rarete.fugace, dejaTires), jour));
-      case TypePochette.normale:
-        break;
+    final nouveaux = <ElementChimique>[];
+    ElementChimique? manquant(bool Function(Rarete) ok) => _nouveauDans(ok, nouveaux);
+    if (p.origine == 'bienvenue') {
+      // Bienvenue : 3 nouveaux éléments, communs ou peu communs.
+      for (var i = 0; i < cartesParPochette; i++) {
+        final e = manquant((r) => r.index <= Rarete.peuCommun.index) ?? manquant((r) => true);
+        if (e != null) nouveaux.add(e);
+      }
+    } else {
+      switch (p.type) {
+        case TypePochette.labo:
+          final e = manquant((r) => r == Rarete.artificiel) ?? manquant((r) => r.index >= Rarete.tresRare.index) ?? manquant((r) => true);
+          if (e != null) nouveaux.add(e);
+        case TypePochette.rare:
+          // Une chance sur deux d'un nouveau très rare ou fugace ; sinon une carte très rare (souvent un double).
+          if (hasard.nextInt(100) < chanceNouveauRare) {
+            final e = manquant((r) => r == Rarete.tresRare || r == Rarete.fugace) ?? manquant((r) => true);
+            if (e != null) nouveaux.add(e);
+          }
+        case TypePochette.normale:
+          if (gagnes.isEmpty || hasard.nextInt(100) < chanceProchaine) {
+            final e = manquant((r) => true);
+            if (e != null) nouveaux.add(e);
+          }
+          sansNouveau = nouveaux.isEmpty ? sansNouveau + 1 : 0;
+      }
     }
-    dejaTires.addAll(cartes.map((x) => x.element.symbole));
+    final cartes = [for (final e in nouveaux) _carte(e, jour)];
+    final dejaTires = {for (final e in nouveaux) e.symbole};
     while (cartes.length < cartesParPochette) {
-      final e = _tirerDans(_tirerRarete(), dejaTires);
+      final e = _double(dejaTires);
+      if (e == null) break;
       dejaTires.add(e.symbole);
       cartes.add(_carte(e, jour));
     }
@@ -563,24 +627,46 @@ class Tableau {
     return cartes;
   }
 
-  Rarete _tirerRarete() {
-    var x = hasard.nextInt(100);
-    for (var i = 0; i < chancesRaretes.length; i++) {
-      if (x < chancesRaretes[i]) return Rarete.values[i];
-      x -= chancesRaretes[i];
+  /// Un élément qui manque encore : la rareté est tirée selon [chancesRaretes] parmi celles qui ont des
+  /// éléments manquants (et que [ok] accepte), puis l'élément au hasard dans cette rareté.
+  ElementChimique? _nouveauDans(bool Function(Rarete) ok, List<ElementChimique> exclus) {
+    final pris = {for (final e in exclus) e.symbole};
+    final parRarete = <Rarete, List<ElementChimique>>{};
+    for (final e in elements) {
+      final r = rareteDe(e.z);
+      if (!ok(r) || gagne(e.symbole) || pris.contains(e.symbole)) continue;
+      (parRarete[r] ??= []).add(e);
     }
-    return Rarete.commun;
+    if (parRarete.isEmpty) return null;
+    final r = _tirerRarete(parRarete.keys.toSet());
+    final l = parRarete[r]!;
+    return l[hasard.nextInt(l.length)];
   }
 
-  /// Un élément de la rareté [r] : un élément qui manque a 2 fois plus de chances ; jamais deux fois le même
-  /// élément dans une pochette.
-  ElementChimique _tirerDans(Rarete r, Set<String> exclus) {
-    final l = elements.where((e) => rareteDe(e.z) == r && !exclus.contains(e.symbole)).toList();
-    final poids = [for (final e in l) gagne(e.symbole) ? 1 : 2];
-    var x = hasard.nextInt(poids.fold(0, (a, b) => a + b));
-    for (var i = 0; i < l.length; i++) {
-      if (x < poids[i]) return l[i];
-      x -= poids[i];
+  /// Un double : un élément déjà gagné, rareté tirée selon [chancesRaretes] ; pas deux fois le même dans
+  /// une pochette tant que c'est possible.
+  ElementChimique? _double(Set<String> exclus) {
+    final parRarete = <Rarete, List<ElementChimique>>{};
+    for (final e in elements) {
+      if (!gagne(e.symbole) || exclus.contains(e.symbole)) continue;
+      (parRarete[rareteDe(e.z)] ??= []).add(e);
+    }
+    if (parRarete.isEmpty) {
+      final tous = elements.where((e) => gagne(e.symbole)).toList();
+      return tous.isEmpty ? null : tous[hasard.nextInt(tous.length)];
+    }
+    final r = _tirerRarete(parRarete.keys.toSet());
+    final l = parRarete[r]!;
+    return l[hasard.nextInt(l.length)];
+  }
+
+  Rarete _tirerRarete(Set<Rarete> possibles) {
+    final l = Rarete.values.where(possibles.contains).toList();
+    final total = l.fold(0, (a, r) => a + chancesRaretes[r.index]);
+    var x = hasard.nextInt(total);
+    for (final r in l) {
+      if (x < chancesRaretes[r.index]) return r;
+      x -= chancesRaretes[r.index];
     }
     return l.last;
   }
@@ -601,6 +687,7 @@ class Tableau {
   Gain? fabriquer(ElementChimique e, String jour) {
     if (!fabricable(e)) return null;
     poussiere -= prixDe(e);
+    _plus(Compteur.fabriques);
     gagnes[e.symbole] = jour;
     exemplaires[e.symbole] = exemplairesDe(e.symbole) + 1;
     return _fin(jour);
@@ -609,7 +696,7 @@ class Tableau {
   // ------------------------------------------------------------------ sauvegarde
 
   Map<String, dynamic> versJson() => {
-        'v': 3,
+        'v': 4,
         'g': gagnes,
         'x': exemplaires,
         'p': poussiere,
@@ -624,6 +711,7 @@ class Tableau {
         'jeux': [_jourChiffre, _jourQuiz, _jourVocab],
         'fc': fichesComptees,
         'a': amorce,
+        'sn': sansNouveau,
       };
 
   void depuisJson(Map<String, dynamic> j) {
@@ -646,6 +734,7 @@ class Tableau {
       return;
     }
     amorce = j['a'] == true;
+    sansNouveau = (j['sn'] as num?)?.toInt() ?? 0;
     exemplaires.addAll({for (final e in (j['x'] as Map? ?? const {}).entries) e.key.toString(): (e.value as num).toInt()});
     poussiere = (j['p'] as num?)?.toInt() ?? 0;
     for (final o in (j['o'] as List? ?? const [])) {
@@ -675,6 +764,14 @@ class Tableau {
       _jourChiffre = '${l[0]}';
       _jourQuiz = '${l[1]}';
       _jourVocab = '${l[2]}';
+    }
+    // Version 3 (1.0.85) → 4 : les paliers ont changé. Ceux déjà atteints avec les nouveaux seuils sont
+    // comptés sans redonner de pochettes (elles ont déjà été données avec l'ancien barème).
+    if (v == 3) {
+      for (final d in grandsDefis) {
+        final (_, val, _) = etatDefi(d);
+        paliers[d.id] = d.paliers.where((x) => x <= val).length;
+      }
     }
   }
 

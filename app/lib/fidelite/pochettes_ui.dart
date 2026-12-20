@@ -337,8 +337,13 @@ class _EcranPochetteState extends State<EcranPochette> {
       Text(
           switch (po.type) {
             TypePochette.labo => tr('Dedans : un élément artificiel que tu n’as pas encore.'),
-            TypePochette.rare => tr('Dedans : au moins un élément très rare.'),
-            TypePochette.normale => tr('Les éléments qui te manquent sortent plus souvent.'),
+            TypePochette.rare => tr('Une chance sur deux d’un nouvel élément très rare ou fugace.'),
+            TypePochette.normale when po.origine == 'bienvenue' => tr('Dedans : 3 nouveaux éléments pour commencer.'),
+            TypePochette.normale when habitude.tableau.chanceProchaine >= 100 => tr('Un nouvel élément est garanti dans celle-ci !'),
+            TypePochette.normale => habitude.tableau.garantieDans <= 1
+                ? tr('Chance d’un nouvel élément : {n} %', n: habitude.tableau.chanceProchaine)
+                : '${tr('Chance d’un nouvel élément : {n} %', n: habitude.tableau.chanceProchaine)}\n'
+                    '${tr('Garanti au plus tard dans {n} pochettes', n: habitude.tableau.garantieDans)}',
           },
           textAlign: TextAlign.center,
           style: police(policeTexte, taille: 14, couleur: p.texteDiscret, hauteur: 1.35)),

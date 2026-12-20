@@ -6,6 +6,7 @@ import 'dart:math';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:novum/fidelite/elements.dart';
 import 'package:novum/fidelite/journal.dart';
+import 'package:novum/fidelite/production.dart';
 import 'package:novum/fidelite/raretes.dart';
 import 'package:novum/fidelite/serie.dart';
 import 'package:novum/fidelite/tableau_periodique.dart';
@@ -114,7 +115,10 @@ void main() {
       expect(rareteDe(79), Rarete.tresRare); // or
       expect(rareteDe(43), Rarete.fugace); // technétium
       expect(rareteDe(95), Rarete.artificiel); // américium
-      expect(chancesRaretes.fold(0, (a, b) => a + b), 100);
+      expect(chancesRaretes.length, Rarete.values.length);
+      for (var i = 1; i < chancesRaretes.length; i++) {
+        expect(chancesRaretes[i], lessThan(chancesRaretes[i - 1]));
+      }
       for (var i = 1; i < prixFabrication.length; i++) {
         expect(prixFabrication[i], greaterThan(prixFabrication[i - 1]));
         expect(poussiereDouble[i], greaterThan(poussiereDouble[i - 1]));
@@ -128,6 +132,22 @@ void main() {
       }
       expect(anneeDecouverte(79), 0); // l'or : Antiquité
       expect(anneeDecouverte(43), 1937); // le technétium
+    });
+
+    test('production mondiale : chaque élément a un texte, cube de l’or ≈ 5,6 m', () {
+      for (final e in elements) {
+        final t = texteProduction(e);
+        expect(t.valeur, isNotEmpty, reason: e.symbole);
+        expect(t.phrase, isNotEmpty, reason: e.symbole);
+      }
+      for (final s in productions.keys) {
+        expect(elements.any((e) => e.symbole == s), isTrue, reason: s);
+      }
+      expect(texteCote(productions['Au']!), anyOf('5,6 m', '5.6 m'));
+      expect(texteTonnes(3300), contains('3'));
+      expect(texteTonnes(1.5e9), anyOf(contains('milliard'), contains('billion')));
+      expect(texteProduction(elements.firstWhere((e) => e.symbole == 'Nd')).cube, isFalse);
+      expect(texteProduction(elements.firstWhere((e) => e.symbole == 'Og')).valeur, anyOf('Quelques atomes', 'A few atoms'));
     });
 
     test('pochette de la semaine : une par semaine, elle attend sans s’accumuler', () {
@@ -147,13 +167,17 @@ void main() {
       final t = Tableau()..hasard = Random(2);
       final g = t.amorcer(60, j);
       expect(g.pochettes.first.origine, 'bienvenue');
-      // Lecteur : 10 et 50 fiches → 2 paliers tout de suite.
-      expect(t.paliers['lecteur'], 2);
-      expect(g.pochettes.length, 3);
+      // Lecteur : 40 fiches → 1 palier tout de suite.
+      expect(t.paliers['lecteur'], 1);
+      expect(g.pochettes.length, 2);
       expect(t.amorcer(60, j).vide, true);
+      // La pochette de bienvenue : 3 nouveaux éléments.
+      final cartes = t.ouvrir(j, g.pochettes.first);
+      expect(cartes.where((c) => c.nouveau).length, 3);
+      expect(cartes.every((c) => c.rarete.index <= Rarete.peuCommun.index), true);
     });
 
-    test('défis de la semaine : 3 défis, +10 poussières chacun, une pochette en bonus quand les 3 sont faits', () {
+    test('défis de la semaine : 3 défis, de la poussière pour chacun, une pochette en bonus quand les 3 sont faits', () {
       final t = Tableau()..hasard = Random(3);
       t.semaine(j);
       expect(t.defisDeLaSemaine.length, 3);
@@ -189,9 +213,9 @@ void main() {
       expect(t.defisDeLaSemaine.toSet().intersection(u.defisDeLaSemaine.toSet()), isEmpty);
     });
 
-    test('grands défis : 14 défis, 80 paliers, chacun donne une pochette', () {
-      expect(grandsDefis.length, 14);
-      expect(grandsDefis.fold(0, (a, d) => a + d.paliers.length), 80);
+    test('grands défis : 17 défis, plus de 150 paliers de plus en plus espacés, chacun donne une pochette', () {
+      expect(grandsDefis.length, 17);
+      expect(nombrePaliers, greaterThanOrEqualTo(150));
       for (final d in grandsDefis) {
         expect(d.paliers.length, d.recompenses.length, reason: d.id);
         for (var i = 1; i < d.paliers.length; i++) {
@@ -201,13 +225,21 @@ void main() {
       final t = Tableau()..hasard = Random(4);
       final g = t.jeuChiffre(99, j);
       expect(g.paliers, ['pile:1']);
-      expect(g.pochettes.single.type, TypePochette.rare);
+      expect(g.pochettes.single.type, TypePochette.normale);
+      for (final d in grandsDefis.where((d) => d.id != 'familles')) {
+        expect(d.recompenses.last, TypePochette.labo, reason: d.id);
+        expect(d.recompenses.first, TypePochette.normale, reason: d.id);
+      }
       expect(t.jeuChiffre(99, j).vide, true); // une seule partie comptée par jour
     });
 
-    test('pochettes : 3 cartes différentes, la plus rare en dernier ; rare et Laboratoire tiennent parole', () {
+    test('pochettes : au plus 1 nouvel élément, garanti à la 10e ; rare et Laboratoire tiennent parole', () {
       final t = Tableau()..hasard = Random(5);
-      for (var i = 0; i < 200; i++) {
+      for (final e in elements.where((e) => rareteDe(e.z).index <= Rarete.rare.index).take(30)) {
+        t.gagnes[e.symbole] = j;
+      }
+      var sans = 0, pire = 0, nouveaux = 0;
+      for (var i = 0; i < 150; i++) {
         final p = Pochette(TypePochette.normale, 'test', j);
         t.aOuvrir.add(p);
         final cartes = t.ouvrir(j, p);
@@ -216,13 +248,25 @@ void main() {
         for (var k = 1; k < 3; k++) {
           expect(cartes[k].rarete.index, greaterThanOrEqualTo(cartes[k - 1].rarete.index));
         }
-        expect(cartes.any((c) => c.rarete == Rarete.artificiel), false);
+        final n = cartes.where((c) => c.nouveau).length;
+        expect(n, lessThanOrEqualTo(1));
+        nouveaux += n;
+        sans = n == 0 ? sans + 1 : 0;
+        if (sans > pire) pire = sans;
       }
-      for (var i = 0; i < 30; i++) {
+      expect(pire, lessThanOrEqualTo(garantieNouveau - 1));
+      // ≈ 1 pochette sur 6 en moyenne (10 %, garanti à la 10e).
+      expect(nouveaux, inInclusiveRange(12, 40));
+      var rares = 0;
+      for (var i = 0; i < 40; i++) {
         final p = Pochette(TypePochette.rare, 'test', j);
         t.aOuvrir.add(p);
-        expect(t.ouvrir(j, p).last.rarete.index, greaterThanOrEqualTo(Rarete.tresRare.index));
+        for (final c in t.ouvrir(j, p).where((c) => c.nouveau)) {
+          rares++;
+          expect(c.rarete == Rarete.tresRare || c.rarete == Rarete.fugace, true);
+        }
       }
+      expect(rares, inInclusiveRange(10, 30));
       final avant = t.gagnesDe(Rarete.artificiel);
       final labo = Pochette(TypePochette.labo, 'test', j);
       t.aOuvrir.add(labo);
@@ -306,12 +350,35 @@ void main() {
       }
       expect(t.poussiere, 24);
       final g = t.amorcer(0, j);
-      // Bienvenue + lecteur ×2 (10, 50) + découvertes? non + fidèle (7) + série (7) + chiffre (5) + pile (1).
-      expect(g.paliers.toSet(), containsAll(['lecteur:1', 'lecteur:2', 'fidele:1', 'serie:1', 'chiffre:1', 'pile:1']));
+      // Bienvenue + lecteur (40) + série (7) + pile (1).
+      expect(g.paliers.toSet(), containsAll(['lecteur:1', 'serie:1', 'pile:1']));
       expect(g.pochettes.length, 1 + g.paliers.length);
       final u = Tableau()..depuisJson(t.versJson());
       expect(u.gagnes, t.gagnes);
       expect(u.paliers, t.paliers);
+    });
+
+    test('migration de la version 3 (1.0.85) : tout est gardé, les nouveaux paliers atteints ne redonnent rien', () {
+      final v3 = {
+        'v': 3,
+        'g': {'H': '2026-12-20', 'O': '2026-12-20', 'Au': '2026-12-20'},
+        'x': {'H': 3},
+        'p': 120,
+        'o': [[0, 'semaine', '2026-12-14']],
+        'po': 9,
+        'sd': '2026-12-14',
+        'pal': {'lecteur': 3, 'chiffre': 2},
+        'c': {'fiches': 160, 'jcJoues': 35},
+        'a': true,
+      };
+      final t = Tableau()..depuisJson(Map<String, dynamic>.from(v3));
+      expect(t.nombreGagnes, 3);
+      expect(t.poussiere, 120);
+      expect(t.aOuvrir.length, 1);
+      expect(t.paliers['lecteur'], 2); // 40 et 120 fiches
+      expect(t.paliers['chiffre'], 1); // 14 parties
+      expect(t.jours(0, 0, 0, '2026-12-20').pochettes, isEmpty);
+      expect(t.versJson()['v'], 4);
     });
 
     // Simulation : combien de temps pour tout compléter, avec les vraies règles ?
@@ -363,8 +430,8 @@ void main() {
         }
         n++;
         if (jalons != null) {
-          for (final x in [30, 59, 89, 110]) {
-            if (t.nombreGagnes >= x) jalons.putIfAbsent('$x', () => n);
+          for (final m in [1, 12, 24]) {
+            if (n == (m * 30.4).round()) jalons['${m}m'] = t.nombreGagnes;
           }
         }
         jour = DateTime(jour.year, jour.month, jour.day + 1);
@@ -372,7 +439,7 @@ void main() {
       return n;
     }
 
-    test('simulation : tous les jours ≈ 2 à 4 ans, 3 jours sur 7 bien plus', () {
+    test('simulation : tous les jours ≈ 3 ans, presque en ligne droite ; 3 jours sur 7 bien plus', () {
       final jr = <String, int>{};
       final regulier = simuler(actif: (_) => true, graine: 7, jalons: jr);
       final jo = <String, int>{};
@@ -381,8 +448,11 @@ void main() {
       print('Tous les jours : $regulier jours ($jr)');
       // ignore: avoid_print
       print('3 jours sur 7 : $occasionnel jours ($jo)');
-      expect(regulier, inInclusiveRange(730, 1460));
-      expect(jr['30']!, lessThanOrEqualTo(30)); // progrès visible tout de suite
+      expect(regulier, inInclusiveRange(900, 1460)); // ≈ 2 ans et demi à 4 ans en venant chaque jour
+      // Progression presque linéaire : pas de départ trop rapide, et le même rythme ensuite.
+      expect(jr['1m']!, inInclusiveRange(4, 14));
+      expect(jr['12m']!, inInclusiveRange(30, 60));
+      expect(jr['24m']! - jr['12m']!, greaterThan(jr['12m']! * 2 ~/ 3));
       expect(occasionnel, greaterThan(regulier * 3 ~/ 2));
     });
   });

@@ -2718,3 +2718,637 @@ ja 空きマスの下の線：レア度
 ko 빈칸 아래 선: 희귀도
 id Garis di bawah kotak kosong: kelangkaannya
 vi Vạch dưới ô trống: độ hiếm của chúng
+
+# Version 4 (20/12 soir) : progression linéaire, 3 grands défis de plus
+
+@ Une pochette = 3 cartes, parfois avec un nouvel élément. Au plus tard toutes les {n} pochettes, il y en a un.
+en One pack = 3 cards, sometimes with a new element. There is one at least every {n} packs.
+es Un sobre = 3 cartas, a veces con un elemento nuevo. Como mucho cada {n} sobres, hay uno.
+pt Um pacote = 3 cartas, às vezes com um elemento novo. No máximo a cada {n} pacotes, vem um.
+de Ein Päckchen = 3 Karten, manchmal mit einem neuen Element. Spätestens alle {n} Päckchen ist eins dabei.
+it Una bustina = 3 carte, a volte con un nuovo elemento. Al massimo ogni {n} bustine, ce n’è uno.
+nl Eén pakje = 3 kaarten, soms met een nieuw element. Uiterlijk om de {n} pakjes zit er een in.
+pl Saszetka = 3 karty, czasem z nowym pierwiastkiem. Najpóźniej co {n} saszetek trafia się jeden.
+ru Пакетик = 3 карты, иногда с новым элементом. Не реже чем раз в {n} пакетиков он точно будет.
+uk Пакетик = 3 картки, іноді з новим елементом. Щонайменше раз на {n} пакетиків він точно буде.
+tr Bir paket = 3 kart, bazen yeni bir elementle. En geç her {n} pakette bir tane çıkar.
+ar الظرف = 3 بطاقات، وأحيانًا فيه عنصر جديد. يأتي واحد على الأقل كل {n} ظروف.
+hi एक पैकेट = 3 कार्ड, कभी-कभी एक नए तत्व के साथ। हर {n} पैकेट में कम से कम एक ज़रूर मिलता है।
+bn একটি প্যাকেট = ৩টি কার্ড, কখনো একটি নতুন মৌলসহ। অন্তত প্রতি {n}টি প্যাকেটে একটি আসবেই।
+ur ایک پیکٹ = 3 کارڈ، کبھی ایک نئے عنصر کے ساتھ۔ زیادہ سے زیادہ ہر {n} پیکٹ میں ایک ضرور ملتا ہے۔
+zh 一个卡包 = 3 张卡，有时含一个新元素。最多每 {n} 个卡包必出一个。
+ja パック1つ＝カード3枚、ときどき新しい元素入り。遅くとも{n}パックに1回は必ず出ます。
+ko 카드팩 1개 = 카드 3장, 가끔 새 원소가 들어 있어요. 늦어도 {n}팩마다 하나는 꼭 나와요.
+id Satu paket = 3 kartu, kadang berisi unsur baru. Paling lambat setiap {n} paket, pasti ada satu.
+vi Một gói = 3 thẻ, đôi khi có nguyên tố mới. Chậm nhất cứ {n} gói sẽ có một.
+
+@ Une chance sur deux d’un nouvel élément très rare ou fugace.
+en A one-in-two chance of a new very rare or fleeting element.
+es Una posibilidad entre dos de un elemento nuevo muy raro o fugaz.
+pt Uma chance em duas de um elemento novo muito raro ou fugaz.
+de Zu 50 % ein neues sehr rares oder flüchtiges Element.
+it Una probabilità su due di un nuovo elemento molto raro o fugace.
+nl Een kans van één op twee op een nieuw zeer zeldzaam of vluchtig element.
+pl Szansa jeden na dwa na nowy bardzo rzadki lub ulotny pierwiastek.
+ru Один шанс из двух получить новый очень редкий или мимолётный элемент.
+uk Один шанс із двох отримати новий дуже рідкісний або швидкоплинний елемент.
+tr İkide bir ihtimalle yeni, çok nadir ya da geçici bir element.
+ar فرصة من اثنتين لعنصر جديد نادر جدًا أو زائل.
+hi दो में से एक मौका: नया बहुत दुर्लभ या क्षणभंगुर तत्व।
+bn দুইয়ে একবার সুযোগ: নতুন খুব দুর্লভ বা ক্ষণস্থায়ী মৌল।
+ur دو میں سے ایک موقع: نیا بہت نایاب یا عارضی عنصر۔
+zh 有一半机会获得一个新的极稀有或转瞬即逝的元素。
+ja 2回に1回、新しい超レアかはかない元素が出ます。
+ko 두 번에 한 번, 새 매우 희귀 또는 덧없는 원소가 나와요.
+id Peluang satu banding dua untuk unsur baru sangat langka atau sekejap.
+vi Một nửa cơ hội nhận nguyên tố mới rất hiếm hoặc thoáng qua.
+
+@ Dedans : 3 nouveaux éléments pour commencer.
+en Inside: 3 new elements to get you started.
+es Dentro: 3 elementos nuevos para empezar.
+pt Dentro: 3 elementos novos para começar.
+de Darin: 3 neue Elemente für den Anfang.
+it Dentro: 3 nuovi elementi per iniziare.
+nl Erin: 3 nieuwe elementen om te beginnen.
+pl W środku: 3 nowe pierwiastki na start.
+ru Внутри: 3 новых элемента для начала.
+uk Усередині: 3 нові елементи для початку.
+tr İçinde: başlangıç için 3 yeni element.
+ar في الداخل: 3 عناصر جديدة للبداية.
+hi अंदर: शुरुआत के लिए 3 नए तत्व।
+bn ভেতরে: শুরু করতে ৩টি নতুন মৌল।
+ur اندر: شروعات کے لیے 3 نئے عناصر۔
+zh 里面有：3 个新元素，助你开局。
+ja 中身：最初の3つの新しい元素。
+ko 안에는: 시작을 위한 새 원소 3개.
+id Isinya: 3 unsur baru untuk memulai.
+vi Bên trong: 3 nguyên tố mới để bắt đầu.
+
+@ Un nouvel élément est garanti dans celle-ci !
+en A new element is guaranteed in this one!
+es ¡Este trae un elemento nuevo seguro!
+pt Este traz um elemento novo garantido!
+de In diesem ist ein neues Element garantiert!
+it In questa c’è sicuramente un nuovo elemento!
+nl In dit pakje zit gegarandeerd een nieuw element!
+pl W tej na pewno jest nowy pierwiastek!
+ru В этом пакетике точно есть новый элемент!
+uk У цьому пакетику точно є новий елемент!
+tr Bu pakette yeni bir element garanti!
+ar هذا الظرف فيه عنصر جديد مضمون!
+hi इसमें एक नया तत्व पक्का है!
+bn এটিতে একটি নতুন মৌল নিশ্চিত!
+ur اس میں ایک نیا عنصر پکا ہے!
+zh 这个卡包必出一个新元素！
+ja このパックには新しい元素が必ず入っています！
+ko 이 카드팩에는 새 원소가 꼭 들어 있어요!
+id Paket ini pasti berisi unsur baru!
+vi Gói này chắc chắn có nguyên tố mới!
+
+@ Chance d’un nouvel élément : {n} %
+en Chance of a new element: {n}%
+es Probabilidad de un elemento nuevo: {n} %
+pt Chance de um elemento novo: {n}%
+de Chance auf ein neues Element: {n} %
+it Probabilità di un nuovo elemento: {n}%
+nl Kans op een nieuw element: {n}%
+pl Szansa na nowy pierwiastek: {n}%
+ru Шанс нового элемента: {n} %
+uk Шанс нового елемента: {n} %
+tr Yeni element şansı: %{n}
+ar فرصة عنصر جديد: {n}٪
+hi नए तत्व का मौका: {n}%
+bn নতুন মৌলের সম্ভাবনা: {n}%
+ur نئے عنصر کا موقع: {n}%
+zh 出新元素的机会：{n}%
+ja 新しい元素の確率：{n}%
+ko 새 원소 확률: {n}%
+id Peluang unsur baru: {n}%
+vi Cơ hội có nguyên tố mới: {n}%
+
+@ Garanti au plus tard dans {n} pochettes
+en Guaranteed within {n} packs at most
+es Seguro como mucho en {n} sobres
+pt Garantido em no máximo {n} pacotes
+de Spätestens in {n} Päckchen garantiert
+it Garantito al massimo entro {n} bustine
+nl Uiterlijk binnen {n} pakjes gegarandeerd
+pl Gwarantowany najpóźniej za {n} saszetek
+ru Гарантирован не позже чем через {n} пакетиков
+uk Гарантований не пізніше ніж за {n} пакетиків
+tr En geç {n} paket içinde garanti
+ar مضمون خلال {n} ظروف على الأكثر
+hi ज़्यादा से ज़्यादा {n} पैकेट में पक्का
+bn সর্বোচ্চ {n}টি প্যাকেটের মধ্যে নিশ্চিত
+ur زیادہ سے زیادہ {n} پیکٹ میں پکا
+zh 最多 {n} 个卡包内必出
+ja 遅くとも{n}パック以内に必ず
+ko 늦어도 {n}팩 안에 보장
+id Dijamin paling lambat dalam {n} paket
+vi Chắc chắn trong tối đa {n} gói
+
+@ Semaines réussies
+en Winning weeks
+es Semanas logradas
+pt Semanas vencidas
+de Gelungene Wochen
+it Settimane riuscite
+nl Geslaagde weken
+pl Udane tygodnie
+ru Удачные недели
+uk Вдалі тижні
+tr Başarılı haftalar
+ar أسابيع ناجحة
+hi सफल सप्ताह
+bn সফল সপ্তাহ
+ur کامیاب ہفتے
+zh 圆满的周
+ja 達成ウィーク
+ko 성공한 주
+id Minggu sukses
+vi Tuần thành công
+
+@ Semaines avec les 3 défis réussis
+en Weeks with all 3 challenges done
+es Semanas con los 3 retos superados
+pt Semanas com os 3 desafios concluídos
+de Wochen mit allen 3 Aufgaben geschafft
+it Settimane con le 3 sfide riuscite
+nl Weken met alle 3 uitdagingen gehaald
+pl Tygodnie z 3 zaliczonymi wyzwaniami
+ru Недели со всеми 3 выполненными заданиями
+uk Тижні з усіма 3 виконаними завданнями
+tr 3 görevin de tamamlandığı haftalar
+ar أسابيع أُنجزت فيها التحديات الثلاثة
+hi तीनों चुनौतियाँ पूरी वाले सप्ताह
+bn ৩টি চ্যালেঞ্জই সম্পূর্ণ এমন সপ্তাহ
+ur تینوں چیلنج مکمل والے ہفتے
+zh 3 个挑战全部完成的周数
+ja 3つのチャレンジを達成した週
+ko 도전 3개를 모두 성공한 주
+id Minggu dengan 3 tantangan selesai
+vi Tuần hoàn thành cả 3 thử thách
+
+@ Ouvreur
+en Opener
+es Abridor
+pt Abridor
+de Öffner
+it Apritore
+nl Opener
+pl Otwieracz
+ru Открыватель
+uk Відкривач
+tr Açıcı
+ar الفاتح
+hi खोलने वाला
+bn খোলার ওস্তাদ
+ur کھولنے والا
+zh 开包达人
+ja 開封名人
+ko 개봉왕
+id Pembuka
+vi Người mở gói
+
+@ Pochettes ouvertes
+en Packs opened
+es Sobres abiertos
+pt Pacotes abertos
+de Geöffnete Päckchen
+it Bustine aperte
+nl Geopende pakjes
+pl Otwarte saszetki
+ru Открыто пакетиков
+uk Відкрито пакетиків
+tr Açılan paketler
+ar الظروف المفتوحة
+hi खोले गए पैकेट
+bn খোলা প্যাকেট
+ur کھولے گئے پیکٹ
+zh 已打开的卡包
+ja 開けたパック
+ko 연 카드팩
+id Paket dibuka
+vi Gói đã mở
+
+@ Artisan
+en Maker
+es Artesano
+pt Artesão
+de Handwerker
+it Artigiano
+nl Ambachtsman
+pl Rzemieślnik
+ru Мастер
+uk Майстер
+tr Zanaatkâr
+ar الحِرفي
+hi कारीगर
+bn কারিগর
+ur کاریگر
+zh 工匠
+ja 職人
+ko 장인
+id Perajin
+vi Thợ chế tác
+
+@ Éléments fabriqués
+en Elements made
+es Elementos fabricados
+pt Elementos fabricados
+de Hergestellte Elemente
+it Elementi fabbricati
+nl Gemaakte elementen
+pl Zrobione pierwiastki
+ru Создано элементов
+uk Створено елементів
+tr Üretilen elementler
+ar العناصر المصنوعة
+hi बनाए गए तत्व
+bn বানানো মৌল
+ur بنائے گئے عناصر
+zh 已制造的元素
+ja 作った元素
+ko 만든 원소
+id Unsur yang dibuat
+vi Nguyên tố đã tạo
+
+# ---- Production mondiale (carte d'un élément, maquette 146 F, 20/12/2026) ----
+
+@ Produit dans le monde chaque année
+en Produced worldwide each year
+es Producido en el mundo cada año
+pt Produzido no mundo a cada ano
+de Weltweit pro Jahr produziert
+it Prodotto nel mondo ogni anno
+nl Wereldwijd geproduceerd per jaar
+pl Produkcja na świecie co roku
+ru Производится в мире за год
+uk Виробляється у світі щороку
+tr Dünyada her yıl üretilen
+ar يُنتَج في العالم كل عام
+hi दुनिया में हर साल उत्पादन
+bn বিশ্বে প্রতি বছর উৎপাদন
+ur دنیا میں ہر سال پیداوار
+zh 全世界每年产量
+ja 世界の年間生産量
+ko 전 세계 연간 생산량
+id Diproduksi di dunia setiap tahun
+vi Sản lượng thế giới mỗi năm
+
+@ Découvert : {a}
+en Discovered: {a}
+es Descubierto: {a}
+pt Descoberto: {a}
+de Entdeckt: {a}
+it Scoperto: {a}
+nl Ontdekt: {a}
+pl Odkryty: {a}
+ru Открыт: {a}
+uk Відкрито: {a}
+tr Keşif: {a}
+ar اكتُشف: {a}
+hi खोज: {a}
+bn আবিষ্কার: {a}
+ur دریافت: {a}
+zh 发现：{a}
+ja 発見：{a}
+ko 발견: {a}
+id Ditemukan: {a}
+vi Phát hiện: {a}
+
+@ {v} milliards de t
+en {v} billion t
+es {v} mil millones de t
+pt {v} bilhões de t
+de {v} Milliarden t
+it {v} miliardi di t
+nl {v} miljard t
+pl {v} mld t
+ru {v} млрд т
+uk {v} млрд т
+tr {v} milyar t
+ar {v} مليار طن
+hi {v} अरब टन
+bn {v} বিলিয়ন টন
+ur {v} ارب ٹن
+zh {v} 十亿吨
+ja {v} 十億トン
+ko {v}십억 톤
+id {v} miliar t
+vi {v} tỷ tấn
+
+@ {v} milliard de t
+en {v} billion t
+es {v} mil millones de t
+pt {v} bilhão de t
+de {v} Milliarde t
+it {v} miliardo di t
+nl {v} miljard t
+pl {v} mld t
+ru {v} млрд т
+uk {v} млрд т
+tr {v} milyar t
+ar {v} مليار طن
+hi {v} अरब टन
+bn {v} বিলিয়ন টন
+ur {v} ارب ٹن
+zh {v} 十亿吨
+ja {v} 十億トン
+ko {v}십억 톤
+id {v} miliar t
+vi {v} tỷ tấn
+
+@ {v} millions de t
+en {v} million t
+es {v} millones de t
+pt {v} milhões de t
+de {v} Millionen t
+it {v} milioni di t
+nl {v} miljoen t
+pl {v} mln t
+ru {v} млн т
+uk {v} млн т
+tr {v} milyon t
+ar {v} مليون طن
+hi {v} मिलियन टन
+bn {v} মিলিয়ন টন
+ur {v} ملین ٹن
+zh {v} 百万吨
+ja {v} 百万トン
+ko {v}백만 톤
+id {v} juta t
+vi {v} triệu tấn
+
+@ Liquéfiée, une année de production tiendrait dans un cube de {c} de côté.
+en Liquefied, one year of production would fit in a cube {c} on each side.
+es Licuada, un año de producción cabría en un cubo de {c} de lado.
+pt Liquefeita, um ano de produção caberia num cubo de {c} de lado.
+de Verflüssigt passte die Produktion eines Jahres in einen Würfel mit {c} Kantenlänge.
+it Liquefatta, un anno di produzione starebbe in un cubo di {c} di lato.
+nl Vloeibaar gemaakt zou een jaar productie passen in een kubus van {c} per zijde.
+pl Po skropleniu roczna produkcja zmieściłaby się w sześcianie o boku {c}.
+ru В сжиженном виде годовое производство поместилось бы в куб со стороной {c}.
+uk У зрідженому вигляді річне виробництво вмістилося б у куб зі стороною {c}.
+tr Sıvılaştırılınca bir yıllık üretim, kenarı {c} olan bir küpe sığardı.
+ar لو سُيِّل، لاتسع إنتاج عام في مكعب طول ضلعه {c}.
+hi द्रव बनाने पर एक साल का उत्पादन {c} भुजा वाले घन में समा जाएगा।
+bn তরল করলে এক বছরের উৎপাদন {c} বাহুর একটি ঘনকে এঁটে যেত।
+ur مائع بنانے پر ایک سال کی پیداوار {c} ضلع والے مکعب میں سما جائے گی۔
+zh 液化后，一年的产量可以装进边长 {c} 的立方体。
+ja 液体にすると、1年分の生産量は一辺 {c} の立方体に収まります。
+ko 액체로 만들면 1년 생산량이 한 변이 {c}인 정육면체에 들어가요.
+id Jika dicairkan, produksi setahun muat dalam kubus bersisi {c}.
+vi Khi hóa lỏng, sản lượng một năm vừa một khối lập phương cạnh {c}.
+
+@ Une année de production tient dans un cube de {c} de côté.
+en One year of production fits in a cube {c} on each side.
+es Un año de producción cabe en un cubo de {c} de lado.
+pt Um ano de produção cabe num cubo de {c} de lado.
+de Die Produktion eines Jahres passt in einen Würfel mit {c} Kantenlänge.
+it Un anno di produzione sta in un cubo di {c} di lato.
+nl Een jaar productie past in een kubus van {c} per zijde.
+pl Roczna produkcja mieści się w sześcianie o boku {c}.
+ru Годовое производство помещается в куб со стороной {c}.
+uk Річне виробництво вміщується в куб зі стороною {c}.
+tr Bir yıllık üretim, kenarı {c} olan bir küpe sığar.
+ar يتسع إنتاج عام في مكعب طول ضلعه {c}.
+hi एक साल का उत्पादन {c} भुजा वाले घन में समा जाता है।
+bn এক বছরের উৎপাদন {c} বাহুর একটি ঘনকে এঁটে যায়।
+ur ایک سال کی پیداوار {c} ضلع والے مکعب میں سما جاتی ہے۔
+zh 一年的产量可以装进边长 {c} 的立方体。
+ja 1年分の生産量は一辺 {c} の立方体に収まります。
+ko 1년 생산량이 한 변이 {c}인 정육면체에 들어가요.
+id Produksi setahun muat dalam kubus bersisi {c}.
+vi Sản lượng một năm vừa một khối lập phương cạnh {c}.
+
+@ Chiffre du minerai extrait.
+en Figure for the ore mined.
+es Cifra del mineral extraído.
+pt Valor do minério extraído.
+de Zahl für das abgebaute Erz.
+it Dato del minerale estratto.
+nl Cijfer voor het gewonnen erts.
+pl Dane dla wydobytej rudy.
+ru Данные по добытой руде.
+uk Дані щодо видобутої руди.
+tr Çıkarılan cevher rakamı.
+ar الرقم للخام المستخرج.
+hi निकाले गए अयस्क का आँकड़ा।
+bn উত্তোলিত আকরিকের হিসাব।
+ur نکالی گئی کچ دھات کا عدد۔
+zh 此为开采矿石的数量。
+ja 採掘された鉱石の量です。
+ko 채굴한 광석 기준이에요.
+id Angka untuk bijih yang ditambang.
+vi Số liệu quặng khai thác.
+
+@ Chiffre du graphite naturel (sans le charbon).
+en Figure for natural graphite (not coal).
+es Cifra del grafito natural (sin el carbón).
+pt Valor da grafite natural (sem o carvão).
+de Zahl für Naturgraphit (ohne Kohle).
+it Dato della grafite naturale (senza il carbone).
+nl Cijfer voor natuurlijk grafiet (zonder steenkool).
+pl Dane dla grafitu naturalnego (bez węgla kamiennego).
+ru Данные по природному графиту (без угля).
+uk Дані щодо природного графіту (без вугілля).
+tr Doğal grafit rakamı (kömür hariç).
+ar الرقم للغرافيت الطبيعي (من دون الفحم).
+hi प्राकृतिक ग्रेफाइट का आँकड़ा (कोयले के बिना)।
+bn প্রাকৃতিক গ্রাফাইটের হিসাব (কয়লা বাদে)।
+ur قدرتی گریفائٹ کا عدد (کوئلے کے بغیر)۔
+zh 此为天然石墨的数量（不含煤）。
+ja 天然黒鉛の量です（石炭は除く）。
+ko 천연 흑연 기준이에요(석탄 제외).
+id Angka untuk grafit alam (tanpa batu bara).
+vi Số liệu than chì tự nhiên (không tính than đá).
+
+@ C’est le total des terres rares : on les extrait ensemble, dans les mêmes minerais.
+en This is the total for all rare earths: they are mined together, from the same ores.
+es Es el total de las tierras raras: se extraen juntas, de los mismos minerales.
+pt É o total das terras raras: são extraídas juntas, dos mesmos minérios.
+de Das ist die Summe aller Seltenen Erden: Sie werden zusammen aus denselben Erzen gewonnen.
+it È il totale delle terre rare: si estraggono insieme, dagli stessi minerali.
+nl Dit is het totaal van alle zeldzame aarden: ze worden samen gewonnen, uit dezelfde ertsen.
+pl To łączna ilość metali ziem rzadkich: wydobywa się je razem, z tych samych rud.
+ru Это сумма всех редкоземельных элементов: их добывают вместе, из одних и тех же руд.
+uk Це сума всіх рідкісноземельних елементів: їх видобувають разом, з тих самих руд.
+tr Bu, tüm nadir toprak elementlerinin toplamı: aynı cevherlerden birlikte çıkarılırlar.
+ar هذا مجموع العناصر الأرضية النادرة: تُستخرج معًا من الخامات نفسها.
+hi यह सभी दुर्लभ मृदा तत्वों का कुल है: इन्हें एक ही अयस्कों से साथ निकाला जाता है।
+bn এটি সব বিরল মৃত্তিকা মৌলের মোট: এগুলো একই আকরিক থেকে একসঙ্গে তোলা হয়।
+ur یہ تمام نایاب ارضی عناصر کا مجموعہ ہے: انہیں ایک ہی کچ دھاتوں سے ساتھ نکالا جاتا ہے۔
+zh 这是所有稀土的总量：它们从同样的矿石中一起开采。
+ja これはレアアース全体の合計です。同じ鉱石からまとめて採掘されます。
+ko 희토류 전체의 합계예요. 같은 광석에서 함께 캐내요.
+id Ini total semua unsur tanah jarang: ditambang bersama, dari bijih yang sama.
+vi Đây là tổng của tất cả đất hiếm: chúng được khai thác cùng nhau, từ cùng loại quặng.
+
+@ Quelques atomes
+en A few atoms
+es Unos pocos átomos
+pt Alguns átomos
+de Ein paar Atome
+it Pochi atomi
+nl Een paar atomen
+pl Kilka atomów
+ru Несколько атомов
+uk Кілька атомів
+tr Birkaç atom
+ar بضع ذرات
+hi कुछ परमाणु
+bn কয়েকটি পরমাণু
+ur چند ایٹم
+zh 几个原子
+ja 数個の原子
+ko 원자 몇 개
+id Beberapa atom
+vi Vài nguyên tử
+
+@ Fabriqué en laboratoire, quelques atomes à la fois.
+en Made in the lab, a few atoms at a time.
+es Fabricado en laboratorio, unos pocos átomos a la vez.
+pt Fabricado em laboratório, alguns átomos de cada vez.
+de Im Labor hergestellt, ein paar Atome auf einmal.
+it Prodotto in laboratorio, pochi atomi alla volta.
+nl Gemaakt in het lab, een paar atomen tegelijk.
+pl Wytwarzany w laboratorium, po kilka atomów naraz.
+ru Получают в лаборатории, по несколько атомов за раз.
+uk Отримують у лабораторії, по кілька атомів за раз.
+tr Laboratuvarda, birkaç atom birden üretilir.
+ar يُصنع في المختبر، بضع ذرات في كل مرة.
+hi प्रयोगशाला में बनाया जाता है, एक बार में कुछ परमाणु।
+bn গবেষণাগারে তৈরি, একবারে কয়েকটি পরমাণু।
+ur تجربہ گاہ میں بنایا جاتا ہے، ایک وقت میں چند ایٹم۔
+zh 在实验室里制造，每次只有几个原子。
+ja 実験室で、一度に数個の原子だけ作られます。
+ko 실험실에서 한 번에 원자 몇 개씩 만들어요.
+id Dibuat di laboratorium, beberapa atom sekaligus.
+vi Được tạo trong phòng thí nghiệm, mỗi lần vài nguyên tử.
+
+@ Très peu
+en Very little
+es Muy poco
+pt Muito pouco
+de Sehr wenig
+it Pochissimo
+nl Heel weinig
+pl Bardzo mało
+ru Очень мало
+uk Дуже мало
+tr Çok az
+ar قليل جدًا
+hi बहुत कम
+bn খুবই কম
+ur بہت کم
+zh 非常少
+ja ごくわずか
+ko 아주 적어요
+id Sangat sedikit
+vi Rất ít
+
+@ Fabriqué seulement dans les réacteurs nucléaires ou les laboratoires.
+en Made only in nuclear reactors or laboratories.
+es Fabricado solo en reactores nucleares o laboratorios.
+pt Fabricado apenas em reatores nucleares ou laboratórios.
+de Nur in Kernreaktoren oder Laboren hergestellt.
+it Prodotto solo nei reattori nucleari o nei laboratori.
+nl Alleen gemaakt in kernreactoren of laboratoria.
+pl Wytwarzany tylko w reaktorach jądrowych lub laboratoriach.
+ru Получают только в ядерных реакторах или лабораториях.
+uk Отримують лише в ядерних реакторах або лабораторіях.
+tr Yalnızca nükleer reaktörlerde veya laboratuvarlarda üretilir.
+ar يُصنع فقط في المفاعلات النووية أو المختبرات.
+hi केवल परमाणु रिएक्टरों या प्रयोगशालाओं में बनता है।
+bn শুধু পারমাণবিক চুল্লি বা গবেষণাগারে তৈরি হয়।
+ur صرف جوہری ری ایکٹروں یا تجربہ گاہوں میں بنتا ہے۔
+zh 只能在核反应堆或实验室中制造。
+ja 原子炉か実験室でしか作られません。
+ko 원자로나 실험실에서만 만들어요.
+id Hanya dibuat di reaktor nuklir atau laboratorium.
+vi Chỉ được tạo trong lò phản ứng hạt nhân hoặc phòng thí nghiệm.
+
+@ Il se désintègre trop vite pour qu’on en produise.
+en It decays too fast for anyone to produce it.
+es Se desintegra demasiado rápido para producirlo.
+pt Desintegra-se depressa demais para ser produzido.
+de Es zerfällt zu schnell, um es herzustellen.
+it Si disintegra troppo in fretta per poterlo produrre.
+nl Het vervalt te snel om het te produceren.
+pl Rozpada się zbyt szybko, by go wytwarzać.
+ru Распадается слишком быстро, чтобы его производить.
+uk Розпадається надто швидко, щоб його виробляти.
+tr Üretilemeyecek kadar hızlı bozunur.
+ar يتفكك بسرعة كبيرة فلا يمكن إنتاجه.
+hi यह इतनी जल्दी विघटित होता है कि इसका उत्पादन नहीं होता।
+bn এটি এত দ্রুত ক্ষয় হয় যে উৎপাদন করা যায় না।
+ur یہ اتنی جلدی ٹوٹ جاتا ہے کہ اس کی پیداوار نہیں ہوتی۔
+zh 它衰变太快，无法生产。
+ja 崩壊が速すぎて、生産されていません。
+ko 너무 빨리 붕괴해서 생산하지 않아요.
+id Meluruh terlalu cepat untuk diproduksi.
+vi Nó phân rã quá nhanh nên không sản xuất được.
+
+@ On n’en récupère que de petites quantités, en même temps que d’autres produits.
+en Only small amounts are recovered, alongside other products.
+es Solo se recuperan pequeñas cantidades, junto con otros productos.
+pt Só se recuperam pequenas quantidades, junto com outros produtos.
+de Nur kleine Mengen werden gewonnen, zusammen mit anderen Produkten.
+it Se ne recuperano solo piccole quantità, insieme ad altri prodotti.
+nl Er worden alleen kleine hoeveelheden gewonnen, samen met andere producten.
+pl Odzyskuje się go tylko w małych ilościach, razem z innymi produktami.
+ru Его получают лишь в малых количествах, попутно с другими продуктами.
+uk Його отримують лише в малих кількостях, разом з іншими продуктами.
+tr Yalnızca küçük miktarlarda, başka ürünlerle birlikte elde edilir.
+ar لا يُستخلص منه إلا كميات صغيرة، مع منتجات أخرى.
+hi इसकी केवल थोड़ी मात्रा अन्य उत्पादों के साथ निकाली जाती है।
+bn অন্য পণ্যের সঙ্গে এর সামান্য পরিমাণই সংগ্রহ করা হয়।
+ur اس کی صرف تھوڑی مقدار دوسری چیزوں کے ساتھ حاصل کی جاتی ہے۔
+zh 只能在生产其他产品时顺带回收少量。
+ja ほかの製品と一緒に、少量だけ回収されます。
+ko 다른 제품과 함께 소량만 회수해요.
+id Hanya sedikit yang diperoleh, bersama produk lain.
+vi Chỉ thu được lượng nhỏ, cùng với các sản phẩm khác.
+
+@ Pour comparer, l’or : {v} par an
+en For comparison, gold: {v} per year
+es Para comparar, el oro: {v} al año
+pt Para comparar, o ouro: {v} por ano
+de Zum Vergleich, Gold: {v} pro Jahr
+it Per confronto, l’oro: {v} all’anno
+nl Ter vergelijking, goud: {v} per jaar
+pl Dla porównania złoto: {v} rocznie
+ru Для сравнения, золото: {v} в год
+uk Для порівняння, золото: {v} на рік
+tr Karşılaştırma için altın: yılda {v}
+ar للمقارنة، الذهب: {v} سنويًا
+hi तुलना के लिए, सोना: {v} प्रति वर्ष
+bn তুলনার জন্য, সোনা: বছরে {v}
+ur موازنے کے لیے، سونا: {v} سالانہ
+zh 作为对比，黄金：每年 {v}
+ja 比べると、金は年に {v}
+ko 비교하면, 금: 연간 {v}
+id Sebagai perbandingan, emas: {v} per tahun
+vi Để so sánh, vàng: {v} mỗi năm
+
+@ Pour comparer, le fer : {v} par an
+en For comparison, iron: {v} per year
+es Para comparar, el hierro: {v} al año
+pt Para comparar, o ferro: {v} por ano
+de Zum Vergleich, Eisen: {v} pro Jahr
+it Per confronto, il ferro: {v} all’anno
+nl Ter vergelijking, ijzer: {v} per jaar
+pl Dla porównania żelazo: {v} rocznie
+ru Для сравнения, железо: {v} в год
+uk Для порівняння, залізо: {v} на рік
+tr Karşılaştırma için demir: yılda {v}
+ar للمقارنة، الحديد: {v} سنويًا
+hi तुलना के लिए, लोहा: {v} प्रति वर्ष
+bn তুলনার জন্য, লোহা: বছরে {v}
+ur موازنے کے لیے، لوہا: {v} سالانہ
+zh 作为对比，铁：每年 {v}
+ja 比べると、鉄は年に {v}
+ko 비교하면, 철: 연간 {v}
+id Sebagai perbandingan, besi: {v} per tahun
+vi Để so sánh, sắt: {v} mỗi năm

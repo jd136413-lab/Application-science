@@ -28,12 +28,17 @@ IconData iconeDefi(String id) => switch (id) {
       'partageur' => Icons.ios_share_rounded,
       'collection' => Icons.grid_view_rounded,
       'familles' => Icons.workspace_premium_rounded,
+      'hebdo' => Icons.task_alt_rounded,
+      'ouvreur' => Icons.redeem_rounded,
+      'artisan' => Icons.auto_fix_high_rounded,
       _ => Icons.flag_rounded,
     };
 
 Color couleurDefi(String id) => switch (id) {
       'lecteur' || 'decouvertes' => const Color(0xFF3D7BFF),
-      'fidele' || 'serie' || 'semaines' => const Color(0xFFFF7A1A),
+      'fidele' || 'serie' || 'semaines' || 'hebdo' => const Color(0xFFFF7A1A),
+      'ouvreur' => const Color(0xFFFF5A8A),
+      'artisan' => const Color(0xFF8A4CF0),
       'chiffre' || 'viser' || 'pile' => const Color(0xFF1E8FE0),
       'historien' => const Color(0xFFB5653A),
       'mots' || 'maitrises' => const Color(0xFF8A4CF0),

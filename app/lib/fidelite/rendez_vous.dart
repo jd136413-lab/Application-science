@@ -34,9 +34,14 @@ const int joursProgrammes = 7;
 /// Contenu de la notification : ouvre l'accueil (voir main.dart).
 const String payloadRendezVous = 'rdv';
 
+/// Rendez-vous quotidien RETIRÉ le 20/12/2026 (demande de Maxime : « enlève rdv quotidien et mets que les
+/// notifications normales »). Le code reste pour pouvoir le remettre ; à l'ouverture, les rappels déjà
+/// programmés (versions 1.0.83 à 1.0.85) sont annulés.
+const bool rendezVousActif = false;
+
 /// Le rendez-vous a-t-il un sens ici ? Pas sur la version web (pas de notifications), sauf banc d'essai.
 const bool _bancRendezVous = bool.fromEnvironment('BANC_RDV');
-bool get rendezVousPossible => notificationsPossibles || _bancRendezVous;
+bool get rendezVousPossible => rendezVousActif && (notificationsPossibles || _bancRendezVous);
 
 /// Heures des prochains rendez-vous, à partir de [maintenant] : [jours] dates au plus, une par jour.
 /// Aujourd'hui est sauté si la personne est déjà venue ([dejaVenu]) ou si l'heure est passée.
@@ -152,6 +157,7 @@ class RendezVous extends ChangeNotifier {
       for (var i = 0; i < joursProgrammes; i++) {
         await annulerRappel(idPremierRendezVous + i);
       }
+      if (!rendezVousActif) return;
       final m = minutes;
       if (m == null || m < 0) return;
       final dates = prochainsRendezVous(maintenant(), m, dejaVenu: auPremierPlan || journal.aujourdhui('ouverture') > 0);

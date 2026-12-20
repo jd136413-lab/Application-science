@@ -46,6 +46,14 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
 
 ## Dernières nouvelles
 
+- 20/12 (18h20) : Maxime choisit l'option F (production mondiale + cube) pour remplacer « Dans 1 tonne de roche » et dit
+  « compile » : tableau v4 + rendez-vous retiré + production mondiale fusionnés sur main → version 1.0.86.
+
+- 20/12 (soir) : **tableau v4** sur la branche de travail (`[skip ci]`) : progression linéaire (au plus 1 nouvel
+  élément par pochette, garanti à la 10e ; 8 éléments au bout d'1 mois, 47 au bout d'1 an, ≈ 3 ans au total),
+  17 grands défis et ≈ 160 paliers, **rendez-vous quotidien retiré** (notifications normales seulement).
+  Maquettes 144 (remplacer « 1 tonne de roche ») et 145 (clarté et ergonomie) en attente des choix de Maxime.
+
 - 20/12 (matin, demande de Maxime sur la maquette D) : **tableau périodique v3 « pochettes et défis »** codé sur la
   branche de travail (`[skip ci]`) : 6 raretés réelles, fiche éducative par élément, une pochette par semaine pour
   tous + pochettes gagnées par 3 défis de la semaine et 14 grands défis (80 paliers), doubles → poussière d'étoile

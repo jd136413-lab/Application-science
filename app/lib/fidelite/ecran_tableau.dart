@@ -22,6 +22,7 @@ import 'ecran_defis.dart';
 import 'nova.dart';
 import 'parcours.dart';
 import 'pochettes_ui.dart';
+import 'production.dart';
 import 'raretes.dart';
 import 'tableau_periodique.dart';
 
@@ -476,7 +477,7 @@ void commentCaMarche(BuildContext context) {
             Text(tr('Comment ça marche ?'), style: police(policeTitres, taille: 22, graisse: FontWeight.w800, couleur: p.texte)),
             const SizedBox(height: 16),
             ligne(const IconePochette(taille: 26), tr('Chaque lundi, une pochette t’attend. Les défis t’en font gagner d’autres.')),
-            ligne(Icon(Icons.style_rounded, color: p.texte, size: 21), tr('Une pochette = 3 cartes. Les éléments qui te manquent sortent plus souvent.')),
+            ligne(Icon(Icons.style_rounded, color: p.texte, size: 21), tr('Une pochette = 3 cartes, parfois avec un nouvel élément. Au plus tard toutes les {n} pochettes, il y en a un.', n: garantieNouveau)),
             ligne(const Icon(Icons.auto_awesome_rounded, color: violetPoussiere, size: 21),
                 tr('Les doubles deviennent de la poussière d’étoile pour fabriquer un élément qui manque.')),
             const SizedBox(height: 4),
@@ -639,13 +640,6 @@ class _DetailCase extends StatelessWidget {
           decoration: BoxDecoration(color: p.carte, borderRadius: BorderRadius.circular(16)),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [SurTitreTableau(titre), const SizedBox(height: 6), enfant]),
         );
-    Widget chiffre(String titre, String valeur) => Expanded(
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            SurTitreTableau(titre),
-            const SizedBox(height: 4),
-            Text(valeur, style: police(policeTitres, taille: 19, graisse: FontWeight.w800, couleur: p.texte, hauteur: 1.15)),
-          ]),
-        );
     final texte = police(policeTexte, taille: 14, couleur: p.texte, hauteur: 1.4);
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Center(
@@ -659,18 +653,11 @@ class _DetailCase extends StatelessWidget {
       Wrap(alignment: WrapAlignment.center, spacing: 6, runSpacing: 6, children: [
         PastilleRarete(r),
         _Pastille(tr(nomsCategories[e.categorie]!), e.couleur),
+        _Pastille(trv('Découvert : {a}', {'a': texteAnneeDecouverte(e.z)}), p.texteDiscret),
         if (gagne) _Pastille(trv('Possédé × {n}', {'n': '${t.exemplairesDe(e.symbole)}'}), p.texteDiscret),
       ]),
       const SizedBox(height: 14),
-      Container(
-        padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-        decoration: BoxDecoration(color: p.carte, borderRadius: BorderRadius.circular(16)),
-        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          chiffre(tr('Dans 1 tonne de roche'), texteQuantite(e)),
-          const SizedBox(width: 12),
-          chiffre(tr('Découvert'), texteAnneeDecouverte(e.z)),
-        ]),
-      ),
+      _Production(element: e),
       const SizedBox(height: 10),
       bloc(tr('À quoi il sert'), Text(e.usage, style: texte)),
       const SizedBox(height: 10),
@@ -682,6 +669,69 @@ class _DetailCase extends StatelessWidget {
       else if (!gagne)
         _Fabriquer(element: e),
     ]);
+  }
+}
+
+/// Bloc « Produit dans le monde chaque année » (maquette 146 F) : la quantité, le cube, et le fer pour comparer.
+class _Production extends StatelessWidget {
+  final ElementChimique element;
+  const _Production({required this.element});
+
+  @override
+  Widget build(BuildContext context) {
+    final p = palette(context);
+    final t = texteProduction(element);
+    final c = element.couleur;
+    return Container(
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+      decoration: BoxDecoration(color: p.carte, borderRadius: BorderRadius.circular(16)),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        SurTitreTableau(tr('Produit dans le monde chaque année')),
+        const SizedBox(height: 8),
+        Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+          if (t.cube) ...[
+            // petit cube en perspective, aux couleurs de la famille de l'élément
+            SizedBox(
+              width: 46,
+              height: 46,
+              child: Stack(children: [
+                Positioned(
+                    left: 6,
+                    top: 0,
+                    child: Container(
+                        width: 38,
+                        height: 38,
+                        decoration: BoxDecoration(color: Color.lerp(c, Colors.white, .35), borderRadius: BorderRadius.circular(6)))),
+                Positioned(
+                    left: 0,
+                    top: 6,
+                    child: Container(
+                      width: 38,
+                      height: 38,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(6),
+                        gradient: LinearGradient(
+                            begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [c, Color.lerp(c, Colors.black, .25)!]),
+                      ),
+                    )),
+              ]),
+            ),
+            const SizedBox(width: 12),
+          ],
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(t.valeur, style: police(policeTitres, taille: 22, graisse: FontWeight.w800, couleur: p.texte, hauteur: 1.15)),
+              const SizedBox(height: 3),
+              Text(t.phrase, style: police(policeTexte, taille: 13, couleur: p.texteDiscret, hauteur: 1.35)),
+            ]),
+          ),
+        ]),
+        if (t.cube) ...[
+          const SizedBox(height: 8),
+          Text(texteComparaison(element), style: police(policeTexte, taille: 12, couleur: p.texteDiscret)),
+        ],
+      ]),
+    );
   }
 }
 

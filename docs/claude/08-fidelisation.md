@@ -280,3 +280,37 @@ progressifs ; clair ; très long à compléter ». Maquettes : planches 142 (poc
   `ecran_tableau.dart` ; traductions `app/traductions/fidelite_pochettes.txt`. Captures :
   `/mnt/project-files/fidelisation/tableau-v3-20-12/` (dossier du projet claude.ai).
 - Compilé le 20/12 (« compile ») : version 1.0.85, commit `d52fb49`.
+
+## Tableau v4 : progression linéaire, 17 grands défis, rendez-vous retiré (20/12 soir, demande de Maxime)
+
+Demande : « on débloque les premiers trop vite, progression plus linéaire, défis progressifs encore plus longs pour
+les derniers et un peu plus nombreux, enlève le rendez-vous quotidien, que les notifications normales ».
+
+- **Pochettes** : au plus **1 nouvel élément par pochette** (10 % de chance), **garanti au plus tard à la 10e**
+  (compteur `sansNouveau`, champ JSON `sn`). La rareté du nouvel élément est tirée parmi les raretés où il manque
+  encore des éléments. Pochette de bienvenue : 3 nouveaux (commun ou peu commun). Pochette rare : 1 chance sur 2
+  d'un très rare ou fugace. Pochette labo : un élément artificiel. L'écran d'ouverture affiche la chance et la garantie.
+- **Fabrication** plus chère : 80 / 150 / 300 / 700 / 1500 / 3000 poussières ; défi de la semaine = 5 poussières.
+- **17 grands défis, ≈ 160 paliers** (3 nouveaux : Semaines réussies, Ouvreur, Artisan). Derniers paliers très longs
+  (ex. lecteur 3300 fiches, série 1000 jours). Récompenses : dernier palier = pochette labo, les 2 d'avant = rares.
+- **Migration v3 → v4** : paliers recalculés sans redonner de pochettes (`v` = 4).
+- **Simulation** (joueur quotidien) : 8 éléments à 1 mois, 18 à 3 mois, 47 à 1 an, 78 à 2 ans, complet ≈ 3 ans ;
+  5 jours sur 7 ≈ 3,7 ans ; 3 jours sur 7 ≈ 5,6 ans. Ne jamais afficher la durée dans l'appli.
+- **Rendez-vous quotidien retiré** (`rendezVousActif = false` dans `rendez_vous.dart`) : ligne des Réglages enlevée,
+  carte et étape du premier lancement coupées, rappels déjà programmés par 1.0.83–1.0.85 annulés. Seules les
+  notifications normales restent. La maquette 141 (mélange) est donc abandonnée.
+- **Maquettes en attente du choix de Maxime** : 144 (remplacer « Dans 1 tonne de roche » : A roche pour 1 g,
+  recommandé ; B seau de 25 kg ; C classement ; D 1 atome sur N) et 145 (6 idées de clarté : tutoiement partout,
+  suivre des domaines depuis l'accueil, libellés sous les icônes, fiches lues plus visibles, « Aujourd'hui 2 sur 4 »
+  dans Jouer, Réglages en 4 groupes + taille du texte).
+- Commit `5b209cf` sur la branche de travail (`[skip ci]`), pas encore compilé.
+
+## Carte d'un élément : « Produit dans le monde chaque année » (20/12 soir, choix F de la planche 146)
+
+Maxime a trouvé la planche 144 trop enfantine ; sur la planche 146 il a choisi **F** et dit « compile ».
+« Dans 1 tonne de roche » est remplacé par un bloc : production mondiale par an (≈, deux chiffres significatifs),
+« Une année de production tient dans un cube de X de côté » (cube liquéfié pour les gaz), et « Pour comparer, le fer ».
+Données : `app/lib/fidelite/production.dart` (≈ 65 éléments, ordres de grandeur USGS / Compound Interest / AIE ;
+minerai signalé pour B, Cr, Sr, Zr, Ba ; graphite pour C). Lanthanides : total des terres rares (≈ 390 000 t).
+Sans chiffre : « Très peu », « Presque rien » (fugaces), « Quelques atomes » (Z ≥ 99). L'année de découverte
+passe en pastille « Découvert : … ». Captures : /mnt/project-files/fidelisation/production-20-12/.
