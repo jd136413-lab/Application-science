@@ -1015,7 +1015,7 @@ class _Jeu extends StatelessWidget {
     Widget? tableau() {
       if (t == null || petit) return null;
       final cote = g ? 46.0 : 28.0;
-      final encore = tr('encore {n} atomes', n: (t.prix - t.atomes).clamp(0, t.prix));
+      final encore = t.encore;
       final barre = ClipRRect(
         borderRadius: BorderRadius.circular(8),
         child: SizedBox(
@@ -1052,7 +1052,7 @@ class _Jeu extends StatelessWidget {
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Row(children: [
                 Expanded(
-                  child: Text(trv('Prochain : {nom}', {'nom': t.nom}),
+                  child: Text(t.titre,
                       maxLines: 1, overflow: TextOverflow.ellipsis, style: _st(g ? 14 : 11.5, st.texte, gras: true)),
                 ),
                 if (!g) Padding(padding: const EdgeInsetsDirectional.only(start: 6), child: Text(encore, style: _st(11, st.discret))),

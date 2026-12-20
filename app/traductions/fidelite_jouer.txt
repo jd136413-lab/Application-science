@@ -631,26 +631,26 @@ ko 잘했어요!
 id Main bagus!
 vi Chơi tốt lắm!
 
-@ Les mots ratés reviendront à la prochaine partie.
-en Missed words will come back next game.
-es Las palabras falladas volverán en la próxima partida.
-pt As palavras erradas voltarão na próxima partida.
-de Verpasste Wörter kommen in der nächsten Runde wieder.
-it Le parole sbagliate torneranno nella prossima partita.
-nl Gemiste woorden komen in het volgende potje terug.
-pl Błędne słowa wrócą w następnej grze.
-ru Пропущенные слова вернутся в следующей игре.
-uk Пропущені слова повернуться в наступній грі.
-tr Bilemediğin kelimeler bir sonraki oyunda yine gelecek.
-ar ستعود الكلمات الخاطئة في الجولة القادمة.
-hi छूटे शब्द अगले खेल में फिर आएंगे।
-bn ভুল হওয়া শব্দগুলো পরের খেলায় আবার আসবে।
-ur چھوٹے الفاظ اگلے کھیل میں پھر آئیں گے۔
-zh 答错的词下一局还会出现。
-ja 間違えた言葉は次のゲームでまた出ます。
-ko 틀린 낱말은 다음 게임에 다시 나와요.
-id Kata yang salah akan muncul lagi di ronde berikutnya.
-vi Những từ sai sẽ quay lại ở ván sau.
+@ Les mots ratés reviendront dans quelques jours.
+en Missed words will come back in a few days.
+es Las palabras falladas volverán dentro de unos días.
+pt As palavras erradas voltarão em alguns dias.
+de Verpasste Wörter kommen in ein paar Tagen wieder.
+it Le parole sbagliate torneranno tra qualche giorno.
+nl Gemiste woorden komen over een paar dagen terug.
+pl Błędne słowa wrócą za kilka dni.
+ru Пропущенные слова вернутся через несколько дней.
+uk Пропущені слова повернуться за кілька днів.
+tr Bilemediğin kelimeler birkaç gün sonra yine gelecek.
+ar ستعود الكلمات الخاطئة بعد بضعة أيام.
+hi छूटे शब्द कुछ दिनों में फिर आएंगे।
+bn ভুল হওয়া শব্দগুলো কয়েক দিন পরে আবার আসবে।
+ur چھوٹے الفاظ چند دنوں میں پھر آئیں گے۔
+zh 答错的词过几天还会出现。
+ja 間違えた言葉は数日後にまた出ます。
+ko 틀린 낱말은 며칠 뒤에 다시 나와요.
+id Kata yang salah akan muncul lagi dalam beberapa hari.
+vi Những từ sai sẽ quay lại sau vài ngày.
 
 @ {n} bonnes réponses d’affilée
 en {n} correct answers in a row
@@ -1492,26 +1492,26 @@ ko 17개 전설 원소(금테)는 칸에 적힌 업적으로 얻어요. 예를 �
 id 17 elemen legendaris (bingkai emas) didapat lewat prestasi yang tertulis di kotaknya, misalnya «Tepat sasaran» di Angka yang Tepat untuk emas.
 vi 17 nguyên tố huyền thoại (viền vàng) có được nhờ kỳ tích ghi trên ô, như «Trúng hồng tâm» ở Con số chính xác để nhận vàng.
 
-@ Tout compléter demande {duree} en venant chaque jour. Rien ne se perd jamais.
-en Completing everything takes {duree} if you come every day. Nothing is ever lost.
-es Completarlo todo lleva {duree} viniendo a diario. Nunca se pierde nada.
-pt Completar tudo leva {duree} vindo todo dia. Nada se perde.
-de Alles zu vervollständigen dauert {duree}, wenn du täglich kommst. Nichts geht je verloren.
-it Completare tutto richiede {duree} venendo ogni giorno. Non si perde mai nulla.
-nl Alles voltooien duurt {duree} als je elke dag komt. Er gaat nooit iets verloren.
-pl Ukończenie wszystkiego zajmuje {duree} przy codziennych wizytach. Nic nigdy nie przepada.
-ru Чтобы собрать всё, нужно {duree}, если заходить каждый день. Ничего не теряется.
-uk Щоб зібрати все, потрібно {duree}, якщо заходити щодня. Ніщо не втрачається.
-tr Her gün gelirsen hepsini tamamlamak {duree} sürer. Hiçbir şey kaybolmaz.
-ar إكمال كل شيء يستغرق {duree} إن أتيت كل يوم. لا يضيع شيء أبدًا.
-hi रोज़ आने पर सब पूरा करने में {duree} लगते हैं। कुछ भी कभी खोता नहीं।
-bn রোজ এলে সব পূরণ করতে {duree} লাগে। কিছুই কখনো হারায় না।
-ur روز آنے پر سب مکمل کرنے میں {duree} لگتے ہیں۔ کچھ بھی کبھی ضائع نہیں ہوتا۔
-zh 每天都来，集齐全部需要{duree}。什么都不会丢失。
-ja 毎日来て全部集めるには{duree}かかります。何も失われません。
-ko 매일 와도 모두 채우려면 {duree}이 걸려요. 아무것도 사라지지 않아요.
-id Melengkapi semuanya butuh {duree} jika datang setiap hari. Tak ada yang hilang.
-vi Hoàn thành tất cả mất {duree} nếu vào mỗi ngày. Không gì bị mất cả.
+@ Rien ne se perd jamais : tout ce que tu gagnes reste à toi.
+en Nothing is ever lost: everything you earn stays yours.
+es Nunca se pierde nada: todo lo que ganas sigue siendo tuyo.
+pt Nada se perde: tudo o que você ganha continua seu.
+de Nichts geht je verloren: Alles, was du gewinnst, bleibt dir.
+it Non si perde mai nulla: tutto ciò che guadagni resta tuo.
+nl Er gaat nooit iets verloren: alles wat je verdient, blijft van jou.
+pl Nic nigdy nie przepada: wszystko, co zdobędziesz, zostaje twoje.
+ru Ничего не теряется: всё, что ты получаешь, остаётся твоим.
+uk Ніщо не втрачається: усе, що ти здобуваєш, залишається твоїм.
+tr Hiçbir şey kaybolmaz: kazandığın her şey senin kalır.
+ar لا يضيع شيء أبدًا: كل ما تكسبه يبقى لك.
+hi कुछ भी कभी खोता नहीं: जो भी तुम जीतते हो, वह तुम्हारा रहता है।
+bn কিছুই কখনো হারায় না: যা কিছু জেতো, সবই তোমার থাকে।
+ur کچھ بھی کبھی ضائع نہیں ہوتا: جو کچھ تم جیتتے ہو، وہ تمہارا رہتا ہے۔
+zh 什么都不会丢失：你赢得的一切都属于你。
+ja 何も失われません。手に入れたものはずっとあなたのものです。
+ko 아무것도 사라지지 않아요. 얻은 건 모두 계속 내 것이에요.
+id Tak ada yang pernah hilang: semua yang kamu dapat tetap milikmu.
+vi Không gì bị mất cả: mọi thứ bạn giành được vẫn là của bạn.
 
 @ environ 4 ans et demi
 en about four and a half years
@@ -1932,3 +1932,187 @@ ja 今月はなし
 ko 이번 달은 없음
 id Tidak ada bulan ini
 vi Tháng này chưa có gì
+
+# Une partie de « Mots en vrac » par jour (20/12, 2e demande)
+@ Prochaine partie demain, avec d’autres mots.
+en Next game tomorrow, with other words.
+es Próxima partida mañana, con otras palabras.
+pt Próxima partida amanhã, com outras palavras.
+de Nächste Runde morgen, mit anderen Wörtern.
+it Prossima partita domani, con altre parole.
+nl Volgend spel morgen, met andere woorden.
+pl Następna gra jutro, z innymi słowami.
+ru Следующая игра завтра, с другими словами.
+uk Наступна гра завтра, з іншими словами.
+tr Sonraki oyun yarın, başka kelimelerle.
+ar الجولة التالية غدًا، بكلمات أخرى.
+hi अगला खेल कल, दूसरे शब्दों के साथ।
+bn পরের খেলা আগামীকাল, অন্য শব্দ দিয়ে।
+ur اگلا کھیل کل، دوسرے الفاظ کے ساتھ۔
+zh 明天再玩下一局，换别的词。
+ja 次のゲームは明日、別の言葉で。
+ko 다음 게임은 내일, 다른 단어로.
+id Permainan berikutnya besok, dengan kata lain.
+vi Ván tiếp theo vào ngày mai, với những từ khác.
+@ Partie du jour terminée
+en Today’s game done
+es Partida del día terminada
+pt Partida do dia concluída
+de Tagesrunde beendet
+it Partita del giorno finita
+nl Spel van vandaag klaar
+pl Gra dnia zakończona
+ru Игра дня завершена
+uk Гру дня завершено
+tr Günün oyunu bitti
+ar انتهت جولة اليوم
+hi आज का खेल पूरा
+bn আজকের খেলা শেষ
+ur آج کا کھیل مکمل
+zh 今日游戏已完成
+ja 今日のゲームは終了
+ko 오늘의 게임 완료
+id Permainan hari ini selesai
+vi Đã xong ván hôm nay
+@ {b} sur {t} aujourd’hui
+en {b} out of {t} today
+es {b} de {t} hoy
+pt {b} de {t} hoje
+de {b} von {t} heute
+it {b} su {t} oggi
+nl {b} van {t} vandaag
+pl {b} z {t} dzisiaj
+ru {b} из {t} сегодня
+uk {b} з {t} сьогодні
+tr Bugün {t} üzerinden {b}
+ar {b} من {t} اليوم
+hi आज {t} में से {b}
+bn আজ {t}-এর মধ্যে {b}
+ur آج {t} میں سے {b}
+zh 今天 {t} 题对 {b} 题
+ja 今日は {t} 問中 {b} 問
+ko 오늘 {t}개 중 {b}개
+id {b} dari {t} hari ini
+vi Hôm nay {b}/{t}
+@ Reviens demain pour une nouvelle partie. Plus tu découvres de mots dans les fiches, plus elle est longue : 1 mot par tranche de 10 mots appris, jusqu’à 5.
+en Come back tomorrow for a new game. The more words you discover in the articles, the longer it gets: 1 word for every 10 words learned, up to 5.
+es Vuelve mañana para una nueva partida. Cuantas más palabras descubras en las fichas, más larga será: 1 palabra por cada 10 aprendidas, hasta 5.
+pt Volte amanhã para uma nova partida. Quanto mais palavras você descobrir nas fichas, mais longa ela fica: 1 palavra a cada 10 aprendidas, até 5.
+de Komm morgen für eine neue Runde wieder. Je mehr Wörter du in den Beiträgen entdeckst, desto länger wird sie: 1 Wort pro 10 gelernte Wörter, bis zu 5.
+it Torna domani per una nuova partita. Più parole scopri nelle schede, più è lunga: 1 parola ogni 10 imparate, fino a 5.
+nl Kom morgen terug voor een nieuw spel. Hoe meer woorden je in de artikelen ontdekt, hoe langer het wordt: 1 woord per 10 geleerde woorden, tot 5.
+pl Wróć jutro na nową grę. Im więcej słów odkryjesz w artykułach, tym dłuższa będzie: 1 słowo na każde 10 poznanych, maksymalnie 5.
+ru Возвращайся завтра за новой игрой. Чем больше слов ты откроешь в карточках, тем она длиннее: 1 слово на каждые 10 изученных, до 5.
+uk Повертайся завтра по нову гру. Що більше слів ти відкриєш у картках, то вона довша: 1 слово на кожні 10 вивчених, до 5.
+tr Yeni bir oyun için yarın gel. Makalelerde ne kadar çok kelime keşfedersen oyun o kadar uzar: öğrenilen her 10 kelimeye 1 kelime, en fazla 5.
+ar عد غدًا لجولة جديدة. كلما اكتشفت كلمات أكثر في البطاقات، طالت الجولة: كلمة واحدة لكل 10 كلمات متعلَّمة، حتى 5.
+hi नए खेल के लिए कल लौटें। लेखों में जितने ज़्यादा शब्द खोजेंगे, खेल उतना लंबा होगा: हर 10 सीखे शब्दों पर 1 शब्द, अधिकतम 5।
+bn নতুন খেলার জন্য কাল আবার এসো। লেখায় যত বেশি শব্দ খুঁজে পাবে, খেলা তত লম্বা হবে: প্রতি ১০টি শেখা শব্দে ১টি, সর্বোচ্চ ৫টি।
+ur نئے کھیل کے لیے کل واپس آئیں۔ مضامین میں جتنے زیادہ الفاظ دریافت کریں گے، کھیل اتنا لمبا ہوگا: ہر 10 سیکھے الفاظ پر 1 لفظ، زیادہ سے زیادہ 5۔
+zh 明天再来玩新的一局。你在文章里发现的词越多，游戏就越长：每学会10个词多1个，最多5个。
+ja 明日また新しいゲームをしに来てね。記事で見つけた言葉が多いほど長くなります：覚えた言葉10個ごとに1語、最大5語。
+ko 내일 새 게임을 하러 오세요. 기사에서 단어를 많이 발견할수록 게임이 길어져요: 배운 단어 10개마다 1개, 최대 5개.
+id Kembali besok untuk permainan baru. Makin banyak kata yang kamu temukan di artikel, makin panjang permainannya: 1 kata per 10 kata yang dipelajari, hingga 5.
+vi Mai quay lại chơi ván mới nhé. Càng khám phá nhiều từ trong các bài, ván càng dài: cứ 10 từ đã học thêm 1 từ, tối đa 5.
+@ Demain : {n} mots
+en Tomorrow: {n} words
+es Mañana: {n} palabras
+pt Amanhã: {n} palavras
+de Morgen: {n} Wörter
+it Domani: {n} parole
+nl Morgen: {n} woorden
+pl Jutro: słowa: {n}
+ru Завтра слов: {n}
+uk Завтра слів: {n}
+tr Yarın: {n} kelime
+ar غدًا: {n} كلمات
+hi कल: {n} शब्द
+bn আগামীকাল: {n}টি শব্দ
+ur کل: {n} الفاظ
+zh 明天：{n} 个词
+ja 明日：{n} 語
+ko 내일: {n}개 단어
+id Besok: {n} kata
+vi Ngày mai: {n} từ
+@ Fait · {b} sur {t} · à demain
+en Done · {b} of {t} · see you tomorrow
+es Hecho · {b} de {t} · hasta mañana
+pt Feito · {b} de {t} · até amanhã
+de Erledigt · {b} von {t} · bis morgen
+it Fatto · {b} su {t} · a domani
+nl Klaar · {b} van {t} · tot morgen
+pl Gotowe · {b} z {t} · do jutra
+ru Готово · {b} из {t} · до завтра
+uk Готово · {b} з {t} · до завтра
+tr Tamam · {t} üzerinden {b} · yarın görüşürüz
+ar تم · {b} من {t} · إلى الغد
+hi पूरा · {t} में से {b} · कल मिलते हैं
+bn শেষ · {t}-এর মধ্যে {b} · কাল দেখা হবে
+ur مکمل · {t} میں سے {b} · کل ملتے ہیں
+zh 已完成 · {t} 题对 {b} 题 · 明天见
+ja 完了 · {t}問中{b}問 · また明日
+ko 완료 · {t}개 중 {b}개 · 내일 만나요
+id Selesai · {b} dari {t} · sampai besok
+vi Xong · {b}/{t} · hẹn mai
+@ Partie du jour · {n} mots
+en Today’s game · {n} words
+es Partida del día · {n} palabras
+pt Partida do dia · {n} palavras
+de Tagesrunde · {n} Wörter
+it Partita del giorno · {n} parole
+nl Spel van vandaag · {n} woorden
+pl Gra dnia · słowa: {n}
+ru Игра дня · слов: {n}
+uk Гра дня · слів: {n}
+tr Günün oyunu · {n} kelime
+ar جولة اليوم · {n} كلمات
+hi आज का खेल · {n} शब्द
+bn আজকের খেলা · {n}টি শব্দ
+ur آج کا کھیل · {n} الفاظ
+zh 今日游戏 · {n} 个词
+ja 今日のゲーム · {n}語
+ko 오늘의 게임 · 단어 {n}개
+id Permainan hari ini · {n} kata
+vi Ván hôm nay · {n} từ
+
+@ Partie du jour · 1 mot
+en Today’s game · 1 word
+es Partida del día · 1 palabra
+pt Partida do dia · 1 palavra
+de Tagesrunde · 1 Wort
+it Partita del giorno · 1 parola
+nl Spel van vandaag · 1 woord
+pl Gra dnia · 1 słowo
+ru Игра дня · 1 слово
+uk Гра дня · 1 слово
+tr Günün oyunu · 1 kelime
+ar جولة اليوم · كلمة واحدة
+hi आज का खेल · 1 शब्द
+bn আজকের খেলা · ১টি শব্দ
+ur آج کا کھیل · 1 لفظ
+zh 今日游戏 · 1 个词
+ja 今日のゲーム · 1語
+ko 오늘의 게임 · 단어 1개
+id Permainan hari ini · 1 kata
+vi Ván hôm nay · 1 từ
+
+@ Demain : 1 mot
+en Tomorrow: 1 word
+es Mañana: 1 palabra
+pt Amanhã: 1 palavra
+de Morgen: 1 Wort
+it Domani: 1 parola
+nl Morgen: 1 woord
+pl Jutro: 1 słowo
+ru Завтра: 1 слово
+uk Завтра: 1 слово
+tr Yarın: 1 kelime
+ar غدًا: كلمة واحدة
+hi कल: 1 शब्द
+bn আগামীকাল: ১টি শব্দ
+ur کل: 1 لفظ
+zh 明天：1 个词
+ja 明日：1 語
+ko 내일: 단어 1개
+id Besok: 1 kata
+vi Ngày mai: 1 từ

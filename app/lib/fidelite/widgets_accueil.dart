@@ -285,13 +285,27 @@ Color eclaircirWidget(Color c, double f) {
 /// Couleur d'un résultat de jeu dans un mode : la couleur du score (clair, sombre) ou blanc (couleur).
 Color couleurResultat(String mode, Color c) => mode == 'couleur' ? Colors.white : c;
 
-/// Prochain élément du tableau périodique, pour « Le jeu du jour » (barre d'atomes).
+/// Tableau périodique pour « Le jeu du jour » : pochettes à ouvrir, sinon le prochain élément à fabriquer
+/// avec la poussière d'étoile (barre de poussière). [atomes] : la poussière (nom gardé pour Android).
 class TableauWidget {
   final String symbole, nom;
-  final int z, atomes, prix, gagnes, total;
+  final int z, atomes, prix, gagnes, total, pochettes;
   final Color couleur;
-  const TableauWidget(this.symbole, this.nom, this.z, this.couleur, this.atomes, this.prix, this.gagnes, this.total);
+  const TableauWidget(this.symbole, this.nom, this.z, this.couleur, this.atomes, this.prix, this.gagnes, this.total, [this.pochettes = 0]);
   double get part => prix <= 0 ? 1 : (atomes / prix).clamp(0.0, 1.0);
+
+  /// « 2 pochettes à ouvrir » ou « Prochain : {nom} » (Android remplace {nom}).
+  String get modeleTitre => pochettes == 1
+      ? tr('1 pochette à ouvrir')
+      : pochettes > 1
+          ? tr('{n} pochettes à ouvrir', n: pochettes)
+          : tr('Prochain : {nom}');
+
+  /// « encore {n} poussières » (Android remplace {n}) ou « à ouvrir dans l'appli ».
+  String get modeleEncore => pochettes > 0 ? tr('à ouvrir dans l’appli') : tr('encore {n} poussières');
+
+  String get titre => modeleTitre.replaceAll('{nom}', nom);
+  String get encore => modeleEncore.replaceAll('{n}', '${(prix - atomes).clamp(0, prix)}');
 }
 
 /// État des jeux du jour pour le widget « Le jeu du jour ».
@@ -408,12 +422,12 @@ class WidgetsAccueil extends ChangeNotifier {
 
   EtatSerie serie() => serieActuelle(recordGarde: habitude.record);
 
-  /// Prochain élément du tableau périodique (null quand les 101 éléments à prix sont gagnés).
+  /// Tableau périodique : pochettes à ouvrir, ou prochain élément à fabriquer (null quand tout est gagné).
   TableauWidget? etatTableau() {
     final t = habitude.tableau;
-    final e = t.prochain;
+    final e = t.prochainAFabriquer;
     if (e == null) return null;
-    return TableauWidget(e.symbole, e.nom, e.z, e.couleur, t.atomes, prix(e), t.nombreGagnes, elements.length);
+    return TableauWidget(e.symbole, e.nom, e.z, e.couleur, t.poussiere, prixDe(e), t.nombreGagnes, elements.length, t.aOuvrir.length);
   }
 
   /// Textes affichés par les widgets Android (traduits ici : Android n'a pas les 20 langues de l'appli).
@@ -431,8 +445,8 @@ class WidgetsAccueil extends ChangeNotifier {
         'aussi': tr('Aussi à la une'),
         'record': tr('Record : {n} jours'),
         'lancer': tr('Joue aujourd’hui pour lancer ta série'),
-        'prochain': tr('Prochain : {nom}'),
-        'encore': tr('encore {n} atomes'),
+        'prochain': etatTableau()?.modeleTitre ?? tr('Prochain : {nom}'),
+        'encore': etatTableau()?.modeleEncore ?? tr('encore {n} poussières'),
         'elements': tr('{n} éléments sur 118'),
         'tableau': tr('Tableau périodique'),
         'vide': tr('Ouvre NovaSTEM une fois pour remplir ce widget.'),

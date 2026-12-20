@@ -9,8 +9,10 @@
 //  • un mot raté revient dès la partie suivante ;
 //  • un mot su revient après 1, puis 3 parties ; su 3 fois de suite, il est « maîtrisé »
 //    (rangé dans « Je savais » de la liste des mots) et ne revient que de temps en temps (15 parties).
-// Rien n'est limité à un par jour (ce n'est pas un « jeu du jour ») ; seules les 3 premières parties
-// du jour rapportent des atomes au tableau périodique (tableau_periodique.dart).
+// 20/12 (2e demande de Maxime) : UNE partie par jour, et des mots qui reviennent le moins possible :
+//  • nombre de questions = 1 par tranche de 10 mots débloqués (au moins 1), 5 au maximum dès 50 mots ;
+//  • les mots jamais vus passent d'abord, puis ceux vus il y a le plus longtemps ; un mot raté revient
+//    seulement 2 parties plus tard (et jamais deux jours de suite).
 
 import 'dart:convert';
 import 'dart:math' as math;
@@ -21,8 +23,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../etat.dart';
 import '../journal.dart';
 
-/// Nombre de questions d'une partie.
+/// Nombre de questions d'une partie, au plus (dès 50 mots débloqués).
 const int questionsParPartie = 5;
+
+/// Nombre de questions du jour : 1 par tranche de 10 mots débloqués, entre 1 et 5.
+int questionsPourMots(int nbMots) => (nbMots ~/ 10).clamp(1, questionsParPartie);
 
 /// Il faut au moins 4 mots pour proposer 4 réponses.
 const int motsMinimum = 4;
@@ -40,14 +45,21 @@ class SuiviMot {
 
   /// Nombre de fois vu dans le jeu.
   int vu;
-  SuiviMot({this.suite = 0, this.revient = 0, this.vu = 0});
+
+  /// Numéro de la dernière partie où le mot est apparu (-1 : jamais).
+  int dernier;
+  SuiviMot({this.suite = 0, this.revient = 0, this.vu = 0, this.dernier = -1});
 
   bool get maitrise => suite >= foisMaitrise;
 
-  List<int> versJson() => [suite, revient, vu];
+  List<int> versJson() => [suite, revient, vu, dernier];
   static SuiviMot depuis(Object? j) {
     if (j is List && j.length >= 3) {
-      return SuiviMot(suite: (j[0] as num).toInt(), revient: (j[1] as num).toInt(), vu: (j[2] as num).toInt());
+      return SuiviMot(
+          suite: (j[0] as num).toInt(),
+          revient: (j[1] as num).toInt(),
+          vu: (j[2] as num).toInt(),
+          dernier: j.length >= 4 ? (j[3] as num).toInt() : -1);
     }
     return SuiviMot();
   }
@@ -88,25 +100,32 @@ List<QuestionMot> preparerPartie(List<MotAppris> mots, Map<String, SuiviMot> sui
   final tous = uniques.values.toList();
   if (tous.length < motsMinimum) return const [];
   SuiviMot s(MotAppris m) => suivi[m.mot.toLowerCase()] ?? SuiviMot();
-  // Note de priorité : plus petite = plus urgent. Ratés d'abord, puis jamais vus, puis les moins sus ;
-  // ensuite ceux qui ne sont pas encore « dus » ; les maîtrisés en dernier. Un petit hasard mélange les ex æquo.
+  // Note de priorité : plus petite = plus urgent. Jamais vus d'abord ; puis les mots « dus » (ratés,
+  // puis les moins sus) ; ensuite ceux qui ne sont pas encore dus ; les maîtrisés en dernier. À égalité,
+  // le mot vu il y a le plus longtemps passe avant : les mêmes mots reviennent le moins possible.
   double priorite(MotAppris m) {
     final x = s(m);
-    final double base;
-    if (x.maitrise) {
+    double base;
+    if (x.vu == 0) {
+      base = -2; // jamais vu
+    } else if (x.maitrise) {
       base = 30.0 + (x.revient <= partie ? 0 : 5);
     } else if (x.revient > partie) {
       base = 10.0 + (x.revient - partie);
-    } else if (x.vu > 0 && x.suite == 0) {
-      base = -1; // raté la dernière fois
+    } else if (x.suite == 0) {
+      base = -1; // raté, et de nouveau dû
     } else {
-      base = x.suite.toDouble(); // 0 = jamais vu
+      base = x.suite.toDouble();
     }
-    return base + hasard.nextDouble() * 0.9;
+    // Vu à la partie précédente : jamais tout de suite (sauf s'il ne reste rien d'autre).
+    if (x.dernier >= 0 && partie - x.dernier <= 1) base += 50;
+    // Plus il est ancien, plus il passe devant (entre 0 et 0,8).
+    final anciennete = x.dernier < 0 ? 1.0 : math.min(1.0, (partie - x.dernier) / 30);
+    return base + (1 - anciennete) * 0.8 + hasard.nextDouble() * 0.1;
   }
 
   final classes = [for (final m in tous) (m, priorite(m))]..sort((a, b) => a.$2.compareTo(b.$2));
-  final choisis = classes.take(questionsParPartie).map((e) => e.$1).toList();
+  final choisis = classes.take(questionsPourMots(tous.length)).map((e) => e.$1).toList();
   final questions = <QuestionMot>[];
   for (var i = 0; i < choisis.length; i++) {
     final m = choisis[i];
@@ -144,6 +163,19 @@ class MemoireMots extends ChangeNotifier {
   /// Bonnes réponses au total.
   int bonnesTotal = 0;
 
+  /// Jour de la dernière partie (2026-12-20) et son score : une seule partie par jour.
+  String dernierJour = '';
+  int dernieresBonnes = 0, dernierTotal = 0;
+
+  /// Horloge remplaçable dans les tests.
+  DateTime Function() maintenant = DateTime.now;
+
+  bool get joueAujourdhui => dernierJour == cleJour(maintenant());
+
+  /// La partie du jour reste à jouer (assez de mots appris, pas encore jouée aujourd'hui) : point rose de l'onglet Jouer.
+  bool get resteAJouer =>
+      _charge && !joueAujourdhui && {for (final m in etat.vocabulaire) m.mot.toLowerCase()}.length >= motsMinimum;
+
   bool _charge = false;
   bool get charge => _charge;
   Future<void>? _enCours;
@@ -171,6 +203,12 @@ class MemoireMots extends ChangeNotifier {
     meilleurScore = (j['ms'] as num?)?.toInt() ?? 0;
     meilleureSuite = (j['mu'] as num?)?.toInt() ?? 0;
     bonnesTotal = (j['b'] as num?)?.toInt() ?? 0;
+    dernierJour = (j['j'] as String?) ?? '';
+    final r = j['r'];
+    if (r is List && r.length >= 2) {
+      dernieresBonnes = (r[0] as num).toInt();
+      dernierTotal = (r[1] as num).toInt();
+    }
   }
 
   Map<String, dynamic> versJson() => {
@@ -179,6 +217,8 @@ class MemoireMots extends ChangeNotifier {
         'ms': meilleurScore,
         'mu': meilleureSuite,
         'b': bonnesTotal,
+        'j': dernierJour,
+        'r': [dernieresBonnes, dernierTotal],
       };
 
   Future<void> _sauver() async {
@@ -210,6 +250,7 @@ class MemoireMots extends ChangeNotifier {
       final juste = reponses[i];
       final s = suivi.putIfAbsent(m.mot.toLowerCase(), SuiviMot.new);
       s.vu++;
+      s.dernier = parties;
       if (juste) {
         bonnes++;
         suite++;
@@ -225,12 +266,15 @@ class MemoireMots extends ChangeNotifier {
       } else {
         suite = 0;
         s.suite = 0;
-        s.revient = parties + 1; // revient dès la partie suivante
+        s.revient = parties + 2; // revient 2 parties plus tard (jamais le lendemain)
         if (!m.aRevoir) etat.classerMot(m.mot, 'revoir');
       }
       detail.add((m, juste));
     }
     parties++;
+    dernierJour = cleJour(maintenant());
+    dernieresBonnes = bonnes;
+    dernierTotal = questions.length;
     bonnesTotal += bonnes;
     meilleurScore = math.max(meilleurScore, bonnes);
     meilleureSuite = math.max(meilleureSuite, meilleure);
@@ -243,7 +287,8 @@ class MemoireMots extends ChangeNotifier {
   @visibleForTesting
   void vider() {
     suivi.clear();
-    parties = meilleurScore = meilleureSuite = bonnesTotal = 0;
+    parties = meilleurScore = meilleureSuite = bonnesTotal = dernieresBonnes = dernierTotal = 0;
+    dernierJour = '';
   }
 }
 

@@ -1,39 +1,56 @@
-// Tableau périodique des découvertes, version 2 (20/12/2026, demande de Maxime : « rendre le tableau
-// périodique encore plus long à compléter mais en simplifiant sa compréhension [...] tu peux aussi en
-// faire gagner avec les jeux »).
+// Tableau périodique des découvertes, version 3 « pochettes et défis » (20/12/2026).
 //
-// LA RÈGLE, en une phrase : « Tu gagnes des atomes en lisant et en jouant ; dès que tu en as assez,
-// le prochain élément du tableau apparaît. Les 17 légendaires se gagnent chacun par un exploit. »
-// Trois notions seulement : les atomes, le prix de chaque case, les exploits des légendaires.
+// Demande de Maxime (20/12, 10 h 49) : « Développe le D avec plus de rareté, moins de redondance, un côté plus
+// éducation pour chaque élément et mêle-le avec des défis : on a droit à une pochette par semaine dans tous
+// les cas, mais si on fait des défis on peut en débloquer plus ; plein de défis progressifs ; garde une certaine
+// clarté et équilibre le jeu pour qu'on mette vraiment beaucoup de temps à le compléter. »
 //
-//  • Atomes : fiche lue 10 (une fois par fiche) · Juste Chiffre : les points ÷ 5 (0 à 20), et
-//    « Pile dans le mille » (99 points ou plus) + 100 · quiz « Ce jour-là » : 20 si juste, 5 sinon ·
-//    jeu de vocabulaire « Mots en vrac » : 2 par bonne réponse (3 parties comptées par jour).
-//  • Les 101 éléments « normaux » arrivent tout seuls, dans l'ordre du tableau (H, He, Li…),
-//    chacun pour son prix (10 atomes pour l'hydrogène… environ 2 900 pour les derniers).
-//  • Les 17 légendaires (or, platine, néon, francium…) ne s'achètent pas : chacun a son exploit
-//    (« Pile dans le mille au Juste Chiffre » pour l'or, « 7 bonnes réponses de suite » pour le
-//    rhodium…). L'oganesson, le dernier, arrive quand les 117 autres sont là.
+// LA RÈGLE, en trois phrases (écran « Comment ça marche ? ») :
+//  1. Chaque lundi, une pochette t'attend. Les défis t'en font gagner d'autres.
+//  2. Une pochette = 3 cartes. Les éléments qui te manquent sortent plus souvent.
+//  3. Les doubles deviennent de la poussière d'étoile pour fabriquer un élément qui manque.
 //
-// Durées : voir la simulation dans test/fidelite_habitude_test.dart et `dureeReguliere` plus bas.
+// Détails (équilibrés par simulation, voir test/tableau_pochettes_test.dart) :
+//  • Raretés = vraie abondance sur Terre (raretes.dart). Chance par carte : commun 48 %, peu commun 29 %,
+//    rare 16 %, très rare 6 %, fugace 1 %. Les artificiels ne sortent que des pochettes Laboratoire.
+//  • Moins de doubles : dans une rareté, un élément qui manque a 2 fois plus de chances de sortir.
+//  • Pochette de la semaine : une par semaine (lundi), elle attend jusqu'à la suivante sans s'accumuler.
+//  • Défis de la semaine : 3, renouvelés chaque lundi, choisis selon ce que fait la personne ; chacun
+//    rapporte 10 poussières, les 3 réussis une pochette de plus.
+//  • 14 grands défis à paliers (80 paliers) : chaque palier donne une pochette ; à partir de la moitié des
+//    paliers, une pochette rare (une carte très rare ou fugace garantie) ; les derniers, une pochette
+//    Laboratoire (un élément artificiel nouveau garanti). Chaque famille chimique complète : Laboratoire.
+//  • Poussière d'un double : 1, 2, 3, 6, 15, 30 selon la rareté. Fabriquer : 20, 50, 150, 400, 900, 2 000.
+//  • Équilibre simulé (jamais affiché dans l'appli) : très assidu ≈ 30 éléments en 10 jours, la moitié en
+//    2 mois, tout en ≈ 3 ans ; régulier (4 jours sur 7) ≈ 5 ans.
 //
-// Ce qui avait été gagné avec la version 1 (19/12, version 1.0.83 : découvertes, fusions, éclats)
-// est GARDÉ : les éléments découverts restent gagnés, et les rencontres et éclats en plus sont
-// changés en atomes (`depuisJson`, migration).
+// Ce qui avait été gagné avant (versions 1 et 2) est GARDÉ : les éléments restent gagnés, les atomes en
+// réserve deviennent de la poussière (10 atomes = 1 poussière), et les compteurs (fiches lues, parties,
+// jours…) servent aux grands défis : les paliers déjà atteints donnent leurs pochettes tout de suite.
+
+import 'dart:math' as math;
 
 import 'package:intl/intl.dart';
 
 import '../etat.dart';
 import 'elements.dart';
+import 'raretes.dart';
 
 /// Nombre de jours entre deux clés de jour (2026-12-19), sans souci d'heure d'été.
-int ecartJours(String de, String a) {
-  DateTime lire(String k) {
-    final m = k.split('-');
-    return DateTime.utc(int.parse(m[0]), int.parse(m[1]), int.parse(m[2]));
-  }
+int ecartJours(String de, String a) => _lire(a).difference(_lire(de)).inDays;
 
-  return lire(a).difference(lire(de)).inDays;
+DateTime _lire(String k) {
+  final m = k.split('-');
+  return DateTime.utc(int.parse(m[0]), int.parse(m[1]), int.parse(m[2]));
+}
+
+String _cle(DateTime d) =>
+    '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+
+/// Lundi de la semaine d'un jour (clé « 2026-12-14 ») : la pochette de la semaine arrive le lundi.
+String lundiDe(String jour) {
+  final d = _lire(jour);
+  return _cle(d.subtract(Duration(days: d.weekday - 1)));
 }
 
 /// « 0,4 % », « 29 % » : avancement écrit dans la langue de l'appli (une décimale sous 10 %).
@@ -43,110 +60,168 @@ String texteAvancement(double fraction) {
   return '${f.format(v)} %';
 }
 
-// ------------------------------------------------------------------ les atomes
+// ------------------------------------------------------------------ réglages du jeu
 
-/// Atomes d'une fiche lue (une seule fois par fiche).
-const int atomesFiche = 10;
+const int cartesParPochette = 3;
+
+/// Chance (en %) de chaque rareté pour une carte ordinaire (les artificiels n'y sont pas).
+const List<int> chancesRaretes = [48, 29, 16, 6, 1];
+
+/// Poussière d'étoile donnée par un double, selon la rareté.
+const List<int> poussiereDouble = [1, 2, 3, 6, 15, 30];
+
+/// Prix de fabrication d'un élément manquant, selon la rareté.
+const List<int> prixFabrication = [20, 50, 150, 400, 1200, 3000];
+
+/// Poussière d'un défi de la semaine réussi.
+const int poussiereDefiSemaine = 10;
 
 /// « Pile dans le mille » au Juste Chiffre : 99 points ou plus.
 const int pointsPile = 99;
 
-/// Bonus d'un « Pile dans le mille ».
-const int atomesPile = 100;
+/// Atomes de la version 2 → poussière (10 atomes = 1 poussière).
+const int atomesParPoussiere = 10;
 
-/// Atomes d'une partie du Juste Chiffre : les points ÷ 5 (0 à 20), + 100 pour un « Pile dans le mille ».
-int atomesChiffre(int points) => (points.clamp(0, 100) / 5).round() + (points >= pointsPile ? atomesPile : 0);
+int prixDe(ElementChimique e) => prixFabrication[rareteDe(e.z).index];
 
-/// Atomes du quiz « Ce jour-là » : 20 pour une bonne réponse, 5 pour avoir joué.
-int atomesQuiz(bool juste) => juste ? 20 : 5;
+// ------------------------------------------------------------------ pochettes
 
-/// Atomes d'une bonne réponse au jeu de vocabulaire (les 3 premières parties du jour seulement).
-const int atomesMot = 2;
-const int partiesVocabComptees = 3;
+enum TypePochette { normale, rare, labo }
 
-// ------------------------------------------------------------------ les exploits (légendaires)
+class Pochette {
+  final TypePochette type;
 
-/// Ce que compte un exploit.
+  /// D'où elle vient : 'semaine', 'bienvenue', 'defis_semaine', 'famille:alcalin', ou l'id d'un grand défi
+  /// suivi du palier ('lecteur:3').
+  final String origine;
+  final String jour;
+  const Pochette(this.type, this.origine, this.jour);
+
+  bool get deLaSemaine => origine == 'semaine';
+
+  List<Object> versJson() => [type.index, origine, jour];
+
+  static Pochette depuis(Object? o) {
+    final l = o as List;
+    return Pochette(TypePochette.values[(l[0] as num).toInt().clamp(0, 2)], '${l[1]}', '${l[2]}');
+  }
+}
+
+/// Une carte sortie d'une pochette.
+class Carte {
+  final ElementChimique element;
+  final bool nouveau;
+
+  /// Poussière gagnée (un double), 0 sinon.
+  final int poussiere;
+  const Carte(this.element, this.nouveau, this.poussiere);
+  Rarete get rarete => rareteDe(element.z);
+}
+
+// ------------------------------------------------------------------ compteurs et grands défis
+
+/// Ce que comptent les grands défis (valeurs « depuis toujours », qui ne baissent jamais).
 enum Compteur {
-  jc90, // parties du Juste Chiffre à 90 points ou plus
-  doubles, // jours où les deux jeux sont réussis (quiz juste et 80 points ou plus)
-  quizSuite, // meilleure suite de bonnes réponses au quiz
-  piles, // « Pile dans le mille »
-  jc80Suite, // meilleure suite de jours d'affilée à 80 points ou plus
-  serie, // record de jours d'affilée sur NovaSTEM
-  moyenneMois, // meilleure moyenne du Juste Chiffre sur un mois (20 parties au moins)
-  quizJustes, // bonnes réponses au quiz, au total
-  jcJoues, // parties du Juste Chiffre, au total
-  fiches, // fiches lues, au total
-  vocParfaites, // parties parfaites au jeu de vocabulaire (5 sur 5)
-  motsMaitrises, // mots maîtrisés au jeu de vocabulaire (record)
-  joursActifs, // jours actifs au total
-  autres, // éléments gagnés (pour l'oganesson : les 117 autres)
+  fiches, // fiches lues (une fois par fiche)
+  fiches4, // fiches lues de 4 étoiles ou plus
+  joursActifs, // jours où la personne a lu ou joué
+  serie, // record de jours d'affilée
+  semaines, // semaines complètes (5 jours actifs ou plus)
+  jcJoues, // parties du Juste Chiffre
+  jc80, // parties du Juste Chiffre à 80 points ou plus
+  piles, // « Pile dans le mille » (99 points ou plus)
+  quizJustes, // bonnes réponses au quiz « Ce jour-là »
+  vocParties, // parties de « Mots en vrac »
+  motsMaitrises, // mots maîtrisés (record)
+  partages, // découvertes partagées
+  collection, // éléments dans le tableau
+  familles, // familles chimiques complètes
 }
 
-/// L'exploit d'un élément légendaire : ce qu'il faut faire, écrit sur sa case.
-class Exploit {
-  final String symbole;
+class GrandDefi {
+  final String id;
+  final String titre; // français, traduit avec tr()
+  final String quoi; // ce qu'on compte, ex. « Fiches lues »
   final Compteur compteur;
-  final int objectif;
+  final List<int> paliers;
 
-  /// Texte court (français, traduit avec tr()), écrit sur la case.
-  final String texte;
-  const Exploit(this.symbole, this.compteur, this.objectif, this.texte);
+  /// Récompense de chaque palier.
+  final List<TypePochette> recompenses;
+  const GrandDefi(this.id, this.titre, this.quoi, this.compteur, this.paliers, this.recompenses);
 }
 
-/// Les 17 légendaires, du plus accessible au plus rare.
-const List<Exploit> exploits = [
-  Exploit('Ag', Compteur.jc90, 1, '90 points ou plus au Juste Chiffre'),
-  Exploit('Ar', Compteur.vocParfaites, 1, 'Un sans-faute au jeu de vocabulaire'),
-  Exploit('Ne', Compteur.doubles, 1, 'Les deux jeux réussis le même jour'),
-  Exploit('Rh', Compteur.quizSuite, 7, '7 bonnes réponses de suite au quiz'),
-  Exploit('Au', Compteur.piles, 1, 'Pile dans le mille au Juste Chiffre'),
-  Exploit('Os', Compteur.jc80Suite, 3, '80 points ou plus 3 jours d’affilée'),
-  Exploit('Rn', Compteur.serie, 30, '30 jours d’affilée sur NovaSTEM'),
-  Exploit('Kr', Compteur.motsMaitrises, 30, '30 mots maîtrisés au jeu de vocabulaire'),
-  Exploit('Ir', Compteur.moyenneMois, 65, 'Moyenne de 65 points sur un mois'),
-  Exploit('Pd', Compteur.quizJustes, 100, '100 bonnes réponses au quiz'),
-  Exploit('W', Compteur.jcJoues, 200, '200 parties du Juste Chiffre'),
-  Exploit('Re', Compteur.quizSuite, 10, '10 bonnes réponses de suite au quiz'),
-  Exploit('Pt', Compteur.piles, 10, '10 fois Pile dans le mille'),
-  Exploit('Xe', Compteur.joursActifs, 365, '365 jours actifs'),
-  Exploit('Ra', Compteur.fiches, 1500, '1 500 fiches lues'),
-  Exploit('Fr', Compteur.serie, 100, '100 jours d’affilée sur NovaSTEM'),
-  Exploit('Og', Compteur.autres, 117, 'Le dernier : quand les 117 autres sont là'),
+const _n = TypePochette.normale, _r = TypePochette.rare, _l = TypePochette.labo;
+
+/// Les 14 grands défis (80 paliers).
+const List<GrandDefi> grandsDefis = [
+  GrandDefi('lecteur', 'Lecteur', 'Fiches lues', Compteur.fiches, [10, 50, 150, 300, 500, 750, 1000, 1500], [_n, _n, _n, _n, _r, _r, _l, _l]),
+  GrandDefi('decouvertes', 'Grandes découvertes', 'Fiches de 4 étoiles ou plus lues', Compteur.fiches4, [5, 25, 60, 120, 200], [_n, _n, _r, _r, _l]),
+  GrandDefi('fidele', 'Fidèle', 'Jours de visite', Compteur.joursActifs, [7, 30, 60, 100, 150, 200, 300, 400, 500],
+      [_n, _n, _n, _n, _r, _r, _r, _l, _l]),
+  GrandDefi('serie', 'Série', 'Jours d’affilée (record)', Compteur.serie, [7, 30, 60, 100, 200, 365], [_n, _n, _n, _r, _r, _l]),
+  GrandDefi('semaines', 'Semaines complètes', 'Semaines avec 5 jours de visite', Compteur.semaines, [2, 8, 20, 40, 70, 104],
+      [_n, _n, _n, _r, _r, _l]),
+  GrandDefi('chiffre', 'Juste Chiffre', 'Parties jouées', Compteur.jcJoues, [5, 30, 80, 150, 250, 365], [_n, _n, _n, _r, _r, _l]),
+  GrandDefi('viser', 'Viser juste', 'Parties à 80 points ou plus', Compteur.jc80, [3, 20, 60, 120], [_n, _n, _r, _l]),
+  GrandDefi('pile', 'Pile dans le mille', 'Parties à 99 points ou plus', Compteur.piles, [1, 5, 15], [_r, _l, _l]),
+  GrandDefi('historien', 'Historien', 'Bonnes réponses à Ce jour-là', Compteur.quizJustes, [5, 30, 80, 150, 250], [_n, _n, _r, _r, _l]),
+  GrandDefi('mots', 'Mots en vrac', 'Parties jouées', Compteur.vocParties, [5, 30, 80, 150, 250], [_n, _n, _r, _r, _l]),
+  GrandDefi('maitrises', 'Mots maîtrisés', 'Mots maîtrisés', Compteur.motsMaitrises, [5, 20, 50, 100], [_n, _n, _r, _l]),
+  GrandDefi('partageur', 'Partageur', 'Découvertes partagées', Compteur.partages, [1, 5, 20], [_n, _r, _l]),
+  GrandDefi('collection', 'Collectionneur', 'Éléments dans ton tableau', Compteur.collection, [25, 50, 75, 100, 110], [_n, _r, _r, _l, _r]),
+  GrandDefi('familles', 'Familles complètes', 'Familles chimiques complètes', Compteur.familles, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+      [_l, _l, _l, _l, _l, _l, _l, _l, _l, _l, _l]),
 ];
 
-final Map<String, Exploit> exploitDe = {for (final x in exploits) x.symbole: x};
+final Map<String, GrandDefi> grandDefiDe = {for (final d in grandsDefis) d.id: d};
 
-bool estLegendaire(String s) => exploitDe.containsKey(s);
+/// Nombre total de paliers.
+final int nombrePaliers = grandsDefis.fold(0, (s, d) => s + d.paliers.length);
 
-/// Prix d'un élément normal, en atomes : 11 × numéro atomique + un peu plus pour les lourds
-/// (10 pour l'hydrogène, 300 pour le fer, 1 450 pour le plomb, 2 900 pour les derniers).
-/// Arrondi à 5, 10 ou 50 près pour rester lisible. 0 pour un légendaire (il ne s'achète pas).
-int prix(ElementChimique e) {
-  if (estLegendaire(e.symbole)) return 0;
-  final x = 11 * e.z + 0.001 * e.z * e.z * e.z;
-  if (x < 100) return (x / 5).round() * 5;
-  if (x < 1000) return (x / 10).round() * 10;
-  return (x / 50).round() * 50;
+// ------------------------------------------------------------------ défis de la semaine
+
+/// Ce que comptent les défis de la semaine (remis à zéro chaque lundi).
+enum CompteurSemaine { fiches, fiches4, jcJoues, jcMeilleur, quizJustes, vocParties, jours, partages }
+
+class ModeleDefiSemaine {
+  final String id;
+  final String texte; // français avec {n}, traduit avec tr()
+  final CompteurSemaine compteur;
+  final int objectif;
+  final String famille; // 'lecture', 'jeux', 'mots', 'visite', 'partage'
+  const ModeleDefiSemaine(this.id, this.texte, this.compteur, this.objectif, this.famille);
 }
 
-/// Somme des prix de tous les éléments normaux.
-final int prixTotal = elements.fold(0, (s, e) => s + prix(e));
+const List<ModeleDefiSemaine> modelesSemaine = [
+  ModeleDefiSemaine('lis5', 'Lis {n} fiches', CompteurSemaine.fiches, 5, 'lecture'),
+  ModeleDefiSemaine('lis8', 'Lis {n} fiches', CompteurSemaine.fiches, 8, 'lecture'),
+  ModeleDefiSemaine('lis4et', 'Lis {n} fiches de 4 étoiles ou plus', CompteurSemaine.fiches4, 2, 'lecture'),
+  ModeleDefiSemaine('jc3', 'Joue {n} fois au Juste Chiffre', CompteurSemaine.jcJoues, 3, 'jeux'),
+  ModeleDefiSemaine('jc70', 'Fais {n} points ou plus au Juste Chiffre', CompteurSemaine.jcMeilleur, 70, 'jeux'),
+  ModeleDefiSemaine('jc85', 'Fais {n} points ou plus au Juste Chiffre', CompteurSemaine.jcMeilleur, 85, 'jeux'),
+  ModeleDefiSemaine('quiz2', 'Réponds juste {n} fois à Ce jour-là', CompteurSemaine.quizJustes, 2, 'jeux'),
+  ModeleDefiSemaine('quiz4', 'Réponds juste {n} fois à Ce jour-là', CompteurSemaine.quizJustes, 4, 'jeux'),
+  ModeleDefiSemaine('voc3', 'Joue {n} jours à Mots en vrac', CompteurSemaine.vocParties, 3, 'mots'),
+  ModeleDefiSemaine('voc5', 'Joue {n} jours à Mots en vrac', CompteurSemaine.vocParties, 5, 'mots'),
+  ModeleDefiSemaine('jours3', 'Viens {n} jours cette semaine', CompteurSemaine.jours, 3, 'visite'),
+  ModeleDefiSemaine('jours5', 'Viens {n} jours cette semaine', CompteurSemaine.jours, 5, 'visite'),
+  ModeleDefiSemaine('partage1', 'Partage une découverte', CompteurSemaine.partages, 1, 'partage'),
+];
 
-/// Durées de la simulation (test/fidelite_habitude_test.dart), affichées dans « Comment ça marche ? ».
-/// Personne très régulière : 3 fiches et les deux jeux chaque jour, une partie de vocabulaire, scores moyens.
-const String dureeReguliere = 'environ 4 ans et demi';
+final Map<String, ModeleDefiSemaine> modeleSemaineDe = {for (final m in modelesSemaine) m.id: m};
 
 // ------------------------------------------------------------------ ce qui vient de se passer
 
-/// Gain d'une action : atomes et éléments obtenus (pour la petite célébration).
+/// Ce qu'une action vient de rapporter (pour la petite célébration) : pochettes gagnées, grands défis
+/// passés (id:palier), défis de la semaine réussis, poussière.
 class Gain {
-  final int atomes;
-  final List<String> elements;
-  const Gain(this.atomes, this.elements);
-  static const rien = Gain(0, []);
-  bool get vide => atomes == 0 && elements.isEmpty;
+  final List<Pochette> pochettes;
+  final List<String> paliers;
+  final List<String> defisSemaine;
+  final int poussiere;
+  const Gain([this.pochettes = const [], this.paliers = const [], this.defisSemaine = const [], this.poussiere = 0]);
+  static const rien = Gain();
+  bool get vide => pochettes.isEmpty && paliers.isEmpty && defisSemaine.isEmpty && poussiere == 0;
 }
 
 // ------------------------------------------------------------------ le tableau
@@ -155,315 +230,485 @@ class Tableau {
   /// Éléments gagnés : symbole → jour (2026-12-20).
   final Map<String, String> gagnes = {};
 
-  /// Atomes en réserve pour le prochain élément (toujours moins que son prix).
-  int atomes = 0;
+  /// Nombre de cartes reçues pour chaque élément (doubles compris).
+  final Map<String, int> exemplaires = {};
 
-  /// Atomes gagnés depuis le début.
-  int atomesTotal = 0;
+  /// Poussière d'étoile en réserve.
+  int poussiere = 0;
 
-  /// Compteurs des exploits (valeurs « depuis toujours », qui ne baissent jamais).
+  /// Pochettes qui attendent d'être ouvertes (les plus anciennes d'abord).
+  final List<Pochette> aOuvrir = [];
+
+  /// Pochettes ouvertes depuis le début.
+  int pochettesOuvertes = 0;
+
+  /// Lundi de la dernière pochette de la semaine donnée.
+  String semaineDonnee = '';
+
+  /// Grands défis : id → nombre de paliers atteints.
+  final Map<String, int> paliers = {};
+
+  /// Familles chimiques complètes (déjà récompensées).
+  final Set<String> famillesFaites = {};
+
   final Map<Compteur, int> compteurs = {};
 
-  // État des jeux pour les suites et la moyenne du mois.
-  String _jourChiffre = '', _jourQuiz = '';
-  int _pointsDuJour = -1; // points du Juste Chiffre de _jourChiffre
-  bool _quizJusteDuJour = false;
-  int _suiteQuiz = 0, _suite80 = 0;
-  String _jour80 = '';
-  String _mois = '';
-  int _moisSomme = 0, _moisParties = 0;
-  String _jourVocab = '';
-  int _partiesVocab = 0; // parties de vocabulaire de _jourVocab
+  // Défis de la semaine
+  String semaineDefis = '';
+  final List<String> defisDeLaSemaine = [];
+  final Set<String> defisSemaineFaits = {};
+  bool bonusSemaineDonne = false;
+  final Map<CompteurSemaine, int> compteursSemaine = {};
+  String _dernierJourActif = '';
 
-  /// Fiches déjà comptées (une fiche ne donne des atomes qu'une fois).
+  // Une seule partie comptée par jour pour chaque jeu.
+  String _jourChiffre = '', _jourQuiz = '', _jourVocab = '';
+
+  /// Fiches déjà comptées (une fiche ne compte qu'une fois).
   final List<String> fichesComptees = [];
 
-  /// Lectures d'avant le tableau déjà comptées (fait une fois).
+  /// Première ouverture faite (pochette de bienvenue, lectures d'avant comptées).
   bool amorce = false;
+
+  /// Ce que la dernière ouverture a rapporté en plus (paliers « Collectionneur », familles complètes).
+  Gain gainOuverture = Gain.rien;
+
+  /// Hasard (remplaçable dans les tests).
+  math.Random hasard = math.Random();
 
   // ------------------------------------------------------------------ lecture de l'état
 
   bool gagne(String s) => gagnes.containsKey(s);
   int get nombreGagnes => gagnes.length;
   int c(Compteur k) => compteurs[k] ?? 0;
-
-  /// Avancement de toute la collection (en nombre d'éléments), de 0 à 1.
+  int cs(CompteurSemaine k) => compteursSemaine[k] ?? 0;
   double get avancement => nombreGagnes / elements.length;
   bool get complet => nombreGagnes >= elements.length;
+  int exemplairesDe(String s) => exemplaires[s] ?? (gagne(s) ? 1 : 0);
+  bool get pochetteSemaineEnAttente => aOuvrir.any((p) => p.deLaSemaine);
 
-  /// Prochain élément à venir avec les atomes (le plus léger pas encore gagné), ou null.
-  ElementChimique? get prochain {
+  /// Éléments gagnés d'une rareté.
+  int gagnesDe(Rarete r) => elements.where((e) => rareteDe(e.z) == r && gagne(e.symbole)).length;
+
+  /// Peut-on fabriquer [e] maintenant ?
+  bool fabricable(ElementChimique e) => !gagne(e.symbole) && poussiere >= prixDe(e);
+
+  /// L'élément manquant le moins cher à fabriquer (pour « le prochain »), ou null.
+  ElementChimique? get prochainAFabriquer {
+    ElementChimique? choix;
     for (final e in elements) {
-      if (!estLegendaire(e.symbole) && !gagne(e.symbole)) return e;
+      if (gagne(e.symbole)) continue;
+      if (choix == null || prixDe(e) < prixDe(choix)) choix = e;
     }
-    return null;
+    return choix;
   }
 
-  /// Atomes qu'il faut encore gagner pour obtenir [e] (en comptant les éléments avant lui).
-  int resteAtomes(ElementChimique e) {
-    if (gagne(e.symbole) || estLegendaire(e.symbole)) return 0;
-    var reste = -atomes;
-    for (final x in elements) {
-      if (x.z > e.z) break;
-      if (!gagne(x.symbole)) reste += prix(x);
-    }
-    return reste < 0 ? 0 : reste;
+  /// Avancement d'un grand défi : (paliers atteints, valeur, objectif du prochain palier ou null si fini).
+  (int, int, int?) etatDefi(GrandDefi d) {
+    final p = paliers[d.id] ?? 0;
+    final v = d.compteur == Compteur.collection ? nombreGagnes : c(d.compteur);
+    return (p, v, p < d.paliers.length ? d.paliers[p] : null);
   }
 
-  /// Avancement d'un exploit : (fait, objectif). Pour une suite : la suite en cours ; pour la
-  /// moyenne du mois : la moyenne du mois en cours (elle compte à partir de 20 parties).
-  (int, int) progresExploit(Exploit x) {
-    final o = x.objectif;
-    if (gagne(x.symbole)) return (o, o);
-    final v = switch (x.compteur) {
-      Compteur.autres => nombreGagnes,
-      Compteur.moyenneMois => _moisParties == 0 ? 0 : (_moisSomme / _moisParties).round(),
-      Compteur.quizSuite => _suiteQuiz,
-      Compteur.jc80Suite => _suite80,
-      _ => c(x.compteur),
-    };
-    return (v.clamp(0, o), o);
-  }
-
-  /// Parties du Juste Chiffre ce mois-ci (pour l'exploit de la moyenne : 20 au moins).
-  int get partiesDuMois => _moisParties;
-
-  /// Le légendaire pas encore gagné le plus avancé (pour « le prochain exploit »).
-  Exploit? get exploitLePlusProche {
-    Exploit? choix;
+  /// Le grand défi pas fini le plus proche de son prochain palier (pour l'onglet Jouer et le widget).
+  GrandDefi? get defiLePlusProche {
+    GrandDefi? choix;
     var meilleur = -1.0;
-    for (final x in exploits) {
-      if (gagne(x.symbole)) continue;
-      final (f, o) = progresExploit(x);
-      final v = f / o;
-      if (v > meilleur) {
-        meilleur = v;
-        choix = x;
+    for (final d in grandsDefis) {
+      final (p, v, o) = etatDefi(d);
+      if (o == null) continue;
+      final avant = p == 0 ? 0 : d.paliers[p - 1];
+      final f = (v - avant) / (o - avant);
+      if (f > meilleur) {
+        meilleur = f;
+        choix = d;
       }
     }
     return choix;
   }
 
-  // ------------------------------------------------------------------ gagner
-
-  void _gagner(String s, String jour, List<String> ev) {
-    if (gagnes.containsKey(s)) return;
-    gagnes[s] = jour;
-    ev.add(s);
+  /// Avancement d'un défi de la semaine : (fait, objectif).
+  (int, int) etatDefiSemaine(String id) {
+    final m = modeleSemaineDe[id];
+    if (m == null) return (0, 1);
+    return (cs(m.compteur).clamp(0, m.objectif), m.objectif);
   }
 
-  /// Dépense les atomes en réserve : les éléments arrivent dans l'ordre, tant qu'il y en a assez.
-  void _depenser(String jour, List<String> ev) {
-    while (true) {
-      final e = prochain;
-      if (e == null || atomes < prix(e)) break;
-      atomes -= prix(e);
-      _gagner(e.symbole, jour, ev);
+  // ------------------------------------------------------------------ la semaine
+
+  /// À appeler à l'ouverture et à chaque action : pochette de la semaine et nouveaux défis le lundi.
+  Gain semaine(String jour) {
+    final lundi = lundiDe(jour);
+    final ps = <Pochette>[];
+    if (semaineDonnee != lundi) {
+      semaineDonnee = lundi;
+      // Elle attend jusqu'à la suivante, sans s'accumuler.
+      aOuvrir.removeWhere((p) => p.deLaSemaine);
+      final p = Pochette(TypePochette.normale, 'semaine', jour);
+      aOuvrir.add(p);
+      ps.add(p);
     }
+    if (semaineDefis != lundi) {
+      semaineDefis = lundi;
+      compteursSemaine.clear();
+      defisSemaineFaits.clear();
+      bonusSemaineDonne = false;
+      _choisirDefisSemaine(lundi);
+    }
+    return Gain(ps);
   }
 
-  /// Vérifie les exploits (et l'oganesson en dernier).
-  void _verifierExploits(String jour, List<String> ev) {
-    for (final x in exploits) {
-      if (gagne(x.symbole)) continue;
-      final ok = switch (x.compteur) {
-        Compteur.autres => nombreGagnes >= elements.length - 1,
-        _ => c(x.compteur) >= x.objectif,
-      };
-      if (ok) _gagner(x.symbole, jour, ev);
+  /// 3 défis : un de lecture, un de jeu (ou de visite pour qui ne joue jamais), un troisième varié.
+  /// Tirés au sort à partir du lundi (les mêmes si on rouvre l'appli), sans répéter la semaine d'avant.
+  void _choisirDefisSemaine(String lundi) {
+    final avant = defisDeLaSemaine.toSet();
+    final r = math.Random(lundi.hashCode ^ 0x5eed);
+    final joue = c(Compteur.jcJoues) + c(Compteur.quizJustes) > 0;
+    final mots = c(Compteur.vocParties) > 0 || {for (final m in etat.vocabulaire) m.mot.toLowerCase()}.length >= 4;
+    ModeleDefiSemaine tirer(bool Function(ModeleDefiSemaine) ok, Set<String> pris) {
+      final l = modelesSemaine.where((m) => ok(m) && !pris.contains(m.id)).toList();
+      final frais = l.where((m) => !avant.contains(m.id)).toList();
+      final choix = frais.isNotEmpty ? frais : l;
+      return choix[r.nextInt(choix.length)];
     }
+
+    final pris = <String>{};
+    final a = tirer((m) => m.famille == 'lecture', pris);
+    pris.add(a.id);
+    // Deux défis de lecture qui comptent la même chose ne vont pas ensemble.
+    final b = tirer((m) => joue ? m.famille == 'jeux' : m.famille == 'visite', pris);
+    pris.add(b.id);
+    final c3 = tirer(
+        (m) =>
+            m.compteur != a.compteur &&
+            m.compteur != b.compteur &&
+            (m.famille == 'visite' || m.famille == 'partage' || (m.famille == 'mots' && mots) || (m.famille == 'jeux' && joue)),
+        pris);
+    defisDeLaSemaine
+      ..clear()
+      ..addAll([a.id, b.id, c3.id]);
   }
+
+  void _plusSemaine(CompteurSemaine k, [int n = 1]) => compteursSemaine[k] = cs(k) + n;
+
+  void _maxSemaine(CompteurSemaine k, int v) {
+    if (v > cs(k)) compteursSemaine[k] = v;
+  }
+
+  /// Un jour d'activité (lecture ou jeu) : compte pour le défi « Viens N jours ».
+  void _actif(String jour) {
+    if (_dernierJourActif == jour) return;
+    _dernierJourActif = jour;
+    _plusSemaine(CompteurSemaine.jours);
+  }
+
+  // ------------------------------------------------------------------ actions
+
+  void _plus(Compteur k, [int n = 1]) => compteurs[k] = c(k) + n;
 
   void _max(Compteur k, int v) {
     if (v > c(k)) compteurs[k] = v;
   }
 
-  void _plus(Compteur k, [int n = 1]) => compteurs[k] = c(k) + n;
-
-  Gain _fin(int atomesGagnes, String jour) {
-    final ev = <String>[];
-    atomes += atomesGagnes;
-    atomesTotal += atomesGagnes;
-    _depenser(jour, ev);
-    _verifierExploits(jour, ev);
-    return Gain(atomesGagnes, ev);
+  /// Après chaque action : défis de la semaine, grands défis, familles.
+  Gain _fin(String jour, [List<Pochette> deja = const []]) {
+    final ps = <Pochette>[...deja];
+    final pal = <String>[];
+    final ds = <String>[];
+    var pous = 0;
+    for (final id in defisDeLaSemaine) {
+      if (defisSemaineFaits.contains(id)) continue;
+      final (f, o) = etatDefiSemaine(id);
+      if (f >= o) {
+        defisSemaineFaits.add(id);
+        ds.add(id);
+        pous += poussiereDefiSemaine;
+      }
+    }
+    if (!bonusSemaineDonne && defisDeLaSemaine.isNotEmpty && defisSemaineFaits.length >= defisDeLaSemaine.length) {
+      bonusSemaineDonne = true;
+      ps.add(Pochette(TypePochette.normale, 'defis_semaine', jour));
+    }
+    poussiere += pous;
+    _verifierFamilles();
+    _verifierPaliers(jour, ps, pal);
+    aOuvrir.addAll(ps.where((p) => !aOuvrir.contains(p)));
+    return Gain(ps, pal, ds, pous);
   }
 
-  /// Une fiche lue (une seule fois par fiche).
-  Gain lecture(String id, String jour) {
+  void _verifierPaliers(String jour, List<Pochette> ps, List<String> pal) {
+    for (final d in grandsDefis) {
+      while (true) {
+        final (p, v, o) = etatDefi(d);
+        if (o == null || v < o) break;
+        paliers[d.id] = p + 1;
+        pal.add('${d.id}:${p + 1}');
+        ps.add(Pochette(d.recompenses[p], '${d.id}:${p + 1}', jour));
+      }
+    }
+  }
+
+  void _verifierFamilles() {
+    for (final cat in Categorie.values) {
+      if (famillesFaites.contains(cat.name)) continue;
+      if (elements.where((e) => e.categorie == cat).every((e) => gagne(e.symbole))) famillesFaites.add(cat.name);
+    }
+    _max(Compteur.familles, famillesFaites.length);
+  }
+
+  /// Une fiche lue (une seule fois par fiche). [etoiles] : son importance (1 à 5).
+  Gain lecture(String id, String jour, {int etoiles = 0}) {
     if (id.isEmpty || fichesComptees.contains(id)) return Gain.rien;
     fichesComptees.add(id);
-    if (fichesComptees.length > 2000) fichesComptees.removeRange(0, fichesComptees.length - 2000);
+    if (fichesComptees.length > 3000) fichesComptees.removeRange(0, fichesComptees.length - 3000);
+    _actif(jour);
     _plus(Compteur.fiches);
-    return _fin(atomesFiche, jour);
+    _plusSemaine(CompteurSemaine.fiches);
+    if (etoiles >= 4) {
+      _plus(Compteur.fiches4);
+      _plusSemaine(CompteurSemaine.fiches4);
+    }
+    return _fin(jour);
   }
 
   /// Le Juste Chiffre du jour (une seule partie comptée par jour).
   Gain jeuChiffre(int points, String jour) {
     if (_jourChiffre == jour) return Gain.rien;
     _jourChiffre = jour;
-    _pointsDuJour = points;
+    _actif(jour);
     _plus(Compteur.jcJoues);
-    if (points >= 90) _plus(Compteur.jc90);
+    _plusSemaine(CompteurSemaine.jcJoues);
+    _maxSemaine(CompteurSemaine.jcMeilleur, points);
+    if (points >= 80) _plus(Compteur.jc80);
     if (points >= pointsPile) _plus(Compteur.piles);
-    // 80 points ou plus des jours qui se suivent.
-    if (points >= 80) {
-      _suite80 = (_jour80.isNotEmpty && ecartJours(_jour80, jour) == 1) ? _suite80 + 1 : 1;
-      _jour80 = jour;
-      _max(Compteur.jc80Suite, _suite80);
-    } else {
-      _suite80 = 0;
-      _jour80 = '';
-    }
-    // Moyenne du mois civil (20 parties au moins pour compter).
-    final mois = jour.substring(0, 7);
-    if (mois != _mois) {
-      _mois = mois;
-      _moisSomme = 0;
-      _moisParties = 0;
-    }
-    _moisSomme += points;
-    _moisParties++;
-    if (_moisParties >= 20) _max(Compteur.moyenneMois, (_moisSomme / _moisParties).floor());
-    _double(jour);
-    return _fin(atomesChiffre(points), jour);
+    return _fin(jour);
   }
 
   /// Le quiz « Ce jour-là » du jour (une seule réponse comptée par jour).
   Gain quiz(bool juste, String jour) {
     if (_jourQuiz == jour) return Gain.rien;
     _jourQuiz = jour;
-    _quizJusteDuJour = juste;
+    _actif(jour);
     if (juste) {
       _plus(Compteur.quizJustes);
-      _suiteQuiz++;
-      _max(Compteur.quizSuite, _suiteQuiz);
-    } else {
-      _suiteQuiz = 0;
+      _plusSemaine(CompteurSemaine.quizJustes);
     }
-    _double(jour);
-    return _fin(atomesQuiz(juste), jour);
+    return _fin(jour);
   }
 
-  /// Les deux jeux réussis le même jour (quiz juste et 80 points ou plus).
-  void _double(String jour) {
-    if (_jourChiffre == jour && _jourQuiz == jour && _quizJusteDuJour && _pointsDuJour >= 80) _plus(Compteur.doubles);
-  }
-
-  /// Une partie du jeu de vocabulaire « Mots en vrac » : [bonnes] sur [total], et le nombre de mots
-  /// maîtrisés. Rejouable sans limite, mais seules les 3 premières parties du jour rapportent des atomes.
-  Gain vocabulaire(int bonnes, int total, int maitrises, String jour) {
-    if (jour != _jourVocab) {
-      _jourVocab = jour;
-      _partiesVocab = 0;
-    }
-    _partiesVocab++;
-    if (total >= 5 && bonnes >= total) _plus(Compteur.vocParfaites);
+  /// La partie du jour de « Mots en vrac » et le nombre de mots maîtrisés.
+  Gain vocabulaire(int maitrises, String jour) {
     _max(Compteur.motsMaitrises, maitrises);
-    return _fin(_partiesVocab <= partiesVocabComptees ? bonnes.clamp(0, total) * atomesMot : 0, jour);
+    if (_jourVocab == jour) return _fin(jour);
+    _jourVocab = jour;
+    _actif(jour);
+    _plus(Compteur.vocParties);
+    _plusSemaine(CompteurSemaine.vocParties);
+    return _fin(jour);
   }
 
-  /// Jours actifs au total et record de série (exploits de fidélité).
-  Gain jours(int joursActifs, int recordSerie, String jour) {
+  /// Une découverte partagée.
+  Gain partage(String jour) {
+    _plus(Compteur.partages);
+    _plusSemaine(CompteurSemaine.partages);
+    return _fin(jour);
+  }
+
+  /// Jours actifs, record de série et semaines complètes (calculés depuis le journal).
+  Gain jours(int joursActifs, int recordSerie, int semainesCompletes, String jour) {
     _max(Compteur.joursActifs, joursActifs);
     _max(Compteur.serie, recordSerie);
-    return _fin(0, jour);
+    _max(Compteur.semaines, semainesCompletes);
+    return _fin(jour);
   }
 
-  /// Première ouverture du tableau : les fiches déjà lues comptent (150 au plus), sans célébration.
-  void amorcer(int lecturesPassees, String jour) {
-    if (amorce) return;
+  /// Première ouverture : une pochette de bienvenue, et les fiches déjà lues comptent (sans célébration).
+  Gain amorcer(int lecturesPassees, String jour) {
+    if (amorce) return Gain.rien;
     amorce = true;
-    final n = lecturesPassees.clamp(0, 150);
-    _plus(Compteur.fiches, n);
-    _fin(n * atomesFiche, jour);
+    final p = Pochette(TypePochette.normale, 'bienvenue', jour);
+    if (lecturesPassees > c(Compteur.fiches)) _max(Compteur.fiches, lecturesPassees.clamp(0, 2000));
+    return _fin(jour, [p]);
+  }
+
+  // ------------------------------------------------------------------ ouvrir, fabriquer
+
+  /// Ouvre une pochette (la première en attente si [p] est nul) : ses cartes, dans l'ordre d'affichage
+  /// (la plus rare en dernier, pour finir sur la meilleure surprise).
+  List<Carte> ouvrir(String jour, [Pochette? p]) {
+    p ??= aOuvrir.isEmpty ? null : aOuvrir.first;
+    if (p == null || !aOuvrir.remove(p)) return const [];
+    pochettesOuvertes++;
+    final cartes = <Carte>[];
+    final dejaTires = <String>{};
+    switch (p.type) {
+      case TypePochette.labo:
+        final manquants = elements.where((e) => rareteDe(e.z) == Rarete.artificiel && !gagne(e.symbole)).toList();
+        cartes.add(manquants.isEmpty
+            ? _carte(_tirerDans(Rarete.tresRare, dejaTires), jour)
+            : _carte(manquants[hasard.nextInt(manquants.length)], jour));
+      case TypePochette.rare:
+        cartes.add(_carte(_tirerDans(hasard.nextInt(100) < 80 ? Rarete.tresRare : Rarete.fugace, dejaTires), jour));
+      case TypePochette.normale:
+        break;
+    }
+    dejaTires.addAll(cartes.map((x) => x.element.symbole));
+    while (cartes.length < cartesParPochette) {
+      final e = _tirerDans(_tirerRarete(), dejaTires);
+      dejaTires.add(e.symbole);
+      cartes.add(_carte(e, jour));
+    }
+    cartes.sort((a, b) => a.rarete.index.compareTo(b.rarete.index));
+    gainOuverture = _fin(jour);
+    return cartes;
+  }
+
+  Rarete _tirerRarete() {
+    var x = hasard.nextInt(100);
+    for (var i = 0; i < chancesRaretes.length; i++) {
+      if (x < chancesRaretes[i]) return Rarete.values[i];
+      x -= chancesRaretes[i];
+    }
+    return Rarete.commun;
+  }
+
+  /// Un élément de la rareté [r] : un élément qui manque a 2 fois plus de chances ; jamais deux fois le même
+  /// élément dans une pochette.
+  ElementChimique _tirerDans(Rarete r, Set<String> exclus) {
+    final l = elements.where((e) => rareteDe(e.z) == r && !exclus.contains(e.symbole)).toList();
+    final poids = [for (final e in l) gagne(e.symbole) ? 1 : 2];
+    var x = hasard.nextInt(poids.fold(0, (a, b) => a + b));
+    for (var i = 0; i < l.length; i++) {
+      if (x < poids[i]) return l[i];
+      x -= poids[i];
+    }
+    return l.last;
+  }
+
+  Carte _carte(ElementChimique e, String jour) {
+    final s = e.symbole;
+    exemplaires[s] = exemplairesDe(s) + 1;
+    if (gagne(s)) {
+      final p = poussiereDouble[rareteDe(e.z).index];
+      poussiere += p;
+      return Carte(e, false, p);
+    }
+    gagnes[s] = jour;
+    return Carte(e, true, 0);
+  }
+
+  /// Fabrique [e] avec la poussière d'étoile. Renvoie ce que ça rapporte (paliers « Collectionneur »…).
+  Gain? fabriquer(ElementChimique e, String jour) {
+    if (!fabricable(e)) return null;
+    poussiere -= prixDe(e);
+    gagnes[e.symbole] = jour;
+    exemplaires[e.symbole] = exemplairesDe(e.symbole) + 1;
+    return _fin(jour);
   }
 
   // ------------------------------------------------------------------ sauvegarde
 
   Map<String, dynamic> versJson() => {
-        'v': 2,
+        'v': 3,
         'g': gagnes,
-        'at': atomes,
-        'tot': atomesTotal,
+        'x': exemplaires,
+        'p': poussiere,
+        'o': [for (final p in aOuvrir) p.versJson()],
+        'po': pochettesOuvertes,
+        'sd': semaineDonnee,
+        'pal': paliers,
+        'fam': famillesFaites.toList(),
         'c': {for (final e in compteurs.entries) e.key.name: e.value},
-        'jeux': [_jourChiffre, _jourQuiz, _pointsDuJour, _quizJusteDuJour, _suiteQuiz, _suite80, _jour80, _mois, _moisSomme, _moisParties, _jourVocab, _partiesVocab],
+        'sem': [semaineDefis, defisDeLaSemaine, defisSemaineFaits.toList(), bonusSemaineDonne, _dernierJourActif],
+        'cs': {for (final e in compteursSemaine.entries) e.key.name: e.value},
+        'jeux': [_jourChiffre, _jourQuiz, _jourVocab],
         'fc': fichesComptees,
         'a': amorce,
       };
 
   void depuisJson(Map<String, dynamic> j) {
     gagnes.clear();
+    exemplaires.clear();
+    aOuvrir.clear();
+    paliers.clear();
+    famillesFaites.clear();
     compteurs.clear();
+    compteursSemaine.clear();
+    defisDeLaSemaine.clear();
+    defisSemaineFaits.clear();
     fichesComptees
       ..clear()
       ..addAll([for (final x in (j['fc'] as List? ?? const [])) x.toString()]);
-    amorce = j['a'] == true;
-    if (j['v'] == 2) {
-      gagnes.addAll({for (final e in (j['g'] as Map? ?? const {}).entries) e.key.toString(): e.value.toString()});
-      atomes = (j['at'] as num?)?.toInt() ?? 0;
-      atomesTotal = (j['tot'] as num?)?.toInt() ?? 0;
-      for (final e in (j['c'] as Map? ?? const {}).entries) {
-        final k = Compteur.values.where((x) => x.name == e.key).firstOrNull;
-        if (k != null) compteurs[k] = (e.value as num).toInt();
-      }
-      final l = j['jeux'];
-      if (l is List && l.length >= 10) {
-        _jourChiffre = '${l[0]}';
-        _jourQuiz = '${l[1]}';
-        _pointsDuJour = (l[2] as num).toInt();
-        _quizJusteDuJour = l[3] == true;
-        _suiteQuiz = (l[4] as num).toInt();
-        _suite80 = (l[5] as num).toInt();
-        _jour80 = '${l[6]}';
-        _mois = '${l[7]}';
-        _moisSomme = (l[8] as num).toInt();
-        _moisParties = (l[9] as num).toInt();
-        if (l.length >= 12) {
-          _jourVocab = '${l[10]}';
-          _partiesVocab = (l[11] as num).toInt();
-        }
-      }
+    gagnes.addAll({for (final e in (j['g'] as Map? ?? const {}).entries) e.key.toString(): e.value.toString()});
+    final v = (j['v'] as num?)?.toInt() ?? 1;
+    if (v < 3) {
+      _migrer(j, v);
       return;
     }
-    _migrerV1(j);
-  }
-
-  /// Version 1 (19/12/2026) → version 2 : rien de ce qui a été gagné n'est perdu.
-  /// - tout élément découvert en version 1 reste gagné (même jour de découverte) ;
-  /// - les rencontres en plus (niveaux « étudié », « maîtrisé ») valent 10 atomes chacune,
-  ///   les éclats 5 atomes chacun ; ces atomes font aussitôt arriver les éléments suivants.
-  void _migrerV1(Map<String, dynamic> j) {
-    final rencontres = {
-      for (final e in (j['r'] as Map? ?? const {}).entries) e.key.toString(): (e.value as num).toInt(),
-    };
-    final decouvertLe = {
-      for (final e in (j['d'] as Map? ?? const {}).entries) e.key.toString(): e.value.toString(),
-    };
-    final jour = decouvertLe.values.fold<String>('', (a, b) => b.compareTo(a) > 0 ? b : a);
-    var bonus = ((j['e'] as num?)?.toInt() ?? 0) * 5;
-    for (final e in elements) {
-      final r = rencontres[e.symbole] ?? 0;
-      // Seuil de découverte de la version 1 (1 + Z ÷ 12 pour les éléments « par la lecture », 1 sinon).
-      final seuilV1 = _voieLectureV1(e) ? 1 + e.z ~/ 12 : 1;
-      final d = decouvertLe[e.symbole];
-      if (d != null || r >= seuilV1) {
-        gagnes[e.symbole] = d ?? jour;
-        bonus += (r - seuilV1).clamp(0, 100000) * atomesFiche;
-      }
+    amorce = j['a'] == true;
+    exemplaires.addAll({for (final e in (j['x'] as Map? ?? const {}).entries) e.key.toString(): (e.value as num).toInt()});
+    poussiere = (j['p'] as num?)?.toInt() ?? 0;
+    for (final o in (j['o'] as List? ?? const [])) {
+      try {
+        aOuvrir.add(Pochette.depuis(o));
+      } catch (_) {}
     }
-    _plus(Compteur.fiches, fichesComptees.length);
-    _plus(Compteur.joursActifs, (j['j'] as num?)?.toInt() ?? 0);
-    _fin(bonus, jour.isEmpty ? '2026-12-20' : jour);
-    atomesTotal = atomes;
-    for (final s in gagnes.keys) {
-      final e = parSymbole[s]!;
-      atomesTotal += prix(e);
+    pochettesOuvertes = (j['po'] as num?)?.toInt() ?? 0;
+    semaineDonnee = '${j['sd'] ?? ''}';
+    paliers.addAll({for (final e in (j['pal'] as Map? ?? const {}).entries) e.key.toString(): (e.value as num).toInt()});
+    famillesFaites.addAll([for (final x in (j['fam'] as List? ?? const [])) x.toString()]);
+    _lireCompteurs(j['c']);
+    final s = j['sem'];
+    if (s is List && s.length >= 5) {
+      semaineDefis = '${s[0]}';
+      defisDeLaSemaine.addAll([for (final x in s[1] as List) x.toString()].where(modeleSemaineDe.containsKey));
+      defisSemaineFaits.addAll([for (final x in s[2] as List) x.toString()]);
+      bonusSemaineDonne = s[3] == true;
+      _dernierJourActif = '${s[4]}';
+    }
+    for (final e in (j['cs'] as Map? ?? const {}).entries) {
+      final k = CompteurSemaine.values.where((x) => x.name == e.key).firstOrNull;
+      if (k != null) compteursSemaine[k] = (e.value as num).toInt();
+    }
+    final l = j['jeux'];
+    if (l is List && l.length >= 3) {
+      _jourChiffre = '${l[0]}';
+      _jourQuiz = '${l[1]}';
+      _jourVocab = '${l[2]}';
     }
   }
 
-  static bool _voieLectureV1(ElementChimique e) =>
-      !const {'He', 'Ne', 'Ar', 'Kr', 'Xe'}.contains(e.symbole) &&
-      !const {'Ru', 'Rh', 'Pd', 'Te', 'Re', 'Os', 'Ir', 'Pt', 'Au', 'Po', 'Rn', 'Fr', 'Ra', 'Pa'}.contains(e.symbole) &&
-      !(e.z == 43 || e.z == 61 || e.z == 85 || e.z >= 93);
+  void _lireCompteurs(Object? m) {
+    for (final e in (m as Map? ?? const {}).entries) {
+      final k = Compteur.values.where((x) => x.name == e.key).firstOrNull;
+      if (k != null) compteurs[k] = (e.value as num).toInt();
+    }
+  }
+
+  /// Versions 1 et 2 → version 3 : rien de ce qui a été gagné n'est perdu.
+  /// - les éléments gagnés restent gagnés (version 1 : les éléments « découverts ») ;
+  /// - les atomes en réserve deviennent de la poussière (10 atomes = 1) ;
+  /// - les compteurs connus servent aux grands défis (les paliers atteints donnent leurs pochettes au
+  ///   prochain calcul, avec la pochette de bienvenue : `amorce` reste à faux).
+  void _migrer(Map<String, dynamic> j, int v) {
+    if (v == 1) {
+      gagnes.clear();
+      gagnes.addAll({for (final e in (j['d'] as Map? ?? const {}).entries) e.key.toString(): e.value.toString()});
+      _max(Compteur.fiches, fichesComptees.length);
+      _max(Compteur.joursActifs, (j['j'] as num?)?.toInt() ?? 0);
+      return;
+    }
+    poussiere = ((j['at'] as num?)?.toInt() ?? 0) ~/ atomesParPoussiere;
+    final ancien = <String, int>{
+      for (final e in (j['c'] as Map? ?? const {}).entries) e.key.toString(): (e.value as num).toInt(),
+    };
+    _max(Compteur.fiches, ancien['fiches'] ?? 0);
+    _max(Compteur.joursActifs, ancien['joursActifs'] ?? 0);
+    _max(Compteur.serie, ancien['serie'] ?? 0);
+    _max(Compteur.jcJoues, ancien['jcJoues'] ?? 0);
+    _max(Compteur.piles, ancien['piles'] ?? 0);
+    _max(Compteur.jc80, ancien['jc90'] ?? 0); // au moins les parties à 90 points
+    _max(Compteur.quizJustes, ancien['quizJustes'] ?? 0);
+    _max(Compteur.motsMaitrises, ancien['motsMaitrises'] ?? 0);
+  }
 }

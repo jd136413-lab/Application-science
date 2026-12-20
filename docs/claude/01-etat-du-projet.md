@@ -46,6 +46,16 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
 
 ## Dernières nouvelles
 
+- 20/12 (matin, demande de Maxime sur la maquette D) : **tableau périodique v3 « pochettes et défis »** codé sur la
+  branche de travail (`[skip ci]`) : 6 raretés réelles, fiche éducative par élément, une pochette par semaine pour
+  tous + pochettes gagnées par 3 défis de la semaine et 14 grands défis (80 paliers), doubles → poussière d'étoile
+  pour fabriquer. ≈ 3 ans pour tout compléter en venant chaque jour. Détails : `08-fidelisation.md`.
+  **Attendre son avis puis « compile ».**
+- 20/12 (nuit, demande de Maxime) : jeu de vocabulaire **une partie par jour**, 1 question pour 10 mots appris
+  (5 au maximum dès 50 mots), un mot vu la veille ne revient pas, un mot raté revient 2 parties plus tard. Durée de
+  complétion du tableau **retirée de l'appli**. Branche de travail, `[skip ci]`. Maquettes à choisir sur le canevas :
+  planches 134 à 140 (6 façons de faire le tableau périodique, A à F) et 141 (notifications : rendez-vous + découvertes
+  en un seul réglage, la personne choisit ses moments). **Attendre les choix de Maxime avant de coder.**
 - 20/12 : **onglet « Jouer »** à la place de Vocabulaire (jeux du jour avec point rose, jeu de vocabulaire
   « Mots en vrac », tableau périodique v2 : atomes + 17 légendaires gagnés par des exploits, ≈ 4 ans et demi pour
   tout compléter). Sur la branche de travail, pas encore compilé (attendre « compile »). Détail : `08-fidelisation.md`.
@@ -86,6 +96,8 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
 
 ## Décisions et actions en attente
 
+0. **Tableau périodique et notifications** (Maxime) : choisir parmi les planches 134 à 141 du canevas « Maquettes
+   NovaSTEM 2 » (lettre A à F ou mélange ; réglage des notifications). Rien n'est codé avant son choix.
 1. **Statut commerçant Google Play** (Maxime) : déclarer avant le 15/01/2027 (Play Console → Gérer le compte →
    Détails du compte → À propos de vous, puis Contenu de l'appli). Coordonnées publiques dès le 01/03/2027.
 2. **Jeton GitHub de cron-job.org** : lui mettre une date d'expiration (jeton fine-grained limité au repo, droit

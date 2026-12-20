@@ -15,6 +15,7 @@ import 'favoris.dart';
 import 'fidelite/jeux/ecran_jeux.dart';
 import 'fidelite/jeux/ecran_jouer.dart';
 import 'fidelite/jeux/jeux_logique.dart';
+import 'fidelite/jeux/mots_logique.dart';
 import 'langues.dart';
 import 'navigation.dart';
 import 'pubs.dart';
@@ -59,6 +60,7 @@ class _CoquilleState extends State<Coquille> {
     super.initState();
     demandeFilAujourdhui.addListener(_versActualites);
     demandeOngletJouer.addListener(_versJouer);
+    motsEnVrac.assurerCharge(); // pour le point rose de l'onglet Jouer
     jeux.assurerCharge(); // point rose de l'onglet Jouer
     // Pubs : consentement RGPD puis AdMob, une fois l'accueil affiché (pas pendant la présentation).
     unawaited(demarrerPubs());
@@ -109,10 +111,11 @@ class _CoquilleState extends State<Coquille> {
 
   @override
   Widget build(BuildContext context) =>
-      ListenableBuilder(listenable: Listenable.merge([etat, jeux]), builder: (context, _) => _construire(context));
+      ListenableBuilder(listenable: Listenable.merge([etat, jeux, motsEnVrac]), builder: (context, _) => _construire(context));
 
   Widget _construire(BuildContext context) {
     final p = palette(context);
+    final resteAJouer = jeux.resteAJouer || motsEnVrac.resteAJouer;
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (aQuitte, _) {
@@ -166,20 +169,20 @@ class _CoquilleState extends State<Coquille> {
                   icon: Icon(Icons.add_circle_outline_rounded),
                   selectedIcon: Icon(Icons.add_circle_rounded),
                   label: 'Soumettre'),
-            // Point rose tant qu'un jeu du jour reste à jouer.
+            // Point rose tant qu'un jeu du jour reste à jouer (Juste Chiffre, Ce jour-là ou la partie de Mots en vrac).
             NavigationDestination(
                 icon: Badge(
-                    isLabelVisible: jeux.resteAJouer,
+                    isLabelVisible: resteAJouer,
                     smallSize: 9,
                     backgroundColor: roseJeux,
                     child: const Icon(Icons.sports_esports_outlined)),
                 selectedIcon: Badge(
-                    isLabelVisible: jeux.resteAJouer,
+                    isLabelVisible: resteAJouer,
                     smallSize: 9,
                     backgroundColor: roseJeux,
                     child: const Icon(Icons.sports_esports_rounded)),
                 label: tr(texteOngletJouer),
-                tooltip: jeux.resteAJouer ? '${tr(texteOngletJouer)} · ${tr('À jouer')}' : null),
+                tooltip: resteAJouer ? '${tr(texteOngletJouer)} · ${tr('À jouer')}' : null),
             NavigationDestination(
                 icon: const Icon(Icons.settings_outlined),
                 selectedIcon: const Icon(Icons.settings_rounded),

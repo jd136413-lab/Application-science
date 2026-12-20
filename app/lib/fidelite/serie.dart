@@ -16,7 +16,7 @@ import '../widgets.dart';
 import 'journal.dart';
 
 /// Actions du journal qui font compter une journée.
-const List<String> actionsActives = ['lecture', 'jeu_chiffre', 'quiz_jour'];
+const List<String> actionsActives = ['lecture', 'jeu_chiffre', 'quiz_jour', 'vocabulaire'];
 
 /// Paliers de série fêtés.
 const List<int> paliersSerie = [3, 7, 30, 100, 365];

@@ -1,5 +1,6 @@
 // Tests du jeu de vocabulaire « Mots en vrac » (20/12/2026) : préparation d'une partie, révision
-// espacée (un mot raté revient tout de suite, su 3 fois = maîtrisé), mot caché dans sa définition.
+// espacée (un mot raté revient 2 parties plus tard, su 3 fois = maîtrisé), mot caché dans sa définition.
+// Depuis le 20/12 (demande de Maxime) : une seule partie par jour, 1 question pour 10 mots, 5 au maximum.
 
 import 'dart:math';
 
@@ -25,11 +26,20 @@ void main() {
     expect(preparerPartie([mot('a1'), mot('b2'), mot('c3')], {}, 0, Random(1)), isEmpty);
   });
 
-  test('une partie : 5 questions, 4 choix dont le bon, mots différents, sens alternés', () {
-    final mots = [for (var i = 0; i < 12; i++) mot('mot$i', famille: i.isEven ? 'space' : 'health')];
+  test('nombre de questions : 1 pour 10 mots, 5 au maximum', () {
+    expect(questionsPourMots(4), 1);
+    expect(questionsPourMots(19), 1);
+    expect(questionsPourMots(25), 2);
+    expect(questionsPourMots(49), 4);
+    expect(questionsPourMots(50), 5);
+    expect(questionsPourMots(300), 5);
+  });
+
+  test('une partie à 50 mots : 5 questions, 4 choix dont le bon, mots différents, sens alternés', () {
+    final mots = [for (var i = 0; i < 50; i++) mot('mot$i', famille: i.isEven ? 'space' : 'health')];
     final q = preparerPartie(mots, {}, 0, Random(3));
-    expect(q.length, questionsParPartie);
-    expect(q.map((x) => x.mot.mot).toSet().length, questionsParPartie);
+    expect(q.length, 5);
+    expect(q.map((x) => x.mot.mot).toSet().length, 5);
     for (final x in q) {
       expect(x.choix.length, 4);
       expect(x.choix.toSet().length, 4);
@@ -39,28 +49,74 @@ void main() {
     expect(q[1].depuisDefinition, false);
   });
 
-  test('avec 4 mots seulement : 4 questions', () {
-    final q = preparerPartie([mot('aa1'), mot('bb2'), mot('cc3'), mot('dd4')], {}, 0, Random(2));
-    expect(q.length, 4);
+  test('avec 4 ou 12 mots : 1 seule question', () {
+    expect(preparerPartie([mot('aa1'), mot('bb2'), mot('cc3'), mot('dd4')], {}, 0, Random(2)).length, 1);
+    expect(preparerPartie([for (var i = 0; i < 12; i++) mot('m$i')], {}, 0, Random(2)).length, 1);
+  });
+
+  test('peu de mots : chaque mot passe une fois avant de revenir', () {
+    final m = MemoireMots();
+    final mots = [for (var i = 0; i < 8; i++) mot('mot$i')];
+    etat.vocabulaire = mots;
+    final vus = <String>[];
+    for (var k = 0; k < 8; k++) {
+      final q = m.nouvellePartie(mots, hasard: Random(k));
+      vus.add(q.single.mot.mot);
+      m.terminer(q, [true]);
+    }
+    expect(vus.toSet().length, 8);
+  });
+
+  test('une seule partie par jour', () {
+    final m = MemoireMots();
+    var jour = DateTime(2026, 12, 20, 9);
+    m.maintenant = () => jour;
+    final mots = [for (var i = 0; i < 20; i++) mot('mot$i')];
+    etat.vocabulaire = mots;
+    expect(m.joueAujourdhui, false);
+    final q = m.nouvellePartie(mots, hasard: Random(1));
+    expect(q.length, 2);
+    m.terminer(q, [true, false]);
+    expect(m.joueAujourdhui, true);
+    expect(m.dernieresBonnes, 1);
+    expect(m.dernierTotal, 2);
+    jour = DateTime(2026, 12, 20, 23, 50);
+    expect(m.joueAujourdhui, true);
+    jour = DateTime(2026, 12, 21, 0, 10);
+    expect(m.joueAujourdhui, false);
+    // Gardé dans la sauvegarde.
+    final n = MemoireMots()
+      ..maintenant = (() => DateTime(2026, 12, 20, 12))
+      ..depuisJson(m.versJson());
+    expect(n.joueAujourdhui, true);
+    expect(n.dernieresBonnes, 1);
   });
 
   test('le mot est caché dans sa propre définition', () {
     expect(definitionSansMot(mot('Exoplanète')), 'Définition de …, un mot savant.');
   });
 
-  test('révision espacée : raté revient tout de suite ; su 3 fois = maîtrisé', () {
+  test('révision espacée : raté revient 2 parties plus tard ; su 3 fois = maîtrisé', () {
     final m = MemoireMots();
-    final mots = [for (var i = 0; i < 10; i++) mot('mot$i')];
+    final mots = [for (var i = 0; i < 4; i++) mot('mot$i')];
     etat.vocabulaire = mots;
+    // Tous vus une fois et sus, pour que seul le mot raté soit « dû ».
+    for (final x in mots) {
+      m.suivi[x.mot.toLowerCase()] = SuiviMot(suite: 1, revient: 50, vu: 1, dernier: 0);
+    }
+    m.parties = 5;
     var q = m.nouvellePartie(mots, hasard: Random(5));
-    final rate = q.first.mot;
-    final r = m.terminer(q, [false, true, true, true, true]);
-    expect(r.bonnes, 4);
-    expect(r.meilleureSuite, 4);
+    final rate = q.single.mot;
+    final r = m.terminer(q, [false]);
+    expect(r.bonnes, 0);
     expect(m.suiviDe(rate).suite, 0);
-    // La partie suivante reprend le mot raté en priorité.
+    // Pas le lendemain…
     q = m.nouvellePartie(mots, hasard: Random(6));
-    expect(q.map((x) => x.mot).contains(rate), true);
+    expect(q.single.mot == rate, false);
+    m.terminer(q, [true]);
+    // … mais le surlendemain, en priorité.
+    q = m.nouvellePartie(mots, hasard: Random(7));
+    expect(q.single.mot, rate);
     // Su 3 fois de suite (sur 3 parties) : maîtrisé.
     final s = SuiviMot();
     m.suivi[rate.mot.toLowerCase()] = s;

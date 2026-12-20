@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:novum/fidelite/widgets_accueil.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
   test('réglages : aller-retour JSON', () {
     final r = ReglagesWidget(fil: 'tech', domaines: ['computing'], importanceMin: 4, theme: 'couleur', opacite: 70,
         coins: 24, texte: 115, image: false, ouvrir: 'accueil', jeux: 'quiz');
@@ -67,9 +68,13 @@ void main() {
     expect(ReglagesWidget.depuis({'tableau': 'non'}).tableau, true);
   });
 
-  test('prochain élément : part de la barre d’atomes entre 0 et 1', () {
+  test('prochain élément : part de la barre de poussière entre 0 et 1 ; pochettes en attente', () {
     expect(const TableauWidget('B', 'Bore', 5, Colors.green, 30, 60, 4, 118).part, 0.5);
     expect(const TableauWidget('B', 'Bore', 5, Colors.green, 90, 60, 4, 118).part, 1);
     expect(const TableauWidget('B', 'Bore', 5, Colors.green, 0, 0, 4, 118).part, 1);
+    expect(const TableauWidget('B', 'Bore', 5, Colors.green, 30, 50, 4, 118).encore, contains('20'));
+    expect(const TableauWidget('B', 'Bore', 5, Colors.green, 30, 50, 4, 118, 2).titre, contains('2'));
+    expect(const TableauWidget('B', 'Bore', 5, Colors.green, 30, 50, 4, 118, 2).titre, isNot(contains('Bore')));
+    expect(const TableauWidget('B', 'Bore', 5, Colors.green, 30, 50, 4, 118).titre, contains('Bore'));
   });
 }

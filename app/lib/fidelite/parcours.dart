@@ -331,7 +331,8 @@ class _EcranParcoursState extends State<EcranParcours> {
   Widget _carteTableau(BuildContext context) {
     final p = palette(context);
     final t = habitude.tableau;
-    final prochain = texteProchain(t);
+    final n = t.aOuvrir.length;
+    final prochain = n == 0 ? null : (n == 1 ? tr('1 pochette à ouvrir') : tr('{n} pochettes à ouvrir', n: n));
     return Material(
       color: p.carte,
       borderRadius: BorderRadius.circular(22),

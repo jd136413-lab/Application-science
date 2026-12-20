@@ -228,3 +228,55 @@ Version d'avant : commit `525fc0e`. Toujours 2 widgets × 3 tailles, mêmes rég
   de lumière). Tests : `test/fidelite_widgets_test.dart` (modes, style envoyé à Android, réglage du tableau).
   Banc : `scenarios/widgets/style.js` (WTHEME, ETAT=fait, photos des fiches simulées), planches
   `/tmp/captures_wstyle/planche_fr.png` et `planche_en.png`.
+
+## Une partie de vocabulaire par jour, maquettes du tableau et des notifications (20/12, nuit)
+
+Demande de Maxime (20/12, 2 h 15) : « une fois le jeu du vocabulaire par jour [...] un mot pour 10 mots débloqués et
+quand on a 50 mots ou plus il y en a 5 au max » ; tableau « un peu comme la v1 mais pas aussi simplifié que la v2 »,
+sans durée affichée, « 6 maquettes différentes » ; notifications « un mix des 2 [...] que la personne choisisse quand ».
+
+- `mots_logique.dart` : `questionsPourMots(n) = (n ~/ 10).clamp(1, 5)` ; `joueAujourdhui` (clé du jour de la dernière
+  partie, gardée dans la sauvegarde avec le dernier score) ; `SuiviMot.dernier` (numéro de la dernière partie où le mot
+  est sorti) : un mot vu à la partie précédente passe après tous les autres, puis le plus ancien passe devant ; un mot
+  raté revient 2 parties plus tard. Écran « Partie du jour terminée » si déjà joué ; plus de bouton « Rejouer ».
+  Tests : `test/mots_en_vrac_test.dart` (9 tests).
+- Écran « Comment ça marche ? » du tableau : la ligne de durée est remplacée par « Rien ne se perd jamais ».
+- Maquettes (canevas « Maquettes NovaSTEM 2 », générateur `b4.py` hors repo) : 134 sommaire ; 135 A « Une case, un
+  défi » ; 136 B « Chaque couleur a sa façon » ; 137 C « Le voyage des étoiles » (Big Bang, étoiles, supernovas,
+  laboratoires) ; 138 D « Les pochettes » ; 139 E « Les éléments de tes lectures » ; 140 F « Découvrir, puis
+  apprendre » ; 141 notifications (un seul réglage : moments choisis, au plus une notification par moment : grande
+  découverte sinon rappel du rendez-vous, rien si déjà venu). Captures : `/mnt/project-files/fidelisation/maquettes-20-12/`.
+- Corrections vues au banc (20/12, nuit) : les cartes « Mots en vrac » et « Tableau périodique » de l'onglet Jouer ne se
+  redessinaient pas après une partie (widgets `const` dans le ListenableBuilder) ; le point rose de l'onglet Jouer
+  compte aussi la partie de mots du jour (`motsEnVrac.resteAJouer`) ; « 1 mot » au singulier ; phrase de fin selon la
+  part de bonnes réponses. Compilation d'essai Android (android-essai) verte le 20/12 à 4 h 25.
+
+## Tableau périodique v3 « pochettes et défis » (20/12, demande de Maxime sur la maquette D)
+
+Demande : « Développe le D avec plus de rareté, moins de redondance, un côté plus éducatif pour chaque élément et
+mêle-le avec des défis : une pochette par semaine dans tous les cas, plus si on fait des défis ; plein de défis
+progressifs ; clair ; très long à compléter ». Maquettes : planches 142 (pochettes) et 143 (défis) du canevas.
+
+- **6 raretés** selon la vraie abondance sur Terre (`lib/fidelite/raretes.dart`) : 21 communs, 16 peu communs,
+  22 rares, 24 très rares, 11 fugaces (radioactifs naturels), 24 artificiels (Z 95 à 118).
+- **Fiche de chaque élément** : quantité dans 1 tonne de roche, année de découverte, à quoi il sert, pourquoi il est
+  si rare (ou si commun), date d'entrée dans la collection.
+- **Pochettes** de 3 cartes, jamais deux fois le même élément ; un élément manquant sort 2 fois plus souvent ;
+  chances par carte : 48 / 29 / 16 / 6 / 1 % (pas d'artificiel). Pochette rare = une carte très rare (80 %) ou
+  fugace (20 %) garantie ; pochette Laboratoire = un artificiel nouveau garanti.
+- **Une pochette chaque lundi** pour tout le monde (elle attend, sans s'accumuler) + bienvenue à la mise à jour.
+- **3 défis de la semaine** (13 modèles : lecture, jeux, visites, vocabulaire, partage), +10 poussières chacun,
+  une pochette en plus si les 3 sont réussis.
+- **14 grands défis, 80 paliers** (Lecteur, Grandes découvertes, Fidèle, Série, Semaines complètes, Juste Chiffre,
+  Viser juste, Pile dans le mille, Historien, Mots en vrac, Mots maîtrisés, Partageur, Collectionneur, Familles) :
+  chaque palier donne une pochette, les derniers des pochettes rares ou Laboratoire.
+- **Doubles → poussière d'étoile** (1, 2, 3, 6, 15, 30 selon la rareté) pour **fabriquer** un élément manquant
+  (20, 50, 150, 400, 1 200, 3 000).
+- Équilibre (simulation avec les vraies règles, test automatique) : ≈ 3 ans en venant tous les jours, ≈ 3 ans
+  et 1 mois à 5 jours sur 7, ≈ 4 ans et demi à 3 jours sur 7. La durée n'est **jamais affichée** dans l'appli.
+- Migration : les éléments de la 1.0.83/1.0.84 sont gardés, les atomes deviennent de la poussière (10 = 1), les
+  paliers déjà mérités donnent leurs pochettes. Le widget Android reste le même (clés JSON réutilisées).
+- Fichiers : `tableau_periodique.dart` (règles), `raretes.dart`, `pochettes_ui.dart` (ouverture), `ecran_defis.dart`,
+  `ecran_tableau.dart` ; traductions `app/traductions/fidelite_pochettes.txt`. Captures :
+  `/mnt/project-files/fidelisation/tableau-v3-20-12/` (dossier du projet claude.ai).
+- Branche de travail, `[skip ci]` : attendre « compile ».

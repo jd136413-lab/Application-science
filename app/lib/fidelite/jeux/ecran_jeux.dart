@@ -190,14 +190,14 @@ class _OngletChiffre extends StatelessWidget {
           ];
         },
       ),
-      // Avant de jouer : l'exploit à tenter (l'or du tableau périodique).
-      if (partie == null && !habitude.tableau.gagne('Au')) ...[
+      // Avant de jouer : le grand défi « Pile dans le mille » (une pochette rare la première fois).
+      if (partie == null && (habitude.tableau.paliers['pile'] ?? 0) == 0) ...[
         const SizedBox(height: 14),
         Row(mainAxisAlignment: MainAxisAlignment.center, children: [
           const Icon(Icons.star_rounded, color: couleurEtoiles, size: 18),
           const SizedBox(width: 6),
           Flexible(
-            child: Text(tr('Pile dans le mille (99 points) : l’or rejoint ton tableau périodique.'),
+            child: Text(tr('Pile dans le mille (99 points) : une pochette rare à gagner.'),
                 textAlign: TextAlign.center,
                 style: police(policeTexte, taille: 12.5, couleur: p.texteDiscret, hauteur: 1.3)),
           ),
@@ -262,7 +262,7 @@ class _OngletQuiz extends StatelessWidget {
   }
 }
 
-/// Ce que le jeu qu'on vient de jouer a rapporté au tableau périodique (« +20 atomes »), juste après
+/// Ce que le jeu qu'on vient de jouer a rapporté à la collection (pochettes, défis), juste après
 /// la partie. Rien tant que le gain n'est pas connu (ou après une réouverture de l'appli).
 class GainDuJeu extends StatelessWidget {
   final String action;
