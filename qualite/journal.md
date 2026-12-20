@@ -1,5 +1,48 @@
 # Journal qualité (un passage par section, le plus récent en haut)
 
+## 20/12/2026 · soir (18h20)
+
+- Run 50655960197 (succès, 13 min) · **2 fiches** (1 Sciences : pastille FOOD qui repère un aliment qui s'abîme
+  (New Atlas ; Nature Food) 2★ ; 1 Technologies : modèle de langage « sans multiplications » de Santa Cruz (Tom's
+  Hardware) 2★), 3 ignorées, 1 doublon, 0 erreur · illisibles : 10 (surtout des pages en 403) · À venir : 1 carte créée
+  avec résumé (Ariane 6 et Metop-SGB1, nuit du 21 au 22/12), 1 carte mise à jour (Starship vol 16 ramenée au 20/12 à
+  22h01, heure de Paris : l'écart noté ce matin est tranché dans le sens des médias) · coût **0,0498 $** (normal).
+  Budget de décembre : **2,28 $** sur 2,30 $ (rythme visé 1,46 $ ; la cible du mois sera dépassée de peu, loin de
+  l'arrêt à 3,50 $ ; déjà en propositions). 2 notifications. Image : **0 sur 2**.
+- **Accès** : base et site toujours bloqués ; fiches et cartes lues dans une sauvegarde fraîche (workflow gratuit
+  « Sauvegarde de la base », run 50659709406) ; textes lus par l'agent dans le repo privé.
+- **Vérification sur les sources (priorité n° 1)** : 2 fiches sur 2 lues sur le texte de l'agent et **2 recoupées**
+  (modèle d'IA : communiqué UC Santa Cruz du 24/06/2024 + articles arXiv 2406.02528 et 2503.18002 ; pastille :
+  communiqué SKKU sur EurekAlert du 14/12 + OMS du 04/06 pour les chiffres). Carte Ariane 6 recoupée (Clubic du 20/12,
+  CNES, beyondtmrw). **19 corrections de texte** (11 sur l'IA, 5 sur la pastille, 3 sur la carte) + **4 badges** corrigés
+  **23 appliquées sur 23** (run 50661039648).
+- Corrections principales : **modèle d'IA** : sujet **ancien** présenté comme neuf (modèle publié en juin 2024, essais
+  sur puces Loihi 2 début 2025 ; Tom's Hardware le reprend le 20/12) ; « 2,5 W » et « 100 mots par seconde »
+  **introuvables** dans les articles (remplacés par 13 W en 2024 et environ 60 jetons/s sur Loihi 2) ; précision
+  49,9 % contre 50,7 % **attribuée à tort** aux puces Loihi 2 (mesurée sur cartes graphiques) ; « 96 % » rendu à sa
+  source (une phrase du chef d'équipe ; les articles donnent environ deux fois moins d'énergie) ; jargon retiré
+  (matricielles, transformeurs, GPU, LLM) ; titre adouci (« promet ») ; badge « En vente » → « Prototype ».
+  **Pastille** : taille « grande comme une plaquette » non confirmée (traduite « petite assiette » en anglais) retirée,
+  équipes (Caltech, Sungkyunkwan) et revue Nature Food ajoutées, « Kim » jamais présenté, microfluidique expliquée
+  (canaux inspirés des épines de cactus), vraie limite (aucun taux de réussite publié, essais sur boissons et poissons
+  seulement). **Ariane 6** : chapô ambigu (« déjà repoussé, ce satellite ») réécrit avec les deux reports (problème au
+  sol le 17/12, puis vents), instruments précisés.
+- Fiches (notées telles que publiées) : moyenne **5,88/10** (6,75 · 5), contre 6,69 ce matin ; moyenne glissante sur
+  6 passages : **6,55** (Exactitude 1,95 · Clarté 1,23 · Questions 1,19 · Chiffres 0,58 · Limites 0,48 · Économie 0,74 ·
+  Titre 0,38). Meilleure : pastille (6,75). Moins bonne : modèle d'IA (5, chiffres invérifiables et sujet ancien).
+  Carte Ariane 6 : 7,25.
+- Défauts : **sujet ancien (3e cas, récurrent)** : ici la source ne donne aucune date, aucun filtre du programme ne
+  pouvait le voir (l'alerte « étude de 2021 » du relecteur venait en fait de la biographie du journaliste, « depuis
+  2021 ») ; **chiffres de titre de presse invérifiables** ; **badge « En vente » pour de la recherche** (3e et 4e cas,
+  récurrent : voir correction du programme) ; **limite qui n'en est pas une** (pastille ; récurrent) ; encadré chiffré
+  sans chiffre de l'étude (pastille : statistiques de l'OMS seulement) ; jargon.
+- **Équilibre** : 1 Sciences, 1 Technologies (=). Sujets laissés (familles au plafond, 2★) : batterie « nouille »
+  comestible, ondes gravitationnelles, premières images du télescope Roman, étoile ancienne de l'ESO, drones 12 h.
+- Taille des consignes : inchangée (21 023 · 3 364 · 4 472 · 1 215 car.) ; croissance nette 0.
+- Fait : 19 corrections de texte + 4 badges (dont 3 fiches anciennes : main bionique, électrolyte à -50 °C, sonde
+  échographique du rein) ; **1 correction du programme** (badge corrigeable par le suivi qualité + filtre « En vente »
+  élargi à « chercheurs » et « université ») ; propositions à jour.
+
 ## 20/12/2026 · matin (8h20)
 
 - Run 50595856262 (succès, 18 min) · **4 fiches** (2 Sciences : preuve de la conjecture de Beal par une IA d'OpenAI

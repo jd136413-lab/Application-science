@@ -389,3 +389,11 @@ refusé à la tâche ce soir (voir propositions).
 | Cartes À venir supprimées à tort (19/12 soir) | — | 1er passage : Epsilon S recréée, aucune carte supprimée (+) |
 | Fiche sans bloc limites (19/12 soir, `limite_deplacee`) | — | 1er passage : 4 fiches sur 4 avec un bloc limites (+) |
 | Faux doublons sur noms d'institutions et habillage nature.com | — | 4e passage : 0 faux doublon (+) |
+
+## 20/12/2026 · soir (suivi automatique)
+
+| Défaut visé | Correction | Effet mesuré |
+|---|---|---|
+| Erreurs et passages flous des 2 fiches et de la carte Ariane 6 (modèle d'IA : sujet de 2024 présenté comme neuf, 2,5 W et 100 mots/s introuvables, précision attribuée aux mauvaises puces, 96 % présenté comme mesure, jargon ; pastille : taille non confirmée, équipes et revue absentes, « Kim » non présenté, fausse limite ; Ariane 6 : chapô ambigu, 1er report oublié) | 19 corrections de texte dans `corrections_texte.json` (workflow gratuit corriger-cartes) | 23 sur 23 appliquées (run 50661039648) |
+| Badge « En vente » donné à des travaux de recherche (modèle d'IA ce soir ; sonde échographique du rein le 02/12 ; main bionique et électrolyte déjà signalés en propositions) | `corriger_cartes.py` : le champ `type_etude` d'une fiche devient réparable par une entrée `{"table": "advances", "id", "champs": {"type_etude": …}}` (1 ligne) ; `redaction_blocs.py` : le filtre « En vente → Prototype » reconnaît aussi « chercheurs » et « université » (essai sur les 12 fiches « En vente » en base : 2 de plus corrigées, toutes deux à raison, 0 fausse alerte). Branche verif/, vérification verte, aucune ligne de consigne. 4 badges corrigés. | à mesurer sur les 4 prochains passages |
+| Carte Starship : date du 21/12 (base) contre 20/12 (médias), notée ce matin | — | l'agent a ramené la carte au 20/12 à 22h01 (+) |

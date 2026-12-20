@@ -31,6 +31,13 @@
   **20/12 matin : 2e cas** (récurrent, 2 passages sur les 4 derniers) : boucliers thermiques, étude parue en 2025 et
   communiqué de Berkeley Lab du 24/09/2026, repris par Techno-Science le 20/12. La fiche le dit dès le chapô et reste
   à 2★ (acceptable). Au 3e cas : appliquer l'alerte ci-dessus (correction mineure, aucune ligne de consigne).
+  **20/12 soir : 3e cas** (modèle d'IA de Santa Cruz : travaux de juin 2024 et début 2025, repris par Tom's Hardware le
+  20/12 comme une nouveauté). Mais ici la source ne donne **aucune date** : l'alerte « date de plus de 3 mois » n'aurait
+  rien vu, elle n'est donc pas appliquée. L'alerte existante (`etude_ancienne`) s'est déclenchée à tort sur la
+  biographie du journaliste (« writing … since 2021 »). Pas de filtre sûr ; le suivi qualité continue de corriger
+  le texte (il l'a fait ce soir). Idée gratuite, à valider : quand une fiche Technologies repose sur une seule source
+  sans revue ni date d'étude, ajouter « travaux de quelle année ? » à la liste de contrôle du relecteur (une ligne
+  remplacée, pas ajoutée).
 - **nouveau (20/12 matin)** — **Limite de carte À venir qui n'est que l'horaire** : Epsilon S, seule limite « Le
   lancement est prévu le 1er février 2027, entre 03h30 et 08h00 UTC » (déjà vu le 26/11 : Ariane 62, H3). Corrigée en
   texte. Idée gratuite si cela revient : dans `a_venir_blocs.py`, alerte au relecteur pour une limite qui ne contient
@@ -481,7 +488,7 @@
   simple, sans allonger la consigne : que le relecteur retire de l'encadré un chiffre qui ne décrit pas l'étude
   (une ligne à remplacer dans `CONSIGNE_RELECTURE`, pas à ajouter). À valider si le cas revient. **03/12 matin** : les constantes (« 0 K, zéro absolu ») et décomptes de catégories (« 2 voies ») sont maintenant retirés par le programme. **04/12 matin** : 4e cas (« Plus de 4 milliards d'années | Époque des processus à l'origine des premières briques du vivant », fiche Bennu) : le cas revient, la ligne de relecture proposée ci-dessus devient utile (à valider par Maxime).
 
-- **Corriger aussi le badge des fiches déjà publiées** : `corriger_cartes.py` ne change que les textes ;
+- **Fait le 20/12 soir** (badges corrigeables par le suivi qualité ; les deux fiches ci-dessous corrigées en « Prototype ») — **Corriger aussi le badge des fiches déjà publiées** : `corriger_cartes.py` ne change que les textes ;
   les fiches « Batteries : un nouvel électrolyte… -50 °C » (28/11) et « Prothèses : une main bionique… » (26/11) affichent
   « En vente » (vert) alors que ce sont un essai de labo et un essai à domicile. Idée : permettre une entrée
   `{"table": "advances", "champ": "type_etude", …}` dans `corrections_texte.json` (petit ajout au programme, gratuit), ou
