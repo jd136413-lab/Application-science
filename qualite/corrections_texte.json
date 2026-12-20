@@ -4403,5 +4403,216 @@
   "avant": "Le lancement est prévu le 1er février 2027, entre 03h30 et 08h00 UTC.",
   "apres": "Pour ce retour, le deuxième étage a été remplacé par un moteur déjà éprouvé, moins puissant que prévu : la fusée n'atteindra pas tout de suite ses performances visées.",
   "fait": true
+ },
+ {
+  "date": "2026-12-20",
+  "table": "advances",
+  "id": "75a686b3-9499-424d-9b5e-85f182858800",
+  "raison": "Titre plus affirmatif que la source : 96 % n'est qu'une citation du chef d'équipe ; Tom's Hardware (20/12/2026) ; UC Santa Cruz News (24/06/2024 : modèle publié sur arXiv en juin 2024, 13 W sur FPGA) ; arXiv 2406.02528 (49,9 contre 50,7, mieux sur ARC-Challenge et OpenBookQA) ; arXiv 2503.18002 (Loihi 2, février-mars 2025 : environ 2 fois moins d'énergie qu'une carte graphique Jetson, estimations préliminaires ; ni 2,5 W ni 100 mots/s ni 96 % dans les articles)",
+  "avant": "IA : un modèle de langage sans multiplications consomme 96 % en moins",
+  "apres": "IA : un modèle de langage sans multiplications promet 96 % d'énergie en moins",
+  "fait": false
+ },
+ {
+  "date": "2026-12-20",
+  "table": "advances",
+  "id": "75a686b3-9499-424d-9b5e-85f182858800",
+  "raison": "Chapô : travaux de 2024 présentés comme neufs, 96 % présenté comme une mesure, jargon (matricielles, transformeurs, GPU) ; Tom's Hardware (20/12/2026) ; UC Santa Cruz News (24/06/2024 : modèle publié sur arXiv en juin 2024, 13 W sur FPGA) ; arXiv 2406.02528 (49,9 contre 50,7, mieux sur ARC-Challenge et OpenBookQA) ; arXiv 2503.18002 (Loihi 2, février-mars 2025 : environ 2 fois moins d'énergie qu'une carte graphique Jetson, estimations préliminaires ; ni 2,5 W ni 100 mots/s ni 96 % dans les articles)",
+  "avant": "Des chercheurs de l'université de Californie à Santa Cruz ont conçu un modèle de langage sans multiplications matricielles. Sur des puces inspirées du cerveau, il consomme 96 % d'énergie en moins que des transformeurs sur GPU.",
+  "apres": "Des chercheurs de l'université de Californie à Santa Cruz ont conçu, dès 2024, un modèle de langage qui se passe des grandes multiplications de nombres utilisées par les IA. Selon leur chef d'équipe, sur des puces inspirées du cerveau, il dépense plus de 96 % d'énergie en moins que les modèles classiques sur cartes graphiques.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-20",
+  "table": "advances",
+  "id": "75a686b3-9499-424d-9b5e-85f182858800",
+  "raison": "2,5 W introuvable dans les articles des chercheurs ; remplacé par le chiffre publié (13 W sur FPGA, 2024) ; Tom's Hardware (20/12/2026) ; UC Santa Cruz News (24/06/2024 : modèle publié sur arXiv en juin 2024, 13 W sur FPGA) ; arXiv 2406.02528 (49,9 contre 50,7, mieux sur ARC-Challenge et OpenBookQA) ; arXiv 2503.18002 (Loihi 2, février-mars 2025 : environ 2 fois moins d'énergie qu'une carte graphique Jetson, estimations préliminaires ; ni 2,5 W ni 100 mots/s ni 96 % dans les articles)",
+  "avant": "2,5 W",
+  "apres": "13 W",
+  "fait": false
+ },
+ {
+  "date": "2026-12-20",
+  "table": "advances",
+  "id": "75a686b3-9499-424d-9b5e-85f182858800",
+  "raison": "Description du chiffre corrigé ; Tom's Hardware (20/12/2026) ; UC Santa Cruz News (24/06/2024 : modèle publié sur arXiv en juin 2024, 13 W sur FPGA) ; arXiv 2406.02528 (49,9 contre 50,7, mieux sur ARC-Challenge et OpenBookQA) ; arXiv 2503.18002 (Loihi 2, février-mars 2025 : environ 2 fois moins d'énergie qu'une carte graphique Jetson, estimations préliminaires ; ni 2,5 W ni 100 mots/s ni 96 % dans les articles)",
+  "avant": "Puissance annoncée pour faire fonctionner le modèle",
+  "apres": "Puissance du modèle sur une puce programmable en 2024, celle d'une ampoule LED",
+  "fait": false
+ },
+ {
+  "date": "2026-12-20",
+  "table": "advances",
+  "id": "75a686b3-9499-424d-9b5e-85f182858800",
+  "raison": "100 mots par seconde introuvable dans les articles ; remplacé par la vitesse publiée sur Loihi 2 ; Tom's Hardware (20/12/2026) ; UC Santa Cruz News (24/06/2024 : modèle publié sur arXiv en juin 2024, 13 W sur FPGA) ; arXiv 2406.02528 (49,9 contre 50,7, mieux sur ARC-Challenge et OpenBookQA) ; arXiv 2503.18002 (Loihi 2, février-mars 2025 : environ 2 fois moins d'énergie qu'une carte graphique Jetson, estimations préliminaires ; ni 2,5 W ni 100 mots/s ni 96 % dans les articles)",
+  "avant": "100 mots par seconde",
+  "apres": "Environ 60 jetons par seconde",
+  "fait": false
+ },
+ {
+  "date": "2026-12-20",
+  "table": "advances",
+  "id": "75a686b3-9499-424d-9b5e-85f182858800",
+  "raison": "Description du chiffre corrigé ; Tom's Hardware (20/12/2026) ; UC Santa Cruz News (24/06/2024 : modèle publié sur arXiv en juin 2024, 13 W sur FPGA) ; arXiv 2406.02528 (49,9 contre 50,7, mieux sur ARC-Challenge et OpenBookQA) ; arXiv 2503.18002 (Loihi 2, février-mars 2025 : environ 2 fois moins d'énergie qu'une carte graphique Jetson, estimations préliminaires ; ni 2,5 W ni 100 mots/s ni 96 % dans les articles)",
+  "avant": "Vitesse de production annoncée du modèle",
+  "apres": "Vitesse du petit modèle (370 millions de paramètres) sur puces Loihi 2",
+  "fait": false
+ },
+ {
+  "date": "2026-12-20",
+  "table": "advances",
+  "id": "75a686b3-9499-424d-9b5e-85f182858800",
+  "raison": "Question trompeuse (aucun article ne mesure 96 %) ; Tom's Hardware (20/12/2026) ; UC Santa Cruz News (24/06/2024 : modèle publié sur arXiv en juin 2024, 13 W sur FPGA) ; arXiv 2406.02528 (49,9 contre 50,7, mieux sur ARC-Challenge et OpenBookQA) ; arXiv 2503.18002 (Loihi 2, février-mars 2025 : environ 2 fois moins d'énergie qu'une carte graphique Jetson, estimations préliminaires ; ni 2,5 W ni 100 mots/s ni 96 % dans les articles)",
+  "avant": "Comment mesure-t-on une économie d'énergie de 96 % ?",
+  "apres": "Comment les chercheurs ont-ils testé leur modèle ?",
+  "fait": false
+ },
+ {
+  "date": "2026-12-20",
+  "table": "advances",
+  "id": "75a686b3-9499-424d-9b5e-85f182858800",
+  "raison": "Faux : la précision (49,9 % contre 50,7 %) a été mesurée sur GPU, pas sur Loihi 2 ; les deux mesures étaient mélangées ; Tom's Hardware (20/12/2026) ; UC Santa Cruz News (24/06/2024 : modèle publié sur arXiv en juin 2024, 13 W sur FPGA) ; arXiv 2406.02528 (49,9 contre 50,7, mieux sur ARC-Challenge et OpenBookQA) ; arXiv 2503.18002 (Loihi 2, février-mars 2025 : environ 2 fois moins d'énergie qu'une carte graphique Jetson, estimations préliminaires ; ni 2,5 W ni 100 mots/s ni 96 % dans les articles)",
+  "avant": "La mesure compare le modèle sur puces Intel Loihi 2 à des transformeurs sur GPU. Sur six tests standards, sa précision moyenne est de 49,9 %, contre 50,7 % pour les LLM classiques ; il fait même mieux sur deux tests, ARC-Challenge et OpenBookQA.",
+  "apres": "Deux mesures séparées. Précision : sur six tests de questions, leur plus grand modèle obtient 49,9 % de bonnes réponses en moyenne, contre 50,7 % pour un modèle classique de même taille, et fait mieux sur deux tests. Énergie : sur puces Loihi 2 d'Intel, leur petit modèle dépense environ deux fois moins par jeton qu'un modèle classique sur une petite carte graphique, selon une estimation préliminaire de 2025.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-20",
+  "table": "advances",
+  "id": "75a686b3-9499-424d-9b5e-85f182858800",
+  "raison": "Question floue : on ne savait pas d'où venait 96 % ; Tom's Hardware (20/12/2026) ; UC Santa Cruz News (24/06/2024 : modèle publié sur arXiv en juin 2024, 13 W sur FPGA) ; arXiv 2406.02528 (49,9 contre 50,7, mieux sur ARC-Challenge et OpenBookQA) ; arXiv 2503.18002 (Loihi 2, février-mars 2025 : environ 2 fois moins d'énergie qu'une carte graphique Jetson, estimations préliminaires ; ni 2,5 W ni 100 mots/s ni 96 % dans les articles)",
+  "avant": "Par rapport à quoi l'économie est-elle calculée ?",
+  "apres": "D'où vient le chiffre de 96 % ?",
+  "fait": false
+ },
+ {
+  "date": "2026-12-20",
+  "table": "advances",
+  "id": "75a686b3-9499-424d-9b5e-85f182858800",
+  "raison": "Réponse qui ne répondait pas ; jargon (LLM, GPU) ; Tom's Hardware (20/12/2026) ; UC Santa Cruz News (24/06/2024 : modèle publié sur arXiv en juin 2024, 13 W sur FPGA) ; arXiv 2406.02528 (49,9 contre 50,7, mieux sur ARC-Challenge et OpenBookQA) ; arXiv 2503.18002 (Loihi 2, février-mars 2025 : environ 2 fois moins d'énergie qu'une carte graphique Jetson, estimations préliminaires ; ni 2,5 W ni 100 mots/s ni 96 % dans les articles)",
+  "avant": "La référence est un LLM classique sur GPU, qui fait environ une multiplication par paramètre pour chaque jeton produit. Cette cadence de calculs explique l'énergie dépensée.",
+  "apres": "D'une phrase du chef d'équipe, Jason Eshraghian, qui compare à des modèles classiques sur cartes graphiques. Ces modèles font environ une multiplication par paramètre pour chaque jeton : 2,7 milliards pour un modèle de 2,7 milliards de paramètres. Les articles publiés donnent des gains plus modestes.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-20",
+  "table": "advances",
+  "id": "75a686b3-9499-424d-9b5e-85f182858800",
+  "raison": "Vraie limite : sujet ancien (2024-2025) repris par Tom's Hardware, mesures préliminaires ; Tom's Hardware (20/12/2026) ; UC Santa Cruz News (24/06/2024 : modèle publié sur arXiv en juin 2024, 13 W sur FPGA) ; arXiv 2406.02528 (49,9 contre 50,7, mieux sur ARC-Challenge et OpenBookQA) ; arXiv 2503.18002 (Loihi 2, février-mars 2025 : environ 2 fois moins d'énergie qu'une carte graphique Jetson, estimations préliminaires ; ni 2,5 W ni 100 mots/s ni 96 % dans les articles)",
+  "avant": "Le test porte sur des puces Intel Loihi 2 ; les usages sur téléphones et objets connectés restent une suggestion des chercheurs.",
+  "apres": "Ces travaux datent de 2024 et 2025 : Tom's Hardware les reprend en décembre 2026. Les mesures sur Loihi 2 sont des estimations préliminaires, et l'usage sur téléphone reste une piste.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-20",
+  "table": "advances",
+  "id": "58d16a01-633e-4ccc-aed0-e6e7581d2ade",
+  "raison": "Taille non confirmée (« plaquette », traduite « petite assiette » en anglais) ; équipes, revue Nature Food absentes ; New Atlas (19/12) ; communiqué SKKU sur EurekAlert (14/12/2026 : patch FOOD, Wei Gao Caltech, Dong-Hwan Kim SKKU, Nature Food 2026, canaux inspirés des épines de cactus, essais sur boissons, poissons et stades d'altération, aucun taux de réussite donné) ; OMS 04/06/2026 (866 millions de malades, 1,5 million de morts)",
+  "avant": "Une pastille grande comme une plaquette, appelée FOOD, détecte l'altération des aliments au simple contact. Des chercheurs américains et sud-coréens l'ont mise au point.",
+  "apres": "Une petite pastille à capteurs, appelée FOOD, repère au simple contact si un aliment commence à s'abîmer. Elle a été mise au point par les équipes de Wei Gao (Caltech, États-Unis) et de Dong-Hwan Kim (université Sungkyunkwan, Corée du Sud), et décrite dans la revue Nature Food.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-20",
+  "table": "advances",
+  "id": "58d16a01-633e-4ccc-aed0-e6e7581d2ade",
+  "raison": "Question centrée sur un détail (la pompe) ; New Atlas (19/12) ; communiqué SKKU sur EurekAlert (14/12/2026 : patch FOOD, Wei Gao Caltech, Dong-Hwan Kim SKKU, Nature Food 2026, canaux inspirés des épines de cactus, essais sur boissons, poissons et stades d'altération, aucun taux de réussite donné) ; OMS 04/06/2026 (866 millions de malades, 1,5 million de morts)",
+  "avant": "Comment la pastille analyse-t-elle un aliment sans pompe ?",
+  "apres": "Comment la pastille analyse-t-elle un aliment ?",
+  "fait": false
+ },
+ {
+  "date": "2026-12-20",
+  "table": "advances",
+  "id": "58d16a01-633e-4ccc-aed0-e6e7581d2ade",
+  "raison": "Jargon (microfluidique) expliqué ; New Atlas (19/12) ; communiqué SKKU sur EurekAlert (14/12/2026 : patch FOOD, Wei Gao Caltech, Dong-Hwan Kim SKKU, Nature Food 2026, canaux inspirés des épines de cactus, essais sur boissons, poissons et stades d'altération, aucun taux de réussite donné) ; OMS 04/06/2026 (866 millions de malades, 1,5 million de morts)",
+  "avant": "Un système microfluidique prélève de minuscules échantillons de liquide sur la surface des aliments, sans pompe alimentée en électricité.",
+  "apres": "De minuscules canaux, inspirés des épines de cactus, aspirent un peu du liquide présent à la surface de l'aliment, sans pompe.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-20",
+  "table": "advances",
+  "id": "58d16a01-633e-4ccc-aed0-e6e7581d2ade",
+  "raison": "Jargon (apprentissage automatique, profil biochimique) reformulé ; New Atlas (19/12) ; communiqué SKKU sur EurekAlert (14/12/2026 : patch FOOD, Wei Gao Caltech, Dong-Hwan Kim SKKU, Nature Food 2026, canaux inspirés des épines de cactus, essais sur boissons, poissons et stades d'altération, aucun taux de réussite donné) ; OMS 04/06/2026 (866 millions de malades, 1,5 million de morts)",
+  "avant": "Un apprentissage automatique compare ensuite les données au profil biochimique de chaque aliment.",
+  "apres": "Un programme d'intelligence artificielle compare ensuite ces mesures à l'empreinte chimique typique de chaque aliment.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-20",
+  "table": "advances",
+  "id": "58d16a01-633e-4ccc-aed0-e6e7581d2ade",
+  "raison": "« Kim » jamais présenté ; limite qui n'en était pas une, remplacée par les vraies inconnues ; New Atlas (19/12) ; communiqué SKKU sur EurekAlert (14/12/2026 : patch FOOD, Wei Gao Caltech, Dong-Hwan Kim SKKU, Nature Food 2026, canaux inspirés des épines de cactus, essais sur boissons, poissons et stades d'altération, aucun taux de réussite donné) ; OMS 04/06/2026 (866 millions de malades, 1,5 million de morts)",
+  "avant": "Selon Kim, l'usage complet, avec robotique et intelligence artificielle, reste un espoir des auteurs, non une réalité démontrée.",
+  "apres": "Le communiqué ne donne aucun taux de réussite chiffré, et les essais décrits portent sur des boissons et des poissons : l'usage par de vrais inspecteurs n'a pas encore été testé.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-20",
+  "table": "upcoming_events",
+  "id": "4fd3b604-d9e6-46b8-a9ce-c915e9e4ddc5",
+  "raison": "Phrase ambiguë (c'est le lancement, pas le satellite, qui a été repoussé) ; 1er report technique oublié ; date absente ; Clubic (20/12, 11h16 : report pour vents en altitude, nouvelle tentative lundi 21/12 à 21h36 à Kourou = mardi 22/12 à 1h36 à Paris, 3 851 kg, 800 km, séparation 1 h 05) ; CNES (report du 17/12 pour anomalie de l'ensemble de lancement) ; beyondtmrw (5 instruments : imageur de glace et nuages, imageur micro-ondes, diffusiomètre, sondeur par radio-occultation, Argos-4)",
+  "avant": "Ariane 6 doit tenter de lancer le satellite météo européen Metop-SGB1 depuis Kourou, en Guyane. Déjà repoussé à cause de vents en altitude, ce satellite améliore les prévisions utilisées chaque jour en Europe.",
+  "apres": "Ariane 6 doit tenter de lancer le satellite météo européen Metop-SGB1 depuis Kourou, en Guyane, dans la nuit du 21 au 22 décembre. Le lancement a déjà été repoussé deux fois : un problème au sol le 17 décembre, puis des vents trop forts en altitude.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-20",
+  "table": "upcoming_events",
+  "id": "4fd3b604-d9e6-46b8-a9ce-c915e9e4ddc5",
+  "raison": "« Si le ciel le permet » inutile ; Clubic (20/12, 11h16 : report pour vents en altitude, nouvelle tentative lundi 21/12 à 21h36 à Kourou = mardi 22/12 à 1h36 à Paris, 3 851 kg, 800 km, séparation 1 h 05) ; CNES (report du 17/12 pour anomalie de l'ensemble de lancement) ; beyondtmrw (5 instruments : imageur de glace et nuages, imageur micro-ondes, diffusiomètre, sondeur par radio-occultation, Argos-4)",
+  "avant": "Si le ciel le permet, Ariane 6 doit le libérer",
+  "apres": "Ariane 6 doit le libérer",
+  "fait": false
+ },
+ {
+  "date": "2026-12-20",
+  "table": "upcoming_events",
+  "id": "4fd3b604-d9e6-46b8-a9ce-c915e9e4ddc5",
+  "raison": "Instruments précisés (radar = diffusiomètre ; glace dans les nuages oubliée) ; Clubic (20/12, 11h16 : report pour vents en altitude, nouvelle tentative lundi 21/12 à 21h36 à Kourou = mardi 22/12 à 1h36 à Paris, 3 851 kg, 800 km, séparation 1 h 05) ; CNES (report du 17/12 pour anomalie de l'ensemble de lancement) ; beyondtmrw (5 instruments : imageur de glace et nuages, imageur micro-ondes, diffusiomètre, sondeur par radio-occultation, Argos-4)",
+  "avant": "Ses capteurs micro-ondes, surtout, observent à travers les nuages et de nuit. Ils mesureront notamment le vent à la surface des océans, la pluie, la banquise et l'humidité des sols, pour affiner les prévisions.",
+  "apres": "Ses cinq instruments utilisent surtout des micro-ondes, qui traversent les nuages et fonctionnent de nuit. Un radar mesure le vent à la surface des océans et l'humidité des sols ; deux imageurs suivent la pluie, la banquise et la glace dans les nuages.",
+  "fait": false
+ },
+ {
+  "date": "2026-12-20",
+  "table": "advances",
+  "id": "75a686b3-9499-424d-9b5e-85f182858800",
+  "raison": "Badge « En vente » faux : travaux de recherche (essai, labo, preuve de faisabilité)",
+  "champs": {
+   "type_etude": "prototype"
+  },
+  "fait": false
+ },
+ {
+  "date": "2026-12-20",
+  "table": "advances",
+  "id": "57f921a4-c5ea-492e-b171-2d8c7b37e7c6",
+  "raison": "Badge « En vente » faux : travaux de recherche (essai, labo, preuve de faisabilité)",
+  "champs": {
+   "type_etude": "prototype"
+  },
+  "fait": false
+ },
+ {
+  "date": "2026-12-20",
+  "table": "advances",
+  "id": "2db0041d-fe12-44d9-921c-8e79a4939e89",
+  "raison": "Badge « En vente » faux : travaux de recherche (essai, labo, preuve de faisabilité)",
+  "champs": {
+   "type_etude": "prototype"
+  },
+  "fait": false
+ },
+ {
+  "date": "2026-12-20",
+  "table": "advances",
+  "id": "a053cc6d-51ef-4895-bbfa-f623f8b669e2",
+  "raison": "Badge « En vente » faux : travaux de recherche (essai, labo, preuve de faisabilité)",
+  "champs": {
+   "type_etude": "demonstration"
+  },
+  "fait": false
  }
 ]
