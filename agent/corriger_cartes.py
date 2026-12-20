@@ -183,8 +183,10 @@ def corriger_textes() -> int:
     return faites
 
 
+# 20/12 soir (suivi qualité) : badge d'une fiche publiée (« En vente » donné à des travaux de recherche).
 CHAMPS_REPARABLES = {"upcoming_events": ("event_date", "previous_date", "precision", "statut", "statut_raison",
-                                         "pratique", "autres_sources", "lieu")}
+                                         "pratique", "autres_sources", "lieu"),
+                     "advances": ("type_etude",)}
 
 
 # 02/12 (Maxime) : doublons à fusionner. qualite/fusions.json, entrées :
