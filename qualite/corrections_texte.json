@@ -4177,7 +4177,7 @@
   "raison": "Chapô sans la durée de 20 secondes (le cœur de l'info) ; revue absente ; Journal du Geek ; Stanford Report du 16/12 (Nature, 2,5 GJ contre plus de 3 GJ, réacteur conçu pour 100 kg, kilogramme puis 100 kg)",
   "avant": "Des chercheurs de Berkeley et Stanford ont fabriqué du clinker, l'ingrédient principal du ciment, au micro-ondes, au lieu d'une heure dans un four. Le procédé reste au stade du laboratoire.",
   "apres": "Des chercheurs de Berkeley et Stanford ont fabriqué en une vingtaine de secondes du clinker, l'ingrédient principal du ciment, dans un four à micro-ondes, au lieu d'environ une heure dans un four industriel. L'étude est parue fin novembre dans la revue Nature ; le procédé reste au stade du laboratoire.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-20",
@@ -4186,7 +4186,7 @@
   "raison": "Faux et contradictoire (quelques grammes par lot) : le réacteur est conçu pour 100 kg, l'équipe vise d'abord le kilogramme ; Journal du Geek ; Stanford Report du 16/12 (Nature, 2,5 GJ contre plus de 3 GJ, réacteur conçu pour 100 kg, kilogramme puis 100 kg)",
   "avant": "Leur réacteur traite déjà des lots allant jusqu'à 100 kg.",
   "apres": "L'équipe a construit un réacteur conçu pour des lots allant jusqu'à 100 kg : elle vise d'abord le kilogramme, puis une production continue.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-20",
@@ -4195,7 +4195,7 @@
   "raison": "Limite vague, précisée ; Journal du Geek ; Stanford Report du 16/12 (Nature, 2,5 GJ contre plus de 3 GJ, réacteur conçu pour 100 kg, kilogramme puis 100 kg)",
   "avant": "Les gains supposent béton recyclé et électricité renouvelable.",
   "apres": "La baisse de 90 % du CO2 suppose du béton recyclé et de l'électricité renouvelable : avec du calcaire neuf, le CO2 que libère le calcaire en cuisant reste entier.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-20",
@@ -4204,7 +4204,7 @@
   "raison": "Jargon (« mix électrique ») et conditionnel de la source ; Journal du Geek ; Stanford Report du 16/12 (Nature, 2,5 GJ contre plus de 3 GJ, réacteur conçu pour 100 kg, kilogramme puis 100 kg)",
   "avant": "Avec le mix électrique américain, les émissions restent",
   "apres": "Avec l'électricité moyenne des États-Unis, en partie produite au charbon et au gaz, les émissions resteraient",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-20",
@@ -4213,7 +4213,7 @@
   "raison": "Chiffre précisé ; Journal du Geek ; Stanford Report du 16/12 (Nature, 2,5 GJ contre plus de 3 GJ, réacteur conçu pour 100 kg, kilogramme puis 100 kg)",
   "avant": "Économie par tonne de clinker, face au four classique",
   "apres": "Énergie par tonne de clinker : 2,5 gigajoules, contre plus de 3 dans un four classique",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-20",
@@ -4222,7 +4222,7 @@
   "raison": "Titre faux : ce ne sont pas les lunettes qui affichent l'avatar, c'est l'interlocuteur qui le voit ; et ce n'est pas un hologramme 3D ; UploadVR ; Android Central du 16/12 (mise à jour v131, accès anticipé, États-Unis seulement, appels WhatsApp)",
   "avant": "Gadgets : des lunettes Meta affichent un avatar hologramme en appel vidéo",
   "apres": "Gadgets : avec les lunettes Meta, un avatar vidéo réaliste remplace le porteur en appel",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-20",
@@ -4231,7 +4231,7 @@
   "raison": "Chapô faux (ce n'est pas le porteur qui voit l'avatar) et affirmation de Meta non attribuée ; UploadVR ; Android Central du 16/12 (mise à jour v131, accès anticipé, États-Unis seulement, appels WhatsApp)",
   "avant": "Les lunettes Meta Ray-Ban Display affichent désormais un avatar vidéo réaliste de leur porteur pendant les appels WhatsApp, en accès anticipé aux États-Unis. C'est la première étape concrète vers les avatars réalistes que Meta étudie depuis plus de sept ans.",
   "apres": "Avec les lunettes Meta Ray-Ban Display, la personne appelée sur WhatsApp voit désormais, à la place du porteur, un avatar vidéo réaliste fabriqué par IA. La fonction, baptisée « Hologram », est en accès anticipé aux États-Unis. Selon Meta, c'est la première étape concrète vers les avatars réalistes qu'elle étudie depuis plus de sept ans.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-20",
@@ -4240,7 +4240,7 @@
   "raison": "Jargon (« modèle de diffusion ») ; calcul fait sur serveur (puce H100, « Private Processing ») ; UploadVR ; Android Central du 16/12 (mise à jour v131, accès anticipé, États-Unis seulement, appels WhatsApp)",
   "avant": "Un modèle de diffusion produit la vidéo en continu à partir de trois entrées : la voix, les mouvements de tête et des extraits filmés.",
   "apres": "Une IA génératrice de vidéo, sur les serveurs de Meta, fabrique l'image en continu à partir de trois entrées : la voix, les mouvements de tête et 11 courts extraits filmés lors de l'installation.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-20",
@@ -4249,7 +4249,7 @@
   "raison": "Phrase ambiguë ; UploadVR ; Android Central du 16/12 (mise à jour v131, accès anticipé, États-Unis seulement, appels WhatsApp)",
   "avant": "celle de son interlocuteur quand il écoute.",
   "apres": "celle de son interlocuteur le fait réagir quand il écoute.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-20",
@@ -4258,7 +4258,7 @@
   "raison": "Jargon (« capteur inertiel », « réseau dédié ») ; UploadVR ; Android Central du 16/12 (mise à jour v131, accès anticipé, États-Unis seulement, appels WhatsApp)",
   "avant": "Les mouvements de tête viennent du capteur inertiel des lunettes ; un réseau dédié retire les mouvements physiques, comme la marche.",
   "apres": "Les mouvements de tête viennent du capteur de mouvement des lunettes ; une seconde IA y sépare les gestes de la conversation (hocher la tête…) des mouvements du corps, comme la marche.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-20",
@@ -4267,7 +4267,7 @@
   "raison": "Limite unique complétée par une vraie inconnue (expressions devinées par la voix) ; UploadVR ; Android Central du 16/12 (mise à jour v131, accès anticipé, États-Unis seulement, appels WhatsApp)",
   "avant": "Ce n'est pas encore un hologramme en 3D complet : la version actuelle produit une vidéo 2D du porteur.",
   "apres": "Ce n'est pas un hologramme en 3D : la version actuelle produit une vidéo 2D, en buste. Sans caméra tournée vers le visage, les expressions sont devinées à partir de la voix, pas copiées sur le vrai visage.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-20",
@@ -4276,7 +4276,7 @@
   "raison": "Chapô flou (« en Californie » ; équipe absente) ; date de présentation ajoutée ; Techno-Science ; communiqué de Berkeley Lab du 24/09/2026 (Illinois, NASA, Advanced Light Source, 900 °C, plus de 3 000 °F, matériaux d'Artemis I) ; Universe Today (1 650 °C)",
   "avant": "Étude parue en 2025 : des chercheurs ont observé de l'intérieur, en Californie, comment des boucliers spatiaux se dégradent sous la chaleur. Chez deux matériaux testés, la dégradation forme soit des cavités, soit un réseau de canaux.",
   "apres": "Des chercheurs de l'université de l'Illinois et de la NASA ont vu, aux rayons X et en 3D, l'intérieur de matériaux de bouclier thermique pendant qu'ils chauffaient. Selon le matériau, la chaleur creuse des cavités séparées ou un réseau de canaux reliés. L'étude est parue en 2025 et a été présentée par le laboratoire de Berkeley en septembre 2026.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-20",
@@ -4285,7 +4285,7 @@
   "raison": "Précision ; Techno-Science ; communiqué de Berkeley Lab du 24/09/2026 (Illinois, NASA, Advanced Light Source, 900 °C, plus de 3 000 °F, matériaux d'Artemis I) ; Universe Today (1 650 °C)",
   "avant": "Protections testées, à l'arrière des véhicules",
   "apres": "Matériaux testés, utilisés à l'arrière des capsules spatiales",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-20",
@@ -4294,7 +4294,7 @@
   "raison": "Principe de l'ablation absent : la fiche est incompréhensible sans lui ; Techno-Science ; communiqué de Berkeley Lab du 24/09/2026 (Illinois, NASA, Advanced Light Source, 900 °C, plus de 3 000 °F, matériaux d'Artemis I) ; Universe Today (1 650 °C)",
   "avant": "Dans le SLA-561V, le liège se décompose et laisse des cavités.",
   "apres": "Ces boucliers sont faits pour se consumer peu à peu : en sacrifiant leurs couches extérieures, ils évacuent une partie de la chaleur (on parle d'ablation). Dans le SLA-561V, le liège se décompose et laisse des cavités.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-20",
@@ -4303,7 +4303,7 @@
   "raison": "Clarté ; Techno-Science ; communiqué de Berkeley Lab du 24/09/2026 (Illinois, NASA, Advanced Light Source, 900 °C, plus de 3 000 °F, matériaux d'Artemis I) ; Universe Today (1 650 °C)",
   "avant": "Dans le SLA-220, la matière au silicone forme",
   "apres": "Dans le SLA-220, la matière à base de silicone, proche du caoutchouc, forme",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-20",
@@ -4312,7 +4312,7 @@
   "raison": "Lieu et instrument précisés, micromètre expliqué, rôle de l'IA clarifié ; Techno-Science ; communiqué de Berkeley Lab du 24/09/2026 (Illinois, NASA, Advanced Light Source, 900 °C, plus de 3 000 °F, matériaux d'Artemis I) ; Universe Today (1 650 °C)",
   "avant": "Des rayons X, selon un principe comparable à celui d'un scanner médical, permettent de voir l'intérieur avec des détails de quelques micromètres. Une IA entraînée sur des scans plus détaillés a amélioré les images prises pendant le chauffage.",
   "apres": "Les chercheurs ont utilisé les rayons X très puissants de l'Advanced Light Source, à Berkeley (Californie), comme un scanner médical, mais avec des détails de quelques micromètres (millièmes de millimètre). Pour suivre le chauffage, il fallait des images rapides, donc floues : une IA entraînée sur des scans détaillés, pris avant et après, les a rendues plus nettes.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-20",
@@ -4321,7 +4321,7 @@
   "raison": "Précision : ce sont des matériaux des boucliers qui ont été examinés ; Techno-Science ; communiqué de Berkeley Lab du 24/09/2026 (Illinois, NASA, Advanced Light Source, 900 °C, plus de 3 000 °F, matériaux d'Artemis I) ; Universe Today (1 650 °C)",
   "avant": "La technique a aussi servi à examiner le bouclier d'Orion après Artemis I, dont la dégradation ne correspondait pas aux prévisions.",
   "apres": "La même technique a aussi servi à examiner des matériaux des boucliers d'Artemis I (la capsule Orion), dont l'usure n'avait pas suivi les prévisions des calculs.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-20",
@@ -4330,7 +4330,7 @@
   "raison": "Limite qui décrivait la méthode ; remplacée par une vraie limite chiffrée ; Techno-Science ; communiqué de Berkeley Lab du 24/09/2026 (Illinois, NASA, Advanced Light Source, 900 °C, plus de 3 000 °F, matériaux d'Artemis I) ; Universe Today (1 650 °C)",
   "avant": "Les échantillons étaient petits, et les images rapides étaient moins précises avant l'amélioration par IA.",
   "apres": "Les petits échantillons n'ont été chauffés qu'à 900 °C, le début de la décomposition, loin des plus de 1 600 °C d'une vraie rentrée.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-20",
@@ -4339,7 +4339,7 @@
   "raison": "Chapô sans le nom du problème, la date ni l'absence de relecture ; Techno-Science ; xenospectrum (Sutherland, 925 modules, 176 218 lignes, preuve Lean différente du manuscrit, non relue) ; Unite.AI (modèle interne non publié, manuscrit du 14/12)",
   "avant": "Une intelligence artificielle d'OpenAI a présenté une démonstration d'un problème ouvert depuis 1993, doté d'un million de dollars. Sa version informatique a passé les vérifications effectuées, selon le mathématicien Andrew Sutherland, du MIT.",
   "apres": "Le 14 décembre, OpenAI a publié une démonstration de la conjecture de Beal, un problème ouvert depuis 1993 et doté d'un million de dollars, écrite par un de ses modèles d'IA non public. Une version informatique de la preuve a passé toutes les vérifications, selon le mathématicien Andrew Sutherland, du MIT. Le manuscrit n'a pas encore été relu par d'autres mathématiciens.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-20",
@@ -4348,7 +4348,7 @@
   "raison": "Clarté : exemple et lien avec Fermat (donnés par la source) ; Techno-Science ; xenospectrum (Sutherland, 925 modules, 176 218 lignes, preuve Lean différente du manuscrit, non relue) ; Unite.AI (modèle interne non publié, manuscrit du 14/12)",
   "avant": "Elle porte sur l'équation Aˣ + Bʸ = Cᶻ, où les exposants valent au moins trois. Elle affirme que toute solution a ses trois bases divisibles par un même nombre premier.",
   "apres": "Elle porte sur l'équation Aˣ + Bʸ = Cᶻ, avec des nombres entiers positifs et des exposants x, y et z d'au moins 3. Elle affirme que toute solution a ses trois bases divisibles par un même nombre premier, comme 2³ + 2³ = 2⁴ (8 + 8 = 16), où tout est divisible par 2. C'est une extension du dernier théorème de Fermat, démontré dans les années 1990, où les trois exposants sont égaux.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-20",
@@ -4357,7 +4357,7 @@
   "raison": "Nuance essentielle absente : la preuve vérifiée n'est pas celle du manuscrit ; Techno-Science ; xenospectrum (Sutherland, 925 modules, 176 218 lignes, preuve Lean différente du manuscrit, non relue) ; Unite.AI (modèle interne non publié, manuscrit du 14/12)",
   "avant": "OpenAI a fourni une démonstration écrite en Lean, langage qui contrôle la validité logique des raisonnements.",
   "apres": "OpenAI a fourni une démonstration écrite en Lean, un langage où l'ordinateur contrôle chaque étape du raisonnement. Attention : cette version suit un raisonnement différent de celui du manuscrit.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-20",
@@ -4366,7 +4366,7 @@
   "raison": "Date sans intérêt remplacée par une info utile de la source ; Techno-Science ; xenospectrum (Sutherland, 925 modules, 176 218 lignes, preuve Lean différente du manuscrit, non relue) ; Unite.AI (modèle interne non publié, manuscrit du 14/12)",
   "avant": "Aucune attribution n'a été annoncée au 17 décembre 2026.",
   "apres": "Le prix est financé par Andrew Beal et géré par la Société américaine de mathématiques.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-20",
@@ -4375,7 +4375,7 @@
   "raison": "Limite précisée (ce qui n'est pas vérifié) ; Techno-Science ; xenospectrum (Sutherland, 925 modules, 176 218 lignes, preuve Lean différente du manuscrit, non relue) ; Unite.AI (modèle interne non publié, manuscrit du 14/12)",
   "avant": "On ne sait pas encore si la communauté mathématique acceptera cette démonstration, condition exigée pour le prix.",
   "apres": "Le manuscrit, avec son raisonnement cas par cas, n'est pas couvert par la vérification informatique ni relu par des mathématiciens indépendants : on ne sait pas encore s'il sera accepté.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-20",
@@ -4384,7 +4384,7 @@
   "raison": "Précision (charge d'essai de 400 kg, 20 réflecteurs) ; Launch Library ; space-connect.jp (charge de 400 kg à 20 réflecteurs laser, orbite de 500 km, Epsilon S = version améliorée d'Epsilon, échec d'Epsilon-6 en 2022, explosions du 2e étage en 2023 et 2024) ; Nation Thailand (1er février, 12h30-17h heure du Japon)",
   "avant": "Ce vol de démonstration emporte un satellite passif, recouvert de miroirs réfléchissant la lumière laser. On le suit depuis le sol en lui envoyant des tirs laser, ce qui permet de mesurer précisément son orbite.",
   "apres": "Ce vol de démonstration emporte une charge d'essai d'environ 400 kg, équipée de 20 réflecteurs laser, à placer vers 500 km d'altitude. Depuis le sol, on lui envoie des tirs laser dont l'écho permet de mesurer précisément son orbite, et donc les performances de la fusée.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-20",
@@ -4393,7 +4393,7 @@
   "raison": "Faux : Epsilon S succède à Epsilon (qui avait elle-même remplacé la M-V) ; la réponse ne disait pas pourquoi ce vol compte ; Launch Library ; space-connect.jp (charge de 400 kg à 20 réflecteurs laser, orbite de 500 km, Epsilon S = version améliorée d'Epsilon, échec d'Epsilon-6 en 2022, explosions du 2e étage en 2023 et 2024) ; Nation Thailand (1er février, 12h30-17h heure du Japon)",
   "avant": "Elle succède à la M-V, plus grande et plus coûteuse, retirée en 2006.",
   "apres": "C'est une version améliorée de la fusée Epsilon, qui n'a plus volé depuis l'échec d'Epsilon-6 en octobre 2022 ; la mise au point a aussi connu deux explosions de son deuxième étage lors d'essais au sol, en 2023 et 2024.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-20",
@@ -4402,6 +4402,6 @@
   "raison": "Info pratique présentée comme une limite ; remplacée par une vraie limite ; Launch Library ; space-connect.jp (charge de 400 kg à 20 réflecteurs laser, orbite de 500 km, Epsilon S = version améliorée d'Epsilon, échec d'Epsilon-6 en 2022, explosions du 2e étage en 2023 et 2024) ; Nation Thailand (1er février, 12h30-17h heure du Japon)",
   "avant": "Le lancement est prévu le 1er février 2027, entre 03h30 et 08h00 UTC.",
   "apres": "Pour ce retour, le deuxième étage a été remplacé par un moteur déjà éprouvé, moins puissant que prévu : la fusée n'atteindra pas tout de suite ses performances visées.",
-  "fait": false
+  "fait": true
  }
 ]
