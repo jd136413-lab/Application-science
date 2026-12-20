@@ -11,7 +11,6 @@ import '../navigation.dart';
 import '../reglages.dart';
 import '../widgets.dart';
 import 'ecran_tableau.dart';
-import 'elements.dart';
 import 'habitude.dart';
 import 'journal.dart';
 import 'nova.dart';
@@ -21,8 +20,6 @@ import 'tableau_periodique.dart';
 void ouvrirParcours(BuildContext context) =>
     Navigator.of(context).push(MaterialPageRoute(builder: (_) => const EcranParcours()));
 
-void ouvrirTableau(BuildContext context) =>
-    Navigator.of(context).push(MaterialPageRoute(builder: (_) => const EcranTableau()));
 
 /// Humeur de Nova selon la série : endormie tant qu'aujourd'hui ne compte pas, fière les jours de palier.
 HumeurNova humeurPour(EtatSerie s) {
@@ -334,7 +331,7 @@ class _EcranParcoursState extends State<EcranParcours> {
   Widget _carteTableau(BuildContext context) {
     final p = palette(context);
     final t = habitude.tableau;
-    final proche = t.prochainProche(cleJour(journal.maintenant()));
+    final prochain = texteProchain(t);
     return Material(
       color: p.carte,
       borderRadius: BorderRadius.circular(22),
@@ -349,14 +346,6 @@ class _EcranParcoursState extends State<EcranParcours> {
                 child: Text(tr('Tableau périodique des découvertes'),
                     style: police(policeTitres, taille: 18, graisse: FontWeight.w800, couleur: p.texte)),
               ),
-              if (t.fusionsPossibles().isNotEmpty && t.joursAvantFusion(cleJour(journal.maintenant())) == 0)
-                Container(
-                  margin: const EdgeInsets.only(left: 6),
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                  decoration: BoxDecoration(color: bleuNova, borderRadius: BorderRadius.circular(10)),
-                  child: Text(tr('Fusion prête'),
-                      style: police(policeTexte, taille: 11, graisse: FontWeight.w800, couleur: Colors.white)),
-                ),
               Icon(Icons.chevron_right_rounded, color: p.texteDiscret),
             ]),
             const SizedBox(height: 12),
@@ -367,15 +356,13 @@ class _EcranParcoursState extends State<EcranParcours> {
                   style: police(policeTitres, taille: 24, graisse: FontWeight.w800, couleur: p.texte)),
               const SizedBox(width: 8),
               Expanded(
-                child: Text(
-                    trv('{d} éléments découverts sur 118 · {m} maîtrisés',
-                        {'d': '${t.nombreDecouverts}', 'm': '${t.nombreMaitrises}'}),
+                child: Text(trv('{n} éléments sur 118', {'n': '${t.nombreGagnes}'}),
                     style: police(policeTexte, taille: 13, couleur: p.texteDiscret)),
               ),
             ]),
-            if (proche != null) ...[
+            if (prochain != null) ...[
               const SizedBox(height: 6),
-              Text(texteProchain(proche), style: police(policeTexte, taille: 13, graisse: FontWeight.w600, couleur: p.texte)),
+              Text(prochain, style: police(policeTexte, taille: 13, graisse: FontWeight.w600, couleur: p.texte)),
             ],
           ]),
         ),
@@ -404,7 +391,7 @@ class _EcranParcoursState extends State<EcranParcours> {
         );
     final cases = [
       chiffre(Icons.menu_book_rounded, const Color(0xFF12A37F), journal.total('lecture'), tr('fiches lues')),
-      chiffre(Icons.check_circle_rounded, const Color(0xFF12A37F), journal.total('trois_fini'), tr('« 3 du jour » terminées')),
+      chiffre(Icons.ios_share_rounded, const Color(0xFF12A37F), journal.total('partage'), tr('découvertes partagées')),
       chiffre(Icons.straighten_rounded, bleuNova, journal.total('jeu_chiffre'), tr('Juste Chiffre joués')),
       chiffre(Icons.quiz_rounded, roseNova, journal.total('quiz_jour'), tr('quiz « Ce jour-là »')),
     ];
@@ -423,21 +410,6 @@ class _EcranParcoursState extends State<EcranParcours> {
     );
   }
 }
-
-/// Ce qu'il reste à faire pour le prochain élément : « encore 7 fiches », « fusion dans 3 jours ».
-String texteReste((ElementChimique, Voie, int) proche) {
-  final (_, voie, reste) = proche;
-  return switch (voie) {
-    Voie.lecture => reste <= 1 ? tr('à la prochaine fiche lue') : tr('encore {n} fiches', n: reste),
-    Voie.noble => tr('encore {n} jours actifs', n: reste),
-    Voie.rare => tr('encore {n} éclats', n: reste),
-    Voie.fusion => reste <= 0 ? tr('Fusion prête') : tr('fusion dans {n} jours', n: reste),
-  };
-}
-
-/// « Prochain : Bore · à la prochaine fiche lue » (Mon parcours).
-String texteProchain((ElementChimique, Voie, int) proche) =>
-    '${trv('Prochain : {nom}', {'nom': proche.$1.nom})} · ${texteReste(proche)}';
 
 /// En-tête commun des écrans de fidélité : bouton retour rond + titre.
 class EnTeteEcran extends StatelessWidget {

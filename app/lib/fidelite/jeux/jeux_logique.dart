@@ -1,11 +1,11 @@
 // Le jeu du jour (maquettes 124 et 132, choix de Maxime du 18/12/2026) : la logique, sans écran.
 //
-// Deux jeux, au même endroit (rubrique « Le jeu du jour » de l'accueil) :
+// Deux jeux, au même endroit (écran « Le jeu du jour », ouvert par la manette de l'en-tête de l'accueil) :
 //  - « Le Juste Chiffre » : une question d'estimation par jour (style « make an educated guess »),
-//    la même pour tout le monde. On répond avec une réglette ; des points sur 100 selon l'écart.
-//    + « Entraînement » : 3 questions de plus par jour, hors classement.
-//  - « Ce jour-là » : un quiz à 4 choix sur un anniversaire de la science (la date du jour),
-//    avec une question bonus quand il y en a une deuxième.
+//    la même pour tout le monde. On répond avec une réglette élargie (on peut viser bien plus petit
+//    ou bien plus grand que la réponse) ; des points sur 100 selon l'écart.
+//  - « Ce jour-là » : un quiz à 4 choix sur un anniversaire de la science (la date du jour).
+// Une seule question par jour et par jeu (demande de Maxime du 20/12 : plus d'entraînement ni de bonus).
 //
 // Tout est sur le téléphone : questions dans app/assets/jeux/*.json, résultats dans
 // shared_preferences. Rien n'est envoyé, rien n'est payé.
@@ -37,7 +37,7 @@ class QuestionChiffre {
   final int difficulte; // 1 facile, 2 moyen, 3 difficile
   final Map<String, TexteChiffre> textes;
   final String? source;
-  const QuestionChiffre({
+  QuestionChiffre({
     required this.id,
     required this.reponse,
     required this.min,
@@ -85,38 +85,51 @@ class QuestionChiffre {
     }
   }
 
+  /// Unité en français (sert à reconnaître les années, les pourcentages et les degrés Celsius).
+  String get _uniteFr => (textes['fr'] ?? textes.values.first).unite.trim();
+
+  /// Question dont la réponse est une année (« En quelle année… ? »).
+  bool get annee => !log && decimales == 0 && min >= 1000 && max <= 2100 && _uniteFr.isEmpty;
+
+  /// L'écart se mesure par rapport à la plage plausible (années, températures, valeurs négatives),
+  /// et non en « nombre de fois » (qui n'a pas de sens pour 1900 contre 1910, ou -2 °C contre 15 °C).
+  bool get ecartSurPlage => annee || min < 0 || reponse <= 0;
+
+  /// La réglette élargie (calculée une fois).
+  late final EchelleReglette echelle = EchelleReglette.pour(this);
+
+  /// Bornes de la réglette élargie (bien au-delà des bornes du fichier).
+  double get borneBasse => echelle.valeurA(0);
+  double get borneHaute => echelle.valeurA(1);
+
   /// Position de départ du curseur : le milieu, sauf si la réponse est tout près du milieu
   /// (on ne donne pas la réponse à qui valide sans bouger).
   double get positionDepart {
     final r = positionDe(reponse);
-    if ((r - 0.5).abs() >= 0.12) return 0.5;
-    return r < 0.5 ? 0.72 : 0.28;
+    if ((r - 0.5).abs() >= 0.1) return 0.5;
+    return r < 0.5 ? 0.7 : 0.3;
   }
 
-  /// Valeur de la réglette à la position [t] (0 = min, 1 = max).
-  double valeurA(double t) {
-    t = t.clamp(0.0, 1.0);
-    return log ? min * math.pow(max / min, t) : min + (max - min) * t;
-  }
+  /// Valeur de la réglette à la position [t] (0 = tout à gauche, 1 = tout à droite).
+  double valeurA(double t) => echelle.valeurA(t);
 
   /// Position (0 à 1) d'une valeur sur la réglette.
-  double positionDe(double v) {
-    if (log) {
-      if (v <= min) return 0;
-      return (math.log(v / min) / math.log(max / min)).clamp(0.0, 1.0);
-    }
-    return ((v - min) / (max - min)).clamp(0.0, 1.0);
-  }
+  double positionDe(double v) => echelle.positionDe(v);
 
   /// Valeur « ronde » proche de [v] pour l'affichage pendant qu'on fait glisser la réglette :
-  /// 2 chiffres significatifs sur une réglette logarithmique (380 000, 1,2 million),
-  /// un pas régulier sur une réglette linéaire (8 850 m, 71 %).
+  /// 2 chiffres significatifs sur une réglette logarithmique et dans les zones extrêmes
+  /// (380 000, 1,2 million, 0,0034), un pas régulier dans la zone plausible d'une réglette
+  /// linéaire (8 850 m, 71 %), l'année entière pour une année.
   double arrondir(double v) {
-    if (v <= 0) return 0;
-    if (log) {
-      final pas = math.pow(10, (math.log(v) / math.ln10).floor() - 1).toDouble();
+    if (annee) return v.roundToDouble();
+    if (v == 0) return 0;
+    if (log || v > max || v < min) {
+      final a = v.abs();
+      final pas = math.pow(10, (math.log(a) / math.ln10).floor() - 1).toDouble();
+      // Les décimales du fichier servent de pas minimal, sauf pour les toutes petites valeurs
+      // (zone extrême à gauche d'une réglette logarithmique : 0,0034 ne doit pas devenir 0).
       final pasMin = math.pow(10, -decimales).toDouble();
-      final p = math.max(pas, pasMin);
+      final p = a >= pasMin * 10 ? math.max(pas, pasMin) : pas;
       return (v / p).round() * p;
     }
     final brut = (max - min) / 200;
@@ -124,7 +137,156 @@ class QuestionChiffre {
     p = math.max(p, math.pow(10, -decimales).toDouble());
     return ((v / p).round() * p).clamp(min, max);
   }
+
+  /// Décimales à montrer pour [v] : celles du fichier, ou plus pour les toutes petites valeurs.
+  int decimalesPour(double v, {int auMoins = 0}) => math.max(math.max(decimales, auMoins), decimalesUtiles(v));
+
+  /// [v] écrit avec son unité (« 384 400 km », « 0,0034 km », « -273,15 °C ») ; une année sans
+  /// séparateur des milliers (« 1969 », pas « 1 969 »).
+  String ecrire(double v, String langue, {int auMoins = 0}) =>
+      annee ? '${v.round()}' : ecrireAvecUnite(v, texte(langue).unite, langue, decimales: decimalesPour(v, auMoins: auMoins));
+
+  /// [v] en grand, coupé en (nombre, mot) : (« 1,2 », « million ») ; une année entière.
+  (String, String) ecrireEnGrand(double v, String langue, {int auMoins = 0}) =>
+      annee ? ('${v.round()}', '') : ecrireGrand(v, langue, decimales: decimalesPour(v, auMoins: auMoins));
 }
+
+/// Décimales qu'il faut pour montrer 2 chiffres significatifs d'un nombre plus petit que 1 (0 sinon).
+int decimalesUtiles(double v) {
+  final a = v.abs();
+  if (a == 0 || a >= 1) return 0;
+  return (1 - (math.log(a) / math.ln10).floor()).clamp(0, 9);
+}
+
+/// La réglette élargie du Juste Chiffre (20/12/2026, demande de Maxime : « pouvoir mettre une valeur
+/// bien plus dans les extrêmes »).
+///
+/// La piste a 3 zones :
+///  - au milieu (68 % de la largeur) : la zone plausible, entre les bornes du fichier ; elle se
+///    règle finement, exactement comme avant ;
+///  - à gauche et à droite (16 % chacune) : les zones extrêmes, qui vont beaucoup plus loin
+///    (÷ 1 000 et × 1 000 pour les ordres de grandeur, jusqu'à 0, jusqu'au zéro absolu…) ; le
+///    curseur y accélère en douceur (au raccord, même vitesse qu'au milieu ; au bout, très vite).
+/// On calcule dans « l'espace de la réglette » u : u = log10(valeur) pour une réglette
+/// logarithmique, u = valeur sinon.
+class EchelleReglette {
+  final bool log;
+  /// Zone plausible [a, b] (en u) et longueur des zones extrêmes à gauche et à droite (en u).
+  final double a, b, extG, extD;
+  /// Largeur des zones extrêmes sur la piste (0 = pas de zone).
+  final double largG, largD;
+  /// Accélération dans chaque zone extrême (0 = vitesse constante).
+  late final double _cG = _courbure(extG, _vitesse * largG), _cD = _courbure(extD, _vitesse * largD);
+
+  static const double largeurZone = 0.16;
+
+  EchelleReglette._(this.log, this.a, this.b, this.extG, this.extD, this.largG, this.largD);
+
+  /// Zones extrêmes de largeur [largeurZone] ; plus étroites si elles vont moins loin que ce que la
+  /// zone plausible parcourrait sur la même largeur (on continue alors simplement à la même vitesse).
+  factory EchelleReglette.zones(bool log, double a, double b, double extG, double extD) {
+    extG = math.max(0, extG);
+    extD = math.max(0, extD);
+    final pente = (b - a) / (1 - 2 * largeurZone); // u par unité de piste, si les deux zones sont pleines
+    double larg(double e) => e <= 0 ? 0 : math.min(largeurZone, e / pente);
+    return EchelleReglette._(log, a, b, extG, extD, larg(extG), larg(extD));
+  }
+
+  /// Les règles d'élargissement, selon la sorte de question.
+  factory EchelleReglette.pour(QuestionChiffre q) {
+    if (q.log) {
+      // Ordres de grandeur : 3 de plus de chaque côté (÷ 1 000 et × 1 000).
+      return EchelleReglette.zones(true, _log10(q.min), _log10(q.max), 3, 3);
+    }
+    final etendue = q.max - q.min;
+    if (q.annee) {
+      // Années : jusqu'à 1 000 ans plus tôt, et jusqu'en 2030 (plage raisonnable).
+      return EchelleReglette.zones(false, q.min, q.max, 1000, math.max(0, 2030 - q.max));
+    }
+    final unite = q._uniteFr;
+    if (unite == '%') {
+      // Pourcentages : de 0 à 100 %, pas au-delà.
+      return EchelleReglette.zones(false, q.min, q.max, q.min, 100 - q.max);
+    }
+    if (unite == '°C') {
+      // Températures : jusqu'au zéro absolu (impossible d'aller plus bas), et 1 000 fois l'étendue au-dessus.
+      return EchelleReglette.zones(false, q.min, q.max, q.min - (-273.15), 1000 * etendue);
+    }
+    if (q.min >= 0) {
+      // Quantités positives (longueurs, durées, masses…) : jusqu'à 0, et jusqu'à 1 000 fois la borne haute.
+      return EchelleReglette.zones(false, q.min, q.max, q.min, q.max * 999);
+    }
+    return EchelleReglette.zones(false, q.min, q.max, 1000 * etendue, 1000 * etendue);
+  }
+
+  double get _vitesse => (b - a) / (1 - largG - largD);
+
+  /// Courbure c telle que la zone extrême, partie à la vitesse [m] (u par largeur de zone),
+  /// arrive exactement au bout [e] : m (e^c - 1) / c = e. Trouvée par dichotomie.
+  static double _courbure(double e, double m) {
+    if (e <= 0 || m <= 0) return 0;
+    final r = e / m;
+    if ((r - 1).abs() < 1e-6) return 0;
+    double f(double c) => c.abs() < 1e-9 ? 1 : (math.exp(c) - 1) / c;
+    var lo = r > 1 ? 0.0 : -60.0, hi = r > 1 ? 60.0 : 0.0;
+    for (var i = 0; i < 80; i++) {
+      final mil = (lo + hi) / 2;
+      if (f(mil) < r) {
+        lo = mil;
+      } else {
+        hi = mil;
+      }
+    }
+    return (lo + hi) / 2;
+  }
+
+  /// Distance parcourue dans une zone extrême à la fraction [x] (0 à 1) de sa largeur.
+  static double _avance(double x, double m, double c) => c.abs() < 1e-9 ? m * x : m * (math.exp(c * x) - 1) / c;
+
+  /// Fraction de la largeur de zone pour une distance [d] (inverse de _avance).
+  static double _recul(double d, double m, double c) =>
+      c.abs() < 1e-9 ? d / m : math.log(math.max(1e-12, 1 + c * d / m)) / c;
+
+  /// u à la position t.
+  double uA(double t) {
+    t = t.clamp(0.0, 1.0);
+    // Les deux bouts tombent exactement sur les bornes (0 doit rester 0, pas 0,00000000000003).
+    if (t == 0) return a - extG;
+    if (t == 1) return b + extD;
+    if (largG > 0 && t < largG) return a - _avance((largG - t) / largG, _vitesse * largG, _cG);
+    if (largD > 0 && t > 1 - largD) return b + _avance((t - (1 - largD)) / largD, _vitesse * largD, _cD);
+    return a + _vitesse * (t - largG);
+  }
+
+  /// Position d'un u.
+  double positionU(double u) {
+    if (u < a) {
+      if (largG <= 0) return 0;
+      return (largG - largG * _recul(math.min(a - u, extG), _vitesse * largG, _cG)).clamp(0.0, 1.0);
+    }
+    if (u > b) {
+      if (largD <= 0) return 1;
+      return (1 - largD + largD * _recul(math.min(u - b, extD), _vitesse * largD, _cD)).clamp(0.0, 1.0);
+    }
+    return (largG + (u - a) / _vitesse).clamp(0.0, 1.0);
+  }
+
+  double valeurA(double t) {
+    final u = uA(t);
+    return log ? math.pow(10, u).toDouble() : u;
+  }
+
+  double positionDe(double v) {
+    if (log) return v <= 0 ? 0 : positionU(_log10(v));
+    return positionU(v);
+  }
+
+  /// Début et fin de la zone plausible sur la piste.
+  double get debutPlausible => largG;
+  double get finPlausible => 1 - largD;
+}
+
+double _log10(double x) => math.log(x) / math.ln10;
 
 /// Textes d'une question du quiz « Ce jour-là » dans une langue.
 class TexteQuiz {
@@ -177,7 +339,7 @@ class QuestionQuiz {
 /// l'écran affiche alors un message gentil, rien ne plante.
 class DonneesJeux {
   final List<QuestionChiffre> chiffres;
-  final Map<String, List<QuestionQuiz>> jours; // "12-19" -> questions (a, puis b)
+  final Map<String, List<QuestionQuiz>> jours; // "12-19" -> questions (a, puis b : une par an)
   DonneesJeux(this.chiffres, this.jours);
 
   static const fichierChiffres = 'assets/jeux/juste_chiffre.json';
@@ -244,29 +406,17 @@ class DonneesJeux {
 
   QuestionChiffre? chiffreDuJour(DateTime d) => chiffreDuNumero(numeroJour(d));
 
-  /// Les 3 questions d'entraînement du jour : les questions des jours passés, en remontant,
-  /// sans celle du jour ni celles déjà jouées ([deja]). Si tout a été joué : on en reprend.
-  List<QuestionChiffre> entrainementDuJour(DateTime d, Set<String> deja, {int combien = 3}) {
-    final j = numeroJour(d);
-    final duJour = chiffreDuNumero(j)?.id;
-    final res = <QuestionChiffre>[];
-    final pris = <String>{if (duJour != null) duJour};
-    for (final strict in const [true, false]) {
-      for (var k = 1; k <= chiffres.length && res.length < combien; k++) {
-        final q = chiffreDuNumero(j - k);
-        if (q == null || pris.contains(q.id) || (strict && deja.contains(q.id))) continue;
-        pris.add(q.id);
-        res.add(q);
-      }
-    }
-    return res;
-  }
-
   /// Clé du quiz « Ce jour-là » : "12-19".
   static String cleQuiz(DateTime d) => '${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
 
-  /// Questions « Ce jour-là » du jour : la première, puis la bonus (vide s'il n'y en a pas).
-  List<QuestionQuiz> quizDuJour(DateTime d) => jours[cleQuiz(d)] ?? const [];
+  /// LA question « Ce jour-là » du jour (null s'il n'y en a pas pour cette date). Quand le fichier en
+  /// propose deux pour une date (a, b), on prend l'une une année, l'autre l'année suivante : une seule
+  /// question par jour (demande de Maxime du 20/12).
+  QuestionQuiz? quizDuJour(DateTime d) {
+    final l = jours[cleQuiz(d)];
+    if (l == null || l.isEmpty) return null;
+    return l[d.year % l.length];
+  }
 }
 
 /// Hachage FNV-1a sur 32 bits, écrit pour donner le même résultat sur Android et sur le web
@@ -303,22 +453,42 @@ double ecartLog(double proposition, double reponse) {
   return (math.log(proposition / reponse) / math.ln10).abs();
 }
 
+/// Écart d'une proposition rapporté à la plage plausible de la question (bornes du fichier) :
+/// 0 = pile, 0,1 = un dixième de la plage (ex. 18 ans pour une plage 1820-2000).
+double ecartPlage(QuestionChiffre q, double proposition) => (proposition - q.reponse).abs() / (q.max - q.min);
+
 /// Points sur 100, formule douce (en cloche « large » : on gagne toujours quelque chose si on
 /// a le bon ordre de grandeur) : points = 100 / (1 + (écart / s)²), arrondi.
-/// - réglette logarithmique, s = 0,4 : pile 100 · 25 % d'écart ≈ 94 · 2 fois ≈ 64 ·
-///   3 fois ≈ 41 · 10 fois ≈ 14 · 100 fois ≈ 4.
+/// - réglette logarithmique, écart en ordres de grandeur, s = 0,4 : pile 100 · 25 % d'écart ≈ 94 ·
+///   2 fois ≈ 64 · 3 fois ≈ 41 · 10 fois ≈ 14 · 100 fois ≈ 4 · 1 000 fois (zone extrême) ≈ 2.
 /// - réglette linéaire (pourcentages, altitudes…), s = 0,15, plus exigeante car l'ordre de
-///   grandeur est déjà donné : 10 % d'écart ≈ 91 · 25 % ≈ 57 · 50 % ≈ 23.
+///   grandeur est déjà donné : 10 % d'écart ≈ 91 · 25 % ≈ 57 · 50 % ≈ 23 · 10 fois ≈ 2.
+/// - années, températures et valeurs négatives : écart rapporté à la plage plausible, s = 0,1 :
+///   5 % de la plage ≈ 80 · 10 % ≈ 50 · 30 % ≈ 10 (1910 au lieu de 1900 sur 1820-2000 ≈ 76).
 int pointsPour(QuestionChiffre q, double proposition) {
-  final e = ecartLog(proposition, q.reponse);
-  final s = q.log ? 0.4 : 0.15;
+  final double e, s;
+  if (q.ecartSurPlage) {
+    e = ecartPlage(q, proposition);
+    s = 0.1;
+  } else {
+    e = ecartLog(proposition, q.reponse);
+    s = q.log ? 0.4 : 0.15;
+  }
   return (100 / (1 + (e / s) * (e / s))).round().clamp(0, 100);
 }
 
 /// Sens et taille de l'écart, pour la phrase sous le score.
-/// ('pile', 0) · ('plus', 12) = 12 % de plus · ('moins', 12) · ('grand', 3.0) = 3 fois trop grand · ('petit', 3.0)
-(String, double) ecart(double proposition, double reponse) {
-  if (reponse <= 0) return ('pile', 0);
+/// ('pile', 0) · ('plus', 12) = 12 % de plus · ('moins', 12) · ('grand', 3.0) = 3 fois trop grand ·
+/// ('petit', 3.0) · années : ('tard', 12) = 12 ans trop tard · ('tot', 12) ·
+/// températures et valeurs négatives : ('dessus', 5) = 5 (°C) au-dessus · ('dessous', 5).
+(String, double) ecartPour(QuestionChiffre q, double proposition) {
+  final reponse = q.reponse;
+  if (q.ecartSurPlage) {
+    final d = proposition - reponse;
+    if (d.abs() < (q.annee ? 0.5 : 0.005 * (q.max - q.min))) return ('pile', 0);
+    if (q.annee) return (d > 0 ? 'tard' : 'tot', d.abs().roundToDouble());
+    return (d > 0 ? 'dessus' : 'dessous', d.abs());
+  }
   final r = proposition / reponse;
   if ((r - 1).abs() < 0.01) return ('pile', 0);
   if (r >= 1.5) return ('grand', r);
@@ -338,7 +508,7 @@ String ecrireNombre(double v, String langue, {int decimales = 0}) {
   final fr = langue == 'fr';
   final neg = v < 0;
   v = v.abs();
-  var texte = v.toStringAsFixed(decimales.clamp(0, 6));
+  var texte = v.toStringAsFixed(decimales.clamp(0, 9));
   if (texte.contains('.')) texte = texte.replaceFirst(RegExp(r'\.?0+$'), '');
   final parties = texte.split('.');
   final entier = parties[0];
@@ -357,7 +527,9 @@ String ecrireNombre(double v, String langue, {int decimales = 0}) {
   final fr = langue == 'fr';
   final a = v.abs();
   String court(double x) => ecrireNombre(x, langue, decimales: x < 10 ? 2 : (x < 100 ? 1 : 0));
-  if (a < 1e6) return (ecrireNombre(v, langue, decimales: a < 1 ? math.max(decimales, 2) : decimales), '');
+  if (a < 1e6) {
+    return (ecrireNombre(v, langue, decimales: a < 1 ? math.max(math.max(decimales, 2), decimalesUtiles(a)) : decimales), '');
+  }
   if (a < 1e9) {
     final x = v / 1e6;
     return (court(x), fr ? (x.abs() >= 2 ? 'millions' : 'million') : 'million');
@@ -368,11 +540,17 @@ String ecrireNombre(double v, String langue, {int decimales = 0}) {
   }
   if (fr) {
     if (a < 1e15) return (ecrireNombre(v / 1e9, langue), 'milliards');
-    final x = v / 1e15;
-    return (court(x), x.abs() >= 2 ? 'millions de milliards' : 'million de milliards');
+    if (a < 1e18) {
+      final x = v / 1e15;
+      return (court(x), x.abs() >= 2 ? 'millions de milliards' : 'million de milliards');
+    }
+    final x = v / 1e18;
+    return (x.abs() < 1000 ? court(x) : ecrireNombre(x, langue), x.abs() >= 2 ? 'milliards de milliards' : 'milliard de milliards');
   }
   if (a < 1e15) return (court(v / 1e12), 'trillion');
-  return (court(v / 1e15), 'quadrillion');
+  if (a < 1e18) return (court(v / 1e15), 'quadrillion');
+  final x = v / 1e18;
+  return (x.abs() < 1000 ? court(x) : ecrireNombre(x, langue), 'quintillion');
 }
 
 /// Nombre complet avec son unité : « 384 400 km », « 1,2 million de km », « 71 % », « 16 billion transistors ».
@@ -431,11 +609,8 @@ class MemoireJeux extends ChangeNotifier {
 
   /// jour (2026-12-19) -> partie du jour
   final Map<String, PartieChiffre> chiffre = {};
-  /// jour -> parties d'entraînement de ce jour-là
-  final Map<String, List<PartieChiffre>> entrainement = {};
-  /// jour -> réponse au quiz (et à la question bonus)
+  /// jour -> réponse au quiz
   final Map<String, ReponseQuiz> quiz = {};
-  final Map<String, ReponseQuiz> bonus = {};
 
   DonneesJeux? donnees;
   bool _charge = false;
@@ -461,16 +636,9 @@ class MemoireJeux extends ChangeNotifier {
           final x = PartieChiffre.depuis(e.value);
           if (x != null) chiffre[e.key] = x;
         }
-        for (final e in (j['entr'] as Map<String, dynamic>? ?? const {}).entries) {
-          entrainement[e.key] = [for (final x in e.value as List) PartieChiffre.depuis(x)].whereType<PartieChiffre>().toList();
-        }
         for (final e in (j['quiz'] as Map<String, dynamic>? ?? const {}).entries) {
           final x = ReponseQuiz.depuis(e.value);
           if (x != null) quiz[e.key] = x;
-        }
-        for (final e in (j['bonus'] as Map<String, dynamic>? ?? const {}).entries) {
-          final x = ReponseQuiz.depuis(e.value);
-          if (x != null) bonus[e.key] = x;
         }
       }
     } catch (_) {
@@ -490,18 +658,14 @@ class MemoireJeux extends ChangeNotifier {
     }
 
     tronquer(chiffre);
-    tronquer(entrainement);
     tronquer(quiz);
-    tronquer(bonus);
     try {
       final p = await SharedPreferences.getInstance();
       await p.setString(
           _cle,
           jsonEncode({
             'chiffre': {for (final e in chiffre.entries) e.key: e.value.versJson()},
-            'entr': {for (final e in entrainement.entries) e.key: [for (final x in e.value) x.versJson()]},
             'quiz': {for (final e in quiz.entries) e.key: e.value.versJson()},
-            'bonus': {for (final e in bonus.entries) e.key: e.value.versJson()},
           }));
     } catch (_) {}
   }
@@ -526,34 +690,7 @@ class MemoireJeux extends ChangeNotifier {
     return pts;
   }
 
-  /// Les 3 questions d'entraînement d'aujourd'hui (fixes pour la journée).
-  List<QuestionChiffre> get questionsEntrainement {
-    final d = donnees;
-    if (d == null) return const [];
-    final auj = aujourdhui;
-    final deja = <String>{
-      for (final e in chiffre.entries)
-        if (e.key != auj) e.value.id,
-      for (final e in entrainement.entries)
-        if (e.key != auj) ...e.value.map((x) => x.id),
-    };
-    return d.entrainementDuJour(maintenant(), deja);
-  }
-
-  List<PartieChiffre> get entrainementDuJour => entrainement[aujourdhui] ?? const [];
-
-  int jouerEntrainement(QuestionChiffre q, double proposition) {
-    final l = entrainement.putIfAbsent(aujourdhui, () => []);
-    final deja = l.where((x) => x.id == q.id).firstOrNull;
-    if (deja != null) return deja.points;
-    final pts = pointsPour(q, proposition);
-    l.add(PartieChiffre(q.id, proposition, pts));
-    notifyListeners();
-    _sauver();
-    return pts;
-  }
-
-  /// Statistiques du Juste Chiffre (questions du jour seulement, pas l'entraînement).
+  /// Statistiques du Juste Chiffre.
   StatsJeux get statsChiffre {
     final l = chiffre.values.toList();
     if (l.isEmpty) return const StatsJeux();
@@ -565,20 +702,22 @@ class MemoireJeux extends ChangeNotifier {
     );
   }
 
+  /// Un jeu du jour reste à jouer (point rose sur la manette de l'en-tête de l'accueil).
+  bool get resteAJouer =>
+      charge && ((chiffreDuJour != null && partieDuJour == null) || (quizDuJour != null && reponseDuJour == null));
+
   // ---------------------------------------------- Ce jour-là
 
-  List<QuestionQuiz> get quizDuJour => donnees?.quizDuJour(maintenant()) ?? const [];
+  QuestionQuiz? get quizDuJour => donnees?.quizDuJour(maintenant());
   ReponseQuiz? get reponseDuJour => quiz[aujourdhui];
-  ReponseQuiz? get reponseBonus => bonus[aujourdhui];
 
-  /// Répond au quiz du jour ([estBonus] : la deuxième question). Une seule réponse par question.
-  bool repondreQuiz(QuestionQuiz q, int choix, String langue, {bool estBonus = false}) {
-    final m = estBonus ? bonus : quiz;
-    final deja = m[aujourdhui];
+  /// Répond au quiz du jour. Une seule réponse par jour.
+  bool repondreQuiz(QuestionQuiz q, int choix, String langue) {
+    final deja = quiz[aujourdhui];
     if (deja != null) return deja.juste;
     final juste = choix == q.texte(langue).bonne;
-    m[aujourdhui] = ReponseQuiz(q.id, choix, juste);
-    if (!estBonus) journal.noter('quiz_jour', detail: juste ? 'juste' : 'faux');
+    quiz[aujourdhui] = ReponseQuiz(q.id, choix, juste);
+    journal.noter('quiz_jour', detail: juste ? 'juste' : 'faux');
     notifyListeners();
     _sauver();
     return juste;
@@ -607,9 +746,7 @@ class MemoireJeux extends ChangeNotifier {
   @visibleForTesting
   void vider() {
     chiffre.clear();
-    entrainement.clear();
     quiz.clear();
-    bonus.clear();
     _enCours = null;
     donnees = null;
     _charge = false;

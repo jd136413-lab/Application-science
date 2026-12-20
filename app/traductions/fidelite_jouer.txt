@@ -1,0 +1,1934 @@
+# Traductions de l’onglet « Jouer », du jeu de vocabulaire « Mots en vrac » et du tableau périodique
+# version 2 (atomes et légendaires), 20/12/2026. Même format que interface.txt.
+
+@ Jouer
+en Play
+es Jugar
+pt Jogar
+de Spielen
+it Gioca
+nl Spelen
+pl Graj
+ru Играть
+uk Грати
+tr Oyna
+ar العب
+hi खेलें
+bn খেলুন
+ur کھیلیں
+zh 游戏
+ja 遊ぶ
+ko 플레이
+id Main
+vi Chơi
+
+@ Chaque partie fait avancer ton tableau périodique.
+en Every game moves your periodic table forward.
+es Cada partida hace avanzar tu tabla periódica.
+pt Cada partida faz avançar sua tabela periódica.
+de Jedes Spiel bringt dein Periodensystem voran.
+it Ogni partita fa avanzare la tua tavola periodica.
+nl Elk spel brengt je periodiek systeem verder.
+pl Każda gra przybliża cię do pełnego układu okresowego.
+ru Каждая игра продвигает твою таблицу Менделеева.
+uk Кожна гра просуває твою таблицю Менделєєва.
+tr Her oyun periyodik tablonu ilerletir.
+ar كل لعبة تُقدّم جدولك الدوري.
+hi हर खेल तुम्हारी आवर्त सारणी को आगे बढ़ाता है।
+bn প্রতিটি খেলা তোমার পর্যায় সারণিকে এগিয়ে নেয়।
+ur ہر کھیل تمہاری دوری جدول کو آگے بڑھاتا ہے۔
+zh 每局游戏都会推进你的元素周期表。
+ja 遊ぶたびに周期表が進みます。
+ko 게임을 할 때마다 주기율표가 채워져요.
+id Setiap permainan memajukan tabel periodikmu.
+vi Mỗi lượt chơi giúp bảng tuần hoàn của bạn tiến thêm.
+
+@ Les jeux du jour
+en Today's games
+es Los juegos del día
+pt Os jogos do dia
+de Die Spiele des Tages
+it I giochi del giorno
+nl De spellen van vandaag
+pl Gry dnia
+ru Игры дня
+uk Ігри дня
+tr Günün oyunları
+ar ألعاب اليوم
+hi आज के खेल
+bn আজকের খেলা
+ur آج کے کھیل
+zh 今日游戏
+ja 今日のゲーム
+ko 오늘의 게임
+id Permainan hari ini
+vi Trò chơi hôm nay
+
+@ Nouveaux dans {temps}
+en New in {temps}
+es Nuevos en {temps}
+pt Novos em {temps}
+de Neue in {temps}
+it Nuovi tra {temps}
+nl Nieuwe over {temps}
+pl Nowe za {temps}
+ru Новые через {temps}
+uk Нові через {temps}
+tr {temps} sonra yenileri
+ar جديدة بعد {temps}
+hi {temps} में नए
+bn {temps} পরে নতুন
+ur {temps} میں نئے
+zh {temps}后更新
+ja あと{temps}で新しいゲーム
+ko {temps} 후 새 게임
+id Baru dalam {temps}
+vi Mới sau {temps}
+
+@ Estime un nombre de la science
+en Estimate a number from science
+es Estima un número de la ciencia
+pt Estime um número da ciência
+de Schätze eine Zahl aus der Wissenschaft
+it Stima un numero della scienza
+nl Schat een getal uit de wetenschap
+pl Oszacuj liczbę z nauki
+ru Угадай число из науки
+uk Вгадай число з науки
+tr Bilimden bir sayıyı tahmin et
+ar قدّر رقمًا من العلوم
+hi विज्ञान की एक संख्या का अनुमान लगाओ
+bn বিজ্ঞানের একটি সংখ্যা আন্দাজ করো
+ur سائنس کا ایک عدد اندازہ لگاؤ
+zh 估算一个科学数字
+ja 科学の数字を当てよう
+ko 과학 속 숫자를 맞혀 보세요
+id Tebak angka dari sains
+vi Ước lượng một con số khoa học
+
+@ Une question d’histoire des sciences
+en A question on the history of science
+es Una pregunta de historia de la ciencia
+pt Uma pergunta de história da ciência
+de Eine Frage zur Wissenschaftsgeschichte
+it Una domanda di storia della scienza
+nl Een vraag over wetenschapsgeschiedenis
+pl Pytanie z historii nauki
+ru Вопрос по истории науки
+uk Питання з історії науки
+tr Bilim tarihinden bir soru
+ar سؤال عن تاريخ العلوم
+hi विज्ञान के इतिहास का एक सवाल
+bn বিজ্ঞানের ইতিহাসের একটি প্রশ্ন
+ur سائنس کی تاریخ کا ایک سوال
+zh 一道科学史问题
+ja 科学史のクイズ
+ko 과학사 문제 하나
+id Satu pertanyaan sejarah sains
+vi Một câu hỏi lịch sử khoa học
+
+@ Raté cette fois
+en Missed this time
+es Esta vez no
+pt Não foi desta vez
+de Diesmal daneben
+it Sbagliato stavolta
+nl Deze keer mis
+pl Tym razem pudło
+ru В этот раз мимо
+uk Цього разу мимо
+tr Bu sefer olmadı
+ar لم تُصب هذه المرة
+hi इस बार चूक गए
+bn এবার হলো না
+ur اس بار چوک گئے
+zh 这次没答对
+ja 今回は不正解
+ko 이번엔 아쉬워요
+id Kali ini meleset
+vi Lần này chưa đúng
+
+@ {n} points
+en {n} points
+es {n} puntos
+pt {n} pontos
+de {n} Punkte
+it {n} punti
+nl {n} punten
+pl {n} pkt
+ru {n} очков
+uk {n} балів
+tr {n} puan
+ar {n} نقطة
+hi {n} अंक
+bn {n} পয়েন্ট
+ur {n} پوائنٹس
+zh {n} 分
+ja {n}点
+ko {n}점
+id {n} poin
+vi {n} điểm
+
+@ Ta collection
+en Your collection
+es Tu colección
+pt Sua coleção
+de Deine Sammlung
+it La tua collezione
+nl Je verzameling
+pl Twoja kolekcja
+ru Твоя коллекция
+uk Твоя колекція
+tr Koleksiyonun
+ar مجموعتك
+hi तुम्हारा संग्रह
+bn তোমার সংগ্রহ
+ur تمہارا مجموعہ
+zh 你的收藏
+ja コレクション
+ko 내 컬렉션
+id Koleksimu
+vi Bộ sưu tập của bạn
+
+@ Mots en vrac
+en Word Jumble
+es Palabras sueltas
+pt Palavras soltas
+de Wortsalat
+it Parole in libertà
+nl Woordenmix
+pl Słowny miks
+ru Слова вразброс
+uk Слова врозсип
+tr Karışık kelimeler
+ar كلمات مبعثرة
+hi शब्दों का मेला
+bn এলোমেলো শব্দ
+ur بکھرے الفاظ
+zh 词语大乱斗
+ja ことばパズル
+ko 낱말 퍼즐
+id Kata acak
+vi Từ ngữ xáo trộn
+
+@ Retrouve les mots appris dans tes fiches
+en Find the words you learned in your articles
+es Encuentra las palabras aprendidas en tus fichas
+pt Encontre as palavras aprendidas nas suas fichas
+de Finde die Wörter aus deinen Artikeln
+it Ritrova le parole imparate nelle schede
+nl Vind de woorden uit je artikelen
+pl Odnajdź słowa poznane w artykułach
+ru Вспомни слова из прочитанных статей
+uk Згадай слова з прочитаних статей
+tr Okuduklarından öğrendiğin kelimeleri bul
+ar اعثر على الكلمات التي تعلمتها في بطاقاتك
+hi अपने लेखों में सीखे शब्द पहचानो
+bn তোমার পড়া লেখায় শেখা শব্দ খুঁজে নাও
+ur اپنے مضامین میں سیکھے الفاظ پہچانو
+zh 找回你在文章中学到的词
+ja 記事で覚えた言葉を当てよう
+ko 기사에서 배운 낱말을 찾아보세요
+id Temukan kata yang kamu pelajari dari artikel
+vi Tìm lại những từ đã học trong bài đọc
+
+@ {m} maîtrisés sur {n}
+en {m} of {n} mastered
+es {m} dominadas de {n}
+pt {m} dominadas de {n}
+de {m} von {n} gemeistert
+it {m} su {n} padroneggiate
+nl {m} van {n} beheerst
+pl {m} z {n} opanowanych
+ru {m} из {n} освоено
+uk {m} з {n} опановано
+tr {n} kelimeden {m} tanesi öğrenildi
+ar {m} من {n} متقنة
+hi {n} में से {m} पक्के
+bn {n}টির মধ্যে {m}টি আয়ত্তে
+ur {n} میں سے {m} پکے
+zh 已掌握 {m}/{n}
+ja {n}語中{m}語マスター
+ko {n}개 중 {m}개 마스터
+id {m} dari {n} dikuasai
+vi Đã thuộc {m}/{n}
+
+@ Jouer une partie
+en Play a game
+es Jugar una partida
+pt Jogar uma partida
+de Eine Runde spielen
+it Gioca una partita
+nl Speel een potje
+pl Zagraj
+ru Сыграть
+uk Зіграти
+tr Bir oyun oyna
+ar العب جولة
+hi एक खेल खेलें
+bn একটি খেলা খেলুন
+ur ایک کھیل کھیلیں
+zh 来一局
+ja 1回遊ぶ
+ko 한 판 하기
+id Main satu ronde
+vi Chơi một ván
+
+@ Nouvelle partie
+en New game
+es Nueva partida
+pt Nova partida
+de Neue Runde
+it Nuova partita
+nl Nieuw potje
+pl Nowa gra
+ru Новая игра
+uk Нова гра
+tr Yeni oyun
+ar جولة جديدة
+hi नया खेल
+bn নতুন খেলা
+ur نیا کھیل
+zh 新一局
+ja 新しいゲーム
+ko 새 게임
+id Ronde baru
+vi Ván mới
+
+@ Record
+en Best
+es Récord
+pt Recorde
+de Rekord
+it Record
+nl Record
+pl Rekord
+ru Рекорд
+uk Рекорд
+tr Rekor
+ar الرقم القياسي
+hi रिकॉर्ड
+bn রেকর্ড
+ur ریکارڈ
+zh 最佳
+ja 最高
+ko 최고 기록
+id Rekor
+vi Kỷ lục
+
+@ {n} parties
+en {n} games
+es {n} partidas
+pt {n} partidas
+de {n} Runden
+it {n} partite
+nl {n} potjes
+pl gry: {n}
+ru игр: {n}
+uk ігор: {n}
+tr {n} oyun
+ar {n} جولات
+hi {n} खेल
+bn {n}টি খেলা
+ur {n} کھیل
+zh {n} 局
+ja {n}回
+ko {n}판
+id {n} ronde
+vi {n} ván
+
+@ Mes mots ({n})
+en My words ({n})
+es Mis palabras ({n})
+pt Minhas palavras ({n})
+de Meine Wörter ({n})
+it Le mie parole ({n})
+nl Mijn woorden ({n})
+pl Moje słowa ({n})
+ru Мои слова ({n})
+uk Мої слова ({n})
+tr Kelimelerim ({n})
+ar كلماتي ({n})
+hi मेरे शब्द ({n})
+bn আমার শব্দ ({n})
+ur میرے الفاظ ({n})
+zh 我的词语（{n}）
+ja 私の言葉（{n}）
+ko 내 낱말 ({n})
+id Kataku ({n})
+vi Từ của tôi ({n})
+
+@ Mes mots
+en My words
+es Mis palabras
+pt Minhas palavras
+de Meine Wörter
+it Le mie parole
+nl Mijn woorden
+pl Moje słowa
+ru Мои слова
+uk Мої слова
+tr Kelimelerim
+ar كلماتي
+hi मेरे शब्द
+bn আমার শব্দ
+ur میرے الفاظ
+zh 我的词语
+ja 私の言葉
+ko 내 낱말
+id Kataku
+vi Từ của tôi
+
+@ Exploit
+en Feat
+es Hazaña
+pt Façanha
+de Meisterstück
+it Impresa
+nl Prestatie
+pl Wyczyn
+ru Подвиг
+uk Подвиг
+tr Başarı
+ar إنجاز
+hi कारनामा
+bn কীর্তি
+ur کارنامہ
+zh 成就
+ja 偉業
+ko 업적
+id Prestasi
+vi Kỳ tích
+
+@ exploit
+en feat
+es hazaña
+pt façanha
+de Meisterstück
+it impresa
+nl prestatie
+pl wyczyn
+ru подвиг
+uk подвиг
+tr başarı
+ar إنجاز
+hi कारनामा
+bn কীর্তি
+ur کارنامہ
+zh 成就
+ja 偉業
+ko 업적
+id prestasi
+vi kỳ tích
+
+@ Quel mot correspond ?
+en Which word matches?
+es ¿Qué palabra corresponde?
+pt Qual palavra corresponde?
+de Welches Wort passt?
+it Quale parola corrisponde?
+nl Welk woord past?
+pl Które słowo pasuje?
+ru Какое слово подходит?
+uk Яке слово підходить?
+tr Hangi kelime uyuyor?
+ar ما الكلمة المناسبة؟
+hi कौन-सा शब्द मेल खाता है?
+bn কোন শব্দটি মেলে?
+ur کون سا لفظ میل کھاتا ہے؟
+zh 哪个词对应？
+ja どの言葉？
+ko 어떤 낱말일까요?
+id Kata mana yang cocok?
+vi Từ nào phù hợp?
+
+@ Que veut dire ce mot ?
+en What does this word mean?
+es ¿Qué significa esta palabra?
+pt O que significa esta palavra?
+de Was bedeutet dieses Wort?
+it Che cosa significa questa parola?
+nl Wat betekent dit woord?
+pl Co znaczy to słowo?
+ru Что значит это слово?
+uk Що означає це слово?
+tr Bu kelime ne anlama geliyor?
+ar ماذا تعني هذه الكلمة؟
+hi इस शब्द का क्या मतलब है?
+bn এই শব্দের মানে কী?
+ur اس لفظ کا مطلب کیا ہے؟
+zh 这个词是什么意思？
+ja この言葉の意味は？
+ko 이 낱말의 뜻은?
+id Apa arti kata ini?
+vi Từ này nghĩa là gì?
+
+@ {n} d’affilée !
+en {n} in a row!
+es ¡{n} seguidas!
+pt {n} seguidas!
+de {n} in Folge!
+it {n} di fila!
+nl {n} op rij!
+pl {n} z rzędu!
+ru {n} подряд!
+uk {n} поспіль!
+tr Üst üste {n}!
+ar {n} على التوالي!
+hi लगातार {n}!
+bn পরপর {n}টি!
+ur لگاتار {n}!
+zh 连对 {n} 题！
+ja {n}問連続！
+ko {n}연속!
+id {n} berturut-turut!
+vi {n} câu liên tiếp!
+
+@ Bien vu !
+en Well spotted!
+es ¡Bien visto!
+pt Boa!
+de Gut erkannt!
+it Ben visto!
+nl Goed gezien!
+pl Brawo!
+ru В точку!
+uk Влучно!
+tr Bildin!
+ar أحسنت!
+hi बढ़िया!
+bn দারুণ!
+ur بہت خوب!
+zh 答对了！
+ja 正解！
+ko 정답!
+id Tepat!
+vi Chính xác!
+
+@ Ce mot reviendra bientôt.
+en This word will come back soon.
+es Esta palabra volverá pronto.
+pt Esta palavra voltará em breve.
+de Dieses Wort kommt bald wieder.
+it Questa parola tornerà presto.
+nl Dit woord komt snel terug.
+pl To słowo wkrótce wróci.
+ru Это слово скоро вернётся.
+uk Це слово скоро повернеться.
+tr Bu kelime yakında tekrar gelecek.
+ar ستعود هذه الكلمة قريبًا.
+hi यह शब्द जल्द फिर आएगा।
+bn এই শব্দটি শিগগিরই আবার আসবে।
+ur یہ لفظ جلد دوبارہ آئے گا۔
+zh 这个词很快会再出现。
+ja この言葉はまたすぐ出ます。
+ko 이 낱말은 곧 다시 나와요.
+id Kata ini akan segera muncul lagi.
+vi Từ này sẽ sớm quay lại.
+
+@ Suivante
+en Next
+es Siguiente
+pt Próxima
+de Weiter
+it Avanti
+nl Volgende
+pl Dalej
+ru Дальше
+uk Далі
+tr Sonraki
+ar التالي
+hi अगला
+bn পরেরটি
+ur اگلا
+zh 下一题
+ja 次へ
+ko 다음
+id Berikutnya
+vi Tiếp theo
+
+@ Voir mon score
+en See my score
+es Ver mi puntuación
+pt Ver minha pontuação
+de Mein Ergebnis
+it Vedi il punteggio
+nl Bekijk mijn score
+pl Zobacz wynik
+ru Мой результат
+uk Мій результат
+tr Skorumu gör
+ar عرض نتيجتي
+hi मेरा स्कोर देखें
+bn আমার স্কোর দেখুন
+ur میرا اسکور دیکھیں
+zh 查看得分
+ja スコアを見る
+ko 점수 보기
+id Lihat skorku
+vi Xem điểm
+
+@ Sans-faute !
+en Perfect score!
+es ¡Sin fallos!
+pt Sem erros!
+de Fehlerfrei!
+it Percorso netto!
+nl Foutloos!
+pl Bezbłędnie!
+ru Без ошибок!
+uk Без помилок!
+tr Hatasız!
+ar بلا أخطاء!
+hi एक भी गलती नहीं!
+bn একটিও ভুল নেই!
+ur ایک بھی غلطی نہیں!
+zh 全对！
+ja 全問正解！
+ko 만점!
+id Sempurna!
+vi Không sai câu nào!
+
+@ Presque parfait !
+en Almost perfect!
+es ¡Casi perfecto!
+pt Quase perfeito!
+de Fast perfekt!
+it Quasi perfetto!
+nl Bijna perfect!
+pl Prawie idealnie!
+ru Почти идеально!
+uk Майже ідеально!
+tr Neredeyse mükemmel!
+ar شبه مثالي!
+hi लगभग परफ़ेक्ट!
+bn প্রায় নিখুঁত!
+ur تقریباً بہترین!
+zh 几乎完美！
+ja ほぼ完璧！
+ko 거의 완벽해요!
+id Hampir sempurna!
+vi Gần như hoàn hảo!
+
+@ Bien joué !
+en Well played!
+es ¡Bien jugado!
+pt Mandou bem!
+de Gut gespielt!
+it Ben giocato!
+nl Goed gespeeld!
+pl Dobra robota!
+ru Хорошая игра!
+uk Гарна гра!
+tr İyi oyun!
+ar لعب جيد!
+hi अच्छा खेले!
+bn ভালো খেলেছ!
+ur اچھا کھیلے!
+zh 玩得好！
+ja よくできました！
+ko 잘했어요!
+id Main bagus!
+vi Chơi tốt lắm!
+
+@ Les mots ratés reviendront à la prochaine partie.
+en Missed words will come back next game.
+es Las palabras falladas volverán en la próxima partida.
+pt As palavras erradas voltarão na próxima partida.
+de Verpasste Wörter kommen in der nächsten Runde wieder.
+it Le parole sbagliate torneranno nella prossima partita.
+nl Gemiste woorden komen in het volgende potje terug.
+pl Błędne słowa wrócą w następnej grze.
+ru Пропущенные слова вернутся в следующей игре.
+uk Пропущені слова повернуться в наступній грі.
+tr Bilemediğin kelimeler bir sonraki oyunda yine gelecek.
+ar ستعود الكلمات الخاطئة في الجولة القادمة.
+hi छूटे शब्द अगले खेल में फिर आएंगे।
+bn ভুল হওয়া শব্দগুলো পরের খেলায় আবার আসবে।
+ur چھوٹے الفاظ اگلے کھیل میں پھر آئیں گے۔
+zh 答错的词下一局还会出现。
+ja 間違えた言葉は次のゲームでまた出ます。
+ko 틀린 낱말은 다음 게임에 다시 나와요.
+id Kata yang salah akan muncul lagi di ronde berikutnya.
+vi Những từ sai sẽ quay lại ở ván sau.
+
+@ {n} bonnes réponses d’affilée
+en {n} correct answers in a row
+es {n} respuestas correctas seguidas
+pt {n} respostas certas seguidas
+de {n} richtige Antworten in Folge
+it {n} risposte giuste di fila
+nl {n} goede antwoorden op rij
+pl {n} dobrych odpowiedzi z rzędu
+ru {n} верных ответов подряд
+uk {n} правильних відповідей поспіль
+tr Üst üste {n} doğru cevap
+ar {n} إجابات صحيحة متتالية
+hi लगातार {n} सही जवाब
+bn পরপর {n}টি সঠিক উত্তর
+ur لگاتار {n} درست جواب
+zh 连续答对 {n} 题
+ja {n}問連続正解
+ko {n}문제 연속 정답
+id {n} jawaban benar berturut-turut
+vi {n} câu đúng liên tiếp
+
+@ Mots maîtrisés
+en Words mastered
+es Palabras dominadas
+pt Palavras dominadas
+de Gemeisterte Wörter
+it Parole padroneggiate
+nl Beheerste woorden
+pl Opanowane słowa
+ru Освоенные слова
+uk Опановані слова
+tr Öğrenilen kelimeler
+ar الكلمات المتقنة
+hi पक्के शब्द
+bn আয়ত্ত করা শব্দ
+ur پکے الفاظ
+zh 已掌握的词
+ja マスターした言葉
+ko 마스터한 낱말
+id Kata yang dikuasai
+vi Từ đã thuộc
+
+@ Un mot trouvé 3 fois de suite est maîtrisé.
+en A word found 3 times in a row is mastered.
+es Una palabra acertada 3 veces seguidas queda dominada.
+pt Uma palavra acertada 3 vezes seguidas fica dominada.
+de Ein Wort, das 3-mal in Folge erkannt wird, ist gemeistert.
+it Una parola indovinata 3 volte di fila è padroneggiata.
+nl Een woord dat je 3 keer op rij goed hebt, is beheerst.
+pl Słowo odgadnięte 3 razy z rzędu jest opanowane.
+ru Слово, угаданное 3 раза подряд, освоено.
+uk Слово, вгадане 3 рази поспіль, опановане.
+tr Üst üste 3 kez bilinen kelime öğrenilmiş sayılır.
+ar الكلمة التي تعرفها 3 مرات متتالية تصبح متقنة.
+hi लगातार 3 बार सही पहचाना शब्द पक्का हो जाता है।
+bn পরপর ৩ বার ঠিক হওয়া শব্দ আয়ত্তে আসে।
+ur لگاتار 3 بار درست پہچانا لفظ پکا ہو جاتا ہے۔
+zh 连续答对 3 次的词即为已掌握。
+ja 3回連続で正解した言葉はマスターです。
+ko 3번 연속 맞힌 낱말은 마스터예요.
+id Kata yang benar 3 kali berturut-turut dianggap dikuasai.
+vi Từ đoán đúng 3 lần liên tiếp là đã thuộc.
+
+@ Nouveaux mots maîtrisés :
+en New words mastered:
+es Nuevas palabras dominadas:
+pt Novas palavras dominadas:
+de Neu gemeistert:
+it Nuove parole padroneggiate:
+nl Nieuw beheerst:
+pl Nowo opanowane:
+ru Новые освоенные слова:
+uk Нові опановані слова:
+tr Yeni öğrenilen kelimeler:
+ar كلمات متقنة جديدة:
+hi नए पक्के शब्द:
+bn নতুন আয়ত্ত করা শব্দ:
+ur نئے پکے الفاظ:
+zh 新掌握的词：
+ja 新しくマスター：
+ko 새로 마스터한 낱말:
+id Kata baru yang dikuasai:
+vi Từ mới đã thuộc:
+
+@ Rejouer
+en Play again
+es Jugar otra vez
+pt Jogar de novo
+de Nochmal spielen
+it Gioca ancora
+nl Opnieuw spelen
+pl Zagraj ponownie
+ru Сыграть ещё
+uk Зіграти ще
+tr Tekrar oyna
+ar العب مجددًا
+hi फिर से खेलें
+bn আবার খেলুন
+ur دوبارہ کھیلیں
+zh 再玩一局
+ja もう一度
+ko 다시 하기
+id Main lagi
+vi Chơi lại
+
+@ Terminer
+en Done
+es Terminar
+pt Terminar
+de Fertig
+it Fine
+nl Klaar
+pl Zakończ
+ru Готово
+uk Готово
+tr Bitir
+ar إنهاء
+hi खत्म करें
+bn শেষ করুন
+ur ختم کریں
+zh 完成
+ja 終了
+ko 끝내기
+id Selesai
+vi Xong
+
+@ Encore quelques mots à découvrir
+en A few more words to discover
+es Aún quedan palabras por descubrir
+pt Ainda faltam algumas palavras
+de Noch ein paar Wörter zu entdecken
+it Ancora qualche parola da scoprire
+nl Nog een paar woorden te ontdekken
+pl Jeszcze kilka słów do odkrycia
+ru Ещё несколько слов впереди
+uk Ще кілька слів попереду
+tr Keşfedilecek birkaç kelime daha
+ar بضع كلمات أخرى لاكتشافها
+hi कुछ और शब्द खोजने बाकी हैं
+bn আরও কয়েকটি শব্দ খুঁজে পাওয়া বাকি
+ur کچھ اور الفاظ دریافت کرنا باقی ہیں
+zh 还要再发现几个词
+ja あと少し言葉を集めよう
+ko 낱말을 조금만 더 모아 보세요
+id Beberapa kata lagi untuk ditemukan
+vi Còn vài từ nữa để khám phá
+
+@ Dans les fiches, certains mots sont soulignés : touche-les pour lire leur définition. Ils viennent remplir ce jeu. Il en faut 4 pour jouer.
+en In articles, some words are underlined: tap them to read their definition. They fill up this game. You need 4 to play.
+es En las fichas, algunas palabras están subrayadas: tócalas para leer su definición. Así se llena este juego. Hacen falta 4 para jugar.
+pt Nas fichas, algumas palavras estão sublinhadas: toque nelas para ler a definição. Elas preenchem este jogo. São precisas 4 para jogar.
+de In den Artikeln sind manche Wörter unterstrichen: Tippe darauf, um ihre Erklärung zu lesen. Sie füllen dieses Spiel. Du brauchst 4 zum Spielen.
+it Nelle schede alcune parole sono sottolineate: toccale per leggerne la definizione. Riempiono questo gioco. Ne servono 4 per giocare.
+nl In de artikelen zijn sommige woorden onderstreept: tik erop voor de uitleg. Zo vul je dit spel. Je hebt er 4 nodig om te spelen.
+pl W artykułach niektóre słowa są podkreślone: dotknij ich, by przeczytać definicję. To one wypełniają tę grę. Do gry potrzeba 4.
+ru В статьях некоторые слова подчёркнуты: нажми на них, чтобы прочитать определение. Они наполняют эту игру. Чтобы играть, нужно 4.
+uk У статтях деякі слова підкреслені: торкнися їх, щоб прочитати визначення. Вони наповнюють цю гру. Щоб грати, потрібно 4.
+tr Yazılarda bazı kelimelerin altı çizilidir: anlamını okumak için dokun. Bu oyunu onlar doldurur. Oynamak için 4 kelime gerekir.
+ar في البطاقات، بعض الكلمات مسطّرة: المسها لقراءة تعريفها. هي التي تملأ هذه اللعبة. تحتاج إلى 4 كلمات للعب.
+hi लेखों में कुछ शब्द रेखांकित होते हैं: उनकी परिभाषा पढ़ने के लिए उन्हें छुएं। वही इस खेल को भरते हैं। खेलने के लिए 4 चाहिए।
+bn লেখায় কিছু শব্দ দাগ দেওয়া থাকে: সংজ্ঞা পড়তে সেগুলো ছুঁয়ে দেখো। সেগুলোই এই খেলা ভরায়। খেলতে ৪টি লাগে।
+ur مضامین میں کچھ الفاظ پر لکیر ہوتی ہے: ان کی تعریف پڑھنے کے لیے انہیں چھوئیں۔ وہی اس کھیل کو بھرتے ہیں۔ کھیلنے کے لیے 4 چاہییں۔
+zh 文章中有些词带下划线：点一下就能看释义。它们会填进这个游戏。凑满 4 个就能玩。
+ja 記事の下線付きの言葉をタップすると意味が読めます。その言葉がこのゲームに入ります。4語で遊べます。
+ko 기사 속 밑줄 친 낱말을 누르면 뜻을 볼 수 있어요. 그 낱말들이 이 게임을 채워요. 4개가 있으면 시작할 수 있어요.
+id Di artikel, beberapa kata digarisbawahi: ketuk untuk membaca definisinya. Kata-kata itu mengisi permainan ini. Perlu 4 kata untuk bermain.
+vi Trong bài đọc, một số từ được gạch chân: chạm vào để xem định nghĩa. Chúng sẽ được thêm vào trò chơi này. Cần 4 từ để chơi.
+
+@ {n} mots sur 4
+en {n} of 4 words
+es {n} de 4 palabras
+pt {n} de 4 palavras
+de {n} von 4 Wörtern
+it {n} parole su 4
+nl {n} van 4 woorden
+pl {n} z 4 słów
+ru {n} из 4 слов
+uk {n} з 4 слів
+tr 4 kelimeden {n}
+ar {n} من 4 كلمات
+hi 4 में से {n} शब्द
+bn ৪টির মধ্যে {n}টি শব্দ
+ur 4 میں سے {n} الفاظ
+zh {n}/4 个词
+ja 4語中{n}語
+ko 4개 중 {n}개
+id {n} dari 4 kata
+vi {n}/4 từ
+
+@ Voir mes mots
+en See my words
+es Ver mis palabras
+pt Ver minhas palavras
+de Meine Wörter ansehen
+it Vedi le mie parole
+nl Bekijk mijn woorden
+pl Zobacz moje słowa
+ru Мои слова
+uk Мої слова
+tr Kelimelerimi gör
+ar عرض كلماتي
+hi मेरे शब्द देखें
+bn আমার শব্দ দেখুন
+ur میرے الفاظ دیکھیں
+zh 查看我的词语
+ja 言葉を見る
+ko 내 낱말 보기
+id Lihat kataku
+vi Xem từ của tôi
+
+@ déjà dans tes mots
+en already in your words
+es ya en tus palabras
+pt já nas suas palavras
+de schon in deinen Wörtern
+it già tra le tue parole
+nl al bij je woorden
+pl już w twoich słowach
+ru уже в твоих словах
+uk уже в твоїх словах
+tr zaten kelimelerinde
+ar موجودة في كلماتك
+hi पहले से तुम्हारे शब्दों में
+bn আগেই তোমার শব্দে আছে
+ur پہلے سے تمہارے الفاظ میں
+zh 已在你的词语中
+ja 登録済み
+ko 이미 내 낱말에 있어요
+id sudah ada di katamu
+vi đã có trong từ của bạn
+
+@ Ajouté à tes mots : à réviser dans Jouer
+en Added to your words: review it in Play
+es Añadida a tus palabras: repásala en Jugar
+pt Adicionada às suas palavras: revise em Jogar
+de Zu deinen Wörtern hinzugefügt: übe sie unter Spielen
+it Aggiunta alle tue parole: ripassala in Gioca
+nl Toegevoegd aan je woorden: oefen in Spelen
+pl Dodano do twoich słów: powtórz w zakładce Graj
+ru Добавлено в твои слова: повтори во вкладке «Играть»
+uk Додано до твоїх слів: повтори у вкладці «Грати»
+tr Kelimelerine eklendi: Oyna sekmesinde tekrar et
+ar أُضيفت إلى كلماتك: راجعها في «العب»
+hi तुम्हारे शब्दों में जुड़ा: «खेलें» में दोहराओ
+bn তোমার শব্দে যোগ হলো: «খেলুন»-এ ঝালিয়ে নাও
+ur تمہارے الفاظ میں شامل: «کھیلیں» میں دہراؤ
+zh 已加入你的词语：在「游戏」中复习
+ja 言葉に追加：「遊ぶ」で復習
+ko 내 낱말에 추가됨: '플레이'에서 복습하세요
+id Ditambahkan ke katamu: ulangi di Main
+vi Đã thêm vào từ của bạn: ôn lại trong Chơi
+
+@ Les jeux du jour et le jeu de vocabulaire sont dans l’onglet Jouer, en bas de l’écran.
+en Today's games and the word game are in the Play tab, at the bottom of the screen.
+es Los juegos del día y el juego de vocabulario están en la pestaña Jugar, abajo.
+pt Os jogos do dia e o jogo de vocabulário estão na aba Jogar, embaixo.
+de Die Spiele des Tages und das Wortspiel findest du unten im Tab Spielen.
+it I giochi del giorno e il gioco di vocabolario sono nella scheda Gioca, in basso.
+nl De spellen van vandaag en het woordspel staan onderaan in het tabblad Spelen.
+pl Gry dnia i gra słowna są w zakładce Graj na dole ekranu.
+ru Игры дня и игра со словами — во вкладке «Играть» внизу экрана.
+uk Ігри дня та гра зі словами — у вкладці «Грати» внизу екрана.
+tr Günün oyunları ve kelime oyunu, ekranın altındaki Oyna sekmesinde.
+ar ألعاب اليوم ولعبة الكلمات في تبويب «العب» أسفل الشاشة.
+hi आज के खेल और शब्दों का खेल स्क्रीन के नीचे «खेलें» टैब में हैं।
+bn আজকের খেলা আর শব্দের খেলা পর্দার নিচে «খেলুন» ট্যাবে আছে।
+ur آج کے کھیل اور الفاظ کا کھیل اسکرین کے نیچے «کھیلیں» ٹیب میں ہیں۔
+zh 今日游戏和词语游戏都在屏幕底部的「游戏」标签里。
+ja 今日のゲームとことばゲームは画面下の「遊ぶ」タブにあります。
+ko 오늘의 게임과 낱말 게임은 화면 아래 '플레이' 탭에 있어요.
+id Permainan hari ini dan permainan kata ada di tab Main di bawah layar.
+vi Trò chơi hôm nay và trò chơi từ vựng nằm ở thẻ Chơi phía dưới màn hình.
+
+@ Pile dans le mille (99 points) : l’or rejoint ton tableau périodique.
+en Bang on (99 points): gold joins your periodic table.
+es En el blanco (99 puntos): el oro se une a tu tabla periódica.
+pt Na mosca (99 pontos): o ouro entra na sua tabela periódica.
+de Volltreffer (99 Punkte): Gold kommt in dein Periodensystem.
+it Centro perfetto (99 punti): l’oro entra nella tua tavola periodica.
+nl Raak (99 punten): goud komt in je periodiek systeem.
+pl W dziesiątkę (99 pkt): złoto trafia do twojego układu okresowego.
+ru В яблочко (99 очков): золото попадёт в твою таблицу.
+uk У яблучко (99 балів): золото потрапить до твоєї таблиці.
+tr Tam isabet (99 puan): altın periyodik tablona katılır.
+ar إصابة الهدف (99 نقطة): ينضم الذهب إلى جدولك الدوري.
+hi बिल्कुल सटीक (99 अंक): सोना तुम्हारी आवर्त सारणी में आ जाएगा।
+bn একদম ঠিক (৯৯ পয়েন্ট): সোনা তোমার পর্যায় সারণিতে যোগ হবে।
+ur بالکل درست (99 پوائنٹس): سونا تمہاری دوری جدول میں آ جائے گا۔
+zh 正中靶心（99 分）：金加入你的周期表。
+ja ど真ん中（99点）：金が周期表に加わります。
+ko 정확히 맞히면(99점) 금이 주기율표에 들어와요.
+id Tepat sasaran (99 poin): emas masuk ke tabel periodikmu.
+vi Trúng hồng tâm (99 điểm): vàng sẽ vào bảng tuần hoàn của bạn.
+
+@ +{n} atomes
+en +{n} atoms
+es +{n} átomos
+pt +{n} átomos
+de +{n} Atome
+it +{n} atomi
+nl +{n} atomen
+pl +{n} atomów
+ru +{n} атомов
+uk +{n} атомів
+tr +{n} atom
+ar +{n} ذرة
+hi +{n} परमाणु
+bn +{n} পরমাণু
+ur +{n} ایٹم
+zh +{n} 个原子
+ja +{n}原子
+ko +{n} 원자
+id +{n} atom
+vi +{n} nguyên tử
+
+@ {n} atomes
+en {n} atoms
+es {n} átomos
+pt {n} átomos
+de {n} Atome
+it {n} atomi
+nl {n} atomen
+pl {n} atomów
+ru {n} атомов
+uk {n} атомів
+tr {n} atom
+ar {n} ذرة
+hi {n} परमाणु
+bn {n} পরমাণু
+ur {n} ایٹم
+zh {n} 个原子
+ja {n}原子
+ko {n} 원자
+id {n} atom
+vi {n} nguyên tử
+
+@ encore {n} atomes
+en {n} atoms to go
+es faltan {n} átomos
+pt faltam {n} átomos
+de noch {n} Atome
+it ancora {n} atomi
+nl nog {n} atomen
+pl jeszcze {n} atomów
+ru ещё {n} атомов
+uk ще {n} атомів
+tr {n} atom kaldı
+ar باقي {n} ذرة
+hi {n} परमाणु और
+bn আর {n} পরমাণু
+ur {n} ایٹم باقی
+zh 还差 {n} 个原子
+ja あと{n}原子
+ko {n} 원자 남음
+id {n} atom lagi
+vi còn {n} nguyên tử
+
+@ Prix : {n} atomes
+en Price: {n} atoms
+es Precio: {n} átomos
+pt Preço: {n} átomos
+de Preis: {n} Atome
+it Prezzo: {n} atomi
+nl Prijs: {n} atomen
+pl Cena: {n} atomów
+ru Цена: {n} атомов
+uk Ціна: {n} атомів
+tr Fiyat: {n} atom
+ar السعر: {n} ذرة
+hi कीमत: {n} परमाणु
+bn দাম: {n} পরমাণু
+ur قیمت: {n} ایٹم
+zh 价格：{n} 个原子
+ja 価格：{n}原子
+ko 가격: {n} 원자
+id Harga: {n} atom
+vi Giá: {n} nguyên tử
+
+@ C’est le prochain : encore {n} atomes.
+en It's next: {n} atoms to go.
+es Es el siguiente: faltan {n} átomos.
+pt É o próximo: faltam {n} átomos.
+de Das ist das nächste: noch {n} Atome.
+it È il prossimo: ancora {n} atomi.
+nl Dit is de volgende: nog {n} atomen.
+pl To następny: jeszcze {n} atomów.
+ru Это следующий: ещё {n} атомов.
+uk Це наступний: ще {n} атомів.
+tr Sıradaki bu: {n} atom kaldı.
+ar إنه التالي: باقي {n} ذرة.
+hi यही अगला है: {n} परमाणु और।
+bn এটাই পরের: আর {n} পরমাণু।
+ur یہی اگلا ہے: {n} ایٹم باقی۔
+zh 下一个就是它：还差 {n} 个原子。
+ja 次はこれ：あと{n}原子。
+ko 다음 차례예요: {n} 원자 남음.
+id Ini berikutnya: {n} atom lagi.
+vi Đây là nguyên tố tiếp theo: còn {n} nguyên tử.
+
+@ Encore {n} atomes en comptant les éléments avant lui (environ {j} jours en venant chaque jour).
+en {n} more atoms counting the elements before it (about {j} days if you come every day).
+es Faltan {n} átomos contando los elementos anteriores (unos {j} días viniendo a diario).
+pt Faltam {n} átomos contando os elementos anteriores (cerca de {j} dias vindo todo dia).
+de Noch {n} Atome inklusive der Elemente davor (etwa {j} Tage, wenn du täglich kommst).
+it Ancora {n} atomi contando gli elementi precedenti (circa {j} giorni venendo ogni giorno).
+nl Nog {n} atomen, de elementen ervoor meegeteld (ongeveer {j} dagen als je elke dag komt).
+pl Jeszcze {n} atomów, licząc wcześniejsze pierwiastki (około {j} dni przy codziennych wizytach).
+ru Ещё {n} атомов с учётом элементов перед ним (примерно {j} дней, если заходить каждый день).
+uk Ще {n} атомів з урахуванням елементів перед ним (приблизно {j} днів, якщо заходити щодня).
+tr Önceki elementlerle birlikte {n} atom daha (her gün gelirsen yaklaşık {j} gün).
+ar باقي {n} ذرة مع العناصر التي تسبقه (نحو {j} يومًا إن أتيت كل يوم).
+hi इससे पहले के तत्वों को मिलाकर {n} परमाणु और (रोज़ आने पर लगभग {j} दिन)।
+bn আগের মৌলগুলো ধরে আর {n} পরমাণু (রোজ এলে প্রায় {j} দিন)।
+ur پہلے والے عناصر ملا کر {n} ایٹم اور (روز آنے پر تقریباً {j} دن)۔
+zh 算上前面的元素还差 {n} 个原子（每天来大约 {j} 天）。
+ja 前の元素を含めてあと{n}原子（毎日来れば約{j}日）。
+ko 앞의 원소까지 포함해 {n} 원자 남음 (매일 오면 약 {j}일).
+id {n} atom lagi termasuk elemen sebelumnya (sekitar {j} hari jika datang setiap hari).
+vi Còn {n} nguyên tử tính cả các nguyên tố trước nó (khoảng {j} ngày nếu vào mỗi ngày).
+
+@ Une fiche lue : 10 atomes · un jeu du jour : jusqu’à 20 · un mot trouvé : 2.
+en One article read: 10 atoms · a daily game: up to 20 · a word found: 2.
+es Una ficha leída: 10 átomos · un juego del día: hasta 20 · una palabra acertada: 2.
+pt Uma ficha lida: 10 átomos · um jogo do dia: até 20 · uma palavra certa: 2.
+de Ein gelesener Artikel: 10 Atome · ein Tagesspiel: bis zu 20 · ein erkanntes Wort: 2.
+it Una scheda letta: 10 atomi · un gioco del giorno: fino a 20 · una parola indovinata: 2.
+nl Een gelezen artikel: 10 atomen · een dagspel: tot 20 · een geraden woord: 2.
+pl Przeczytany artykuł: 10 atomów · gra dnia: do 20 · odgadnięte słowo: 2.
+ru Прочитанная статья — 10 атомов · игра дня — до 20 · угаданное слово — 2.
+uk Прочитана стаття — 10 атомів · гра дня — до 20 · вгадане слово — 2.
+tr Okunan yazı: 10 atom · günün oyunu: 20'ye kadar · bilinen kelime: 2.
+ar بطاقة مقروءة: 10 ذرات · لعبة اليوم: حتى 20 · كلمة صحيحة: 2.
+hi एक लेख पढ़ा: 10 परमाणु · आज का खेल: 20 तक · एक शब्द पहचाना: 2।
+bn একটি লেখা পড়া: ১০ পরমাণু · আজকের খেলা: ২০ পর্যন্ত · একটি শব্দ ঠিক: ২।
+ur ایک مضمون پڑھا: 10 ایٹم · آج کا کھیل: 20 تک · ایک لفظ درست: 2۔
+zh 读一篇：10 个原子 · 每日游戏：最多 20 · 答对一个词：2。
+ja 記事1本：10原子 · 今日のゲーム：最大20 · 言葉1つ正解：2。
+ko 기사 하나: 10 원자 · 오늘의 게임: 최대 20 · 낱말 하나 맞힘: 2.
+id Satu artikel dibaca: 10 atom · permainan harian: hingga 20 · satu kata benar: 2.
+vi Đọc một bài: 10 nguyên tử · trò chơi hôm nay: tối đa 20 · đoán đúng một từ: 2.
+
+@ Gagné le {date}
+en Won on {date}
+es Ganado el {date}
+pt Ganho em {date}
+de Gewonnen am {date}
+it Vinto il {date}
+nl Gewonnen op {date}
+pl Zdobyty {date}
+ru Получен {date}
+uk Отримано {date}
+tr {date} tarihinde kazanıldı
+ar فزت به في {date}
+hi {date} को जीता
+bn {date} তারিখে জিতেছ
+ur {date} کو جیتا
+zh 获得于 {date}
+ja {date}に獲得
+ko {date}에 획득
+id Didapat pada {date}
+vi Nhận được ngày {date}
+
+@ Gagnés aujourd’hui
+en Won today
+es Ganados hoy
+pt Ganhos hoje
+de Heute gewonnen
+it Vinti oggi
+nl Vandaag gewonnen
+pl Zdobyte dziś
+ru Получены сегодня
+uk Отримані сьогодні
+tr Bugün kazanılanlar
+ar فزت بها اليوم
+hi आज जीते
+bn আজ জেতা
+ur آج جیتے
+zh 今天获得
+ja 今日獲得
+ko 오늘 획득
+id Didapat hari ini
+vi Nhận hôm nay
+
+@ {n} éléments sur 118
+en {n} of 118 elements
+es {n} de 118 elementos
+pt {n} de 118 elementos
+de {n} von 118 Elementen
+it {n} elementi su 118
+nl {n} van 118 elementen
+pl {n} z 118 pierwiastków
+ru {n} из 118 элементов
+uk {n} з 118 елементів
+tr 118 elementten {n}
+ar {n} من 118 عنصرًا
+hi 118 में से {n} तत्व
+bn ১১৮টির মধ্যে {n}টি মৌল
+ur 118 میں سے {n} عناصر
+zh {n}/118 个元素
+ja 118元素中{n}
+ko 118개 중 {n}개 원소
+id {n} dari 118 elemen
+vi {n}/118 nguyên tố
+
+@ Les 118 éléments sont à toi. Nova n’en revient pas.
+en All 118 elements are yours. Nova can't believe it.
+es Los 118 elementos son tuyos. Nova no se lo cree.
+pt Os 118 elementos são seus. Nova nem acredita.
+de Alle 118 Elemente gehören dir. Nova ist sprachlos.
+it I 118 elementi sono tuoi. Nova non ci crede.
+nl Alle 118 elementen zijn van jou. Nova is sprakeloos.
+pl Wszystkie 118 pierwiastków jest twoich. Nova nie może uwierzyć.
+ru Все 118 элементов твои. Нова не верит своим глазам.
+uk Усі 118 елементів твої. Нова не вірить своїм очам.
+tr 118 elementin hepsi senin. Nova inanamıyor.
+ar العناصر الـ118 كلها لك. نوفا لا تصدّق.
+hi सभी 118 तत्व तुम्हारे हैं। नोवा को यकीन नहीं हो रहा।
+bn ১১৮টি মৌলই তোমার। নোভা বিশ্বাসই করতে পারছে না।
+ur تمام 118 عناصر تمہارے ہیں۔ نووا کو یقین نہیں آ رہا۔
+zh 118 个元素全归你了。Nova 简直不敢相信。
+ja 118元素すべてあなたのもの。Novaもびっくり。
+ko 118개 원소가 모두 당신 거예요. 노바도 놀랐어요.
+id Semua 118 elemen milikmu. Nova tak percaya.
+vi Cả 118 nguyên tố đều là của bạn. Nova không tin nổi.
+
+@ Zoome pour voir les prix · touche une case
+en Zoom in to see prices · tap a square
+es Amplía para ver los precios · toca una casilla
+pt Amplie para ver os preços · toque numa casa
+de Zoome für die Preise · tippe auf ein Feld
+it Ingrandisci per i prezzi · tocca una casella
+nl Zoom in voor de prijzen · tik op een vakje
+pl Powiększ, by zobaczyć ceny · dotknij pola
+ru Увеличь, чтобы увидеть цены · нажми на клетку
+uk Збільш, щоб побачити ціни · торкнися клітинки
+tr Fiyatları görmek için yakınlaştır · bir kareye dokun
+ar كبّر لرؤية الأسعار · المس خانة
+hi कीमतें देखने के लिए ज़ूम करें · किसी खाने को छुएं
+bn দাম দেখতে জুম করো · একটি ঘর ছুঁয়ে দেখো
+ur قیمتیں دیکھنے کے لیے زوم کریں · کسی خانے کو چھوئیں
+zh 放大查看价格 · 点按方格
+ja 拡大して価格を見る · マスをタップ
+ko 확대해서 가격 보기 · 칸을 누르세요
+id Perbesar untuk melihat harga · ketuk kotak
+vi Phóng to để xem giá · chạm vào một ô
+
+@ à toi
+en yours
+es tuyo
+pt seu
+de deins
+it tuo
+nl van jou
+pl twój
+ru твой
+uk твій
+tr senin
+ar لك
+hi तुम्हारा
+bn তোমার
+ur تمہارا
+zh 已拥有
+ja 獲得済み
+ko 획득
+id milikmu
+vi của bạn
+
+@ contre des atomes
+en for atoms
+es por átomos
+pt por átomos
+de gegen Atome
+it con gli atomi
+nl voor atomen
+pl za atomy
+ru за атомы
+uk за атоми
+tr atomla
+ar مقابل ذرات
+hi परमाणुओं से
+bn পরমাণুর বিনিময়ে
+ur ایٹموں کے بدلے
+zh 用原子换
+ja 原子で獲得
+ko 원자로 획득
+id dengan atom
+vi đổi bằng nguyên tử
+
+@ légendaire : un exploit
+en legendary: a feat
+es legendario: una hazaña
+pt lendário: uma façanha
+de legendär: ein Meisterstück
+it leggendario: un’impresa
+nl legendarisch: een prestatie
+pl legendarny: wyczyn
+ru легендарный: подвиг
+uk легендарний: подвиг
+tr efsanevi: bir başarı
+ar أسطوري: إنجاز
+hi पौराणिक: एक कारनामा
+bn কিংবদন্তি: একটি কীর্তি
+ur افسانوی: ایک کارنامہ
+zh 传奇：一项成就
+ja レジェンド：偉業で獲得
+ko 전설: 업적 달성
+id legendaris: satu prestasi
+vi huyền thoại: một kỳ tích
+
+@ Les légendaires
+en The legendaries
+es Los legendarios
+pt Os lendários
+de Die Legendären
+it I leggendari
+nl De legendarische
+pl Legendarne
+ru Легендарные
+uk Легендарні
+tr Efsaneviler
+ar العناصر الأسطورية
+hi पौराणिक तत्व
+bn কিংবদন্তি মৌল
+ur افسانوی عناصر
+zh 传奇元素
+ja レジェンド元素
+ko 전설 원소
+id Elemen legendaris
+vi Nguyên tố huyền thoại
+
+@ Chacun se gagne par un exploit, surtout dans les jeux.
+en Each one is won by a feat, mostly in the games.
+es Cada uno se gana con una hazaña, sobre todo en los juegos.
+pt Cada um se ganha com uma façanha, sobretudo nos jogos.
+de Jedes gewinnst du mit einem Meisterstück, meist in den Spielen.
+it Ognuno si vince con un’impresa, soprattutto nei giochi.
+nl Elk win je met een prestatie, vooral in de spellen.
+pl Każdy zdobywasz wyczynem, głównie w grach.
+ru Каждый добывается подвигом, чаще всего в играх.
+uk Кожен здобувається подвигом, переважно в іграх.
+tr Her biri bir başarıyla, çoğunlukla oyunlarda kazanılır.
+ar يُكسب كل واحد بإنجاز، غالبًا في الألعاب.
+hi हर एक किसी कारनामे से मिलता है, ज़्यादातर खेलों में।
+bn প্রতিটি জেতা যায় একটি কীর্তিতে, বেশিরভাগ খেলায়।
+ur ہر ایک کسی کارنامے سے ملتا ہے، زیادہ تر کھیلوں میں۔
+zh 每一个都要靠一项成就获得，多数在游戏里。
+ja どれも偉業で獲得。多くはゲームで。
+ko 각각 업적으로 얻어요. 대부분 게임에서요.
+id Masing-masing didapat lewat prestasi, kebanyakan di permainan.
+vi Mỗi nguyên tố có được nhờ một kỳ tích, chủ yếu trong trò chơi.
+
+@ Voir les {n} exploits
+en See all {n} feats
+es Ver las {n} hazañas
+pt Ver as {n} façanhas
+de Alle {n} Meisterstücke
+it Vedi le {n} imprese
+nl Alle {n} prestaties
+pl Zobacz {n} wyczynów
+ru Все подвиги ({n})
+uk Усі подвиги ({n})
+tr {n} başarının hepsini gör
+ar عرض الإنجازات الـ{n}
+hi सभी {n} कारनामे देखें
+bn সব {n}টি কীর্তি দেখুন
+ur تمام {n} کارنامے دیکھیں
+zh 查看全部 {n} 项成就
+ja {n}の偉業をすべて見る
+ko 업적 {n}개 모두 보기
+id Lihat {n} prestasi
+vi Xem cả {n} kỳ tích
+
+@ Voir moins
+en Show less
+es Ver menos
+pt Ver menos
+de Weniger anzeigen
+it Mostra meno
+nl Minder tonen
+pl Pokaż mniej
+ru Свернуть
+uk Згорнути
+tr Daha az göster
+ar عرض أقل
+hi कम दिखाएं
+bn কম দেখান
+ur کم دکھائیں
+zh 收起
+ja 閉じる
+ko 접기
+id Tampilkan lebih sedikit
+vi Thu gọn
+
+@ Élément légendaire
+en Legendary element
+es Elemento legendario
+pt Elemento lendário
+de Legendäres Element
+it Elemento leggendario
+nl Legendarisch element
+pl Pierwiastek legendarny
+ru Легендарный элемент
+uk Легендарний елемент
+tr Efsanevi element
+ar عنصر أسطوري
+hi पौराणिक तत्व
+bn কিংবদন্তি মৌল
+ur افسانوی عنصر
+zh 传奇元素
+ja レジェンド元素
+ko 전설 원소
+id Elemen legendaris
+vi Nguyên tố huyền thoại
+
+@ Élément légendaire : {nom}
+en Legendary element: {nom}
+es Elemento legendario: {nom}
+pt Elemento lendário: {nom}
+de Legendäres Element: {nom}
+it Elemento leggendario: {nom}
+nl Legendarisch element: {nom}
+pl Pierwiastek legendarny: {nom}
+ru Легендарный элемент: {nom}
+uk Легендарний елемент: {nom}
+tr Efsanevi element: {nom}
+ar عنصر أسطوري: {nom}
+hi पौराणिक तत्व: {nom}
+bn কিংবদন্তি মৌল: {nom}
+ur افسانوی عنصر: {nom}
+zh 传奇元素：{nom}
+ja レジェンド元素：{nom}
+ko 전설 원소: {nom}
+id Elemen legendaris: {nom}
+vi Nguyên tố huyền thoại: {nom}
+
+@ Exploit réussi !
+en Feat achieved!
+es ¡Hazaña lograda!
+pt Façanha conquistada!
+de Meisterstück geschafft!
+it Impresa riuscita!
+nl Prestatie geleverd!
+pl Wyczyn zaliczony!
+ru Подвиг совершён!
+uk Подвиг здійснено!
+tr Başarı tamam!
+ar تم الإنجاز!
+hi कारनामा पूरा!
+bn কীর্তি সম্পন্ন!
+ur کارنامہ مکمل!
+zh 成就达成！
+ja 偉業達成！
+ko 업적 달성!
+id Prestasi tercapai!
+vi Đã đạt kỳ tích!
+
+@ Ce mois-ci : {m} points de moyenne sur {n} parties (20 parties au moins).
+en This month: {m} points on average over {n} games (20 games minimum).
+es Este mes: {m} puntos de media en {n} partidas (mínimo 20).
+pt Este mês: {m} pontos de média em {n} partidas (mínimo 20).
+de Diesen Monat: {m} Punkte im Schnitt aus {n} Runden (mindestens 20).
+it Questo mese: {m} punti di media su {n} partite (almeno 20).
+nl Deze maand: gemiddeld {m} punten over {n} potjes (minstens 20).
+pl W tym miesiącu: średnio {m} pkt w {n} grach (co najmniej 20).
+ru В этом месяце: в среднем {m} очков за {n} игр (минимум 20).
+uk Цього місяця: у середньому {m} балів за {n} ігор (щонайменше 20).
+tr Bu ay: {n} oyunda ortalama {m} puan (en az 20 oyun).
+ar هذا الشهر: متوسط {m} نقطة في {n} جولة (20 جولة على الأقل).
+hi इस महीने: {n} खेलों में औसत {m} अंक (कम से कम 20 खेल)।
+bn এ মাসে: {n}টি খেলায় গড় {m} পয়েন্ট (কমপক্ষে ২০টি খেলা)।
+ur اس مہینے: {n} کھیلوں میں اوسط {m} پوائنٹس (کم از کم 20 کھیل)۔
+zh 本月：{n} 局平均 {m} 分（至少 20 局）。
+ja 今月：{n}回で平均{m}点（20回以上）。
+ko 이번 달: {n}판 평균 {m}점 (최소 20판).
+id Bulan ini: rata-rata {m} poin dari {n} ronde (minimal 20).
+vi Tháng này: trung bình {m} điểm sau {n} ván (tối thiểu 20 ván).
+
+@ Gagne des atomes : 10 par fiche lue, jusqu’à 20 par jeu du jour, 2 par mot trouvé au jeu de vocabulaire.
+en Earn atoms: 10 per article read, up to 20 per daily game, 2 per word found in the word game.
+es Gana átomos: 10 por ficha leída, hasta 20 por juego del día, 2 por palabra acertada.
+pt Ganhe átomos: 10 por ficha lida, até 20 por jogo do dia, 2 por palavra certa.
+de Sammle Atome: 10 pro gelesenem Artikel, bis zu 20 pro Tagesspiel, 2 pro erkanntem Wort.
+it Guadagna atomi: 10 per scheda letta, fino a 20 per gioco del giorno, 2 per parola indovinata.
+nl Verdien atomen: 10 per gelezen artikel, tot 20 per dagspel, 2 per geraden woord.
+pl Zbieraj atomy: 10 za artykuł, do 20 za grę dnia, 2 za odgadnięte słowo.
+ru Получай атомы: 10 за статью, до 20 за игру дня, 2 за угаданное слово.
+uk Отримуй атоми: 10 за статтю, до 20 за гру дня, 2 за вгадане слово.
+tr Atom kazan: okunan yazı başına 10, günün oyunu başına 20'ye kadar, bilinen kelime başına 2.
+ar اكسب ذرات: 10 لكل بطاقة، حتى 20 لكل لعبة يومية، 2 لكل كلمة صحيحة.
+hi परमाणु कमाओ: हर लेख पर 10, आज के खेल पर 20 तक, हर सही शब्द पर 2।
+bn পরমাণু জেতো: প্রতি লেখায় ১০, আজকের খেলায় ২০ পর্যন্ত, প্রতি সঠিক শব্দে ২।
+ur ایٹم کماؤ: ہر مضمون پر 10، آج کے کھیل پر 20 تک، ہر درست لفظ پر 2۔
+zh 赚原子：每读一篇 10 个，每日游戏最多 20 个，答对一个词 2 个。
+ja 原子を集めよう：記事1本で10、今日のゲームで最大20、言葉1つ正解で2。
+ko 원자 모으기: 기사 하나에 10, 오늘의 게임 최대 20, 낱말 하나 맞히면 2.
+id Kumpulkan atom: 10 per artikel, hingga 20 per permainan harian, 2 per kata benar.
+vi Kiếm nguyên tử: 10 cho mỗi bài đọc, tối đa 20 cho mỗi trò chơi hôm nay, 2 cho mỗi từ đoán đúng.
+
+@ Dès que tu en as assez, le prochain élément apparaît, dans l’ordre du tableau. Chaque case affiche son prix.
+en As soon as you have enough, the next element appears, in table order. Each square shows its price.
+es En cuanto tienes suficientes, aparece el siguiente elemento, en el orden de la tabla. Cada casilla muestra su precio.
+pt Assim que tiver o bastante, o próximo elemento aparece, na ordem da tabela. Cada casa mostra seu preço.
+de Sobald du genug hast, erscheint das nächste Element, in der Reihenfolge des Systems. Jedes Feld zeigt seinen Preis.
+it Appena ne hai abbastanza, appare il prossimo elemento, nell’ordine della tavola. Ogni casella mostra il suo prezzo.
+nl Zodra je er genoeg hebt, verschijnt het volgende element, in de volgorde van het systeem. Elk vakje toont zijn prijs.
+pl Gdy masz ich dość, pojawia się kolejny pierwiastek, w kolejności tablicy. Każde pole pokazuje swoją cenę.
+ru Как только их хватает, появляется следующий элемент по порядку таблицы. На каждой клетке указана цена.
+uk Щойно їх вистачає, з’являється наступний елемент за порядком таблиці. На кожній клітинці вказана ціна.
+tr Yeterince olunca sıradaki element tablo sırasıyla belirir. Her karede fiyatı yazar.
+ar ما إن تجمع ما يكفي حتى يظهر العنصر التالي بترتيب الجدول. كل خانة تعرض سعرها.
+hi जैसे ही काफ़ी हो जाएं, अगला तत्व सारणी के क्रम में दिखता है। हर खाने पर उसकी कीमत लिखी है।
+bn যথেষ্ট হলেই সারণির ক্রমে পরের মৌলটি দেখা দেয়। প্রতিটি ঘরে তার দাম লেখা।
+ur جیسے ہی کافی ہو جائیں، اگلا عنصر جدول کی ترتیب سے ظاہر ہوتا ہے۔ ہر خانے پر اس کی قیمت لکھی ہے۔
+zh 原子够了，下一个元素就会按周期表顺序出现。每个方格都标着价格。
+ja 足りたら次の元素が表の順に現れます。各マスに価格が書いてあります。
+ko 충분히 모이면 다음 원소가 표 순서대로 나타나요. 칸마다 가격이 적혀 있어요.
+id Begitu cukup, elemen berikutnya muncul sesuai urutan tabel. Setiap kotak menampilkan harganya.
+vi Khi đủ, nguyên tố tiếp theo sẽ xuất hiện theo thứ tự bảng. Mỗi ô đều ghi giá.
+
+@ Les 17 légendaires (liseré doré) se gagnent par un exploit écrit sur leur case, comme « Pile dans le mille » au Juste Chiffre pour l’or.
+en The 17 legendaries (gold border) are won by a feat written on their square, like a "Bang on" in Guess the Number for gold.
+es Los 17 legendarios (borde dorado) se ganan con una hazaña escrita en su casilla, como «En el blanco» en La Cifra Exacta para el oro.
+pt Os 17 lendários (borda dourada) se ganham com uma façanha escrita na casa, como «Na mosca» no Número Certo para o ouro.
+de Die 17 Legendären (goldener Rand) gewinnst du mit dem Meisterstück auf ihrem Feld, etwa einem „Volltreffer“ bei Die richtige Zahl für Gold.
+it I 17 leggendari (bordo dorato) si vincono con l’impresa scritta sulla casella, come «Centro perfetto» al Numero Giusto per l’oro.
+nl De 17 legendarische (gouden rand) win je met de prestatie op hun vakje, zoals „Raak“ bij Het Juiste Getal voor goud.
+pl 17 legendarnych (złota ramka) zdobywasz wyczynem opisanym na polu, np. „W dziesiątkę” w Dokładnej liczbie za złoto.
+ru 17 легендарных (золотая рамка) добываются подвигом, написанным на клетке, например «В яблочко» в «Точном числе» — золото.
+uk 17 легендарних (золота рамка) здобуваються подвигом, написаним на клітинці, наприклад «У яблучко» в «Точному числі» — золото.
+tr 17 efsanevi (altın çerçeveli) element, karesinde yazan başarıyla kazanılır; örneğin Doğru Sayı'da «Tam isabet» altını verir.
+ar العناصر الأسطورية الـ17 (إطار ذهبي) تُكسب بإنجاز مكتوب على خانتها، مثل «إصابة الهدف» في الرقم الصحيح للذهب.
+hi 17 पौराणिक तत्व (सुनहरा किनारा) अपने खाने पर लिखे कारनामे से मिलते हैं, जैसे सोने के लिए सही संख्या में «बिल्कुल सटीक»।
+bn ১৭টি কিংবদন্তি মৌল (সোনালি পাড়) ঘরে লেখা কীর্তিতে জেতা যায়, যেমন সোনার জন্য সঠিক সংখ্যায় «একদম ঠিক»।
+ur 17 افسانوی عناصر (سنہری کنارہ) اپنے خانے پر لکھے کارنامے سے ملتے ہیں، جیسے سونے کے لیے درست عدد میں «بالکل درست»۔
+zh 17 个传奇元素（金边）要靠方格上写的成就获得，比如在「猜数字」中「正中靶心」就能得到金。
+ja 17のレジェンド元素（金の縁）はマスに書かれた偉業で獲得。たとえば「数字当て」の「ど真ん中」で金。
+ko 17개 전설 원소(금테)는 칸에 적힌 업적으로 얻어요. 예를 들어 '숫자 맞히기'에서 정확히 맞히면 금을 얻어요.
+id 17 elemen legendaris (bingkai emas) didapat lewat prestasi yang tertulis di kotaknya, misalnya «Tepat sasaran» di Angka yang Tepat untuk emas.
+vi 17 nguyên tố huyền thoại (viền vàng) có được nhờ kỳ tích ghi trên ô, như «Trúng hồng tâm» ở Con số chính xác để nhận vàng.
+
+@ Tout compléter demande {duree} en venant chaque jour. Rien ne se perd jamais.
+en Completing everything takes {duree} if you come every day. Nothing is ever lost.
+es Completarlo todo lleva {duree} viniendo a diario. Nunca se pierde nada.
+pt Completar tudo leva {duree} vindo todo dia. Nada se perde.
+de Alles zu vervollständigen dauert {duree}, wenn du täglich kommst. Nichts geht je verloren.
+it Completare tutto richiede {duree} venendo ogni giorno. Non si perde mai nulla.
+nl Alles voltooien duurt {duree} als je elke dag komt. Er gaat nooit iets verloren.
+pl Ukończenie wszystkiego zajmuje {duree} przy codziennych wizytach. Nic nigdy nie przepada.
+ru Чтобы собрать всё, нужно {duree}, если заходить каждый день. Ничего не теряется.
+uk Щоб зібрати все, потрібно {duree}, якщо заходити щодня. Ніщо не втрачається.
+tr Her gün gelirsen hepsini tamamlamak {duree} sürer. Hiçbir şey kaybolmaz.
+ar إكمال كل شيء يستغرق {duree} إن أتيت كل يوم. لا يضيع شيء أبدًا.
+hi रोज़ आने पर सब पूरा करने में {duree} लगते हैं। कुछ भी कभी खोता नहीं।
+bn রোজ এলে সব পূরণ করতে {duree} লাগে। কিছুই কখনো হারায় না।
+ur روز آنے پر سب مکمل کرنے میں {duree} لگتے ہیں۔ کچھ بھی کبھی ضائع نہیں ہوتا۔
+zh 每天都来，集齐全部需要{duree}。什么都不会丢失。
+ja 毎日来て全部集めるには{duree}かかります。何も失われません。
+ko 매일 와도 모두 채우려면 {duree}이 걸려요. 아무것도 사라지지 않아요.
+id Melengkapi semuanya butuh {duree} jika datang setiap hari. Tak ada yang hilang.
+vi Hoàn thành tất cả mất {duree} nếu vào mỗi ngày. Không gì bị mất cả.
+
+@ environ 4 ans et demi
+en about four and a half years
+es unos cuatro años y medio
+pt cerca de quatro anos e meio
+de etwa viereinhalb Jahre
+it circa quattro anni e mezzo
+nl ongeveer vierenhalf jaar
+pl około czterech i pół roku
+ru около четырёх с половиной лет
+uk близько чотирьох з половиною років
+tr yaklaşık dört buçuk yıl
+ar نحو أربع سنوات ونصف
+hi लगभग साढ़े चार साल
+bn প্রায় সাড়ে চার বছর
+ur تقریباً ساڑھے چار سال
+zh 大约四年半
+ja 約4年半
+ko 약 4년 반
+id sekitar empat setengah tahun
+vi khoảng bốn năm rưỡi
+
+@ Et {n} autres éléments dans ton tableau
+en And {n} more elements in your table
+es Y {n} elementos más en tu tabla
+pt E mais {n} elementos na sua tabela
+de Und {n} weitere Elemente in deinem System
+it E altri {n} elementi nella tua tavola
+nl En nog {n} elementen in je systeem
+pl I jeszcze {n} pierwiastków w tablicy
+ru И ещё {n} элементов в таблице
+uk І ще {n} елементів у таблиці
+tr Ve tablonda {n} element daha
+ar و{n} عناصر أخرى في جدولك
+hi और तुम्हारी सारणी में {n} तत्व
+bn আর তোমার সারণিতে {n}টি মৌল
+ur اور تمہاری جدول میں {n} عناصر
+zh 另有 {n} 个元素加入你的周期表
+ja ほか{n}元素が周期表に
+ko 그리고 원소 {n}개 더
+id Dan {n} elemen lain di tabelmu
+vi Và thêm {n} nguyên tố trong bảng của bạn
+
+@ Pile dans le mille au Juste Chiffre
+en Bang on in Guess the Number
+es En el blanco en La Cifra Exacta
+pt Na mosca no Número Certo
+de Volltreffer bei Die richtige Zahl
+it Centro perfetto al Numero Giusto
+nl Raak bij Het Juiste Getal
+pl W dziesiątkę w Dokładnej liczbie
+ru В яблочко в «Точном числе»
+uk У яблучко в «Точному числі»
+tr Doğru Sayı'da tam isabet
+ar إصابة الهدف في الرقم الصحيح
+hi सही संख्या में बिल्कुल सटीक
+bn সঠিক সংখ্যায় একদম ঠিক
+ur درست عدد میں بالکل درست
+zh 「猜数字」正中靶心
+ja 「数字当て」でど真ん中
+ko '숫자 맞히기' 정확히 맞히기
+id Tepat sasaran di Angka yang Tepat
+vi Trúng hồng tâm ở Con số chính xác
+
+@ 90 points ou plus au Juste Chiffre
+en 90 points or more in Guess the Number
+es 90 puntos o más en La Cifra Exacta
+pt 90 pontos ou mais no Número Certo
+de 90 Punkte oder mehr bei Die richtige Zahl
+it 90 punti o più al Numero Giusto
+nl 90 punten of meer bij Het Juiste Getal
+pl 90 pkt lub więcej w Dokładnej liczbie
+ru 90 очков и больше в «Точном числе»
+uk 90 балів і більше в «Точному числі»
+tr Doğru Sayı'da 90 puan veya üstü
+ar 90 نقطة أو أكثر في الرقم الصحيح
+hi सही संख्या में 90 या ज़्यादा अंक
+bn সঠিক সংখ্যায় ৯০ বা বেশি পয়েন্ট
+ur درست عدد میں 90 یا زیادہ پوائنٹس
+zh 「猜数字」得 90 分以上
+ja 「数字当て」で90点以上
+ko '숫자 맞히기' 90점 이상
+id 90 poin atau lebih di Angka yang Tepat
+vi 90 điểm trở lên ở Con số chính xác
+
+@ Un sans-faute au jeu de vocabulaire
+en A perfect game in the word game
+es Una partida sin fallos en el juego de vocabulario
+pt Uma partida sem erros no jogo de vocabulário
+de Eine fehlerfreie Runde im Wortspiel
+it Una partita perfetta al gioco di vocabolario
+nl Een foutloos potje in het woordspel
+pl Bezbłędna gra w grze słownej
+ru Игра без ошибок в игре со словами
+uk Гра без помилок у грі зі словами
+tr Kelime oyununda hatasız bir oyun
+ar جولة بلا أخطاء في لعبة الكلمات
+hi शब्दों के खेल में एक भी गलती नहीं
+bn শব্দের খেলায় একটিও ভুল নয়
+ur الفاظ کے کھیل میں ایک بھی غلطی نہیں
+zh 词语游戏全对一局
+ja ことばゲームで全問正解
+ko 낱말 게임 만점
+id Satu ronde sempurna di permainan kata
+vi Một ván không sai trong trò chơi từ vựng
+
+@ Les deux jeux réussis le même jour
+en Both games won on the same day
+es Los dos juegos superados el mismo día
+pt Os dois jogos certos no mesmo dia
+de Beide Spiele am selben Tag geschafft
+it Entrambi i giochi riusciti lo stesso giorno
+nl Beide spellen goed op dezelfde dag
+pl Obie gry wygrane tego samego dnia
+ru Обе игры удались в один день
+uk Обидві гри вдалися в один день
+tr Aynı gün iki oyunda da başarı
+ar النجاح في اللعبتين في اليوم نفسه
+hi एक ही दिन दोनों खेलों में सफलता
+bn একই দিনে দুটি খেলাতেই সফল
+ur ایک ہی دن دونوں کھیلوں میں کامیابی
+zh 同一天两个游戏都成功
+ja 同じ日に両方のゲームで成功
+ko 같은 날 두 게임 모두 성공
+id Kedua permainan berhasil di hari yang sama
+vi Thắng cả hai trò chơi trong cùng một ngày
+
+@ 7 bonnes réponses de suite au quiz
+en 7 correct quiz answers in a row
+es 7 respuestas correctas seguidas en el quiz
+pt 7 respostas certas seguidas no quiz
+de 7 richtige Quizantworten in Folge
+it 7 risposte giuste di fila al quiz
+nl 7 goede quizantwoorden op rij
+pl 7 dobrych odpowiedzi z rzędu w quizie
+ru 7 верных ответов подряд в викторине
+uk 7 правильних відповідей поспіль у вікторині
+tr Testte üst üste 7 doğru cevap
+ar 7 إجابات صحيحة متتالية في الاختبار
+hi क्विज़ में लगातार 7 सही जवाब
+bn কুইজে পরপর ৭টি সঠিক উত্তর
+ur کوئز میں لگاتار 7 درست جواب
+zh 问答连续答对 7 题
+ja クイズで7問連続正解
+ko 퀴즈 7문제 연속 정답
+id 7 jawaban kuis benar berturut-turut
+vi 7 câu đố đúng liên tiếp
+
+@ 80 points ou plus 3 jours d’affilée
+en 80 points or more 3 days in a row
+es 80 puntos o más 3 días seguidos
+pt 80 pontos ou mais 3 dias seguidos
+de 80 Punkte oder mehr an 3 Tagen in Folge
+it 80 punti o più per 3 giorni di fila
+nl 80 punten of meer 3 dagen op rij
+pl 80 pkt lub więcej 3 dni z rzędu
+ru 80 очков и больше 3 дня подряд
+uk 80 балів і більше 3 дні поспіль
+tr Üst üste 3 gün 80 puan veya üstü
+ar 80 نقطة أو أكثر 3 أيام متتالية
+hi लगातार 3 दिन 80 या ज़्यादा अंक
+bn পরপর ৩ দিন ৮০ বা বেশি পয়েন্ট
+ur لگاتار 3 دن 80 یا زیادہ پوائنٹس
+zh 连续 3 天得 80 分以上
+ja 3日連続で80点以上
+ko 3일 연속 80점 이상
+id 80 poin atau lebih 3 hari berturut-turut
+vi 80 điểm trở lên 3 ngày liên tiếp
+
+@ 30 jours d’affilée sur NovaSTEM
+en 30 days in a row on NovaSTEM
+es 30 días seguidos en NovaSTEM
+pt 30 dias seguidos no NovaSTEM
+de 30 Tage in Folge auf NovaSTEM
+it 30 giorni di fila su NovaSTEM
+nl 30 dagen op rij op NovaSTEM
+pl 30 dni z rzędu w NovaSTEM
+ru 30 дней подряд в NovaSTEM
+uk 30 днів поспіль у NovaSTEM
+tr NovaSTEM'de üst üste 30 gün
+ar 30 يومًا متتاليًا على NovaSTEM
+hi NovaSTEM पर लगातार 30 दिन
+bn NovaSTEM-এ পরপর ৩০ দিন
+ur NovaSTEM پر لگاتار 30 دن
+zh 在 NovaSTEM 连续 30 天
+ja NovaSTEMで30日連続
+ko NovaSTEM 30일 연속
+id 30 hari berturut-turut di NovaSTEM
+vi 30 ngày liên tiếp trên NovaSTEM
+
+@ 30 mots maîtrisés au jeu de vocabulaire
+en 30 words mastered in the word game
+es 30 palabras dominadas en el juego de vocabulario
+pt 30 palavras dominadas no jogo de vocabulário
+de 30 gemeisterte Wörter im Wortspiel
+it 30 parole padroneggiate al gioco di vocabolario
+nl 30 beheerste woorden in het woordspel
+pl 30 opanowanych słów w grze słownej
+ru 30 освоенных слов в игре со словами
+uk 30 опанованих слів у грі зі словами
+tr Kelime oyununda 30 kelime öğren
+ar إتقان 30 كلمة في لعبة الكلمات
+hi शब्दों के खेल में 30 पक्के शब्द
+bn শব্দের খেলায় ৩০টি শব্দ আয়ত্তে
+ur الفاظ کے کھیل میں 30 پکے الفاظ
+zh 词语游戏掌握 30 个词
+ja ことばゲームで30語マスター
+ko 낱말 게임에서 30개 마스터
+id 30 kata dikuasai di permainan kata
+vi Thuộc 30 từ trong trò chơi từ vựng
+
+@ Moyenne de 65 points sur un mois
+en An average of 65 points over a month
+es Media de 65 puntos en un mes
+pt Média de 65 pontos em um mês
+de Durchschnitt von 65 Punkten in einem Monat
+it Media di 65 punti in un mese
+nl Gemiddeld 65 punten in een maand
+pl Średnio 65 pkt w ciągu miesiąca
+ru В среднем 65 очков за месяц
+uk У середньому 65 балів за місяць
+tr Bir ayda ortalama 65 puan
+ar متوسط 65 نقطة خلال شهر
+hi एक महीने में औसत 65 अंक
+bn এক মাসে গড় ৬৫ পয়েন্ট
+ur ایک مہینے میں اوسط 65 پوائنٹس
+zh 一个月平均 65 分
+ja 1か月の平均65点
+ko 한 달 평균 65점
+id Rata-rata 65 poin dalam sebulan
+vi Trung bình 65 điểm trong một tháng
+
+@ 100 bonnes réponses au quiz
+en 100 correct quiz answers
+es 100 respuestas correctas en el quiz
+pt 100 respostas certas no quiz
+de 100 richtige Quizantworten
+it 100 risposte giuste al quiz
+nl 100 goede quizantwoorden
+pl 100 dobrych odpowiedzi w quizie
+ru 100 верных ответов в викторине
+uk 100 правильних відповідей у вікторині
+tr Testte 100 doğru cevap
+ar 100 إجابة صحيحة في الاختبار
+hi क्विज़ में 100 सही जवाब
+bn কুইজে ১০০টি সঠিক উত্তর
+ur کوئز میں 100 درست جواب
+zh 问答答对 100 题
+ja クイズで100問正解
+ko 퀴즈 정답 100개
+id 100 jawaban kuis benar
+vi 100 câu đố đúng
+
+@ 200 parties du Juste Chiffre
+en 200 games of Guess the Number
+es 200 partidas de La Cifra Exacta
+pt 200 partidas do Número Certo
+de 200 Runden Die richtige Zahl
+it 200 partite al Numero Giusto
+nl 200 potjes Het Juiste Getal
+pl 200 gier w Dokładną liczbę
+ru 200 игр в «Точное число»
+uk 200 ігор у «Точне число»
+tr Doğru Sayı'da 200 oyun
+ar 200 جولة من الرقم الصحيح
+hi सही संख्या के 200 खेल
+bn সঠিক সংখ্যার ২০০টি খেলা
+ur درست عدد کے 200 کھیل
+zh 「猜数字」玩 200 局
+ja 「数字当て」を200回
+ko '숫자 맞히기' 200판
+id 200 ronde Angka yang Tepat
+vi 200 ván Con số chính xác
+
+@ 10 bonnes réponses de suite au quiz
+en 10 correct quiz answers in a row
+es 10 respuestas correctas seguidas en el quiz
+pt 10 respostas certas seguidas no quiz
+de 10 richtige Quizantworten in Folge
+it 10 risposte giuste di fila al quiz
+nl 10 goede quizantwoorden op rij
+pl 10 dobrych odpowiedzi z rzędu w quizie
+ru 10 верных ответов подряд в викторине
+uk 10 правильних відповідей поспіль у вікторині
+tr Testte üst üste 10 doğru cevap
+ar 10 إجابات صحيحة متتالية في الاختبار
+hi क्विज़ में लगातार 10 सही जवाब
+bn কুইজে পরপর ১০টি সঠিক উত্তর
+ur کوئز میں لگاتار 10 درست جواب
+zh 问答连续答对 10 题
+ja クイズで10問連続正解
+ko 퀴즈 10문제 연속 정답
+id 10 jawaban kuis benar berturut-turut
+vi 10 câu đố đúng liên tiếp
+
+@ 10 fois Pile dans le mille
+en 10 “Bang on!”s
+es 10 veces en el blanco
+pt 10 vezes na mosca
+de 10 Volltreffer
+it 10 centri perfetti
+nl 10 keer raak
+pl 10 razy w dziesiątkę
+ru 10 раз в яблочко
+uk 10 разів у яблучко
+tr 10 kez tam isabet
+ar إصابة الهدف 10 مرات
+hi 10 बार बिल्कुल सटीक
+bn ১০ বার একদম ঠিক
+ur 10 بار بالکل درست
+zh 10 次正中靶心
+ja ど真ん中を10回
+ko 정확히 맞히기 10번
+id 10 kali tepat sasaran
+vi 10 lần trúng hồng tâm
+
+@ 365 jours actifs
+en 365 active days
+es 365 días activos
+pt 365 dias ativos
+de 365 aktive Tage
+it 365 giorni attivi
+nl 365 actieve dagen
+pl 365 aktywnych dni
+ru 365 активных дней
+uk 365 активних днів
+tr 365 aktif gün
+ar 365 يومًا نشطًا
+hi 365 सक्रिय दिन
+bn ৩৬৫টি সক্রিয় দিন
+ur 365 فعال دن
+zh 365 个活跃日
+ja アクティブな日が365日
+ko 활동한 날 365일
+id 365 hari aktif
+vi 365 ngày hoạt động
+
+@ 1 500 fiches lues
+en 1,500 articles read
+es 1500 fichas leídas
+pt 1500 fichas lidas
+de 1500 gelesene Artikel
+it 1500 schede lette
+nl 1500 gelezen artikelen
+pl 1500 przeczytanych artykułów
+ru 1500 прочитанных статей
+uk 1500 прочитаних статей
+tr 1500 okunan yazı
+ar 1500 بطاقة مقروءة
+hi 1500 लेख पढ़े
+bn ১৫০০টি লেখা পড়া
+ur 1500 مضامین پڑھے
+zh 读完 1500 篇
+ja 記事を1500本読む
+ko 기사 1500개 읽기
+id 1500 artikel dibaca
+vi Đọc 1500 bài
+
+@ 100 jours d’affilée sur NovaSTEM
+en 100 days in a row on NovaSTEM
+es 100 días seguidos en NovaSTEM
+pt 100 dias seguidos no NovaSTEM
+de 100 Tage in Folge auf NovaSTEM
+it 100 giorni di fila su NovaSTEM
+nl 100 dagen op rij op NovaSTEM
+pl 100 dni z rzędu w NovaSTEM
+ru 100 дней подряд в NovaSTEM
+uk 100 днів поспіль у NovaSTEM
+tr NovaSTEM'de üst üste 100 gün
+ar 100 يوم متتالٍ على NovaSTEM
+hi NovaSTEM पर लगातार 100 दिन
+bn NovaSTEM-এ পরপর ১০০ দিন
+ur NovaSTEM پر لگاتار 100 دن
+zh 在 NovaSTEM 连续 100 天
+ja NovaSTEMで100日連続
+ko NovaSTEM 100일 연속
+id 100 hari berturut-turut di NovaSTEM
+vi 100 ngày liên tiếp trên NovaSTEM
+
+@ Le dernier : quand les 117 autres sont là
+en The last one: when the other 117 are in
+es El último: cuando estén los otros 117
+pt O último: quando os outros 117 estiverem lá
+de Das letzte: wenn die 117 anderen da sind
+it L’ultimo: quando ci sono gli altri 117
+nl De laatste: als de andere 117 er zijn
+pl Ostatni: gdy pozostałe 117 są już twoje
+ru Последний: когда остальные 117 собраны
+uk Останній: коли решта 117 зібрані
+tr Sonuncusu: diğer 117'si tamamlanınca
+ar الأخير: عندما تكتمل العناصر الـ117 الأخرى
+hi आखिरी: जब बाकी 117 आ जाएं
+bn শেষটি: বাকি ১১৭টি এলে
+ur آخری: جب باقی 117 آ جائیں
+zh 最后一个：其余 117 个集齐时
+ja 最後の1つ：ほかの117が揃ったら
+ko 마지막: 나머지 117개를 모으면
+id Yang terakhir: saat 117 lainnya lengkap
+vi Nguyên tố cuối: khi đủ 117 nguyên tố còn lại
+
+@ Rien ce mois-ci
+en Nothing this month
+es Nada este mes
+pt Nada este mês
+de Nichts in diesem Monat
+it Niente questo mese
+nl Niets deze maand
+pl Nic w tym miesiącu
+ru Ничего в этом месяце
+uk Нічого цього місяця
+tr Bu ay hiçbir şey yok
+ar لا شيء هذا الشهر
+hi इस महीने कुछ नहीं
+bn এ মাসে কিছু নেই
+ur اس مہینے کچھ نہیں
+zh 本月没有
+ja 今月はなし
+ko 이번 달은 없음
+id Tidak ada bulan ini
+vi Tháng này chưa có gì

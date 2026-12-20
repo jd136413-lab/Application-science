@@ -21,8 +21,6 @@ import 'fidelite/ecran_rendez_vous.dart';
 import 'fidelite/parcours.dart';
 import 'fidelite/rendez_vous.dart';
 import 'fidelite/serie.dart';
-import 'fidelite/trois_du_jour.dart';
-import 'fidelite/jeux/ecran_jeux.dart';
 import 'fils.dart';
 import 'langues.dart';
 import 'modele.dart';
@@ -204,26 +202,20 @@ class _EcranMagazineState extends State<EcranMagazine> {
     var pubPlacee = false;
     var rubriquesComptees = 0;
     // Rendez-vous quotidien : une seule fois, pour les personnes installées avant (19/12). Placée juste
-    // après « Les 3 du jour » (dont elle parle) pour que la rubrique reste la première chose vue.
+    // après la première rubrique, pour que celle-ci reste la première chose vue.
     var carteRdvPlacee = _carteNotif || !rendezVous.carteDue;
     for (final (code, active) in etat.rubriques) {
       if (!active) continue;
       final w = switch (code) {
-        'trois' => (troisDuJour()?.fiches.isNotEmpty ?? false) ? const RubriqueTroisDuJour() : null, // 19/12/2026
         'une' => _rubriqueUne(context, tout),
         'nouveau' => _rubriqueNouveau(context, tout),
         'top' => _rubriqueTop(context, tout),
         'domaines' => _rubriqueDomaines(context, tout),
         'suivis' => _rubriqueSuivis(context, tout),
-        'jeux' => RubriqueJeux(titre: (t, action, onAction) => _TitreRubrique(titre: t, action: action, onAction: onAction)),
         'avenir' => rubriqueAVenir(context, _fil, () => setState(() => _fil = 'avenir'),
             (t, action, onAction) => _TitreRubrique(titre: t, action: action, onAction: onAction)),
         _ => null,
       };
-      if (w != null && !carteRdvPlacee && code != 'trois') {
-        res.add(const CarteRendezVous());
-        carteRdvPlacee = true;
-      }
       if (w != null) res.add(Padding(padding: const EdgeInsets.only(bottom: 22), child: w));
       if (w != null && !carteRdvPlacee) {
         res.add(const CarteRendezVous());
@@ -231,8 +223,7 @@ class _EcranMagazineState extends State<EcranMagazine> {
       }
       // Bloc d'annonce de l'accueil : après la 2e rubrique affichée (22/11). Ordre par défaut :
       // À la une, Mes domaines suivis, annonce, Nouveau pour vous ; sans bulles : après Nouveau.
-      // (« Les 3 du jour », petite et en tête, ne compte pas : 19/12.)
-      if (w != null && code != 'trois') rubriquesComptees++;
+      if (w != null) rubriquesComptees++;
       if (w != null && !pubPlacee && rubriquesComptees == 2) {
         res.add(const BlocPub(accueil: true));
         pubPlacee = true;
@@ -1488,9 +1479,7 @@ class EcranAnneeMag extends StatelessWidget {
 // ------------------------------------------------------------------ personnaliser
 
 const Map<String, (String, String)> _nomsRubriques = {
-  'trois': ('Les 3 du jour', 'Trois découvertes choisies pour toi chaque jour'),
   'une': ('À la une', 'La plus grande avancée du jour'),
-  'jeux': ('Le jeu du jour', 'Le Juste Chiffre et un quiz'),
   'nouveau': ('À découvrir', 'Les nouveautés des domaines que vous ne suivez pas'),   // ex-« Nouveau pour vous » (25/11)
   'top': ('Le top de la semaine', 'Les 3 plus importantes'),
   'domaines': ('Ce mois-ci par domaine', 'Les tuiles de couleur'),
@@ -1509,7 +1498,7 @@ void ouvrirPersonnalisation(BuildContext context) {
     backgroundColor: p.carte,
     builder: (context) => StatefulBuilder(
       builder: (context, majFeuille) => SafeArea(
-        // 19/12 : plus de rubriques (3 du jour, jeu du jour) → la feuille défile sur les petits écrans.
+        // La feuille défile sur les petits écrans (19/12).
         child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -1564,6 +1553,16 @@ void ouvrirPersonnalisation(BuildContext context) {
                 ],
               ),
             ),
+            const SizedBox(height: 10),
+            // Les jeux ne sont plus une rubrique (20/12) : ils ont leur onglet « Jouer ».
+            Row(children: [
+              Icon(Icons.sports_esports_rounded, size: 18, color: p.texteDiscret),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(tr('Les jeux du jour et le jeu de vocabulaire sont dans l’onglet Jouer, en bas de l’écran.'),
+                    style: police(policeTexte, taille: 12.5, couleur: p.texteDiscret, hauteur: 1.3)),
+              ),
+            ]),
             const SizedBox(height: 12),
             SizedBox(
               height: 52,

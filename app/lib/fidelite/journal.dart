@@ -2,16 +2,14 @@
 // gardé UNIQUEMENT sur le téléphone (rien n'est envoyé, aucun compte, aucun coût).
 //
 // Toutes les fonctions de fidélisation s'appuient dessus :
-//  - la série (jours d'affilée), les « 3 du jour », le tableau périodique, les jeux, les widgets.
+//  - la série (jours d'affilée), le tableau périodique, les jeux, les widgets.
 // Chaque fonction note ce qui se passe avec journal.noter('action', ...) ; les écrans écoutent
 // journal (ChangeNotifier) pour se redessiner.
 //
 // Actions connues (à compléter, une chaîne courte par action) :
 //   'ouverture'        l'appli est ouverte (une fois par lancement)
 //   'lecture'          une fiche est ouverte            (avancee obligatoire)
-//   'trois_fini'       les « 3 du jour » sont toutes lues
 //   'partage'          une fiche est partagée (lien ou image)   (avancee)
-//   'reaction'         une réaction discrète est posée         (avancee, detail = code de la réaction)
 //   'jeu_chiffre'      le Juste Chiffre du jour est joué        (detail = points obtenus)
 //   'quiz_jour'        le quiz « Ce jour-là » est joué          (detail = 'juste' ou 'faux')
 //   'widget'           l'appli est ouverte depuis un widget

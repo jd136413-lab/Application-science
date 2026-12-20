@@ -40,7 +40,7 @@ class LigneWidgetsReglages extends StatelessWidget {
                   Text(tr('Widgets de l’écran d’accueil'),
                       style: police(policeTexte, taille: 16, graisse: FontWeight.w600, couleur: p.texte)),
                   const SizedBox(height: 2),
-                  Text(tr('À la une, Les 3 du jour, Le jeu du jour'),
+                  Text(tr('À la une, Le jeu du jour'),
                       style: police(policeTexte, taille: 13, couleur: p.texteDiscret)),
                 ]),
               ),
@@ -55,10 +55,9 @@ class LigneWidgetsReglages extends StatelessWidget {
 
 const Map<String, IconData> _icones = {
   'une': Icons.auto_awesome_rounded,
-  'trois': Icons.task_alt_rounded,
-  'jeu': Icons.extension_rounded,
+  'jeu': Icons.sports_esports_rounded, // la même manette que dans l'en-tête de l'accueil (20/12)
 };
-const Map<String, String> _noms = {'une': 'À la une', 'trois': 'Les 3 du jour', 'jeu': 'Le jeu du jour'};
+const Map<String, String> _noms = {'une': 'À la une', 'jeu': 'Le jeu du jour'};
 
 class EcranWidgets extends StatefulWidget {
   final String depart;
@@ -296,10 +295,6 @@ class _EcranWidgetsState extends State<EcranWidgets> {
             aide: 'Avec plus d’étoiles, le widget montre moins de fiches, mais les plus marquantes',
           ),
         ];
-      case 'trois':
-        return [
-          _Info(icone: Icons.info_outline_rounded, texte: 'Les mêmes 3 fiches que l’accueil : les plus importantes du jour dans tes domaines, jamais déjà lues.'),
-        ];
       default:
         return [
           _Reglage(
@@ -320,7 +315,6 @@ class _EcranWidgetsState extends State<EcranWidgets> {
   List<Widget> _avance(Palette p, ReglagesWidget r) {
     final ouvrir = switch (_type) {
       'une' => const {'fiche': 'La fiche', 'accueil': 'L’accueil'},
-      'trois' => const {'fiche': 'Les 3 du jour', 'accueil': 'L’accueil'},
       _ => const {'fiche': 'Le jeu', 'accueil': 'L’accueil'},
     };
     return [
@@ -352,6 +346,7 @@ class _EcranWidgetsState extends State<EcranWidgets> {
         ),
       _Reglage(
         titre: 'Coins',
+        aide: r.coins == 16 ? 'Sur Android 12 et plus : le même arrondi que tes autres widgets' : null,
         child: Row(children: [
           for (final (c, nom) in [(0, 'Carrés'), (8, 'Légers'), (16, 'Arrondis'), (24, 'Très ronds')])
             Expanded(
@@ -401,7 +396,10 @@ class _EcranWidgetsState extends State<EcranWidgets> {
             _Interrupteur('Étoiles', r.etoiles, (v) => _modifier((r) => r.etoiles = v)),
             _Interrupteur('Source', r.source, (v) => _modifier((r) => r.source = v)),
           ] else
+          ...[
             _Interrupteur('Série (flamme et nombre de jours)', r.serie, (v) => _modifier((r) => r.serie = v)),
+            _Interrupteur('Tableau périodique (prochain élément)', r.tableau, (v) => _modifier((r) => r.tableau = v)),
+          ],
         ]),
       ),
       _Reglage(
@@ -464,23 +462,43 @@ class _EcranWidgetsState extends State<EcranWidgets> {
 
 // --------------------------------------------------------------- éléments de l'écran
 
-/// Faux fond d'écran de téléphone, pour juger l'aperçu comme sur le bureau.
+/// Faux fond d'écran de téléphone (dégradé et taches de lumière douces, comme les fonds d'Android 12),
+/// pour juger l'aperçu comme sur le bureau : assez coloré pour voir un widget clair comme un sombre.
 class _Fond extends StatelessWidget {
   final Widget child;
   const _Fond({required this.child});
 
-  @override
-  Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.fromLTRB(14, 22, 14, 14),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(24),
-          gradient: const LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [Color(0xFF34458A), Color(0xFF26285A), Color(0xFF3A2350)],
+  static Widget _tache(Alignment ou, double taille, Color c) => Align(
+        alignment: ou,
+        child: FractionallySizedBox(
+          widthFactor: taille,
+          heightFactor: taille,
+          child: DecoratedBox(
+            decoration: BoxDecoration(gradient: RadialGradient(colors: [c, c.withValues(alpha: 0)])),
           ),
         ),
-        child: child,
+      );
+
+  @override
+  Widget build(BuildContext context) => ClipRRect(
+        borderRadius: BorderRadius.circular(26),
+        child: Stack(children: [
+          const Positioned.fill(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [Color(0xFF1F4E6E), Color(0xFF2B2F6B), Color(0xFF5A2D63)],
+                ),
+              ),
+            ),
+          ),
+          Positioned.fill(child: _tache(const Alignment(-1.1, -1.0), 1.1, const Color(0x9943C6C0))),
+          Positioned.fill(child: _tache(const Alignment(1.2, 0.2), 1.0, const Color(0x80FF8A65))),
+          Positioned.fill(child: _tache(const Alignment(-0.6, 1.2), 0.9, const Color(0x66E86AB0))),
+          Padding(padding: const EdgeInsets.fromLTRB(14, 22, 14, 14), child: child),
+        ]),
       );
 }
 
@@ -589,54 +607,10 @@ class _Interrupteur extends StatelessWidget {
   }
 }
 
-class _Info extends StatelessWidget {
-  final IconData icone;
-  final String texte;
-  const _Info({required this.icone, required this.texte});
-
-  @override
-  Widget build(BuildContext context) {
-    final p = palette(context);
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 6),
-      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Icon(icone, size: 20, color: p.texteDiscret),
-        const SizedBox(width: 10),
-        Expanded(child: Text(tr(texte), style: police(policeTexte, taille: 14, couleur: p.texte))),
-      ]),
-    );
-  }
-}
-
 // ------------------------------------------------------------------------ aperçu
-
-/// Couleurs d'un widget : les mêmes que le code Android (WidgetsNovaSTEM.kt, fonction couleurs).
-class CouleursWidget {
-  final Color fond, texte, discret, carte, bordure, orange, vert;
-  const CouleursWidget(this.fond, this.texte, this.discret, this.carte, this.bordure, this.orange, this.vert);
-
-  static CouleursWidget de(ReglagesWidget r, Brightness telephone, {Color? accent, Color? encre}) {
-    final sombre = r.theme == 'sombre' || (r.theme != 'clair' && telephone == Brightness.dark);
-    if (r.theme == 'couleur' && accent != null) {
-      final e = encre ?? Colors.white;
-      return CouleursWidget(accent, e, e.withValues(alpha: 0.78), e.withValues(alpha: 0.16), e.withValues(alpha: 0.30), e, e);
-    }
-    return sombre
-        ? const CouleursWidget(Color(0xFF1A1A22), Color(0xFFF2F1F6), Color(0xFFA9A8B6), Color(0xFF2A2A35),
-            Color(0xFF3A3A46), Color(0xFFFF8A3D), Color(0xFF3CC79F))
-        : const CouleursWidget(Color(0xFFFFFFFF), Color(0xFF17161F), Color(0xFF5E5C6B), Color(0xFFF2F1F6),
-            Color(0xFFDDDBE5), Color(0xFFE8650A), Color(0xFF0E8F6E));
-  }
-
-  /// Couleur du domaine lisible sur le fond (même règle que accentLisible côté Android).
-  Color lisible(Color accent) {
-    double lum(Color c) => (0.299 * c.r + 0.587 * c.g + 0.114 * c.b);
-    final fondSombre = lum(fond) < 0.5;
-    if (fondSombre && lum(accent) < 0.45) return Color.lerp(accent, Colors.white, 0.45)!;
-    if (!fondSombre && lum(accent) > 0.55) return Color.lerp(accent, Colors.black, 0.35)!;
-    return accent;
-  }
-}
+//
+// Même dessin que le code Android (WidgetsNovaSTEM.kt et mises en page nw_*), refait le 20/12 : mêmes marges,
+// mêmes tailles de texte, mêmes couleurs (StyleWidget, widgets_accueil.dart), même fond (_Decor = fonction decor).
 
 /// Aperçu d'un widget, à la taille d'un vrai widget (en dp) puis réduit si l'écran est étroit.
 class ApercuWidget extends StatelessWidget {
@@ -645,8 +619,8 @@ class ApercuWidget extends StatelessWidget {
   const ApercuWidget({super.key, required this.type, required this.taille, required this.reglages});
 
   static const Map<String, Size> tailles = {
-    'petit': Size(160, 160),
-    'moyen': Size(340, 165),
+    'petit': Size(165, 165),
+    'moyen': Size(340, 170),
     'grand': Size(340, 340),
   };
 
@@ -664,6 +638,12 @@ class ApercuWidget extends StatelessWidget {
               curve: Curves.easeOut,
               width: s.width * echelle,
               height: s.height * echelle,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(reglages.coins * echelle),
+                boxShadow: reglages.opacite < 30
+                    ? null
+                    : [BoxShadow(color: Colors.black.withValues(alpha: 0.22), blurRadius: 18, offset: const Offset(0, 6))],
+              ),
               child: FittedBox(
                 child: SizedBox(
                   width: s.width,
@@ -689,418 +669,454 @@ class _ApercuContenu extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final b = Theme.of(context).brightness;
-    switch (type) {
-      case 'trois':
-        final fiches = widgetsAccueil.fichesTrois();
-        final prochaine = fiches.where((f) => !f.lue).firstOrNull ?? fiches.firstOrNull;
-        final c = CouleursWidget.de(r, b, accent: prochaine?.couleur ?? const Color(0xFF5B4CF0), encre: prochaine?.encre);
-        return _Cadre(r: r, c: c, padding: taille == 'grand' ? 14 : 12, child: _Trois(taille: taille, r: r, c: c, fiches: fiches));
-      case 'jeu':
-        final c = CouleursWidget.de(r, b, accent: const Color(0xFF5B4CF0), encre: Colors.white);
-        return _Cadre(r: r, c: c, padding: taille == 'grand' ? 14 : (taille == 'petit' ? 10 : 12), child: _Jeu(taille: taille, r: r, c: c));
-      default:
-        final fiches = widgetsAccueil.fichesUne(r);
-        final f = fiches.firstOrNull;
-        final c = CouleursWidget.de(r, b, accent: f?.couleur, encre: f?.encre);
-        if (f == null) {
-          return _Cadre(r: r, c: c, padding: 14, child: _Vide(c: c, texte: tr('Aucune fiche avec ces réglages')));
-        }
-        return _Une(taille: taille, r: r, c: c, fiches: fiches);
+    final mode = modeWidget(r, Theme.of(context).brightness);
+    if (type == 'jeu') return _Jeu(taille: taille, r: r, st: StyleWidget.de(mode, violetWidget));
+    final fiches = widgetsAccueil.fichesUne(r);
+    if (fiches.isEmpty) {
+      final st = StyleWidget.de(mode, violetWidget);
+      return Container(
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+            color: st.surface.withValues(alpha: r.opacite / 100), borderRadius: BorderRadius.circular(r.coins.toDouble())),
+        child: Center(
+          child: Text(tr('Aucune fiche avec ces réglages'), textAlign: TextAlign.center, style: _st(13, st.discret)),
+        ),
+      );
     }
+    return _Une(taille: taille, r: r, st: StyleWidget.de(mode, fiches.first.couleur), fiches: fiches);
   }
 }
 
-/// Fond du widget : couleur, opacité, coins.
-class _Cadre extends StatelessWidget {
-  final ReglagesWidget r;
-  final CouleursWidget c;
-  final double padding;
-  final Widget child;
-  const _Cadre({required this.r, required this.c, required this.padding, required this.child});
-
-  @override
-  Widget build(BuildContext context) => AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
-        padding: EdgeInsets.all(padding),
-        decoration: BoxDecoration(
-          color: c.fond.withValues(alpha: r.opacite / 100),
-          borderRadius: BorderRadius.circular(r.coins.toDouble()),
-        ),
-        child: child,
-      );
-}
-
-class _Vide extends StatelessWidget {
-  final CouleursWidget c;
-  final String texte;
-  const _Vide({required this.c, required this.texte});
-
-  @override
-  Widget build(BuildContext context) =>
-      Center(child: Text(texte, textAlign: TextAlign.center, style: TextStyle(fontSize: 13, color: c.discret)));
-}
-
-TextStyle _st(double taille, Color couleur, {bool gras = false}) => TextStyle(
+TextStyle _st(double taille, Color couleur, {bool gras = false, double hauteur = 1.18}) => TextStyle(
       fontSize: taille,
       color: couleur,
       fontWeight: gras ? FontWeight.w700 : FontWeight.w400,
-      height: 1.2,
+      height: hauteur,
       fontFamily: 'Roboto',
     );
 
-/// En-tête : logo, nom, puis la série ou une info à droite (comme nw_entete.xml).
-class _Entete extends StatelessWidget {
-  final String titre;
-  final CouleursWidget c;
-  final String? info;
-  final int serie;
-  final Color? couleurTitre;
-  const _Entete({required this.titre, required this.c, this.info, this.serie = 0, this.couleurTitre});
+/// Fond « décoré » (fonction decor côté Android) : la photo et ses voiles, ou le dégradé du style et la grande
+/// icône en filigrane dans le coin en haut à droite.
+class _Decor extends StatelessWidget {
+  final StyleWidget st;
+  final IconData symbole;
+  final String? photo;
+  final double rayon, opacite;
+  final bool basArrondi;
+  const _Decor({required this.st, required this.symbole, this.photo, required this.rayon, this.opacite = 1, this.basArrondi = true});
 
   @override
-  Widget build(BuildContext context) => Row(children: [
-        ClipRRect(
-          borderRadius: BorderRadius.circular(4),
-          child: Image.asset('assets/icone/icone.png', width: 16, height: 16),
-        ),
-        const SizedBox(width: 6),
-        Expanded(
-          child: Text(titre.toUpperCase(),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: _st(10.5, couleurTitre ?? c.discret, gras: true).copyWith(letterSpacing: 0.6)),
-        ),
-        if (serie > 0) ...[
-          Icon(Icons.local_fire_department_rounded, size: 14, color: c.orange),
-          Text('$serie', style: _st(12, c.orange, gras: true)),
-        ] else if (info != null && info!.isNotEmpty)
-          Text(info!, style: _st(10.5, couleurTitre ?? c.discret)),
-      ]);
+  Widget build(BuildContext context) {
+    final bas = basArrondi ? Radius.circular(rayon) : Radius.zero;
+    return ClipRRect(
+      borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(rayon), topRight: Radius.circular(rayon), bottomLeft: bas, bottomRight: bas),
+      child: LayoutBuilder(builder: (context, c) {
+        final l = c.maxWidth, h = c.maxHeight;
+        if (photo != null) {
+          return Stack(fit: StackFit.expand, children: [
+            ImageGardee(url: photo!),
+            Positioned(
+              left: 0,
+              right: 0,
+              top: 0,
+              height: h * 0.34,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [st.voile.withValues(alpha: 0.42), st.voile.withValues(alpha: 0)],
+                  ),
+                ),
+              ),
+            ),
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
+              height: h * 0.72,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    stops: const [0, 0.5, 1],
+                    colors: [st.voile.withValues(alpha: 0), st.voile.withValues(alpha: 0.5), st.voile.withValues(alpha: 0.88)],
+                  ),
+                ),
+              ),
+            ),
+          ]);
+        }
+        final cote = [l * 0.92, h * 0.92, 190.0].reduce((a, b) => a < b ? a : b);
+        return Stack(clipBehavior: Clip.hardEdge, children: [
+          Positioned.fill(
+            child: Opacity(
+              opacity: opacite,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: RadialGradient(center: const Alignment(0.7, -0.7), radius: 1.3, colors: st.degrade, stops: const [0, 0.45, 1]),
+                ),
+              ),
+            ),
+          ),
+          Positioned(
+            left: l - cote * 0.7,
+            top: -cote * 0.18,
+            width: cote,
+            height: cote,
+            child: Icon(symbole,
+                size: cote, color: st.filigrane.withValues(alpha: st.filigrane.a * (opacite < 0.4 ? 0.4 : opacite))),
+          ),
+        ]);
+      }),
+    );
+  }
 }
 
-Widget _etoiles(int note, Color vide, double taille) => Row(mainAxisSize: MainAxisSize.min, children: [
-      for (var i = 1; i <= 5; i++) Text('★', style: TextStyle(fontSize: taille, color: i <= note ? couleurEtoiles : vide, height: 1.2)),
-    ]);
+/// En-tête : logo, nom, puis la série (pastille) ou une info à droite (comme nw_entete.xml).
+class _Entete extends StatelessWidget {
+  final String titre;
+  final Color couleur;
+  final String? info;
+  final int serie;
+  final StyleWidget? st;
+  const _Entete({required this.titre, required this.couleur, this.info, this.serie = 0, this.st});
 
-Widget _image(FicheWidget f, double rayon) => ClipRRect(
-      borderRadius: BorderRadius.circular(rayon),
-      child: f.url.isEmpty ? const SizedBox.shrink() : ImageGardee(url: f.url),
+  @override
+  Widget build(BuildContext context) => SizedBox(
+        height: 20,
+        child: Row(children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(5),
+            child: Image.asset('assets/icone/icone.png', width: 18, height: 18),
+          ),
+          const SizedBox(width: 7),
+          Expanded(
+            child: Text(titre.toUpperCase(),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: _st(10.5, couleur, gras: true).copyWith(letterSpacing: 0.84)),
+          ),
+          if (serie > 0 && st != null)
+            Container(
+              height: 20,
+              margin: const EdgeInsetsDirectional.only(start: 6),
+              padding: const EdgeInsetsDirectional.only(start: 5, end: 8),
+              decoration: BoxDecoration(
+                color: st!.serie.withValues(alpha: st!.mode == 'couleur' ? 0.24 : 0.16),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Row(mainAxisSize: MainAxisSize.min, children: [
+                Icon(Icons.local_fire_department_rounded, size: 14, color: st!.serie),
+                const SizedBox(width: 2),
+                Text('$serie', style: _st(12, st!.serie, gras: true, hauteur: 1)),
+              ]),
+            )
+          else if (info != null && info!.isNotEmpty)
+            Padding(
+              padding: const EdgeInsetsDirectional.only(start: 6),
+              child: Text(info!, style: _st(10.5, couleur)),
+            ),
+        ]),
+      );
+}
+
+/// Pastille (nw_pilule) : [fond] null = texte seul.
+Widget _pastille(String texte, double taille, Color? fond, Color couleur, {double ph = 8, double pv = 3}) => Container(
+      padding: EdgeInsets.symmetric(horizontal: ph, vertical: pv),
+      decoration: fond == null ? null : BoxDecoration(color: fond, borderRadius: BorderRadius.circular(100)),
+      child: Text(texte, maxLines: 1, overflow: TextOverflow.ellipsis, style: _st(taille, couleur, gras: true, hauteur: 1.1)),
+    );
+
+Widget _etoiles(int note, Color vide, double taille) => Text.rich(
+      TextSpan(children: [
+        for (var i = 1; i <= 5; i++) TextSpan(text: '★', style: TextStyle(color: i <= note ? couleurEtoiles : vide)),
+      ]),
+      style: TextStyle(fontSize: taille, height: 1.15),
     );
 
 String _heure() => DateFormat.Hm(etat.langue).format(DateTime.now());
 
+/// Arrondi des tuiles intérieures (nw_tuile_6, _10, _14), d'après les coins du widget.
+double _rayonTuile(int coins) => coins <= 8 ? 6 : (coins < 20 ? 10 : 14);
+
 class _Une extends StatelessWidget {
   final String taille;
   final ReglagesWidget r;
-  final CouleursWidget c;
+  final StyleWidget st;
   final List<FicheWidget> fiches;
-  const _Une({required this.taille, required this.r, required this.c, required this.fiches});
+  const _Une({required this.taille, required this.r, required this.st, required this.fiches});
 
   @override
   Widget build(BuildContext context) {
     final f = fiches.first;
-    final avecImage = r.image && f.url.isNotEmpty;
-    final nom = tr('À la une');
-    final famille = r.theme == 'couleur' ? c.discret : c.lisible(f.couleur);
-    if (taille == 'petit') {
-      final sur = avecImage ? Colors.white : c.texte;
-      return ClipRRect(
-        borderRadius: BorderRadius.circular(r.coins.toDouble()),
-        child: Stack(fit: StackFit.expand, children: [
-          Container(color: c.fond.withValues(alpha: r.opacite / 100)),
-          if (avecImage) ...[
-            ImageGardee(url: f.url),
-            const DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  stops: [0.25, 1],
-                  colors: [Color(0x00000000), Color(0xD9000000)],
-                ),
-              ),
-            ),
-          ],
-          Padding(
-            padding: const EdgeInsets.all(12),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              _Entete(titre: nom, c: c, info: _heure(), couleurTitre: avecImage ? Colors.white.withValues(alpha: 0.9) : null),
-              const Spacer(),
-              if (r.etoiles) _etoiles(f.importance, avecImage ? Colors.white.withValues(alpha: 0.4) : c.bordure, 12),
-              const SizedBox(height: 2),
-              Text(f.titre, maxLines: 4, overflow: TextOverflow.ellipsis, style: _st(14, sur, gras: true)),
-            ]),
-          ),
-        ]),
-      );
-    }
-    final infos = [
-      Text(f.famille, maxLines: 1, overflow: TextOverflow.ellipsis, style: _st(taille == 'grand' ? 12 : 11.5, famille, gras: true)),
-      const SizedBox(height: 1),
-      Text(f.titre, maxLines: taille == 'grand' ? 3 : 3, overflow: TextOverflow.ellipsis,
-          style: _st(taille == 'grand' ? 17 : 15, c.texte, gras: true)),
-    ];
-    final bas = Row(children: [
-      if (r.etoiles) _etoiles(f.importance, c.bordure, taille == 'grand' ? 13 : 12),
-      if (r.source) ...[
-        const SizedBox(width: 6),
-        Expanded(
-          child: Text(f.source, maxLines: 1, overflow: TextOverflow.ellipsis, style: _st(taille == 'grand' ? 12 : 11.5, c.discret)),
-        ),
-      ],
-    ]);
-    if (taille == 'moyen') {
-      return _Cadre(
-        r: r,
-        c: c,
-        padding: 12,
-        child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          if (avecImage) ...[
-            Expanded(flex: 8, child: _image(f, r.coins.clamp(6, 14).toDouble())),
-            const SizedBox(width: 12),
-          ],
-          Expanded(
-            flex: 15,
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              _Entete(titre: nom, c: c, info: _heure()),
-              const Spacer(),
-              ...infos,
-              const Spacer(),
-              bas,
-            ]),
-          ),
-        ]),
-      );
-    }
-    return _Cadre(
-      r: r,
-      c: c,
-      padding: 14,
+    final photo = r.image && f.url.isNotEmpty && !estImageVideo(f.url) ? f.url : null;
+    final surPhoto = photo != null;
+    final texte = surPhoto ? Colors.white : st.texte;
+    final discret = surPhoto ? const Color(0xE0FFFFFF) : st.discret;
+    final vide = surPhoto ? const Color(0x66FFFFFF) : st.etoileVide;
+    final g = taille == 'grand';
+    final autres = g ? (fiches.length - 1).clamp(0, 2) : 0;
+    final rayon = r.coins.toDouble();
+    final source = r.source && taille != 'petit' ? f.source : '';
+    final contenu = Padding(
+      padding: EdgeInsets.all(taille == 'petit' ? 12 : (g ? 16 : 14)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        _Entete(titre: nom, c: c, info: _heure()),
-        const SizedBox(height: 10),
-        if (avecImage) Expanded(child: SizedBox(width: double.infinity, child: _image(f, r.coins.clamp(6, 14).toDouble()))),
-        if (!avecImage) const Spacer(flex: 1),
-        const SizedBox(height: 8),
-        ...infos,
-        const SizedBox(height: 4),
-        bas,
-        if (fiches.length > 1) ...[
-          const SizedBox(height: 10),
-          Container(height: 1, color: c.bordure),
-          for (final a in fiches.skip(1))
-            Padding(
-              padding: const EdgeInsets.only(top: 8),
-              child: Row(children: [
-                Container(
-                  width: 8,
-                  height: 8,
-                  decoration: BoxDecoration(color: r.theme == 'couleur' ? c.texte : a.couleur, shape: BoxShape.circle),
-                ),
-                const SizedBox(width: 8),
-                Expanded(child: Text(a.titre, maxLines: 1, overflow: TextOverflow.ellipsis, style: _st(13, c.texte, gras: true))),
-              ]),
-            ),
+        _Entete(titre: tr('À la une'), couleur: discret, info: _heure()),
+        const Spacer(),
+        _pastille(f.famille, taille == 'petit' ? 10.5 : 11, surPhoto ? const Color(0x38FFFFFF) : st.pastille,
+            surPhoto ? Colors.white : st.surPastille),
+        SizedBox(height: taille == 'petit' ? 6 : (g ? 8 : 7)),
+        Text(f.titre,
+            maxLines: 3,
+            overflow: TextOverflow.ellipsis,
+            style: _st(taille == 'petit' ? 14 : (g ? 18 : 16), texte, gras: true, hauteur: 1.2)),
+        if (taille == 'petit') ...[
+          if (r.etoiles) ...[const SizedBox(height: 5), _etoiles(f.importance, vide, 11)],
+        ] else if (r.etoiles || source.isNotEmpty) ...[
+          const SizedBox(height: 6),
+          Row(children: [
+            if (r.etoiles) _etoiles(f.importance, vide, g ? 13 : 12),
+            if (source.isNotEmpty)
+              Expanded(
+                child: Text(r.etoiles ? '  ·  $source' : source,
+                    maxLines: 1, overflow: TextOverflow.ellipsis, style: _st(g ? 12.5 : 11.5, discret)),
+              ),
+          ]),
         ],
       ]),
     );
-  }
-}
-
-class _Trois extends StatelessWidget {
-  final String taille;
-  final ReglagesWidget r;
-  final CouleursWidget c;
-  final List<FicheWidget> fiches;
-  const _Trois({required this.taille, required this.r, required this.c, required this.fiches});
-
-  @override
-  Widget build(BuildContext context) {
-    final n = fiches.length.clamp(0, 3);
-    final lues = fiches.take(3).where((f) => f.lue).length;
-    final fini = n > 0 && lues >= n;
-    final compte = n == 0 ? '0/3' : '$lues/$n';
-    final serie = r.serie ? widgetsAccueil.serie().serie : 0;
-    final prochaine = fiches.where((f) => !f.lue).firstOrNull;
-    final barre = Row(children: [
-      for (var i = 0; i < 3; i++) ...[
-        if (i > 0) const SizedBox(width: 4),
-        Expanded(
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 250),
-            height: taille == 'moyen' ? 5 : 6,
-            decoration: BoxDecoration(
-              color: i < n && fiches[i].lue ? (fini ? c.vert : c.orange) : c.carte,
-              borderRadius: BorderRadius.circular(3),
-            ),
-          ),
-        ),
-      ],
+    final haut = Stack(fit: StackFit.expand, children: [
+      _Decor(st: st, symbole: f.symbole, photo: photo, rayon: rayon, opacite: r.opacite / 100, basArrondi: autres == 0),
+      contenu,
     ]);
-    final nom = tr('Les 3 du jour');
-    if (taille == 'petit') {
-      return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        _Entete(titre: nom, c: c),
-        const Spacer(),
-        Text(compte, style: _st(30, c.texte, gras: true)),
-        const SizedBox(height: 6),
-        barre,
-        const SizedBox(height: 8),
-        Text(
-          fini ? '${tr('Tu es à jour')} ✓' : '${tr('Suivante')} · ${prochaine?.titre ?? ''}',
-          maxLines: 3,
-          overflow: TextOverflow.ellipsis,
-          style: _st(13, fini ? c.vert : c.texte, gras: true),
-        ),
-        const Spacer(),
-      ]);
-    }
-    final grand = taille == 'grand';
-    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      _Entete(titre: nom, c: c, info: grand ? null : compte, serie: serie),
-      if (grand) ...[
-        const SizedBox(height: 6),
-        Text(compte, style: _st(34, c.texte, gras: true)),
-      ],
-      const SizedBox(height: 6),
-      barre,
-      if (fini) ...[
-        const SizedBox(height: 6),
-        Text('${tr('Tu es à jour')} ✓', style: _st(13, c.vert, gras: true)),
-      ],
-      const SizedBox(height: 4),
-      Expanded(
-        child: Column(children: [
-          for (final f in fiches.take(3))
-            Expanded(
-              child: Container(
-                margin: EdgeInsets.only(top: grand ? 6 : 0),
-                padding: EdgeInsets.symmetric(horizontal: grand ? 12 : 0),
-                decoration: grand ? BoxDecoration(color: c.carte, borderRadius: BorderRadius.circular(14)) : null,
+    if (autres == 0) return haut;
+    return Container(
+      decoration: BoxDecoration(color: st.surface.withValues(alpha: r.opacite / 100), borderRadius: BorderRadius.circular(rayon)),
+      child: Column(children: [
+        Expanded(child: haut),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            SizedBox(
+              height: 14,
+              child: Text(tr('Aussi à la une').toUpperCase(),
+                  style: _st(10.5, st.discret, gras: true, hauteur: 1.1).copyWith(letterSpacing: 0.84)),
+            ),
+            for (final a in fiches.skip(1).take(autres))
+              Container(
+                height: 44,
+                margin: const EdgeInsets.only(top: 6),
                 child: Row(children: [
                   Container(
-                    width: 8,
-                    height: 8,
-                    decoration: BoxDecoration(color: r.theme == 'couleur' ? c.texte : f.couleur, shape: BoxShape.circle),
+                    width: 34,
+                    height: 34,
+                    decoration: BoxDecoration(
+                      color: st.mode == 'couleur' ? const Color(0x33FFFFFF) : a.couleur,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Icon(a.symbole, size: 18, color: Colors.white),
                   ),
-                  SizedBox(width: grand ? 10 : 8),
+                  const SizedBox(width: 10),
                   Expanded(
-                    child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      if (grand)
-                        Text(f.famille,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: _st(11, r.theme == 'couleur' ? c.discret : c.lisible(f.couleur), gras: true)),
-                      Text(f.titre,
-                          maxLines: grand ? 2 : 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: _st(grand ? 14 : 13, f.lue ? c.discret : c.texte, gras: true)),
-                    ]),
+                    child: Text(a.titre, maxLines: 2, overflow: TextOverflow.ellipsis, style: _st(13, st.texte, gras: true)),
                   ),
-                  if (f.lue) Icon(Icons.check_circle_rounded, size: 18, color: c.vert),
                 ]),
               ),
-            ),
-        ]),
-      ),
-    ]);
+          ]),
+        ),
+      ]),
+    );
   }
 }
 
 class _Jeu extends StatelessWidget {
   final String taille;
   final ReglagesWidget r;
-  final CouleursWidget c;
-  const _Jeu({required this.taille, required this.r, required this.c});
+  final StyleWidget st;
+  const _Jeu({required this.taille, required this.r, required this.st});
 
   @override
   Widget build(BuildContext context) {
     final j = widgetsAccueil.etatJeux();
     final EtatSerie s = widgetsAccueil.serie();
-    final serie = r.serie ? s.serie : 0;
+    final t = r.tableau ? widgetsAccueil.etatTableau() : null;
+    final g = taille == 'grand', petit = taille == 'petit';
+    final jeux = [if (r.jeux != 'quiz') 'chiffre', if (r.jeux != 'chiffre') 'quiz'];
+
     Widget tuile(String jeu) {
-      final fait = jeu == 'chiffre' ? j.chiffreFait : j.quizFait;
-      final etat = !fait
-          ? tr('À jouer')
-          : (jeu == 'chiffre'
-              ? '${j.points} ${tr('points')}'
-              : (j.quizJuste ? '${tr('Bonne réponse')} ✓' : tr('Joué ✓')));
-      final icone = Icon(
-        fait ? Icons.check_circle_rounded : (jeu == 'chiffre' ? Icons.straighten_rounded : Icons.quiz_rounded),
-        size: taille == 'petit' ? 20 : 22,
-        color: fait ? c.vert : c.orange,
+      final chiffre = jeu == 'chiffre';
+      final fait = chiffre ? j.chiffreFait : j.quizFait;
+      final couleurJeu = chiffre ? st.chiffre : st.quiz;
+      final Widget etat = fait
+          ? _pastille(
+              chiffre ? '✓ ${tr('{n} points', n: j.points)}' : (j.quizJuste ? '✓ ${tr('Bonne réponse !')}' : tr('Raté cette fois')),
+              petit ? 10.5 : 11.5,
+              null,
+              couleurResultat(st.mode, chiffre ? j.couleurChiffre : j.couleurQuiz),
+              ph: petit ? 6 : 7,
+              pv: petit ? 2 : 3)
+          : _pastille(tr('À jouer'), g ? 11 : (petit ? 10 : 10.5), st.aJouer, st.surAJouer, ph: petit ? 6 : 7, pv: petit ? 2 : 3);
+      final cote = g ? 38.0 : (petit ? 28.0 : 30.0);
+      final carre = Container(
+        width: cote,
+        height: cote,
+        decoration: BoxDecoration(color: st.fondIcone(couleurJeu), borderRadius: BorderRadius.circular(10)),
+        child: Icon(chiffre ? Icons.straighten_rounded : Icons.history_edu_rounded, size: g ? 22 : 17, color: st.encreIcone(couleurJeu)),
       );
-      final textes = [
-        Text(tr(jeu == 'chiffre' ? 'Le Juste Chiffre' : 'Ce jour-là'), maxLines: 1, overflow: TextOverflow.ellipsis, style: _st(taille == 'petit' ? 12.5 : 13, c.texte, gras: true)),
-        Text(etat, maxLines: 1, overflow: TextOverflow.ellipsis, style: _st(12, fait ? c.vert : c.orange, gras: true)),
-      ];
-      return Container(
-        decoration: BoxDecoration(color: c.carte, borderRadius: BorderRadius.circular(14)),
-        padding: taille == 'petit' ? const EdgeInsets.fromLTRB(10, 0, 8, 0) : const EdgeInsets.all(10),
-        child: taille == 'petit'
-            ? Row(children: [
-                icone,
-                const SizedBox(width: 8),
-                Expanded(child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: textes)),
-              ])
-            : Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
-                icone,
-                const SizedBox(height: 6),
-                ...textes,
+      final nom = Text(tr(chiffre ? 'Le Juste Chiffre' : 'Ce jour-là'),
+          maxLines: g ? 2 : 1, overflow: TextOverflow.ellipsis, style: _st(g ? 15 : (petit ? 12 : 13), st.texte, gras: true));
+      final fond = BoxDecoration(color: chiffre ? st.tuileChiffre : st.tuileQuiz, borderRadius: BorderRadius.circular(_rayonTuile(r.coins)));
+      if (petit) {
+        return Container(
+          decoration: fond,
+          padding: const EdgeInsetsDirectional.only(start: 7, end: 4),
+          child: Row(children: [
+            carre,
+            const SizedBox(width: 7),
+            Expanded(
+              child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
+                nom,
+                const SizedBox(height: 3),
+                etat,
               ]),
+            ),
+          ]),
+        );
+      }
+      final sous = chiffre && j.question.isNotEmpty
+          ? j.question
+          : tr(chiffre ? 'Estime un nombre de la science' : 'Une question d’histoire des sciences');
+      return Container(
+        decoration: fond,
+        padding: EdgeInsets.all(g ? 12 : 10),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(children: [carre, const Spacer(), Flexible(flex: 0, child: etat)]),
+          if (!g) const Spacer(),
+          SizedBox(height: g ? 10 : 6),
+          nom,
+          if (g) ...[
+            const SizedBox(height: 4),
+            Text(sous, maxLines: 2, overflow: TextOverflow.ellipsis, style: _st(12, st.discret)),
+          ],
+        ]),
       );
     }
 
-    final jeux = [if (r.jeux != 'quiz') 'chiffre', if (r.jeux != 'chiffre') 'quiz'];
-    final nom = tr('Le jeu du jour');
-    if (taille == 'petit') {
-      return Column(children: [
-        _Entete(titre: nom, c: c, serie: serie),
-        const SizedBox(height: 8),
-        for (final (i, x) in jeux.indexed) ...[
-          if (i > 0) const SizedBox(height: 6),
-          Expanded(child: tuile(x)),
-        ],
-      ]);
-    }
-    final tuiles = Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+    final tuiles = <Widget>[
       for (final (i, x) in jeux.indexed) ...[
-        if (i > 0) const SizedBox(width: 8),
+        if (i > 0) SizedBox(width: petit ? 0 : 8, height: petit ? 6 : 0),
         Expanded(child: tuile(x)),
       ],
-    ]);
-    if (taille == 'moyen') {
-      return Column(children: [
-        _Entete(titre: nom, c: c, serie: serie),
-        const SizedBox(height: 8),
-        Expanded(child: tuiles),
-      ]);
-    }
-    final question = r.jeux != 'quiz' ? j.question : '';
-    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      _Entete(titre: nom, c: c),
-      if (question.isNotEmpty)
-        Expanded(
-          child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(tr('Défi n° {n}').replaceAll('{n}', '${j.numero}'), style: _st(11, c.discret, gras: true)),
-            const SizedBox(height: 2),
-            Text(question, maxLines: 4, overflow: TextOverflow.ellipsis, style: _st(16, c.texte, gras: true)),
+    ];
+
+    Widget? tableau() {
+      if (t == null || petit) return null;
+      final cote = g ? 46.0 : 28.0;
+      final encore = tr('encore {n} atomes', n: (t.prix - t.atomes).clamp(0, t.prix));
+      final barre = ClipRRect(
+        borderRadius: BorderRadius.circular(8),
+        child: SizedBox(
+          height: g ? 8 : 6,
+          child: Stack(children: [
+            Positioned.fill(child: ColoredBox(color: st.piste)),
+            FractionallySizedBox(
+              widthFactor: t.part,
+              child: Container(
+                decoration: BoxDecoration(
+                    color: st.mode == 'couleur' ? Colors.white : t.couleur, borderRadius: BorderRadius.circular(8)),
+              ),
+            ),
           ]),
-        )
-      else
-        const Spacer(),
-      const SizedBox(height: 8),
-      SizedBox(height: 96, child: tuiles),
-      if (serie > 0) ...[
-        const SizedBox(height: 10),
-        Row(children: [
-          Icon(Icons.local_fire_department_rounded, size: 18, color: c.orange),
-          const SizedBox(width: 6),
-          Text(serie == 1 ? tr('1 jour d’affilée') : '$serie ${tr('jours d’affilée')}',
-              style: _st(13, c.texte, gras: true)),
+        ),
+      );
+      return Padding(
+        padding: EdgeInsets.only(top: g ? 12 : 9),
+        child: Row(children: [
+          Container(
+            width: cote,
+            height: cote,
+            decoration: BoxDecoration(
+                color: st.mode == 'couleur' ? const Color(0x38FFFFFF) : t.couleur, borderRadius: BorderRadius.circular(10)),
+            child: Stack(children: [
+              Center(child: Text(t.symbole, style: _st(g ? 19 : 12, Colors.white, gras: true, hauteur: 1))),
+              if (g)
+                PositionedDirectional(
+                    start: 5, top: 4, child: Text('${t.z}', style: _st(8.5, const Color(0xD9FFFFFF), gras: true, hauteur: 1))),
+            ]),
+          ),
+          SizedBox(width: g ? 12 : 9),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Row(children: [
+                Expanded(
+                  child: Text(trv('Prochain : {nom}', {'nom': t.nom}),
+                      maxLines: 1, overflow: TextOverflow.ellipsis, style: _st(g ? 14 : 11.5, st.texte, gras: true)),
+                ),
+                if (!g) Padding(padding: const EdgeInsetsDirectional.only(start: 6), child: Text(encore, style: _st(11, st.discret))),
+              ]),
+              SizedBox(height: g ? 6 : 5),
+              barre,
+              if (g) ...[
+                const SizedBox(height: 5),
+                Text('${tr('{n} éléments sur 118', n: t.gagnes)}  ·  $encore',
+                    maxLines: 1, overflow: TextOverflow.ellipsis, style: _st(11.5, st.discret)),
+              ],
+            ]),
+          ),
         ]),
-      ],
+      );
+    }
+
+    Widget serieBloc() {
+      final avec = s.serie > 0;
+      final c = avec ? st.serie : st.discret;
+      return Padding(
+        padding: const EdgeInsets.only(top: 12),
+        child: Row(children: [
+          Container(
+            width: 46,
+            height: 46,
+            decoration: BoxDecoration(color: c.withValues(alpha: st.mode == 'couleur' ? 0.24 : 0.15), shape: BoxShape.circle),
+            child: Icon(Icons.local_fire_department_rounded, size: 28, color: c),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(
+                  avec ? (s.serie == 1 ? tr('1 jour d’affilée') : '${s.serie} ${tr('jours d’affilée')}') : tr('Joue aujourd’hui pour lancer ta série'),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: _st(avec ? 19 : 14, st.texte, gras: true)),
+              if (avec && s.record > 1) ...[
+                const SizedBox(height: 3),
+                Text(tr('Record : {n} jours', n: s.record), style: _st(12, st.discret)),
+              ],
+            ]),
+          ),
+        ]),
+      );
+    }
+
+    final tb = tableau();
+    return Stack(fit: StackFit.expand, children: [
+      _Decor(st: st, symbole: Icons.sports_esports_rounded, rayon: r.coins.toDouble(), opacite: r.opacite / 100),
+      Padding(
+        padding: EdgeInsets.all(petit ? 12 : (g ? 16 : 14)),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          _Entete(
+              titre: tr(petit ? 'Jeux' : 'Le jeu du jour'),
+              couleur: st.discret,
+              serie: g || !r.serie ? 0 : s.serie,
+              st: st),
+          if (g && r.serie) serieBloc(),
+          SizedBox(height: petit ? 8 : (g ? 12 : 9)),
+          Expanded(child: petit ? Column(children: tuiles) : Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: tuiles)),
+          if (tb != null) tb,
+        ]),
+      ),
     ]);
   }
 }

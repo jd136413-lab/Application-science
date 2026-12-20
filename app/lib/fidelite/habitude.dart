@@ -1,12 +1,14 @@
-// Mémoire de la partie « habitude » de la fidélisation (19/12/2026) : 3 du jour, série, tableau
-// périodique. Tout est gardé sur le téléphone (clé 'fidelite_habitude' de shared_preferences).
+// Mémoire de la partie « habitude » de la fidélisation (19/12/2026) : série, tableau périodique.
+// Tout est gardé sur le téléphone (clé 'fidelite_habitude' de shared_preferences).
+// (« Les 3 du jour » ont été retirées le 20/12 à la demande de Maxime.)
 //
-// Écoute le journal de fidélité : chaque fiche lue, jeu joué ou « 3 du jour » terminées fait
-// avancer le tableau périodique, et les paliers de série sont fêtés (sobrement : un petit bandeau
-// en haut de l'écran, qui s'efface tout seul).
+// Écoute le journal de fidélité : chaque fiche lue, jeu du jour ou partie de vocabulaire rapporte des
+// atomes au tableau périodique (version 2, 20/12) ; les nouveaux éléments et les paliers de série sont
+// fêtés sobrement (un petit bandeau en haut de l'écran, qui s'efface tout seul).
 
 import 'dart:async';
 import 'dart:convert';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -18,20 +20,16 @@ import '../navigation.dart';
 import '../reglages.dart';
 import '../widgets.dart';
 import 'elements.dart';
+import 'jeux/mots_logique.dart';
 import 'journal.dart';
 import 'nova.dart';
 import 'serie.dart';
 import 'tableau_periodique.dart';
-import 'trois_du_jour.dart';
 
 class Habitude extends ChangeNotifier {
   static const _cle = 'fidelite_habitude';
 
   final Tableau tableau = Tableau();
-
-  /// Les 3 du jour : jour du choix (2026-12-19) et fiches choisies (figées pour la journée).
-  String troisJour = '';
-  List<String> troisIds = [];
 
   /// Plus longue série (gardée même quand le journal oublie les très vieux jours).
   int record = 0;
@@ -53,8 +51,6 @@ class Habitude extends ChangeNotifier {
       final brut = p.getString(_cle);
       if (brut != null) {
         final j = jsonDecode(brut) as Map<String, dynamic>;
-        troisJour = (j['trois_jour'] as String?) ?? '';
-        troisIds = [for (final x in (j['trois'] as List? ?? const [])) x.toString()];
         record = (j['record'] as num?)?.toInt() ?? 0;
         paliersFetes.addAll([for (final x in (j['paliers'] as List? ?? const [])) x.toString()]);
         if (j['tableau'] is Map) tableau.depuisJson(Map<String, dynamic>.from(j['tableau'] as Map));
@@ -66,9 +62,9 @@ class Habitude extends ChangeNotifier {
     final jour = cleJour(journal.maintenant());
     // Première fois : les fiches déjà lues comptent pour le tableau (sans célébration).
     tableau.amorcer(etat.lues.length, jour);
-    tableau.jours(journal.joursAvec(actionsActives).length, jour);
     final s = serieActuelle(recordGarde: record);
     record = s.record;
+    tableau.jours(journal.joursAvec(actionsActives).length, record, jour);
     _dernierVu = journal.derniere;
     journal.addListener(_surJournal);
     _charge = true;
@@ -82,8 +78,6 @@ class Habitude extends ChangeNotifier {
       await p.setString(
           _cle,
           jsonEncode({
-            'trois_jour': troisJour,
-            'trois': troisIds,
             'record': record,
             'paliers': paliersFetes.toList(),
             'tableau': tableau.versJson(),
@@ -91,12 +85,6 @@ class Habitude extends ChangeNotifier {
     } catch (_) {}
   }
 
-  /// Fige les 3 du jour (sans prévenir les écouteurs : appelé pendant le dessin de l'accueil).
-  void fixerTrois(String jour, List<String> ids) {
-    troisJour = jour;
-    troisIds = List.of(ids);
-    sauver();
-  }
 
   /// Série actuelle (avec le record gardé).
   EtatSerie get serie => serieActuelle(recordGarde: record);
@@ -109,28 +97,40 @@ class Habitude extends ChangeNotifier {
     scheduleMicrotask(() => _traiter(d));
   }
 
+  /// Dernier gain d'atomes et l'action qui l'a donné ('jeu_chiffre', 'quiz_jour', 'vocabulaire',
+  /// 'lecture') : affiché discrètement sous les jeux (« +20 atomes »). Pas gardé après la fermeture.
+  Gain? dernierGain;
+  String? actionDernierGain;
+
   void _traiter((String, Avancee?, String?) d) {
-    final (action, a, _) = d;
+    final (action, a, detail) = d;
     final jour = cleJour(journal.maintenant());
-    final ev = <EvenementTableau>[];
+    var g = Gain.rien;
     switch (action) {
       case 'lecture':
-        if (a != null) ev.addAll(tableau.lecture(a.id, a.importance, '${a.titre} ${a.texteResume}', jour));
-        verifierTroisFini(a);
-      case 'jeu_chiffre' || 'quiz_jour':
-        ev.addAll(tableau.bonus(action, jour));
-      case 'trois_fini':
-        ev.addAll(tableau.bonus('trois', jour));
+        if (a != null) g = tableau.lecture(a.id, jour);
+      case 'jeu_chiffre':
+        g = tableau.jeuChiffre(int.tryParse(detail ?? '') ?? 0, jour);
+      case 'quiz_jour':
+        g = tableau.quiz(detail == 'juste', jour);
+      case 'vocabulaire':
+        final m = (detail ?? '').split('/');
+        final bonnes = int.tryParse(m.first) ?? 0;
+        final total = m.length > 1 ? int.tryParse(m[1]) ?? questionsParPartie : questionsParPartie;
+        g = tableau.vocabulaire(bonnes, total, motsEnVrac.nombreMaitrises, jour);
       default:
         return;
     }
-    if (actionsActives.contains(action)) ev.addAll(tableau.jours(journal.joursAvec(actionsActives).length, jour));
-    for (final e in ev) {
-      if (e.niveau == Niveau.decouvert) journal.noter('element', detail: e.symbole);
-    }
-    // Série : record et paliers.
+    // Série : record et paliers (et les exploits de fidélité du tableau).
     final s = serieActuelle(recordGarde: record);
     record = s.record;
+    final gj = tableau.jours(journal.joursAvec(actionsActives).length, record, jour);
+    final nouveaux = [...g.elements, ...gj.elements];
+    dernierGain = Gain(g.atomes, nouveaux);
+    actionDernierGain = action;
+    for (final x in nouveaux) {
+      journal.noter('element', detail: x);
+    }
     final palier = s.palierDuJour;
     int? aFeter;
     if (palier != null && paliersFetes.add('$palier@$jour')) aFeter = palier;
@@ -138,20 +138,9 @@ class Habitude extends ChangeNotifier {
     notifyListeners();
     if (aFeter != null) {
       _celebrerPalier(aFeter);
-    } else {
-      final aMontrer = ev.where((e) => e.niveau == Niveau.decouvert || e.niveau == Niveau.maitrise).toList();
-      if (aMontrer.isNotEmpty) _celebrerElement(aMontrer);
+    } else if (nouveaux.isNotEmpty) {
+      _celebrerElement(nouveaux);
     }
-  }
-
-  /// Fusion lancée depuis le tableau.
-  EvenementTableau? fusionner(String symbole) {
-    final e = tableau.fusionner(symbole, cleJour(journal.maintenant()));
-    if (e == null) return null;
-    journal.noter('element', detail: symbole);
-    sauver();
-    notifyListeners();
-    return e;
   }
 
   // ------------------------------------------------------------------ célébrations discrètes
@@ -159,16 +148,20 @@ class Habitude extends ChangeNotifier {
   /// Ouvre un écran par-dessus tout (écran « Mon parcours » ou tableau), depuis un bandeau.
   static void Function(String quoi)? ouvrir;
 
-  void _celebrerElement(List<EvenementTableau> ev) {
-    final e = ev.first;
-    final el = e.element;
-    final titre = e.niveau == Niveau.maitrise
-        ? trv('{nom} maîtrisé', {'nom': el.nom})
+  void _celebrerElement(List<String> symboles) {
+    // Un légendaire passe devant (c'est l'exploit qu'on fête).
+    final s = symboles.firstWhere(estLegendaire, orElse: () => symboles.first);
+    final el = parSymbole[s]!;
+    final legendaire = estLegendaire(s);
+    final titre = legendaire
+        ? trv('Élément légendaire : {nom}', {'nom': el.nom})
         : trv('Nouvel élément : {nom}', {'nom': el.nom});
-    final detail = ev.length > 1
-        ? tr('Et {n} autres progrès dans ton tableau', n: ev.length - 1)
-        : trv('{n} éléments sur 118 dans ton tableau', {'n': '${tableau.nombreDecouverts}'});
-    _bandeau(CaseMini(element: el, niveau: tableau.niveau(el), taille: 40), titre, detail, 'tableau');
+    final detail = symboles.length > 1
+        ? tr('Et {n} autres éléments dans ton tableau', n: symboles.length - 1)
+        : legendaire
+            ? tr(exploitDe[s]!.texte)
+            : trv('{n} éléments sur 118 dans ton tableau', {'n': '${tableau.nombreGagnes}'});
+    _bandeau(CaseMini(element: el, gagne: true, taille: 40), titre, detail, 'tableau');
   }
 
   void _celebrerPalier(int palier) {
@@ -300,37 +293,37 @@ class _BandeauState extends State<_Bandeau> with SingleTickerProviderStateMixin 
   }
 }
 
-/// Petite case d'élément (bandeaux, listes) : couleur de sa famille chimique selon le niveau.
+/// Petite case d'élément (bandeaux, listes) : pleine, de la couleur de sa famille chimique, si elle
+/// est gagnée ; en filigrane sinon. Les légendaires ont un liseré doré.
 class CaseMini extends StatelessWidget {
   final ElementChimique element;
-  final Niveau niveau;
+  final bool gagne;
   final double taille;
-  const CaseMini({super.key, required this.element, required this.niveau, this.taille = 40});
+  const CaseMini({super.key, required this.element, required this.gagne, this.taille = 40});
 
   @override
   Widget build(BuildContext context) {
     final p = palette(context);
     final c = element.couleur;
-    final plein = niveau == Niveau.etudie || niveau == Niveau.maitrise;
-    final fond = switch (niveau) {
-      Niveau.verrouille => Colors.transparent,
-      Niveau.decouvert => c.withValues(alpha: estSombre(context) ? 0.28 : 0.18),
-      _ => c,
-    };
-    final encre = plein
+    final legendaire = estLegendaire(element.symbole);
+    final encre = gagne
         ? (categoriesClaires.contains(element.categorie) ? const Color(0xFF2A1A00) : Colors.white)
-        : (niveau == Niveau.verrouille ? p.texteDiscret : (estSombre(context) ? Color.lerp(c, Colors.white, 0.45)! : Color.lerp(c, Colors.black, 0.25)!));
+        : (estSombre(context) ? Color.lerp(c, Colors.white, 0.45)! : Color.lerp(c, Colors.black, 0.25)!).withValues(alpha: 0.75);
     return Container(
       width: taille,
       height: taille,
       decoration: BoxDecoration(
-        color: fond,
+        color: gagne ? null : c.withValues(alpha: estSombre(context) ? 0.16 : 0.1),
+        gradient: gagne
+            ? LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [Color.lerp(c, Colors.white, 0.2)!, c])
+            : null,
         borderRadius: BorderRadius.circular(taille * 0.24),
-        border: niveau == Niveau.verrouille
-            ? Border.all(color: p.bordure, width: 1.4)
-            : niveau == Niveau.maitrise
-                ? Border.all(color: couleurEtoiles, width: taille * 0.06)
-                : null,
+        border: legendaire
+            ? Border.all(color: couleurEtoiles, width: math.max(1.5, taille * 0.06))
+            : (gagne ? null : Border.all(color: p.bordure, width: 1.2)),
       ),
       alignment: Alignment.center,
       child: Text(element.symbole,

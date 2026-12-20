@@ -105,7 +105,7 @@ class EtatApp extends ChangeNotifier {
         ];
         // Rubrique ajoutée dans une version plus récente : à sa place par défaut (juste après la
         // rubrique qui la précède dans rubriquesParDefaut, ou en tête), avec son état par défaut.
-        // 19/12 : « Les 3 du jour » arrive ainsi en premier, même pour qui a déjà changé l'ordre.
+        // (Une rubrique enregistrée qui n'existe plus, comme 'trois' ou 'jeux' retirées le 20/12, est ignorée plus haut.)
         for (var i = 0; i < rubriquesParDefaut.length; i++) {
           final r = rubriquesParDefaut[i];
           if (lues.any((x) => x.$1 == r.$1)) continue;

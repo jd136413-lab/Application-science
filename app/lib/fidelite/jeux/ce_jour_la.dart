@@ -1,6 +1,6 @@
 // « Ce jour-là » en quiz (maquette 132, demande de Maxime du 18/12/2026 : « sous forme de quiz,
 // au même endroit que le Juste Chiffre »). Un anniversaire de la science, 4 choix, la réponse
-// en couleur douce (vert / rose), l'explication et la source ; une question bonus s'il y en a une.
+// en couleur douce (vert / rose), l'explication et la source. Une seule question par jour (20/12).
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -19,8 +19,7 @@ class JeuQuiz extends StatefulWidget {
   final ReponseQuiz? reponse;
   final void Function(int choix) repondre;
   final DateTime jour;
-  final bool bonus;
-  const JeuQuiz({super.key, required this.question, this.reponse, required this.repondre, required this.jour, this.bonus = false});
+  const JeuQuiz({super.key, required this.question, this.reponse, required this.repondre, required this.jour});
 
   @override
   State<JeuQuiz> createState() => _JeuQuizState();
@@ -42,38 +41,21 @@ class _JeuQuizState extends State<JeuQuiz> {
     final anneeTexte = annee == null ? '' : (annee < 0 ? ' ${tr('{n} av. J.-C.', n: -annee)}' : ' $annee');
     final ecartAns = annee == null ? 0 : widget.jour.year - annee - (annee < 0 ? 1 : 0);
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      if (!widget.bonus)
-        Padding(
-          padding: const EdgeInsets.only(left: 4, bottom: 2),
-          child: Wrap(crossAxisAlignment: WrapCrossAlignment.end, spacing: 10, children: [
-            Text(
-              '${DateFormat('d MMM', etat.langue).format(widget.jour)}$anneeTexte',
-              style: police(policeTitres, taille: 34, graisse: FontWeight.w800, couleur: ocre, hauteur: 1.1),
+      Padding(
+        padding: const EdgeInsets.only(left: 4, bottom: 2),
+        child: Wrap(crossAxisAlignment: WrapCrossAlignment.end, spacing: 10, children: [
+          Text(
+            '${DateFormat('d MMM', etat.langue).format(widget.jour)}$anneeTexte',
+            style: police(policeTitres, taille: 34, graisse: FontWeight.w800, couleur: ocre, hauteur: 1.1),
+          ),
+          if (annee != null && ecartAns > 0)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 6),
+              child: Text(tr('il y a {n} ans', n: ecartAns),
+                  style: police(policeTexte, taille: 14, couleur: p.texteDiscret)),
             ),
-            if (annee != null && ecartAns > 0)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 6),
-                child: Text(tr('il y a {n} ans', n: ecartAns),
-                    style: police(policeTexte, taille: 14, couleur: p.texteDiscret)),
-              ),
-          ]),
-        )
-      else
-        Padding(
-          padding: const EdgeInsets.only(left: 4, bottom: 8),
-          child: Row(children: [
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
-              decoration: BoxDecoration(color: ocre.withValues(alpha: 0.15), borderRadius: BorderRadius.circular(8)),
-              child: Text(tr('Bonus').toUpperCase(),
-                  style: police(policeTexte, taille: 11.5, graisse: FontWeight.w800, couleur: ocre).copyWith(letterSpacing: 1.1)),
-            ),
-            if (annee != null) ...[
-              const SizedBox(width: 8),
-              Text('$annee', style: police(policeTitres, taille: 18, graisse: FontWeight.w800, couleur: ocre)),
-            ],
-          ]),
-        ),
+        ]),
+      ),
       const SizedBox(height: 10),
       CarteJeu(
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

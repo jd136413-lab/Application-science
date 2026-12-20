@@ -27,7 +27,8 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
   (tâche « Agent Novum », requête vers l'API GitHub). ≈ 4 fiches par passage, ≈ 0,05 $ par passage (Haiku 5.5).
   Le dimanche soir il fait aussi le « contrôle de la semaine », le samedi soir il lance la « vidéo de la semaine ».
 - **Contenu** : deux fils, **Sciences** et **Technologies**, + onglet **À venir** (lancements, éclipses, salons…),
-  onglet Vocabulaire, Favoris, onglet Soumettre (mode administrateur), notifications Firebase, 20 langues.
+  onglet Jouer (jeux du jour, jeu de vocabulaire « Mots en vrac », tableau périodique ; il remplace l'onglet
+  Vocabulaire depuis le 20/12), Favoris, onglet Soumettre (mode administrateur), notifications Firebase, 20 langues.
 - **Résumé « à blocs »** (depuis le 25/11) : chapô, « En chiffres », questions-réponses, limites.
 - **Pubs AdMob** (scénario D, format B) et achat « Retirer les annonces » : code en place.
 - **Suivi qualité** : une tâche programmée Claude vérifie chaque passage sur ses sources et corrige les fiches
@@ -45,6 +46,9 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
 
 ## Dernières nouvelles
 
+- 20/12 : **onglet « Jouer »** à la place de Vocabulaire (jeux du jour avec point rose, jeu de vocabulaire
+  « Mots en vrac », tableau périodique v2 : atomes + 17 légendaires gagnés par des exploits, ≈ 4 ans et demi pour
+  tout compléter). Sur la branche de travail, pas encore compilé (attendre « compile »). Détail : `08-fidelisation.md`.
 - 19/12 (23 h 30) : **fidélisation** (choix de Maxime du 18/12 : planches 116, 118, 121, 122, 123, 124, 126, 129, 132)
   fusionnée sur `main` et compilée à sa demande : Les 3 du jour, série + Nova + Mon parcours, tableau périodique
   au long cours, jeux du jour (Juste Chiffre 200 questions, quiz « Ce jour-là » 366 jours), partage en image,

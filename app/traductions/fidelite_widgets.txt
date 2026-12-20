@@ -23,27 +23,6 @@ ko 홈 화면 위젯
 id Widget layar utama
 vi Tiện ích màn hình chính
 
-@ À la une, Les 3 du jour, Le jeu du jour
-en Top story, Today’s 3, Game of the day
-es Destacado, Los 3 del día, El juego del día
-pt Destaque, Os 3 do dia, O jogo do dia
-de Topmeldung, Die 3 des Tages, Spiel des Tages
-it In primo piano, Le 3 del giorno, Il gioco del giorno
-nl Uitgelicht, De 3 van vandaag, Spel van de dag
-pl Na czołówce, 3 na dziś, Gra dnia
-ru Главное, 3 за день, Игра дня
-uk Головне, 3 за день, Гра дня
-tr Manşet, Günün 3’ü, Günün oyunu
-ar الأبرز، ثلاثة اليوم، لعبة اليوم
-hi मुख्य खबर, आज की 3, आज का खेल
-bn প্রধান খবর, আজকের ৩টি, আজকের খেলা
-ur نمایاں، آج کی 3، آج کا کھیل
-zh 头条、今日 3 篇、每日游戏
-ja トップ記事・今日の3本・今日のゲーム
-ko 주요 소식, 오늘의 3개, 오늘의 게임
-id Utama, 3 hari ini, Permainan hari ini
-vi Nổi bật, 3 bài hôm nay, Trò chơi hôm nay
-
 @ Ajouter à l’écran d’accueil
 en Add to home screen
 es Añadir a la pantalla de inicio
@@ -442,27 +421,6 @@ ja 星を増やすと記事は減りますが、より注目のものだけに�
 ko 별이 많을수록 기사는 줄지만 가장 눈에 띄는 것만 보여요
 id Makin banyak bintang, makin sedikit berita, tapi yang paling penting
 vi Càng nhiều sao, ít bài hơn nhưng là những bài nổi bật nhất
-
-@ Les mêmes 3 fiches que l’accueil : les plus importantes du jour dans tes domaines, jamais déjà lues.
-en The same 3 stories as on the home page: the day’s most important in your fields, never ones you’ve read.
-es Las mismas 3 fichas que en el inicio: las más importantes del día en tus áreas, nunca ya leídas.
-pt As mesmas 3 fichas do início: as mais importantes do dia nas suas áreas, nunca já lidas.
-de Dieselben 3 Meldungen wie auf der Startseite: die wichtigsten des Tages in deinen Bereichen, nie schon gelesene.
-it Le stesse 3 schede della home: le più importanti del giorno nei tuoi ambiti, mai già lette.
-nl Dezelfde 3 berichten als op de startpagina: de belangrijkste van de dag in jouw vakgebieden, nooit al gelezen.
-pl Te same 3 artykuły co na stronie głównej: najważniejsze z dnia w twoich dziedzinach, nigdy już przeczytane.
-ru Те же 3 статьи, что на главной: самые важные за день в твоих областях, без уже прочитанных.
-uk Ті самі 3 статті, що на головній: найважливіші за день у твоїх галузях, без уже прочитаних.
-tr Ana sayfadaki 3 haberin aynısı: alanlarındaki günün en önemlileri, daha önce okunmamış.
-ar البطاقات الثلاث نفسها في الصفحة الرئيسية: الأهم في اليوم ضمن مجالاتك، ولم تقرأها من قبل.
-hi होम पेज वाली वही 3 खबरें: आपके क्षेत्रों में दिन की सबसे अहम, जो पहले न पढ़ी हों।
-bn হোম পেজের সেই ৩টি খবরই: তোমার বিষয়ে দিনের সবচেয়ে গুরুত্বপূর্ণ, আগে পড়া নয়।
-ur ہوم پیج والی وہی 3 خبریں: آپ کے شعبوں میں دن کی اہم ترین، پہلے نہ پڑھی ہوئی۔
-zh 与首页相同的 3 篇：你所选领域当天最重要、且尚未读过的内容。
-ja ホームと同じ3本：あなたの分野で今日いちばん重要な、まだ読んでいない記事です。
-ko 홈과 같은 3개: 내 분야에서 오늘 가장 중요하고 아직 읽지 않은 기사예요.
-id 3 berita yang sama dengan beranda: terpenting hari ini di bidangmu, belum pernah dibaca.
-vi 3 bài giống trang chủ: quan trọng nhất trong ngày ở lĩnh vực của bạn, chưa từng đọc.
 
 @ Jeux montrés
 en Games shown
@@ -947,48 +905,6 @@ ko 이 설정에 맞는 기사가 없어요
 id Tidak ada berita dengan pengaturan ini
 vi Không có bài nào với cài đặt này
 
-@ Joué ✓
-en Played ✓
-es Jugado ✓
-pt Jogado ✓
-de Gespielt ✓
-it Giocato ✓
-nl Gespeeld ✓
-pl Zagrano ✓
-ru Сыграно ✓
-uk Зіграно ✓
-tr Oynandı ✓
-ar تم اللعب ✓
-hi खेला ✓
-bn খেলা হয়েছে ✓
-ur کھیلا ✓
-zh 已玩 ✓
-ja プレイ済み ✓
-ko 완료 ✓
-id Sudah main ✓
-vi Đã chơi ✓
-
-@ Nouvelle sélection : touche pour la découvrir
-en New picks: tap to see them
-es Nueva selección: toca para descubrirla
-pt Nova seleção: toque para descobrir
-de Neue Auswahl: tippe, um sie zu sehen
-it Nuova selezione: tocca per scoprirla
-nl Nieuwe selectie: tik om te bekijken
-pl Nowy wybór: dotknij, aby zobaczyć
-ru Новая подборка: нажми, чтобы открыть
-uk Нова добірка: торкнись, щоб відкрити
-tr Yeni seçki: görmek için dokun
-ar اختيار جديد: المس لاكتشافه
-hi नया चयन: देखने के लिए टैप करें
-bn নতুন বাছাই: দেখতে ট্যাপ করো
-ur نیا انتخاب: دیکھنے کے لیے ٹیپ کریں
-zh 新的精选：点按查看
-ja 新しいセレクション：タップして見る
-ko 새로운 추천: 눌러서 확인하세요
-id Pilihan baru: ketuk untuk melihat
-vi Lựa chọn mới: chạm để xem
-
 @ Ouvre NovaSTEM une fois pour remplir ce widget.
 en Open NovaSTEM once to fill this widget.
 es Abre NovaSTEM una vez para llenar este widget.
@@ -1030,3 +946,130 @@ ja 1日連続
 ko 1일 연속
 id 1 hari berturut-turut
 vi 1 ngày liên tiếp
+
+@ À la une, Le jeu du jour
+en Top story, Game of the day
+es Destacado, El juego del día
+pt Destaque, O jogo do dia
+de Topmeldung, Das Spiel des Tages
+it In primo piano, Il gioco del giorno
+nl Uitgelicht, Het spel van de dag
+pl Na pierwszej stronie, Gra dnia
+ru Главное, Игра дня
+uk Головне, Гра дня
+tr Manşet, Günün oyunu
+ar الأبرز، لعبة اليوم
+hi मुख्य खबर, आज का खेल
+bn প্রধান খবর, আজকের খেলা
+ur اہم خبر، آج کا کھیل
+zh 头条、每日游戏
+ja トップニュース、今日のゲーム
+ko 헤드라인, 오늘의 게임
+id Utama, Permainan hari ini
+vi Tiêu điểm, Trò chơi hôm nay
+
+# Nouveau style des widgets (20/12/2026)
+@ Jeux
+en Games
+es Juegos
+pt Jogos
+de Spiele
+it Giochi
+nl Spellen
+pl Gry
+ru Игры
+uk Ігри
+tr Oyunlar
+ar ألعاب
+hi खेल
+bn খেলা
+ur کھیل
+zh 游戏
+ja ゲーム
+ko 게임
+id Permainan
+vi Trò chơi
+
+@ Aussi à la une
+en Also top stories
+es También destacado
+pt Também em destaque
+de Ebenfalls wichtig
+it Anche in primo piano
+nl Ook uitgelicht
+pl Również na pierwszej stronie
+ru Также главное
+uk Також головне
+tr Diğer manşetler
+ar أيضًا من الأبرز
+hi और मुख्य खबरें
+bn আরও প্রধান খবর
+ur مزید اہم خبریں
+zh 其他头条
+ja ほかのトップニュース
+ko 다른 헤드라인
+id Juga utama
+vi Tiêu điểm khác
+
+@ Joue aujourd’hui pour lancer ta série
+en Play today to start your streak
+es Juega hoy para empezar tu racha
+pt Jogue hoje para começar sua sequência
+de Spiel heute, um deine Serie zu starten
+it Gioca oggi per iniziare la tua serie
+nl Speel vandaag om je reeks te starten
+pl Zagraj dziś, by zacząć serię
+ru Сыграй сегодня, чтобы начать серию
+uk Зіграй сьогодні, щоб почати серію
+tr Serini başlatmak için bugün oyna
+ar العب اليوم لتبدأ سلسلتك
+hi अपनी लय शुरू करने के लिए आज खेलें
+bn তোমার ধারা শুরু করতে আজ খেলো
+ur اپنا سلسلہ شروع کرنے کے لیے آج کھیلیں
+zh 今天玩一局，开启你的连续纪录
+ja 今日遊んで連続記録をスタート
+ko 오늘 플레이하고 연속 기록을 시작하세요
+id Main hari ini untuk memulai rentetanmu
+vi Chơi hôm nay để bắt đầu chuỗi ngày
+
+@ Tableau périodique (prochain élément)
+en Periodic table (next element)
+es Tabla periódica (próximo elemento)
+pt Tabela periódica (próximo elemento)
+de Periodensystem (nächstes Element)
+it Tavola periodica (prossimo elemento)
+nl Periodiek systeem (volgend element)
+pl Układ okresowy (następny pierwiastek)
+ru Таблица Менделеева (следующий элемент)
+uk Періодична таблиця (наступний елемент)
+tr Periyodik tablo (sıradaki element)
+ar الجدول الدوري (العنصر التالي)
+hi आवर्त सारणी (अगला तत्व)
+bn পর্যায় সারণি (পরের মৌল)
+ur دوری جدول (اگلا عنصر)
+zh 元素周期表（下一个元素）
+ja 周期表（次の元素）
+ko 주기율표 (다음 원소)
+id Tabel periodik (unsur berikutnya)
+vi Bảng tuần hoàn (nguyên tố tiếp theo)
+
+@ Sur Android 12 et plus : le même arrondi que tes autres widgets
+en On Android 12 and later: the same rounding as your other widgets
+es En Android 12 y posteriores: el mismo redondeo que tus otros widgets
+pt No Android 12 ou superior: o mesmo arredondamento dos seus outros widgets
+de Ab Android 12: dieselbe Rundung wie deine anderen Widgets
+it Da Android 12 in poi: lo stesso arrotondamento degli altri widget
+nl Vanaf Android 12: dezelfde afronding als je andere widgets
+pl Od Androida 12: takie samo zaokrąglenie jak pozostałe widżety
+ru На Android 12 и новее: такое же скругление, как у других виджетов
+uk На Android 12 і новіших: таке саме заокруглення, як в інших віджетів
+tr Android 12 ve sonrasında: diğer widget’larınla aynı yuvarlaklık
+ar في أندرويد 12 وما بعده: نفس استدارة أدواتك الأخرى
+hi Android 12 और उसके बाद: आपके दूसरे विजेट जैसी ही गोलाई
+bn Android 12 ও পরের সংস্করণে: তোমার অন্য উইজেটের মতোই গোল কোণ
+ur Android 12 اور اس کے بعد: آپ کے دوسرے ویجیٹس جیسی گولائی
+zh Android 12 及以上：与你的其他小组件圆角一致
+ja Android 12以降：ほかのウィジェットと同じ角の丸み
+ko Android 12 이상: 다른 위젯과 같은 모서리 둥글기
+id Di Android 12 ke atas: kelengkungan sama dengan widget lainmu
+vi Từ Android 12: bo góc giống các widget khác của bạn

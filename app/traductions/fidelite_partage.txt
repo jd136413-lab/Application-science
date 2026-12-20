@@ -317,111 +317,6 @@ ko Google Play에서 받기
 id Tersedia di Google Play
 vi Có trên Google Play
 
-@ Ta réaction
-en Your reaction
-es Tu reacción
-pt A tua reação
-de Deine Reaktion
-it La tua reazione
-nl Jouw reactie
-pl Twoja reakcja
-ru Твоя реакция
-uk Твоя реакція
-tr Tepkin
-ar تفاعلك
-hi आपकी प्रतिक्रिया
-bn আপনার প্রতিক্রিয়া
-ur آپ کا ردِعمل
-zh 你的反应
-ja あなたの反応
-ko 내 반응
-id Reaksimu
-vi Cảm nhận của bạn
-
-@ Bluffant
-en Mind-blowing
-es Alucinante
-pt Impressionante
-de Verblüffend
-it Sbalorditivo
-nl Verbluffend
-pl Niesamowite
-ru Потрясающе
-uk Вражає
-tr Müthiş
-ar مذهل
-hi कमाल
-bn অসাধারণ
-ur زبردست
-zh 震撼
-ja すごい
-ko 놀라워요
-id Keren
-vi Ấn tượng
-
-@ J’ai appris
-en I learned
-es Aprendí algo
-pt Aprendi
-de Was gelernt
-it Ho imparato
-nl Geleerd
-pl Dowiedziałem się
-ru Узнал новое
-uk Дізнався нове
-tr Öğrendim
-ar تعلّمت
-hi सीखा
-bn শিখলাম
-ur سیکھا
-zh 学到了
-ja 勉強になった
-ko 배웠어요
-id Jadi tahu
-vi Học được
-
-@ À suivre
-en To watch
-es A seguir
-pt A seguir
-de Im Auge behalten
-it Da seguire
-nl Volgen
-pl Do śledzenia
-ru Следить
-uk Стежити
-tr Takipte
-ar للمتابعة
-hi नज़र रखें
-bn নজর রাখব
-ur نظر رکھیں
-zh 值得关注
-ja 注目
-ko 지켜볼래요
-id Patut diikuti
-vi Theo dõi
-
-@ Sceptique
-en Skeptical
-es Escéptico
-pt Cético
-de Skeptisch
-it Scettico
-nl Sceptisch
-pl Sceptycznie
-ru Сомневаюсь
-uk Сумніваюся
-tr Şüpheli
-ar متشكّك
-hi संदेह है
-bn সন্দেহ আছে
-ur شک ہے
-zh 存疑
-ja 半信半疑
-ko 글쎄요
-id Ragu
-vi Hoài nghi
-
 @ Rendez-vous quotidien
 en Daily science break
 es Cita diaria
@@ -484,27 +379,6 @@ ja 科学のひととき、いつにする？
 ko 과학 한 스푼, 언제 받을까요?
 id Kapan kamu mau dosis sainsmu?
 vi Bạn muốn nhận khoa học lúc nào?
-
-@ Une notification par jour pour tes 3 découvertes du jour. Jamais si tu es déjà passé ce jour-là.
-en One notification a day for your 3 discoveries of the day. Never if you’ve already stopped by that day.
-es Una notificación al día para tus 3 descubrimientos del día. Nunca si ya pasaste ese día.
-pt Uma notificação por dia para as tuas 3 descobertas do dia. Nunca se já tiveres passado por cá nesse dia.
-de Eine Benachrichtigung pro Tag für deine 3 Entdeckungen des Tages. Nie, wenn du an dem Tag schon da warst.
-it Una notifica al giorno per le tue 3 scoperte del giorno. Mai se sei già passato quel giorno.
-nl Eén melding per dag voor je 3 ontdekkingen van de dag. Nooit als je die dag al langs bent geweest.
-pl Jedno powiadomienie dziennie o 3 odkryciach dnia. Nigdy, jeśli już tego dnia zajrzałeś.
-ru Одно уведомление в день о 3 открытиях дня. Никогда, если ты уже заходил в этот день.
-uk Одне сповіщення на день про 3 відкриття дня. Ніколи, якщо ти вже заходив цього дня.
-tr Günün 3 keşfi için günde bir bildirim. O gün zaten uğradıysan asla.
-ar إشعار واحد يوميًا لاكتشافاتك الثلاثة. ولا شيء إن كنت قد زرت التطبيق ذلك اليوم.
-hi दिन की 3 खोजों के लिए रोज़ एक सूचना। उस दिन पहले ही आ चुके हों तो कभी नहीं।
-bn দিনের ৩টি আবিষ্কারের জন্য দিনে একটি বিজ্ঞপ্তি। সেদিন আগেই এসে থাকলে কখনো নয়।
-ur دن کی 3 دریافتوں کے لیے روزانہ ایک اطلاع۔ اگر اس دن پہلے ہی آ چکے ہوں تو کبھی نہیں۔
-zh 每天一条通知，提醒你看当天的 3 项发现。当天已经来过就不打扰。
-ja 1日1回、今日の3つの発見をお知らせ。その日すでに来ていれば届きません。
-ko 오늘의 발견 3가지를 하루 한 번 알려 드려요. 이미 들어온 날에는 보내지 않아요.
-id Satu notifikasi sehari untuk 3 penemuan hari ini. Tidak dikirim jika kamu sudah mampir hari itu.
-vi Mỗi ngày một thông báo cho 3 khám phá trong ngày. Không gửi nếu hôm đó bạn đã ghé.
 
 @ Matin
 en Morning
@@ -821,48 +695,6 @@ ko 나의 과학 시간
 id Waktu sainsmu
 vi Giờ khoa học của bạn
 
-@ À quelle heure veux-tu tes 3 découvertes du jour ?
-en What time would you like your 3 discoveries of the day?
-es ¿A qué hora quieres tus 3 descubrimientos del día?
-pt A que horas queres as tuas 3 descobertas do dia?
-de Um wie viel Uhr möchtest du deine 3 Entdeckungen des Tages?
-it A che ora vuoi le tue 3 scoperte del giorno?
-nl Hoe laat wil je je 3 ontdekkingen van de dag?
-pl O której chcesz dostawać 3 odkrycia dnia?
-ru Во сколько присылать 3 открытия дня?
-uk О котрій надсилати 3 відкриття дня?
-tr Günün 3 keşfini saat kaçta istersin?
-ar في أي ساعة تريد اكتشافاتك الثلاثة لليوم؟
-hi दिन की 3 खोजें किस समय चाहिए?
-bn দিনের ৩টি আবিষ্কার কখন চান?
-ur دن کی 3 دریافتیں کس وقت چاہییں؟
-zh 你想几点收到当天的 3 项发现？
-ja 今日の3つの発見、何時に届けましょう？
-ko 오늘의 발견 3가지, 몇 시에 받을까요?
-id Jam berapa kamu mau 3 penemuan hari ini?
-vi Bạn muốn nhận 3 khám phá trong ngày lúc mấy giờ?
-
-@ Tes 3 découvertes du jour sont prêtes
-en Your 3 discoveries of the day are ready
-es Tus 3 descubrimientos del día están listos
-pt As tuas 3 descobertas do dia estão prontas
-de Deine 3 Entdeckungen des Tages sind da
-it Le tue 3 scoperte del giorno sono pronte
-nl Je 3 ontdekkingen van de dag staan klaar
-pl Twoje 3 odkrycia dnia są gotowe
-ru Твои 3 открытия дня готовы
-uk Твої 3 відкриття дня готові
-tr Günün 3 keşfi hazır
-ar اكتشافاتك الثلاثة لليوم جاهزة
-hi आज की आपकी 3 खोजें तैयार हैं
-bn আজকের ৩টি আবিষ্কার তৈরি
-ur آج کی آپ کی 3 دریافتیں تیار ہیں
-zh 今天的 3 项发现已备好
-ja 今日の3つの発見が届きました
-ko 오늘의 발견 3가지가 준비됐어요
-id 3 penemuan hari ini sudah siap
-vi 3 khám phá hôm nay đã sẵn sàng
-
 @ Deux minutes pour savoir ce qui a vraiment avancé.
 en Two minutes to find out what really moved forward.
 es Dos minutos para saber qué ha avanzado de verdad.
@@ -947,48 +779,6 @@ ko 과학계엔 무슨 새 소식이 있을까요?
 id Apa yang baru di dunia sains?
 vi Khoa học có gì mới?
 
-@ Tes 3 du jour sont prêtes, triées par importance.
-en Your 3 of the day are ready, sorted by importance.
-es Tus 3 del día están listos, ordenados por importancia.
-pt As tuas 3 do dia estão prontas, por ordem de importância.
-de Deine 3 des Tages sind da, nach Wichtigkeit sortiert.
-it Le tue 3 del giorno sono pronte, in ordine di importanza.
-nl Je 3 van de dag staan klaar, op belangrijkheid gesorteerd.
-pl Twoje 3 dnia są gotowe, ułożone według ważności.
-ru Твои 3 дня готовы, по важности.
-uk Твої 3 дня готові, за важливістю.
-tr Günün 3’ü hazır, önem sırasına göre.
-ar ثلاثيتك لليوم جاهزة، مرتّبة حسب الأهمية.
-hi आज की 3 तैयार हैं, अहमियत के क्रम में।
-bn আজকের ৩টি তৈরি, গুরুত্ব অনুযায়ী সাজানো।
-ur آج کی 3 تیار ہیں، اہمیت کے لحاظ سے۔
-zh 今日 3 选已备好，按重要性排序。
-ja 今日の3つ、重要度順にそろいました。
-ko 오늘의 3가지가 중요도 순으로 준비됐어요.
-id 3 pilihan hari ini siap, diurutkan menurut pentingnya.
-vi 3 tin hôm nay đã sẵn sàng, xếp theo mức quan trọng.
-
-@ Trois découvertes et le jeu du jour t’attendent.
-en Three discoveries and today’s game are waiting for you.
-es Tres descubrimientos y el juego del día te esperan.
-pt Três descobertas e o jogo do dia esperam por ti.
-de Drei Entdeckungen und das Spiel des Tages warten auf dich.
-it Tre scoperte e il gioco del giorno ti aspettano.
-nl Drie ontdekkingen en het spel van de dag wachten op je.
-pl Czekają trzy odkrycia i gra dnia.
-ru Тебя ждут три открытия и игра дня.
-uk На тебе чекають три відкриття і гра дня.
-tr Üç keşif ve günün oyunu seni bekliyor.
-ar ثلاثة اكتشافات ولعبة اليوم في انتظارك.
-hi तीन खोजें और आज का खेल आपका इंतज़ार कर रहे हैं।
-bn তিনটি আবিষ্কার আর আজকের খেলা আপনার অপেক্ষায়।
-ur تین دریافتیں اور آج کا کھیل آپ کے منتظر ہیں۔
-zh 三项发现和今日小游戏正等着你。
-ja 3つの発見と今日のゲームが待っています。
-ko 발견 3가지와 오늘의 게임이 기다리고 있어요.
-id Tiga penemuan dan permainan hari ini menunggumu.
-vi Ba khám phá và trò chơi hôm nay đang chờ bạn.
-
 @ Une minute de science ?
 en A minute of science?
 es ¿Un minuto de ciencia?
@@ -1010,23 +800,149 @@ ko 1분 과학 어때요?
 id Semenit sains?
 vi Một phút khoa học nhé?
 
-@ Les 3 découvertes du jour, expliquées simplement.
-en The 3 discoveries of the day, explained simply.
-es Los 3 descubrimientos del día, explicados con sencillez.
-pt As 3 descobertas do dia, explicadas de forma simples.
-de Die 3 Entdeckungen des Tages, einfach erklärt.
-it Le 3 scoperte del giorno, spiegate in modo semplice.
-nl De 3 ontdekkingen van de dag, eenvoudig uitgelegd.
-pl 3 odkrycia dnia, prosto wyjaśnione.
-ru 3 открытия дня простыми словами.
-uk 3 відкриття дня простими словами.
-tr Günün 3 keşfi, sade bir dille.
-ar اكتشافات اليوم الثلاثة، مشروحة ببساطة.
-hi दिन की 3 खोजें, आसान भाषा में।
-bn দিনের ৩টি আবিষ্কার, সহজ ভাষায়।
-ur دن کی 3 دریافتیں، آسان زبان میں۔
-zh 当天 3 项发现，简单讲明白。
-ja 今日の3つの発見を、やさしく解説。
-ko 오늘의 발견 3가지, 쉽게 풀어 드려요.
-id 3 penemuan hari ini, dijelaskan dengan sederhana.
-vi 3 khám phá trong ngày, giải thích dễ hiểu.
+@ Une notification par jour pour les découvertes du jour. Jamais si tu es déjà passé ce jour-là.
+en One notification a day for the day's discoveries. Never if you've already stopped by that day.
+es Una notificación al día con los descubrimientos del día. Nunca si ya has pasado ese día.
+pt Uma notificação por dia com as descobertas do dia. Nunca se já passaste por cá nesse dia.
+de Eine Benachrichtigung pro Tag für die Entdeckungen des Tages. Nie, wenn du an dem Tag schon vorbeigeschaut hast.
+it Una notifica al giorno per le scoperte del giorno. Mai se sei già passato quel giorno.
+nl Eén melding per dag voor de ontdekkingen van de dag. Nooit als je die dag al bent langsgekomen.
+pl Jedno powiadomienie dziennie o odkryciach dnia. Nigdy, jeśli już zajrzałeś tego dnia.
+ru Одно уведомление в день об открытиях дня. Никогда, если ты уже заходил в этот день.
+uk Одне сповіщення на день про відкриття дня. Ніколи, якщо ти вже заходив цього дня.
+tr Günün keşifleri için günde bir bildirim. O gün zaten uğradıysan asla.
+ar إشعار واحد يوميًا لاكتشافات اليوم. لا شيء إن كنت قد زرت التطبيق في ذلك اليوم.
+hi दिन की खोजों के लिए रोज़ एक सूचना। अगर आप उस दिन पहले ही आ चुके हैं तो कभी नहीं।
+bn দিনের আবিষ্কারের জন্য দিনে একটি বিজ্ঞপ্তি। সেদিন আগেই এসে থাকলে কখনো নয়।
+ur دن کی دریافتوں کے لیے روزانہ ایک اطلاع۔ اگر آپ اس دن پہلے ہی آ چکے ہیں تو کبھی نہیں۔
+zh 每天一条通知，带来当天的发现。如果你当天已经来过，就不会打扰。
+ja その日の発見をお知らせする通知を1日1回。その日にもう訪れていれば届きません。
+ko 하루 한 번, 오늘의 발견을 알려 드려요. 그날 이미 들렀다면 보내지 않아요.
+id Satu notifikasi sehari untuk penemuan hari ini. Tidak pernah jika kamu sudah mampir hari itu.
+vi Mỗi ngày một thông báo về các khám phá trong ngày. Không bao giờ nếu bạn đã ghé hôm đó.
+
+@ À quelle heure veux-tu ton rendez-vous science ?
+en What time would you like your science moment?
+es ¿A qué hora quieres tu cita con la ciencia?
+pt A que horas queres o teu encontro com a ciência?
+de Um wie viel Uhr möchtest du deine Wissenschaftsverabredung?
+it A che ora vuoi il tuo appuntamento con la scienza?
+nl Hoe laat wil je je wetenschapsmoment?
+pl O której godzinie chcesz swoją chwilę z nauką?
+ru Во сколько тебе удобно встречаться с наукой?
+uk О котрій тобі зручно зустрічатися з наукою?
+tr Bilim randevun saat kaçta olsun?
+ar في أي ساعة تريد موعدك مع العلوم؟
+hi आप विज्ञान का समय कितने बजे चाहते हैं?
+bn আপনার বিজ্ঞানের সময় কখন চান?
+ur آپ اپنا سائنس کا وقت کس وقت چاہتے ہیں؟
+zh 你想在几点和科学见面？
+ja 科学の時間は何時がいいですか？
+ko 몇 시에 과학 시간을 가질까요?
+id Jam berapa kamu ingin janji sainsmu?
+vi Bạn muốn hẹn với khoa học lúc mấy giờ?
+
+@ À la une aujourd’hui
+en Today's top story
+es Lo más destacado de hoy
+pt O destaque de hoje
+de Heute im Fokus
+it In primo piano oggi
+nl Vandaag uitgelicht
+pl Najważniejsze dziś
+ru Главное сегодня
+uk Головне сьогодні
+tr Bugünün öne çıkanı
+ar أبرز خبر اليوم
+hi आज की मुख्य खोज
+bn আজকের প্রধান খবর
+ur آج کی نمایاں خبر
+zh 今日头条
+ja 今日のトップ
+ko 오늘의 톱
+id Sorotan hari ini
+vi Nổi bật hôm nay
+
+@ Les découvertes du jour sont prêtes, triées par importance.
+en Today's discoveries are ready, sorted by importance.
+es Los descubrimientos del día están listos, ordenados por importancia.
+pt As descobertas do dia estão prontas, ordenadas por importância.
+de Die Entdeckungen des Tages sind bereit, nach Wichtigkeit sortiert.
+it Le scoperte del giorno sono pronte, in ordine di importanza.
+nl De ontdekkingen van vandaag staan klaar, op belang gesorteerd.
+pl Odkrycia dnia są gotowe, ułożone według ważności.
+ru Открытия дня готовы и отсортированы по важности.
+uk Відкриття дня готові й упорядковані за важливістю.
+tr Günün keşifleri hazır, önem sırasına göre dizildi.
+ar اكتشافات اليوم جاهزة، مرتبة حسب الأهمية.
+hi आज की खोजें तैयार हैं, महत्व के क्रम में।
+bn আজকের আবিষ্কারগুলো প্রস্তুত, গুরুত্ব অনুযায়ী সাজানো।
+ur آج کی دریافتیں تیار ہیں، اہمیت کے لحاظ سے ترتیب میں۔
+zh 今天的发现已准备好，按重要性排列。
+ja 今日の発見が届きました。重要な順に並んでいます。
+ko 오늘의 발견이 준비됐어요. 중요한 순서대로 정리했어요.
+id Penemuan hari ini sudah siap, diurutkan menurut kepentingan.
+vi Các khám phá hôm nay đã sẵn sàng, sắp xếp theo mức độ quan trọng.
+
+@ Le jeu du jour t’attend
+en Today's game is waiting for you
+es El juego del día te espera
+pt O jogo do dia está à tua espera
+de Das Spiel des Tages wartet auf dich
+it Il gioco del giorno ti aspetta
+nl Het spel van de dag wacht op je
+pl Gra dnia czeka na ciebie
+ru Игра дня ждёт тебя
+uk Гра дня чекає на тебе
+tr Günün oyunu seni bekliyor
+ar لعبة اليوم في انتظارك
+hi आज का खेल आपका इंतज़ार कर रहा है
+bn আজকের খেলা আপনার অপেক্ষায়
+ur آج کا کھیل آپ کا منتظر ہے
+zh 今日游戏在等你
+ja 今日のゲームが待っています
+ko 오늘의 게임이 기다리고 있어요
+id Permainan hari ini menunggumu
+vi Trò chơi hôm nay đang chờ bạn
+
+@ Une question, une seule chance : sauras-tu viser juste ?
+en One question, one chance: can you hit the mark?
+es Una pregunta, una sola oportunidad: ¿darás en el blanco?
+pt Uma pergunta, uma só tentativa: vais acertar em cheio?
+de Eine Frage, ein Versuch: Triffst du ins Schwarze?
+it Una domanda, una sola possibilità: farai centro?
+nl Eén vraag, één kans: zit je er precies op?
+pl Jedno pytanie, jedna szansa: trafisz w dziesiątkę?
+ru Один вопрос, одна попытка: попадёшь в точку?
+uk Одне питання, одна спроба: влучиш у ціль?
+tr Tek soru, tek şans: tam isabet edebilecek misin?
+ar سؤال واحد وفرصة واحدة: هل ستصيب الهدف؟
+hi एक सवाल, एक मौका: क्या आप सही निशाना लगाएँगे?
+bn একটি প্রশ্ন, একটিই সুযোগ: ঠিক লক্ষ্যে লাগাতে পারবেন?
+ur ایک سوال، ایک موقع: کیا آپ ٹھیک نشانہ لگا پائیں گے؟
+zh 一道题，一次机会：你能猜中吗？
+ja 1問、チャンスは1回。ぴたりと当てられる？
+ko 한 문제, 한 번의 기회: 정확히 맞힐 수 있을까요?
+id Satu pertanyaan, satu kesempatan: bisakah kamu tepat sasaran?
+vi Một câu hỏi, một cơ hội: bạn có đoán trúng không?
+
+@ Les découvertes du jour, expliquées simplement.
+en Today's discoveries, explained simply.
+es Los descubrimientos del día, explicados con sencillez.
+pt As descobertas do dia, explicadas de forma simples.
+de Die Entdeckungen des Tages, einfach erklärt.
+it Le scoperte del giorno, spiegate in modo semplice.
+nl De ontdekkingen van vandaag, eenvoudig uitgelegd.
+pl Odkrycia dnia, wyjaśnione prosto.
+ru Открытия дня простыми словами.
+uk Відкриття дня простими словами.
+tr Günün keşifleri, sade bir dille.
+ar اكتشافات اليوم، مشروحة ببساطة.
+hi आज की खोजें, आसान भाषा में।
+bn আজকের আবিষ্কার, সহজ ভাষায়।
+ur آج کی دریافتیں، آسان الفاظ میں۔
+zh 今天的发现，简单讲给你听。
+ja 今日の発見を、わかりやすく。
+ko 오늘의 발견을 쉽게 설명해 드려요.
+id Penemuan hari ini, dijelaskan dengan sederhana.
+vi Các khám phá hôm nay, giải thích thật dễ hiểu.

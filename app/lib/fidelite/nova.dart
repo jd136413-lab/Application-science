@@ -1,6 +1,6 @@
 // Nova, la mascotte de NovaSTEM (maquettes 121, 122, 129) : une tête ronde bleue (#3D7BFF) avec un
 // atome au-dessus, et un sweat rose (#FF5A8A). Dessinée en Flutter (aucune image à télécharger).
-// Trois humeurs : contente (par défaut), fière (paliers, « Tu es à jour »), endormie (pas encore
+// Trois humeurs : contente (par défaut), fière (paliers de série), endormie (pas encore
 // venu aujourd'hui : jamais triste, elle fait juste la sieste).
 
 import 'dart:math' as math;

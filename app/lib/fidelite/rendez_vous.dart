@@ -63,15 +63,15 @@ String heureLisible(int minutes, String langue) {
 
 /// Textes français des notifications (traduits par tr()), un par jour, en boucle.
 const List<(String, String)> textesRendezVous = [
-  ('Tes 3 découvertes du jour sont prêtes', 'Deux minutes pour savoir ce qui a vraiment avancé.'),
+  ('À la une aujourd’hui', 'Deux minutes pour savoir ce qui a vraiment avancé.'),
   ('C’est l’heure de ta dose de science', 'Les avancées les plus importantes du jour t’attendent.'),
-  ('Quoi de neuf dans la science ?', 'Tes 3 du jour sont prêtes, triées par importance.'),
-  ('Ton rendez-vous science', 'Trois découvertes et le jeu du jour t’attendent.'),
-  ('Une minute de science ?', 'Les 3 découvertes du jour, expliquées simplement.'),
+  ('Quoi de neuf dans la science ?', 'Les découvertes du jour sont prêtes, triées par importance.'),
+  ('Le jeu du jour t’attend', 'Une question, une seule chance : sauras-tu viser juste ?'),
+  ('Une minute de science ?', 'Les découvertes du jour, expliquées simplement.'),
 ];
 
 /// Titre et texte (en français) de la notification du jour [jour]. [vedette] : titre d'une fiche
-/// importante pas encore lue, utilisé pour le premier jour programmé seulement.
+/// importante pas encore lue (titre « À la une aujourd’hui »), utilisé pour le premier jour programmé seulement.
 (String, String) texteDuRendezVous(DateTime jour, {String? vedette}) {
   final debutAnnee = DateTime(jour.year);
   final n = DateTime(jour.year, jour.month, jour.day).difference(debutAnnee).inDays + jour.year;

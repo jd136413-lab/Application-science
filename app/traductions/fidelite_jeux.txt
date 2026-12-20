@@ -23,27 +23,6 @@ ko 오늘의 게임
 id Permainan hari ini
 vi Trò chơi hôm nay
 
-@ Le Juste Chiffre et un quiz
-en Guess the Number and a quiz
-es La Cifra Exacta y un quiz
-pt O Número Certo e um quiz
-de Die richtige Zahl und ein Quiz
-it Il Numero Giusto e un quiz
-nl Het Juiste Getal en een quiz
-pl Dokładna liczba i quiz
-ru «Точное число» и викторина
-uk «Точне число» і вікторина
-tr Doğru Sayı ve bir test
-ar الرقم الصحيح واختبار
-hi सही संख्या और एक क्विज़
-bn সঠিক সংখ্যা আর একটি কুইজ
-ur درست عدد اور ایک کوئز
-zh 猜数字和一道问答
-ja 数字当てとクイズ
-ko 숫자 맞히기와 퀴즈
-id Angka yang Tepat dan kuis
-vi Con số chính xác và câu đố
-
 @ Le Juste Chiffre
 en Guess the Number
 es La Cifra Exacta
@@ -127,27 +106,6 @@ ja 遊ぶ
 ko 플레이
 id Main
 vi Chơi
-
-@ {n} pts
-en {n} pts
-es {n} pts
-pt {n} pts
-de {n} Pkt.
-it {n} pt
-nl {n} ptn
-pl {n} pkt
-ru {n} очк.
-uk {n} бал.
-tr {n} puan
-ar {n} نقطة
-hi {n} अंक
-bn {n} পয়েন্ট
-ur {n} پوائنٹس
-zh {n} 分
-ja {n} 点
-ko {n}점
-id {n} poin
-vi {n} điểm
 
 @ Fait
 en Done
@@ -254,48 +212,6 @@ ko 정답 수
 id Jawaban benar
 vi Câu trả lời đúng
 
-@ Bonus
-en Bonus
-es Bonus
-pt Bônus
-de Bonus
-it Bonus
-nl Bonus
-pl Bonus
-ru Бонус
-uk Бонус
-tr Bonus
-ar سؤال إضافي
-hi बोनस
-bn বোনাস
-ur بونس
-zh 附加题
-ja ボーナス
-ko 보너스
-id Bonus
-vi Câu thưởng
-
-@ Une question bonus
-en A bonus question
-es Una pregunta extra
-pt Uma pergunta bônus
-de Eine Bonusfrage
-it Una domanda bonus
-nl Een bonusvraag
-pl Pytanie dodatkowe
-ru Бонусный вопрос
-uk Бонусне питання
-tr Bir bonus soru
-ar سؤال إضافي
-hi एक बोनस सवाल
-bn একটি বোনাস প্রশ্ন
-ur ایک بونس سوال
-zh 一道附加题
-ja ボーナス問題
-ko 보너스 문제
-id Satu pertanyaan bonus
-vi Một câu hỏi thưởng
-
 @ il y a {n} ans
 en {n} years ago
 es hace {n} años
@@ -400,111 +316,6 @@ ja 第 {n} 問
 ko 도전 #{n}
 id Tantangan #{n}
 vi Thử thách số {n}
-
-@ Entraînement
-en Practice
-es Práctica
-pt Treino
-de Training
-it Allenamento
-nl Oefenen
-pl Trening
-ru Тренировка
-uk Тренування
-tr Alıştırma
-ar تدريب
-hi अभ्यास
-bn অনুশীলন
-ur مشق
-zh 练习
-ja 練習
-ko 연습
-id Latihan
-vi Luyện tập
-
-@ {n} questions de plus
-en {n} more questions
-es {n} preguntas más
-pt mais {n} perguntas
-de {n} weitere Fragen
-it altre {n} domande
-nl nog {n} vragen
-pl {n} dodatkowe pytania
-ru ещё {n} вопроса
-uk ще {n} питання
-tr {n} soru daha
-ar {n} أسئلة إضافية
-hi {n} और सवाल
-bn আরও {n}টি প্রশ্ন
-ur {n} مزید سوالات
-zh 再来 {n} 题
-ja あと {n} 問
-ko {n}문제 더
-id {n} pertanyaan lagi
-vi thêm {n} câu hỏi
-
-@ Entraînement terminé
-en Practice complete
-es Práctica terminada
-pt Treino concluído
-de Training beendet
-it Allenamento finito
-nl Oefening klaar
-pl Trening ukończony
-ru Тренировка окончена
-uk Тренування завершено
-tr Alıştırma bitti
-ar انتهى التدريب
-hi अभ्यास पूरा
-bn অনুশীলন শেষ
-ur مشق مکمل
-zh 练习完成
-ja 練習おわり
-ko 연습 완료
-id Latihan selesai
-vi Đã luyện tập xong
-
-@ Entraînement terminé · à demain
-en Practice done · see you tomorrow
-es Práctica hecha · hasta mañana
-pt Treino feito · até amanhã
-de Training erledigt · bis morgen
-it Allenamento fatto · a domani
-nl Oefening klaar · tot morgen
-pl Trening zrobiony · do jutra
-ru Тренировка пройдена · до завтра
-uk Тренування пройдено · до завтра
-tr Alıştırma tamam · yarın görüşürüz
-ar انتهى التدريب · إلى الغد
-hi अभ्यास हो गया · कल मिलते हैं
-bn অনুশীলন শেষ · কাল দেখা হবে
-ur مشق ہو گئی · کل ملتے ہیں
-zh 练习完成 · 明天见
-ja 練習完了 · また明日
-ko 연습 완료 · 내일 만나요
-id Latihan selesai · sampai besok
-vi Đã luyện tập · hẹn mai nhé
-
-@ Moyenne : {pts} points. Trois nouvelles questions demain !
-en Average: {pts} points. Three new questions tomorrow!
-es Media: {pts} puntos. ¡Tres preguntas nuevas mañana!
-pt Média: {pts} pontos. Três novas perguntas amanhã!
-de Durchschnitt: {pts} Punkte. Morgen gibt es drei neue Fragen!
-it Media: {pts} punti. Tre nuove domande domani!
-nl Gemiddeld: {pts} punten. Morgen drie nieuwe vragen!
-pl Średnio: {pts} pkt. Jutro trzy nowe pytania!
-ru В среднем: {pts} очков. Завтра — три новых вопроса!
-uk У середньому: {pts} балів. Завтра — три нові питання!
-tr Ortalama: {pts} puan. Yarın üç yeni soru!
-ar المتوسط: {pts} نقطة. ثلاثة أسئلة جديدة غدًا!
-hi औसत: {pts} अंक। कल तीन नए सवाल!
-bn গড়: {pts} পয়েন্ট। কাল তিনটি নতুন প্রশ্ন!
-ur اوسط: {pts} پوائنٹس۔ کل تین نئے سوال!
-zh 平均 {pts} 分。明天还有三道新题！
-ja 平均 {pts} 点。明日また3問！
-ko 평균 {pts}점. 내일 새 문제 3개!
-id Rata-rata: {pts} poin. Tiga pertanyaan baru besok!
-vi Trung bình: {pts} điểm. Mai có ba câu hỏi mới!
 
 @ Et vous, vous diriez combien ?
 en What would you guess?
@@ -736,27 +547,6 @@ ja {x} 分の 1
 ko {x}배 적음
 id {x}× terlalu rendah
 vi nhỏ hơn {x} lần
-
-@ Faites glisser la réglette, ou touchez le nombre pour l’écrire.
-en Slide the ruler, or tap the number to type it.
-es Desliza la regla o toca el número para escribirlo.
-pt Deslize a régua ou toque no número para escrevê-lo.
-de Schiebe den Regler oder tippe auf die Zahl, um sie einzugeben.
-it Fai scorrere il cursore o tocca il numero per scriverlo.
-nl Schuif de liniaal of tik op het getal om het te typen.
-pl Przesuń suwak albo dotknij liczby, by ją wpisać.
-ru Сдвиньте шкалу или нажмите на число, чтобы ввести его.
-uk Посуньте шкалу або торкніться числа, щоб ввести його.
-tr Cetveli kaydır ya da yazmak için sayıya dokun.
-ar حرّك المسطرة أو المس الرقم لكتابته.
-hi पट्टी खिसकाएँ, या लिखने के लिए संख्या पर टैप करें।
-bn স্কেলটি টানুন, অথবা লিখতে সংখ্যায় ট্যাপ করুন।
-ur پٹی کھسکائیں، یا لکھنے کے لیے عدد پر ٹیپ کریں۔
-zh 拖动标尺，或点数字直接输入。
-ja 目盛りをスライドするか、数字をタップして入力。
-ko 눈금을 밀거나 숫자를 눌러 직접 입력하세요.
-id Geser penggaris, atau ketuk angka untuk mengetiknya.
-vi Kéo thước, hoặc chạm vào số để nhập.
 
 @ Une seule réponse : prenez votre temps !
 en Only one answer: take your time!
@@ -1094,111 +884,6 @@ ko 이 날짜의 문제가 없어요. 내일 다시 오세요!
 id Belum ada pertanyaan untuk tanggal ini. Kembali besok ya!
 vi Chưa có câu hỏi cho ngày này. Mai quay lại nhé!
 
-@ Revenez demain pour un nouveau défi.
-en Come back tomorrow for a new challenge.
-es Vuelve mañana para un nuevo reto.
-pt Volte amanhã para um novo desafio.
-de Komm morgen für eine neue Aufgabe wieder.
-it Torna domani per una nuova sfida.
-nl Kom morgen terug voor een nieuwe uitdaging.
-pl Wróć jutro po nowe wyzwanie.
-ru Возвращайтесь завтра за новым заданием.
-uk Повертайтеся завтра по нове завдання.
-tr Yeni bir görev için yarın gel.
-ar عُد غدًا لتحدٍّ جديد.
-hi नई चुनौती के लिए कल आइए।
-bn নতুন চ্যালেঞ্জের জন্য কাল আসুন।
-ur نئے چیلنج کے لیے کل آئیں۔
-zh 明天再来挑战新题目。
-ja 明日また新しい問題に挑戦しよう。
-ko 내일 새로운 도전을 하러 오세요.
-id Kembali besok untuk tantangan baru.
-vi Mai quay lại để nhận thử thách mới.
-
-@ Question suivante
-en Next question
-es Siguiente pregunta
-pt Próxima pergunta
-de Nächste Frage
-it Domanda successiva
-nl Volgende vraag
-pl Następne pytanie
-ru Следующий вопрос
-uk Наступне питання
-tr Sonraki soru
-ar السؤال التالي
-hi अगला सवाल
-bn পরের প্রশ্ন
-ur اگلا سوال
-zh 下一题
-ja 次の問題
-ko 다음 문제
-id Pertanyaan berikutnya
-vi Câu tiếp theo
-
-@ Question {n}
-en Question {n}
-es Pregunta {n}
-pt Pergunta {n}
-de Frage {n}
-it Domanda {n}
-nl Vraag {n}
-pl Pytanie {n}
-ru Вопрос {n}
-uk Питання {n}
-tr Soru {n}
-ar السؤال {n}
-hi सवाल {n}
-bn প্রশ্ন {n}
-ur سوال {n}
-zh 第 {n} 题
-ja 問題 {n}
-ko 문제 {n}
-id Pertanyaan {n}
-vi Câu {n}
-
-@ hors classement
-en just for fun
-es sin puntuación
-pt sem pontuação
-de ohne Wertung
-it fuori classifica
-nl telt niet mee
-pl poza rankingiem
-ru вне зачёта
-uk поза заліком
-tr puana sayılmaz
-ar خارج الترتيب
-hi गिनती से बाहर
-bn হিসাবের বাইরে
-ur شمار نہیں ہوگا
-zh 不计分
-ja 記録なし
-ko 기록 제외
-id tidak dihitung
-vi không tính điểm
-
-@ Retour au jeu du jour
-en Back to the game of the day
-es Volver al juego del día
-pt Voltar ao jogo do dia
-de Zurück zum Spiel des Tages
-it Torna al gioco del giorno
-nl Terug naar het spel van de dag
-pl Wróć do gry dnia
-ru Вернуться к игре дня
-uk Повернутися до гри дня
-tr Günün oyununa dön
-ar العودة إلى لعبة اليوم
-hi आज के खेल पर लौटें
-bn আজকের খেলায় ফিরুন
-ur آج کے کھیل پر واپس جائیں
-zh 返回每日游戏
-ja 今日のゲームに戻る
-ko 오늘의 게임으로 돌아가기
-id Kembali ke permainan hari ini
-vi Quay lại trò chơi hôm nay
-
 @ Réponse
 en Answer
 es Respuesta
@@ -1262,27 +947,6 @@ ko 확인
 id Kirim
 vi Xác nhận
 
-@ Voir le bilan
-en See summary
-es Ver el resumen
-pt Ver o resumo
-de Zusammenfassung ansehen
-it Vedi il riepilogo
-nl Overzicht bekijken
-pl Zobacz podsumowanie
-ru Посмотреть итог
-uk Переглянути підсумок
-tr Özeti gör
-ar عرض الملخص
-hi सारांश देखें
-bn সারাংশ দেখুন
-ur خلاصہ دیکھیں
-zh 查看总结
-ja 結果を見る
-ko 결과 보기
-id Lihat ringkasan
-vi Xem tổng kết
-
 @ Votre estimation
 en Your guess
 es Tu estimación
@@ -1345,3 +1009,150 @@ ja 紀元前{n}年
 ko 기원전 {n}년
 id {n} SM
 vi {n} TCN
+
+@ Un peu moins
+en A little less
+es Un poco menos
+pt Um pouco menos
+de Etwas weniger
+it Un po' meno
+nl Iets minder
+pl Trochę mniej
+ru Чуть меньше
+uk Трохи менше
+tr Biraz daha az
+ar أقل قليلًا
+hi थोड़ा कम
+bn একটু কম
+ur تھوڑا کم
+zh 少一点
+ja 少し減らす
+ko 조금 줄이기
+id Sedikit lebih kecil
+vi Bớt một chút
+
+@ Un peu plus
+en A little more
+es Un poco más
+pt Um pouco mais
+de Etwas mehr
+it Un po' di più
+nl Iets meer
+pl Trochę więcej
+ru Чуть больше
+uk Трохи більше
+tr Biraz daha fazla
+ar أكثر قليلًا
+hi थोड़ा ज़्यादा
+bn একটু বেশি
+ur تھوڑا زیادہ
+zh 多一点
+ja 少し増やす
+ko 조금 늘리기
+id Sedikit lebih besar
+vi Thêm một chút
+
+@ Faites glisser la réglette : elle accélère vers les bouts pour viser bien plus petit ou bien plus grand.
+en Slide the ruler: it speeds up towards the ends so you can aim much smaller or much bigger.
+es Desliza la regla: acelera hacia los extremos para apuntar mucho más pequeño o mucho más grande.
+pt Desliza a régua: acelera nas pontas para apontar muito mais pequeno ou muito maior.
+de Schiebe den Regler: Zu den Enden hin wird er schneller, so kannst du viel kleiner oder viel größer schätzen.
+it Fai scorrere il cursore: accelera verso le estremità per puntare molto più in basso o molto più in alto.
+nl Schuif de liniaal: naar de uiteinden gaat hij sneller, zodat je veel kleiner of veel groter kunt gokken.
+pl Przesuń suwak: przy końcach przyspiesza, by celować w dużo mniejsze lub dużo większe wartości.
+ru Двигайте шкалу: к краям она ускоряется, чтобы можно было назвать гораздо меньшее или большее число.
+uk Рухайте шкалу: до країв вона пришвидшується, щоб можна було назвати набагато менше або більше число.
+tr Cetveli kaydırın: uçlara doğru hızlanır, böylece çok daha küçük ya da çok daha büyük tahmin edebilirsiniz.
+ar حرّك المسطرة: تتسارع نحو الطرفين لتختار قيمة أصغر بكثير أو أكبر بكثير.
+hi स्केल खिसकाएँ: किनारों की ओर यह तेज़ हो जाता है, ताकि आप बहुत छोटा या बहुत बड़ा अनुमान लगा सकें।
+bn স্কেলটি সরান: প্রান্তের দিকে এটি দ্রুত চলে, যাতে অনেক ছোট বা অনেক বড় মান বেছে নিতে পারেন।
+ur پیمانہ کھسکائیں: کناروں کی طرف یہ تیز ہو جاتا ہے تاکہ آپ بہت چھوٹا یا بہت بڑا اندازہ لگا سکیں۔
+zh 拖动标尺：越靠近两端移动越快，可以猜得小很多或大很多。
+ja スライダーを動かしてください。端に近づくほど速く動き、ずっと小さい値や大きい値も選べます。
+ko 눈금자를 움직이세요. 양 끝으로 갈수록 빨라져 훨씬 작거나 훨씬 큰 값도 고를 수 있어요.
+id Geser penggaris: makin ke ujung makin cepat, jadi Anda bisa menebak jauh lebih kecil atau jauh lebih besar.
+vi Kéo thước: càng ra hai đầu càng nhanh, để bạn có thể đoán nhỏ hơn hoặc lớn hơn rất nhiều.
+
+@ {n} ans trop tard
+en {n} years too late
+es {n} años demasiado tarde
+pt {n} anos tarde demais
+de {n} Jahre zu spät
+it {n} anni troppo tardi
+nl {n} jaar te laat
+pl {n} lat za późno
+ru на {n} лет позже
+uk на {n} років пізніше
+tr {n} yıl geç
+ar متأخر {n} سنة
+hi {n} साल देर से
+bn {n} বছর দেরিতে
+ur {n} سال بعد
+zh 晚了 {n} 年
+ja {n} 年遅い
+ko {n}년 늦음
+id {n} tahun terlambat
+vi Muộn {n} năm
+
+@ {n} ans trop tôt
+en {n} years too early
+es {n} años demasiado pronto
+pt {n} anos cedo demais
+de {n} Jahre zu früh
+it {n} anni troppo presto
+nl {n} jaar te vroeg
+pl {n} lat za wcześnie
+ru на {n} лет раньше
+uk на {n} років раніше
+tr {n} yıl erken
+ar مبكر {n} سنة
+hi {n} साल पहले
+bn {n} বছর আগে
+ur {n} سال پہلے
+zh 早了 {n} 年
+ja {n} 年早い
+ko {n}년 이름
+id {n} tahun terlalu awal
+vi Sớm {n} năm
+
+@ {x} au-dessus
+en {x} too high
+es {x} por encima
+pt {x} acima
+de {x} zu hoch
+it {x} sopra
+nl {x} te hoog
+pl {x} za wysoko
+ru на {x} выше
+uk на {x} вище
+tr {x} fazla
+ar أعلى بـ {x}
+hi {x} ज़्यादा
+bn {x} বেশি
+ur {x} زیادہ
+zh 高了 {x}
+ja {x} 高い
+ko {x} 높음
+id {x} terlalu tinggi
+vi Cao hơn {x}
+
+@ {x} en dessous
+en {x} too low
+es {x} por debajo
+pt {x} abaixo
+de {x} zu niedrig
+it {x} sotto
+nl {x} te laag
+pl {x} za nisko
+ru на {x} ниже
+uk на {x} нижче
+tr {x} eksik
+ar أقل بـ {x}
+hi {x} कम
+bn {x} কম
+ur {x} کم
+zh 低了 {x}
+ja {x} 低い
+ko {x} 낮음
+id {x} terlalu rendah
+vi Thấp hơn {x}

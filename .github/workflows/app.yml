@@ -140,7 +140,7 @@ jobs:
           }
           KT
           # Widgets de l'écran d'accueil (19/12/2026) : dessins, textes et code Android gardés dans app/android_extra/,
-          # copiés ici, puis les 3 widgets déclarés dans le manifeste (À la une, Les 3 du jour, Le jeu du jour).
+          # copiés ici, puis les 2 widgets déclarés dans le manifeste (À la une, Le jeu du jour ; « Les 3 du jour » retiré le 20/12).
           cp -r android_extra/res/. android/app/src/main/res/
           cp -r android_extra/kotlin/. android/app/src/main/kotlin/
           python3 - <<'PY3'
@@ -148,7 +148,7 @@ jobs:
           s = open(p, encoding="utf-8").read()
           if "fr.novum.novum.WidgetUne" not in s:
               r = ""
-              for classe, t in (("WidgetUne", "une"), ("WidgetTrois", "trois"), ("WidgetJeu", "jeu")):
+              for classe, t in (("WidgetUne", "une"), ("WidgetJeu", "jeu")):
                   r += (f'<receiver android:name="fr.novum.novum.{classe}" android:exported="false" android:label="@string/nw_nom_{t}">'
                         '<intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>'
                         f'<meta-data android:name="android.appwidget.provider" android:resource="@xml/nw_info_{t}"/></receiver>\n')

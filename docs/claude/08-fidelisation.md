@@ -29,7 +29,7 @@ le 18/12/2026 vers 19 h). Pour revenir en arrière : recompiler depuis cette bra
   Série, 3 du jour, tableau périodique et jeux lisent ce journal.
 - **Design** : celui de l'appli. Couleurs et polices via `palette(context)` et `police(...)` (`widgets.dart`),
   couleurs des familles déjà définies dans le code ; thème clair ET sombre ; Material Icons arrondies.
-  Pas de nouvel onglet en bas : la barre reste Actualités · Favoris · Vocabulaire · Réglages.
+  Pas de nouvel onglet en bas : la barre reste à 4 onglets (depuis le 20/12 : Actualités · Favoris · Jouer · Réglages).
 - **Où vont les nouveautés** (ergonomie) :
   - Accueil : rubrique « Les 3 du jour » (en premier), rubrique « Le jeu du jour » (Juste Chiffre + quiz
     Ce jour-là, même carte), toutes deux masquables et déplaçables dans « Personnaliser l'accueil » comme les autres.
@@ -113,3 +113,118 @@ Réglages → Personnaliser l'accueil), en fr/en/de/ar, clair/sombre, 412×892 e
 « Les 3 du jour » (au lieu de la pousser) ; le widget « À la une » réglé sur un fil sans aucun de « mes domaines »
 prend tout le fil au lieu de rester vide. À vérifier sur un vrai téléphone : notifications, widgets posés, partage
 d'image vers les applis, images des fiches dans les widgets. Planches pour Maxime : `fidelisation/captures-finales/`.
+
+## Retouches du 20/12 (demande de Maxime : « Enleve les réactions, enleve les 3 du jour… »)
+
+Version d'avant ces retouches : commit `eff05f5` de `main` (version 1.0.83 compilée le 19/12).
+
+- **Réactions retirées** : `lib/fidelite/reactions.dart` supprimé, plus rien en bas des fiches, tests et traductions retirés.
+  (Les anciennes réactions gardées sur le téléphone, clé `fidelite_reactions`, sont simplement ignorées.)
+- **« Les 3 du jour » retirées** : rubrique `'trois'`, lecture enchaînée, écran « Tu es à jour », `trois_du_jour.dart`,
+  widget Android « Les 3 du jour » (Kotlin `WidgetTrois`, `nw_trois_*`, `nw_info_trois`, déclaration dans `app.yml`).
+  Une rubrique enregistrée qui n'existe plus (`trois`, `jeux`) disparaît toute seule au chargement (`etat.dart`).
+  Rendez-vous : nouveaux textes (« À la une aujourd'hui » + titre de la fiche la plus importante, « Le jeu du jour
+  t'attend »…). Mon parcours : « découvertes partagées » remplace « 3 du jour terminées ». Tableau périodique :
+  **3 fiches lues dans la journée** donnent la rencontre bonus qu'apportaient les 3 du jour (`bonus('lectures')`).
+- **Jeux hors du fil** : la rubrique « Le jeu du jour » quitte l'accueil ; à la place, une **manette** dans l'en-tête
+  (entre la flamme et la loupe), avec un point rose tant qu'un jeu du jour reste à jouer. Widget autonome
+  `BoutonJeux` (`lib/fidelite/jeux/ecran_jeux.dart`) : une ligne à déplacer pour changer d'emplacement.
+  « Personnaliser l'accueil » dit où trouver les jeux. Tient sur 360 px avec logo + flamme + manette + loupe + réglages.
+- **Une seule question par jour** : plus d'« Entraînement », plus de question bonus. Quand le fichier du quiz a deux
+  questions pour une date (a, b), l'une sort une année, l'autre l'année suivante (`quizDuJour`, année paire/impaire).
+- **Réglette élargie** (`EchelleReglette` dans `jeux_logique.dart`) : au milieu (68 % de la piste), la zone plausible
+  (bornes du fichier), aussi fine qu'avant ; aux deux bouts (16 % chacun), des zones extrêmes plus pâles, avec
+  chevrons, où le curseur accélère en douceur (même vitesse au raccord, très vite au bout) :
+  ordres de grandeur ÷ 1 000 et × 1 000 ; quantités positives de 0 à 1 000 × la borne haute ; années jusqu'à
+  1 000 ans plus tôt et jusqu'en 2030 ; pourcentages 0-100 % ; températures jusqu'au zéro absolu et 1 000 × l'étendue
+  au-dessus. Boutons − / + pour régler finement (appui long = répétition), saisie exacte dans toute la plage (signe
+  moins possible pour les températures). Points : écart en ordres de grandeur comme avant ; **années et températures
+  désormais notées sur l'écart rapporté à la plage** (avant : toute année à ±50 ans valait ~100 points, et toute
+  réponse à une question négative 0 point avec « Pile dans le mille ! »). Phrases « 12 ans trop tard », « 5 °C
+  au-dessus ». Années écrites sans espace (« 1969 »). Tests : `test/jeux_test.dart` (les 200 questions vérifiées).
+
+## Onglet Jouer, jeu de vocabulaire et tableau v2 (20/12, demandes de Maxime)
+
+Choix de Maxime : « Remplacer l'onglet Vocabulaire » par un onglet des jeux, puis « met le vocabulaire dans les jeux
+plutot et fait en sorte que ce soit un sorte de jeu » ; « rendre le tableau périodique encore plus long à compléter mais
+en simplifiant sa compréhension […] tu peux aussi en faire gagner avec les jeux ». Version d'avant : commit `66258d8`.
+
+- **Onglet « Jouer »** (`lib/fidelite/jeux/ecran_jouer.dart`, barre du bas : Actualités · Favoris · **Jouer** ·
+  Réglages, icône manette) : les deux jeux du jour en tuiles (« À jouer » en rose, ou le résultat du jour et les
+  moyennes), la carte du jeu de vocabulaire, la carte du tableau périodique (aperçu, prochain élément, exploit le plus
+  proche). **Point rose** sur l'icône de l'onglet tant qu'un jeu du jour reste à jouer. La manette de l'en-tête de
+  l'accueil (`BoutonJeux`) est retirée ; « Personnaliser l'accueil » dit que les jeux sont dans l'onglet Jouer.
+  L'écran des jeux (`ecran_jeux.dart`) s'ouvre depuis les tuiles et les widgets Android (inchangé). Ancien nom
+  d'onglet `vocabulaire` → `jouer` (coquille.dart).
+- **Jeu de vocabulaire « Mots en vrac »** (`mots_logique.dart` : règles et mémoire `jeu_mots` ; `mots_en_vrac.dart` :
+  écran) : avec les mots soulignés des fiches lues (`etat.vocabulaire`). Partie de 5 questions, en alternance
+  « Quel mot correspond ? » (une définition, 4 mots) et « Que veut dire ce mot ? » (un mot, 4 définitions), le mot
+  caché dans sa propre définition, les autres choix pris de préférence dans le même domaine. Série de bonnes réponses
+  (flamme), barre des 5 questions, écran de fin (score, « Sans-faute ! », atomes gagnés, mots maîtrisés, détail des
+  5 mots, Rejouer). **Révision espacée** comptée en parties : raté → revient à la partie suivante, en premier ;
+  su → revient après 1 puis 3 parties ; su 3 fois de suite → **maîtrisé** (rangé dans « Je savais ») et ne revient
+  que toutes les 15 parties. Rejouable sans limite. Moins de 4 mots : message qui explique les mots soulignés, avec
+  « Voir mes mots ». L'ancienne liste (cartes à retourner, recherche) reste en sous-écran « Mes mots ».
+  Journal : `journal.noter('vocabulaire', detail: '4/5')`. Les fiches disent « Ajouté à tes mots : à réviser dans Jouer ».
+- **Tableau périodique v2** (`tableau_periodique.dart`, `ecran_tableau.dart`, `habitude.dart`) — la règle en une
+  phrase : **« Tu gagnes des atomes en lisant et en jouant ; dès que tu en as assez, le prochain élément apparaît ;
+  les 17 légendaires se gagnent chacun par un exploit. »** Trois notions : atomes, prix de chaque case, exploits.
+  - Atomes : fiche lue 10 (une fois par fiche) · Juste Chiffre : points ÷ 5 (0 à 20), **« Pile dans le mille »
+    (99 points ou plus) : + 100** · quiz : 20 si juste, 5 sinon · vocabulaire : 2 par bonne réponse (3 parties
+    comptées par jour, on peut jouer plus pour le plaisir).
+  - 101 éléments à prix, dans l'ordre du tableau : prix = 11 × Z + Z³ ÷ 1 000 arrondi (H 10, Fe 300, Pb 1 450,
+    les derniers 2 900 ; 107 775 atomes en tout).
+  - 17 légendaires (liseré doré), chacun son exploit écrit sur sa case : Ag 90 points au Juste Chiffre ·
+    Ar un sans-faute au vocabulaire · Ne les deux jeux réussis le même jour · Rh 7 quiz justes de suite ·
+    **Au « Pile dans le mille »** · Os 80 points 3 jours d'affilée · Rn 30 jours d'affilée · Kr 30 mots maîtrisés ·
+    Ir moyenne de 65 points sur un mois (20 parties au moins) · Pd 100 quiz justes · W 200 Juste Chiffre ·
+    Re 10 quiz justes de suite · Pt 10 « Pile dans le mille » · Xe 365 jours actifs · Ra 1 500 fiches ·
+    Fr 100 jours d'affilée · Og le dernier, quand les 117 autres sont là.
+  - **Durées simulées** (`test/fidelite_habitude_test.dart`, scores moyens : ~58 points, 3 % de « Pile », 65 % de
+    quiz justes, 75 % au vocabulaire) : personne très régulière (3 fiches, les 2 jeux et une partie de vocabulaire
+    chaque jour) : 5 éléments en 2 jours, 10 en 5 jours, 20 en 25 jours, 59 en 7 mois, **tout en 1 612 jours
+    (≈ 4 ans et demi)**. Personne occasionnelle (3 jours sur 7) : les 101 éléments à prix en 3 760 jours (≈ 10 ans),
+    et il lui faut au moins une fois 30 puis 100 jours d'affilée pour le radon et le francium.
+  - Écran : avancement (%, « 50 éléments sur 118 »), **prochain élément** avec sa barre d'atomes, « Gagnés
+    aujourd'hui » (petite apparition), grand tableau (cases à gagner en filigrane ; en zoomant : prix ou « exploit »),
+    légende en 3 pastilles, « Les légendaires » (les 3 plus proches, puis les 17), détail d'une case (prix et
+    « encore N atomes, environ N jours » ou exploit et avancement). « Comment ça marche ? » : 4 lignes avec icônes.
+    Sous les jeux, une pastille « +20 atomes · Nouvel élément : Bore » mène au tableau ; avant le Juste Chiffre,
+    « Pile dans le mille (99 points) : l'or rejoint ton tableau périodique ». Bandeau de célébration : « Élément
+    légendaire : Or » + l'exploit.
+  - **Migration 1.0.83 → v2** (`depuisJson`, sauvegarde `fidelite_habitude`) : tout élément découvert en version 1 reste
+    gagné (même date) ; les rencontres en plus valent 10 atomes, les éclats 5, qui font aussitôt arriver les
+    éléments suivants. Test : `migration de la version 1`.
+- Traductions : `traductions/fidelite_jouer.txt` (92 textes) ; 51 textes du tableau v1 retirés de
+  `fidelite_habitude.txt`. Tests : `test/mots_en_vrac_test.dart`, `test/fidelite_habitude_test.dart` (74 tests verts).
+- Banc : scénarios `scenarios/jouer/` (onglet, mots, tableau), captures `/tmp/captures_jouer/`.
+
+
+## Nouveau style des widgets (20/12, demande de Maxime : « rend les widgets plus stylés »)
+
+Version d'avant : commit `525fc0e`. Toujours 2 widgets × 3 tailles, mêmes réglages (plus un : « Tableau périodique »).
+- **Couleurs calculées une seule fois** dans l'appli (`StyleWidget` de `widgets_accueil.dart`, 3 modes : clair, sombre,
+  couleur ; « auto » suit le téléphone) et envoyées dans `nw_donnees` (`style` de chaque fiche et du jeu) : le code
+  Android et l'aperçu des réglages ont exactement les mêmes couleurs. Icônes des domaines et manette : dessinées en
+  PNG blanc par l'appli (`widgets/symboles/`), lues par Android pour le filigrane et les pastilles.
+- **« À la une »** : la photo de la fiche remplit le widget, avec un voile sombre en haut et en bas (texte blanc) ;
+  sans photo, dégradé de la couleur du domaine parti du coin haut droit et grande icône du domaine en filigrane
+  (pâle en clair, profond en sombre, vif en « Couleur », comme la carte de l'accueil). Pastille du domaine, titre
+  en gras (14 / 16 / 18 sp), étoiles dorées, source. Grand : la fiche en haut, « Aussi à la une » en bas (2 fiches
+  avec l'icône de leur domaine dans un carré de sa couleur).
+- **« Le jeu du jour »** : fond dégradé violet + manette en filigrane ; tuiles teintées de la couleur de chaque jeu
+  (bleu Juste Chiffre, ocre Ce jour-là, icônes dans un carré), pastille rose « À jouer » ou résultat coloré
+  (« ✓ 82 points », « ✓ Bonne réponse ! », « Raté cette fois ») ; série en pastille orange (petit, moyen) ou en grand
+  (« 12 jours d'affilée », record) ; moyen et grand : **prochain élément du tableau périodique** (case colorée,
+  « Prochain : Bore », barre d'atomes, « encore 21 atomes »). Toucher : le fond ouvre l'onglet Jouer
+  (`novastem://widget/jouer`), une tuile ouvre son jeu par-dessus l'onglet Jouer, la barre ouvre le tableau.
+- **Coins** : « Arrondis » (réglage par défaut) prend sur Android 12 et plus l'arrondi des autres widgets du
+  téléphone (`drawable-v31/nw_fond_systeme.xml`, et le même rayon pour les images) ; tuiles intérieures plus petites.
+- Android : fonds, photos et barres dessinés en images (Bitmap, 560 px au plus de côté) dans `WidgetsNovaSTEM.kt` ;
+  mises en page `nw_*` régénérées (seulement FrameLayout, LinearLayout, TextView, ImageView). Vérifié dans la session
+  avec aapt2 (ressources) et kotlinc contre Android 16 (`android-all`) ; reste à faire tourner la compilation
+  d'essai GitHub (job android-essai) puis à regarder sur un vrai téléphone.
+- Aperçu : mêmes marges, tailles et couleurs que le widget, ombre douce, sur un faux fond d'écran (dégradé et taches
+  de lumière). Tests : `test/fidelite_widgets_test.dart` (modes, style envoyé à Android, réglage du tableau).
+  Banc : `scenarios/widgets/style.js` (WTHEME, ETAT=fait, photos des fiches simulées), planches
+  `/tmp/captures_wstyle/planche_fr.png` et `planche_en.png`.

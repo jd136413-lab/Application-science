@@ -1,7 +1,10 @@
 // « Le Juste Chiffre » (maquette 124, choix de Maxime du 18/12/2026) : une question d'estimation,
 // une réglette (logarithmique pour les ordres de grandeur), saisie exacte possible, puis la
 // révélation animée : ta réponse et la vraie valeur sur la réglette, l'écart, les points sur 100.
+// 20/12 : réglette élargie (zones extrêmes aux deux bouts, voir EchelleReglette), boutons − / +
+// pour régler finement, une seule question par jour.
 
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -13,14 +16,14 @@ import '../../widgets.dart';
 import 'jeux_commun.dart';
 import 'jeux_logique.dart';
 
-/// Une partie de Juste Chiffre (question du jour ou d'entraînement).
+/// Une partie de Juste Chiffre (la question du jour).
 class JeuChiffre extends StatefulWidget {
   final QuestionChiffre question;
   /// Partie déjà jouée : le résultat s'affiche directement (sans animation).
   final PartieChiffre? dejaJoue;
   /// Enregistre la réponse et renvoie les points.
   final int Function(double proposition) jouer;
-  /// Ce qui vient sous le résultat (partager, entraînement, statistiques…).
+  /// Ce qui vient sous le résultat (partager, statistiques…).
   final List<Widget> Function(BuildContext context, PartieChiffre partie) apres;
   final String surTitre;
   const JeuChiffre({
@@ -43,6 +46,7 @@ class _JeuChiffreState extends State<JeuChiffre> with SingleTickerProviderStateM
   PartieChiffre? _partie;
   late final AnimationController _revele =
       AnimationController(vsync: this, duration: const Duration(milliseconds: 1500));
+  Timer? _repetition; // appui long sur − / +
 
   QuestionChiffre get q => widget.question;
   double get _proposition => _saisie ?? q.arrondir(q.valeurA(_t));
@@ -61,7 +65,7 @@ class _JeuChiffreState extends State<JeuChiffre> with SingleTickerProviderStateM
   void didUpdateWidget(JeuChiffre ancien) {
     super.didUpdateWidget(ancien);
     if (ancien.question.id != widget.question.id) {
-      // Question suivante (entraînement) : on repart de zéro.
+      // Nouvelle question (changement de jour pendant que l'écran est ouvert) : on repart de zéro.
       _t = q.positionDepart;
       _touche = false;
       _saisie = null;
@@ -73,6 +77,7 @@ class _JeuChiffreState extends State<JeuChiffre> with SingleTickerProviderStateM
 
   @override
   void dispose() {
+    _repetition?.cancel();
     _revele.dispose();
     super.dispose();
   }
@@ -83,6 +88,48 @@ class _JeuChiffreState extends State<JeuChiffre> with SingleTickerProviderStateM
     HapticFeedback.mediumImpact();
     setState(() => _partie = PartieChiffre(q.id, prop, pts));
     _revele.forward(from: 0);
+  }
+
+  /// Bouton − / + : la valeur ronde suivante (un cran de l'affichage), pour régler finement.
+  void _ajuster(int sens) {
+    if (_partie != null) return;
+    final avant = _proposition;
+    var t = _t;
+    for (var i = 0; i < 2000; i++) {
+      t = (t + sens * 0.0005).clamp(0.0, 1.0);
+      if (q.arrondir(q.valeurA(t)) != avant || t == 0 || t == 1) break;
+    }
+    HapticFeedback.selectionClick();
+    setState(() {
+      _t = t;
+      _saisie = null;
+      _touche = true;
+    });
+  }
+
+  Widget _boutonPas(BuildContext context, int sens) {
+    final p = palette(context);
+    return Semantics(
+      button: true,
+      label: sens < 0 ? tr('Un peu moins') : tr('Un peu plus'),
+      child: GestureDetector(
+        onLongPressStart: (_) => _repetition = Timer.periodic(const Duration(milliseconds: 90), (_) => _ajuster(sens)),
+        onLongPressEnd: (_) => _repetition?.cancel(),
+        child: Material(
+          color: p.pastille,
+          shape: const CircleBorder(),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: () => _ajuster(sens),
+            child: SizedBox(
+              width: 40,
+              height: 40,
+              child: Icon(sens < 0 ? Icons.remove_rounded : Icons.add_rounded, color: bleuJeu, size: 22),
+            ),
+          ),
+        ),
+      ),
+    );
   }
 
   Future<void> _ecrire() async {
@@ -154,7 +201,7 @@ class _JeuChiffreState extends State<JeuChiffre> with SingleTickerProviderStateM
         Text(
           _touche
               ? tr('Une seule réponse : prenez votre temps !')
-              : tr('Faites glisser la réglette, ou touchez le nombre pour l’écrire.'),
+              : tr('Faites glisser la réglette : elle accélère vers les bouts pour viser bien plus petit ou bien plus grand.'),
           textAlign: TextAlign.center,
           style: police(policeTexte, taille: 13, couleur: p.texteDiscret, hauteur: 1.35),
         ),
@@ -175,21 +222,22 @@ class _JeuChiffreState extends State<JeuChiffre> with SingleTickerProviderStateM
     ]);
   }
 
-  /// Avant la réponse : le nombre choisi, en grand (touchable pour l'écrire exactement).
+  /// Avant la réponse : le nombre choisi, en grand (touchable pour l'écrire exactement), entre les
+  /// boutons − et + qui le règlent finement.
   Widget _valeur(BuildContext context, String unite, String langue) {
     final p = palette(context);
     final v = _proposition;
-    final dec = _saisie != null ? math.max(q.decimales, 2) : q.decimales;
-    final (n, mot) = ecrireGrand(v, langue, decimales: dec);
-    final reste = ecrireAvecUnite(v, unite, langue, decimales: dec).replaceFirst(n, '').trim();
-    return Semantics(
+    final auMoins = _saisie != null ? 2 : 0;
+    final (n, mot) = q.ecrireEnGrand(v, langue, auMoins: auMoins);
+    final reste = q.annee ? '' : q.ecrire(v, langue, auMoins: auMoins).replaceFirst(n, '').trim();
+    final nombre = Semantics(
       button: true,
       label: tr('Écrire un nombre exact'),
       child: InkWell(
         borderRadius: BorderRadius.circular(16),
         onTap: _ecrire,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
           child: Column(children: [
             Text.rich(
               TextSpan(children: [
@@ -197,7 +245,10 @@ class _JeuChiffreState extends State<JeuChiffre> with SingleTickerProviderStateM
                 TextSpan(
                     text: _touche ? n : '?',
                     style: police(policeTitres,
-                        taille: 38, graisse: FontWeight.w800, couleur: _touche ? p.texte : p.texteDiscret, hauteur: 1.1)),
+                        taille: n.length > 9 ? 30 : 38,
+                        graisse: FontWeight.w800,
+                        couleur: _touche ? p.texte : p.texteDiscret,
+                        hauteur: 1.1)),
                 if (!_touche ? unite.isNotEmpty : (reste.isNotEmpty || mot.isNotEmpty))
                   TextSpan(
                       text: ' ${!_touche ? unite : (reste.isEmpty ? mot : reste)}',
@@ -209,26 +260,39 @@ class _JeuChiffreState extends State<JeuChiffre> with SingleTickerProviderStateM
             Row(mainAxisSize: MainAxisSize.min, children: [
               const Icon(Icons.edit_rounded, size: 14, color: bleuJeu),
               const SizedBox(width: 4),
-              Text(tr('Écrire un nombre exact'),
-                  style: police(policeTexte, taille: 13, graisse: FontWeight.w700, couleur: bleuJeu)),
+              Flexible(
+                child: Text(tr('Écrire un nombre exact'),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: police(policeTexte, taille: 13, graisse: FontWeight.w700, couleur: bleuJeu)),
+              ),
             ]),
           ]),
         ),
       ),
     );
+    return Row(children: [
+      _boutonPas(context, -1),
+      Expanded(child: nombre),
+      _boutonPas(context, 1),
+    ]);
   }
 
   /// Après la réponse : les points (qui défilent), l'écart et la vraie valeur.
   Widget _score(BuildContext context, PartieChiffre partie, String unite, String langue) {
     final p = palette(context);
     final c = couleurPoints(partie.points);
-    final (sens, x) = ecart(partie.proposition, q.reponse);
+    final (sens, x) = ecartPour(q, partie.proposition);
     final ecartTexte = switch (sens) {
       'pile' => tr('Pile dans le mille !'),
       'plus' => tr('{n} % de trop', n: x.round()),
       'moins' => tr('{n} % de moins', n: x.round()),
       'grand' => trv('{x} fois trop grand', {'x': _fois(x, langue)}),
-      _ => trv('{x} fois trop petit', {'x': _fois(x, langue)}),
+      'petit' => trv('{x} fois trop petit', {'x': _fois(x, langue)}),
+      'tard' => tr('{n} ans trop tard', n: x.round()),
+      'tot' => tr('{n} ans trop tôt', n: x.round()),
+      'dessus' => trv('{x} au-dessus', {'x': q.ecrire(x, langue)}),
+      _ => trv('{x} en dessous', {'x': q.ecrire(x, langue)}),
     };
     return AnimatedBuilder(
       animation: _revele,
@@ -276,13 +340,13 @@ class _JeuChiffreState extends State<JeuChiffre> with SingleTickerProviderStateM
           const SizedBox(height: 14),
           _LigneValeur(
               libelle: tr('Réponse'),
-              valeur: ecrireAvecUnite(q.reponse, unite, langue, decimales: q.decimales),
+              valeur: q.ecrire(q.reponse, langue),
               couleur: vertJuste,
               gras: true),
           const SizedBox(height: 4),
           _LigneValeur(
               libelle: tr('Vous'),
-              valeur: ecrireAvecUnite(partie.proposition, unite, langue, decimales: math.max(q.decimales, 2)),
+              valeur: q.ecrire(partie.proposition, langue, auMoins: 2),
               couleur: p.texte),
         ]);
       },
@@ -385,12 +449,17 @@ class _Reglette extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = palette(context);
     final q = question;
+    final e = q.echelle;
     return LayoutBuilder(builder: (context, c) {
       final largeur = c.maxWidth;
       void toucher(double x) {
         final t = ((x - _marge) / (largeur - 2 * _marge)).clamp(0.0, 1.0);
-        // Petit « clic » quand on passe un ordre de grandeur (×10).
-        if (q.log) {
+        bool extreme(double u) => u < e.debutPlausible || u > e.finPlausible;
+        if (extreme(t) != extreme(position)) {
+          // Entrée ou sortie d'une zone extrême : petit choc net.
+          HapticFeedback.lightImpact();
+        } else if (q.log) {
+          // Petit « clic » quand on passe un ordre de grandeur (×10).
           final avant = (math.log(q.valeurA(position)) / math.ln10).floor();
           final apres = (math.log(q.valeurA(t)) / math.ln10).floor();
           if (avant != apres) HapticFeedback.selectionClick();
@@ -409,7 +478,8 @@ class _Reglette extends StatelessWidget {
           p: p,
           libelleVous: tr('Vous'),
           libelleReponse: tr('Réponse'),
-          bornes: (ecrireGrandCourt(q.min, langue), ecrireGrandCourt(q.max, langue)),
+          bornes: (ecrireBorne(q, q.borneBasse, langue), ecrireBorne(q, q.borneHaute, langue)),
+          bornesCourtes: (ecrireBorne(q, q.borneBasse, langue, court: true), ecrireBorne(q, q.borneHaute, langue, court: true)),
           styleBornes: police(policeTexte, taille: 11.5, graisse: FontWeight.w600, couleur: p.texteDiscret),
           styleRepere: police(policeTexte, taille: 12, graisse: FontWeight.w800, couleur: p.texte),
         ),
@@ -418,7 +488,7 @@ class _Reglette extends StatelessWidget {
       return Semantics(
         slider: true,
         label: tr('Votre estimation'),
-        value: ecrireAvecUnite(q.arrondir(q.valeurA(position)), q.texte(langue).unite, langue),
+        value: q.ecrire(q.arrondir(q.valeurA(position)), langue),
         onIncrease: () => onChange!((position + 0.02).clamp(0.0, 1.0)),
         onDecrease: () => onChange!((position - 0.02).clamp(0.0, 1.0)),
         child: GestureDetector(
@@ -433,10 +503,27 @@ class _Reglette extends StatelessWidget {
   }
 }
 
-/// Bornes de la réglette, en court : « 1 000 », « 10 millions », « 100 000 milliards ».
+/// Bornes de la réglette, en court : « 1 000 », « 10 millions », « 100 000 milliards », « 1820 ».
 String ecrireGrandCourt(double v, String langue) {
   final (n, mot) = ecrireGrand(v, langue);
   return mot.isEmpty ? n : '$n $mot';
+}
+
+const _exposants = {'0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '-': '⁻'};
+
+/// Borne d'une réglette : en mots (« 10 milliards »), ou, si [court] et que le nombre est très grand ou
+/// très petit, en puissance de 10 (« 10¹⁰ », « 3 × 10⁻⁷ ») pour tenir sur un petit écran.
+String ecrireBorne(QuestionChiffre q, double v, String langue, {bool court = false}) {
+  if (q.annee) return '${v.round()}';
+  final a = v.abs();
+  if (!court || a == 0 || (a >= 0.01 && a < 1e6)) {
+    return a < 1e6 ? ecrireNombre(v, langue, decimales: q.decimalesPour(v)) : ecrireGrandCourt(v, langue);
+  }
+  final e = (math.log(a) / math.ln10).floor();
+  final m = (a / math.pow(10, e) * 10).round() / 10;
+  final puissance = '10${'$e'.split('').map((c) => _exposants[c]).join()}';
+  final signe = v < 0 ? '-' : '';
+  return m == 1 ? '$signe$puissance' : '$signe${ecrireNombre(m, langue, decimales: 1)} × $puissance';
 }
 
 class _PeintreReglette extends CustomPainter {
@@ -447,7 +534,7 @@ class _PeintreReglette extends CustomPainter {
   final Color? couleurPoints;
   final Palette p;
   final String libelleVous, libelleReponse;
-  final (String, String) bornes;
+  final (String, String) bornes, bornesCourtes;
   final TextStyle styleBornes, styleRepere;
   _PeintreReglette({
     required this.q,
@@ -459,45 +546,80 @@ class _PeintreReglette extends CustomPainter {
     required this.libelleVous,
     required this.libelleReponse,
     required this.bornes,
+    required this.bornesCourtes,
     required this.styleBornes,
     required this.styleRepere,
   });
 
   static const double _yPiste = 34, _hPiste = 10;
 
+  /// Positions des graduations : chaque ordre de grandeur (×10) sur une réglette logarithmique ;
+  /// 10 pas dans la zone plausible d'une réglette linéaire, puis ×10, ×100… dans les zones extrêmes.
+  /// Elles se resserrent vers les bouts : on voit que la réglette y accélère.
+  List<double> _graduations(double largeur) {
+    final e = q.echelle;
+    final valeurs = <double>[];
+    if (q.log) {
+      for (var k = (math.log(q.borneBasse) / math.ln10).ceil(); k <= (math.log(q.borneHaute) / math.ln10).floor(); k++) {
+        valeurs.add(math.pow(10, k).toDouble());
+      }
+    } else {
+      final pas = (q.max - q.min) / 10;
+      for (var i = 0; i <= 10; i++) {
+        valeurs.add(q.min + pas * i);
+      }
+      for (var f = 10.0; f <= 1e9; f *= 10) {
+        if (e.extD > 0 && pas * f <= e.extD) valeurs.add(q.max + pas * f);
+        if (e.extG > 0 && pas * f <= e.extG) valeurs.add(q.min - pas * f);
+      }
+    }
+    final pos = valeurs.map(q.positionDe).toList()..sort();
+    final gardees = <double>[];
+    for (final x in pos) {
+      if (gardees.isEmpty || (x - gardees.last) * largeur >= 6) gardees.add(x);
+    }
+    return gardees;
+  }
+
   @override
   void paint(Canvas canvas, Size size) {
     const m = _Reglette._marge;
     final w = size.width - 2 * m;
     double x(double pos) => m + w * pos;
-    final piste = RRect.fromRectAndRadius(Rect.fromLTWH(m, _yPiste - _hPiste / 2, w, _hPiste), const Radius.circular(5));
-    canvas.drawRRect(piste, Paint()..color = p.pastille);
+    final e = q.echelle;
+    final xDebut = x(e.debutPlausible), xFin = x(e.finPlausible);
 
-    // Graduations : chaque ordre de grandeur (×10) sur une réglette logarithmique, 10 pas sinon.
-    final graduations = <double>[];
-    if (q.log) {
-      var e = (math.log(q.min) / math.ln10).ceil();
-      while (math.pow(10, e) <= q.max * 1.0001) {
-        graduations.add(q.positionDe(math.pow(10, e).toDouble()));
-        e++;
-      }
-      if (graduations.length > 14) {
-        // Très grande plage : une graduation sur deux.
-        final l = [for (var i = 0; i < graduations.length; i += 2) graduations[i]];
-        graduations
-          ..clear()
-          ..addAll(l);
-      }
-    } else {
-      for (var i = 0; i <= 10; i++) {
-        graduations.add(i / 10);
+    // Piste : la zone plausible bien marquée, les zones extrêmes plus pâles, avec des chevrons.
+    canvas.save();
+    canvas.clipRRect(RRect.fromRectAndRadius(Rect.fromLTWH(m, _yPiste - _hPiste / 2, w, _hPiste), const Radius.circular(5)));
+    canvas.drawRect(Rect.fromLTWH(m, _yPiste - _hPiste / 2, w, _hPiste), Paint()..color = p.pastille.withValues(alpha: 0.55));
+    canvas.drawRect(Rect.fromLTRB(xDebut, _yPiste - _hPiste / 2, xFin, _yPiste + _hPiste / 2), Paint()..color = p.pastille);
+    canvas.restore();
+    final chevron = Paint()
+      ..color = p.texteDiscret.withValues(alpha: 0.45)
+      ..strokeWidth = 1.4
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+    void chevrons(double debut, double fin, int sens) {
+      if ((fin - debut).abs() < 22) return;
+      final cx = (debut + fin) / 2;
+      for (final dx in const [-3.5, 3.5]) {
+        final px = cx + dx;
+        canvas.drawPath(
+            Path()
+              ..moveTo(px - 1.8 * sens, _yPiste - 3)
+              ..lineTo(px + 1.8 * sens, _yPiste)
+              ..lineTo(px - 1.8 * sens, _yPiste + 3),
+            chevron);
       }
     }
+
     final trait = Paint()
       ..color = p.texteDiscret.withValues(alpha: 0.35)
       ..strokeWidth = 1.2
       ..strokeCap = StrokeCap.round;
-    for (final g in graduations) {
+    for (final g in _graduations(w)) {
       canvas.drawLine(Offset(x(g), _yPiste + 9), Offset(x(g), _yPiste + 14), trait);
     }
 
@@ -512,13 +634,17 @@ class _PeintreReglette extends CustomPainter {
               ..shader = const LinearGradient(colors: [Color(0xFF7AA7FF), bleuJeu])
                   .createShader(Rect.fromLTWH(m, 0, math.max(1, w * t), 1)));
       }
+      if (e.largG > 0) chevrons(m, xDebut, -1);
+      if (e.largD > 0) chevrons(xFin, size.width - m, 1);
       final cx = x(t);
       canvas.drawCircle(Offset(cx, _yPiste + 1.5), 15, Paint()..color = const Color(0x33000000)..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3));
       canvas.drawCircle(Offset(cx, _yPiste), 15, Paint()..color = Colors.white);
       canvas.drawCircle(Offset(cx, _yPiste), 9, Paint()..color = actif ? bleuJeu : p.texteDiscret);
-      // Bornes
-      _texte(canvas, bornes.$1, styleBornes, Offset(m, 58), alignement: 0);
-      _texte(canvas, bornes.$2, styleBornes, Offset(size.width - m, 58), alignement: 1);
+      // Bornes (en puissance de 10 si les mots ne tiennent pas).
+      var (gauche, droite) = bornes;
+      if (_largeur(gauche) + _largeur(droite) > size.width - 2 * m - 16) (gauche, droite) = bornesCourtes;
+      _texte(canvas, gauche, styleBornes, Offset(m, 58), alignement: 0);
+      _texte(canvas, droite, styleBornes, Offset(size.width - m, 58), alignement: 1);
       return;
     }
 
@@ -556,6 +682,10 @@ class _PeintreReglette extends CustomPainter {
         alignement: 0.5, opacite: a);
   }
 
+  double _largeur(String s) =>
+      (TextPainter(text: TextSpan(text: s, style: styleBornes), textDirection: TextDirection.ltr, maxLines: 1)..layout())
+          .width;
+
   /// Écrit un texte ; [alignement] 0 = à gauche de [o], 0,5 = centré, 1 = à droite.
   void _texte(Canvas canvas, String s, TextStyle style, Offset o, {double alignement = 0, double opacite = 1}) {
     final tp = TextPainter(
@@ -580,12 +710,14 @@ Future<double?> _demanderNombre(BuildContext context, QuestionChiffre q) {
   final langue = langueJeux;
   final fr = langue == 'fr';
   final unite = q.texte(langue).unite;
+  // Bornes de la réglette élargie : on peut écrire bien plus petit ou bien plus grand que la zone plausible.
+  final bas = q.borneBasse, haut = q.borneHaute;
   final multiplicateurs = <(double, String)>[
     (1, '×1'),
-    if (q.max >= 1e5 && q.min < 1e6) (1e3, fr ? 'mille' : 'thousand'),
-    if (q.max >= 1e7 && q.min < 1e9) (1e6, fr ? 'millions' : 'million'),
-    if (q.max >= 1e10 && q.min < 1e12) (1e9, fr ? 'milliards' : 'billion'),
-    if (q.max >= 1e13) (1e12, fr ? 'mille milliards' : 'trillion'),
+    if (haut >= 1e5 && bas < 1e6) (1e3, fr ? 'mille' : 'thousand'),
+    if (haut >= 1e7 && bas < 1e9) (1e6, fr ? 'millions' : 'million'),
+    if (haut >= 1e10 && bas < 1e12) (1e9, fr ? 'milliards' : 'billion'),
+    if (haut >= 1e13) (1e12, fr ? 'mille milliards' : 'trillion'),
   ];
   final champ = TextEditingController();
   var mult = 1.0;
@@ -598,7 +730,7 @@ Future<double?> _demanderNombre(BuildContext context, QuestionChiffre q) {
       final brut = champ.text.replaceAll(RegExp(r'[\s\u00A0\u202F]'), '').replaceAll(',', '.');
       final n = double.tryParse(brut);
       final v = n == null ? null : n * mult;
-      final dedans = v != null && v >= q.min && v <= q.max;
+      final dedans = v != null && v >= bas && v <= haut;
       return Padding(
         padding: EdgeInsets.fromLTRB(20, 0, 20, 16 + MediaQuery.of(context).viewInsets.bottom),
         child: SafeArea(
@@ -610,7 +742,8 @@ Future<double?> _demanderNombre(BuildContext context, QuestionChiffre q) {
               controller: champ,
               autofocus: true,
               keyboardType: const TextInputType.numberWithOptions(decimal: true),
-              inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9 ,.]'))],
+              // Le signe moins seulement si la réglette descend sous zéro (températures).
+              inputFormatters: [FilteringTextInputFormatter.allow(RegExp(bas < 0 ? r'[0-9 ,.\-]' : r'[0-9 ,.]'))],
               onChanged: (_) => maj(() {}),
               style: police(policeTitres, taille: 26, graisse: FontWeight.w800, couleur: p.texte),
               decoration: InputDecoration(
@@ -643,11 +776,8 @@ Future<double?> _demanderNombre(BuildContext context, QuestionChiffre q) {
             const SizedBox(height: 12),
             Text(
               v != null && dedans
-                  ? '= ${ecrireAvecUnite(v, unite, langue, decimales: math.max(q.decimales, 2))}'
-                  : trv('Entre {min} et {max}', {
-                      'min': ecrireGrandCourt(q.min, langue),
-                      'max': ecrireAvecUnite(q.max, unite, langue, decimales: 2),
-                    }),
+                  ? '= ${q.ecrire(v, langue, auMoins: 2)}'
+                  : trv('Entre {min} et {max}', {'min': q.ecrire(bas, langue), 'max': q.ecrire(haut, langue)}),
               style: police(policeTexte,
                   taille: 14,
                   graisse: FontWeight.w600,

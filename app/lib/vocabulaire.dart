@@ -1,5 +1,6 @@
-// Onglet Vocabulaire (planches 35 et 36) : les « mots à connaître » des
-// avancées ouvertes, gardés sur le téléphone.
+// Liste des mots (planches 35 et 36) : les « mots à connaître » des avancées ouvertes, gardés sur le
+// téléphone. Depuis le 20/12/2026, ce n'est plus un onglet : l'onglet « Jouer » propose le jeu
+// « Mots en vrac » avec ces mots, et cet écran s'ouvre en sous-écran (« Tous mes mots »).
 // - Une carte à retourner : le mot d'un côté, la définition de l'autre.
 // - « Je savais » range le mot dans les mots connus ; « À revoir » le garde
 //   pour plus tard. Un mot qu'on vient d'apprendre est « À revoir » (Nouveau).
@@ -20,7 +21,9 @@ import 'stats.dart';
 import 'widgets.dart';
 
 class EcranVocabulaire extends StatefulWidget {
-  const EcranVocabulaire({super.key});
+  /// true : ouvert depuis l'onglet Jouer (flèche retour, titre « Mes mots »).
+  final bool sousEcran;
+  const EcranVocabulaire({super.key, this.sousEcran = false});
 
   @override
   State<EcranVocabulaire> createState() => _EcranVocabulaireState();
@@ -87,11 +90,31 @@ class _EcranVocabulaireState extends State<EcranVocabulaire> {
         final position = carte == null ? -1 : revoir.indexOf(carte);
 
         return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 28, 20, 10),
-            child: Text(tr(texteOngletVocabulaire),
-                style: police(policeTitres, taille: 34, graisse: FontWeight.w800, couleur: p.texte)),
-          ),
+          if (widget.sousEcran)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+              child: Row(children: [
+                Material(
+                  color: p.carte,
+                  shape: const CircleBorder(),
+                  child: IconButton(
+                    icon: Icon(Icons.arrow_back_rounded, color: p.texte),
+                    tooltip: tr('Retour'),
+                    onPressed: () => Navigator.of(context).maybePop(),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(tr('Mes mots'), style: police(policeTitres, taille: 23, graisse: FontWeight.w800, couleur: p.texte)),
+                ),
+              ]),
+            )
+          else
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 28, 20, 10),
+              child: Text(tr(texteOngletVocabulaire),
+                  style: police(policeTitres, taille: 34, graisse: FontWeight.w800, couleur: p.texte)),
+            ),
           Expanded(
             child: mots.isEmpty
                 ? MessageCentre(

@@ -3,6 +3,7 @@
 
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:novum/fidelite/jeux/ecran_jeux.dart' show texteResultat;
@@ -11,8 +12,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 Future<String> lireVrai(String chemin) => File(chemin).readAsString();
 
-QuestionChiffre q(String id, {double rep = 100, double min = 1, double max = 10000, bool log = true}) =>
-    QuestionChiffre(id: id, reponse: rep, min: min, max: max, log: log, textes: const {'fr': TexteChiffre('?', 'km', '')});
+QuestionChiffre q(String id,
+        {double rep = 100, double min = 1, double max = 10000, bool log = true, String unite = 'km', int decimales = 0}) =>
+    QuestionChiffre(
+        id: id, reponse: rep, min: min, max: max, log: log, decimales: decimales, textes: {'fr': TexteChiffre('?', unite, '')});
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -40,8 +43,7 @@ void main() {
       expect(d.chiffres, isEmpty);
       expect(d.jours, isEmpty);
       expect(d.chiffreDuJour(DateTime(2026, 12, 19)), isNull);
-      expect(d.quizDuJour(DateTime(2026, 12, 19)), isEmpty);
-      expect(d.entrainementDuJour(DateTime(2026, 12, 19), {}), isEmpty);
+      expect(d.quizDuJour(DateTime(2026, 12, 19)), isNull);
     });
 
     test('questions incohérentes ignorées', () async {
@@ -102,26 +104,14 @@ void main() {
       expect(melanger(0xFFFFFFFF), 0x81f16f39);
     });
 
-    test('entraînement : 3 questions, sans celle du jour ni les déjà jouées', () {
-      final jour = DateTime(2026, 12, 25);
-      final duJour = d.chiffreDuJour(jour)!.id;
-      final e = d.entrainementDuJour(jour, {});
-      expect(e.length, 3);
-      expect(e.map((x) => x.id), isNot(contains(duJour)));
-      expect(e.map((x) => x.id).toSet().length, 3);
-      final e2 = d.entrainementDuJour(jour, {e[0].id});
-      expect(e2.map((x) => x.id), isNot(contains(e[0].id)));
-      // Tout déjà joué : on en reprend quand même 3.
-      expect(d.entrainementDuJour(jour, d.chiffres.map((x) => x.id).toSet()).length, 3);
-    });
-
-    test('quiz : clé MM-JJ, a puis b', () {
+    test('quiz : clé MM-JJ, une seule question par jour (a une année, b la suivante)', () {
       final a = QuestionQuiz(id: 'cj0101a', textes: const {'fr': TexteQuiz('?', ['1', '2', '3', '4'], 0, '')});
       final b = QuestionQuiz(id: 'cj0101b', textes: const {'fr': TexteQuiz('?', ['1', '2', '3', '4'], 0, '')});
       final dq = DonneesJeux(const [], {'01-01': [a, b]});
       expect(DonneesJeux.cleQuiz(DateTime(2027, 1, 1)), '01-01');
-      expect(dq.quizDuJour(DateTime(2027, 1, 1)).map((x) => x.id), ['cj0101a', 'cj0101b']);
-      expect(dq.quizDuJour(DateTime(2027, 1, 2)), isEmpty);
+      expect(dq.quizDuJour(DateTime(2026, 1, 1))!.id, 'cj0101a');
+      expect(dq.quizDuJour(DateTime(2027, 1, 1))!.id, 'cj0101b');
+      expect(dq.quizDuJour(DateTime(2027, 1, 2)), isNull);
     });
   });
 
@@ -148,12 +138,117 @@ void main() {
     });
 
     test('écart en mots', () {
-      expect(ecart(1000, 1000).$1, 'pile');
-      expect(ecart(1005, 1000).$1, 'pile');
-      expect(ecart(1120, 1000), ('plus', 12.0));
-      expect(ecart(880, 1000), ('moins', 12.0));
-      expect(ecart(3000, 1000), ('grand', 3.0));
-      expect(ecart(250, 1000), ('petit', 4.0));
+      final k = q('k', rep: 1000, min: 1, max: 1e6);
+      expect(ecartPour(k, 1000).$1, 'pile');
+      expect(ecartPour(k, 1005).$1, 'pile');
+      expect(ecartPour(k, 1120), ('plus', 12.0));
+      expect(ecartPour(k, 880), ('moins', 12.0));
+      expect(ecartPour(k, 3000), ('grand', 3.0));
+      expect(ecartPour(k, 250), ('petit', 4.0));
+    });
+
+    test('années : écart sur la plage, en années', () {
+      final a = q('a', rep: 1900, min: 1820, max: 2000, log: false, unite: '');
+      expect(a.annee, isTrue);
+      expect(pointsPour(a, 1900), 100);
+      expect(pointsPour(a, 1910), inInclusiveRange(72, 80), reason: '10 ans sur une plage de 180 ans');
+      expect(pointsPour(a, 1950), lessThan(15));
+      expect(pointsPour(a, 1890), pointsPour(a, 1910));
+      expect(ecartPour(a, 1912), ('tard', 12.0));
+      expect(ecartPour(a, 1888), ('tot', 12.0));
+      expect(ecartPour(a, 1900).$1, 'pile');
+    });
+
+    test('températures négatives : des points (et plus « pile » à tous les coups)', () {
+      final t = q('t', rep: -89.2, min: -150, max: 0, log: false, unite: '°C', decimales: 1);
+      expect(pointsPour(t, -89.2), 100);
+      expect(pointsPour(t, -80), inInclusiveRange(70, 80));
+      expect(pointsPour(t, 20), lessThan(5));
+      expect(ecartPour(t, -80).$1, 'dessus');
+      final (sens, x) = ecartPour(t, -99.2);
+      expect(sens, 'dessous');
+      expect(x, closeTo(10, 1e-9));
+    });
+  });
+
+  group('réglette élargie (20/12)', () {
+    void allerRetour(QuestionChiffre x) {
+      var avant = -double.infinity;
+      for (var i = 0; i <= 400; i++) {
+        final t = i / 400;
+        final v = x.valeurA(t);
+        expect(v, greaterThanOrEqualTo(avant), reason: '${x.id} : la réglette monte toujours');
+        avant = v;
+        expect(x.positionDe(v), closeTo(t, 1e-6), reason: '${x.id} : position ↔ valeur, t = $t');
+      }
+    }
+
+    test('ordres de grandeur : ÷ 1 000 et × 1 000 au-delà des bornes du fichier', () {
+      final x = q('x', rep: 384400, min: 1000, max: 1e7);
+      expect(x.borneBasse, closeTo(1, 1e-6));
+      expect(x.borneHaute, closeTo(1e10, 1e10 * 1e-9));
+      // La zone plausible (bornes du fichier) occupe le milieu de la piste.
+      expect(x.positionDe(1000), closeTo(0.16, 1e-9));
+      expect(x.positionDe(1e7), closeTo(0.84, 1e-9));
+      allerRetour(x);
+    });
+
+    test('pas d’à-coup au raccord, accélération vers les bouts', () {
+      final x = q('x', rep: 384400, min: 1000, max: 1e7);
+      double pente(double t) => (math.log(x.valeurA(t + 1e-5)) - math.log(x.valeurA(t - 1e-5))) / 2e-5;
+      expect(pente(0.84 + 2e-5), closeTo(pente(0.84 - 2e-5), pente(0.84) * 0.01));
+      expect(pente(0.99), greaterThan(pente(0.86) * 1.5));
+      expect(pente(0.01), greaterThan(pente(0.14) * 1.5));
+    });
+
+    test('quantités positives : de 0 à 1 000 fois la borne haute', () {
+      final x = q('b', rep: 30, min: 0, max: 40, log: false, unite: 'm');
+      expect(x.borneBasse, 0);
+      expect(x.borneHaute, closeTo(40000, 1e-6));
+      expect(x.positionDe(0), 0);
+      expect(x.positionDe(40), closeTo(0.84, 1e-9));
+      allerRetour(x);
+      final y = q('c', rep: 424, min: 100, max: 1500, log: false, unite: 'ppm');
+      expect(y.borneBasse, closeTo(0, 1e-9));
+      expect(y.borneHaute, closeTo(1.5e6, 1e-3));
+      allerRetour(y);
+    });
+
+    test('années, pourcentages, températures : des plages raisonnables', () {
+      final a = q('a', rep: 1900, min: 1820, max: 2000, log: false, unite: '');
+      expect(a.borneBasse, closeTo(820, 1e-9));
+      expect(a.borneHaute, closeTo(2030, 1e-9));
+      allerRetour(a);
+      final p = q('p', rep: 90, min: 40, max: 100, log: false, unite: '%');
+      expect(p.borneBasse, closeTo(0, 1e-9));
+      expect(p.borneHaute, 100);
+      allerRetour(p);
+      final t = q('t', rep: -89.2, min: -150, max: 0, log: false, unite: '°C');
+      expect(t.borneBasse, closeTo(-273.15, 1e-9), reason: 'jamais sous le zéro absolu');
+      expect(t.borneHaute, closeTo(150000, 1e-6));
+      allerRetour(t);
+    });
+
+    test('les 200 vraies questions : bornes élargies, réponse dans la zone plausible, départ qui ne trahit rien', () async {
+      final d = await DonneesJeux.charger(lire: lireVrai);
+      for (final x in d.chiffres) {
+        allerRetour(x);
+        final r = x.positionDe(x.reponse);
+        expect(r, inInclusiveRange(x.echelle.debutPlausible, x.echelle.finPlausible), reason: x.id);
+        expect((x.positionDepart - r).abs(), greaterThanOrEqualTo(0.1), reason: '${x.id} : le départ ne donne pas la réponse');
+        if (x.log) {
+          expect(x.borneBasse, closeTo(x.min / 1000, x.min / 1e6), reason: x.id);
+          expect(x.borneHaute, closeTo(x.max * 1000, x.max), reason: x.id);
+        } else if (!x.annee && x.texte('fr').unite != '%' && x.texte('fr').unite != '°C') {
+          expect(x.borneHaute, closeTo(x.max * 1000, x.max), reason: x.id);
+          expect(x.borneBasse, lessThanOrEqualTo(0), reason: x.id);
+        }
+        // Une réponse extrême est possible et vaut (presque) 0 point (sauf les pourcentages, bornés à 0-100 %).
+        if (x.texte('fr').unite != '%') {
+          expect(math.min(pointsPour(x, x.valeurA(0)), pointsPour(x, x.valeurA(1))), lessThan(5), reason: x.id);
+        }
+        expect(pointsPour(x, x.reponse), 100, reason: x.id);
+      }
     });
   });
 
@@ -184,6 +279,17 @@ void main() {
       expect(l(1234567), 1200000);
       expect(q('e', rep: 8849, min: 1000, max: 20000, log: false).arrondir(8849), 8850);
       expect(q('p', rep: 71, min: 0, max: 100, log: false).arrondir(70.6), 71);
+      // Zones extrêmes : 2 chiffres significatifs, même sous les décimales du fichier.
+      expect(l(0.003421), closeTo(0.0034, 1e-12));
+      expect(q('e', rep: 8849, min: 1000, max: 20000, log: false).arrondir(1234567), 1200000);
+      expect(q('a', rep: 1900, min: 1820, max: 2000, log: false, unite: '').arrondir(1234.6), 1235);
+    });
+    test('très petits et très grands nombres', () {
+      expect(ecrireAvecUnite(0.0034, 'km', 'fr'), '0,0034\u00A0km');
+      expect(ecrireAvecUnite(0.0000007, 'g', 'en'), '0.0000007\u00A0g');
+      expect(ecrireAvecUnite(1e20, '', 'fr'), '100 milliards de milliards');
+      expect(ecrireAvecUnite(3e21, 'km', 'en'), '3,000 quintillion km');
+      expect(q('a', rep: 1969, min: 1900, max: 2020, log: false, unite: '').ecrire(1969, 'fr'), '1969');
     });
   });
 
@@ -223,24 +329,25 @@ void main() {
       expect(jeux.statsChiffre.serie, 0);
     });
 
-    test('quiz : juste ou faux, bonus à part', () {
+    test('quiz : juste ou faux, une seule réponse par jour', () {
       jeux.maintenant = () => DateTime(2026, 12, 19, 10);
-      final l = jeux.quizDuJour;
-      expect(l, isNotEmpty);
-      final bonne = l.first.texte('fr').bonne;
-      expect(jeux.repondreQuiz(l.first, (bonne + 1) % 4, 'fr'), isFalse);
-      expect(jeux.repondreQuiz(l.first, bonne, 'fr'), isFalse, reason: 'une seule réponse');
-      if (l.length > 1) expect(jeux.repondreQuiz(l[1], l[1].texte('fr').bonne, 'fr', estBonus: true), isTrue);
+      final qq = jeux.quizDuJour!;
+      final bonne = qq.texte('fr').bonne;
+      expect(jeux.repondreQuiz(qq, (bonne + 1) % 4, 'fr'), isFalse);
+      expect(jeux.repondreQuiz(qq, bonne, 'fr'), isFalse, reason: 'une seule réponse');
       expect(jeux.statsQuiz.joues, 1);
       expect(jeux.statsQuiz.justes, 0);
     });
 
-    test('entraînement fixe pour la journée', () {
-      final a = jeux.questionsEntrainement.map((x) => x.id).toList();
-      expect(a.length, 3);
-      jeux.jouerEntrainement(jeux.questionsEntrainement.first, 1);
-      expect(jeux.questionsEntrainement.map((x) => x.id).toList(), a);
-      expect(jeux.entrainementDuJour.length, 1);
+    test('point « à jouer » de la manette', () {
+      expect(jeux.resteAJouer, isTrue);
+      final qj = jeux.chiffreDuJour!;
+      jeux.jouerChiffre(qj, qj.reponse);
+      expect(jeux.resteAJouer, isTrue, reason: 'le quiz reste à jouer');
+      jeux.repondreQuiz(jeux.quizDuJour!, 0, 'fr');
+      expect(jeux.resteAJouer, isFalse);
+      jeux.maintenant = () => DateTime(2026, 12, 20, 8);
+      expect(jeux.resteAJouer, isTrue, reason: 'nouveau jour, nouveaux jeux');
     });
   });
 }

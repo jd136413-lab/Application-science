@@ -1,8 +1,7 @@
 // Widgets de l'écran d'accueil Android (planche 123, 19/12/2026).
 //
-// Trois widgets, posés par la personne sur le bureau de son téléphone :
+// Deux widgets, posés par la personne sur le bureau de son téléphone (« Les 3 du jour » retiré le 20/12) :
 //  - « À la une »         : la découverte la plus importante du moment (image, étoiles, source) ;
-//  - « Les 3 du jour »    : la sélection du jour et sa progression (0/3 → 3/3) ;
 //  - « Le jeu du jour »   : Juste Chiffre + quiz « Ce jour-là » (à jouer / fait) et la série.
 //
 // Ce fichier fait le lien entre l'appli et les widgets :
@@ -19,6 +18,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io' show File, Directory;
+import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -39,20 +39,22 @@ import '../reglages.dart';
 import '../stats.dart';
 import '../texte_article.dart';
 import '../widgets.dart' show estImageVideo;
+import 'ecran_tableau.dart' show ouvrirTableau;
+import 'elements.dart';
 import 'habitude.dart';
 import 'jeux/ecran_jeux.dart';
+import 'jeux/jeux_commun.dart' show couleurPoints, rougeDoux, vertJuste;
 import 'jeux/jeux_logique.dart';
 import 'journal.dart';
 import 'serie.dart';
-import 'trois_du_jour.dart';
+import 'tableau_periodique.dart';
 
-/// Les 3 widgets, dans l'ordre de l'écran de réglages.
-const List<String> typesWidgets = ['une', 'trois', 'jeu'];
+/// Les widgets, dans l'ordre de l'écran de réglages.
+const List<String> typesWidgets = ['une', 'jeu'];
 
 /// Classe Android (AppWidgetProvider) de chaque widget.
 const Map<String, String> classesAndroid = {
   'une': 'fr.novum.novum.WidgetUne',
-  'trois': 'fr.novum.novum.WidgetTrois',
   'jeu': 'fr.novum.novum.WidgetJeu',
 };
 
@@ -60,7 +62,7 @@ const Map<String, String> classesAndroid = {
 bool get widgetsPossibles => (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) || _bancWidgets;
 const bool _bancWidgets = bool.fromEnvironment('BANC_WIDGETS');
 
-/// Réglages d'un widget. Tous ont un sens pour les 3 widgets, sauf mention contraire.
+/// Réglages d'un widget. Tous ont un sens pour les deux widgets, sauf mention contraire.
 class ReglagesWidget {
   // --- Contenu ---
   String fil; //          « À la une » : 'les_deux', 'science' ou 'tech'
@@ -73,8 +75,9 @@ class ReglagesWidget {
   int coins; //     arrondi des coins : 0, 8, 16 ou 24 dp
   int texte; //     taille du texte en % : 90, 100 ou 115
   bool image, etoiles, source, serie; // éléments affichés
+  bool tableau; //  « Le jeu du jour » : prochain élément du tableau périodique et sa barre d'atomes (20/12)
   // --- Comportement ---
-  String ouvrir; // 'fiche' (la fiche, les 3 du jour ou le jeu) ou 'accueil'
+  String ouvrir; // 'fiche' (la fiche ou le jeu) ou 'accueil'
 
   ReglagesWidget({
     this.fil = 'les_deux',
@@ -89,6 +92,7 @@ class ReglagesWidget {
     this.etoiles = true,
     this.source = true,
     this.serie = true,
+    this.tableau = true,
     this.ouvrir = 'fiche',
   }) : domaines = domaines ?? [];
 
@@ -105,6 +109,7 @@ class ReglagesWidget {
         'etoiles': etoiles,
         'source': source,
         'serie': serie,
+        'tableau': tableau,
         'ouvrir': ouvrir,
       };
 
@@ -130,6 +135,7 @@ class ReglagesWidget {
       etoiles: lire('etoiles', d.etoiles),
       source: lire('source', d.source),
       serie: lire('serie', d.serie),
+      tableau: lire('tableau', d.tableau),
       ouvrir: lire('ouvrir', d.ouvrir, ['fiche', 'accueil']),
     );
   }
@@ -139,16 +145,17 @@ class ReglagesWidget {
 class FicheWidget {
   final String id, titre, famille, source, url;
   final Color couleur, encre;
+  final IconData symbole; // grande icône du domaine (en filigrane sur le fond, dans les pastilles)
   final int importance;
-  final bool lue;
   String image = ''; // chemin du fichier image sur le téléphone ('' = pas d'image)
+  String fichierSymbole = ''; // l'icône du domaine en image (blanche), pour Android
   FicheWidget(this.id, this.titre, this.famille, this.couleur, this.encre, this.importance, this.source, this.url,
-      this.lue);
+      {this.symbole = Icons.auto_awesome_rounded});
 
   factory FicheWidget.de(Avancee a) {
     final f = familleDe(a.famille);
     return FicheWidget(a.id, insecables(texteDansLaLangue(a.titre)), tr(f.nom), f.couleur, f.icone, a.importance,
-        a.source, a.image ?? '', etat.estLue(a.id));
+        a.source, a.image ?? '', symbole: f.symbole);
   }
 
   Map<String, dynamic> versJson() => {
@@ -160,8 +167,131 @@ class FicheWidget {
         'importance': importance,
         'source': source,
         'image': image,
-        'lue': lue,
+        'symbole': fichierSymbole,
+        'style': {for (final m in modesWidget) m: StyleWidget.de(m, couleur).versJson()},
       };
+}
+
+/// Mode de couleurs d'un widget d'après ses réglages : 'couleur', ou 'clair' / 'sombre' (le thème « auto » suit
+/// le téléphone). Même règle que le code Android (DessinWidgets.mode).
+String modeWidget(ReglagesWidget r, Brightness telephone) => switch (r.theme) {
+      'couleur' => 'couleur',
+      'clair' => 'clair',
+      'sombre' => 'sombre',
+      _ => telephone == Brightness.dark ? 'sombre' : 'clair',
+    };
+
+/// Les 3 façons de colorer un widget (le thème « auto » choisit clair ou sombre selon le téléphone).
+const List<String> modesWidget = ['clair', 'sombre', 'couleur'];
+
+/// Violet NovaSTEM : couleur du widget « Le jeu du jour ».
+const Color violetWidget = Color(0xFF5B4CF0);
+
+/// Couleurs d'un widget pour un mode ('clair', 'sombre' ou 'couleur') et une couleur d'accent (le domaine de la
+/// fiche, ou le violet NovaSTEM pour le jeu), refaites le 20/12 (« rend les widgets plus stylés »).
+/// Calculées ici, puis envoyées telles quelles au code Android ET utilisées par l'aperçu des réglages :
+/// les deux dessins ont exactement les mêmes couleurs.
+class StyleWidget {
+  final String mode;
+  final Color accent;
+  final List<Color> degrade; // fond : dégradé « radial » parti du coin en haut à droite (comme la carte de l'accueil)
+  final Color filigrane; //     grande icône pâle dans le coin
+  final Color texte, discret, surface, trait, etoileVide;
+  final Color pastille, surPastille; // pastille du domaine / du nom du widget
+  final Color voile; //          dégradé sombre posé sur une photo, pour lire le texte
+  final Color piste; //          fond des barres de progression
+  final Color serie; //          flamme et nombre de jours
+  final Color aJouer, surAJouer; // pastille « À jouer »
+  final Color chiffre, quiz; //  couleur de chaque jeu (icône)
+  final Color tuileChiffre, tuileQuiz, iconeFond, iconeEncre; // tuiles des jeux
+
+  const StyleWidget._(this.mode, this.accent, this.degrade, this.filigrane, this.texte, this.discret, this.surface,
+      this.trait, this.etoileVide, this.pastille, this.surPastille, this.voile, this.piste, this.serie, this.aJouer,
+      this.surAJouer, this.chiffre, this.quiz, this.tuileChiffre, this.tuileQuiz, this.iconeFond, this.iconeEncre);
+
+  bool get sombre => mode != 'clair';
+
+  factory StyleWidget.de(String mode, Color accent) {
+    const bleu = Color(0xFF3D7BFF);
+    switch (mode) {
+      case 'couleur':
+        const blanc = Colors.white;
+        return StyleWidget._(mode, accent, [eclaircirWidget(accent, 0.35), accent, assombrirWidget(accent, 0.45)],
+            blanc.withValues(alpha: 0.14), blanc, blanc.withValues(alpha: 0.8), assombrirWidget(accent, 0.3),
+            blanc.withValues(alpha: 0.22), blanc.withValues(alpha: 0.4), blanc.withValues(alpha: 0.22), blanc,
+            assombrirWidget(accent, 0.62), blanc.withValues(alpha: 0.22), const Color(0xFFFFC27A), blanc, accent,
+            bleu, const Color(0xFFC2571A), blanc.withValues(alpha: 0.16), blanc.withValues(alpha: 0.16), blanc, accent);
+      case 'sombre':
+        const fond = Color(0xFF1A1A22);
+        return StyleWidget._(mode, accent, [Color.lerp(fond, accent, 0.42)!, Color.lerp(fond, accent, 0.16)!, const Color(0xFF16161D)],
+            eclaircirWidget(accent, 0.25).withValues(alpha: 0.2), const Color(0xFFF2F1F6), const Color(0xFFA9A8B6), fond,
+            const Color(0xFF34343F), Colors.white.withValues(alpha: 0.25), accent, Colors.white, Colors.black,
+            Colors.white.withValues(alpha: 0.15), const Color(0xFFFF8A3D), const Color(0xFFFF5A8A), Colors.white,
+            const Color(0xFF6E9BFF), const Color(0xFFFFA36B), bleu.withValues(alpha: 0.2), const Color(0xFFFFA36B).withValues(alpha: 0.16),
+            Colors.transparent, Colors.white);
+      default:
+        return StyleWidget._(mode, accent, [Color.lerp(Colors.white, accent, 0.26)!, Color.lerp(Colors.white, accent, 0.1)!, Colors.white],
+            accent.withValues(alpha: 0.13), const Color(0xFF17161F), const Color(0xFF5E5C6B), Colors.white,
+            const Color(0xFFE6E4EC), const Color(0xFFDDDBE5), accent, Colors.white, Colors.black,
+            const Color(0xFF17161F).withValues(alpha: 0.12), const Color(0xFFE8650A), const Color(0xFFFF5A8A), Colors.white,
+            bleu, const Color(0xFFC2571A), bleu.withValues(alpha: 0.09), const Color(0xFFC2571A).withValues(alpha: 0.08),
+            Colors.transparent, Colors.white);
+    }
+  }
+
+  /// Fond de l'icône d'un jeu : la couleur du jeu (clair, sombre) ou blanc (couleur).
+  Color fondIcone(Color jeu) => mode == 'couleur' ? iconeFond : jeu;
+
+  /// Icône d'un jeu sur son fond : blanche, ou de la couleur du jeu sur fond blanc.
+  Color encreIcone(Color jeu) => mode == 'couleur' ? jeu : iconeEncre;
+
+  Map<String, dynamic> versJson() => {
+        'degrade': [for (final c in degrade) c.toARGB32()],
+        'filigrane': filigrane.toARGB32(),
+        'texte': texte.toARGB32(),
+        'discret': discret.toARGB32(),
+        'surface': surface.toARGB32(),
+        'trait': trait.toARGB32(),
+        'etoile_vide': etoileVide.toARGB32(),
+        'pastille': pastille.toARGB32(),
+        'sur_pastille': surPastille.toARGB32(),
+        'voile': voile.toARGB32(),
+        'piste': piste.toARGB32(),
+        'serie': serie.toARGB32(),
+        'a_jouer': aJouer.toARGB32(),
+        'sur_a_jouer': surAJouer.toARGB32(),
+        'chiffre': chiffre.toARGB32(),
+        'quiz': quiz.toARGB32(),
+        'tuile_chiffre': tuileChiffre.toARGB32(),
+        'tuile_quiz': tuileQuiz.toARGB32(),
+        'fond_chiffre': fondIcone(chiffre).toARGB32(),
+        'fond_quiz': fondIcone(quiz).toARGB32(),
+        'encre_chiffre': encreIcone(chiffre).toARGB32(),
+        'encre_quiz': encreIcone(quiz).toARGB32(),
+      };
+}
+
+/// Même calcul que la carte « À la une » de l'accueil (accueil_magazine.dart).
+Color assombrirWidget(Color c, double f) {
+  final h = HSLColor.fromColor(c);
+  return h.withLightness((h.lightness * (1 - f)).clamp(0.0, 1.0)).toColor();
+}
+
+Color eclaircirWidget(Color c, double f) {
+  final h = HSLColor.fromColor(c);
+  return h.withLightness((h.lightness + (1 - h.lightness) * f).clamp(0.0, 1.0)).toColor();
+}
+
+/// Couleur d'un résultat de jeu dans un mode : la couleur du score (clair, sombre) ou blanc (couleur).
+Color couleurResultat(String mode, Color c) => mode == 'couleur' ? Colors.white : c;
+
+/// Prochain élément du tableau périodique, pour « Le jeu du jour » (barre d'atomes).
+class TableauWidget {
+  final String symbole, nom;
+  final int z, atomes, prix, gagnes, total;
+  final Color couleur;
+  const TableauWidget(this.symbole, this.nom, this.z, this.couleur, this.atomes, this.prix, this.gagnes, this.total);
+  double get part => prix <= 0 ? 1 : (atomes / prix).clamp(0.0, 1.0);
 }
 
 /// État des jeux du jour pour le widget « Le jeu du jour ».
@@ -169,6 +299,8 @@ class JeuxWidget {
   final bool chiffreFait, quizFait, quizJuste, chiffreDispo, quizDispo;
   final int points, numero;
   final String question; // question du Juste Chiffre du jour (pas sa réponse !)
+  Color get couleurChiffre => couleurPoints(points);
+  Color get couleurQuiz => quizJuste ? vertJuste : rougeDoux;
   const JeuxWidget({
     this.chiffreFait = false,
     this.quizFait = false,
@@ -259,15 +391,12 @@ class WidgetsAccueil extends ChangeNotifier {
     return [for (final a in choix) FicheWidget.de(a)];
   }
 
-  /// Fiches des « 3 du jour » (les mêmes que la rubrique de l'accueil).
-  List<FicheWidget> fichesTrois() => [for (final a in troisDuJour()?.fiches ?? const <Avancee>[]) FicheWidget.de(a)];
-
   JeuxWidget etatJeux() {
     final langue = etat.langue;
     final q = jeux.chiffreDuJour;
     return JeuxWidget(
       chiffreDispo: q != null,
-      quizDispo: jeux.quizDuJour.isNotEmpty,
+      quizDispo: jeux.quizDuJour != null,
       chiffreFait: jeux.partieDuJour != null,
       points: jeux.partieDuJour?.points ?? 0,
       quizFait: jeux.reponseDuJour != null,
@@ -279,24 +408,38 @@ class WidgetsAccueil extends ChangeNotifier {
 
   EtatSerie serie() => serieActuelle(recordGarde: habitude.record);
 
+  /// Prochain élément du tableau périodique (null quand les 101 éléments à prix sont gagnés).
+  TableauWidget? etatTableau() {
+    final t = habitude.tableau;
+    final e = t.prochain;
+    if (e == null) return null;
+    return TableauWidget(e.symbole, e.nom, e.z, e.couleur, t.atomes, prix(e), t.nombreGagnes, elements.length);
+  }
+
   /// Textes affichés par les widgets Android (traduits ici : Android n'a pas les 20 langues de l'appli).
   Map<String, String> textes() => {
         'une': tr('À la une'),
-        'trois': tr('Les 3 du jour'),
         'jeu': tr('Le jeu du jour'),
         'chiffre': tr('Le Juste Chiffre'),
         'quiz': tr('Ce jour-là'),
         'a_jouer': tr('À jouer'),
-        'juste': '${tr('Bonne réponse')} ✓',
-        'faux': tr('Joué ✓'),
-        'a_jour': '${tr('Tu es à jour')} ✓',
-        'suivante': tr('Suivante'),
-        'nouveau': tr('Nouvelle sélection : touche pour la découvrir'),
+        'jeux': tr('Jeux'),
+        'juste': tr('Bonne réponse !'),
+        'faux': tr('Raté cette fois'),
+        'chiffre_sous': tr('Estime un nombre de la science'),
+        'quiz_sous': tr('Une question d’histoire des sciences'),
+        'aussi': tr('Aussi à la une'),
+        'record': tr('Record : {n} jours'),
+        'lancer': tr('Joue aujourd’hui pour lancer ta série'),
+        'prochain': tr('Prochain : {nom}'),
+        'encore': tr('encore {n} atomes'),
+        'elements': tr('{n} éléments sur 118'),
+        'tableau': tr('Tableau périodique'),
         'vide': tr('Ouvre NovaSTEM une fois pour remplir ce widget.'),
         'aucune': tr('Aucune fiche avec ces réglages'),
         'jours': '{n} ${tr('jours d’affilée')}',
         'jour1': tr('1 jour d’affilée'),
-        'points': '{n} ${tr('points')}',
+        'points': tr('{n} points'),
         'defi': tr('Défi n° {n}'),
       };
 
@@ -305,10 +448,11 @@ class WidgetsAccueil extends ChangeNotifier {
     final maintenant = journal.maintenant();
     final une = fichesUne();
     await _preparerImages(une);
-    final trois = fichesTrois();
     final s = serie();
     final j = etatJeux();
+    final t = etatTableau();
     final langue = etat.langue;
+    final symboleJeu = await _symbole(Icons.sports_esports_rounded);
     return {
       'version': 1,
       'jour': cleJour(maintenant),
@@ -317,7 +461,6 @@ class WidgetsAccueil extends ChangeNotifier {
       'reglages': {for (final t in typesWidgets) t: reglages[t]!.versJson()},
       'textes': textes(),
       'une': [for (final f in une) f.versJson()],
-      'trois': [for (final f in trois) f.versJson()],
       'jeu': {
         'chiffre_dispo': j.chiffreDispo,
         'quiz_dispo': j.quizDispo,
@@ -327,7 +470,24 @@ class WidgetsAccueil extends ChangeNotifier {
         'quiz_juste': j.quizJuste,
         'numero': j.numero,
         'question': j.question,
+        'symbole': symboleJeu,
+        'style': {for (final m in modesWidget) m: StyleWidget.de(m, violetWidget).versJson()},
+        // Couleur du résultat du jour dans chaque mode (score du Juste Chiffre, quiz juste ou raté).
+        'couleur_chiffre': {for (final m in modesWidget) m: couleurResultat(m, j.couleurChiffre).toARGB32()},
+        'couleur_quiz': {for (final m in modesWidget) m: couleurResultat(m, j.couleurQuiz).toARGB32()},
       },
+      if (t != null)
+        'tableau': {
+          'symbole': t.symbole,
+          'nom': t.nom,
+          'z': t.z,
+          'couleur': t.couleur.toARGB32(),
+          'atomes': t.atomes,
+          'prix': t.prix,
+          'gagnes': t.gagnes,
+          'total': t.total,
+        },
+      'record': s.record,
       'serie': s.serie,
       'serie_auj': s.aujourdhuiActif,
     };
@@ -337,6 +497,9 @@ class WidgetsAccueil extends ChangeNotifier {
   /// (les images viennent de la mémoire d'images de l'appli : rien n'est retéléchargé si elles y sont).
   Future<void> _preparerImages(List<FicheWidget> fiches) async {
     if (kIsWeb) return;
+    for (final f in fiches) {
+      f.fichierSymbole = await _symbole(f.symbole);
+    }
     try {
       final dossier = Directory('${(await getApplicationSupportDirectory()).path}/widgets');
       if (!dossier.existsSync()) dossier.createSync(recursive: true);
@@ -357,6 +520,37 @@ class WidgetsAccueil extends ChangeNotifier {
       }
     } catch (_) {
       // Pas de réseau ou image refusée : le widget s'affiche sans image.
+    }
+  }
+
+  /// Une icône Material en image PNG blanche (192 px), pour le code Android qui n'a pas la police d'icônes
+  /// de l'appli : grande icône en filigrane, pastilles. Faite une fois par icône, gardée dans widgets/symboles.
+  Future<String> _symbole(IconData icone) async {
+    if (kIsWeb) return '';
+    try {
+      final dossier = Directory('${(await getApplicationSupportDirectory()).path}/widgets/symboles');
+      if (!dossier.existsSync()) dossier.createSync(recursive: true);
+      final f = File('${dossier.path}/s${icone.codePoint.toRadixString(16)}.png');
+      if (f.existsSync()) return f.path;
+      const cote = 192.0;
+      final enregistreur = ui.PictureRecorder();
+      final toile = Canvas(enregistreur);
+      final tp = TextPainter(
+        textDirection: ui.TextDirection.ltr,
+        text: TextSpan(
+          text: String.fromCharCode(icone.codePoint),
+          style: TextStyle(
+              fontFamily: icone.fontFamily, package: icone.fontPackage, fontSize: cote, height: 1, color: Colors.white),
+        ),
+      )..layout();
+      tp.paint(toile, Offset((cote - tp.width) / 2, (cote - tp.height) / 2));
+      final img = await enregistreur.endRecording().toImage(cote.toInt(), cote.toInt());
+      final png = await img.toByteData(format: ui.ImageByteFormat.png);
+      if (png == null) return '';
+      await f.writeAsBytes(png.buffer.asUint8List());
+      return f.path;
+    } catch (_) {
+      return '';
     }
   }
 
@@ -410,7 +604,8 @@ class WidgetsAccueil extends ChangeNotifier {
 
   // ------------------------------------------------------- ouverture
 
-  /// Un widget a été touché. Adresses : novastem://widget/fiche/<id>, /trois/<rang>, /jeu/<0 ou 1>, /accueil.
+  /// Un widget a été touché. Adresses : novastem://widget/fiche/<id>, /jeu/<0 ou 1>, /jouer (onglet Jouer),
+  /// /tableau (tableau périodique), /accueil.
   Future<void> ouvrirDepuisWidget(Uri u) async {
     if (u.host != 'widget') return;
     journal.noter('widget');
@@ -436,23 +631,18 @@ class WidgetsAccueil extends ChangeNotifier {
           }
         } catch (_) {}
         demandeHautDuFil.value++;
-      case 'trois':
-        // Attendre les fiches (2 s au plus) puis ouvrir la première non lue.
-        for (var i = 0; i < 20 && troisDuJour() == null; i++) {
-          await Future<void>.delayed(const Duration(milliseconds: 100));
-        }
-        final t = troisDuJour();
-        final ctx = nav.context;
-        if (t == null || t.fiches.isEmpty || !ctx.mounted) {
-          demandeHautDuFil.value++;
-          return;
-        }
-        final rang = int.tryParse(valeur) ?? t.fiches.indexWhere((a) => !etat.estLue(a.id));
-        ouvrirTroisDuJour(ctx, t, rang < 0 || rang >= t.fiches.length ? 0 : rang);
       case 'jeu':
+        // Le jeu s'ouvre par-dessus l'onglet Jouer (le retour y ramène).
+        demandeOngletJouer.value++;
         await jeux.assurerCharge();
         final ctx = nav.context;
         if (ctx.mounted) ouvrirJeux(ctx, valeur == '1' ? 1 : 0);
+      case 'jouer':
+        demandeOngletJouer.value++;
+      case 'tableau':
+        demandeOngletJouer.value++;
+        final ctx = nav.context;
+        if (ctx.mounted) ouvrirTableau(ctx);
       default:
         demandeHautDuFil.value++; // l'accueil, remis en haut
     }

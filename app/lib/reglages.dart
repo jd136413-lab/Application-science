@@ -224,10 +224,9 @@ const int periodeParDefaut = 1; // 0 = Nouveautés, 1 = Cette semaine…
 /// Rubriques de l'accueil magazine (maquette 64), dans l'ordre par défaut, et si elles
 /// sont affichées. L'ordre et l'affichage se changent dans « Personnaliser l'accueil ».
 const List<(String, bool)> rubriquesParDefaut = [
+  // 20/12 : « Les 3 du jour » et « Le jeu du jour » retirées (les jeux sont dans l'onglet « Jouer »).
   // Ordre « du jour au futur » (maquette 108 A, choix de Maxime 22/11) : on descend dans le temps.
-  ('trois', true), // Les 3 du jour (maquette 121, 19/12/2026) : en premier
   ('une', true), // À la une : la plus grande avancée du jour
-  ('jeux', true), // Le jeu du jour : Juste Chiffre + quiz « Ce jour-là » (18/12/2026)
   ('suivis', true), // Mes domaines suivis (bulles) ; l'annonce de l'accueil vient juste après
   ('nouveau', true), // Nouveau pour vous (sans les domaines suivis, maquette 107 A)
   ('top', true), // Le top de la semaine
@@ -256,6 +255,7 @@ const String texteBienvenueDetail = 'Choisissez vos domaines. Vous pourrez les c
 const String texteOngletActualites = 'Actualités';
 const String texteOngletFavoris = 'Favoris';
 const String texteOngletVocabulaire = 'Vocabulaire';
+const String texteOngletJouer = 'Jouer'; // remplace l'onglet Vocabulaire (20/12/2026)
 const String texteOngletReglages = 'Réglages';
 
 // Réglages

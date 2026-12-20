@@ -8,7 +8,6 @@ import 'carte.dart';
 import 'echelle_importance.dart';
 import 'etat.dart';
 import 'fidelite/partage_image.dart';
-import 'fidelite/reactions.dart';
 import 'fils.dart' show filsAvancees;
 import 'langues.dart';
 import 'modele.dart';
@@ -82,7 +81,7 @@ class EcranDetail extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Les « mots à connaître » de l'avancée ouverte rejoignent l'onglet Vocabulaire.
+    // Les « mots à connaître » de l'avancée ouverte rejoignent la liste des mots (jeu « Mots en vrac », onglet Jouer).
     if (apprendreAuto) WidgetsBinding.instance.addPostFrameCallback((_) => etat.apprendre(avancee));
     final p = palette(context);
     final f = familleDe(avancee.famille);
@@ -131,10 +130,7 @@ class EcranDetail extends StatelessWidget {
           const SizedBox(height: 18),
           BoutonVideo(lien: avancee.video!, titre: avancee.videoTitre),
         ],
-        // Réactions discrètes (planche 126, 19/12) : après le contenu, avant les sources.
-        const SizedBox(height: 26),
-        LigneReactions(avancee: avancee),
-        const SizedBox(height: 22),
+        const SizedBox(height: 18),
         BlocSources(source: avancee.source, lien: avancee.lien, autres: avancee.autresSources, avancee: avancee),
       ]),
     );
@@ -331,7 +327,7 @@ class _TitreEtResumeState extends State<_TitreEtResume> {
           TexteArticle(m.mot,
               original: _original,
               style: police(policeTexte, taille: 14.5, graisse: FontWeight.w800, couleur: p.texte)),
-          Text(m.nouveau ? '+ ${tr('nouveau mot')}' : '✓ ${tr('déjà dans ton Vocabulaire')}',
+          Text(m.nouveau ? '+ ${tr('nouveau mot')}' : '✓ ${tr('déjà dans tes mots')}',
               style: police(policeTexte, taille: 12, graisse: FontWeight.w700, couleur: c)),
         ]),
         const SizedBox(height: 4),
@@ -339,7 +335,7 @@ class _TitreEtResumeState extends State<_TitreEtResume> {
             original: _original, style: police(policeTexte, taille: 14, couleur: p.texte, hauteur: 1.45)),
         Row(children: [
           Expanded(
-              child: Text(m.nouveau ? tr('Ajouté à ton Vocabulaire') : quand,
+              child: Text(m.nouveau ? tr('Ajouté à tes mots : à réviser dans Jouer') : quand,
                   style: police(policeTexte, taille: 12, couleur: p.texteDiscret))),
           TextButton(onPressed: () => setState(() => _bulle = null), child: Text(tr('Fermer'))),
         ]),

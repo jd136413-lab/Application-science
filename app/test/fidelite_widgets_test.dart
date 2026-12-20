@@ -1,7 +1,6 @@
 // Tests des réglages des widgets de l'écran d'accueil (lib/fidelite/widgets_accueil.dart, ecran_widgets.dart).
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:novum/fidelite/ecran_widgets.dart';
 import 'package:novum/fidelite/widgets_accueil.dart';
 
 void main() {
@@ -29,26 +28,48 @@ void main() {
     expect(ReglagesWidget.depuis(null).versJson(), ReglagesWidget().versJson());
   });
 
-  test('couleurs : auto suit le téléphone, couleur prend celle du domaine', () {
-    final auto = ReglagesWidget();
-    expect(CouleursWidget.de(auto, Brightness.light).fond, const Color(0xFFFFFFFF));
-    expect(CouleursWidget.de(auto, Brightness.dark).fond, const Color(0xFF1A1A22));
-    final sombre = ReglagesWidget(theme: 'sombre');
-    expect(CouleursWidget.de(sombre, Brightness.light).fond, const Color(0xFF1A1A22));
-    final couleur = ReglagesWidget(theme: 'couleur');
-    final c = CouleursWidget.de(couleur, Brightness.light, accent: const Color(0xFF5B4CF0), encre: Colors.white);
-    expect(c.fond, const Color(0xFF5B4CF0));
-    expect(c.texte, Colors.white);
-    // Sans couleur de domaine (aucune fiche) : retour au thème du téléphone.
-    expect(CouleursWidget.de(couleur, Brightness.dark).fond, const Color(0xFF1A1A22));
+  test('mode de couleurs : auto suit le téléphone', () {
+    expect(modeWidget(ReglagesWidget(), Brightness.light), 'clair');
+    expect(modeWidget(ReglagesWidget(), Brightness.dark), 'sombre');
+    expect(modeWidget(ReglagesWidget(theme: 'sombre'), Brightness.light), 'sombre');
+    expect(modeWidget(ReglagesWidget(theme: 'clair'), Brightness.dark), 'clair');
+    expect(modeWidget(ReglagesWidget(theme: 'couleur'), Brightness.dark), 'couleur');
   });
 
-  test('couleur du domaine lisible : éclaircie sur fond sombre, foncée sur fond clair', () {
-    final sombre = CouleursWidget.de(ReglagesWidget(theme: 'sombre'), Brightness.light);
-    final clair = CouleursWidget.de(ReglagesWidget(theme: 'clair'), Brightness.light);
-    const violet = Color(0xFF5B4CF0), jaune = Color(0xFFF2C230);
-    expect(sombre.lisible(violet), isNot(violet));
-    expect(clair.lisible(violet), violet);
-    expect(clair.lisible(jaune), isNot(jaune));
+  test('style : dégradé du domaine, texte lisible, tout est envoyé à Android', () {
+    const violet = Color(0xFF5B4CF0);
+    final couleur = StyleWidget.de('couleur', violet);
+    expect(couleur.degrade[1], violet); // le milieu du dégradé : la couleur du domaine elle-même
+    expect(couleur.texte, Colors.white);
+    final clair = StyleWidget.de('clair', violet);
+    expect(clair.degrade.last, Colors.white); // fond blanc, une touche de la couleur du domaine dans le coin
+    expect(clair.texte.computeLuminance(), lessThan(0.1));
+    final sombre = StyleWidget.de('sombre', violet);
+    expect(sombre.texte.computeLuminance(), greaterThan(0.8));
+    for (final m in modesWidget) {
+      final j = StyleWidget.de(m, violet).versJson();
+      expect((j['degrade'] as List).length, 3);
+      // Clés lues par WidgetsNovaSTEM.kt (classe Style et tuiles des jeux).
+      for (final cle in ['filigrane', 'texte', 'discret', 'surface', 'etoile_vide', 'pastille', 'sur_pastille', 'voile',
+        'piste', 'serie', 'a_jouer', 'sur_a_jouer', 'tuile_chiffre', 'tuile_quiz', 'fond_chiffre', 'fond_quiz',
+        'encre_chiffre', 'encre_quiz']) {
+        expect(j[cle], isA<int>(), reason: '$m : $cle');
+      }
+    }
+    // En mode couleur, l'icône d'un jeu est de sa couleur sur fond blanc ; sinon blanche sur sa couleur.
+    expect(couleur.fondIcone(couleur.chiffre), Colors.white);
+    expect(clair.encreIcone(clair.chiffre), Colors.white);
+  });
+
+  test('réglage du tableau périodique : gardé, vrai par défaut', () {
+    expect(ReglagesWidget().tableau, true);
+    expect(ReglagesWidget.depuis({'tableau': false}).tableau, false);
+    expect(ReglagesWidget.depuis({'tableau': 'non'}).tableau, true);
+  });
+
+  test('prochain élément : part de la barre d’atomes entre 0 et 1', () {
+    expect(const TableauWidget('B', 'Bore', 5, Colors.green, 30, 60, 4, 118).part, 0.5);
+    expect(const TableauWidget('B', 'Bore', 5, Colors.green, 90, 60, 4, 118).part, 1);
+    expect(const TableauWidget('B', 'Bore', 5, Colors.green, 0, 0, 4, 118).part, 1);
   });
 }

@@ -1,20 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="nw_nom_une">À la une</string>
-    <string name="nw_nom_trois">Les 3 du jour</string>
     <string name="nw_nom_jeu">Le jeu du jour</string>
     <string name="nw_nom_avenir">À venir</string>
     <string name="nw_desc_une">La découverte la plus importante du jour, avec son image et ses étoiles.</string>
-    <string name="nw_desc_trois">Tes 3 fiches du jour, de 0/3 à 3/3.</string>
     <string name="nw_desc_jeu">Le Juste Chiffre et le quiz Ce jour-là : à jouer ou fait, et ta série.</string>
     <string name="nw_desc_avenir">Le compte à rebours des prochains événements.</string>
     <string name="nw_ex_titre">Un courant sans perte, presque à 0 °C</string>
     <string name="nw_ex_famille">Physique &amp; chimie</string>
     <string name="nw_ex_source">Nature</string>
-    <string name="nw_ex_trois_1">Supraconductivité sous pression</string>
-    <string name="nw_ex_trois_2">Une exoplanète dans la zone habitable</string>
-    <string name="nw_ex_trois_3">Une batterie qui se charge en 5 minutes</string>
-    <string name="nw_ex_suivante">Suivante : une exoplanète dans la zone habitable</string>
+    <string name="nw_ex_une_2">Une exoplanète dans la zone habitable</string>
+    <string name="nw_ex_une_3">Une batterie qui se charge en 5 minutes</string>
     <string name="nw_ex_chiffre">Juste Chiffre</string>
     <string name="nw_ex_quiz">Ce jour-là</string>
     <string name="nw_ex_a_jouer">À jouer</string>

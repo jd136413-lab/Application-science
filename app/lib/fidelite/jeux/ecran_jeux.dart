@@ -1,5 +1,6 @@
-// « Le jeu du jour » (maquettes 124 et 132, 18/12/2026) : la rubrique de l'accueil (une carte avec
-// les deux jeux et leur état) et l'écran des jeux (Juste Chiffre · Ce jour-là, avec les scores).
+// « Le jeu du jour » (maquettes 124 et 132, 18/12/2026) : l'écran des jeux (Juste Chiffre · Ce jour-là,
+// avec les scores), ouvert depuis l'onglet « Jouer » (20/12) ou un widget de l'écran d'accueil.
+// Une seule question par jour et par jeu (20/12 : plus d'entraînement ni de question bonus).
 
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -9,181 +10,19 @@ import '../../etat.dart';
 import '../../langues.dart';
 import '../../reglages.dart';
 import '../../widgets.dart';
+import '../habitude.dart';
 import 'ce_jour_la.dart';
 import 'jeux_commun.dart';
 import 'jeux_logique.dart';
 import 'juste_chiffre.dart';
+import 'mots_en_vrac.dart';
 
-/// Ouvre l'écran des jeux (0 = Juste Chiffre, 1 = Ce jour-là) ; aussi utilisé après les 3 du jour.
-void ouvrirJeux(BuildContext context, [int onglet = 0]) => _ouvrirJeux(context, onglet);
-
-void _ouvrirJeux(BuildContext context, int onglet) =>
+/// Ouvre l'écran des jeux (0 = Juste Chiffre, 1 = Ce jour-là).
+void ouvrirJeux(BuildContext context, [int onglet = 0]) =>
     Navigator.of(context).push(MaterialPageRoute(builder: (_) => EcranJeux(onglet: onglet)));
 
-// ------------------------------------------------------------------ rubrique de l'accueil
-
-/// Rubrique « Le jeu du jour » de l'accueil magazine : une seule carte, compacte, avec les deux
-/// jeux et leur état (« À jouer », « ✓ 82 pts », « ✓ Bonne réponse »).
-/// [titre] : le titre de rubrique de l'accueil (même signature que la rubrique « À venir »).
-class RubriqueJeux extends StatefulWidget {
-  final Widget Function(String titre, String? action, VoidCallback? onAction) titre;
-  const RubriqueJeux({super.key, required this.titre});
-
-  @override
-  State<RubriqueJeux> createState() => _RubriqueJeuxState();
-}
-
-class _RubriqueJeuxState extends State<RubriqueJeux> {
-  @override
-  void initState() {
-    super.initState();
-    jeux.assurerCharge();
-  }
-
-  @override
-  Widget build(BuildContext context) => ListenableBuilder(
-        listenable: Listenable.merge([jeux, etat]),
-        builder: (context, _) {
-          final p = palette(context);
-          final langue = langueJeux;
-          final qc = jeux.chiffreDuJour;
-          final pc = jeux.partieDuJour;
-          final quiz = jeux.quizDuJour;
-          final rq = jeux.reponseDuJour;
-          final ocre = ocreJeu(context);
-          final carte = Material(
-            color: p.carte,
-            borderRadius: BorderRadius.circular(22),
-            clipBehavior: Clip.antiAlias,
-            child: !jeux.charge
-                ? const SizedBox(height: 168)
-                : Column(children: [
-                    _LigneJeu(
-                      icone: Icons.straighten_rounded,
-                      couleur: bleuJeu,
-                      titre: tr('Le Juste Chiffre'),
-                      sousTitre: qc != null ? insecables(qc.texte(langue).question) : tr('Revenez demain pour un nouveau défi.'),
-                      etat: qc == null
-                          ? null
-                          : pc == null
-                              ? _Pastille.aJouer(bleuJeu)
-                              : _Pastille(
-                                  texte: tr('{n} pts', n: pc.points),
-                                  icone: Icons.check_rounded,
-                                  couleur: couleurPoints(pc.points)),
-                      onTap: () => _ouvrirJeux(context, 0),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.only(left: 74, right: 16),
-                      child: Divider(height: 1, thickness: 1, color: p.bordure.withValues(alpha: 0.7)),
-                    ),
-                    _LigneJeu(
-                      icone: Icons.history_edu_rounded,
-                      couleur: ocre,
-                      titre: tr('Ce jour-là'), // la date est déjà au début de la question
-                      sousTitre: quiz.isEmpty ? tr('Revenez demain pour un nouveau défi.') : insecables(quiz.first.texte(langue).question),
-                      etat: quiz.isEmpty
-                          ? null
-                          : rq == null
-                              ? _Pastille.aJouer(ocre)
-                              : rq.juste
-                                  ? _Pastille(texte: tr('Bonne réponse'), icone: Icons.check_rounded, couleur: vertJuste)
-                                  : _Pastille(texte: tr('Fait'), icone: Icons.check_rounded, couleur: p.texteDiscret),
-                      onTap: () => _ouvrirJeux(context, 1),
-                    ),
-                  ]),
-          );
-          return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            widget.titre(tr('Le jeu du jour'), null, null),
-            carte,
-          ]);
-        },
-      );
-}
-
-class _LigneJeu extends StatelessWidget {
-  final IconData icone;
-  final Color couleur;
-  final String titre, sousTitre;
-  final Widget? etat;
-  final VoidCallback onTap;
-  const _LigneJeu({
-    required this.icone,
-    required this.couleur,
-    required this.titre,
-    required this.sousTitre,
-    required this.etat,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final p = palette(context);
-    return InkWell(
-      onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 14, 14, 14),
-        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Container(
-            width: 44,
-            height: 44,
-            decoration: BoxDecoration(color: couleur.withValues(alpha: 0.14), borderRadius: BorderRadius.circular(14)),
-            child: Icon(icone, color: couleur, size: 24),
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Row(children: [
-                Expanded(
-                  child: Text(titre,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: police(policeTexte, taille: 15.5, graisse: FontWeight.w800, couleur: p.texte)),
-                ),
-                if (etat != null) ...[const SizedBox(width: 8), etat!],
-              ]),
-              const SizedBox(height: 3),
-              Text(sousTitre,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: police(policeTexte, taille: 13.5, couleur: p.texteDiscret, hauteur: 1.3)),
-            ]),
-          ),
-        ]),
-      ),
-    );
-  }
-}
-
-/// Petite étiquette d'état à droite d'un jeu.
-class _Pastille extends StatelessWidget {
-  final String texte;
-  final IconData? icone;
-  final Color couleur;
-  final bool plein;
-  const _Pastille({required this.texte, this.icone, required this.couleur}) : plein = false;
-  _Pastille.aJouer(this.couleur)
-      : texte = tr('À jouer'),
-        icone = Icons.play_arrow_rounded,
-        plein = true;
-
-  @override
-  Widget build(BuildContext context) {
-    final sombre = estSombre(context);
-    final encre = plein ? Colors.white : couleur;
-    return Container(
-      padding: const EdgeInsets.fromLTRB(7, 3, 9, 3),
-      decoration: BoxDecoration(
-        color: plein ? couleur : couleur.withValues(alpha: sombre ? 0.2 : 0.12),
-        borderRadius: BorderRadius.circular(10),
-      ),
-      child: Row(mainAxisSize: MainAxisSize.min, children: [
-        if (icone != null) ...[Icon(icone, size: 14, color: encre), const SizedBox(width: 3)],
-        Text(texte, style: police(policeTexte, taille: 12, graisse: FontWeight.w800, couleur: encre)),
-      ]),
-    );
-  }
-}
+/// Rose du point « à jouer » (onglet Jouer, tuiles des jeux ; le même que les pastilles de l'appli).
+const Color roseJeux = Color(0xFFFF5A8A);
 
 // ------------------------------------------------------------------ l'écran des jeux
 
@@ -236,7 +75,7 @@ class _EcranJeuxState extends State<EcranJeux> {
                 onChange: (i) => setState(() => _onglet = i),
                 options: [
                   (tr('Le Juste Chiffre'), jeux.chiffreDuJour != null && jeux.partieDuJour == null),
-                  (tr('Ce jour-là'), jeux.quizDuJour.isNotEmpty && jeux.reponseDuJour == null),
+                  (tr('Ce jour-là'), jeux.quizDuJour != null && jeux.reponseDuJour == null),
                 ],
               ),
             ),
@@ -329,9 +168,8 @@ class _OngletChiffre extends StatelessWidget {
         surTitre: '${tr('Défi n° {n}', n: jeux.numeroDefi)} · ${DateFormat('EEEE d MMMM', etat.langue).format(maintenant)}',
         apres: (context, partie) {
           final s = jeux.statsChiffre;
-          final faites = jeux.entrainementDuJour.length;
-          final total = jeux.questionsEntrainement.length;
           return [
+            const GainDuJeu(action: 'jeu_chiffre'),
             const SizedBox(height: 14),
             BoutonJeu(
               texte: tr('Partager mon résultat'),
@@ -339,17 +177,6 @@ class _OngletChiffre extends StatelessWidget {
               couleur: bleuJeu,
               onPressed: () => partagerResultat(jeux.numeroDefi, partie.points),
             ),
-            if (total > 0) ...[
-              const SizedBox(height: 10),
-              BoutonJeu(
-                contour: true,
-                icone: Icons.playlist_add_rounded,
-                texte: faites >= total
-                    ? tr('Entraînement terminé · à demain')
-                    : '${tr('Entraînement')} · ${tr('{n} questions de plus', n: total - faites)}',
-                onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const EcranEntrainement())),
-              ),
-            ],
             const SizedBox(height: 14),
             RangeeStats(titre: tr('Mes scores'), chiffres: [
               (ecrireNombre(s.moyenne, langueJeux), tr('Moyenne')),
@@ -363,6 +190,19 @@ class _OngletChiffre extends StatelessWidget {
           ];
         },
       ),
+      // Avant de jouer : l'exploit à tenter (l'or du tableau périodique).
+      if (partie == null && !habitude.tableau.gagne('Au')) ...[
+        const SizedBox(height: 14),
+        Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+          const Icon(Icons.star_rounded, color: couleurEtoiles, size: 18),
+          const SizedBox(width: 6),
+          Flexible(
+            child: Text(tr('Pile dans le mille (99 points) : l’or rejoint ton tableau périodique.'),
+                textAlign: TextAlign.center,
+                style: police(policeTexte, taille: 12.5, couleur: p.texteDiscret, hauteur: 1.3)),
+          ),
+        ]),
+      ],
     ]);
   }
 }
@@ -380,15 +220,8 @@ String texteResultat(int numero, int points) {
       '${tr('Et vous, vous diriez combien ?')}\n$lienWeb';
 }
 
-class _OngletQuiz extends StatefulWidget {
+class _OngletQuiz extends StatelessWidget {
   const _OngletQuiz();
-
-  @override
-  State<_OngletQuiz> createState() => _OngletQuizState();
-}
-
-class _OngletQuizState extends State<_OngletQuiz> {
-  bool _bonusOuvert = false;
 
   @override
   Widget build(BuildContext context) =>
@@ -396,45 +229,25 @@ class _OngletQuizState extends State<_OngletQuiz> {
 
   Widget _construire(BuildContext context) {
     final p = palette(context);
-    final l = jeux.quizDuJour;
+    final q = jeux.quizDuJour;
     final maintenant = jeux.maintenant();
-    if (l.isEmpty) {
+    if (q == null) {
       return ListView(
           padding: _bordsOnglet, children: [PasDeQuestion(tr('Pas de question pour cette date. Revenez demain !'))]);
     }
     final r = jeux.reponseDuJour;
-    final rb = jeux.reponseBonus;
     final s = jeux.statsQuiz;
-    final bonus = l.length > 1 ? l[1] : null;
     return ListView(padding: _bordsOnglet, children: [
       Padding(padding: const EdgeInsets.only(left: 4, bottom: 4), child: SurTitre(tr('Ce jour-là en science'))),
       JeuQuiz(
-        key: ValueKey(l.first.id),
-        question: l.first,
-        reponse: r?.id == l.first.id ? r : null,
+        key: ValueKey(q.id),
+        question: q,
+        reponse: r?.id == q.id ? r : null,
         jour: maintenant,
-        repondre: (i) => jeux.repondreQuiz(l.first, i, langueJeux),
+        repondre: (i) => jeux.repondreQuiz(q, i, langueJeux),
       ),
       if (r != null) ...[
-        if (bonus != null) ...[
-          const SizedBox(height: 18),
-          if (rb == null && !_bonusOuvert)
-            BoutonJeu(
-              contour: true,
-              icone: Icons.add_rounded,
-              texte: tr('Une question bonus'),
-              onPressed: () => setState(() => _bonusOuvert = true),
-            )
-          else
-            JeuQuiz(
-              key: ValueKey(bonus.id),
-              question: bonus,
-              bonus: true,
-              reponse: rb?.id == bonus.id ? rb : null,
-              jour: maintenant,
-              repondre: (i) => jeux.repondreQuiz(bonus, i, langueJeux, estBonus: true),
-            ),
-        ],
+        const GainDuJeu(action: 'quiz_jour'),
         const SizedBox(height: 14),
         RangeeStats(titre: tr('Mes scores'), chiffres: [
           ('${s.justes}/${s.joues}', tr('Bonnes réponses')),
@@ -449,128 +262,19 @@ class _OngletQuizState extends State<_OngletQuiz> {
   }
 }
 
-// ------------------------------------------------------------------ entraînement
-
-/// « Entraînement » : 3 questions de plus par jour (des jours passés), hors classement.
-class EcranEntrainement extends StatefulWidget {
-  const EcranEntrainement({super.key});
-
-  @override
-  State<EcranEntrainement> createState() => _EcranEntrainementState();
-}
-
-class _EcranEntrainementState extends State<EcranEntrainement> {
-  late int _i = jeux.entrainementDuJour.length;
+/// Ce que le jeu qu'on vient de jouer a rapporté au tableau périodique (« +20 atomes »), juste après
+/// la partie. Rien tant que le gain n'est pas connu (ou après une réouverture de l'appli).
+class GainDuJeu extends StatelessWidget {
+  final String action;
+  const GainDuJeu({super.key, required this.action});
 
   @override
-  Widget build(BuildContext context) {
-    final p = palette(context);
-    return Scaffold(
-      backgroundColor: p.fond,
-      body: SafeArea(
-        child: ListenableBuilder(
-          listenable: Listenable.merge([jeux, etat]),
-          builder: (context, _) {
-            final questions = jeux.questionsEntrainement;
-            final faites = jeux.entrainementDuJour;
-            final fini = _i >= questions.length;
-            return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(4, 8, 12, 4),
-                child: Row(children: [
-                  IconButton(
-                      tooltip: tr('Retour'),
-                      icon: Icon(Icons.arrow_back_rounded, color: p.texte),
-                      onPressed: () => Navigator.of(context).pop()),
-                  Expanded(
-                    child: Text(tr('Entraînement'),
-                        style: police(policeTitres, taille: 22, graisse: FontWeight.w800, couleur: p.texte)),
-                  ),
-                  // Avancement : un trait par question.
-                  for (var k = 0; k < questions.length; k++)
-                    Container(
-                      margin: const EdgeInsets.only(left: 4),
-                      width: 18,
-                      height: 5,
-                      decoration: BoxDecoration(
-                        color: k < faites.length ? couleurPoints(faites[k].points) : p.pastille,
-                        borderRadius: BorderRadius.circular(3),
-                      ),
-                    ),
-                ]),
-              ),
-              Expanded(
-                child: ListView(padding: _bordsOnglet, children: [
-                  if (fini)
-                    _FinEntrainement(parties: faites)
-                  else
-                    JeuChiffre(
-                      key: ValueKey('entr-${questions[_i].id}'),
-                      question: questions[_i],
-                      dejaJoue: faites.where((x) => x.id == questions[_i].id).firstOrNull,
-                      jouer: (v) => jeux.jouerEntrainement(questions[_i], v),
-                      surTitre: '${tr('Question {n}', n: _i + 1)} / ${questions.length} · ${tr('hors classement')}',
-                      apres: (context, partie) => [
-                        const SizedBox(height: 14),
-                        BoutonJeu(
-                          texte: _i + 1 < questions.length ? tr('Question suivante') : tr('Voir le bilan'),
-                          icone: Icons.arrow_forward_rounded,
-                          couleur: bleuJeu,
-                          onPressed: () => setState(() => _i++),
-                        ),
-                      ],
-                    ),
-                ]),
-              ),
-            ]);
-          },
-        ),
-      ),
-    );
-  }
-}
-
-class _FinEntrainement extends StatelessWidget {
-  final List<PartieChiffre> parties;
-  const _FinEntrainement({required this.parties});
-
-  @override
-  Widget build(BuildContext context) {
-    final p = palette(context);
-    final moyenne = parties.isEmpty ? 0 : parties.map((x) => x.points).reduce((a, b) => a + b) / parties.length;
-    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      CarteJeu(
-        padding: const EdgeInsets.fromLTRB(20, 26, 20, 22),
-        child: Column(children: [
-          const Icon(Icons.emoji_events_rounded, size: 44, color: Color(0xFFE0A800)),
-          const SizedBox(height: 10),
-          Text(tr('Entraînement terminé'),
-              textAlign: TextAlign.center,
-              style: police(policeTitres, taille: 22, graisse: FontWeight.w800, couleur: p.texte)),
-          const SizedBox(height: 6),
-          Text(trv('Moyenne : {pts} points. Trois nouvelles questions demain !', {'pts': ecrireNombre(moyenne.toDouble(), langueJeux)}),
-              textAlign: TextAlign.center,
-              style: police(policeTexte, taille: 14.5, couleur: p.texteDiscret, hauteur: 1.4)),
-          const SizedBox(height: 16),
-          Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-            for (final x in parties)
-              Container(
-                margin: const EdgeInsets.symmetric(horizontal: 5),
-                width: 58,
-                height: 58,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: couleurPoints(x.points).withValues(alpha: 0.16),
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                child: Text('${x.points}',
-                    style: police(policeTitres, taille: 20, graisse: FontWeight.w800, couleur: p.texte)),
-              ),
-          ]),
-        ]),
-      ),
-      const SizedBox(height: 16),
-      BoutonJeu(texte: tr('Retour au jeu du jour'), onPressed: () => Navigator.of(context).pop()),
-    ]);
-  }
+  Widget build(BuildContext context) => ListenableBuilder(
+        listenable: habitude,
+        builder: (context, _) {
+          final g = habitude.actionDernierGain == action ? habitude.dernierGain : null;
+          if (g == null || g.vide) return const SizedBox.shrink();
+          return Padding(padding: const EdgeInsets.only(top: 14), child: Center(child: LigneGain(gain: g)));
+        },
+      );
 }

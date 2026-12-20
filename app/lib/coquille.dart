@@ -1,5 +1,6 @@
 // Structure principale : les 4 onglets et la barre du bas
-// (Actualités · Favoris · Vocabulaire · Réglages).
+// (Actualités · Favoris · Jouer · Réglages). L'onglet « Jouer » remplace « Vocabulaire » depuis le
+// 20/12/2026 (choix de Maxime) : jeux du jour, jeu de vocabulaire, tableau périodique.
 
 import 'dart:async';
 
@@ -11,12 +12,14 @@ import 'chargement_pubs.dart';
 import 'ecran_reglages.dart';
 import 'etat.dart';
 import 'favoris.dart';
+import 'fidelite/jeux/ecran_jeux.dart';
+import 'fidelite/jeux/ecran_jouer.dart';
+import 'fidelite/jeux/jeux_logique.dart';
 import 'langues.dart';
 import 'navigation.dart';
 import 'pubs.dart';
 import 'reglages.dart';
 import 'soumettre.dart';
-import 'vocabulaire.dart';
 import 'widgets.dart';
 
 class Coquille extends StatefulWidget {
@@ -39,10 +42,12 @@ class _CoquilleState extends State<Coquille> {
         'actualites',
         'favoris',
         if (_avecSoumettre) 'soumettre',
-        'vocabulaire',
+        'jouer',
         'reglages',
       ];
   int get _onglet {
+    // Ancien nom de l'onglet (avant le 20/12/2026) : on arrive sur « Jouer », qui le remplace.
+    if (_ongletNom == 'vocabulaire') _ongletNom = 'jouer';
     final i = _noms.indexOf(_ongletNom);
     return i < 0 ? 0 : i;
   }
@@ -53,6 +58,8 @@ class _CoquilleState extends State<Coquille> {
   void initState() {
     super.initState();
     demandeFilAujourdhui.addListener(_versActualites);
+    demandeOngletJouer.addListener(_versJouer);
+    jeux.assurerCharge(); // point rose de l'onglet Jouer
     // Pubs : consentement RGPD puis AdMob, une fois l'accueil affiché (pas pendant la présentation).
     unawaited(demarrerPubs());
   }
@@ -60,10 +67,12 @@ class _CoquilleState extends State<Coquille> {
   @override
   void dispose() {
     demandeFilAujourdhui.removeListener(_versActualites);
+    demandeOngletJouer.removeListener(_versJouer);
     super.dispose();
   }
 
   void _versActualites() => setState(() => _onglet = 0);
+  void _versJouer() => setState(() => _ongletNom = 'jouer');
 
   /// Bouton retour du téléphone : depuis Favoris ou Réglages, on revient au fil ;
   /// depuis le fil, on demande confirmation avant de quitter.
@@ -99,7 +108,8 @@ class _CoquilleState extends State<Coquille> {
   }
 
   @override
-  Widget build(BuildContext context) => ListenableBuilder(listenable: etat, builder: (context, _) => _construire(context));
+  Widget build(BuildContext context) =>
+      ListenableBuilder(listenable: Listenable.merge([etat, jeux]), builder: (context, _) => _construire(context));
 
   Widget _construire(BuildContext context) {
     final p = palette(context);
@@ -120,7 +130,7 @@ class _CoquilleState extends State<Coquille> {
           const KeyedSubtree(key: ValueKey('actualites'), child: EcranMagazine()),
           const KeyedSubtree(key: ValueKey('favoris'), child: EcranFavoris()),
           if (_avecSoumettre) const KeyedSubtree(key: ValueKey('soumettre'), child: EcranSoumettre()),
-          const KeyedSubtree(key: ValueKey('vocabulaire'), child: EcranVocabulaire()),
+          const KeyedSubtree(key: ValueKey('jouer'), child: EcranJouer()),
           const KeyedSubtree(key: ValueKey('reglages'), child: EcranReglages()),
         ]),
       ),
@@ -156,10 +166,20 @@ class _CoquilleState extends State<Coquille> {
                   icon: Icon(Icons.add_circle_outline_rounded),
                   selectedIcon: Icon(Icons.add_circle_rounded),
                   label: 'Soumettre'),
+            // Point rose tant qu'un jeu du jour reste à jouer.
             NavigationDestination(
-                icon: const Icon(Icons.menu_book_outlined),
-                selectedIcon: const Icon(Icons.menu_book_rounded),
-                label: tr(texteOngletVocabulaire)),
+                icon: Badge(
+                    isLabelVisible: jeux.resteAJouer,
+                    smallSize: 9,
+                    backgroundColor: roseJeux,
+                    child: const Icon(Icons.sports_esports_outlined)),
+                selectedIcon: Badge(
+                    isLabelVisible: jeux.resteAJouer,
+                    smallSize: 9,
+                    backgroundColor: roseJeux,
+                    child: const Icon(Icons.sports_esports_rounded)),
+                label: tr(texteOngletJouer),
+                tooltip: jeux.resteAJouer ? '${tr(texteOngletJouer)} · ${tr('À jouer')}' : null),
             NavigationDestination(
                 icon: const Icon(Icons.settings_outlined),
                 selectedIcon: const Icon(Icons.settings_rounded),

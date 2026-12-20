@@ -19,5 +19,8 @@ String? filDemande;
 /// Incrémenté pour demander : onglet Actualités, période « Aujourd'hui ».
 final demandeFilAujourdhui = ValueNotifier<int>(0);
 
+/// Incrémenté pour demander l'onglet « Jouer » (widget « Le jeu du jour », 20/12/2026).
+final demandeOngletJouer = ValueNotifier<int>(0);
+
 /// Incrémenté quand on touche « Actualités » alors qu'on y est déjà : retour en haut du fil.
 final demandeHautDuFil = ValueNotifier<int>(0);

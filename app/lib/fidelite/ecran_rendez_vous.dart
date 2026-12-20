@@ -204,7 +204,7 @@ class _EcranRendezVousState extends State<EcranRendezVous> {
                     textAlign: premier ? TextAlign.center : TextAlign.start,
                     style: police(policeTitres, taille: premier ? 26 : 22, graisse: FontWeight.w800, couleur: p.texte, hauteur: 1.15)),
                 const SizedBox(height: 6),
-                Text(tr('Une notification par jour pour tes 3 découvertes du jour. Jamais si tu es déjà passé ce jour-là.'),
+                Text(tr('Une notification par jour pour les découvertes du jour. Jamais si tu es déjà passé ce jour-là.'),
                     textAlign: premier ? TextAlign.center : TextAlign.start,
                     style: police(policeTexte, taille: 14.5, couleur: p.texteDiscret, hauteur: 1.45)),
                 if (_autorise == false && rendezVous.actif) ...[
@@ -336,7 +336,7 @@ class _CarteRendezVousState extends State<CarteRendezVous> {
             Text(tr('Ton rendez-vous science'),
                 style: police(policeTexte, taille: 15.5, graisse: FontWeight.w800, couleur: p.texte)),
             const SizedBox(height: 2),
-            Text(tr('À quelle heure veux-tu tes 3 découvertes du jour ?'),
+            Text(tr('À quelle heure veux-tu ton rendez-vous science ?'),
                 style: police(policeTexte, taille: 13, couleur: p.texteDiscret, hauteur: 1.35)),
             const SizedBox(height: 10),
             Wrap(spacing: 6, runSpacing: 6, children: [

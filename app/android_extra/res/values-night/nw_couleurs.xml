@@ -6,8 +6,9 @@
     <color name="nw_discret">#A9A8B6</color>
     <color name="nw_piste">#262630</color>
     <color name="nw_etoile">#E0A800</color>
-    <color name="nw_vert">#3CC79F</color>
     <color name="nw_orange">#FF8A3D</color>
     <color name="nw_bleu">#6E9BFF</color>
     <color name="nw_ocre">#FFA36B</color>
+    <color name="nw_rose">#FF5A8A</color>
+    <color name="nw_violet">#5B4CF0</color>
 </resources>
