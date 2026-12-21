@@ -4622,7 +4622,7 @@
   "avant": "Une startup japonaise affirme avoir fait voler un drone sans interruption, alimenté par un laser tiré depuis le sol.",
   "apres": "La jeune entreprise japonaise SolaNika affirme avoir fait voler un drone plus de 12 heures sans interruption, alimenté par un laser tiré depuis le sol, à 100 à 150 m de distance.",
   "raison": "Chapô sans le nom de l'entreprise ni la durée du titre ; distance ajoutée (Tom's Hardware)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-21",
@@ -4631,7 +4631,7 @@
   "avant": "La démonstration s'est déroulée dans un tunnel, et le record reste la revendication de l'entreprise.",
   "apres": "La démonstration s'est déroulée dans un grand tunnel de Chichibu, au nord-ouest de Tokyo, et ce « record du monde » n'est revendiqué que par l'entreprise.",
   "raison": "Lieu précisé ; clarté (Tom's Hardware)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-21",
@@ -4640,7 +4640,7 @@
   "avant": "Invités de la démonstration publique, dont investisseurs",
   "apres": "Distance entre le laser et le drone pendant le vol",
   "raison": "Chiffre sans intérêt (nombre d'invités) remplacé par la distance (Tom's Hardware : 100 à 150 m)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-21",
@@ -4649,7 +4649,7 @@
   "avant": "environ 30 personnes",
   "apres": "100 à 150 m",
   "raison": "Idem (valeur de l'encadré)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-21",
@@ -4658,7 +4658,7 @@
   "avant": "Puissance maximale captée par le panneau du drone",
   "apres": "Puissance maximale captée par le panneau, plus que ce qu'il faut au drone pour tenir en l'air",
   "raison": "Clarté : 225 W suffisent pour le vol stationnaire (Tom's Hardware)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-21",
@@ -4667,7 +4667,7 @@
   "avant": "Un module sous le drone convertit la lumière du laser en électricité.",
   "apres": "Sous le drone, un panneau transforme la lumière du laser en électricité, comme un panneau solaire ; le drone n'emporte qu'une petite batterie.",
   "raison": "Clarté ; petite batterie (Tom's Hardware)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-21",
@@ -4676,7 +4676,7 @@
   "avant": "Selon l'entreprise, la source doit viser avec une précision de 0,006 degré à 100 m.",
   "apres": "Selon l'entreprise, le laser doit suivre le drone avec une précision de 0,006 degré, soit environ 1 cm d'écart à 100 m.",
   "raison": "Chiffre rendu parlant (0,006° à 100 m ≈ 1 cm)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-21",
@@ -4685,7 +4685,7 @@
   "avant": "Une optique adaptative, qui ajuste en continu la taille et la focalisation du faisceau, maintient une alimentation stable.",
   "apres": "Le système ajuste sans cesse la largeur et la mise au point du faisceau pour garder une alimentation stable.",
   "raison": "Jargon retiré (optique adaptative)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-21",
@@ -4694,7 +4694,7 @@
   "avant": "Les vols laser précédents restaient à très courte portée et plus brefs.",
   "apres": "Les démonstrations publiques précédentes de drones alimentés par laser se faisaient à une dizaine de mètres environ, et duraient moins longtemps.",
   "raison": "Comparaison chiffrée (environ 30 pieds, Tom's Hardware)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-21",
@@ -4703,7 +4703,7 @@
   "avant": "selon une étude menée sur des rongeurs de tout âge.",
   "apres": "selon une étude canadienne (université d'Ottawa) menée sur 72 rongeurs de tout âge et publiée le 16 décembre dans Proceedings of the Royal Society B.",
   "raison": "Équipe, revue, date et nombre d'animaux (communiqué uOttawa, Smithsonian : 72 rats-taupes)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-21",
@@ -4712,7 +4712,7 @@
   "avant": "Oxygène consommé absorbé par la peau, nouveau-nés",
   "apres": "Part de l'oxygène absorbée par la peau chez les nouveau-nés (moins de 5 jours)",
   "raison": "Libellé peu clair (Smithsonian : nouveau-nés de moins de 5 jours, air normal)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-21",
@@ -4721,7 +4721,7 @@
   "avant": "Dioxyde de carbone rejeté évacué par la peau, nouveau-nés",
   "apres": "Part du dioxyde de carbone rejetée par la peau chez les nouveau-nés",
   "raison": "Libellé peu clair",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-21",
@@ -4730,7 +4730,7 @@
   "avant": "Dioxyde de carbone évacué par la peau, adultes",
   "apres": "Part du dioxyde de carbone rejetée par la peau chez les adultes (moins de 1 % chez les autres mammifères adultes)",
   "raison": "Comparaison utile (communiqué EurekAlert)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-21",
@@ -4739,7 +4739,7 @@
   "avant": "cette respiration pourrait donc lui être utile sous terre.",
   "apres": "cette respiration pourrait donc lui être utile sous terre, même si, lors des tests en air pauvre en oxygène, la part de la peau a plutôt baissé.",
   "raison": "Nuance de l'étude (Smithsonian, uOttawa : tests à 8 % d'oxygène et 10 % de CO2)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-21",
@@ -4748,7 +4748,7 @@
   "avant": "Les mesures ont été faites avec de l'air sec ; l'effet de l'humidité des terriers reste à étudier.",
   "apres": "Les mesures ont été faites avec de l'air sec ; dans l'air humide des terriers, la peau laisse peut-être passer plus de gaz, ce qui reste à mesurer.",
   "raison": "Limite précisée (Smithsonian : chiffres peut-être sous-estimés)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-21",
@@ -4757,7 +4757,7 @@
   "avant": "Le nombre de personnes ou d'échantillons étudiés n'est pas précisé.",
   "apres": "On ne sait pas encore si l'oxygène absorbé par la peau rejoint le sang ou sert seulement aux cellules de la peau.",
   "raison": "Limite fausse (72 animaux étudiés, et « personnes » pour des rongeurs) remplacée par une vraie question ouverte (Techno-Science, Smithsonian)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-21",
@@ -4766,7 +4766,7 @@
   "avant": "Archéologie : une IA retrouve 120 lignes perdues d'une épopée babylonienne",
   "apres": "Archéologie : 120 lignes perdues d'une épopée babylonienne retrouvées avec l'aide d'une IA",
   "raison": "Titre trop fort : l'IA aide, les lignes viennent surtout de 4 grandes tablettes lues par les chercheurs (Smithsonian, Archaeology)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-21",
@@ -4775,7 +4775,7 @@
   "avant": "Des chercheurs ont retrouvé des passages perdus d'une épopée babylonienne vieille de près de trois millénaires, grâce à l'intelligence artificielle.",
   "apres": "Des chercheurs des universités de Munich et de Bagdad ont retrouvé 120 lignes perdues de l'épopée d'Erra, un poème babylonien vieux de près de trois millénaires, avec l'aide de l'intelligence artificielle.",
   "raison": "Équipe et nom du poème (Archaeology, Smithsonian)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-21",
@@ -4784,7 +4784,7 @@
   "avant": "Ils changent le rôle du dieu Marduk, protecteur de Babylone.",
   "apres": "Ces passages changent le rôle du dieu Marduk, protecteur de Babylone.",
   "raison": "« Ils » ambigu",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-21",
@@ -4793,7 +4793,7 @@
   "avant": "Lignes retrouvées grâce à l'intelligence artificielle",
   "apres": "Lignes jusque-là inconnues, retrouvées avec l'aide de l'IA",
   "raison": "Précision",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-21",
@@ -4802,7 +4802,7 @@
   "avant": "les passages proches sont ensuite déchiffrés pour compléter les grandes tablettes du musée.",
   "apres": "les petits fragments repérés sont ensuite déchiffrés pour compléter quatre grandes tablettes du musée national d'Irak, à Bagdad, restées des décennies inaccessibles à cause des guerres.",
   "raison": "« du musée » jamais présenté (Les Numériques, Smithsonian)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-21",
@@ -4811,7 +4811,7 @@
   "avant": "Les chercheurs pensaient que Marduk, affaibli et trompé par Erra, avait quitté son temple.",
   "apres": "Les spécialistes pensaient que Marduk, affaibli et trompé par Erra, le dieu de la guerre, avait quitté son temple et laissé faire.",
   "raison": "Erra jamais présenté",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-21",
@@ -4820,7 +4820,7 @@
   "avant": "Le passage retrouvé montre que Marduk ordonne lui-même au dieu de la guerre de détruire la Babylonie.",
   "apres": "Dans le passage retrouvé, Marduk ordonne lui-même à Erra : « Ravage la Babylonie et détruis son peuple ! »",
   "raison": "Citation exacte (Les Numériques ; Smithsonian)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-21",
@@ -4829,7 +4829,7 @@
   "avant": "Son conseiller Ishum le persuade ensuite de viser le mont Sharshar.",
   "apres": "Erra veut alors exterminer l'humanité, mais son conseiller Ishum le persuade de tourner sa colère vers le mont Sharshar.",
   "raison": "« Son » ambigu (Ishum conseille Erra, pas Marduk)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-21",
@@ -4838,7 +4838,7 @@
   "avant": "pour justifier la destruction de la cité par son père Sennachérib,",
   "apres": "pour justifier la destruction de Babylone par son père Sennachérib, en 689 avant notre ère,",
   "raison": "« la cité » jamais nommée ; date (Smithsonian)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-21",
@@ -4847,7 +4847,7 @@
   "avant": "Certains signes restent illisibles et onze lignes manquent entièrement.",
   "apres": "Environ 10 % du poème reste illisible : onze lignes manquent entièrement et 77 autres sont abîmées.",
   "raison": "Limite chiffrée (préface de l'édition, Smithsonian)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-21",
@@ -4856,7 +4856,7 @@
   "avant": "Il relie l'espace et le sol à un réseau combinant communication et calcul.",
   "apres": "Lancé le 19 août 2026, c'est le premier satellite fabriqué à Xiong'an, une ville nouvelle au sud-ouest de Pékin, sur une chaîne de montage automatisée.",
   "raison": "Phrase floue remplacée ; lancement et origine (ecns, Xinhua)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-21",
@@ -4865,7 +4865,7 @@
   "avant": "a validé en orbite sa charge utile Space-Based Intelligent Computing Payload 1.0.",
   "apres": "a validé en orbite son « module de calcul intelligent 1.0 », développé avec l'opérateur China Mobile et l'Académie chinoise des sciences.",
   "raison": "Nom anglais traduit ; partenaires (Xinhua du 19/08)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-21",
@@ -4874,7 +4874,7 @@
   "avant": "Comment la charge utile combine-t-elle calcul et communication ?",
   "apres": "Comment le satellite combine-t-il calcul et communication ?",
   "raison": "Jargon",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-21",
@@ -4883,7 +4883,7 @@
   "avant": "Elle réunit communication, calcul et intelligence pour le calcul distribué en périphérie, c'est-à-dire traité au plus près des données.",
   "apres": "Ce module embarque un petit central téléphonique et un assistant d'IA : les données sont traitées dans le satellite lui-même, sans passer par un centre de calcul au sol.",
   "raison": "Jargon (calcul en périphérie) ; contenu du module (Xinhua)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-21",
@@ -4892,7 +4892,7 @@
   "avant": "Le satellite s'appuie aussi, selon IT Home, sur trois technologies : l'ordinateur de bord Bai Ze pour la puissance de calcul, la grande aile solaire flexible Chi Yu pour l'alimentation électrique et le système de propulsion électrique Jin Wu pour l'efficacité.",
   "apres": "Le satellite teste aussi trois équipements maison : l'ordinateur de bord Bai Ze, un grand panneau solaire souple (Chi Yu) et un moteur électrique à effet Hall (Jin Wu), qui consomme peu de carburant.",
   "raison": "Phrase de 41 mots ; « pour l'efficacité » vague (Pandaily, ecns)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-21",
@@ -4901,7 +4901,7 @@
   "avant": "La date peut glisser : selon le porte-parole Dan Huot, le temps ne sera probablement pas favorable lundi ou mardi.",
   "apres": "La date peut encore glisser si la fuite au sol n'est pas réparée à temps.",
   "raison": "Faux : SpaceX annonce une météo nettement meilleure lundi et très bonne mardi pour la capture (Outlook India, Cosmic Herald)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-21",
@@ -4910,7 +4910,7 @@
   "avant": "Si la tentative du 21 échoue, le lancement pourra encore être tenté le 22 avant la pause des fêtes.",
   "apres": "Si le lancement du 21 est à nouveau annulé, il peut être retenté le 22 ; ensuite, SpaceX fait une pause pour les fêtes jusqu'au 4 janvier.",
   "raison": "« échoue » ambigu ; date de reprise (Cosmic Herald)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-21",
@@ -4919,7 +4919,7 @@
   "avant": "Rattraper le premier étage avec les bras de la tour de lancement, puis l'étage supérieur, permettrait de réutiliser la fusée.",
   "apres": "Le premier étage doit être saisi par les bras de la tour environ 6,5 minutes après le décollage, puis le vaisseau environ 22,5 heures plus tard, après plus de 14 tours de la Terre. Réussir les deux permettrait de réutiliser toute la fusée.",
   "raison": "Calendrier des deux captures (Spaceflight Now, Cosmic Herald)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-21",
@@ -4928,7 +4928,7 @@
   "avant": "Délai prévu avant la capture du premier étage",
   "apres": "Temps entre le décollage et la capture prévue du premier étage",
   "raison": "Clarté",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-21",
@@ -4937,7 +4937,7 @@
   "avant": "Ces satellites font partie d'un futur réseau internet que SpaceX veut étendre fortement.",
   "apres": "Ces satellites de nouvelle génération doivent augmenter fortement la capacité de Starlink, le réseau internet par satellite de SpaceX, déjà en service.",
   "raison": "Starlink n'est pas « futur »",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-21",
@@ -4946,6 +4946,6 @@
   "avant": "La date et l'heure ne sont pas encore officiellement confirmées.",
   "apres": "La date peut encore glisser : la tentative du 20 décembre a été annulée à cause d'une fuite de carburant au sol.",
   "raison": "Limite dépassée : SpaceX vise officiellement le 21/12 à 22h (Spaceflight Now, Cosmic Herald)",
-  "fait": false
+  "fait": true
  }
 ]
