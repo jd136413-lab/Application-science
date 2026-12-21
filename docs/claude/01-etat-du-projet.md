@@ -46,7 +46,11 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
 
 ## Dernières nouvelles
 
-- 21/12 (22h30), demandes de Maxime après la 1.0.88, codées [skip ci], **« compile » demandé à 22 h 29** :
+- 21/12 (23h), demande de Maxime : **le plus d'images possible sur les cartes**, gratuitement. Robot « Images des cartes »
+  (`images-cartes.yml`, branches `images/especes` et `images/wiki`) lancé ; dans l'appli, codé [skip ci] (attendre
+  « compile ») : molécules, objets du ciel et initiales des savants **dessinés** quand il n'y a pas de photo, images liées
+  annoncées sur la carte (« Espèce proche : … »). Détail : 08-fidelisation.md.
+- 21/12 (22h30), demandes de Maxime après la 1.0.88, **compilées en 1.0.89, en test interne Google Play** (`c12850e`) :
   écran **« Toutes les cartes »** (le million, triable et filtrable), « Voir ma collection » réparé, **pubs dans Jouer**,
   infos des fiches alignées en colonnes (B choisi par Maxime),
   **vocabulaire plus difficile** (6 mots proches, domaine caché, mot à écrire), **nouvel écran Jouer** (maquette 9). Détail : 08-fidelisation.md.

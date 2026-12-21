@@ -510,3 +510,25 @@ Maxime demande le meilleur temps entre deux pochettes pour que les gens revienne
 [skip ci], à confirmer par lui. Raisonnement : réserve pleine en 18 h, donc une visite par jour suffit pour tout avoir ; au plus
 5 pochettes (25 cartes) par jour au lieu de 9, elles gardent de la valeur. Repères : Pokémon TCG Pocket 12 h et 2 en attente.
 Aucune étude ne donne un chiffre exact ; à revoir quand il y aura assez d'utilisateurs pour mesurer.
+
+## Le plus d'images possible (21/12, 22 h 40, demande de Maxime)
+
+Avant : 346 433 cartes sur 1 000 000 avaient une image (vivant 39 %, savants 47 %, découvertes 47 %, matière 13 %, ciel 11 %).
+
+Robot gratuit `.github/scripts/cartes_images.py` (workflow « Images des cartes »), pour chaque carte sans image, dans l'ordre :
+1. **iNaturalist Open Data** : toutes les photos libres (CC0, CC BY, CC BY-SA) du site, fichiers mensuels lus au fil de l'eau
+   (≈ 20 min), pas seulement les 12 photos de l'espèce. Jamais de licence « NC » : l'appli a des pubs.
+2. **Wikidata / Commons** : autres images de la fiche, fichiers Commons « montre : … », articles de 22 langues.
+3. **GBIF** : photos de musées et d'herbiers sous licence libre (3 machines, 1 requête à la fois).
+4. **Molécules** (champ `mol`) : positions des atomes calculées par RDKit depuis Wikidata, dessinées par l'appli.
+5. **Ciel** : vraie photo à l'endroit de l'objet (Legacy Surveys et SDSS en CC BY, 2MASS domaine public ; pas DSS, dont
+   l'usage commercial demande une autorisation).
+6. **Images liées** (`im2`, `li`) : espèce proche, personne qui a donné son nom, université… **toujours annoncées** sur la carte.
+
+Dans l'appli (`lib/fidelite/cartes/dessins.dart`, codé [skip ci]) : dessin fait à partir de la carte quand il n'y a rien
+(astéroïde, étoile, planète, galaxie, satellite, cristal, initiales), avec la mention « Dessin de l'appli » sur la fiche.
+
+Pièges trouvés le 21/12 : QLever a déménagé (`qlever.dev`), l'ancienne adresse fait échouer les requêtes POST ; les cartes
+publiées du vivant n'ont pas leur identifiant Wikidata, il faut le retrouver par le numéro iNaturalist (P3151). Les deux
+auraient laissé le robot « infos » presque vide : corrigé avant son passage.
+
