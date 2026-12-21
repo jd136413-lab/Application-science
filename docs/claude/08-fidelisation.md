@@ -485,3 +485,11 @@ S1 à S5, E1 E2 E3 E4 E6, C1 C2 C3 C4 C7 C8 C11, M1 à M5, D1 à D5 (« ça dép
   dans la définition. Un mot su 2 fois doit être écrit pour devenir maîtrisé ; petites fautes de frappe acceptées. Une partie
   par jour et 1 question pour 10 mots : inchangé.
 - Tests : `cartes_catalogue_test.dart`, `mots_en_vrac_test.dart`. Captures : /mnt/project-files/fidelisation/jouer-21-12-soir/.
+
+## 10 maquettes de l'écran Jouer (21/12, 22 h 20, en attente du choix de Maxime)
+
+Demande : « plein de maquettes plus stylées, plus ergonomiques, innove » + **la collection en premier**. 1 éventail, 2 chemin du
+jour, 3 affiches à glisser, 4 mosaïque, 5 jouer sur place, 6 espace, 7 anneau, 8 classeur, 9 un seul bouton « Continuer »,
+10 vitrine en relief. Conseil : la 4 avec le bouton de la 9. Dans 2, 7 et 9, la pochette bonus demande les 3 jeux (2 aujourd'hui) :
+à confirmer avec lui. Images et code Flutter des maquettes (`maquettes_jouer.dart`, à ne pas livrer tel quel) :
+/mnt/project-files/fidelisation/maquettes-ecran-jouer/.

@@ -86,3 +86,4 @@ après chaque changement important.**
 - 21/12/2026 (18h50) — Maxime choisit « Supernova » (ex-Méga spéciale) et les infos de chaque carte ; codé [skip ci] (infos_cartes.dart, « À savoir », « En bref » = toute l'intro Wikipédia) ; robot « infos » (branche cartes/infos) lancé, en attente du robot des images.
 - 21/12/2026 (21h45) — « compile » : version 1.0.88 (cartes Supernova, infos choisies, « À savoir ») envoyée en test interne Google Play ; 1er essai raté sur un téléchargement coupé du NDK, relancé sans changer le code.
 - 21/12/2026 (22h30) — Demandes de Maxime : catalogue « Toutes les cartes », bouton « Voir ma collection » réparé, pubs dans Jouer, infos des fiches alignées (maquette A/B/C), vocabulaire plus difficile ; codé [skip ci], pas compilé.
+- 21/12/2026 (22h20) — Maxime choisit l'alignement B des infos et garde ses blocs AdMob actuels pour les jeux ; 10 maquettes de l'écran Jouer (collection en premier) envoyées.
