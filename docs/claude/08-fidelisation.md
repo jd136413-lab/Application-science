@@ -462,4 +462,4 @@ S1 à S5, E1 E2 E3 E4 E6, C1 C2 C3 C4 C7 C8 C11, M1 à M5, D1 à D5 (« ça dép
   vers 19 h, elle attend la fin du robot des images (même groupe « cartes ») puis republie la Release. Les vrais
   taux de remplissage sont dans les notes de la Release « cartes ». Population : sans doute peu de cartes (surtout
   des espèces célèbres ou menacées), affichée seulement quand elle est connue.
-- Pas compilé (`[skip ci]`) : attendre « compile ». Captures : /mnt/project-files/fidelisation/infos-cartes-21-12/.
+- Compilé le 21/12 vers 21 h 45 : version 1.0.88 en test interne (`4e25f28`). Captures : /mnt/project-files/fidelisation/infos-cartes-21-12/.

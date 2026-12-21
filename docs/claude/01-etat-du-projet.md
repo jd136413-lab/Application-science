@@ -46,15 +46,18 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
 
 ## Dernières nouvelles
 
+- 21/12 (21h45) : « compile » : cartes **Supernova** (118 éléments), infos choisies sur chaque fiche, « À savoir », « En bref »
+  complet, ancien système du tableau retiré, fusionnés sur main (`4e25f28`) → **version 1.0.88 envoyée en test interne
+  Google Play** (verte au 2e essai : le 1er avait échoué sur un téléchargement coupé du NDK Android, sans rapport avec le code).
+  Les infos venant du robot « infos » (branche cartes/infos) arriveront dans la nuit, sans nouvelle compilation.
 - 21/12 (18h50) : Maxime choisit le nom **Supernova** pour les cartes des éléments et les infos de chaque carte
   (V1 V3 V4 + population, S1-S5, E1-E4 E6, C1-C4 C7 C8 C11, M1-M5, D1-D5) + « À savoir » + « En bref » plus complet.
-  Codé [skip ci], robot « infos » (branche cartes/infos) en file derrière le robot des images. Pas compilé.
+  Codé [skip ci], robot « infos » (branche cartes/infos) en file derrière le robot des images. Compilé en 1.0.88.
 - 21/12 (17h50) : à la demande de Maxime, le tableau périodique devient la **6e catégorie de cartes** (éléments =
   cartes « Méga spéciale », une pochette sur 25, garantie à la 40e ; pochettes, défis et poussière du tableau
   retirés ; départ à zéro), fiche sans « Mettre en vitrine » ni « Grandes Wikipédias », noms et résumés dans la
-  langue choisie. Branche de travail `[skip ci]`, pas compilé. Robot gratuit « enrichir » lancé (plus de photos).
-  **En attente** : numéros des titres d'infos choisis par Maxime (doc https://claude.ai/artifact/NjX8fKsoschcZyTmPqQgTS),
-  puis « compile ».
+  langue choisie. Compilé en 1.0.88. Robot gratuit « enrichir » lancé (plus de photos). Titres d'infos :
+  doc https://claude.ai/artifact/NjX8fKsoschcZyTmPqQgTS (choix faits à 18h50).
 
 - 21/12 (17h30) : « compile » : **cartes à collectionner (1 million) dans l'onglet Jouer**, à la place du tableau
   périodique devenu 6e album de la Collection (`1761c56`) → **version 1.0.87 envoyée en test interne Google Play**
