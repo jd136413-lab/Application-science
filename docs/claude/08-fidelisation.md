@@ -358,3 +358,12 @@ Mon conseil : un seul jeu « Cartes NovaSTEM » qui mélange, le tableau comme p
   article Wikipédia ≈ 51 %. Reste dans les savants quelques personnes célèbres qui ne sont pas des savants
   (Barack Obama, Karl Marx) : à filtrer au prochain passage. Pour refaire : pousser un commit sur `cartes/complet`
   (≈ 2 h, gratuit).
+- **21/12 (10 h → 16 h 15) : raretés vérifiées à la demande de Maxime** (« vérifie le ratio de rareté et que ce soit
+  cohérent avec la popularité »). Changements du robot (3 passages de plus) : la rareté se décide sur **tout le million**
+  (plus album par album) selon la **célébrité = lectures Wikipédia sur un an (QRank, domaine public,
+  qrank.toolforge.org)** ; une espèce sans lectures connues compte ses observations iNaturalist. Savants : il faut être
+  décrit comme scientifique dans Wikidata (plus de présidents, patrons, acteurs, papes) ; matière : drogues retirées
+  (opioïdes, psychédéliques, stimulants) ; nom repris du titre Wikipédia s'il manque (Marie Curie manquait).
+  Résultat final (run 50808666646) : 1 000 000 cartes, raretés exactes (584 Légendaires … 754 429 Communes) ;
+  matière 40 098, ciel 146 369, savants 130 642, découvertes 11 713, vivant 671 178 ; les cartes portent `lu`
+  (lectures/an), `gw` (grandes Wikipédias sur 20), `wk` (Wikipédias), `obs` (observations).
