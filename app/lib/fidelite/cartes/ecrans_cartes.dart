@@ -1,7 +1,8 @@
 // Écrans des cartes à collectionner (21/12/2026), d'après les planches 153-154 validées par Maxime (« OK, mets-le à la
 // place du tableau périodique, dans les jeux ») :
 //  • la carte « Ta collection » de l'onglet Jouer ;
-//  • l'écran Collection : compteur, pochettes, vitrine, 6 albums (les 118 éléments = 6e album) ;
+//  • l'écran Collection : compteur, pochettes, mes plus rares, 6 catégories (les 118 éléments = 6e, cartes
+//    « Supernova », 21/12) ;
 //  • un album, la fiche d'une carte (résumé Wikipédia), la recherche, mes raretés, doubles et fabrication ;
 //  • l'ouverture d'une pochette : 5 cartes qu'on retourne, la plus rare en dernier, animation selon la rareté
 //    (durée 0,45 s × 1,35^rareté, étincelles doublées à chaque rareté, comme la démo validée).
@@ -19,13 +20,13 @@ import '../../langues.dart';
 import '../../memoire.dart';
 import '../../reglages.dart';
 import '../../widgets.dart';
-import '../ecran_tableau.dart' show ouvrirTableau, nombre;
-import '../habitude.dart';
+import '../ecran_tableau.dart' show ouvrirTableau, nombre, BlocProduction, toucherElement;
+import '../elements.dart';
 import '../jeux/jeux_commun.dart' show BoutonJeu;
-import '../pochettes_ui.dart' show Poussiere;
 import 'cartes_reseau.dart';
 import 'collection.dart';
 import 'etat_cartes.dart';
+import 'infos_cartes.dart';
 
 Color couleurRarete(int r) => Color(couleursRaretes[r]);
 String nomRarete(int r) => tr(nomsRaretes[r]);
@@ -50,6 +51,36 @@ const Map<String, String> groupesVivant = {
 
 String get _langue => etat.langue;
 
+/// Icône des espèces sans photo, selon leur groupe (iNaturalist).
+IconData iconeGroupe(String? g) => switch (g) {
+      'Aves' => Icons.flutter_dash_rounded,
+      'Insecta' || 'Arachnida' => Icons.bug_report_rounded,
+      'Plantae' => Icons.local_florist_rounded,
+      'Fungi' => Icons.umbrella_rounded,
+      'Actinopterygii' => Icons.set_meal_rounded,
+      'Mammalia' => Icons.cruelty_free_rounded,
+      'Reptilia' || 'Amphibia' => Icons.pest_control_rodent_rounded,
+      'Mollusca' => Icons.blur_circular_rounded,
+      _ => Icons.pets_rounded,
+    };
+
+/// Poussière d'étoile : petite étoile violette + nombre.
+class Poussiere extends StatelessWidget {
+  final String texte;
+  final double taille;
+  const Poussiere(this.texte, {super.key, this.taille = 14});
+
+  @override
+  Widget build(BuildContext context) => Row(mainAxisSize: MainAxisSize.min, children: [
+        Icon(Icons.auto_awesome_rounded, size: taille * 1.05, color: const Color(0xFF8A4CF0)),
+        SizedBox(width: taille * 0.25),
+        Text(texte, style: police(policeTexte, taille: taille, graisse: FontWeight.w800, couleur: const Color(0xFF8A4CF0))),
+      ]);
+}
+
+/// Dégradé irisé du cadre des cartes Supernova.
+const List<Color> irise = [Color(0xFF00B8D9), Color(0xFF8A4CF0), Color(0xFFFF5A8A), Color(0xFFE0A800), Color(0xFF12A37F)];
+
 Future<void> ouvrirCollection(BuildContext context) =>
     Navigator.of(context).push(MaterialPageRoute(builder: (_) => const EcranCollection()));
 
@@ -71,12 +102,30 @@ class VisuelCarte extends StatelessWidget {
     final cr = couleurRarete(r);
     final h = largeur * 1.36;
     final img = carte.image;
-    final fond = Container(
-      decoration: BoxDecoration(
-          gradient: LinearGradient(
-              begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color.lerp(coul, Colors.white, .15)!, Color.lerp(coul, Colors.black, .45)!])),
-      child: Center(child: Icon(icone, size: largeur * .34, color: Colors.white.withValues(alpha: .9))),
-    );
+    final mega = r >= rareteMega;
+    final z = carte.z;
+    final el = z != null && z >= 1 && z <= 118 ? elements[z - 1] : null;
+    final Widget fond = el != null
+        // élément sans photo : sa case du tableau, en grand, aux couleurs de sa famille
+        ? Container(
+            decoration: BoxDecoration(
+                gradient: LinearGradient(
+                    begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color.lerp(el.couleur, Colors.white, .2)!, Color.lerp(el.couleur, Colors.black, .35)!])),
+            child: Stack(children: [
+              Positioned(left: largeur * .07, top: largeur * .05, child: Text('${el.z}', style: police(policeTexte, taille: largeur * .11, graisse: FontWeight.w800, couleur: Colors.white))),
+              Align(
+                alignment: const Alignment(0, -.25),
+                child: Text(el.symbole, style: police(policeTitres, taille: largeur * .42, graisse: FontWeight.w800, couleur: Colors.white, hauteur: 1)),
+              ),
+            ]),
+          )
+        : Container(
+            decoration: BoxDecoration(
+                gradient: LinearGradient(
+                    begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color.lerp(coul, Colors.white, .15)!, Color.lerp(coul, Colors.black, .45)!])),
+            child: Center(
+                child: Icon(carte.album == 'vivant' ? iconeGroupe(carte.groupe) : icone, size: largeur * .34, color: Colors.white.withValues(alpha: .9))),
+          );
     return SizedBox(
       width: largeur + 10,
       height: h + 10,
@@ -89,9 +138,13 @@ class VisuelCarte extends StatelessWidget {
             height: h,
             padding: EdgeInsets.all(largeur * .035),
             decoration: BoxDecoration(
-              color: cr,
+              color: mega ? null : cr,
+              gradient: mega ? const SweepGradient(colors: [...irise, Color(0xFF00B8D9)]) : null,
               borderRadius: BorderRadius.circular(largeur * .11),
-              boxShadow: [if (r >= 3) BoxShadow(color: cr.withValues(alpha: .25 + .05 * r), blurRadius: 4.0 + 2 * r)],
+              boxShadow: [
+                if (r >= 3) BoxShadow(color: cr.withValues(alpha: math.min(.8, .25 + .05 * r)), blurRadius: 4.0 + 2 * math.min(r, 9)),
+                if (mega) BoxShadow(color: const Color(0xFFFF5A8A).withValues(alpha: .45), blurRadius: 16),
+              ],
             ),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(largeur * .085),
@@ -215,10 +268,7 @@ class _CarteCollectionJouerState extends State<CarteCollectionJouer> {
       builder: (context, _) {
         final c = cartes.col;
         final n = c.pochettesEnAttente;
-        final vit = [for (final id in c.vitrine) c.cartes[id]?.carte].whereType<CarteCollection>().toList();
-        final apercu = vit.isNotEmpty
-            ? vit
-            : (c.cartes.values.toList()..sort((a, b) => b.carte.rarete.compareTo(a.carte.rarete))).take(4).map((e) => e.carte).toList();
+        final apercu = [for (final x in c.plusRares()) x.carte];
         return Material(
           color: p.carte,
           borderRadius: BorderRadius.circular(22),
@@ -234,7 +284,7 @@ class _CarteCollectionJouerState extends State<CarteCollectionJouer> {
                   Icon(Icons.chevron_right_rounded, color: p.texteDiscret),
                 ]),
                 const SizedBox(height: 2),
-                Text(tr('1 000 000 de cartes : découvertes, savants, vivant, ciel, matière'),
+                Text(tr('1 000 000 de cartes : découvertes, savants, vivant, ciel, matière et les 118 éléments'),
                     style: police(policeTexte, taille: 12.5, couleur: p.texteDiscret)),
                 if (apercu.isNotEmpty) ...[
                   const SizedBox(height: 12),
@@ -303,7 +353,7 @@ class _EcranCollectionState extends State<EcranCollection> {
         ],
       ),
       body: ListenableBuilder(
-        listenable: Listenable.merge([cartes, habitude]),
+        listenable: cartes,
         builder: (context, _) {
           final c = cartes.col;
           final n = c.pochettesEnAttente;
@@ -323,26 +373,25 @@ class _EcranCollectionState extends State<EcranCollection> {
             ]),
             const SizedBox(height: 12),
             _BandeauPochettes(n: n),
-            if (c.vitrine.isNotEmpty) ...[
+            if (c.total > 0) ...[
               const SizedBox(height: 18),
-              _sousTitre(context, tr('Ma vitrine')),
+              _sousTitre(context, tr('Mes plus rares')),
               const SizedBox(height: 8),
               Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                for (final id in c.vitrine)
-                  if (c.cartes[id] != null)
-                    GestureDetector(onTap: () => ouvrirFicheCarte(context, c.cartes[id]!.carte), child: VisuelCarte(carte: c.cartes[id]!.carte, largeur: 68)),
+                for (final x in c.plusRares())
+                  GestureDetector(onTap: () => ouvrirFicheCarte(context, x.carte), child: VisuelCarte(carte: x.carte, largeur: 68)),
               ]),
               const SizedBox(height: 4),
               Center(
                 child: TextButton.icon(
-                  onPressed: () => _partagerVitrine(c),
+                  onPressed: () => _partagerPlusRares(c),
                   icon: const Icon(Icons.share_rounded, size: 18),
-                  label: Text(tr('Partager ma vitrine')),
+                  label: Text(tr('Partager mes plus rares')),
                 ),
               ),
             ],
             const SizedBox(height: 18),
-            _sousTitre(context, tr('Albums')),
+            _sousTitre(context, tr('Catégories')),
             const SizedBox(height: 8),
             GridView.count(
               crossAxisCount: 2,
@@ -379,8 +428,8 @@ class _EcranCollectionState extends State<EcranCollection> {
     );
   }
 
-  Future<void> _partagerVitrine(Collection c) async {
-    final noms = [for (final id in c.vitrine) if (c.cartes[id] != null) '• ${c.cartes[id]!.carte.nom(_langue)} (${nomRarete(c.cartes[id]!.carte.rarete)})'];
+  Future<void> _partagerPlusRares(Collection c) async {
+    final noms = [for (final x in c.plusRares()) '• ${x.carte.nom(_langue)} (${nomRarete(x.carte.rarete)})'];
     final texte = '${trv('Ma collection NovaSTEM : {n} cartes sur 1 000 000', {'n': nombre(c.total)})}\n${noms.join('\n')}\n\n'
         '${tr('Télécharge NovaSTEM sur Google Play')} : https://play.google.com/store/apps/details?id=fr.novum.novum';
     await SharePlus.instance.share(ShareParams(text: texte));
@@ -488,8 +537,7 @@ class _TuileElements extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = palette(context);
-    final t = habitude.tableau;
-    final n = t.aOuvrir.length;
+    final n = cartes.col.elementsGagnes.length;
     return Material(
       color: p.carte,
       borderRadius: BorderRadius.circular(16),
@@ -504,24 +552,18 @@ class _TuileElements extends StatelessWidget {
                 width: 30,
                 height: 30,
                 alignment: Alignment.center,
-                decoration: BoxDecoration(color: const Color(0xFF12A37F), borderRadius: BorderRadius.circular(9)),
+                decoration: BoxDecoration(gradient: const LinearGradient(colors: irise), borderRadius: BorderRadius.circular(9)),
                 child: Text('Fe', style: police(policeTexte, taille: 13, graisse: FontWeight.w800, couleur: Colors.white)),
               ),
               const SizedBox(width: 8),
               Expanded(
-                  child: Badge(
-                isLabelVisible: n > 0,
-                label: Text('$n'),
-                backgroundColor: const Color(0xFFFF5A8A),
-                alignment: AlignmentDirectional.topEnd,
-                child: Text(tr('Les 118 éléments'),
-                    maxLines: 2, overflow: TextOverflow.ellipsis, style: police(policeTexte, taille: 13, graisse: FontWeight.w800, couleur: p.texte, hauteur: 1.1)),
-              )),
+                  child: Text(tr('Les 118 éléments'),
+                      maxLines: 2, overflow: TextOverflow.ellipsis, style: police(policeTexte, taille: 13, graisse: FontWeight.w800, couleur: p.texte, hauteur: 1.1))),
             ]),
-            Text('${t.nombreGagnes} / 118', style: police(policeTexte, taille: 12, couleur: p.texteDiscret)),
+            Text('$n / 118 · ${nomRarete(rareteMega)}', style: police(policeTexte, taille: 12, couleur: p.texteDiscret)),
             ClipRRect(
               borderRadius: BorderRadius.circular(4),
-              child: LinearProgressIndicator(value: t.nombreGagnes / 118, minHeight: 4, color: const Color(0xFF12A37F), backgroundColor: p.pastille),
+              child: LinearProgressIndicator(value: n == 0 ? 0 : math.max(.03, n / 118), minHeight: 4, color: couleurRarete(rareteMega), backgroundColor: p.pastille),
             ),
           ]),
         ),
@@ -669,27 +711,43 @@ class _EcranAlbumCartesState extends State<EcranAlbumCartes> {
 Future<void> ouvrirFicheCarte(BuildContext context, CarteCollection c) =>
     Navigator.of(context).push(MaterialPageRoute(builder: (_) => EcranFicheCarte(carte: c)));
 
-class EcranFicheCarte extends StatelessWidget {
+class EcranFicheCarte extends StatefulWidget {
   final CarteCollection carte;
   const EcranFicheCarte({super.key, required this.carte});
 
   @override
+  State<EcranFicheCarte> createState() => _EcranFicheCarteState();
+}
+
+class _EcranFicheCarteState extends State<EcranFicheCarte> {
+  @override
+  void initState() {
+    super.initState();
+    _mettreAJour();
+  }
+
+  /// Dernières infos du robot (famille, pays, taille…), puis nom et description dans la langue choisie (lus une
+  /// fois en ligne, puis gardés avec la carte).
+  Future<void> _mettreAJour() async {
+    final c = widget.carte;
+    final change = await rafraichirCarte(c);
+    if (change) c.d['lq'] = <Object?>[]; // de nouvelles choses à traduire (pays, famille…)
+    if (!c.connaitLangue(_langue)) await traduireCartes([c], _langue);
+    if (cartes.col.cartes.containsKey(c.id)) cartes.retenir();
+    if (mounted) setState(() {});
+  }
+
+  @override
   Widget build(BuildContext context) {
     final p = palette(context);
-    final c = carte;
+    final c = widget.carte;
     final (icone, coul, nomAlbum) = infoAlbum(c.album);
-    final lignes = <(String, String)>[
-      if (c.lecturesParAn != null) (tr('Lu sur Wikipédia'), trv('{n} fois par an', {'n': nombre(c.lecturesParAn!)})),
-      if (c.observations != null && c.observations! > 0) (tr('Observé dans la nature'), trv('{n} fois (iNaturalist)', {'n': nombre(c.observations!)})),
-      if (c.album == 'savants' && c.annee != null) (tr('Vie'), c.anneeFin != null ? '${_an(c.annee!)} – ${_an(c.anneeFin!)}' : trv('née ou né en {a}', {'a': _an(c.annee!)})),
-      if (c.album != 'savants' && c.annee != null) (c.album == 'vivant' ? tr('Décrit en') : tr('Année'), _an(c.annee!)),
-      if (c.album != 'vivant' && c.personneOuType != null && c.album != 'savants') (tr('Type'), c.personneOuType!),
-      if (c.album == 'savants' && c.personneOuType != null) (tr('Métier'), c.personneOuType!),
-      if (c.album == 'vivant' && c.personneOuType != null) (tr('Décrit par'), c.personneOuType!),
-      if (c.nomScientifique != null) (tr('Nom scientifique'), c.nomScientifique!),
-      if (c.grandesWikipedias > 0) (tr('Grandes Wikipédias'), '${c.grandesWikipedias} / 20'),
-    ];
+    final z = c.z;
+    final el = z != null && z >= 1 && z <= 118 ? elements[z - 1] : null;
+    final lignes = infosCarte(c);
+    final aSavoirListe = aSavoir(c);
     final lien = lienWikipedia(c, _langue);
+    final description = el != null ? null : c.description(_langue);
     return Scaffold(
       backgroundColor: p.fond,
       appBar: AppBar(
@@ -706,80 +764,129 @@ class EcranFicheCarte extends StatelessWidget {
           ),
         ],
       ),
-      body: ListenableBuilder(
-        listenable: cartes,
-        builder: (context, _) {
-          final enVitrine = cartes.col.vitrine.contains(c.id);
-          final possedee = cartes.col.cartes.containsKey(c.id);
-          return ListView(padding: const EdgeInsets.fromLTRB(16, 0, 16, 28), children: [
-            Center(child: VisuelCarte(carte: c, largeur: 220)),
-            const SizedBox(height: 10),
-            Wrap(alignment: WrapAlignment.center, spacing: 8, runSpacing: 6, children: [
-              PastilleRareteCarte(c.rarete),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                decoration: BoxDecoration(color: coul, borderRadius: BorderRadius.circular(99)),
-                child: Row(mainAxisSize: MainAxisSize.min, children: [
-                  Icon(icone, size: 13, color: Colors.white),
-                  const SizedBox(width: 4),
-                  Text('$nomAlbum · n° ${nombre(c.numero)}', style: police(policeTexte, taille: 11.5, graisse: FontWeight.w800, couleur: Colors.white)),
-                ]),
-              ),
+      body: ListView(padding: const EdgeInsets.fromLTRB(16, 0, 16, 28), children: [
+        Center(child: VisuelCarte(carte: c, largeur: 220)),
+        const SizedBox(height: 10),
+        Wrap(alignment: WrapAlignment.center, spacing: 8, runSpacing: 6, children: [
+          PastilleRareteCarte(c.rarete),
+          if (el == null)
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+              decoration: BoxDecoration(color: coul, borderRadius: BorderRadius.circular(99)),
+              child: Row(mainAxisSize: MainAxisSize.min, children: [
+                Icon(icone, size: 13, color: Colors.white),
+                const SizedBox(width: 4),
+                Text('$nomAlbum · n° ${nombre(c.numero)}', style: police(policeTexte, taille: 11.5, graisse: FontWeight.w800, couleur: Colors.white)),
+              ]),
+            ),
+        ]),
+        const SizedBox(height: 8),
+        Text(c.nom(_langue), textAlign: TextAlign.center, style: police(policeTitres, taille: 24, graisse: FontWeight.w800, couleur: p.texte)),
+        if (description != null && description.isNotEmpty) ...[
+          const SizedBox(height: 4),
+          Text(description, textAlign: TextAlign.center, style: police(policeTexte, taille: 13.5, couleur: p.texteDiscret, hauteur: 1.3)),
+        ],
+        const SizedBox(height: 14),
+        if (lignes.isNotEmpty)
+          Container(
+            padding: const EdgeInsets.fromLTRB(14, 6, 14, 6),
+            decoration: BoxDecoration(color: p.carte, borderRadius: BorderRadius.circular(16)),
+            child: Column(children: [
+              for (final l in lignes)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 6),
+                  child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Expanded(child: Text(l.titre, style: police(policeTexte, taille: 13, couleur: p.texteDiscret))),
+                    const SizedBox(width: 10),
+                    Flexible(
+                        flex: 2,
+                        child: l.elements.isEmpty
+                            ? Text(l.valeur, textAlign: TextAlign.right, style: police(policeTexte, taille: 13, graisse: FontWeight.w700, couleur: p.texte))
+                            : Wrap(alignment: WrapAlignment.end, spacing: 5, runSpacing: 5, children: [
+                                for (final z in l.elements) _PuceElement(z: z),
+                              ])),
+                  ]),
+                ),
             ]),
-            const SizedBox(height: 8),
-            Text(c.nom(_langue), textAlign: TextAlign.center, style: police(policeTitres, taille: 24, graisse: FontWeight.w800, couleur: p.texte)),
-            if (c.description(_langue) != null) ...[
-              const SizedBox(height: 4),
-              Text(c.description(_langue)!, textAlign: TextAlign.center, style: police(policeTexte, taille: 13.5, couleur: p.texteDiscret, hauteur: 1.3)),
-            ],
-            const SizedBox(height: 14),
-            if (lignes.isNotEmpty)
-              Container(
-                padding: const EdgeInsets.fromLTRB(14, 6, 14, 6),
-                decoration: BoxDecoration(color: p.carte, borderRadius: BorderRadius.circular(16)),
-                child: Column(children: [
-                  for (final (k, v) in lignes)
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 6),
-                      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Expanded(child: Text(k, style: police(policeTexte, taille: 13, couleur: p.texteDiscret))),
-                        const SizedBox(width: 10),
-                        Flexible(
-                            child: Text(v,
-                                textAlign: TextAlign.right, style: police(policeTexte, taille: 13, graisse: FontWeight.w700, couleur: p.texte))),
-                      ]),
-                    ),
-                ]),
-              ),
-            const SizedBox(height: 12),
-            _EnBref(carte: c),
-            const SizedBox(height: 12),
-            if (lien != null)
-              BoutonJeu(
-                  texte: tr('Lire sur Wikipédia'),
-                  icone: Icons.menu_book_rounded,
-                  contour: true,
-                  onPressed: () => launchUrl(Uri.parse(lien), mode: LaunchMode.externalApplication)),
-            if (possedee) ...[
-              const SizedBox(height: 8),
-              BoutonJeu(
-                  texte: enVitrine ? tr('Retirer de ma vitrine') : tr('Mettre en vitrine'),
-                  icone: enVitrine ? Icons.star_rounded : Icons.star_border_rounded,
-                  onPressed: () => cartes.basculerVitrine(c.id)),
-            ],
-            if (c.credit != null) ...[
-              const SizedBox(height: 12),
-              Text(trv('Photo : {c}', {'c': c.credit!}),
-                  textAlign: TextAlign.center, style: police(policeTexte, taille: 11, couleur: p.texteDiscret, hauteur: 1.3)),
-            ],
-          ]);
-        },
+          ),
+        if (el != null) ...[
+          const SizedBox(height: 12),
+          BlocProduction(element: el),
+        ],
+        if (aSavoirListe.isNotEmpty) ...[
+          const SizedBox(height: 12),
+          _ASavoir(lignes: aSavoirListe),
+        ],
+        const SizedBox(height: 12),
+        _EnBref(carte: c),
+        const SizedBox(height: 12),
+        if (lien != null)
+          BoutonJeu(
+              texte: tr('Lire sur Wikipédia'),
+              icone: Icons.menu_book_rounded,
+              contour: true,
+              onPressed: () => launchUrl(Uri.parse(lien), mode: LaunchMode.externalApplication)),
+        if (c.credit != null) ...[
+          const SizedBox(height: 12),
+          Text(trv('Photo : {c}', {'c': c.credit!}),
+              textAlign: TextAlign.center, style: police(policeTexte, taille: 11, couleur: p.texteDiscret, hauteur: 1.3)),
+        ],
+      ]),
+    );
+  }
+}
+
+/// Un élément de la ligne « Fait de » : on le touche pour voir sa carte (ou comment l'avoir).
+class _PuceElement extends StatelessWidget {
+  final int z;
+  const _PuceElement({required this.z});
+
+  @override
+  Widget build(BuildContext context) {
+    final e = elements[z - 1];
+    final a = cartes.col.elementsGagnes.contains(z);
+    return Material(
+      color: a ? e.couleur : e.couleur.withValues(alpha: 0.18),
+      borderRadius: BorderRadius.circular(99),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(99),
+        onTap: () => toucherElement(context, e),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+          child: Text('${e.symbole} · ${e.nom.toLowerCase()}',
+              style: police(policeTexte, taille: 12, graisse: FontWeight.w800, couleur: a ? Colors.white : palette(context).texte)),
+        ),
       ),
     );
   }
 }
 
-String _an(int a) => a < 0 ? trv('{a} av. J.-C.', {'a': nombre(-a)}) : '$a';
+/// « À savoir » : les infos vraiment importantes de cette carte (prix Nobel, espèce menacée, visible à l'œil nu…).
+class _ASavoir extends StatelessWidget {
+  final List<String> lignes;
+  const _ASavoir({required this.lignes});
+
+  @override
+  Widget build(BuildContext context) {
+    final p = palette(context);
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(color: const Color(0xFFFFB020).withValues(alpha: 0.14), borderRadius: BorderRadius.circular(16)),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(children: [
+          const Icon(Icons.star_rounded, size: 18, color: Color(0xFFE09000)),
+          const SizedBox(width: 6),
+          Text(tr('À savoir'), style: police(policeTexte, taille: 13.5, graisse: FontWeight.w800, couleur: p.texte)),
+        ]),
+        for (final l in lignes)
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Text(l, style: police(policeTexte, taille: 14, couleur: p.texte, hauteur: 1.35)),
+          ),
+      ]),
+    );
+  }
+}
 
 class _EnBref extends StatefulWidget {
   final CarteCollection carte;
@@ -790,7 +897,7 @@ class _EnBref extends StatefulWidget {
 }
 
 class _EnBrefState extends State<_EnBref> {
-  late final Future<String?> _resume = resumeWikipedia(widget.carte, _langue);
+  late final Future<(String, String)?> _resume = resumeWikipedia(widget.carte, _langue);
 
   @override
   Widget build(BuildContext context) {
@@ -807,14 +914,23 @@ class _EnBrefState extends State<_EnBref> {
           Text('Wikipédia', style: police(policeTexte, taille: 11, couleur: p.texteDiscret)),
         ]),
         const SizedBox(height: 8),
-        FutureBuilder<String?>(
+        FutureBuilder<(String, String)?>(
           future: _resume,
           builder: (context, s) {
             if (s.connectionState != ConnectionState.done) {
               return const Padding(padding: EdgeInsets.all(8), child: Center(child: SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.5))));
             }
-            final t = s.data ?? widget.carte.description(_langue) ?? tr('Pas de résumé pour cette carte pour l’instant.');
-            return Text(t, style: police(policeTexte, taille: 14, couleur: p.texte, hauteur: 1.4));
+            final r = s.data;
+            final t = r?.$1 ?? widget.carte.description(_langue) ?? tr('Pas de résumé pour cette carte pour l’instant.');
+            return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              if (r != null && r.$2 != _langue)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 6),
+                  child: Text(tr('Pas encore d’article dans ta langue : voici le résumé en anglais.'),
+                      style: police(policeTexte, taille: 11.5, couleur: p.texteDiscret, hauteur: 1.3)),
+                ),
+              Text(t, style: police(policeTexte, taille: 14, couleur: p.texte, hauteur: 1.4)),
+            ]);
           },
         ),
       ]),
@@ -1003,14 +1119,15 @@ class _EcranOuvertureCartesState extends State<EcranOuvertureCartes> {
   String _titre(Ouverture o) {
     final meilleure = o.cartes.last;
     final nouvelles = o.nouvelles.where((n) => n).length;
-    if (meilleure.rarete >= 3) return '${nomRarete(meilleure.rarete)} !';
+    if (meilleure.rarete >= 3) return '${nomRarete(meilleure.rarete)} !'; // Supernova comprise
     if (nouvelles == 0) return tr('Que des doubles cette fois');
     return nouvelles == 1 ? tr('Une nouvelle carte !') : tr('{n} nouvelles cartes !', n: nouvelles);
   }
 }
 
 /// Durée de l'animation d'une rareté : 0,45 s × 1,35^rareté (de 0,45 s à 6,7 s), comme la démo validée.
-Duration dureeAnimation(int r) => Duration(milliseconds: (450 * math.pow(1.35, r)).round());
+/// Supernova (10) dure comme Légendaire : la fête est différente (couleurs irisées), pas plus longue.
+Duration dureeAnimation(int r) => Duration(milliseconds: (450 * math.pow(1.35, math.min(r, 9))).round());
 
 /// Une carte qui se retourne ; plus elle est rare, plus le retournement est long et brillant.
 class _Retournement extends StatelessWidget {
@@ -1216,6 +1333,15 @@ class EcranMesRaretes extends StatelessWidget {
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(color: p.carte, borderRadius: BorderRadius.circular(16)),
           child: Column(children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 5),
+              child: Row(children: [
+                Container(width: 11, height: 11, decoration: BoxDecoration(gradient: const LinearGradient(colors: irise), borderRadius: BorderRadius.circular(3))),
+                const SizedBox(width: 8),
+                Expanded(child: Text(nomRarete(rareteMega), style: police(policeTexte, taille: 13.5, graisse: FontWeight.w700, couleur: p.texte))),
+                Text('${nombre(c.elementsGagnes.length)} / 118', style: police(policeTexte, taille: 13, graisse: FontWeight.w700, couleur: p.texte)),
+              ]),
+            ),
             for (var r = 9; r >= 0; r--)
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 5),
@@ -1234,7 +1360,8 @@ class EcranMesRaretes extends StatelessWidget {
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(color: p.pastille, borderRadius: BorderRadius.circular(14)),
           child: Text(
-              tr('Rareté = célébrité : le nombre de lectures de l’article Wikipédia en un an. Chaque carte d’une pochette a 75 % de chances d’être commune et 0,06 % d’être légendaire.'),
+              '${tr('Rareté = célébrité : le nombre de lectures de l’article Wikipédia en un an. Chaque carte d’une pochette a 75 % de chances d’être commune et 0,06 % d’être légendaire.')} '
+              '${tr('Les 118 éléments sont des cartes Supernova : une pochette sur 25 environ en contient une.')}',
               style: police(policeTexte, taille: 13, couleur: p.texteDiscret, hauteur: 1.4)),
         ),
       ]),
@@ -1266,7 +1393,7 @@ class _EcranDoublesCartesState extends State<EcranDoublesCartes> {
         title: Text(tr('Doubles et fabrication'), style: police(policeTitres, taille: 20, graisse: FontWeight.w800, couleur: p.texte)),
       ),
       body: ListenableBuilder(
-        listenable: Listenable.merge([cartes, habitude]),
+        listenable: cartes,
         builder: (context, _) {
           final (n, pous) = cartes.col.doubles();
           final prix = prixFabrication[_rarete];

@@ -15,7 +15,7 @@ import 'habitude.dart';
 import 'journal.dart';
 import 'nova.dart';
 import 'serie.dart';
-import 'tableau_periodique.dart';
+import 'cartes/etat_cartes.dart';
 
 void ouvrirParcours(BuildContext context) =>
     Navigator.of(context).push(MaterialPageRoute(builder: (_) => const EcranParcours()));
@@ -42,6 +42,7 @@ class _EcranParcoursState extends State<EcranParcours> {
   void initState() {
     super.initState();
     habitude.charger();
+    cartes.charger();
   }
 
   @override
@@ -330,46 +331,37 @@ class _EcranParcoursState extends State<EcranParcours> {
 
   Widget _carteTableau(BuildContext context) {
     final p = palette(context);
-    final t = habitude.tableau;
-    final n = t.aOuvrir.length;
-    final prochain = n == 0 ? null : (n == 1 ? tr('1 pochette à ouvrir') : tr('{n} pochettes à ouvrir', n: n));
-    return Material(
-      color: p.carte,
-      borderRadius: BorderRadius.circular(22),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: () => ouvrirTableau(context),
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Row(children: [
-              Expanded(
-                child: Text(tr('Tableau périodique des découvertes'),
-                    style: police(policeTitres, taille: 18, graisse: FontWeight.w800, couleur: p.texte)),
-              ),
-              Icon(Icons.chevron_right_rounded, color: p.texteDiscret),
-            ]),
-            const SizedBox(height: 12),
-            ApercuTableau(tableau: t),
-            const SizedBox(height: 12),
-            Row(crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
-              Text(texteAvancement(t.avancement),
-                  style: police(policeTitres, taille: 24, graisse: FontWeight.w800, couleur: p.texte)),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(trv('{n} éléments sur 118', {'n': '${t.nombreGagnes}'}),
-                    style: police(policeTexte, taille: 13, couleur: p.texteDiscret)),
-              ),
-            ]),
-            if (prochain != null) ...[
-              const SizedBox(height: 6),
-              Text(prochain, style: police(policeTexte, taille: 13, graisse: FontWeight.w600, couleur: p.texte)),
-            ],
-          ]),
-        ),
-      ),
+    return ListenableBuilder(
+      listenable: cartes,
+      builder: (context, _) {
+        final gagnes = cartes.col.elementsGagnes;
+        return Material(
+          color: p.carte,
+          borderRadius: BorderRadius.circular(22),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: () => ouvrirTableau(context),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                Row(children: [
+                  Expanded(
+                    child: Text(tr('Les 118 éléments'), style: police(policeTitres, taille: 18, graisse: FontWeight.w800, couleur: p.texte)),
+                  ),
+                  Icon(Icons.chevron_right_rounded, color: p.texteDiscret),
+                ]),
+                const SizedBox(height: 12),
+                ApercuTableau(gagnes: gagnes),
+                const SizedBox(height: 12),
+                Text(trv('{n} éléments sur 118', {'n': '${gagnes.length}'}), style: police(policeTexte, taille: 13, couleur: p.texteDiscret)),
+              ]),
+            ),
+          ),
+        );
+      },
     );
   }
+
 
   Widget _carteChiffres(BuildContext context, EtatSerie s) {
     final p = palette(context);

@@ -10,12 +10,10 @@ import '../../etat.dart';
 import '../../langues.dart';
 import '../../reglages.dart';
 import '../../widgets.dart';
-import '../habitude.dart';
 import 'ce_jour_la.dart';
 import 'jeux_commun.dart';
 import 'jeux_logique.dart';
 import 'juste_chiffre.dart';
-import 'mots_en_vrac.dart';
 
 /// Ouvre l'écran des jeux (0 = Juste Chiffre, 1 = Ce jour-là).
 void ouvrirJeux(BuildContext context, [int onglet = 0]) =>
@@ -169,7 +167,6 @@ class _OngletChiffre extends StatelessWidget {
         apres: (context, partie) {
           final s = jeux.statsChiffre;
           return [
-            const GainDuJeu(action: 'jeu_chiffre'),
             const SizedBox(height: 14),
             BoutonJeu(
               texte: tr('Partager mon résultat'),
@@ -190,19 +187,6 @@ class _OngletChiffre extends StatelessWidget {
           ];
         },
       ),
-      // Avant de jouer : le grand défi « Pile dans le mille » (une pochette rare la première fois).
-      if (partie == null && (habitude.tableau.paliers['pile'] ?? 0) == 0) ...[
-        const SizedBox(height: 14),
-        Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-          const Icon(Icons.star_rounded, color: couleurEtoiles, size: 18),
-          const SizedBox(width: 6),
-          Flexible(
-            child: Text(tr('Pile dans le mille (99 points) : une pochette rare à gagner.'),
-                textAlign: TextAlign.center,
-                style: police(policeTexte, taille: 12.5, couleur: p.texteDiscret, hauteur: 1.3)),
-          ),
-        ]),
-      ],
     ]);
   }
 }
@@ -247,7 +231,6 @@ class _OngletQuiz extends StatelessWidget {
         repondre: (i) => jeux.repondreQuiz(q, i, langueJeux),
       ),
       if (r != null) ...[
-        const GainDuJeu(action: 'quiz_jour'),
         const SizedBox(height: 14),
         RangeeStats(titre: tr('Mes scores'), chiffres: [
           ('${s.justes}/${s.joues}', tr('Bonnes réponses')),
@@ -262,19 +245,3 @@ class _OngletQuiz extends StatelessWidget {
   }
 }
 
-/// Ce que le jeu qu'on vient de jouer a rapporté à la collection (pochettes, défis), juste après
-/// la partie. Rien tant que le gain n'est pas connu (ou après une réouverture de l'appli).
-class GainDuJeu extends StatelessWidget {
-  final String action;
-  const GainDuJeu({super.key, required this.action});
-
-  @override
-  Widget build(BuildContext context) => ListenableBuilder(
-        listenable: habitude,
-        builder: (context, _) {
-          final g = habitude.actionDernierGain == action ? habitude.dernierGain : null;
-          if (g == null || g.vide) return const SizedBox.shrink();
-          return Padding(padding: const EdgeInsets.only(top: 14), child: Center(child: LigneGain(gain: g)));
-        },
-      );
-}

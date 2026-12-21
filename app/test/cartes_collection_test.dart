@@ -56,18 +56,46 @@ void main() {
     expect(c.fabriquer(_c('Q10', 0), DateTime(2026, 12, 21)), isFalse);
   });
 
-  test('vitrine, recherche et sauvegarde', () {
+  test('plus rares, recherche, nom dans la langue et sauvegarde', () {
     final c = Collection();
     c.ranger([_c('Q1', 9), _c('Q2', 0)], DateTime(2026, 12, 21));
     c.cartes['Q1']!.carte.d['fr'] = 'Éléphant d’Afrique';
-    c.basculerVitrine('Q1');
-    c.basculerVitrine('inconnue');
-    expect(c.vitrine, ['Q1']);
+    expect(c.plusRares().first.carte.id, 'Q1');
     expect(c.chercher('elephant', 'fr').single.carte.id, 'Q1');
+    c.cartes['Q1']!.carte.retenirLangue('es', nom: 'elefante africano', description: 'especie de mamífero');
     final relue = Collection.depuisTexte(c.versTexte());
     expect(relue.total, 2);
-    expect(relue.vitrine, ['Q1']);
     expect(relue.cartes['Q1']!.carte.rarete, 9);
+    expect(relue.cartes['Q1']!.carte.nom('es'), 'Elefante africano');
+    expect(relue.cartes['Q1']!.carte.description('es'), 'especie de mamífero');
+    expect(relue.cartes['Q1']!.carte.nom('fr'), 'Éléphant d’Afrique');
     expect(Collection.depuisTexte('abîmé').total, 0);
+  });
+
+  test('Supernova : 1 pochette sur 25 environ, garantie à la 40e, éléments qui manquent d’abord', () {
+    final h = math.Random(3);
+    final c = Collection();
+    var oui = 0, maxSans = 0, sans = 0;
+    for (var i = 0; i < 20000; i++) {
+      if (c.megaDansPochette(h.nextDouble())) {
+        oui++;
+        sans = 0;
+      } else {
+        sans++;
+        maxSans = math.max(maxSans, sans);
+      }
+    }
+    expect(oui / 20000, inInclusiveRange(0.045, 0.07)); // 1/25 + la garantie
+    expect(maxSans, lessThan(garantieMega));
+    final poids = List.filled(118, 1);
+    final vus = <int>{};
+    for (var i = 0; i < 118; i++) {
+      final z = c.choisirElement(h.nextDouble(), poids);
+      expect(vus.add(z), isTrue, reason: 'jamais un élément déjà gagné tant qu’il en manque');
+      c.ranger([CarteCollection({'q': 'el:$z', 'z': z, 'n': z}, albumElements, rareteMega)], DateTime(2026, 12, 21));
+    }
+    expect(c.elementsGagnes.length, 118);
+    expect(nomsRaretes[rareteMega], 'Supernova');
+    expect(c.peutFabriquer(rareteMega), isFalse);
   });
 }

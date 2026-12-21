@@ -1,13 +1,13 @@
 // État des cartes à collectionner dans l'appli (21/12/2026) : la collection gardée sur le téléphone, les pochettes
-// qui arrivent avec le temps, la pochette bonus du jeu du jour, et la poussière d'étoile PARTAGÉE avec le tableau
-// des 118 éléments (planche 154 : « la même que pour le tableau »).
+// qui arrivent avec le temps, la pochette bonus du jeu du jour, la poussière d'étoile, et les cartes Supernova
+// des 118 éléments (le tableau périodique n'a plus de système à lui depuis le 21/12 : il repart de zéro).
 
 import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 
-import '../habitude.dart';
+import '../../etat.dart';
 import '../journal.dart';
 import 'cartes_reseau.dart';
 import 'collection.dart';
@@ -31,7 +31,6 @@ class EtatCartes extends ChangeNotifier {
   Future<void> _charger() async {
     col = await chargerCollection();
     _jourBonus = col.extra['bonus'] as String? ?? '';
-    await habitude.charger();
     col.avancer(maintenant());
     _charge = true;
     _minuteur = Timer.periodic(const Duration(seconds: 30), (_) => _tic());
@@ -49,7 +48,7 @@ class EtatCartes extends ChangeNotifier {
 
   Future<void> _sauver() => sauverCollection(col);
 
-  int get poussiere => habitude.tableau.poussiere;
+  int get poussiere => col.poussiere;
 
   Duration? get avantProchaine => col.avantProchaine(maintenant());
 
@@ -69,19 +68,26 @@ class EtatCartes extends ChangeNotifier {
   /// Lance une erreur s'il n'y a pas internet : la pochette reste alors à ouvrir.
   Future<Ouverture> ouvrirPochette() async {
     if (col.pochettesEnAttente <= 0) throw StateError('aucune pochette');
-    final tirees = await tirerPochette(_hasard);
+    // une carte Supernova (un élément) de temps en temps ; si internet coupe, le compteur n'avance pas
+    final avant = col.extra['sm'];
+    final mega = col.megaDansPochette(_hasard.nextDouble());
+    final List<CarteCollection> tirees;
+    try {
+      tirees = await tirerPochette(_hasard, element: mega ? col.choisirElement(_hasard.nextDouble(), poidsElements) : null);
+    } catch (_) {
+      col.extra['sm'] = avant;
+      rethrow;
+    }
+    await traduireCartes(tirees, etat.langue); // noms dans la langue choisie (sans bloquer s'il n'y a pas de réseau)
     final o = col.ranger(tirees, maintenant());
     await _sauver();
     notifyListeners();
     return o;
   }
 
-  /// Transforme les doubles en poussière d'étoile (ajoutée à celle du tableau).
+  /// Transforme les doubles en poussière d'étoile.
   int recyclerDoubles() {
     final p = col.recyclerDoubles();
-    col.poussiere = 0;
-    habitude.tableau.poussiere += p;
-    habitude.sauver();
     _sauver();
     notifyListeners();
     return p;
@@ -89,21 +95,18 @@ class EtatCartes extends ChangeNotifier {
 
   /// Fabrique une carte NOUVELLE de la rareté choisie (dans un album, ou tous mélangés).
   Future<CarteCollection?> fabriquer(int rarete, String? album) async {
-    final prix = prixFabrication[rarete];
-    if (habitude.tableau.poussiere < prix) return null;
+    if (!col.peutFabriquer(rarete)) return null;
     final c = await tirerCarte(_hasard, rarete, album: album, eviter: col.cartes.keys.toSet());
     if (col.cartes.containsKey(c.id)) return null; // très improbable : on ne fait rien payer
-    col.poussiere = prix;
+    await traduireCartes([c], etat.langue);
     if (!col.fabriquer(c, maintenant())) return null;
-    habitude.tableau.poussiere -= prix;
-    habitude.sauver();
     await _sauver();
     notifyListeners();
     return c;
   }
 
-  void basculerVitrine(String id) {
-    col.basculerVitrine(id);
+  /// Après la lecture d'une fiche (nom, description dans la langue) : garde ce qui a été appris.
+  void retenir() {
     _sauver();
     notifyListeners();
   }
