@@ -384,10 +384,19 @@ def etude_ancienne(texte_sources: str, annee: int | None = None) -> str:
         doi = [a for a in DOI_NATURE.findall(texte_sources or "") if 2000 + int(a) < annee]
         if doi and not vieilles:
             return f"20{max(doi)} (DOI) ou du début de {annee}"
-    return max(vieilles) if vieilles else ""
+    if vieilles:
+        return max(vieilles)
+    # 21/12 soir (suivi qualité) : DOI Elsevier daté « 10.1016/j.ajhg.2026.02.017 » de plus de 4 mois (diabète néonatal
+    # d'Exeter, paru en avril 2026 et repris par ScienceDaily le 21/12)
+    auj = datetime.date.today()
+    for a, m in DOI_ELSEVIER.findall(texte_sources or ""):
+        if 0 < int(m) <= 12 and (auj.year - int(a)) * 12 + auj.month - int(m) > 4:
+            return f"{a} (DOI de {m}/{a})"
+    return ""
 
 
 DOI_NATURE = re.compile(r"10\.1038/s\d{5}-0(\d\d)-")
+DOI_ELSEVIER = re.compile(r"10\.1016/j\.[a-z]+\.((?:19|20)\d\d)\.(\d\d)\.\d")
 
 # 6) Prix : une seule monnaie écrite par le rédacteur ; la conversion reste redaction.euros()
 def un_seul_prix(t):
@@ -405,6 +414,10 @@ NON_PRECISE = {
     "qui_doute": "Aucune vérification indépendante n'est mentionnée.",
     "avant_le_produit": "Ni durée de vie ni date de commercialisation ne sont annoncées.",
 }
+
+EFFECTIF = re.compile(r"(?:(?<!\d)(?!(?:19|20)\d\d\b)\d|\bun seul|\bune seule)[^.;]{0,40}?\b(?:participants?|personnes|patient(?:e)?s?|malades|"
+                      r"enfants|bébés|adultes|volontaires|femmes|hommes|individus|sujets|animaux|souris|rats|singes|"
+                      r"chiens|échantillons)\b|\bune? (?:seule? )?patiente?\b", re.I)
 
 # 8) Ce qui est enregistré : colonne jsonb « blocs » + anciennes colonnes pour les anciennes versions de l'app
 def pour_la_base(f, prof):
@@ -431,10 +444,17 @@ def pour_la_base(f, prof):
     # test d'interface cérébrale où rien n'est corrélé : patients en réanimation)
     sans_lien = not re.search(r"\bli[ée]e?s? à|associ[ée]|corrél|\brisque|\blien\b",
                               " ".join([f.get("chapo", "")] + [b.get("texte", "") for b in f.get("blocs", [])]), re.I)
+    # 21/12 soir (suivi qualité) : pas de « nombre de personnes non précisé » quand la fiche donne un effectif (pouce
+    # robotique : « plus de 100 participants » ; rat-taupe : 72 animaux ; phages : un seul patient) ni pour des animaux
+    effectif = f.get("type_etude") == "animal" or EFFECTIF.search(
+        " ".join([f.get("chapo", "")] + [b.get("texte", "") for b in f.get("blocs", [])]
+                 + [f"{i.get('valeur', '')} {i.get('sens', '')}" for i in f.get("en_chiffres") or []
+                    if re.search(r"\d", str(i.get("valeur", "")))]))
     limites = list(f.get("limites", [])) + [NON_PRECISE[k] for k in f.get("absents", []) if k in etoiles and k in NON_PRECISE
                                             and k not in deja and not (k == "avant_le_produit" and deja_produit)
                                             and not (assez and k in ("cause_ou_lien", "avant_le_produit"))
-                                            and not (sans_lien and k == "cause_ou_lien")]
+                                            and not (sans_lien and k == "cause_ou_lien")
+                                            and not (effectif and k == "sur_qui")]
     blocs = [{"cle": "chapo", "texte": f["chapo"]}]
     if f.get("en_chiffres"):
         blocs.append({"cle": "en_chiffres", "items": f["en_chiffres"]})
