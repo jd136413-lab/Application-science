@@ -384,10 +384,19 @@ def etude_ancienne(texte_sources: str, annee: int | None = None) -> str:
         doi = [a for a in DOI_NATURE.findall(texte_sources or "") if 2000 + int(a) < annee]
         if doi and not vieilles:
             return f"20{max(doi)} (DOI) ou du début de {annee}"
-    return max(vieilles) if vieilles else ""
+    if vieilles:
+        return max(vieilles)
+    # 21/12 soir (suivi qualité) : DOI Elsevier daté « 10.1016/j.ajhg.2026.02.017 » de plus de 4 mois (diabète néonatal
+    # d'Exeter, paru en avril 2026 et repris par ScienceDaily le 21/12)
+    auj = datetime.date.today()
+    for a, m in DOI_ELSEVIER.findall(texte_sources or ""):
+        if 0 < int(m) <= 12 and (auj.year - int(a)) * 12 + auj.month - int(m) > 4:
+            return f"{a} (DOI de {m}/{a})"
+    return ""
 
 
 DOI_NATURE = re.compile(r"10\.1038/s\d{5}-0(\d\d)-")
+DOI_ELSEVIER = re.compile(r"10\.1016/j\.[a-z]+\.((?:19|20)\d\d)\.(\d\d)\.\d")
 
 # 6) Prix : une seule monnaie écrite par le rédacteur ; la conversion reste redaction.euros()
 def un_seul_prix(t):
