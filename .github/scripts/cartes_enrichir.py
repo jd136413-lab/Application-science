@@ -16,10 +16,10 @@
 #   python cartes_enrichir.py inat entree/ sortie/
 #   python cartes_enrichir.py infos entree/ sortie/
 #   python cartes_enrichir.py publier entree/ sortie/ publie/
-import glob, gzip, json, os, sys, time, urllib.parse, urllib.request
+import glob, gzip, json, os, sys, time, urllib.error, urllib.parse, urllib.request
 
 UA = 'NovaSTEM-cartes/1.0 (https://github.com/jd136413-lab/Application-science ; robot gratuit, 1 requête à la fois)'
-QLEVER = 'https://qlever.cs.uni-freiburg.de/api/wikidata'
+QLEVER = 'https://qlever.dev/api/wikidata'      # nouvelle adresse de QLever (l'ancienne redirige)
 LICENCES_LIBRES = {'cc0', 'cc-by', 'cc-by-sa'}   # l'appli a des pubs : pas de « NC »
 DEBUT = time.time()
 
@@ -236,18 +236,32 @@ PRIX = {'nobel prize in physics': 'nobel-phy', 'nobel prize in chemistry': 'nobe
 FEMMES = {'Q6581072', 'Q1052281'}
 
 
+class _SuitPost(urllib.request.HTTPRedirectHandler):
+    """Python ne renvoie pas les données d'un POST quand un site a déménagé (codes 307 et 308) : on le fait ici."""
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if code in (307, 308) and req.data is not None:
+            return urllib.request.Request(newurl, data=req.data, headers=dict(req.header_items()))
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+    http_error_308 = urllib.request.HTTPRedirectHandler.http_error_302
+
+
+OUVREUR = urllib.request.build_opener(_SuitPost)
+
+
 def qlever(requete):
     """Requête QLever envoyée en POST (les listes d'identifiants sont longues) ; lignes TSV → dictionnaires."""
     corps = urllib.parse.urlencode({'query': PREFIXES + requete}).encode()
     for e in range(4):
         try:
-            r = urllib.request.urlopen(urllib.request.Request(QLEVER, data=corps, headers={
+            r = OUVREUR.open(urllib.request.Request(QLEVER, data=corps, headers={
                 'User-Agent': UA, 'Accept': 'text/tab-separated-values', 'Content-Type': 'application/x-www-form-urlencoded'}), timeout=900)
             lignes = r.read().decode('utf-8').split('\n')
             tete = [h.lstrip('?') for h in lignes[0].split('\t')]
             return [dict(zip(tete, map(tsv_val, l.split('\t')))) for l in lignes[1:] if l.strip()]
         except Exception as x:
-            journal('  QLever :', type(x).__name__, str(x)[:200], '→ nouvel essai dans', 20 * (e + 1), 's')
+            detail = x.read()[:300].decode('utf-8', 'replace') if isinstance(x, urllib.error.HTTPError) else ''
+            journal('  QLever :', type(x).__name__, str(x)[:200], detail, '→ nouvel essai dans', 20 * (e + 1), 's')
             time.sleep(20 * (e + 1))
     return None
 
@@ -375,6 +389,7 @@ def etape_infos(entree, sortie):
     with open(f'{sortie}/infos.json', 'w', encoding='utf-8') as f:
         json.dump(infos, f, ensure_ascii=False)
     journal(f'infos : {len(infos)} cartes complétées')
+    if len(infos) < 1000: raise SystemExit('Wikidata n’a presque rien donné : on ne publie pas.')
 
 
 # ------------------------------------------------------------------ publier
