@@ -17,7 +17,7 @@ import 'package:sensors_plus/sensors_plus.dart';
 
 import 'collection.dart';
 
-/// À partir de cette rareté (Rare), les petites cartes des grilles ont aussi leurs reflets.
+/// Les reflets commencent à cette rareté (Rare) : rien du tout avant.
 const int rareteReflets = 3;
 
 /// Le programme de lumière, chargé une fois. Null tant qu'il n'est pas prêt ou si l'appareil ne sait pas l'exécuter :
@@ -226,19 +226,21 @@ class _PeintreReflets extends CustomPainter {
 class CarteVivante extends StatefulWidget {
   final double largeur, hauteur, rayon;
   final Color ombre;
+  final int rarete;
 
   /// Construit la carte avec l'inclinaison et le temps à donner à ses [Reflets].
   final Widget Function(ValueListenable<Offset> inclinaison, ValueListenable<double> temps) carte;
   final VoidCallback? onTap;
   const CarteVivante(
-      {super.key, required this.largeur, required this.hauteur, required this.rayon, required this.ombre, required this.carte, this.onTap});
+      {super.key, required this.largeur, required this.hauteur, required this.rayon, required this.ombre, required this.rarete, required this.carte, this.onTap});
 
   @override
   State<CarteVivante> createState() => _CarteVivanteState();
 }
 
 class _CarteVivanteState extends State<CarteVivante> with SingleTickerProviderStateMixin {
-  final ValueNotifier<Offset> _i = ValueNotifier(Offset.zero);
+  // une carte brillante arrive inclinée et se pose : la lumière la balaie une première fois
+  late final ValueNotifier<Offset> _i = ValueNotifier(widget.rarete >= 5 ? const Offset(-1, -.7) : Offset.zero);
   final ValueNotifier<double> _t = ValueNotifier(0);
   late final Ticker _horloge;
   late final Widget _carte = RepaintBoundary(child: widget.carte(_i, _t));
@@ -258,6 +260,7 @@ class _CarteVivanteState extends State<CarteVivante> with SingleTickerProviderSt
   void didChangeDependencies() {
     super.didChangeDependencies();
     _calme = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    if (_calme) _i.value = Offset.zero;
   }
 
   @override
@@ -311,7 +314,24 @@ class _CarteVivanteState extends State<CarteVivante> with SingleTickerProviderSt
                   BoxShadow(color: Colors.black.withValues(alpha: .30), blurRadius: 26, offset: Offset(-i.dx * 16, 14 - i.dy * 10)),
                   BoxShadow(color: widget.ombre.withValues(alpha: .38), blurRadius: 30, spreadRadius: 1),
                 ]),
-                child: SizedBox(width: widget.largeur, height: widget.hauteur, child: carte),
+                child: SizedBox(
+                  width: widget.largeur,
+                  height: widget.hauteur,
+                  child: widget.rarete < 8
+                      ? carte
+                      : Stack(clipBehavior: Clip.none, fit: StackFit.expand, children: [
+                          Positioned(
+                            left: -widget.largeur * .42,
+                            right: -widget.largeur * .42,
+                            top: -widget.largeur * .42,
+                            bottom: -widget.largeur * .42,
+                            child: IgnorePointer(
+                                child: RepaintBoundary(
+                                    child: CustomPaint(painter: PeintreAura(rarete: widget.rarete, couleur: widget.ombre, temps: _t, inclinaison: _i)))),
+                          ),
+                          carte!,
+                        ]),
+                ),
               ),
             ),
           ),
@@ -319,4 +339,61 @@ class _CarteVivanteState extends State<CarteVivante> with SingleTickerProviderSt
       ),
     );
   }
+}
+
+/// Lumière qui déborde de la carte, derrière elle : lueur qui respire (Mythique), rayons d'or qui tournent (Légendaire),
+/// couronne arc-en-ciel et rayons (Supernova).
+class PeintreAura extends CustomPainter {
+  final int rarete;
+  final Color couleur;
+  final ValueListenable<double> temps;
+  final ValueListenable<Offset> inclinaison;
+  PeintreAura({required this.rarete, required this.couleur, required this.temps, required this.inclinaison}) : super(repaint: temps);
+
+  static const _irise = [Color(0xFF00C8FF), Color(0xFF8A4CF0), Color(0xFFFF4F9A), Color(0xFFFFB800), Color(0xFF1FD6A0), Color(0xFF00C8FF)];
+
+  @override
+  void paint(Canvas canvas, Size s) {
+    final t = temps.value, i = inclinaison.value;
+    final centre = s.center(Offset(i.dx * 10, i.dy * 10));
+    final r = s.shortestSide * .5;
+    final souffle = .5 + .5 * math.sin(t * 1.6);
+    final cercle = Rect.fromCircle(center: centre, radius: r * 1.12);
+    List<Color> tour(double alpha) => rarete >= 10 ? [for (final c in _irise) c.withValues(alpha: alpha)] : [for (final k in [1.0, .55, 1.0]) couleur.withValues(alpha: alpha * k)];
+
+    // rayons, de longueurs inégales, qui tournent lentement
+    if (rarete >= 9) {
+      final rayons = Path();
+      final n = rarete >= 10 ? 22 : 16;
+      for (var k = 0; k < n; k++) {
+        final a = 2 * math.pi * k / n + t * (rarete >= 10 ? .16 : .10) + i.dx * .35;
+        final long = r * (1.02 + .22 * math.sin(k * 2.4 + t * .9));
+        final e = .030 + .022 * math.sin(k * 5.1);
+        rayons
+          ..moveTo(centre.dx, centre.dy)
+          ..lineTo(centre.dx + math.cos(a - e) * long, centre.dy + math.sin(a - e) * long)
+          ..lineTo(centre.dx + math.cos(a + e) * long, centre.dy + math.sin(a + e) * long)
+          ..close();
+      }
+      canvas.drawPath(
+          rayons,
+          Paint()
+            ..shader = ui.Gradient.radial(centre, r * 1.2, [
+              couleur.withValues(alpha: .75),
+              (rarete >= 10 ? const Color(0xFFB45CFF) : const Color(0xFFFFC93C)).withValues(alpha: .55),
+              couleur.withValues(alpha: 0),
+            ], [0, .70, 1])
+            ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 5));
+    }
+    // couronne floue autour de la carte
+    final carte = RRect.fromRectAndRadius(Rect.fromCenter(center: s.center(Offset.zero), width: s.width * .545, height: s.height * .66), const Radius.circular(30));
+    canvas.drawRRect(
+        carte,
+        Paint()
+          ..shader = SweepGradient(colors: tour(.55 + .25 * souffle), transform: GradientRotation(t * .5)).createShader(cercle)
+          ..maskFilter = MaskFilter.blur(BlurStyle.normal, rarete >= 10 ? 26 : 20));
+  }
+
+  @override
+  bool shouldRepaint(PeintreAura o) => o.rarete != rarete || o.couleur != couleur;
 }

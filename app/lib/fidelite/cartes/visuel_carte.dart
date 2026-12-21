@@ -91,7 +91,7 @@ class _VisuelCarteState extends State<VisuelCarte> {
         child: _Affiche(carte: carte, largeur: L - 2 * cadre, hauteur: h - 2 * cadre, vignette: vignette, grande: grande, echelle: L, parBalise: () => setState(() => _parBalise = true)),
       ),
     );
-    final avecReflets = reflets && (inclinaison != null || r >= rareteReflets)
+    final avecReflets = reflets && r >= rareteReflets
         ? Reflets(film: inclinaison != null && !_parBalise, rarete: r, cadre: cadre, rayon: rayon, inclinaison: inclinaison, temps: temps, enfant: RepaintBoundary(child: corps))
         : corps;
     if (!marge) return SizedBox(width: L, height: h, child: avecReflets);
@@ -150,6 +150,7 @@ class GrandeCarte extends StatelessWidget {
         hauteur: hauteurCarte(largeur),
         rayon: largeur * .10,
         ombre: couleurRarete(carte.rarete),
+        rarete: carte.rarete,
         onTap: carte.image == null
             ? null
             : () => Navigator.of(context).push(PageRouteBuilder<void>(
