@@ -1,0 +1,68 @@
+# Cherche une image pour toutes les cartes qui n'en ont pas (voir .github/scripts/cartes_images.py). Gratuit, sans IA.
+# Claude la lance en poussant une branche « images/… » (« images/essai… » = petit essai, publié dans « cartes-essai »).
+# Les recherches tournent à côté du reste ; seule la publication attend son tour (groupe « cartes »).
+name: Images des cartes
+
+on:
+  push:
+    branches: ["images/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  ESSAI: ${{ contains(github.ref_name, 'essai') && '1' || '0' }}
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  im-inat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v5
+      - run: gh release download cartes -D entree && sudo apt-get install -y -q mawk
+      - run: python3 .github/scripts/cartes_images.py inat entree sortie
+      - uses: actions/upload-artifact@v4
+        with: { name: im-inat, path: sortie, retention-days: 5 }
+  im-wikimedia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v5
+      - run: gh release download cartes -D entree && pip install -q rdkit mocpy astropy
+      - run: python3 .github/scripts/cartes_images.py wikimedia entree sortie
+      - uses: actions/upload-artifact@v4
+        with: { name: im-wikimedia, path: sortie, retention-days: 5 }
+  im-gbif:
+    needs: [im-inat]
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v5
+      - run: gh release download cartes -D entree
+      - uses: actions/download-artifact@v4
+        with: { name: im-inat, path: sortie }
+      - run: python3 .github/scripts/cartes_images.py gbif entree sortie && mkdir gbif && mv sortie/im_gbif.json gbif/
+      - uses: actions/upload-artifact@v4
+        with: { name: im-gbif, path: gbif, retention-days: 5 }
+  im-publier:
+    if: ${{ !cancelled() && needs.im-inat.result == 'success' && needs.im-wikimedia.result == 'success' }}
+    needs: [im-inat, im-wikimedia, im-gbif]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    concurrency:
+      group: cartes
+    steps:
+      - uses: actions/checkout@v5
+      - run: gh release download cartes -D entree
+      - uses: actions/download-artifact@v4
+        with: { pattern: "im-*", path: sortie, merge-multiple: true }
+      - run: python3 .github/scripts/cartes_images.py publier entree sortie publie/cartes
+      - name: Publier dans la Release « cartes${{ env.ESSAI == '1' && '-essai' || '' }} »
+        env:
+          TAG: cartes${{ env.ESSAI == '1' && '-essai' || '' }}
+        run: |
+          gh release edit "$TAG" --notes-file publie/stats.md
+          cp publie/stats.md "$GITHUB_STEP_SUMMARY"
+          cd publie/cartes && ls | xargs -n 50 gh release upload "$TAG" --clobber
