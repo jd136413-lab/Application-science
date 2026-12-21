@@ -46,7 +46,7 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
 
 ## Dernières nouvelles
 
-- 21/12 (22h30), demandes de Maxime après la 1.0.88, codées [skip ci], **pas encore compilées** (attendre « compile ») :
+- 21/12 (22h30), demandes de Maxime après la 1.0.88, codées [skip ci], **« compile » demandé à 22 h 29** :
   écran **« Toutes les cartes »** (le million, triable et filtrable), « Voir ma collection » réparé, **pubs dans Jouer**,
   infos des fiches alignées en colonnes (B choisi par Maxime),
   **vocabulaire plus difficile** (6 mots proches, domaine caché, mot à écrire), **nouvel écran Jouer** (maquette 9). Détail : 08-fidelisation.md.
