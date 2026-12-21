@@ -23,7 +23,7 @@ import cartes_enrichir as ce
 
 ESSAI = os.environ.get('ESSAI') == '1'
 S3 = 'https://inaturalist-open-data.s3.amazonaws.com'
-COMMONS = 'https://qlever.cs.uni-freiburg.de/api/wikimedia-commons'
+COMMONS = 'https://qlever.dev/api/wikimedia-commons'
 LANGUES = ['de', 'es', 'it', 'ru', 'pl', 'pt', 'nl', 'sv', 'uk', 'cs', 'ja', 'zh', 'ar', 'fa', 'ca', 'fi', 'hu', 'no', 'tr', 'ko', 'he', 'fr']
 
 
@@ -204,6 +204,7 @@ def etape_wikimedia(entree, sortie):
             ids[album].add(q)
             if album == 'ciel': genre[q] = (c.get('t') or '').lower()
     journal('cartes sans image, avec identifiant Wikidata : ' + ', '.join(f'{a} {len(v)}' for a, v in ids.items()))
+    if not qids: raise SystemExit('Wikidata ne répond pas : on arrête.')
     images = {}
     # 1. autres images de la fiche Wikidata
     for a in ids:
