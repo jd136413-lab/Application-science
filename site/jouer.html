@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jouer : jeux du jour et cartes à collectionner · NovaSTEM</title>
+<meta name="description" content="Trois petits jeux de science par jour et un million de cartes à collectionner : espèces, savants, étoiles, molécules et découvertes. Gratuit, sans compte.">
+<meta property="og:title" content="Jouer : jeux du jour et cartes à collectionner · NovaSTEM">
+<meta property="og:description" content="Trois petits jeux de science par jour et un million de cartes à collectionner : espèces, savants, étoiles, molécules et découvertes. Gratuit, sans compte.">
+<meta property="og:image" content="https://jd136413-lab.github.io/Application-science/assets/icone.png">
+<meta name="theme-color" content="#F2F1F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F0F14" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/icone.png">
+<link rel="apple-touch-icon" href="assets/icone.png">
+<link rel="preload" href="assets/polices/bric.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/polices/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/nova.css?v=5dc97328">
+<!-- Sécurité : le navigateur n'exécute que les scripts du site et ne contacte que Supabase -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; font-src 'self'; connect-src 'self' __SUPABASE_URL__; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- Adresse et clé PUBLIQUE de Supabase (lecture seule), remplacées à la publication par site.yml -->
+<meta name="nova-conf" data-url="__SUPABASE_URL__" data-cle="__SUPABASE_KEY__">
+</head>
+<body class="page-jouer">
+<a class="cache" href="#contenu">Aller au contenu</a>
+<header id="entete"></header>
+<main id="contenu" class="jouer">
+<h1 class="cache">Jouer : jeux du jour et cartes à collectionner</h1>
+<iframe src="jouer/index.html" title="Jeux du jour et collection de cartes NovaSTEM" allow="web-share; clipboard-write"></iframe>
+</main>
+<footer id="pied"></footer>
+<script src="assets/nova.js?v=5dc97328"></script>
+<script src="assets/jouer.js?v=5dc97328"></script>
+</body>
+</html>

@@ -167,7 +167,7 @@ window.NOVA = window.NOVA || {};
   // ------------------------------------------------------------------ en-tête et pied de page
   const LOGO = `<a class="logo" href="./" aria-label="NovaSTEM, accueil"><span class="case"><span class="num">102</span><span class="no">No</span></span>va<span class="stem">STEM</span></a>`;
   const NAV = [["Accueil", "./", "accueil"], ["Sciences", "avancees.html?fil=science", "science"], ["Technologies", "avancees.html?fil=tech", "tech"],
-               ["À venir", "a-venir.html", "avenir"], ["Comment on note", "methode.html", "methode"]];
+               ["À venir", "a-venir.html", "avenir"], ["Jouer", "jouer.html", "jouer"], ["Comment on note", "methode.html", "methode"]];
   N.monter = function (actif) {
     const h = document.getElementById("entete");
     if (h) {
@@ -194,7 +194,7 @@ window.NOVA = window.NOVA || {};
       const col = (t, l) => `<div class="col"><b>${t}</b>${l.map(([n, u]) => `<a href="${u}">${n}</a>`).join("")}</div>`;
       p.className = "pied";
       p.innerHTML = `<div class="conteneur"><div class="haut"><div style="display:flex;flex-direction:column;gap:14px">${LOGO}<p>Les avancées scientifiques et technologiques du moment, résumées en français, notées de 1 à 5 étoiles et toujours reliées à leur source.</p></div>
-        <div class="cols">${col("Explorer", [["Sciences", "avancees.html?fil=science"], ["Technologies", "avancees.html?fil=tech"], ["À venir", "a-venir.html"], ["Rechercher", "recherche.html"], ["Mes favoris", "favoris.html"]])}
+        <div class="cols">${col("Explorer", [["Sciences", "avancees.html?fil=science"], ["Technologies", "avancees.html?fil=tech"], ["À venir", "a-venir.html"], ["Jouer", "jouer.html"], ["Rechercher", "recherche.html"], ["Mes favoris", "favoris.html"]])}
         ${col("NovaSTEM", [["Comment on choisit et on note", "methode.html"], ["L’appli Android", "app.html?s=site"], ["Nous écrire", "contact.html"]])}
         ${col("Infos", [["Confidentialité", "confidentialite.html"], ["Privacy (English)", "privacy.html"]])}</div></div>
         <div class="bas"><span>Résumés générés par une IA à partir des sources indiquées · l’article source fait foi.</span><span>© 2026 NovaSTEM · Jupiter Dynamics</span></div></div>`;

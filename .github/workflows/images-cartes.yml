@@ -1,0 +1,132 @@
+# Complète les cartes publiées : images (cartes_images.py), infos Wikidata et photos (cartes_enrichir.py). Gratuit, sans IA.
+# Claude la lance en poussant une branche « images/… » (avec « essai » dans le nom : petit essai, rien n'est remplacé).
+# Les recherches tournent en parallèle sur la même copie des cartes ; un seul travail réunit tout et publie à la fin.
+name: Images des cartes
+
+on:
+  push:
+    branches: ["images/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write      # relire les résultats d'un passage précédent, relancer le site
+
+concurrency:
+  group: images-${{ github.ref_name }}
+  cancel-in-progress: false
+
+env:
+  ESSAI: ${{ contains(github.ref_name, 'essai') && '1' || '0' }}
+  GH_TOKEN: ${{ github.token }}
+  # recherches déjà faites le 21/12/2026, réutilisées au lieu d'être refaites
+  RUN_ENRICHIR: "50852645813"
+  RUN_INAT: "50910588461"
+
+jobs:
+  preparer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 130
+    steps:
+      - uses: actions/checkout@v5
+      - name: Copie complète des cartes publiées
+        run: |
+          mkdir entree
+          R=https://github.com/$GITHUB_REPOSITORY/releases/download/cartes      # téléchargement public : ne compte pas dans la limite
+          if curl -sfL --retry 3 "$R/cartes-tout.tar" -o tout.tar; then tar xf tout.tar -C entree
+          else
+            curl -sfL --retry 3 "$R/index.json" -o entree/index.json
+            cp .github/cartes-reparation/*.json.gz entree/
+            python3 -c "import json,os;[print(f'{a}-{k}-{j}.json.gz') for a,r in json.load(open('entree/index.json'))['albums'].items() for k,v in r.items() for j in range(v['morceaux']) if not os.path.exists(f'entree/{a}-{k}-{j}.json.gz')]" \
+              | xargs -P 6 -I{} curl -sfL --retry 5 "$R/{}" -o "entree/{}"
+          fi
+          python3 - <<'P'
+          import glob, gzip, json
+          i = json.load(open('entree/index.json')); n = m = 0
+          for a, r in i['albums'].items():
+              for k, v in r.items():
+                  for j in range(v['morceaux']):
+                      n += len(json.load(gzip.open(f'entree/{a}-{k}-{j}.json.gz'))); m += 1
+          print('::notice title=Cartes::', n, 'cartes,', m, 'morceaux'); assert n >= 1_000_000
+          P
+      - name: Première copie en un seul fichier, et morceaux perdus remis
+        run: |
+          if [ "$ESSAI" = 0 ]; then MORCEAUX=non bash .github/scripts/publier_cartes.sh entree cartes
+            for f in .github/cartes-reparation/*.json.gz; do gh release upload cartes "$f" --clobber || true; done; fi
+      - uses: actions/upload-artifact@v4
+        with: { name: entree, path: entree, retention-days: 5 }
+      - name: Recherches déjà faites (une seule lecture pour toutes les machines, patiente si la limite de GitHub est atteinte)
+        run: |
+          lire() { for e in 1 2 3 4 5 6 7 8; do
+              rm -rf lot; gh run download "$1" -R "$GITHUB_REPOSITORY" -p "$2" -D lot && break
+              [ $e = 8 ] && exit 1; echo "nouvel essai dans 10 min"; sleep 600
+            done; mkdir -p anciens; find lot -type f -exec mv -n {} anciens/ \; ; }
+          lire "$RUN_ENRICHIR" "enr-*"; lire "$RUN_INAT" im-inat
+          ls -lh anciens
+      - uses: actions/upload-artifact@v4
+        with: { name: anciens, path: anciens, retention-days: 5 }
+  infos:
+    needs: [preparer]
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with: { name: entree, path: entree }
+      - run: python3 .github/scripts/cartes_enrichir.py infos entree sortie
+      - uses: actions/upload-artifact@v4
+        with: { name: r-infos, path: sortie, retention-days: 5 }
+  wikimedia:
+    needs: [preparer]
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with: { name: entree, path: entree }
+      - uses: actions/download-artifact@v4
+        with: { name: anciens, path: sortie }
+      - run: pip install -q rdkit mocpy astropy && python3 .github/scripts/cartes_images.py wikimedia entree sortie
+      - uses: actions/upload-artifact@v4
+        with: { name: r-wikimedia, path: sortie, retention-days: 5 }
+  gbif:
+    needs: [preparer]
+    if: ${{ !contains(github.ref_name, 'essai') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix: { part: [0, 1, 2] }      # 3 machines, une demande à la fois chacune
+    env: { PART: "${{ matrix.part }}", PARTS: "3" }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with: { name: entree, path: entree }
+      - uses: actions/download-artifact@v4
+        with: { name: anciens, path: sortie }
+      - run: python3 .github/scripts/cartes_images.py gbif entree sortie && mkdir gbif && mv sortie/im_gbif_*.json gbif/
+      - uses: actions/upload-artifact@v4
+        with: { name: "r-gbif-${{ matrix.part }}", path: gbif, retention-days: 5 }
+  publier:
+    if: ${{ !cancelled() && needs.wikimedia.result == 'success' }}
+    needs: [infos, wikimedia, gbif]
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    concurrency: { group: cartes }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with: { name: entree, path: entree }
+      - uses: actions/download-artifact@v4
+        with: { name: anciens, path: sortie }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "r-*", merge-multiple: true, path: sortie }
+      - run: |
+          python3 .github/scripts/cartes_enrichir.py publier entree sortie etape/cartes
+          python3 .github/scripts/cartes_images.py publier etape/cartes sortie publie/cartes
+          (cat publie/stats.md; echo; sed -n '/Album | Info/,$p' etape/stats.md) > notes.md
+          cat notes.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with: { name: cartes-finies, path: publie/cartes, retention-days: 5 }
+      - if: ${{ env.ESSAI == '0' }}
+        run: bash .github/scripts/publier_cartes.sh publie/cartes cartes notes.md

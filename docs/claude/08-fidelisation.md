@@ -532,3 +532,11 @@ Pièges trouvés le 21/12 : QLever a déménagé (`qlever.dev`), l'ancienne adre
 publiées du vivant n'ont pas leur identifiant Wikidata, il faut le retrouver par le numéro iNaturalist (P3151). Les deux
 auraient laissé le robot « infos » presque vide : corrigé avant son passage.
 
+
+## Sur le site (21/12/2026)
+
+- `site/pages/jouer.html` + `site/assets/jouer.js` : cadre qui ouvre `jouer/index.html`, l'appli compilée avec `--dart-define=SITE=true`
+  (seulement l'écran Jouer, `main.dart` → `_JouerSurLeSite`). Pas de pub, pas de notification ni de widget sur le site.
+- Les mots des fiches lues sur le site nourrissent « Mots en vrac » (`avancee.js` → `localStorage`).
+- Cartes : `cartes/` à côté de la page (`cartes_reseau.dart`). Images Commons par leur adresse directe (`adresseCommons`),
+  GBIF et pages de redirection par une balise d'image ordinaire (sinon le navigateur les bloque).

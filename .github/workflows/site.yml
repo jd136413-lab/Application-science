@@ -1,13 +1,16 @@
 # Publie le site NovaSTEM (dossier site/) sur GitHub Pages, sans recompiler l'appli.
 # Adresse : https://jd136413-lab.github.io/Application-science/
-# Se lance à chaque modification de site/ ou des pages simples (app/web_extra/),
-# ou à la main : onglet Actions → « Publier le site » → Run workflow. Gratuit, environ 1 minute.
+# Se lance à chaque modification de site/, des pages simples (app/web_extra/) ou de l'appli (« compile »),
+# ou à la main : onglet Actions → « Publier le site » → Run workflow. Gratuit.
+# Page « Jouer » (21/12/2026) : l'écran Jouer de l'appli, compilé pour le web dans jouer/ (gardé d'une fois sur l'autre
+# tant que l'appli ne change pas : 1 minute au lieu de 4), et une copie des cartes de la Release « cartes » dans cartes/
+# (un navigateur n'a pas le droit de les lire sur GitHub). Les robots des cartes relancent ce workflow après publication.
 name: Publier le site
 
 on:
   push:
     branches: [main]
-    paths: ["site/**", "app/web_extra/**", ".github/workflows/site.yml"]
+    paths: ["site/**", "app/web_extra/**", "app/web_site/**", "app/lib/**", "app/assets/**", "app/pubspec.yaml", ".github/workflows/site.yml"]
   workflow_dispatch:
 
 concurrency:
@@ -22,9 +25,32 @@ permissions:
 jobs:
   construire:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v5
+      - name: Page Jouer déjà compilée ?
+        id: garde
+        uses: actions/cache@v4
+        with:
+          path: jouer_web
+          key: jouer-${{ hashFiles('app/lib/**', 'app/assets/**', 'app/pubspec.yaml', 'app/web_site/**', '.github/workflows/site.yml') }}
+      - if: steps.garde.outputs.cache-hit != 'true'
+        uses: subosito/flutter-action@v2
+        with: { channel: stable, flutter-version: 3.47.9, cache: true }   # même version que app.yml
+      - name: Compiler l'écran Jouer pour le web
+        if: steps.garde.outputs.cache-hit != 'true'
+        working-directory: app
+        env:
+          SB_URL: ${{ secrets.SUPABASE_URL }}
+          SB_CLE: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          flutter create --org fr.novum --project-name novum --platforms web . >/dev/null
+          rm -f test/widget_test.dart
+          cp web_site/index.html web/index.html
+          flutter build web --release --base-href /Application-science/jouer/ --dart-define=SITE=true \
+            --dart-define=SUPABASE_URL="$SB_URL" --dart-define=SUPABASE_KEY="$SB_CLE" --dart-define=VERSION=site
+          rm -f build/web/flutter_service_worker.js build/web/canvaskit/*.symbols build/web/canvaskit/*/*.symbols
+          mv build/web ../jouer_web
       - name: Assembler le site
         env:
           SB_URL: ${{ secrets.SUPABASE_URL }}
@@ -37,6 +63,18 @@ jobs:
           # 2) le site, qui remplace app.html et avancee.html par les nouvelles versions
           cp site/*.html site/*.txt site/*.xml site/*.js publie/
           cp -r site/assets publie/assets
+          # 3) la page Jouer et les cartes à collectionner
+          cp -r jouer_web publie/jouer
+          mkdir publie/cartes
+          R=https://github.com/$GITHUB_REPOSITORY/releases/download/cartes
+          if curl -sfL --retry 5 "$R/cartes-tout.tar" -o cartes-tout.tar; then tar xf cartes-tout.tar -C publie/cartes
+          else   # pas de fichier unique dans la Release : les morceaux un par un (téléchargement public, sans limite)
+            curl -sfL --retry 5 "$R/index.json" -o publie/cartes/index.json
+            cp .github/cartes-reparation/*.json.gz publie/cartes/      # morceaux abîmés dans la Release le 21/12/2026
+            python3 -c "import json,os;[print(f'{a}-{k}-{j}.json.gz') for a,r in json.load(open('publie/cartes/index.json'))['albums'].items() for k,v in r.items() for j in range(v['morceaux']) if not os.path.exists(f'publie/cartes/{a}-{k}-{j}.json.gz')]" \
+              | xargs -P 6 -I{} sh -c "curl -sfL --retry 5 $R/{} -o publie/cartes/{} || echo '::warning::morceau absent : {}'"
+          fi
+          test -s publie/cartes/index.json && test -s publie/jouer/main.dart.js
           # Adresse et clé PUBLIQUE de Supabase (lecture seule), comme dans l'appli
           sed -i "s#__SUPABASE_URL__#${SB_URL}#g; s#__SUPABASE_KEY__#${SB_CLE}#g" publie/*.html
           if grep -l "__SUPABASE_" publie/*.html; then echo "::error::Secret Supabase manquant"; exit 1; fi

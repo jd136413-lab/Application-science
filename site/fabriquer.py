@@ -14,6 +14,7 @@ PAGES = {
     "a-venir.html": ("À venir : lancements, éclipses, décisions · NovaSTEM", "Les dates qui comptent pour la science et la tech : lancements de fusées, éclipses, votes, salons.", "avenir.js", ""),
     "recherche.html": ("Rechercher · NovaSTEM", "Rechercher une découverte dans NovaSTEM.", "recherche.js", ""),
     "methode.html": ("Comment NovaSTEM choisit et note les découvertes", "Les sources, le rôle de l’IA, le barème des étoiles et la solidité des preuves.", "methode.js", ""),
+    "jouer.html": ("Jouer : jeux du jour et cartes à collectionner · NovaSTEM", "Trois petits jeux de science par jour et un million de cartes à collectionner : espèces, savants, étoiles, molécules et découvertes. Gratuit, sans compte.", "jouer.js", "page-jouer"),
     "favoris.html": ("Mes favoris · NovaSTEM", "Les avancées que vous avez gardées sur cet appareil.", "favoris.js", ""),
     "app.html": ("NovaSTEM : l’appli gratuite (Android)", "Les plus grandes avancées scientifiques et technologiques, résumées en 30 secondes et notées de 1 à 5 étoiles. Gratuit sur Google Play.", "appli.js", ""),
 }
@@ -44,7 +45,7 @@ GABARIT = """<!doctype html>
 <link rel="preload" href="assets/polices/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/nova.css?v={v}">
 <!-- Sécurité : le navigateur n'exécute que les scripts du site et ne contacte que Supabase -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; font-src 'self'; connect-src 'self' __SUPABASE_URL__; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; font-src 'self'; connect-src 'self' __SUPABASE_URL__; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src {cadre}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- Adresse et clé PUBLIQUE de Supabase (lecture seule), remplacées à la publication par site.yml -->
 <meta name="nova-conf" data-url="__SUPABASE_URL__" data-cle="__SUPABASE_KEY__">
@@ -63,6 +64,6 @@ GABARIT = """<!doctype html>
 for fichier, (titre, desc, script, classe) in PAGES.items():
     contenu = open(os.path.join(ICI, "pages", fichier), encoding="utf-8").read().strip()
     s = f'<script src="assets/{script}?v={VERSION}"></script>'
-    html = GABARIT.format(titre=titre, desc=desc, v=VERSION, contenu=contenu, script=s, classe=f' class="{classe}"' if classe else "")
+    html = GABARIT.format(cadre="'self'" if fichier == "jouer.html" else "'none'", titre=titre, desc=desc, v=VERSION, contenu=contenu, script=s, classe=f' class="{classe}"' if classe else "")
     open(os.path.join(ICI, fichier), "w", encoding="utf-8").write(html)
     print("écrit", fichier)

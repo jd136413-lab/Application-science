@@ -1,5 +1,25 @@
 /* Fiche d'une avancée (maquette S3). Adresse partagée par l'appli : avancee.html?id=… */
 "use strict";
+/* Les « mots à connaître » d'une fiche lue servent au jeu « Mots en vrac » de la page Jouer (même mémoire que l'appli,
+   voir MotAppris dans app/lib/etat.dart). Ils restent dans ce navigateur, sans compte. */
+function retenirMots(a) {
+  const CLE = "flutter.vocabulaire";
+  try {
+    const brut = localStorage.getItem(CLE);
+    const liste = brut ? JSON.parse(JSON.parse(brut)) : [];
+    if (!Array.isArray(liste)) return;
+    const connus = new Set(liste.map((v) => String(v.mot).toLowerCase()));
+    let ajout = false;
+    for (const m of Array.isArray(a.mots) ? a.mots : []) {
+      if (!m || !m.mot || !m.definition || connus.has(m.mot.toLowerCase())) continue;
+      connus.add(m.mot.toLowerCase());
+      liste.push({ mot: m.mot, def: m.definition, id: a.id, titre: a.title, famille: a.family, appris: new Date().toISOString(), statut: "nouveau" });
+      ajout = true;
+    }
+    if (ajout) localStorage.setItem(CLE, JSON.stringify(JSON.stringify(liste.slice(-2000))));
+  } catch (e) {}
+}
+
 (async function (N) {
   const $ = (id) => document.getElementById(id);
   const id = N.param("id");
@@ -20,6 +40,7 @@
   document.title = a.title + " · NovaSTEM";
   document.querySelector('meta[name="description"]').setAttribute("content", N.resumeCourt(a, 160));
   const f = N.fam(a.family);
+  retenirMots(a);
   const mots = Array.isArray(a.mots) ? a.mots.filter((m) => m && m.mot) : [];
   // Les mots à connaître sont soulignés là où ils apparaissent (comme dans l'appli)
   // (une seule fois par mot et par paragraphe, sans jamais toucher au HTML)

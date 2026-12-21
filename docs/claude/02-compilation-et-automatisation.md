@@ -42,7 +42,9 @@ Commits de Claude : messages clairs en français ; `[skip ci]` sur tout ce qui n
 |---|---|---|
 | `agent.yml` « Agent de collecte » | cron-job.org à 8 h 20 et 18 h 20 (Paris) ; + contrôle de la semaine le dimanche soir ; + lance la vidéo de la semaine le samedi soir | ≈ 0,05 $ / passage |
 | `app.yml` « Compiler l'app » | push sur `main` touchant `app/**` (ou à la main ; case « Google Play ») | gratuit |
-| `site.yml` « Publier le site » | push touchant `site/**` ou `app/web_extra/**` | gratuit |
+| `site.yml` « Publier le site » | push touchant `site/**`, `app/web_extra/**`, `app/web_site/**` ou le code de l'appli (la page « Jouer » est l'appli compilée pour le web) ; relancé par les robots des cartes | gratuit |
+| `images-cartes.yml` « Images des cartes » | branche `images/…` poussée (avec « essai » dans le nom : rien n'est publié) : images, molécules, ciel, infos Wikidata, puis publie `cartes-tout.tar` dans la Release « cartes » et relance le site ; les morceaux séparés partent lentement (limite GitHub de 1 000 demandes par heure) | gratuit |
+| `cartes.yml` « Fabriquer les cartes » | branche `cartes/…` : refait TOUT le million (efface les images ajoutées, à relancer ensuite) | gratuit |
 | `corriger-cartes.yml` | push de `qualite/corrections_texte.json` ou `qualite/fusions.json` : applique les corrections de texte et les fusions de doublons dans la base (aucun appel à Claude) | gratuit |
 | `verifier.yml` « Vérifier le code » | push sur une branche `verif/**` | gratuit |
 | `propositions-notif.yml` | toutes les heures : prévient le téléphone administrateur d'une proposition de lecteur | gratuit |

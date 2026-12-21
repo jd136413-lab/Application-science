@@ -1,0 +1,56 @@
+# Fabrique les cartes à collectionner (1 million) à partir de Wikidata et d'iNaturalist. Gratuit, sans IA.
+# Claude la lance en poussant une branche « cartes/… » (« cartes/essai… » = petit essai).
+# ATTENTION : refait le million à zéro. Les photos et les infos ajoutées ensuite (workflow « Images des cartes ») sont à
+# relancer après. C'est pour cela qu'il ne part plus tout seul chaque mois (21/12/2026).
+# Une seule fabrication à la fois (concurrency) : une nouvelle attend que la précédente ait publié.
+# Les cartes sont publiées dans la Release « cartes » (morceaux de 2 000 cartes + index.json), lue par l'appli.
+name: Fabriquer les cartes
+
+on:
+  push:
+    branches: ["cartes/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: cartes
+
+env:
+  ESSAI: ${{ contains(github.ref_name, 'essai') && '1' || '0' }}
+
+jobs:
+  wikidata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 .github/scripts/cartes_robot.py wikidata sortie
+      - uses: actions/upload-artifact@v4
+        with: { name: wikidata, path: sortie, retention-days: 3 }
+  vivant:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 .github/scripts/cartes_robot.py vivant sortie
+      - uses: actions/upload-artifact@v4
+        with: { name: vivant, path: sortie, retention-days: 3 }
+  assembler:
+    needs: [wikidata, vivant]
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with: { path: sortie, merge-multiple: true }
+      - run: python3 .github/scripts/cartes_robot.py assembler sortie publie/cartes
+      - name: Publier dans la Release « cartes${{ env.ESSAI == '1' && '-essai' || '' }} »
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: cartes${{ env.ESSAI == '1' && '-essai' || '' }}
+        run: |
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --prerelease --title "Cartes à collectionner ($TAG)" --notes "Fabriquées par le robot des cartes."
+          bash .github/scripts/publier_cartes.sh publie/cartes "$TAG" publie/stats.md

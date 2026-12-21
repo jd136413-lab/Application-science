@@ -273,3 +273,7 @@ const String texteVersion = 'NovaSTEM 1.0 · sans compte, vos choix restent sur 
 // --------------------------- MISE EN PAGE ------------------------------
 const double tailleTitreCarte = 19;   // taille des titres dans les cartes
 const double arrondiCarte = 20;       // arrondi des cartes
+
+/// Version publiée sur le site (page « Jouer », 21/12/2026) : le même code que l'appli Android, mais seul l'écran
+/// Jouer est montré, à l'intérieur des pages du site. Vrai seulement avec --dart-define=SITE=true (site.yml).
+const bool surSite = bool.fromEnvironment('SITE');

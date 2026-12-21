@@ -15,6 +15,8 @@
 import 'dart:convert';
 import 'dart:math' as math;
 
+import 'package:crypto/crypto.dart' show md5;
+
 /// Les 10 raretés, de Commune (0) à Légendaire (9). Nombre de cartes sur 1 000 000 (= chance de tirage).
 const List<int> cartesParRarete = [754429, 104379, 60013, 36286, 20067, 14508, 6030, 2705, 999, 584];
 
@@ -105,21 +107,50 @@ class CarteCollection {
   /// Élément chimique : numéro atomique (cartes Supernova), sinon null.
   int? get z => (d['z'] as num?)?.toInt();
 
-  /// Adresse de l'image (Commons en 640 px de large, ou photo iNaturalist), ou null.
+  /// Molécule à dessiner (robot des images), ou null.
+  String? get molecule => d['mol'] as String?;
+
+  /// La carte n'a pas de photo d'elle-même mais une image LIÉE (espèce proche, personne qui lui a donné son nom,
+  /// université du savant…) : de quoi il s'agit, à écrire sur la carte. Sinon null.
+  (String, String)? lienImage(String langue) {
+    final l = d['li'] as List?;
+    if (l == null || l.length < 4 || (d['img'] as String? ?? '').isNotEmpty || (d['im2'] as String? ?? '').isEmpty) return null;
+    final nom = (langue == 'fr' ? (l[2] ?? l[3]) : (l[3] ?? l[2])) as String?;
+    return nom == null ? null : (l[0] as String, _majuscule(nom));
+  }
+
+  /// Adresse de l'image (Commons en 960 px de large, ou photo iNaturalist ; à défaut l'image liée), ou null.
   String? get image {
-    final i = d['img'] as String?;
+    var i = d['img'] as String?;
+    if (i == null || i.isEmpty) i = d['im2'] as String?;
     if (i == null || i.isEmpty) return null;
-    if (i.startsWith('c:')) {
-      return 'https://commons.wikimedia.org/wiki/Special:FilePath/${Uri.encodeComponent(i.substring(2))}?width=640';
-    }
-    return i;
+    return i.startsWith('c:') ? adresseCommons(i.substring(2), 960) : i;
   }
 
   /// La même image en plus petit (grilles) : moins de données, défilement plus rapide.
-  String? get vignette => image?.replaceFirst(RegExp(r'width=640$'), 'width=330').replaceFirst('/large.', '/medium.');
+  String? get vignette {
+    final f = _fichierCommons;
+    return f != null ? adresseCommons(f, 500) : image?.replaceFirst('/large.', '/medium.');
+  }
+
+  String? get _fichierCommons {
+    var i = d['img'] as String?;
+    if (i == null || i.isEmpty) i = d['im2'] as String?;
+    return i != null && i.startsWith('c:') ? i.substring(2) : null;
+  }
+
+  /// Adresse de secours d'une image Commons : la page de redirection, plus lente mais qui accepte tous les fichiers
+  /// (photos plus petites que la taille demandée, formats rares).
+  String? get imageSecours {
+    final f = _fichierCommons;
+    return f == null ? null : 'https://commons.wikimedia.org/wiki/Special:FilePath/${Uri.encodeComponent(f)}?width=500';
+  }
 
   /// Crédit de la photo (iNaturalist) ; pour Commons, l'auteur est sur la page du fichier.
-  String? get credit => d['cr'] as String? ?? ((d['img'] as String?)?.startsWith('c:') == true ? 'Wikimedia Commons' : null);
+  String? get credit {
+    final vraie = (d['img'] as String? ?? '').isNotEmpty;
+    return d[vraie ? 'cr' : 'cr2'] as String? ?? ((d[vraie ? 'img' : 'im2'] as String?)?.startsWith('c:') == true ? 'Wikimedia Commons' : null);
+  }
   String? get titreWikipediaFr => d['wf'] as String?;
   String? get titreWikipediaEn => d['we'] as String?;
   int? get annee => (d['y'] as num?)?.toInt();
@@ -133,6 +164,21 @@ class CarteCollection {
   Map<String, Object?> versJson() => {'a': album, 'r': rarete, 'd': d};
   static CarteCollection depuisJson(Map<String, Object?> j) =>
       CarteCollection(Map<String, Object?>.from(j['d'] as Map), j['a'] as String, (j['r'] as num).toInt());
+}
+
+/// Adresse directe d'un fichier Wikimedia Commons réduit à [largeur] pixels. Commons range ses fichiers selon le MD5 de
+/// leur nom et n'accepte que certaines largeurs (330, 500, 960…). Sans redirection : plus rapide, et lisible par le site.
+String adresseCommons(String fichier, int largeur) {
+  var nom = fichier.trim().replaceAll(' ', '_');
+  if (nom.isNotEmpty) nom = nom[0].toUpperCase() + nom.substring(1);
+  final h = md5.convert(utf8.encode(nom)).toString();
+  final n = Uri.encodeComponent(nom), ext = nom.split('.').last.toLowerCase();
+  final fin = switch (ext) {
+    'svg' => '${largeur}px-$n.png',
+    'tif' || 'tiff' => 'lossy-page1-${largeur}px-$n.jpg',
+    _ => '${largeur}px-$n',
+  };
+  return 'https://upload.wikimedia.org/wikipedia/commons/thumb/${h[0]}/${h.substring(0, 2)}/$n/$fin';
 }
 
 String _majuscule(String s) => s.isEmpty ? s : s[0].toUpperCase() + s.substring(1);
