@@ -327,3 +327,27 @@ de l'appli, en gardant ou non le tableau. Planches 147 à 149 du canevas (2 écr
 6. Duel des chiffres : objets Wikidata avec masse, taille, âge, vitesse ; deck de 5 cartes contre Nova.
 Tout est gratuit (services publics appelés depuis le téléphone, licences libres, source écrite sur la carte).
 Mon conseil : un seul jeu « Cartes NovaSTEM » qui mélange, le tableau comme premier album, le duel pour jouer, la carte du jour pour revenir.
+
+## Le million de cartes à collectionner (21/12, 0 h 30 → 1 h 15, demande de Maxime)
+
+- Choix de Maxime : idée « grandes découvertes » élargie à **1 million de cartes**, 5 albums (découvertes 50 000,
+  savants 100 000, vivant 700 000, ciel 100 000, Terre et matière 50 000) et **10 raretés** à la courbe de WikiMasters
+  (planche 152 : Commune 754 429 … Légendaire 584, chance de tirage = part des cartes). Dans chaque album, les plus
+  célèbres (nombre de Wikipédias, observations iNaturalist) sont les plus rares.
+- Animations d'ouverture exponentielles (0,45 s × 1,35^rareté, étincelles doublées) et cartes stylées :
+  https://claude.ai/artifact/VQ7GGVKNBN8q9BM7jApURk (copie `fidelisation/cartes-a-collectionner/animations-10-raretes.html`
+  dans les fichiers du projet).
+- **Robot gratuit** `.github/scripts/cartes_robot.py` + workflow « Fabriquer les cartes » (`.github/workflows/cartes.yml`) :
+  QLever/Wikidata + API iNaturalist, sans IA ni compte. Lancement : pousser une branche `cartes/…`
+  (`cartes/essai` = petit essai → Release `cartes-essai` ; `cartes/complet` → Release `cartes`). Résultat : morceaux
+  `{album}-{rareté}-{k}.json.gz` de 2 000 cartes + `index.json` + statistiques dans les notes de la Release.
+- **Résumés** : pas stockés. L'appli lira le début de l'article Wikipédia dans la langue de la personne à l'ouverture
+  de la carte (≈ 1 carte sur 3 en a un), sinon une phrase fabriquée avec les données (description Wikidata, année…).
+- **Images** : Commons (Wikidata P18) et iNaturalist, licences libres seulement (CC0, CC BY, CC BY-SA ; pas de « NC »
+  car l'appli a des pubs), crédit affiché. Sans photo libre : illustration dessinée par l'appli.
+- Essai du 21/12 : 10 316 cartes OK. Corrigé : « universitaire » retiré des savants (Obama, Jésus sortaient), lieux retirés
+  des découvertes (Europe). Vrai million lancé le 21/12 vers 1 h 15. Wikidata : découvertes 96 366, savants 261 264,
+  ciel 142 461, **matière seulement 631** (Wikidata a changé sa façon de ranger les composés : à élargir aux minéraux et
+  aux « types d'entité chimique » au prochain passage ; le vivant comble en attendant).
+- Reste à faire : écrans de l'appli (albums, pochettes mélangées, animations, résumé et image à la demande, séries, frise),
+  puis vérification et compilation quand Maxime dira « compile ».
