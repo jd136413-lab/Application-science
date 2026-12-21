@@ -146,9 +146,6 @@ class CarteCollection {
     return f == null ? null : 'https://commons.wikimedia.org/wiki/Special:FilePath/${Uri.encodeComponent(f)}?width=500';
   }
 
-  /// La même image en plus petit (grilles) : moins de données, défilement plus rapide.
-  String? get vignette => image?.replaceFirst(RegExp(r'width=640$'), 'width=330').replaceFirst('/large.', '/medium.');
-
   /// Crédit de la photo (iNaturalist) ; pour Commons, l'auteur est sur la page du fichier.
   String? get credit {
     final vraie = (d['img'] as String? ?? '').isNotEmpty;
