@@ -24,6 +24,20 @@
   par Maxime, seulement s'il le souhaite** : la carte allemande reste bloquée dans la table `upcoming_refus` ; pour
   la rendre, Supabase → **Table Editor** → `upcoming_refus` → ligne dont la raison commence par « doublon de « Fusées :
   le Japon teste » → **Delete** (sinon rien de grave : elle ne réapparaîtra pas).
+- **FAIT (21/12 matin) — nouveau** — **Carte À venir créée en double** : « Fusées : Starship tente son 16e vol après
+  une fuite » (Space.com) a été créée à côté de « Starship : la plus grande fusée du monde repart en test » (même vol,
+  même jour, 21/12 à 22h) ; le contrôle des doublons (Sonnet) a répondu « aucun doublon ». Garde-fou gratuit ajouté dans
+  `a_venir.py` (même type, même jour à un jour près, un nom du titre en commun : pas de nouvelle carte, la source est
+  ajoutée à la carte existante). Les deux cartes de ce matin restent jusqu'au vol de ce soir. **À décider par Maxime
+  (correction majeure, suppression)** : permettre au suivi qualité de retirer une carte À venir en double par une
+  entrée `{"table": "upcoming_events", "supprimer": "<id>"}` dans `corrections_texte.json` (une dizaine de lignes dans
+  `corriger_cartes.py`, gratuit). Recommandé : oui, seulement pour les doublons.
+- **nouveau (21/12 matin)** — **Phrase automatique « Le nombre de personnes ou d'échantillons étudiés n'est pas
+  précisé » fausse** (récurrent : phages le 19/12 soir, un seul patient ; rat-taupe ce matin, 72 animaux et « personnes »
+  pour des rongeurs). Corrigée en texte les deux fois. Elle est traduite une fois pour toutes dans l'appli : la changer
+  ou en ajouter une variante (« Le nombre d'animaux étudiés… ») demande une modification de l'appli (`app/`), donc
+  l'accord de Maxime. Idée gratuite sans toucher l'appli, à appliquer au 3e cas : ne pas ajouter cette phrase quand la
+  fiche est une étude animale ou parle d'« un patient ».
 - **nouveau (19/12 soir)** — **Sujet ancien présenté comme une nouvelle (3★)** : fiche cosmologie DES, tirée d'une
   reprise par Wired (19/12) d'un article de Quanta du 16/11 sur des résultats publiés en janvier et mai 2026. La fiche
   le dit (« parus en 2026 ») mais garde 3★. Cas isolé ce mois-ci ; à surveiller (idée gratuite si cela revient : alerte

@@ -1,5 +1,56 @@
 # Journal qualité (un passage par section, le plus récent en haut)
 
+## 21/12/2026 · matin (8h20)
+
+- Run 50750367566 (succès, 17 min) · **4 fiches** (2 Sciences : 120 lignes retrouvées de l'épopée d'Erra (Les
+  Numériques ; LMU Munich et université de Bagdad) 2★, rat-taupe nu qui respire par la peau (Techno-Science ;
+  Proceedings of the Royal Society B, 16/12) 2★ ; 2 Technologies : drone alimenté 12 h par un laser au sol (Tom's
+  Hardware ; SolaNika) 2★, satellite chinois Xiong'an No.1 qui teste appels et calcul IA en orbite (Pandaily) 1★),
+  0 ignorée, 0 doublon, 0 erreur · illisibles : 2 (hélicoptère d'un gramme, greffe de donneurs non apparentés) ·
+  À venir : **1 carte créée** (Starship vol 16 après la fuite du 20/12) **en double** de la carte Starship existante,
+  celle-ci déplacée au 21/12 à 22h (statut « reporté », alerte envoyée, à raison) ; Gilmour Eris : source trop pauvre ·
+  coût **0,0488 $** (normal). Budget de décembre : **2,33 $, cible de 2,30 $ dépassée** (arrêt de sécurité à 3,50 $,
+  loin ; rythme visé 1,51 $ ; déjà en propositions). 4 notifications. Image : **1 sur 4** (photo libre Wikimedia du
+  rat-taupe nu, domaine public, sur le sujet).
+- **Accès** : base et site toujours bloqués ; fiches et cartes lues dans une sauvegarde fraîche (workflow gratuit
+  « Sauvegarde de la base », run 50755386166) ; textes lus par l'agent dans le repo privé.
+- **Vérification sur les sources (priorité n° 1)** : 4 fiches sur 4 lues sur le texte de l'agent et **4 recoupées**
+  (rat-taupe : communiqué uOttawa + Smithsonian + EurekAlert ; Erra : Archaeology + Smithsonian ; satellite : ecns +
+  Xinhua du 19/08 ; drone : recoupement partiel, seul Tom's Hardware décrit le vol, SolaNika et son objectif de vol
+  longue durée confirmés par thebridge.jp et logi-today). Les 2 cartes Starship recoupées (Spaceflight Now, Cosmic
+  Herald, Outlook India). **37 corrections** écrites (31 sur les fiches, 6 sur les cartes), **37 appliquées sur 37**
+  (run 50756158415).
+- Corrections principales : **rat-taupe** : limite **fausse** ajoutée par le programme (« nombre de personnes ou
+  d'échantillons non précisé » : 72 animaux étudiés) remplacée par une vraie question ouverte (l'oxygène rejoint-il
+  le sang ?), équipe, revue et date ajoutées, nuance (en air pauvre en oxygène, la part de la peau baisse),
+  libellés de l'encadré clarifiés (6,5 % et 9,5 % sont bien les chiffres en air normal, vérifiés) ; **Erra** : titre
+  adouci (l'IA aide, les lignes viennent surtout de 4 grandes tablettes), Erra, Babylone (689 av. J.-C.) et le musée
+  national d'Irak présentés, « son conseiller » ambigu corrigé, limite chiffrée (11 lignes manquantes, 77 abîmées) ;
+  **satellite** : China Mobile et l'Académie chinoise des sciences ajoutés, lancement du 19/08, jargon retiré (calcul
+  en périphérie, nom anglais), phrase de 41 mots coupée ; **drone** : SolaNika et « 12 heures » dans le chapô,
+  encadré « 30 invités » remplacé par la distance (100 à 150 m), 0,006° traduit (≈ 1 cm à 100 m), comparaison chiffrée
+  (une dizaine de mètres avant). **Starship (nouvelle carte)** : limite **fausse** (« météo pas favorable lundi ou
+  mardi » : SpaceX annonce l'inverse), reprise le 4 janvier après la pause des fêtes, calendrier des deux captures
+  (6,5 min et 22,5 h) ; **ancienne carte Starship** : limite dépassée (« date non confirmée ») remplacée.
+- Fiches (notées telles que publiées) : moyenne **7,19/10** (7,5 · 7,5 · 7,25 · 6,5), contre 5,88 hier soir ; moyenne
+  glissante sur 6 passages : **6,66** (Exactitude 2,03 · Clarté 1,19 · Questions 1,19 · Chiffres 0,61 · Limites 0,50 ·
+  Économie 0,74 · Titre 0,39). Meilleures : drone et Erra (7,5). Moins bonne : satellite (6,5, jargon). Carte
+  Starship : 6,75.
+- Défauts : **carte À venir en double** (Starship : même vol, même jour, deux cartes ; le contrôle des doublons par
+  Sonnet a répondu « aucun doublon ») ; **limite « nombre de personnes non précisé » fausse** (récurrent : phages le
+  19/12 soir, rat-taupe ce matin, 2 passages sur les 4 derniers) ; personnages et lieux jamais présentés (Erra) ;
+  jargon (satellite, drone) ; titre plus fort que la source (Erra). Aucune erreur de chiffre. Titres clairs.
+  Étoiles 2, 2, 2, 1 (cohérentes).
+- **Équilibre** : 2 Sciences, 2 Technologies (+). Sujets laissés (2★) : premières étoiles vues par Webb, milliers
+  d'exoplanètes candidates, ondes gravitationnelles, DeepSeek sur une puce AMD, batterie « nouille » comestible.
+- Effet des corrections précédentes : badge « En vente » (20/12 soir) : aucun badge « En vente » ce matin, 4 badges
+  justes (+, 1er passage) ; sujet ancien : aucun ce matin (=).
+- Taille des consignes : inchangée (21 023 · 3 364 · 4 472 · 1 215 car.) ; croissance nette 0.
+- Fait : 37 corrections de texte ; **1 correction du programme** (`a_venir.py` : une nouvelle carte du même type, au
+  jour près et portant un nom du titre d'une carte existante n'est plus créée ; sa source est ajoutée à la carte
+  existante) ; propositions à jour. Les deux cartes Starship restent jusqu'au vol (aucun outil gratuit pour retirer
+  une carte À venir ; elles passent ce soir).
+
 ## 20/12/2026 · soir (18h20)
 
 - Run 50655960197 (succès, 13 min) · **2 fiches** (1 Sciences : pastille FOOD qui repère un aliment qui s'abîme
