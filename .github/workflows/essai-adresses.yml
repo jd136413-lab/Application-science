@@ -1,28 +1,10 @@
-# Essai ponctuel (21/12/2026) : quelles adresses d'images et de textes un navigateur a-t-il le droit de lire depuis le site ?
 name: Essai des adresses
 on: { push: { branches: ["verif/adresses"] } }
 permissions: { contents: read }
 jobs:
   essai:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
-      - run: |
-          t() { echo "== $1"; curl -sL -m 30 -o /tmp/o -D - -A "NovaSTEM-site-essai/1.0" -H "Origin: https://jd136413-lab.github.io" "$1" | grep -iE "^HTTP|^access-control-allow-origin|^content-type|^location|^content-length"; stat -c "%s octets" /tmp/o; }
-          F="Albert%20Einstein%20Head.jpg"
-          t "https://commons.wikimedia.org/wiki/Special:FilePath/$F?width=640"
-          t "https://commons.wikimedia.org/wiki/Special:FilePath/$F?width=500"
-          t "https://commons.wikimedia.org/w/thumb.php?f=Albert_Einstein_Head.jpg&w=500"
-          for w in 330 500 640 960 9000; do t "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Albert_Einstein_Head.jpg/${w}px-Albert_Einstein_Head.jpg"; done
-          t "https://commons.wikimedia.org/w/api.php?action=query&titles=File:Albert_Einstein_Head.jpg&prop=imageinfo&iiprop=url&iiurlwidth=500&format=json&origin=*"
-          t "https://fr.wikipedia.org/api/rest_v1/page/summary/Albert_Einstein"
-          t "https://inaturalist-open-data.s3.amazonaws.com/photos/254296700/large.jpg"
-          t "https://github.com/jd136413-lab/Application-science/releases/download/cartes/index.json"
-          t "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS/P/SDSS9/color&ra=202.4696&dec=47.1952&fov=0.2&width=480&height=640&projection=TAN&format=jpg"
-          t "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS/P/2MASS/color&ra=83.82&dec=-5.39&fov=0.35&width=480&height=640&projection=TAN&format=jpg"
-          curl -s "https://api.gbif.org/v1/occurrence/search?mediaType=StillImage&license=CC0_1_0&basisOfRecord=PRESERVED_SPECIMEN&limit=1" -o g.json
-          python3 - <<'P' > u.txt
-          import json,hashlib
-          o=json.load(open('g.json'))['results'][0]; print('https://api.gbif.org/v1/image/cache/600x/occurrence/%s/media/%s'%(o['key'],hashlib.md5(o['media'][0]['identifier'].encode()).hexdigest()))
-          P
-          t "$(cat u.txt)"
+      - uses: actions/checkout@v5
+      - run: pip install -q mocpy astropy && python3 .github/scripts/sonde.py
