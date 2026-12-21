@@ -367,3 +367,17 @@ Mon conseil : un seul jeu « Cartes NovaSTEM » qui mélange, le tableau comme p
   Résultat final (run 50808666646) : 1 000 000 cartes, raretés exactes (584 Légendaires … 754 429 Communes) ;
   matière 40 098, ciel 146 369, savants 130 642, découvertes 11 713, vivant 671 178 ; les cartes portent `lu`
   (lectures/an), `gw` (grandes Wikipédias sur 20), `wk` (Wikipédias), `obs` (observations).
+
+## Onglet Collection (21/12, 16 h 40, demande de Maxime : « commence et inspire-toi de WikiMasters avec un onglet collection »)
+
+- Maquettes : planche 153 (onglet Collection : compteur, pochettes, vitrine, 6 albums dont les 118 éléments, album,
+  fiche avec résumé Wikipédia, recherche, mes raretés) et 154 (pochettes toutes les 3 h, 4 max ; on retourne les
+  5 cartes, la plus rare en dernier ; animation par rareté ; doubles → poussière d'étoile → fabriquer une carte
+  nouvelle ; vitrine partagée en image). En attente de l'accord de Maxime sur 6 choix (recos dans la planche).
+- Pris de WikiMasters : pochettes de 5 qui s'accumulent, album, favoris/vitrine, doubles. Pas repris : échanges,
+  enchères, guildes, abonnement (pas de compte, tout gratuit).
+- Code commencé (branche, [skip ci]) : `lib/fidelite/cartes/collection.dart` (logique pure, testée dans
+  `test/cartes_collection_test.dart`) et `cartes_reseau.dart` (index + morceaux .json.gz de la Release « cartes »
+  mis en cache 60 jours, collection dans un fichier sur le téléphone, résumé Wikipédia dans la langue).
+  Version web : la Release GitHub n'autorise pas la lecture depuis un site (CORS) → collection Android seulement
+  pour l'instant.

@@ -34,6 +34,9 @@ dependencies:
   google_mobile_ads: any
   in_app_purchase: any
   home_widget: ^0.10.0           # widgets de l'écran d'accueil Android (19/12/2026)
+  # Cartes à collectionner (21/12/2026) : morceaux .json.gz de la Release « cartes » et résumés Wikipédia
+  http: any
+  archive: any
 
 flutter:
   uses-material-design: true

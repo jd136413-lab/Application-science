@@ -78,3 +78,4 @@ après chaque changement important.**
 - 21/12 (0h30-1h15) — Choix du million de cartes (5 albums, 10 raretés façon WikiMasters, planche 152), démo des animations, robot gratuit « Fabriquer les cartes » écrit, essai réussi (10 316 cartes), vrai million lancé sur GitHub.
 - 21/12 (8h50) — Le million de cartes est fabriqué (Release « cartes », 1 000 000 cartes, ≈ 40 % avec photo libre, ≈ 51 % avec article Wikipédia). Prochaine étape : écrans de l'appli.
 - 21/12 (16h15) — Raretés des cartes vérifiées et refaites selon la célébrité réelle (lectures Wikipédia, QRank) sur tout le million ; intrus (présidents, patrons, drogues) retirés.
+- 21/12 (16h40) — Maquettes 153-154 de l'onglet Collection (inspiré de WikiMasters) ; logique des cartes et téléchargement codés sur la branche.
