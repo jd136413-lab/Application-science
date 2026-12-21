@@ -85,3 +85,8 @@ après chaque changement important.**
 - 21/12/2026 (17h50) — Demande de Maxime : tableau périodique = 6e catégorie de cartes « Méga spéciale » (ancien système retiré, départ à zéro), fiche sans vitrine ni « grandes Wikipédias », noms et résumés dans la langue, robot gratuit « enrichir » (plus de photos) lancé, doc de titres d'infos proposée.
 - 21/12/2026 (18h50) — Maxime choisit « Supernova » (ex-Méga spéciale) et les infos de chaque carte ; codé [skip ci] (infos_cartes.dart, « À savoir », « En bref » = toute l'intro Wikipédia) ; robot « infos » (branche cartes/infos) lancé, en attente du robot des images.
 - 21/12/2026 (21h45) — « compile » : version 1.0.88 (cartes Supernova, infos choisies, « À savoir ») envoyée en test interne Google Play ; 1er essai raté sur un téléchargement coupé du NDK, relancé sans changer le code.
+- 21/12/2026 (22h30) — Demandes de Maxime : catalogue « Toutes les cartes », bouton « Voir ma collection » réparé, pubs dans Jouer, infos des fiches alignées (maquette A/B/C), vocabulaire plus difficile ; codé [skip ci], pas compilé.
+- 21/12/2026 (22h20) — Maxime choisit l'alignement B des infos et garde ses blocs AdMob actuels pour les jeux ; 10 maquettes de l'écran Jouer (collection en premier) envoyées.
+- 21/12/2026 (22h40) — Maxime choisit la maquette 9 de l'écran Jouer ; codée [skip ci] : collection en premier, un seul gros bouton, bonus pour les 3 jeux finis.
+- 21/12/2026 (22h35) — Rythme des pochettes conseillé et codé [skip ci] : une toutes les 6 h, 3 en attente, 3 de bienvenue.
+- 21/12/2026 (22h30) — « compile » : écran Jouer n° 9, catalogue, pubs dans Jouer, vocabulaire plus difficile, infos en colonnes, pochettes toutes les 6 h.

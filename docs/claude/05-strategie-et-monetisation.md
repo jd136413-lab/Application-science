@@ -36,6 +36,8 @@ Reddit/Hacker News, viser d'autres pays en anglais.
 - AdMob, **scénario D** (03/11) et **format B** (08/11) : un bloc sur l'accueil, 1 annonce toutes les 8 avancées dans
   les listes (jamais en 1re position), bandeau en bas d'une avancée ou d'un événement ouvert. Jamais dans « À la une »,
   notifications, Favoris, Vocabulaire, Réglages. Annonces « tout public », catégories sensibles bloquées.
+- **Jouer** (21/12, demande de Maxime) : un bloc dans l'onglet, un en bas de Collection, un petit bloc à la fin des
+  résultats des jeux, bandeau en bas des fiches de cartes ; jamais pendant une question ou l'ouverture d'une pochette.
 - Achat unique **« Retirer les annonces »** (~3,99 €) ; « membres fondateurs » (testeurs d'avant les pubs) sans pub.
 - Écran de chargement des pubs au démarrage (6 s au plus).
 

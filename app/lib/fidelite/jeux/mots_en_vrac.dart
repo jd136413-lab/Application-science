@@ -7,7 +7,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../etat.dart';
+import '../../fils.dart' show filsAvancees;
 import '../../langues.dart';
+import '../../pubs.dart';
 import '../../texte_article.dart';
 import '../../vocabulaire.dart';
 import '../../reglages.dart';
@@ -41,7 +43,8 @@ class EcranMotsEnVrac extends StatefulWidget {
 class _EcranMotsEnVracState extends State<EcranMotsEnVrac> {
   List<QuestionMot> _questions = const [];
   final List<bool> _reponses = [];
-  int? _choix; // réponse touchée pour la question en cours
+  int? _choix; // réponse touchée pour la question en cours (-1 : mot écrit faux)
+  String? _texteEcrit;
   int _suite = 0;
   ResultatPartie? _fin;
 
@@ -56,12 +59,28 @@ class _EcranMotsEnVracState extends State<EcranMotsEnVrac> {
   }
 
   void _nouvellePartie() => setState(() {
-        _questions = motsEnVrac.nouvellePartie(etat.vocabulaire);
+        _questions = motsEnVrac.nouvellePartie(etat.vocabulaire, reserve: _motsDesFiches(), langue: etat.langue);
         _reponses.clear();
         _choix = null;
+        _texteEcrit = null;
         _suite = 0;
         _fin = null;
       });
+
+  /// Mots expliqués dans toutes les fiches du fil gardé sur le téléphone : de meilleures mauvaises réponses.
+  List<MotAppris> _motsDesFiches() => [
+        for (final fil in filsAvancees.fils.values)
+          for (final a in fil)
+            for (final m in a.mots)
+              MotAppris(
+                  mot: m.mot,
+                  definition: m.definition,
+                  idAvancee: a.id,
+                  titreAvancee: a.titre,
+                  famille: a.famille,
+                  appris: a.publieLe,
+                  statut: 'nouveau'),
+      ];
 
   int get _i => _reponses.length;
 
@@ -75,11 +94,20 @@ class _EcranMotsEnVracState extends State<EcranMotsEnVrac> {
     });
   }
 
+  /// Mot écrit au clavier ([texte] null : « Je ne sais pas »).
+  void _ecrire(String? texte) {
+    final q = _questions[_i];
+    _texteEcrit = texte?.trim();
+    FocusScope.of(context).unfocus();
+    _repondre(texte != null && motEcritJuste(texte, q.aEcrire!) ? q.bonne : -1);
+  }
+
   void _suivante() {
     final juste = _choix == _questions[_i].bonne;
     setState(() {
       _reponses.add(juste);
       _choix = null;
+      _texteEcrit = null;
       if (_reponses.length == _questions.length) _fin = motsEnVrac.terminer(_questions, _reponses);
     });
   }
@@ -137,7 +165,10 @@ class _EcranMotsEnVracState extends State<EcranMotsEnVrac> {
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             Row(children: [
               Expanded(
-                child: SurTitre(q.depuisDefinition ? tr('Quel mot correspond ?') : tr('Que veut dire ce mot ?'),
+                child: SurTitre(
+                    q.aEcrire != null
+                        ? tr('Écris le mot')
+                        : (q.depuisDefinition ? tr('Quel mot correspond ?') : tr('Que veut dire ce mot ?')),
                     couleur: violetMots),
               ),
               Text('${_i + 1}/${_questions.length}',
@@ -145,21 +176,24 @@ class _EcranMotsEnVracState extends State<EcranMotsEnVrac> {
             ]),
             const SizedBox(height: 12),
             if (q.depuisDefinition)
-              TexteArticle(definitionSansMot(q.mot),
+              TexteArticle(definitionSansMot(q.mot, famille: etat.langue == 'fr'),
                   style: police(policeTexte, taille: 18, graisse: FontWeight.w600, couleur: p.texte, hauteur: 1.45))
             else
               TexteArticle(q.mot.mot,
                   textAlign: TextAlign.center,
                   style: police(policeTitres, taille: 30, graisse: FontWeight.w800, couleur: p.texte, hauteur: 1.15)),
-            const SizedBox(height: 12),
-            LigneFamille(q.mot.famille),
+            // Le domaine aide à deviner : montré seulement après la réponse (21/12).
+            if (repondu) ...[const SizedBox(height: 12), LigneFamille(q.mot.famille)],
           ]),
         ),
         const SizedBox(height: 14),
-        for (var k = 0; k < q.choix.length; k++) ...[
+        if (q.aEcrire != null)
+          _MotAEcrire(
+              key: ValueKey('ecrire$_i'), mot: q.aEcrire!, juste: repondu ? juste : null, ecrit: _texteEcrit, onReponse: _ecrire)
+        else for (var k = 0; k < q.choix.length; k++) ...[
           _ChoixMot(
-            lettre: 'ABCD'[k],
-            texte: q.depuisDefinition ? q.choix[k].mot : definitionSansMot(q.choix[k]),
+            lettre: 'ABCDEF'[k],
+            texte: q.depuisDefinition ? q.choix[k].mot : definitionSansMot(q.choix[k], famille: etat.langue == 'fr'),
             grand: q.depuisDefinition,
             etat: !repondu
                 ? _EtatChoix.libre
@@ -326,6 +360,95 @@ class _ChoixMot extends StatelessWidget {
   }
 }
 
+/// Mot à écrire soi-même : première lettre et nombre de lettres pour aider, sans les propositions du clavier.
+class _MotAEcrire extends StatefulWidget {
+  final String mot;
+  final String? ecrit;
+
+  /// null : pas encore répondu.
+  final bool? juste;
+  final ValueChanged<String?> onReponse;
+  const _MotAEcrire({super.key, required this.mot, required this.juste, required this.ecrit, required this.onReponse});
+
+  @override
+  State<_MotAEcrire> createState() => _MotAEcrireState();
+}
+
+class _MotAEcrireState extends State<_MotAEcrire> {
+  final TextEditingController _saisie = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    _saisie.addListener(() => setState(() {}));
+  }
+
+  @override
+  void dispose() {
+    _saisie.dispose();
+    super.dispose();
+  }
+
+  void _valider() {
+    if (motSimple(_saisie.text).isNotEmpty) widget.onReponse(_saisie.text);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final p = palette(context);
+    if (widget.juste != null) {
+      final ecrit = widget.ecrit;
+      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        if (widget.juste == false && ecrit != null && ecrit.isNotEmpty) ...[
+          _ChoixMot(lettre: '', texte: ecrit, grand: true, etat: _EtatChoix.faux),
+          const SizedBox(height: 10),
+        ],
+        _ChoixMot(lettre: '', texte: widget.mot, grand: true, etat: _EtatChoix.juste),
+        const SizedBox(height: 10),
+      ]);
+    }
+    final n = motSimple(widget.mot).length;
+    OutlineInputBorder bord(Color c, double l) =>
+        OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide(color: c, width: l));
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      Text(trv('Commence par « {a} » · {n} lettres', {'a': widget.mot.characters.first.toUpperCase(), 'n': '$n'}),
+          style: police(policeTexte, taille: 14, graisse: FontWeight.w700, couleur: p.texteDiscret)),
+      const SizedBox(height: 10),
+      TextField(
+        controller: _saisie,
+        autofocus: true,
+        autocorrect: false,
+        enableSuggestions: false,
+        maxLength: 40,
+        textInputAction: TextInputAction.done,
+        onSubmitted: (_) => _valider(),
+        style: police(policeTexte, taille: 18, graisse: FontWeight.w700, couleur: p.texte),
+        decoration: InputDecoration(
+          counterText: '',
+          filled: true,
+          fillColor: p.carte,
+          hintText: tr('Ta réponse'),
+          hintStyle: police(policeTexte, taille: 16, couleur: p.texteDiscret),
+          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+          enabledBorder: bord(p.bordure, 1.2),
+          focusedBorder: bord(violetMots, 2),
+        ),
+      ),
+      const SizedBox(height: 12),
+      BoutonJeu(
+          texte: tr('Valider'),
+          icone: Icons.check_rounded,
+          couleur: violetMots,
+          onPressed: motSimple(_saisie.text).isEmpty ? null : _valider),
+      const SizedBox(height: 4),
+      TextButton(
+        onPressed: () => widget.onReponse(null),
+        child: Text(tr('Je ne sais pas'), style: police(policeTexte, taille: 14, graisse: FontWeight.w700, couleur: p.texteDiscret)),
+      ),
+    ]);
+  }
+}
+
 /// Fin de partie : score, phrase, atomes gagnés, mots maîtrisés, détail des 5 mots, « Rejouer ».
 class _EcranFin extends StatelessWidget {
   final ResultatPartie resultat;
@@ -394,6 +517,7 @@ class _EcranFin extends StatelessWidget {
               ],
             ]),
           ),
+          const BlocPubJeux(petit: true, marge: EdgeInsets.only(top: 16, bottom: 4)), // loin du bouton « Terminer »
           const SizedBox(height: 12),
           CarteJeu(
             padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),

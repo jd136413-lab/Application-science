@@ -74,7 +74,10 @@ class _CoquilleState extends State<Coquille> {
   }
 
   void _versActualites() => setState(() => _onglet = 0);
-  void _versJouer() => setState(() => _ongletNom = 'jouer');
+  void _versJouer() {
+    preparerPubsJeux();
+    setState(() => _ongletNom = 'jouer');
+  }
 
   /// Bouton retour du téléphone : depuis Favoris ou Réglages, on revient au fil ;
   /// depuis le fil, on demande confirmation avant de quitter.
@@ -153,6 +156,7 @@ class _CoquilleState extends State<Coquille> {
           selectedIndex: _onglet,
           onDestinationSelected: (i) {
             if (i == 0 && _onglet == 0) demandeHautDuFil.value++; // déjà sur le fil : retour en haut
+            if (_noms[i] == 'jouer') preparerPubsJeux();
             setState(() => _onglet = i);
           },
           destinations: [

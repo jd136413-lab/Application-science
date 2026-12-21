@@ -52,7 +52,7 @@ class EtatCartes extends ChangeNotifier {
 
   Duration? get avantProchaine => col.avantProchaine(maintenant());
 
-  /// Une pochette en plus quand les deux jeux du jour sont joués (une fois par jour).
+  /// Une pochette en plus quand tous les jeux du jour sont finis (une fois par jour).
   void bonusJeuDuJour() {
     if (!_charge) return;
     final jour = cleJour(maintenant());

@@ -462,26 +462,26 @@ ko Google Play에서 NovaSTEM 받기
 id Unduh NovaSTEM di Google Play
 vi Tải NovaSTEM trên Google Play
 
-@ 4 pochettes au maximum en attente : ouvre-les !
-en 4 packs waiting at most: open them!
-es Máximo 4 sobres en espera: ¡ábrelos!
-pt No máximo 4 pacotes em espera: abra-os!
-de Höchstens 4 Päckchen warten: öffne sie!
-it Al massimo 4 bustine in attesa: aprile!
-nl Maximaal 4 pakjes wachten: open ze!
-pl Najwyżej 4 paczki czekają: otwórz je!
-ru Не больше 4 наборов в ожидании: открой их!
-uk Не більше 4 наборів в очікуванні: відкрий їх!
-tr En fazla 4 paket bekler: aç onları!
-ar 4 حزم كحد أقصى في الانتظار: افتحها!
-hi अधिकतम 4 पैक इंतज़ार में: खोलो!
-bn সর্বোচ্চ ৪টি প্যাক অপেক্ষায়: খুলে ফেলো!
-ur زیادہ سے زیادہ 4 پیک منتظر: کھولیں!
-zh 最多 4 包等待中：快打开！
-ja 待機できるのは最大4パック：開けよう！
-ko 최대 4팩까지 대기: 열어 보세요!
-id Maksimal 4 paket menunggu: buka!
-vi Tối đa 4 gói chờ: mở ngay!
+@ 3 pochettes au maximum en attente : ouvre-les !
+en 3 packs waiting at most: open them!
+es Máximo 3 sobres en espera: ¡ábrelos!
+pt No máximo 3 pacotes em espera: abra-os!
+de Höchstens 3 Päckchen warten: öffne sie!
+it Al massimo 3 bustine in attesa: aprile!
+nl Maximaal 3 pakjes wachten: open ze!
+pl Najwyżej 3 paczki czekają: otwórz je!
+ru Не больше 3 наборов в ожидании: открой их!
+uk Не більше 3 наборів в очікуванні: відкрий їх!
+tr En fazla 3 paket bekler: aç onları!
+ar 3 حزم كحد أقصى في الانتظار: افتحها!
+hi अधिकतम 3 पैक इंतज़ार में: खोलो!
+bn সর্বোচ্চ ৩টি প্যাক অপেক্ষায়: খুলে ফেলো!
+ur زیادہ سے زیادہ 3 پیک منتظر: کھولیں!
+zh 最多 3 包等待中：快打开！
+ja 待機できるのは最大3パック：開けよう！
+ko 최대 3팩까지 대기: 열어 보세요!
+id Maksimal 3 paket menunggu: buka!
+vi Tối đa 3 gói chờ: mở ngay!
 
 @ La suivante dans {temps}
 en Next one in {temps}
@@ -1197,26 +1197,26 @@ ko 카드 5장
 id 5 KARTU
 vi 5 THẺ
 
-@ Une nouvelle pochette toutes les 3 heures (4 au maximum en attente), et une en bonus quand tu as joué aux jeux du jour.
-en A new pack every 3 hours (4 waiting at most), plus a bonus one when you've played the daily games.
-es Un sobre nuevo cada 3 horas (máximo 4 en espera), y uno extra cuando juegas los juegos del día.
-pt Um pacote novo a cada 3 horas (no máximo 4 em espera), e um bônus quando você joga os jogos do dia.
-de Alle 3 Stunden ein neues Päckchen (höchstens 4 warten), plus eines als Bonus nach den Tagesspielen.
-it Una bustina nuova ogni 3 ore (al massimo 4 in attesa), più una bonus quando hai giocato ai giochi del giorno.
-nl Elke 3 uur een nieuw pakje (maximaal 4 wachten), plus een bonus als je de spellen van de dag hebt gespeeld.
-pl Nowa paczka co 3 godziny (najwyżej 4 czekają) i jedna w bonusie po grach dnia.
-ru Новый набор каждые 3 часа (не больше 4 в ожидании) и ещё один в подарок за игры дня.
-uk Новий набір щотри години (не більше 4 в очікуванні) і ще один у подарунок за ігри дня.
-tr Her 3 saatte yeni bir paket (en fazla 4 bekler), günün oyunlarını oynayınca bir bonus paket.
-ar حزمة جديدة كل 3 ساعات (4 كحد أقصى في الانتظار)، وحزمة إضافية عند لعب ألعاب اليوم.
-hi हर 3 घंटे में नया पैक (अधिकतम 4 इंतज़ार में), और आज के खेल खेलने पर एक बोनस।
-bn প্রতি ৩ ঘণ্টায় নতুন প্যাক (সর্বোচ্চ ৪টি অপেক্ষায়), আর দিনের খেলা খেললে একটি বোনাস।
-ur ہر 3 گھنٹے بعد نیا پیک (زیادہ سے زیادہ 4 منتظر)، اور آج کے کھیل کھیلنے پر ایک بونس۔
-zh 每 3 小时一个新卡包（最多 4 个等待），玩过每日游戏再送一包。
-ja 3時間ごとに新しいパック（最大4つまで待機）、今日のゲームを遊ぶとボーナスでもう1つ。
-ko 3시간마다 새 팩(최대 4개 대기), 오늘의 게임을 하면 보너스 팩 1개.
-id Paket baru setiap 3 jam (maksimal 4 menunggu), plus satu bonus setelah main game harian.
-vi Gói mới mỗi 3 giờ (tối đa 4 gói chờ), thêm một gói thưởng khi chơi trò chơi trong ngày.
+@ Une nouvelle pochette toutes les 6 heures (3 au maximum en attente), et une en bonus quand tu as joué aux jeux du jour.
+en A new pack every 6 hours (3 waiting at most), plus a bonus one when you've played the daily games.
+es Un sobre nuevo cada 6 horas (máximo 3 en espera), y uno extra cuando juegas los juegos del día.
+pt Um pacote novo a cada 6 horas (no máximo 3 em espera), e um bônus quando você joga os jogos do dia.
+de Alle 6 Stunden ein neues Päckchen (höchstens 3 warten), plus eines als Bonus nach den Tagesspielen.
+it Una bustina nuova ogni 6 ore (al massimo 3 in attesa), più una bonus quando hai giocato ai giochi del giorno.
+nl Elke 6 uur een nieuw pakje (maximaal 3 wachten), plus een bonus als je de spellen van de dag hebt gespeeld.
+pl Nowa paczka co 6 godzin (najwyżej 3 czekają) i jedna w bonusie po grach dnia.
+ru Новый набор каждые 6 часов (не больше 3 в ожидании) и ещё один в подарок за игры дня.
+uk Новий набір щошість годин (не більше 3 в очікуванні) і ще один у подарунок за ігри дня.
+tr Her 6 saatte yeni bir paket (en fazla 3 bekler), günün oyunlarını oynayınca bir bonus paket.
+ar حزمة جديدة كل 6 ساعات (3 كحد أقصى في الانتظار)، وحزمة إضافية عند لعب ألعاب اليوم.
+hi हर 6 घंटे में नया पैक (अधिकतम 3 इंतज़ार में), और आज के खेल खेलने पर एक बोनस।
+bn প্রতি ৬ ঘণ্টায় নতুন প্যাক (সর্বোচ্চ ৩টি অপেক্ষায়), আর দিনের খেলা খেললে একটি বোনাস।
+ur ہر 6 گھنٹے بعد نیا پیک (زیادہ سے زیادہ 3 منتظر)، اور آج کے کھیل کھیلنے پر ایک بونس۔
+zh 每 6 小时一个新卡包（最多 3 个等待），玩过每日游戏再送一包。
+ja 6時間ごとに新しいパック（最大3つまで待機）、今日のゲームを遊ぶとボーナスでもう1つ。
+ko 6시간마다 새 팩(최대 3개 대기), 오늘의 게임을 하면 보너스 팩 1개.
+id Paket baru setiap 6 jam (maksimal 3 menunggu), plus satu bonus setelah main game harian.
+vi Gói mới mỗi 6 giờ (tối đa 3 gói chờ), thêm một gói thưởng khi chơi trò chơi trong ngày.
 
 @ Une nouvelle carte !
 en A new card!
@@ -1511,27 +1511,6 @@ ja 接続なし：少ししてから再試行してね。
 ko 연결 없음: 잠시 후 다시 시도하세요.
 id Tidak ada koneksi: coba lagi sebentar.
 vi Không có mạng: thử lại sau nhé.
-
-@ Joue aux deux jeux du jour : une pochette de cartes en plus !
-en Play both daily games: get an extra card pack!
-es Juega a los dos juegos del día: ¡un sobre de cartas extra!
-pt Jogue os dois jogos do dia: um pacote de cartas a mais!
-de Spiele beide Tagesspiele: ein Kartenpäckchen extra!
-it Gioca ai due giochi del giorno: una bustina di carte in più!
-nl Speel beide spellen van de dag: een extra kaartenpakje!
-pl Zagraj w obie gry dnia: dodatkowa paczka kart!
-ru Сыграй в обе игры дня: дополнительный набор карточек!
-uk Зіграй в обидві ігри дня: додатковий набір карток!
-tr Günün iki oyununu oyna: ekstra kart paketi!
-ar العب لعبتي اليوم: حزمة بطاقات إضافية!
-hi आज के दोनों खेल खेलें: एक अतिरिक्त कार्ड पैक!
-bn দিনের দুটো খেলাই খেলো: একটি বাড়তি কার্ড প্যাক!
-ur آج کے دونوں کھیل کھیلیں: ایک اضافی کارڈ پیک!
-zh 玩两个每日游戏：多得一包卡！
-ja 今日のゲームを2つ遊ぶと、カードパックがもう1つ！
-ko 오늘의 게임 두 개를 하면 카드 팩 하나 더!
-id Mainkan dua game harian: dapat paket kartu ekstra!
-vi Chơi cả hai trò chơi trong ngày: thêm một gói thẻ!
 
 @ Commune
 en Common

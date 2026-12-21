@@ -35,14 +35,15 @@ void main() {
     expect(questionsPourMots(300), 5);
   });
 
-  test('une partie à 50 mots : 5 questions, 4 choix dont le bon, mots différents, sens alternés', () {
+  test('une partie à 50 mots : 5 questions, 6 mots ou 4 définitions dont la bonne réponse, sens alternés', () {
     final mots = [for (var i = 0; i < 50; i++) mot('mot$i', famille: i.isEven ? 'space' : 'health')];
     final q = preparerPartie(mots, {}, 0, Random(3));
     expect(q.length, 5);
     expect(q.map((x) => x.mot.mot).toSet().length, 5);
     for (final x in q) {
-      expect(x.choix.length, 4);
-      expect(x.choix.toSet().length, 4);
+      expect(x.choix.length, x.depuisDefinition ? 6 : 4);
+      expect(x.choix.toSet().length, x.choix.length);
+      expect(x.aEcrire, isNull); // première partie : rien à écrire
       expect(x.bonne, greaterThanOrEqualTo(0));
     }
     expect(q[0].depuisDefinition, true);
@@ -128,6 +129,61 @@ void main() {
     // Un mot maîtrisé passe après les autres.
     q = m.nouvellePartie(mots, hasard: Random(7));
     expect(q.map((x) => x.mot).contains(rate), false);
+  });
+
+  test('mauvaises réponses : les plus proches d’abord, aussi parmi les mots des autres fiches', () {
+    MotAppris d(String m, String def, String f) => MotAppris(
+        mot: m, definition: def, idAvancee: 'a', titreAvancee: 'F', famille: f, appris: DateTime(2026), statut: 'nouveau');
+    final miens = [
+      d('Enzyme', 'Protéine qui accélère une réaction chimique dans la cellule.', 'health'),
+      for (var i = 0; i < 8; i++) d('Astre$i', 'Objet lointain numéro $i du ciel profond.', 'space'),
+    ];
+    final reserve = [
+      d('Kinase', 'Protéine qui accroche un phosphate dans la cellule.', 'health'),
+      d('Anticorps', 'Protéine qui reconnaît un intrus dans la cellule.', 'health'),
+      d('Récepteur', 'Protéine qui capte un signal de la cellule.', 'health'),
+      d('Enzymes', 'Pluriel : les deux mots seraient justes.', 'health'),
+    ];
+    var vues = 0;
+    for (var k = 0; k < 40; k++) {
+      for (final q in preparerPartie(miens, {}, 0, Random(k), reserve: reserve)) {
+        if (q.mot.mot != 'Enzyme') continue;
+        vues++;
+        expect(q.choix.map((x) => x.mot).contains('Enzymes'), false);
+        expect(q.choix.map((x) => x.mot), containsAll(['Enzyme', 'Kinase', 'Anticorps', 'Récepteur']));
+      }
+    }
+    expect(vues, greaterThan(0));
+  });
+
+  test('mot à écrire : à tour de rôle, et toujours pour passer « maîtrisé »', () {
+    final mots = [for (var i = 0; i < 50; i++) mot('mot$i')];
+    expect(preparerPartie(mots, {}, 1, Random(3)).where((q) => q.aEcrire != null).length, 2);
+    final suivi = {for (final m in mots) m.mot: SuiviMot(suite: 2, vu: 2, dernier: 0)};
+    expect(preparerPartie(mots, suivi, 9, Random(3)).every((q) => q.aEcrire != null), true);
+    // Autre langue : le mot traduit, ou un choix s'il n'est pas encore traduit.
+    expect(preparerPartie(mots, suivi, 9, Random(3), langue: 'en').every((q) => q.aEcrire == null), true);
+    expect(motAEcrire(mot('Atome').avecTraduction('en', 'Atom'), 'en'), 'Atom');
+    expect(motAEcrire(mot('Microscope à effet tunnel'), 'fr'), isNull);
+  });
+
+  test('mot écrit : accents, majuscules et petites fautes acceptés', () {
+    expect(motEcritJuste(' photosynthese', 'Photosynthèse'), true);
+    expect(motEcritJuste('fotosynthese', 'Photosynthèse'), true);
+    expect(motEcritJuste('arn-messager', 'ARN messager'), true);
+    expect(motEcritJuste('neruone', 'Neurone'), true);
+    expect(motEcritJuste('atone', 'Atome'), false);
+    expect(motEcritJuste('proton', 'Neurone'), false);
+    expect(motEcritJuste('', 'Atome'), false);
+  });
+
+  test('mots de la même famille cachés dans la définition', () {
+    MotAppris d(String m, String def) => MotAppris(
+        mot: m, definition: def, idAvancee: 'a', titreAvancee: 'F', famille: 'space', appris: DateTime(2026), statut: 'nouveau');
+    expect(definitionSansMot(d('Exoplanète', 'Planète qui tourne autour d’une autre étoile.')), '… qui tourne autour d’une autre étoile.');
+    expect(definitionSansMot(d('Supraconducteur', 'Matière supraconductrice à froid.')), 'Matière … à froid.');
+    expect(definitionSansMot(d('Tectonique des plaques', 'Mouvement des plaques de la Terre.')), 'Mouvement des … de la Terre.');
+    expect(definitionSansMot(d('Qubit', 'Unité d’information quantique.')), 'Unité d’information quantique.');
   });
 
   test('sauvegarde aller-retour', () {

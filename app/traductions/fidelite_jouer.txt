@@ -2116,3 +2116,364 @@ ja 明日：1 語
 ko 내일: 단어 1개
 id Besok: 1 kata
 vi Ngày mai: 1 từ
+
+# Mots en vrac plus difficile : mot à écrire (21/12/2026, soir).
+
+@ Écris le mot
+en Write the word
+es Escribe la palabra
+pt Escreva a palavra
+de Schreib das Wort
+it Scrivi la parola
+nl Schrijf het woord
+pl Napisz słowo
+ru Напиши слово
+uk Напиши слово
+tr Kelimeyi yaz
+ar اكتب الكلمة
+hi शब्द लिखो
+bn শব্দটি লেখো
+ur لفظ لکھو
+zh 写出这个词
+ja 言葉を書こう
+ko 단어를 써 보세요
+id Tulis katanya
+vi Viết từ đó
+
+@ Commence par « {a} » · {n} lettres
+en Starts with “{a}” · {n} letters
+es Empieza por «{a}» · {n} letras
+pt Começa com “{a}” · {n} letras
+de Beginnt mit „{a}“ · {n} Buchstaben
+it Inizia con «{a}» · {n} lettere
+nl Begint met ‘{a}’ · {n} letters
+pl Zaczyna się na „{a}” · liter: {n}
+ru Начинается на «{a}» · букв: {n}
+uk Починається на «{a}» · літер: {n}
+tr “{a}” ile başlar · {n} harf
+ar تبدأ بـ «{a}» · عدد الحروف: {n}
+hi “{a}” से शुरू · {n} अक्षर
+bn “{a}” দিয়ে শুরু · {n}টি অক্ষর
+ur ”{a}“ سے شروع · {n} حروف
+zh 以“{a}”开头 · {n} 个字
+ja 「{a}」で始まる・{n}文字
+ko ‘{a}’(으)로 시작 · {n}글자
+id Diawali “{a}” · {n} huruf
+vi Bắt đầu bằng “{a}” · {n} chữ cái
+
+@ Ta réponse
+en Your answer
+es Tu respuesta
+pt Sua resposta
+de Deine Antwort
+it La tua risposta
+nl Jouw antwoord
+pl Twoja odpowiedź
+ru Твой ответ
+uk Твоя відповідь
+tr Cevabın
+ar إجابتك
+hi तुम्हारा जवाब
+bn তোমার উত্তর
+ur تمہارا جواب
+zh 你的答案
+ja あなたの答え
+ko 내 답
+id Jawabanmu
+vi Câu trả lời của bạn
+
+@ Je ne sais pas
+en I don’t know
+es No lo sé
+pt Não sei
+de Ich weiß es nicht
+it Non lo so
+nl Ik weet het niet
+pl Nie wiem
+ru Не знаю
+uk Не знаю
+tr Bilmiyorum
+ar لا أعرف
+hi मुझे नहीं पता
+bn আমি জানি না
+ur مجھے نہیں معلوم
+zh 不知道
+ja わからない
+ko 모르겠어요
+id Tidak tahu
+vi Tôi không biết
+
+# Écran Jouer « Un seul bouton » (maquette 9, 21/12/2026).
+
+@ Ta partie du jour
+en Your daily game
+es Tu partida del día
+pt Sua partida do dia
+de Deine Tagesrunde
+it La tua partita del giorno
+nl Je potje van vandaag
+pl Twoja gra dnia
+ru Твоя игра дня
+uk Твоя гра дня
+tr Bugünkü oyunun
+ar لعبتك اليوم
+hi तुम्हारा आज का खेल
+bn তোমার আজকের খেলা
+ur تمہارا آج کا کھیل
+zh 今日游戏
+ja 今日のゲーム
+ko 오늘의 게임
+id Permainanmu hari ini
+vi Lượt chơi hôm nay
+
+@ {a} sur {b}
+en {a} of {b}
+es {a} de {b}
+pt {a} de {b}
+de {a} von {b}
+it {a} su {b}
+nl {a} van {b}
+pl {a} z {b}
+ru {a} из {b}
+uk {a} з {b}
+tr {a}/{b}
+ar {a} من {b}
+hi {b} में से {a}
+bn {b}টির মধ্যে {a}টি
+ur {b} میں سے {a}
+zh {a}/{b}
+ja {a}/{b}
+ko {a}/{b}
+id {a} dari {b}
+vi {a}/{b}
+
+@ Commencer : {jeu}
+en Start: {jeu}
+es Empezar: {jeu}
+pt Começar: {jeu}
+de Starten: {jeu}
+it Inizia: {jeu}
+nl Start: {jeu}
+pl Zacznij: {jeu}
+ru Начать: {jeu}
+uk Почати: {jeu}
+tr Başla: {jeu}
+ar ابدأ: {jeu}
+hi शुरू करें: {jeu}
+bn শুরু করো: {jeu}
+ur شروع کریں: {jeu}
+zh 开始：{jeu}
+ja スタート：{jeu}
+ko 시작: {jeu}
+id Mulai: {jeu}
+vi Bắt đầu: {jeu}
+
+@ Continuer : {jeu}
+en Continue: {jeu}
+es Continuar: {jeu}
+pt Continuar: {jeu}
+de Weiter: {jeu}
+it Continua: {jeu}
+nl Verder: {jeu}
+pl Dalej: {jeu}
+ru Дальше: {jeu}
+uk Далі: {jeu}
+tr Devam: {jeu}
+ar تابع: {jeu}
+hi आगे बढ़ें: {jeu}
+bn চালিয়ে যাও: {jeu}
+ur جاری رکھیں: {jeu}
+zh 继续：{jeu}
+ja つづける：{jeu}
+ko 계속: {jeu}
+id Lanjut: {jeu}
+vi Tiếp tục: {jeu}
+
+@ Tous les jeux finis : une pochette en plus !
+en Finish every game: one extra pack!
+es Termina todos los juegos: ¡un sobre extra!
+pt Termine todos os jogos: um pacote extra!
+de Alle Spiele fertig: ein Päckchen extra!
+it Finisci tutti i giochi: una bustina in più!
+nl Alle spellen klaar: een extra pakje!
+pl Ukończ wszystkie gry: dodatkowa paczka!
+ru Пройди все игры: ещё один набор!
+uk Пройди всі ігри: ще один набір!
+tr Tüm oyunları bitir: bir paket daha!
+ar أكمل كل الألعاب: حزمة إضافية!
+hi सभी खेल पूरे करो: एक पैक और!
+bn সব খেলা শেষ করো: একটি বাড়তি প্যাক!
+ur تمام کھیل مکمل کریں: ایک اضافی پیک!
+zh 完成所有游戏：多得一个卡包！
+ja 全ゲームクリアでパックをもう1つ！
+ko 모든 게임 완료: 팩 하나 더!
+id Selesaikan semua permainan: satu paket tambahan!
+vi Xong mọi trò chơi: thêm một gói thẻ!
+
+@ Pochette bonus gagnée !
+en Bonus pack earned!
+es ¡Sobre extra conseguido!
+pt Pacote bônus ganho!
+de Bonus-Päckchen verdient!
+it Bustina bonus ottenuta!
+nl Bonuspakje verdiend!
+pl Paczka bonusowa zdobyta!
+ru Бонусный набор получен!
+uk Бонусний набір отримано!
+tr Bonus paket kazanıldı!
+ar ربحت الحزمة الإضافية!
+hi बोनस पैक मिल गया!
+bn বোনাস প্যাক পেয়েছ!
+ur بونس پیک مل گیا!
+zh 已获得奖励卡包！
+ja ボーナスパック獲得！
+ko 보너스 팩 획득!
+id Paket bonus didapat!
+vi Đã nhận gói thưởng!
+
+@ 1 000 000 de cartes à trouver
+en 1,000,000 cards to find
+es 1.000.000 de cartas por descubrir
+pt 1.000.000 de cartas para encontrar
+de 1.000.000 Karten zu entdecken
+it 1.000.000 di carte da trovare
+nl 1.000.000 kaarten te vinden
+pl 1 000 000 kart do znalezienia
+ru 1 000 000 карточек ждут тебя
+uk 1 000 000 карток чекають на тебе
+tr Bulunacak 1.000.000 kart
+ar 1,000,000 بطاقة لتكتشفها
+hi खोजने के लिए 10,00,000 कार्ड
+bn খুঁজে পাওয়ার মতো ১০,০০,০০০ কার্ড
+ur تلاش کے لیے 1,000,000 کارڈ
+zh 1,000,000 张卡片等你发现
+ja 見つけるカードは1,000,000枚
+ko 찾아낼 카드 1,000,000장
+id 1.000.000 kartu untuk ditemukan
+vi 1.000.000 thẻ đang chờ bạn
+
+@ 1 carte
+en 1 card
+es 1 carta
+pt 1 carta
+de 1 Karte
+it 1 carta
+nl 1 kaart
+pl 1 karta
+ru 1 карточка
+uk 1 картка
+tr 1 kart
+ar بطاقة واحدة
+hi 1 कार्ड
+bn ১টি কার্ড
+ur 1 کارڈ
+zh 1 张卡片
+ja 1枚
+ko 카드 1장
+id 1 kartu
+vi 1 thẻ
+
+@ {n} cartes
+en {n} cards
+es {n} cartas
+pt {n} cartas
+de {n} Karten
+it {n} carte
+nl {n} kaarten
+pl Karty: {n}
+ru Карточек: {n}
+uk Карток: {n}
+tr {n} kart
+ar البطاقات: {n}
+hi {n} कार्ड
+bn {n}টি কার্ড
+ur {n} کارڈ
+zh {n} 张卡片
+ja {n}枚
+ko 카드 {n}장
+id {n} kartu
+vi {n} thẻ
+
+@ {n} cartes · 1 légendaire
+en {n} cards · 1 legendary
+es {n} cartas · 1 legendaria
+pt {n} cartas · 1 lendária
+de {n} Karten · 1 legendäre
+it {n} carte · 1 leggendaria
+nl {n} kaarten · 1 legendarische
+pl Karty: {n} · legendarne: 1
+ru Карточек: {n} · легендарных: 1
+uk Карток: {n} · легендарних: 1
+tr {n} kart · 1 efsanevi
+ar البطاقات: {n} · الأسطورية: 1
+hi {n} कार्ड · 1 पौराणिक
+bn {n}টি কার্ড · ১টি কিংবদন্তি
+ur {n} کارڈ · 1 افسانوی
+zh {n} 张卡片 · 1 张传说
+ja {n}枚・レジェンド1枚
+ko 카드 {n}장 · 전설 1장
+id {n} kartu · 1 legendaris
+vi {n} thẻ · 1 huyền thoại
+
+@ {n} cartes · {l} légendaires
+en {n} cards · {l} legendary
+es {n} cartas · {l} legendarias
+pt {n} cartas · {l} lendárias
+de {n} Karten · {l} legendäre
+it {n} carte · {l} leggendarie
+nl {n} kaarten · {l} legendarische
+pl Karty: {n} · legendarne: {l}
+ru Карточек: {n} · легендарных: {l}
+uk Карток: {n} · легендарних: {l}
+tr {n} kart · {l} efsanevi
+ar البطاقات: {n} · الأسطورية: {l}
+hi {n} कार्ड · {l} पौराणिक
+bn {n}টি কার্ড · {l}টি কিংবদন্তি
+ur {n} کارڈ · {l} افسانوی
+zh {n} 张卡片 · {l} 张传说
+ja {n}枚・レジェンド{l}枚
+ko 카드 {n}장 · 전설 {l}장
+id {n} kartu · {l} legendaris
+vi {n} thẻ · {l} huyền thoại
+
+@ 1 pochette
+en 1 pack
+es 1 sobre
+pt 1 pacote
+de 1 Päckchen
+it 1 bustina
+nl 1 pakje
+pl 1 paczka
+ru 1 набор
+uk 1 набір
+tr 1 paket
+ar حزمة واحدة
+hi 1 पैक
+bn ১টি প্যাক
+ur 1 پیک
+zh 1 个卡包
+ja 1パック
+ko 팩 1개
+id 1 paket
+vi 1 gói
+
+@ {n} pochettes
+en {n} packs
+es {n} sobres
+pt {n} pacotes
+de {n} Päckchen
+it {n} bustine
+nl {n} pakjes
+pl Paczki: {n}
+ru Наборов: {n}
+uk Наборів: {n}
+tr {n} paket
+ar الحزم: {n}
+hi {n} पैक
+bn {n}টি প্যাক
+ur {n} پیک
+zh {n} 个卡包
+ja {n}パック
+ko 팩 {n}개
+id {n} paket
+vi {n} gói

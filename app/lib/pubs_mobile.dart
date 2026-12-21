@@ -3,8 +3,12 @@
 // Emplacements (scénario D, planche 80, choix de Maxime du 03/11/2026) :
 //   - un bloc sur l'accueil, après « Nouveau pour vous » (BlocPub(accueil: true)) ;
 //   - une annonce toutes les 8 avancées dans les listes, jamais en 1re position (BlocPub()) ;
-//   - un petit bandeau en bas d'une avancée ouverte (BandeauPub()).
-// Jamais : « À la une », notifications, favoris, vocabulaire, réglages, présentation.
+//   - un petit bandeau en bas d'une avancée ouverte (BandeauPub()) ;
+//   - partie « Jouer » (21/12/2026, demande de Maxime, même style) : un bloc dans l'onglet Jouer et un dans la
+//     Collection (BlocPubJeux()), une annonce sous les résultats des jeux (BlocPubJeux(petit: true)), le petit
+//     bandeau en bas d'une fiche de carte (BandeauPub(jeux: true)).
+// Jamais : « À la une », notifications, favoris, réglages, présentation ; ni pendant une question d'un jeu ou
+// l'ouverture d'une pochette (AdMob déconseille les bannières sur un écran où l'on joue : clics par erreur).
 //
 // Consentement RGPD : formulaire de Google (UMP), réglé dans AdMob →
 // « Confidentialité et messages ». Il s'affiche au premier lancement en Europe.
@@ -132,6 +136,30 @@ enum FormatPub {
 
   /// Bandeau adaptatif en bas d'une avancée ouverte.
   bandeau,
+
+  /// Partie « Jouer » : le même bloc que l'accueil (onglet Jouer, Collection).
+  jeuxBloc,
+
+  /// Partie « Jouer » : annonce de la taille de celles des listes, sous les résultats d'un jeu.
+  jeuxPetit,
+
+  /// Partie « Jouer » : le même bandeau, en bas d'une fiche de carte.
+  jeuxBandeau;
+
+  bool get estBandeau => this == bandeau || this == jeuxBandeau;
+
+  /// Chargés seulement une fois l'onglet Jouer (ou un de ses écrans) ouvert : pas d'annonce demandée pour rien.
+  bool get attendJeux => this == jeuxPetit || this == jeuxBandeau;
+}
+
+/// L'onglet Jouer a-t-il été ouvert depuis le démarrage ?
+bool _jeuxOuverts = false;
+
+/// Appelé quand on ouvre l'onglet Jouer (coquille.dart) : prépare les annonces des résultats et des fiches.
+void preparerPubsJeux() {
+  if (_jeuxOuverts) return;
+  _jeuxOuverts = true;
+  _reserve.remplir();
 }
 
 class _Reserve {
@@ -141,6 +169,9 @@ class _Reserve {
     FormatPub.liste: 2,
     FormatPub.evenement: 2,
     FormatPub.bandeau: 2,
+    FormatPub.jeuxBloc: 1,
+    FormatPub.jeuxPetit: 1,
+    FormatPub.jeuxBandeau: 2,
   };
 
   /// Une annonce préchargée trop ancienne n'est plus servie (Google conseille moins d'une heure).
@@ -171,6 +202,11 @@ class _Reserve {
         return test ? _testBandeau : idPubListe;
       case FormatPub.bandeau:
         return test ? _testBandeau : idPubBandeau;
+      case FormatPub.jeuxBloc:
+      case FormatPub.jeuxPetit:
+        return test ? _testBandeau : idPubAccueil;
+      case FormatPub.jeuxBandeau:
+        return test ? _testBandeau : idPubBandeau;
     }
   }
 
@@ -180,12 +216,14 @@ class _Reserve {
     FormatPub.accueil: 250,
     FormatPub.liste: 116, // + la ligne « Publicité » = la place d'une avancée sans image (titre sur 2 lignes)
     FormatPub.evenement: 76, // la place d'un événement (sans ligne « Publicité »)
+    FormatPub.jeuxBloc: 250,
+    FormatPub.jeuxPetit: 116,
   };
 
   Future<AdSize?> _taille(FormatPub f) async {
     final vue = WidgetsBinding.instance.platformDispatcher.views.first;
     final ecran = (vue.physicalSize.width / vue.devicePixelRatio).truncate();
-    if (f == FormatPub.bandeau) return AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(ecran);
+    if (f.estBandeau) return AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(ecran);
     // Largeur d'une carte : l'écran moins les marges de 16 px de chaque côté.
     return AdSize.getInlineAdaptiveBannerAdSize(ecran - 32, hauteurMax[f]!);
   }
@@ -199,6 +237,7 @@ class _Reserve {
   void remplir() {
     if (!pubsAffichees) return;
     for (final f in FormatPub.values) {
+      if (f.attendJeux && !_jeuxOuverts) continue;
       if (_relances[f]?.isActive ?? false) continue;
       while (_pretes[f]!.length + _enCours[f]! < cible[f]!) {
         _enCours[f] = _enCours[f]! + 1;
@@ -340,7 +379,12 @@ class _EmplacementState extends State<_Emplacement> {
 
   /// Plus tard : seulement si l'emplacement est sous le bas de l'écran (invisible).
   void _essayer() {
-    if (_pub != null || !mounted || widget.format == FormatPub.bandeau) return;
+    if (_pub != null || !mounted || widget.format.estBandeau) return;
+    // Onglet Jouer pas affiché (IndexedStack) : personne ne voit l'annonce arriver, on peut la prendre.
+    if (widget.format == FormatPub.jeuxBloc && !Visibility.of(context)) {
+      _prendre();
+      return;
+    }
     // Pendant l'écran de chargement, rien n'est visible derrière : on peut prendre l'annonce
     // tout de suite, elle sera déjà en place quand l'accueil apparaît (bug vu le 08/11).
     if (ecranChargementPubs.value || (widget.format == FormatPub.accueil && _accueilRecent)) {
@@ -380,7 +424,7 @@ class _EmplacementState extends State<_Emplacement> {
           if (!pubsAffichees || pub == null) return const SizedBox.shrink();
           final t = _reserve.taille(pub);
           final annonce = SizedBox(width: t.width.toDouble(), height: t.height.toDouble(), child: AdWidget(ad: pub));
-          if (widget.format == FormatPub.bandeau) {
+          if (widget.format.estBandeau) {
             return SizedBox(width: double.infinity, height: t.height.toDouble(), child: Center(child: annonce));
           }
           final p = palette(context);
@@ -466,10 +510,23 @@ class PubEvenement extends StatelessWidget {
 
 /// Petit bandeau en bas d'une avancée ouverte (préchargé, largeur de l'écran).
 class BandeauPub extends StatelessWidget {
-  const BandeauPub({super.key});
+  final bool jeux;
+  const BandeauPub({super.key, this.jeux = false});
 
   @override
-  Widget build(BuildContext context) => const _Emplacement(format: FormatPub.bandeau);
+  Widget build(BuildContext context) => _Emplacement(format: jeux ? FormatPub.jeuxBandeau : FormatPub.bandeau);
+}
+
+/// Annonce de la partie « Jouer », même style que l'accueil ([petit] : taille des listes, sous un résultat).
+/// [marge] fait partie de l'annonce : sans annonce, aucun vide ne reste.
+class BlocPubJeux extends StatelessWidget {
+  final bool petit;
+  final EdgeInsets marge;
+  const BlocPubJeux({super.key, this.petit = false, this.marge = const EdgeInsets.only(top: 24)});
+
+  @override
+  Widget build(BuildContext context) =>
+      _Emplacement(format: petit ? FormatPub.jeuxPetit : FormatPub.jeuxBloc, marge: marge);
 }
 
 // ---------------------------------------------------------------------------

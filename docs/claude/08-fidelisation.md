@@ -463,3 +463,50 @@ S1 à S5, E1 E2 E3 E4 E6, C1 C2 C3 C4 C7 C8 C11, M1 à M5, D1 à D5 (« ça dép
   taux de remplissage sont dans les notes de la Release « cartes ». Population : sans doute peu de cartes (surtout
   des espèces célèbres ou menacées), affichée seulement quand elle est connue.
 - Compilé le 21/12 vers 21 h 45 : version 1.0.88 en test interne (`4e25f28`). Captures : /mnt/project-files/fidelisation/infos-cartes-21-12/.
+
+## Catalogue, pubs dans Jouer, vocabulaire plus difficile (21/12, 22 h 30, pas encore compilé)
+
+- **« Toutes les cartes »** (`cartes/catalogue.dart` : ordre et position des cartes calculés depuis l'index, sans rien
+  télécharger ; `cartes/ecran_catalogue.dart` : écran). Ouvert depuis Collection et depuis chaque album. Filtres catégorie
+  et rareté, « Rares d'abord / Communes d'abord », seulement mes cartes. Un morceau (2 000 cartes, ≈ 70 Ko) est lu quand on
+  arrive dessus. Carte manquante : pâle, fiche lisible avec « Pas encore dans ta collection ».
+- **« Voir ma collection »** après une pochette : ne faisait que fermer l'écran, donc revenait à Jouer. Ouvre maintenant
+  Collection, et le bouton est là même s'il reste des pochettes.
+- Piège évité : `whenComplete(() => map.remove(cle))` rend le Future retiré et s'attend lui-même sans fin ; mettre des accolades.
+- **Pubs dans Jouer** : bloc (250 px au plus) entre Vocabulaire et Ta collection, bloc en bas de Collection, petit bloc à la fin
+  des résultats des 3 jeux, bandeau en bas des fiches de cartes. Jamais pendant une question ni pendant l'ouverture d'une
+  pochette (règles AdMob : pas à côté des boutons d'un jeu). Choix de Maxime
+  (22 h 05) : pas de blocs AdMob à part, les jeux utilisent ceux de l'accueil et du bandeau.
+- **Infos des fiches** : `TableInfos` (ecrans_cartes.dart), titres à gauche, valeurs sur une même colonne (maquette B, choisie
+  par Maxime à 22 h 04).
+- **Mots en vrac plus difficile** (`mots_logique.dart`) : 3 sortes de questions à tour de rôle (définition → 6 mots ; mot →
+  4 définitions ; **écrire le mot**, 1re lettre et longueur données). `ressemblance` choisit les mauvaises réponses les plus
+  proches, aussi parmi les mots de toutes les fiches du fil. Domaine montré après la réponse. Mots de la même famille cachés
+  dans la définition. Un mot su 2 fois doit être écrit pour devenir maîtrisé ; petites fautes de frappe acceptées. Une partie
+  par jour et 1 question pour 10 mots : inchangé.
+- Tests : `cartes_catalogue_test.dart`, `mots_en_vrac_test.dart`. Captures : /mnt/project-files/fidelisation/jouer-21-12-soir/.
+
+## 10 maquettes de l'écran Jouer (21/12, 22 h 20, en attente du choix de Maxime)
+
+Demande : « plein de maquettes plus stylées, plus ergonomiques, innove » + **la collection en premier**. 1 éventail, 2 chemin du
+jour, 3 affiches à glisser, 4 mosaïque, 5 jouer sur place, 6 espace, 7 anneau, 8 classeur, 9 un seul bouton « Continuer »,
+10 vitrine en relief. Conseil : la 4 avec le bouton de la 9. Dans 2, 7 et 9, la pochette bonus demande les 3 jeux (2 aujourd'hui) :
+à confirmer avec lui. Images et code Flutter des maquettes (`maquettes_jouer.dart`, à ne pas livrer tel quel) :
+/mnt/project-files/fidelisation/maquettes-ecran-jouer/.
+
+### Choix de Maxime (22 h 15) : la 9, codée (pas encore compilée)
+
+- `ecran_jouer.dart` réécrit : grande carte **Ta collection** (`CarteCollectionJouer`, ses cartes les plus rares en fond, dos de
+  cartes au début, bouton rose des pochettes), **Ta partie du jour** (3 lignes, résultat et coche), et **un gros bouton fixe** :
+  « Commencer / Continuer : prochain jeu », puis « n pochettes à ouvrir », puis « Voir ma collection ».
+- **Pochette bonus : il faut maintenant finir les 3 jeux** (Mots en vrac compris). S'il y a moins de 4 mots appris, la ligne
+  Mots en vrac a un cadenas et 2 jeux suffisent.
+- « Mes mots » et la pub (bloc de l'accueil) sont sous la liste. Banc : `scenarios/jouer/ecran9.js`.
+
+### Rythme des pochettes (21/12, 22 h 35)
+
+Maxime demande le meilleur temps entre deux pochettes pour que les gens reviennent chaque jour. Réponse : **une toutes les 6 h,
+3 au maximum en attente** (avant : 3 h et 4), + la pochette bonus des 3 jeux, et 3 pochettes de bienvenue (avant : 1). Codé
+[skip ci], à confirmer par lui. Raisonnement : réserve pleine en 18 h, donc une visite par jour suffit pour tout avoir ; au plus
+5 pochettes (25 cartes) par jour au lieu de 9, elles gardent de la valeur. Repères : Pokémon TCG Pocket 12 h et 2 en attente.
+Aucune étude ne donne un chiffre exact ; à revoir quand il y aura assez d'utilisateurs pour mesurer.

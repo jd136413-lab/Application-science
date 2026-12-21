@@ -3,7 +3,7 @@
 //
 // Cette partie est la LOGIQUE pure (sans réseau, sans écran), testée dans test/cartes_collection_test.dart :
 //  • les 10 raretés (même courbe que WikiMasters) et le tirage d'une rareté ;
-//  • l'arrivée des pochettes : une toutes les 3 h, 4 au maximum en attente, + des pochettes bonus ;
+//  • l'arrivée des pochettes : une toutes les 6 h, 3 au maximum en attente, + des pochettes bonus ;
 //  • la collection : cartes gagnées, doubles, poussière d'étoile, fabrication ;
 //  • les 118 éléments (21/12, demande de Maxime) : le tableau périodique devient la 6e catégorie de cartes. Chaque
 //    élément est une carte « Supernova » (rareté 10, au-dessus de Légendaire) qui sort parfois d'une pochette.
@@ -47,9 +47,11 @@ const List<int> prixFabrication = [20, 40, 80, 160, 300, 600, 1200, 2400, 5000, 
 const double chanceMegaParPochette = 1 / 25;
 const int garantieMega = 40;
 
-/// Rythme des pochettes (planche 154, à confirmer par Maxime) : une toutes les 3 h, 4 au maximum en attente.
-const Duration intervallePochette = Duration(hours: 3);
-const int pochettesMaxEnAttente = 4;
+/// Rythme des pochettes (21/12, avant : 3 h et 4) : une toutes les 6 h, 3 au maximum en attente. La réserve est pleine
+/// en 18 h : qui vient une fois par jour, même un peu plus tôt que la veille, trouve toujours 3 pochettes ; qui vient
+/// matin, midi et soir en trouve une à chaque fois.
+const Duration intervallePochette = Duration(hours: 6);
+const int pochettesMaxEnAttente = 3;
 const int cartesParPochette = 5;
 const int tailleVitrine = 4; // « Mes plus rares » : les 4 plus rares, choisies toutes seules
 
@@ -113,6 +115,9 @@ class CarteCollection {
     return i;
   }
 
+  /// La même image en plus petit (grilles) : moins de données, défilement plus rapide.
+  String? get vignette => image?.replaceFirst(RegExp(r'width=640$'), 'width=330').replaceFirst('/large.', '/medium.');
+
   /// Crédit de la photo (iNaturalist) ; pour Commons, l'auteur est sur la page du fichier.
   String? get credit => d['cr'] as String? ?? ((d['img'] as String?)?.startsWith('c:') == true ? 'Wikimedia Commons' : null);
   String? get titreWikipediaFr => d['wf'] as String?;
@@ -156,7 +161,7 @@ class Collection {
   final Map<String, Object?> extra = {};
 
   /// Pochettes en attente (sans compter celles qui arrivent avec le temps) et heure de la dernière arrivée.
-  int pochettesEnAttente = 1; // une pochette de bienvenue
+  int pochettesEnAttente = 3; // trois pochettes de bienvenue, pour commencer une vraie collection dès le premier jour
   DateTime? derniereArrivee;
   int pochettesOuvertes = 0;
 
@@ -197,7 +202,7 @@ class Collection {
   int combien(int rarete) => cartes.values.where((p) => p.carte.rarete == rarete).length;
   int dansAlbum(String album) => cartes.values.where((p) => p.carte.album == album).length;
 
-  /// Met à jour les pochettes arrivées avec le temps (une toutes les 3 h, 4 au maximum en attente).
+  /// Met à jour les pochettes arrivées avec le temps (une toutes les 6 h, 3 au maximum en attente).
   void avancer(DateTime maintenant) {
     final dep = derniereArrivee;
     if (dep == null) {

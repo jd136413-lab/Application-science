@@ -1,25 +1,53 @@
-// Onglet « Jouer » (20/12/2026, à la place de l'onglet Vocabulaire, choix de Maxime) :
-//  • les deux jeux du jour (Le Juste Chiffre, Ce jour-là), une question chacun par jour ;
-//  • le jeu de vocabulaire « Mots en vrac » avec les mots appris dans les fiches (rejouable) ;
-//  • les cartes à collectionner (21/12/2026, à la place du tableau périodique, demande de Maxime ; le tableau des
-//    118 éléments devient le 6e album de la collection). Les deux jeux du jour joués donnent une pochette de cartes.
+// Onglet « Jouer » (maquette 9 « Un seul bouton », choisie par Maxime le 21/12/2026) :
+//  • la collection en premier : une grande carte avec les cartes de la personne en fond ;
+//  • « Ta partie du jour » : les trois jeux (Le Juste Chiffre, Ce jour-là, Mots en vrac), une partie chacun par jour ;
+//  • un seul gros bouton, toujours en bas, qui lance le prochain jeu à faire (puis les pochettes à ouvrir).
+// Les trois jeux finis donnent une pochette de cartes en plus (deux jeux si la personne a encore trop peu de mots
+// appris pour « Mots en vrac »).
 // Le point rose sur l'icône de l'onglet (coquille.dart) dit qu'un jeu du jour reste à jouer.
 
 import 'package:flutter/material.dart';
 
 import '../../etat.dart';
 import '../../langues.dart';
+import '../../pubs.dart';
 import '../../reglages.dart';
 import '../../widgets.dart';
 import '../cartes/ecrans_cartes.dart';
 import '../cartes/etat_cartes.dart';
-import '../ecran_tableau.dart' show BarreProgres;
 import '../habitude.dart';
 import 'ecran_jeux.dart';
 import 'jeux_commun.dart';
 import 'jeux_logique.dart';
 import 'mots_en_vrac.dart';
 import 'mots_logique.dart';
+
+/// Un jeu du jour tel qu'on le montre dans la liste.
+class _Jeu {
+  final String nom, sousTitre;
+  final IconData icone;
+  final Color couleur;
+
+  /// Résultat du jour (null : pas encore joué) et sa couleur.
+  final String? resultat;
+  final Color couleurResultat;
+
+  /// Peut-on y jouer aujourd'hui ? (faux : trop peu de mots appris)
+  final bool possible;
+  final VoidCallback ouvrir;
+  const _Jeu({
+    required this.nom,
+    required this.sousTitre,
+    required this.icone,
+    required this.couleur,
+    required this.resultat,
+    this.couleurResultat = vertJuste,
+    this.possible = true,
+    required this.ouvrir,
+  });
+
+  bool get fait => resultat != null;
+}
 
 class EcranJouer extends StatefulWidget {
   const EcranJouer({super.key});
@@ -29,326 +57,284 @@ class EcranJouer extends StatefulWidget {
 }
 
 class _EcranJouerState extends State<EcranJouer> {
+  late final Listenable _ecoute = Listenable.merge([jeux, motsEnVrac, etat, cartes]);
+
   @override
   void initState() {
     super.initState();
     jeux.assurerCharge();
     motsEnVrac.assurerCharge();
     habitude.charger();
-    cartes.charger().then((_) => _bonus());
-    jeux.addListener(_bonus);
+    cartes.charger();
+    _ecoute.addListener(_bonus);
   }
 
   @override
   void dispose() {
-    jeux.removeListener(_bonus);
+    _ecoute.removeListener(_bonus);
     super.dispose();
   }
 
-  /// Les deux jeux du jour joués : une pochette de cartes en plus (une fois par jour).
+  bool get _charge => jeux.charge && motsEnVrac.charge;
+
+  /// Tous les jeux du jour finis : une pochette de cartes en plus (une fois par jour).
   void _bonus() {
-    if (jeux.charge && !jeux.resteAJouer && cartes.charge) cartes.bonusJeuDuJour();
+    if (_charge && cartes.charge && !jeux.resteAJouer && !motsEnVrac.resteAJouer) cartes.bonusJeuDuJour();
+  }
+
+  List<_Jeu> _jeuxDuJour(BuildContext context) {
+    final partie = jeux.partieDuJour;
+    final reponse = jeux.reponseDuJour;
+    final nbMots = etat.vocabulaire.length;
+    final n = questionsPourMots(nbMots);
+    return [
+      _Jeu(
+        nom: tr('Le Juste Chiffre'),
+        sousTitre: tr('Estime un nombre de la science'),
+        icone: Icons.straighten_rounded,
+        couleur: bleuJeu,
+        resultat: partie == null ? null : tr('{n} points', n: partie.points),
+        couleurResultat: partie == null ? vertJuste : couleurPoints(partie.points),
+        possible: jeux.chiffreDuJour != null,
+        ouvrir: () => ouvrirJeux(context, 0),
+      ),
+      _Jeu(
+        nom: tr('Ce jour-là'),
+        sousTitre: tr('Une question d’histoire des sciences'),
+        icone: Icons.history_edu_rounded,
+        couleur: ocreJeu(context),
+        resultat: reponse == null ? null : (reponse.juste ? tr('Bonne réponse !') : tr('Raté cette fois')),
+        couleurResultat: reponse == null || reponse.juste ? vertJuste : rougeDoux,
+        possible: jeux.quizDuJour != null,
+        ouvrir: () => ouvrirJeux(context, 1),
+      ),
+      _Jeu(
+        nom: tr('Mots en vrac'),
+        sousTitre: nbMots < motsMinimum
+            ? tr('Encore quelques mots à découvrir')
+            : (n == 1 ? tr('Partie du jour · 1 mot') : tr('Partie du jour · {n} mots', n: n)),
+        icone: Icons.extension_rounded,
+        couleur: violetMots,
+        resultat: motsEnVrac.joueAujourdhui
+            ? trv('{b} sur {t} aujourd’hui', {'b': '${motsEnVrac.dernieresBonnes}', 't': '${motsEnVrac.dernierTotal}'})
+            : null,
+        couleurResultat: motsEnVrac.dernieresBonnes * 2 >= motsEnVrac.dernierTotal ? vertJuste : rougeDoux,
+        possible: nbMots >= motsMinimum,
+        ouvrir: () => ouvrirMotsEnVrac(context),
+      ),
+    ];
   }
 
   @override
   Widget build(BuildContext context) {
     final p = palette(context);
     return ListenableBuilder(
-      listenable: Listenable.merge([jeux, motsEnVrac, habitude, etat]),
-      builder: (context, _) => ListView(
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 28),
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(4, 28, 4, 4),
-            child: Text(tr('Jouer'), style: police(policeTitres, taille: 34, graisse: FontWeight.w800, couleur: p.texte)),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(4, 0, 4, 18),
-            child: Text(tr('Joue aux deux jeux du jour : une pochette de cartes en plus !'),
-                style: police(policeTexte, taille: 14, couleur: p.texteDiscret, hauteur: 1.35)),
-          ),
-          _titre(context, tr('Les jeux du jour'),
-              droite: !jeux.charge || jeux.resteAJouer ? null : trv('Nouveaux dans {temps}', {'temps': avantDemain(jeux.maintenant())})),
-          const SizedBox(height: 10),
-          IntrinsicHeight(
-            child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              Expanded(child: _TuileChiffre()),
-              const SizedBox(width: 10),
-              Expanded(child: _TuileQuiz()),
-            ]),
-          ),
-          const SizedBox(height: 24),
-          _titre(context, tr('Vocabulaire')),
-          const SizedBox(height: 10),
-          _CarteMots(), // pas « const » : doit se redessiner quand la partie du jour est jouée
-          const SizedBox(height: 24),
-          _titre(context, tr('Ta collection')),
-          const SizedBox(height: 10),
-          const CarteCollectionJouer(),
-        ],
-      ),
-    );
-  }
-
-  Widget _titre(BuildContext context, String texte, {String? droite}) {
-    final p = palette(context);
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 4),
-      child: Row(crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
-        Expanded(child: Text(texte, style: police(policeTitres, taille: 20, graisse: FontWeight.w800, couleur: p.texte))),
-        if (droite != null) Text(droite, style: police(policeTexte, taille: 12.5, couleur: p.texteDiscret)),
-      ]),
-    );
-  }
-}
-
-/// Tuile d'un jeu du jour : icône dans un rond de couleur, nom, état (« À jouer » / résultat).
-class _TuileJeu extends StatelessWidget {
-  final IconData icone;
-  final Color couleur;
-  final String titre, sousTitre;
-  final String? resultat; // null = pas encore joué aujourd'hui
-  final Color? couleurResultat;
-  final String? stats;
-  final VoidCallback onTap;
-  const _TuileJeu({
-    required this.icone,
-    required this.couleur,
-    required this.titre,
-    required this.sousTitre,
-    required this.resultat,
-    this.couleurResultat,
-    this.stats,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final p = palette(context);
-    final sombre = estSombre(context);
-    final aJouer = resultat == null;
-    return Material(
-      color: Color.alphaBlend(couleur.withValues(alpha: sombre ? 0.16 : 0.08), p.carte),
-      borderRadius: BorderRadius.circular(22),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Stack(children: [
-          // Grand motif pâle dans le coin : donne du relief sans charger.
-          PositionedDirectional(
-            end: -22,
-            bottom: -22,
-            child: Icon(icone, size: 84, color: couleur.withValues(alpha: sombre ? 0.1 : 0.06)),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Row(children: [
-                Container(
-                  width: 40,
-                  height: 40,
-                  decoration: BoxDecoration(color: couleur, borderRadius: BorderRadius.circular(13)),
-                  child: Icon(icone, color: Colors.white, size: 22),
-                ),
-                const Spacer(),
-                if (aJouer)
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                    decoration: BoxDecoration(color: roseJeux, borderRadius: BorderRadius.circular(10)),
-                    child: Text(tr('À jouer'),
-                        style: police(policeTexte, taille: 11, graisse: FontWeight.w800, couleur: Colors.white)),
-                  )
-                else
-                  Icon(Icons.check_circle_rounded, color: couleurResultat ?? vertJuste, size: 22),
-              ]),
-              const SizedBox(height: 12),
-              Text(titre,
-                  maxLines: 2,
-                  style: police(policeTitres, taille: 16.5, graisse: FontWeight.w800, couleur: p.texte, hauteur: 1.15)),
-              const SizedBox(height: 4),
-              Text(aJouer ? sousTitre : resultat!,
-                  maxLines: 3,
-                  overflow: TextOverflow.ellipsis,
-                  style: police(policeTexte,
-                      taille: 13,
-                      graisse: aJouer ? FontWeight.w500 : FontWeight.w800,
-                      couleur: aJouer ? p.texteDiscret : (couleurResultat ?? p.texte),
-                      hauteur: 1.3)),
-              const Spacer(),
-              if (stats != null) ...[
-                const SizedBox(height: 10),
-                Text(stats!,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: police(policeTexte, taille: 11.5, graisse: FontWeight.w600, couleur: p.texteDiscret)),
-              ],
-            ]),
-          ),
-        ]),
-      ),
-    );
-  }
-}
-
-class _TuileChiffre extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    final partie = jeux.partieDuJour;
-    final s = jeux.statsChiffre;
-    return _TuileJeu(
-      icone: Icons.straighten_rounded,
-      couleur: bleuJeu,
-      titre: tr('Le Juste Chiffre'),
-      sousTitre: tr('Estime un nombre de la science'),
-      resultat: partie == null ? null : tr('{n} points', n: partie.points),
-      couleurResultat: partie == null ? null : couleurPoints(partie.points),
-      stats: s.joues == 0 ? null : '${tr('Moyenne')} ${ecrireNombre(s.moyenne, langueJeux)} · ${tr('Meilleur')} ${s.meilleur}',
-      onTap: () => ouvrirJeux(context, 0),
-    );
-  }
-}
-
-class _TuileQuiz extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    final r = jeux.reponseDuJour;
-    final s = jeux.statsQuiz;
-    return _TuileJeu(
-      icone: Icons.history_edu_rounded,
-      couleur: ocreJeu(context),
-      titre: tr('Ce jour-là'),
-      sousTitre: tr('Une question d’histoire des sciences'),
-      resultat: r == null ? null : (r.juste ? tr('Bonne réponse !') : tr('Raté cette fois')),
-      couleurResultat: r == null ? null : (r.juste ? vertJuste : rougeDoux),
-      stats: s.joues == 0 ? null : '${tr('Bonnes réponses')} ${s.justes}/${s.joues}',
-      onTap: () => ouvrirJeux(context, 1),
-    );
-  }
-}
-
-/// Carte du jeu de vocabulaire : mots appris, mots maîtrisés, bouton « Jouer ».
-class _CarteMots extends StatelessWidget {
-  const _CarteMots();
-
-  @override
-  Widget build(BuildContext context) {
-    final p = palette(context);
-    final mots = etat.vocabulaire;
-    final sombre = estSombre(context);
-    if (mots.length < motsMinimum) {
-      return Container(
-        padding: const EdgeInsets.all(18),
-        decoration: BoxDecoration(color: p.carte, borderRadius: BorderRadius.circular(22)),
-        child: const PeuDeMots(compact: true),
-      );
-    }
-    final maitrises = motsEnVrac.maitrisesParmi(mots);
-    return Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(22),
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: sombre
-              ? [Color.alphaBlend(violetMots.withValues(alpha: 0.3), p.carte), Color.alphaBlend(violetMots.withValues(alpha: 0.12), p.carte)]
-              : [const Color(0xFFEEE9FF), const Color(0xFFF8F5FF)],
-        ),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: Stack(children: [
-        // Quelques mots de la personne, en filigrane, « en vrac ».
-        Positioned.fill(child: IgnorePointer(child: _MotsEnFiligrane(mots: [for (final m in mots.reversed.take(6)) m.mot]))),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(18, 18, 18, 14),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Row(children: [
-              Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(color: violetMots, borderRadius: BorderRadius.circular(13)),
-                child: const Icon(Icons.extension_rounded, color: Colors.white, size: 22),
+      listenable: _ecoute,
+      builder: (context, _) {
+        final liste = _jeuxDuJour(context);
+        final jouables = liste.where((j) => j.possible || j.fait).length;
+        final faits = liste.where((j) => j.fait).length;
+        return Column(children: [
+          Expanded(
+            child: ListView(padding: const EdgeInsets.fromLTRB(16, 0, 16, 24), children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(4, 26, 4, 14),
+                child: Text(tr('Jouer'), style: police(policeTitres, taille: 34, graisse: FontWeight.w800, couleur: p.texte)),
               ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(tr('Mots en vrac'), style: police(policeTitres, taille: 19, graisse: FontWeight.w800, couleur: p.texte)),
-                  Text(tr('Retrouve les mots appris dans tes fiches'),
-                      style: police(policeTexte, taille: 13, couleur: p.texteDiscret, hauteur: 1.3)),
+              const CarteCollectionJouer(),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(4, 22, 4, 10),
+                child: Row(crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
+                  Expanded(
+                      child: Text(tr('Ta partie du jour'),
+                          style: police(policeTitres, taille: 20, graisse: FontWeight.w800, couleur: p.texte))),
+                  if (_charge)
+                    Text(
+                        faits >= jouables
+                            ? trv('Nouveaux dans {temps}', {'temps': avantDemain(jeux.maintenant())})
+                            : trv('{a} sur {b}', {'a': '$faits', 'b': '$jouables'}),
+                        style: police(policeTexte, taille: 13, couleur: p.texteDiscret)),
                 ]),
               ),
+              Container(
+                decoration: BoxDecoration(color: p.carte, borderRadius: BorderRadius.circular(28)),
+                clipBehavior: Clip.antiAlias,
+                child: Column(children: [
+                  for (final (i, j) in liste.indexed) ...[
+                    if (i > 0) Divider(height: 1, indent: 18, endIndent: 18, color: p.bordure.withValues(alpha: .6)),
+                    _LigneJeu(j),
+                  ],
+                ]),
+              ),
+              const SizedBox(height: 14),
+              _LigneBonus(gagne: _charge && faits >= jouables),
+              if (etat.vocabulaire.isNotEmpty)
+                Center(
+                  child: TextButton.icon(
+                    onPressed: () => ouvrirTousLesMots(context),
+                    icon: Icon(Icons.list_rounded, size: 18, color: p.texte),
+                    label: Text(trv('Mes mots ({n})', {'n': '${etat.vocabulaire.length}'}),
+                        style: police(policeTexte, taille: 13.5, graisse: FontWeight.w800, couleur: p.texte)),
+                  ),
+                ),
+              const BlocPubJeux(marge: EdgeInsets.only(top: 16, bottom: 16)), // même bloc que sur l'accueil, à distance du gros bouton
             ]),
-            const SizedBox(height: 16),
-            Row(children: [
-              Expanded(child: BarreProgres(valeur: maitrises / mots.length, couleur: violetMots, hauteur: 7)),
-              const SizedBox(width: 10),
-              Text(trv('{m} maîtrisés sur {n}', {'m': '$maitrises', 'n': '${mots.length}'}),
-                  style: police(policeTexte, taille: 12.5, graisse: FontWeight.w700, couleur: p.texte)),
-            ]),
-            const SizedBox(height: 14),
-            // Une partie par jour (20/12) : déjà jouée → score du jour, sinon nombre de mots du jour.
-            if (motsEnVrac.joueAujourdhui)
-              BoutonJeu(
-                texte: trv('Fait · {b} sur {t} · à demain', {'b': '${motsEnVrac.dernieresBonnes}', 't': '${motsEnVrac.dernierTotal}'}),
-                icone: Icons.check_rounded,
-                contour: true,
-                onPressed: () => ouvrirMotsEnVrac(context),
-              )
+          ),
+          if (_charge) _BoutonSuite(liste: liste, faits: faits),
+        ]);
+      },
+    );
+  }
+}
+
+/// Une ligne de la partie du jour : icône, nom, résultat ou sous-titre, rond à cocher.
+class _LigneJeu extends StatelessWidget {
+  final _Jeu jeu;
+  const _LigneJeu(this.jeu);
+
+  @override
+  Widget build(BuildContext context) {
+    final p = palette(context);
+    final j = jeu;
+    final pale = j.fait || !j.possible;
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: j.ouvrir,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 15),
+          child: Row(children: [
+            Container(
+              width: 50,
+              height: 50,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(color: pale ? j.couleur.withValues(alpha: .14) : j.couleur, shape: BoxShape.circle),
+              child: Icon(j.icone, size: 25, color: pale ? j.couleur : Colors.white),
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(j.nom, style: police(policeTitres, taille: 18, graisse: FontWeight.w800, couleur: p.texte, hauteur: 1.2)),
+                const SizedBox(height: 2),
+                Text(j.resultat ?? j.sousTitre,
+                    style: police(policeTexte,
+                        taille: 13,
+                        graisse: j.fait ? FontWeight.w800 : FontWeight.w500,
+                        couleur: j.fait ? j.couleurResultat : p.texteDiscret,
+                        hauteur: 1.3)),
+              ]),
+            ),
+            const SizedBox(width: 10),
+            if (j.fait)
+              const Icon(Icons.check_circle_rounded, size: 28, color: vertJuste)
+            else if (!j.possible)
+              Icon(Icons.lock_outline_rounded, size: 22, color: p.texteDiscret)
             else
-              BoutonJeu(
-                texte: questionsPourMots(mots.length) == 1
-                    ? tr('Partie du jour · 1 mot')
-                    : tr('Partie du jour · {n} mots', n: questionsPourMots(mots.length)),
-                icone: Icons.play_arrow_rounded,
-                couleur: violetMots,
-                onPressed: () => ouvrirMotsEnVrac(context),
+              Container(
+                width: 24,
+                height: 24,
+                margin: const EdgeInsets.all(2),
+                decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: p.texteDiscret.withValues(alpha: .4), width: 2.5)),
               ),
-            const SizedBox(height: 4),
-            Row(children: [
-              if (motsEnVrac.parties > 1)
-                Expanded(
-                  child: Text(tr('{n} parties', n: motsEnVrac.parties),
-                      style: police(policeTexte, taille: 12, couleur: p.texteDiscret)),
-                )
-              else
-                const Spacer(),
-              TextButton.icon(
-                onPressed: () => ouvrirTousLesMots(context),
-                icon: Icon(Icons.list_rounded, size: 18, color: p.texte),
-                label: Text(trv('Mes mots ({n})', {'n': '${mots.length}'}),
-                    style: police(policeTexte, taille: 13.5, graisse: FontWeight.w800, couleur: p.texte)),
-              ),
-            ]),
           ]),
+        ),
+      ),
+    );
+  }
+}
+
+/// « Tous les jeux finis : une pochette en plus », puis « Pochette bonus gagnée ! ».
+class _LigneBonus extends StatelessWidget {
+  final bool gagne;
+  const _LigneBonus({required this.gagne});
+
+  @override
+  Widget build(BuildContext context) {
+    final p = palette(context);
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 8),
+      child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+        Icon(gagne ? Icons.check_circle_rounded : Icons.redeem_rounded, size: 18, color: gagne ? vertJuste : roseJeux),
+        const SizedBox(width: 6),
+        Flexible(
+          child: Text(gagne ? tr('Pochette bonus gagnée !') : tr('Tous les jeux finis : une pochette en plus !'),
+              style: police(policeTexte, taille: 13, graisse: FontWeight.w700, couleur: gagne ? vertJuste : p.texteDiscret)),
         ),
       ]),
     );
   }
 }
 
-/// Quelques mots écrits en grand et de biais, très pâles, en fond de la carte du vocabulaire.
-class _MotsEnFiligrane extends StatelessWidget {
-  final List<String> mots;
-  const _MotsEnFiligrane({required this.mots});
+/// Le gros bouton du bas : le prochain jeu à faire, puis les pochettes à ouvrir, puis la collection.
+class _BoutonSuite extends StatelessWidget {
+  final List<_Jeu> liste;
+  final int faits;
+  const _BoutonSuite({required this.liste, required this.faits});
 
   @override
   Widget build(BuildContext context) {
-    final couleur = violetMots.withValues(alpha: estSombre(context) ? 0.1 : 0.07);
-    const places = [(0.55, 0.02, -0.12), (0.62, 0.30, 0.08), (0.40, 0.55, -0.05), (0.70, 0.75, 0.1), (0.05, 0.85, -0.08)];
-    return LayoutBuilder(builder: (context, c) {
-      return Stack(children: [
-        for (var i = 0; i < mots.length && i < places.length; i++)
-          Positioned(
-            left: c.maxWidth * places[i].$1,
-            top: c.maxHeight * places[i].$2,
-            child: Transform.rotate(
-              angle: places[i].$3,
-              child: Text(mots[i],
-                  maxLines: 1, style: police(policeTitres, taille: 22, graisse: FontWeight.w800, couleur: couleur)),
+    final p = palette(context);
+    final suivant = liste.where((j) => !j.fait && j.possible).firstOrNull;
+    final n = cartes.col.pochettesEnAttente;
+    final (String texte, IconData icone, Color fond, Color encre, VoidCallback action) = suivant != null
+        ? (
+            trv(faits == 0 ? 'Commencer : {jeu}' : 'Continuer : {jeu}', {'jeu': suivant.nom}),
+            Icons.play_arrow_rounded,
+            suivant.couleur,
+            suivant.couleur.computeLuminance() > .45 ? Colors.black : Colors.white,
+            suivant.ouvrir
+          )
+        : n > 0
+            ? (
+                n == 1 ? tr('1 pochette à ouvrir') : tr('{n} pochettes à ouvrir', n: n),
+                Icons.redeem_rounded,
+                roseJeux,
+                Colors.white,
+                () {
+                  ouvrirPochettesCartes(context);
+                }
+              )
+            : (
+                tr('Voir ma collection'),
+                Icons.style_rounded,
+                p.encre,
+                p.surEncre,
+                () {
+                  ouvrirCollection(context);
+                }
+              );
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 14),
+      child: Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(99),
+          boxShadow: [BoxShadow(color: fond.withValues(alpha: .32), blurRadius: 18, offset: const Offset(0, 6))],
+        ),
+        child: Material(
+          color: fond,
+          borderRadius: BorderRadius.circular(99),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: action,
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 60),
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+              alignment: Alignment.center,
+              child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                Icon(icone, size: 24, color: encre),
+                const SizedBox(width: 8),
+                Flexible(
+                  child: Text(texte,
+                      maxLines: 2,
+                      textAlign: TextAlign.center,
+                      overflow: TextOverflow.ellipsis,
+                      style: police(policeTexte, taille: 16.5, graisse: FontWeight.w800, couleur: encre, hauteur: 1.2)),
+                ),
+              ]),
             ),
           ),
-      ]);
-    });
+        ),
+      ),
+    );
   }
 }
-
-const Color bleuNovaJeux = Color(0xFF3D7BFF);
