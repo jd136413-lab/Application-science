@@ -548,9 +548,15 @@ auraient laissé le robot « infos » presque vide : corrigé avant son passage.
 - `visuel_carte.dart` : photo sur toute la largeur (hauteur entre 0,62 et 1,12 fois la largeur), fondue dans la couleur de
   son bas (calculée sur le téléphone), rareté, nom, une ligne, deux infos (`resumeCarte`). Toucher la grande carte = photo
   entière en plein écran, avec zoom.
-- `reflets.dart` + `shaders/reflets.frag` : vernis (toutes), cadre en métal brossé (dès Rare), film holographique (dès Super
-  rare), paillettes (dès Mythique), éclats de glace (Supernova). Lumière : accéléromètre (`sensors_plus`, sans autorisation),
-  sinon doigt ou souris. Rien ne tourne quand aucune carte à reflets n'est à l'écran ; « réduire les animations » respecté.
+- `reflets.dart` + `shaders/reflets.frag`. Échelle voulue par Maxime (22/12, 0h29) : « pour les premières pas de reflets du
+  tout, et pour les dernières des reflets de fou ». Commune, Peu commune, Assez rare : RIEN. Rare : cadre en métal. Très
+  rare : + vernis (reflet de fenêtre). Super rare, Épique : film holographique, de plus en plus fort. Ultra rare : deux films
+  croisés. Mythique : disques « cosmos », paillettes, éclair sur le cadre, lueur. Légendaire : soleil d'or gravé, étoiles,
+  rayons dorés hors de la carte. Supernova : éclats de glace, étoiles colorées, deux éclairs, rayons arc-en-ciel.
+  La lumière hors de la carte = `PeintreAura` (dès Mythique, grande carte seulement).
+- Lumière : accéléromètre (`sensors_plus`, sans autorisation), sinon doigt ou souris. Rien ne tourne quand aucune carte à
+  reflets n'est à l'écran ; « réduire les animations » respecté.
+- Portraits (photo plus haute que 1,12 fois la largeur) : montrés entiers au-dessus du nom, sur leur propre copie floutée.
 - Petites cartes : reflets à partir de Rare, en version légère ; jamais sur une carte pas encore gagnée.
 - Régler le shader sans tout recompiler : relancer `impellerc --sksl` sur le fichier et remplacer
   `assets/shaders/reflets.frag` dans la version web du banc (0,1 s au lieu de 70 s).

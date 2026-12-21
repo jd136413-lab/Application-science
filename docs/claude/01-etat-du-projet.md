@@ -47,7 +47,8 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
 ## Dernières nouvelles
 
 - 22/12 (0h30), choix de Maxime : **carte « Affiche »** (planche 10 : photo entière en haut, fondue dans sa couleur, nom et
-  deux infos) avec **reflets dynamiques** (lumière qui suit l'inclinaison du téléphone, le doigt ou la souris). Sur le site
+  deux infos) avec **reflets dynamiques** (lumière qui suit l'inclinaison du téléphone, le doigt ou la souris), aucun sur les
+  trois premières raretés, spectaculaires sur les trois dernières. Sur le site
   d'abord ; dans l'appli Android à la prochaine compilation (attendre « compile »). Page d'essai :
   https://jd136413-lab.github.io/Application-science/jouer/index.html?demo=reflets . Détail : 08-fidelisation.md.
 - 21/12 (minuit), demande de Maxime : **les jeux et les cartes aussi sur le site**. Page « Jouer » (`site/jouer.html`) :
