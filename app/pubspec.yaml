@@ -37,6 +37,7 @@ dependencies:
   # Cartes à collectionner (21/12/2026) : morceaux .json.gz de la Release « cartes » et résumés Wikipédia
   http: any
   archive: any
+  crypto: any                    # adresse directe des images Wikimedia Commons
 
 flutter:
   uses-material-design: true

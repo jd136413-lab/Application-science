@@ -173,15 +173,7 @@ class VisuelCarte extends StatelessWidget {
                 if (img == null)
                   fond
                 else
-                  CachedNetworkImage(
-                    imageUrl: img,
-                    cacheManager: cacheImages,
-                    httpHeaders: kIsWeb ? null : enteteImages,
-                    fit: BoxFit.cover,
-                    fadeInDuration: const Duration(milliseconds: 200),
-                    placeholder: (c, u) => fond,
-                    errorWidget: (c, u, e) => fond,
-                  ),
+                  _ImageCarte(img, secours: carte.imageSecours, fond: fond, schema: _estSchema(img)),
                 // image liée : on écrit toujours ce que c'est (jamais présentée comme la carte elle-même)
                 if (lien != null && largeur >= 84)
                   Positioned(
@@ -239,6 +231,51 @@ class VisuelCarte extends StatelessWidget {
       ]),
     );
   }
+}
+
+/// L'image d'une carte ; si elle ne vient pas : l'adresse de secours, sinon le dessin [fond].
+class _ImageCarte extends StatelessWidget {
+  final String adresse;
+  final String? secours;
+  final Widget fond;
+
+  /// Schéma ou logo (souvent transparent, aux bords utiles) : montré en entier, sur fond clair.
+  final bool schema;
+  const _ImageCarte(this.adresse, {this.secours, required this.fond, this.schema = false});
+
+  @override
+  Widget build(BuildContext context) {
+    // Dans un navigateur, certains sites (GBIF, page de redirection de Commons) laissent afficher leurs images mais pas
+    // les lire : on passe alors par une balise d'image ordinaire.
+    if (kIsWeb && (adresse.contains('api.gbif.org') || adresse.contains('Special:FilePath'))) {
+      return Stack(fit: StackFit.expand, children: [
+        fond,
+        Image.network(adresse,
+            fit: schema ? BoxFit.contain : BoxFit.cover, webHtmlElementStrategy: WebHtmlElementStrategy.prefer, errorBuilder: (c, e, s) => fond),
+      ]);
+    }
+    return CachedNetworkImage(
+      imageUrl: adresse,
+      cacheManager: cacheImages,
+      httpHeaders: kIsWeb ? null : enteteImages,
+      imageBuilder: !schema
+          ? null
+          : (c, image) => ColoredBox(
+                color: const Color(0xFFF4F6FB),
+                child: Padding(
+                    padding: const EdgeInsets.fromLTRB(4, 4, 4, 30), child: Image(image: image, fit: BoxFit.contain)),
+              ),
+      fit: BoxFit.cover,
+      fadeInDuration: const Duration(milliseconds: 200),
+      placeholder: (c, u) => fond,
+      errorWidget: (c, u, e) => secours == null ? fond : _ImageCarte(secours!, fond: fond, schema: schema),
+    );
+  }
+}
+
+bool _estSchema(String adresse) {
+  final a = adresse.toLowerCase().split('?').first;
+  return a.contains('.svg') || a.contains('.gif');
 }
 
 /// Le dos d'une carte (bleu nuit, « N » doré).
@@ -499,13 +536,15 @@ class _EcranCollectionState extends State<EcranCollection> {
             const SizedBox(height: 18),
             _sousTitre(context, tr('Catégories')),
             const SizedBox(height: 8),
-            GridView.count(
-              crossAxisCount: 2,
+            GridView(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
-              mainAxisSpacing: 10,
-              crossAxisSpacing: 10,
-              childAspectRatio: 1.75,
+              // téléphone : 2 colonnes ; page du site sur ordinateur : 3, sans tuiles géantes
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: MediaQuery.sizeOf(context).width >= 600 ? 3 : 2,
+                  mainAxisSpacing: 10,
+                  crossAxisSpacing: 10,
+                  mainAxisExtent: math.max(104, math.min(130, (MediaQuery.sizeOf(context).width - 42) / 3.5))),
               children: [
                 for (final a in albums) _TuileAlbum(album: a),
                 _TuileElements(),

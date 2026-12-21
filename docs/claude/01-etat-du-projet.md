@@ -46,6 +46,10 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
 
 ## Dernières nouvelles
 
+- 21/12 (minuit), demande de Maxime : **les jeux et les cartes aussi sur le site**. Page « Jouer » (`site/jouer.html`) :
+  l'écran Jouer de l'appli compilé pour le web, dans un cadre ; cartes copiées dans `cartes/` du site (un navigateur n'a pas
+  le droit de lire une Release GitHub). La collection du site est gardée dans le navigateur, séparée de celle du téléphone.
+  L'appli Android lira aussi cette copie (Release en secours) à partir de la prochaine compilation.
 - 21/12 (23h), demande de Maxime : **le plus d'images possible sur les cartes**, gratuitement. Robot « Images des cartes »
   (`images-cartes.yml`, branches `images/especes` et `images/wiki`) lancé ; dans l'appli, codé [skip ci] (attendre
   « compile ») : molécules, objets du ciel et initiales des savants **dessinés** quand il n'y a pas de photo, images liées

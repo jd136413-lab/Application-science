@@ -17,6 +17,9 @@ import 'coquille.dart';
 import 'detail.dart';
 import 'donnees.dart';
 import 'fidelite/habitude.dart';
+import 'fidelite/jeux/ecran_jouer.dart';
+import 'fidelite/jeux/jeux_logique.dart';
+import 'fidelite/jeux/mots_logique.dart';
 import 'fidelite/journal.dart';
 import 'fidelite/rendez_vous.dart';
 import 'fidelite/parcours.dart' show ouvrirDepuisBandeau;
@@ -220,13 +223,34 @@ class _AppNovaStemState extends State<AppNovaStem> {
             // La clé reconstruit tous les écrans quand on change de langue.
             return KeyedSubtree(
               key: ValueKey(etat.langue),
-              child: etat.premierLancementFait ? const Coquille() : const PremierLancement(),
+              child: surSite ? const _JouerSurLeSite() : (etat.premierLancementFait ? const Coquille() : const PremierLancement()),
             );
           },
         ),
       ),
     );
   }
+}
+
+/// Page « Jouer » du site : l'écran Jouer seul (le menu est celui du site).
+class _JouerSurLeSite extends StatefulWidget {
+  const _JouerSurLeSite();
+
+  @override
+  State<_JouerSurLeSite> createState() => _JouerSurLeSiteState();
+}
+
+class _JouerSurLeSiteState extends State<_JouerSurLeSite> {
+  @override
+  void initState() {
+    super.initState();
+    motsEnVrac.assurerCharge();
+    jeux.assurerCharge();
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      Scaffold(backgroundColor: palette(context).fond, body: const SafeArea(child: EcranJouer()));
 }
 
 /// Écran de démarrage : le logo, le temps de se connecter.

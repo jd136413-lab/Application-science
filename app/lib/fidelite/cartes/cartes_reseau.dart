@@ -1,5 +1,5 @@
 // Téléchargement des cartes à collectionner (21/12/2026), gratuit :
-//  • index.json et morceaux {album}-{rareté}-{k}.json.gz de la Release GitHub « cartes » (robot « Fabriquer les cartes ») ;
+//  • index.json et morceaux {album}-{rareté}-{k}.json.gz (robots des cartes), copiés dans le dossier cartes/ du site ;
 //  • un morceau (2 000 cartes, 20 à 90 Ko) n'est téléchargé que quand on tire une carte dedans, puis gardé 60 jours ;
 //  • le résumé « En bref » est lu sur Wikipédia dans la langue de la personne, à l'ouverture de la fiche.
 // La collection elle-même est gardée sur le téléphone (fichier), sans compte.
@@ -17,13 +17,19 @@ import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../memoire.dart' show enteteImages;
+import '../../reglages.dart' show surSite;
 import '../elements.dart';
 import '../raretes.dart' show rareteDe;
 import 'collection.dart';
 import 'infos_cartes.dart' show referencesDe;
 
-/// Adresse des cartes (modifiable par le banc d'essai, qui sert des morceaux locaux).
-String adresseCartes = 'https://github.com/jd136413-lab/Application-science/releases/download/cartes/';
+/// Adresse des cartes : la copie publiée avec le site (site.yml), toujours complète et remplacée d'un seul coup.
+/// Sur le site lui-même : le dossier à côté de la page.
+String adresseCartes =
+    surSite ? Uri.base.resolve('../cartes/').toString() : 'https://jd136413-lab.github.io/Application-science/cartes/';
+
+/// Secours si le site ne répond pas (Android seulement : un navigateur n'a pas le droit de lire une Release GitHub).
+const String _adresseSecours = 'https://github.com/jd136413-lab/Application-science/releases/download/cartes/';
 
 final CacheManager _cache = CacheManager(Config('novastem_cartes', stalePeriod: const Duration(days: 60), maxNrOfCacheObjects: 400));
 
@@ -55,8 +61,12 @@ Future<List<int>> _telecharger(String nom, {bool frais = false, String version =
   // téléphone retélécharge les morceaux au lieu de garder les anciens 60 jours
   final url = version.isEmpty ? '$adresseCartes$nom' : '$adresseCartes$nom?v=$version';
   if (frais) await _cache.removeFile(url);
-  final f = await _cache.getSingleFile(url, headers: enteteImages);
-  return f.readAsBytes();
+  try {
+    return await (await _cache.getSingleFile(url, headers: enteteImages)).readAsBytes();
+  } catch (_) {
+    if (kIsWeb) rethrow;
+    return (await _cache.getSingleFile('$_adresseSecours$nom', headers: enteteImages)).readAsBytes();
+  }
 }
 
 /// Index des cartes (petit fichier relu une fois par jour pour suivre les mises à jour du robot).

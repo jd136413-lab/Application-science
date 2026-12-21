@@ -30,6 +30,14 @@ void main() {
     expect(c.credit, 'Wikimedia Commons');
   });
 
+  test('adresse directe des images Commons', () {
+    expect(adresseCommons('Albert Einstein Head.jpg', 500),
+        'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Albert_Einstein_Head.jpg/500px-Albert_Einstein_Head.jpg');
+    expect(adresseCommons('Water.svg', 500), endsWith('/500px-Water.svg.png'));
+    expect(carte('vivant', {'img': 'c:A.jpg'}).vignette, contains('/500px-'));
+    expect(carte('vivant', {'img': 'https://x/large.jpg'}).imageSecours, isNull);
+  });
+
   test('genre du dessin d’après le type de l’objet', () {
     expect(genreCiel(carte('ciel', {'t': 'astéroïde'})), GenreCiel.asteroide);
     expect(genreCiel(carte('ciel', {'t': 'satellite naturel de Saturne'})), GenreCiel.planete);

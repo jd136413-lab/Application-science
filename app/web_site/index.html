@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<!-- Écran « Jouer » de l'appli, montré dans la page jouer.html du site (fabriqué par site.yml). -->
+<base href="$FLUTTER_BASE_HREF">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Jeux du jour et cartes à collectionner NovaSTEM.">
+<title>NovaSTEM · Jouer</title>
+<link rel="icon" href="../assets/icone.png">
+<style>
+  html, body { height: 100%; margin: 0; background: #F2F1F6; color: #17161F; font: 600 15px system-ui, sans-serif; }
+  #attente { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; padding: 24px; }
+  #attente img { width: 72px; height: 72px; border-radius: 18px; animation: souffle 1.4s ease-in-out infinite alternate; }
+  #attente small { display: block; margin-top: 4px; font-weight: 400; opacity: .7; }
+  @keyframes souffle { from { transform: scale(.94); opacity: .75 } to { transform: scale(1.04); opacity: 1 } }
+  @media (prefers-reduced-motion: reduce) { #attente img { animation: none } }
+  @media (prefers-color-scheme: dark) { html, body { background: #0F0F14; color: #F2F1F6 } }
+</style>
+</head>
+<body>
+<div id="attente" role="status"><img src="../assets/icone.png" alt=""><div>Les jeux et les cartes arrivent…<small>La première fois, cela prend quelques secondes.</small></div></div>
+<script>addEventListener("flutter-first-frame", () => document.getElementById("attente").remove());</script>
+<script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

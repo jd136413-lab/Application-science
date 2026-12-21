@@ -38,9 +38,10 @@ const String _cleImages = 'novastem_images';
 
 /// Gestionnaire des images gardées sur le téléphone.
 /// Nom sous lequel l'app télécharge les images (certains sites, dont Wikimedia, refusent le nom par défaut).
-const Map<String, String> enteteImages = {
-  'User-Agent': 'NovaSTEM/1.0 (Android; https://jd136413-lab.github.io/Application-science/)'
-};
+/// Sur le web, le navigateur met le sien et refuse qu'on le change.
+const Map<String, String> enteteImages = kIsWeb
+    ? {}
+    : {'User-Agent': 'NovaSTEM/1.0 (Android; https://jd136413-lab.github.io/Application-science/)'};
 
 final CacheManager cacheImages = CacheManager(Config(
   _cleImages,
