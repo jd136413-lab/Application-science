@@ -1512,27 +1512,6 @@ ko 연결 없음: 잠시 후 다시 시도하세요.
 id Tidak ada koneksi: coba lagi sebentar.
 vi Không có mạng: thử lại sau nhé.
 
-@ Joue aux deux jeux du jour : une pochette de cartes en plus !
-en Play both daily games: get an extra card pack!
-es Juega a los dos juegos del día: ¡un sobre de cartas extra!
-pt Jogue os dois jogos do dia: um pacote de cartas a mais!
-de Spiele beide Tagesspiele: ein Kartenpäckchen extra!
-it Gioca ai due giochi del giorno: una bustina di carte in più!
-nl Speel beide spellen van de dag: een extra kaartenpakje!
-pl Zagraj w obie gry dnia: dodatkowa paczka kart!
-ru Сыграй в обе игры дня: дополнительный набор карточек!
-uk Зіграй в обидві ігри дня: додатковий набір карток!
-tr Günün iki oyununu oyna: ekstra kart paketi!
-ar العب لعبتي اليوم: حزمة بطاقات إضافية!
-hi आज के दोनों खेल खेलें: एक अतिरिक्त कार्ड पैक!
-bn দিনের দুটো খেলাই খেলো: একটি বাড়তি কার্ড প্যাক!
-ur آج کے دونوں کھیل کھیلیں: ایک اضافی کارڈ پیک!
-zh 玩两个每日游戏：多得一包卡！
-ja 今日のゲームを2つ遊ぶと、カードパックがもう1つ！
-ko 오늘의 게임 두 개를 하면 카드 팩 하나 더!
-id Mainkan dua game harian: dapat paket kartu ekstra!
-vi Chơi cả hai trò chơi trong ngày: thêm một gói thẻ!
-
 @ Commune
 en Common
 es Común

@@ -493,3 +493,12 @@ jour, 3 affiches à glisser, 4 mosaïque, 5 jouer sur place, 6 espace, 7 anneau,
 10 vitrine en relief. Conseil : la 4 avec le bouton de la 9. Dans 2, 7 et 9, la pochette bonus demande les 3 jeux (2 aujourd'hui) :
 à confirmer avec lui. Images et code Flutter des maquettes (`maquettes_jouer.dart`, à ne pas livrer tel quel) :
 /mnt/project-files/fidelisation/maquettes-ecran-jouer/.
+
+### Choix de Maxime (22 h 15) : la 9, codée (pas encore compilée)
+
+- `ecran_jouer.dart` réécrit : grande carte **Ta collection** (`CarteCollectionJouer`, ses cartes les plus rares en fond, dos de
+  cartes au début, bouton rose des pochettes), **Ta partie du jour** (3 lignes, résultat et coche), et **un gros bouton fixe** :
+  « Commencer / Continuer : prochain jeu », puis « n pochettes à ouvrir », puis « Voir ma collection ».
+- **Pochette bonus : il faut maintenant finir les 3 jeux** (Mots en vrac compris). S'il y a moins de 4 mots appris, la ligne
+  Mots en vrac a un cadenas et 2 jeux suffisent.
+- « Mes mots » et la pub (bloc de l'accueil) sont sous la liste. Banc : `scenarios/jouer/ecran9.js`.

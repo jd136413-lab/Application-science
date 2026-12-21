@@ -257,60 +257,129 @@ class CarteCollectionJouer extends StatefulWidget {
 }
 
 class _CarteCollectionJouerState extends State<CarteCollectionJouer> {
+  static const _nuit = Color(0xFF14173A);
+  Widget? _mur;
+  int _murPour = -1;
+
   @override
   void initState() {
     super.initState();
     cartes.charger();
   }
 
+  /// Le fond : ses plus belles cartes en rangées penchées (des dos de cartes tant qu'elle en a peu). Refait
+  /// seulement quand une carte arrive, pas à chaque minute du compte à rebours.
+  Widget _fond(Collection c) {
+    if (_mur != null && _murPour == c.total) return _mur!;
+    _murPour = c.total;
+    const l = 92.0, colonnes = 6, lignes = 4;
+    // parmi les 40 plus rares, d'abord celles qui ont une image (ou les éléments, dessinés en grand)
+    final rares = [for (final x in c.plusRares(40)) x.carte];
+    bool imagee(CarteCollection k) => k.image != null || k.z != null;
+    final belles = [...rares.where(imagee), ...rares.where((k) => !imagee(k))].take(18).toList();
+    final cases = belles.length >= 18 ? 18 : math.max(12, belles.length);
+    return _mur = ExcludeSemantics(
+      child: RepaintBoundary(
+        child: OverflowBox(
+          maxWidth: double.infinity,
+          maxHeight: double.infinity,
+          child: Transform.rotate(
+            angle: -.16,
+            child: Row(mainAxisSize: MainAxisSize.min, children: [
+              for (var x = 0; x < colonnes; x++)
+                Transform.translate(
+                  offset: Offset(0, x.isOdd ? -l * .6 : 0),
+                  child: Column(mainAxisSize: MainAxisSize.min, children: [
+                    for (var y = 0; y < lignes; y++)
+                      if ((x * 7 + y * 5) % cases case final k when k < belles.length)
+                        VisuelCarte(carte: belles[k], largeur: l, vignette: true)
+                      else
+                        const DosCarte(largeur: l),
+                  ]),
+                ),
+            ]),
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    final p = palette(context);
     return ListenableBuilder(
       listenable: cartes,
       builder: (context, _) {
         final c = cartes.col;
         final n = c.pochettesEnAttente;
-        final apercu = [for (final x in c.plusRares()) x.carte];
+        final leg = c.combien(9);
+        final compte = c.total == 0
+            ? tr('1 000 000 de cartes à trouver')
+            : c.total == 1
+                ? tr('1 carte')
+                : leg == 0
+                    ? trv('{n} cartes', {'n': nombre(c.total)})
+                    : leg == 1
+                        ? trv('{n} cartes · 1 légendaire', {'n': nombre(c.total)})
+                        : trv('{n} cartes · {l} légendaires', {'n': nombre(c.total), 'l': nombre(leg)});
         return Material(
-          color: p.carte,
-          borderRadius: BorderRadius.circular(22),
+          color: _nuit,
+          borderRadius: BorderRadius.circular(28),
           clipBehavior: Clip.antiAlias,
-          child: InkWell(
-            onTap: () => ouvrirCollection(context),
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                Row(children: [
-                  Expanded(child: Text(tr('Cartes à collectionner'), style: police(policeTitres, taille: 18, graisse: FontWeight.w800, couleur: p.texte))),
-                  Text(nombre(c.total), style: police(policeTitres, taille: 18, graisse: FontWeight.w800, couleur: p.texte)),
-                  Icon(Icons.chevron_right_rounded, color: p.texteDiscret),
-                ]),
-                const SizedBox(height: 2),
-                Text(tr('1 000 000 de cartes : découvertes, savants, vivant, ciel, matière et les 118 éléments'),
-                    style: police(policeTexte, taille: 12.5, couleur: p.texteDiscret)),
-                if (apercu.isNotEmpty) ...[
-                  const SizedBox(height: 12),
-                  Row(mainAxisAlignment: MainAxisAlignment.center, children: [for (final k in apercu) VisuelCarte(carte: k, largeur: 58)]),
-                ],
-                const SizedBox(height: 12),
-                if (n > 0)
-                  BoutonJeu(
-                      texte: n == 1 ? tr('1 pochette à ouvrir') : tr('{n} pochettes à ouvrir', n: n),
-                      icone: Icons.redeem_rounded,
-                      couleur: const Color(0xFFFF5A8A),
-                      onPressed: () => ouvrirPochettesCartes(context))
-                else
-                  Row(children: [
-                    Icon(Icons.schedule_rounded, color: p.texteDiscret, size: 20),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(trv('Prochaine pochette dans {temps}', {'temps': _duree(cartes.avantProchaine ?? Duration.zero)}),
-                          style: police(policeTexte, taille: 13.5, graisse: FontWeight.w700, couleur: p.texte)),
+          child: SizedBox(
+            height: 236,
+            child: Stack(fit: StackFit.expand, children: [
+              if (cartes.charge) _fond(c),
+              const DecoratedBox(
+                decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [Color(0x0014173A), Color(0x5514173A), Color(0xF214173A)],
+                        stops: [0, .4, .82])),
+              ),
+              Material(
+                  color: Colors.transparent,
+                  child: Semantics(button: true, label: tr('Voir ma collection'), child: InkWell(onTap: () => ouvrirCollection(context)))),
+              PositionedDirectional(
+                start: 20,
+                end: 16,
+                bottom: 16,
+                child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+                  Expanded(
+                    child: IgnorePointer(
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Text(tr('Ta collection'), style: police(policeTitres, taille: 25, graisse: FontWeight.w800, couleur: Colors.white, hauteur: 1.15)),
+                        const SizedBox(height: 2),
+                        Text(compte, style: police(policeTexte, taille: 13, graisse: FontWeight.w600, couleur: Colors.white70, hauteur: 1.3)),
+                        if (cartes.charge && n == 0)
+                          Text(trv('Prochaine pochette dans {temps}', {'temps': _duree(cartes.avantProchaine ?? Duration.zero)}),
+                              style: police(policeTexte, taille: 13, graisse: FontWeight.w600, couleur: Colors.white70, hauteur: 1.3)),
+                      ]),
                     ),
-                  ]),
-              ]),
-            ),
+                  ),
+                  if (n > 0) ...[
+                    const SizedBox(width: 10),
+                    Material(
+                      color: const Color(0xFFFF5A8A),
+                      borderRadius: BorderRadius.circular(99),
+                      clipBehavior: Clip.antiAlias,
+                      child: InkWell(
+                        onTap: () => ouvrirPochettesCartes(context),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+                          child: Row(mainAxisSize: MainAxisSize.min, children: [
+                            const Icon(Icons.redeem_rounded, size: 18, color: Colors.white),
+                            const SizedBox(width: 6),
+                            Text(n == 1 ? tr('1 pochette') : tr('{n} pochettes', n: n),
+                                style: police(policeTexte, taille: 14, graisse: FontWeight.w800, couleur: Colors.white)),
+                          ]),
+                        ),
+                      ),
+                    ),
+                  ],
+                ]),
+              ),
+            ]),
           ),
         );
       },

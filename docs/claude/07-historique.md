@@ -87,3 +87,4 @@ après chaque changement important.**
 - 21/12/2026 (21h45) — « compile » : version 1.0.88 (cartes Supernova, infos choisies, « À savoir ») envoyée en test interne Google Play ; 1er essai raté sur un téléchargement coupé du NDK, relancé sans changer le code.
 - 21/12/2026 (22h30) — Demandes de Maxime : catalogue « Toutes les cartes », bouton « Voir ma collection » réparé, pubs dans Jouer, infos des fiches alignées (maquette A/B/C), vocabulaire plus difficile ; codé [skip ci], pas compilé.
 - 21/12/2026 (22h20) — Maxime choisit l'alignement B des infos et garde ses blocs AdMob actuels pour les jeux ; 10 maquettes de l'écran Jouer (collection en premier) envoyées.
+- 21/12/2026 (22h40) — Maxime choisit la maquette 9 de l'écran Jouer ; codée [skip ci] : collection en premier, un seul gros bouton, bonus pour les 3 jeux finis.
