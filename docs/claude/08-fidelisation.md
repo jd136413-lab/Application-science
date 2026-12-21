@@ -351,3 +351,10 @@ Mon conseil : un seul jeu « Cartes NovaSTEM » qui mélange, le tableau comme p
   aux « types d'entité chimique » au prochain passage ; le vivant comble en attendant).
 - Reste à faire : écrans de l'appli (albums, pochettes mélangées, animations, résumé et image à la demande, séries, frise),
   puis vérification et compilation quand Maxime dira « compile ».
+- **21/12, 8 h 50 : le million est fait** (2e passage, branche `cartes/complet`, run 50738826654). Release `cartes` :
+  535 fichiers, **1 000 000 cartes** = matière 40 171, ciel 100 000, savants 224 710, découvertes 16 094,
+  vivant 619 025 (toutes les espèces iNaturalist observées). Il y a moins de vraies « découvertes » que prévu
+  (les astéroïdes vont dans « ciel ») : les savants comblent jusqu'au million. Photo libre ≈ 40 % des cartes,
+  article Wikipédia ≈ 51 %. Reste dans les savants quelques personnes célèbres qui ne sont pas des savants
+  (Barack Obama, Karl Marx) : à filtrer au prochain passage. Pour refaire : pousser un commit sur `cartes/complet`
+  (≈ 2 h, gratuit).

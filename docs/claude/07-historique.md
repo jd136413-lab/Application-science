@@ -76,3 +76,4 @@ après chaque changement important.**
 - 20/12 (18h20) — « F, compile » : cartes des éléments avec la production mondiale par an et la taille du cube ; tableau v4 et retrait du rendez-vous quotidien compilés (1.0.86).
 - 21/12 (0h20) — Maquettes 147 à 149 : 6 idées de cartes à collectionner scientifiques (millions de cartes, sources gratuites), en attente du choix de Maxime.
 - 21/12 (0h30-1h15) — Choix du million de cartes (5 albums, 10 raretés façon WikiMasters, planche 152), démo des animations, robot gratuit « Fabriquer les cartes » écrit, essai réussi (10 316 cartes), vrai million lancé sur GitHub.
+- 21/12 (8h50) — Le million de cartes est fabriqué (Release « cartes », 1 000 000 cartes, ≈ 40 % avec photo libre, ≈ 51 % avec article Wikipédia). Prochaine étape : écrans de l'appli.
