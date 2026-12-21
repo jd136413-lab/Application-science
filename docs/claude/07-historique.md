@@ -90,3 +90,4 @@ après chaque changement important.**
 - 21/12/2026 (22h40) — Maxime choisit la maquette 9 de l'écran Jouer ; codée [skip ci] : collection en premier, un seul gros bouton, bonus pour les 3 jeux finis.
 - 21/12/2026 (22h35) — Rythme des pochettes conseillé et codé [skip ci] : une toutes les 6 h, 3 en attente, 3 de bienvenue.
 - 21/12/2026 (22h30) — « compile » : écran Jouer n° 9, catalogue, pubs dans Jouer, vocabulaire plus difficile, infos en colonnes, pochettes toutes les 6 h.
+- 21/12/2026 (22h40) — Version 1.0.89 en test interne (verte). Maxime demande le plus d'images possible sur les cartes : robot « Images des cartes » créé, dessins dans l'appli codés [skip ci].
