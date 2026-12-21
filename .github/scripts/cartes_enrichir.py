@@ -285,14 +285,30 @@ def nombre(v):
         return None
 
 
+def lire_qids():
+    """Numéro iNaturalist → identifiant Wikidata (les cartes publiées du vivant n'ont que le numéro iNaturalist)."""
+    res = qlever('SELECT ?n ?i WHERE { ?i wdt:P3151 ?n }') or []
+    qids = {}
+    for l in res:
+        q = q_de(l.get('i'))
+        if q.startswith('Q') and l.get('n'):
+            k = 'inat:' + l['n']
+            if k not in qids or int(q[1:]) < int(qids[k][1:]): qids[k] = q      # doublon : la fiche la plus ancienne
+    journal(f'espèces reliées à Wikidata : {len(qids)}')
+    return qids
+
+
 def etape_infos(entree, sortie):
     os.makedirs(sortie, exist_ok=True)
+    qids = lire_qids()
+    with open(f'{sortie}/qids.json', 'w', encoding='utf-8') as f:
+        json.dump(qids, f)
     ids = {a: set() for a in QUELLES}
     for chemin, cartes in morceaux(entree):
         album = os.path.basename(chemin).split('-')[0]
         if album not in ids: continue
         for c in cartes:
-            q = c.get('qid') if album == 'vivant' else c['q']
+            q = (c.get('qid') or qids.get(c['q'])) if album == 'vivant' else c['q']
             if q and q.startswith('Q'): ids[album].add(q)
     infos = {}            # Q… → {champ: valeur}
 
@@ -373,6 +389,7 @@ def etape_publier(entree, sortie, publie):
                 d = json.loads(l)
                 inat[d['q']] = d
     infos = json.load(open(f'{sortie}/infos.json', encoding='utf-8')) if os.path.exists(f'{sortie}/infos.json') else {}
+    qids = json.load(open(f'{sortie}/qids.json', encoding='utf-8')) if os.path.exists(f'{sortie}/qids.json') else {}
     champs = {}           # (album, champ) → nombre de cartes qui l'ont
     index = json.load(open(f'{entree}/index.json', encoding='utf-8'))
     avant, apres, total = {}, {}, {}
@@ -390,6 +407,7 @@ def etape_publier(entree, sortie, publie):
                 elif c.get('wf') and c['wf'] in wp['fr']:
                     c['img'] = 'c:' + wp['fr'][c['wf']]
             if c.get('img'): apres[album] = apres.get(album, 0) + 1
+            if album == 'vivant' and c['q'] in qids: c['qid'] = qids[c['q']]
             plus = infos.get(c.get('qid') if album == 'vivant' else c['q'])
             if plus:
                 for k, v in plus.items():
