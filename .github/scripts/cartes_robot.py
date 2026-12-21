@@ -27,9 +27,14 @@ PREFIX wikibase: <http://wikiba.se/ontology#>
 PREFIX schema: <http://schema.org/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 '''
+GRANDES = ' '.join(f'<https://{l}.wikipedia.org/>' for l in
+                   'en fr de es it ja ru zh pt pl ar fa ko he uk tr id cs hu fi'.split())
+# Célébrité = dans combien de ces 20 grandes Wikipédias la chose a un article (0 à 20)
+CELEBRITE = '''
+  OPTIONAL { { SELECT ?i (COUNT(?gw) AS ?g0) WHERE { ?gw schema:about ?i ; schema:isPartOf ?gs . VALUES ?gs { ''' + GRANDES + ''' } } GROUP BY ?i } }'''
 # Ce que chaque carte Wikidata récupère en plus de son album
 COMMUN_SEL = ('?i (SAMPLE(?lf) AS ?fr) (SAMPLE(?le) AS ?en) (SAMPLE(?df) AS ?dfr) (SAMPLE(?de) AS ?den) (SAMPLE(?im) AS ?img) '
-              '(SAMPLE(?tf) AS ?wfr) (SAMPLE(?te) AS ?wen) (MAX(?s) AS ?n)')
+              '(SAMPLE(?tf) AS ?wfr) (SAMPLE(?te) AS ?wen) (MAX(?s) AS ?n) (MAX(?g0) AS ?g)')
 COMMUN_OPT = '''
   OPTIONAL { ?i rdfs:label ?lf . FILTER(LANG(?lf) = "fr") }
   OPTIONAL { ?i rdfs:label ?le . FILTER(LANG(?le) = "en") }
@@ -38,21 +43,27 @@ COMMUN_OPT = '''
   OPTIONAL { ?i wdt:P18 ?im }
   OPTIONAL { ?wf schema:about ?i ; schema:isPartOf <https://fr.wikipedia.org/> ; schema:name ?tf }
   OPTIONAL { ?we schema:about ?i ; schema:isPartOf <https://en.wikipedia.org/> ; schema:name ?te }
+''' + CELEBRITE + '''
 '''
 DECOUVREUR = 'OPTIONAL { ?i wdt:P61 ?x . ?x rdfs:label ?xl . FILTER(LANG(?xl) = "fr" || LANG(?xl) = "en") }'
 ALBUMS_WD = {
     'decouvertes': ('(MIN(?d) AS ?date) (SAMPLE(?xl) AS ?par) (SAMPLE(?tl) AS ?type)', '''
-  { ?i wdt:P575 ?d } UNION { ?i wdt:P61 ?x0 } UNION { ?i wdt:P31/wdt:P279* wd:Q65943 } UNION { ?i wdt:P31/wdt:P279* wd:Q17737 }
+  { ?i wdt:P575 ?d } UNION { ?i wdt:P61 ?x0 } UNION { ?i wdt:P31/wdt:P279* wd:Q65943 }
   ?i wikibase:sitelinks ?s . FILTER(?s >= 2)
   MINUS { ?i wdt:P31 wd:Q5 }
   MINUS { ?i wdt:P171 ?parent }
-  MINUS { ?i wdt:P31 ?geo . VALUES ?geo { wd:Q5107 wd:Q6256 wd:Q3624078 wd:Q515 wd:Q82794 wd:Q35657 wd:Q1549591 } }
+  MINUS { ?i wdt:P31 ?geo . VALUES ?geo { wd:Q5107 wd:Q6256 wd:Q3624078 wd:Q515 wd:Q82794 wd:Q35657 wd:Q1549591
+    wd:Q7257 wd:Q968159 wd:Q2738074 wd:Q49773 wd:Q23691 wd:Q2188189 wd:Q7366 wd:Q31629 wd:Q349 wd:Q1792379
+    wd:Q12737077 wd:Q4830453 wd:Q43229 wd:Q1307214 wd:Q17737 wd:Q12909644 } }
   OPTIONAL { ?i wdt:P575 ?d }
   ''' + DECOUVREUR + '''
   OPTIONAL { ?i wdt:P31 ?t . ?t rdfs:label ?tl . FILTER(LANG(?tl) = "fr") }'''),
     'savants': ('(MIN(?b) AS ?naissance) (MIN(?m) AS ?mort) (SAMPLE(?ol) AS ?metier)', '''
-  ?i wdt:P31 wd:Q5 ; wdt:P106 ?o . ?o wdt:P279* ?cl .
-  VALUES ?cl { wd:Q901 wd:Q205375 wd:Q81096 wd:Q170790 }
+  ?i wdt:P31 wd:Q5 ; wdt:P106 ?o .
+  { ?o wdt:P279* ?cl .
+    VALUES ?cl { wd:Q169470 wd:Q593644 wd:Q864503 wd:Q170790 wd:Q11063 wd:Q520549 wd:Q39631 wd:Q81096 wd:Q205375
+                 wd:Q82594 wd:Q18805 wd:Q2374149 wd:Q350979 wd:Q11900058 wd:Q105186 wd:Q2732142 wd:Q2310145 } }
+  UNION { VALUES ?o { wd:Q901 wd:Q1650915 } }
   FILTER(?o NOT IN (wd:Q37226, wd:Q1622272, wd:Q3400985, wd:Q974144, wd:Q1231865, wd:Q16533, wd:Q82955))
   ?i wikibase:sitelinks ?s . FILTER(?s >= 3)
   OPTIONAL { ?i wdt:P569 ?b } OPTIONAL { ?i wdt:P570 ?m }
@@ -73,13 +84,13 @@ ALBUMS_WD = {
   ''' + DECOUVREUR + '''
   OPTIONAL { ?i wdt:P31 ?t . ?t rdfs:label ?tl . FILTER(LANG(?tl) = "fr") }'''),
 }
-ESPECES_WD = '''SELECT ?inat (MAX(?s) AS ?n) (MIN(?y) AS ?annee) (SAMPLE(?al) AS ?auteur) (SAMPLE(?im) AS ?img) (SAMPLE(?tf) AS ?wfr) (SAMPLE(?te) AS ?wen) WHERE {
+ESPECES_WD = '''SELECT ?inat (MAX(?s) AS ?n) (MAX(?g0) AS ?g) (MIN(?y) AS ?annee) (SAMPLE(?al) AS ?auteur) (SAMPLE(?im) AS ?img) (SAMPLE(?tf) AS ?wfr) (SAMPLE(?te) AS ?wen) WHERE {
   ?i wdt:P3151 ?inat ; wikibase:sitelinks ?s .
   OPTIONAL { ?i wdt:P574 ?y }
   OPTIONAL { ?i wdt:P405 ?a . ?a rdfs:label ?al . FILTER(LANG(?al) = "en") }
   OPTIONAL { ?i wdt:P18 ?im }
   OPTIONAL { ?wf schema:about ?i ; schema:isPartOf <https://fr.wikipedia.org/> ; schema:name ?tf }
-  OPTIONAL { ?we schema:about ?i ; schema:isPartOf <https://en.wikipedia.org/> ; schema:name ?te }
+  OPTIONAL { ?we schema:about ?i ; schema:isPartOf <https://en.wikipedia.org/> ; schema:name ?te }''' + CELEBRITE + '''
 } GROUP BY ?inat'''
 
 
@@ -210,7 +221,8 @@ def etape_assembler(sortie, publie):
             if not q or q in vus or not nom or nom == q: continue
             vus.add(q)
             c = {'q': q, 'fr': l.get('fr'), 'en': l.get('en'), 'd': l.get('dfr'), 'de': l.get('den'), 'img': commons(l.get('img', '')),
-                 'wf': l.get('wfr'), 'we': l.get('wen'), 'score': int(float(l.get('n') or 0))}
+                 'wf': l.get('wfr'), 'we': l.get('wen'), 'gw': int(float(l.get('g') or 0)), 'wk': int(float(l.get('n') or 0))}
+            c['score'] = c['gw'] * 1000 + min(c['wk'], 999)
             if album == 'savants':
                 c['y'], c['y2'], c['p'] = an(l.get('naissance')), an(l.get('mort')), l.get('metier')
             else:
@@ -235,7 +247,9 @@ def etape_assembler(sortie, publie):
         s = int(float(w.get('n') or 0))
         c = {'q': 'inat:%d' % e['inat'], 'fr': e.get('fr'), 'sc': e.get('sc'), 'img': img, 'cr': cr, 'wf': w.get('wfr'), 'we': w.get('wen') or e.get('we'),
              'y': an(w.get('annee')), 'p': w.get('auteur'), 'g': e.get('g'), 'obs': e.get('obs'), 'ext': e.get('ext'),
-             'score': s * 10 + math.log10((e.get('obs') or 0) + 1) * 6}
+             'gw': int(float(w.get('g') or 0)), 'wk': s}
+        # une espèce très observée sans lien Wikidata garde quand même de la célébrité (≈ 0,3 grande Wikipédia pour 200 000 observations)
+        c['score'] = c['gw'] * 1000 + min(s, 999) * 0.5 + math.log10((e.get('obs') or 0) + 1) * 60
         especes.append(c)
     # le plus d'images possible : d'abord les espèces avec une photo libre, puis par célébrité
     especes.sort(key=lambda c: (not c['img'], -c['score']))
@@ -253,19 +267,22 @@ def etape_assembler(sortie, publie):
     total = sum(len(v) for v in albums.values())
     index = {'version': time.strftime('%Y-%m-%d'), 'total': total, 'raretes': RARETES, 'albums': {}}
     stats = []
+    tous = sorted((c for v in albums.values() for c in v), key=lambda c: (-c['score'], c['q']))
+    bornes, cumul = [], 0
+    for r in range(9, -1, -1):                          # du plus rare au plus commun, même courbe sur tout le million
+        cumul += RARETES[r] / 1e6 * total
+        bornes.append((r, round(cumul)))
+    r_i = 0
+    for rang, c in enumerate(tous):
+        while rang >= bornes[r_i][1] and r_i < 9: r_i += 1
+        c['r'] = bornes[r_i][0]
     for album, cartes in albums.items():
         cartes.sort(key=lambda c: (-c['score'], c['q']))
         n = len(cartes)
-        bornes, cumul = [], 0
-        for r in range(9, -1, -1):                      # du plus rare au plus commun
-            cumul += RARETES[r] / 1e6 * n
-            bornes.append((r, round(cumul)))
-        r_i, morceaux = 0, {}
+        morceaux = {}
         for rang, c in enumerate(cartes):
-            while rang >= bornes[r_i][1] and r_i < 9: r_i += 1
-            r = bornes[r_i][0]
-            c['n'], c['r'] = rang + 1, r                  # numéro de la carte dans l'album (1 = la plus célèbre)
-            morceaux.setdefault(r, []).append(c)
+            c['n'] = rang + 1                             # numéro de la carte dans l'album (1 = la plus célèbre)
+            morceaux.setdefault(c['r'], []).append(c)
         index['albums'][album] = {}
         for r, liste in morceaux.items():
             parts = [liste[i:i + MORCEAU] for i in range(0, len(liste), MORCEAU)]
@@ -276,6 +293,7 @@ def etape_assembler(sortie, publie):
         avec_img = sum(1 for c in cartes if c.get('img'))
         avec_wiki = sum(1 for c in cartes if c.get('wf') or c.get('we'))
         stats.append(f'| {album} | {n:,} | {avec_img / max(n, 1):.0%} | {avec_wiki / max(n, 1):.0%} |'.replace(',', ' '))
+        stats.append('|  | raretés (Commune → Légendaire) : ' + ' / '.join(str(len(morceaux.get(r, []))) for r in range(10)) + ' | | |')
         exemples = ', '.join(f"{c.get('fr') or c.get('sc') or c.get('en')} ({c['r']})" for c in cartes[:5])
         stats.append(f'|  | plus célèbres : {exemples} | | |')
     with open(f'{publie}/index.json', 'w', encoding='utf-8') as f:
