@@ -14,7 +14,7 @@
 #   img, cr → vraie image et crédit (comme avant)
 #   mol     → molécule à dessiner : "C,12,50;O,80,20|0-1;1=2" (atomes et positions 0-1000, liaisons - = #)
 #   im2, cr2, li → image liée, son crédit, et le lien : [sorte, identifiant ou null, nom français, nom anglais]
-import collections, gzip, hashlib, json, os, re, subprocess, sys, time, urllib.parse
+import collections, glob, gzip, hashlib, json, os, re, subprocess, sys, time, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -40,6 +40,25 @@ def sans_image(entree, albums=None):
 def ecrire(chemin, d):
     with open(chemin, 'w', encoding='utf-8') as f:
         json.dump(d, f, ensure_ascii=False, separators=(',', ':'))
+
+
+def verifier(adresses, n=40):
+    """Ouvre quelques images au hasard : combien s'affichent vraiment ?"""
+    import random, urllib.request
+    ok, rates = 0, []
+    choix = random.sample(adresses, min(n, len(adresses)))
+    for u in choix:
+        u = 'https://commons.wikimedia.org/wiki/Special:FilePath/' + urllib.parse.quote(u[2:]) + '?width=640' if u.startswith('c:') else u
+        try:
+            r = urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': ce.UA}), timeout=60)
+            corps = r.read()
+            if r.headers.get('Content-Type', '').startswith('image/') and len(corps) > 1500: ok += 1
+            else: rates.append(f'{r.headers.get("Content-Type")} {len(corps)} {u}')
+        except Exception as x:
+            rates.append(f'{x} {u}')
+        time.sleep(.5)
+    journal(f'images ouvertes pour vérifier : {ok} sur {len(choix)}')
+    for r in rates[:6]: journal('   ratée', r[:260])
 
 
 # ------------------------------------------------------------------ iNaturalist Open Data
@@ -259,6 +278,7 @@ def etape_wikimedia(entree, sortie):
                     liees[q] = ['c:' + f, [sorte, q_de(l['x']), l.get('f') or None, l.get('e') or None]]
                     n += 1
         journal(f'  images liées « {sorte} » : {n}')
+    for d in (list(images.values()), [v[0] for v in ciel.values()], [v[0] for v in liees.values()]): verifier(d, 15)
     ecrire(f'{sortie}/im_wiki.json', {'images': images, 'mol': mol, 'ciel': ciel, 'liees': liees, 'qids': {k: v for k, v in qids.items() if v in ids['vivant']}})
     journal(f'Wikimedia : {len(images)} images, {len(mol)} molécules, {len(ciel)} photos du ciel, {len(liees)} images liées')
     if ESSAI:
@@ -363,7 +383,7 @@ def etape_gbif(entree, sortie):
                 vivant = o.get('basisOfRecord') in ('HUMAN_OBSERVATION', 'LIVING_SPECIMEN', 'MACHINE_OBSERVATION')
                 if k in vus and (vus[k][0] or not vivant): continue
                 adresse = u if 'inaturalist' in u else 'https://api.gbif.org/v1/image/cache/600x/occurrence/%s/media/%s' % (o['key'], hashlib.md5(u.encode()).hexdigest())
-                qui = m.get('rightsHolder') or m.get('creator') or o.get('rightsHolder') or o.get('institutionCode') or o.get('publishingOrgKey') or ''
+                qui = m.get('rightsHolder') or m.get('creator') or o.get('rightsHolder') or o.get('institutionCode') or 'GBIF'
                 lic = 'CC0' if 'publicdomain' in m['license'] or 'cc0' in m['license'].lower() else 'CC BY-SA' if 'sa' in m['license'].lower().split('org/')[-1] else 'CC BY'
                 vus[k] = (vivant, [adresse.replace('/original.', '/large.'), f'{str(qui)[:90]} ({lic}), GBIF', 0 if vivant else 1])
         for k, (_, v) in vus.items(): res[par_cle[k]] = v
@@ -371,14 +391,16 @@ def etape_gbif(entree, sortie):
         if reste and r.get('count', 0) > 300 and len(lot) > 1:
             chercher(reste[:len(reste) // 2]); chercher(reste[len(reste) // 2:])
 
-    lots = sorted(par_cle, key=int)
+    part, parts = int(os.environ.get('PART', 0)), int(os.environ.get('PARTS', 1))      # plusieurs machines : une part chacune
+    lots = sorted(par_cle, key=int)[part::parts]
     for i in range(0, len(lots), 60):
         chercher(lots[i:i + 60])
         if (i // 60) % 100 == 0: journal(f'  {i + 60} / {len(lots)} espèces, {nreq} requêtes, {len(res)} photos')
         if time.time() > fin:
             journal('arrêt à l’heure limite')
             break
-    ecrire(f'{sortie}/im_gbif.json', res)
+    ecrire(f'{sortie}/im_gbif_{part}.json', res)
+    verifier([v[0] for v in res.values()])
     journal(f'GBIF : {len(res)} photos ({sum(v[2] for v in res.values())} spécimens de musée ou d’herbier), {nreq} requêtes')
 
 
@@ -390,7 +412,8 @@ def lire(chemin, defaut):
 
 def etape_publier(entree, sortie, publie):
     os.makedirs(publie, exist_ok=True)
-    inat, gbif, parente = lire(f'{sortie}/im_inat.json', {}), lire(f'{sortie}/im_gbif.json', {}), lire(f'{sortie}/parente.json', {})
+    inat, parente = lire(f'{sortie}/im_inat.json', {}), lire(f'{sortie}/parente.json', {})
+    gbif = {k: v for f in glob.glob(f'{sortie}/im_gbif_*.json') for k, v in lire(f, {}).items()}
     wiki = lire(f'{sortie}/im_wiki.json', {})
     images, mol, ciel, liees, qids = (wiki.get(k, {}) for k in ('images', 'mol', 'ciel', 'liees', 'qids'))
     index = json.load(open(f'{entree}/index.json', encoding='utf-8'))
