@@ -42,17 +42,18 @@ COMMUN_OPT = '''
 DECOUVREUR = 'OPTIONAL { ?i wdt:P61 ?x . ?x rdfs:label ?xl . FILTER(LANG(?xl) = "fr" || LANG(?xl) = "en") }'
 ALBUMS_WD = {
     'decouvertes': ('(MIN(?d) AS ?date) (SAMPLE(?xl) AS ?par) (SAMPLE(?tl) AS ?type)', '''
-  { ?i wdt:P575 ?d } UNION { ?i wdt:P61 ?x0 }
+  { ?i wdt:P575 ?d } UNION { ?i wdt:P61 ?x0 } UNION { ?i wdt:P31/wdt:P279* wd:Q65943 } UNION { ?i wdt:P31/wdt:P279* wd:Q17737 }
   ?i wikibase:sitelinks ?s . FILTER(?s >= 2)
   MINUS { ?i wdt:P31 wd:Q5 }
   MINUS { ?i wdt:P171 ?parent }
-  MINUS { ?i wdt:P625 ?lieu }
+  MINUS { ?i wdt:P31 ?geo . VALUES ?geo { wd:Q5107 wd:Q6256 wd:Q3624078 wd:Q515 wd:Q82794 wd:Q35657 wd:Q1549591 } }
   OPTIONAL { ?i wdt:P575 ?d }
   ''' + DECOUVREUR + '''
   OPTIONAL { ?i wdt:P31 ?t . ?t rdfs:label ?tl . FILTER(LANG(?tl) = "fr") }'''),
     'savants': ('(MIN(?b) AS ?naissance) (MIN(?m) AS ?mort) (SAMPLE(?ol) AS ?metier)', '''
   ?i wdt:P31 wd:Q5 ; wdt:P106 ?o . ?o wdt:P279* ?cl .
   VALUES ?cl { wd:Q901 wd:Q205375 wd:Q81096 wd:Q170790 }
+  FILTER(?o NOT IN (wd:Q37226, wd:Q1622272, wd:Q3400985, wd:Q974144, wd:Q1231865, wd:Q16533, wd:Q82955))
   ?i wikibase:sitelinks ?s . FILTER(?s >= 3)
   OPTIONAL { ?i wdt:P569 ?b } OPTIONAL { ?i wdt:P570 ?m }
   OPTIONAL { ?o rdfs:label ?ol . FILTER(LANG(?ol) = "fr") }'''),
@@ -65,6 +66,7 @@ ALBUMS_WD = {
   OPTIONAL { ?i wdt:P59 ?co . ?co rdfs:label ?col . FILTER(LANG(?col) = "fr") }'''),
     'matiere': ('(MIN(?d) AS ?date) (SAMPLE(?xl) AS ?par) (SAMPLE(?fo) AS ?formule) (SAMPLE(?tl) AS ?type)', '''
   { ?i wdt:P31/wdt:P279* wd:Q7946 } UNION { ?i wdt:P31 wd:Q11173 } UNION { ?i wdt:P31 wd:Q11344 }
+  UNION { ?i wdt:P31 wd:Q113145171 } UNION { ?i wdt:P31/wdt:P279* wd:Q12089225 } UNION { ?i wdt:P31 wd:Q12140 }
   ?i wikibase:sitelinks ?s . FILTER(?s >= 1)
   OPTIONAL { ?i wdt:P575 ?d }
   OPTIONAL { ?i wdt:P274 ?fo }
@@ -198,7 +200,7 @@ def nettoyer(c):
 
 def etape_assembler(sortie, publie):
     os.makedirs(publie, exist_ok=True)
-    vus, albums = set(), {}
+    vus, albums, restes = set(), {}, {}
     # 1. Albums Wikidata, dans l'ordre de priorité (une chose n'est que dans un album)
     for album in ['matiere', 'ciel', 'savants', 'decouvertes']:
         cartes = []
@@ -218,6 +220,7 @@ def etape_assembler(sortie, publie):
             cartes.append(c)
         cartes.sort(key=lambda c: (-c['score'], c['q']))
         albums[album] = cartes[:QUOTAS[album]]
+        restes[album] = cartes[QUOTAS[album]:]
         journal(f'{album} : {len(cartes)} candidates, {len(albums[album])} gardées')
     # 2. Le vivant : iNaturalist + Wikidata (année, auteur, image, articles)
     wd = {}
@@ -239,6 +242,13 @@ def etape_assembler(sortie, publie):
     reste = 1000000 - sum(len(v) for v in albums.values())
     albums['vivant'] = especes[:max(0, reste)] if not ESSAI else especes[:5000]
     journal(f'vivant : {len(especes)} candidates, {len(albums["vivant"])} gardées')
+    manque = 0 if ESSAI else 1000000 - sum(len(v) for v in albums.values())
+    for album in ['savants', 'decouvertes', 'ciel', 'matiere']:
+        if manque <= 0: break
+        ajout = restes.get(album, [])[:manque]
+        albums[album] += ajout
+        manque -= len(ajout)
+        if ajout: journal(f'{album} : {len(ajout)} cartes en plus pour arriver au million')
     # 3. Raretés : dans chaque album, les plus célèbres sont les plus rares, avec la courbe des 10 raretés
     total = sum(len(v) for v in albums.values())
     index = {'version': time.strftime('%Y-%m-%d'), 'total': total, 'raretes': RARETES, 'albums': {}}
