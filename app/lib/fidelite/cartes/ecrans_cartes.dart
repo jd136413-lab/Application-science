@@ -536,7 +536,7 @@ class _BandeauPochettes extends StatelessWidget {
   Widget build(BuildContext context) {
     final avant = cartes.avantProchaine;
     final sous = avant == null
-        ? tr('4 pochettes au maximum en attente : ouvre-les !')
+        ? tr('3 pochettes au maximum en attente : ouvre-les !')
         : trv('La suivante dans {temps}', {'temps': _duree(avant)});
     return Material(
       borderRadius: BorderRadius.circular(18),
@@ -1245,7 +1245,7 @@ class _EcranOuvertureCartesState extends State<EcranOuvertureCartes> {
       Text(reste == 1 ? tr('1 pochette à ouvrir') : tr('{n} pochettes à ouvrir', n: reste),
           textAlign: TextAlign.center, style: police(policeTitres, taille: 22, graisse: FontWeight.w800, couleur: p.texte)),
       const SizedBox(height: 6),
-      Text(tr('Une nouvelle pochette toutes les 3 heures (4 au maximum en attente), et une en bonus quand tu as joué aux jeux du jour.'),
+      Text(tr('Une nouvelle pochette toutes les 6 heures (3 au maximum en attente), et une en bonus quand tu as joué aux jeux du jour.'),
           textAlign: TextAlign.center, style: police(policeTexte, taille: 13.5, couleur: p.texteDiscret, hauteur: 1.35)),
       const SizedBox(height: 22),
       if (_erreur != null) ...[

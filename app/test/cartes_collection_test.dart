@@ -24,16 +24,16 @@ void main() {
     }
   });
 
-  test('pochettes : une toutes les 3 h, 4 au maximum', () {
+  test('pochettes : une toutes les 6 h, 3 au maximum', () {
     final c = Collection()..pochettesEnAttente = 0;
     final t0 = DateTime(2026, 12, 21, 8);
     c.avancer(t0);
     expect(c.pochettesEnAttente, 0);
-    c.avancer(t0.add(const Duration(hours: 2, minutes: 59)));
+    c.avancer(t0.add(const Duration(hours: 5, minutes: 59)));
     expect(c.pochettesEnAttente, 0);
-    c.avancer(t0.add(const Duration(hours: 3)));
+    c.avancer(t0.add(const Duration(hours: 6)));
     expect(c.pochettesEnAttente, 1);
-    expect(c.avantProchaine(t0.add(const Duration(hours: 4))), const Duration(hours: 2));
+    expect(c.avantProchaine(t0.add(const Duration(hours: 8))), const Duration(hours: 4));
     c.avancer(t0.add(const Duration(days: 2)));
     expect(c.pochettesEnAttente, pochettesMaxEnAttente);
     expect(c.avantProchaine(t0.add(const Duration(days: 2))), isNull);

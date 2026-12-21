@@ -502,3 +502,11 @@ jour, 3 affiches à glisser, 4 mosaïque, 5 jouer sur place, 6 espace, 7 anneau,
 - **Pochette bonus : il faut maintenant finir les 3 jeux** (Mots en vrac compris). S'il y a moins de 4 mots appris, la ligne
   Mots en vrac a un cadenas et 2 jeux suffisent.
 - « Mes mots » et la pub (bloc de l'accueil) sont sous la liste. Banc : `scenarios/jouer/ecran9.js`.
+
+### Rythme des pochettes (21/12, 22 h 35)
+
+Maxime demande le meilleur temps entre deux pochettes pour que les gens reviennent chaque jour. Réponse : **une toutes les 6 h,
+3 au maximum en attente** (avant : 3 h et 4), + la pochette bonus des 3 jeux, et 3 pochettes de bienvenue (avant : 1). Codé
+[skip ci], à confirmer par lui. Raisonnement : réserve pleine en 18 h, donc une visite par jour suffit pour tout avoir ; au plus
+5 pochettes (25 cartes) par jour au lieu de 9, elles gardent de la valeur. Repères : Pokémon TCG Pocket 12 h et 2 en attente.
+Aucune étude ne donne un chiffre exact ; à revoir quand il y aura assez d'utilisateurs pour mesurer.
