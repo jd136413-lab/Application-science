@@ -4947,5 +4947,248 @@
   "apres": "La date peut encore glisser : la tentative du 20 décembre a été annulée à cause d'une fuite de carburant au sol.",
   "raison": "Limite dépassée : SpaceX vise officiellement le 21/12 à 22h (Spaceflight Now, Cosmic Herald)",
   "fait": true
+ },
+ {
+  "date": "2026-12-21",
+  "table": "advances",
+  "id": "12be27d1-18e0-4931-9f2d-527fc2f8b251",
+  "avant": "selon des chercheurs de l'université d'Exeter. Ce lien",
+  "apres": "selon une étude de l'université d'Exeter (Royaume-Uni) parue en avril 2026 dans l'American Journal of Human Genetics. Ce lien",
+  "raison": "Sujet ancien présenté sans date : étude publiée le 09/04/2026 (News-Medical, communiqué Exeter du 10/04), reprise par ScienceDaily le 21/12",
+  "fait": false
+ },
+ {
+  "date": "2026-12-21",
+  "table": "advances",
+  "id": "12be27d1-18e0-4931-9f2d-527fc2f8b251",
+  "avant": "Personnes touchées par une maladie rare",
+  "apres": "Personnes touchées par une maladie rare, toutes maladies rares confondues",
+  "raison": "Clarté : le 1 sur 17 ne concerne pas ce diabète (source Exeter)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-21",
+  "table": "advances",
+  "id": "12be27d1-18e0-4931-9f2d-527fc2f8b251",
+  "avant": "Elle a séquencé le génome complet des enfants, puis",
+  "apres": "Les 19 enfants ont été repérés grâce au test génétique gratuit que l'université d'Exeter propose dans le monde entier. L'équipe a lu tout leur ADN, puis",
+  "raison": "Clarté (« Elle » sans sujet, jargon « séquencé ») et origine des enfants (communiqué Exeter)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-21",
+  "table": "advances",
+  "id": "12be27d1-18e0-4931-9f2d-527fc2f8b251",
+  "avant": "Aucun traitement n'est annoncé : les nouvelles cibles médicamenteuses ne sont qu'une possibilité, et la maladie reste rare.",
+  "apres": "Seuls 19 enfants, atteints d'une forme très rare, ont été étudiés : le lien avec le diabète de type 1 courant reste une piste, et aucun traitement n'est annoncé.",
+  "raison": "Limite plus précise (communiqué Exeter : la forme est rare, le lien avec le type 1 est une hypothèse)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-21",
+  "table": "advances",
+  "id": "1cf012d3-75c3-46a8-bbbe-d651bbab0aa1",
+  "avant": "Un pouce robotique sans capteur de toucher est intégré par le cerveau en une semaine d'entraînement. Le cerveau rattache ses signaux à la carte du corps, ce qui pourrait servir aux prothèses.",
+  "apres": "Le cerveau comprend presque tout de suite ce que touche un pouce robotique sans capteur, et après une semaine d'entraînement, il le traite davantage comme un vrai doigt. L'étude de l'université de Cambridge pourrait servir aux prothèses.",
+  "raison": "Chapô inexact : la source montre une interprétation presque immédiate, puis un rapprochement avec les doigts après 7 jours (communiqué Cambridge)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-21",
+  "table": "advances",
+  "id": "1cf012d3-75c3-46a8-bbbe-d651bbab0aa1",
+  "avant": "Des IRM (imagerie par résonance magnétique) avant et après",
+  "apres": "Dès le début, des participants aux yeux bandés distinguaient avec le seul pouce des matières plus ou moins molles ou rugueuses. Des IRM fonctionnelles, qui montrent l'activité du cerveau, avant et après",
+  "raison": "Preuve principale absente (tests les yeux bandés) et IRM fonctionnelle précisée (communiqué Cambridge)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-21",
+  "table": "advances",
+  "id": "1cf012d3-75c3-46a8-bbbe-d651bbab0aa1",
+  "avant": "Le pouce est porté contre la peau, et le cerveau s'appuie sur les signaux transmis par ce contact.",
+  "apres": "Ce « troisième pouce » imprimé en 3D se porte sur le bord de la main, côté petit doigt, et se commande avec des capteurs de pression sous les gros orteils. Sans capteur de toucher, il transmet quand même pressions et vibrations à la peau, comme on sent le sol à travers ses chaussures.",
+  "raison": "L'objet n'était jamais décrit (communiqué Cambridge : Third Thumb de Dani Clode, commandé par les orteils)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-21",
+  "table": "advances",
+  "id": "1cf012d3-75c3-46a8-bbbe-d651bbab0aa1",
+  "avant": "selon Tamar Makin.",
+  "apres": "selon Tamar Makin, qui a dirigé l'étude.",
+  "raison": "Personne non présentée",
+  "fait": false
+ },
+ {
+  "date": "2026-12-21",
+  "table": "advances",
+  "id": "1cf012d3-75c3-46a8-bbbe-d651bbab0aa1",
+  "avant": " Les chercheurs étudient maintenant comment le cerveau construit cette nouvelle représentation.",
+  "apres": "",
+  "raison": "Répétition de la limite",
+  "fait": false
+ },
+ {
+  "date": "2026-12-21",
+  "table": "advances",
+  "id": "1cf012d3-75c3-46a8-bbbe-d651bbab0aa1",
+  "avant": "Le nombre de personnes ou d'échantillons étudiés n'est pas précisé.",
+  "apres": "Les participants, tous débutants, n'ont été suivis qu'une semaine, avec un doigt en plus sur une main intacte : on ignore si l'effet dure et s'il vaut pour une prothèse qui remplace un membre.",
+  "raison": "Limite FAUSSE ajoutée par le programme : plus de 100 participants (communiqué Cambridge)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-21",
+  "table": "advances",
+  "id": "45b01304-9952-48aa-87d3-784d169cfe3e",
+  "avant": "Astronomie : le télescope spatial James Webb repère des toutes premières étoiles",
+  "apres": "Astronomie : le télescope James Webb a peut-être vu certaines des premières étoiles",
+  "raison": "Titre plus affirmatif que la source (ESA/NASA : « may have provided the first look », « likely »)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-21",
+  "table": "advances",
+  "id": "45b01304-9952-48aa-87d3-784d169cfe3e",
+  "avant": "Webb a repéré dans la galaxie Hebe des étoiles proches des toutes premières de l'Univers. Hebe existait quand l'Univers n'avait que 440 millions d'années.",
+  "apres": "Le télescope spatial James Webb a peut-être repéré, dans la galaxie Hebe, des étoiles du même type que les toutes premières de l'Univers. Hebe existait quand l'Univers n'avait que 440 millions d'années, contre 13,8 milliards aujourd'hui.",
+  "raison": "Prudence de la source (ESA weic2623, NASA) et repère d'âge",
+  "fait": false
+ },
+ {
+  "date": "2026-12-21",
+  "table": "advances",
+  "id": "45b01304-9952-48aa-87d3-784d169cfe3e",
+  "avant": "Part minimale d'étoiles de population III dans chaque amas",
+  "apres": "Part minimale d'étoiles de population III dans chacun des 2 amas d'étoiles repérés",
+  "raison": "Clarté (communiqué ESA : deux amas)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-21",
+  "table": "advances",
+  "id": "45b01304-9952-48aa-87d3-784d169cfe3e",
+  "avant": "Teneur maximale en métaux de ces étoiles",
+  "apres": "Teneur en métaux sous laquelle une étoile est dite de population III",
+  "raison": "Clarté : c'est la définition, pas une mesure (ESA)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-21",
+  "table": "advances",
+  "id": "45b01304-9952-48aa-87d3-784d169cfe3e",
+  "avant": "Jusqu'ici, ces étoiles n'étaient connues que par la théorie et les simulations.",
+  "apres": "Jusqu'ici, ces étoiles n'étaient connues que par la théorie et les simulations. Celles de Hebe pèseraient en moyenne plus de 100 fois la masse du Soleil.",
+  "raison": "La limite parle de masses jamais données (ESA, NASA : plus de 100 masses solaires en moyenne)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-21",
+  "table": "advances",
+  "id": "45b01304-9952-48aa-87d3-784d169cfe3e",
+  "avant": "et les premières en contenaient très peu.",
+  "apres": "et les premières n'en contenaient presque pas. Sans métaux, le gaz se refroidit mal et forme des étoiles plus grosses : c'est pourquoi celles de Hebe seraient géantes.",
+  "raison": "Réponse incomplète à la question (ESA : les métaux aident le gaz à refroidir et à former des étoiles plus petites)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-21",
+  "table": "advances",
+  "id": "45b01304-9952-48aa-87d3-784d169cfe3e",
+  "avant": "Les masses données sont des estimations issues d'analyses, et ne concernent qu'une seule galaxie, Hebe.",
+  "apres": "Ce n'est pas une preuve définitive : les étoiles ne sont pas vues une à une, et la population III est l'explication qui colle le mieux à la lumière mesurée. Les masses sont des estimations, sur une seule galaxie.",
+  "raison": "Limite plus juste (ESA : « most likely explanation »)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-21",
+  "table": "advances",
+  "id": "6b1463c2-3bb2-49f9-a833-8d8e1c1202b2",
+  "avant": "Des chimistes de l'université de Tokyo ont fabriqué un plastique recyclable à partir de CO2, à température ambiante et sans catalyseur.",
+  "apres": "Des chimistes du centre Riken et de l'université de Tokyo ont fabriqué un plastique recyclable à partir de CO2, à température ambiante et sans catalyseur, même avec le CO2 de l'air. L'étude est parue le 17/12 dans la revue Science.",
+  "raison": "Institution principale absente, air ambiant, revue et date (communiqué Riken sur EurekAlert, The Guardian)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-21",
+  "table": "advances",
+  "id": "6b1463c2-3bb2-49f9-a833-8d8e1c1202b2",
+  "avant": "Part de l'industrie plastique dans les émissions mondiales",
+  "apres": "Part de l'industrie du plastique dans les émissions mondiales de gaz à effet de serre",
+  "raison": "Clarté",
+  "fait": false
+ },
+ {
+  "date": "2026-12-21",
+  "table": "advances",
+  "id": "6b1463c2-3bb2-49f9-a833-8d8e1c1202b2",
+  "avant": "Émissions estimées pour 2025, en équivalent CO2",
+  "apres": "Émissions de l'industrie du plastique en 2025 (estimation, en équivalent CO2)",
+  "raison": "Clarté : de qui ?",
+  "fait": false
+ },
+ {
+  "date": "2026-12-21",
+  "table": "advances",
+  "id": "6b1463c2-3bb2-49f9-a833-8d8e1c1202b2",
+  "avant": "en solution, le plastique se décompose en ses briques de départ. Le CO2 reste piégé sous forme de carbonate de calcium.",
+  "apres": "dans un liquide contenant de la chaux, le plastique se défait en ses briques de départ, réutilisables. Le CO2, lui, ne repart pas dans l'air : il devient du carbonate de calcium (du calcaire), utile pour la peinture ou les matériaux de construction.",
+  "raison": "Précision et clarté (communiqué Riken : hydroxyde de calcium ; The Guardian)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-21",
+  "table": "advances",
+  "id": "6b1463c2-3bb2-49f9-a833-8d8e1c1202b2",
+  "avant": "comme des genouillères, d'ici trois à cinq ans.",
+  "apres": "comme des genouillères et des protège-tibias, d'ici trois à cinq ans : une version du plastique durcit d'un coup sous un choc.",
+  "raison": "Lien avec les produits expliqué (communiqué Riken)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-21",
+  "table": "advances",
+  "id": "6b1463c2-3bb2-49f9-a833-8d8e1c1202b2",
+  "avant": "Asahi Kasei vend depuis environ deux décennies un plastique issu du CO2. Les méthodes habituelles demandent chaleur, haute pression et CO2 pur, alors que cette étude utilise du CO2 dilué, selon Jia Li.",
+  "apres": "Pas pour le CO2 : l'entreprise japonaise Asahi Kasei vend depuis une vingtaine d'années un plastique qui en est issu. La nouveauté est ailleurs : les méthodes habituelles demandent chaleur, haute pression et CO2 pur, alors qu'ici du CO2 dilué suffit, et le plastique se recycle facilement.",
+  "raison": "Réponse qui ne répondait pas à la question (The Guardian)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-21",
+  "table": "upcoming_events",
+  "id": "03b5b22d-bf55-4b5e-ba12-a1a4873e9b11",
+  "avant": "Réseaux sociaux : la France veut interdire l'accès aux moins de 13 ans",
+  "apres": "Réseaux sociaux : la France veut les interdire aux moins de 15 ans sans accord parental",
+  "raison": "Titre incomplet : le projet de loi vise les moins de 15 ans, avec accord parental possible dès 13 ans (vie-publique.fr, KultureGeek)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-21",
+  "table": "upcoming_events",
+  "id": "03b5b22d-bf55-4b5e-ba12-a1a4873e9b11",
+  "avant": "Le gouvernement veut interdire les réseaux sociaux aux moins de 13 ans et conditionner leur accès à une autorisation parentale jusqu’à 15 ans. Une entrée en vigueur est visée dès le 1er avril 2027, quelques jours avant le premier tour de la présidentielle.",
+  "apres": "Le gouvernement veut interdire les réseaux sociaux aux moins de 15 ans, sauf accord des parents à partir de 13 ans. Il vise le 1er avril 2027 pour les nouveaux comptes, quelques jours avant le premier tour de la présidentielle, puis le 1er août pour tous les comptes.",
+  "raison": "Calendrier complet (vie-publique.fr : 1er avril nouveaux comptes, 1er août tous les comptes)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-21",
+  "table": "upcoming_events",
+  "id": "03b5b22d-bf55-4b5e-ba12-a1a4873e9b11",
+  "avant": "Avant 13 ans, l’interdiction serait pure et dure.",
+  "apres": "Avant 13 ans, aucun compte ne serait permis, même avec l’accord des parents.",
+  "raison": "Clarté",
+  "fait": false
+ },
+ {
+  "date": "2026-12-21",
+  "table": "upcoming_events",
+  "id": "03b5b22d-bf55-4b5e-ba12-a1a4873e9b11",
+  "avant": "Les modalités concrètes de contrôle de l’âge ne sont pas encore fixées.",
+  "apres": "Les modalités concrètes de contrôle de l’âge ne sont pas encore fixées, et la loi s’effacerait devant une future règle européenne, au plus tard fin 2028.",
+  "raison": "Limite oubliée (vie-publique.fr : fin d'application à l'entrée en vigueur du Kids Act européen, au plus tard le 31/12/2028)",
+  "fait": false
  }
 ]
