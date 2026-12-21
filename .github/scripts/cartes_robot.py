@@ -10,7 +10,7 @@
 #   python cartes_robot.py vivant    sortie/   → toutes les espèces d'iNaturalist (nom, photo libre, observations)
 #   python cartes_robot.py assembler sortie/ publie/ → déduplique, choisit le million, raretés, morceaux de 2 000 cartes
 # ESSAI=1 : petites quantités pour vérifier que tout marche.
-import csv, gzip, io, json, math, os, sys, time, urllib.parse, urllib.request
+import csv, gzip, io, re, json, math, os, sys, time, urllib.parse, urllib.request
 
 ESSAI = os.environ.get('ESSAI') == '1'
 UA = 'NovaSTEM-cartes/1.0 (https://github.com/jd136413-lab/Application-science ; robot gratuit, 1 requête à la fois)'
@@ -242,6 +242,38 @@ def celebrite(c, lectures):
     return s
 
 
+# Intrus à écarter, repérés par la description Wikidata (anglais ou français) : les lectures Wikipédia font remonter des
+# gens célèbres pour autre chose que la science (présidents, acteurs, patrons, papes…) et des drogues.
+INTRUS = {
+    'savants': ['president', 'prime minister', 'politician', 'chancellor', 'general secretary', 'head of state', 'leader of',
+                'emperor', 'king of', 'queen of', 'monarch', 'prince', 'princess', 'pope', 'saint', 'cardinal', 'bishop',
+                'actor', 'actress', 'comedian', 'singer', 'musician', 'rapper', 'filmmaker', 'film director', 'footballer',
+                'revolutionary', 'terrorist', 'militant', 'ss officer', 'nazi', 'war criminal', 'criminel de guerre', 'dictator', 'murderer', 'criminal',
+                'président', 'homme politique', 'femme politique', 'acteur', 'actrice', 'chanteur', 'chanteuse', 'pape',
+                'terroriste'],
+    'matiere': ['opioid', 'psychedelic', 'hallucinogen', 'stimulant', 'recreational', 'narcotic', 'entheogen', 'lysergic',
+                'psychoactive', 'street drug', 'designer drug', 'opioïde', 'stupéfiant', 'psychotrope', 'conspiracy'],
+}
+# Un savant doit être décrit comme tel (description Wikidata, anglais ou français)
+SCIENCE = ['physic', 'chemi', 'biolog', 'mathemati', 'astronom', 'scien', 'engineer', 'inventor', 'naturalist', 'botan',
+           'zoolog', 'geolog', 'explorer', 'astronaut', 'cosmonaut', 'research', 'psycholog', 'psychiatr', 'neuro',
+           'philosoph', 'polymath', 'navigator', 'surgeon', 'pharmac', 'statistic', 'meteorolog', 'geograph', 'anthropolog',
+           'archaeolog', 'paleontolog', 'palaeontolog', 'oceanograph', 'entomolog', 'ornitholog', 'ecolog', 'genetic',
+           'virolog', 'immunolog', 'epidemiolog', 'medical', 'aviator', 'aviation pioneer', 'mountaineer', 'computer',
+           'programmer', 'cryptograph', 'cartograph', 'nurse', 'veterinar', 'agronom', 'horticultur', 'mycolog',
+           'physicien', 'chimiste', 'biologiste', 'mathématicien', 'astronome', 'scientifique', 'ingénieur', 'inventeur',
+           'médecin', 'naturaliste', 'botaniste', 'zoologiste', 'géologue', 'explorat', 'astronaute', 'cosmonaute',
+           'informaticien', 'chercheu', 'psychologue', 'psychiatre', 'neurolog', 'navigat', 'chirurgien', 'pharmacien',
+           'géograph', 'archéolog', 'paléontolog', 'océanograph', 'entomolog', 'ornitholog', 'écolog', 'généticien',
+           'aviat', 'alpiniste', 'infirmi', 'vétérinaire', 'agronome']
+
+
+def intrus(album, c):
+    texte = ' '.join([(c.get('de') or ''), (c.get('d') or '')]).lower()
+    if album == 'savants' and not any(m in texte for m in SCIENCE): return True
+    return any(re.search(r'\b' + re.escape(m) + r'\b', texte) for m in INTRUS.get(album, []))
+
+
 def etape_assembler(sortie, publie):
     os.makedirs(publie, exist_ok=True)
     vus, albums, restes = set(), {}, {}
@@ -250,8 +282,12 @@ def etape_assembler(sortie, publie):
         cartes = []
         for l in lire(f'{sortie}/{album}.jsonl.gz'):
             q = l.get('i', '').rsplit('/', 1)[-1]
+            # le nom manque parfois pour les plus célèbres (Marie Curie) : le titre de l'article Wikipédia le remplace
+            if not l.get('fr') and l.get('wfr'): l['fr'] = l['wfr']
+            if not l.get('en') and l.get('wen'): l['en'] = l['wen']
             nom = l.get('fr') or l.get('en')
             if not q or q in vus or not nom or nom == q: continue
+            if intrus(album, {'de': l.get('den'), 'd': l.get('dfr')}): continue
             vus.add(q)
             c = {'q': q, 'fr': l.get('fr'), 'en': l.get('en'), 'd': l.get('dfr'), 'de': l.get('den'), 'img': commons(l.get('img', '')),
                  'wf': l.get('wfr'), 'we': l.get('wen'), 'gw': int(float(l.get('g') or 0)), 'wk': int(float(l.get('n') or 0))}
