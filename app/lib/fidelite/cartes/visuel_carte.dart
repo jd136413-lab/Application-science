@@ -91,7 +91,7 @@ class _VisuelCarteState extends State<VisuelCarte> {
         child: _Affiche(carte: carte, largeur: L - 2 * cadre, hauteur: h - 2 * cadre, vignette: vignette, grande: grande, echelle: L, parBalise: () => setState(() => _parBalise = true)),
       ),
     );
-    final avecReflets = reflets && (inclinaison != null || r >= rareteReflets)
+    final avecReflets = reflets && r >= rareteReflets
         ? Reflets(film: inclinaison != null && !_parBalise, rarete: r, cadre: cadre, rayon: rayon, inclinaison: inclinaison, temps: temps, enfant: RepaintBoundary(child: corps))
         : corps;
     if (!marge) return SizedBox(width: L, height: h, child: avecReflets);
@@ -150,6 +150,7 @@ class GrandeCarte extends StatelessWidget {
         hauteur: hauteurCarte(largeur),
         rayon: largeur * .10,
         ombre: couleurRarete(carte.rarete),
+        rarete: carte.rarete,
         onTap: carte.image == null
             ? null
             : () => Navigator.of(context).push(PageRouteBuilder<void>(
@@ -395,18 +396,39 @@ class _AfficheState extends State<_Affiche> {
     final adresse = (_adresse ?? '').toLowerCase().split('?').first;
     final schema = photo != null && (adresse.contains('.svg') || adresse.contains('.gif'));
     final teinte = photo?.teinte ?? _teinteAlbum;
-    // Hauteur de la photo : la sienne, entre 0,62 et 1,12 fois la largeur. Une photo haute garde donc son haut (le
-    // visage d'un savant) et son bas passe sous le texte.
+    // Hauteur de la photo : la sienne, entre 0,62 et 1 fois la largeur. Une photo plus haute que large (portrait) est
+    // montrée entière au-dessus du nom, posée sur elle-même agrandie et floue.
     final double hp;
     final Widget visuel;
     if (photo != null) {
-      hp = schema ? L * .80 : (L * photo.image.height / photo.image.width).clamp(L * .62, L * 1.12);
+      final ratio = photo.image.height / photo.image.width;
+      hp = schema ? L * .80 : (L * ratio).clamp(L * .62, widget.grande ? L * .94 : L * 1.02);
       visuel = schema
           ? ColoredBox(
               color: const Color(0xFFF4F6FB),
               child: Padding(padding: EdgeInsets.all(L * .07), child: RawImage(image: photo.image, fit: BoxFit.contain, filterQuality: FilterQuality.medium)))
-          : RawImage(
-              image: photo.image, fit: BoxFit.cover, alignment: Alignment(0, c.album == 'savants' ? -1 : -.55), filterQuality: FilterQuality.medium);
+          : ratio > 1.12
+              ? Stack(fit: StackFit.expand, children: [
+                  ClipRect(
+                    child: ImageFiltered(
+                        imageFilter: ui.ImageFilter.blur(sigmaX: L * .06, sigmaY: L * .06, tileMode: TileMode.mirror),
+                        child: RawImage(image: photo.image, fit: BoxFit.cover, alignment: const Alignment(0, -.4))),
+                  ),
+                  ColoredBox(color: teinte.withValues(alpha: .30)),
+                  // bords fondus : pas de rectangle posé sur le flou
+                  ShaderMask(
+                    blendMode: BlendMode.dstIn,
+                    shaderCallback: (z) {
+                      final part = math.min(1.0, photo.image.width / photo.image.height * z.height / z.width);
+                      final g = (1 - part) / 2;
+                      return LinearGradient(
+                          colors: const [Colors.transparent, Colors.black, Colors.black, Colors.transparent],
+                          stops: [g, math.min(.5, g + .07), math.max(.5, 1 - g - .07), 1 - g]).createShader(z);
+                    },
+                    child: RawImage(image: photo.image, fit: BoxFit.contain, filterQuality: FilterQuality.medium),
+                  ),
+                ])
+              : RawImage(image: photo.image, fit: BoxFit.cover, alignment: const Alignment(0, -.4), filterQuality: FilterQuality.medium);
     } else if (_parBalise) {
       hp = L * .75;
       visuel = Image.network(_adresse!,
@@ -437,7 +459,7 @@ class _AfficheState extends State<_Affiche> {
         Positioned(
           left: 0,
           right: 0,
-          top: math.min(hp * (schema ? .80 : .66), H * .60),
+          top: math.min(hp * (schema ? .80 : .70), H * .60),
           bottom: 0,
           child: DecoratedBox(
             decoration: BoxDecoration(
@@ -523,7 +545,7 @@ class _AfficheState extends State<_Affiche> {
 
   /// Où le fondu devient plein, dans la zone qui commence à la même hauteur que lui.
   static double _part(double hp, double H, bool schema) {
-    final haut = math.min(hp * (schema ? .80 : .66), H * .60);
+    final haut = math.min(hp * (schema ? .80 : .70), H * .60);
     return ((math.min(hp, H * .94) - haut) / (H - haut)).clamp(.05, 1.0);
   }
 }
