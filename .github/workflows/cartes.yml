@@ -1,6 +1,8 @@
 # Fabrique les cartes à collectionner (1 million) à partir de Wikidata et d'iNaturalist. Gratuit, sans IA.
 # Claude la lance en poussant une branche « cartes/… » (« cartes/essai… » = petit essai).
 # « cartes/enrichir… » = ne refait pas le million : ajoute des photos et les cartes des éléments (cartes_enrichir.py).
+# « cartes/infos… » = ajoute les infos choisies par Maxime (famille, pays, taille, distance…) aux cartes publiées.
+# Une seule fabrication à la fois (concurrency) : une nouvelle attend que la précédente ait publié.
 # Les cartes sont publiées dans la Release « cartes » (morceaux de 2 000 cartes + index.json), lue par l'appli.
 name: Fabriquer les cartes
 
@@ -22,7 +24,7 @@ env:
 
 jobs:
   wikidata:
-    if: ${{ !contains(github.ref_name, 'enrichir') }}
+    if: ${{ !contains(github.ref_name, 'enrichir') && !contains(github.ref_name, 'infos') }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -31,7 +33,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: wikidata, path: sortie, retention-days: 3 }
   vivant:
-    if: ${{ !contains(github.ref_name, 'enrichir') }}
+    if: ${{ !contains(github.ref_name, 'enrichir') && !contains(github.ref_name, 'infos') }}
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:
@@ -40,7 +42,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: vivant, path: sortie, retention-days: 3 }
   assembler:
-    if: ${{ !contains(github.ref_name, 'enrichir') }}
+    if: ${{ !contains(github.ref_name, 'enrichir') && !contains(github.ref_name, 'infos') }}
     needs: [wikidata, vivant]
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -85,6 +87,37 @@ jobs:
   enr-publier:
     if: ${{ always() && contains(github.ref_name, 'enrichir') && needs.enr-wikipedia.result == 'success' }}
     needs: [enr-wikipedia, enr-inat]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release download cartes -D entree
+      - uses: actions/download-artifact@v4
+        with: { path: sortie, merge-multiple: true }
+      - run: python3 .github/scripts/cartes_enrichir.py publier entree sortie publie/cartes
+      - name: Remplacer les cartes de la Release « cartes »
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release edit cartes --notes-file publie/stats.md
+          cd publie/cartes && ls | xargs -n 50 gh release upload cartes --clobber
+
+  # ---- « cartes/infos » : infos de chaque carte (Wikidata par QLever), sur les cartes déjà publiées
+  inf-infos:
+    if: ${{ contains(github.ref_name, 'infos') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v5
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release download cartes -D entree
+      - run: python3 .github/scripts/cartes_enrichir.py infos entree sortie
+      - uses: actions/upload-artifact@v4
+        with: { name: inf-infos, path: sortie, retention-days: 3 }
+  inf-publier:
+    if: ${{ contains(github.ref_name, 'infos') }}
+    needs: [inf-infos]
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

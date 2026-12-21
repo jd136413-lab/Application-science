@@ -6,11 +6,15 @@
 #               + les 118 éléments chimiques (cartes « Méga spéciale ») : nom, description, photo, articles.
 #   inat      → pour chaque espèce sans photo, une photo libre (CC0, CC BY, CC BY-SA) parmi toutes les photos de
 #               l'espèce sur iNaturalist (et pas seulement la photo principale), 30 espèces par requête, 1 par seconde.
+#   infos     → (21/12, choix de Maxime des infos de chaque carte) va chercher sur Wikidata (QLever) : famille,
+#               population estimée et liste rouge des espèces ; sexe, âge, pays, lieu de naissance et grands prix
+#               des savants ; taille, distance et éclat des objets du ciel ; date et auteur des découvertes.
 #   publier   → réunit tout, met une nouvelle version dans index.json (l'appli retélécharge alors les morceaux),
 #               écrit les statistiques.
 # Utilisation (voir .github/workflows/cartes.yml, branche « cartes/enrichir… ») :
 #   python cartes_enrichir.py wikipedia entree/ sortie/
 #   python cartes_enrichir.py inat entree/ sortie/
+#   python cartes_enrichir.py infos entree/ sortie/
 #   python cartes_enrichir.py publier entree/ sortie/ publie/
 import glob, gzip, json, os, sys, time, urllib.parse, urllib.request
 
@@ -181,6 +185,182 @@ def etape_inat(entree, sortie):
     journal(f'iNaturalist : {faits} espèces regardées, {len(trouve)} photos libres trouvées')
 
 
+# ------------------------------------------------------------------ infos des cartes (Wikidata par QLever)
+
+PREFIXES = '''PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX p: <http://www.wikidata.org/prop/>
+PREFIX ps: <http://www.wikidata.org/prop/statement/>
+PREFIX pq: <http://www.wikidata.org/prop/qualifier/>
+PREFIX psv: <http://www.wikidata.org/prop/statement/value/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+'''
+LABEL = 'OPTIONAL {{ § rdfs:label §f . FILTER(LANG(§f) = "fr") }} OPTIONAL {{ § rdfs:label §e . FILTER(LANG(§e) = "en") }}'
+REQUETES = {
+    # vivant : famille (en remontant jusqu'à 4 niveaux : genre, tribu, sous-famille…), population, liste rouge
+    'famille': 'SELECT ?i ?f ?fs ?ff ?fe WHERE {{ VALUES ?i {{ {ids} }} {{ ?i wdt:P171 ?f }} UNION {{ ?i wdt:P171/wdt:P171 ?f }} '
+               'UNION {{ ?i wdt:P171/wdt:P171/wdt:P171 ?f }} UNION {{ ?i wdt:P171/wdt:P171/wdt:P171/wdt:P171 ?f }} '
+               '?f wdt:P105 wd:Q35409 . OPTIONAL {{ ?f wdt:P225 ?fs }} ' + LABEL.replace('§', '?f') + ' }}',
+    'population': 'SELECT ?i ?pop ?date WHERE {{ VALUES ?i {{ {ids} }} ?i p:P1082 ?st . ?st ps:P1082 ?pop . OPTIONAL {{ ?st pq:P585 ?date }} }}',
+    'uicn': 'SELECT ?i ?sl WHERE {{ VALUES ?i {{ {ids} }} ?i wdt:P141 ?s . ?s rdfs:label ?sl . FILTER(LANG(?sl) = "en") }}',
+    # savants
+    'savant': 'SELECT ?i ?sx ?b ?m ?l ?lf ?le WHERE {{ VALUES ?i {{ {ids} }} OPTIONAL {{ ?i wdt:P21 ?sx }} OPTIONAL {{ ?i wdt:P569 ?b }} '
+              'OPTIONAL {{ ?i wdt:P570 ?m }} OPTIONAL {{ ?i wdt:P19 ?l . ' + LABEL.replace('§', '?l') + ' }} }}',
+    'pays': 'SELECT DISTINCT ?i ?c ?cf ?ce WHERE {{ VALUES ?i {{ {ids} }} ?i wdt:P27 ?c . ' + LABEL.replace('§', '?c') + ' }}',
+    'prix': 'SELECT ?i ?pl ?date WHERE {{ VALUES ?i {{ {ids} }} ?i p:P166 ?st . ?st ps:P166 ?pr . ?pr rdfs:label ?pl . '
+            'FILTER(LANG(?pl) = "en") OPTIONAL {{ ?st pq:P585 ?date }} }}',
+    # ciel : diamètre, rayon, distance (avec l'unité), magnitude apparente
+    'diametre': 'SELECT ?i ?a ?ul WHERE {{ VALUES ?i {{ {ids} }} ?i p:P2386 ?st . ?st psv:P2386 ?v . ?v wikibase:quantityAmount ?a ; '
+                'wikibase:quantityUnit ?u . OPTIONAL {{ ?u rdfs:label ?ul . FILTER(LANG(?ul) = "en") }} }}',
+    'rayon': 'SELECT ?i ?a ?ul WHERE {{ VALUES ?i {{ {ids} }} ?i p:P2120 ?st . ?st psv:P2120 ?v . ?v wikibase:quantityAmount ?a ; '
+             'wikibase:quantityUnit ?u . OPTIONAL {{ ?u rdfs:label ?ul . FILTER(LANG(?ul) = "en") }} }}',
+    'distance': 'SELECT ?i ?a ?ul WHERE {{ VALUES ?i {{ {ids} }} ?i p:P2583 ?st . ?st psv:P2583 ?v . ?v wikibase:quantityAmount ?a ; '
+                'wikibase:quantityUnit ?u . OPTIONAL {{ ?u rdfs:label ?ul . FILTER(LANG(?ul) = "en") }} }}',
+    'magnitude': 'SELECT ?i ?mag WHERE {{ VALUES ?i {{ {ids} }} ?i wdt:P1215 ?mag }}',
+    # découvertes : autres dates (création, publication, moment) et auteur (créateur, développeur, auteur)
+    'decouverte': 'SELECT ?i ?d ?xf ?xe WHERE {{ VALUES ?i {{ {ids} }} OPTIONAL {{ ?i wdt:P571|wdt:P577|wdt:P585 ?d }} '
+                  'OPTIONAL {{ ?i wdt:P170|wdt:P178|wdt:P50|wdt:P61 ?x . ' + LABEL.replace('§', '?x') + ' }} }}',
+}
+QUELLES = {'vivant': ['famille', 'population', 'uicn'], 'savants': ['savant', 'pays', 'prix'],
+           'ciel': ['diametre', 'rayon', 'distance', 'magnitude'], 'decouvertes': ['decouverte']}
+KM = {'kilometre': 1, 'kilometer': 1, 'metre': 0.001, 'meter': 0.001, 'solar radius': 695700, 'Jupiter radius': 71492,
+      'Earth radius': 6371, 'astronomical unit': 1.495978707e8, 'centimetre': 1e-5}
+AL = {'light-year': 1, 'light year': 1, 'parsec': 3.26156, 'kiloparsec': 3261.56, 'megaparsec': 3.26156e6,
+      'gigaparsec': 3.26156e9, 'astronomical unit': 1.58125e-5, 'kilometre': 1.057e-13, 'kilometer': 1.057e-13}
+UICN = {'extinct species': 'EX', 'extinct': 'EX', 'extinct in the wild': 'EW', 'critically endangered': 'CR',
+        'endangered': 'EN', 'endangered species': 'EN', 'vulnerable': 'VU', 'vulnerable species': 'VU'}
+PRIX = {'nobel prize in physics': 'nobel-phy', 'nobel prize in chemistry': 'nobel-chi',
+        'nobel prize in physiology or medicine': 'nobel-med', 'nobel memorial prize in economic sciences': 'nobel-eco',
+        'fields medal': 'fields', 'turing award': 'turing', 'a. m. turing award': 'turing', 'abel prize': 'abel'}
+FEMMES = {'Q6581072', 'Q1052281'}
+
+
+def qlever(requete):
+    """Requête QLever envoyée en POST (les listes d'identifiants sont longues) ; lignes TSV → dictionnaires."""
+    corps = urllib.parse.urlencode({'query': PREFIXES + requete}).encode()
+    for e in range(4):
+        try:
+            r = urllib.request.urlopen(urllib.request.Request(QLEVER, data=corps, headers={
+                'User-Agent': UA, 'Accept': 'text/tab-separated-values', 'Content-Type': 'application/x-www-form-urlencoded'}), timeout=900)
+            lignes = r.read().decode('utf-8').split('\n')
+            tete = [h.lstrip('?') for h in lignes[0].split('\t')]
+            return [dict(zip(tete, map(tsv_val, l.split('\t')))) for l in lignes[1:] if l.strip()]
+        except Exception as x:
+            journal('  QLever :', type(x).__name__, str(x)[:200], '→ nouvel essai dans', 20 * (e + 1), 's')
+            time.sleep(20 * (e + 1))
+    return None
+
+
+def q_de(iri):
+    return iri.rsplit('/', 1)[-1] if iri else ''
+
+
+def annee(v):
+    """'1867-11-07T00:00:00Z' ou '-0500-01-01T…' → 1867 / -500 ; None si illisible."""
+    try:
+        neg = v.startswith('-')
+        a = int(v.lstrip('-+').split('-', 1)[0])
+        return -a if neg else a
+    except (ValueError, AttributeError):
+        return None
+
+
+def age(b, m):
+    """Âge exact à la mort, seulement si les deux dates sont précises (pas un « 1er janvier » qui cache une année seule)."""
+    if not b or not m or b.startswith('-') or m.startswith('-') or '-01-01T' in b or '-01-01T' in m: return None
+    try:
+        yb, mb, db = (int(x) for x in b[:10].split('-'))
+        ym, mm, dm = (int(x) for x in m[:10].split('-'))
+    except ValueError:
+        return None
+    a = ym - yb - ((mm, dm) < (mb, db))
+    return a if 0 <= a <= 120 else None
+
+
+def nombre(v):
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def etape_infos(entree, sortie):
+    os.makedirs(sortie, exist_ok=True)
+    ids = {a: set() for a in QUELLES}
+    for chemin, cartes in morceaux(entree):
+        album = os.path.basename(chemin).split('-')[0]
+        if album not in ids: continue
+        for c in cartes:
+            q = c.get('qid') if album == 'vivant' else c['q']
+            if q and q.startswith('Q'): ids[album].add(q)
+    infos = {}            # Q… → {champ: valeur}
+
+    def info(q):
+        return infos.setdefault(q, {})
+
+    for album, requetes in QUELLES.items():
+        liste = sorted(ids[album])
+        journal(f'{album} : {len(liste)} cartes à compléter')
+        for nom in requetes:
+            lignes_total, echecs = 0, 0
+            for i in range(0, len(liste), 15000):
+                lot = ' '.join('wd:' + q for q in liste[i:i + 15000])
+                res = qlever(REQUETES[nom].format(ids=lot))
+                if res is None:
+                    echecs += 1
+                    continue
+                lignes_total += len(res)
+                for l in res:
+                    q = q_de(l.get('i'))
+                    if not q: continue
+                    d = info(q)
+                    if nom == 'famille' and 'fam' not in d and l.get('f'):
+                        d['fam'] = [q_de(l['f']), l.get('fs') or None, l.get('ff') or None, l.get('fe') or None]
+                    elif nom == 'population':
+                        pop, an = nombre(l.get('pop')), annee(l.get('date', ''))
+                        if pop and pop > 0 and (an or 0) >= (d.get('popa') or 0):
+                            d['pop'], d['popa'] = int(pop), an
+                    elif nom == 'uicn':
+                        u = UICN.get((l.get('sl') or '').lower())
+                        if u: d['uicn'] = u
+                    elif nom == 'savant':
+                        if l.get('sx') and 'sx' not in d: d['sx'] = 'f' if q_de(l['sx']) in FEMMES else 'h'
+                        if 'age' not in d:
+                            a = age(l.get('b'), l.get('m'))
+                            if a is not None: d['age'] = a
+                        if l.get('l') and 'lieu' not in d and (l.get('lf') or l.get('le')):
+                            d['lieu'] = [q_de(l['l']), l.get('lf') or None, l.get('le') or None]
+                    elif nom == 'pays' and (l.get('cf') or l.get('ce')):
+                        p = d.setdefault('pays', [])
+                        if len(p) < 2 and all(x[0] != q_de(l['c']) for x in p):
+                            p.append([q_de(l['c']), l.get('cf') or None, l.get('ce') or None])
+                    elif nom == 'prix':
+                        code = PRIX.get((l.get('pl') or '').lower())
+                        if code:
+                            pr = d.setdefault('prix', [])
+                            if all(x[0] != code for x in pr): pr.append([code, annee(l.get('date', ''))])
+                    elif nom in ('diametre', 'rayon'):
+                        a, k = nombre(l.get('a')), KM.get(l.get('ul') or '')
+                        if a and k and 'dia' not in d: d['dia'] = round(a * k * (2 if nom == 'rayon' else 1), 3)
+                    elif nom == 'distance':
+                        a, k = nombre(l.get('a')), AL.get(l.get('ul') or '')
+                        if a and k and 'dist' not in d: d['dist'] = float('%.4g' % (a * k))
+                    elif nom == 'magnitude':
+                        m = nombre(l.get('mag'))
+                        if m is not None and (d.get('mag') is None or m < d['mag']): d['mag'] = round(m, 2)
+                    elif nom == 'decouverte':
+                        an = annee(l.get('d', ''))
+                        if an is not None and (d.get('y') is None or an < d['y']): d['y'] = an
+                        x = l.get('xf') or l.get('xe')
+                        if x and 'p' not in d: d['p'] = x
+                time.sleep(2)
+            journal(f'  {nom} : {lignes_total} lignes' + (f', {echecs} lots en échec' if echecs else ''))
+    with open(f'{sortie}/infos.json', 'w', encoding='utf-8') as f:
+        json.dump(infos, f, ensure_ascii=False)
+    journal(f'infos : {len(infos)} cartes complétées')
+
+
 # ------------------------------------------------------------------ publier
 
 def etape_publier(entree, sortie, publie):
@@ -192,6 +372,8 @@ def etape_publier(entree, sortie, publie):
             if l.strip():
                 d = json.loads(l)
                 inat[d['q']] = d
+    infos = json.load(open(f'{sortie}/infos.json', encoding='utf-8')) if os.path.exists(f'{sortie}/infos.json') else {}
+    champs = {}           # (album, champ) → nombre de cartes qui l'ont
     index = json.load(open(f'{entree}/index.json', encoding='utf-8'))
     avant, apres, total = {}, {}, {}
     for chemin, cartes in morceaux(entree):
@@ -208,6 +390,14 @@ def etape_publier(entree, sortie, publie):
                 elif c.get('wf') and c['wf'] in wp['fr']:
                     c['img'] = 'c:' + wp['fr'][c['wf']]
             if c.get('img'): apres[album] = apres.get(album, 0) + 1
+            plus = infos.get(c.get('qid') if album == 'vivant' else c['q'])
+            if plus:
+                for k, v in plus.items():
+                    if v is None or v == []: continue
+                    if k in ('y', 'p') and c.get(k) is not None: continue   # découvertes : on ne remplace pas ce qu'on a
+                    c[k] = v
+            for k in ('fam', 'pop', 'uicn', 'sx', 'age', 'pays', 'lieu', 'prix', 'dia', 'dist', 'mag', 'y', 'p'):
+                if c.get(k) is not None: champs[(album, k)] = champs.get((album, k), 0) + 1
         with gzip.open(f'{publie}/{os.path.basename(chemin)}', 'wt', encoding='utf-8') as f:
             json.dump(cartes, f, ensure_ascii=False, separators=(',', ':'))
     if os.path.exists(f'{sortie}/elements.json'):
@@ -218,12 +408,17 @@ def etape_publier(entree, sortie, publie):
     index['version'] = time.strftime('%Y-%m-%d-%H%M')
     with open(f'{publie}/index.json', 'w', encoding='utf-8') as f:
         json.dump(index, f, ensure_ascii=False)
-    lignes = [f'Cartes NovaSTEM enrichies le {index["version"]} : photos en plus (Wikipédia, iNaturalist) et cartes des éléments.\n',
+    lignes = [f'Cartes NovaSTEM enrichies le {index["version"]} : photos en plus (Wikipédia, iNaturalist), cartes des éléments, infos (Wikidata).\n',
               '| Album | Cartes | Photo avant | Photo après |', '|---|---|---|---|']
     for a in total:
         lignes.append(f'| {a} | {total[a]:,} | {avant.get(a, 0) / total[a]:.0%} | {apres.get(a, 0) / total[a]:.0%} |'.replace(',', ' '))
     t, av, ap = sum(total.values()), sum(avant.values()), sum(apres.values())
     lignes.append(f'| **tout** | {t:,} | {av / t:.0%} | {ap / t:.0%} |'.replace(',', ' '))
+    if infos:
+        lignes += ['', '| Album | Info | Cartes qui l’ont |', '|---|---|---|']
+        for (a, k), n in sorted(champs.items()):
+            lignes.append(f'| {a} | {k} | {n / total[a]:.1%} ({n:,}) |'.replace(',', ' '))
+            print(f'::notice title=Infos {a}::{k} = {n / total[a]:.1%} ({n})', flush=True)
     with open(f'{publie}/../stats.md', 'w', encoding='utf-8') as f:
         f.write('\n'.join(lignes) + '\n')
     journal('\n'.join(lignes))
@@ -233,4 +428,5 @@ if __name__ == '__main__':
     e = sys.argv[1]
     if e == 'wikipedia': etape_wikipedia(sys.argv[2], sys.argv[3])
     elif e == 'inat': etape_inat(sys.argv[2], sys.argv[3])
+    elif e == 'infos': etape_infos(sys.argv[2], sys.argv[3])
     elif e == 'publier': etape_publier(sys.argv[2], sys.argv[3], sys.argv[4])
