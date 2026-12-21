@@ -113,6 +113,9 @@ class CarteCollection {
     return i;
   }
 
+  /// La même image en plus petit (grilles) : moins de données, défilement plus rapide.
+  String? get vignette => image?.replaceFirst(RegExp(r'width=640$'), 'width=330').replaceFirst('/large.', '/medium.');
+
   /// Crédit de la photo (iNaturalist) ; pour Commons, l'auteur est sur la page du fichier.
   String? get credit => d['cr'] as String? ?? ((d['img'] as String?)?.startsWith('c:') == true ? 'Wikimedia Commons' : null);
   String? get titreWikipediaFr => d['wf'] as String?;

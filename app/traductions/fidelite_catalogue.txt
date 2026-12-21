@@ -1,0 +1,190 @@
+# Catalogue de toutes les cartes (21/12/2026).
+
+@ Toutes les cartes
+en All cards
+es Todas las cartas
+pt Todas as cartas
+de Alle Karten
+it Tutte le carte
+nl Alle kaarten
+pl Wszystkie karty
+ru Все карточки
+uk Усі картки
+tr Tüm kartlar
+ar كل البطاقات
+hi सभी कार्ड
+bn সব কার্ড
+ur تمام کارڈ
+zh 全部卡片
+ja すべてのカード
+ko 모든 카드
+id Semua kartu
+vi Tất cả thẻ
+
+@ Toutes les raretés
+en All rarities
+es Todas las rarezas
+pt Todas as raridades
+de Alle Seltenheiten
+it Tutte le rarità
+nl Alle zeldzaamheden
+pl Wszystkie rzadkości
+ru Любая редкость
+uk Будь-яка рідкість
+tr Tüm nadirlikler
+ar كل درجات الندرة
+hi सभी दुर्लभताएँ
+bn সব বিরলতা
+ur تمام نایابیاں
+zh 全部稀有度
+ja すべてのレア度
+ko 모든 희귀도
+id Semua kelangkaan
+vi Mọi độ hiếm
+
+@ Rares d’abord
+en Rarest first
+es Raras primero
+pt Raras primeiro
+de Seltene zuerst
+it Prima le rare
+nl Zeldzaam eerst
+pl Najpierw rzadkie
+ru Сначала редкие
+uk Спочатку рідкісні
+tr Önce nadirler
+ar النادرة أولاً
+hi दुर्लभ पहले
+bn বিরল আগে
+ur نایاب پہلے
+zh 稀有优先
+ja レア順
+ko 희귀한 순
+id Langka dulu
+vi Hiếm trước
+
+@ Communes d’abord
+en Common first
+es Comunes primero
+pt Comuns primeiro
+de Gewöhnliche zuerst
+it Prima le comuni
+nl Gewoon eerst
+pl Najpierw pospolite
+ru Сначала обычные
+uk Спочатку звичайні
+tr Önce yaygınlar
+ar الشائعة أولاً
+hi आम पहले
+bn সাধারণ আগে
+ur عام پہلے
+zh 普通优先
+ja コモン順
+ko 흔한 순
+id Umum dulu
+vi Phổ biến trước
+
+@ Voir seulement mes cartes
+en Show only my cards
+es Ver solo mis cartas
+pt Ver só as minhas cartas
+de Nur meine Karten zeigen
+it Mostra solo le mie carte
+nl Alleen mijn kaarten tonen
+pl Pokaż tylko moje karty
+ru Только мои карточки
+uk Лише мої картки
+tr Yalnızca kartlarımı göster
+ar عرض بطاقاتي فقط
+hi सिर्फ़ मेरे कार्ड देखें
+bn শুধু আমার কার্ড দেখো
+ur صرف میرے کارڈ دیکھیں
+zh 只看我的卡片
+ja 自分のカードだけ表示
+ko 내 카드만 보기
+id Lihat hanya kartuku
+vi Chỉ xem thẻ của tôi
+
+@ Voir toutes les cartes
+en Show all cards
+es Ver todas las cartas
+pt Ver todas as cartas
+de Alle Karten zeigen
+it Mostra tutte le carte
+nl Alle kaarten tonen
+pl Pokaż wszystkie karty
+ru Показать все карточки
+uk Показати всі картки
+tr Tüm kartları göster
+ar عرض كل البطاقات
+hi सभी कार्ड देखें
+bn সব কার্ড দেখো
+ur تمام کارڈ دیکھیں
+zh 查看全部卡片
+ja すべてのカードを表示
+ko 모든 카드 보기
+id Lihat semua kartu
+vi Xem tất cả thẻ
+
+@ {n} cartes · tu en as {m}
+en {n} cards · you have {m}
+es {n} cartas · tienes {m}
+pt {n} cartas · você tem {m}
+de {n} Karten · du hast {m}
+it {n} carte · ne hai {m}
+nl {n} kaarten · je hebt er {m}
+pl Karty: {n} · masz {m}
+ru Карточек: {n} · у тебя {m}
+uk Карток: {n} · у тебе {m}
+tr {n} kart · sende {m}
+ar البطاقات: {n} · لديك {m}
+hi {n} कार्ड · तुम्हारे पास {m}
+bn {n}টি কার্ড · তোমার আছে {m}টি
+ur {n} کارڈ · تمہارے پاس {m}
+zh {n} 张卡片 · 你有 {m} 张
+ja {n} 枚 · 所持 {m} 枚
+ko 카드 {n}장 · 보유 {m}장
+id {n} kartu · kamu punya {m}
+vi {n} thẻ · bạn có {m}
+
+@ Le million de cartes, trié par rareté : celles que tu as et celles qui te manquent
+en The million cards, sorted by rarity: the ones you have and the ones you’re missing
+es El millón de cartas, ordenado por rareza: las que tienes y las que te faltan
+pt O milhão de cartas, por raridade: as que você tem e as que faltam
+de Die Million Karten, nach Seltenheit sortiert: die du hast und die dir fehlen
+it Il milione di carte, in ordine di rarità: quelle che hai e quelle che ti mancano
+nl Het miljoen kaarten, op zeldzaamheid: wat je hebt en wat je mist
+pl Milion kart według rzadkości: te, które masz, i te, których brakuje
+ru Миллион карточек по редкости: те, что есть, и те, которых не хватает
+uk Мільйон карток за рідкістю: ті, що є, і ті, яких бракує
+tr Nadirliğe göre sıralı bir milyon kart: sende olanlar ve eksik olanlar
+ar مليون بطاقة مرتبة حسب الندرة: ما لديك وما ينقصك
+hi दुर्लभता के क्रम में दस लाख कार्ड: जो तुम्हारे पास हैं और जो बाकी हैं
+bn বিরলতা অনুযায়ী দশ লাখ কার্ড: যেগুলো আছে আর যেগুলো নেই
+ur نایابی کے لحاظ سے دس لاکھ کارڈ: جو تمہارے پاس ہیں اور جو باقی ہیں
+zh 一百万张卡片，按稀有度排序：你已有的和还缺的
+ja 100万枚のカードをレア度順に：持っているカードと、まだのカード
+ko 희귀도순 카드 100만 장: 가진 카드와 아직 없는 카드
+id Sejuta kartu, diurutkan menurut kelangkaan: yang kamu punya dan yang belum
+vi Một triệu thẻ xếp theo độ hiếm: thẻ bạn có và thẻ còn thiếu
+
+@ Pas encore dans ta collection : elle peut sortir d’une pochette.
+en Not in your collection yet: it can come out of a pack.
+es Aún no está en tu colección: puede salir en un sobre.
+pt Ainda não está na sua coleção: pode sair em um pacote.
+de Noch nicht in deiner Sammlung: Sie kann in einem Päckchen stecken.
+it Non è ancora nella tua collezione: può uscire da una bustina.
+nl Nog niet in je verzameling: hij kan uit een pakje komen.
+pl Jeszcze nie w twojej kolekcji: może trafić się w paczce.
+ru Пока не в твоей коллекции: может выпасть из набора.
+uk Ще не у твоїй колекції: може випасти з набору.
+tr Henüz koleksiyonunda değil: bir paketten çıkabilir.
+ar ليست في مجموعتك بعد: قد تظهر في إحدى الحزم.
+hi अभी तुम्हारे संग्रह में नहीं: यह किसी पैक से निकल सकता है।
+bn এখনও তোমার সংগ্রহে নেই: কোনো প্যাক থেকে বেরোতে পারে।
+ur ابھی تمہارے مجموعے میں نہیں: یہ کسی پیک سے نکل سکتا ہے۔
+zh 还不在你的收藏里：可能从卡包中开出。
+ja まだコレクションにありません。パックから出るかもしれません。
+ko 아직 컬렉션에 없어요. 팩에서 나올 수 있어요.
+id Belum ada di koleksimu: bisa muncul dari paket.
+vi Chưa có trong bộ sưu tập: có thể xuất hiện trong gói thẻ.

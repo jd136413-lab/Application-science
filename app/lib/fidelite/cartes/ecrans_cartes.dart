@@ -18,6 +18,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../etat.dart';
 import '../../langues.dart';
 import '../../memoire.dart';
+import '../../pubs.dart';
 import '../../reglages.dart';
 import '../../widgets.dart';
 import '../ecran_tableau.dart' show ouvrirTableau, nombre, BlocProduction, toucherElement;
@@ -25,6 +26,7 @@ import '../elements.dart';
 import '../jeux/jeux_commun.dart' show BoutonJeu;
 import 'cartes_reseau.dart';
 import 'collection.dart';
+import 'ecran_catalogue.dart' show ouvrirCatalogue;
 import 'etat_cartes.dart';
 import 'infos_cartes.dart';
 
@@ -93,7 +95,8 @@ class VisuelCarte extends StatelessWidget {
   final String? badge;
   final Color? couleurBadge;
   final int? exemplaires;
-  const VisuelCarte({super.key, required this.carte, required this.largeur, this.badge, this.couleurBadge, this.exemplaires});
+  final bool vignette; // petite image (grandes grilles)
+  const VisuelCarte({super.key, required this.carte, required this.largeur, this.badge, this.couleurBadge, this.exemplaires, this.vignette = false});
 
   @override
   Widget build(BuildContext context) {
@@ -101,7 +104,7 @@ class VisuelCarte extends StatelessWidget {
     final r = carte.rarete;
     final cr = couleurRarete(r);
     final h = largeur * 1.36;
-    final img = carte.image;
+    final img = vignette ? carte.vignette : carte.image;
     final mega = r >= rareteMega;
     final z = carte.z;
     final el = z != null && z >= 1 && z <= 118 ? elements[z - 1] : null;
@@ -405,7 +408,21 @@ class _EcranCollectionState extends State<EcranCollection> {
                 _TuileElements(),
               ],
             ),
-            const SizedBox(height: 18),
+            const SizedBox(height: 10),
+            Material(
+              color: p.carte,
+              borderRadius: BorderRadius.circular(16),
+              child: ListTile(
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                leading: Icon(Icons.auto_awesome_mosaic_rounded, color: couleurRarete(rareteMega), size: 26),
+                title: Text(tr('Toutes les cartes'), style: police(policeTexte, taille: 14.5, graisse: FontWeight.w700, couleur: p.texte)),
+                subtitle: Text(tr('Le million de cartes, trié par rareté : celles que tu as et celles qui te manquent'),
+                    style: police(policeTexte, taille: 12.5, couleur: p.texteDiscret)),
+                trailing: Icon(Icons.chevron_right_rounded, color: p.texteDiscret),
+                onTap: () => ouvrirCatalogue(context),
+              ),
+            ),
+            const SizedBox(height: 10),
             Material(
               color: p.carte,
               borderRadius: BorderRadius.circular(16),
@@ -419,6 +436,7 @@ class _EcranCollectionState extends State<EcranCollection> {
                 onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const EcranDoublesCartes())),
               ),
             ),
+            const BlocPubJeux(),
             const SizedBox(height: 14),
             Text(tr('Plus une chose est lue sur Wikipédia, plus sa carte est rare. Photos et textes : Wikipédia, Wikimedia Commons, iNaturalist.'),
                 textAlign: TextAlign.center, style: police(policeTexte, taille: 11.5, couleur: p.texteDiscret, hauteur: 1.35)),
@@ -457,7 +475,7 @@ class _BandeauPochettes extends StatelessWidget {
       child: Ink(
         decoration: const BoxDecoration(gradient: LinearGradient(colors: [Color(0xFF3D5AFE), Color(0xFF8A4CF0)])),
         child: InkWell(
-          onTap: n > 0 ? () => ouvrirPochettesCartes(context) : null,
+          onTap: n > 0 ? () => ouvrirPochettesCartes(context, depuisCollection: true) : null,
           child: Padding(
             padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
             child: Row(children: [
@@ -598,6 +616,11 @@ class _EcranAlbumCartesState extends State<EcranAlbumCartes> {
         iconTheme: IconThemeData(color: p.texte),
         title: Text(nom, style: police(policeTitres, taille: 20, graisse: FontWeight.w800, couleur: p.texte)),
         actions: [
+          IconButton(
+            tooltip: tr('Toutes les cartes'),
+            icon: const Icon(Icons.auto_awesome_mosaic_rounded),
+            onPressed: () => ouvrirCatalogue(context, album: widget.album),
+          ),
           IconButton(
             tooltip: _recentes ? tr('Trier : les plus rares') : tr('Trier : les plus récentes'),
             icon: Icon(_recentes ? Icons.schedule_rounded : Icons.auto_awesome_rounded),
@@ -748,6 +771,7 @@ class _EcranFicheCarteState extends State<EcranFicheCarte> {
     final aSavoirListe = aSavoir(c);
     final lien = lienWikipedia(c, _langue);
     final description = el != null ? null : c.description(_langue);
+    final aMoi = cartes.col.cartes.containsKey(c.id); // sinon : ouverte depuis « Toutes les cartes »
     return Scaffold(
       backgroundColor: p.fond,
       appBar: AppBar(
@@ -755,7 +779,7 @@ class _EcranFicheCarteState extends State<EcranFicheCarte> {
         surfaceTintColor: Colors.transparent,
         iconTheme: IconThemeData(color: p.texte),
         actions: [
-          IconButton(
+          if (aMoi) IconButton(
             tooltip: tr('Partager'),
             icon: const Icon(Icons.share_rounded),
             onPressed: () => SharePlus.instance.share(ShareParams(
@@ -764,6 +788,8 @@ class _EcranFicheCarteState extends State<EcranFicheCarte> {
           ),
         ],
       ),
+      // Petit bandeau publicitaire collé en bas, comme sous une avancée ouverte (21/12).
+      bottomNavigationBar: const SafeArea(top: false, child: BandeauPub(jeux: true)),
       body: ListView(padding: const EdgeInsets.fromLTRB(16, 0, 16, 28), children: [
         Center(child: VisuelCarte(carte: c, largeur: 220)),
         const SizedBox(height: 10),
@@ -786,29 +812,24 @@ class _EcranFicheCarteState extends State<EcranFicheCarte> {
           const SizedBox(height: 4),
           Text(description, textAlign: TextAlign.center, style: police(policeTexte, taille: 13.5, couleur: p.texteDiscret, hauteur: 1.3)),
         ],
-        const SizedBox(height: 14),
-        if (lignes.isNotEmpty)
+        if (!aMoi) ...[
+          const SizedBox(height: 10),
           Container(
-            padding: const EdgeInsets.fromLTRB(14, 6, 14, 6),
-            decoration: BoxDecoration(color: p.carte, borderRadius: BorderRadius.circular(16)),
-            child: Column(children: [
-              for (final l in lignes)
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 6),
-                  child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Expanded(child: Text(l.titre, style: police(policeTexte, taille: 13, couleur: p.texteDiscret))),
-                    const SizedBox(width: 10),
-                    Flexible(
-                        flex: 2,
-                        child: l.elements.isEmpty
-                            ? Text(l.valeur, textAlign: TextAlign.right, style: police(policeTexte, taille: 13, graisse: FontWeight.w700, couleur: p.texte))
-                            : Wrap(alignment: WrapAlignment.end, spacing: 5, runSpacing: 5, children: [
-                                for (final z in l.elements) _PuceElement(z: z),
-                              ])),
-                  ]),
-                ),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+            decoration: BoxDecoration(color: p.pastille, borderRadius: BorderRadius.circular(12)),
+            child: Row(children: [
+              Icon(Icons.lock_outline_rounded, size: 18, color: p.texteDiscret),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(tr('Pas encore dans ta collection : elle peut sortir d’une pochette.'),
+                    style: police(policeTexte, taille: 13, graisse: FontWeight.w600, couleur: p.texte, hauteur: 1.3)),
+              ),
             ]),
           ),
+        ],
+        const SizedBox(height: 14),
+        if (lignes.isNotEmpty)
+          TableInfos(lignes),
         if (el != null) ...[
           const SizedBox(height: 12),
           BlocProduction(element: el),
@@ -830,6 +851,45 @@ class _EcranFicheCarteState extends State<EcranFicheCarte> {
           const SizedBox(height: 12),
           Text(trv('Photo : {c}', {'c': c.credit!}),
               textAlign: TextAlign.center, style: police(policeTexte, taille: 11, couleur: p.texteDiscret, hauteur: 1.3)),
+        ],
+      ]),
+    );
+  }
+}
+
+/// Les infos d'une fiche (21/12) : titres à gauche, valeurs alignées sur une même colonne, un trait fin entre les lignes.
+class TableInfos extends StatelessWidget {
+  final List<InfoCarte> lignes;
+  const TableInfos(this.lignes, {super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final p = palette(context);
+    return Container(
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
+      decoration: BoxDecoration(color: p.carte, borderRadius: BorderRadius.circular(16)),
+      child: Column(children: [
+        for (final (i, l) in lignes.indexed) ...[
+          if (i > 0) Divider(height: 1, thickness: 1, color: p.bordure.withValues(alpha: .6)),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 11),
+            child: Row(
+                crossAxisAlignment: l.elements.isEmpty ? CrossAxisAlignment.baseline : CrossAxisAlignment.center,
+                textBaseline: TextBaseline.alphabetic,
+                children: [
+                  Expanded(
+                      flex: 9,
+                      child: Text(l.titre, style: police(policeTexte, taille: 13.5, couleur: p.texteDiscret, hauteur: 1.25))),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    flex: 11,
+                    child: l.elements.isEmpty
+                        ? Text(l.valeur,
+                            style: police(policeTexte, taille: 14, graisse: FontWeight.w700, couleur: p.texte, hauteur: 1.25))
+                        : Wrap(spacing: 5, runSpacing: 5, children: [for (final z in l.elements) _PuceElement(z: z)]),
+                  ),
+                ]),
+          ),
         ],
       ]),
     );
@@ -940,14 +1000,17 @@ class _EnBrefState extends State<_EnBref> {
 
 // ------------------------------------------------------------------ ouvrir les pochettes
 
-Future<void> ouvrirPochettesCartes(BuildContext context) async {
+/// [depuisCollection] : l'écran Collection est juste dessous (« Voir ma collection » n'a qu'à y revenir) ; depuis
+/// l'onglet Jouer, ce bouton doit l'ouvrir (21/12 : il ramenait à Jouer, il semblait ne rien faire).
+Future<void> ouvrirPochettesCartes(BuildContext context, {bool depuisCollection = false}) async {
   await cartes.charger();
   if (cartes.col.pochettesEnAttente <= 0 || !context.mounted) return;
-  await Navigator.of(context).push(MaterialPageRoute(builder: (_) => const EcranOuvertureCartes(), fullscreenDialog: true));
+  await Navigator.of(context).push(MaterialPageRoute(builder: (_) => EcranOuvertureCartes(depuisCollection: depuisCollection), fullscreenDialog: true));
 }
 
 class EcranOuvertureCartes extends StatefulWidget {
-  const EcranOuvertureCartes({super.key});
+  final bool depuisCollection;
+  const EcranOuvertureCartes({super.key, this.depuisCollection = false});
 
   @override
   State<EcranOuvertureCartes> createState() => _EcranOuvertureCartesState();
@@ -995,6 +1058,15 @@ class _EcranOuvertureCartesState extends State<EcranOuvertureCartes> {
       Future.delayed(dureeAnimation(r) + const Duration(milliseconds: 600), () {
         if (mounted && _celebre == r) setState(() => _celebre = null);
       });
+    }
+  }
+
+  void _voirCollection() {
+    final nav = Navigator.of(context);
+    if (widget.depuisCollection) {
+      nav.pop();
+    } else {
+      nav.pushReplacement(MaterialPageRoute(builder: (_) => const EcranCollection()));
     }
   }
 
@@ -1055,7 +1127,7 @@ class _EcranOuvertureCartesState extends State<EcranOuvertureCartes> {
                   if (reste > 0)
                     BoutonJeu(texte: tr('Pochette suivante ({n})', n: reste), icone: Icons.redeem_rounded, onPressed: _suivante)
                   else
-                    BoutonJeu(texte: tr('Voir ma collection'), icone: Icons.grid_view_rounded, onPressed: () => Navigator.of(context).maybePop()),
+                    BoutonJeu(texte: tr('Voir ma collection'), icone: Icons.grid_view_rounded, onPressed: _voirCollection),
                 ],
               ],
             ]);

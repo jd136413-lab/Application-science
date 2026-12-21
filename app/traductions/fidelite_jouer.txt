@@ -2116,3 +2116,89 @@ ja 明日：1 語
 ko 내일: 단어 1개
 id Besok: 1 kata
 vi Ngày mai: 1 từ
+
+# Mots en vrac plus difficile : mot à écrire (21/12/2026, soir).
+
+@ Écris le mot
+en Write the word
+es Escribe la palabra
+pt Escreva a palavra
+de Schreib das Wort
+it Scrivi la parola
+nl Schrijf het woord
+pl Napisz słowo
+ru Напиши слово
+uk Напиши слово
+tr Kelimeyi yaz
+ar اكتب الكلمة
+hi शब्द लिखो
+bn শব্দটি লেখো
+ur لفظ لکھو
+zh 写出这个词
+ja 言葉を書こう
+ko 단어를 써 보세요
+id Tulis katanya
+vi Viết từ đó
+
+@ Commence par « {a} » · {n} lettres
+en Starts with “{a}” · {n} letters
+es Empieza por «{a}» · {n} letras
+pt Começa com “{a}” · {n} letras
+de Beginnt mit „{a}“ · {n} Buchstaben
+it Inizia con «{a}» · {n} lettere
+nl Begint met ‘{a}’ · {n} letters
+pl Zaczyna się na „{a}” · liter: {n}
+ru Начинается на «{a}» · букв: {n}
+uk Починається на «{a}» · літер: {n}
+tr “{a}” ile başlar · {n} harf
+ar تبدأ بـ «{a}» · عدد الحروف: {n}
+hi “{a}” से शुरू · {n} अक्षर
+bn “{a}” দিয়ে শুরু · {n}টি অক্ষর
+ur ”{a}“ سے شروع · {n} حروف
+zh 以“{a}”开头 · {n} 个字
+ja 「{a}」で始まる・{n}文字
+ko ‘{a}’(으)로 시작 · {n}글자
+id Diawali “{a}” · {n} huruf
+vi Bắt đầu bằng “{a}” · {n} chữ cái
+
+@ Ta réponse
+en Your answer
+es Tu respuesta
+pt Sua resposta
+de Deine Antwort
+it La tua risposta
+nl Jouw antwoord
+pl Twoja odpowiedź
+ru Твой ответ
+uk Твоя відповідь
+tr Cevabın
+ar إجابتك
+hi तुम्हारा जवाब
+bn তোমার উত্তর
+ur تمہارا جواب
+zh 你的答案
+ja あなたの答え
+ko 내 답
+id Jawabanmu
+vi Câu trả lời của bạn
+
+@ Je ne sais pas
+en I don’t know
+es No lo sé
+pt Não sei
+de Ich weiß es nicht
+it Non lo so
+nl Ik weet het niet
+pl Nie wiem
+ru Не знаю
+uk Не знаю
+tr Bilmiyorum
+ar لا أعرف
+hi मुझे नहीं पता
+bn আমি জানি না
+ur مجھے نہیں معلوم
+zh 不知道
+ja わからない
+ko 모르겠어요
+id Tidak tahu
+vi Tôi không biết

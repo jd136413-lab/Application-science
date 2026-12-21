@@ -272,6 +272,8 @@ jobs:
           --dart-define=ADMOB_ACCUEIL=${{ secrets.ADMOB_ACCUEIL }}
           --dart-define=ADMOB_LISTE=${{ secrets.ADMOB_LISTE }}
           --dart-define=ADMOB_BANDEAU=${{ secrets.ADMOB_BANDEAU }}
+          --dart-define=ADMOB_JEUX_BLOC=${{ secrets.ADMOB_JEUX_BLOC }}
+          --dart-define=ADMOB_JEUX_BANDEAU=${{ secrets.ADMOB_JEUX_BANDEAU }}
           --dart-define=SUPABASE_URL=${{ secrets.SUPABASE_URL }}
           --dart-define=SUPABASE_KEY=${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
           2>&1 | tee -a ../compilation.log
@@ -300,6 +302,8 @@ jobs:
           --dart-define=ADMOB_ACCUEIL=${{ secrets.ADMOB_ACCUEIL }}
           --dart-define=ADMOB_LISTE=${{ secrets.ADMOB_LISTE }}
           --dart-define=ADMOB_BANDEAU=${{ secrets.ADMOB_BANDEAU }}
+          --dart-define=ADMOB_JEUX_BLOC=${{ secrets.ADMOB_JEUX_BLOC }}
+          --dart-define=ADMOB_JEUX_BANDEAU=${{ secrets.ADMOB_JEUX_BANDEAU }}
           --dart-define=SUPABASE_URL=${{ secrets.SUPABASE_URL }}
           --dart-define=SUPABASE_KEY=${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
           2>&1 | tee -a ../compilation.log

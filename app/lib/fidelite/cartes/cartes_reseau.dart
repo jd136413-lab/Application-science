@@ -4,6 +4,7 @@
 //  • le résumé « En bref » est lu sur Wikipédia dans la langue de la personne, à l'ouverture de la fiche.
 // La collection elle-même est gardée sur le téléphone (fichier), sans compte.
 
+import 'dart:collection' show ListBase;
 import 'dart:convert';
 import 'dart:io' show File;
 import 'dart:math' as math;
@@ -74,10 +75,52 @@ Future<List<Map<String, Object?>>> _morceau(String album, int rarete, int k) asy
   final nom = '$album-$rarete-$k.json.gz';
   final m = _morceaux[nom];
   if (m != null) return m;
+  // demandé par plusieurs cartes à la fois (écran « Toutes les cartes ») : un seul téléchargement
+  return _enRoute[nom] ??= _lireMorceau(nom).whenComplete(() {
+    _enRoute.remove(nom); // sans « => » : rendre ce Future à whenComplete le ferait s'attendre lui-même, sans fin
+  });
+}
+
+final Map<String, Future<List<Map<String, Object?>>>> _enRoute = {};
+
+Future<List<Map<String, Object?>>> _lireMorceau(String nom) async {
   final brut = GZipDecoder().decodeBytes(await _telecharger(nom, version: (await indexCartes()).version));
   final liste = [for (final o in jsonDecode(utf8.decode(brut)) as List) Map<String, Object?>.from(o as Map)];
   if (_morceaux.length > 30) _morceaux.remove(_morceaux.keys.first);
   return _morceaux[nom] = liste;
+}
+
+/// Les cartes d'un morceau, dans l'ordre (écran « Toutes les cartes »). Les 118 éléments : une seule liste.
+Future<List<CarteCollection>> cartesDuMorceau(String album, int rarete, int k) async {
+  if (album == albumElements) return _elements ??= [for (final e in elements) await carteElement(e.z)];
+  await _morceau(album, rarete, k);
+  return cartesEnMemoire(album, rarete, k)!;
+}
+
+List<CarteCollection>? _elements;
+
+/// Le même morceau s'il est déjà en mémoire, sinon null.
+List<CarteCollection>? cartesEnMemoire(String album, int rarete, int k) {
+  if (album == albumElements) return _elements;
+  final m = _morceaux['$album-$rarete-$k.json.gz'];
+  if (m == null) return null;
+  return _VueMorceau(m, album, rarete, k, _index?.version ?? '');
+}
+
+/// Vue d'un morceau : fabrique chaque carte seulement quand on la demande.
+class _VueMorceau extends ListBase<CarteCollection> {
+  final List<Map<String, Object?>> m;
+  final String album, version;
+  final int rarete, k;
+  _VueMorceau(this.m, this.album, this.rarete, this.k, this.version);
+  @override
+  int get length => m.length;
+  @override
+  set length(int n) => throw UnsupportedError('liste en lecture seule');
+  @override
+  CarteCollection operator [](int i) => CarteCollection({...m[i], 'mk': k, 'mv': version}, album, rarete);
+  @override
+  void operator []=(int i, CarteCollection c) => throw UnsupportedError('liste en lecture seule');
 }
 
 /// Tire une carte d'une rareté donnée, tous albums mélangés (ou dans un album), en évitant si possible [eviter].

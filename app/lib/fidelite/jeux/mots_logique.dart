@@ -2,9 +2,10 @@
 // jeux plutot et fait en sorte que ce soit un sorte de jeu »).
 //
 // Les mots sont ceux de la personne : les « mots à connaître » soulignés dans les fiches qu'elle a lues
-// (etat.vocabulaire). Une partie = 5 questions. Deux sortes de questions, en alternance :
-//  • « Quel mot correspond ? » : une définition, 4 mots proposés ;
-//  • « Que veut dire ce mot ? » : un mot, 4 définitions proposées.
+// (etat.vocabulaire). Une partie = 5 questions. Trois sortes de questions, à tour de rôle :
+//  • « Quel mot correspond ? » : une définition, 6 mots proposés ;
+//  • « Que veut dire ce mot ? » : un mot, 4 définitions proposées ;
+//  • « Écris le mot » : une définition, le mot à taper.
 // Révision espacée simple, comptée en parties (on peut rejouer autant qu'on veut) :
 //  • un mot raté revient dès la partie suivante ;
 //  • un mot su revient après 1, puis 3 parties ; su 3 fois de suite, il est « maîtrisé »
@@ -13,6 +14,12 @@
 //  • nombre de questions = 1 par tranche de 10 mots débloqués (au moins 1), 5 au maximum dès 50 mots ;
 //  • les mots jamais vus passent d'abord, puis ceux vus il y a le plus longtemps ; un mot raté revient
 //    seulement 2 parties plus tard (et jamais deux jours de suite).
+// 21/12 (Maxime : « le jeu du vocabulaire est trop facile ») : plus difficile, voir `preparerPartie`
+//  • les mauvaises réponses se ressemblent (même domaine, même genre de définition) et viennent aussi des
+//    mots des autres fiches du fil, plus seulement des mots de la personne ;
+//  • 6 mots proposés au lieu de 4, le domaine n'est montré qu'après la réponse, et la définition cache aussi
+//    les mots de la même famille (« planète » dans la définition d'exoplanète) ;
+//  • 3e sorte de question : écrire le mot soi-même (première lettre et nombre de lettres donnés).
 
 import 'dart:convert';
 import 'dart:math' as math;
@@ -21,6 +28,7 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../etat.dart';
+import '../../fils.dart' show sansAccents;
 import '../journal.dart';
 
 /// Nombre de questions d'une partie, au plus (dès 50 mots débloqués).
@@ -28,6 +36,9 @@ const int questionsParPartie = 5;
 
 /// Nombre de questions du jour : 1 par tranche de 10 mots débloqués, entre 1 et 5.
 int questionsPourMots(int nbMots) => (nbMots ~/ 10).clamp(1, questionsParPartie);
+
+/// Réponses proposées : des mots (courts) ou des définitions (longues à lire).
+const int motsProposes = 6, definitionsProposees = 4;
 
 /// Il faut au moins 4 mots pour proposer 4 réponses.
 const int motsMinimum = 4;
@@ -73,24 +84,105 @@ class QuestionMot {
   /// true : on montre la définition, on choisit le mot ; false : on montre le mot, on choisit la définition.
   final bool depuisDefinition;
 
-  /// Les 4 mots proposés (dont le bon), dans l'ordre d'affichage.
+  /// Les mots proposés (dont le bon), dans l'ordre d'affichage : 6 mots ou 4 définitions.
   final List<MotAppris> choix;
-  const QuestionMot(this.mot, this.depuisDefinition, this.choix);
+
+  /// Mot à écrire soi-même (dans la langue de l'app) ; null : question à choix.
+  final String? aEcrire;
+  const QuestionMot(this.mot, this.depuisDefinition, this.choix, {this.aEcrire});
 
   int get bonne => choix.indexOf(mot);
 }
 
-/// Cache le mot dans sa propre définition (« L'ARN messager est… » → « L'… est… ») pour ne pas
-/// donner la réponse. Insensible à la casse.
-String definitionSansMot(MotAppris m) {
+/// Lettres et chiffres seulement, en minuscules, sans accents (pour comparer deux mots).
+String motSimple(String t) => sansAccents(t).replaceAll(RegExp(r'[^\p{L}\p{M}\p{N}]', unicode: true), '');
+
+final RegExp _unMot = RegExp(r'[\p{L}\p{M}\p{N}]+', unicode: true);
+
+/// Cache le mot dans sa propre définition (« L'ARN messager est… » → « L'… est… ») pour ne pas donner la
+/// réponse. En français, cache aussi les mots de la même famille : « planète » dans la définition
+/// d'exoplanète, « supraconductrice » dans celle de supraconducteur.
+String definitionSansMot(MotAppris m, {bool famille = true}) {
   final mot = m.mot.trim();
   if (mot.length < 3) return m.definition;
-  return m.definition.replaceAll(RegExp(RegExp.escape(mot), caseSensitive: false), '…');
+  final sans = m.definition.replaceAll(RegExp(RegExp.escape(mot), caseSensitive: false), '…');
+  if (!famille) return sans;
+  final parties = [for (final x in _unMot.allMatches(mot)) motSimple(x[0]!)].where((x) => x.length >= 5).toList();
+  if (parties.isEmpty) return sans;
+  return sans.replaceAllMapped(_unMot, (x) {
+    final d = motSimple(x[0]!);
+    if (d.length < 5) return x[0]!;
+    for (final p in parties) {
+      if (d.startsWith(p.substring(0, math.max(5, p.length - 3)))) return '…';
+      if (d.length >= 6 && p.contains(d)) return '…';
+    }
+    return x[0]!;
+  });
+}
+
+/// Le mot tapé est-il le bon ? Majuscules, accents, espaces et tirets ne comptent pas ; une faute de frappe
+/// est acceptée dès 6 lettres, deux dès 11.
+bool motEcritJuste(String ecrit, String attendu) {
+  final a = motSimple(ecrit), b = motSimple(attendu);
+  if (a.isEmpty) return false;
+  if (a == b) return true;
+  final permis = b.length >= 11 ? 2 : (b.length >= 6 ? 1 : 0);
+  return (a.length - b.length).abs() <= permis && _ecart(a, b) <= permis;
+}
+
+/// Nombre de lettres à changer, ajouter ou retirer pour passer de [a] à [b] (deux lettres inversées = 1).
+int _ecart(String a, String b) {
+  final d = [for (var i = 0; i <= a.length; i++) List.filled(b.length + 1, 0)..[0] = i];
+  for (var j = 0; j <= b.length; j++) {
+    d[0][j] = j;
+  }
+  for (var i = 1; i <= a.length; i++) {
+    for (var j = 1; j <= b.length; j++) {
+      final pareil = a[i - 1] == b[j - 1] ? 0 : 1;
+      d[i][j] = math.min(math.min(d[i - 1][j] + 1, d[i][j - 1] + 1), d[i - 1][j - 1] + pareil);
+      if (i > 1 && j > 1 && a[i - 1] == b[j - 2] && a[i - 2] == b[j - 1]) d[i][j] = math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+  }
+  return d[a.length][b.length];
+}
+
+/// Le mot tel qu'on peut le demander par écrit (dans la langue [langue]), ou null s'il est trop long
+/// ou pas encore traduit.
+String? motAEcrire(MotAppris m, String langue) {
+  final t = (langue == 'fr' ? m.mot : m.traductions[langue])?.trim() ?? '';
+  final lettres = motSimple(t).length;
+  if (lettres < 2 || lettres > 18 || t.contains(RegExp(r'[()/,;]')) || t.split(RegExp(r'\s+')).length > 2) return null;
+  return t;
+}
+
+/// Racines des mots importants d'une définition (5 lettres ou plus), pour repérer celles qui parlent de la même chose.
+Set<String> _racines(String t) => {
+      for (final x in _unMot.allMatches(t))
+        if (motSimple(x[0]!) case final r when r.length >= 5) r.substring(0, 5)
+    };
+
+/// À quel point [b] peut être confondu avec [a] : plus c'est grand, plus la mauvaise réponse est tentante.
+double ressemblance(MotAppris a, MotAppris b) {
+  var n = a.famille == b.famille ? 2.0 : 0.0;
+  final da = _unMot.allMatches(a.definition).map((x) => motSimple(x[0]!)).toList();
+  final db = _unMot.allMatches(b.definition).map((x) => motSimple(x[0]!)).toList();
+  // même genre de définition : « Molécule qui… », « Mouvement des… »
+  if (da.isNotEmpty && db.isNotEmpty && da.first.length >= 4 && da.first == db.first) n += 2;
+  n += math.min(3, _racines(a.definition).intersection(_racines(b.definition)).length) * 1.0;
+  // mots de même allure : même terminaison, longueur proche
+  final ma = motSimple(a.mot), mb = motSimple(b.mot);
+  if (ma.length > 4 && mb.length > 4 && ma.substring(ma.length - 3) == mb.substring(mb.length - 3)) n += 1;
+  n -= math.min(1.0, (ma.length - mb.length).abs() / 12);
+  // une définition bien plus longue ou plus courte que les autres se repère tout de suite
+  n -= math.min(1.0, (a.definition.length - b.definition.length).abs() / 80);
+  return n;
 }
 
 /// Prépare une partie : les mots « à revoir » d'abord (ratés, puis jamais vus, puis les moins sus),
 /// les mots maîtrisés seulement s'il en manque. [hasard] remplaçable dans les tests.
-List<QuestionMot> preparerPartie(List<MotAppris> mots, Map<String, SuiviMot> suivi, int partie, math.Random hasard) {
+/// [reserve] : mots d'autres fiches, seulement pour les mauvaises réponses. [langue] : langue de l'app.
+List<QuestionMot> preparerPartie(List<MotAppris> mots, Map<String, SuiviMot> suivi, int partie, math.Random hasard,
+    {List<MotAppris> reserve = const [], String langue = 'fr'}) {
   // Un seul exemplaire par mot (insensible à la casse).
   final uniques = <String, MotAppris>{};
   for (final m in mots) {
@@ -126,14 +218,34 @@ List<QuestionMot> preparerPartie(List<MotAppris> mots, Map<String, SuiviMot> sui
 
   final classes = [for (final m in tous) (m, priorite(m))]..sort((a, b) => a.$2.compareTo(b.$2));
   final choisis = classes.take(questionsPourMots(tous.length)).map((e) => e.$1).toList();
+  final leurres = {...uniques};
+  for (final m in reserve) {
+    if (m.mot.trim().isNotEmpty && m.definition.trim().isNotEmpty) leurres.putIfAbsent(m.mot.toLowerCase(), () => m);
+  }
   final questions = <QuestionMot>[];
   for (var i = 0; i < choisis.length; i++) {
     final m = choisis[i];
-    final autres = [for (final x in tous) if (x != m) x]..shuffle(hasard);
-    // De préférence des mots du même domaine (plus difficile, plus intéressant), complétés au hasard.
-    autres.sort((a, b) => (a.famille == m.famille ? 0 : 1).compareTo(b.famille == m.famille ? 0 : 1));
-    final propositions = [m, ...autres.take(3)]..shuffle(hasard);
-    questions.add(QuestionMot(m, i.isEven, propositions));
+    // Trois sortes de questions, à tour de rôle d'une partie à l'autre. Un mot déjà su 2 fois de suite doit être
+    // écrit pour devenir maîtrisé. Pas d'écriture à la toute première partie : on découvre d'abord le jeu.
+    final ecrit = motAEcrire(m, langue);
+    final sorte = (partie + i) % 3;
+    if (ecrit != null && partie > 0 && (sorte == 2 || s(m).suite == foisMaitrise - 1)) {
+      questions.add(QuestionMot(m, true, [m], aEcrire: ecrit));
+      continue;
+    }
+    final depuisDefinition = sorte != 1;
+    // Les mauvaises réponses : les plus faciles à confondre, avec un peu de hasard pour qu'elles changent. Un mot
+    // contenu dans l'autre (« ARN » et « ARN messager ») est écarté : les deux pourraient être justes.
+    final simple = motSimple(m.mot);
+    final autres = [
+      for (final x in leurres.values)
+        if (x != m && x.definition != m.definition)
+          if (motSimple(x.mot) case final y when !y.contains(simple) && !simple.contains(y))
+            (x, ressemblance(m, x) + hasard.nextDouble() * 1.2)
+    ]..sort((a, b) => b.$2.compareTo(a.$2));
+    final propositions = [m, ...autres.take(depuisDefinition ? motsProposes - 1 : definitionsProposees - 1).map((e) => e.$1)]
+      ..shuffle(hasard);
+    questions.add(QuestionMot(m, depuisDefinition, propositions));
   }
   return questions;
 }
@@ -236,8 +348,9 @@ class MemoireMots extends ChangeNotifier {
   /// Mots maîtrisés (tous ceux suivis).
   int get nombreMaitrises => suivi.values.where((s) => s.maitrise).length;
 
-  List<QuestionMot> nouvellePartie(List<MotAppris> mots, {math.Random? hasard}) =>
-      preparerPartie(mots, suivi, parties, hasard ?? math.Random());
+  List<QuestionMot> nouvellePartie(List<MotAppris> mots,
+          {math.Random? hasard, List<MotAppris> reserve = const [], String langue = 'fr'}) =>
+      preparerPartie(mots, suivi, parties, hasard ?? math.Random(), reserve: reserve, langue: langue);
 
   /// Enregistre une partie terminée : met à jour la révision espacée, les records, et la note dans le
   /// journal (le tableau périodique l'écoute). [reponses] : pour chaque question, juste ou non.

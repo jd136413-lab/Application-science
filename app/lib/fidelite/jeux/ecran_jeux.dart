@@ -8,6 +8,7 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../etat.dart';
 import '../../langues.dart';
+import '../../pubs.dart';
 import '../../reglages.dart';
 import '../../widgets.dart';
 import 'ce_jour_la.dart';
@@ -184,6 +185,7 @@ class _OngletChiffre extends StatelessWidget {
             const SizedBox(height: 14),
             Text(trv('Nouveau défi dans {temps}', {'temps': avantDemain(maintenant)}),
                 textAlign: TextAlign.center, style: police(policeTexte, taille: 13, couleur: p.texteDiscret)),
+            const BlocPubJeux(petit: true), // seulement sous un résultat, jamais pendant la question
           ];
         },
       ),
@@ -240,6 +242,7 @@ class _OngletQuiz extends StatelessWidget {
         const SizedBox(height: 14),
         Text(trv('Nouvelle question dans {temps}', {'temps': avantDemain(maintenant)}),
             textAlign: TextAlign.center, style: police(policeTexte, taille: 13, couleur: p.texteDiscret)),
+        const BlocPubJeux(petit: true),
       ],
     ]);
   }

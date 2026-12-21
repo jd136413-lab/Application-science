@@ -9,6 +9,13 @@ const String idPubAccueil = String.fromEnvironment('ADMOB_ACCUEIL');
 const String idPubListe = String.fromEnvironment('ADMOB_LISTE');
 const String idPubBandeau = String.fromEnvironment('ADMOB_BANDEAU');
 
+/// Partie « Jouer » (21/12/2026) : ses propres emplacements, pour voir dans AdMob ce qu'elle rapporte.
+/// Tant que ces deux secrets n'existent pas, les emplacements de l'accueil et du bandeau servent aussi ici.
+const String _idJeuxBloc = String.fromEnvironment('ADMOB_JEUX_BLOC');
+const String _idJeuxBandeau = String.fromEnvironment('ADMOB_JEUX_BANDEAU');
+const String idPubJeuxBloc = _idJeuxBloc != '' ? _idJeuxBloc : idPubAccueil;
+const String idPubJeuxBandeau = _idJeuxBandeau != '' ? _idJeuxBandeau : idPubBandeau;
+
 /// Les pubs sont-elles branchées dans cette compilation ?
 const bool pubsConfigurees = idPubAccueil != '' && idPubListe != '' && idPubBandeau != '';
 

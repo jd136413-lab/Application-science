@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 
 import '../../etat.dart';
 import '../../langues.dart';
+import '../../pubs.dart';
 import '../../reglages.dart';
 import '../../widgets.dart';
 import '../cartes/ecrans_cartes.dart';
@@ -81,6 +82,7 @@ class _EcranJouerState extends State<EcranJouer> {
           _titre(context, tr('Vocabulaire')),
           const SizedBox(height: 10),
           _CarteMots(), // pas « const » : doit se redessiner quand la partie du jour est jouée
+          const BlocPubJeux(), // même bloc que sur l'accueil (21/12)
           const SizedBox(height: 24),
           _titre(context, tr('Ta collection')),
           const SizedBox(height: 10),
