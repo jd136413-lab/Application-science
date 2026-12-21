@@ -46,6 +46,10 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
 
 ## Dernières nouvelles
 
+- 21/12 (17h30) : « compile » : **cartes à collectionner (1 million) dans l'onglet Jouer**, à la place du tableau
+  périodique devenu 6e album de la Collection (`1761c56`) → **version 1.0.87 envoyée en test interne Google Play**
+  (compilation verte). Les cartes marchent sur Android seulement (la version web ne peut pas les télécharger).
+
 - 20/12 (18h20) : Maxime choisit l'option F (production mondiale + cube) pour remplacer « Dans 1 tonne de roche » et dit
   « compile » : tableau v4 + rendez-vous retiré + production mondiale fusionnés sur main (`51af779`) → **version 1.0.86 envoyée en test interne Google Play** (compilation verte).
 
