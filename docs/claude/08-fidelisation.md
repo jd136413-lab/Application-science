@@ -540,3 +540,17 @@ auraient laissé le robot « infos » presque vide : corrigé avant son passage.
 - Les mots des fiches lues sur le site nourrissent « Mots en vrac » (`avancee.js` → `localStorage`).
 - Cartes : `cartes/` à côté de la page (`cartes_reseau.dart`). Images Commons par leur adresse directe (`adresseCommons`),
   GBIF et pages de redirection par une balise d'image ordinaire (sinon le navigateur les bloque).
+
+## Carte « Affiche » et reflets (22/12/2026)
+
+- Pourquoi : l'ancienne carte cachait en moyenne 38 % de la photo (7 photos sur 10 sont horizontales). 12 maquettes :
+  `/mnt/project-files/fidelisation/maquettes-cartes/` ; choix de Maxime : la 10, « avec des reflets dynamiques, réalistes ».
+- `visuel_carte.dart` : photo sur toute la largeur (hauteur entre 0,62 et 1,12 fois la largeur), fondue dans la couleur de
+  son bas (calculée sur le téléphone), rareté, nom, une ligne, deux infos (`resumeCarte`). Toucher la grande carte = photo
+  entière en plein écran, avec zoom.
+- `reflets.dart` + `shaders/reflets.frag` : vernis (toutes), cadre en métal brossé (dès Rare), film holographique (dès Super
+  rare), paillettes (dès Mythique), éclats de glace (Supernova). Lumière : accéléromètre (`sensors_plus`, sans autorisation),
+  sinon doigt ou souris. Rien ne tourne quand aucune carte à reflets n'est à l'écran ; « réduire les animations » respecté.
+- Petites cartes : reflets à partir de Rare, en version légère ; jamais sur une carte pas encore gagnée.
+- Régler le shader sans tout recompiler : relancer `impellerc --sksl` sur le fichier et remplacer
+  `assets/shaders/reflets.frag` dans la version web du banc (0,1 s au lieu de 70 s).

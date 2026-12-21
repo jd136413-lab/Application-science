@@ -92,3 +92,4 @@ après chaque changement important.**
 - 21/12/2026 (22h30) — « compile » : écran Jouer n° 9, catalogue, pubs dans Jouer, vocabulaire plus difficile, infos en colonnes, pochettes toutes les 6 h.
 - 21/12/2026 (22h40) — Version 1.0.89 en test interne (verte). Maxime demande le plus d'images possible sur les cartes : robot « Images des cartes » créé, dessins dans l'appli codés [skip ci].
 - 21/12/2026 (minuit) — Page « Jouer » sur le site (jeux, collection, cartes), à la demande de Maxime. Robots des cartes corrigés (limite de demandes de GitHub atteinte pendant une publication : 5 morceaux perdus puis remis) et rangés sur main.
+- 22/12/2026 (0h30) — Images trop zoomées sur les cartes : 12 designs proposés, Maxime choisit la 10 « Affiche » avec des reflets dynamiques et réalistes ; codée, mise sur le site, [skip ci] pour Android.
