@@ -15,7 +15,6 @@
 #   mol     → molécule à dessiner : "C,12,50;O,80,20|0-1;1=2" (atomes et positions 0-1000, liaisons - = #)
 #   im2, cr2, li → image liée, son crédit, et le lien : [sorte, identifiant ou null, nom français, nom anglais]
 import collections, glob, gzip, hashlib, json, os, re, subprocess, sys, time, urllib.parse
-from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from cartes_enrichir import LABEL, get, images_wikipedia, journal, lire_qids, morceaux, nombre, q_de, qlever
@@ -144,7 +143,7 @@ LIEES = [('nom', ('ciel', 'decouvertes', 'matiere'), 'wdt:P138'), ('auteur', ('d
          ('travail', ('savants',), 'wdt:P108'), ('etudes', ('savants',), 'wdt:P69'), ('naissance', ('savants',), 'wdt:P19'),
          ('partie', ('ciel', 'decouvertes', 'matiere'), 'wdt:P361|wdt:P1269|wdt:P179'), ('sorte', ('decouvertes', 'matiere'), 'wdt:P279'),
          ('trouve', ('ciel', 'matiere'), 'wdt:P189|wdt:P65')]
-LIEE = 'SELECT ?i ?x ?img ?f ?e WHERE {{ VALUES ?i {{ {ids} }} ?i {chemin} ?x . ?x wdt:P18 ?img . ' + LABEL.replace('§', '?x') + ' }}'
+LIEE = 'SELECT ?i ?x ?img ?xf ?xe WHERE {{ VALUES ?i {{ {ids} }} ?i {chemin} ?x . ?x wdt:P18 ?img . ' + LABEL.replace('§', '?x') + ' }}'
 SMILES = 'SELECT ?i ?sm ?iso WHERE {{ VALUES ?i {{ {ids} }} OPTIONAL {{ ?i wdt:P233 ?sm }} OPTIONAL {{ ?i wdt:P2017 ?iso }} }}'
 POSITION = ('SELECT ?i ?ra ?u ?de WHERE {{ VALUES ?i {{ {ids} }} ?i p:P6257/psv:P6257 ?a . ?a wikibase:quantityAmount ?ra ; wikibase:quantityUnit ?u . '
             '?i wdt:P6258 ?de }}')
@@ -163,6 +162,7 @@ def par_lots(requete, ids, taille=15000, prefixe='wd:', **plus):
 
 def fichier(u):
     """Adresse d'un fichier Commons (Special:FilePath ou upload.wikimedia.org) → nom du fichier."""
+    u = u.split('?')[0]
     if 'Special:FilePath/' in u: n = u.split('Special:FilePath/')[1]
     elif '/wikipedia/commons/' in u: n = u.rsplit('/', 1)[-1]
     else: return None
@@ -197,14 +197,20 @@ def molecule(sm):
 def etape_wikimedia(entree, sortie):
     os.makedirs(sortie, exist_ok=True)
     qids = lire_qids()
-    ids, genre = collections.defaultdict(set), {}
+    ids, genre, deja = collections.defaultdict(set), {}, set()
+    faits = lire(f'{sortie}/images_wikipedia.json', {'en': {}, 'fr': {}})      # photos déjà trouvées par « enrichir »
+    faits = {l: ce.sans_images_passe_partout(d) for l, d in faits.items()}
     for album, c in sans_image(entree):
         q = qids.get(c['q']) if album == 'vivant' else c['q']
         if q and re.fullmatch(r'Q\d+', q):
+            if c.get('we') in faits['en'] or c.get('wf') in faits['fr']: deja.add(q)
             ids[album].add(q)
             if album == 'ciel': genre[q] = (c.get('t') or '').lower()
     journal('cartes sans image, avec identifiant Wikidata : ' + ', '.join(f'{a} {len(v)}' for a, v in ids.items()))
     if not qids: raise SystemExit('Wikidata ne répond pas : on arrête.')
+    matiere = {c['q'] for ch, cs in morceaux(entree) if os.path.basename(ch).startswith('matiere') for c in cs}      # molécules : toutes
+    for a in ids: ids[a] -= deja
+    journal(f'déjà trouvées par le robot « enrichir » : {len(deja)}')
     images = {}
     # 1. autres images de la fiche Wikidata
     for a in ids:
@@ -234,22 +240,26 @@ def etape_wikimedia(entree, sortie):
     journal(f'+ fichiers Commons qui montrent la carte : {len(images)}')
     # 3. photo en tête des articles des autres langues
     titres = collections.defaultdict(dict)
+    bouge = ('astéro', 'géocroiseur', 'cubewano', 'transnept', 'planète mineure')      # leurs articles n'ont pas de photo
     for a in ids:
-        for l in par_lots(TITRES, sorted(ids[a] - images.keys()), taille=8000):
+        cherche = {q for q in ids[a] - images.keys() if not any(m in genre.get(q, '') for m in bouge)}
+        for l in par_lots(TITRES, sorted(cherche), taille=8000):
             titres[l['l'].split('//')[1].split('.')[0]][l['t']] = q_de(l['i'])
     journal('articles à regarder : ' + ', '.join(f'{k} {len(v)}' for k, v in titres.items()))
     wiki = {}
-    def lire(lang):
-        return lang, images_wikipedia(lang, list(titres[lang]))
-    with ThreadPoolExecutor(4) as ex:                    # 4 langues à la fois, une requête à la fois par site
-        for lang, r in ex.map(lire, [l for l in LANGUES if titres.get(l)]):
-            for t, f in r.items(): wiki.setdefault(titres[lang][t], 'c:' + f)
-            journal(f'  articles {lang} : {len(r)} photos')
-    for q, f in wiki.items(): images.setdefault(q, f)
+    fin = time.time() + 210 * 60
+    for lang in LANGUES:                                 # une langue après l'autre, une demande par seconde
+        reste = [t for t, q in titres.get(lang, {}).items() if q not in wiki]
+        if ESSAI: reste = reste[:500]
+        if not reste or time.time() > fin: continue
+        r = images_wikipedia(lang, reste)
+        for t, f in r.items(): wiki[titres[lang][t]] = 'c:' + f
+        journal(f'  articles {lang} : {len(reste)} regardés, {len(r)} photos')
+    for q, f in ce.sans_images_passe_partout(wiki).items(): images.setdefault(q, f)
     journal(f'+ articles des autres langues : {len(images)}')
     # 4. molécules à dessiner
     mol, sm = {}, {}
-    for l in par_lots(SMILES, sorted(ids['matiere'] | ids['decouvertes'])):
+    for l in par_lots(SMILES, sorted(q for q in matiere | ids['decouvertes'] if re.fullmatch(r'Q\d+', q))):
         s = l.get('iso') or l.get('sm')
         if s: sm.setdefault(q_de(l['i']), s)
     from rdkit import RDLogger
@@ -275,8 +285,8 @@ def etape_wikimedia(entree, sortie):
             reste = [q for q in sorted(ids[a]) if q not in images and q not in mol and q not in ciel and q not in liees]
             for l in par_lots(LIEE, reste, chemin=chemin):
                 q, f = q_de(l['i']), fichier(l.get('img') or '')
-                if f and q not in liees and (l.get('f') or l.get('e')):
-                    liees[q] = ['c:' + f, [sorte, q_de(l['x']), l.get('f') or None, l.get('e') or None]]
+                if f and q not in liees and (l.get('xf') or l.get('xe')):
+                    liees[q] = ['c:' + f, [sorte, q_de(l['x']), l.get('xf') or None, l.get('xe') or None]]
                     n += 1
         journal(f'  images liées « {sorte} » : {n}')
     if ESSAI: ecrire(f'{sortie}/im_wiki.json', {'images': images, 'mol': mol, 'ciel': ciel, 'liees': liees, 'qids': {}})
@@ -316,7 +326,11 @@ def photos_du_ciel(ids, genre):
             brut = get(essai, '*/*', essais=2)
             if not brut or brut[:6] != b'SIMPLE': continue
             open('moc.fits', 'wb').write(brut)
-            couvre[hips] = MOC.from_fits('moc.fits').contains_lonlat(lon, lat)
+            try:
+                couvre[hips] = MOC.from_fits('moc.fits').contains_lonlat(lon, lat)
+            except Exception as x:
+                journal(f'  carte de couverture illisible ({essai[:70]}) :', str(x)[:120])
+                continue
             journal(f'  {hips} couvre {int(couvre[hips].sum())} objets')
             break
     res = {}
@@ -427,6 +441,9 @@ def etape_publier(entree, sortie, publie):
             compte[album]['cartes'] += 1
             if parente and (c.get('li') or [''])[0] in ('genre', 'famille'):      # espèces proches : recalculées plus bas
                 for k in ('im2', 'cr2', 'li'): c.pop(k, None)
+            if album == 'matiere' and mol.get(c['q']) and (c.get('img') or '').lower().endswith(('.svg', '.png', '.gif')):
+                c.pop('img')                    # schéma en noir et blanc : la molécule dessinée par l'appli est bien plus belle
+                c.pop('cr', None)
             if c.get('img'):
                 compte[album]['avant'] += 1
                 for k in ('mol', 'im2', 'cr2', 'li'): c.pop(k, None)

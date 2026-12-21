@@ -28,14 +28,31 @@ def journal(*a):
     print(time.strftime('%H:%M:%S'), *a, flush=True)
 
 
+_dernier = [0.0]
+
+
 def get(url, accept='application/json', essais=5):
     for e in range(essais):
         try:
+            if 'wikipedia.org' in url:      # Wikipédia : jamais plus d'une demande par seconde, toutes langues confondues
+                time.sleep(max(0, _dernier[0] + 1.0 - time.time()))
+                _dernier[0] = time.time()
             return urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': accept}), timeout=180).read()
         except Exception as x:
-            journal('  erreur', type(x).__name__, str(x)[:160], '→ nouvel essai dans', 10 * (e + 1), 's')
-            time.sleep(10 * (e + 1))
+            attente = 10 * (e + 1)
+            if isinstance(x, urllib.error.HTTPError) and x.code == 429:      # « trop de demandes » : on attend ce que le site demande
+                r = x.headers.get('Retry-After') or ''
+                attente = max(30 * (e + 1), int(r) if r.isdigit() else 0)
+            journal('  erreur', type(x).__name__, str(x)[:160], '→ nouvel essai dans', attente, 's')
+            time.sleep(attente)
     return None
+
+
+def sans_images_passe_partout(images, limite=2):
+    """Retire les images qui servent à plus de deux cartes (drapeaux, symboles, schémas d'illustration générale)."""
+    n = {}
+    for f in images.values(): n[f] = n.get(f, 0) + 1
+    return {k: f for k, f in images.items() if n[f] <= limite}
 
 
 def morceaux(dossier):
@@ -64,7 +81,7 @@ def images_wikipedia(lang, titres):
             cible = vers.get(vers.get(t, t), vers.get(t, t))
             p = pages.get(cible)
             src = ((p or {}).get('original') or {}).get('source', '')
-            if p and p.get('pageimage') and '/wikipedia/commons/' in src:
+            if p and p.get('pageimage') and '/wikipedia/commons/' in src and not p['pageimage'].lower().endswith(('.pdf', '.djvu', '.webm', '.ogv')):
                 res[t] = p['pageimage'].replace('_', ' ')
         if (i // 50) % 200 == 0: journal(f'  {lang} : {i + len(lot)} / {len(titres)} titres, {len(res)} photos')
     return res
@@ -397,6 +414,7 @@ def etape_infos(entree, sortie):
 def etape_publier(entree, sortie, publie):
     os.makedirs(publie, exist_ok=True)
     wp = json.load(open(f'{sortie}/images_wikipedia.json', encoding='utf-8')) if os.path.exists(f'{sortie}/images_wikipedia.json') else {'en': {}, 'fr': {}}
+    wp = {l: sans_images_passe_partout(d) for l, d in wp.items()}
     inat = {}
     if os.path.exists(f'{sortie}/images_inat.jsonl'):
         for l in open(f'{sortie}/images_inat.jsonl', encoding='utf-8'):
