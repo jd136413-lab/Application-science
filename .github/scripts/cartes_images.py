@@ -160,6 +160,10 @@ def par_lots(requete, ids, taille=15000, prefixe='wd:', **plus):
         time.sleep(1.5)
 
 
+# courbes et schémas d'orbite (surtout pour les astéroïdes) : illisibles sur une carte, le dessin de l'appli est plus beau
+GRAPHIQUE = re.compile(r'\borbit\b.*\.(png|gif|svg)$|light ?curve|general view\.png|орбит.*\.(png|gif|svg)$|find orb|cygni profile', re.I)
+
+
 def fichier(u):
     """Adresse d'un fichier Commons (Special:FilePath ou upload.wikimedia.org) → nom du fichier."""
     u = u.split('?')[0]
@@ -167,6 +171,7 @@ def fichier(u):
     elif '/wikipedia/commons/' in u: n = u.rsplit('/', 1)[-1]
     else: return None
     n = urllib.parse.unquote(n).replace('_', ' ')
+    if GRAPHIQUE.search(n): return None
     return n if n.lower().rsplit('.', 1)[-1] in ('jpg', 'jpeg', 'png', 'svg', 'gif', 'webp', 'tif', 'tiff') else None
 
 
@@ -444,6 +449,7 @@ def etape_publier(entree, sortie, publie):
             if album == 'matiere' and mol.get(c['q']) and (c.get('img') or '').lower().endswith(('.svg', '.png', '.gif')):
                 c.pop('img')                    # schéma en noir et blanc : la molécule dessinée par l'appli est bien plus belle
                 c.pop('cr', None)
+            if album == 'ciel' and GRAPHIQUE.search(c.get('img') or ''): c.pop('img')
             if c.get('img'):
                 compte[album]['avant'] += 1
                 for k in ('mol', 'im2', 'cr2', 'li'): c.pop(k, None)
