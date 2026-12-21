@@ -6,7 +6,7 @@
 //  • l'arrivée des pochettes : une toutes les 3 h, 4 au maximum en attente, + des pochettes bonus ;
 //  • la collection : cartes gagnées, doubles, poussière d'étoile, fabrication ;
 //  • les 118 éléments (21/12, demande de Maxime) : le tableau périodique devient la 6e catégorie de cartes. Chaque
-//    élément est une carte « Méga spéciale » (rareté 10, au-dessus de Légendaire) qui sort parfois d'une pochette.
+//    élément est une carte « Supernova » (rareté 10, au-dessus de Légendaire) qui sort parfois d'une pochette.
 //
 // Les cartes elles-mêmes sont fabriquées par le robot gratuit « Fabriquer les cartes » (.github/workflows/cartes.yml)
 // et rangées dans la Release GitHub « cartes » : index.json + morceaux {album}-{rareté}-{k}.json.gz de 2 000 cartes.
@@ -18,13 +18,13 @@ import 'dart:math' as math;
 /// Les 10 raretés, de Commune (0) à Légendaire (9). Nombre de cartes sur 1 000 000 (= chance de tirage).
 const List<int> cartesParRarete = [754429, 104379, 60013, 36286, 20067, 14508, 6030, 2705, 999, 584];
 
-/// Noms des raretés ; la 11e (n° 10), « Méga spéciale », est celle des 118 éléments.
+/// Noms des raretés ; la 11e (n° 10), « Supernova », est celle des 118 éléments.
 const List<String> nomsRaretes = [
   'Commune', 'Peu commune', 'Assez rare', 'Rare', 'Très rare', 'Super rare', 'Épique', 'Ultra rare', 'Mythique', 'Légendaire',
-  'Méga spéciale'
+  'Supernova'
 ];
 
-/// Couleurs des raretés (planche 152) ; Méga spéciale : cyan (le cadre de la carte est un dégradé irisé).
+/// Couleurs des raretés (planche 152) ; Supernova : cyan (le cadre de la carte est un dégradé irisé).
 const List<int> couleursRaretes = [
   0xFF8E8C99, 0xFF12A37F, 0xFF0FA3A3, 0xFF1E8FE0, 0xFF3D5AFE, 0xFF8A4CF0, 0xFFC03BD6, 0xFFF0466B, 0xFFFF7A1A, 0xFFE0A800,
   0xFF00B8D9
@@ -34,7 +34,7 @@ const List<int> couleursRaretes = [
 const int rareteMega = 10;
 const String albumElements = 'elements';
 
-/// Les 5 albums du million (la 6e catégorie, les 118 éléments, est à part : cartes Méga spéciale).
+/// Les 5 albums du million (la 6e catégorie, les 118 éléments, est à part : cartes Supernova).
 const List<String> albums = ['decouvertes', 'savants', 'vivant', 'ciel', 'matiere'];
 
 /// Poussière d'étoile donnée par un double, et prix pour fabriquer une carte nouvelle, selon la rareté (planche 154).
@@ -42,7 +42,7 @@ const List<String> albums = ['decouvertes', 'savants', 'vivant', 'ciel', 'matier
 const List<int> poussiereDoubleCarte = [1, 2, 4, 8, 15, 30, 60, 120, 250, 500, 1000];
 const List<int> prixFabrication = [20, 40, 80, 160, 300, 600, 1200, 2400, 5000, 10000];
 
-/// Cartes Méga spéciale : une pochette sur 25 en contient une, et jamais plus de 40 pochettes sans
+/// Cartes Supernova : une pochette sur 25 en contient une, et jamais plus de 40 pochettes sans
 /// (réglable). L'élément est pris parmi ceux qui manquent, les plus abondants sur Terre plus souvent.
 const double chanceMegaParPochette = 1 / 25;
 const int garantieMega = 40;
@@ -100,7 +100,7 @@ class CarteCollection {
   /// Identifiant Wikidata (Q…) : celui de la carte, ou celui retenu pour une carte d'élément (« el:79 »).
   String? get wikidataId => id.startsWith('Q') ? id : d['qid'] as String?;
 
-  /// Élément chimique : numéro atomique (cartes Méga spéciale), sinon null.
+  /// Élément chimique : numéro atomique (cartes Supernova), sinon null.
   int? get z => (d['z'] as num?)?.toInt();
 
   /// Adresse de l'image (Commons en 640 px de large, ou photo iNaturalist), ou null.
@@ -162,7 +162,7 @@ class Collection {
 
   int get total => cartes.length;
 
-  /// Numéros atomiques des éléments gagnés (cartes Méga spéciale).
+  /// Numéros atomiques des éléments gagnés (cartes Supernova).
   Set<int> get elementsGagnes => {for (final p in cartes.values) if (p.carte.album == albumElements && p.carte.z != null) p.carte.z!};
 
   /// Les cartes les plus rares (pour l'aperçu de l'onglet Jouer et « Mes plus rares »).
@@ -171,7 +171,7 @@ class Collection {
       .take(n)
       .toList();
 
-  /// Une pochette contient-elle une carte Méga spéciale ? (r = nombre entre 0 et 1). Tient le compte des
+  /// Une pochette contient-elle une carte Supernova ? (r = nombre entre 0 et 1). Tient le compte des
   /// pochettes ouvertes sans en avoir eu, pour la garantie.
   bool megaDansPochette(double r) {
     final sans = (extra['sm'] as num?)?.toInt() ?? 0;
@@ -180,7 +180,7 @@ class Collection {
     return oui;
   }
 
-  /// Choisit l'élément d'une carte Méga spéciale : parmi ceux qui manquent, au hasard pondéré par [poids]
+  /// Choisit l'élément d'une carte Supernova : parmi ceux qui manquent, au hasard pondéré par [poids]
   /// (118 poids, dans l'ordre des numéros atomiques) ; quand tout est gagné, n'importe lequel (un double).
   int choisirElement(double r, List<int> poids) {
     final gagnes = elementsGagnes;

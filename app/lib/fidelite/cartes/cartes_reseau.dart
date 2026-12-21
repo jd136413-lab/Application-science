@@ -19,6 +19,7 @@ import '../../memoire.dart' show enteteImages;
 import '../elements.dart';
 import '../raretes.dart' show rareteDe;
 import 'collection.dart';
+import 'infos_cartes.dart' show referencesDe;
 
 /// Adresse des cartes (modifiable par le banc d'essai, qui sert des morceaux locaux).
 String adresseCartes = 'https://github.com/jd136413-lab/Application-science/releases/download/cartes/';
@@ -57,13 +58,13 @@ Future<List<int>> _telecharger(String nom, {bool frais = false, String version =
   return f.readAsBytes();
 }
 
-/// Index des cartes (gardé 60 jours ; relu chaque semaine pour suivre les mises à jour du robot).
+/// Index des cartes (petit fichier relu une fois par jour pour suivre les mises à jour du robot).
 Future<IndexCartes> indexCartes() async {
   if (_index != null) return _index!;
   final p = await SharedPreferences.getInstance();
   final dernier = p.getString('cartes_index_jour') ?? '';
   final aujourdhui = DateTime.now().toIso8601String().substring(0, 10);
-  final vieux = dernier.isEmpty || DateTime.now().difference(DateTime.parse(dernier)).inDays >= 7;
+  final vieux = dernier.isEmpty || DateTime.now().difference(DateTime.parse(dernier)).inDays >= 1;
   final octets = await _telecharger('index.json', frais: vieux);
   if (vieux) await p.setString('cartes_index_jour', aujourdhui);
   return _index = IndexCartes.lire(jsonDecode(utf8.decode(octets)) as Map<String, Object?>);
@@ -96,15 +97,64 @@ Future<CarteCollection> tirerCarte(math.Random hasard, int rarete, {String? albu
     final a = choix[i];
     final k = t ~/ 2000;
     final cartes = await _morceau(a, rarete, k);
-    final c = cartes[hasard.nextInt(cartes.length)];
+    // mk / mv : morceau et version d'où vient la carte (pour lui ajouter plus tard les infos du robot)
+    final c = {...cartes[hasard.nextInt(cartes.length)], 'mk': k, 'mv': idx.version};
     final carte = CarteCollection(c, a, rarete);
     if (!eviter.contains(carte.id) || essai == 5) return carte;
   }
   throw StateError('inaccessible');
 }
 
+/// Données propres au téléphone, jamais remplacées par celles du robot (noms lus dans la langue, résumés…).
+bool _cleLocale(String k) => const {'ln', 'ld', 'lq', 'lx', 'mk', 'mv'}.contains(k) || k.startsWith('w_') || k.startsWith('r_');
+
+/// Met à jour une carte de la collection avec la dernière version du robot (infos et photos ajoutées depuis qu'on
+/// l'a gagnée). Le morceau est connu (mk) pour les cartes gagnées depuis le 21/12 au soir ; pour les plus
+/// anciennes, on le retrouve par dichotomie sur le numéro (les morceaux sont rangés par numéro). true si changée.
+Future<bool> rafraichirCarte(CarteCollection c) async {
+  if (c.album == albumElements || !albums.contains(c.album)) return false;
+  try {
+    final idx = await indexCartes();
+    if (idx.version.isEmpty || c.d['mv'] == idx.version) return false;
+    final nb = idx.albums[c.album]?[c.rarete]?.$2 ?? 0;
+    if (nb == 0) return false;
+    Map<String, Object?>? trouvee;
+    int? k = (c.d['mk'] as num?)?.toInt();
+    if (k != null && k < nb) {
+      trouvee = (await _morceau(c.album, c.rarete, k)).where((x) => x['q'] == c.id).firstOrNull;
+    }
+    if (trouvee == null) {
+      var bas = 0, haut = nb - 1;
+      for (var essai = 0; essai < 12 && bas <= haut && trouvee == null; essai++) {
+        final m = (bas + haut) ~/ 2;
+        final liste = await _morceau(c.album, c.rarete, m);
+        trouvee = liste.where((x) => x['q'] == c.id).firstOrNull;
+        if (trouvee != null) {
+          k = m;
+          break;
+        }
+        final premier = (liste.first['n'] as num?)?.toInt() ?? 0;
+        if (c.numero < premier) {
+          haut = m - 1;
+        } else {
+          bas = m + 1;
+        }
+      }
+    }
+    c.d['mv'] = idx.version;
+    if (trouvee == null) return true;
+    c.d['mk'] = k;
+    trouvee.forEach((cle, v) {
+      if (!_cleLocale(cle)) c.d[cle] = v;
+    });
+    return true;
+  } catch (_) {
+    return false; // pas de réseau : on réessaiera
+  }
+}
+
 /// Fabrique les 5 cartes d'une pochette (la rareté de chacune suit la courbe des 10 raretés). Si [element] est
-/// donné, la 1re carte est la carte Méga spéciale de cet élément.
+/// donné, la 1re carte est la carte Supernova de cet élément.
 Future<List<CarteCollection>> tirerPochette(math.Random hasard, {int? element}) async => [
       if (element != null) await carteElement(element),
       for (var i = element == null ? 0 : 1; i < cartesParPochette; i++) await tirerCarte(hasard, rareteTiree(hasard.nextDouble())),
@@ -114,7 +164,7 @@ Future<List<CarteCollection>> tirerPochette(math.Random hasard, {int? element}) 
 /// (commun 32, peu commun 16, rare 8, très rare 4, fugace 2, artificiel 1).
 final List<int> poidsElements = [for (final e in elements) 32 >> rareteDe(e.z).index];
 
-/// La carte Méga spéciale d'un élément : celle du robot (photo, articles) si on peut la lire, sinon celle
+/// La carte Supernova d'un élément : celle du robot (photo, articles) si on peut la lire, sinon celle
 /// fabriquée à partir des données de l'appli.
 Future<CarteCollection> carteElement(int z) async {
   final e = elements[z - 1];
@@ -214,8 +264,32 @@ Future<void> traduireCartes(Iterable<CarteCollection> cartes, String langue) asy
         c.retenirLangue(langue, nom: t['preferred_common_name'] as String? ?? '');
       }
     }
+    await _traduireReferences(aFaire, langue);
   } catch (_) {
     // pas de réseau : on réessaiera à la prochaine ouverture
+  }
+}
+
+/// Noms dans la langue des choses dont parle la carte (famille d'une espèce, pays et ville d'un savant), gardés dans
+/// d['lx'][langue] ; le français et l'anglais sont déjà dans la carte.
+Future<void> _traduireReferences(List<CarteCollection> cartes, String langue) async {
+  if (langue == 'fr' || langue == 'en') return;
+  final ids = {for (final c in cartes) ...referencesDe(c)}.toList();
+  final noms = <String, String>{};
+  for (var i = 0; i < ids.length; i += 50) {
+    final r = await http.get(
+        Uri.parse('https://www.wikidata.org/w/api.php?action=wbgetentities&props=labels&languages=$langue'
+            '&format=json&origin=*&ids=${ids.sublist(i, math.min(i + 50, ids.length)).join('|')}'),
+        headers: enteteImages).timeout(const Duration(seconds: 10));
+    final ent = (jsonDecode(utf8.decode(r.bodyBytes)) as Map<String, Object?>)['entities'] as Map? ?? const {};
+    ent.forEach((q, e) {
+      final v = (((e as Map)['labels'] as Map?)?[langue] as Map?)?['value'] as String?;
+      if (v != null && v.isNotEmpty) noms[q as String] = v;
+    });
+  }
+  for (final c in cartes) {
+    final miens = {for (final q in referencesDe(c)) if (noms[q] != null) q: noms[q]!};
+    if (miens.isNotEmpty) c.d['lx'] = {...?(c.d['lx'] as Map?), langue: miens};
   }
 }
 
@@ -251,12 +325,36 @@ Future<(String, String)?> resumeWikipedia(CarteCollection c, String langue) asyn
   }
 }
 
+/// « En bref » : toute l'introduction de l'article (elle raconte un peu tout : quoi, où, quand, pourquoi c'est
+/// important), coupée proprement à la fin d'une phrase vers 1 200 caractères. Sinon le court résumé.
 Future<String?> _extrait(String lang, String titre) async {
+  try {
+    final r = await http.get(
+        Uri.parse('https://$lang.wikipedia.org/w/api.php?action=query&prop=extracts&exintro=1&explaintext=1&redirects=1'
+            '&format=json&formatversion=2&origin=*&titles=${Uri.encodeComponent(titre)}'),
+        headers: enteteImages).timeout(const Duration(seconds: 10));
+    if (r.statusCode == 200) {
+      final pages = ((jsonDecode(utf8.decode(r.bodyBytes)) as Map<String, Object?>)['query'] as Map?)?['pages'] as List?;
+      final ex = (pages?.firstOrNull as Map?)?['extract'] as String?;
+      if (ex != null && ex.trim().length > 40) return couperResume(ex);
+    }
+  } catch (_) {}
   final r = await http.get(Uri.parse('https://$lang.wikipedia.org/api/rest_v1/page/summary/${Uri.encodeComponent(titre.replaceAll(' ', '_'))}'),
       headers: enteteImages).timeout(const Duration(seconds: 10));
   if (r.statusCode != 200) return null;
   final ex = (jsonDecode(utf8.decode(r.bodyBytes)) as Map<String, Object?>)['extract'] as String?;
   return (ex == null || ex.trim().isEmpty) ? null : ex.trim();
+}
+
+/// Introduction d'un article ramenée à environ [max] caractères, en s'arrêtant à la fin d'une phrase ; paragraphes
+/// gardés, lignes vides et parenthèses de prononciation vides retirées.
+String couperResume(String texte, {int max = 1200}) {
+  var t = texte.replaceAll(RegExp(r'\(\s*[;,]?\s*\)'), '').replaceAll(RegExp(r'\n\s*\n+'), '\n').replaceAll(RegExp(r' {2,}'), ' ').trim();
+  if (t.length <= max) return t;
+  final debut = t.substring(0, max);
+  final fin = [for (final m in RegExp(r'[.!?。！？](\s|$)').allMatches(debut)) m.start + 1];
+  final coupe = fin.where((i) => i > max * 0.4).lastOrNull;
+  return coupe != null ? debut.substring(0, coupe).trim() : '${debut.substring(0, debut.lastIndexOf(' ')).trim()}…';
 }
 
 /// Adresse de l'article Wikipédia de la carte (pour « Lire sur Wikipédia »).

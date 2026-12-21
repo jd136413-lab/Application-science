@@ -2,7 +2,7 @@
 // place du tableau périodique, dans les jeux ») :
 //  • la carte « Ta collection » de l'onglet Jouer ;
 //  • l'écran Collection : compteur, pochettes, mes plus rares, 6 catégories (les 118 éléments = 6e, cartes
-//    « Méga spéciale », 21/12) ;
+//    « Supernova », 21/12) ;
 //  • un album, la fiche d'une carte (résumé Wikipédia), la recherche, mes raretés, doubles et fabrication ;
 //  • l'ouverture d'une pochette : 5 cartes qu'on retourne, la plus rare en dernier, animation selon la rareté
 //    (durée 0,45 s × 1,35^rareté, étincelles doublées à chaque rareté, comme la démo validée).
@@ -20,13 +20,13 @@ import '../../langues.dart';
 import '../../memoire.dart';
 import '../../reglages.dart';
 import '../../widgets.dart';
-import '../ecran_tableau.dart' show ouvrirTableau, nombre, BlocProduction;
+import '../ecran_tableau.dart' show ouvrirTableau, nombre, BlocProduction, toucherElement;
 import '../elements.dart';
 import '../jeux/jeux_commun.dart' show BoutonJeu;
-import '../raretes.dart' show texteAnneeDecouverte, texteQuantite;
 import 'cartes_reseau.dart';
 import 'collection.dart';
 import 'etat_cartes.dart';
+import 'infos_cartes.dart';
 
 Color couleurRarete(int r) => Color(couleursRaretes[r]);
 String nomRarete(int r) => tr(nomsRaretes[r]);
@@ -78,7 +78,7 @@ class Poussiere extends StatelessWidget {
       ]);
 }
 
-/// Dégradé irisé du cadre des cartes Méga spéciale.
+/// Dégradé irisé du cadre des cartes Supernova.
 const List<Color> irise = [Color(0xFF00B8D9), Color(0xFF8A4CF0), Color(0xFFFF5A8A), Color(0xFFE0A800), Color(0xFF12A37F)];
 
 Future<void> ouvrirCollection(BuildContext context) =>
@@ -723,13 +723,18 @@ class _EcranFicheCarteState extends State<EcranFicheCarte> {
   @override
   void initState() {
     super.initState();
-    // nom et description dans la langue choisie (lus une fois en ligne, puis gardés avec la carte)
-    if (!widget.carte.connaitLangue(_langue)) {
-      traduireCartes([widget.carte], _langue).then((_) {
-        if (cartes.col.cartes.containsKey(widget.carte.id)) cartes.retenir();
-        if (mounted) setState(() {});
-      });
-    }
+    _mettreAJour();
+  }
+
+  /// Dernières infos du robot (famille, pays, taille…), puis nom et description dans la langue choisie (lus une
+  /// fois en ligne, puis gardés avec la carte).
+  Future<void> _mettreAJour() async {
+    final c = widget.carte;
+    final change = await rafraichirCarte(c);
+    if (change) c.d['lq'] = <Object?>[]; // de nouvelles choses à traduire (pays, famille…)
+    if (!c.connaitLangue(_langue)) await traduireCartes([c], _langue);
+    if (cartes.col.cartes.containsKey(c.id)) cartes.retenir();
+    if (mounted) setState(() {});
   }
 
   @override
@@ -739,25 +744,10 @@ class _EcranFicheCarteState extends State<EcranFicheCarte> {
     final (icone, coul, nomAlbum) = infoAlbum(c.album);
     final z = c.z;
     final el = z != null && z >= 1 && z <= 118 ? elements[z - 1] : null;
-    final lignes = <(String, String)>[
-      if (el != null) ...[
-        (tr('Numéro atomique'), '${el.z} · ${el.symbole}'),
-        (tr('Famille'), tr(nomsCategories[el.categorie]!)),
-        (tr('Connu depuis'), texteAnneeDecouverte(el.z)),
-        (tr('Dans 1 tonne de croûte terrestre'), texteQuantite(el)),
-      ] else ...[
-        if (c.nomScientifique != null) (tr('Nom scientifique'), c.nomScientifique!),
-        if (c.observations != null && c.observations! > 0) (tr('Observé dans la nature'), trv('{n} fois (iNaturalist)', {'n': nombre(c.observations!)})),
-        if (c.album == 'savants' && c.annee != null) (tr('Vie'), c.anneeFin != null ? '${_an(c.annee!)} – ${_an(c.anneeFin!)}' : trv('née ou né en {a}', {'a': _an(c.annee!)})),
-        if (c.album != 'savants' && c.annee != null) (c.album == 'vivant' ? tr('Décrit en') : tr('Année'), _an(c.annee!)),
-        if (c.album != 'vivant' && c.personneOuType != null && c.album != 'savants') (tr('Type'), c.personneOuType!),
-        if (c.album == 'savants' && c.personneOuType != null) (tr('Métier'), c.personneOuType!),
-        if (c.album == 'vivant' && c.personneOuType != null) (tr('Décrit par'), c.personneOuType!),
-        if (c.lecturesParAn != null) (tr('Lu sur Wikipédia'), trv('{n} fois par an', {'n': nombre(c.lecturesParAn!)})),
-      ],
-    ];
+    final lignes = infosCarte(c);
+    final aSavoirListe = aSavoir(c);
     final lien = lienWikipedia(c, _langue);
-    final description = el != null ? el.usage : c.description(_langue);
+    final description = el != null ? null : c.description(_langue);
     return Scaffold(
       backgroundColor: p.fond,
       appBar: AppBar(
@@ -802,14 +792,19 @@ class _EcranFicheCarteState extends State<EcranFicheCarte> {
             padding: const EdgeInsets.fromLTRB(14, 6, 14, 6),
             decoration: BoxDecoration(color: p.carte, borderRadius: BorderRadius.circular(16)),
             child: Column(children: [
-              for (final (k, v) in lignes)
+              for (final l in lignes)
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 6),
                   child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Expanded(child: Text(k, style: police(policeTexte, taille: 13, couleur: p.texteDiscret))),
+                    Expanded(child: Text(l.titre, style: police(policeTexte, taille: 13, couleur: p.texteDiscret))),
                     const SizedBox(width: 10),
                     Flexible(
-                        child: Text(v, textAlign: TextAlign.right, style: police(policeTexte, taille: 13, graisse: FontWeight.w700, couleur: p.texte))),
+                        flex: 2,
+                        child: l.elements.isEmpty
+                            ? Text(l.valeur, textAlign: TextAlign.right, style: police(policeTexte, taille: 13, graisse: FontWeight.w700, couleur: p.texte))
+                            : Wrap(alignment: WrapAlignment.end, spacing: 5, runSpacing: 5, children: [
+                                for (final z in l.elements) _PuceElement(z: z),
+                              ])),
                   ]),
                 ),
             ]),
@@ -817,6 +812,10 @@ class _EcranFicheCarteState extends State<EcranFicheCarte> {
         if (el != null) ...[
           const SizedBox(height: 12),
           BlocProduction(element: el),
+        ],
+        if (aSavoirListe.isNotEmpty) ...[
+          const SizedBox(height: 12),
+          _ASavoir(lignes: aSavoirListe),
         ],
         const SizedBox(height: 12),
         _EnBref(carte: c),
@@ -837,7 +836,57 @@ class _EcranFicheCarteState extends State<EcranFicheCarte> {
   }
 }
 
-String _an(int a) => a < 0 ? trv('{a} av. J.-C.', {'a': nombre(-a)}) : '$a';
+/// Un élément de la ligne « Fait de » : on le touche pour voir sa carte (ou comment l'avoir).
+class _PuceElement extends StatelessWidget {
+  final int z;
+  const _PuceElement({required this.z});
+
+  @override
+  Widget build(BuildContext context) {
+    final e = elements[z - 1];
+    final a = cartes.col.elementsGagnes.contains(z);
+    return Material(
+      color: a ? e.couleur : e.couleur.withValues(alpha: 0.18),
+      borderRadius: BorderRadius.circular(99),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(99),
+        onTap: () => toucherElement(context, e),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+          child: Text('${e.symbole} · ${e.nom.toLowerCase()}',
+              style: police(policeTexte, taille: 12, graisse: FontWeight.w800, couleur: a ? Colors.white : palette(context).texte)),
+        ),
+      ),
+    );
+  }
+}
+
+/// « À savoir » : les infos vraiment importantes de cette carte (prix Nobel, espèce menacée, visible à l'œil nu…).
+class _ASavoir extends StatelessWidget {
+  final List<String> lignes;
+  const _ASavoir({required this.lignes});
+
+  @override
+  Widget build(BuildContext context) {
+    final p = palette(context);
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(color: const Color(0xFFFFB020).withValues(alpha: 0.14), borderRadius: BorderRadius.circular(16)),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(children: [
+          const Icon(Icons.star_rounded, size: 18, color: Color(0xFFE09000)),
+          const SizedBox(width: 6),
+          Text(tr('À savoir'), style: police(policeTexte, taille: 13.5, graisse: FontWeight.w800, couleur: p.texte)),
+        ]),
+        for (final l in lignes)
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Text(l, style: police(policeTexte, taille: 14, couleur: p.texte, hauteur: 1.35)),
+          ),
+      ]),
+    );
+  }
+}
 
 class _EnBref extends StatefulWidget {
   final CarteCollection carte;
@@ -1070,14 +1119,14 @@ class _EcranOuvertureCartesState extends State<EcranOuvertureCartes> {
   String _titre(Ouverture o) {
     final meilleure = o.cartes.last;
     final nouvelles = o.nouvelles.where((n) => n).length;
-    if (meilleure.rarete >= 3) return '${nomRarete(meilleure.rarete)} !'; // Méga spéciale comprise
+    if (meilleure.rarete >= 3) return '${nomRarete(meilleure.rarete)} !'; // Supernova comprise
     if (nouvelles == 0) return tr('Que des doubles cette fois');
     return nouvelles == 1 ? tr('Une nouvelle carte !') : tr('{n} nouvelles cartes !', n: nouvelles);
   }
 }
 
 /// Durée de l'animation d'une rareté : 0,45 s × 1,35^rareté (de 0,45 s à 6,7 s), comme la démo validée.
-/// Méga spéciale (10) dure comme Légendaire : la fête est différente (couleurs irisées), pas plus longue.
+/// Supernova (10) dure comme Légendaire : la fête est différente (couleurs irisées), pas plus longue.
 Duration dureeAnimation(int r) => Duration(milliseconds: (450 * math.pow(1.35, math.min(r, 9))).round());
 
 /// Une carte qui se retourne ; plus elle est rare, plus le retournement est long et brillant.
@@ -1312,7 +1361,7 @@ class EcranMesRaretes extends StatelessWidget {
           decoration: BoxDecoration(color: p.pastille, borderRadius: BorderRadius.circular(14)),
           child: Text(
               '${tr('Rareté = célébrité : le nombre de lectures de l’article Wikipédia en un an. Chaque carte d’une pochette a 75 % de chances d’être commune et 0,06 % d’être légendaire.')} '
-              '${tr('Les 118 éléments sont des cartes Méga spéciale : une pochette sur 25 environ en contient une.')}',
+              '${tr('Les 118 éléments sont des cartes Supernova : une pochette sur 25 environ en contient une.')}',
               style: police(policeTexte, taille: 13, couleur: p.texteDiscret, hauteur: 1.4)),
         ),
       ]),

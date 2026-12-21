@@ -1,5 +1,5 @@
 // Le tableau périodique des 118 éléments (21/12/2026, demande de Maxime) : la 6e catégorie des cartes à collectionner.
-// Chaque élément est une carte « Méga spéciale » qui sort parfois d'une pochette de cartes ; plus de pochettes, de
+// Chaque élément est une carte « Supernova » qui sort parfois d'une pochette de cartes ; plus de pochettes, de
 // défis ni de poussière propres au tableau (versions 1 à 4 du 19-20/12 retirées), et tout le monde repart de zéro.
 // L'écran ne montre que le tableau : les cases gagnées aux couleurs de leur famille chimique ; toucher une case
 // gagnée ouvre sa carte, toucher une case vide dit simplement qu'elle se gagne dans les pochettes.
@@ -231,7 +231,7 @@ class _EcranTableauState extends State<EcranTableau> {
         const SizedBox(height: 10),
         BarreProgres(valeur: n / 118, couleur: Color(couleursRaretes[rareteMega])),
         const SizedBox(height: 10),
-        Text(tr('Chaque élément est une carte Méga spéciale, la plus rare de toutes : elle sort parfois d’une pochette de cartes.'),
+        Text(tr('Chaque élément est une carte Supernova, la plus rare de toutes : elle sort parfois d’une pochette de cartes.'),
             style: police(policeTexte, taille: 12.5, couleur: p.texteDiscret, hauteur: 1.35)),
       ]),
     );
@@ -272,7 +272,7 @@ class _EcranTableauState extends State<EcranTableau> {
                   for (final e in elements)
                     Positioned.fromRect(
                       rect: rectCase(e.place.$1, e.place.$2, cs),
-                      child: _Case(element: e, gagne: gagnes.contains(e.z), taille: cs, detail: _detail, onTap: () => _toucher(context, e)),
+                      child: _Case(element: e, gagne: gagnes.contains(e.z), taille: cs, detail: _detail, onTap: () => toucherElement(context, e)),
                     ),
                 ]),
               ),
@@ -289,13 +289,15 @@ class _EcranTableauState extends State<EcranTableau> {
     );
   }
 
-  void _toucher(BuildContext context, ElementChimique e) {
-    final possedee = cartes.col.cartes.values.where((x) => x.carte.z == e.z).firstOrNull;
-    if (possedee != null) {
-      ouvrirFicheCarte(context, possedee.carte);
-    } else {
-      _manquant(context, e);
-    }
+}
+
+/// Un élément touché (tableau, ou ligne « Fait de » d'une molécule) : sa carte si on l'a, sinon comment l'avoir.
+void toucherElement(BuildContext context, ElementChimique e) {
+  final possedee = cartes.col.cartes.values.where((x) => x.carte.z == e.z).firstOrNull;
+  if (possedee != null) {
+    ouvrirFicheCarte(context, possedee.carte);
+  } else {
+    _manquant(context, e);
   }
 }
 
@@ -319,7 +321,7 @@ void _manquant(BuildContext context, ElementChimique e) {
             const PastilleRareteCarte(rareteMega),
           ]),
           const SizedBox(height: 14),
-          Text(tr('Pas encore dans ta collection. Cet élément se gagne en carte Méga spéciale, dans une pochette de cartes.'),
+          Text(tr('Pas encore dans ta collection. Cet élément se gagne en carte Supernova, dans une pochette de cartes.'),
               textAlign: TextAlign.center, style: police(policeTexte, taille: 14, couleur: p.texteDiscret, hauteur: 1.4)),
         ]),
       ),

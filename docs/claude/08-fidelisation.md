@@ -388,7 +388,7 @@ Mon conseil : un seul jeu « Cartes NovaSTEM » qui mélange, le tableau comme p
   `lib/fidelite/cartes/etat_cartes.dart`, `ecrans_cartes.dart` ; traductions `traductions/fidelite_cartes.txt`
   (91 textes). Vérifié au banc d'essai (scénarios jouer/cartes.js et cartes_pochette.js, morceaux servis en local).
 
-## Tableau = 6e catégorie de cartes « Méga spéciale », plus d'images, titres des infos (21/12, 17 h 50)
+## Tableau = 6e catégorie de cartes « Méga spéciale » (renommée Supernova à 18 h 50), plus d'images, titres des infos (21/12, 17 h 50)
 
 Demande de Maxime : garder le tableau périodique mais **seulement le tableau** (plus les 3 défis de la semaine ni
 « par rareté »), en faire une catégorie de cartes à part, les éléments se gagnant avec des cartes **Méga spéciale** ;
@@ -432,3 +432,34 @@ Titres des infos : propositions dans la doc https://claude.ai/artifact/NjX8fKsos
 S1-S14 savants, E1-E12 éléments, C1-C13 ciel, M1-M12 matière, D1-D10 découvertes, X1-X5 communs ; recommandation :
 5 lignes par carte, remplaçantes si une info manque). **En attente des numéros choisis par Maxime** ; le robot ira
 ensuite chercher les infos « estimé » et donnera les vrais pourcentages.
+
+## « Supernova » et infos choisies sur chaque carte (21/12, 18 h 50, choix de Maxime)
+
+Maxime : « supernova c'est bien » (11e rareté, celle des 118 éléments, ex-« Méga spéciale ») ; « En bref » qui raconte
+un peu tout pour chaque carte + infos en plus seulement si vraiment importantes (propres à chaque carte) ; infos
+choisies dans le doc « Titres des infos » : V1 V3 V4 + nombre estimé sur Terre (avec l'année de l'estimation),
+S1 à S5, E1 E2 E3 E4 E6, C1 C2 C3 C4 C7 C8 C11, M1 à M5, D1 à D5 (« ça dépend plus de la découverte »).
+- Rareté 10 renommée **Supernova** partout (appli, 20 langues). Les noms internes (`rareteMega`) ne changent pas.
+- `cartes/infos_cartes.dart` (nouveau) : lignes de chaque catégorie, seulement si l'info est connue (jamais de case vide).
+  Savants : métier, sa vie (âge exact seulement si les dates sont précises), « née/né il y a… », pays (2 max),
+  née/né à. Ciel : type, découvert en/par, il y a combien de temps, taille (+ « N fois la Terre » au-delà de
+  25 000 km), distance, numéro officiel lu dans le nom « (433) Éros ». Matière : formule avec petits chiffres,
+  « Fait de » (pastilles d'éléments à toucher : sa carte si on l'a, sinon comment l'avoir), atomes par molécule,
+  masse en g par mole (calculée avec les 118 masses atomiques). Découvertes : titres selon la sorte (« Inventé
+  en/par » pour une machine, « Énoncé en/par » pour un théorème, sinon « Année / Découvert par »), époque = une des
+  8 de la frise (planche 150). Éléments : E5 (tonne de croûte) retiré, usage = ligne « À quoi il sert ».
+- « À savoir » (encadré jaune) : prix Nobel (physique, chimie, médecine, économie), médaille Fields, prix Turing et
+  Abel avec l'année ; espèce éteinte / éteinte dans la nature / en danger critique / en danger / vulnérable (liste
+  rouge UICN) ; visible à l'œil nu (magnitude < 6) ; élément radioactif ou fabriqué par l'humain.
+- « En bref » : toute l'introduction de l'article Wikipédia dans la langue (API `extracts`, coupée à la fin d'une
+  phrase vers 1 200 caractères) au lieu du seul premier paragraphe.
+- Noms de la famille, des pays et de la ville dans la langue : lus sur Wikidata à l'ouverture (gardés dans `lx`).
+- Les cartes déjà gagnées reçoivent les nouvelles infos : `rafraichirCarte` relit leur morceau quand la version de
+  l'index change (morceau `mk` gardé au tirage ; sinon recherche par numéro). L'index est relu chaque jour.
+- Robot : étape « infos » (`cartes_enrichir.py infos`, branche **cartes/infos**, jobs `inf-*`), QLever en POST par lots
+  de 15 000 : famille, population (P1082 + année), liste rouge ; sexe, dates, pays, lieu de naissance, prix ;
+  diamètre/rayon, distance (unités converties), magnitude ; autres dates et auteur des découvertes. Lancée le 21/12
+  vers 19 h, elle attend la fin du robot des images (même groupe « cartes ») puis republie la Release. Les vrais
+  taux de remplissage sont dans les notes de la Release « cartes ». Population : sans doute peu de cartes (surtout
+  des espèces célèbres ou menacées), affichée seulement quand elle est connue.
+- Pas compilé (`[skip ci]`) : attendre « compile ». Captures : /mnt/project-files/fidelisation/infos-cartes-21-12/.

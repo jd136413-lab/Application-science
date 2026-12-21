@@ -285,7 +285,7 @@ Color eclaircirWidget(Color c, double f) {
 /// Couleur d'un résultat de jeu dans un mode : la couleur du score (clair, sombre) ou blanc (couleur).
 Color couleurResultat(String mode, Color c) => mode == 'couleur' ? Colors.white : c;
 
-/// Tableau périodique pour « Le jeu du jour » (21/12 : les éléments sont des cartes Méga spéciale) : pochettes
+/// Tableau périodique pour « Le jeu du jour » (21/12 : les éléments sont des cartes Supernova) : pochettes
 /// de cartes à ouvrir, sinon les éléments gagnés sur 118 ; la case montre le dernier élément gagné.
 /// [atomes] : éléments gagnés, [prix] : 118 (noms gardés pour Android, qui fait la barre atomes / prix).
 class TableauWidget {

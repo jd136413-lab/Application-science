@@ -83,3 +83,4 @@ après chaque changement important.**
 - 21/12 (17h30) — Cartes à collectionner dans l'onglet Jouer (à la place du tableau, devenu 6e album) : collection, albums, fiche avec résumé Wikipédia, pochettes toutes les 3 h, doubles, fabrication, vitrine ; « compile » demandé.
 - 21/12/2026 (17h20) — Compilation verte : version 1.0.87 (cartes à collectionner dans Jouer) envoyée en test interne Google Play.
 - 21/12/2026 (17h50) — Demande de Maxime : tableau périodique = 6e catégorie de cartes « Méga spéciale » (ancien système retiré, départ à zéro), fiche sans vitrine ni « grandes Wikipédias », noms et résumés dans la langue, robot gratuit « enrichir » (plus de photos) lancé, doc de titres d'infos proposée.
+- 21/12/2026 (18h50) — Maxime choisit « Supernova » (ex-Méga spéciale) et les infos de chaque carte ; codé [skip ci] (infos_cartes.dart, « À savoir », « En bref » = toute l'intro Wikipédia) ; robot « infos » (branche cartes/infos) lancé, en attente du robot des images.

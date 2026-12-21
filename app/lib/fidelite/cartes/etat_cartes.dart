@@ -1,5 +1,5 @@
 // État des cartes à collectionner dans l'appli (21/12/2026) : la collection gardée sur le téléphone, les pochettes
-// qui arrivent avec le temps, la pochette bonus du jeu du jour, la poussière d'étoile, et les cartes Méga spéciale
+// qui arrivent avec le temps, la pochette bonus du jeu du jour, la poussière d'étoile, et les cartes Supernova
 // des 118 éléments (le tableau périodique n'a plus de système à lui depuis le 21/12 : il repart de zéro).
 
 import 'dart:async';
@@ -68,7 +68,7 @@ class EtatCartes extends ChangeNotifier {
   /// Lance une erreur s'il n'y a pas internet : la pochette reste alors à ouvrir.
   Future<Ouverture> ouvrirPochette() async {
     if (col.pochettesEnAttente <= 0) throw StateError('aucune pochette');
-    // une carte Méga spéciale (un élément) de temps en temps ; si internet coupe, le compteur n'avance pas
+    // une carte Supernova (un élément) de temps en temps ; si internet coupe, le compteur n'avance pas
     final avant = col.extra['sm'];
     final mega = col.megaDansPochette(_hasard.nextDouble());
     final List<CarteCollection> tirees;

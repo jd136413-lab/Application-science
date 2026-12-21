@@ -1,7 +1,7 @@
 // Mémoire de la partie « habitude » de la fidélisation (19/12/2026) : la série de jours.
 // Tout est gardé sur le téléphone (clé 'fidelite_habitude' de shared_preferences).
 // (« Les 3 du jour » retirées le 20/12 ; le 21/12, à la demande de Maxime, le tableau périodique n'a plus de
-// pochettes, défis ni poussière à lui : ses éléments se gagnent en cartes « Méga spéciale » des cartes à
+// pochettes, défis ni poussière à lui : ses éléments se gagnent en cartes « Supernova » des cartes à
 // collectionner, voir cartes/.) Les paliers de série sont fêtés sobrement (un petit bandeau en haut de l'écran).
 
 import 'dart:async';

@@ -1,5 +1,5 @@
 // Tests de la partie « habitude » de la fidélisation (19/12/2026) : série et jokers, données des 118 éléments
-// (le système de pochettes et défis du tableau a été retiré le 21/12 : les éléments sont des cartes Méga spéciale,
+// (le système de pochettes et défis du tableau a été retiré le 21/12 : les éléments sont des cartes Supernova,
 // testées dans cartes_collection_test.dart).
 
 import 'package:flutter_test/flutter_test.dart';
@@ -80,7 +80,7 @@ void main() {
     });
   });
 
-  group('Les 118 éléments (données des cartes Méga spéciale)', () {
+  group('Les 118 éléments (données des cartes Supernova)', () {
     test('disposition : 118 places différentes, dans la grille', () {
       final places = {for (final e in elements) e.place};
       expect(elements.length, 118);

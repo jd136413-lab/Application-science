@@ -1,0 +1,1681 @@
+# Infos des cartes choisies par Maxime (21/12/2026, 18 h 50) : titres par catégorie, « À savoir ».
+
+@ cette année
+en this year
+es este año
+pt este ano
+de dieses Jahr
+it quest’anno
+nl dit jaar
+pl w tym roku
+ru в этом году
+uk цього року
+tr bu yıl
+ar هذا العام
+hi इस साल
+bn এই বছর
+ur اس سال
+zh 今年
+ja 今年
+ko 올해
+id tahun ini
+vi năm nay
+
+@ {n} milliards
+en {n} billion
+es {n} mil millones
+pt {n} mil milhões
+de {n} Milliarden
+it {n} miliardi
+nl {n} miljard
+pl {n} mld
+ru {n} млрд
+uk {n} млрд
+tr {n} milyar
+ar {n} مليار
+hi {n} अरब
+bn {n} বিলিয়ন
+ur {n} ارب
+zh {n} 十亿
+ja {n} 十億
+ko {n} 십억
+id {n} miliar
+vi {n} tỷ
+
+@ {n} millions
+en {n} million
+es {n} millones
+pt {n} milhões
+de {n} Millionen
+it {n} milioni
+nl {n} miljoen
+pl {n} mln
+ru {n} млн
+uk {n} млн
+tr {n} milyon
+ar {n} مليون
+hi {n} मिलियन
+bn {n} মিলিয়ন
+ur {n} ملین
+zh {n} 百万
+ja {n} 百万
+ko {n} 백만
+id {n} juta
+vi {n} triệu
+
+@ {n} km de diamètre
+en {n} km across
+es {n} km de diámetro
+pt {n} km de diâmetro
+de {n} km Durchmesser
+it {n} km di diametro
+nl {n} km doorsnede
+pl {n} km średnicy
+ru {n} км в диаметре
+uk {n} км у діаметрі
+tr {n} km çapında
+ar قطره {n} كم
+hi {n} किमी व्यास
+bn ব্যাস {n} কিমি
+ur قطر {n} کلومیٹر
+zh 直径 {n} 千米
+ja 直径 {n} km
+ko 지름 {n} km
+id diameter {n} km
+vi đường kính {n} km
+
+@ {n} m de diamètre
+en {n} m across
+es {n} m de diámetro
+pt {n} m de diâmetro
+de {n} m Durchmesser
+it {n} m di diametro
+nl {n} m doorsnede
+pl {n} m średnicy
+ru {n} м в диаметре
+uk {n} м у діаметрі
+tr {n} m çapında
+ar قطره {n} م
+hi {n} मीटर व्यास
+bn ব্যাস {n} মিটার
+ur قطر {n} میٹر
+zh 直径 {n} 米
+ja 直径 {n} m
+ko 지름 {n} m
+id diameter {n} m
+vi đường kính {n} m
+
+@ {n} fois la Terre
+en {n} times Earth
+es {n} veces la Tierra
+pt {n} vezes a Terra
+de {n}-mal die Erde
+it {n} volte la Terra
+nl {n} keer de aarde
+pl {n} razy Ziemia
+ru в {n} раз больше Земли
+uk у {n} разів більше за Землю
+tr Dünya’nın {n} katı
+ar {n} أضعاف الأرض
+hi पृथ्वी का {n} गुना
+bn পৃথিবীর {n} গুণ
+ur زمین کا {n} گنا
+zh 地球的 {n} 倍
+ja 地球の {n} 倍
+ko 지구의 {n}배
+id {n} kali Bumi
+vi gấp {n} lần Trái Đất
+
+@ {n} km
+en {n} km
+es {n} km
+pt {n} km
+de {n} km
+it {n} km
+nl {n} km
+pl {n} km
+ru {n} км
+uk {n} км
+tr {n} km
+ar {n} كم
+hi {n} किमी
+bn {n} কিমি
+ur {n} کلومیٹر
+zh {n} 千米
+ja {n} km
+ko {n} km
+id {n} km
+vi {n} km
+
+@ {n} années-lumière
+en {n} light-years
+es {n} años luz
+pt {n} anos-luz
+de {n} Lichtjahre
+it {n} anni luce
+nl {n} lichtjaar
+pl {n} lat świetlnych
+ru {n} св. лет
+uk {n} св. років
+tr {n} ışık yılı
+ar {n} سنة ضوئية
+hi {n} प्रकाश-वर्ष
+bn {n} আলোকবর্ষ
+ur {n} نوری سال
+zh {n} 光年
+ja {n} 光年
+ko {n} 광년
+id {n} tahun cahaya
+vi {n} năm ánh sáng
+
+@ Numéro et symbole
+en Number and symbol
+es Número y símbolo
+pt Número e símbolo
+de Ordnungszahl und Symbol
+it Numero e simbolo
+nl Nummer en symbool
+pl Liczba atomowa i symbol
+ru Номер и символ
+uk Номер і символ
+tr Numara ve sembol
+ar الرقم والرمز
+hi क्रमांक और प्रतीक
+bn পারমাণবিক সংখ্যা ও প্রতীক
+ur نمبر اور علامت
+zh 序数和符号
+ja 番号と記号
+ko 번호와 기호
+id Nomor dan lambang
+vi Số hiệu và ký hiệu
+
+@ Grand groupe
+en Main group
+es Grupo
+pt Grupo
+de Gruppe
+it Gruppo
+nl Groep
+pl Grupa
+ru Группа
+uk Група
+tr Grup
+ar المجموعة
+hi समूह
+bn দল
+ur گروہ
+zh 类群
+ja グループ
+ko 분류군
+id Kelompok
+vi Nhóm
+
+@ Combien sur Terre
+en How many on Earth
+es Cuántos hay en la Tierra
+pt Quantos há na Terra
+de Wie viele auf der Erde
+it Quanti sulla Terra
+nl Hoeveel op aarde
+pl Ile na Ziemi
+ru Сколько на Земле
+uk Скільки на Землі
+tr Dünya’da kaç tane
+ar كم عددها على الأرض
+hi पृथ्वी पर कितने
+bn পৃথিবীতে কতগুলো
+ur زمین پر کتنے
+zh 地球上有多少
+ja 地球上の数
+ko 지구에 몇 마리
+id Berapa di Bumi
+vi Có bao nhiêu trên Trái Đất
+
+@ environ {n} (estimation de {a})
+en about {n} ({a} estimate)
+es unos {n} (estimación de {a})
+pt cerca de {n} (estimativa de {a})
+de etwa {n} (Schätzung von {a})
+it circa {n} (stima del {a})
+nl ongeveer {n} (schatting uit {a})
+pl około {n} (szacunek z {a})
+ru около {n} (оценка {a} г.)
+uk близько {n} (оцінка {a} р.)
+tr yaklaşık {n} ({a} tahmini)
+ar نحو {n} (تقدير {a})
+hi लगभग {n} ({a} का अनुमान)
+bn প্রায় {n} ({a} সালের অনুমান)
+ur تقریباً {n} ({a} کا اندازہ)
+zh 约 {n}（{a} 年估计）
+ja 約 {n}（{a}年の推定）
+ko 약 {n} ({a}년 추정)
+id sekitar {n} (perkiraan {a})
+vi khoảng {n} (ước tính năm {a})
+
+@ environ {n}
+en about {n}
+es unos {n}
+pt cerca de {n}
+de etwa {n}
+it circa {n}
+nl ongeveer {n}
+pl około {n}
+ru около {n}
+uk близько {n}
+tr yaklaşık {n}
+ar نحو {n}
+hi लगभग {n}
+bn প্রায় {n}
+ur تقریباً {n}
+zh 约 {n}
+ja 約 {n}
+ko 약 {n}
+id sekitar {n}
+vi khoảng {n}
+
+@ Sa vie
+en Life
+es Su vida
+pt A sua vida
+de Leben
+it La sua vita
+nl Leven
+pl Życie
+ru Годы жизни
+uk Роки життя
+tr Hayatı
+ar حياته
+hi जीवन
+bn জীবনকাল
+ur زندگی
+zh 生卒年
+ja 生涯
+ko 생애
+id Hidupnya
+vi Cuộc đời
+
+@ {n} ans
+en {n} years old
+es {n} años
+pt {n} anos
+de {n} Jahre
+it {n} anni
+nl {n} jaar
+pl {n} lat
+ru {n} лет
+uk {n} років
+tr {n} yaşında
+ar {n} عامًا
+hi {n} वर्ष
+bn {n} বছর
+ur {n} سال
+zh {n} 岁
+ja {n}歳
+ko {n}세
+id {n} tahun
+vi {n} tuổi
+
+@ née en {a}
+en born in {a}
+es nacida en {a}
+pt nascida em {a}
+de geboren {a}
+it nata nel {a}
+nl geboren in {a}
+pl urodzona w {a}
+ru родилась в {a}
+uk народилася в {a}
+tr {a} doğumlu
+ar وُلدت عام {a}
+hi जन्म {a}
+bn জন্ম {a}
+ur پیدائش {a}
+zh 生于 {a} 年
+ja {a}年生まれ
+ko {a}년 출생
+id lahir tahun {a}
+vi sinh năm {a}
+
+@ né en {a}
+en born in {a}
+es nacido en {a}
+pt nascido em {a}
+de geboren {a}
+it nato nel {a}
+nl geboren in {a}
+pl urodzony w {a}
+ru родился в {a}
+uk народився в {a}
+tr {a} doğumlu
+ar وُلد عام {a}
+hi जन्म {a}
+bn জন্ম {a}
+ur پیدائش {a}
+zh 生于 {a} 年
+ja {a}年生まれ
+ko {a}년 출생
+id lahir tahun {a}
+vi sinh năm {a}
+
+@ Il y a combien de temps
+en How long ago
+es Hace cuánto
+pt Há quanto tempo
+de Wie lange her
+it Quanto tempo fa
+nl Hoe lang geleden
+pl Jak dawno
+ru Как давно
+uk Як давно
+tr Ne kadar önce
+ar منذ متى
+hi कितने समय पहले
+bn কত আগে
+ur کتنا عرصہ پہلے
+zh 多久以前
+ja どのくらい前
+ko 얼마나 전
+id Berapa lama lalu
+vi Cách đây bao lâu
+
+@ Lieu de naissance
+en Place of birth
+es Lugar de nacimiento
+pt Local de nascimento
+de Geburtsort
+it Luogo di nascita
+nl Geboorteplaats
+pl Miejsce urodzenia
+ru Место рождения
+uk Місце народження
+tr Doğum yeri
+ar مكان الولادة
+hi जन्मस्थान
+bn জন্মস্থান
+ur جائے پیدائش
+zh 出生地
+ja 出生地
+ko 출생지
+id Tempat lahir
+vi Nơi sinh
+
+@ Née à
+en Born in
+es Nacida en
+pt Nascida em
+de Geboren in
+it Nata a
+nl Geboren in
+pl Urodzona w
+ru Родилась в
+uk Народилася в
+tr Doğum yeri
+ar وُلدت في
+hi जन्मस्थान
+bn জন্মস্থান
+ur جائے پیدائش
+zh 出生地
+ja 出生地
+ko 출생지
+id Lahir di
+vi Sinh tại
+
+@ Né à
+en Born in
+es Nacido en
+pt Nascido em
+de Geboren in
+it Nato a
+nl Geboren in
+pl Urodzony w
+ru Родился в
+uk Народився в
+tr Doğum yeri
+ar وُلد في
+hi जन्मस्थान
+bn জন্মস্থান
+ur جائے پیدائش
+zh 出生地
+ja 出生地
+ko 출생지
+id Lahir di
+vi Sinh tại
+
+@ Découvert en
+en Discovered in
+es Descubierto en
+pt Descoberto em
+de Entdeckt
+it Scoperto nel
+nl Ontdekt in
+pl Odkryty w
+ru Открыт в
+uk Відкрито в
+tr Keşif yılı
+ar اكتُشف عام
+hi खोज का वर्ष
+bn আবিষ্কারের বছর
+ur دریافت کا سال
+zh 发现于
+ja 発見年
+ko 발견 연도
+id Ditemukan tahun
+vi Phát hiện năm
+
+@ Découvert par
+en Discovered by
+es Descubierto por
+pt Descoberto por
+de Entdeckt von
+it Scoperto da
+nl Ontdekt door
+pl Odkrywca
+ru Открыл
+uk Відкривач
+tr Keşfeden
+ar اكتشفه
+hi खोजकर्ता
+bn আবিষ্কারক
+ur دریافت کنندہ
+zh 发现者
+ja 発見者
+ko 발견자
+id Ditemukan oleh
+vi Người phát hiện
+
+@ Taille
+en Size
+es Tamaño
+pt Tamanho
+de Größe
+it Dimensioni
+nl Grootte
+pl Rozmiar
+ru Размер
+uk Розмір
+tr Boyut
+ar الحجم
+hi आकार
+bn আকার
+ur جسامت
+zh 大小
+ja 大きさ
+ko 크기
+id Ukuran
+vi Kích thước
+
+@ Distance
+en Distance
+es Distancia
+pt Distância
+de Entfernung
+it Distanza
+nl Afstand
+pl Odległość
+ru Расстояние
+uk Відстань
+tr Uzaklık
+ar المسافة
+hi दूरी
+bn দূরত্ব
+ur فاصلہ
+zh 距离
+ja 距離
+ko 거리
+id Jarak
+vi Khoảng cách
+
+@ Numéro officiel
+en Official number
+es Número oficial
+pt Número oficial
+de Offizielle Nummer
+it Numero ufficiale
+nl Officieel nummer
+pl Numer oficjalny
+ru Официальный номер
+uk Офіційний номер
+tr Resmî numara
+ar الرقم الرسمي
+hi आधिकारिक संख्या
+bn সরকারি নম্বর
+ur سرکاری نمبر
+zh 正式编号
+ja 公式番号
+ko 공식 번호
+id Nomor resmi
+vi Số hiệu chính thức
+
+@ n° 1 : le tout premier numéroté
+en No. 1: the very first one numbered
+es n.º 1: el primero numerado
+pt n.º 1: o primeiro numerado
+de Nr. 1: das allererste nummerierte
+it n. 1: il primissimo numerato
+nl nr. 1: de allereerste genummerde
+pl nr 1: pierwszy ponumerowany
+ru № 1: самый первый пронумерованный
+uk № 1: найперший пронумерований
+tr No. 1: ilk numaralanan
+ar رقم 1: أول جرم مُرقَّم
+hi क्रमांक 1: सबसे पहला क्रमांकित
+bn নং ১: প্রথম নম্বর পাওয়া
+ur نمبر 1: سب سے پہلا نمبر شدہ
+zh 1 号：第一个被编号的
+ja 1番：最初に番号がついた天体
+ko 1번: 가장 처음 번호가 붙은 천체
+id No. 1: yang pertama kali diberi nomor
+vi Số 1: thiên thể đầu tiên được đánh số
+
+@ Formule
+en Formula
+es Fórmula
+pt Fórmula
+de Formel
+it Formula
+nl Formule
+pl Wzór
+ru Формула
+uk Формула
+tr Formül
+ar الصيغة
+hi सूत्र
+bn সংকেত
+ur فارمولا
+zh 化学式
+ja 化学式
+ko 화학식
+id Rumus
+vi Công thức
+
+@ Fait de
+en Made of
+es Hecho de
+pt Feito de
+de Besteht aus
+it Fatto di
+nl Gemaakt van
+pl Zbudowany z
+ru Состоит из
+uk Складається з
+tr Şunlardan oluşur
+ar يتكوّن من
+hi किससे बना
+bn যা দিয়ে তৈরি
+ur کس سے بنا
+zh 组成元素
+ja 構成元素
+ko 구성 원소
+id Terbuat dari
+vi Gồm có
+
+@ Atomes par molécule
+en Atoms per molecule
+es Átomos por molécula
+pt Átomos por molécula
+de Atome pro Molekül
+it Atomi per molecola
+nl Atomen per molecuul
+pl Atomy w cząsteczce
+ru Атомов в молекуле
+uk Атомів у молекулі
+tr Molekül başına atom
+ar ذرات في الجزيء
+hi प्रति अणु परमाणु
+bn অণু প্রতি পরমাণু
+ur فی سالمہ ایٹم
+zh 每个分子的原子数
+ja 1分子の原子数
+ko 분자당 원자 수
+id Atom per molekul
+vi Số nguyên tử mỗi phân tử
+
+@ Masse d’une molécule
+en Mass of a molecule
+es Masa de una molécula
+pt Massa de uma molécula
+de Masse eines Moleküls
+it Massa di una molecola
+nl Massa van een molecuul
+pl Masa cząsteczki
+ru Масса молекулы
+uk Маса молекули
+tr Bir molekülün kütlesi
+ar كتلة الجزيء
+hi एक अणु का द्रव्यमान
+bn একটি অণুর ভর
+ur ایک سالمے کی کمیت
+zh 分子的质量
+ja 分子の質量
+ko 분자의 질량
+id Massa satu molekul
+vi Khối lượng một phân tử
+
+@ {n} g par mole
+en {n} g per mole
+es {n} g por mol
+pt {n} g por mol
+de {n} g pro Mol
+it {n} g per mole
+nl {n} g per mol
+pl {n} g na mol
+ru {n} г на моль
+uk {n} г на моль
+tr mol başına {n} g
+ar {n} غ لكل مول
+hi {n} ग्राम प्रति मोल
+bn প্রতি মোলে {n} গ্রাম
+ur {n} گرام فی مول
+zh 每摩尔 {n} 克
+ja 1モルあたり {n} g
+ko 몰당 {n} g
+id {n} g per mol
+vi {n} g mỗi mol
+
+@ Inventé en
+en Invented in
+es Inventado en
+pt Inventado em
+de Erfunden
+it Inventato nel
+nl Uitgevonden in
+pl Wynaleziony w
+ru Изобретено в
+uk Винайдено в
+tr İcat yılı
+ar اختُرع عام
+hi आविष्कार का वर्ष
+bn উদ্ভাবনের বছর
+ur ایجاد کا سال
+zh 发明于
+ja 発明年
+ko 발명 연도
+id Ditemukan tahun
+vi Phát minh năm
+
+@ Énoncé en
+en Stated in
+es Enunciado en
+pt Enunciado em
+de Formuliert
+it Enunciato nel
+nl Geformuleerd in
+pl Sformułowany w
+ru Сформулировано в
+uk Сформульовано в
+tr Ortaya konduğu yıl
+ar صِيغ عام
+hi प्रतिपादन का वर्ष
+bn প্রবর্তনের বছর
+ur پیش کیے جانے کا سال
+zh 提出于
+ja 提唱年
+ko 제시 연도
+id Dikemukakan tahun
+vi Phát biểu năm
+
+@ Époque
+en Era
+es Época
+pt Época
+de Epoche
+it Epoca
+nl Tijdperk
+pl Epoka
+ru Эпоха
+uk Епоха
+tr Dönem
+ar الحقبة
+hi युग
+bn যুগ
+ur دور
+zh 时代
+ja 時代
+ko 시대
+id Zaman
+vi Thời kỳ
+
+@ Inventé par
+en Invented by
+es Inventado por
+pt Inventado por
+de Erfunden von
+it Inventato da
+nl Uitgevonden door
+pl Wynalazca
+ru Изобретатель
+uk Винахідник
+tr Mucidi
+ar المخترع
+hi आविष्कारक
+bn উদ্ভাবক
+ur موجد
+zh 发明者
+ja 発明者
+ko 발명자
+id Penemu
+vi Người phát minh
+
+@ Énoncé par
+en Stated by
+es Enunciado por
+pt Enunciado por
+de Formuliert von
+it Enunciato da
+nl Geformuleerd door
+pl Autor
+ru Автор
+uk Автор
+tr Ortaya koyan
+ar صاغه
+hi प्रतिपादक
+bn প্রবর্তক
+ur پیش کرنے والا
+zh 提出者
+ja 提唱者
+ko 제시한 사람
+id Dikemukakan oleh
+vi Người phát biểu
+
+@ Fabriqué par l’humain : il n’existe pas dans la nature.
+en Made by humans: it does not exist in nature.
+es Fabricado por el ser humano: no existe en la naturaleza.
+pt Fabricado pelo ser humano: não existe na natureza.
+de Vom Menschen hergestellt: In der Natur gibt es es nicht.
+it Prodotto dall’uomo: non esiste in natura.
+nl Door mensen gemaakt: het bestaat niet in de natuur.
+pl Wytworzony przez człowieka: nie występuje w przyrodzie.
+ru Создан человеком: в природе не встречается.
+uk Створений людиною: у природі не трапляється.
+tr İnsan yapımı: doğada bulunmaz.
+ar من صنع الإنسان: لا يوجد في الطبيعة.
+hi मनुष्य द्वारा बनाया गया: प्रकृति में नहीं मिलता।
+bn মানুষের তৈরি: প্রকৃতিতে পাওয়া যায় না।
+ur انسان کا بنایا ہوا: فطرت میں نہیں ملتا۔
+zh 人工合成：自然界中不存在。
+ja 人工的につくられた元素：自然界には存在しません。
+ko 사람이 만든 원소: 자연에는 없어요.
+id Buatan manusia: tidak ada di alam.
+vi Do con người tạo ra: không tồn tại trong tự nhiên.
+
+@ Radioactif : ses atomes se transforment tout seuls en d’autres atomes.
+en Radioactive: its atoms turn into other atoms on their own.
+es Radiactivo: sus átomos se transforman solos en otros átomos.
+pt Radioativo: os seus átomos transformam-se sozinhos noutros átomos.
+de Radioaktiv: Seine Atome verwandeln sich von selbst in andere Atome.
+it Radioattivo: i suoi atomi si trasformano da soli in altri atomi.
+nl Radioactief: de atomen veranderen vanzelf in andere atomen.
+pl Promieniotwórczy: jego atomy same zamieniają się w inne atomy.
+ru Радиоактивен: его атомы сами превращаются в другие атомы.
+uk Радіоактивний: його атоми самі перетворюються на інші атоми.
+tr Radyoaktif: atomları kendiliğinden başka atomlara dönüşür.
+ar مشعّ: تتحول ذراته من تلقاء نفسها إلى ذرات أخرى.
+hi रेडियोधर्मी: इसके परमाणु अपने आप दूसरे परमाणुओं में बदल जाते हैं।
+bn তেজস্ক্রিয়: এর পরমাণু নিজে থেকেই অন্য পরমাণুতে বদলে যায়।
+ur تابکار: اس کے ایٹم خود بخود دوسرے ایٹموں میں بدل جاتے ہیں۔
+zh 放射性：它的原子会自己变成其他原子。
+ja 放射性：原子がひとりでに別の原子に変わります。
+ko 방사성: 원자가 저절로 다른 원자로 바뀌어요.
+id Radioaktif: atom-atomnya berubah sendiri menjadi atom lain.
+vi Phóng xạ: các nguyên tử của nó tự biến thành nguyên tử khác.
+
+@ Espèce éteinte : elle n’existe plus sur Terre.
+en Extinct species: it no longer exists on Earth.
+es Especie extinta: ya no existe en la Tierra.
+pt Espécie extinta: já não existe na Terra.
+de Ausgestorbene Art: Es gibt sie nicht mehr auf der Erde.
+it Specie estinta: non esiste più sulla Terra.
+nl Uitgestorven soort: ze bestaat niet meer op aarde.
+pl Gatunek wymarły: nie ma go już na Ziemi.
+ru Вымерший вид: его больше нет на Земле.
+uk Вимерлий вид: його більше немає на Землі.
+tr Soyu tükenmiş tür: artık Dünya’da yok.
+ar نوع منقرض: لم يعد موجودًا على الأرض.
+hi विलुप्त प्रजाति: अब पृथ्वी पर नहीं है।
+bn বিলুপ্ত প্রজাতি: পৃথিবীতে আর নেই।
+ur معدوم نوع: اب زمین پر موجود نہیں۔
+zh 已灭绝物种：地球上已不复存在。
+ja 絶滅種：もう地球上にはいません。
+ko 멸종한 종: 이제 지구에 없어요.
+id Spesies punah: sudah tidak ada lagi di Bumi.
+vi Loài đã tuyệt chủng: không còn tồn tại trên Trái Đất.
+
+@ Éteinte dans la nature : elle ne survit plus qu’en zoo ou en jardin botanique.
+en Extinct in the wild: it only survives in zoos or botanical gardens.
+es Extinta en estado silvestre: solo sobrevive en zoológicos o jardines botánicos.
+pt Extinta na natureza: só sobrevive em zoos ou jardins botânicos.
+de In der Natur ausgestorben: Sie überlebt nur noch in Zoos oder botanischen Gärten.
+it Estinta in natura: sopravvive solo negli zoo o negli orti botanici.
+nl Uitgestorven in het wild: ze overleeft alleen nog in dierentuinen of botanische tuinen.
+pl Wymarły na wolności: przetrwał tylko w zoo lub ogrodach botanicznych.
+ru Исчез в дикой природе: сохранился только в зоопарках или ботанических садах.
+uk Зник у дикій природі: зберігся лише в зоопарках чи ботанічних садах.
+tr Doğada tükenmiş: yalnızca hayvanat bahçelerinde veya botanik bahçelerinde yaşıyor.
+ar منقرض في البرية: لا يعيش إلا في حدائق الحيوان أو الحدائق النباتية.
+hi जंगल में विलुप्त: अब केवल चिड़ियाघर या वनस्पति उद्यान में बची है।
+bn বন্য অবস্থায় বিলুপ্ত: শুধু চিড়িয়াখানা বা উদ্ভিদ উদ্যানে টিকে আছে।
+ur جنگل میں معدوم: اب صرف چڑیا گھر یا نباتاتی باغ میں باقی ہے۔
+zh 野外灭绝：只在动物园或植物园中存活。
+ja 野生絶滅：動物園や植物園でしか生き残っていません。
+ko 야생 절멸: 동물원이나 식물원에서만 살아남아 있어요.
+id Punah di alam liar: hanya bertahan di kebun binatang atau kebun raya.
+vi Tuyệt chủng ngoài tự nhiên: chỉ còn sống trong sở thú hoặc vườn thực vật.
+
+@ En danger critique d’extinction (liste rouge de l’UICN).
+en Critically endangered (IUCN Red List).
+es En peligro crítico de extinción (Lista Roja de la UICN).
+pt Criticamente em perigo (Lista Vermelha da UICN).
+de Vom Aussterben bedroht (Rote Liste der IUCN).
+it In pericolo critico (Lista rossa IUCN).
+nl Ernstig bedreigd (Rode Lijst van de IUCN).
+pl Krytycznie zagrożony (Czerwona lista IUCN).
+ru На грани исчезновения (Красный список МСОП).
+uk На межі зникнення (Червоний список МСОП).
+tr Kritik tehlikede (IUCN Kırmızı Liste).
+ar مهدد بالانقراض بشدة (القائمة الحمراء للاتحاد الدولي لصون الطبيعة).
+hi गंभीर रूप से संकटग्रस्त (IUCN रेड लिस्ट)।
+bn মহাবিপন্ন (IUCN লাল তালিকা)।
+ur شدید خطرے سے دوچار (IUCN سرخ فہرست)۔
+zh 极危（IUCN 红色名录）。
+ja 深刻な絶滅危機（IUCNレッドリスト）。
+ko 위급(IUCN 적색 목록).
+id Kritis (Daftar Merah IUCN).
+vi Cực kỳ nguy cấp (Sách Đỏ IUCN).
+
+@ En danger d’extinction (liste rouge de l’UICN).
+en Endangered (IUCN Red List).
+es En peligro de extinción (Lista Roja de la UICN).
+pt Em perigo (Lista Vermelha da UICN).
+de Stark gefährdet (Rote Liste der IUCN).
+it In pericolo (Lista rossa IUCN).
+nl Bedreigd (Rode Lijst van de IUCN).
+pl Zagrożony (Czerwona lista IUCN).
+ru Под угрозой исчезновения (Красный список МСОП).
+uk Під загрозою зникнення (Червоний список МСОП).
+tr Tehlikede (IUCN Kırmızı Liste).
+ar مهدد بالانقراض (القائمة الحمراء للاتحاد الدولي لصون الطبيعة).
+hi संकटग्रस्त (IUCN रेड लिस्ट)।
+bn বিপন্ন (IUCN লাল তালিকা)।
+ur خطرے سے دوچار (IUCN سرخ فہرست)۔
+zh 濒危（IUCN 红色名录）。
+ja 絶滅危惧（IUCNレッドリスト）。
+ko 위기(IUCN 적색 목록).
+id Genting (Daftar Merah IUCN).
+vi Nguy cấp (Sách Đỏ IUCN).
+
+@ Espèce vulnérable : menacée d’extinction (liste rouge de l’UICN).
+en Vulnerable species: threatened with extinction (IUCN Red List).
+es Especie vulnerable: amenazada de extinción (Lista Roja de la UICN).
+pt Espécie vulnerável: ameaçada de extinção (Lista Vermelha da UICN).
+de Gefährdete Art: vom Aussterben bedroht (Rote Liste der IUCN).
+it Specie vulnerabile: minacciata di estinzione (Lista rossa IUCN).
+nl Kwetsbare soort: met uitsterven bedreigd (Rode Lijst van de IUCN).
+pl Gatunek narażony: zagrożony wyginięciem (Czerwona lista IUCN).
+ru Уязвимый вид: под угрозой исчезновения (Красный список МСОП).
+uk Вразливий вид: під загрозою зникнення (Червоний список МСОП).
+tr Hassas tür: nesli tehlike altında (IUCN Kırmızı Liste).
+ar نوع معرّض للخطر: مهدد بالانقراض (القائمة الحمراء للاتحاد الدولي لصون الطبيعة).
+hi असुरक्षित प्रजाति: विलुप्ति का खतरा (IUCN रेड लिस्ट)।
+bn সংকটাপন্ন প্রজাতি: বিলুপ্তির ঝুঁকিতে (IUCN লাল তালিকা)।
+ur غیر محفوظ نوع: معدومی کا خطرہ (IUCN سرخ فہرست)۔
+zh 易危物种：面临灭绝威胁（IUCN 红色名录）。
+ja 危急種：絶滅のおそれがあります（IUCNレッドリスト）。
+ko 취약종: 멸종 위협을 받고 있어요(IUCN 적색 목록).
+id Spesies rentan: terancam punah (Daftar Merah IUCN).
+vi Loài sắp nguy cấp: có nguy cơ tuyệt chủng (Sách Đỏ IUCN).
+
+@ Visible à l’œil nu : un des points les plus brillants du ciel.
+en Visible to the naked eye: one of the brightest points in the sky.
+es Visible a simple vista: uno de los puntos más brillantes del cielo.
+pt Visível a olho nu: um dos pontos mais brilhantes do céu.
+de Mit bloßem Auge sichtbar: einer der hellsten Punkte am Himmel.
+it Visibile a occhio nudo: uno dei punti più luminosi del cielo.
+nl Met het blote oog zichtbaar: een van de helderste punten aan de hemel.
+pl Widoczny gołym okiem: jeden z najjaśniejszych punktów na niebie.
+ru Виден невооружённым глазом: одна из самых ярких точек на небе.
+uk Видно неозброєним оком: одна з найяскравіших точок на небі.
+tr Çıplak gözle görülür: gökyüzünün en parlak noktalarından biri.
+ar يُرى بالعين المجردة: من ألمع النقاط في السماء.
+hi नंगी आँखों से दिखता है: आकाश के सबसे चमकीले बिंदुओं में से एक।
+bn খালি চোখে দেখা যায়: আকাশের সবচেয়ে উজ্জ্বল বিন্দুগুলোর একটি।
+ur ننگی آنکھ سے نظر آتا ہے: آسمان کے سب سے روشن نقطوں میں سے ایک۔
+zh 肉眼可见：天空中最亮的光点之一。
+ja 肉眼で見える：空でいちばん明るい点のひとつ。
+ko 맨눈으로 보여요: 하늘에서 가장 밝은 점 가운데 하나예요.
+id Terlihat dengan mata telanjang: salah satu titik paling terang di langit.
+vi Có thể thấy bằng mắt thường: một trong những điểm sáng nhất trên bầu trời.
+
+@ Visible à l’œil nu, loin des lumières de la ville.
+en Visible to the naked eye, away from city lights.
+es Visible a simple vista, lejos de las luces de la ciudad.
+pt Visível a olho nu, longe das luzes da cidade.
+de Mit bloßem Auge sichtbar, fern von den Lichtern der Stadt.
+it Visibile a occhio nudo, lontano dalle luci della città.
+nl Met het blote oog zichtbaar, ver van stadslicht.
+pl Widoczny gołym okiem, z dala od świateł miasta.
+ru Виден невооружённым глазом вдали от городских огней.
+uk Видно неозброєним оком далеко від міських вогнів.
+tr Şehir ışıklarından uzakta çıplak gözle görülür.
+ar يُرى بالعين المجردة بعيدًا عن أضواء المدينة.
+hi शहर की रोशनी से दूर नंगी आँखों से दिखता है।
+bn শহরের আলো থেকে দূরে খালি চোখে দেখা যায়।
+ur شہر کی روشنیوں سے دور ننگی آنکھ سے نظر آتا ہے۔
+zh 远离城市灯光时肉眼可见。
+ja 街明かりから離れれば肉眼で見えます。
+ko 도시 불빛에서 멀리 떨어지면 맨눈으로 보여요.
+id Terlihat dengan mata telanjang, jauh dari lampu kota.
+vi Có thể thấy bằng mắt thường khi ở xa ánh đèn thành phố.
+
+@ À savoir
+en Good to know
+es Para saber
+pt A saber
+de Gut zu wissen
+it Da sapere
+nl Goed om te weten
+pl Warto wiedzieć
+ru Стоит знать
+uk Варто знати
+tr Bilmekte fayda var
+ar معلومة مهمة
+hi जानने लायक
+bn জেনে রাখো
+ur جاننے کی بات
+zh 值得一提
+ja 知っておきたい
+ko 알아 두기
+id Perlu diketahui
+vi Điều đáng biết
+
+@ Oiseau
+en Bird
+es Ave
+pt Ave
+de Vogel
+it Uccello
+nl Vogel
+pl Ptak
+ru Птица
+uk Птах
+tr Kuş
+ar طائر
+hi पक्षी
+bn পাখি
+ur پرندہ
+zh 鸟类
+ja 鳥類
+ko 조류
+id Burung
+vi Chim
+
+@ Mammifère
+en Mammal
+es Mamífero
+pt Mamífero
+de Säugetier
+it Mammifero
+nl Zoogdier
+pl Ssak
+ru Млекопитающее
+uk Ссавець
+tr Memeli
+ar حيوان ثديي
+hi स्तनधारी
+bn স্তন্যপায়ী
+ur ممالیہ
+zh 哺乳动物
+ja 哺乳類
+ko 포유류
+id Mamalia
+vi Động vật có vú
+
+@ Reptile
+en Reptile
+es Reptil
+pt Réptil
+de Reptil
+it Rettile
+nl Reptiel
+pl Gad
+ru Рептилия
+uk Рептилія
+tr Sürüngen
+ar زاحف
+hi सरीसृप
+bn সরীসৃপ
+ur رینگنے والا جانور
+zh 爬行动物
+ja 爬虫類
+ko 파충류
+id Reptil
+vi Bò sát
+
+@ Amphibien
+en Amphibian
+es Anfibio
+pt Anfíbio
+de Amphibie
+it Anfibio
+nl Amfibie
+pl Płaz
+ru Земноводное
+uk Земноводне
+tr Amfibi
+ar برمائي
+hi उभयचर
+bn উভচর
+ur جل تھلیا
+zh 两栖动物
+ja 両生類
+ko 양서류
+id Amfibi
+vi Lưỡng cư
+
+@ Poisson
+en Fish
+es Pez
+pt Peixe
+de Fisch
+it Pesce
+nl Vis
+pl Ryba
+ru Рыба
+uk Риба
+tr Balık
+ar سمكة
+hi मछली
+bn মাছ
+ur مچھلی
+zh 鱼类
+ja 魚類
+ko 어류
+id Ikan
+vi Cá
+
+@ Insecte
+en Insect
+es Insecto
+pt Inseto
+de Insekt
+it Insetto
+nl Insect
+pl Owad
+ru Насекомое
+uk Комаха
+tr Böcek
+ar حشرة
+hi कीट
+bn পতঙ্গ
+ur کیڑا
+zh 昆虫
+ja 昆虫
+ko 곤충
+id Serangga
+vi Côn trùng
+
+@ Arachnide
+en Arachnid
+es Arácnido
+pt Aracnídeo
+de Spinnentier
+it Aracnide
+nl Spinachtige
+pl Pajęczak
+ru Паукообразное
+uk Павукоподібне
+tr Örümceğimsi
+ar عنكبوتي
+hi अरैक्निड
+bn মাকড়সাজাতীয়
+ur عنکبوتیہ
+zh 蛛形纲动物
+ja クモ類
+ko 거미류
+id Araknida
+vi Lớp Hình nhện
+
+@ Mollusque
+en Mollusc
+es Molusco
+pt Molusco
+de Weichtier
+it Mollusco
+nl Weekdier
+pl Mięczak
+ru Моллюск
+uk Молюск
+tr Yumuşakça
+ar رخوي
+hi मोलस्क
+bn শামুকজাতীয়
+ur نرم تن
+zh 软体动物
+ja 軟体動物
+ko 연체동물
+id Moluska
+vi Động vật thân mềm
+
+@ Plante
+en Plant
+es Planta
+pt Planta
+de Pflanze
+it Pianta
+nl Plant
+pl Roślina
+ru Растение
+uk Рослина
+tr Bitki
+ar نبات
+hi पौधा
+bn উদ্ভিদ
+ur پودا
+zh 植物
+ja 植物
+ko 식물
+id Tumbuhan
+vi Thực vật
+
+@ Champignon
+en Fungus
+es Hongo
+pt Fungo
+de Pilz
+it Fungo
+nl Zwam
+pl Grzyb
+ru Гриб
+uk Гриб
+tr Mantar
+ar فطر
+hi कवक
+bn ছত্রাক
+ur فنگس
+zh 真菌
+ja 菌類
+ko 균류
+id Jamur
+vi Nấm
+
+@ Autre animal
+en Other animal
+es Otro animal
+pt Outro animal
+de Anderes Tier
+it Altro animale
+nl Ander dier
+pl Inne zwierzę
+ru Другое животное
+uk Інша тварина
+tr Diğer hayvan
+ar حيوان آخر
+hi अन्य जानवर
+bn অন্য প্রাণী
+ur دوسرا جانور
+zh 其他动物
+ja その他の動物
+ko 기타 동물
+id Hewan lain
+vi Động vật khác
+
+@ Être unicellulaire
+en Single-celled organism
+es Ser unicelular
+pt Ser unicelular
+de Einzeller
+it Essere unicellulare
+nl Eencellige
+pl Organizm jednokomórkowy
+ru Одноклеточный организм
+uk Одноклітинний організм
+tr Tek hücreli canlı
+ar كائن وحيد الخلية
+hi एककोशिकीय जीव
+bn এককোষী জীব
+ur یک خلوی جاندار
+zh 单细胞生物
+ja 単細胞生物
+ko 단세포 생물
+id Makhluk bersel satu
+vi Sinh vật đơn bào
+
+@ Algue ou être unicellulaire
+en Alga or single-celled organism
+es Alga o ser unicelular
+pt Alga ou ser unicelular
+de Alge oder Einzeller
+it Alga o essere unicellulare
+nl Alg of eencellige
+pl Glon lub organizm jednokomórkowy
+ru Водоросль или одноклеточный организм
+uk Водорость або одноклітинний організм
+tr Alg veya tek hücreli canlı
+ar طحلب أو كائن وحيد الخلية
+hi शैवाल या एककोशिकीय जीव
+bn শৈবাল বা এককোষী জীব
+ur کائی یا یک خلوی جاندار
+zh 藻类或单细胞生物
+ja 藻類または単細胞生物
+ko 조류(藻類) 또는 단세포 생물
+id Alga atau makhluk bersel satu
+vi Tảo hoặc sinh vật đơn bào
+
+@ Prix Nobel de physique
+en Nobel Prize in Physics
+es Premio Nobel de Física
+pt Prémio Nobel da Física
+de Nobelpreis für Physik
+it Premio Nobel per la fisica
+nl Nobelprijs voor de Natuurkunde
+pl Nagroda Nobla z fizyki
+ru Нобелевская премия по физике
+uk Нобелівська премія з фізики
+tr Nobel Fizik Ödülü
+ar جائزة نوبل في الفيزياء
+hi भौतिकी का नोबेल पुरस्कार
+bn পদার্থবিজ্ঞানে নোবেল পুরস্কার
+ur طبیعیات کا نوبل انعام
+zh 诺贝尔物理学奖
+ja ノーベル物理学賞
+ko 노벨 물리학상
+id Hadiah Nobel Fisika
+vi Giải Nobel Vật lý
+
+@ Prix Nobel de chimie
+en Nobel Prize in Chemistry
+es Premio Nobel de Química
+pt Prémio Nobel da Química
+de Nobelpreis für Chemie
+it Premio Nobel per la chimica
+nl Nobelprijs voor de Scheikunde
+pl Nagroda Nobla z chemii
+ru Нобелевская премия по химии
+uk Нобелівська премія з хімії
+tr Nobel Kimya Ödülü
+ar جائزة نوبل في الكيمياء
+hi रसायन का नोबेल पुरस्कार
+bn রসায়নে নোবেল পুরস্কার
+ur کیمیا کا نوبل انعام
+zh 诺贝尔化学奖
+ja ノーベル化学賞
+ko 노벨 화학상
+id Hadiah Nobel Kimia
+vi Giải Nobel Hóa học
+
+@ Prix Nobel de médecine
+en Nobel Prize in Medicine
+es Premio Nobel de Medicina
+pt Prémio Nobel da Medicina
+de Nobelpreis für Medizin
+it Premio Nobel per la medicina
+nl Nobelprijs voor de Geneeskunde
+pl Nagroda Nobla w dziedzinie medycyny
+ru Нобелевская премия по медицине
+uk Нобелівська премія з медицини
+tr Nobel Tıp Ödülü
+ar جائزة نوبل في الطب
+hi चिकित्सा का नोबेल पुरस्कार
+bn চিকিৎসায় নোবেল পুরস্কার
+ur طب کا نوبل انعام
+zh 诺贝尔生理学或医学奖
+ja ノーベル生理学・医学賞
+ko 노벨 생리의학상
+id Hadiah Nobel Kedokteran
+vi Giải Nobel Y học
+
+@ Prix Nobel d’économie
+en Nobel Prize in Economics
+es Premio Nobel de Economía
+pt Prémio Nobel da Economia
+de Wirtschaftsnobelpreis
+it Premio Nobel per l’economia
+nl Nobelprijs voor de Economie
+pl Nagroda Nobla z ekonomii
+ru Нобелевская премия по экономике
+uk Нобелівська премія з економіки
+tr Nobel Ekonomi Ödülü
+ar جائزة نوبل في الاقتصاد
+hi अर्थशास्त्र का नोबेल पुरस्कार
+bn অর্থনীতিতে নোবেল পুরস্কার
+ur معاشیات کا نوبل انعام
+zh 诺贝尔经济学奖
+ja ノーベル経済学賞
+ko 노벨 경제학상
+id Hadiah Nobel Ekonomi
+vi Giải Nobel Kinh tế
+
+@ Médaille Fields (mathématiques)
+en Fields Medal (mathematics)
+es Medalla Fields (matemáticas)
+pt Medalha Fields (matemática)
+de Fields-Medaille (Mathematik)
+it Medaglia Fields (matematica)
+nl Fieldsmedaille (wiskunde)
+pl Medal Fieldsa (matematyka)
+ru Филдсовская премия (математика)
+uk Філдсівська премія (математика)
+tr Fields Madalyası (matematik)
+ar وسام فيلدز (الرياضيات)
+hi फील्ड्स पदक (गणित)
+bn ফিল্ডস পদক (গণিত)
+ur فیلڈز میڈل (ریاضی)
+zh 菲尔兹奖（数学）
+ja フィールズ賞（数学）
+ko 필즈상(수학)
+id Medali Fields (matematika)
+vi Huy chương Fields (toán học)
+
+@ Prix Turing (informatique)
+en Turing Award (computer science)
+es Premio Turing (informática)
+pt Prémio Turing (informática)
+de Turing Award (Informatik)
+it Premio Turing (informatica)
+nl Turing Award (informatica)
+pl Nagroda Turinga (informatyka)
+ru Премия Тьюринга (информатика)
+uk Премія Тюрінга (інформатика)
+tr Turing Ödülü (bilgisayar bilimi)
+ar جائزة تورينغ (علوم الحاسوب)
+hi ट्यूरिंग पुरस्कार (कंप्यूटर विज्ञान)
+bn টুরিং পুরস্কার (কম্পিউটার বিজ্ঞান)
+ur ٹورنگ ایوارڈ (کمپیوٹر سائنس)
+zh 图灵奖（计算机科学）
+ja チューリング賞（計算機科学）
+ko 튜링상(컴퓨터 과학)
+id Penghargaan Turing (ilmu komputer)
+vi Giải Turing (khoa học máy tính)
+
+@ Prix Abel (mathématiques)
+en Abel Prize (mathematics)
+es Premio Abel (matemáticas)
+pt Prémio Abel (matemática)
+de Abelpreis (Mathematik)
+it Premio Abel (matematica)
+nl Abelprijs (wiskunde)
+pl Nagroda Abela (matematyka)
+ru Абелевская премия (математика)
+uk Абелівська премія (математика)
+tr Abel Ödülü (matematik)
+ar جائزة آبل (الرياضيات)
+hi एबेल पुरस्कार (गणित)
+bn আবেল পুরস্কার (গণিত)
+ur ایبل انعام (ریاضی)
+zh 阿贝尔奖（数学）
+ja アーベル賞（数学）
+ko 아벨상(수학)
+id Penghargaan Abel (matematika)
+vi Giải Abel (toán học)
+
+@ Préhistoire
+en Prehistory
+es Prehistoria
+pt Pré-história
+de Vorgeschichte
+it Preistoria
+nl Prehistorie
+pl Prehistoria
+ru Доисторическая эпоха
+uk Доісторична доба
+tr Tarih öncesi
+ar ما قبل التاريخ
+hi प्रागैतिहासिक काल
+bn প্রাগৈতিহাসিক যুগ
+ur قبل از تاریخ
+zh 史前
+ja 先史時代
+ko 선사 시대
+id Prasejarah
+vi Tiền sử
+
+@ Moyen Âge
+en Middle Ages
+es Edad Media
+pt Idade Média
+de Mittelalter
+it Medioevo
+nl Middeleeuwen
+pl Średniowiecze
+ru Средневековье
+uk Середньовіччя
+tr Orta Çağ
+ar العصور الوسطى
+hi मध्य युग
+bn মধ্যযুগ
+ur قرون وسطیٰ
+zh 中世纪
+ja 中世
+ko 중세
+id Abad Pertengahan
+vi Trung Cổ
+
+@ Renaissance
+en Renaissance
+es Renacimiento
+pt Renascimento
+de Renaissance
+it Rinascimento
+nl Renaissance
+pl Renesans
+ru Возрождение
+uk Відродження
+tr Rönesans
+ar عصر النهضة
+hi पुनर्जागरण
+bn রেনেসাঁ
+ur نشاۃ ثانیہ
+zh 文艺复兴
+ja ルネサンス
+ko 르네상스
+id Renaisans
+vi Phục Hưng
+
+@ Siècle des Lumières
+en Age of Enlightenment
+es Siglo de las Luces
+pt Iluminismo
+de Aufklärung
+it Illuminismo
+nl Verlichting
+pl Oświecenie
+ru Эпоха Просвещения
+uk Доба Просвітництва
+tr Aydınlanma Çağı
+ar عصر التنوير
+hi प्रबोधन युग
+bn আলোকিত যুগ
+ur روشن خیالی کا دور
+zh 启蒙时代
+ja 啓蒙時代
+ko 계몽 시대
+id Abad Pencerahan
+vi Thời Khai sáng
+
+@ XIXe siècle
+en 19th century
+es Siglo XIX
+pt Século XIX
+de 19. Jahrhundert
+it XIX secolo
+nl 19e eeuw
+pl XIX wiek
+ru XIX век
+uk XIX століття
+tr 19. yüzyıl
+ar القرن التاسع عشر
+hi 19वीं सदी
+bn ঊনবিংশ শতাব্দী
+ur انیسویں صدی
+zh 19 世纪
+ja 19世紀
+ko 19세기
+id Abad ke-19
+vi Thế kỷ 19
+
+@ XXe siècle
+en 20th century
+es Siglo XX
+pt Século XX
+de 20. Jahrhundert
+it XX secolo
+nl 20e eeuw
+pl XX wiek
+ru XX век
+uk XX століття
+tr 20. yüzyıl
+ar القرن العشرون
+hi 20वीं सदी
+bn বিংশ শতাব্দী
+ur بیسویں صدی
+zh 20 世纪
+ja 20世紀
+ko 20세기
+id Abad ke-20
+vi Thế kỷ 20
+
+@ naissance il y a {n} ans
+en born {n} years ago
+es nació hace {n} años
+pt nasceu há {n} anos
+de vor {n} Jahren geboren
+it nato/a {n} anni fa
+nl {n} jaar geleden geboren
+pl urodzenie {n} lat temu
+ru родился(-ась) {n} лет назад
+uk народився(-лася) {n} років тому
+tr {n} yıl önce doğdu
+ar وُلد قبل {n} عامًا
+hi {n} साल पहले जन्म
+bn {n} বছর আগে জন্ম
+ur {n} سال پہلے پیدائش
+zh {n} 年前出生
+ja {n}年前に誕生
+ko {n}년 전 출생
+id lahir {n} tahun lalu
+vi sinh cách đây {n} năm
+
+@ née il y a {n} ans
+en born {n} years ago
+es nació hace {n} años
+pt nasceu há {n} anos
+de vor {n} Jahren geboren
+it nata {n} anni fa
+nl {n} jaar geleden geboren
+pl urodziła się {n} lat temu
+ru родилась {n} лет назад
+uk народилася {n} років тому
+tr {n} yıl önce doğdu
+ar وُلدت قبل {n} عامًا
+hi {n} साल पहले जन्मी
+bn {n} বছর আগে জন্ম
+ur {n} سال پہلے پیدا ہوئیں
+zh {n} 年前出生
+ja {n}年前に誕生
+ko {n}년 전 출생
+id lahir {n} tahun lalu
+vi sinh cách đây {n} năm
+
+@ né il y a {n} ans
+en born {n} years ago
+es nació hace {n} años
+pt nasceu há {n} anos
+de vor {n} Jahren geboren
+it nato {n} anni fa
+nl {n} jaar geleden geboren
+pl urodził się {n} lat temu
+ru родился {n} лет назад
+uk народився {n} років тому
+tr {n} yıl önce doğdu
+ar وُلد قبل {n} عامًا
+hi {n} साल पहले जन्मे
+bn {n} বছর আগে জন্ম
+ur {n} سال پہلے پیدا ہوئے
+zh {n} 年前出生
+ja {n}年前に誕生
+ko {n}년 전 출생
+id lahir {n} tahun lalu
+vi sinh cách đây {n} năm
+
+@ découvert il y a {n} ans
+en discovered {n} years ago
+es descubierto hace {n} años
+pt descoberto há {n} anos
+de vor {n} Jahren entdeckt
+it scoperto {n} anni fa
+nl {n} jaar geleden ontdekt
+pl odkryty {n} lat temu
+ru открыт {n} лет назад
+uk відкрито {n} років тому
+tr {n} yıl önce keşfedildi
+ar اكتُشف قبل {n} عامًا
+hi {n} साल पहले खोजा गया
+bn {n} বছর আগে আবিষ্কৃত
+ur {n} سال پہلے دریافت ہوا
+zh {n} 年前被发现
+ja {n}年前に発見
+ko {n}년 전 발견
+id ditemukan {n} tahun lalu
+vi được phát hiện cách đây {n} năm
+
+@ {n} millions de km de diamètre
+en {n} million km across
+es {n} millones de km de diámetro
+pt {n} milhões de km de diâmetro
+de {n} Millionen km Durchmesser
+it {n} milioni di km di diametro
+nl {n} miljoen km doorsnede
+pl {n} mln km średnicy
+ru {n} млн км в диаметре
+uk {n} млн км у діаметрі
+tr {n} milyon km çapında
+ar قطره {n} مليون كم
+hi {n} मिलियन किमी व्यास
+bn ব্যাস {n} মিলিয়ন কিমি
+ur قطر {n} ملین کلومیٹر
+zh 直径 {n} 百万千米
+ja 直径 {n} 百万 km
+ko 지름 {n}백만 km
+id diameter {n} juta km
+vi đường kính {n} triệu km
+
+@ {n} millions de km
+en {n} million km
+es {n} millones de km
+pt {n} milhões de km
+de {n} Millionen km
+it {n} milioni di km
+nl {n} miljoen km
+pl {n} mln km
+ru {n} млн км
+uk {n} млн км
+tr {n} milyon km
+ar {n} مليون كم
+hi {n} मिलियन किमी
+bn {n} মিলিয়ন কিমি
+ur {n} ملین کلومیٹر
+zh {n} 百万千米
+ja {n} 百万 km
+ko {n}백만 km
+id {n} juta km
+vi {n} triệu km
+
+@ {n} milliards de km
+en {n} billion km
+es {n} mil millones de km
+pt {n} mil milhões de km
+de {n} Milliarden km
+it {n} miliardi di km
+nl {n} miljard km
+pl {n} mld km
+ru {n} млрд км
+uk {n} млрд км
+tr {n} milyar km
+ar {n} مليار كم
+hi {n} अरब किमी
+bn {n} বিলিয়ন কিমি
+ur {n} ارب کلومیٹر
+zh {n} 十亿千米
+ja {n} 十億 km
+ko {n}십억 km
+id {n} miliar km
+vi {n} tỷ km

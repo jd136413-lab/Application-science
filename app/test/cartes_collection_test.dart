@@ -72,7 +72,7 @@ void main() {
     expect(Collection.depuisTexte('abîmé').total, 0);
   });
 
-  test('Méga spéciale : 1 pochette sur 25 environ, garantie à la 40e, éléments qui manquent d’abord', () {
+  test('Supernova : 1 pochette sur 25 environ, garantie à la 40e, éléments qui manquent d’abord', () {
     final h = math.Random(3);
     final c = Collection();
     var oui = 0, maxSans = 0, sans = 0;
@@ -95,7 +95,7 @@ void main() {
       c.ranger([CarteCollection({'q': 'el:$z', 'z': z, 'n': z}, albumElements, rareteMega)], DateTime(2026, 12, 21));
     }
     expect(c.elementsGagnes.length, 118);
-    expect(nomsRaretes[rareteMega], 'Méga spéciale');
+    expect(nomsRaretes[rareteMega], 'Supernova');
     expect(c.peutFabriquer(rareteMega), isFalse);
   });
 }
