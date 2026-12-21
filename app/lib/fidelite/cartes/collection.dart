@@ -119,6 +119,9 @@ class Collection {
   final List<String> vitrine = [];
   int poussiere = 0;
 
+  /// Petites choses en plus gardées avec la collection (jour de la pochette bonus…).
+  final Map<String, Object?> extra = {};
+
   /// Pochettes en attente (sans compter celles qui arrivent avec le temps) et heure de la dernière arrivée.
   int pochettesEnAttente = 1; // une pochette de bienvenue
   DateTime? derniereArrivee;
@@ -239,6 +242,7 @@ class Collection {
         'pa': pochettesEnAttente,
         'da': derniereArrivee?.toIso8601String(),
         'ou': pochettesOuvertes,
+        'ex': extra,
       });
 
   static Collection depuisTexte(String? s) {
@@ -257,6 +261,7 @@ class Collection {
       final da = j['da'] as String?;
       col.derniereArrivee = da == null ? null : DateTime.tryParse(da);
       col.pochettesOuvertes = (j['ou'] as num?)?.toInt() ?? 0;
+      if (j['ex'] is Map) col.extra.addAll(Map<String, Object?>.from(j['ex'] as Map));
     } catch (_) {
       // fichier abîmé : on repart d'une collection vide plutôt que de planter
     }

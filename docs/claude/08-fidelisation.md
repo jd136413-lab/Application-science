@@ -381,3 +381,9 @@ Mon conseil : un seul jeu « Cartes NovaSTEM » qui mélange, le tableau comme p
   mis en cache 60 jours, collection dans un fichier sur le téléphone, résumé Wikipédia dans la langue).
   Version web : la Release GitHub n'autorise pas la lecture depuis un site (CORS) → collection Android seulement
   pour l'instant.
+- **21/12, 16 h 46 : Maxime « OK compile et mets à la place du tableau périodique et mets dans les jeux »** → pas de
+  5e onglet : la carte « Cartes à collectionner » remplace la carte du tableau dans l'onglet Jouer ; le tableau des
+  118 éléments devient le 6e album de l'écran Collection (ses pochettes et défis marchent comme avant). Les 2 jeux du
+  jour joués = 1 pochette de cartes bonus par jour. Poussière d'étoile partagée avec le tableau. Fichiers :
+  `lib/fidelite/cartes/etat_cartes.dart`, `ecrans_cartes.dart` ; traductions `traductions/fidelite_cartes.txt`
+  (91 textes). Vérifié au banc d'essai (scénarios jouer/cartes.js et cartes_pochette.js, morceaux servis en local).

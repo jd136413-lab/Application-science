@@ -79,3 +79,4 @@ après chaque changement important.**
 - 21/12 (8h50) — Le million de cartes est fabriqué (Release « cartes », 1 000 000 cartes, ≈ 40 % avec photo libre, ≈ 51 % avec article Wikipédia). Prochaine étape : écrans de l'appli.
 - 21/12 (16h15) — Raretés des cartes vérifiées et refaites selon la célébrité réelle (lectures Wikipédia, QRank) sur tout le million ; intrus (présidents, patrons, drogues) retirés.
 - 21/12 (16h40) — Maquettes 153-154 de l'onglet Collection (inspiré de WikiMasters) ; logique des cartes et téléchargement codés sur la branche.
+- 21/12 (17h30) — Cartes à collectionner dans l'onglet Jouer (à la place du tableau, devenu 6e album) : collection, albums, fiche avec résumé Wikipédia, pochettes toutes les 3 h, doubles, fabrication, vitrine ; « compile » demandé.

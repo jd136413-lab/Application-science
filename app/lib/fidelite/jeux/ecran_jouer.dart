@@ -1,7 +1,8 @@
 // Onglet « Jouer » (20/12/2026, à la place de l'onglet Vocabulaire, choix de Maxime) :
 //  • les deux jeux du jour (Le Juste Chiffre, Ce jour-là), une question chacun par jour ;
 //  • le jeu de vocabulaire « Mots en vrac » avec les mots appris dans les fiches (rejouable) ;
-//  • l'entrée vers le tableau périodique, que les trois jeux font avancer.
+//  • les cartes à collectionner (21/12/2026, à la place du tableau périodique, demande de Maxime ; le tableau des
+//    118 éléments devient le 6e album de la collection). Les deux jeux du jour joués donnent une pochette de cartes.
 // Le point rose sur l'icône de l'onglet (coquille.dart) dit qu'un jeu du jour reste à jouer.
 
 import 'package:flutter/material.dart';
@@ -10,10 +11,10 @@ import '../../etat.dart';
 import '../../langues.dart';
 import '../../reglages.dart';
 import '../../widgets.dart';
-import '../ecran_defis.dart';
-import '../ecran_tableau.dart';
+import '../cartes/ecrans_cartes.dart';
+import '../cartes/etat_cartes.dart';
+import '../ecran_tableau.dart' show BarreProgres;
 import '../habitude.dart';
-import '../pochettes_ui.dart';
 import 'ecran_jeux.dart';
 import 'jeux_commun.dart';
 import 'jeux_logique.dart';
@@ -34,6 +35,19 @@ class _EcranJouerState extends State<EcranJouer> {
     jeux.assurerCharge();
     motsEnVrac.assurerCharge();
     habitude.charger();
+    cartes.charger().then((_) => _bonus());
+    jeux.addListener(_bonus);
+  }
+
+  @override
+  void dispose() {
+    jeux.removeListener(_bonus);
+    super.dispose();
+  }
+
+  /// Les deux jeux du jour joués : une pochette de cartes en plus (une fois par jour).
+  void _bonus() {
+    if (jeux.charge && !jeux.resteAJouer && cartes.charge) cartes.bonusJeuDuJour();
   }
 
   @override
@@ -50,7 +64,7 @@ class _EcranJouerState extends State<EcranJouer> {
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(4, 0, 4, 18),
-            child: Text(tr('Chaque partie fait avancer ton tableau périodique.'),
+            child: Text(tr('Joue aux deux jeux du jour : une pochette de cartes en plus !'),
                 style: police(policeTexte, taille: 14, couleur: p.texteDiscret, hauteur: 1.35)),
           ),
           _titre(context, tr('Les jeux du jour'),
@@ -70,7 +84,7 @@ class _EcranJouerState extends State<EcranJouer> {
           const SizedBox(height: 24),
           _titre(context, tr('Ta collection')),
           const SizedBox(height: 10),
-          _CarteTableau(),
+          const CarteCollectionJouer(),
         ],
       ),
     );
@@ -334,104 +348,6 @@ class _MotsEnFiligrane extends StatelessWidget {
           ),
       ]);
     });
-  }
-}
-
-/// Carte du tableau périodique : aperçu, pochettes à ouvrir, défis de la semaine, grand défi le plus proche.
-class _CarteTableau extends StatelessWidget {
-  const _CarteTableau();
-
-  @override
-  Widget build(BuildContext context) {
-    final p = palette(context);
-    final t = habitude.tableau;
-    final n = t.aOuvrir.length;
-    final defi = t.defiLePlusProche;
-    return Material(
-      color: p.carte,
-      borderRadius: BorderRadius.circular(22),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: () => ouvrirTableau(context),
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Row(children: [
-              Expanded(
-                child: Text(tr('Tableau périodique'), style: police(policeTitres, taille: 18, graisse: FontWeight.w800, couleur: p.texte)),
-              ),
-              Text('${t.nombreGagnes}/118', style: police(policeTitres, taille: 18, graisse: FontWeight.w800, couleur: p.texte)),
-              Icon(Icons.chevron_right_rounded, color: p.texteDiscret),
-            ]),
-            const SizedBox(height: 12),
-            ApercuTableau(tableau: t),
-            const SizedBox(height: 12),
-            if (n > 0)
-              BoutonJeu(
-                texte: n == 1 ? tr('1 pochette à ouvrir') : tr('{n} pochettes à ouvrir', n: n),
-                icone: Icons.redeem_rounded,
-                couleur: roseJeux,
-                onPressed: () => ouvrirPochettes(context),
-              )
-            else
-              Row(children: [
-                const IconePochette(taille: 30),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Text(tr('Prochaine pochette lundi'),
-                      style: police(policeTexte, taille: 13.5, graisse: FontWeight.w700, couleur: p.texte)),
-                ),
-                Poussiere(nombre(t.poussiere), taille: 13.5),
-              ]),
-            const SizedBox(height: 12),
-            InkWell(
-              borderRadius: BorderRadius.circular(12),
-              onTap: () => ouvrirDefis(context),
-              child: Row(children: [
-                const Icon(Icons.flag_rounded, size: 22, color: bleuNovaJeux),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(trv('Défis de la semaine · {f}/{n}', {'f': '${t.defisSemaineFaits.length}', 'n': '${t.defisDeLaSemaine.length}'}),
-                        style: police(policeTexte, taille: 13.5, graisse: FontWeight.w700, couleur: p.texte)),
-                    const SizedBox(height: 5),
-                    BarreProgres(
-                        valeur: t.defisDeLaSemaine.isEmpty ? 0 : t.defisSemaineFaits.length / t.defisDeLaSemaine.length,
-                        hauteur: 5,
-                        couleur: bleuNovaJeux),
-                  ]),
-                ),
-              ]),
-            ),
-            if (defi != null) ...[
-              const SizedBox(height: 12),
-              InkWell(
-                borderRadius: BorderRadius.circular(12),
-                onTap: () => ouvrirDefis(context, grands: true),
-                child: Row(children: [
-                  Icon(iconeDefi(defi.id), size: 22, color: couleurDefi(defi.id)),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Builder(builder: (context) {
-                      final (pal, v, o) = t.etatDefi(defi);
-                      final avant = pal == 0 ? 0 : defi.paliers[pal - 1];
-                      return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Text('${tr(defi.titre)} · ${nombre(v)}/${nombre(o!)}',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: police(policeTexte, taille: 13.5, graisse: FontWeight.w700, couleur: p.texte)),
-                        const SizedBox(height: 5),
-                        BarreProgres(valeur: (v - avant) / (o - avant), hauteur: 5, couleur: couleurDefi(defi.id)),
-                      ]);
-                    }),
-                  ),
-                ]),
-              ),
-            ],
-          ]),
-        ),
-      ),
-    );
   }
 }
 
