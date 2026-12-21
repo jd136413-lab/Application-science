@@ -46,12 +46,13 @@ ALBUMS_WD = {
   ?i wikibase:sitelinks ?s . FILTER(?s >= 2)
   MINUS { ?i wdt:P31 wd:Q5 }
   MINUS { ?i wdt:P171 ?parent }
+  MINUS { ?i wdt:P625 ?lieu }
   OPTIONAL { ?i wdt:P575 ?d }
   ''' + DECOUVREUR + '''
   OPTIONAL { ?i wdt:P31 ?t . ?t rdfs:label ?tl . FILTER(LANG(?tl) = "fr") }'''),
     'savants': ('(MIN(?b) AS ?naissance) (MIN(?m) AS ?mort) (SAMPLE(?ol) AS ?metier)', '''
   ?i wdt:P31 wd:Q5 ; wdt:P106 ?o . ?o wdt:P279* ?cl .
-  VALUES ?cl { wd:Q901 wd:Q205375 wd:Q81096 wd:Q170790 wd:Q1622272 }
+  VALUES ?cl { wd:Q901 wd:Q205375 wd:Q81096 wd:Q170790 }
   ?i wikibase:sitelinks ?s . FILTER(?s >= 3)
   OPTIONAL { ?i wdt:P569 ?b } OPTIONAL { ?i wdt:P570 ?m }
   OPTIONAL { ?o rdfs:label ?ol . FILTER(LANG(?ol) = "fr") }'''),
@@ -154,8 +155,9 @@ def etape_vivant(sortie):
     os.makedirs(sortie, exist_ok=True)
     dernier, n, pages, gardees = 0, 0, 0, 0
     max_pages = 15 if ESSAI else 100000
+    fin = time.time() + 325 * 60          # la tâche GitHub est coupée à 350 min : on s'arrête avant et on garde tout
     with gzip.open(f'{sortie}/vivant.jsonl.gz', 'wt', encoding='utf-8') as f:
-        while pages < max_pages:
+        while pages < max_pages and time.time() < fin:
             url = ('https://api.inaturalist.org/v1/taxa?' + urllib.parse.urlencode(
                 {'rank': 'species', 'is_active': 'true', 'per_page': 200, 'order_by': 'id', 'order': 'asc', 'id_above': dernier, 'locale': 'fr'}))
             d = json.loads(get(url))
@@ -169,6 +171,8 @@ def etape_vivant(sortie):
                 if obs == 0 and not ph: continue
                 c = {'inat': t['id'], 'sc': t.get('name'), 'fr': t.get('preferred_common_name') or '', 'obs': obs,
                      'g': t.get('iconic_taxon_name') or '', 'ext': bool(t.get('extinct'))}
+                wu = t.get('wikipedia_url') or ''
+                if 'en.wikipedia.org/wiki/' in wu: c['we'] = urllib.parse.unquote(wu.split('/wiki/', 1)[1]).replace('_', ' ')
                 if ph and lic in LICENCES_LIBRES and ph.get('medium_url'):
                     c['img'] = ph['medium_url'].replace('/medium.', '/large.')
                     c['cr'] = (ph.get('attribution') or '')[:160]
@@ -179,7 +183,7 @@ def etape_vivant(sortie):
             pages += 1
             if pages % 100 == 0: journal(f'iNaturalist : {n} espèces lues, {gardees} gardées (dernier n° {dernier})')
             time.sleep(1.0)
-    journal(f'iNaturalist terminé : {n} espèces lues, {gardees} gardées')
+    journal(f'iNaturalist terminé : {n} espèces lues, {gardees} gardées' + ('' if pages >= max_pages or time.time() < fin else ' (arrêt à l’heure limite)'))
 
 
 def lire(chemin):
@@ -226,7 +230,7 @@ def etape_assembler(sortie, publie):
         img, cr = e.get('img', ''), e.get('cr', '')
         if not img and w.get('img'): img, cr = commons(w['img']), ''
         s = int(float(w.get('n') or 0))
-        c = {'q': 'inat:%d' % e['inat'], 'fr': e.get('fr'), 'sc': e.get('sc'), 'img': img, 'cr': cr, 'wf': w.get('wfr'), 'we': w.get('wen'),
+        c = {'q': 'inat:%d' % e['inat'], 'fr': e.get('fr'), 'sc': e.get('sc'), 'img': img, 'cr': cr, 'wf': w.get('wfr'), 'we': w.get('wen') or e.get('we'),
              'y': an(w.get('annee')), 'p': w.get('auteur'), 'g': e.get('g'), 'obs': e.get('obs'), 'ext': e.get('ext'),
              'score': s * 10 + math.log10((e.get('obs') or 0) + 1) * 6}
         especes.append(c)
