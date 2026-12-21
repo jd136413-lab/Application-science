@@ -9,15 +9,12 @@
 
 import 'dart:math' as math;
 
-import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../etat.dart';
 import '../../langues.dart';
-import '../../memoire.dart';
 import '../../pubs.dart';
 import '../../reglages.dart';
 import '../../widgets.dart';
@@ -26,10 +23,12 @@ import '../elements.dart';
 import '../jeux/jeux_commun.dart' show BoutonJeu;
 import 'cartes_reseau.dart';
 import 'collection.dart';
-import 'dessins.dart';
 import 'ecran_catalogue.dart' show ouvrirCatalogue;
 import 'etat_cartes.dart';
 import 'infos_cartes.dart';
+import 'visuel_carte.dart';
+
+export 'visuel_carte.dart' show VisuelCarte;
 
 Color couleurRarete(int r) => Color(couleursRaretes[r]);
 String nomRarete(int r) => tr(nomsRaretes[r]);
@@ -103,180 +102,6 @@ String texteLien((String, String) lien) => trv(
       _ => 'Catégorie : {n}',
     },
     {'n': lien.$2});
-
-/// Une carte : cadre de la couleur de la rareté, photo (ou dégradé de l'album), nom.
-class VisuelCarte extends StatelessWidget {
-  final CarteCollection carte;
-  final double largeur;
-  final String? badge;
-  final Color? couleurBadge;
-  final int? exemplaires;
-  final bool vignette; // petite image (grandes grilles)
-  const VisuelCarte({super.key, required this.carte, required this.largeur, this.badge, this.couleurBadge, this.exemplaires, this.vignette = false});
-
-  @override
-  Widget build(BuildContext context) {
-    final (icone, coul, _) = infoAlbum(carte.album);
-    final r = carte.rarete;
-    final cr = couleurRarete(r);
-    final h = largeur * 1.36;
-    final img = vignette ? carte.vignette : carte.image;
-    final lien = carte.lienImage(_langue);
-    final mega = r >= rareteMega;
-    final z = carte.z;
-    final el = z != null && z >= 1 && z <= 118 ? elements[z - 1] : null;
-    final Widget fond = el != null
-        // élément sans photo : sa case du tableau, en grand, aux couleurs de sa famille
-        ? Container(
-            decoration: BoxDecoration(
-                gradient: LinearGradient(
-                    begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color.lerp(el.couleur, Colors.white, .2)!, Color.lerp(el.couleur, Colors.black, .35)!])),
-            child: Stack(children: [
-              Positioned(left: largeur * .07, top: largeur * .05, child: Text('${el.z}', style: police(policeTexte, taille: largeur * .11, graisse: FontWeight.w800, couleur: Colors.white))),
-              Align(
-                alignment: const Alignment(0, -.25),
-                child: Text(el.symbole, style: police(policeTitres, taille: largeur * .42, graisse: FontWeight.w800, couleur: Colors.white, hauteur: 1)),
-              ),
-            ]),
-          )
-        // sans photo : un dessin fait à partir de la carte (molécule, astéroïde, étoile…), sinon l'icône de l'album
-        : (img == null || carte.album == 'ciel' ? dessinCarte(carte, largeur, coul) : null) ?? Container(
-            decoration: BoxDecoration(
-                gradient: LinearGradient(
-                    begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color.lerp(coul, Colors.white, .15)!, Color.lerp(coul, Colors.black, .45)!])),
-            child: Center(
-                child: Icon(carte.album == 'vivant' ? iconeGroupe(carte.groupe) : icone, size: largeur * .34, color: Colors.white.withValues(alpha: .9))),
-          );
-    return SizedBox(
-      width: largeur + 10,
-      height: h + 10,
-      child: Stack(clipBehavior: Clip.none, children: [
-        Positioned(
-          left: 5,
-          top: 5,
-          child: Container(
-            width: largeur,
-            height: h,
-            padding: EdgeInsets.all(largeur * .035),
-            decoration: BoxDecoration(
-              color: mega ? null : cr,
-              gradient: mega ? const SweepGradient(colors: [...irise, Color(0xFF00B8D9)]) : null,
-              borderRadius: BorderRadius.circular(largeur * .11),
-              boxShadow: [
-                if (r >= 3) BoxShadow(color: cr.withValues(alpha: math.min(.8, .25 + .05 * r)), blurRadius: 4.0 + 2 * math.min(r, 9)),
-                if (mega) BoxShadow(color: const Color(0xFFFF5A8A).withValues(alpha: .45), blurRadius: 16),
-              ],
-            ),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(largeur * .085),
-              child: Stack(fit: StackFit.expand, children: [
-                if (img == null)
-                  fond
-                else
-                  _ImageCarte(img, secours: carte.imageSecours, fond: fond, schema: _estSchema(img)),
-                // image liée : on écrit toujours ce que c'est (jamais présentée comme la carte elle-même)
-                if (lien != null && largeur >= 84)
-                  Positioned(
-                    left: 0,
-                    right: 0,
-                    top: 0,
-                    child: Container(
-                      color: Colors.black.withValues(alpha: .58),
-                      padding: EdgeInsets.symmetric(horizontal: 5, vertical: largeur * .02),
-                      child: Text(texteLien(lien),
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          textAlign: TextAlign.center,
-                          style: police(policeTexte, taille: math.max(7.5, largeur * .062), graisse: FontWeight.w700, couleur: Colors.white, hauteur: 1.15)),
-                    ),
-                  ),
-                Positioned(
-                  left: 0,
-                  right: 0,
-                  bottom: 0,
-                  child: Container(
-                    color: Colors.black.withValues(alpha: .58),
-                    padding: EdgeInsets.symmetric(horizontal: 4, vertical: largeur * .035),
-                    child: Text(carte.nom(_langue),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        textAlign: TextAlign.center,
-                        style: police(policeTexte, taille: math.max(9, largeur * .095), graisse: FontWeight.w800, couleur: Colors.white, hauteur: 1.1)),
-                  ),
-                ),
-                if ((exemplaires ?? 0) > 1)
-                  Positioned(
-                    left: 4,
-                    top: 4,
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
-                      decoration: BoxDecoration(color: Colors.black.withValues(alpha: .6), borderRadius: BorderRadius.circular(6)),
-                      child: Text('×$exemplaires', style: police(policeTexte, taille: 10, graisse: FontWeight.w800, couleur: Colors.white)),
-                    ),
-                  ),
-              ]),
-            ),
-          ),
-        ),
-        if (badge != null)
-          Positioned(
-            right: 0,
-            top: 0,
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-              decoration: BoxDecoration(color: couleurBadge ?? const Color(0xFFFF5A8A), borderRadius: BorderRadius.circular(99)),
-              child: Text(badge!, style: police(policeTexte, taille: 9, graisse: FontWeight.w800, couleur: Colors.white)),
-            ),
-          ),
-      ]),
-    );
-  }
-}
-
-/// L'image d'une carte ; si elle ne vient pas : l'adresse de secours, sinon le dessin [fond].
-class _ImageCarte extends StatelessWidget {
-  final String adresse;
-  final String? secours;
-  final Widget fond;
-
-  /// Schéma ou logo (souvent transparent, aux bords utiles) : montré en entier, sur fond clair.
-  final bool schema;
-  const _ImageCarte(this.adresse, {this.secours, required this.fond, this.schema = false});
-
-  @override
-  Widget build(BuildContext context) {
-    // Dans un navigateur, certains sites (GBIF, page de redirection de Commons) laissent afficher leurs images mais pas
-    // les lire : on passe alors par une balise d'image ordinaire.
-    if (kIsWeb && (adresse.contains('api.gbif.org') || adresse.contains('Special:FilePath'))) {
-      return Stack(fit: StackFit.expand, children: [
-        fond,
-        Image.network(adresse,
-            fit: schema ? BoxFit.contain : BoxFit.cover, webHtmlElementStrategy: WebHtmlElementStrategy.prefer, errorBuilder: (c, e, s) => fond),
-      ]);
-    }
-    return CachedNetworkImage(
-      imageUrl: adresse,
-      cacheManager: cacheImages,
-      httpHeaders: kIsWeb ? null : enteteImages,
-      imageBuilder: !schema
-          ? null
-          : (c, image) => ColoredBox(
-                color: const Color(0xFFF4F6FB),
-                child: Padding(
-                    padding: const EdgeInsets.fromLTRB(4, 4, 4, 30), child: Image(image: image, fit: BoxFit.contain)),
-              ),
-      fit: BoxFit.cover,
-      fadeInDuration: const Duration(milliseconds: 200),
-      placeholder: (c, u) => fond,
-      errorWidget: (c, u, e) => secours == null ? fond : _ImageCarte(secours!, fond: fond, schema: schema),
-    );
-  }
-}
-
-bool _estSchema(String adresse) {
-  final a = adresse.toLowerCase().split('?').first;
-  return a.contains('.svg') || a.contains('.gif');
-}
 
 /// Le dos d'une carte (bleu nuit, « N » doré).
 class DosCarte extends StatelessWidget {
@@ -933,8 +758,9 @@ class _EcranFicheCarteState extends State<EcranFicheCarte> {
       // Petit bandeau publicitaire collé en bas, comme sous une avancée ouverte (21/12).
       bottomNavigationBar: const SafeArea(top: false, child: BandeauPub(jeux: true)),
       body: ListView(padding: const EdgeInsets.fromLTRB(16, 0, 16, 28), children: [
-        Center(child: VisuelCarte(carte: c, largeur: 220)),
-        const SizedBox(height: 10),
+        const SizedBox(height: 18),
+        Center(child: GrandeCarte(carte: c, largeur: math.min(290, MediaQuery.sizeOf(context).width * .70))),
+        const SizedBox(height: 26),
         Wrap(alignment: WrapAlignment.center, spacing: 8, runSpacing: 6, children: [
           PastilleRareteCarte(c.rarete),
           if (el == null)

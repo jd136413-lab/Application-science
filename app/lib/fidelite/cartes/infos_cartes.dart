@@ -386,3 +386,35 @@ List<String> aSavoir(CarteCollection c) {
       return const [];
   }
 }
+
+// ------------------------------------------------------------------ sur la carte elle-même (22/12/2026)
+
+/// Ce qui s'écrit sous le nom, sur la grande carte : une ligne, puis deux infos courtes au plus. Rien d'inventé : une
+/// info inconnue n'apparaît pas.
+(String?, List<String>) resumeCarte(CarteCollection c) {
+  final d = c.d, z = c.z, t = d['t'] as String?;
+  List<String> deux(List<String?> l) => l.whereType<String>().where((s) => s.trim().isNotEmpty).take(2).toList();
+  if (z != null && z >= 1 && z <= 118) {
+    final el = elements[z - 1];
+    return (tr(nomsCategories[el.categorie]!), deux(['${el.symbole} · ${el.z}', texteAnneeDecouverte(el.z)]));
+  }
+  final y = c.annee, y2 = c.anneeFin;
+  switch (c.album) {
+    case 'vivant':
+      final sc = c.nomScientifique;
+      return (sc != null && sc != c.nom(_langue) ? sc : null,
+          deux([grandsGroupes[c.groupe] == null ? null : tr(grandsGroupes[c.groupe]!), nomReference(c, d['fam'])]));
+    case 'savants':
+      final pays = [for (final r in (d['pays'] as List?) ?? const []) nomReference(c, r)].whereType<String>();
+      return (d['p'] as String?, deux([y == null ? null : (y2 == null ? _an(y) : '${_an(y)} – ${_an(y2)}'), pays.isEmpty ? null : pays.first]));
+    case 'ciel':
+      final dia = d['dia'] as num?, dist = d['dist'] as num?;
+      return (t, deux([dia != null && dia >= 1 ? '${_deux(dia)} km' : null, dist != null && dist > 0 ? _distance(dist) : null, y == null ? null : _an(y)]));
+    case 'matiere':
+      final fo = d['fo'] as String?;
+      final comp = fo == null ? null : composition(fo);
+      return (t, deux([fo == null ? null : formuleJolie(fo), comp == null ? null : '${NumberFormat('#,##0.##', _langue).format(masseMolaire(comp))} g/mol']));
+    default:
+      return (t, deux([y == null ? null : _an(y), d['p'] as String?]));
+  }
+}

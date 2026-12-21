@@ -10,7 +10,7 @@ name: Publier le site
 on:
   push:
     branches: [main]
-    paths: ["site/**", "app/web_extra/**", "app/web_site/**", "app/lib/**", "app/assets/**", "app/pubspec.yaml", ".github/workflows/site.yml"]
+    paths: ["site/**", "app/web_extra/**", "app/web_site/**", "app/lib/**", "app/assets/**", "app/shaders/**", "app/pubspec.yaml", ".github/workflows/site.yml"]
   workflow_dispatch:
 
 concurrency:
@@ -33,7 +33,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: jouer_web
-          key: jouer-${{ hashFiles('app/lib/**', 'app/assets/**', 'app/pubspec.yaml', 'app/web_site/**', '.github/workflows/site.yml') }}
+          key: jouer-${{ hashFiles('app/lib/**', 'app/assets/**', 'app/shaders/**', 'app/pubspec.yaml', 'app/web_site/**', '.github/workflows/site.yml') }}
       - if: steps.garde.outputs.cache-hit != 'true'
         uses: subosito/flutter-action@v2
         with: { channel: stable, flutter-version: 3.47.9, cache: true }   # même version que app.yml

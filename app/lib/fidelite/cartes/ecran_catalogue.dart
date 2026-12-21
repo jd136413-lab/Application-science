@@ -197,7 +197,7 @@ class _EcranCatalogueState extends State<EcranCatalogue> {
   }
 
   Widget _tuile(BuildContext context, CarteCollection carte, double largeur, Possedee? possedee) {
-    final visuel = VisuelCarte(carte: possedee?.carte ?? carte, largeur: largeur, exemplaires: possedee?.exemplaires, vignette: true);
+    final visuel = VisuelCarte(carte: possedee?.carte ?? carte, largeur: largeur, exemplaires: possedee?.exemplaires, vignette: true, reflets: possedee != null);
     return GestureDetector(
       onTap: () => ouvrirFicheCarte(context, possedee?.carte ?? carte),
       child: FittedBox(

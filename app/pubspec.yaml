@@ -38,9 +38,12 @@ dependencies:
   http: any
   archive: any
   crypto: any                    # adresse directe des images Wikimedia Commons
+  sensors_plus: ^7.1.1           # inclinaison du téléphone : les reflets des cartes suivent la main (22/12/2026)
 
 flutter:
   uses-material-design: true
+  shaders:
+    - shaders/reflets.frag   # lumière sur les cartes à collectionner (22/12/2026)
   assets:
     - assets/jeux/   # questions du « jeu du jour » (Juste Chiffre, Ce jour-là), 18/12/2026
     - assets/icone/icone.png   # logo dans l'aperçu des widgets de l'écran d'accueil (19/12/2026)
