@@ -1,0 +1,209 @@
+@ Espèce proche : {n}
+en Close relative: {n}
+es Especie cercana: {n}
+pt Espécie próxima: {n}
+de Verwandte Art: {n}
+it Specie vicina: {n}
+nl Verwante soort: {n}
+pl Pokrewny gatunek: {n}
+ru Близкий вид: {n}
+uk Близький вид: {n}
+tr Yakın tür: {n}
+ar نوع قريب: {n}
+hi नज़दीकी प्रजाति: {n}
+bn কাছের প্রজাতি: {n}
+ur قریبی نوع: {n}
+zh 近缘物种：{n}
+ja 近い種：{n}
+ko 가까운 종: {n}
+id Spesies kerabat: {n}
+vi Loài gần: {n}
+
+@ Son nom vient de : {n}
+en Named after: {n}
+es Su nombre viene de: {n}
+pt Seu nome vem de: {n}
+de Benannt nach: {n}
+it Il nome viene da: {n}
+nl Vernoemd naar: {n}
+pl Nazwa pochodzi od: {n}
+ru Название в честь: {n}
+uk Назва на честь: {n}
+tr Adını buradan alır: {n}
+ar سُمّي نسبةً إلى: {n}
+hi इसके नाम पर रखा गया: {n}
+bn যার নামে নাম: {n}
+ur نام کی نسبت: {n}
+zh 名字来自：{n}
+ja 名前の由来：{n}
+ko 이름의 유래: {n}
+id Namanya berasal dari: {n}
+vi Đặt tên theo: {n}
+
+@ Son auteur : {n}
+en Its author: {n}
+es Su autor: {n}
+pt Autoria: {n}
+de Urheber: {n}
+it Autore: {n}
+nl Maker: {n}
+pl Autor: {n}
+ru Автор: {n}
+uk Автор: {n}
+tr Yaratıcısı: {n}
+ar صاحبه: {n}
+hi रचयिता: {n}
+bn স্রষ্টা: {n}
+ur خالق: {n}
+zh 作者：{n}
+ja 考案者：{n}
+ko 만든 이: {n}
+id Penciptanya: {n}
+vi Tác giả: {n}
+
+@ A travaillé ici : {n}
+en Worked here: {n}
+es Trabajó aquí: {n}
+pt Trabalhou aqui: {n}
+de Arbeitsort: {n}
+it Ha lavorato qui: {n}
+nl Werkte hier: {n}
+pl Miejsce pracy: {n}
+ru Место работы: {n}
+uk Місце роботи: {n}
+tr Çalıştığı yer: {n}
+ar مكان العمل: {n}
+hi कार्यस्थल: {n}
+bn কর্মস্থল: {n}
+ur کام کی جگہ: {n}
+zh 工作地点：{n}
+ja 勤務先：{n}
+ko 일한 곳: {n}
+id Pernah bekerja di: {n}
+vi Từng làm việc tại: {n}
+
+@ A étudié ici : {n}
+en Studied here: {n}
+es Estudió aquí: {n}
+pt Estudou aqui: {n}
+de Studienort: {n}
+it Ha studiato qui: {n}
+nl Studeerde hier: {n}
+pl Miejsce studiów: {n}
+ru Место учёбы: {n}
+uk Місце навчання: {n}
+tr Okuduğu yer: {n}
+ar مكان الدراسة: {n}
+hi अध्ययन स्थल: {n}
+bn পড়াশোনার জায়গা: {n}
+ur تعلیم کی جگہ: {n}
+zh 就读于：{n}
+ja 学んだ場所：{n}
+ko 공부한 곳: {n}
+id Pernah belajar di: {n}
+vi Từng học tại: {n}
+
+@ Lieu de naissance : {n}
+en Birthplace: {n}
+es Lugar de nacimiento: {n}
+pt Local de nascimento: {n}
+de Geburtsort: {n}
+it Luogo di nascita: {n}
+nl Geboorteplaats: {n}
+pl Miejsce urodzenia: {n}
+ru Место рождения: {n}
+uk Місце народження: {n}
+tr Doğum yeri: {n}
+ar مكان الميلاد: {n}
+hi जन्मस्थान: {n}
+bn জন্মস্থান: {n}
+ur جائے پیدائش: {n}
+zh 出生地：{n}
+ja 出生地：{n}
+ko 태어난 곳: {n}
+id Tempat lahir: {n}
+vi Nơi sinh: {n}
+
+@ Fait partie de : {n}
+en Part of: {n}
+es Forma parte de: {n}
+pt Faz parte de: {n}
+de Teil von: {n}
+it Fa parte di: {n}
+nl Deel van: {n}
+pl Część: {n}
+ru Часть: {n}
+uk Частина: {n}
+tr Parçası olduğu: {n}
+ar جزء من: {n}
+hi इसका हिस्सा: {n}
+bn এর অংশ: {n}
+ur اس کا حصہ: {n}
+zh 属于：{n}
+ja 一部：{n}
+ko 소속: {n}
+id Bagian dari: {n}
+vi Thuộc về: {n}
+
+@ Trouvé ici : {n}
+en Found here: {n}
+es Encontrado aquí: {n}
+pt Encontrado aqui: {n}
+de Fundort: {n}
+it Trovato qui: {n}
+nl Hier gevonden: {n}
+pl Miejsce znalezienia: {n}
+ru Место находки: {n}
+uk Місце знахідки: {n}
+tr Bulunduğu yer: {n}
+ar مكان العثور عليه: {n}
+hi यहाँ मिला: {n}
+bn পাওয়ার জায়গা: {n}
+ur ملنے کی جگہ: {n}
+zh 发现地：{n}
+ja 発見場所：{n}
+ko 발견된 곳: {n}
+id Ditemukan di: {n}
+vi Nơi tìm thấy: {n}
+
+@ Catégorie : {n}
+en Category: {n}
+es Categoría: {n}
+pt Categoria: {n}
+de Kategorie: {n}
+it Categoria: {n}
+nl Categorie: {n}
+pl Kategoria: {n}
+ru Категория: {n}
+uk Категорія: {n}
+tr Kategori: {n}
+ar الفئة: {n}
+hi श्रेणी: {n}
+bn বিভাগ: {n}
+ur زمرہ: {n}
+zh 类别：{n}
+ja カテゴリー：{n}
+ko 분류: {n}
+id Kategori: {n}
+vi Danh mục: {n}
+
+@ Dessin de l’appli : aucune photo libre trouvée pour cette carte.
+en Drawn by the app: no free photo found for this card.
+es Dibujo de la aplicación: no se encontró ninguna foto libre para esta carta.
+pt Desenho do app: nenhuma foto livre encontrada para esta carta.
+de Zeichnung der App: Für diese Karte wurde kein freies Foto gefunden.
+it Disegno dell’app: nessuna foto libera trovata per questa carta.
+nl Tekening van de app: geen vrije foto gevonden voor deze kaart.
+pl Rysunek aplikacji: nie znaleziono wolnego zdjęcia dla tej karty.
+ru Рисунок приложения: свободного фото для этой карточки не найдено.
+uk Малюнок застосунку: вільного фото для цієї картки не знайдено.
+tr Uygulamanın çizimi: bu kart için özgür lisanslı fotoğraf bulunamadı.
+ar رسم من التطبيق: لم يُعثر على صورة حرة لهذه البطاقة.
+hi ऐप का चित्र: इस कार्ड के लिए कोई मुक्त फ़ोटो नहीं मिली।
+bn অ্যাপের আঁকা ছবি: এই কার্ডের জন্য কোনো মুক্ত ছবি পাওয়া যায়নি।
+ur ایپ کی ڈرائنگ: اس کارڈ کے لیے کوئی آزاد تصویر نہیں ملی۔
+zh 应用绘制：没有找到这张卡片的免费照片。
+ja アプリの描画：このカードに使える自由な写真は見つかりませんでした。
+ko 앱이 그린 그림: 이 카드에 쓸 자유 사진을 찾지 못했습니다.
+id Gambar buatan aplikasi: tidak ada foto bebas untuk kartu ini.
+vi Hình vẽ của ứng dụng: không tìm thấy ảnh tự do cho thẻ này.

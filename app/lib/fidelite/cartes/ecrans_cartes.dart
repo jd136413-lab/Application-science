@@ -26,6 +26,7 @@ import '../elements.dart';
 import '../jeux/jeux_commun.dart' show BoutonJeu;
 import 'cartes_reseau.dart';
 import 'collection.dart';
+import 'dessins.dart';
 import 'ecran_catalogue.dart' show ouvrirCatalogue;
 import 'etat_cartes.dart';
 import 'infos_cartes.dart';
@@ -88,6 +89,21 @@ Future<void> ouvrirCollection(BuildContext context) =>
 
 // ------------------------------------------------------------------ la carte dessinée
 
+/// Ce que montre une image liée : « Espèce proche : Renard roux », « A étudié ici : Sorbonne »…
+String texteLien((String, String) lien) => trv(
+    switch (lien.$1) {
+      'genre' || 'famille' => 'Espèce proche : {n}',
+      'nom' => 'Son nom vient de : {n}',
+      'auteur' => 'Son auteur : {n}',
+      'travail' => 'A travaillé ici : {n}',
+      'etudes' => 'A étudié ici : {n}',
+      'naissance' => 'Lieu de naissance : {n}',
+      'partie' => 'Fait partie de : {n}',
+      'trouve' => 'Trouvé ici : {n}',
+      _ => 'Catégorie : {n}',
+    },
+    {'n': lien.$2});
+
 /// Une carte : cadre de la couleur de la rareté, photo (ou dégradé de l'album), nom.
 class VisuelCarte extends StatelessWidget {
   final CarteCollection carte;
@@ -105,6 +121,7 @@ class VisuelCarte extends StatelessWidget {
     final cr = couleurRarete(r);
     final h = largeur * 1.36;
     final img = vignette ? carte.vignette : carte.image;
+    final lien = carte.lienImage(_langue);
     final mega = r >= rareteMega;
     final z = carte.z;
     final el = z != null && z >= 1 && z <= 118 ? elements[z - 1] : null;
@@ -122,7 +139,8 @@ class VisuelCarte extends StatelessWidget {
               ),
             ]),
           )
-        : Container(
+        // sans photo : un dessin fait à partir de la carte (molécule, astéroïde, étoile…), sinon l'icône de l'album
+        : (img == null || carte.album == 'ciel' ? dessinCarte(carte, largeur, coul) : null) ?? Container(
             decoration: BoxDecoration(
                 gradient: LinearGradient(
                     begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color.lerp(coul, Colors.white, .15)!, Color.lerp(coul, Colors.black, .45)!])),
@@ -163,6 +181,22 @@ class VisuelCarte extends StatelessWidget {
                     fadeInDuration: const Duration(milliseconds: 200),
                     placeholder: (c, u) => fond,
                     errorWidget: (c, u, e) => fond,
+                  ),
+                // image liée : on écrit toujours ce que c'est (jamais présentée comme la carte elle-même)
+                if (lien != null && largeur >= 84)
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    top: 0,
+                    child: Container(
+                      color: Colors.black.withValues(alpha: .58),
+                      padding: EdgeInsets.symmetric(horizontal: 5, vertical: largeur * .02),
+                      child: Text(texteLien(lien),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          textAlign: TextAlign.center,
+                          style: police(policeTexte, taille: math.max(7.5, largeur * .062), graisse: FontWeight.w700, couleur: Colors.white, hauteur: 1.15)),
+                    ),
                   ),
                 Positioned(
                   left: 0,
@@ -275,7 +309,7 @@ class _CarteCollectionJouerState extends State<CarteCollectionJouer> {
     const l = 92.0, colonnes = 6, lignes = 4;
     // parmi les 40 plus rares, d'abord celles qui ont une image (ou les éléments, dessinés en grand)
     final rares = [for (final x in c.plusRares(40)) x.carte];
-    bool imagee(CarteCollection k) => k.image != null || k.z != null;
+    bool imagee(CarteCollection k) => k.image != null || k.z != null || k.molecule != null;
     final belles = [...rares.where(imagee), ...rares.where((k) => !imagee(k))].take(18).toList();
     final cases = belles.length >= 18 ? 18 : math.max(12, belles.length);
     return _mur = ExcludeSemantics(
@@ -916,9 +950,14 @@ class _EcranFicheCarteState extends State<EcranFicheCarte> {
               icone: Icons.menu_book_rounded,
               contour: true,
               onPressed: () => launchUrl(Uri.parse(lien), mode: LaunchMode.externalApplication)),
+        if (c.image == null && el == null) ...[
+          const SizedBox(height: 12),
+          Text(tr('Dessin de l’appli : aucune photo libre trouvée pour cette carte.'),
+              textAlign: TextAlign.center, style: police(policeTexte, taille: 11, couleur: p.texteDiscret, hauteur: 1.3)),
+        ],
         if (c.credit != null) ...[
           const SizedBox(height: 12),
-          Text(trv('Photo : {c}', {'c': c.credit!}),
+          Text([if (c.lienImage(_langue) case final l?) texteLien(l), trv('Photo : {c}', {'c': c.credit!})].join('\n'),
               textAlign: TextAlign.center, style: police(policeTexte, taille: 11, couleur: p.texteDiscret, hauteur: 1.3)),
         ],
       ]),

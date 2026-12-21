@@ -105,9 +105,22 @@ class CarteCollection {
   /// Élément chimique : numéro atomique (cartes Supernova), sinon null.
   int? get z => (d['z'] as num?)?.toInt();
 
-  /// Adresse de l'image (Commons en 640 px de large, ou photo iNaturalist), ou null.
+  /// Molécule à dessiner (robot des images), ou null.
+  String? get molecule => d['mol'] as String?;
+
+  /// La carte n'a pas de photo d'elle-même mais une image LIÉE (espèce proche, personne qui lui a donné son nom,
+  /// université du savant…) : de quoi il s'agit, à écrire sur la carte. Sinon null.
+  (String, String)? lienImage(String langue) {
+    final l = d['li'] as List?;
+    if (l == null || l.length < 4 || (d['img'] as String? ?? '').isNotEmpty || (d['im2'] as String? ?? '').isEmpty) return null;
+    final nom = (langue == 'fr' ? (l[2] ?? l[3]) : (l[3] ?? l[2])) as String?;
+    return nom == null ? null : (l[0] as String, _majuscule(nom));
+  }
+
+  /// Adresse de l'image (Commons en 640 px de large, ou photo iNaturalist ; à défaut l'image liée), ou null.
   String? get image {
-    final i = d['img'] as String?;
+    var i = d['img'] as String?;
+    if (i == null || i.isEmpty) i = d['im2'] as String?;
     if (i == null || i.isEmpty) return null;
     if (i.startsWith('c:')) {
       return 'https://commons.wikimedia.org/wiki/Special:FilePath/${Uri.encodeComponent(i.substring(2))}?width=640';
@@ -119,7 +132,10 @@ class CarteCollection {
   String? get vignette => image?.replaceFirst(RegExp(r'width=640$'), 'width=330').replaceFirst('/large.', '/medium.');
 
   /// Crédit de la photo (iNaturalist) ; pour Commons, l'auteur est sur la page du fichier.
-  String? get credit => d['cr'] as String? ?? ((d['img'] as String?)?.startsWith('c:') == true ? 'Wikimedia Commons' : null);
+  String? get credit {
+    final vraie = (d['img'] as String? ?? '').isNotEmpty;
+    return d[vraie ? 'cr' : 'cr2'] as String? ?? ((d[vraie ? 'img' : 'im2'] as String?)?.startsWith('c:') == true ? 'Wikimedia Commons' : null);
+  }
   String? get titreWikipediaFr => d['wf'] as String?;
   String? get titreWikipediaEn => d['we'] as String?;
   int? get annee => (d['y'] as num?)?.toInt();
