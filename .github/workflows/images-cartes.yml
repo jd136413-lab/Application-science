@@ -14,6 +14,7 @@ permissions:
 
 concurrency:
   group: images-${{ github.ref_name }}
+  cancel-in-progress: false
 
 env:
   ESSAI: ${{ contains(github.ref_name, 'essai') && '1' || '0' }}
@@ -25,7 +26,7 @@ env:
 jobs:
   preparer:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 130
     steps:
       - uses: actions/checkout@v5
       - name: Copie complète des cartes publiées
@@ -54,6 +55,16 @@ jobs:
             for f in .github/cartes-reparation/*.json.gz; do gh release upload cartes "$f" --clobber || true; done; fi
       - uses: actions/upload-artifact@v4
         with: { name: entree, path: entree, retention-days: 5 }
+      - name: Recherches déjà faites (une seule lecture pour toutes les machines, patiente si la limite de GitHub est atteinte)
+        run: |
+          lire() { for e in 1 2 3 4 5 6 7 8; do
+              rm -rf lot; gh run download "$1" -R "$GITHUB_REPOSITORY" -p "$2" -D lot && break
+              [ $e = 8 ] && exit 1; echo "nouvel essai dans 10 min"; sleep 600
+            done; mkdir -p anciens; find lot -type f -exec mv -n {} anciens/ \; ; }
+          lire "$RUN_ENRICHIR" "enr-*"; lire "$RUN_INAT" im-inat
+          ls -lh anciens
+      - uses: actions/upload-artifact@v4
+        with: { name: anciens, path: anciens, retention-days: 5 }
   infos:
     needs: [preparer]
     runs-on: ubuntu-latest
@@ -74,7 +85,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: entree, path: entree }
       - uses: actions/download-artifact@v4
-        with: { name: enr-wikipedia, path: sortie, run-id: "${{ env.RUN_ENRICHIR }}", github-token: "${{ github.token }}" }
+        with: { name: anciens, path: sortie }
       - run: pip install -q rdkit mocpy astropy && python3 .github/scripts/cartes_images.py wikimedia entree sortie
       - uses: actions/upload-artifact@v4
         with: { name: r-wikimedia, path: sortie, retention-days: 5 }
@@ -92,7 +103,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: entree, path: entree }
       - uses: actions/download-artifact@v4
-        with: { name: im-inat, path: sortie, run-id: "${{ env.RUN_INAT }}", github-token: "${{ github.token }}" }
+        with: { name: anciens, path: sortie }
       - run: python3 .github/scripts/cartes_images.py gbif entree sortie && mkdir gbif && mv sortie/im_gbif_*.json gbif/
       - uses: actions/upload-artifact@v4
         with: { name: "r-gbif-${{ matrix.part }}", path: gbif, retention-days: 5 }
@@ -107,9 +118,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: entree, path: entree }
       - uses: actions/download-artifact@v4
-        with: { pattern: "enr-*", merge-multiple: true, path: sortie, run-id: "${{ env.RUN_ENRICHIR }}", github-token: "${{ github.token }}" }
-      - uses: actions/download-artifact@v4
-        with: { name: im-inat, path: sortie, run-id: "${{ env.RUN_INAT }}", github-token: "${{ github.token }}" }
+        with: { name: anciens, path: sortie }
       - uses: actions/download-artifact@v4
         with: { pattern: "r-*", merge-multiple: true, path: sortie }
       - run: |
