@@ -32,12 +32,21 @@
   (correction majeure, suppression)** : permettre au suivi qualité de retirer une carte À venir en double par une
   entrée `{"table": "upcoming_events", "supprimer": "<id>"}` dans `corrections_texte.json` (une dizaine de lignes dans
   `corriger_cartes.py`, gratuit). Recommandé : oui, seulement pour les doublons.
-- **nouveau (21/12 matin)** — **Phrase automatique « Le nombre de personnes ou d'échantillons étudiés n'est pas
+- **FAIT (21/12 soir)** — **Phrase automatique « Le nombre de personnes ou d'échantillons étudiés n'est pas
   précisé » fausse** (récurrent : phages le 19/12 soir, un seul patient ; rat-taupe ce matin, 72 animaux et « personnes »
   pour des rongeurs). Corrigée en texte les deux fois. Elle est traduite une fois pour toutes dans l'appli : la changer
   ou en ajouter une variante (« Le nombre d'animaux étudiés… ») demande une modification de l'appli (`app/`), donc
   l'accord de Maxime. Idée gratuite sans toucher l'appli, à appliquer au 3e cas : ne pas ajouter cette phrase quand la
   fiche est une étude animale ou parle d'« un patient ».
+  **21/12 soir : 3e cas** (pouce robotique, plus de 100 participants écrits dans l'encadré). **Fait** sans toucher
+  l'appli : la phrase n'est plus ajoutée quand la fiche donne un effectif ou porte sur des animaux (voir
+  corrections.md). Effet à mesurer sur 4 passages.
+- **nouveau (21/12 soir)** — **Titre rendu plus affirmatif par la simplification « test du passant »** : « Webb repère
+  des premières étoiles dans la galaxie Hebe » est devenu « le télescope spatial James Webb repère des toutes
+  premières étoiles », alors que l'ESA écrit « may have provided the first look ». Corrigé en texte (« a peut-être
+  vu certaines des premières étoiles »). Cas isolé (le titre d'Erra, ce matin, était trop fort dès l'origine). Idée
+  gratuite si cela revient : refuser un titre simplifié qui ajoute « toutes premières », « première fois » ou
+  « record » absents du titre d'origine (petit filtre dans le programme, aucune ligne de consigne).
 - **nouveau (19/12 soir)** — **Sujet ancien présenté comme une nouvelle (3★)** : fiche cosmologie DES, tirée d'une
   reprise par Wired (19/12) d'un article de Quanta du 16/11 sur des résultats publiés en janvier et mai 2026. La fiche
   le dit (« parus en 2026 ») mais garde 3★. Cas isolé ce mois-ci ; à surveiller (idée gratuite si cela revient : alerte
@@ -52,6 +61,10 @@
   le texte (il l'a fait ce soir). Idée gratuite, à valider : quand une fiche Technologies repose sur une seule source
   sans revue ni date d'étude, ajouter « travaux de quelle année ? » à la liste de contrôle du relecteur (une ligne
   remplacée, pas ajoutée).
+  **21/12 soir : 4e cas** (diabète néonatal d'Exeter, paru en avril 2026, repris par ScienceDaily le 21/12 ; la fiche
+  ne donnait aucune date). La source ne datait l'étude que par son DOI Elsevier (« 10.1016/j.ajhg.2026.02… ») :
+  **fait**, l'alerte existante se déclenche maintenant aussi sur un DOI Elsevier de plus de 4 mois (gratuit, aucune
+  ligne de consigne).
 - **nouveau (20/12 matin)** — **Limite de carte À venir qui n'est que l'horaire** : Epsilon S, seule limite « Le
   lancement est prévu le 1er février 2027, entre 03h30 et 08h00 UTC » (déjà vu le 26/11 : Ariane 62, H3). Corrigée en
   texte. Idée gratuite si cela revient : dans `a_venir_blocs.py`, alerte au relecteur pour une limite qui ne contient

@@ -1,5 +1,54 @@
 # Journal qualité (un passage par section, le plus récent en haut)
 
+## 21/12/2026 · soir (18h20)
+
+- Run 50856637203 (succès, 14 min) · **4 fiches**, toutes Sciences (mutations d'un ADN non codant et diabète néonatal
+  (ScienceDaily ; université d'Exeter, American Journal of Human Genetics) 2★, pouce robotique intégré par le cerveau
+  (université de Cambridge ; Nature Communications) 2★, étoiles de population III dans la galaxie Hebe (ESA/Webb,
+  18/12) 3★, plastique recyclable fait de CO2 dilué (The Guardian ; Riken et université de Tokyo, Science, 17/12) 2★),
+  1 ignorée (6G d'Orange), 1 doublon (ver qui efface son ADN, à raison), 0 erreur · illisibles : 6 (pages en 403) ·
+  À venir : **1 carte créée** avec résumé (projet de loi sur les réseaux sociaux des moins de 15 ans, 01/04/2027),
+  la carte Starship en double de ce matin **retirée** par le contrôle des doublons · coût **0,0609 $** (normal).
+  Budget de décembre : **2,39 $, cible de 2,30 $ dépassée** (arrêt de sécurité à 3,50 $, loin ; rythme visé 1,54 $ ;
+  déjà en propositions). 4 notifications. Image : **1 sur 4** (image du communiqué ESA pour Hebe, sur le sujet).
+- **Accès** : base et site toujours bloqués ; fiches et cartes lues dans une sauvegarde fraîche (workflow gratuit
+  « Sauvegarde de la base », run 50863324729) ; textes lus par l'agent dans le repo privé.
+- **Vérification sur les sources (priorité n° 1)** : 4 fiches sur 4 lues sur le texte de l'agent, **3 recoupées**
+  (diabète : News-Medical du 09/04 + communiqué Exeter du 10/04 ; Hebe : article NASA ; plastique : communiqué Riken
+  sur EurekAlert du 17/12), 1 vérifiée sur sa source seule (pouce : le texte est le communiqué de Cambridge lui-même ;
+  aucune reprise de 2026 trouvée). Carte réseaux sociaux recoupée (vie-publique.fr, KultureGeek). **27 corrections**
+  écrites (23 sur les fiches, 4 sur la carte), **27 appliquées sur 27** (run 50864156325).
+- Corrections principales : **diabète** : **sujet ancien** présenté sans date (étude parue en avril 2026, reprise
+  par ScienceDaily le 21/12) → date et revue dans le chapô, « 1 sur 17 » précisé (toutes maladies rares), origine des
+  19 enfants (test génétique gratuit d'Exeter) ; **pouce** : limite **fausse** ajoutée par le programme (« nombre de
+  personnes non précisé » : plus de 100 participants, **3e cas**) remplacée par une vraie limite, chapô inexact
+  corrigé (interprétation presque immédiate, puis rapprochement avec les doigts après 7 jours), objet décrit
+  (troisième pouce commandé par les orteils), tests les yeux bandés ajoutés ; **Hebe** : titre adouci (« a peut-être
+  vu », la source dit « may »), masses de plus de 100 Soleils ajoutées (la limite en parlait sans les donner),
+  0,0001 % présenté comme une définition, rôle des métaux expliqué ; **plastique** : centre Riken, revue Science,
+  CO2 de l'air ajoutés, recyclage dans la chaux et calcaire expliqués, réponse à « Est-ce une première ? » réécrite ;
+  **carte réseaux sociaux** : titre incomplet (le texte vise les moins de 15 ans, accord parental possible dès 13 ans),
+  1er août 2027 pour tous les comptes, fin d'application au plus tard fin 2028 (règle européenne).
+- Fiches (notées telles que publiées) : moyenne **7,0/10** (7,5 · 7,25 · 7 · 6,25), contre 7,19 ce matin ; moyenne
+  glissante sur 6 passages : **6,73** (Exactitude 2,07 · Clarté 1,23 · Questions 1,19 · Chiffres 0,61 · Limites 0,48 ·
+  Économie 0,75 · Titre 0,40). Meilleure : plastique (7,5). Moins bonne : pouce (6,25, limite fausse et chapô inexact).
+  Carte réseaux sociaux : 8,25.
+- Défauts : **limite « nombre de personnes non précisé » fausse** (**3e cas**, 3 passages sur les 4 derniers :
+  corrigé dans le programme ce soir) ; **sujet ancien** sans date (diabète ; récurrent, l'alerte existante n'a rien vu
+  car la source ne date l'étude que par son DOI : corrigé ce soir) ; **titre plus fort que la source** (Hebe : la
+  simplification du titre au test du passant a retiré la prudence) ; objet ou personne jamais présentés (pouce) ;
+  chiffres de contexte seulement (plastique). Aucune erreur de chiffre. Étoiles 3, 2, 2, 2 (cohérentes).
+- **Équilibre** : **4 Sciences, 0 Technologies** (−, aucun article Technologies retenu ; 6G d'Orange jugée « none »).
+  Sujets laissés : capteur magnétique quantique pour naviguer sans GPS et CAR-T contre le myélome (en attente d'une
+  page lisible).
+- Effet des corrections précédentes : carte À venir en double (21/12 matin) : la carte Starship en double retirée ce
+  soir, aucune nouvelle carte en double (+, 1er passage) ; badge « En vente » : 4 badges justes (+, 2e passage).
+- Taille des consignes : inchangée (21 023 · 3 364 · 4 472 · 1 215 car.) ; croissance nette 0.
+- Fait : 27 corrections de texte ; **2 corrections du programme** (`fiche_blocs.py` : pas de phrase « nombre de
+  personnes non précisé » quand la fiche donne un effectif ou porte sur des animaux ; alerte « étude ancienne » aussi
+  pour un DOI Elsevier daté de plus de 4 mois), vérification verte (runs 50863650596 et 50864605362), fusion squash sur
+  main ; branche de vérification non supprimée (refus du proxy) ; propositions à jour.
+
 ## 21/12/2026 · matin (8h20)
 
 - Run 50750367566 (succès, 17 min) · **4 fiches** (2 Sciences : 120 lignes retrouvées de l'épopée d'Erra (Les
