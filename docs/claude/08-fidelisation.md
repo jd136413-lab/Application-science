@@ -314,3 +314,76 @@ Données : `app/lib/fidelite/production.dart` (≈ 65 éléments, ordres de gran
 minerai signalé pour B, Cr, Sr, Zr, Ba ; graphite pour C). Lanthanides : total des terres rares (≈ 390 000 t).
 Sans chiffre : « Très peu », « Presque rien » (fugaces), « Quelques atomes » (Z ≥ 99). L'année de découverte
 passe en pastille « Découvert : … ». Captures : /mnt/project-files/fidelisation/production-20-12/.
+
+## Cartes à collectionner « comme WikiMasters » : 6 idées (21/12, 0 h 20, en attente du choix de Maxime)
+
+Demande : un système de cartes à collectionner avec des milliers voire des millions de cartes, scientifique, dans le style
+de l'appli, en gardant ou non le tableau. Planches 147 à 149 du canevas (2 écrans par idée) :
+1. Encyclopédie : chaque article de science de Wikipédia (≈ 1,3 million) = une carte ; rareté = qualité + lectures ; séries courtes.
+2. Vivant : 2,2 millions d'espèces (GBIF, photos iNaturalist) ; rareté = statut UICN ; rangement dans l'arbre du vivant.
+3. Ciel : Gaia (1,8 milliard d'étoiles), ≈ 6 000 exoplanètes ; carte du ciel, une étoile unique par personne.
+4. Molécules (PubChem, 111 millions) fabriquées avec les doubles du tableau des éléments (garde le tableau).
+5. Découvertes : chaque fiche NovaSTEM = carte du jour (édition limitée) + frise de l'histoire des sciences (Wikidata).
+6. Duel des chiffres : objets Wikidata avec masse, taille, âge, vitesse ; deck de 5 cartes contre Nova.
+Tout est gratuit (services publics appelés depuis le téléphone, licences libres, source écrite sur la carte).
+Mon conseil : un seul jeu « Cartes NovaSTEM » qui mélange, le tableau comme premier album, le duel pour jouer, la carte du jour pour revenir.
+
+## Le million de cartes à collectionner (21/12, 0 h 30 → 1 h 15, demande de Maxime)
+
+- Choix de Maxime : idée « grandes découvertes » élargie à **1 million de cartes**, 5 albums (découvertes 50 000,
+  savants 100 000, vivant 700 000, ciel 100 000, Terre et matière 50 000) et **10 raretés** à la courbe de WikiMasters
+  (planche 152 : Commune 754 429 … Légendaire 584, chance de tirage = part des cartes). Dans chaque album, les plus
+  célèbres (nombre de Wikipédias, observations iNaturalist) sont les plus rares.
+- Animations d'ouverture exponentielles (0,45 s × 1,35^rareté, étincelles doublées) et cartes stylées :
+  https://claude.ai/artifact/VQ7GGVKNBN8q9BM7jApURk (copie `fidelisation/cartes-a-collectionner/animations-10-raretes.html`
+  dans les fichiers du projet).
+- **Robot gratuit** `.github/scripts/cartes_robot.py` + workflow « Fabriquer les cartes » (`.github/workflows/cartes.yml`) :
+  QLever/Wikidata + API iNaturalist, sans IA ni compte. Lancement : pousser une branche `cartes/…`
+  (`cartes/essai` = petit essai → Release `cartes-essai` ; `cartes/complet` → Release `cartes`). Résultat : morceaux
+  `{album}-{rareté}-{k}.json.gz` de 2 000 cartes + `index.json` + statistiques dans les notes de la Release.
+- **Résumés** : pas stockés. L'appli lira le début de l'article Wikipédia dans la langue de la personne à l'ouverture
+  de la carte (≈ 1 carte sur 3 en a un), sinon une phrase fabriquée avec les données (description Wikidata, année…).
+- **Images** : Commons (Wikidata P18) et iNaturalist, licences libres seulement (CC0, CC BY, CC BY-SA ; pas de « NC »
+  car l'appli a des pubs), crédit affiché. Sans photo libre : illustration dessinée par l'appli.
+- Essai du 21/12 : 10 316 cartes OK. Corrigé : « universitaire » retiré des savants (Obama, Jésus sortaient), lieux retirés
+  des découvertes (Europe). Vrai million lancé le 21/12 vers 1 h 15. Wikidata : découvertes 96 366, savants 261 264,
+  ciel 142 461, **matière seulement 631** (Wikidata a changé sa façon de ranger les composés : à élargir aux minéraux et
+  aux « types d'entité chimique » au prochain passage ; le vivant comble en attendant).
+- Reste à faire : écrans de l'appli (albums, pochettes mélangées, animations, résumé et image à la demande, séries, frise),
+  puis vérification et compilation quand Maxime dira « compile ».
+- **21/12, 8 h 50 : le million est fait** (2e passage, branche `cartes/complet`, run 50738826654). Release `cartes` :
+  535 fichiers, **1 000 000 cartes** = matière 40 171, ciel 100 000, savants 224 710, découvertes 16 094,
+  vivant 619 025 (toutes les espèces iNaturalist observées). Il y a moins de vraies « découvertes » que prévu
+  (les astéroïdes vont dans « ciel ») : les savants comblent jusqu'au million. Photo libre ≈ 40 % des cartes,
+  article Wikipédia ≈ 51 %. Reste dans les savants quelques personnes célèbres qui ne sont pas des savants
+  (Barack Obama, Karl Marx) : à filtrer au prochain passage. Pour refaire : pousser un commit sur `cartes/complet`
+  (≈ 2 h, gratuit).
+- **21/12 (10 h → 16 h 15) : raretés vérifiées à la demande de Maxime** (« vérifie le ratio de rareté et que ce soit
+  cohérent avec la popularité »). Changements du robot (3 passages de plus) : la rareté se décide sur **tout le million**
+  (plus album par album) selon la **célébrité = lectures Wikipédia sur un an (QRank, domaine public,
+  qrank.toolforge.org)** ; une espèce sans lectures connues compte ses observations iNaturalist. Savants : il faut être
+  décrit comme scientifique dans Wikidata (plus de présidents, patrons, acteurs, papes) ; matière : drogues retirées
+  (opioïdes, psychédéliques, stimulants) ; nom repris du titre Wikipédia s'il manque (Marie Curie manquait).
+  Résultat final (run 50808666646) : 1 000 000 cartes, raretés exactes (584 Légendaires … 754 429 Communes) ;
+  matière 40 098, ciel 146 369, savants 130 642, découvertes 11 713, vivant 671 178 ; les cartes portent `lu`
+  (lectures/an), `gw` (grandes Wikipédias sur 20), `wk` (Wikipédias), `obs` (observations).
+
+## Onglet Collection (21/12, 16 h 40, demande de Maxime : « commence et inspire-toi de WikiMasters avec un onglet collection »)
+
+- Maquettes : planche 153 (onglet Collection : compteur, pochettes, vitrine, 6 albums dont les 118 éléments, album,
+  fiche avec résumé Wikipédia, recherche, mes raretés) et 154 (pochettes toutes les 3 h, 4 max ; on retourne les
+  5 cartes, la plus rare en dernier ; animation par rareté ; doubles → poussière d'étoile → fabriquer une carte
+  nouvelle ; vitrine partagée en image). En attente de l'accord de Maxime sur 6 choix (recos dans la planche).
+- Pris de WikiMasters : pochettes de 5 qui s'accumulent, album, favoris/vitrine, doubles. Pas repris : échanges,
+  enchères, guildes, abonnement (pas de compte, tout gratuit).
+- Code commencé (branche, [skip ci]) : `lib/fidelite/cartes/collection.dart` (logique pure, testée dans
+  `test/cartes_collection_test.dart`) et `cartes_reseau.dart` (index + morceaux .json.gz de la Release « cartes »
+  mis en cache 60 jours, collection dans un fichier sur le téléphone, résumé Wikipédia dans la langue).
+  Version web : la Release GitHub n'autorise pas la lecture depuis un site (CORS) → collection Android seulement
+  pour l'instant.
+- **21/12, 16 h 46 : Maxime « OK compile et mets à la place du tableau périodique et mets dans les jeux »** → pas de
+  5e onglet : la carte « Cartes à collectionner » remplace la carte du tableau dans l'onglet Jouer ; le tableau des
+  118 éléments devient le 6e album de l'écran Collection (ses pochettes et défis marchent comme avant). Les 2 jeux du
+  jour joués = 1 pochette de cartes bonus par jour. Poussière d'étoile partagée avec le tableau. Fichiers :
+  `lib/fidelite/cartes/etat_cartes.dart`, `ecrans_cartes.dart` ; traductions `traductions/fidelite_cartes.txt`
+  (91 textes). Vérifié au banc d'essai (scénarios jouer/cartes.js et cartes_pochette.js, morceaux servis en local).
