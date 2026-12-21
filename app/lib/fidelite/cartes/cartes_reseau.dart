@@ -16,6 +16,8 @@ import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../memoire.dart' show enteteImages;
+import '../elements.dart';
+import '../raretes.dart' show rareteDe;
 import 'collection.dart';
 
 /// Adresse des cartes (modifiable par le banc d'essai, qui sert des morceaux locaux).
@@ -46,8 +48,10 @@ class IndexCartes {
 IndexCartes? _index;
 final Map<String, List<Map<String, Object?>>> _morceaux = {};
 
-Future<List<int>> _telecharger(String nom, {bool frais = false}) async {
-  final url = '$adresseCartes$nom';
+Future<List<int>> _telecharger(String nom, {bool frais = false, String version = ''}) async {
+  // la version de l'index dans l'adresse : quand le robot met des cartes à jour (photos en plus…), le
+  // téléphone retélécharge les morceaux au lieu de garder les anciens 60 jours
+  final url = version.isEmpty ? '$adresseCartes$nom' : '$adresseCartes$nom?v=$version';
   if (frais) await _cache.removeFile(url);
   final f = await _cache.getSingleFile(url, headers: enteteImages);
   return f.readAsBytes();
@@ -69,7 +73,7 @@ Future<List<Map<String, Object?>>> _morceau(String album, int rarete, int k) asy
   final nom = '$album-$rarete-$k.json.gz';
   final m = _morceaux[nom];
   if (m != null) return m;
-  final brut = GZipDecoder().decodeBytes(await _telecharger(nom));
+  final brut = GZipDecoder().decodeBytes(await _telecharger(nom, version: (await indexCartes()).version));
   final liste = [for (final o in jsonDecode(utf8.decode(brut)) as List) Map<String, Object?>.from(o as Map)];
   if (_morceaux.length > 30) _morceaux.remove(_morceaux.keys.first);
   return _morceaux[nom] = liste;
@@ -99,9 +103,36 @@ Future<CarteCollection> tirerCarte(math.Random hasard, int rarete, {String? albu
   throw StateError('inaccessible');
 }
 
-/// Fabrique les 5 cartes d'une pochette (la rareté de chacune suit la courbe des 10 raretés).
-Future<List<CarteCollection>> tirerPochette(math.Random hasard) async =>
-    [for (var i = 0; i < cartesParPochette; i++) await tirerCarte(hasard, rareteTiree(hasard.nextDouble()))];
+/// Fabrique les 5 cartes d'une pochette (la rareté de chacune suit la courbe des 10 raretés). Si [element] est
+/// donné, la 1re carte est la carte Méga spéciale de cet élément.
+Future<List<CarteCollection>> tirerPochette(math.Random hasard, {int? element}) async => [
+      if (element != null) await carteElement(element),
+      for (var i = element == null ? 0 : 1; i < cartesParPochette; i++) await tirerCarte(hasard, rareteTiree(hasard.nextDouble())),
+    ];
+
+/// Poids de tirage des éléments qui manquent : les plus abondants sur Terre sortent plus souvent
+/// (commun 32, peu commun 16, rare 8, très rare 4, fugace 2, artificiel 1).
+final List<int> poidsElements = [for (final e in elements) 32 >> rareteDe(e.z).index];
+
+/// La carte Méga spéciale d'un élément : celle du robot (photo, articles) si on peut la lire, sinon celle
+/// fabriquée à partir des données de l'appli.
+Future<CarteCollection> carteElement(int z) async {
+  final e = elements[z - 1];
+  final local = <String, Object?>{'q': 'el:$z', 'z': z, 'sym': e.symbole, 'fr': e.nomFr, 'en': e.nomEn, 'd': e.usageFr, 'de': e.usageEn, 'n': z};
+  try {
+    final idx = await indexCartes();
+    if (idx.cartesDe(albumElements, rareteMega) > 0) {
+      for (final c in await _morceau(albumElements, rareteMega, 0)) {
+        if ((c['z'] as num?)?.toInt() == z) {
+          // le nom et l'usage de l'appli (relus par Maxime) restent prioritaires ; le reste vient du robot
+          return CarteCollection({...c, 'q': local['q'], 'qid': c['q'], 'sym': e.symbole, 'fr': e.nomFr, 'en': e.nomEn, 'd': e.usageFr, 'de': e.usageEn, 'n': z},
+              albumElements, rareteMega);
+        }
+      }
+    }
+  } catch (_) {}
+  return CarteCollection(local, albumElements, rareteMega);
+}
 
 // ------------------------------------------------------------------ la collection sur le téléphone
 
@@ -137,48 +168,103 @@ Future<void> sauverCollection(Collection c) async {
   await p.setString(_cleCollection, texte);
 }
 
-// ------------------------------------------------------------------ « En bref » : le résumé Wikipédia
+// ------------------------------------------------------------------ noms et résumés dans la langue choisie
 
-final Map<String, String?> _resumes = {};
+/// Va chercher le nom et la description des cartes dans la langue de la personne (gratuit, sans compte) :
+/// Wikidata pour les cartes « Q… » (50 par requête), iNaturalist pour les espèces (30 par requête).
+/// Gardés avec chaque carte : ensuite, les albums affichent les noms dans la langue sans rien retélécharger.
+Future<void> traduireCartes(Iterable<CarteCollection> cartes, String langue) async {
+  final aFaire = cartes.where((c) => !c.connaitLangue(langue)).toList();
+  final wd = [for (final c in aFaire) if (c.wikidataId != null) c];
+  final inat = [for (final c in aFaire) if (c.id.startsWith('inat:')) c];
+  try {
+    for (var i = 0; i < wd.length; i += 50) {
+      final lot = wd.sublist(i, math.min(i + 50, wd.length));
+      final r = await http.get(
+          Uri.parse('https://www.wikidata.org/w/api.php?action=wbgetentities&props=labels|descriptions|sitelinks'
+              '&languages=$langue&sitefilter=${langue}wiki&format=json&origin=*&ids=${lot.map((c) => c.wikidataId).join('|')}'),
+          headers: enteteImages).timeout(const Duration(seconds: 10));
+      final ent = (jsonDecode(utf8.decode(r.bodyBytes)) as Map<String, Object?>)['entities'] as Map? ?? const {};
+      for (final c in lot) {
+        c.marquerLangue(langue);
+        final e = ent[c.wikidataId] as Map?;
+        if (e == null) continue;
+        final titre = ((e['sitelinks'] as Map?)?['${langue}wiki'] as Map?)?['title'] as String?;
+        if (titre != null) c.d['w_$langue'] = titre;
+        c.retenirLangue(langue,
+            nom: ((e['labels'] as Map?)?[langue] as Map?)?['value'] as String? ?? '',
+            description: ((e['descriptions'] as Map?)?[langue] as Map?)?['value'] as String? ?? '');
+      }
+    }
+    for (var i = 0; i < inat.length; i += 30) {
+      final lot = inat.sublist(i, math.min(i + 30, inat.length));
+      final r = await http.get(
+          Uri.parse('https://api.inaturalist.org/v1/taxa/${lot.map((c) => c.id.substring(5)).join(',')}?locale=$langue'),
+          headers: enteteImages).timeout(const Duration(seconds: 10));
+      final res = (jsonDecode(utf8.decode(r.bodyBytes)) as Map<String, Object?>)['results'] as List? ?? const [];
+      final parId = {for (final t in res) 'inat:${(t as Map)['id']}': t};
+      for (final c in lot) {
+        c.marquerLangue(langue);
+        final t = parId[c.id];
+        if (t == null) continue;
+        final resume = _sansBalises(t['wikipedia_summary'] as String? ?? '');
+        if (resume.isNotEmpty) c.d['r_$langue'] = resume;
+        final url = t['wikipedia_url'] as String? ?? '';
+        if (url.contains('$langue.wikipedia.org/wiki/')) c.d['w_$langue'] = Uri.decodeComponent(url.split('/wiki/').last).replaceAll('_', ' ');
+        c.retenirLangue(langue, nom: t['preferred_common_name'] as String? ?? '');
+      }
+    }
+  } catch (_) {
+    // pas de réseau : on réessaiera à la prochaine ouverture
+  }
+}
 
-/// Début de l'article Wikipédia dans la langue (ou en français / anglais), sinon null : l'écran affiche alors
-/// la description de la carte.
-Future<String?> resumeWikipedia(CarteCollection c, String langue) async {
+String _sansBalises(String s) => s.replaceAll(RegExp(r'<[^>]*>'), '').replaceAll('&nbsp;', ' ').replaceAll('&amp;', '&').trim();
+
+final Map<String, (String, String)?> _resumes = {};
+
+/// Résumé « En bref » : (texte, langue du texte). D'abord l'article Wikipédia dans la langue de la personne ; s'il
+/// n'existe pas, le résumé iNaturalist dans la langue ; en dernier recours l'article anglais (ou français).
+/// null : l'écran affiche la description de la carte.
+Future<(String, String)?> resumeWikipedia(CarteCollection c, String langue) async {
   final cle = '${c.id}/$langue';
   if (_resumes.containsKey(cle)) return _resumes[cle];
-  String? titre;
-  var lang = langue;
   try {
-    if (langue == 'fr') titre = c.titreWikipediaFr;
-    if (langue == 'en') titre = c.titreWikipediaEn;
-    if (titre == null && c.id.startsWith('Q')) {
-      // le titre de l'article dans la langue, d'après Wikidata
-      final r = await http.get(
-          Uri.parse('https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${c.id}&props=sitelinks'
-              '&sitefilter=${langue}wiki&format=json&origin=*'),
-          headers: enteteImages);
-      final j = jsonDecode(r.body) as Map<String, Object?>;
-      titre = (((j['entities'] as Map?)?[c.id] as Map?)?['sitelinks'] as Map?)?['${langue}wiki']?['title'] as String?;
+    await traduireCartes([c], langue);
+    var titre = langue == 'fr' ? c.titreWikipediaFr : (langue == 'en' ? c.titreWikipediaEn : null);
+    titre ??= c.d['w_$langue'] as String?;
+    if (titre != null) {
+      final t = await _extrait(langue, titre);
+      if (t != null) return _resumes[cle] = (t, langue);
     }
-    if (titre == null) {
-      titre = langue == 'fr' ? c.titreWikipediaEn : (c.titreWikipediaEn ?? c.titreWikipediaFr);
-      lang = (titre == c.titreWikipediaFr) ? 'fr' : 'en';
+    final rinat = c.d['r_$langue'] as String?;
+    if (rinat != null && rinat.isNotEmpty) return _resumes[cle] = (rinat, langue);
+    // pas d'article dans la langue : l'anglais (ou le français), en le disant à l'écran
+    for (final (l, t) in [('en', c.titreWikipediaEn), ('fr', c.titreWikipediaFr)]) {
+      if (t == null || l == langue) continue;
+      final ex = await _extrait(l, t);
+      if (ex != null) return _resumes[cle] = (ex, l);
     }
-    if (titre == null) return _resumes[cle] = null;
-    final r = await http.get(Uri.parse('https://$lang.wikipedia.org/api/rest_v1/page/summary/${Uri.encodeComponent(titre.replaceAll(' ', '_'))}'),
-        headers: enteteImages);
-    if (r.statusCode != 200) return _resumes[cle] = null;
-    final ex = (jsonDecode(utf8.decode(r.bodyBytes)) as Map<String, Object?>)['extract'] as String?;
-    return _resumes[cle] = (ex == null || ex.trim().isEmpty) ? null : ex.trim();
+    return _resumes[cle] = null;
   } catch (_) {
     return null; // pas de réseau : on réessaiera à la prochaine ouverture
   }
 }
 
+Future<String?> _extrait(String lang, String titre) async {
+  final r = await http.get(Uri.parse('https://$lang.wikipedia.org/api/rest_v1/page/summary/${Uri.encodeComponent(titre.replaceAll(' ', '_'))}'),
+      headers: enteteImages).timeout(const Duration(seconds: 10));
+  if (r.statusCode != 200) return null;
+  final ex = (jsonDecode(utf8.decode(r.bodyBytes)) as Map<String, Object?>)['extract'] as String?;
+  return (ex == null || ex.trim().isEmpty) ? null : ex.trim();
+}
+
 /// Adresse de l'article Wikipédia de la carte (pour « Lire sur Wikipédia »).
 String? lienWikipedia(CarteCollection c, String langue) {
+  final t = c.d['w_$langue'] as String?;
+  if (t != null) return 'https://$langue.wikipedia.org/wiki/${Uri.encodeComponent(t.replaceAll(' ', '_'))}';
   if (langue == 'fr' && c.titreWikipediaFr != null) return 'https://fr.wikipedia.org/wiki/${Uri.encodeComponent(c.titreWikipediaFr!.replaceAll(' ', '_'))}';
-  if (c.id.startsWith('Q')) return 'https://www.wikidata.org/wiki/Special:GoToLinkedPage/${langue}wiki/${c.id}';
+  if (c.wikidataId != null) return 'https://www.wikidata.org/wiki/Special:GoToLinkedPage/${langue}wiki/${c.wikidataId}';
   if (c.titreWikipediaEn != null) return 'https://en.wikipedia.org/wiki/${Uri.encodeComponent(c.titreWikipediaEn!.replaceAll(' ', '_'))}';
   return null;
 }

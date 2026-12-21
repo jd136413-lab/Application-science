@@ -1,6 +1,6 @@
 // Écran du jeu de vocabulaire « Mots en vrac » (20/12/2026) : une partie de 5 questions avec les mots
 // appris dans les fiches. Barre des 5 questions en haut (vert / rouge), série de bonnes réponses, puis
-// l'écran de fin (score, mots maîtrisés, atomes gagnés pour le tableau périodique, « Rejouer »).
+// l'écran de fin (score, mots maîtrisés, « Rejouer »).
 // Règles et mémoire : mots_logique.dart.
 
 import 'package:flutter/material.dart';
@@ -12,13 +12,9 @@ import '../../texte_article.dart';
 import '../../vocabulaire.dart';
 import '../../reglages.dart';
 import '../../widgets.dart';
-import '../ecran_tableau.dart';
-import '../ecran_defis.dart';
+import '../ecran_tableau.dart' show BarreProgres;
 import '../habitude.dart';
-import '../nova.dart';
 import '../parcours.dart';
-import '../pochettes_ui.dart';
-import '../tableau_periodique.dart';
 import 'jeux_commun.dart';
 import 'mots_logique.dart';
 
@@ -348,7 +344,6 @@ class _EcranFin extends StatelessWidget {
     return ListenableBuilder(
       listenable: Listenable.merge([habitude, motsEnVrac, etat]),
       builder: (context, _) {
-        final gain = habitude.actionDernierGain == 'vocabulaire' ? habitude.dernierGain : null;
         final mots = etat.vocabulaire;
         final maitrises = motsEnVrac.maitrisesParmi(mots);
         return ListView(padding: const EdgeInsets.fromLTRB(16, 8, 16, 32), children: [
@@ -376,10 +371,6 @@ class _EcranFin extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(tr('{n} bonnes réponses d’affilée', n: r.meilleureSuite),
                     style: police(policeTexte, taille: 13.5, couleur: p.texteDiscret)),
-              ],
-              if (gain != null && !gain.vide) ...[
-                const SizedBox(height: 14),
-                LigneGain(gain: gain),
               ],
             ]),
           ),
@@ -453,60 +444,6 @@ class _PointsMaitrise extends StatelessWidget {
           decoration: BoxDecoration(shape: BoxShape.circle, color: i < n ? violetMots : p.pastille),
         ),
     ]);
-  }
-}
-
-/// Ce qu'un jeu vient de rapporter à la collection (« +1 pochette · Défi réussi · +10 ✦ »).
-/// Touché : ouvre les pochettes s'il y en a, sinon les défis. Utilisé sous les trois jeux.
-class LigneGain extends StatelessWidget {
-  final Gain gain;
-  const LigneGain({super.key, required this.gain});
-
-  @override
-  Widget build(BuildContext context) {
-    final p = palette(context);
-    final n = gain.pochettes.length;
-    final morceaux = [
-      if (n == 1) tr('+1 pochette'),
-      if (n > 1) tr('+{n} pochettes', n: n),
-      if (gain.defisSemaine.length == 1) tr('Défi de la semaine réussi'),
-      if (gain.defisSemaine.length > 1) tr('{n} défis de la semaine réussis', n: gain.defisSemaine.length),
-      if (gain.paliers.isNotEmpty) tr('Nouveau palier'),
-    ];
-    final type = n == 0
-        ? TypePochette.normale
-        : gain.pochettes.map((e) => e.type).reduce((a, b) => a.index >= b.index ? a : b);
-    return Material(
-      color: Color.alphaBlend(bleuNova.withValues(alpha: estSombre(context) ? 0.18 : 0.09), p.carte),
-      borderRadius: BorderRadius.circular(16),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(16),
-        onTap: () => habitude.tableau.aOuvrir.isNotEmpty ? ouvrirPochettes(context) : ouvrirDefis(context),
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(12, 10, 10, 10),
-          child: Row(mainAxisSize: MainAxisSize.min, children: [
-            if (n > 0) ...[
-              IconePochette(taille: 30, type: type),
-              const SizedBox(width: 10),
-            ] else ...[
-              Icon(Icons.flag_rounded, size: 22, color: bleuNova),
-              const SizedBox(width: 8),
-            ],
-            if (morceaux.isNotEmpty)
-              Flexible(
-                child: Text(morceaux.join(' · '),
-                    style: police(policeTexte, taille: 14, graisse: FontWeight.w800, couleur: p.texte)),
-              ),
-            if (gain.poussiere > 0) ...[
-              if (morceaux.isNotEmpty) const SizedBox(width: 8),
-              Poussiere('+${gain.poussiere}'),
-            ],
-            const SizedBox(width: 4),
-            Icon(Icons.chevron_right_rounded, size: 20, color: p.texteDiscret),
-          ]),
-        ),
-      ),
-    );
   }
 }
 

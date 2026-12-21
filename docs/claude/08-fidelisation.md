@@ -387,3 +387,48 @@ Mon conseil : un seul jeu « Cartes NovaSTEM » qui mélange, le tableau comme p
   jour joués = 1 pochette de cartes bonus par jour. Poussière d'étoile partagée avec le tableau. Fichiers :
   `lib/fidelite/cartes/etat_cartes.dart`, `ecrans_cartes.dart` ; traductions `traductions/fidelite_cartes.txt`
   (91 textes). Vérifié au banc d'essai (scénarios jouer/cartes.js et cartes_pochette.js, morceaux servis en local).
+
+## Tableau = 6e catégorie de cartes « Méga spéciale », plus d'images, titres des infos (21/12, 17 h 50)
+
+Demande de Maxime : garder le tableau périodique mais **seulement le tableau** (plus les 3 défis de la semaine ni
+« par rareté »), en faire une catégorie de cartes à part, les éléments se gagnant avec des cartes **Méga spéciale** ;
+retirer **toutes** les autres mécaniques du tableau ; **repartir de zéro** ; le plus d'images possible ; résumés
+dans la langue choisie ; retirer « Mettre en vitrine » de la fiche ; retirer « Grandes Wikipédias » ; proposer des
+titres d'infos par catégorie (toujours remplissables, très intéressants).
+
+Fait (branche de travail, `[skip ci]`, pas compilé) :
+- Supprimés : `tableau_periodique.dart` (pochettes, défis de la semaine, 17 grands défis, poussière du tableau),
+  `ecran_defis.dart`, `pochettes_ui.dart`. `habitude.dart` ne garde que la série. Les jeux n'affichent plus de gain
+  (« +1 pochette »…). L'ancienne sauvegarde du tableau est ignorée : tout le monde repart de zéro élément.
+- `cartes/collection.dart` : 11e rareté **Méga spéciale** (n° 10, cadre irisé), catégorie `elements`. Une pochette
+  sur 25 contient une carte d'élément, garantie au plus tard à la 40e (`chanceMegaParPochette`, `garantieMega`,
+  compteur `extra['sm']`). L'élément est pris parmi ceux qui manquent, pondéré par l'abondance (commun 32 →
+  artificiel 1, `poidsElements`). Double d'un élément : 1 000 poussières. Pas de fabrication des éléments.
+  Identifiant stable `el:<Z>` (le Q Wikidata du robot est gardé dans `qid`).
+- Poussière d'étoile : celle de la collection de cartes (plus celle du tableau).
+- `ecran_tableau.dart` réécrit : en-tête (n / 118, pastille Méga spéciale, une phrase), le grand tableau zoomable.
+  Case gagnée → fiche de la carte ; case vide → « se gagne en carte Méga spéciale, dans une pochette ». Jamais de
+  durée de complétion affichée.
+- Fiche d'une carte : plus de « Mettre en vitrine » ni « Grandes Wikipédias ». « Ma vitrine » devient **« Mes plus
+  rares »** (les 4 plus rares, automatiques). Nom et description **dans la langue choisie** (Wikidata, 50 cartes par
+  requête ; iNaturalist pour les espèces, 30 par requête), lus à l'ouverture d'une pochette ou d'une fiche, puis
+  gardés avec la carte (`ln`, `ld`, `lq`). Résumé : article Wikipédia de la langue, sinon résumé iNaturalist de la
+  langue, sinon l'anglais avec la mention « Pas encore d'article dans ta langue ». Fiche d'un élément : numéro,
+  famille, connu depuis, quantité dans 1 tonne de croûte, production mondiale + cube, usage.
+- Espèces sans photo : icône de leur groupe (oiseau, insecte, plante…). Élément sans photo : sa case en grand.
+- Morceaux de cartes téléchargés avec `?v=<version de l'index>` : quand le robot met à jour, les téléphones
+  retéléchargent.
+- Widget « Le jeu du jour » : éléments gagnés / 118 et pochettes de cartes à ouvrir.
+- 14 textes traduits en 19 langues (`traductions/fidelite_cartes.txt`).
+
+Robot gratuit « enrichir » (branche `cartes/enrichir`, `.github/scripts/cartes_enrichir.py`, jobs `enr-*` de
+`cartes.yml`) : reprend la Release « cartes » et ajoute (1) la photo libre en tête de l'article Wikipédia (API
+pageimages, `pilicense=free`, Commons seulement) pour les cartes sans photo, (2) une photo libre (CC0/BY/BY-SA)
+parmi **toutes** les photos iNaturalist de chaque espèce sans photo, (3) le morceau `elements-10-0.json.gz` (118
+éléments : nom, description, photo, articles) ; puis republie avec une nouvelle version d'index. Lancé le 21/12 vers
+17 h 55 (≈ 5 h, gratuit).
+
+Titres des infos : propositions dans la doc https://claude.ai/artifact/NjX8fKsoschcZyTmPqQgTS (V1-V14 vivant,
+S1-S14 savants, E1-E12 éléments, C1-C13 ciel, M1-M12 matière, D1-D10 découvertes, X1-X5 communs ; recommandation :
+5 lignes par carte, remplaçantes si une info manque). **En attente des numéros choisis par Maxime** ; le robot ira
+ensuite chercher les infos « estimé » et donnera les vrais pourcentages.

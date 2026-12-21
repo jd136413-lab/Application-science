@@ -82,3 +82,4 @@ après chaque changement important.**
 - 21/12 (16h40) — Maquettes 153-154 de l'onglet Collection (inspiré de WikiMasters) ; logique des cartes et téléchargement codés sur la branche.
 - 21/12 (17h30) — Cartes à collectionner dans l'onglet Jouer (à la place du tableau, devenu 6e album) : collection, albums, fiche avec résumé Wikipédia, pochettes toutes les 3 h, doubles, fabrication, vitrine ; « compile » demandé.
 - 21/12/2026 (17h20) — Compilation verte : version 1.0.87 (cartes à collectionner dans Jouer) envoyée en test interne Google Play.
+- 21/12/2026 (17h50) — Demande de Maxime : tableau périodique = 6e catégorie de cartes « Méga spéciale » (ancien système retiré, départ à zéro), fiche sans vitrine ni « grandes Wikipédias », noms et résumés dans la langue, robot gratuit « enrichir » (plus de photos) lancé, doc de titres d'infos proposée.

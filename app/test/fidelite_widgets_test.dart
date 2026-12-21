@@ -68,13 +68,13 @@ void main() {
     expect(ReglagesWidget.depuis({'tableau': 'non'}).tableau, true);
   });
 
-  test('prochain élément : part de la barre de poussière entre 0 et 1 ; pochettes en attente', () {
+  test('tableau : part des éléments gagnés entre 0 et 1 ; pochettes de cartes en attente', () {
     expect(const TableauWidget('B', 'Bore', 5, Colors.green, 30, 60, 4, 118).part, 0.5);
     expect(const TableauWidget('B', 'Bore', 5, Colors.green, 90, 60, 4, 118).part, 1);
     expect(const TableauWidget('B', 'Bore', 5, Colors.green, 0, 0, 4, 118).part, 1);
     expect(const TableauWidget('B', 'Bore', 5, Colors.green, 30, 50, 4, 118).encore, contains('20'));
     expect(const TableauWidget('B', 'Bore', 5, Colors.green, 30, 50, 4, 118, 2).titre, contains('2'));
     expect(const TableauWidget('B', 'Bore', 5, Colors.green, 30, 50, 4, 118, 2).titre, isNot(contains('Bore')));
-    expect(const TableauWidget('B', 'Bore', 5, Colors.green, 30, 50, 4, 118).titre, contains('Bore'));
+    expect(const TableauWidget('B', 'Bore', 5, Colors.green, 4, 118, 4, 118).titre, contains('4'));
   });
 }

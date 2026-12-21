@@ -1910,3 +1910,299 @@ ja 菌類
 ko 균류
 id Jamur
 vi Nấm
+
+# 21/12 (soir) : les 118 éléments deviennent des cartes « Méga spéciale » ; « Mes plus rares » ; résumé dans la langue.
+
+@ Méga spéciale
+en Mega special
+es Mega especial
+pt Mega especial
+de Mega-Spezial
+it Mega speciale
+nl Mega-speciaal
+pl Mega specjalna
+ru Мега-особая
+uk Мега-особлива
+tr Mega özel
+ar ميغا خاصة
+hi मेगा विशेष
+bn মেগা বিশেষ
+ur میگا خاص
+zh 超级特别
+ja メガスペシャル
+ko 메가 스페셜
+id Mega spesial
+vi Siêu đặc biệt
+
+@ 1 000 000 de cartes : découvertes, savants, vivant, ciel, matière et les 118 éléments
+en 1,000,000 cards: discoveries, scientists, living things, sky, matter and the 118 elements
+es 1.000.000 de cartas: descubrimientos, científicos, seres vivos, cielo, materia y los 118 elementos
+pt 1.000.000 de cartas: descobertas, cientistas, seres vivos, céu, matéria e os 118 elementos
+de 1.000.000 Karten: Entdeckungen, Forschende, Lebewesen, Himmel, Materie und die 118 Elemente
+it 1.000.000 di carte: scoperte, scienziati, esseri viventi, cielo, materia e i 118 elementi
+nl 1.000.000 kaarten: ontdekkingen, wetenschappers, het leven, de hemel, materie en de 118 elementen
+pl 1 000 000 kart: odkrycia, naukowcy, przyroda, niebo, materia i 118 pierwiastków
+ru 1 000 000 карт: открытия, учёные, живая природа, небо, вещество и 118 элементов
+uk 1 000 000 карток: відкриття, науковці, жива природа, небо, речовина і 118 елементів
+tr 1.000.000 kart: keşifler, bilim insanları, canlılar, gökyüzü, madde ve 118 element
+ar مليون بطاقة: اكتشافات، علماء، كائنات حية، سماء، مادة والعناصر الـ118
+hi 10,00,000 कार्ड: खोजें, वैज्ञानिक, जीव-जगत, आकाश, पदार्थ और 118 तत्व
+bn ১০,০০,০০০ কার্ড: আবিষ্কার, বিজ্ঞানী, জীবজগৎ, আকাশ, পদার্থ আর ১১৮টি মৌল
+ur 10 لاکھ کارڈ: دریافتیں، سائنس دان، جاندار، آسمان، مادہ اور 118 عناصر
+zh 100 万张卡牌：发现、科学家、生物、天空、物质和 118 种元素
+ja 100万枚のカード：発見、科学者、生き物、空、物質、そして118の元素
+ko 카드 100만 장: 발견, 과학자, 생물, 하늘, 물질 그리고 118개 원소
+id 1.000.000 kartu: penemuan, ilmuwan, makhluk hidup, langit, materi, dan 118 unsur
+vi 1.000.000 thẻ: khám phá, nhà khoa học, sinh vật, bầu trời, vật chất và 118 nguyên tố
+
+@ Catégories
+en Categories
+es Categorías
+pt Categorias
+de Kategorien
+it Categorie
+nl Categorieën
+pl Kategorie
+ru Категории
+uk Категорії
+tr Kategoriler
+ar الفئات
+hi श्रेणियाँ
+bn বিভাগ
+ur زمرے
+zh 类别
+ja カテゴリー
+ko 카테고리
+id Kategori
+vi Danh mục
+
+@ Chaque élément est une carte Méga spéciale, la plus rare de toutes : elle sort parfois d’une pochette de cartes.
+en Each element is a Mega special card, the rarest of all: it sometimes comes out of a card pack.
+es Cada elemento es una carta Mega especial, la más rara de todas: a veces sale de un sobre de cartas.
+pt Cada elemento é uma carta Mega especial, a mais rara de todas: às vezes sai de um pacote de cartas.
+de Jedes Element ist eine Mega-Spezial-Karte, die seltenste von allen: Sie steckt manchmal in einem Kartenpäckchen.
+it Ogni elemento è una carta Mega speciale, la più rara di tutte: a volte esce da una bustina di carte.
+nl Elk element is een Mega-speciaal-kaart, de zeldzaamste van allemaal: soms zit hij in een kaartenpakje.
+pl Każdy pierwiastek to karta Mega specjalna, najrzadsza ze wszystkich: czasem trafia się w paczce kart.
+ru Каждый элемент — Мега-особая карта, самая редкая из всех: иногда она выпадает из набора карт.
+uk Кожен елемент — Мега-особлива картка, найрідкісніша з усіх: іноді вона випадає з набору карток.
+tr Her element bir Mega özel karttır, hepsinin en nadiri: bazen bir kart paketinden çıkar.
+ar كل عنصر بطاقة ميغا خاصة، الأندر على الإطلاق: تظهر أحيانًا في حزمة بطاقات.
+hi हर तत्व एक मेगा विशेष कार्ड है, सबसे दुर्लभ: यह कभी-कभी कार्ड के पैकेट से निकलता है।
+bn প্রতিটি মৌল একটি মেগা বিশেষ কার্ড, সবচেয়ে দুর্লভ: কখনও কখনও এটি কার্ডের প্যাকেট থেকে বেরোয়।
+ur ہر عنصر ایک میگا خاص کارڈ ہے، سب سے نایاب: یہ کبھی کبھی کارڈز کے پیکٹ سے نکلتا ہے۔
+zh 每种元素都是一张超级特别卡，是最稀有的卡：它有时会出现在卡包里。
+ja 元素はどれもメガスペシャルカード。いちばんレアなカードで、ときどきカードパックから出てきます。
+ko 원소는 모두 메가 스페셜 카드로, 가장 희귀한 카드예요. 가끔 카드 팩에서 나와요.
+id Setiap unsur adalah kartu Mega spesial, yang paling langka: kadang muncul dari paket kartu.
+vi Mỗi nguyên tố là một thẻ Siêu đặc biệt, hiếm nhất trong tất cả: thỉnh thoảng nó xuất hiện trong một gói thẻ.
+
+@ Pas encore dans ta collection. Cet élément se gagne en carte Méga spéciale, dans une pochette de cartes.
+en Not in your collection yet. You win this element as a Mega special card, in a card pack.
+es Aún no está en tu colección. Este elemento se gana como carta Mega especial, en un sobre de cartas.
+pt Ainda não está na tua coleção. Este elemento ganha-se como carta Mega especial, num pacote de cartas.
+de Noch nicht in deiner Sammlung. Dieses Element bekommst du als Mega-Spezial-Karte in einem Kartenpäckchen.
+it Non è ancora nella tua collezione. Questo elemento si vince come carta Mega speciale, in una bustina di carte.
+nl Nog niet in je verzameling. Dit element win je als Mega-speciaal-kaart, in een kaartenpakje.
+pl Jeszcze nie ma go w twojej kolekcji. Ten pierwiastek zdobywa się jako kartę Mega specjalną w paczce kart.
+ru Пока нет в твоей коллекции. Этот элемент можно получить как Мега-особую карту в наборе карт.
+uk Ще немає у твоїй колекції. Цей елемент можна отримати як Мега-особливу картку в наборі карток.
+tr Henüz koleksiyonunda yok. Bu element bir kart paketinde Mega özel kart olarak kazanılır.
+ar ليس في مجموعتك بعد. تربح هذا العنصر كبطاقة ميغا خاصة، في حزمة بطاقات.
+hi अभी तुम्हारे संग्रह में नहीं है। यह तत्व कार्ड के पैकेट में मेगा विशेष कार्ड के रूप में मिलता है।
+bn এখনও তোমার সংগ্রহে নেই। এই মৌলটি কার্ডের প্যাকেটে মেগা বিশেষ কার্ড হিসেবে পাওয়া যায়।
+ur ابھی تمہارے مجموعے میں نہیں۔ یہ عنصر کارڈز کے پیکٹ میں میگا خاص کارڈ کے طور پر ملتا ہے۔
+zh 还不在你的收藏里。这种元素以超级特别卡的形式出现在卡包中。
+ja まだコレクションにありません。この元素は、カードパックの中のメガスペシャルカードとして手に入ります。
+ko 아직 컬렉션에 없어요. 이 원소는 카드 팩에서 메가 스페셜 카드로 얻을 수 있어요.
+id Belum ada di koleksimu. Unsur ini didapat sebagai kartu Mega spesial, di dalam paket kartu.
+vi Chưa có trong bộ sưu tập của bạn. Nguyên tố này có được dưới dạng thẻ Siêu đặc biệt, trong một gói thẻ.
+
+@ Connu depuis
+en Known since
+es Conocido desde
+pt Conhecido desde
+de Bekannt seit
+it Noto dal
+nl Bekend sinds
+pl Znany od
+ru Известен с
+uk Відомий з
+tr Bilinme tarihi
+ar معروف منذ
+hi कब से ज्ञात
+bn কবে থেকে পরিচিত
+ur کب سے معلوم
+zh 已知始于
+ja 発見された時代
+ko 알려진 시기
+id Dikenal sejak
+vi Được biết từ
+
+@ Dans 1 tonne de croûte terrestre
+en In 1 tonne of Earth's crust
+es En 1 tonelada de corteza terrestre
+pt Em 1 tonelada de crosta terrestre
+de In 1 Tonne Erdkruste
+it In 1 tonnellata di crosta terrestre
+nl In 1 ton aardkorst
+pl W 1 tonie skorupy ziemskiej
+ru В 1 тонне земной коры
+uk В 1 тонні земної кори
+tr 1 ton yer kabuğunda
+ar في طن واحد من القشرة الأرضية
+hi पृथ्वी की पपड़ी के 1 टन में
+bn ভূত্বকের ১ টনে
+ur زمین کی پرت کے 1 ٹن میں
+zh 每吨地壳中
+ja 地殻1トンあたり
+ko 지각 1톤 속에
+id Dalam 1 ton kerak bumi
+vi Trong 1 tấn vỏ Trái Đất
+
+@ Famille
+en Family
+es Familia
+pt Família
+de Familie
+it Famiglia
+nl Groep
+pl Grupa
+ru Группа
+uk Група
+tr Grup
+ar العائلة
+hi समूह
+bn গোষ্ঠী
+ur گروہ
+zh 类别
+ja 分類
+ko 계열
+id Golongan
+vi Nhóm
+
+@ Les 118 éléments sont des cartes Méga spéciale : une pochette sur 25 environ en contient une.
+en The 118 elements are Mega special cards: about one pack in 25 contains one.
+es Los 118 elementos son cartas Mega especial: aproximadamente uno de cada 25 sobres contiene una.
+pt Os 118 elementos são cartas Mega especial: cerca de um pacote em cada 25 contém uma.
+de Die 118 Elemente sind Mega-Spezial-Karten: Etwa jedes 25. Päckchen enthält eine.
+it I 118 elementi sono carte Mega speciale: circa una bustina su 25 ne contiene una.
+nl De 118 elementen zijn Mega-speciaal-kaarten: ongeveer één op de 25 pakjes bevat er een.
+pl 118 pierwiastków to karty Mega specjalne: mniej więcej co 25. paczka zawiera jedną.
+ru 118 элементов — это Мега-особые карты: примерно в одном наборе из 25 есть такая.
+uk 118 елементів — це Мега-особливі картки: приблизно в одному наборі з 25 є така.
+tr 118 element Mega özel karttır: yaklaşık 25 paketten birinde bir tane çıkar.
+ar العناصر الـ118 بطاقات ميغا خاصة: تحتوي حزمة واحدة تقريبًا من كل 25 على واحدة منها.
+hi 118 तत्व मेगा विशेष कार्ड हैं: लगभग हर 25 में से एक पैकेट में एक होता है।
+bn ১১৮টি মৌল মেগা বিশেষ কার্ড: প্রায় প্রতি ২৫টি প্যাকেটের একটিতে একটি থাকে।
+ur 118 عناصر میگا خاص کارڈ ہیں: تقریباً ہر 25 میں سے ایک پیکٹ میں ایک ہوتا ہے۔
+zh 118 种元素都是超级特别卡：大约每 25 个卡包中有一张。
+ja 118の元素はメガスペシャルカード。だいたい25パックに1枚入っています。
+ko 118개 원소는 메가 스페셜 카드예요. 대략 카드 팩 25개 중 1개에 들어 있어요.
+id 118 unsur adalah kartu Mega spesial: kira-kira satu dari 25 paket berisi satu kartu ini.
+vi 118 nguyên tố là thẻ Siêu đặc biệt: khoảng 25 gói thì có một gói chứa một thẻ.
+
+@ Mes plus rares
+en My rarest
+es Mis más raras
+pt As minhas mais raras
+de Meine seltensten
+it Le mie più rare
+nl Mijn zeldzaamste
+pl Moje najrzadsze
+ru Мои самые редкие
+uk Мої найрідкісніші
+tr En nadir kartlarım
+ar الأندر عندي
+hi मेरे सबसे दुर्लभ
+bn আমার সবচেয়ে দুর্লভ
+ur میرے سب سے نایاب
+zh 我最稀有的卡
+ja いちばんレアなカード
+ko 가장 희귀한 카드
+id Kartu terlangkaku
+vi Thẻ hiếm nhất của tôi
+
+@ Numéro atomique
+en Atomic number
+es Número atómico
+pt Número atómico
+de Ordnungszahl
+it Numero atomico
+nl Atoomnummer
+pl Liczba atomowa
+ru Атомный номер
+uk Атомний номер
+tr Atom numarası
+ar العدد الذري
+hi परमाणु क्रमांक
+bn পারমাণবিক সংখ্যা
+ur ایٹمی نمبر
+zh 原子序数
+ja 原子番号
+ko 원자 번호
+id Nomor atom
+vi Số hiệu nguyên tử
+
+@ Partager mes plus rares
+en Share my rarest
+es Compartir mis más raras
+pt Partilhar as minhas mais raras
+de Meine seltensten teilen
+it Condividi le mie più rare
+nl Mijn zeldzaamste delen
+pl Udostępnij moje najrzadsze
+ru Поделиться самыми редкими
+uk Поділитися найрідкіснішими
+tr En nadir kartlarımı paylaş
+ar مشاركة الأندر عندي
+hi मेरे सबसे दुर्लभ शेयर करें
+bn আমার সবচেয়ে দুর্লভগুলো শেয়ার করো
+ur میرے سب سے نایاب شیئر کریں
+zh 分享我最稀有的卡
+ja いちばんレアなカードをシェア
+ko 가장 희귀한 카드 공유하기
+id Bagikan kartu terlangkaku
+vi Chia sẻ thẻ hiếm nhất
+
+@ Pas encore d’article dans ta langue : voici le résumé en anglais.
+en No article in your language yet: here is the English summary.
+es Aún no hay artículo en tu idioma: aquí tienes el resumen en inglés.
+pt Ainda não há artigo na tua língua: eis o resumo em inglês.
+de Noch kein Artikel in deiner Sprache: Hier ist die englische Zusammenfassung.
+it Non c'è ancora un articolo nella tua lingua: ecco il riassunto in inglese.
+nl Nog geen artikel in jouw taal: hier is de Engelse samenvatting.
+pl Brak jeszcze artykułu w twoim języku: oto streszczenie po angielsku.
+ru Статьи на твоём языке пока нет: вот краткое описание на английском.
+uk Статті твоєю мовою ще немає: ось короткий опис англійською.
+tr Henüz kendi dilinde bir makale yok: işte İngilizce özet.
+ar لا توجد مقالة بلغتك بعد: إليك الملخص بالإنجليزية.
+hi तुम्हारी भाषा में अभी लेख नहीं है: यह रहा अंग्रेज़ी सारांश।
+bn তোমার ভাষায় এখনও নিবন্ধ নেই: এই নাও ইংরেজি সারাংশ।
+ur تمہاری زبان میں ابھی مضمون نہیں: یہ رہا انگریزی خلاصہ۔
+zh 你的语言还没有这篇条目：以下是英文摘要。
+ja あなたの言語の記事はまだありません。英語の要約をどうぞ。
+ko 아직 이 언어로 된 문서가 없어요. 영어 요약을 보여 드릴게요.
+id Belum ada artikel dalam bahasamu: ini ringkasan dalam bahasa Inggris.
+vi Chưa có bài viết bằng ngôn ngữ của bạn: đây là bản tóm tắt tiếng Anh.
+
+@ encore {n} éléments
+en {n} elements to go
+es faltan {n} elementos
+pt faltam {n} elementos
+de noch {n} Elemente
+it ancora {n} elementi
+nl nog {n} elementen
+pl jeszcze {n} pierwiastków
+ru ещё {n} элементов
+uk ще {n} елементів
+tr {n} element kaldı
+ar باقٍ {n} عنصر
+hi {n} तत्व बाकी
+bn আর {n}টি মৌল বাকি
+ur {n} عناصر باقی
+zh 还差 {n} 种元素
+ja あと{n}元素
+ko {n}개 원소 남음
+id {n} unsur lagi
+vi còn {n} nguyên tố

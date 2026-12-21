@@ -47,7 +47,7 @@ import 'jeux/jeux_commun.dart' show couleurPoints, rougeDoux, vertJuste;
 import 'jeux/jeux_logique.dart';
 import 'journal.dart';
 import 'serie.dart';
-import 'tableau_periodique.dart';
+import 'cartes/etat_cartes.dart';
 
 /// Les widgets, dans l'ordre de l'écran de réglages.
 const List<String> typesWidgets = ['une', 'jeu'];
@@ -285,8 +285,9 @@ Color eclaircirWidget(Color c, double f) {
 /// Couleur d'un résultat de jeu dans un mode : la couleur du score (clair, sombre) ou blanc (couleur).
 Color couleurResultat(String mode, Color c) => mode == 'couleur' ? Colors.white : c;
 
-/// Tableau périodique pour « Le jeu du jour » : pochettes à ouvrir, sinon le prochain élément à fabriquer
-/// avec la poussière d'étoile (barre de poussière). [atomes] : la poussière (nom gardé pour Android).
+/// Tableau périodique pour « Le jeu du jour » (21/12 : les éléments sont des cartes Méga spéciale) : pochettes
+/// de cartes à ouvrir, sinon les éléments gagnés sur 118 ; la case montre le dernier élément gagné.
+/// [atomes] : éléments gagnés, [prix] : 118 (noms gardés pour Android, qui fait la barre atomes / prix).
 class TableauWidget {
   final String symbole, nom;
   final int z, atomes, prix, gagnes, total, pochettes;
@@ -299,10 +300,10 @@ class TableauWidget {
       ? tr('1 pochette à ouvrir')
       : pochettes > 1
           ? tr('{n} pochettes à ouvrir', n: pochettes)
-          : tr('Prochain : {nom}');
+          : trv('{n} éléments sur 118', {'n': '$gagnes'});
 
-  /// « encore {n} poussières » (Android remplace {n}) ou « à ouvrir dans l'appli ».
-  String get modeleEncore => pochettes > 0 ? tr('à ouvrir dans l’appli') : tr('encore {n} poussières');
+  /// « encore {n} éléments » (Android remplace {n}) ou « à ouvrir dans l'appli ».
+  String get modeleEncore => pochettes > 0 ? tr('à ouvrir dans l’appli') : tr('encore {n} éléments');
 
   String get titre => modeleTitre.replaceAll('{nom}', nom);
   String get encore => modeleEncore.replaceAll('{n}', '${(prix - atomes).clamp(0, prix)}');
@@ -422,12 +423,16 @@ class WidgetsAccueil extends ChangeNotifier {
 
   EtatSerie serie() => serieActuelle(recordGarde: habitude.record);
 
-  /// Tableau périodique : pochettes à ouvrir, ou prochain élément à fabriquer (null quand tout est gagné).
+  /// Tableau périodique : pochettes de cartes à ouvrir, éléments gagnés, dernier élément gagné.
   TableauWidget? etatTableau() {
-    final t = habitude.tableau;
-    final e = t.prochainAFabriquer;
-    if (e == null) return null;
-    return TableauWidget(e.symbole, e.nom, e.z, e.couleur, t.poussiere, prixDe(e), t.nombreGagnes, elements.length, t.aOuvrir.length);
+    final col = cartes.col;
+    final els = col.cartes.values.where((p) => p.carte.z != null).toList()..sort((a, b) => b.depuis.compareTo(a.depuis));
+    final n = col.elementsGagnes.length;
+    if (els.isEmpty) {
+      return TableauWidget('?', '', 0, const Color(0xFF8E8C99), 0, elements.length, 0, elements.length, col.pochettesEnAttente);
+    }
+    final e = elements[els.first.carte.z! - 1];
+    return TableauWidget(e.symbole, e.nom, e.z, e.couleur, n, elements.length, n, elements.length, col.pochettesEnAttente);
   }
 
   /// Textes affichés par les widgets Android (traduits ici : Android n'a pas les 20 langues de l'appli).
@@ -445,8 +450,8 @@ class WidgetsAccueil extends ChangeNotifier {
         'aussi': tr('Aussi à la une'),
         'record': tr('Record : {n} jours'),
         'lancer': tr('Joue aujourd’hui pour lancer ta série'),
-        'prochain': etatTableau()?.modeleTitre ?? tr('Prochain : {nom}'),
-        'encore': etatTableau()?.modeleEncore ?? tr('encore {n} poussières'),
+        'prochain': etatTableau()?.modeleTitre ?? '',
+        'encore': etatTableau()?.modeleEncore ?? tr('encore {n} éléments'),
         'elements': tr('{n} éléments sur 118'),
         'tableau': tr('Tableau périodique'),
         'vide': tr('Ouvre NovaSTEM une fois pour remplir ce widget.'),
@@ -464,6 +469,7 @@ class WidgetsAccueil extends ChangeNotifier {
     await _preparerImages(une);
     final s = serie();
     final j = etatJeux();
+    await cartes.charger();
     final t = etatTableau();
     final langue = etat.langue;
     final symboleJeu = await _symbole(Icons.sports_esports_rounded);

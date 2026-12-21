@@ -4,7 +4,9 @@
 // Cette partie est la LOGIQUE pure (sans réseau, sans écran), testée dans test/cartes_collection_test.dart :
 //  • les 10 raretés (même courbe que WikiMasters) et le tirage d'une rareté ;
 //  • l'arrivée des pochettes : une toutes les 3 h, 4 au maximum en attente, + des pochettes bonus ;
-//  • la collection : cartes gagnées, doubles, vitrine, poussière d'étoile, fabrication.
+//  • la collection : cartes gagnées, doubles, poussière d'étoile, fabrication ;
+//  • les 118 éléments (21/12, demande de Maxime) : le tableau périodique devient la 6e catégorie de cartes. Chaque
+//    élément est une carte « Méga spéciale » (rareté 10, au-dessus de Légendaire) qui sort parfois d'une pochette.
 //
 // Les cartes elles-mêmes sont fabriquées par le robot gratuit « Fabriquer les cartes » (.github/workflows/cartes.yml)
 // et rangées dans la Release GitHub « cartes » : index.json + morceaux {album}-{rareté}-{k}.json.gz de 2 000 cartes.
@@ -16,27 +18,40 @@ import 'dart:math' as math;
 /// Les 10 raretés, de Commune (0) à Légendaire (9). Nombre de cartes sur 1 000 000 (= chance de tirage).
 const List<int> cartesParRarete = [754429, 104379, 60013, 36286, 20067, 14508, 6030, 2705, 999, 584];
 
+/// Noms des raretés ; la 11e (n° 10), « Méga spéciale », est celle des 118 éléments.
 const List<String> nomsRaretes = [
-  'Commune', 'Peu commune', 'Assez rare', 'Rare', 'Très rare', 'Super rare', 'Épique', 'Ultra rare', 'Mythique', 'Légendaire'
+  'Commune', 'Peu commune', 'Assez rare', 'Rare', 'Très rare', 'Super rare', 'Épique', 'Ultra rare', 'Mythique', 'Légendaire',
+  'Méga spéciale'
 ];
 
-/// Couleurs des raretés (planche 152).
+/// Couleurs des raretés (planche 152) ; Méga spéciale : cyan (le cadre de la carte est un dégradé irisé).
 const List<int> couleursRaretes = [
-  0xFF8E8C99, 0xFF12A37F, 0xFF0FA3A3, 0xFF1E8FE0, 0xFF3D5AFE, 0xFF8A4CF0, 0xFFC03BD6, 0xFFF0466B, 0xFFFF7A1A, 0xFFE0A800
+  0xFF8E8C99, 0xFF12A37F, 0xFF0FA3A3, 0xFF1E8FE0, 0xFF3D5AFE, 0xFF8A4CF0, 0xFFC03BD6, 0xFFF0466B, 0xFFFF7A1A, 0xFFE0A800,
+  0xFF00B8D9
 ];
 
-/// Les 5 albums de cartes (le 6e, les 118 éléments, est le tableau périodique déjà dans l'appli).
+/// Rareté des cartes des éléments, et leur catégorie.
+const int rareteMega = 10;
+const String albumElements = 'elements';
+
+/// Les 5 albums du million (la 6e catégorie, les 118 éléments, est à part : cartes Méga spéciale).
 const List<String> albums = ['decouvertes', 'savants', 'vivant', 'ciel', 'matiere'];
 
 /// Poussière d'étoile donnée par un double, et prix pour fabriquer une carte nouvelle, selon la rareté (planche 154).
-const List<int> poussiereDoubleCarte = [1, 2, 4, 8, 15, 30, 60, 120, 250, 500];
+/// Les éléments ne se fabriquent pas : ils ne sortent que des pochettes.
+const List<int> poussiereDoubleCarte = [1, 2, 4, 8, 15, 30, 60, 120, 250, 500, 1000];
 const List<int> prixFabrication = [20, 40, 80, 160, 300, 600, 1200, 2400, 5000, 10000];
+
+/// Cartes Méga spéciale : une pochette sur 25 en contient une, et jamais plus de 40 pochettes sans
+/// (réglable). L'élément est pris parmi ceux qui manquent, les plus abondants sur Terre plus souvent.
+const double chanceMegaParPochette = 1 / 25;
+const int garantieMega = 40;
 
 /// Rythme des pochettes (planche 154, à confirmer par Maxime) : une toutes les 3 h, 4 au maximum en attente.
 const Duration intervallePochette = Duration(hours: 3);
 const int pochettesMaxEnAttente = 4;
 const int cartesParPochette = 5;
-const int tailleVitrine = 4;
+const int tailleVitrine = 4; // « Mes plus rares » : les 4 plus rares, choisies toutes seules
 
 /// Tire une rareté avec la courbe des 10 raretés (r = nombre entre 0 et 1).
 int rareteTiree(double r) {
@@ -58,15 +73,35 @@ class CarteCollection {
   String get id => d['q'] as String? ?? '';
   int get numero => (d['n'] as num?)?.toInt() ?? 0;
 
-  /// Nom dans la langue : français si on l'a, sinon anglais, sinon nom scientifique.
+  /// Nom dans la langue : celui lu en ligne pour cette langue (traduireCartes), sinon français ou anglais,
+  /// sinon nom scientifique.
   String nom(String langue) {
+    final lu = (d['ln'] as Map?)?[langue] as String?;
+    if (lu != null && lu.isNotEmpty) return _majuscule(lu);
     final fr = d['fr'] as String?, en = d['en'] as String?, sc = d['sc'] as String?;
     final n = langue == 'fr' ? (fr ?? en ?? sc) : (en ?? fr ?? sc);
     return (n == null || n.isEmpty) ? (sc ?? id) : _majuscule(n);
   }
 
   String? get nomScientifique => d['sc'] as String?;
-  String? description(String langue) => (langue == 'fr' ? (d['d'] ?? d['de']) : (d['de'] ?? d['d'])) as String?;
+  String? description(String langue) =>
+      ((d['ld'] as Map?)?[langue] ?? (langue == 'fr' ? (d['d'] ?? d['de']) : (d['de'] ?? d['d']))) as String?;
+
+  /// Garde le nom et la description lus en ligne dans une langue (gardés avec la carte dans la collection).
+  void retenirLangue(String langue, {String? nom, String? description}) {
+    if (nom != null && nom.isNotEmpty) d['ln'] = {...?(d['ln'] as Map?), langue: nom};
+    if (description != null && description.isNotEmpty) d['ld'] = {...?(d['ld'] as Map?), langue: description};
+  }
+
+  /// Le nom et la description de cette langue ont-ils déjà été demandés en ligne ?
+  bool connaitLangue(String langue) => (d['lq'] as List?)?.contains(langue) == true;
+  void marquerLangue(String langue) => d['lq'] = [...?(d['lq'] as List?), langue];
+
+  /// Identifiant Wikidata (Q…) : celui de la carte, ou celui retenu pour une carte d'élément (« el:79 »).
+  String? get wikidataId => id.startsWith('Q') ? id : d['qid'] as String?;
+
+  /// Élément chimique : numéro atomique (cartes Méga spéciale), sinon null.
+  int? get z => (d['z'] as num?)?.toInt();
 
   /// Adresse de l'image (Commons en 640 px de large, ou photo iNaturalist), ou null.
   String? get image {
@@ -86,7 +121,6 @@ class CarteCollection {
   int? get anneeFin => (d['y2'] as num?)?.toInt();
   int? get lecturesParAn => (d['lu'] as num?)?.toInt();
   int? get observations => (d['obs'] as num?)?.toInt();
-  int get grandesWikipedias => (d['gw'] as num?)?.toInt() ?? 0;
   String? get groupe => d['g'] as String?; // vivant : Aves, Mammalia, Plantae…
   String? get personneOuType => (d['p'] ?? d['t']) as String?;
   bool get disparue => d['ext'] == true;
@@ -116,7 +150,6 @@ class Ouverture {
 
 class Collection {
   final Map<String, Possedee> cartes = {};
-  final List<String> vitrine = [];
   int poussiere = 0;
 
   /// Petites choses en plus gardées avec la collection (jour de la pochette bonus…).
@@ -128,6 +161,39 @@ class Collection {
   int pochettesOuvertes = 0;
 
   int get total => cartes.length;
+
+  /// Numéros atomiques des éléments gagnés (cartes Méga spéciale).
+  Set<int> get elementsGagnes => {for (final p in cartes.values) if (p.carte.album == albumElements && p.carte.z != null) p.carte.z!};
+
+  /// Les cartes les plus rares (pour l'aperçu de l'onglet Jouer et « Mes plus rares »).
+  List<Possedee> plusRares([int n = tailleVitrine]) => (cartes.values.toList()
+        ..sort((a, b) => b.carte.rarete != a.carte.rarete ? b.carte.rarete.compareTo(a.carte.rarete) : a.carte.numero.compareTo(b.carte.numero)))
+      .take(n)
+      .toList();
+
+  /// Une pochette contient-elle une carte Méga spéciale ? (r = nombre entre 0 et 1). Tient le compte des
+  /// pochettes ouvertes sans en avoir eu, pour la garantie.
+  bool megaDansPochette(double r) {
+    final sans = (extra['sm'] as num?)?.toInt() ?? 0;
+    final oui = r < chanceMegaParPochette || sans + 1 >= garantieMega;
+    extra['sm'] = oui ? 0 : sans + 1;
+    return oui;
+  }
+
+  /// Choisit l'élément d'une carte Méga spéciale : parmi ceux qui manquent, au hasard pondéré par [poids]
+  /// (118 poids, dans l'ordre des numéros atomiques) ; quand tout est gagné, n'importe lequel (un double).
+  int choisirElement(double r, List<int> poids) {
+    final gagnes = elementsGagnes;
+    final candidats = [for (var z = 1; z <= 118; z++) if (!gagnes.contains(z)) z];
+    if (candidats.isEmpty) return 1 + (r * 118).floor().clamp(0, 117);
+    final total = candidats.fold<int>(0, (s, z) => s + poids[z - 1]);
+    var t = r * total;
+    for (final z in candidats) {
+      t -= poids[z - 1];
+      if (t < 0) return z;
+    }
+    return candidats.last;
+  }
   int combien(int rarete) => cartes.values.where((p) => p.carte.rarete == rarete).length;
   int dansAlbum(String album) => cartes.values.where((p) => p.carte.album == album).length;
 
@@ -202,7 +268,7 @@ class Collection {
     return p;
   }
 
-  bool peutFabriquer(int rarete) => poussiere >= prixFabrication[rarete];
+  bool peutFabriquer(int rarete) => rarete < prixFabrication.length && poussiere >= prixFabrication[rarete];
 
   /// Met une carte fabriquée dans la collection (la carte, nouvelle, est tirée par cartes_reseau.dart).
   bool fabriquer(CarteCollection c, DateTime maintenant) {
@@ -210,13 +276,6 @@ class Collection {
     poussiere -= prixFabrication[c.rarete];
     cartes[c.id] = Possedee(c, 1, maintenant.toIso8601String().substring(0, 16));
     return true;
-  }
-
-  void basculerVitrine(String id) {
-    if (vitrine.remove(id)) return;
-    if (!cartes.containsKey(id)) return;
-    if (vitrine.length >= tailleVitrine) vitrine.removeAt(0);
-    vitrine.add(id);
   }
 
   /// Cartes d'un album, les plus rares d'abord (puis les plus célèbres).
@@ -237,7 +296,6 @@ class Collection {
   String versTexte() => jsonEncode({
         'v': 1,
         'c': [for (final p in cartes.values) {...p.carte.versJson(), 'x': p.exemplaires, 't': p.depuis}],
-        'vi': vitrine,
         'po': poussiere,
         'pa': pochettesEnAttente,
         'da': derniereArrivee?.toIso8601String(),
@@ -255,7 +313,6 @@ class Collection {
         final c = CarteCollection.depuisJson(m);
         col.cartes[c.id] = Possedee(c, (m['x'] as num?)?.toInt() ?? 1, m['t'] as String? ?? '');
       }
-      col.vitrine.addAll([for (final v in (j['vi'] as List? ?? const [])) v as String]);
       col.poussiere = (j['po'] as num?)?.toInt() ?? 0;
       col.pochettesEnAttente = (j['pa'] as num?)?.toInt() ?? 1;
       final da = j['da'] as String?;

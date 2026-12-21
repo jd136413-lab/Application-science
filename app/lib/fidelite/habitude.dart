@@ -1,37 +1,26 @@
-// Mémoire de la partie « habitude » de la fidélisation (19/12/2026) : série, tableau périodique.
+// Mémoire de la partie « habitude » de la fidélisation (19/12/2026) : la série de jours.
 // Tout est gardé sur le téléphone (clé 'fidelite_habitude' de shared_preferences).
-// (« Les 3 du jour » ont été retirées le 20/12 à la demande de Maxime.)
-//
-// Écoute le journal de fidélité : chaque fiche lue, jeu du jour, partie de vocabulaire ou partage fait
-// avancer les défis du tableau périodique (version 3 « pochettes », 20/12) ; les pochettes gagnées et les
-// paliers de série sont fêtés sobrement (un petit bandeau en haut de l'écran, qui s'efface tout seul).
+// (« Les 3 du jour » retirées le 20/12 ; le 21/12, à la demande de Maxime, le tableau périodique n'a plus de
+// pochettes, défis ni poussière à lui : ses éléments se gagnent en cartes « Méga spéciale » des cartes à
+// collectionner, voir cartes/.) Les paliers de série sont fêtés sobrement (un petit bandeau en haut de l'écran).
 
 import 'dart:async';
 import 'dart:convert';
-import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../etat.dart';
 import '../langues.dart';
-import '../modele.dart';
 import '../navigation.dart';
 import '../reglages.dart';
 import '../widgets.dart';
 import 'elements.dart';
-import 'jeux/mots_logique.dart';
 import 'journal.dart';
 import 'nova.dart';
-import 'pochettes_ui.dart';
-import 'raretes.dart';
 import 'serie.dart';
-import 'tableau_periodique.dart';
 
 class Habitude extends ChangeNotifier {
   static const _cle = 'fidelite_habitude';
-
-  final Tableau tableau = Tableau();
 
   /// Plus longue série (gardée même quand le journal oublie les très vieux jours).
   int record = 0;
@@ -42,7 +31,7 @@ class Habitude extends ChangeNotifier {
   bool _charge = false;
   bool get charge => _charge;
   Future<void>? _chargement;
-  (String, Avancee?, String?)? _dernierVu;
+  (String, Object?, String?)? _dernierVu;
 
   /// Ouvre la mémoire (une seule fois ; peut être appelé de partout).
   Future<void> charger() => _chargement ??= _charger();
@@ -55,19 +44,13 @@ class Habitude extends ChangeNotifier {
         final j = jsonDecode(brut) as Map<String, dynamic>;
         record = (j['record'] as num?)?.toInt() ?? 0;
         paliersFetes.addAll([for (final x in (j['paliers'] as List? ?? const [])) x.toString()]);
-        if (j['tableau'] is Map) tableau.depuisJson(Map<String, dynamic>.from(j['tableau'] as Map));
       }
     } catch (_) {
       // Mémoire illisible : on repart de zéro plutôt que de bloquer l'appli.
     }
     if (!journal.charge) await journal.charger();
-    final jour = cleJour(journal.maintenant());
-    // Première fois : pochette de bienvenue, les fiches déjà lues comptent (sans célébration).
-    tableau.amorcer(etat.lues.length, jour);
-    tableau.semaine(jour);
     final s = serieActuelle(recordGarde: record);
     record = s.record;
-    _jours(jour);
     _dernierVu = journal.derniere;
     journal.addListener(_surJournal);
     _charge = true;
@@ -83,39 +66,10 @@ class Habitude extends ChangeNotifier {
           jsonEncode({
             'record': record,
             'paliers': paliersFetes.toList(),
-            'tableau': tableau.versJson(),
           }));
     } catch (_) {}
   }
 
-
-  /// Jours actifs, record et semaines complètes → tableau.
-  Gain _jours(String jour) {
-    final actifs = journal.joursAvec(actionsActives);
-    final parSemaine = <String, int>{};
-    for (final j in actifs) {
-      final l = lundiDe(j);
-      parSemaine[l] = (parSemaine[l] ?? 0) + 1;
-    }
-    return tableau.jours(actifs.length, record, parSemaine.values.where((n) => n >= 5).length, jour);
-  }
-
-  /// Pochette de la semaine et nouveaux défis du lundi (à l'ouverture du tableau ou de l'onglet Jouer).
-  void verifierSemaine() {
-    if (!_charge) return;
-    final g = tableau.semaine(cleJour(journal.maintenant()));
-    if (!g.vide) {
-      sauver();
-      notifyListeners();
-    }
-  }
-
-  /// Après une ouverture de pochette ou une fabrication : sauvegarde, et fête les paliers gagnés au passage.
-  void apresTableau(Gain g) {
-    sauver();
-    notifyListeners();
-    if (g.pochettes.isNotEmpty) _celebrerPochettes(g);
-  }
 
   /// Série actuelle (avec le record gardé).
   EtatSerie get serie => serieActuelle(recordGarde: record);
@@ -128,73 +82,22 @@ class Habitude extends ChangeNotifier {
     scheduleMicrotask(() => _traiter(d));
   }
 
-  /// Dernier gain (pochettes, défis) et l'action qui l'a donné ('jeu_chiffre', 'quiz_jour', 'vocabulaire',
-  /// 'lecture', 'partage') : affiché discrètement sous les jeux. Pas gardé après la fermeture.
-  Gain? dernierGain;
-  String? actionDernierGain;
-
-  void _traiter((String, Avancee?, String?) d) {
-    final (action, a, detail) = d;
+  void _traiter((String, Object?, String?) d) {
     final jour = cleJour(journal.maintenant());
-    final sem = tableau.semaine(jour);
-    var g = Gain.rien;
-    switch (action) {
-      case 'lecture':
-        if (a != null) g = tableau.lecture(a.id, jour, etoiles: a.importance);
-      case 'jeu_chiffre':
-        g = tableau.jeuChiffre(int.tryParse(detail ?? '') ?? 0, jour);
-      case 'quiz_jour':
-        g = tableau.quiz(detail == 'juste', jour);
-      case 'vocabulaire':
-        g = tableau.vocabulaire(motsEnVrac.nombreMaitrises, jour);
-      case 'partage':
-        g = tableau.partage(jour);
-      default:
-        if (sem.vide) return;
-    }
-    // Série : record et paliers (et les grands défis de fidélité du tableau).
     final s = serieActuelle(recordGarde: record);
     record = s.record;
-    final gj = _jours(jour);
-    final tout = Gain([...sem.pochettes, ...g.pochettes, ...gj.pochettes], [...g.paliers, ...gj.paliers],
-        [...g.defisSemaine, ...gj.defisSemaine], g.poussiere + gj.poussiere);
-    if (action != 'lecture' || !tout.vide) {
-      dernierGain = tout;
-      actionDernierGain = action;
-    }
     final palier = s.palierDuJour;
     int? aFeter;
     if (palier != null && paliersFetes.add('$palier@$jour')) aFeter = palier;
     sauver();
     notifyListeners();
-    if (aFeter != null) {
-      _celebrerPalier(aFeter);
-    } else if (tout.pochettes.isNotEmpty) {
-      _celebrerPochettes(tout);
-    } else if (tout.defisSemaine.isNotEmpty) {
-      _bandeau(const IconePochette(taille: 40), tr('Défi de la semaine réussi'),
-          trv('+{n} poussières d’étoile', {'n': '${tout.poussiere}'}), 'tableau');
-    }
+    if (aFeter != null) _celebrerPalier(aFeter);
   }
 
   // ------------------------------------------------------------------ célébrations discrètes
 
-  /// Ouvre un écran par-dessus tout (écran « Mon parcours » ou tableau), depuis un bandeau.
+  /// Ouvre un écran par-dessus tout (écran « Mon parcours »), depuis un bandeau.
   static void Function(String quoi)? ouvrir;
-
-  void _celebrerPochettes(Gain g) {
-    final n = g.pochettes.length;
-    final p = g.pochettes.firstWhere((x) => x.type == TypePochette.labo,
-        orElse: () => g.pochettes.firstWhere((x) => x.type == TypePochette.rare, orElse: () => g.pochettes.first));
-    final titre = n > 1
-        ? tr('{n} nouvelles pochettes !', n: n)
-        : switch (p.type) {
-            TypePochette.labo => tr('Pochette Laboratoire !'),
-            TypePochette.rare => tr('Pochette rare !'),
-            TypePochette.normale => tr('Nouvelle pochette !'),
-          };
-    _bandeau(IconePochette(taille: 40, type: p.type), titre, texteOrigine(p), 'tableau');
-  }
 
   void _celebrerPalier(int palier) {
     _bandeau(const Nova(taille: 40, humeur: HumeurNova.fiere), tr('{n} jours d’affilée !', n: palier),
@@ -325,8 +228,7 @@ class _BandeauState extends State<_Bandeau> with SingleTickerProviderStateMixin 
   }
 }
 
-/// Petite case d'élément (bandeaux, listes) : pleine, de la couleur de sa famille chimique, si elle
-/// est gagnée ; en filigrane sinon. Les très rares, fugaces et artificiels ont un liseré de leur rareté.
+/// Petite case d'élément : pleine, de la couleur de sa famille chimique, si elle est gagnée ; en filigrane sinon.
 class CaseMini extends StatelessWidget {
   final ElementChimique element;
   final bool gagne;
@@ -337,8 +239,6 @@ class CaseMini extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = palette(context);
     final c = element.couleur;
-    final r = rareteDe(element.z);
-    final precieux = r.index >= Rarete.tresRare.index;
     final encre = gagne
         ? (categoriesClaires.contains(element.categorie) ? const Color(0xFF2A1A00) : Colors.white)
         : (estSombre(context) ? Color.lerp(c, Colors.white, 0.45)! : Color.lerp(c, Colors.black, 0.25)!).withValues(alpha: 0.75);
@@ -354,9 +254,7 @@ class CaseMini extends StatelessWidget {
                 colors: [Color.lerp(c, Colors.white, 0.2)!, c])
             : null,
         borderRadius: BorderRadius.circular(taille * 0.24),
-        border: precieux && gagne
-            ? Border.all(color: couleursRaretes[r]!, width: math.max(1.5, taille * 0.06))
-            : (gagne ? null : Border.all(color: p.bordure, width: 1.2)),
+        border: gagne ? null : Border.all(color: p.bordure, width: 1.2),
       ),
       alignment: Alignment.center,
       child: Text(element.symbole,
