@@ -275,6 +275,38 @@ def _meme_sujet(e: dict, art: dict) -> bool:
     return any(n in texte for n in noms)
 
 
+def _jumelle(futurs: list[dict], ligne: dict) -> dict | None:
+    """21/12 (suivi qualité) : « Fusées : Starship tente son 16e vol après une fuite » a été créée à côté de
+    « Starship : la plus grande fusée du monde repart en test » (même vol, même jour), et le contrôle des doublons
+    ne l'a pas vue. Garde-fou gratuit : même type, dates à un jour près et un nom propre du nouveau titre présent
+    dans le titre d'une carte existante = même événement."""
+    def norm(t):
+        return "".join(c for c in unicodedata.normalize("NFD", t or "") if unicodedata.category(c) != "Mn").lower()
+    try:
+        jour = date.fromisoformat(str(ligne.get("event_date"))[:10])
+    except ValueError:
+        return None
+    titre = (ligne.get("title") or "").split(" : ", 1)[-1]
+    noms = {norm(m)[:5] for m in re.findall(r"\b[A-ZÀ-Ý][\w\-]{3,}", titre)} - _NOMS_TRADUITS - _NOMS_COMMUNS
+    if not noms:
+        return None
+    for e in futurs:
+        try:
+            ecart = abs((date.fromisoformat(str(e.get("event_date"))[:10]) - jour).days)
+        except ValueError:
+            continue
+        # date au jour près des deux côtés : deux estimations « avant fin mars » ne disent pas le même jour
+        if ecart <= 1 and (e.get("precision") or "jour") == "jour" and (ligne.get("precision") or "jour") == "jour" \
+                and e.get("type") == ligne.get("type") and not e.get("advance_id") \
+                and any(n in norm(e.get("title")) for n in noms):
+            return e
+    return None
+
+
+# Noms trop courants pour désigner un seul événement (agences, entreprises aux nombreux lancements)
+_NOMS_COMMUNS = {"nasa", "space", "agenc", "europ", "fusee", "satel", "lance", "premi"}
+
+
 # Noms français dont l'anglais commence autrement (China, Japan, Sun, Moon…) : ne servent pas au contrôle
 _NOMS_TRADUITS = {"chine", "japon", "turqu", "solei", "lune", "terre", "allem", "hongr", "royau", "afriq", "ameri",
                   "inde", "espag", "itali", "austr", "coree", "suede", "corea"}
@@ -1142,6 +1174,12 @@ def passage_agent(db, client, modele_id: str, ajoutes: list[dict], log, sans_et_
                 **ch, "statut": "prevu", "verifie_le": datetime.now(timezone.utc).isoformat(),
             }
             if not ligne["title"]:
+                continue
+            jumelle = _jumelle(futurs, ligne)
+            if jumelle:
+                _ajouter_source(db, jumelle, art, log)
+                urls.add(art["url"])
+                log(f"  · À venir : « {ligne['title'][:60]} » pas ajouté (même événement que « {jumelle['title'][:50]} »)")
                 continue
             if not place_libre(futurs, fam, ligne["importance"]):
                 log(f"  · À venir : « {ligne['title'][:60]} » écarté (domaine déjà à 25 %)")
