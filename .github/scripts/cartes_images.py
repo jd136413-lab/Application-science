@@ -278,6 +278,7 @@ def etape_wikimedia(entree, sortie):
                     liees[q] = ['c:' + f, [sorte, q_de(l['x']), l.get('f') or None, l.get('e') or None]]
                     n += 1
         journal(f'  images liées « {sorte} » : {n}')
+    if ESSAI: ecrire(f'{sortie}/im_wiki.json', {'images': images, 'mol': mol, 'ciel': ciel, 'liees': liees, 'qids': {}})
     for d in (list(images.values()), [v[0] for v in ciel.values()], [v[0] for v in liees.values()]): verifier(d, 15)
     ecrire(f'{sortie}/im_wiki.json', {'images': images, 'mol': mol, 'ciel': ciel, 'liees': liees, 'qids': {k: v for k, v in qids.items() if v in ids['vivant']}})
     journal(f'Wikimedia : {len(images)} images, {len(mol)} molécules, {len(ciel)} photos du ciel, {len(liees)} images liées')
@@ -423,9 +424,11 @@ def etape_publier(entree, sortie, publie):
         album = os.path.basename(chemin).split('-')[0]
         for c in cartes:
             compte[album]['cartes'] += 1
-            for k in ('mol', 'im2', 'cr2', 'li'): c.pop(k, None)
+            if parente and (c.get('li') or [''])[0] in ('genre', 'famille'):      # espèces proches : recalculées plus bas
+                for k in ('im2', 'cr2', 'li'): c.pop(k, None)
             if c.get('img'):
                 compte[album]['avant'] += 1
+                for k in ('mol', 'im2', 'cr2', 'li'): c.pop(k, None)
                 continue
             q = c.get('qid') or qids.get(c['q']) if album == 'vivant' else c['q']
             if c['q'] in inat: c['img'], c['cr'] = inat[c['q']]
@@ -434,6 +437,8 @@ def etape_publier(entree, sortie, publie):
             elif q in mol: c['mol'] = mol[q]
             elif q in ciel: c['img'], c['cr'] = ciel[q]
             elif q in liees: c['im2'], c['li'] = liees[q]
+            if c.get('img'):
+                for k in ('mol', 'im2', 'cr2', 'li'): c.pop(k, None)
         tout.append((chemin, album, cartes))
     # espèces proches : la plus lue du même genre qui a une vraie photo, sinon de la même famille
     vedette = {}
@@ -446,7 +451,7 @@ def etape_publier(entree, sortie, publie):
                 if cle[2] and (cle not in vedette or (c.get('lu') or 0) > (vedette[cle].get('lu') or 0)): vedette[cle] = c
     for chemin, album, cartes in tout:
         for c in cartes:
-            if album == 'vivant' and not c.get('img'):
+            if parente and album == 'vivant' and not c.get('img'):
                 g, f = parente.get(c['q'], [None, None])
                 for sorte, nom in (('genre', g or (c.get('sc') or '').split(' ')[0]), ('famille', f)):
                     v = vedette.get((c.get('g'), sorte, nom)) if nom else None
