@@ -1,0 +1,56 @@
+# Fabrique les cartes à collectionner (1 million) à partir de Wikidata et d'iNaturalist. Gratuit, sans IA.
+# Claude la lance en poussant une branche « cartes/… » (« cartes/essai… » = petit essai).
+# Les cartes sont publiées dans la Release « cartes » (morceaux de 2 000 cartes + index.json), lue par l'appli.
+name: Fabriquer les cartes
+
+on:
+  push:
+    branches: ["cartes/**"]
+  workflow_dispatch:
+  schedule:
+    - cron: "17 2 3 * *"   # le 3 de chaque mois, 3 h 17 à Paris
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cartes
+
+env:
+  ESSAI: ${{ contains(github.ref_name, 'essai') && '1' || '0' }}
+
+jobs:
+  wikidata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 .github/scripts/cartes_robot.py wikidata sortie
+      - uses: actions/upload-artifact@v4
+        with: { name: wikidata, path: sortie, retention-days: 3 }
+  vivant:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 .github/scripts/cartes_robot.py vivant sortie
+      - uses: actions/upload-artifact@v4
+        with: { name: vivant, path: sortie, retention-days: 3 }
+  assembler:
+    needs: [wikidata, vivant]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with: { path: sortie, merge-multiple: true }
+      - run: python3 .github/scripts/cartes_robot.py assembler sortie publie/cartes
+      - name: Publier dans la Release « cartes${{ env.ESSAI == '1' && '-essai' || '' }} »
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: cartes${{ env.ESSAI == '1' && '-essai' || '' }}
+        run: |
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --prerelease --title "Cartes à collectionner ($TAG)" --notes "Fabriquées par le robot des cartes."
+          gh release edit "$TAG" --notes-file publie/stats.md
+          for a in $(gh release view "$TAG" --json assets -q '.assets[].name'); do gh release delete-asset "$TAG" "$a" -y; done
+          cd publie/cartes && ls | xargs -n 50 gh release upload "$TAG" --clobber
