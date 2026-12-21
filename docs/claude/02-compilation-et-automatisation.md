@@ -67,7 +67,6 @@ demande d'écrire « SUPPRIMER TOUTES LES FICHES »).
 | `GOOGLE_SERVICES_JSON` | app (Firebase) |
 | `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD` | signature de l'app (le fichier .p12 est gardé par Maxime) |
 | `ADMOB_APP_ID`, `ADMOB_ACCUEIL`, `ADMOB_LISTE`, `ADMOB_BANDEAU` | publicités |
-| `ADMOB_JEUX_BLOC`, `ADMOB_JEUX_BANDEAU` (facultatifs) | publicités de l'onglet Jouer ; absents : les blocs accueil et bandeau servent |
 | `SUIVI_TOKEN` | écriture dans le repo privé `novastem-suivi` (agent, sauvegarde) |
 | `GEMINI_API_KEY` | voix des vidéos (Gemini, banc d'essai) |
 | `ELEVENLABS_API_KEY`, `GOOGLE_TTS_API_KEY` | anciennes voix de la vidéo de la semaine |

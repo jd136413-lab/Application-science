@@ -48,7 +48,7 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
 
 - 21/12 (22h30), demandes de Maxime après la 1.0.88, codées [skip ci], **pas encore compilées** (attendre « compile ») :
   écran **« Toutes les cartes »** (le million, triable et filtrable), « Voir ma collection » réparé, **pubs dans Jouer**,
-  infos des fiches alignées en colonnes (maquette A/B/C envoyée, B conseillé et codé, son choix est attendu),
+  infos des fiches alignées en colonnes (B choisi par Maxime),
   **vocabulaire plus difficile** (6 mots proches, domaine caché, mot à écrire). Détail : 08-fidelisation.md.
 - 21/12 (21h45) : « compile » : cartes **Supernova** (118 éléments), infos choisies sur chaque fiche, « À savoir », « En bref »
   complet, ancien système du tableau retiré, fusionnés sur main (`4e25f28`) → **version 1.0.88 envoyée en test interne

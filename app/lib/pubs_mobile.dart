@@ -204,9 +204,9 @@ class _Reserve {
         return test ? _testBandeau : idPubBandeau;
       case FormatPub.jeuxBloc:
       case FormatPub.jeuxPetit:
-        return test ? _testBandeau : idPubJeuxBloc;
+        return test ? _testBandeau : idPubAccueil;
       case FormatPub.jeuxBandeau:
-        return test ? _testBandeau : idPubJeuxBandeau;
+        return test ? _testBandeau : idPubBandeau;
     }
   }
 
