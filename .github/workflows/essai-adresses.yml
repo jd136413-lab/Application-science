@@ -7,4 +7,4 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v5
-      - run: pip install -q mocpy astropy && python3 .github/scripts/sonde.py
+      - run: pip install -q playwright && playwright install chromium >/dev/null && python3 .github/scripts/visite.py
