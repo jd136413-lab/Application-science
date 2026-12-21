@@ -65,7 +65,7 @@ ALBUMS_WD = {
                  wd:Q82594 wd:Q18805 wd:Q2374149 wd:Q350979 wd:Q11900058 wd:Q105186 wd:Q2732142 wd:Q2310145 } }
   UNION { VALUES ?o { wd:Q901 wd:Q1650915 } }
   FILTER(?o NOT IN (wd:Q37226, wd:Q1622272, wd:Q3400985, wd:Q974144, wd:Q1231865, wd:Q16533, wd:Q82955))
-  ?i wikibase:sitelinks ?s . FILTER(?s >= 3)
+  ?i wikibase:sitelinks ?s . FILTER(?s >= 2)
   OPTIONAL { ?i wdt:P569 ?b } OPTIONAL { ?i wdt:P570 ?m }
   OPTIONAL { ?o rdfs:label ?ol . FILTER(LANG(?ol) = "fr") }'''),
     'ciel': ('(MIN(?d) AS ?date) (SAMPLE(?xl) AS ?par) (SAMPLE(?tl) AS ?type) (SAMPLE(?col) AS ?constellation)', '''
@@ -84,7 +84,7 @@ ALBUMS_WD = {
   ''' + DECOUVREUR + '''
   OPTIONAL { ?i wdt:P31 ?t . ?t rdfs:label ?tl . FILTER(LANG(?tl) = "fr") }'''),
 }
-ESPECES_WD = '''SELECT ?inat (MAX(?s) AS ?n) (MAX(?g0) AS ?g) (MIN(?y) AS ?annee) (SAMPLE(?al) AS ?auteur) (SAMPLE(?im) AS ?img) (SAMPLE(?tf) AS ?wfr) (SAMPLE(?te) AS ?wen) WHERE {
+ESPECES_WD = '''SELECT ?inat (SAMPLE(?i) AS ?qid) (MAX(?s) AS ?n) (MAX(?g0) AS ?g) (MIN(?y) AS ?annee) (SAMPLE(?al) AS ?auteur) (SAMPLE(?im) AS ?img) (SAMPLE(?tf) AS ?wfr) (SAMPLE(?te) AS ?wen) WHERE {
   ?i wdt:P3151 ?inat ; wikibase:sitelinks ?s .
   OPTIONAL { ?i wdt:P574 ?y }
   OPTIONAL { ?i wdt:P405 ?a . ?a rdfs:label ?al . FILTER(LANG(?al) = "en") }
@@ -181,7 +181,6 @@ def etape_vivant(sortie):
                 ph = t.get('default_photo') or {}
                 lic = (ph.get('license_code') or '').lower()
                 obs = t.get('observations_count') or 0
-                if obs == 0 and not ph: continue
                 c = {'inat': t['id'], 'sc': t.get('name'), 'fr': t.get('preferred_common_name') or '', 'obs': obs,
                      'g': t.get('iconic_taxon_name') or '', 'ext': bool(t.get('extinct'))}
                 wu = t.get('wikipedia_url') or ''
@@ -207,6 +206,40 @@ def lire(chemin):
 
 def nettoyer(c):
     return {k: v for k, v in c.items() if v not in ('', None, [], {}, False)}
+
+
+QRANK = 'https://qrank.toolforge.org/download/qrank.csv.gz'
+
+
+def lire_qrank(voulus):
+    """QRank (domaine public) : nombre de lectures de pages Wikipédia/Wikimedia sur un an, pour chaque élément Wikidata.
+    C'est la mesure de célébrité : beaucoup lu = célèbre = rare. Renvoie {Q-id: lectures} pour les Q-id voulus."""
+    t = time.time()
+    try:
+        brut = get(QRANK, 'application/gzip', delai=60)
+    except SystemExit:
+        journal('QRank indisponible : on garde la célébrité « grandes Wikipédias »')
+        return {}
+    res = {}
+    for ligne in io.TextIOWrapper(gzip.GzipFile(fileobj=io.BytesIO(brut)), encoding='utf-8'):
+        q, _, v = ligne.strip().partition(',')
+        if q in voulus:
+            try: res[q] = int(v)
+            except ValueError: pass
+    journal(f'QRank : {len(res)} cartes trouvées sur {len(voulus)} en {time.time() - t:.0f} s')
+    return res
+
+
+def celebrite(c, lectures):
+    """Score de célébrité commun à tous les albums (plus grand = plus célèbre = plus rare)."""
+    if lectures:
+        lu = lectures.get(c.get('qid') or c['q'], 0)
+        # une espèce sans lectures connues : une observation iNaturalist compte comme une lecture
+        if c['q'].startswith('inat:'): lu = max(lu, c.get('obs') or 0)
+        return math.log10(lu + 1) * 1000 + c.get('gw', 0)
+    s = c.get('gw', 0) * 1000 + min(c.get('wk', 0), 999)
+    if c['q'].startswith('inat:') and not c.get('gw'): s += math.log10((c.get('obs') or 0) + 1) * 60
+    return s
 
 
 def etape_assembler(sortie, publie):
@@ -247,12 +280,15 @@ def etape_assembler(sortie, publie):
         s = int(float(w.get('n') or 0))
         c = {'q': 'inat:%d' % e['inat'], 'fr': e.get('fr'), 'sc': e.get('sc'), 'img': img, 'cr': cr, 'wf': w.get('wfr'), 'we': w.get('wen') or e.get('we'),
              'y': an(w.get('annee')), 'p': w.get('auteur'), 'g': e.get('g'), 'obs': e.get('obs'), 'ext': e.get('ext'),
-             'gw': int(float(w.get('g') or 0)), 'wk': s}
+             'gw': int(float(w.get('g') or 0)), 'wk': s, 'qid': (w.get('qid') or '').rsplit('/', 1)[-1]}
         # une espèce très observée sans lien Wikidata garde quand même de la célébrité (≈ 0,3 grande Wikipédia pour 200 000 observations)
         c['score'] = c['gw'] * 1000 + min(s, 999) * 0.5 + math.log10((e.get('obs') or 0) + 1) * 60
         especes.append(c)
-    # le plus d'images possible : d'abord les espèces avec une photo libre, puis par célébrité
+    # le plus d'images possible : d'abord les espèces avec une photo libre, puis par célébrité ;
+    # les espèces jamais observées et sans photo ne servent qu'en dernier, pour compléter le million
     especes.sort(key=lambda c: (not c['img'], -c['score']))
+    obscures = [c for c in especes if not c['img'] and not c.get('obs')]
+    especes = [c for c in especes if c['img'] or c.get('obs')]
     reste = 1000000 - sum(len(v) for v in albums.values())
     albums['vivant'] = especes[:max(0, reste)] if not ESSAI else especes[:5000]
     journal(f'vivant : {len(especes)} candidates, {len(albums["vivant"])} gardées')
@@ -263,6 +299,16 @@ def etape_assembler(sortie, publie):
         albums[album] += ajout
         manque -= len(ajout)
         if ajout: journal(f'{album} : {len(ajout)} cartes en plus pour arriver au million')
+    if manque > 0:
+        albums['vivant'] += obscures[:manque]
+        journal(f'vivant : {len(obscures[:manque])} espèces rarement vues en plus pour arriver au million')
+    # célébrité réelle : lectures Wikipédia sur un an (QRank)
+    lectures = {} if ESSAI else lire_qrank({c.get('qid') or c['q'] for v in albums.values() for c in v})
+    for v in albums.values():
+        for c in v:
+            c['score'] = celebrite(c, lectures)
+            lu = lectures.get(c.get('qid') or c['q'])
+            if lu: c['lu'] = lu                         # lectures par an, affichable sur la carte
     # 3. Raretés : dans chaque album, les plus célèbres sont les plus rares, avec la courbe des 10 raretés
     total = sum(len(v) for v in albums.values())
     index = {'version': time.strftime('%Y-%m-%d'), 'total': total, 'raretes': RARETES, 'albums': {}}
@@ -289,7 +335,7 @@ def etape_assembler(sortie, publie):
             index['albums'][album][str(r)] = {'cartes': len(liste), 'morceaux': len(parts)}
             for k, part in enumerate(parts):
                 with gzip.open(f'{publie}/{album}-{r}-{k}.json.gz', 'wt', encoding='utf-8') as f:
-                    json.dump([nettoyer({kk: vv for kk, vv in c.items() if kk != 'score'}) for c in part], f, ensure_ascii=False, separators=(',', ':'))
+                    json.dump([nettoyer({kk: vv for kk, vv in c.items() if kk not in ('score', 'qid')}) for c in part], f, ensure_ascii=False, separators=(',', ':'))
         avec_img = sum(1 for c in cartes if c.get('img'))
         avec_wiki = sum(1 for c in cartes if c.get('wf') or c.get('we'))
         stats.append(f'| {album} | {n:,} | {avec_img / max(n, 1):.0%} | {avec_wiki / max(n, 1):.0%} |'.replace(',', ' '))
