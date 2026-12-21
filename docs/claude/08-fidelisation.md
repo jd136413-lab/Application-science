@@ -463,3 +463,23 @@ S1 à S5, E1 E2 E3 E4 E6, C1 C2 C3 C4 C7 C8 C11, M1 à M5, D1 à D5 (« ça dép
   taux de remplissage sont dans les notes de la Release « cartes ». Population : sans doute peu de cartes (surtout
   des espèces célèbres ou menacées), affichée seulement quand elle est connue.
 - Compilé le 21/12 vers 21 h 45 : version 1.0.88 en test interne (`4e25f28`). Captures : /mnt/project-files/fidelisation/infos-cartes-21-12/.
+
+## Catalogue, pubs dans Jouer, vocabulaire plus difficile (21/12, 22 h 30, pas encore compilé)
+
+- **« Toutes les cartes »** (`cartes/catalogue.dart` : ordre et position des cartes calculés depuis l'index, sans rien
+  télécharger ; `cartes/ecran_catalogue.dart` : écran). Ouvert depuis Collection et depuis chaque album. Filtres catégorie
+  et rareté, « Rares d'abord / Communes d'abord », seulement mes cartes. Un morceau (2 000 cartes, ≈ 70 Ko) est lu quand on
+  arrive dessus. Carte manquante : pâle, fiche lisible avec « Pas encore dans ta collection ».
+- **« Voir ma collection »** après une pochette : ne faisait que fermer l'écran, donc revenait à Jouer. Ouvre maintenant
+  Collection, et le bouton est là même s'il reste des pochettes.
+- Piège évité : `whenComplete(() => map.remove(cle))` rend le Future retiré et s'attend lui-même sans fin ; mettre des accolades.
+- **Pubs dans Jouer** : bloc (250 px au plus) entre Vocabulaire et Ta collection, bloc en bas de Collection, petit bloc à la fin
+  des résultats des 3 jeux, bandeau en bas des fiches de cartes. Jamais pendant une question ni pendant l'ouverture d'une
+  pochette (règles AdMob : pas à côté des boutons d'un jeu). Secrets facultatifs `ADMOB_JEUX_BLOC` / `ADMOB_JEUX_BANDEAU`.
+- **Infos des fiches** : `TableInfos` (ecrans_cartes.dart), titres à gauche, valeurs sur une même colonne (maquette B).
+- **Mots en vrac plus difficile** (`mots_logique.dart`) : 3 sortes de questions à tour de rôle (définition → 6 mots ; mot →
+  4 définitions ; **écrire le mot**, 1re lettre et longueur données). `ressemblance` choisit les mauvaises réponses les plus
+  proches, aussi parmi les mots de toutes les fiches du fil. Domaine montré après la réponse. Mots de la même famille cachés
+  dans la définition. Un mot su 2 fois doit être écrit pour devenir maîtrisé ; petites fautes de frappe acceptées. Une partie
+  par jour et 1 question pour 10 mots : inchangé.
+- Tests : `cartes_catalogue_test.dart`, `mots_en_vrac_test.dart`. Captures : /mnt/project-files/fidelisation/jouer-21-12-soir/.

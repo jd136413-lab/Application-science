@@ -1124,10 +1124,12 @@ class _EcranOuvertureCartesState extends State<EcranOuvertureCartes> {
                   Text(tr('Touche une carte pour lire sa fiche.'),
                       textAlign: TextAlign.center, style: police(policeTexte, taille: 13, couleur: p.texteDiscret)),
                   const SizedBox(height: 18),
-                  if (reste > 0)
-                    BoutonJeu(texte: tr('Pochette suivante ({n})', n: reste), icone: Icons.redeem_rounded, onPressed: _suivante)
-                  else
-                    BoutonJeu(texte: tr('Voir ma collection'), icone: Icons.grid_view_rounded, onPressed: _voirCollection),
+                  if (reste > 0) ...[
+                    BoutonJeu(texte: tr('Pochette suivante ({n})', n: reste), icone: Icons.redeem_rounded, onPressed: _suivante),
+                    const SizedBox(height: 10),
+                  ],
+                  BoutonJeu(
+                      texte: tr('Voir ma collection'), icone: Icons.grid_view_rounded, contour: reste > 0, onPressed: _voirCollection),
                 ],
               ],
             ]);
