@@ -40,7 +40,6 @@ class VisuelCarte extends StatefulWidget {
   final double largeur;
   final String? badge;
   final Color? couleurBadge;
-  final int? exemplaires;
   final bool vignette; // petite image (grandes grilles)
   final bool marge;
   final bool reflets; // faux : carte pas encore gagnée, sans lumière
@@ -53,7 +52,6 @@ class VisuelCarte extends StatefulWidget {
       required this.largeur,
       this.badge,
       this.couleurBadge,
-      this.exemplaires,
       this.vignette = false,
       this.marge = true,
       this.reflets = true,
@@ -70,7 +68,7 @@ class _VisuelCarteState extends State<VisuelCarte> {
 
   @override
   Widget build(BuildContext context) {
-    final VisuelCarte(:carte, :largeur, :badge, :couleurBadge, :exemplaires, :vignette, :marge, :reflets, :inclinaison, :temps) = widget;
+    final VisuelCarte(:carte, :largeur, :badge, :couleurBadge, :vignette, :marge, :reflets, :inclinaison, :temps) = widget;
     final r = carte.rarete;
     final cr = couleurRarete(r);
     final L = largeur, h = hauteurCarte(largeur);
@@ -118,16 +116,6 @@ class _VisuelCarteState extends State<VisuelCarte> {
             child: RepaintBoundary(child: avecReflets),
           ),
         ),
-        if ((exemplaires ?? 0) > 1)
-          Positioned(
-            left: 5 + cadre + 3,
-            top: 5 + cadre + 3,
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
-              decoration: BoxDecoration(color: Colors.black.withValues(alpha: .6), borderRadius: BorderRadius.circular(6)),
-              child: Text('×$exemplaires', style: police(policeTexte, taille: 10, graisse: FontWeight.w800, couleur: Colors.white)),
-            ),
-          ),
         if (badge != null)
           Positioned(
             right: 0,

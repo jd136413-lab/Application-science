@@ -8,6 +8,8 @@ import 'package:novum/fidelite/journal.dart';
 import 'package:novum/fidelite/production.dart';
 import 'package:novum/fidelite/raretes.dart';
 import 'package:novum/fidelite/serie.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:novum/fidelite/cartes/etat_cartes.dart';
 
 Set<String> jours(DateTime fin, List<int> ilYA) => {for (final n in ilYA) cleJour(DateTime(fin.year, fin.month, fin.day - n))};
 
@@ -137,5 +139,20 @@ void main() {
       expect(texteProduction(elements.firstWhere((e) => e.symbole == 'Nd')).cube, isFalse);
       expect(texteProduction(elements.firstWhere((e) => e.symbole == 'Og')).valeur, anyOf('Quelques atomes', 'A few atoms'));
     });
+  });
+
+  test('pochettes bonus par jour selon la série : 1 dès 3 jours, 5 dès 365', () {
+    expect([for (final n in [0, 2, 3, 6, 7, 29, 30, 99, 100, 364, 365, 800]) pochettesPourSerie(n)], [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5]);
+  });
+
+  test('pochettes de série : données une seule fois par jour actif', () async {
+    SharedPreferences.setMockInitialValues({});
+    final e = EtatCartes();
+    await e.charger();
+    expect(await e.bonusSerie(const EtatSerie(serie: 8)), 0); // aujourd'hui ne compte pas encore
+    expect(await e.bonusSerie(const EtatSerie(serie: 8, aujourdhuiActif: true)), 2);
+    expect(await e.bonusSerie(const EtatSerie(serie: 8, aujourdhuiActif: true)), 0);
+    expect(e.col.pochettesBonus, 2);
+    e.dispose();
   });
 }

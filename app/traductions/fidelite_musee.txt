@@ -1,0 +1,881 @@
+@ Mes cartes
+en My cards
+es Mis cartas
+pt Minhas cartas
+de Meine Karten
+it Le mie carte
+nl Mijn kaarten
+pl Moje karty
+ru Мои карточки
+uk Мої картки
+tr Kartlarım
+ar بطاقاتي
+hi मेरे कार्ड
+bn আমার কার্ড
+ur میرے کارڈ
+zh 我的卡片
+ja マイカード
+ko 내 카드
+id Kartuku
+vi Thẻ của tôi
+
+@ Mon musée
+en My museum
+es Mi museo
+pt Meu museu
+de Mein Museum
+it Il mio museo
+nl Mijn museum
+pl Moje muzeum
+ru Мой музей
+uk Мій музей
+tr Müzem
+ar متحفي
+hi मेरा संग्रहालय
+bn আমার জাদুঘর
+ur میرا عجائب گھر
+zh 我的博物馆
+ja マイ博物館
+ko 내 박물관
+id Museumku
+vi Bảo tàng của tôi
+
+@ Salle {n}
+en Room {n}
+es Sala {n}
+pt Sala {n}
+de Saal {n}
+it Sala {n}
+nl Zaal {n}
+pl Sala {n}
+ru Зал {n}
+uk Зала {n}
+tr Salon {n}
+ar القاعة {n}
+hi कक्ष {n}
+bn কক্ষ {n}
+ur کمرہ {n}
+zh {n} 号展厅
+ja 展示室 {n}
+ko {n}번 전시실
+id Ruang {n}
+vi Phòng {n}
+
+@ Bonus +20 %
+en +20% bonus
+es Bonus +20 %
+pt Bônus +20%
+de Bonus +20 %
+it Bonus +20%
+nl Bonus +20%
+pl Bonus +20%
+ru Бонус +20 %
+uk Бонус +20 %
+tr Bonus +%20
+ar مكافأة +20%
+hi बोनस +20%
+bn বোনাস +২০%
+ur بونس +20%
+zh 奖励 +20%
+ja ボーナス +20%
+ko 보너스 +20%
+id Bonus +20%
+vi Thưởng +20%
+
+@ par jour
+en per day
+es al día
+pt por dia
+de pro Tag
+it al giorno
+nl per dag
+pl dziennie
+ru в день
+uk на день
+tr / gün
+ar يوميًا
+hi प्रति दिन
+bn প্রতিদিন
+ur روزانہ
+zh 每天
+ja / 日
+ko / 일
+id per hari
+vi mỗi ngày
+
+@ Poser une carte
+en Place a card
+es Colocar una carta
+pt Colocar uma carta
+de Karte aufhängen
+it Esponi una carta
+nl Kaart plaatsen
+pl Umieść kartę
+ru Поставить карточку
+uk Поставити картку
+tr Kart yerleştir
+ar ضع بطاقة
+hi कार्ड लगाओ
+bn কার্ড রাখো
+ur کارڈ لگاؤ
+zh 放一张卡片
+ja カードを飾る
+ko 카드 놓기
+id Pasang kartu
+vi Đặt một thẻ
+
+@ Expose une carte pour commencer
+en Display a card to start
+es Expón una carta para empezar
+pt Exponha uma carta para começar
+de Stelle eine Karte aus, um zu beginnen
+it Esponi una carta per iniziare
+nl Zet een kaart neer om te beginnen
+pl Wystaw kartę, aby zacząć
+ru Выстави карточку, чтобы начать
+uk Вистав картку, щоб почати
+tr Başlamak için bir kart sergile
+ar اعرض بطاقة لتبدأ
+hi शुरू करने के लिए एक कार्ड लगाओ
+bn শুরু করতে একটি কার্ড রাখো
+ur شروع کرنے کے لیے کارڈ لگاؤ
+zh 展出一张卡片即可开始
+ja カードを飾って始めよう
+ko 카드를 전시하면 시작돼요
+id Pajang satu kartu untuk mulai
+vi Trưng bày một thẻ để bắt đầu
+
+@ Réserve pleine
+en Store is full
+es Reserva llena
+pt Reserva cheia
+de Vorrat ist voll
+it Riserva piena
+nl Voorraad is vol
+pl Zapas pełny
+ru Запас полон
+uk Запас повний
+tr Depo dolu
+ar المخزن ممتلئ
+hi भंडार भर गया
+bn ভাণ্ডার ভরা
+ur ذخیرہ بھر گیا
+zh 储量已满
+ja 満タンです
+ko 가득 찼어요
+id Simpanan penuh
+vi Kho đã đầy
+
+@ Pleine dans {temps}
+en Full in {temps}
+es Llena en {temps}
+pt Cheia em {temps}
+de Voll in {temps}
+it Piena tra {temps}
+nl Vol over {temps}
+pl Pełny za {temps}
+ru Полон через {temps}
+uk Повний через {temps}
+tr {temps} sonra dolu
+ar يمتلئ خلال {temps}
+hi {temps} में भरेगा
+bn {temps} পরে ভরবে
+ur {temps} میں بھرے گا
+zh {temps} 后装满
+ja {temps} で満タン
+ko {temps} 후 가득 참
+id Penuh dalam {temps}
+vi Đầy sau {temps}
+
+@ Récolter {n}
+en Collect {n}
+es Recoger {n}
+pt Coletar {n}
+de {n} einsammeln
+it Raccogli {n}
+nl {n} oogsten
+pl Zbierz {n}
+ru Собрать {n}
+uk Зібрати {n}
+tr {n} topla
+ar اجمع {n}
+hi {n} बटोरो
+bn {n} সংগ্রহ
+ur {n} جمع کرو
+zh 收取 {n}
+ja {n} 回収
+ko {n} 받기
+id Ambil {n}
+vi Thu {n}
+
+@ Récolter
+en Collect
+es Recoger
+pt Coletar
+de Einsammeln
+it Raccogli
+nl Oogsten
+pl Zbierz
+ru Собрать
+uk Зібрати
+tr Topla
+ar اجمع
+hi बटोरो
+bn সংগ্রহ
+ur جمع کرو
+zh 收取
+ja 回収
+ko 받기
+id Ambil
+vi Thu
+
+@ Expose tes cartes : elles rapportent de la poussière
+en Display your cards: they earn dust
+es Expón tus cartas: te dan polvo
+pt Exponha suas cartas: elas rendem poeira
+de Stelle deine Karten aus: Sie bringen Staub
+it Esponi le tue carte: danno polvere
+nl Stel je kaarten tentoon: ze leveren stof op
+pl Wystaw karty: przynoszą pył
+ru Выставь карточки: они приносят пыль
+uk Вистав картки: вони дають пил
+tr Kartlarını sergile: toz kazandırırlar
+ar اعرض بطاقاتك: تمنحك غبارًا
+hi अपने कार्ड सजाओ: वे धूल देते हैं
+bn তোমার কার্ড সাজাও: তারা ধুলো দেয়
+ur اپنے کارڈ سجاؤ: وہ دھول دیتے ہیں
+zh 展出你的卡片，它们会带来星尘
+ja カードを飾ると星くずがもらえる
+ko 카드를 전시하면 별가루가 생겨요
+id Pajang kartumu: menghasilkan debu
+vi Trưng bày thẻ để nhận bụi sao
+
+@ Ton musée est déjà au mieux.
+en Your museum is already at its best.
+es Tu museo ya está al máximo.
+pt Seu museu já está no máximo.
+de Dein Museum ist schon optimal.
+it Il tuo museo è già al massimo.
+nl Je museum is al op zijn best.
+pl Twoje muzeum jest już najlepsze.
+ru Твой музей уже лучший из возможных.
+uk Твій музей уже найкращий.
+tr Müzen zaten en iyi hâlinde.
+ar متحفك في أفضل حال بالفعل.
+hi तुम्हारा संग्रहालय पहले से सबसे अच्छा है।
+bn তোমার জাদুঘর এখনই সেরা অবস্থায়।
+ur تمہارا عجائب گھر پہلے ہی بہترین ہے۔
+zh 你的博物馆已是最佳状态。
+ja 博物館はすでに最高の状態です。
+ko 박물관이 이미 최고 상태예요.
+id Museummu sudah yang terbaik.
+vi Bảo tàng của bạn đã ở mức tốt nhất.
+
+@ Quelle carte exposer ?
+en Which card to display?
+es ¿Qué carta exponer?
+pt Qual carta expor?
+de Welche Karte ausstellen?
+it Quale carta esporre?
+nl Welke kaart tentoonstellen?
+pl Którą kartę wystawić?
+ru Какую карточку выставить?
+uk Яку картку виставити?
+tr Hangi kart sergilensin?
+ar أي بطاقة تعرض؟
+hi कौन सा कार्ड सजाएँ?
+bn কোন কার্ড সাজাবে?
+ur کون سا کارڈ سجائیں؟
+zh 展出哪张卡片？
+ja どのカードを飾る？
+ko 어떤 카드를 전시할까요?
+id Kartu mana yang dipajang?
+vi Trưng bày thẻ nào?
+
+@ Celles qui rapportent le plus sont en premier.
+en The ones that earn the most come first.
+es Las que más dan van primero.
+pt As que mais rendem vêm primeiro.
+de Die ergiebigsten stehen vorne.
+it Prima quelle che rendono di più.
+nl De kaarten die het meest opleveren staan vooraan.
+pl Najbardziej opłacalne są na początku.
+ru Сначала те, что приносят больше всего.
+uk Спочатку ті, що дають найбільше.
+tr En çok kazandıranlar önce.
+ar الأكثر ربحًا أولًا.
+hi सबसे ज़्यादा देने वाले पहले।
+bn যেগুলো বেশি দেয় সেগুলো আগে।
+ur زیادہ دینے والے پہلے۔
+zh 收益最高的排在最前。
+ja たくさんもらえる順です。
+ko 많이 주는 카드부터 나와요.
+id Yang paling menghasilkan ada di depan.
+vi Thẻ mang lại nhiều nhất ở trước.
+
+@ Remplir avec mes meilleures cartes
+en Fill with my best cards
+es Llenar con mis mejores cartas
+pt Preencher com minhas melhores cartas
+de Mit meinen besten Karten füllen
+it Riempi con le mie carte migliori
+nl Vullen met mijn beste kaarten
+pl Wypełnij najlepszymi kartami
+ru Заполнить лучшими карточками
+uk Заповнити найкращими картками
+tr En iyi kartlarımla doldur
+ar املأ بأفضل بطاقاتي
+hi मेरे सबसे अच्छे कार्ड से भरो
+bn আমার সেরা কার্ড দিয়ে ভরো
+ur میرے بہترین کارڈوں سے بھرو
+zh 用我最好的卡片填满
+ja いちばん良いカードで埋める
+ko 최고 카드로 채우기
+id Isi dengan kartu terbaikku
+vi Lấp đầy bằng thẻ tốt nhất
+
+@ Ouvrir un emplacement
+en Open a slot
+es Abrir un espacio
+pt Abrir um espaço
+de Einen Platz öffnen
+it Apri uno spazio
+nl Een plek openen
+pl Otwórz miejsce
+ru Открыть место
+uk Відкрити місце
+tr Yer aç
+ar افتح مكانًا
+hi एक जगह खोलो
+bn একটি জায়গা খোলো
+ur ایک جگہ کھولو
+zh 开启一个展位
+ja 展示枠をひらく
+ko 자리 열기
+id Buka satu tempat
+vi Mở một vị trí
+
+@ Emplacement {a} sur {b}
+en Slot {a} of {b}
+es Espacio {a} de {b}
+pt Espaço {a} de {b}
+de Platz {a} von {b}
+it Spazio {a} di {b}
+nl Plek {a} van {b}
+pl Miejsce {a} z {b}
+ru Место {a} из {b}
+uk Місце {a} з {b}
+tr Yer {a} / {b}
+ar المكان {a} من {b}
+hi जगह {a} / {b}
+bn জায়গা {a} / {b}
+ur جگہ {a} / {b}
+zh 第 {a} 个展位，共 {b} 个
+ja 展示枠 {a} / {b}
+ko 자리 {a} / {b}
+id Tempat {a} dari {b}
+vi Vị trí {a} / {b}
+
+@ Tu as
+en You have
+es Tienes
+pt Você tem
+de Du hast
+it Hai
+nl Je hebt
+pl Masz
+ru У тебя
+uk У тебе
+tr Sende
+ar لديك
+hi तुम्हारे पास
+bn তোমার আছে
+ur تمہارے پاس
+zh 你有
+ja 所持
+ko 보유
+id Kamu punya
+vi Bạn có
+
+@ Avec ta meilleure carte libre
+en With your best free card
+es Con tu mejor carta libre
+pt Com sua melhor carta livre
+de Mit deiner besten freien Karte
+it Con la tua migliore carta libera
+nl Met je beste vrije kaart
+pl Z najlepszą wolną kartą
+ru С лучшей свободной карточкой
+uk З найкращою вільною карткою
+tr Boştaki en iyi kartınla
+ar مع أفضل بطاقة حرة لديك
+hi तुम्हारे सबसे अच्छे खाली कार्ड से
+bn তোমার সেরা মুক্ত কার্ড দিয়ে
+ur تمہارے بہترین خالی کارڈ سے
+zh 用你最好的空闲卡片
+ja 空いているいちばん良いカードで
+ko 남은 최고 카드로
+id Dengan kartu bebas terbaikmu
+vi Với thẻ trống tốt nhất
+
+@ Il te manque {n} poussières.
+en You need {n} more dust.
+es Te faltan {n} de polvo.
+pt Faltam {n} de poeira.
+de Dir fehlen {n} Staub.
+it Ti mancano {n} di polvere.
+nl Je mist nog {n} stof.
+pl Brakuje ci {n} pyłu.
+ru Не хватает пыли: {n}.
+uk Бракує пилу: {n}.
+tr {n} toz eksik.
+ar ينقصك {n} من الغبار.
+hi {n} धूल कम है।
+bn {n} ধুলো কম আছে।
+ur {n} دھول کم ہے۔
+zh 还差 {n} 星尘。
+ja 星くずがあと {n} 必要です。
+ko 별가루 {n}개가 더 필요해요.
+id Kurang {n} debu.
+vi Còn thiếu {n} bụi sao.
+
+@ Récolter {n}, puis ouvrir
+en Collect {n}, then open
+es Recoger {n} y abrir
+pt Coletar {n} e abrir
+de {n} einsammeln, dann öffnen
+it Raccogli {n}, poi apri
+nl {n} oogsten, dan openen
+pl Zbierz {n} i otwórz
+ru Собрать {n} и открыть
+uk Зібрати {n} і відкрити
+tr {n} topla, sonra aç
+ar اجمع {n} ثم افتح
+hi {n} बटोरो, फिर खोलो
+bn {n} সংগ্রহ করে খোলো
+ur {n} جمع کرو، پھر کھولو
+zh 收取 {n} 后开启
+ja {n} 回収してひらく
+ko {n} 받고 열기
+id Ambil {n}, lalu buka
+vi Thu {n} rồi mở
+
+@ Bonus de la salle
+en Room bonus
+es Bonus de la sala
+pt Bônus da sala
+de Saalbonus
+it Bonus della sala
+nl Zaalbonus
+pl Bonus sali
+ru Бонус зала
+uk Бонус зали
+tr Salon bonusu
+ar مكافأة القاعة
+hi कक्ष का बोनस
+bn কক্ষের বোনাস
+ur کمرے کا بونس
+zh 展厅奖励
+ja 展示室ボーナス
+ko 전시실 보너스
+id Bonus ruang
+vi Thưởng của phòng
+
+@ Exposée depuis le
+en On display since
+es Expuesta desde el
+pt Exposta desde
+de Ausgestellt seit
+it Esposta dal
+nl Tentoongesteld sinds
+pl Wystawiona od
+ru Выставлена с
+uk Виставлена з
+tr Sergilenme tarihi
+ar معروضة منذ
+hi कब से सजा है
+bn প্রদর্শনের শুরু
+ur کب سے سجا ہے
+zh 展出开始于
+ja 展示開始日
+ko 전시 시작일
+id Dipajang sejak
+vi Trưng bày từ
+
+@ Poussière déjà rapportée
+en Dust earned so far
+es Polvo ganado
+pt Poeira já rendida
+de Bisher eingebrachter Staub
+it Polvere già guadagnata
+nl Al opgeleverd stof
+pl Zdobyty dotąd pył
+ru Уже принесла пыли
+uk Уже принесла пилу
+tr Şimdiye dek kazandırdığı toz
+ar الغبار المكتسب حتى الآن
+hi अब तक मिली धूल
+bn এ পর্যন্ত পাওয়া ধুলো
+ur اب تک ملی دھول
+zh 已带来的星尘
+ja これまでの星くず
+ko 지금까지 모은 별가루
+id Debu yang sudah dihasilkan
+vi Bụi sao đã mang lại
+
+@ Changer de carte
+en Change card
+es Cambiar de carta
+pt Trocar de carta
+de Karte wechseln
+it Cambia carta
+nl Andere kaart
+pl Zmień kartę
+ru Сменить карточку
+uk Змінити картку
+tr Kartı değiştir
+ar غيّر البطاقة
+hi कार्ड बदलो
+bn কার্ড বদলাও
+ur کارڈ بدلو
+zh 更换卡片
+ja カードを変える
+ko 카드 바꾸기
+id Ganti kartu
+vi Đổi thẻ
+
+@ Voir la fiche
+en See details
+es Ver la ficha
+pt Ver a ficha
+de Details ansehen
+it Vedi la scheda
+nl Details bekijken
+pl Zobacz opis
+ru Подробнее
+uk Докладніше
+tr Ayrıntılar
+ar عرض التفاصيل
+hi विवरण देखो
+bn বিস্তারিত দেখো
+ur تفصیل دیکھو
+zh 查看详情
+ja 詳しく見る
+ko 자세히 보기
+id Lihat detail
+vi Xem chi tiết
+
+@ Retirer
+en Remove
+es Quitar
+pt Retirar
+de Abnehmen
+it Togli
+nl Weghalen
+pl Zdejmij
+ru Убрать
+uk Прибрати
+tr Kaldır
+ar إزالة
+hi हटाओ
+bn সরাও
+ur ہٹاؤ
+zh 取下
+ja はずす
+ko 빼기
+id Lepas
+vi Gỡ xuống
+
+@ Combien rapporte une carte ?
+en How much does a card earn?
+es ¿Cuánto da una carta?
+pt Quanto rende uma carta?
+de Wie viel bringt eine Karte?
+it Quanto rende una carta?
+nl Hoeveel levert een kaart op?
+pl Ile daje karta?
+ru Сколько приносит карточка?
+uk Скільки дає картка?
+tr Bir kart ne kazandırır?
+ar كم تمنح البطاقة؟
+hi एक कार्ड कितना देता है?
+bn একটি কার্ড কত দেয়?
+ur ایک کارڈ کتنا دیتا ہے؟
+zh 一张卡片能带来多少？
+ja カード1枚でいくつもらえる？
+ko 카드 한 장은 얼마를 줄까요?
+id Berapa hasil satu kartu?
+vi Một thẻ mang lại bao nhiêu?
+
+@ Poussière par jour, selon la rareté.
+en Dust per day, by rarity.
+es Polvo al día, según la rareza.
+pt Poeira por dia, conforme a raridade.
+de Staub pro Tag, je nach Seltenheit.
+it Polvere al giorno, secondo la rarità.
+nl Stof per dag, naar zeldzaamheid.
+pl Pył dziennie, według rzadkości.
+ru Пыль в день, по редкости.
+uk Пил на день, за рідкістю.
+tr Nadirliğe göre günlük toz.
+ar الغبار يوميًا حسب الندرة.
+hi दुर्लभता के अनुसार रोज़ की धूल।
+bn বিরলতা অনুযায়ী দৈনিক ধুলো।
+ur نایابی کے مطابق روزانہ دھول۔
+zh 每天的星尘，按稀有度。
+ja レア度ごとの1日の星くず。
+ko 희귀도별 하루 별가루.
+id Debu per hari, menurut kelangkaan.
+vi Bụi sao mỗi ngày, theo độ hiếm.
+
+@ 4 cartes de la même catégorie dans une salle : bonus de 20 %.
+en 4 cards of the same category in a room: 20% bonus.
+es 4 cartas de la misma categoría en una sala: bonus del 20 %.
+pt 4 cartas da mesma categoria em uma sala: bônus de 20%.
+de 4 Karten derselben Kategorie in einem Saal: 20 % Bonus.
+it 4 carte della stessa categoria in una sala: bonus del 20%.
+nl 4 kaarten van dezelfde categorie in een zaal: 20% bonus.
+pl 4 karty z tej samej kategorii w jednej sali: 20% bonusu.
+ru 4 карточки одной категории в зале: бонус 20 %.
+uk 4 картки однієї категорії в залі: бонус 20 %.
+tr Bir salonda aynı kategoriden 4 kart: %20 bonus.
+ar 4 بطاقات من الفئة نفسها في قاعة: مكافأة 20%.
+hi एक कक्ष में एक ही श्रेणी के 4 कार्ड: 20% बोनस।
+bn এক কক্ষে একই বিভাগের ৪টি কার্ড: ২০% বোনাস।
+ur ایک کمرے میں ایک ہی زمرے کے 4 کارڈ: 20% بونس۔
+zh 同一展厅放 4 张同类卡片：奖励 20%。
+ja 同じ展示室に同じカテゴリーを4枚：ボーナス20%。
+ko 한 전시실에 같은 분류 카드 4장: 보너스 20%.
+id 4 kartu sekategori dalam satu ruang: bonus 20%.
+vi 4 thẻ cùng loại trong một phòng: thưởng 20%.
+
+@ La poussière tombe en continu. La réserve se remplit en un jour, puis attend ta récolte.
+en Dust falls all the time. The store fills up in one day, then waits for you to collect it.
+es El polvo cae sin parar. La reserva se llena en un día y luego espera a que la recojas.
+pt A poeira cai o tempo todo. A reserva enche em um dia e depois espera sua coleta.
+de Der Staub fällt ständig. Der Vorrat ist nach einem Tag voll und wartet dann auf dich.
+it La polvere cade di continuo. La riserva si riempie in un giorno, poi aspetta che tu la raccolga.
+nl Er valt voortdurend stof. De voorraad is na een dag vol en wacht dan op je.
+pl Pył opada bez przerwy. Zapas napełnia się w jeden dzień, a potem czeka na zebranie.
+ru Пыль падает постоянно. Запас наполняется за день и потом ждёт тебя.
+uk Пил падає постійно. Запас наповнюється за день, а потім чекає на тебе.
+tr Toz sürekli düşer. Depo bir günde dolar, sonra toplamanı bekler.
+ar يتساقط الغبار باستمرار. يمتلئ المخزن في يوم واحد ثم ينتظر أن تجمعه.
+hi धूल लगातार गिरती है। भंडार एक दिन में भरता है, फिर तुम्हारा इंतज़ार करता है।
+bn ধুলো অনবরত পড়ে। ভাণ্ডার এক দিনে ভরে, তারপর তোমার অপেক্ষায় থাকে।
+ur دھول مسلسل گرتی ہے۔ ذخیرہ ایک دن میں بھر جاتا ہے، پھر تمہارا انتظار کرتا ہے۔
+zh 星尘不停落下。储量一天装满，然后等你收取。
+ja 星くずはずっと降り続けます。1日で満タンになり、回収を待ちます。
+ko 별가루는 계속 떨어져요. 하루면 가득 차고, 받을 때까지 기다려요.
+id Debu turun terus. Simpanan penuh dalam sehari, lalu menunggu kamu ambil.
+vi Bụi sao rơi liên tục. Kho đầy sau một ngày rồi chờ bạn thu.
+
+@ Acheter des cartes
+en Buy cards
+es Comprar cartas
+pt Comprar cartas
+de Karten kaufen
+it Compra carte
+nl Kaarten kopen
+pl Kup karty
+ru Купить карточки
+uk Купити картки
+tr Kart satın al
+ar شراء بطاقات
+hi कार्ड खरीदो
+bn কার্ড কেনো
+ur کارڈ خریدو
+zh 购买卡片
+ja カードを買う
+ko 카드 사기
+id Beli kartu
+vi Mua thẻ
+
+@ 1 {rarete} minimum
+en Guaranteed: {rarete}
+es Garantizada: {rarete}
+pt Garantida: {rarete}
+de Garantiert: {rarete}
+it Garantita: {rarete}
+nl Gegarandeerd: {rarete}
+pl Gwarancja: {rarete}
+ru Гарантия: {rarete}
+uk Гарантія: {rarete}
+tr Garanti: {rarete}
+ar مضمونة: {rarete}
+hi पक्का: {rarete}
+bn নিশ্চিত: {rarete}
+ur یقینی: {rarete}
+zh 保底：{rarete}
+ja 確定：{rarete}
+ko 보장: {rarete}
+id Dijamin: {rarete}
+vi Chắc chắn có: {rarete}
+
+@ Acheter {n} cartes pour {p} ✦
+en Buy {n} cards for {p} ✦
+es Comprar {n} cartas por {p} ✦
+pt Comprar {n} cartas por {p} ✦
+de {n} Karten für {p} ✦ kaufen
+it Compra {n} carte per {p} ✦
+nl {n} kaarten kopen voor {p} ✦
+pl Kup {n} kart za {p} ✦
+ru Купить карточки ({n}) за {p} ✦
+uk Купити картки ({n}) за {p} ✦
+tr {n} kartı {p} ✦ karşılığında al
+ar شراء {n} بطاقة مقابل {p} ✦
+hi {p} ✦ में {n} कार्ड खरीदो
+bn {p} ✦ দিয়ে {n}টি কার্ড কেনো
+ur {p} ✦ میں {n} کارڈ خریدو
+zh 用 {p} ✦ 购买 {n} 张卡片
+ja {p} ✦ で{n}枚買う
+ko {p} ✦로 카드 {n}장 사기
+id Beli {n} kartu seharga {p} ✦
+vi Mua {n} thẻ với {p} ✦
+
+@ Voir les {n} cartes
+en See all {n} cards
+es Ver las {n} cartas
+pt Ver as {n} cartas
+de Alle {n} Karten ansehen
+it Vedi le {n} carte
+nl Alle {n} kaarten bekijken
+pl Zobacz wszystkie karty ({n})
+ru Показать все карточки ({n})
+uk Показати всі картки ({n})
+tr {n} kartın tümünü gör
+ar عرض كل البطاقات ({n})
+hi सभी {n} कार्ड देखो
+bn সব {n}টি কার্ড দেখো
+ur تمام {n} کارڈ دیکھو
+zh 查看全部 {n} 张卡片
+ja {n}枚すべて見る
+ko 카드 {n}장 모두 보기
+id Lihat semua {n} kartu
+vi Xem cả {n} thẻ
+
+@ Des lots par catégorie, avec ta poussière
+en Bundles by category, paid with your dust
+es Lotes por categoría, con tu polvo
+pt Lotes por categoria, com sua poeira
+de Sets nach Kategorie, mit deinem Staub
+it Lotti per categoria, con la tua polvere
+nl Sets per categorie, met je stof
+pl Zestawy według kategorii, za twój pył
+ru Наборы по категориям, за твою пыль
+uk Набори за категоріями, за твій пил
+tr Kategoriye göre setler, tozunla
+ar مجموعات حسب الفئة، بغبارك
+hi श्रेणी के अनुसार सेट, तुम्हारी धूल से
+bn বিভাগ অনুযায়ী সেট, তোমার ধুলো দিয়ে
+ur زمرے کے مطابق سیٹ، تمہاری دھول سے
+zh 按类别成套购买，用你的星尘
+ja カテゴリー別セット、星くずで購入
+ko 분류별 묶음, 별가루로 구매
+id Paket per kategori, dengan debumu
+vi Bộ thẻ theo loại, mua bằng bụi sao
+
+@ Déjà dans ta collection : +{n} ✦
+en Already in your collection: +{n} ✦
+es Ya está en tu colección: +{n} ✦
+pt Já está na sua coleção: +{n} ✦
+de Schon in deiner Sammlung: +{n} ✦
+it Già nella tua collezione: +{n} ✦
+nl Al in je verzameling: +{n} ✦
+pl Już w twojej kolekcji: +{n} ✦
+ru Уже есть в коллекции: +{n} ✦
+uk Уже є в колекції: +{n} ✦
+tr Zaten koleksiyonunda: +{n} ✦
+ar موجودة في مجموعتك: +{n} ✦
+hi पहले से संग्रह में: +{n} ✦
+bn আগেই সংগ্রহে আছে: +{n} ✦
+ur پہلے سے مجموعے میں: +{n} ✦
+zh 已在你的收藏中：+{n} ✦
+ja すでに持っています：+{n} ✦
+ko 이미 컬렉션에 있어요: +{n} ✦
+id Sudah ada di koleksimu: +{n} ✦
+vi Đã có trong bộ sưu tập: +{n} ✦
+
+@ Doubles : +{n} ✦
+en Duplicates: +{n} ✦
+es Repetidas: +{n} ✦
+pt Repetidas: +{n} ✦
+de Doppelte: +{n} ✦
+it Doppioni: +{n} ✦
+nl Dubbele: +{n} ✦
+pl Duplikaty: +{n} ✦
+ru Повторы: +{n} ✦
+uk Повтори: +{n} ✦
+tr Tekrarlar: +{n} ✦
+ar المكررة: +{n} ✦
+hi दोहरे कार्ड: +{n} ✦
+bn ডুপ্লিকেট: +{n} ✦
+ur دہرے کارڈ: +{n} ✦
+zh 重复卡：+{n} ✦
+ja 重複：+{n} ✦
+ko 중복: +{n} ✦
+id Duplikat: +{n} ✦
+vi Thẻ trùng: +{n} ✦
+
+@ Choisir une carte
+en Choose a card
+es Elegir una carta
+pt Escolher uma carta
+de Karte auswählen
+it Scegli una carta
+nl Kaart kiezen
+pl Wybierz kartę
+ru Выбрать карточку
+uk Обрати картку
+tr Kart seç
+ar اختر بطاقة
+hi कार्ड चुनो
+bn কার্ড বাছো
+ur کارڈ چنو
+zh 挑选一张卡片
+ja カードを選ぶ
+ko 카드 고르기
+id Pilih kartu
+vi Chọn một thẻ
+
+@ Acheter pour {p} ✦
+en Buy for {p} ✦
+es Comprar por {p} ✦
+pt Comprar por {p} ✦
+de Für {p} ✦ kaufen
+it Compra per {p} ✦
+nl Kopen voor {p} ✦
+pl Kup za {p} ✦
+ru Купить за {p} ✦
+uk Купити за {p} ✦
+tr {p} ✦ karşılığında al
+ar شراء مقابل {p} ✦
+hi {p} ✦ में खरीदो
+bn {p} ✦ দিয়ে কেনো
+ur {p} ✦ میں خریدو
+zh 用 {p} ✦ 购买
+ja {p} ✦ で買う
+ko {p} ✦로 사기
+id Beli seharga {p} ✦
+vi Mua với {p} ✦
+
+@ Elle est dans ta collection !
+en It’s in your collection!
+es ¡Ya está en tu colección!
+pt Está na sua coleção!
+de Sie ist in deiner Sammlung!
+it È nella tua collezione!
+nl Hij zit in je verzameling!
+pl Jest w twojej kolekcji!
+ru Она в твоей коллекции!
+uk Вона у твоїй колекції!
+tr Artık koleksiyonunda!
+ar أصبحت في مجموعتك!
+hi यह तुम्हारे संग्रह में है!
+bn এটি তোমার সংগ্রহে!
+ur یہ تمہارے مجموعے میں ہے!
+zh 已加入你的收藏！
+ja コレクションに加わりました！
+ko 컬렉션에 추가됐어요!
+id Sudah masuk koleksimu!
+vi Đã có trong bộ sưu tập của bạn!

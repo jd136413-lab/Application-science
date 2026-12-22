@@ -46,6 +46,10 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
 
 ## Dernières nouvelles
 
+- 23/12 (1h), compilé à 1h (version 1.0.93) : « Mon musée », achat de cartes (lots par catégorie, à l'unité, Supernova comprises) avec
+  la poussière, doubles changés tout seuls, animation des gros lots, poussière plus lente à gagner. Détail : `08-fidelisation.md`.
+- 22/12 (minuit), compilé le 23/12 à 1h (version 1.0.93) : interface « Grandes tuiles » dans les 3 jeux (sans défilement), pochettes bonus selon la
+  série (3 jours : 1 par jour, jusqu'à 5 à 365 jours), Mon parcours et Jouer allégés. Détail : fin de 08-fidelisation.md.
 - 22/12 (22h46), « compile » : **pochette, collection, probabilités et widget simplifiés, cartes sans anglais**, Supernova plus
   rare que Légendaire (version 1.0.92). Pubs en bandeaux fins, visibles sans descendre (son choix). Détail : fin de 08-fidelisation.md.
 - 22/12 (17h), demande de Maxime : **plus de pubs discrètes dans la partie Jouer** (6 écrans de cartes), avec les blocs AdMob

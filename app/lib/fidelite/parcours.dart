@@ -1,5 +1,5 @@
 // Écran « Mon parcours » (maquette 122, 19/12/2026) : ouvert depuis la pastille de série de l'accueil.
-// Série et record, jokers, calendrier du mois, paliers, entrée vers le tableau périodique, jeux joués.
+// Série et record, jokers, calendrier du mois, paliers et leurs pochettes bonus (22/12), jeux joués.
 // Rien n'est envoyé : tout vient du journal du téléphone.
 
 import 'package:flutter/material.dart';
@@ -15,7 +15,6 @@ import 'habitude.dart';
 import 'journal.dart';
 import 'nova.dart';
 import 'serie.dart';
-import 'cartes/etat_cartes.dart';
 
 void ouvrirParcours(BuildContext context) =>
     Navigator.of(context).push(MaterialPageRoute(builder: (_) => const EcranParcours()));
@@ -42,7 +41,6 @@ class _EcranParcoursState extends State<EcranParcours> {
   void initState() {
     super.initState();
     habitude.charger();
-    cartes.charger();
   }
 
   @override
@@ -65,8 +63,6 @@ class _EcranParcoursState extends State<EcranParcours> {
                 _carteCalendrier(context, s),
                 const SizedBox(height: 14),
                 _cartePaliers(context, s),
-                const SizedBox(height: 14),
-                _carteTableau(context),
                 const SizedBox(height: 14),
                 _carteChiffres(context, s),
                 const SizedBox(height: 18),
@@ -300,10 +296,10 @@ class _EcranParcoursState extends State<EcranParcours> {
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(tr('Paliers'), style: police(policeTitres, taille: 18, graisse: FontWeight.w800, couleur: p.texte)),
         const SizedBox(height: 2),
-        Text(tr('Atteints au moins une fois (meilleure série).'),
-            style: police(policeTexte, taille: 12.5, couleur: p.texteDiscret)),
-        const SizedBox(height: 12),
-        Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+        Text(tr('Plus ta série est longue, plus tu gagnes de pochettes bonus chaque jour.'),
+            style: police(policeTexte, taille: 13, couleur: p.texteDiscret, hauteur: 1.35)),
+        const SizedBox(height: 14),
+        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
           for (final x in paliersSerie)
             Expanded(
               child: Column(children: [
@@ -313,55 +309,43 @@ class _EcranParcoursState extends State<EcranParcours> {
                   height: 44,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: s.record >= x ? orangeSerie : Colors.transparent,
-                    border: s.record >= x ? null : Border.all(color: p.bordure, width: 1.6),
+                    color: s.serie >= x ? orangeSerie : Colors.transparent,
+                    border: s.serie >= x ? null : Border.all(color: p.bordure, width: 1.6),
                   ),
-                  child: Icon(s.record >= x ? Icons.local_fire_department_rounded : Icons.lock_outline_rounded,
-                      size: 20, color: s.record >= x ? Colors.white : p.texteDiscret.withValues(alpha: 0.6)),
+                  child: Icon(s.serie >= x ? Icons.local_fire_department_rounded : Icons.lock_outline_rounded,
+                      size: 20, color: s.serie >= x ? Colors.white : p.texteDiscret.withValues(alpha: 0.6)),
                 ),
                 const SizedBox(height: 6),
                 Text(tr('{n} j', n: x),
-                    style: police(policeTexte, taille: 12.5, graisse: FontWeight.w800, couleur: s.record >= x ? p.texte : p.texteDiscret)),
+                    style: police(policeTexte, taille: 12.5, graisse: FontWeight.w800, couleur: s.serie >= x ? p.texte : p.texteDiscret)),
+                const SizedBox(height: 6),
+                _gainPalier(context, pochettesPourSerie(x), pochettesPourSerie(s.serie) == pochettesPourSerie(x)),
               ]),
             ),
         ]),
+        if (s.aujourdhuiActif && pochettesPourSerie(s.serie) > 0) ...[
+          const SizedBox(height: 14),
+          Text(texteBonusSerie(pochettesPourSerie(s.serie)),
+              style: police(policeTexte, taille: 14, graisse: FontWeight.w700, couleur: p.texte, hauteur: 1.35)),
+        ],
       ]),
     );
   }
 
-  Widget _carteTableau(BuildContext context) {
-    final p = palette(context);
-    return ListenableBuilder(
-      listenable: cartes,
-      builder: (context, _) {
-        final gagnes = cartes.col.elementsGagnes;
-        return Material(
-          color: p.carte,
-          borderRadius: BorderRadius.circular(22),
-          clipBehavior: Clip.antiAlias,
-          child: InkWell(
-            onTap: () => ouvrirTableau(context),
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                Row(children: [
-                  Expanded(
-                    child: Text(tr('Les 118 éléments'), style: police(policeTitres, taille: 18, graisse: FontWeight.w800, couleur: p.texte)),
-                  ),
-                  Icon(Icons.chevron_right_rounded, color: p.texteDiscret),
-                ]),
-                const SizedBox(height: 12),
-                ApercuTableau(gagnes: gagnes),
-                const SizedBox(height: 12),
-                Text('${gagnes.length} / 118', style: police(policeTexte, taille: 13, couleur: p.texteDiscret)),
-              ]),
-            ),
-          ),
-        );
-      },
+  /// « +2 » pochettes par jour à ce palier ; plein pour le palier en cours.
+  Widget _gainPalier(BuildContext context, int n, bool enCours) {
+    final encre = enCours ? Colors.white : (estSombre(context) ? const Color(0xFFFF9DBB) : const Color(0xFFC2265A));
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      decoration: BoxDecoration(
+          color: enCours ? const Color(0xFFC2265A) : roseNova.withValues(alpha: .13), borderRadius: BorderRadius.circular(20)),
+      child: Row(mainAxisSize: MainAxisSize.min, children: [
+        Icon(Icons.redeem_rounded, size: 14, color: encre),
+        const SizedBox(width: 3),
+        Text('+$n', style: police(policeTexte, taille: 12.5, graisse: FontWeight.w800, couleur: encre)),
+      ]),
     );
   }
-
 
   Widget _carteChiffres(BuildContext context, EtatSerie s) {
     final p = palette(context);

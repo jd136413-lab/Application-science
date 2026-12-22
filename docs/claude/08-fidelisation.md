@@ -661,3 +661,58 @@ Les 6 premiers essais du 22/12 à midi (carte lourde, fouilles, télescope…) n
   et dans Collection** ; fixe en bas des autres écrans de cartes. `pubs_mobile.dart` : `jeuxBande` (60 px, `BlocPubJeux`) et
   `jeuxBandeau` (`BandeauPub(jeux: true)`) ; plus de gros bloc ni de petite annonce de 116 px. Une annonce arrivée en retard est
   prise quand l'écran est caché (autre onglet, jeu ouvert par-dessus), jamais sous les yeux. Mêmes blocs AdMob.
+
+## 6 interfaces pour répondre dans les jeux (22/12, 23h10 ; choix de Maxime à 23h18 : la 1, « Grandes tuiles »)
+
+Demande : interfaces ergonomiques et stylées pour Le Juste Chiffre, Ce jour-là et Mots en vrac, **sans aucun défilement**, avec la
+pub en bandeau en bas. Maquettes : 1 Grandes tuiles, 2 Cartes (conseillée), 3 Cadran, 4 Papier, 5 Console, 6 Voyage, dans
+/mnt/project-files/fidelisation/interfaces-jeux-22-12/ (code HTML dans source/ : `m.html?n=1..6`, `&long&w=360&h=640` = textes les
+plus longs sur petit écran). À coder : l'écriture rapetisse jusqu'à ce que tout tienne ; garder un espace entre la dernière
+réponse et la pub (clics par erreur, règle AdMob) ; l'explication après la réponse doit tenir aussi.
+
+**Codée le 22/12 à minuit** (version 1.0.93). `app/lib/fidelite/jeux/tuiles.dart` : `CadreJeu` (fond de couleur, titre, pub fixe en
+bas), `QuestionEtTuiles` (mesure le texte, choisit 1 ou 2 colonnes et la plus grande écriture qui tient), `AjusteHauteur` (résultats :
+réduit l'ensemble au lieu de défiler). `regle_graduee.dart` : la règle qui glisse sous un repère fixe. Un écran par jeu (plus
+d'onglets) ; à la fin, un bouton mène au jeu qui reste. Le bandeau sous les résultats est remplacé par la pub fixe du bas. Essai
+automatique `test/tuiles_test.dart` : toutes les questions, en français et en anglais, sur un écran de 360 × 640, 20 langues, très
+grande écriture : rien ne défile, rien n'est coupé. À relancer si on ajoute des questions longues.
+
+## Jouer, Mon parcours et pochettes de série (22/12, 23h24 et 23h30, demandes de Maxime ; version 1.0.93)
+
+- Bouton « Voir ma collection » retiré du bas de l'écran Jouer (la carte du haut l'ouvre déjà).
+- Mon parcours : les 118 éléments retirés.
+- **Pochettes bonus chaque jour actif selon la série** : 1 dès 3 jours, 2 dès 7, 3 dès 30, 4 dès 100, 5 dès 365
+  (`pochettesPourSerie`, `serie.dart` ; données par `EtatCartes.bonusSerie`, une fois par jour, quand une fiche est lue ou un jeu
+  joué). Les pochettes bonus sont comptées à part (`pochettesBonus`) : aucune perdue, et elles ne bloquent pas l'arrivée des autres.
+- Il demande des idées pour que les cartes servent à quelque chose (un marché n'est pas réaliste pour l'instant) : liste envoyée
+  dans le fil, en attente de ses numéros.
+
+## Mon musée, achat de cartes et doubles (nuit du 22 au 23/12) : version 1.0.93
+
+Demandes de Maxime : musée (idée 6), réserve pleine en un jour mais poussière en continu, cartes achetées en gros par
+catégorie, doubles changés tout seuls en poussière (écran « Doubles et fabrication » supprimé), n'importe quelle carte à
+l'unité un peu plus chère qu'en gros, Supernova achetables mais très chères, « moins de poussière, un vrai jeu sur la durée ».
+
+**Fichiers** (`app/lib/fidelite/cartes/`) : `musee.dart` et `lots.dart` (règles), `ecran_musee.dart`, `ecran_lots.dart`,
+`avalanche.dart` (ouverture d'un gros lot) ; tests `musee_test`, `ecran_musee_test` (20 langues, 360 × 580), `lots_test`,
+`avalanche_test`. Textes : `traductions/fidelite_musee.txt`.
+
+- Collection : bascule « Mes cartes | Mon musée ». 6 salles de 4 tableaux, 3 emplacements offerts, une seule récolte, rien ne
+  défile, pub fixe en bas. Ligne « Mon musée » dans Jouer (récolte directe), cachée tant qu'il n'y a aucune carte.
+- Poussière par jour, de Commune à Supernova : 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12. Salle de 4 cartes de la même catégorie : +20 %.
+- Prix du 4e au 24e emplacement : 20, 40, 80, 130, 190, 270, 380, 540, 760, 1 050, 1 450, 2 000, 2 800, 3 900, 5 400, 7 500,
+  10 000, 13 500, 18 000, 24 000, 32 000 (124 010 en tout).
+- Doubles, de Commune à Supernova : 1, 2, 3, 5, 10, 20, 40, 80, 150, 300, 600. Rendus dès l'ouverture, écrits sous la carte et
+  au bilan. Ceux d'avant le 23/12 sont changés à la première lecture de la collection.
+- Lots d'une catégorie : 5 cartes 100 ; 25 cartes 450 (1 Très rare au moins) ; 50 cartes 800 (1 Super rare) ; 100 cartes 1 500
+  (1 Épique). Mêmes raretés que les pochettes, d'abord des cartes qu'on n'a pas. Pas de Supernova dans les lots.
+- À l'unité (fiche d'une carte manquante, « Toutes les cartes », case vide du tableau périodique) : 25, 50, 100, 200, 400, 800,
+  1 600, 3 200, 10 000, 27 000, et 100 000 pour une Supernova.
+- Simulation sur 4 ans, sans rien acheter d'autre que des emplacements. Joueur presque quotidien : salle 1 le 3e jour, 2 à
+  16 jours, 3 à 6 semaines, 4 à 3 mois, 5 à 8 mois, 6 à 21 mois ; 84 par jour à 1 mois, 231 à 1 an ; 61 000 poussières la
+  première année (188 000 avec les premiers réglages). Joueur régulier : 6e salle à 26 mois.
+- Ouverture d'un gros lot : pochette à la couleur de la catégorie, les cartes jaillissent, forment une mosaïque, se retournent
+  du bord vers le centre (les communes d'abord), les doubles partent en poussière, puis les 5 plus belles une à une avec
+  l'animation habituelle, et enfin tout le lot. Toutes les faces sont UNE image préparée au chargement (fluidité).
+- Tout se paie seulement avec la poussière gagnée en jouant : aucun argent réel.
+

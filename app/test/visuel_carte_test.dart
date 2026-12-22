@@ -37,7 +37,7 @@ void main() {
     for (final c in _cartes) {
       for (final l in [36.0, 68.0, 104.0, 270.0]) {
         await t.pumpWidget(MaterialApp(
-          home: Material(child: Center(child: l == 270 ? GrandeCarte(carte: c, largeur: l) : VisuelCarte(carte: c, largeur: l, vignette: true, exemplaires: 3, badge: 'NOUVEAU'))),
+          home: Material(child: Center(child: l == 270 ? GrandeCarte(carte: c, largeur: l) : VisuelCarte(carte: c, largeur: l, vignette: true, badge: 'NOUVEAU'))),
         ));
         await t.pump(const Duration(milliseconds: 300));
       }

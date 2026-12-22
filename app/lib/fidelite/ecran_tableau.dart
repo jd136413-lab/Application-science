@@ -7,6 +7,7 @@
 
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 
 import '../etat.dart';
@@ -14,8 +15,9 @@ import '../langues.dart';
 import '../pubs.dart' show BandeauPub;
 import '../reglages.dart';
 import '../widgets.dart';
+import 'cartes/cartes_reseau.dart' show carteElement;
 import 'cartes/collection.dart' show rareteMega, couleursRaretes;
-import 'cartes/ecrans_cartes.dart' show ouvrirFicheCarte, PastilleRareteCarte;
+import 'cartes/ecrans_cartes.dart' show AcheterCarte, ouvrirFicheCarte, PastilleRareteCarte;
 import 'cartes/etat_cartes.dart';
 import 'elements.dart';
 import 'habitude.dart' show CaseMini;
@@ -47,58 +49,6 @@ Color _encreTeinte(BuildContext context, Color c) =>
 
 /// « 1 240 » : nombre écrit dans la langue de l'appli.
 String nombre(int n) => NumberFormat.decimalPattern(etat.langue).format(n);
-
-// ------------------------------------------------------------------ aperçu (Mon parcours, Collection)
-
-/// Petit tableau sans texte : cases gagnées en couleur, les autres en filigrane.
-class ApercuTableau extends StatelessWidget {
-  final Set<int> gagnes;
-  const ApercuTableau({super.key, required this.gagnes});
-
-  @override
-  Widget build(BuildContext context) {
-    final p = palette(context);
-    return LayoutBuilder(builder: (context, c) {
-      final l = c.maxWidth;
-      return SizedBox(
-        width: l,
-        height: hauteurTableau(l),
-        child: CustomPaint(painter: _PeintreApercu(gagnes, p.bordure, estSombre(context))),
-      );
-    });
-  }
-}
-
-class _PeintreApercu extends CustomPainter {
-  final Set<int> gagnes;
-  final Color bordure;
-  final bool sombre;
-  final int _empreinte;
-  _PeintreApercu(this.gagnes, this.bordure, this.sombre) : _empreinte = gagnes.length;
-
-  @override
-  void paint(Canvas canvas, Size taille) {
-    final c = tailleCase(taille.width);
-    for (final e in elements) {
-      final (li, co) = e.place;
-      final r = RRect.fromRectAndRadius(rectCase(li, co, c), Radius.circular(c * 0.22));
-      if (gagnes.contains(e.z)) {
-        canvas.drawRRect(r, Paint()..color = e.couleur);
-      } else {
-        canvas.drawRRect(r, Paint()..color = e.couleur.withValues(alpha: sombre ? 0.12 : 0.08));
-        canvas.drawRRect(
-            r.deflate(0.5),
-            Paint()
-              ..color = bordure
-              ..style = PaintingStyle.stroke
-              ..strokeWidth = 0.8);
-      }
-    }
-  }
-
-  @override
-  bool shouldRepaint(_PeintreApercu ancien) => ancien._empreinte != _empreinte || ancien.sombre != sombre;
-}
 
 /// Barre d'avancement arrondie (dégradé bleu → rose de Nova, ou une couleur).
 class BarreProgres extends StatelessWidget {
@@ -325,6 +275,18 @@ void _manquant(BuildContext context, ElementChimique e) {
           const SizedBox(height: 14),
           Text(tr('Pas encore dans ta collection. Cet élément se gagne en carte Supernova, dans une pochette de cartes.'),
               textAlign: TextAlign.center, style: police(policeTexte, taille: 14, couleur: p.texteDiscret, hauteur: 1.4)),
+          const SizedBox(height: 14),
+          AcheterCarte(
+            rarete: rareteMega,
+            explication: false,
+            onAcheter: () async {
+              final nav = Navigator.of(context), carte = await carteElement(e.z);
+              if (!nav.mounted || !cartes.acheterCarte(carte)) return;
+              HapticFeedback.heavyImpact();
+              nav.pop();
+              ouvrirFicheCarte(nav.context, carte);
+            },
+          ),
         ]),
       ),
     ),

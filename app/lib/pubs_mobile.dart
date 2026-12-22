@@ -5,7 +5,7 @@
 //   - une annonce toutes les 8 avancées dans les listes, jamais en 1re position (BlocPub()) ;
 //   - un petit bandeau en bas d'une avancée ouverte (BandeauPub()) ;
 //   - partie « Jouer » (21/12/2026, demande de Maxime, même style) : un bloc dans l'onglet Jouer et un dans la
-//     Collection (BlocPubJeux()), une annonce sous les résultats des jeux (BlocPubJeux(petit: true)), le petit
+//     Collection (BlocPubJeux()), le petit
 //     bandeau en bas d'une fiche de carte (BandeauPub(jeux: true)) ;
 //     22/12 : le même bandeau en bas de « Toutes les cartes » et des catégories, une petite annonce au bas du tableau
 //     des éléments, de « Mes raretés » et de « Doubles et fabrication », et après la 8e carte d'une recherche.
@@ -139,7 +139,7 @@ enum FormatPub {
   /// Bandeau adaptatif en bas d'une avancée ouverte.
   bandeau,
 
-  /// Partie « Jouer » (choix de Maxime du 22/12 au soir) : bandeau fin entre deux blocs (onglet Jouer, Collection, résultats des jeux).
+  /// Partie « Jouer » (choix de Maxime du 22/12 au soir) : bandeau fin entre deux blocs (onglet Jouer, Collection).
   jeuxBande,
 
   /// Partie « Jouer » : bandeau fixe en bas des autres écrans de cartes.
@@ -154,7 +154,7 @@ enum FormatPub {
 /// L'onglet Jouer a-t-il été ouvert depuis le démarrage ?
 bool _jeuxOuverts = false;
 
-/// Appelé quand on ouvre l'onglet Jouer (coquille.dart) : prépare les annonces des résultats et des fiches.
+/// Appelé quand on ouvre l'onglet Jouer (coquille.dart) : prépare les bandeaux des jeux et des fiches.
 void preparerPubsJeux() {
   if (_jeuxOuverts) return;
   _jeuxOuverts = true;

@@ -1,0 +1,62 @@
+@ Plus ta série est longue, plus tu gagnes de pochettes bonus chaque jour.
+en The longer your streak, the more bonus packs you earn every day.
+es Cuanto más larga es tu racha, más sobres extra ganas cada día.
+pt Quanto maior a tua sequência, mais pacotes bônus ganhas por dia.
+de Je länger deine Serie, desto mehr Bonus-Päckchen bekommst du jeden Tag.
+it Più lunga è la tua serie, più bustine bonus ricevi ogni giorno.
+nl Hoe langer je reeks, hoe meer bonuspakjes je elke dag krijgt.
+pl Im dłuższa seria, tym więcej paczek bonusowych dostajesz każdego dnia.
+ru Чем длиннее серия, тем больше бонусных наборов каждый день.
+uk Що довша серія, то більше бонусних наборів щодня.
+tr Serin uzadıkça her gün daha çok bonus paket kazanırsın.
+ar كلما طالت سلسلتك، ربحت حزمًا إضافية أكثر كل يوم.
+hi तुम्हारा सिलसिला जितना लंबा, हर दिन उतने ज़्यादा बोनस पैक।
+bn তোমার ধারা যত লম্বা, প্রতিদিন তত বেশি বোনাস প্যাক।
+ur تمہارا سلسلہ جتنا لمبا، ہر دن اتنے زیادہ بونس پیک۔
+zh 连续天数越长，每天获得的奖励卡包越多。
+ja 連続日数が長いほど、毎日もらえるボーナスパックが増えます。
+ko 연속 기록이 길수록 매일 더 많은 보너스 팩을 받아요.
+id Makin panjang rentetanmu, makin banyak paket bonus setiap hari.
+vi Chuỗi ngày càng dài, mỗi ngày càng nhận nhiều gói thưởng.
+
+@ 1 pochette bonus aujourd’hui grâce à ta série !
+en 1 bonus pack today thanks to your streak!
+es ¡1 sobre extra hoy gracias a tu racha!
+pt 1 pacote bônus hoje graças à tua sequência!
+de Heute 1 Bonus-Päckchen dank deiner Serie!
+it 1 bustina bonus oggi grazie alla tua serie!
+nl Vandaag 1 bonuspakje dankzij je reeks!
+pl Dziś 1 paczka bonusowa dzięki twojej serii!
+ru Сегодня 1 бонусный набор за твою серию!
+uk Сьогодні 1 бонусний набір за твою серію!
+tr Serin sayesinde bugün 1 bonus paket!
+ar حزمة إضافية واحدة اليوم بفضل سلسلتك!
+hi तुम्हारे सिलसिले से आज 1 बोनस पैक!
+bn তোমার ধারার জন্য আজ ১টি বোনাস প্যাক!
+ur تمہارے سلسلے کی بدولت آج 1 بونس پیک!
+zh 连续打卡，今天获得 1 个奖励卡包！
+ja 連続記録のおかげで今日はボーナスパック1つ！
+ko 연속 기록 덕분에 오늘 보너스 팩 1개!
+id 1 paket bonus hari ini berkat rentetanmu!
+vi Hôm nay có 1 gói thưởng nhờ chuỗi ngày của bạn!
+
+@ {n} pochettes bonus aujourd’hui grâce à ta série !
+en {n} bonus packs today thanks to your streak!
+es ¡{n} sobres extra hoy gracias a tu racha!
+pt {n} pacotes bônus hoje graças à tua sequência!
+de Heute {n} Bonus-Päckchen dank deiner Serie!
+it {n} bustine bonus oggi grazie alla tua serie!
+nl Vandaag {n} bonuspakjes dankzij je reeks!
+pl Paczki bonusowe dziś dzięki twojej serii: {n}!
+ru Бонусных наборов сегодня за твою серию: {n}!
+uk Бонусних наборів сьогодні за твою серію: {n}!
+tr Serin sayesinde bugün {n} bonus paket!
+ar حزم إضافية اليوم بفضل سلسلتك: {n}!
+hi तुम्हारे सिलसिले से आज {n} बोनस पैक!
+bn তোমার ধারার জন্য আজ {n}টি বোনাস প্যাক!
+ur تمہارے سلسلے کی بدولت آج {n} بونس پیک!
+zh 连续打卡，今天获得 {n} 个奖励卡包！
+ja 連続記録のおかげで今日はボーナスパック{n}つ！
+ko 연속 기록 덕분에 오늘 보너스 팩 {n}개!
+id {n} paket bonus hari ini berkat rentetanmu!
+vi Hôm nay có {n} gói thưởng nhờ chuỗi ngày của bạn!

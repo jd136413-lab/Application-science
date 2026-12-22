@@ -1,6 +1,7 @@
-// « Le jeu du jour » (maquettes 124 et 132, 18/12/2026) : l'écran des jeux (Juste Chiffre · Ce jour-là,
-// avec les scores), ouvert depuis l'onglet « Jouer » (20/12) ou un widget de l'écran d'accueil.
-// Une seule question par jour et par jeu (20/12 : plus d'entraînement ni de question bonus).
+// « Le jeu du jour » (maquettes 124 et 132, 18/12/2026) : Le Juste Chiffre et Ce jour-là, ouverts depuis l'onglet
+// « Jouer » (20/12) ou un widget de l'écran d'accueil. Une seule question par jour et par jeu.
+// Depuis le 22/12 : interface « Grandes tuiles » (tuiles.dart), un écran par jeu, rien ne défile, pub fixe en bas ;
+// à la fin, un bouton mène au jeu qui reste à faire.
 
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -8,20 +9,44 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../etat.dart';
 import '../../langues.dart';
-import '../../pubs.dart';
 import '../../reglages.dart';
 import '../../widgets.dart';
 import 'ce_jour_la.dart';
 import 'jeux_commun.dart';
 import 'jeux_logique.dart';
 import 'juste_chiffre.dart';
+import 'mots_en_vrac.dart';
+import 'mots_logique.dart';
+import 'tuiles.dart';
 
-/// Ouvre l'écran des jeux (0 = Juste Chiffre, 1 = Ce jour-là).
+/// Ouvre un des deux jeux (0 = Juste Chiffre, 1 = Ce jour-là).
 void ouvrirJeux(BuildContext context, [int onglet = 0]) =>
     Navigator.of(context).push(MaterialPageRoute(builder: (_) => EcranJeux(onglet: onglet)));
 
 /// Rose du point « à jouer » (onglet Jouer, tuiles des jeux ; le même que les pastilles de l'appli).
 const Color roseJeux = Color(0xFFFF5A8A);
+
+/// Le jeu du jour qui reste à faire (nom, écran), ou null.
+(String, Widget)? jeuQuiReste() => jeux.chiffreDuJour != null && jeux.partieDuJour == null
+    ? (tr('Le Juste Chiffre'), const EcranJeux())
+    : jeux.quizDuJour != null && jeux.reponseDuJour == null
+        ? (tr('Ce jour-là'), const EcranJeux(onglet: 1))
+        : motsEnVrac.charge && motsEnVrac.resteAJouer
+            ? (tr('Mots en vrac'), const EcranMotsEnVrac())
+            : null;
+
+/// Bouton vers le jeu qui reste à faire, à la place de l'écran ouvert ; null si tout est joué.
+Widget? boutonJeuSuivant(BuildContext context, CouleursJeu couleurs) {
+  final reste = jeuQuiReste();
+  if (reste == null) return null;
+  final (nom, ecran) = reste;
+  return BoutonTuile(
+    texte: nom,
+    icone: Icons.play_arrow_rounded,
+    couleur: couleurs.pour(context).bouton,
+    onPressed: () => Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => ecran)),
+  );
+}
 
 // ------------------------------------------------------------------ l'écran des jeux
 
@@ -35,161 +60,99 @@ class EcranJeux extends StatefulWidget {
 }
 
 class _EcranJeuxState extends State<EcranJeux> {
-  late int _onglet = widget.onglet;
-
   @override
   void initState() {
     super.initState();
     jeux.assurerCharge();
+    motsEnVrac.assurerCharge();
   }
 
   @override
-  Widget build(BuildContext context) {
-    final p = palette(context);
-    return Scaffold(
-      backgroundColor: p.fond,
-      body: SafeArea(
-        child: ListenableBuilder(
-          listenable: Listenable.merge([jeux, etat]),
-          builder: (context, _) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(4, 8, 12, 4),
-              child: Row(children: [
-                IconButton(
-                    tooltip: tr('Retour'),
-                    icon: Icon(Icons.arrow_back_rounded, color: p.texte),
-                    onPressed: () => Navigator.of(context).pop()),
-                Expanded(
-                  child: Text(tr('Le jeu du jour'),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: police(policeTitres, taille: 22, graisse: FontWeight.w800, couleur: p.texte)),
-                ),
-              ]),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-              child: _Onglets(
-                valeur: _onglet,
-                onChange: (i) => setState(() => _onglet = i),
-                options: [
-                  (tr('Le Juste Chiffre'), jeux.chiffreDuJour != null && jeux.partieDuJour == null),
-                  (tr('Ce jour-là'), jeux.quizDuJour != null && jeux.reponseDuJour == null),
-                ],
-              ),
-            ),
-            Expanded(
-              child: !jeux.charge
-                  ? const Center(child: CircularProgressIndicator())
-                  // Chaque onglet écoute lui-même les résultats (enfants const : pas redessinés par le parent).
-                  : IndexedStack(index: _onglet, children: const [_OngletChiffre(), _OngletQuiz()]),
-            ),
-          ]),
-        ),
-      ),
-    );
-  }
-}
+  Widget build(BuildContext context) => ListenableBuilder(
+        listenable: Listenable.merge([jeux, motsEnVrac, etat]),
+        builder: (context, _) => widget.onglet == 0 ? _chiffre(context) : _quiz(context),
+      );
 
-/// Sélecteur des deux jeux (même style que les segments de l'accueil), avec un point bleu
-/// tant qu'un jeu reste à jouer aujourd'hui.
-class _Onglets extends StatelessWidget {
-  final List<(String, bool)> options;
-  final int valeur;
-  final ValueChanged<int> onChange;
-  const _Onglets({required this.options, required this.valeur, required this.onChange});
+  Widget _attente(String sinon) => jeux.charge
+      ? Center(child: PasDeQuestion(sinon))
+      : const Center(child: CircularProgressIndicator(color: Colors.white));
 
-  @override
-  Widget build(BuildContext context) {
-    final p = palette(context);
-    return Container(
-      padding: const EdgeInsets.all(3),
-      decoration: BoxDecoration(color: p.pastille, borderRadius: BorderRadius.circular(14)),
-      child: Row(children: [
-        for (var i = 0; i < options.length; i++)
-          Expanded(
-            child: GestureDetector(
-              onTap: () => onChange(i),
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 200),
-                height: 38,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                    color: i == valeur ? p.carte : Colors.transparent, borderRadius: BorderRadius.circular(11)),
-                child: Row(mainAxisSize: MainAxisSize.min, children: [
-                  Flexible(
-                    child: Text(options[i].$1,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: police(policeTexte,
-                            taille: 13.5, graisse: FontWeight.w800, couleur: i == valeur ? p.texte : p.texteDiscret)),
-                  ),
-                  if (options[i].$2) ...[
-                    const SizedBox(width: 6),
-                    Container(
-                      width: 7,
-                      height: 7,
-                      decoration: BoxDecoration(color: i == 0 ? bleuJeu : ocreJeu(context), shape: BoxShape.circle),
-                    ),
-                  ],
-                ]),
-              ),
-            ),
-          ),
-      ]),
-    );
-  }
-}
-
-const _bordsOnglet = EdgeInsets.fromLTRB(16, 8, 16, 32);
-
-class _OngletChiffre extends StatelessWidget {
-  const _OngletChiffre();
-
-  @override
-  Widget build(BuildContext context) =>
-      ListenableBuilder(listenable: Listenable.merge([jeux, etat]), builder: (context, _) => _construire(context));
-
-  Widget _construire(BuildContext context) {
-    final p = palette(context);
+  Widget _chiffre(BuildContext context) {
     final q = jeux.chiffreDuJour;
-    if (q == null) {
-      return ListView(padding: _bordsOnglet, children: [PasDeQuestion(tr('Pas de défi aujourd’hui. Reviens demain !'))]);
-    }
-    final partie = jeux.partieDuJour;
     final maintenant = jeux.maintenant();
-    return ListView(padding: _bordsOnglet, children: [
-      JeuChiffre(
-        key: ValueKey('jour-${q.id}'),
-        question: q,
-        dejaJoue: partie?.id == q.id ? partie : null,
-        jouer: (v) => jeux.jouerChiffre(q, v),
-        surTitre: '${tr('Défi n° {n}', n: jeux.numeroDefi)} · ${DateFormat('EEEE d MMMM', etat.langue).format(maintenant)}',
-        apres: (context, partie) {
-          final s = jeux.statsChiffre;
-          return [
-            const SizedBox(height: 14),
-            BoutonJeu(
-              texte: tr('Partager mon résultat'),
-              icone: Icons.ios_share_rounded,
-              couleur: bleuJeu,
-              onPressed: () => partagerResultat(jeux.numeroDefi, partie.points),
+    final partie = jeux.partieDuJour;
+    final suivant = boutonJeuSuivant(context, couleursChiffre);
+    return CadreJeu(
+      couleurs: couleursChiffre,
+      titre: tr('Le Juste Chiffre'),
+      droite: q == null ? null : DifficulteChiffre(q.difficulte),
+      child: q == null
+          ? _attente(tr('Pas de défi aujourd’hui. Reviens demain !'))
+          : JeuChiffre(
+              key: ValueKey('jour-${q.id}'),
+              question: q,
+              dejaJoue: partie?.id == q.id ? partie : null,
+              jouer: (v) => jeux.jouerChiffre(q, v),
+              surTitre: DateFormat('d MMMM', etat.langue).format(maintenant),
+              stats: () {
+                final s = jeux.statsChiffre;
+                return [
+                  (ecrireNombre(s.moyenne, langueJeux), tr('Moyenne')),
+                  ('${s.meilleur}', tr('Meilleur')),
+                  ('${s.joues}', tr('Jours joués')),
+                  ('${s.serie}', tr('Jours d’affilée')),
+                ];
+              },
+              boutons: Row(children: [
+                Expanded(
+                  child: Builder(
+                    builder: (context) => BoutonTuile(
+                      texte: suivant == null ? tr('Partager mon résultat') : tr('Partager'),
+                      icone: Icons.ios_share_rounded,
+                      couleur: couleursChiffre.pour(context).bouton,
+                      discret: suivant != null,
+                      onPressed: () => partagerResultat(jeux.numeroDefi, jeux.partieDuJour?.points ?? 0),
+                    ),
+                  ),
+                ),
+                if (suivant != null) ...[const SizedBox(width: 10), Expanded(child: suivant)],
+              ]),
+              compteur: trv('Nouveau défi dans {temps}', {'temps': avantDemain(maintenant)}),
             ),
-            const SizedBox(height: 14),
-            RangeeStats(titre: tr('Mes scores'), chiffres: [
-              (ecrireNombre(s.moyenne, langueJeux), tr('Moyenne')),
-              ('${s.meilleur}', tr('Meilleur')),
-              ('${s.joues}', tr('Jours joués')),
-              ('${s.serie}', tr('Jours d’affilée')),
-            ]),
-            const BlocPubJeux(), // seulement sous un résultat, jamais pendant la question
-            const SizedBox(height: 14),
-            Text(trv('Nouveau défi dans {temps}', {'temps': avantDemain(maintenant)}),
-                textAlign: TextAlign.center, style: police(policeTexte, taille: 13, couleur: p.texteDiscret)),
-          ];
-        },
-      ),
-    ]);
+    );
+  }
+
+  Widget _quiz(BuildContext context) {
+    final q = jeux.quizDuJour;
+    final maintenant = jeux.maintenant();
+    final r = jeux.reponseDuJour;
+    final depuis = q == null ? '' : ilYA(q, maintenant);
+    return CadreJeu(
+      couleurs: couleursJour,
+      titre: tr('Ce jour-là'),
+      droite: depuis.isEmpty
+          ? null
+          : Text(depuis, style: police(policeTexte, taille: 13.5, graisse: FontWeight.w800, couleur: Colors.white)),
+      child: q == null
+          ? _attente(tr('Pas de question pour cette date. Reviens demain !'))
+          : JeuQuiz(
+              key: ValueKey(q.id),
+              question: q,
+              reponse: r?.id == q.id ? r : null,
+              jour: maintenant,
+              repondre: (i) => jeux.repondreQuiz(q, i, langueJeux),
+              stats: () {
+                final s = jeux.statsQuiz;
+                return [
+                  ('${s.justes}/${s.joues}', tr('Bonnes réponses')),
+                  ('${s.joues}', tr('Jours joués')),
+                  ('${s.serie}', tr('Jours d’affilée')),
+                ];
+              },
+              boutons: boutonJeuSuivant(context, couleursJour),
+              compteur: trv('Nouvelle question dans {temps}', {'temps': avantDemain(maintenant)}),
+            ),
+    );
   }
 }
 
@@ -205,46 +168,3 @@ String texteResultat(int numero, int points) {
       '🎯 $points/100  ${carre * pleins}${'⬜' * (5 - pleins)}\n'
       '${tr('Et toi, tu dirais combien ?')}\n$lienWeb';
 }
-
-class _OngletQuiz extends StatelessWidget {
-  const _OngletQuiz();
-
-  @override
-  Widget build(BuildContext context) =>
-      ListenableBuilder(listenable: Listenable.merge([jeux, etat]), builder: (context, _) => _construire(context));
-
-  Widget _construire(BuildContext context) {
-    final p = palette(context);
-    final q = jeux.quizDuJour;
-    final maintenant = jeux.maintenant();
-    if (q == null) {
-      return ListView(
-          padding: _bordsOnglet, children: [PasDeQuestion(tr('Pas de question pour cette date. Reviens demain !'))]);
-    }
-    final r = jeux.reponseDuJour;
-    final s = jeux.statsQuiz;
-    return ListView(padding: _bordsOnglet, children: [
-      Padding(padding: const EdgeInsets.only(left: 4, bottom: 4), child: SurTitre(tr('Ce jour-là en science'))),
-      JeuQuiz(
-        key: ValueKey(q.id),
-        question: q,
-        reponse: r?.id == q.id ? r : null,
-        jour: maintenant,
-        repondre: (i) => jeux.repondreQuiz(q, i, langueJeux),
-      ),
-      if (r != null) ...[
-        const BlocPubJeux(),
-        const SizedBox(height: 14),
-        RangeeStats(titre: tr('Mes scores'), chiffres: [
-          ('${s.justes}/${s.joues}', tr('Bonnes réponses')),
-          ('${s.joues}', tr('Jours joués')),
-          ('${s.serie}', tr('Jours d’affilée')),
-        ]),
-        const SizedBox(height: 14),
-        Text(trv('Nouvelle question dans {temps}', {'temps': avantDemain(maintenant)}),
-            textAlign: TextAlign.center, style: police(policeTexte, taille: 13, couleur: p.texteDiscret)),
-      ],
-    ]);
-  }
-}
-

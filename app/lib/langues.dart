@@ -52,6 +52,14 @@ String tr(String francais, {int? n}) {
   return n == null ? texte : texte.replaceAll('{n}', '$n');
 }
 
+/// « Épique ! » avec la ponctuation de la langue : espace avant le point en français seulement, « ¡…! » en espagnol.
+String exclame(String texte) => switch (etat.langue) {
+      'fr' => '$texte\u00A0!',
+      'es' => '¡$texte!',
+      'zh' || 'ja' => '$texte！',
+      _ => '$texte!',
+    };
+
 /// Comme tr, avec des valeurs nommées : trv('Du {debut} au {fin}', {'debut': …, 'fin': …}).
 String trv(String francais, Map<String, String> valeurs) {
   var t = tr(francais);

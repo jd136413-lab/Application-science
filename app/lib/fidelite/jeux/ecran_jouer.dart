@@ -13,6 +13,7 @@ import '../../langues.dart';
 import '../../pubs.dart';
 import '../../reglages.dart';
 import '../../widgets.dart';
+import '../cartes/ecran_musee.dart' show LigneMusee;
 import '../cartes/ecrans_cartes.dart';
 import '../cartes/etat_cartes.dart';
 import '../habitude.dart';
@@ -142,6 +143,7 @@ class _EcranJouerState extends State<EcranJouer> {
                 child: Text(tr('Jouer'), style: police(policeTitres, taille: 34, graisse: FontWeight.w800, couleur: p.texte)),
               ),
               const CarteCollectionJouer(),
+              const LigneMusee(),
               const BlocPubJeux(), // visible dès l'ouverture, loin du gros bouton
               Padding(
                 padding: const EdgeInsets.fromLTRB(4, 22, 4, 10),
@@ -265,7 +267,8 @@ class _LigneBonus extends StatelessWidget {
   }
 }
 
-/// Le gros bouton du bas : le prochain jeu à faire, puis les pochettes à ouvrir, puis la collection.
+/// Le gros bouton du bas : le prochain jeu à faire, puis les pochettes à ouvrir ; ensuite, plus de bouton
+/// (« Voir ma collection » retiré à la demande de Maxime le 22/12 : la carte du haut l'ouvre déjà).
 class _BoutonSuite extends StatelessWidget {
   final List<_Jeu> liste;
   final int faits;
@@ -273,9 +276,9 @@ class _BoutonSuite extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final p = palette(context);
     final suivant = liste.where((j) => !j.fait && j.possible).firstOrNull;
-    final n = cartes.col.pochettesEnAttente;
+    final n = cartes.col.pochettesAOuvrir;
+    if (suivant == null && n == 0) return const SizedBox.shrink();
     final (String texte, IconData icone, Color fond, Color encre, VoidCallback action) = suivant != null
         ? (
             trv(faits == 0 ? 'Commencer : {jeu}' : 'Continuer : {jeu}', {'jeu': suivant.nom}),
@@ -284,25 +287,15 @@ class _BoutonSuite extends StatelessWidget {
             suivant.couleur.computeLuminance() > .45 ? Colors.black : Colors.white,
             suivant.ouvrir
           )
-        : n > 0
-            ? (
-                n == 1 ? tr('1 pochette à ouvrir') : tr('{n} pochettes à ouvrir', n: n),
-                Icons.redeem_rounded,
-                roseJeux,
-                Colors.white,
-                () {
-                  ouvrirPochettesCartes(context);
-                }
-              )
-            : (
-                tr('Voir ma collection'),
-                Icons.style_rounded,
-                p.encre,
-                p.surEncre,
-                () {
-                  ouvrirCollection(context);
-                }
-              );
+        : (
+            n == 1 ? tr('1 pochette à ouvrir') : tr('{n} pochettes à ouvrir', n: n),
+            Icons.redeem_rounded,
+            roseJeux,
+            Colors.white,
+            () {
+              ouvrirPochettesCartes(context);
+            }
+          );
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 14),
       child: Container(

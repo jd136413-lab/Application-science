@@ -9,8 +9,11 @@ import 'package:flutter/foundation.dart';
 
 import '../../etat.dart';
 import '../journal.dart';
+import '../serie.dart';
 import 'cartes_reseau.dart';
 import 'collection.dart';
+import 'lots.dart';
+import 'musee.dart';
 import 'photos_elements.dart';
 
 class EtatCartes extends ChangeNotifier {
@@ -33,6 +36,7 @@ class EtatCartes extends ChangeNotifier {
     col = await chargerCollection();
     _jourBonus = col.extra['bonus'] as String? ?? '';
     col.avancer(maintenant());
+    col.museeAvancer(maintenant());
     _charge = true;
     _minuteur = Timer.periodic(const Duration(seconds: 30), (_) => _tic());
     notifyListeners();
@@ -84,6 +88,7 @@ class EtatCartes extends ChangeNotifier {
   void _tic() {
     final avant = col.pochettesEnAttente;
     col.avancer(maintenant());
+    col.museeAvancer(maintenant());
     if (col.pochettesEnAttente != avant) {
       _sauver();
     }
@@ -108,10 +113,24 @@ class EtatCartes extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Les pochettes bonus de la série de jours, une fois par jour actif. Renvoie le nombre donné (0 : rien ou déjà donné).
+  Future<int> bonusSerie(EtatSerie s) async {
+    final n = s.aujourdhuiActif ? pochettesPourSerie(s.serie) : 0;
+    if (n == 0) return 0;
+    await charger();
+    final jour = cleJour(journal.maintenant());
+    if (col.extra['serie'] == jour) return 0;
+    col.extra['serie'] = jour;
+    col.bonus(n);
+    await _sauver();
+    notifyListeners();
+    return n;
+  }
+
   /// Ouvre une pochette : tire 5 cartes (téléchargement d'un petit morceau par carte), les range.
   /// Lance une erreur s'il n'y a pas internet : la pochette reste alors à ouvrir.
   Future<Ouverture> ouvrirPochette() async {
-    if (col.pochettesEnAttente <= 0) throw StateError('aucune pochette');
+    if (col.pochettesAOuvrir <= 0) throw StateError('aucune pochette');
     // une carte Supernova (un élément) de temps en temps ; si internet coupe, le compteur n'avance pas
     final avant = col.extra['sm'];
     final mega = col.megaDansPochette(_hasard.nextDouble());
@@ -129,24 +148,47 @@ class EtatCartes extends ChangeNotifier {
     return o;
   }
 
-  /// Transforme les doubles en poussière d'étoile.
-  int recyclerDoubles() {
-    final p = col.recyclerDoubles();
+  // ------------------------------------------------------------------ Mon musée
+
+  /// Fait tomber la poussière jusqu'à maintenant (l'écran du musée l'appelle à chaque seconde), sans rien enregistrer :
+  /// l'heure du dernier calcul enregistré suffit pour tout retrouver.
+  void museeActualiser() => col.museeAvancer(maintenant());
+
+  T _museeChange<T>(T Function() action) {
+    final r = action();
     _sauver();
     notifyListeners();
-    return p;
+    return r;
   }
 
-  /// Fabrique une carte NOUVELLE de la rareté choisie (dans un album, ou tous mélangés).
-  Future<CarteCollection?> fabriquer(int rarete, String? album) async {
-    if (!col.peutFabriquer(rarete)) return null;
-    final c = await tirerCarte(_hasard, rarete, album: album, eviter: col.cartes.keys.toSet());
-    if (col.cartes.containsKey(c.id)) return null; // très improbable : on ne fait rien payer
-    await traduireCartes([c], etat.langue);
-    if (!col.fabriquer(c, maintenant())) return null;
+  int museeRecolter() => _museeChange(() => col.museeRecolter(maintenant()));
+  bool museeOuvrir() => _museeChange(col.museeOuvrir);
+  bool museePoser(int rang, String id) => _museeChange(() => col.museePoser(rang, id, maintenant()));
+  void museeRetirer(int rang) => _museeChange(() => col.museeRetirer(rang, maintenant()));
+  bool museeRemplir() => _museeChange(() => col.museeRemplir(maintenant()));
+
+  /// Achète un lot de cartes d'une catégorie avec la poussière. null s'il en manque ; lance une erreur sans internet
+  /// (rien n'est payé). Les noms des 5 plus belles, ouvertes une à une, sont lus tout de suite, les autres ensuite.
+  Future<Ouverture?> acheterLot(Lot lot, String album) async {
+    if (!col.peutAcheter(lot)) return null;
+    final tirees = await tirerLot(_hasard, raretesLot(lot, _hasard), album, eviter: col.cartes.keys.toSet());
+    tirees.sort((a, b) => a.rarete.compareTo(b.rarete));
+    final debut = tirees.length - cartesParPochette;
+    await traduireCartes(tirees.sublist(debut), etat.langue);
+    final o = col.acheterLot(lot, tirees, maintenant());
+    if (o == null) return null;
     await _sauver();
     notifyListeners();
-    return c;
+    if (debut > 0) unawaited(traduireCartes(tirees.sublist(0, debut), etat.langue).then((_) => retenir()));
+    return o;
+  }
+
+  /// Achète une carte précise, vue dans « Toutes les cartes ».
+  bool acheterCarte(CarteCollection c) {
+    if (!col.acheterCarte(c, maintenant())) return false;
+    _sauver();
+    notifyListeners();
+    return true;
   }
 
   /// Après la lecture d'une fiche (nom, description dans la langue) : garde ce qui a été appris.

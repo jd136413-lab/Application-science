@@ -165,6 +165,32 @@ Future<CarteCollection> tirerCarte(math.Random hasard, int rarete, {String? albu
   throw StateError('inaccessible');
 }
 
+/// Tire les cartes d'un lot dans une catégorie, une par rareté de [raretes]. Des cartes que la personne n'a pas ([eviter]),
+/// toutes différentes, tant qu'il en reste. Jusqu'à 25 cartes viennent du même morceau : un lot de 100 ne télécharge
+/// qu'une douzaine de petits fichiers.
+Future<List<CarteCollection>> tirerLot(math.Random hasard, List<int> raretes, String album, {Set<String> eviter = const {}}) async {
+  final idx = await indexCartes();
+  final pris = <String>{}, sortie = <CarteCollection>[];
+  for (final r in raretes.toSet()) {
+    var reste = raretes.where((x) => x == r).length;
+    final total = idx.cartesDe(album, r);
+    if (total == 0) throw StateError('aucune carte de rareté $r dans $album');
+    for (var essai = 0; reste > 0; essai++) {
+      final k = hasard.nextInt(total) ~/ 2000;
+      final m = await _morceau(album, r, k);
+      // après 6 morceaux sans assez de nouvelles, des doubles
+      final rangs = [for (var i = 0; i < m.length; i++) if (essai >= 6 || !eviter.contains(m[i]['q']) && !pris.contains(m[i]['q'])) i]..shuffle(hasard);
+      for (final i in rangs.take(math.min(reste, 25))) {
+        final c = CarteCollection({...m[i], 'mk': k, 'mv': idx.version}, album, r);
+        pris.add(c.id);
+        sortie.add(c);
+        reste--;
+      }
+    }
+  }
+  return sortie;
+}
+
 /// Données propres au téléphone, jamais remplacées par celles du robot (noms lus dans la langue, résumés…).
 bool _cleLocale(String k) => const {'ln', 'ld', 'lq', 'lx', 'mk', 'mv'}.contains(k) || k.startsWith('w_') || k.startsWith('r_');
 

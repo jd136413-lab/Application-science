@@ -57,13 +57,13 @@ void main() {
     expect(carte({'en': 'Marie Curie'}, 'savants').nomAnglais, false);
   });
 
-  test('une carte retirée du jeu est échangée, avec ses exemplaires', () {
+  test('une carte retirée du jeu est échangée, avec sa date', () {
     final col = Collection();
     final a = CarteCollection({'q': 'Q1', 'en': 'Epitaph'}, 'decouvertes', 2), b = CarteCollection({'q': 'Q2', 'fr': 'Zèbre'}, 'vivant', 2);
-    col.cartes['Q1'] = Possedee(a, 3, '2026-12-21T10:00');
+    col.cartes['Q1'] = Possedee(a, '2026-12-21T10:00');
     col.remplacer(a, b);
     expect(col.cartes.keys, ['Q2']);
-    expect((col.cartes['Q2']!.exemplaires, col.cartes['Q2']!.depuis), (3, '2026-12-21T10:00'));
+    expect(col.cartes['Q2']!.depuis, '2026-12-21T10:00');
   });
 
   test('relire les noms : les champs lus en ligne sont oubliés, pas ceux du robot', () {
