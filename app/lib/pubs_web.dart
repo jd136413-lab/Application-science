@@ -33,9 +33,8 @@ class BandeauPub extends StatelessWidget {
 }
 
 class BlocPubJeux extends StatelessWidget {
-  final bool petit;
   final EdgeInsets marge;
-  const BlocPubJeux({super.key, this.petit = false, this.marge = const EdgeInsets.only(top: 24)});
+  const BlocPubJeux({super.key, this.marge = const EdgeInsets.only(top: 16)});
   @override
   Widget build(BuildContext context) => const SizedBox.shrink();
 }

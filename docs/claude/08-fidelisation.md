@@ -657,5 +657,7 @@ Les 6 premiers essais du 22/12 à midi (carte lourde, fouilles, télescope…) n
   recopier les totaux par catégorie dans `totalAlbum` (`ecrans_cartes.dart`).
 - **Images** : jugées par le nom du fichier seulement. Pour les voir, il faut que Maxime autorise `commons.wikimedia.org` et
   `upload.wikimedia.org` dans l'environnement cloud du projet.
-- **Pubs, à choisir** : Maxime les trouve trop grosses et trop basses, il préfère des bandeaux. 3 maquettes : A toujours en bas,
-  B entre les blocs, C tout en haut.
+- **Pubs** : Maxime les trouvait trop grosses et trop basses. Choisi sur 3 maquettes : **bandeau entre les blocs dans Jouer, fixe
+  en bas dans Collection** (et les autres écrans de cartes). `pubs_mobile.dart` : `jeuxBande` (60 px, `BlocPubJeux`) et
+  `jeuxBandeau` (`BandeauPub(jeux: true)`) ; plus de gros bloc ni de petite annonce de 116 px. Une annonce arrivée en retard est
+  prise quand l'écran est caché (autre onglet, jeu ouvert par-dessus), jamais sous les yeux. Mêmes blocs AdMob.

@@ -182,10 +182,10 @@ class _OngletChiffre extends StatelessWidget {
               ('${s.joues}', tr('Jours joués')),
               ('${s.serie}', tr('Jours d’affilée')),
             ]),
+            const BlocPubJeux(), // seulement sous un résultat, jamais pendant la question
             const SizedBox(height: 14),
             Text(trv('Nouveau défi dans {temps}', {'temps': avantDemain(maintenant)}),
                 textAlign: TextAlign.center, style: police(policeTexte, taille: 13, couleur: p.texteDiscret)),
-            const BlocPubJeux(petit: true), // seulement sous un résultat, jamais pendant la question
           ];
         },
       ),
@@ -233,6 +233,7 @@ class _OngletQuiz extends StatelessWidget {
         repondre: (i) => jeux.repondreQuiz(q, i, langueJeux),
       ),
       if (r != null) ...[
+        const BlocPubJeux(),
         const SizedBox(height: 14),
         RangeeStats(titre: tr('Mes scores'), chiffres: [
           ('${s.justes}/${s.joues}', tr('Bonnes réponses')),
@@ -242,7 +243,6 @@ class _OngletQuiz extends StatelessWidget {
         const SizedBox(height: 14),
         Text(trv('Nouvelle question dans {temps}', {'temps': avantDemain(maintenant)}),
             textAlign: TextAlign.center, style: police(policeTexte, taille: 13, couleur: p.texteDiscret)),
-        const BlocPubJeux(petit: true),
       ],
     ]);
   }

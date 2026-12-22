@@ -414,6 +414,7 @@ class _EcranCollectionState extends State<EcranCollection> {
               onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const EcranProbabilites()))),
         ],
       ),
+      bottomNavigationBar: const SafeArea(top: false, child: BandeauPub(jeux: true)),
       body: ListenableBuilder(
         listenable: cartes,
         builder: (context, _) {
@@ -470,7 +471,6 @@ class _EcranCollectionState extends State<EcranCollection> {
                 onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const EcranDoublesCartes())),
               ),
             ),
-            const BlocPubJeux(),
             const SizedBox(height: 14),
             Text(tr('Plus une chose est lue sur Wikipédia, plus sa carte est rare. Photos et textes : Wikipédia, Wikimedia Commons, iNaturalist.'),
                 textAlign: TextAlign.center, style: police(policeTexte, taille: 11.5, couleur: p.texteDiscret, hauteur: 1.35)),
@@ -1164,6 +1164,7 @@ class _EcranRechercheCartesState extends State<EcranRechercheCartes> {
           decoration: InputDecoration(border: InputBorder.none, hintText: tr('Chercher dans ma collection')),
         ),
       ),
+      bottomNavigationBar: const SafeArea(top: false, child: BandeauPub(jeux: true)),
       body: ListView(padding: const EdgeInsets.fromLTRB(16, 4, 16, 24), children: [
         if (_texte.trim().isEmpty)
           Padding(
@@ -1176,8 +1177,7 @@ class _EcranRechercheCartesState extends State<EcranRechercheCartes> {
             padding: const EdgeInsets.all(20),
             child: Text(tr('Aucune carte trouvée.'), textAlign: TextAlign.center, style: police(policeTexte, taille: 14, couleur: p.texteDiscret)),
           ),
-        for (final (i, r) in res.take(200).indexed) ...[
-          if (i == 8) const BlocPubJeux(petit: true, marge: EdgeInsets.symmetric(vertical: 10)), // comme dans les listes d’avancées : jamais en tête
+        for (final r in res.take(200)) ...[
           ListTile(
             contentPadding: EdgeInsets.zero,
             leading: VisuelCarte(carte: r.carte, largeur: 36),
@@ -1211,6 +1211,7 @@ class EcranProbabilites extends StatelessWidget {
         iconTheme: IconThemeData(color: p.texte),
         title: Text(tr('Les probabilités'), style: police(policeTitres, taille: 20, graisse: FontWeight.w800, couleur: p.texte)),
       ),
+      bottomNavigationBar: const SafeArea(top: false, child: BandeauPub(jeux: true)),
       body: ListView(padding: const EdgeInsets.fromLTRB(16, 4, 16, 24), children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(4, 0, 4, 12),
@@ -1239,7 +1240,6 @@ class EcranProbabilites extends StatelessWidget {
               ),
           ]),
         ),
-        const BlocPubJeux(petit: true, marge: EdgeInsets.only(top: 16)),
       ]),
     );
   }
@@ -1275,6 +1275,7 @@ class _EcranDoublesCartesState extends State<EcranDoublesCartes> {
         iconTheme: IconThemeData(color: p.texte),
         title: Text(tr('Doubles et fabrication'), style: police(policeTitres, taille: 20, graisse: FontWeight.w800, couleur: p.texte)),
       ),
+      bottomNavigationBar: const SafeArea(top: false, child: BandeauPub(jeux: true)),
       body: ListenableBuilder(
         listenable: cartes,
         builder: (context, _) {
@@ -1349,7 +1350,6 @@ class _EcranDoublesCartesState extends State<EcranDoublesCartes> {
               Text(trv('Il te manque {p} ✦', {'p': nombre(manque)}),
                   textAlign: TextAlign.center, style: police(policeTexte, taille: 13, couleur: p.texteDiscret)),
             ],
-            const BlocPubJeux(petit: true, marge: EdgeInsets.only(top: 32)), // loin du bouton « Fabriquer »
           ]);
         },
       ),

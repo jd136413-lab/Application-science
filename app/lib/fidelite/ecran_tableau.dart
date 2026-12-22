@@ -11,7 +11,7 @@ import 'package:intl/intl.dart';
 
 import '../etat.dart';
 import '../langues.dart';
-import '../pubs.dart' show BlocPubJeux;
+import '../pubs.dart' show BandeauPub;
 import '../reglages.dart';
 import '../widgets.dart';
 import 'cartes/collection.dart' show rareteMega, couleursRaretes;
@@ -176,6 +176,7 @@ class _EcranTableauState extends State<EcranTableau> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: palette(context).fond,
+      bottomNavigationBar: const SafeArea(top: false, child: BandeauPub(jeux: true)),
       body: SafeArea(
         child: ListenableBuilder(
           listenable: cartes,
@@ -189,7 +190,6 @@ class _EcranTableauState extends State<EcranTableau> {
                 _avancement(context, gagnes.length),
                 const SizedBox(height: 12),
                 _grille(context, gagnes),
-                const BlocPubJeux(petit: true, marge: EdgeInsets.only(top: 24)), // loin des cases du tableau
               ],
             );
           },

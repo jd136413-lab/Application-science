@@ -139,19 +139,16 @@ enum FormatPub {
   /// Bandeau adaptatif en bas d'une avancée ouverte.
   bandeau,
 
-  /// Partie « Jouer » : le même bloc que l'accueil (onglet Jouer, Collection).
-  jeuxBloc,
+  /// Partie « Jouer » (choix de Maxime du 22/12 au soir) : bandeau fin entre deux blocs, sur l'onglet Jouer et sous les résultats.
+  jeuxBande,
 
-  /// Partie « Jouer » : annonce de la taille de celles des listes, sous les résultats d'un jeu et au bas des petits écrans.
-  jeuxPetit,
-
-  /// Partie « Jouer » : le même bandeau, en bas d'une fiche de carte, d'une catégorie et de « Toutes les cartes ».
+  /// Partie « Jouer » : bandeau fixe en bas de la Collection et de tous les écrans de cartes.
   jeuxBandeau;
 
   bool get estBandeau => this == bandeau || this == jeuxBandeau;
 
   /// Chargés seulement une fois l'onglet Jouer (ou un de ses écrans) ouvert : pas d'annonce demandée pour rien.
-  bool get attendJeux => this == jeuxPetit || this == jeuxBandeau;
+  bool get attendJeux => this == jeuxBandeau;
 }
 
 /// L'onglet Jouer a-t-il été ouvert depuis le démarrage ?
@@ -171,8 +168,7 @@ class _Reserve {
     FormatPub.liste: 2,
     FormatPub.evenement: 2,
     FormatPub.bandeau: 2,
-    FormatPub.jeuxBloc: 1,
-    FormatPub.jeuxPetit: 1,
+    FormatPub.jeuxBande: 1,
     FormatPub.jeuxBandeau: 2,
   };
 
@@ -204,8 +200,7 @@ class _Reserve {
         return test ? _testBandeau : idPubListe;
       case FormatPub.bandeau:
         return test ? _testBandeau : idPubBandeau;
-      case FormatPub.jeuxBloc:
-      case FormatPub.jeuxPetit:
+      case FormatPub.jeuxBande:
         return test ? _testBandeau : idPubAccueil;
       case FormatPub.jeuxBandeau:
         return test ? _testBandeau : idPubBandeau;
@@ -218,8 +213,7 @@ class _Reserve {
     FormatPub.accueil: 250,
     FormatPub.liste: 116, // + la ligne « Publicité » = la place d'une avancée sans image (titre sur 2 lignes)
     FormatPub.evenement: 76, // la place d'un événement (sans ligne « Publicité »)
-    FormatPub.jeuxBloc: 250,
-    FormatPub.jeuxPetit: 116,
+    FormatPub.jeuxBande: 60,
   };
 
   Future<AdSize?> _taille(FormatPub f) async {
@@ -363,7 +357,17 @@ class _EmplacementState extends State<_Emplacement> {
     if (_premiere) {
       _premiere = false;
       _prendre(); // construit pour la 1re fois : une annonce déjà prête est bienvenue
+    } else if (_cache) {
+      _prendre();
     }
+  }
+
+  /// Partie « Jouer », écran caché (autre onglet, ou jeu ouvert par-dessus) : personne ne voit l'annonce arriver.
+  bool get _cache {
+    if (widget.format != FormatPub.jeuxBande && widget.format != FormatPub.jeuxBandeau) return false;
+    if (!Visibility.of(context)) return true;
+    final route = ModalRoute.of(context);
+    return route != null && route.isActive && !route.isCurrent; // isActive : pas un écran qu'on est en train de fermer
   }
 
   bool _assezLarge() => true; // bannières adaptatives : toujours à la largeur de l'écran
@@ -381,12 +385,12 @@ class _EmplacementState extends State<_Emplacement> {
 
   /// Plus tard : seulement si l'emplacement est sous le bas de l'écran (invisible).
   void _essayer() {
-    if (_pub != null || !mounted || widget.format.estBandeau) return;
-    // Onglet Jouer pas affiché (IndexedStack) : personne ne voit l'annonce arriver, on peut la prendre.
-    if (widget.format == FormatPub.jeuxBloc && !Visibility.of(context)) {
+    if (_pub != null || !mounted) return;
+    if (_cache) {
       _prendre();
       return;
     }
+    if (widget.format.estBandeau) return;
     // Pendant l'écran de chargement, rien n'est visible derrière : on peut prendre l'annonce
     // tout de suite, elle sera déjà en place quand l'accueil apparaît (bug vu le 08/11).
     if (ecranChargementPubs.value || (widget.format == FormatPub.accueil && _accueilRecent)) {
@@ -433,7 +437,7 @@ class _EmplacementState extends State<_Emplacement> {
           // Format B (planches 84-85) : l'annonce fait toute la largeur de la case.
           // La mention « Publicité » est posée juste AU-DESSUS de l'annonce, jamais dessus
           // (AdMob interdit de recouvrir une annonce).
-          final avecMention = widget.format != FormatPub.evenement;
+          final avecMention = widget.format != FormatPub.evenement && widget.format != FormatPub.jeuxBande;
           final contenu = Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
             if (avecMention)
               Padding(padding: const EdgeInsets.fromLTRB(12, 0, 0, 0), child: _mention(context)),
@@ -448,7 +452,7 @@ class _EmplacementState extends State<_Emplacement> {
                 borderRadius: BorderRadius.circular(widget.arrondi),
                 child: ColoredBox(
                   color: p.carte,
-                  child: Padding(padding: const EdgeInsets.only(top: 8), child: contenu),
+                  child: Padding(padding: EdgeInsets.only(top: avecMention ? 8 : 0), child: contenu),
                 ),
               ),
             );
@@ -519,16 +523,14 @@ class BandeauPub extends StatelessWidget {
   Widget build(BuildContext context) => _Emplacement(format: jeux ? FormatPub.jeuxBandeau : FormatPub.bandeau);
 }
 
-/// Annonce de la partie « Jouer », même style que l'accueil ([petit] : taille des listes, sous un résultat).
+/// Bandeau fin de la partie « Jouer », entre deux blocs de la page.
 /// [marge] fait partie de l'annonce : sans annonce, aucun vide ne reste.
 class BlocPubJeux extends StatelessWidget {
-  final bool petit;
   final EdgeInsets marge;
-  const BlocPubJeux({super.key, this.petit = false, this.marge = const EdgeInsets.only(top: 24)});
+  const BlocPubJeux({super.key, this.marge = const EdgeInsets.only(top: 16)});
 
   @override
-  Widget build(BuildContext context) =>
-      _Emplacement(format: petit ? FormatPub.jeuxPetit : FormatPub.jeuxBloc, marge: marge);
+  Widget build(BuildContext context) => _Emplacement(format: FormatPub.jeuxBande, marge: marge, arrondi: 14);
 }
 
 // ---------------------------------------------------------------------------
