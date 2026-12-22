@@ -90,7 +90,10 @@ class OuverturePaquet extends StatefulWidget {
   /// Boutons du bilan.
   final List<Widget> boutons;
   final VoidCallback onFermer;
-  const OuverturePaquet({super.key, required this.cartes, required this.nouvelles, required this.boutons, required this.onFermer});
+
+  /// Les cartes de la pochette d'après : leurs photos se chargent pendant qu'on regarde le bilan.
+  final List<CarteCollection> suivantes;
+  const OuverturePaquet({super.key, required this.cartes, required this.nouvelles, required this.boutons, required this.onFermer, this.suivantes = const []});
 
   @override
   State<OuverturePaquet> createState() => _OuverturePaquetState();
@@ -139,8 +142,11 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
     super.initState();
     _horloge.start();
     Lumiere.instance.demander();
-    PinceauReflets.charger();
-    Future.wait([PochetteBrillante.charger().then<PochetteBrillante?>((p) => p, onError: (Object _) => null), Etincelles.preparer()]).then((l) {
+    Future.wait([
+      PochetteBrillante.charger().then<PochetteBrillante?>((p) => p, onError: (Object _) => null),
+      Etincelles.preparer(),
+      PinceauReflets.charger(),
+    ]).then((l) {
       if (!mounted) return;
       setState(() {
         _pochette = l.first as PochetteBrillante?;
@@ -148,7 +154,7 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
       });
       _commencer();
     });
-    Future.delayed(const Duration(milliseconds: 3500), () {
+    Future.delayed(const Duration(seconds: 10), () {
       _delai = true;
       _commencer();
     });
@@ -247,9 +253,20 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
   }
 
   void _commencer() {
-    if (!mounted || _phase != _Phase.prepare || _decor == null) return;
+    if (!mounted || _phase != _Phase.prepare || _decor == null || _chauffe > 0) return;
     if (_acteurs.any((a) => a.image == null && !a.sansImage) && !_delai) return;
     if (!_pochetteFinie) return; // téléphone lent : on attend la pochette, on ne la saute pas
+    _chauffe = 1;
+  }
+
+  /// Répétition générale, cachée sous le fond : chaque carte, chaque reflet et chaque étape est dessinée une fois pendant le
+  /// chargement. Sinon le téléphone prépare tout ça au premier retournement, et l'image se fige (Maxime, 22/12 : « gros lag
+  /// pour le premier paquet »).
+  int _chauffe = 0;
+  int get _nbChauffes => _acteurs.length + 4;
+
+  void _repeter() {
+    if (_chauffe == 0 || ++_chauffe <= _nbChauffes + 2) return;
     if (_pochette == null) {
       _versPile(); // appareil qui ne sait pas dessiner la pochette : les cartes directement
       return;
@@ -295,6 +312,7 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
     final cible = _doigt ?? (l.capteur ? l.valeur + libre * .35 : libre);
     _incl = Offset.lerp(_incl, cible, 1 - math.pow(.002, dt).toDouble())!;
 
+    if (_phase == _Phase.prepare) _repeter();
     if (_phase == _Phase.arrivee && t - _debut > 1.05) _passer(_Phase.paquet);
     if (_phase == _Phase.paquet && _finDechirure >= 0) {
       _avancer(_dechire + dt * (1.2 + 3.2 * _finDechirure));
@@ -387,7 +405,7 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
     scheduleMicrotask(() {
       if (!mounted) return;
       setState(() {
-        if (_phase == _Phase.bilan && _acteurs.every((x) => x.vue)) _bilanFini = true;
+        if (_phase == _Phase.bilan && !_bilanFini && _acteurs.every((x) => x.vue)) _terminer();
       });
     });
   }
@@ -463,10 +481,20 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
     setState(() {});
   }
 
+  void _terminer() {
+    _bilanFini = true;
+    Future.delayed(const Duration(milliseconds: 1500), () async {
+      for (final c in widget.suivantes) {
+        if (!mounted) return;
+        await prechargerCarte(context, c);
+      }
+    });
+  }
+
   void _suivante() {
     if (!_dessus.vue || (_dessus.f.abs() - 1).abs() > .25) return;
     if (_i == widget.cartes.length - 1) {
-      _bilanFini = true;
+      _terminer();
       _passer(_Phase.bilan);
       return;
     }
@@ -649,7 +677,17 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
       _ => ('', null, _basScene),
     };
     return [
-      if (_phase == _Phase.prepare) Positioned(left: 0, right: 0, top: _centrePochette.dy - 16, child: const Center(child: SizedBox(width: 32, height: 32, child: CircularProgressIndicator(strokeWidth: 3, color: Colors.white54)))),
+      if (_phase == _Phase.prepare)
+        Positioned(
+          left: 16,
+          right: 16,
+          top: _centrePochette.dy - 40,
+          child: Column(children: [
+            const SizedBox(width: 32, height: 32, child: CircularProgressIndicator(strokeWidth: 3, color: Colors.white54)),
+            const SizedBox(height: 14),
+            ligne('Tes cartes arrivent… ${_acteurs.where((a) => a.image != null || a.sansImage).length} / ${_acteurs.length}', 15, Colors.white70, FontWeight.w600, policeTexte),
+          ]),
+        ),
       if (contenu != null)
         Positioned(
           left: 16,
@@ -820,6 +858,7 @@ class _Scene extends CustomPainter {
   void paint(Canvas canvas, Size s) {
     canvas.drawRect((Offset.zero & s).inflate(60), Paint()..color = _nuit);
     if (e._decor == null) return;
+    if (e._phase == _Phase.prepare && e._chauffe > 0 && e._chauffe <= e._nbChauffes) _repetition(canvas, s, e._chauffe - 1);
     _fond(canvas, s);
     switch (e._phase) {
       case _Phase.arrivee || _Phase.paquet:
@@ -836,6 +875,67 @@ class _Scene extends CustomPainter {
     }
     e._vols.peindre(canvas);
     if (e._blanc > .02) canvas.drawRect((Offset.zero & s).inflate(60), Paint()..color = Colors.white.withValues(alpha: e._blanc * e._blanc));
+  }
+
+  /// Une étape de la répétition, aussitôt recouverte par le fond.
+  void _repetition(Canvas canvas, Size s, int k) {
+    final n = e._acteurs.length, avant = (e._phase, e._debut, e._dechire, e._sens, e._rayons), t = e._t.value;
+    e._rayons = .6;
+    if (k < n) {
+      final a = e._acteurs[k];
+      e._phase = _Phase.pile;
+      _fond(canvas, s);
+      a
+        ..p = e._centre
+        ..l = e._largeur
+        ..suit = 1
+        ..lustre = .5
+        ..vue = true;
+      for (final f in const [.25, .75, 1.0]) {
+        a.f = f;
+        _carte(canvas, a, vive: true, badge: true);
+      }
+      a.l = _OuverturePaquetState._petite;
+      _carte(canvas, a, badge: true);
+      a
+        ..f = 0
+        ..suit = 0
+        ..lustre = 0
+        ..vue = false;
+      _carte(canvas, a);
+    } else if (k < n + 3 && e._pochette != null) {
+      e
+        .._sens = 1
+        .._phase = k == n ? _Phase.paquet : _Phase.sortie
+        .._debut = t - (k == n ? .5 : k == n + 1 ? .12 : 1.3);
+      if (k == n) {
+        for (final d in const [0.0, .5]) {
+          e._dechire = d;
+          _pochetteEnMain(canvas);
+        }
+      } else {
+        e._placerSortie(e._depuis);
+        _sortie(canvas);
+      }
+    } else if (k == n + 3) {
+      e._placerSortie(9);
+      _pile(canvas);
+      e._vols
+        ..echantillon(e._centre)
+        ..peindre(canvas);
+      canvas.drawRect((Offset.zero & s).inflate(60), Paint()..color = const Color(0x40FFFFFF));
+    }
+    final (phase, debut, dechire, sens, rayons) = avant;
+    e
+      .._phase = phase
+      .._debut = debut
+      .._dechire = dechire
+      .._sens = sens
+      .._rayons = rayons;
+    // en deux morceaux : un seul grand rectangle opaque ferait sauter le dessin d'en dessous
+    final fond = Paint()..color = _nuit;
+    canvas.drawRect(Rect.fromLTRB(-60, -60, s.width + 60, s.height / 2), fond);
+    canvas.drawRect(Rect.fromLTRB(-60, s.height / 2 - 1, s.width + 60, s.height + 60), fond);
   }
 
   void _fond(Canvas canvas, Size s) {

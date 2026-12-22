@@ -577,6 +577,16 @@ class _AfficheState extends State<_Affiche> {
   }
 }
 
+/// Charge d'avance la photo d'une carte, pour qu'elle soit déjà là quand on ouvrira la pochette.
+Future<void> prechargerCarte(BuildContext context, CarteCollection c) async {
+  for (final adresse in [c.image, c.imageSecours].nonNulls) {
+    if (photoIllisible(c) && adresse == c.image) return;
+    var rate = false;
+    await precacheImage(CachedNetworkImageProvider(adresse, cacheManager: cacheImages, headers: kIsWeb ? null : enteteImages), context, onError: (e, s) => rate = true);
+    if (!rate || !context.mounted) return;
+  }
+}
+
 /// « C₈H₁₀N₄O₂ » avec de vrais petits chiffres : le signe ₈ manque dans nos polices, et la carte devient une image avant que le
 /// navigateur ait trouvé une police de secours (on verrait des carrés).
 TextSpan formuleSansSignes(String t, double petite) {

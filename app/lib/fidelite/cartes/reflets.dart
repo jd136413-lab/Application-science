@@ -23,14 +23,13 @@ const int rareteReflets = 3;
 /// Le programme de lumière, chargé une fois. Null tant qu'il n'est pas prêt ou si l'appareil ne sait pas l'exécuter :
 /// la carte s'affiche alors simplement sans reflets.
 final ValueNotifier<ui.FragmentProgram?> programmeReflets = ValueNotifier(null);
-bool _demande = false;
-void _chargerProgramme() {
-  if (_demande) return;
-  _demande = true;
-  ui.FragmentProgram.fromAsset('shaders/reflets.frag').then((p) => programmeReflets.value = p, onError: (Object e) {
-    debugPrint('Reflets indisponibles : $e');
-  });
-}
+Future<void>? _chargement;
+
+Future<void> _chargerProgramme() => _chargement ??= ui.FragmentProgram.fromAsset('shaders/reflets.frag').then((p) {
+      programmeReflets.value = p;
+    }, onError: (Object e) {
+      debugPrint('Reflets indisponibles : $e');
+    });
 
 // ------------------------------------------------------------------ d'où vient la lumière
 
@@ -223,7 +222,7 @@ class _PeintreReflets extends CustomPainter {
 /// Un pinceau par carte visible.
 class PinceauReflets {
   ui.FragmentShader? _film, _lumiere;
-  static void charger() => _chargerProgramme();
+  static Future<void> charger() => _chargerProgramme();
 
   void peindre(Canvas canvas, Size t, {required int rarete, required double cadre, required double rayon, required Offset inclinaison, required double temps}) {
     final p = programmeReflets.value;

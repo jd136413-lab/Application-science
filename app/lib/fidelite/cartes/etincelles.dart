@@ -158,6 +158,13 @@ class Etincelles {
   /// Une poussière du décor (posée avec les autres).
   void poussiere(Offset p, double taille, Color c, double alpha) => _poser(Forme.lueur, p, taille, 0, c, alpha);
 
+  /// Pose une fois chaque forme : le téléphone la prépare avant qu'on en ait besoin.
+  void echantillon(Offset o) {
+    for (final f in Forme.values) {
+      _poser(f, o, 24, .4, Colors.white, .8);
+    }
+  }
+
   void peindre(Canvas canvas) {
     for (final p in _vols) {
       if (p.age < p.attente) continue;

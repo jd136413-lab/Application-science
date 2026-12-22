@@ -19,12 +19,12 @@ class _DemoPaquetState extends State<DemoPaquet> {
   int _tour = int.tryParse(Uri.base.queryParameters['n'] ?? '') ?? 0;
 
   /// Quatre cartes qui montent en rareté, puis une très belle, différente à chaque pochette.
-  List<CarteCollection> get _cartes => [
-        cartesDemo[_tour.isEven ? 12 : 11],
+  List<CarteCollection> _cartes(int tour) => [
+        cartesDemo[tour.isEven ? 12 : 11],
         cartesDemo[10],
-        cartesDemo[_tour.isEven ? 8 : 9],
+        cartesDemo[tour.isEven ? 8 : 9],
         cartesDemo[7],
-        cartesDemo[const [1, 4, 0, 2, 3, 5, 6][_tour % 7]],
+        cartesDemo[const [1, 4, 0, 2, 3, 5, 6][tour % 7]],
       ];
 
   Widget _bouton(String texte, IconData icone) => SizedBox(
@@ -49,7 +49,8 @@ class _DemoPaquetState extends State<DemoPaquet> {
         body: SafeArea(
           child: OuverturePaquet(
             key: ValueKey(_tour),
-            cartes: _cartes,
+            cartes: _cartes(_tour),
+            suivantes: _cartes(_tour + 1),
             nouvelles: const [false, true, false, true, true],
             onFermer: () => setState(() => _tour++),
             boutons: [_bouton('Autre pochette', Icons.redeem_rounded)],
