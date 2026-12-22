@@ -227,3 +227,5 @@ Le catalogue d'exemples se refait avec `apercu/styles.py`.
 - **Voix Gemini** : une prise peut sauter les premières phrases. Vérifier avec les heures des mots (`banc-voix.yml`, moteur
   `horaires`, qui lit `projets/<projet>/voix/*.mp3`) ; ne pas donner le texte attendu à Whisper, il invente ou saute le début.
 - Passer aussi le **montage final** dans `horaires` : si Whisper comprend tout malgré la musique, la voix est assez forte.
+- **Version anglaise** : la phrase peut être bien plus longue. Ajouter une mesure entière de musique garde tout calé, plutôt que
+  d'accélérer la voix. Regarder aussi les textes venus de l'appli filmée (« Epic ! » avec une espace à la française).

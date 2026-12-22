@@ -1,12 +1,12 @@
 <!doctype html><meta charset=utf8><style>body{margin:0;background:#070816}canvas{display:block}</style><canvas id=c width=1080 height=1920></canvas>
 <script type="importmap">{"imports":{"three":"/three/node_modules/three/build/three.module.js"}}</script>
 <script type=module>
-import * as T from 'three';
+import * as T from 'three';const FI=new URL(location).searchParams.get('l')=='en'?'/film_en/':'/film/';
 const N=+(new URL(location).searchParams.get('n')||1e6);
 const r=new T.WebGLRenderer({canvas:c,antialias:true,preserveDrawingBuffer:true});r.setSize(1080,1920,false);T.ColorManagement.enabled=false;r.setClearColor(new T.Color(7/255,8/255,22/255));r.outputColorSpace=T.LinearSRGBColorSpace;
 const s=new T.Scene(),cam=new T.PerspectiveCamera(34,1080/1920,.05,9000);
 const tl=u=>new Promise((o,k)=>new T.TextureLoader().load(u,t=>{t.colorSpace=T.NoColorSpace;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.anisotropy=8;o(t);},0,k));
-const [atlas,dragon]=await Promise.all([tl('/film/atlas.png'),tl('/film/carte_dragon.png')]);
+const [atlas,dragon]=await Promise.all([tl(FI+'atlas.png'),tl(FI+'carte_dragon.png')]);
 let g0=7;let al=()=>{g0=(g0*1664525+1013904223)%4294967296;return g0/4294967296;};
 const pos=new Float32Array(N*4),inf=new Float32Array(N*4);const GA=Math.PI*(3-Math.sqrt(5));
 const C=36,LX=1.10,LY=1.47;let k=0;

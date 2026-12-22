@@ -47,10 +47,10 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
 ## Dernières nouvelles
 
 - 22/12 (22h45), demande de Maxime : **vidéo de présentation des pochettes et de la collection** (« Il y a un vrai dragon dans
-  cette pochette », 32 s, français). Envoyée dans le fil, **en attente de son avis** : rien n'est programmé ni publié. Avant de
+  cette pochette », 32 s, français). Version française **approuvée** le 22/12 à 22h53, version anglaise (34,4 s) envoyée à 23h25, en attente de son avis : rien n'est programmé ni publié. Avant de
   la publier, il faut passer la version avec les cartes en **production** sur Google Play (la version publique date du 7/12 et
-  n'a pas les cartes). Metricool est plein jusqu'à fin mars. Version anglaise à faire après son accord (voix à relire : les
-  deux prises anglaises ont perdu les premières phrases).  Les chances affichées dans la vidéo (Supernova 0,05 %) suivent le réglage du 22/12 au soir : les revoir si elles changent. Fabrication : `video3d/projets/pochettes/README.md`.
+  n'a pas les cartes). Metricool est plein jusqu'à fin mars. Maxime doit choisir :
+  publier lui-même ou décaler une vidéo. À corriger dans l'appli en anglais : « Epic ! » avec une espace (`ouverture_paquet.dart`). Les chances affichées dans la vidéo (Supernova 0,05 %) suivent le réglage du 22/12 au soir : les revoir si elles changent. Fabrication : `video3d/projets/pochettes/README.md`.
 - 22/12 (15h35), « c'est bien, compile » : **la nouvelle ouverture de pochette** (sachet métallisé à déchirer, cartes en grand,
   montée en puissance des cartes rares) remplace l'ancienne dans l'appli Android (1.0.91) et sur le site, en 20 langues, avec une
   version calme si le téléphone réduit les animations. Détail : fin de 08-fidelisation.md.

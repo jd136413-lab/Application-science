@@ -1,10 +1,11 @@
 # musique et bruitages, entièrement fabriqués ici (aucun droit d'auteur) ; 133,33 battements/min, calés sur le montage
 import numpy as np,soundfile as sf,sys
 from scipy.signal import butter,sosfilt,fftconvolve
-S=48000;D=32.6;N=int(D*S);B=.45;rng=np.random.default_rng(4)
+L=sys.argv[1] if len(sys.argv)>1 else 'fr';EN=L=='en';E1=1.8 if EN else 0.;S=48000;D=32.6+E1;N=int(D*S);B=.45;rng=np.random.default_rng(4)
 mus=np.zeros((N+4*S,2));bas=np.zeros((N+4*S,2));fx=np.zeros((N+4*S,2));bat=np.zeros((N+4*S,2))
 T=lambda d:np.arange(int(d*S))/S
-def pose(bus,s,t,g=1.,pan=0.):
+def pose(bus,s,t,g=1.,pan=0.,reel=False):
+    if not reel and t>=18.15:t+=E1 # la version anglaise a une mesure de plus à 18,2 s
     if t<0: s=s[int(-t*S):];t=0
     i=int(t*S);n=min(len(s),len(bus)-i)
     if n<=0:return
@@ -47,8 +48,9 @@ def basse(a,t,d,g=.36,br=500): s=scie(hz(FOND[a]),d,br).mean(1)*1.4+np.sin(2*np.
 nappe('Am',0,3.9,700,.10);pose(mus,fil(nz:=bruit(3.8),'low',300)*np.linspace(.2,1,int(3.8*S)),0,.05)
 for i in range(8): pose(mus,pluck(hz((69,72,76,81)[i%4]),.5,1600),.2+i*B,.17+.02*i,(-.4,.4)[i%2])
 pose(fx,boum(1.8,48),0,.55);pose(fx,balai(.55,300,2600),0,.25);pose(fx,cloche(1318,1.2),.10,.10)
-t=T(1.35);pose(fx,(np.sin(2*np.pi*55*t)+.6*np.sin(2*np.pi*110.7*t)+.35*np.sin(2*np.pi*(880+25*np.sin(2*np.pi*17*t))*t/1.0))*np.sin(np.pi*np.linspace(0,1,len(t)))**.7*(.75+.25*np.sin(2*np.pi*17*t)),2.0,.20)
-pose(fx,boum(1.6,60),2.02,.75);pose(fx,eclats(.9,26),2.02,.5);pose(fx,balai(.5,500,5000),3.35,.20)
+XD=1.06 if EN else 2.06
+t=T(1.35);pose(fx,(np.sin(2*np.pi*55*t)+.6*np.sin(2*np.pi*110.7*t)+.35*np.sin(2*np.pi*(880+25*np.sin(2*np.pi*17*t))*t/1.0))*np.sin(np.pi*np.linspace(0,1,len(t)))**.7*(.75+.25*np.sin(2*np.pi*17*t)),XD-.06,.20)
+pose(fx,boum(1.6,60),XD-.04,.75);pose(fx,eclats(.9,26),XD-.04,.5);pose(fx,balai(.5,500,5000),3.35,.20)
 # --- 3,85 → 5,6 : on déchire
 n=int(.50*S);u=np.linspace(0,1,n);cr=fil(bruit(.5),'high',1800)*(.25+.75*(rng.random(n//160+1).repeat(160)[:n]>.45))*np.sin(np.pi*u)**.35*(.6+.6*u);pose(fx,cr,3.85,.42);pose(fx,balai(.5,900,6500),3.85,.35)
 pose(fx,boum(1.5,70),4.33,.7);pose(fx,fil(bruit(.35),'high',2200)*np.exp(-T(.35)/.06),4.33,.45);pose(fx,eclats(.8,30,(1800,6000)),4.35,.55);pose(fx,balai(.75,2600,300,False),4.45,.35)
@@ -98,6 +100,16 @@ for j,(a,t0) in enumerate(SUITE):
     for i in range(8):
         m=MEL[(j%4)*8+i]
         if m and not calme: x=scie(hz(m),.30,5200,(0,-8,8)).mean(1);pose(mus,x*env(len(x),.005,.12),t0+i*B/2,.085,.2);pose(mus,cloche(hz(m+12),.7),t0+i*B/2,.07,-.3)
+if EN: # la mesure en plus : sol, calme
+    g=.050
+    for deb,du in((0,.62),(.675,.40),(1.125,.62)):
+        for m in list(ACC['G'])+[ACC['G'][0]+12]: x=scie(hz(m),du,2600,(0,-12,12,-22,21,7,-6));pose(mus,x*env(len(x),.008,.06)[:,None],18.2+deb,g,reel=True)
+    for deb,du in((0,.6),(.675,.38),(1.125,.40),(1.575,.2)): x=scie(hz(FOND['G']),du,500).mean(1)*1.4+np.sin(2*np.pi*hz(FOND['G'])*T(du))*.9;pose(bas,x*env(len(x),.006,.05),18.2+deb,.34,reel=True)
+    for i in range(4):
+        pose(bat,(kick,claque)[i%4==2]() if i in(0,2) else charl(),18.2+i*B,.5,reel=True)
+        for q in range(4): pose(bat,charl(),18.2+(i+q/4)*B,.42 if q%2==0 else .22,.25*(-1)**q,reel=True)
+    pose(fx,eclats(.6,18,(3000,8000)),18.95,.4,reel=True)
+    for t in(18.7,19.4): pose(fx,fil(balai(.6,350,900),'low',1200),t,.35,rng.uniform(-.5,.5),reel=True)
 # le dragon sort et nage
 pose(fx,balai(.55,300,2400),16.05,.35)
 for t in(16.6,17.35,18.05): pose(fx,fil(balai(.6,350,900),'low',1200),t,.35,rng.uniform(-.5,.5))
@@ -128,17 +140,17 @@ ri=np.stack([rng.standard_normal(int(1.9*S)),rng.standard_normal(int(1.9*S))],1)
 rv=lambda x:np.stack([fftconvolve(x[:,c],ri[:,c])[:len(x)] for c in(0,1)],1)
 pomp=np.ones(len(mus))
 for j,(a,t0) in enumerate(SUITE):
-    for i in(0,1.5,): k=int((t0+i*B)*S);n=int(.30*S);pomp[k:k+n]=np.minimum(pomp[k:k+n],.35+.65*np.linspace(0,1,n)**.7)
+    for i in(0,1.5,): k=int((t0+i*B+(E1 if t0>=18.15 else 0))*S);n=int(.30*S);pomp[k:k+n]=np.minimum(pomp[k:k+n],.35+.65*np.linspace(0,1,n)**.7)
 music=(mus+.30*rv(mus))*pomp[:,None]+bas*pomp[:,None]+bat+.06*rv(bat);eff=fx+.33*rv(fx)
 music,eff=[np.concatenate([z[:N]]) for z in(music,eff)]
 # la queue de réverbération de la fin passe au début : la boucle ne claque pas
-v,sv=sf.read('/home/claude/v/voix/fr.wav' if len(sys.argv)<2 else sys.argv[1]);v=np.interp(np.arange(N)/S,np.arange(len(v))/sv,v)
+v,sv=sf.read(f'/home/claude/v/voix/{L}.wav');v=np.interp(np.arange(N)/S,np.arange(len(v))/sv,v)
 v=fil(v,'high',85);v=v+.25*fil(v,'high',3500);e=np.abs(v);e=fil(e,'low',6);
 c=np.maximum(fil(np.abs(v),'low',25,1),1e-4);gain=np.minimum(1,(.11/c)**.45);v=v*gain;v*=.215/np.sqrt(np.mean(v[np.abs(v)>.02]**2))
 pr=np.clip(fil((np.abs(v)>.02).astype(float),'low',3.2,1)*1.5,0,1);duck=1-.60*pr
 mix=music*.40*duck[:,None]+eff*.44*(1-.38*pr)[:,None]+v[:,None]
 mix=np.tanh(mix*1.05)/np.tanh(1.05)*.93
 f=int(.012*S);mix[:f]*=np.linspace(0,1,f)[:,None];mix[-f:]*=np.linspace(1,0,f)[:,None]
-sf.write('/home/claude/v/son_fr.wav',mix,S)
+sf.write(f'/home/claude/v/son_{L}.wav',mix,S)
 r=lambda x:20*np.log10(np.sqrt(np.mean(x**2))+1e-9)
 q=pr>.6;print('pendant la voix : musique %.1f, effets %.1f, voix %.1f'%(r((music*.40*duck[:,None])[q]),r((eff*.44*(1-.38*pr)[:,None])[q]),r(v[q])))

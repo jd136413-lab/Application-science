@@ -1,12 +1,12 @@
 <!doctype html><meta charset=utf8><style>body{margin:0;background:#070816}canvas{display:block}</style><canvas id=c width=1080 height=1920></canvas>
 <script type="importmap">{"imports":{"three":"/three/node_modules/three/build/three.module.js"}}</script>
 <script type=module>
-import * as T from 'three';import {RoomEnvironment} from '/three/node_modules/three/examples/jsm/environments/RoomEnvironment.js';
+import * as T from 'three';const FI=new URL(location).searchParams.get('l')=='en'?'/film_en/':'/film/';import {RoomEnvironment} from '/three/node_modules/three/examples/jsm/environments/RoomEnvironment.js';
 const r=new T.WebGLRenderer({canvas:c,antialias:true,preserveDrawingBuffer:true});r.setSize(1080,1920,false);r.toneMapping=T.NoToneMapping;
 const s=new T.Scene(),cam=new T.PerspectiveCamera(30,1080/1920,.1,100);cam.position.set(0,.16,12.2);
 s.environment=new T.PMREMGenerator(r).fromScene(new RoomEnvironment(),.03).texture;
 const tl=(u,m=true)=>new Promise((o,k)=>new T.TextureLoader().load(u,t=>{t.colorSpace=T.SRGBColorSpace;t.generateMipmaps=m;if(!m)t.minFilter=T.LinearFilter;t.anisotropy=8;o(t);},0,k));
-const hero=await Promise.all(['pochette','carte_dragon','c7','c5','c6','c9','c3','c1'].map(n=>tl('/film/'+n+'.png')));
+const hero=await Promise.all(['pochette','carte_dragon','c7','c5','c6','c9','c3','c1'].map(n=>tl(FI+''+n+'.png')));
 // fond : lueur violette, poussières
 const bg=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:{t:{value:0}},vertexShader:'varying vec2 u;void main(){u=position.xy;gl_Position=vec4(position.xy,1.,1.);}',
 fragmentShader:`varying vec2 u;uniform float t;float h(vec2 p){return fract(sin(dot(p,vec2(12.9,78.2)))*43758.5);}void main(){vec2 p=vec2(u.x*.5625,u.y+.04);float d=length(p*vec2(1.,.72));vec3 k=mix(vec3(.30,.20,.92),vec3(.027,.031,.086),smoothstep(0.,.78,d));k+=vec3(.55,.10,.62)*.38*exp(-9.*dot(p-vec2(.25,-.28),p-vec2(.25,-.28)));float a=atan(p.y,p.x);k+=vec3(.42,.36,1.)*.10*smoothstep(.75,1.,sin(a*13.+t*.35)*.5+.5+.25*sin(a*29.-t*.22))*smoothstep(.02,.2,d)*smoothstep(1.,.25,d);k+=(h(gl_FragCoord.xy)-.5)/255.;gl_FragColor=vec4(k,1.);}`}));bg.frustumCulled=false;bg.renderOrder=-10;s.add(bg);
