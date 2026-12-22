@@ -1,5 +1,43 @@
 # Journal qualité (un passage par section, le plus récent en haut)
 
+## 22/12/2026 · soir (18h20)
+
+- Run 51121483915 (succès, 19 min) · **2 fiches seulement**, toutes Sciences (soufre des roches lunaires d'Apollo 17
+  (ScienceDaily ; université Brown, JGR: Planets) 2★, cœur rocheux de la planète naine Haumea (NASA ; ApJ Letters,
+  21/12) 2★), 5 ignorées, 2 doublons à raison (Starship, Bennu : source ajoutée à la fiche existante), 0 erreur ·
+  illisibles : 5 · À venir : aucune carte créée, 1 mise à jour (Vega-C, du 26/12 à « d'ici le 31/12 ») · coût
+  **0,0571 $** (normal pour le passage, mais pour 2 fiches). Budget de décembre : **2,51 $** pour 2,30 $ visés (arrêt de
+  sécurité à 3,50 $ ; voir propositions). 2 notifications. Image : **1 sur 2** (Haumea, communiqué NASA ; image non vue).
+- **Accès** : base et site toujours bloqués ; fiches et cartes lues dans une sauvegarde fraîche (workflow gratuit
+  « Sauvegarde de la base », run 51129003014) ; textes lus par l'agent dans le repo privé.
+- **Vérification sur les sources (priorité n° 1)** : 2 fiches sur 2 lues sur le texte de l'agent et **2 recoupées**
+  (Lune : université Brown, EurekAlert, Sci.News ; Haumea : Sci.News, résumé de l'étude sur arXiv). Cartes Vega-C
+  (Reuters, CNES) et film Zelda (Game Informer, Gematsu) recoupées. Les autres cartes n'ont eu qu'un contrôle de date par
+  l'agent, sans texte réécrit : non revérifiées. **24 corrections** écrites (20 sur les fiches, 4 sur les cartes),
+  **24 appliquées sur 24** (run 51129672491).
+- Corrections principales : **Lune** : **sujet ancien** présenté sans date (étude parue le 10/09/2025, reprise par
+  ScienceDaily le 22/12/2026) → date, université et revue dans le chapô ; résultat principal ajouté (le soufre 33 est bien
+  plus rare que sur Terre), Dottin présenté, « a refait ses mesures » ramené à ce que dit la source, lien entre Theia et
+  la Lune expliqué, vraie limite ; **Haumea** : « 1 250 miles » converti (environ 2 000 km), équipe, revue et date,
+  raisonnement par les lunes expliqué, « forme figée » remplacée par « forme d'œuf », limites précisées. **Vega-C** : report
+  annoncé par Avio, sans nouvelle date, après celui d'Ariane 6 ; **Zelda** : bande-annonce diffusée ce jour, rôle de
+  Ganondorf confirmé.
+- Fiches (notées telles que publiées) : moyenne **7,13/10** (7,75 · 6,5), contre 7,0 ce matin ; moyenne glissante sur
+  6 passages : **6,81** (Exactitude 2,19 · Clarté 1,20 · Questions 1,19 · Chiffres 0,64 · Limites 0,46 · Économie 0,81 ·
+  Titre 0,39). Meilleure : Haumea (7,75). Moins bonne : Lune (6,5, sujet ancien sans date et résultat flou).
+- Défauts : **sujet ancien** sans date (5e cas depuis le 19/12 ; l'alerte n'a rien vu car la source ne date l'étude que par
+  sa référence de revue : corrigé ce soir) ; **équipe et revue absentes** (les 2 fiches ; récurrent) ; limite répétée du
+  chapô (Lune) ; unité anglo-saxonne restée malgré l'alerte au relecteur (Haumea ; 1er cas depuis le 02/12) ;
+  illustration d'artiste créditée « Photo : NASA ». Étoiles cohérentes.
+- **Équilibre** : 2 Sciences, **0 Technologies** (−). Sujets laissés au plafond de leur famille : sous-marin chinois à
+  7 000 m, avion-drone construit en 82 jours, ordinateur à bactéries, patch électronique souple ; en attente d'une page
+  lisible : problème de recherche résolu par une IA d'OpenAI, supernova la plus faible, capteur quantique sans GPS.
+- Effet des corrections précédentes : limite « nombre de personnes » 0 cas (+) ; carte en double aucune (+) ; badges justes
+  (+) ; aucune carte retirée (+, 1er passage) ; sujet ancien : **un nouveau cas**, autre format de date (−).
+- Taille des consignes : inchangée (21 023 · 3 364 · 4 472 · 1 215 car.) ; croissance nette 0.
+- Fait : 24 corrections de texte ; **1 correction du programme** (`fiche_blocs.py` : la référence de revue en bas des pages
+  ScienceDaily date aussi l'étude), vérification du code verte (run 51129718205), fusion squash sur main ; propositions à jour.
+
 ## 22/12/2026 · matin (8h20)
 
 - Run 50999146887 (succès, 21 min) · **4 fiches** (2 Technologies : premier étage de Starship version 3 rattrapé en vol

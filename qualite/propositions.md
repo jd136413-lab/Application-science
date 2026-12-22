@@ -46,6 +46,12 @@
   lancement officiel » : le juge n'avait pas reçu le nom officiel, il n'y avait donc rien à comparer. Corrigé dans
   `a_venir.py` (sans nom officiel fourni, une carte ne peut plus être retirée pour incohérence ; ce refus ne bloque plus
   la carte, qui pourra revenir seule).
+- **nouveau (22/12 soir)** — **Illustration d'artiste créditée « Photo : NASA »** (Haumea) : le crédit est écrit d'avance
+  dans `agent/sources.py` pour les 3 sources NASA, alors que leurs images sont souvent des vues d'artiste. Idée gratuite :
+  crédit « Image : NASA ». À faire avec une vérification dans l'appli, qui traduit le mot « Photo » en 20 langues.
+- **nouveau (22/12 soir)** — **Mesure en miles restée dans l'encadré** malgré l'alerte au relecteur (Haumea, « 1 250 miles » ;
+  1er cas depuis le 02/12). Corrigée en texte. Idée gratuite si cela revient : conversion automatique en km par le
+  programme quand une valeur de l'encadré ne contient que des miles.
 - **nouveau (22/12 matin)** — **Carte Vega-C : « premier lot » d'IRIDE faux** depuis sa création (39 satellites déjà en
   orbite, ESA, 02/10/2026), passé au travers de deux corrections. Corrigé en texte. Idée gratuite pour le suivi : revérifier
   le fond d'une carte à chaque report, pas seulement sa date.
@@ -73,6 +79,10 @@
   ne donnait aucune date). La source ne datait l'étude que par son DOI Elsevier (« 10.1016/j.ajhg.2026.02… ») :
   **fait**, l'alerte existante se déclenche maintenant aussi sur un DOI Elsevier de plus de 4 mois (gratuit, aucune
   ligne de consigne).
+  **22/12 soir : 5e cas** (soufre lunaire de l'université Brown, étude du 10/09/2025, reprise par ScienceDaily le
+  22/12/2026) : datée seulement par sa référence de revue. **Fait**, l'alerte lit aussi ce format. L'alerte ne fait
+  qu'ajouter la date dans la fiche. **À décider par Maxime** : ne plus publier du tout une étude parue il y a plus de 6 mois
+  (moins de fiches certains soirs, aucun coût).
 - **nouveau (20/12 matin)** — **Limite de carte À venir qui n'est que l'horaire** : Epsilon S, seule limite « Le
   lancement est prévu le 1er février 2027, entre 03h30 et 08h00 UTC » (déjà vu le 26/11 : Ariane 62, H3). Corrigée en
   texte. Idée gratuite si cela revient : dans `a_venir_blocs.py`, alerte au relecteur pour une limite qui ne contient
@@ -322,7 +332,7 @@
   sécurité (3,50 $)**. Si l'arrêt se déclenche, il n'y a simplement pas de nouvelle fiche jusqu'au 1er janvier (rien n'est
   cassé). Coût par passage normal. À décider par Maxime : ne rien faire (recommandé : au pire un ou deux passages sans
   fiche), ou réduire les résumés À venir par passage jusqu'au 31.
-- **Budget du mois au-dessus de la cible** (06/12 soir : **0,66 $** pour un rythme visé de 0,42 $, soit ≈ 3,4 $ en fin de mois à ce rythme, juste sous l’arrêt de 3,50 $ ; 01/12 matin : nouveau mois, **0,06 $** après le premier passage de
+- **Budget du mois au-dessus de la cible** (22/12 soir : **2,51 $** pour 2,30 $ visés ; au rythme actuel (≈ 0,057 $ par passage), ≈ 3,5 $ le 31/12 : l’arrêt de sécurité de 3,50 $ pourrait bloquer le tout dernier passage du mois ; 06/12 soir : **0,66 $** pour un rythme visé de 0,42 $, soit ≈ 3,4 $ en fin de mois à ce rythme, juste sous l’arrêt de 3,50 $ ; 01/12 matin : nouveau mois, **0,06 $** après le premier passage de
   décembre, cible toujours 2,30 $ ; la décision reste à prendre avant fin décembre ; bilan de novembre, 30/11 soir : **2,94 $** dépensés pour 2,30 $ visés, sous l'arrêt de 3,50 $ ; 30/11 matin : **2,89 $**, fin du mois ce soir, sous l'arrêt de 3,50 $ ; 29/11 soir : **2,85 $** pour 2,30 $ visés ; 29/11 matin : 2,81 $ ; les passages coûtent
   maintenant ≈ 0,05 $, donc ≈ 2,9 $ attendus le 30/11 au soir, sous l'arrêt de 3,50 $. Pour décembre, une cible de
   ≈ 3 $ correspondrait au rythme actuel). Historique : 2,57 $ dépensés le 26/11 pour 2,30 $ visés sur le mois
