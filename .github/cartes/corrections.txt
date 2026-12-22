@@ -1,0 +1,35 @@
+# Corrections relues à la main (22/12/2026) des albums Savants, Ciel et Matière. Même écriture que decouvertes.txt :
+#   - nom ; nom        → cartes retirées
+#   nom | champ=valeur → champ corrigé (valeur vide = champ retiré)
+[savants]
+- Siddhartha Gautama ; Conrad Murray ; Larry Nassar ; Errol Musk ; Zakir Naik ; Theodor Morell ; Aribert Heim ; Carl Tanzler ; Helmut Kentler ; Kermit Gosnell ; Felix Kersten ; Ryke Geerd Hamer ; Hulda Clark ; Lionel Dahmer ; Sam Sheppard ; Eva Andersson-Dubin ; Albert Göring ; Hermann Epenstein ; Eduard Bloch ; Heiko von der Leyen ; Leo Rudolf Raubal Jr ; Zoia Ceaușescu ; Valentin Ceaușescu ; Shyamala Gopalan ; Mary L. Trump ; Casey Means ; Royal Rife ; Steven M. Greer ; Samuel Hahnemann ; Masaji Kitano ; Jean-Marie Bastien-Thiry ; Mehmet Öz ; Umar Johnson ; Terry Dubrow ; Drew Pinsky ; Andrew Wakefield ; Robert Stroud ; Miriam Adelson ; Curtis Yarvin ; Stalking Cat ; Cleo ; Joseph Balsamo ; Arató András ; Deepak Chopra ; Laszlo Toth ; Levi Strauss ; Nadine Macaluso ; Iddo Netanyahou ; Takeharu Yamanaka ; Boris Berezovsky ; Tarcísio Gomes de Freitas ; Klaus Schwab ; Michael Rockefeller ; Harold Shipman ; Ayman Al-Zaouahiri ; Rupert Sheldrake ; Ludwig Stumpfegger ; Matthew Falder ; Andrew Weil ; George Tiller ; Matthias Rath ; Andrija Puharich
+[ciel]
+- North Star ; South Star ; Quatre animaux ; Dragon azur ; Tortue noire ; oiseau vermillon ; Tigre blanc de l'ouest ; Nibiru ; Nirig ; étoile de Bethléem ; Chevalier noir ; Ummo ; Son of Concubine ; Supreme Palace enclosure ; Phaethon
+galaxie d'Andromède | y=964
+Cygne | img=c:CygnusCC.jpg ; cr=
+comète de Halley | y= ; p=
+Chelyabinsk meteorite | fr=Météorite de Tcheliabinsk
+Milk Dipper | fr=Louche à lait ; d=astérisme de la constellation du Sagittaire
+Godzilla Star | fr=Étoile Godzilla
+Fifth Giant | fr=Cinquième planète géante
+Crew Exploration Vehicle | fr=Vaisseau d'exploration habité ; d=projet de vaisseau spatial de la NASA
+Sagittarius A* cluster | fr=Amas de Sagittarius A*
+2026 Koblenz meteor | fr=Météore de Coblence (2026)
+Great Comet of 371 BC | fr=Grande Comète de 371 av. J.-C.
+Alaknanda Galaxy | fr=Galaxie Alaknanda
+Finger of God Globule | fr=Globule du Doigt de Dieu
+integrated flux nebula | fr=Nébuleuse à flux intégré
+Great Diamond | fr=Grand Diamant ; d=astérisme de quatre étoiles brillantes
+Horologium Supercluster | fr=Superamas de l'Horloge
+charged black hole | fr=Trou noir chargé ; d=trou noir qui porte une charge électrique
+Baby Boom Galaxy | fr=Galaxie Baby Boom
+Kraken galaxy | fr=Galaxie du Kraken
+Great Annihilator | fr=Grand Annihilateur
+Gancedo Meteorite | fr=Météorite de Gancedo
+Aletai meteorite | fr=Météorite d'Aletai
+Lincoln Experimental Satellite 1 | fr=Satellite expérimental Lincoln 1
+Russian Orbital Service Station | fr=Station orbitale russe ; d=projet de station spatiale russe
+Capotauro (astronomical object). | fr=Capotauro
+Tacheles (satellite) | fr=Tacheles
+[matiere]
+- 26th Congress of the Communist Party of the Soviet Union ; Channel List Astro Njol ; TB-500 ; BPC-157 ; CJC-1295 ; hexamethylene triperoxide diamine ; erythrityl tetranitrate ; triacetone triperoxide ; triacetonetriperoxide ; diazodinitrophenol ; urea nitrate ; TKX-50 ; 1-diazidocarbamoyl-5-azidotetrazole ; Dexamyl ; Obetrol ; Beuthanasia ; Poppy straw ; Blue mass ; manja ; JRT ; Taren ; Seirogan ; seirogan ; specific substance maruyama ; SR-17018 ; cychlorphine ; U-47700 ; dimethocaine ; phenyl-2-nitropropene ; 3,4-methylenedioxyphenylpropan-2-one ; isotonitazene ; LGD-4033 ; enobosarm ; ibutamoren ; trenbolone ; bongkrekic acid ; 7-hydroxymitragynine ; mitragynine pseudoindoxyl ; Heart of the Ocean ; Arkenstone ; retatrutide
