@@ -46,6 +46,8 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
 
 ## Dernières nouvelles
 
+- 23/12 (1h), **attend « compile »** : « Mon musée », achat de cartes (lots par catégorie, à l'unité, Supernova comprises) avec
+  la poussière, doubles changés tout seuls, animation des gros lots, poussière plus lente à gagner. Détail : `08-fidelisation.md`.
 - 22/12 (minuit), **attend « compile »** : interface « Grandes tuiles » dans les 3 jeux (sans défilement), pochettes bonus selon la
   série (3 jours : 1 par jour, jusqu'à 5 à 365 jours), Mon parcours et Jouer allégés. Détail : fin de 08-fidelisation.md.
 - 22/12 (22h46), « compile » : **pochette, collection, probabilités et widget simplifiés, cartes sans anglais**, Supernova plus

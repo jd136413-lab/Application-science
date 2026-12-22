@@ -18,6 +18,7 @@ import '../jeux/jeux_commun.dart' show BoutonJeu, vertJuste;
 import 'cartes_reseau.dart';
 import 'catalogue.dart';
 import 'collection.dart';
+import 'ecran_musee.dart' show SoldePoussiere;
 import 'ecrans_cartes.dart';
 import 'etat_cartes.dart';
 
@@ -80,6 +81,7 @@ class _EcranCatalogueState extends State<EcranCatalogue> {
         surfaceTintColor: Colors.transparent,
         iconTheme: IconThemeData(color: p.texte),
         title: Text(tr('Toutes les cartes'), style: police(policeTitres, taille: 20, graisse: FontWeight.w800, couleur: p.texte)),
+        actions: const [SoldePoussiere(), SizedBox(width: 14)],
       ),
       bottomNavigationBar: const SafeArea(top: false, child: BandeauPub(jeux: true)),
       body: SafeArea(
@@ -203,12 +205,23 @@ class _EcranCatalogueState extends State<EcranCatalogue> {
   }
 
   Widget _tuile(BuildContext context, CarteCollection carte, double largeur, Possedee? possedee) {
-    final visuel = VisuelCarte(carte: possedee?.carte ?? carte, largeur: largeur, exemplaires: possedee?.exemplaires, vignette: true, reflets: possedee != null);
+    final visuel = VisuelCarte(carte: possedee?.carte ?? carte, largeur: largeur, vignette: true, reflets: possedee != null);
     return GestureDetector(
       onTap: () => ouvrirFicheCarte(context, possedee?.carte ?? carte),
       child: FittedBox(
         child: possedee == null
-            ? Opacity(opacity: .5, child: visuel)
+            ? Stack(children: [
+                Opacity(opacity: .5, child: visuel),
+                Positioned(
+                  right: largeur * .05 + 5,
+                  top: largeur * .05 + 5,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                    decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20)),
+                    child: Poussiere(nombre(prixCarte[carte.rarete]), taille: 13),
+                  ),
+                ),
+              ])
             : Stack(children: [
                 visuel,
                 const Positioned(

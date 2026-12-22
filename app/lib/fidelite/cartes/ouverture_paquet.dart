@@ -6,6 +6,7 @@
 //  3. les cartes sortent, la pochette tombe ;
 //  4. on les retourne une à une, ou toutes d'un coup ; chaque carte a son petit effet (etincelles.dart) ;
 //  5. le bilan : la plus rare en grand, les quatre autres dessous.
+// Un gros lot acheté passe d'abord par la mosaïque (avalanche.dart), puis par les étapes 3 à 5 avec ses 5 plus belles cartes.
 //
 // Pour que ce soit fluide sur un petit téléphone :
 //  • chaque carte devient une image fixe avant le début (rien ne se charge ni ne s'écrit pendant l'animation) ;
@@ -27,8 +28,9 @@ import '../../etat.dart';
 import '../../langues.dart';
 import '../../reglages.dart';
 import '../../widgets.dart';
+import 'avalanche.dart';
 import 'collection.dart';
-import 'ecrans_cartes.dart' show couleurRarete, irise, nomRarete;
+import 'ecrans_cartes.dart' show couleurRarete, infoAlbum, irise, nomRarete;
 import 'etincelles.dart';
 import 'montee.dart';
 import 'pochette_brillante.dart';
@@ -41,7 +43,7 @@ const _or = Color(0xFFE0A800);
 /// À partir de cette rareté (Épique), la carte se fait attendre : une lueur bat doucement derrière elle.
 const int rareteAttendue = 6;
 
-enum _Phase { prepare, arrivee, paquet, sortie, pile, bilan }
+enum _Phase { prepare, arrivee, paquet, sortie, avalanche, pile, bilan }
 
 double _entre(double v, double de, double a, [Curve c = Curves.linear]) => c.transform(((v - de) / (a - de)).clamp(0.0, 1.0));
 
@@ -64,6 +66,12 @@ class _Acteur {
   double attente = 0; // avant de se retourner toute seule
   bool partie = false; // rangée en bas
   bool vue = false; // son effet a été joué
+  late final TextPainter badgeDouble = TextPainter(
+      text: TextSpan(text: '+${poussiereDoubleCarte[r]} ', style: police(policeTexte, taille: 23, graisse: FontWeight.w800, couleur: Colors.white, hauteur: 1), children: [
+        TextSpan(text: String.fromCharCode(Icons.auto_awesome_rounded.codePoint), style: TextStyle(fontFamily: Icons.auto_awesome_rounded.fontFamily)),
+      ]),
+      textDirection: TextDirection.ltr)
+    ..layout();
   bool sansImage = false; // l'appareil n'a pas pu la figer : la vraie carte est posée par-dessus
   double lustre = 0; // 1 au moment où elle apparaît, puis redescend : la lumière la balaie
 
@@ -101,9 +109,13 @@ class OuverturePaquet extends StatefulWidget {
   /// Les cartes de la pochette d'après : leurs photos se chargent pendant qu'on regarde le bilan.
   final List<CarteCollection> suivantes;
 
+  /// Un lot acheté : sa catégorie, et toutes ses cartes (de la plus commune à la plus rare ; les 5 dernières sont [cartes]).
+  final String? album;
+  final Ouverture? lot;
+
   /// Au bilan, toucher la grande carte ouvre sa fiche.
   final void Function(CarteCollection)? onFiche;
-  const OuverturePaquet({super.key, required this.cartes, required this.nouvelles, required this.boutons, required this.onFermer, this.suivantes = const [], this.onFiche});
+  const OuverturePaquet({super.key, required this.cartes, required this.nouvelles, required this.boutons, required this.onFermer, this.suivantes = const [], this.album, this.lot, this.onFiche});
 
   @override
   State<OuverturePaquet> createState() => _OuverturePaquetState();
@@ -125,6 +137,12 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
   double _sens2 = 1; // sens du retournement après la montée
   PochetteBrillante? _pochette;
   _Decor? _decor;
+
+  /// Un gros lot : toutes ses cartes jaillissent d'abord (avalanche.dart).
+  late Avalanche? _avalanche = (widget.lot?.cartes.length ?? 0) > widget.cartes.length ? Avalanche(widget.lot!.cartes, widget.lot!.nouvelles) : null;
+  final GlobalKey _cleMosaique = GlobalKey();
+  int _mosaiquePretes = 0;
+  bool _vite = false;
   bool _delai = false; // on a assez attendu les photos
   bool _pochetteFinie = false; // la pochette est prête, ou impossible à dessiner sur cet appareil
 
@@ -160,18 +178,21 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
     _horloge.start();
     Lumiere.instance.demander();
     Future.wait([
-      PochetteBrillante.charger().then<PochetteBrillante?>((p) => p, onError: (Object _) => null),
+      (widget.album == null ? PochetteBrillante.charger() : PochetteBrillante.duLot(widget.album!, widget.lot?.cartes.length ?? widget.cartes.length)).then<PochetteBrillante?>((p) => p, onError: (Object _) => null),
       Etincelles.preparer(),
       PinceauReflets.charger(),
     ]).then((l) {
-      if (!mounted) return;
+      if (!mounted) {
+        if (widget.album != null) (l.first as PochetteBrillante?)?.liberer();
+        return;
+      }
       setState(() {
         _pochette = l.first as PochetteBrillante?;
         _pochetteFinie = true;
       });
       _commencer();
     });
-    Future.delayed(const Duration(seconds: 10), () {
+    Future.delayed(Duration(seconds: _avalanche == null ? 10 : 15), () {
       _delai = true;
       _commencer();
     });
@@ -188,6 +209,8 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
       a.reflets.liberer();
     }
     _decor?.liberer();
+    _avalanche?.liberer();
+    if (widget.album != null) _pochette?.liberer();
     super.dispose();
   }
 
@@ -258,6 +281,27 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
     _commencer();
   }
 
+  bool _mosaiqueDemandee = false;
+
+  /// Toutes les cartes du lot, déjà rangées en mosaïque sous le fond, deviennent une seule image.
+  Future<void> _figerMosaique() async {
+    if (_mosaiqueDemandee) return;
+    _mosaiqueDemandee = true;
+    await WidgetsBinding.instance.endOfFrame;
+    if (!mounted) return;
+    final b = _cleMosaique.currentContext?.findRenderObject();
+    try {
+      final e = math.min(_dpr, 2.5);
+      final i = await (b! as RenderRepaintBoundary).toImage(pixelRatio: e);
+      if (!mounted) return i.dispose();
+      setState(() => _avalanche!.figer(i, e));
+    } catch (e) {
+      debugPrint('Mosaïque non figée : $e');
+      if (mounted) setState(() => _avalanche = null); // seulement les 5 plus belles
+    }
+    _commencer();
+  }
+
   /// Les teintes vives de la photo, pour que l'effet s'accorde à la carte.
   static Future<List<Color>> _couleurs(ui.Image i, Color secours) async {
     final e = ui.PictureRecorder();
@@ -286,6 +330,10 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
   void _commencer() {
     if (!mounted || _phase != _Phase.prepare || _decor == null || _chauffe > 0) return;
     if (_acteurs.any((a) => !a.complete && !a.sansImage) && !_delai) return;
+    if (_avalanche case final x? when x.planche == null) {
+      if (_mosaiquePretes >= x.n || _delai) _figerMosaique();
+      return;
+    }
     if (!_pochetteFinie) return; // téléphone lent : on attend la pochette, on ne la saute pas
     _chauffe = 1;
   }
@@ -307,6 +355,7 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
 
   // ---------------------------------------------------------------- mesures
 
+  Rect get _zoneMosaique => Rect.fromLTRB(12, 66, _ecran.width - 12, _ecran.height - 104);
   double get _basScene => _ecran.height - _bas;
   double get _largeur => math.min(math.min(_ecran.width - 36, 400.0), (_basScene - _haut - 16) / 1.36);
   Offset get _centre => Offset(_ecran.width / 2, (_haut + _basScene) / 2);
@@ -358,6 +407,16 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
       _placerSortie(v);
       if (v > 1.95) _versPile();
     }
+    if (_phase == _Phase.avalanche) {
+      final x = _avalanche!, avant = x.vues(_age);
+      _age += dt * (_vite ? 4 : 1);
+      final apres = x.vues(_age);
+      if (apres != avant) {
+        if (apres % 4 == 0 || apres == x.simples) HapticFeedback.selectionClick();
+        scheduleMicrotask(() => mounted ? setState(() {}) : null); // les comptes
+      }
+      if (_age >= x.fin) _finirAvalanche();
+    }
     // la montée en puissance d'une belle carte, puis son retournement
     if (_montee.avancer(dt, _vols, _enMontee?.rect ?? Rect.zero, _ecran)) {
       final a = _enMontee!;
@@ -384,7 +443,7 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
     final (Color c, double f, double rayons) = switch (_phase) {
       _Phase.prepare || _Phase.arrivee => (const Color(0xFF3A48C8), .38, 0.0),
       _Phase.paquet => (const Color(0xFF5B4CF0), .36 + .25 * _dechire, 0.0),
-      _Phase.sortie => (couleurRarete(_derniere.r), .52, 0.0),
+      _Phase.sortie || _Phase.avalanche => (couleurRarete(_derniere.r), .52, 0.0),
       _ when _enMontee != null => (couleurRarete(_montee.r), .30 + .5 * _montee.p, _montee.p * _montee.p * math.max(0, .16 * (_montee.r - 4))),
       _Phase.pile => _dessus.vue ? (couleurRarete(_dessus.r), .30 + .045 * _dessus.r, _forceRayons(_dessus.r)) : (_dessus.r >= rareteAttendue ? couleurRarete(_dessus.r) : const Color(0xFF3A48C8), .26, 0.0),
       _Phase.bilan => _acteurs[_ordre.first].vue ? (couleurRarete(_acteurs[_ordre.first].r), .55, _forceRayons(_acteurs[_ordre.first].r)) : (const Color(0xFF3A48C8), .30, 0.0),
@@ -507,8 +566,30 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
     for (var k = 0; k < 7; k++) {
       _vols.confettis(Offset(_centrePochette.dx + t.width * (k / 6 - .5) * .9, y), 10, force: 1.3);
     }
+    if (_avalanche != null) {
+      _age = 0;
+      return _passer(_Phase.avalanche);
+    }
     _placerSortie(0);
     _passer(_Phase.sortie);
+  }
+
+  double _age = 0; // depuis que le lot est ouvert
+
+  /// La mosaïque est retournée : les 5 plus belles quittent leur place et viennent en main, le reste s'éteint.
+  void _finirAvalanche() {
+    final x = _avalanche!;
+    for (final (k, a) in _acteurs.indexed) {
+      final r = x.cases[x.simples + k];
+      a
+        ..p = r.center
+        ..l = r.width
+        ..vp = Offset.zero
+        ..vl = 0;
+    }
+    HapticFeedback.mediumImpact();
+    _attente = 0;
+    _passer(_Phase.pile);
   }
 
   /// Les cartes montent ensemble de la pochette, puis viennent vers nous.
@@ -527,6 +608,11 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
   }
 
   void _versPile() {
+    if (_avalanche != null && _phase == _Phase.prepare) {
+      // animations réduites : la mosaïque directement, déjà retournée
+      _age = _avalanche!.fin - (_calme ? 1.2 : 0);
+      return _passer(_Phase.avalanche);
+    }
     _placerSortie(9);
     HapticFeedback.lightImpact();
     _attente = 0;
@@ -609,6 +695,8 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
       case _Phase.paquet:
         // un toucher ne l'ouvre pas : il faut glisser sur la coupure (Maxime, 22/12) ; sauf avec un lecteur d'écran
         if (MediaQuery.accessibleNavigationOf(context)) _finir();
+      case _Phase.avalanche:
+        if (_age > _avalanche!.debutVague) _vite = true; // pressé : la vague s'accélère
       case _Phase.pile:
         _dessus.cible == 0 ? _retourner(1) : _suivante();
       case _Phase.bilan:
@@ -683,6 +771,7 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
     final dpr = _dpr = MediaQuery.devicePixelRatioOf(context);
     return LayoutBuilder(builder: (context, contraintes) {
       _ecran = contraintes.biggest;
+      _avalanche?.placer(_zoneMosaique);
       _preparerDecor(dpr);
       return Stack(clipBehavior: Clip.none, fit: StackFit.expand, children: [
         // l'atelier, caché derrière la scène : les cartes y sont dessinées une fois pour devenir des images
@@ -694,6 +783,25 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
               child: RepaintBoundary(
                   key: _cles[k], child: VisuelCarte(carte: a.carte, largeur: _largeur, marge: false, reflets: false, onPret: () => _figer(k, dpr))),
             ),
+        if (_avalanche case final x? when x.planche == null)
+          Positioned.fromRect(
+            rect: _zoneMosaique,
+            child: RepaintBoundary(
+              key: _cleMosaique,
+              child: Stack(children: [
+                for (final (i, r) in x.cases.indexed)
+                  Positioned.fromRect(
+                    key: ValueKey(i),
+                    rect: r.shift(-_zoneMosaique.topLeft),
+                    child: VisuelCarte(carte: x.cartes[i], largeur: r.width, marge: false, reflets: false, vignette: true, onPret: () {
+                      _mosaiquePretes++;
+                      if (mounted) setState(() {});
+                      _commencer();
+                    }),
+                  ),
+              ]),
+            ),
+          ),
         Positioned.fill(child: RepaintBoundary(child: CustomPaint(isComplex: true, willChange: true, painter: _Scene(this)))),
         // photo que le navigateur montre sans la laisser lire (site seulement) : la vraie carte par-dessus, au repos
         for (final a in _acteurs)
@@ -744,6 +852,47 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
     return a == null || !a.vue ? null : '${a.carte.nom(etat.langue)}, ${nomRarete(a.r)}';
   }
 
+  /// La poussière des doubles déjà vus : tout le lot, ou les cartes de la pochette.
+  int get _poussiereRendue {
+    if (_avalanche case final x? when _phase == _Phase.avalanche) return x.poussiereA(_age);
+    if (_phase.index < _Phase.pile.index) return 0;
+    var n = _avalanche?.poussiereA(_avalanche!.fin) ?? 0;
+    for (final a in _acteurs) {
+      if (a.vue && !a.nouvelle) n += poussiereDoubleCarte[a.r];
+    }
+    return n;
+  }
+
+  /// Pendant la vague d'un gros lot : combien de cartes retournées, et combien de chaque rareté.
+  List<Widget> _comptes(Widget Function(String, double, Color) ligne) {
+    final x = _avalanche!, vues = x.vues(_age);
+    final parRarete = <int, int>{};
+    for (final c in x.cartes.take(vues)) {
+      parRarete[c.rarete] = (parRarete[c.rarete] ?? 0) + 1;
+    }
+    return [
+      if (_age > x.debutVague - .4)
+        Positioned(left: 90, right: 90, top: 12, child: Center(child: ligne('\u2066$vues / ${x.n}\u2069', 26, Colors.white))),
+      Positioned(
+        left: 14,
+        right: 14,
+        top: _ecran.height - 92,
+        height: 80,
+        child: Center(
+          child: Wrap(alignment: WrapAlignment.center, spacing: 6, runSpacing: 6, children: [
+            for (final e in parRarete.entries)
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                decoration: BoxDecoration(color: couleurRarete(e.key), borderRadius: BorderRadius.circular(30)),
+                child: Text('${e.value} · ${nomRarete(e.key)}',
+                    textScaler: TextScaler.noScaling, style: police(policeTexte, taille: 12.5, graisse: FontWeight.w800, couleur: Colors.white)),
+              ),
+          ]),
+        ),
+      ),
+    ];
+  }
+
   List<Widget> _textes() {
     Widget ligne(String t, double taille, Color c, [FontWeight g = FontWeight.w800, String famille = policeTitres]) =>
         FittedBox(fit: BoxFit.scaleDown, child: Text(t, textAlign: TextAlign.center, maxLines: 1, style: police(famille, taille: taille, graisse: g, couleur: c)));
@@ -754,6 +903,7 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
           'nom$_i',
           Column(mainAxisSize: MainAxisSize.min, children: [
             FittedBox(fit: BoxFit.scaleDown, child: r >= 7 ? _NomEclatant(rarete: r) : ligne(r >= rareteAttendue ? exclame(nomRarete(r)) : nomRarete(r), r >= rareteAttendue ? 27 : 22, Color.lerp(couleurRarete(r), Colors.white, .35)!)),
+            if (!_dessus.nouvelle) ligne(trv('Déjà dans ta collection : +{n} ✦', {'n': '${poussiereDoubleCarte[r]}'}), 15.5, const Color(0xFFD9BCFF)),
             const SizedBox(height: 2),
             ligne(tr('Touche pour continuer'), 13.5, Colors.white70, FontWeight.w400, policeTexte),
           ]),
@@ -789,8 +939,23 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
           child: Column(children: [
             const SizedBox(width: 32, height: 32, child: CircularProgressIndicator(strokeWidth: 3, color: Colors.white54)),
             const SizedBox(height: 14),
-            ligne('${tr('Tes cartes arrivent…')} \u2066${_acteurs.where((a) => a.complete || a.sansImage).length} / ${_acteurs.length}\u2069', 15, Colors.white70, FontWeight.w600, policeTexte),
+            ligne('${tr('Tes cartes arrivent…')} \u2066${_avalanche == null ? _acteurs.where((a) => a.complete || a.sansImage).length : math.min(_mosaiquePretes, _avalanche!.n)} / ${_avalanche?.n ?? _acteurs.length}\u2069', 15, Colors.white70, FontWeight.w600, policeTexte),
           ]),
+        ),
+      if (_phase == _Phase.avalanche) ..._comptes(ligne),
+      if (_poussiereRendue case final n when n > 0)
+        Positioned(
+          right: 14,
+          top: _phase == _Phase.pile ? 40 : 12,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
+            decoration: BoxDecoration(color: const Color(0xFF6A2FD0), borderRadius: BorderRadius.circular(30)),
+            child: Row(mainAxisSize: MainAxisSize.min, textDirection: TextDirection.ltr, children: [
+              Text('+$n', style: police(policeTexte, taille: 14, graisse: FontWeight.w800, couleur: Colors.white)),
+              const SizedBox(width: 4),
+              const Icon(Icons.auto_awesome_rounded, size: 14, color: Colors.white),
+            ]),
+          ),
         ),
       if (contenu != null)
         Positioned(
@@ -813,7 +978,7 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
           right: 56,
           top: 16,
           child: Column(children: [
-            ligne(tr('Ta pochette'), 20, Colors.white),
+            ligne(widget.album == null ? tr('Ta pochette') : infoAlbum(widget.album!).$3, 20, Colors.white),
             if (_bilanFini) FittedBox(fit: BoxFit.scaleDown, child: ligne(nomRarete(_acteurs[_ordre.first].r), 17, Color.lerp(couleurRarete(_acteurs[_ordre.first].r), Colors.white, .35)!)),
             if (_bilanFini && widget.onFiche != null)
               Padding(
@@ -977,7 +1142,11 @@ class _Scene extends CustomPainter {
         _pochetteEnMain(canvas);
       case _Phase.sortie:
         _sortie(canvas);
+      case _Phase.avalanche:
+        if (e._depuis < 1.7 && e._pochette != null && !e._calme) _sortie(canvas, cartes: false);
+        _mosaique(canvas);
       case _Phase.pile:
+        if (e._avalanche != null && e._i == 0 && e._depuis < 1.1 && !e._calme) _mosaique(canvas, depart: e._depuis / 1.1);
         _pile(canvas);
       case _Phase.bilan:
         for (var rang = e._ordre.length - 1; rang >= 0; rang--) {
@@ -1144,7 +1313,15 @@ class _Scene extends CustomPainter {
     }
   }
 
-  void _sortie(Canvas canvas) {
+  /// Toutes les cartes d'un gros lot (avalanche.dart).
+  void _mosaique(Canvas canvas, {double depart = 0}) {
+    final t = e._taillePochette;
+    e._avalanche!.peindre(canvas, depart > 0 ? e._avalanche!.fin : e._age, e._centrePochette + Offset(0, t.height * (ligneDechirure - .5)), e._decor!.dos,
+        Offset(e._ecran.width - 46, 27), (c, r, k, a) => _lueur(c, r, k, a), e._vols.poussiere,
+        depart: depart);
+  }
+
+  void _sortie(Canvas canvas, {bool cartes = true}) {
     final v = e._depuis, t = e._taillePochette, p = e._pochette!, sens = e._sens == 0 ? 1 : e._sens;
     final descente = _entre(v, .22, 1.05, Curves.easeInOutCubic), chute = _entre(v, .98, 1.60, Curves.easeInCubic), envol = _entre(v, 0, .70, Curves.easeOut);
     final lumiere = _entre(v, 0, .16) * (1 - _entre(v, 1.0, 1.5)), couleur = Color.lerp(const Color(0xFFFFF0CC), couleurRarete(e._derniere.r), _entre(v, .15, .7) * .75)!;
@@ -1159,8 +1336,10 @@ class _Scene extends CustomPainter {
     _gerbe(canvas, t, 0, t.width, math.max(1.1 * lumiere, .90 * (1 - _entre(v, 0, .3))), couleur);
     canvas.restore();
     final pose = math.sin(_entre(v, 1.0, 1.85, Curves.easeInOut) * math.pi);
-    for (final a in e._acteurs.reversed) {
-      _carte(canvas, a, rx: -.30 * pose, rz: .04 * pose);
+    if (cartes) {
+      for (final a in e._acteurs.reversed) {
+        _carte(canvas, a, rx: -.30 * pose, rz: .04 * pose);
+      }
     }
     canvas.save();
     canvas.transform(m.storage);
@@ -1251,6 +1430,16 @@ class _Scene extends CustomPainter {
           Paint()..blendMode = BlendMode.plus..shader = ui.Gradient.linear(Offset(x - L * .35, 0), Offset(x + L * .35, L * .25), [const Color(0x00FFFFFF), Colors.white.withValues(alpha: .18 * suit), const Color(0x00FFFFFF)], const [0, .5, 1]));
     }
     if (monte && !face) m.peindreFissures(canvas, t);
+    if (badge && !a.nouvelle && a.vue) {
+      // un double : ce qu'il a rendu en poussière
+      final p = a.badgeDouble, l = L * (vive ? .22 : .62) * _entre(1 - a.lustre, .1, .4, Curves.easeOut);
+      canvas.save();
+      canvas.translate(L * 1.03 - l, -l * .16);
+      canvas.scale(l / (p.width + 28));
+      canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(0, 0, p.width + 28, 44), const Radius.circular(22)), Paint()..color = const Color(0xFF6A2FD0));
+      p.paint(canvas, Offset(14, 22 - p.height / 2));
+      canvas.restore();
+    }
     if (badge && a.nouvelle && a.vue) {
       final l = L * (vive ? .20 : .62) * _entre(1 - a.lustre, .1, .4, Curves.easeOut);
       if (l > 1) canvas.drawImageRect(d.nouveau, Offset.zero & Size(d.nouveau.width.toDouble(), d.nouveau.height.toDouble()), Rect.fromLTWH(L - l + L * .03, -l * .16, l, l * 44 / 150), _doux);

@@ -7,6 +7,7 @@
 
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 
 import '../etat.dart';
@@ -14,8 +15,9 @@ import '../langues.dart';
 import '../pubs.dart' show BandeauPub;
 import '../reglages.dart';
 import '../widgets.dart';
+import 'cartes/cartes_reseau.dart' show carteElement;
 import 'cartes/collection.dart' show rareteMega, couleursRaretes;
-import 'cartes/ecrans_cartes.dart' show ouvrirFicheCarte, PastilleRareteCarte;
+import 'cartes/ecrans_cartes.dart' show AcheterCarte, ouvrirFicheCarte, PastilleRareteCarte;
 import 'cartes/etat_cartes.dart';
 import 'elements.dart';
 import 'habitude.dart' show CaseMini;
@@ -273,6 +275,18 @@ void _manquant(BuildContext context, ElementChimique e) {
           const SizedBox(height: 14),
           Text(tr('Pas encore dans ta collection. Cet élément se gagne en carte Supernova, dans une pochette de cartes.'),
               textAlign: TextAlign.center, style: police(policeTexte, taille: 14, couleur: p.texteDiscret, hauteur: 1.4)),
+          const SizedBox(height: 14),
+          AcheterCarte(
+            rarete: rareteMega,
+            explication: false,
+            onAcheter: () async {
+              final nav = Navigator.of(context), carte = await carteElement(e.z);
+              if (!nav.mounted || !cartes.acheterCarte(carte)) return;
+              HapticFeedback.heavyImpact();
+              nav.pop();
+              ouvrirFicheCarte(nav.context, carte);
+            },
+          ),
         ]),
       ),
     ),

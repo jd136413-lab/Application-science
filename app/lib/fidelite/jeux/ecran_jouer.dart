@@ -13,6 +13,7 @@ import '../../langues.dart';
 import '../../pubs.dart';
 import '../../reglages.dart';
 import '../../widgets.dart';
+import '../cartes/ecran_musee.dart' show LigneMusee;
 import '../cartes/ecrans_cartes.dart';
 import '../cartes/etat_cartes.dart';
 import '../habitude.dart';
@@ -142,6 +143,7 @@ class _EcranJouerState extends State<EcranJouer> {
                 child: Text(tr('Jouer'), style: police(policeTitres, taille: 34, graisse: FontWeight.w800, couleur: p.texte)),
               ),
               const CarteCollectionJouer(),
+              const LigneMusee(),
               const BlocPubJeux(), // visible dès l'ouverture, loin du gros bouton
               Padding(
                 padding: const EdgeInsets.fromLTRB(4, 22, 4, 10),

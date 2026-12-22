@@ -687,16 +687,32 @@ grande écriture : rien ne défile, rien n'est coupé. À relancer si on ajoute 
 - Il demande des idées pour que les cartes servent à quelque chose (un marché n'est pas réaliste pour l'instant) : liste envoyée
   dans le fil, en attente de ses numéros.
 
-## Mon musée (22/12, 23h49, idée 6 choisie par Maxime ; maquettes envoyées, en attente de son accord, rien de codé)
+## Mon musée, achat de cartes et doubles (nuit du 22 au 23/12) : codé [skip ci], attend « compile »
 
-Demande : exposer des cartes qui rapportent de la poussière chaque jour, plus la carte est rare plus elle rapporte ; peu
-d'emplacements au début, on en achète avec de la poussière ; onglet clair et ergonomique ; équilibrage confié à Claude.
-Maquettes et code Flutter de la maquette (à réutiliser) : /mnt/project-files/fidelisation/musee-23-12/ (`source/essai_musee.dart`,
-simulation `source/sim.py` et `sim3.py`).
-- Place : dans Collection, bascule « Mes cartes | Mon musée » ; une ligne « Mon musée, Récolter » dans Jouer sous la collection.
-- 6 salles de 4 tableaux = 24 emplacements, 3 offerts. Poussière par jour, de Commune à Supernova : 1, 2, 3, 4, 6, 8, 11, 15, 20, 28, 40.
-- Prix du 4e au 24e : 15, 20, 30, 50, 75, 100, 150, 200, 300, 400, 550, 750, 1000, 1300, 1700, 2200, 2800, 3500, 4300, 5200, 6200.
-- Salle de 4 cartes de la même catégorie : +20 %, le mur prend la couleur de la catégorie. Réserve : 3 jours au plus.
-- Simulation (joueur presque quotidien) : salle 1 pleine le 3e jour, salle 2 vers 9 jours, 3 vers 18, 4 vers 35, 5 vers 70, 6 vers 4 mois ;
-  environ 45 par jour à 1 semaine, 165 à 1 mois, 310 à 3 mois, 590 à 1 an.
-- Fabrication à remonter pour garder les plus rares rares : Mythique 5 000 à 8 000, Légendaire 10 000 à 20 000 (proposé).
+Demandes de Maxime : musée (idée 6), réserve pleine en un jour mais poussière en continu, cartes achetées en gros par
+catégorie, doubles changés tout seuls en poussière (écran « Doubles et fabrication » supprimé), n'importe quelle carte à
+l'unité un peu plus chère qu'en gros, Supernova achetables mais très chères, « moins de poussière, un vrai jeu sur la durée ».
+
+**Fichiers** (`app/lib/fidelite/cartes/`) : `musee.dart` et `lots.dart` (règles), `ecran_musee.dart`, `ecran_lots.dart`,
+`avalanche.dart` (ouverture d'un gros lot) ; tests `musee_test`, `ecran_musee_test` (20 langues, 360 × 580), `lots_test`,
+`avalanche_test`. Textes : `traductions/fidelite_musee.txt`.
+
+- Collection : bascule « Mes cartes | Mon musée ». 6 salles de 4 tableaux, 3 emplacements offerts, une seule récolte, rien ne
+  défile, pub fixe en bas. Ligne « Mon musée » dans Jouer (récolte directe), cachée tant qu'il n'y a aucune carte.
+- Poussière par jour, de Commune à Supernova : 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12. Salle de 4 cartes de la même catégorie : +20 %.
+- Prix du 4e au 24e emplacement : 20, 40, 80, 130, 190, 270, 380, 540, 760, 1 050, 1 450, 2 000, 2 800, 3 900, 5 400, 7 500,
+  10 000, 13 500, 18 000, 24 000, 32 000 (124 010 en tout).
+- Doubles, de Commune à Supernova : 1, 2, 3, 5, 10, 20, 40, 80, 150, 300, 600. Rendus dès l'ouverture, écrits sous la carte et
+  au bilan. Ceux d'avant le 23/12 sont changés à la première lecture de la collection.
+- Lots d'une catégorie : 5 cartes 100 ; 25 cartes 450 (1 Très rare au moins) ; 50 cartes 800 (1 Super rare) ; 100 cartes 1 500
+  (1 Épique). Mêmes raretés que les pochettes, d'abord des cartes qu'on n'a pas. Pas de Supernova dans les lots.
+- À l'unité (fiche d'une carte manquante, « Toutes les cartes », case vide du tableau périodique) : 25, 50, 100, 200, 400, 800,
+  1 600, 3 200, 10 000, 27 000, et 100 000 pour une Supernova.
+- Simulation sur 4 ans, sans rien acheter d'autre que des emplacements. Joueur presque quotidien : salle 1 le 3e jour, 2 à
+  16 jours, 3 à 6 semaines, 4 à 3 mois, 5 à 8 mois, 6 à 21 mois ; 84 par jour à 1 mois, 231 à 1 an ; 61 000 poussières la
+  première année (188 000 avec les premiers réglages). Joueur régulier : 6e salle à 26 mois.
+- Ouverture d'un gros lot : pochette à la couleur de la catégorie, les cartes jaillissent, forment une mosaïque, se retournent
+  du bord vers le centre (les communes d'abord), les doubles partent en poussière, puis les 5 plus belles une à une avec
+  l'animation habituelle, et enfin tout le lot. Toutes les faces sont UNE image préparée au chargement (fluidité).
+- Tout se paie seulement avec la poussière gagnée en jouant : aucun argent réel.
+

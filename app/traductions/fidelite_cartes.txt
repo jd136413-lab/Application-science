@@ -315,69 +315,6 @@ ko 앨범
 id Album
 vi Album
 
-@ Doubles et fabrication
-en Duplicates and crafting
-es Repetidas y fabricación
-pt Repetidas e fabricação
-de Doppelte und Herstellen
-it Doppioni e creazione
-nl Dubbele en maken
-pl Duplikaty i tworzenie
-ru Дубли и создание
-uk Дублі та створення
-tr Kopyalar ve üretim
-ar المكررات والصنع
-hi डुप्लिकेट और निर्माण
-bn ডুপ্লিকেট ও তৈরি
-ur ڈپلیکیٹ اور تیاری
-zh 重复卡与制作
-ja ダブりと作成
-ko 중복 카드와 제작
-id Duplikat dan pembuatan
-vi Thẻ trùng và chế tạo
-
-@ {n} doubles à recycler
-en {n} duplicates to recycle
-es {n} repetidas para reciclar
-pt {n} repetidas para reciclar
-de {n} doppelte zum Recyceln
-it {n} doppioni da riciclare
-nl {n} dubbele om te recyclen
-pl {n} duplikatów do przetworzenia
-ru {n} дублей на переработку
-uk {n} дублів на переробку
-tr Geri dönüştürülecek {n} kopya
-ar {n} مكررات لإعادة التدوير
-hi रीसायकल के लिए {n} डुप्लिकेट
-bn রিসাইকেল করার {n}টি ডুপ্লিকেট
-ur ری سائیکل کے لیے {n} ڈپلیکیٹ
-zh {n} 张重复卡可回收
-ja リサイクルできるダブり {n} 枚
-ko 재활용할 중복 카드 {n}장
-id {n} duplikat untuk didaur ulang
-vi {n} thẻ trùng để tái chế
-
-@ Fabrique une carte nouvelle avec ta poussière d’étoile
-en Craft a new card with your stardust
-es Fabrica una carta nueva con tu polvo de estrellas
-pt Fabrique uma carta nova com sua poeira estelar
-de Stelle mit deinem Sternenstaub eine neue Karte her
-it Crea una carta nuova con la tua polvere di stelle
-nl Maak een nieuwe kaart met je sterrenstof
-pl Stwórz nową kartę z gwiezdnego pyłu
-ru Создай новую карточку из звёздной пыли
-uk Створи нову картку з зоряного пилу
-tr Yıldız tozunla yeni bir kart üret
-ar اصنع بطاقة جديدة بغبار النجوم
-hi अपनी तारा-धूल से नया कार्ड बनाएँ
-bn তারার ধুলো দিয়ে নতুন কার্ড বানাও
-ur ستاروں کی دھول سے نیا کارڈ بنائیں
-zh 用星尘制作一张新卡
-ja 星くずで新しいカードを作ろう
-ko 별가루로 새 카드를 만들어요
-id Buat kartu baru dengan debu bintangmu
-vi Chế tạo thẻ mới bằng bụi sao
-
 @ Plus une chose est lue sur Wikipédia, plus sa carte est rare. Photos et textes : Wikipédia, Wikimedia Commons, iNaturalist.
 en The more something is read on Wikipedia, the rarer its card. Photos and texts: Wikipedia, Wikimedia Commons, iNaturalist.
 es Cuanto más se lee algo en Wikipedia, más rara es su carta. Fotos y textos: Wikipedia, Wikimedia Commons, iNaturalist.
@@ -1113,27 +1050,6 @@ ko 카드를 찾지 못했어요.
 id Kartu tidak ditemukan.
 vi Không tìm thấy thẻ.
 
-@ poussière d’étoile
-en stardust
-es polvo de estrellas
-pt poeira estelar
-de Sternenstaub
-it polvere di stelle
-nl sterrenstof
-pl gwiezdny pył
-ru звёздная пыль
-uk зоряний пил
-tr yıldız tozu
-ar غبار النجوم
-hi तारा-धूल
-bn তারার ধুলো
-ur ستاروں کی دھول
-zh 星尘
-ja 星くず
-ko 별가루
-id debu bintang
-vi bụi sao
-
 @ Pas de double à recycler
 en No duplicates to recycle
 es No hay repetidas para reciclar
@@ -1238,27 +1154,6 @@ ja すべてのカテゴリー
 ko 모든 카테고리
 id Semua kategori
 vi Tất cả danh mục
-
-@ Fabriquer pour {p} ✦
-en Craft for {p} ✦
-es Fabricar por {p} ✦
-pt Fabricar por {p} ✦
-de Für {p} ✦ herstellen
-it Crea per {p} ✦
-nl Maken voor {p} ✦
-pl Stwórz za {p} ✦
-ru Создать за {p} ✦
-uk Створити за {p} ✦
-tr {p} ✦ karşılığında üret
-ar اصنع مقابل {p} ✦
-hi {p} ✦ में बनाएँ
-bn {p} ✦ দিয়ে বানাও
-ur {p} ✦ میں بنائیں
-zh 花 {p} ✦ 制作
-ja {p} ✦ で作る
-ko {p} ✦로 만들기
-id Buat dengan {p} ✦
-vi Chế tạo với {p} ✦
 
 @ Il te manque {p} ✦
 en You need {p} more ✦
