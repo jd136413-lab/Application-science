@@ -1,0 +1,148 @@
+# Écrans de cartes allégés (22/12/2026 au soir).
+
+@ {n} carte
+en {n} card
+es {n} carta
+pt {n} carta
+de {n} Karte
+it {n} carta
+nl {n} kaart
+pl {n} karta
+ru {n} карта
+uk {n} картка
+tr {n} kart
+ar بطاقة {n}
+hi {n} कार्ड
+bn {n}টি কার্ড
+ur {n} کارڈ
+zh {n} 张卡片
+ja カード {n}枚
+ko 카드 {n}장
+id {n} kartu
+vi {n} thẻ
+
+@ Les probabilités
+en Probabilities
+es Probabilidades
+pt Probabilidades
+de Wahrscheinlichkeiten
+it Le probabilità
+nl Kansen
+pl Szanse
+ru Вероятности
+uk Імовірності
+tr Olasılıklar
+ar الاحتمالات
+hi संभावनाएँ
+bn সম্ভাবনা
+ur امکانات
+zh 概率
+ja 確率
+ko 확률
+id Peluang
+vi Xác suất
+
+@ Pour chaque carte d’une pochette
+en For each card in a pack
+es Para cada carta de un sobre
+pt Para cada carta de um pacote
+de Für jede Karte in einem Päckchen
+it Per ogni carta di una bustina
+nl Voor elke kaart in een pakje
+pl Dla każdej karty w paczce
+ru Для каждой карты в наборе
+uk Для кожної картки в наборі
+tr Paketteki her kart için
+ar لكل بطاقة في المغلف
+hi पैक के हर कार्ड के लिए
+bn প্যাকের প্রতিটি কার্ডের জন্য
+ur پیک کے ہر کارڈ کے لیے
+zh 卡包中每张卡片
+ja パックのカード1枚ごと
+ko 팩에 든 카드 한 장마다
+id Untuk setiap kartu dalam satu paket
+vi Cho mỗi thẻ trong gói
+
+@ Recycler 1 double
+en Recycle 1 duplicate
+es Reciclar 1 repetida
+pt Reciclar 1 repetida
+de 1 Doppelte recyceln
+it Ricicla 1 doppione
+nl 1 dubbele recyclen
+pl Przetwórz 1 duplikat
+ru Переработать 1 повтор
+uk Переробити 1 повтор
+tr 1 kopyayı geri dönüştür
+ar إعادة تدوير بطاقة مكررة واحدة
+hi 1 डुप्लिकेट रीसायकल करें
+bn ১টি ডুপ্লিকেট রিসাইকেল করো
+ur 1 ڈپلیکیٹ ری سائیکل کریں
+zh 回收 1 张重复卡
+ja 重複カード1枚をリサイクル
+ko 중복 카드 1장 재활용
+id Daur ulang 1 duplikat
+vi Tái chế 1 thẻ trùng
+
+@ Recycler {n} doubles
+en Recycle {n} duplicates
+es Reciclar {n} repetidas
+pt Reciclar {n} repetidas
+de {n} Doppelte recyceln
+it Ricicla {n} doppioni
+nl {n} dubbele recyclen
+pl Przetwórz duplikaty: {n}
+ru Переработать повторы: {n}
+uk Переробити повтори: {n}
+tr {n} kopyayı geri dönüştür
+ar إعادة تدوير البطاقات المكررة: {n}
+hi {n} डुप्लिकेट रीसायकल करें
+bn {n}টি ডুপ্লিকেট রিসাইকেল করো
+ur {n} ڈپلیکیٹ ری سائیکل کریں
+zh 回收 {n} 张重复卡
+ja 重複カード{n}枚をリサイクル
+ko 중복 카드 {n}장 재활용
+id Daur ulang {n} duplikat
+vi Tái chế {n} thẻ trùng
+
+@ Fabriquer une carte nouvelle
+en Craft a new card
+es Fabricar una carta nueva
+pt Fabricar uma carta nova
+de Neue Karte herstellen
+it Crea una carta nuova
+nl Een nieuwe kaart maken
+pl Stwórz nową kartę
+ru Создать новую карту
+uk Створити нову картку
+tr Yeni bir kart üret
+ar صنع بطاقة جديدة
+hi नया कार्ड बनाएँ
+bn নতুন কার্ড তৈরি করো
+ur نیا کارڈ بنائیں
+zh 制作一张新卡片
+ja 新しいカードを作る
+ko 새 카드 만들기
+id Buat kartu baru
+vi Chế tạo thẻ mới
+
+@ Wikipédia, traduit par ton téléphone
+en Wikipedia, translated by your phone
+es Wikipedia, traducido por tu teléfono
+pt Wikipédia, traduzido pelo teu telemóvel
+de Wikipedia, von deinem Handy übersetzt
+it Wikipedia, tradotto dal tuo telefono
+nl Wikipedia, vertaald door je telefoon
+pl Wikipedia, przetłumaczone przez telefon
+ru Википедия, перевод на телефоне
+uk Вікіпедія, переклад на телефоні
+tr Vikipedi, telefonun çevirdi
+ar ويكيبيديا، ترجمة هاتفك
+hi विकिपीडिया, आपके फ़ोन का अनुवाद
+bn উইকিপিডিয়া, তোমার ফোনের অনুবাদ
+ur ویکیپیڈیا، آپ کے فون کا ترجمہ
+zh 维基百科，由你的手机翻译
+ja ウィキペディア（スマホで翻訳）
+ko 위키백과, 휴대폰 번역
+id Wikipedia, diterjemahkan ponselmu
+vi Wikipedia, do điện thoại của bạn dịch

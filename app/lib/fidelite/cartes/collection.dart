@@ -85,19 +85,23 @@ class CarteCollection {
   String get id => d['q'] as String? ?? '';
   int get numero => (d['n'] as num?)?.toInt() ?? 0;
 
-  /// Nom dans la langue : celui lu en ligne pour cette langue (traduireCartes), sinon français ou anglais,
-  /// sinon nom scientifique.
+  /// Nom dans la langue. En français : celui de la carte (relu par le robot), puis celui lu en ligne. Ailleurs : celui
+  /// lu en ligne (traduireCartes). À défaut le nom scientifique ; l'anglais ne sert que s'il n'y a rien d'autre
+  /// (nom propre d'une personne, d'une étoile, d'un satellite).
   String nom(String langue) {
     final lu = (d['ln'] as Map?)?[langue] as String?;
-    if (lu != null && lu.isNotEmpty) return apostrophes(_majuscule(lu));
     final fr = d['fr'] as String?, en = d['en'] as String?, sc = d['sc'] as String?;
-    final n = langue == 'fr' ? (fr ?? en ?? sc) : (en ?? fr ?? sc);
-    return (n == null || n.isEmpty) ? (sc ?? id) : apostrophes(_majuscule(n));
+    final choix = switch (langue) { 'fr' => [fr, lu, sc, en], 'en' => [lu, en, sc, fr], _ => [lu, sc, en, fr] };
+    final n = choix.where((x) => x != null && x.isNotEmpty).firstOrNull;
+    return n == null ? id : (n == sc ? n : apostrophes(_majuscule(n)));
   }
 
   String? get nomScientifique => d['sc'] as String?;
+
+  /// Description dans la langue, jamais dans une autre : null si on ne l'a pas.
   String? description(String langue) {
-    final t = ((d['ld'] as Map?)?[langue] ?? (langue == 'fr' ? (d['d'] ?? d['de']) : (d['de'] ?? d['d']))) as String?;
+    final lue = (d['ld'] as Map?)?[langue] as String?;
+    final t = switch (langue) { 'fr' => d['d'] as String? ?? lue, 'en' => lue ?? d['de'] as String?, _ => lue };
     return t == null ? null : apostrophes(t);
   }
 
@@ -110,6 +114,15 @@ class CarteCollection {
   /// Le nom et la description de cette langue ont-ils déjà été demandés en ligne ?
   bool connaitLangue(String langue) => (d['lq'] as List?)?.contains(langue) == true;
   void marquerLangue(String langue) => d['lq'] = [...?(d['lq'] as List?), langue];
+
+  /// Oublie ce qui a été lu en ligne (noms, descriptions, résumés), pour le relire.
+  void oublierLangues() => d.removeWhere((k, _) => const {'ln', 'ld', 'lq'}.contains(k) || k.startsWith('r_') || k.startsWith('w_'));
+
+  /// Découverte ou substance gagnée quand elle n'avait encore qu'un nom anglais (avant le 22/12/2026).
+  bool get nomAnglais {
+    final fr = (d['fr'] as String? ?? '').toLowerCase(), en = (d['en'] as String? ?? '').toLowerCase();
+    return const {'decouvertes', 'matiere'}.contains(album) && (fr.isEmpty || fr == en && titreWikipediaFr == null) || en.startsWith('name ');
+  }
 
   /// Identifiant Wikidata (Q…) : celui de la carte, ou celui retenu pour une carte d'élément (« el:79 »).
   String? get wikidataId => id.startsWith('Q') ? id : d['qid'] as String?;
@@ -221,6 +234,12 @@ class Collection {
   int pochettesOuvertes = 0;
 
   int get total => cartes.length;
+
+  /// Met [nouvelle] à la place d'une carte retirée du jeu (mêmes exemplaires, même date).
+  void remplacer(CarteCollection ancienne, CarteCollection nouvelle) {
+    final p = cartes.remove(ancienne.id);
+    if (p != null) cartes[nouvelle.id] = Possedee(nouvelle, p.exemplaires, p.depuis);
+  }
 
   /// Numéros atomiques des éléments gagnés (cartes Supernova).
   Set<int> get elementsGagnes => {for (final p in cartes.values) if (p.carte.album == albumElements && p.carte.z != null) p.carte.z!};

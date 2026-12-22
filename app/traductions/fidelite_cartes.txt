@@ -210,27 +210,6 @@ ko 내 컬렉션 검색
 id Cari di koleksiku
 vi Tìm trong bộ sưu tập
 
-@ Mes raretés
-en My rarities
-es Mis rarezas
-pt Minhas raridades
-de Meine Seltenheiten
-it Le mie rarità
-nl Mijn zeldzaamheden
-pl Moje rzadkości
-ru Мои редкости
-uk Мої рідкості
-tr Nadirliklerim
-ar نُدرتي
-hi मेरी दुर्लभताएँ
-bn আমার বিরলতা
-ur میری نایابیاں
-zh 我的稀有度
-ja レア度
-ko 내 희귀도
-id Kelangkaanku
-vi Độ hiếm của tôi
-
 @ cartes sur 1 000 000 · {n} légendaires
 en cards out of 1,000,000 · {n} legendary
 es cartas de 1 000 000 · {n} legendarias
@@ -1050,27 +1029,6 @@ ko 기원전 {a}년
 id {a} SM
 vi {a} TCN
 
-@ Pas de résumé pour cette carte pour l’instant.
-en No summary for this card yet.
-es Aún no hay resumen para esta carta.
-pt Ainda não há resumo para esta carta.
-de Noch keine Zusammenfassung für diese Karte.
-it Ancora nessun riassunto per questa carta.
-nl Nog geen samenvatting voor deze kaart.
-pl Brak jeszcze opisu tej karty.
-ru Для этой карточки пока нет описания.
-uk Для цієї картки поки немає опису.
-tr Bu kart için henüz özet yok.
-ar لا يوجد ملخص لهذه البطاقة بعد.
-hi इस कार्ड का अभी कोई सारांश नहीं।
-bn এই কার্ডের এখনো কোনো সারাংশ নেই।
-ur اس کارڈ کا ابھی کوئی خلاصہ نہیں۔
-zh 这张卡暂时没有简介。
-ja このカードの要約はまだありません。
-ko 이 카드의 요약은 아직 없어요.
-id Belum ada ringkasan untuk kartu ini.
-vi Thẻ này chưa có tóm tắt.
-
 @ Pas de connexion : la pochette t’attend, réessaie dans un moment.
 en No connection: the pack will wait for you, try again in a moment.
 es Sin conexión: el sobre te espera, inténtalo en un momento.
@@ -1154,27 +1112,6 @@ ja カードが見つかりません。
 ko 카드를 찾지 못했어요.
 id Kartu tidak ditemukan.
 vi Không tìm thấy thẻ.
-
-@ Rareté = célébrité : le nombre de lectures de l’article Wikipédia en un an. Chaque carte d’une pochette a 75 % de chances d’être commune et 0,06 % d’être légendaire.
-en Rarity = fame: how many times the Wikipedia article is read in a year. Each card in a pack has a 75% chance of being common and 0.06% of being legendary.
-es Rareza = fama: cuántas veces se lee el artículo de Wikipedia en un año. Cada carta de un sobre tiene un 75 % de ser común y un 0,06 % de ser legendaria.
-pt Raridade = fama: quantas vezes o artigo da Wikipédia é lido em um ano. Cada carta de um pacote tem 75 % de chance de ser comum e 0,06 % de ser lendária.
-de Seltenheit = Berühmtheit: wie oft der Wikipedia-Artikel in einem Jahr gelesen wird. Jede Karte hat 75 % Chance, häufig, und 0,06 %, legendär zu sein.
-it Rarità = fama: quante volte l'articolo di Wikipedia è letto in un anno. Ogni carta ha il 75 % di probabilità di essere comune e lo 0,06 % di essere leggendaria.
-nl Zeldzaamheid = bekendheid: hoe vaak het Wikipedia-artikel per jaar wordt gelezen. Elke kaart is voor 75% gewoon en voor 0,06% legendarisch.
-pl Rzadkość = sława: ile razy artykuł w Wikipedii jest czytany w roku. Każda karta ma 75% szans na pospolitą i 0,06% na legendarną.
-ru Редкость = известность: сколько раз статью в Википедии читают за год. Каждая карточка обычная с вероятностью 75 % и легендарная с 0,06 %.
-uk Рідкість = відомість: скільки разів статтю у Вікіпедії читають за рік. Кожна картка звичайна з імовірністю 75 % і легендарна з 0,06 %.
-tr Nadirlik = ün: Vikipedi maddesinin bir yılda kaç kez okunduğu. Her kartın %75 yaygın, %0,06 efsanevi olma şansı var.
-ar الندرة = الشهرة: عدد مرات قراءة مقالة ويكيبيديا في السنة. لكل بطاقة فرصة 75٪ أن تكون شائعة و0.06٪ أن تكون أسطورية.
-hi दुर्लभता = प्रसिद्धि: विकिपीडिया लेख साल में कितनी बार पढ़ा गया। हर कार्ड के आम होने की संभावना 75% और पौराणिक होने की 0.06% है।
-bn বিরলতা = খ্যাতি: উইকিপিডিয়া নিবন্ধ বছরে কতবার পড়া হয়। প্রতিটি কার্ড সাধারণ হওয়ার সম্ভাবনা ৭৫% আর কিংবদন্তি হওয়ার ০.০৬%।
-ur نایابی = شہرت: وکی پیڈیا مضمون سال میں کتنی بار پڑھا گیا۔ ہر کارڈ کے عام ہونے کا امکان 75% اور افسانوی ہونے کا 0.06% ہے۔
-zh 稀有度 = 知名度：维基百科条目一年被阅读的次数。每张卡有 75% 是普通，0.06% 是传说。
-ja レア度 = 知名度：ウィキペディアの記事が1年に読まれた回数。各カードは75%でコモン、0.06%でレジェンド。
-ko 희귀도 = 유명도: 위키백과 문서가 1년에 읽힌 횟수. 카드마다 75% 확률로 일반, 0.06% 확률로 전설이에요.
-id Kelangkaan = ketenaran: berapa kali artikel Wikipedia dibaca setahun. Tiap kartu 75% umum dan 0,06% legendaris.
-vi Độ hiếm = độ nổi tiếng: số lần bài Wikipedia được đọc mỗi năm. Mỗi thẻ có 75% là phổ biến và 0,06% là huyền thoại.
 
 @ poussière d’étoile
 en stardust
@@ -1934,27 +1871,6 @@ ko 118개 원소는 슈퍼노바 카드예요. 대략 카드 팩 25개 중 1개�
 id 118 unsur adalah kartu Supernova: kira-kira satu dari 25 paket berisi satu kartu ini.
 vi 118 nguyên tố là thẻ Siêu tân tinh: khoảng 25 gói thì có một gói chứa một thẻ.
 
-@ Mes plus rares
-en My rarest
-es Mis más raras
-pt As minhas mais raras
-de Meine seltensten
-it Le mie più rare
-nl Mijn zeldzaamste
-pl Moje najrzadsze
-ru Мои самые редкие
-uk Мої найрідкісніші
-tr En nadir kartlarım
-ar الأندر عندي
-hi मेरे सबसे दुर्लभ
-bn আমার সবচেয়ে দুর্লভ
-ur میرے سب سے نایاب
-zh 我最稀有的卡
-ja いちばんレアなカード
-ko 가장 희귀한 카드
-id Kartu terlangkaku
-vi Thẻ hiếm nhất của tôi
-
 @ Numéro atomique
 en Atomic number
 es Número atómico
@@ -1975,48 +1891,6 @@ ja 原子番号
 ko 원자 번호
 id Nomor atom
 vi Số hiệu nguyên tử
-
-@ Partager mes plus rares
-en Share my rarest
-es Compartir mis más raras
-pt Compartilhar as minhas mais raras
-de Meine seltensten teilen
-it Condividi le mie più rare
-nl Mijn zeldzaamste delen
-pl Udostępnij moje najrzadsze
-ru Поделиться самыми редкими
-uk Поділитися найрідкіснішими
-tr En nadir kartlarımı paylaş
-ar مشاركة الأندر عندي
-hi मेरे सबसे दुर्लभ शेयर करें
-bn আমার সবচেয়ে দুর্লভগুলো শেয়ার করো
-ur میرے سب سے نایاب شیئر کریں
-zh 分享我最稀有的卡
-ja いちばんレアなカードをシェア
-ko 가장 희귀한 카드 공유하기
-id Bagikan kartu terlangkaku
-vi Chia sẻ thẻ hiếm nhất
-
-@ Pas encore d’article dans ta langue : voici le résumé en anglais.
-en No article in your language yet: here is the English summary.
-es Aún no hay artículo en tu idioma: aquí tienes el resumen en inglés.
-pt Ainda não há artigo no seu idioma: aqui está o resumo em inglês.
-de Noch kein Artikel in deiner Sprache: Hier ist die englische Zusammenfassung.
-it Non c'è ancora un articolo nella tua lingua: ecco il riassunto in inglese.
-nl Nog geen artikel in jouw taal: hier is de Engelse samenvatting.
-pl Brak jeszcze artykułu w twoim języku: oto streszczenie po angielsku.
-ru Статьи на твоём языке пока нет: вот краткое описание на английском.
-uk Статті твоєю мовою ще немає: ось короткий опис англійською.
-tr Henüz kendi dilinde bir makale yok: işte İngilizce özet.
-ar لا توجد مقالة بلغتك بعد: إليك الملخص بالإنجليزية.
-hi तुम्हारी भाषा में अभी लेख नहीं है: यह रहा अंग्रेज़ी सारांश।
-bn তোমার ভাষায় এখনও নিবন্ধ নেই: এই নাও ইংরেজি সারাংশ।
-ur تمہاری زبان میں ابھی مضمون نہیں: یہ رہا انگریزی خلاصہ۔
-zh 你的语言还没有这篇条目：以下是英文摘要。
-ja あなたの言語の記事はまだありません。英語の要約をどうぞ。
-ko 아직 이 언어로 된 문서가 없어요. 영어 요약을 보여 드릴게요.
-id Belum ada artikel dalam bahasamu: ini ringkasan dalam bahasa Inggris.
-vi Chưa có bài viết bằng ngôn ngữ của bạn: đây là bản tóm tắt tiếng Anh.
 
 @ encore {n} éléments
 en {n} elements to go

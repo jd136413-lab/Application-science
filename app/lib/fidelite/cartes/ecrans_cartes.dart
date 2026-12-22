@@ -860,7 +860,6 @@ class _EcranFicheCarteState extends State<EcranFicheCarte> {
         ],
         const SizedBox(height: 12),
         _EnBref(carte: c),
-        const SizedBox(height: 12),
         if (lien != null)
           BoutonJeu(
               texte: tr('Lire sur Wikipédia'),
@@ -982,43 +981,40 @@ class _EnBref extends StatefulWidget {
 }
 
 class _EnBrefState extends State<_EnBref> {
-  late final Future<(String, String)?> _resume = resumeWikipedia(widget.carte, _langue);
+  late final Future<Resume?> _resume = resumeWikipedia(widget.carte, _langue);
 
   @override
   Widget build(BuildContext context) {
     final p = palette(context);
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(color: p.carte, borderRadius: BorderRadius.circular(16)),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(children: [
-          Icon(Icons.menu_book_rounded, size: 17, color: p.texteDiscret),
-          const SizedBox(width: 6),
-          Text(tr('En bref'), style: police(policeTexte, taille: 13.5, graisse: FontWeight.w800, couleur: p.texte)),
-          const Spacer(),
-          Text(tr('Wikipédia'), style: police(policeTexte, taille: 11, couleur: p.texteDiscret)),
-        ]),
-        const SizedBox(height: 8),
-        FutureBuilder<(String, String)?>(
-          future: _resume,
-          builder: (context, s) {
-            if (s.connectionState != ConnectionState.done) {
-              return const Padding(padding: EdgeInsets.all(8), child: Center(child: SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.5))));
-            }
-            final r = s.data;
-            final t = r?.$1 ?? widget.carte.description(_langue) ?? tr('Pas de résumé pour cette carte pour l’instant.');
-            return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              if (r != null && r.$2 != _langue)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 6),
-                  child: Text(tr('Pas encore d’article dans ta langue : voici le résumé en anglais.'),
-                      style: police(policeTexte, taille: 11.5, couleur: p.texteDiscret, hauteur: 1.3)),
-                ),
-              Text(apostrophes(t), style: police(policeTexte, taille: 14, couleur: p.texte, hauteur: 1.4)),
-            ]);
-          },
-        ),
-      ]),
+    return FutureBuilder<Resume?>(
+      future: _resume,
+      builder: (context, s) {
+        final charge = s.connectionState != ConnectionState.done, r = s.data;
+        // la description est déjà affichée en haut de la fiche : sans article, le cadre disparaît
+        if (!charge && r == null) return const SizedBox.shrink();
+        return Container(
+          margin: const EdgeInsets.only(bottom: 12),
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(color: p.carte, borderRadius: BorderRadius.circular(16)),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Row(children: [
+              Icon(Icons.menu_book_rounded, size: 17, color: p.texteDiscret),
+              const SizedBox(width: 6),
+              Text(tr('En bref'), style: police(policeTexte, taille: 13.5, graisse: FontWeight.w800, couleur: p.texte)),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(tr(r?.traduit == true ? 'Wikipédia, traduit par ton téléphone' : 'Wikipédia'),
+                    textAlign: TextAlign.end, style: police(policeTexte, taille: 11, couleur: p.texteDiscret)),
+              ),
+            ]),
+            const SizedBox(height: 8),
+            if (charge)
+              const Padding(padding: EdgeInsets.all(8), child: Center(child: SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.5))))
+            else
+              Text(apostrophes(r!.texte), style: police(policeTexte, taille: 14, couleur: p.texte, hauteur: 1.4)),
+          ]),
+        );
+      },
     );
   }
 }

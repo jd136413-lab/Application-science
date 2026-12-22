@@ -36,7 +36,35 @@ class EtatCartes extends ChangeNotifier {
     _charge = true;
     _minuteur = Timer.periodic(const Duration(seconds: 30), (_) => _tic());
     notifyListeners();
-    unawaited(_photosElements());
+    unawaited(_photosElements().then((_) => relireNoms()));
+  }
+
+  /// Cartes gagnées avant le 22/12/2026 : certaines gardaient un nom anglais. Les noms des espèces sont relus, les
+  /// découvertes et substances prennent leur nom français ; une carte retirée du jeu est échangée contre une autre de la
+  /// même rareté. Ensuite, seules les cartes pas encore lues dans la langue choisie le sont.
+  Future<void> relireNoms() async {
+    final langue = etat.langue;
+    if (col.extra['noms'] != 2) {
+      for (final p in col.cartes.values) {
+        if (p.carte.id.startsWith('inat:')) p.carte.oublierLangues();
+      }
+      col.extra['noms'] = 2;
+    }
+    final aCorriger = [for (final p in col.cartes.values) if (p.carte.nomAnglais) p.carte];
+    for (final c in aCorriger) {
+      var retiree = false;
+      await rafraichirCarte(c, retiree: () => retiree = true);
+      if (!retiree) continue;
+      try {
+        final autre = await tirerCarte(_hasard, c.rarete, eviter: col.cartes.keys.toSet());
+        if (!col.cartes.containsKey(autre.id)) col.remplacer(c, autre);
+      } catch (_) {} // pas de réseau : au prochain démarrage
+    }
+    final aLire = [for (final p in col.cartes.values) if (!p.carte.connaitLangue(langue)) p.carte];
+    if (aCorriger.isEmpty && aLire.isEmpty) return;
+    await traduireCartes(aLire, langue);
+    await _sauver();
+    notifyListeners();
   }
 
   /// Les cartes d'éléments gagnées avant le 22/12 prennent elles aussi la photo choisie.
