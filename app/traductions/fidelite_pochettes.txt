@@ -2173,27 +2173,6 @@ vi còn {n} bụi sao
 
 # Écran du tableau
 
-@ éléments sur 118
-en elements out of 118
-es elementos de 118
-pt elementos de 118
-de Elemente von 118
-it elementi su 118
-nl elementen van de 118
-pl pierwiastków na 118
-ru элементов из 118
-uk елементів із 118
-tr element / 118
-ar عنصرًا من 118
-hi 118 में से तत्व
-bn ১১৮টির মধ্যে মৌল
-ur 118 میں سے عناصر
-zh 个元素（共 118 个）
-ja 個の元素（全118）
-ko 개 원소 (118개 중)
-id unsur dari 118
-vi nguyên tố trên 118
-
 @ Poussière d’étoile
 en Stardust
 es Polvo de estrellas

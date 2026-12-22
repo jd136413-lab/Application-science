@@ -142,6 +142,7 @@ class _EcranJouerState extends State<EcranJouer> {
                 child: Text(tr('Jouer'), style: police(policeTitres, taille: 34, graisse: FontWeight.w800, couleur: p.texte)),
               ),
               const CarteCollectionJouer(),
+              const BlocPubJeux(), // visible dès l'ouverture, loin du gros bouton
               Padding(
                 padding: const EdgeInsets.fromLTRB(4, 22, 4, 10),
                 child: Row(crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
@@ -177,7 +178,6 @@ class _EcranJouerState extends State<EcranJouer> {
                         style: police(policeTexte, taille: 13.5, graisse: FontWeight.w800, couleur: p.texte)),
                   ),
                 ),
-              const BlocPubJeux(marge: EdgeInsets.only(top: 16, bottom: 16)), // même bloc que sur l'accueil, à distance du gros bouton
             ]),
           ),
           if (_charge) _BoutonSuite(liste: liste, faits: faits),

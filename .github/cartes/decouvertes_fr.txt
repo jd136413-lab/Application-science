@@ -1,0 +1,466 @@
+# Découvertes qui n'avaient qu'un nom anglais, traduites une par une (22/12/2026, demande de Maxime : plus aucune carte en
+# anglais). Écriture : numéro Wikidata | nom français | type (vide : inchangé) | description | p=… (facultatif)
+# Les découvertes sans nom français et absentes de cette liste sont retirées, et remplacées par des espèces avec photo.
+18558947|MTProto||protocole qui chiffre les messages de Telegram
+4920115|cosmologie du trou noir|Théorie|l’idée que notre univers serait l’intérieur d’un trou noir
+16821625|Trésor de Saddle Ridge|Objet ancien|1 427 pièces d’or trouvées par un couple en Californie
+3711784|loi a priori conjuguée|Mathématiques|choix de départ qui simplifie les calculs de probabilités bayésiennes
+1071948|théorème du reste polynomial||le reste de la division d’un polynôme par x − a est sa valeur en a
+18358230|problème de la disparition du gradient||difficulté qui empêchait d’entraîner des réseaux de neurones profonds
+1324487|complétude des nombres réels|Mathématiques|la droite des nombres réels n’a aucun trou
+1348337|Sōfu-gan (la femme de Loth)|Île|rocher volcanique haut de 99 mètres, au large du Japon
+1048818|métaphore du bureau||l’écran d’ordinateur imaginé comme un bureau avec ses dossiers
+27997172|biologie d’Aristote||premières observations méthodiques des animaux, il y a 2 300 ans|p=Aristote
+3491629|principe du maximum de Pontriaguine||règle pour trouver la meilleure façon de piloter un système
+2912340|loi des très grands nombres (coïncidences)|Loi ou principe|avec assez d’essais, même les coïncidences incroyables finissent par arriver
+1294584|langage de motifs||recueil de bonnes solutions à des problèmes de conception
+1354365|crâne « Starchild »|Fossile|crâne d’enfant déformé, trouvé au Mexique vers 1930
+11512130|Le Mythe de demain|Objet ancien|immense peinture murale de Tarō Okamoto, retrouvée au Mexique
+255847|théorème « rien n’est gratuit »||aucune méthode d’optimisation n’est la meilleure sur tous les problèmes
+25303848|théorème des deux carrés||quels nombres entiers sont la somme de deux carrés
+18658426|diode électroluminescente bleue||la LED bleue, qui a rendu possible l’éclairage blanc économe
+119013417|Bouddha de Bérénice|Objet ancien|statue de Bouddha trouvée dans un port antique d’Égypte
+4280043|mammouth Dima|Fossile|bébé mammouth gelé trouvé en Sibérie
+25514691|kourganes de Berel||tombes scythes gelées au Kazakhstan, avec leurs chevaux
+5949572|inscription achéménide de l’île de Kharg||inscription perse gravée sur une île du golfe Persique
+452339|ICE (Interactive Connectivity Establishment)|Informatique|technique qui aide deux ordinateurs à se joindre directement
+11586883|Ishikari-nabe||pot-au-feu japonais au saumon, de Hokkaidō
+1309317|postulats de la relativité restreinte|Loi ou principe|les deux principes de départ de la relativité d’Einstein
+11242256|ramen au miso||nouilles japonaises en bouillon de soja fermenté
+11439234|lotus d’Ōga|Biologie|lotus né d’une graine vieille d’environ 2 000 ans|p=Ichirō Ōga
+3818256|lance de Fuchai||arme en bronze d’un roi chinois du Ve siècle av. J.-C.
+900831|théorème de fluctuation||chances de voir le désordre diminuer un court instant
+1450889|Kaʻula||petite île d’Hawaï en forme de croissant
+1765521|théorèmes de convergence des martingales de Doob||quand un jeu équitable finit par se stabiliser
+7575612|équerre de charpentier|Invention|équerre triangulaire pour tracer vite les angles de coupe
+4878596|inventaire d’anxiété de Beck||questionnaire qui mesure l’anxiété
+6583311|momie du trachodon|Fossile|dinosaure à bec de canard fossilisé avec sa peau
+3490271|Grotte Wielka Śnieżna||la plus longue et la plus profonde grotte de Pologne
+2912010|sionisme culturel|Idée|courant de pensée d’Ahad Ha’Am sur la culture juive
+123466631|traction halo-gravitaire|Médecine|traction douce qui redresse la colonne vertébrale avant une opération
+4853434|jugyeom (sel de bambou)||sel coréen grillé dans du bambou
+3910034|avance du périhélie de Mercure||léger décalage de l’orbite de Mercure, expliqué par Einstein
+7208500|théorème limite de Poisson||comment compter les événements rares
+5318993|décomposition en modes dynamiques||méthode qui repère les mouvements dominants d’un fluide
+344489|dbx (réduction du bruit)||système qui réduit le souffle des enregistrements
+24905936|momies de Venzone|Site archéologique|corps conservés naturellement dans une église d’Italie
+650738|théorème de folk (jeux répétés)|Théorème|jouer souvent ensemble rend la coopération possible
+54869992|économie du leprechaun|Idée|la croissance irlandaise de 2015, gonflée par les impôts d’Apple
+110517376|pudding de platine||dessert créé pour les 70 ans de règne d’Élisabeth II
+176005|écran argenté|Invention|toile de projection recouverte d’argent des premiers cinémas
+25055791|fragments de tapisserie d’Oseberg|Objet ancien|tapisserie viking trouvée dans un bateau-tombe en Norvège
+5455176|cercueil métallique de Fisk|Invention|cercueil étanche en fonte, avec une vitre pour le visage
+3634571|barbajada||boisson milanaise au chocolat et au café
+7089038|Olympic Australis||la plus grosse opale précieuse du monde, trouvée en Australie
+5175650|machine à filer le coton||machine qui transforme le coton en fil
+4335726|moteur orbital||moteur à combustion sans pistons classiques
+1786523|graphe de fluence|Mathématiques|schéma de flèches qui relie les variables d’un système
+5761157|dix-neuvième problème de Hilbert||un des 23 grands problèmes posés par Hilbert en 1900
+8027564|réalisation du désir||satisfaire un désir en rêve ou en imagination, selon Freud
+2416744|interaction centrée sur un thème||méthode de travail en groupe de Ruth Cohn
+5176629|structure Count-Min||façon de compter vite des données très nombreuses
+11436418|amas de coquillages d’Ōmori||premier site préhistorique fouillé au Japon, à Tokyo
+2640414|mingghan|Idée|unité de mille soldats de l’armée de Gengis Khan
+11704319|théorème de Gauss-Bonnet généralisé||relie la courbure d’un espace à sa forme globale
+10348337|Penseur de Cernavodă||statuette d’argile de 7 000 ans trouvée en Roumanie
+7619449|théorème de Stone-von Neumann||les deux premières formes de la mécanique quantique sont équivalentes
+4454919|théorème d’accord d’Aumann||deux personnes rationnelles bien informées ne peuvent pas rester en désaccord
+111941646|Azraq 18||site préhistorique de Jordanie
+1387183|pile 3R12||pile plate de 4,5 volts des lampes de poche
+110901252|digue de Takanawa|Site archéologique|remblai de la première ligne de train du Japon
+1473551|méthode SCAMPER|Méthode|liste de questions pour trouver de nouvelles idées
+2904195|lemme diagonal||outil de logique derrière le théorème d’incomplétude de Gödel
+4948983|théorème de périodicité de Bott||un motif qui se répète tous les 2 ou 8 pas en topologie
+1528261|brainwriting 6-3-5|Méthode|6 personnes écrivent 3 idées toutes les 5 minutes
+1310034|culture des tombes individuelles||culture préhistorique d’Europe du Nord
+5369868|burger de riz||hamburger dont le pain est remplacé par du riz
+6535252|échappement à ancre|Invention|mécanisme qui régule la plupart des montres mécaniques
+4914858|bioverre|Médecine|verre qui se lie aux os et les aide à se réparer
+56298827|système de transport Bögl||train à sustentation magnétique sans conducteur
+1256820|Miwoks de la côte|Découverte|peuple amérindien de Californie
+1434292|pince de Magill|Médecine|pince courbe qui guide un tube dans la gorge
+22680413|tombe du marquis de Haihun||tombe chinoise vieille de 2 000 ans, pleine d’or
+1671136|technique de Pound-Drever-Hall||méthode qui stabilise la couleur d’un laser
+5184457|crescographe||appareil qui mesure la croissance d’une plante
+5995340|ikameshi||calamar japonais farci de riz
+846057|échelle de Hoehn et Yahr||mesure l’avancée de la maladie de Parkinson
+367310|enfant de Lapedo|Fossile|squelette d’enfant de 29 000 ans trouvé au Portugal
+5508973|théorème fondamental de l’évaluation des actifs||condition pour qu’un marché n’offre aucun gain sans risque
+109285538|Big John||le plus grand squelette de tricératops connu
+22936482|pierre de Magdala|Objet ancien|bloc sculpté d’une synagogue du Ier siècle, en Israël
+4685610|boussole d’Adrianov|Invention|boussole de poignet militaire russe
+56461882|homme de Narmada|Fossile|crâne humain très ancien trouvé en Inde
+1182249|théorème de déduction||outil de base des démonstrations en logique
+7194840|cornet de Pinard|Médecine|cornet pour écouter le cœur du bébé avant la naissance
+2133707|train épicycloïdal Ravigneaux|Invention|double engrenage des boîtes de vitesses automatiques
+17163411|formule des équerres|Théorème|compte les façons de remplir un tableau de nombres
+905353|protection d’écran|Invention|film transparent qui protège un écran
+1639722|tempérament de Werckmeister||façon d’accorder un clavier, inventée au XVIIe siècle
+5645293|hamiltonien (commande optimale)||fonction qui sert à trouver le meilleur pilotage
+113512153|algorithme quantique variationnel (VQE)||calcul partagé entre un ordinateur quantique et un classique
+5696455|correction de Heckman|Méthode|corrige un échantillon qui n’a pas été tiré au hasard
+2019166|matrice de Harris||schéma de l’ordre des couches d’une fouille
+2911348|audience imaginaire||l’impression adolescente d’être regardé par tout le monde
+1035100|syndrome du sauveur|Idée|besoin d’aider les autres jusqu’à s’épuiser
+3434429|pari de l’athée||réponse au pari de Pascal
+5298067|méthode de Dormand-Prince|Méthode|calcul pas à pas très utilisé pour les équations différentielles
+7188074|règle de réécriture syntagmatique||règle qui décrit comment se construit une phrase
+113886439|carré magique de Melencolia|Mathématiques|carré de nombres gravé par Dürer en 1514
+3984001|théorème des accroissements finis de Cauchy||compare les variations de deux fonctions
+3501566|Dakota (fossile)||dinosaure à bec de canard fossilisé avec sa peau
+2154318|loi des sons ruki|Loi ou principe|changement du son « s » dans plusieurs langues anciennes
+5462929|robinet de chasse|Invention|valve qui rince les toilettes sans réservoir
+75298622|modèle d’Aghion-Howitt||explique la croissance par l’innovation qui remplace l’ancien
+2674737|Grotte Raj (Paradis)||grotte de Pologne aux très belles concrétions
+511263|antenne Beverage||très longue antenne posée près du sol
+13107586|équation de Welch-Satterthwaite||calcul d’incertitude en statistique
+1523395|échappement Giesl||cheminée plate qui améliore les locomotives à vapeur
+7520939|Cangjie simplifié||méthode pour écrire le chinois au clavier
+379834|système de référence SK-42||forme de la Terre utilisée par les cartes soviétiques
+1256668|mesure de la vitesse de la lumière par Foucault|Expérience|miroir tournant qui donna 298 000 km/s en 1862
+7170579|fable personnelle||l’impression adolescente d’être unique et invulnérable
+106590153|maladie neurologique du Nouveau-Brunswick||troubles inexpliqués signalés au Canada
+14552143|Alter Schwede||rocher de 217 tonnes laissé par un glacier à Hambourg
+5210828|formule de lisibilité de Dale-Chall|Méthode|mesure la difficulté d’un texte anglais
+3820087|métal de Muntz|Invention|laiton qui protégeait la coque des navires
+3613173|alternative de Tits||résultat sur les groupes de matrices
+6136092|couches de Rexed|Biologie|dix couches de la moelle épinière
+10908539|gunkanmaki||sushi en forme de petit bateau
+2576932|test du terme général||une série dont les termes ne tendent pas vers 0 diverge
+48996211|théorème de non-dissimulation||l’information quantique perdue est forcément passée ailleurs
+2289425|dérivation logarithmique||dériver plus facilement grâce au logarithme
+4179283|théorème de l’énergie positive||l’énergie totale d’un univers isolé ne peut pas être négative
+1370191|projection de Hammer||carte du monde ovale qui garde les surfaces
+3823934|Miguelón||crâne humain de 430 000 ans, trouvé à Atapuerca en Espagne
+1367528|moteur pas à pas Lavet|Invention|petit moteur des montres à quartz
+2635984|codes de Gold|Informatique|suites de 0 et de 1 qui distinguent les satellites GPS
+21983372|théorie de l’apprentissage musical de Gordon||comment les enfants apprennent la musique
+677568|série de Mercator|Mathématiques|somme infinie qui donne le logarithme
+11721247|Grotte de l’ours de Kletno||grotte de Pologne remplie d’os d’ours
+6571209|tests de l’Iowa|Méthode|évaluations scolaires utilisées aux États-Unis
+499637|horloge atomique au rubidium||horloge atomique compacte et bon marché
+3927848|QuikClot||pansement qui fait coaguler le sang très vite
+4523348|sixième forme normale|Informatique|façon très découpée de ranger une base de données
+7258954|bâton pugil||bâton rembourré d’entraînement militaire
+903758|économie d’atomes||part des atomes de départ gardés dans le produit final
+5603705|universaux du langage de Greenberg||points communs à toutes les langues
+17033404|Warren Field|Site archéologique|calendrier de 10 000 ans creusé dans le sol écossais
+3937029|Vialone Nano|Biologie|variété italienne de riz à risotto
+4906056|Big Muley||la plus grosse roche rapportée de la Lune, 11,7 kg
+1099360|code propre (clean code)|Informatique|l’art d’écrire des programmes faciles à relire
+6865313|paradigme des groupes minimaux|Expérience|on favorise son groupe même quand il est formé au hasard
+5598122|théorie de la personnalité de Gray||deux systèmes du cerveau, l’un freine, l’autre pousse
+1603981|Sugru|Invention|pâte à modeler qui colle et devient du caoutchouc
+5532414|fonction logistique généralisée||courbe en S qui décrit une croissance
+6549441|test de comparaison par limite||compare deux séries infinies
+5490863|cas de Frankfurt||exemples sur la responsabilité et le libre arbitre
+3491466|bouchon fusible|Invention|bouchon qui fond pour éviter l’explosion d’une chaudière
+11953040|énigme MU|Mathématiques|casse-tête de logique du livre « Gödel, Escher, Bach »
+1292880|massage suédois|Médecine|massage aux gestes longs et pétrissants
+12340677|casques de Veksø||deux casques à cornes de l’âge du bronze, au Danemark
+11418520|site de Karako-Kagi||grand village japonais de l’époque Yayoi
+42309911|sino-babylonisme|Théorie|théorie abandonnée : la Chine tiendrait sa civilisation de Babylone|p=Albert Terrien de Lacouperie
+5282247|théorème de désintégration||découpe une mesure en tranches
+6179901|alpha de Jensen|Mathématiques|mesure si un placement a fait mieux que prévu
+883097|Grotte bleue (Blauhöhle)||grande grotte sous-marine d’Allemagne
+11442553|mandala Tenjukoku|Objet ancien|la plus ancienne broderie du Japon, de l’an 622
+1677726|méthode de Jacobi (valeurs propres)||calcul pas à pas sur les matrices
+674860|mèche de sûreté|Invention|cordon qui brûle lentement pour allumer un explosif
+8191952|harihari-nabe||pot-au-feu japonais à la baleine et au mizuna
+4422580|laveur Venturi|Invention|nettoie un gaz avec un jet d’eau
+122237668|échantillonnage top-p||comment une IA choisit son prochain mot
+205124|groupe fuchsien||symétries d’un pavage de géométrie courbe
+55393227|hypothèse de l’estivation||les extraterrestres dormiraient en attendant un univers plus froid
+4454932|théorème de Varignon (mécanique)||le moment d’une somme de forces est la somme des moments|p=Pierre Varignon
+20949780|moteur 4 VD 14,5/12-1 SRW|Invention|moteur diesel fabriqué en Allemagne de l’Est
+7249438|théorème de la tranche centrale||base mathématique du scanner médical
+2636498|culture de Tchernoles||culture d’Europe de l’Est à la fin de l’âge du bronze
+16626855|mammouth de la Berezovka||mammouth gelé trouvé en Sibérie avec de l’herbe dans la bouche
+25303727|instabilité d’Ostrogradski||pourquoi les lois de la physique évitent les dérivées élevées
+7653861|Swarfega||gel qui enlève la graisse des mains
+191693|théorème de décomposition de Lebesgue||sépare une mesure en deux parties simples
+2111809|théorie du cycle de vie du produit||lancement, croissance, maturité, déclin
+3815890|Skybus|Invention|prototype indien de train suspendu
+3270767|synthèse de Corey-House||assemble deux morceaux de molécule grâce au cuivre
+6451496|arbre R*||range des lieux pour les retrouver vite sur une carte
+306180|réfractomètre d’Abbe||mesure comment un liquide dévie la lumière|p=Ernst Abbe
+5156572|théorème des racines conjuguées||les racines complexes d’un polynôme réel vont par deux
+1899980|gestalt (psychologie de la forme)||nous voyons le tout avant ses parties
+4455030|théorème de Stone (groupes unitaires)||relie symétries et énergie en mécanique quantique
+5443003|théorème de dualité de Fenchel||relie deux problèmes d’optimisation
+55612777|Livre d’or orphique||six feuilles d’or gravées par les Étrusques
+2757856|lemme de scindement||outil d’algèbre
+464595|ontologie fondamentale||étude de l’existence humaine chez Heidegger
+3829779|loi de Stevin|Loi ou principe|la pression dans l’eau augmente avec la profondeur
+912494|méthode Pimsleur|Méthode|apprendre une langue en écoutant et en répétant
+18205604|projection eumorphe de Boggs||carte du monde découpée le long des océans
+3711778|distribution Caprotti||commande des soupapes d’une locomotive à vapeur
+85851337|amants de Cluj-Napoca||deux squelettes enterrés main dans la main, en Roumanie
+7573015|source de neutrons à spallation||installation américaine qui fabrique des faisceaux de neutrons
+134125172|biscuit craquelé au chocolat||biscuit au chocolat roulé dans le sucre glace
+1737962|plasma germinatif||l’idée que seules certaines cellules transmettent l’hérédité
+4971339|théorème du drapeau britannique||égalité entre les distances d’un point aux coins d’un rectangle
+4822016|équerre combinée||outil réglable pour mesurer et tracer
+16305399|palais royal de Chan||ruines d’un palais en Thaïlande
+338556|porte de Fredkin||porte logique réversible, utile en calcul quantique
+5251122|théorème de hiérarchie en temps||plus de temps permet vraiment de résoudre plus de problèmes
+6089397|test du log-rank|Mathématiques|compare la survie de deux groupes de patients
+7433041|dualité de Schur-Weyl||relie deux familles de symétries
+137555485|mot parasite (glitch token)|Informatique|mots qui font dérailler une IA
+1794493|indice LIX|Méthode|mesure la difficulté de lecture d’un texte
+41593454|valve de Fleming||premier tube électronique, l’ancêtre de la radio|p=John Ambrose Fleming
+1866190|Aap Noot Mies||abécédaire qui a appris à lire aux Néerlandais
+4811550|astrochicken|Idée|petite sonde spatiale vivante imaginée par Freeman Dyson
+29353107|Adorant du Geißenklösterle||petite plaque d’ivoire gravée il y a 40 000 ans
+124016821|IBM Heron|Informatique|processeur quantique de 133 qubits
+372413|Tridilosa|Invention|structure de béton et d’acier très légère
+2162423|collier Marman|Invention|collier qui tient les étages d’une fusée, inventé par un Marx Brother
+12408570|mosaïque de Rehov|Objet ancien|longue inscription en mosaïque dans une synagogue antique
+11431070|stèle de Tagajō||pierre gravée japonaise de l’an 762
+15809744|théorème du point fixe de Lawvere||réunit plusieurs grands paradoxes de la logique
+97269414|pensée de Schopenhauer||philosophie d’Arthur Schopenhauer
+1025532|Caffenol||révélateur photo à base de café
+4459074|pierre de Tmoutarakan||inscription slave de 1068
+56324150|borne de Tsirelson|Loi ou principe|limite aux corrélations permises par la physique quantique
+4878601|échelle de désespoir de Beck||questionnaire utilisé en psychologie
+6786560|implication matérielle||« si… alors… » en logique
+4272645|théorème de la valeur finale||prévoit où un système va se stabiliser
+4115839|Uno (monocycle électrique)||moto électrique aux deux roues côte à côte
+138798631|trésor d’El-Lahoun||bijoux d’une princesse égyptienne
+2471438|inscription de Sitovo||signes gravés dans la roche en Bulgarie
+1273902|Sistema Dos Ojos||immense grotte inondée du Mexique
+6095356|isométrie d’Itō||outil de calcul avec le hasard
+6402652|homologie de Khovanov||outil qui distingue les nœuds
+625539|hodu-gwaja||petit gâteau coréen à la noix
+4257240|île de glace de Fletcher|Lieu|iceberg géant qui servit de base scientifique
+16242437|luohans en céramique de Yixian||grandes statues chinoises de disciples du Bouddha
+7269106|théorème du seuil quantique||un ordinateur quantique assez précis peut corriger ses erreurs
+4649921|code AARD|Informatique|faux message d’erreur caché dans Windows 3.1
+985009|théorèmes de Helmholtz (tourbillons)||comment se comportent les tourbillons
+334561|aiguillage d’Abt|Invention|croisement automatique pour les funiculaires
+5395722|théorie de la gestion des erreurs||mieux vaut parfois une fausse alerte qu’un danger manqué
+10860119|garniture de frein|Invention|surface qui s’use à la place du frein
+4455098|théorie de Fredholm|Théorie|étude des équations intégrales
+104845546|théorème du graphe fermé||prouve qu’une fonction est continue à partir de son graphe
+5721923|théorème de Henry George||la valeur des terrains peut payer les services publics
+995926|théorème des axes perpendiculaires||calcule la résistance d’une plaque à la rotation
+1136262|théorème optique||relie l’ombre d’un objet à la lumière qu’il dévie
+60767354|tour anti-smog|Invention|tour géante qui purifie l’air d’une ville
+7333124|théorie musicale de Riemann||théorie de l’harmonie en musique
+5477480|algorithme IDA*||cherche un chemin en utilisant très peu de mémoire
+6817929|Grottes de Meramec||grand réseau de grottes du Missouri
+3366755|équations rétrogrades de Kolmogorov||décrivent l’évolution d’un système au hasard
+1964089|radiophotographie du thorax|Médecine|dépistage rapide de la tuberculose
+5532184|General Service List|Écriture ou langue|les 2 000 mots les plus utiles de l’anglais
+16985402|cagoule Hypo||premier masque à gaz britannique de 1915
+7941787|plaques de Voree||petites plaques de métal gravées, liées aux mormons
+16934227|plaqué argent de Sheffield|Invention|cuivre recouvert d’argent par la chaleur
+5607614|distribution Gresley|Invention|mécanisme des locomotives à trois cylindres
+4994303|tour à fileter||machine qui taille des vis précises
+7072569|OH 7||mâchoire et main du premier Homo habilis décrit
+7833865|argument transcendantal|Idée|raisonnement philosophique de Kant
+5559119|Gibraltar 1||crâne de Néandertalienne trouvé en 1848
+3773969|clavier HCESAR|Invention|disposition des touches des anciennes machines à écrire portugaises
+7563921|Sosrobahu||construire une route surélevée en la faisant tourner
+7185887|code Phillips||abréviations des télégraphistes de presse
+5247001|inscription de Telaga Batu||pierre du royaume de Srivijaya, en Indonésie
+4302650|jeu icosien||faire le tour d’un solide en passant une fois par chaque sommet
+7460736|lemme de pistage||une trajectoire calculée reste proche d’une vraie
+1628151|hypothèse augustinienne||dans quel ordre les Évangiles ont été écrits
+2036194|système de couleurs d’Ostwald||façon de classer toutes les couleurs
+3246584|mèche Forstner|Invention|mèche qui perce de grands trous bien plats
+11619976|site de Nabatake||une des plus anciennes rizières du Japon
+1536082|facteur de tolérance de Goldschmidt|Chimie|prédit si un cristal de pérovskite sera stable
+3621320|tapisserie de Sampul||tapisserie de laine au visage grec, trouvée en Chine
+7617407|théorème de Stinespring||résultat clé de l’information quantique
+9247728|dissecteur d’image||premier tube de caméra de télévision
+2642081|théorème de l’énergie cinétique||le travail des forces change la vitesse
+5531767|chinois général|Écriture ou langue|écriture commune à plusieurs langues chinoises
+10933601|Da Ke ding||grand chaudron de bronze chinois inscrit
+3405158|Dan yr Ogof||réseau de grottes du pays de Galles
+1962478|abstraction post-picturale|Idée|courant de peinture des années 1960
+63221136|éléphant de Shepard||dessin impossible : on ne sait pas compter ses pattes
+4468500|Sistema Huautla||le réseau de grottes le plus profond d’Amérique
+4751162|analyticité des fonctions holomorphes||dérivable une fois, dérivable à l’infini
+1354449|moteur à poudre||moteur qui utilisait la poudre à canon|p=Christian Huygens
+48730719|masques funéraires de Mycènes|Objet ancien|masques d’or des tombes royales, dont celui d’« Agamemnon »|p=Heinrich Schliemann
+17033109|saucisse Hongchang||saucisse fumée de Harbin, en Chine
+809746|stimulation basale|Médecine|soins qui éveillent les sens des patients
+4801109|système génétique artificiel élargi||ADN avec plus de quatre lettres
+116493015|EfficientNet||réseaux de neurones économes pour reconnaître les images
+429755|fourchette à frites|Invention|petite fourchette en bois à deux dents
+2257676|application standard (chaos)|Mathématiques|modèle simple qui montre comment naît le chaos
+5423646|statistiques F (génétique)|Biologie|mesurent les différences génétiques entre populations
+1553069|épée de Snartemo|Objet ancien|épée norvégienne à poignée d’or
+4812181|propriété d’équipartition asymptotique||base de la compression des données
+96651274|accélération d’Anderson||rend plus rapides des calculs répétés
+18343798|régime portfolio||alimentation végétale qui fait baisser le cholestérol
+5488647|modèle des versions multiples||la conscience serait faite de plusieurs brouillons à la fois
+137102178|variant BA.2.86 du SARS-CoV-2|Biologie|sous-variant d’Omicron, repéré en 2023
+7576855|SpiNNaker||superordinateur qui imite un cerveau
+6047919|obélisque Tello||pierre sculptée de la culture Chavín, au Pérou|p=Julio Tello
+17014397|indice de lisibilité automatique|Méthode|estime l’âge qu’il faut pour lire un texte
+54704575|disque de Mictlantecuhtli||disque de pierre du dieu de la mort, à Teotihuacan
+112608801|chapiteaux de Rampurva|Objet ancien|lion et taureau des colonnes d’Ashoka, en Inde
+4378892|principe de réflexion de Schwarz||prolonge une fonction par symétrie
+96414103|théorie des atomes tourbillons||les atomes seraient des nœuds dans l’éther, idée abandonnée
+5087946|dentier sauteur|Invention|jouet mécanique en forme de dents
+17143267|tétrade des effets des médias|Idée|quatre questions de McLuhan sur chaque média
+11532469|site d’Itazuke||une des premières rizières du Japon
+1662138|Grotte de marbre de Gadime||la grotte la plus connue du Kosovo
+1351927|foule intelligente|Idée|groupe qui s’organise grâce au numérique
+19578434|machine commémorative de Newcomen||plus ancienne machine à vapeur encore visible
+108913365|polarisation croisée|Méthode|rend visibles des atomes discrets en résonance magnétique
+11837622|treillis de Post||classe toutes les portes logiques possibles|p=Emil Post
+2226695|théorème de Hurwitz (automorphismes)||nombre maximal de symétries d’une surface
+2571404|gazéification souterraine du charbon||transforme le charbon en gaz sans l’extraire
+5597547|échappement sauterelle||mécanisme d’horloge presque sans frottement
+3919823|culture de Kolotchine||culture archéologique d’Europe de l’Est
+39052970|Gear Cube|Invention|casse-tête à engrenages
+10864537|jeu des sept royaumes|Invention|échecs chinois à sept joueurs
+6503511|loi de la covariance totale||formule de probabilités
+11366844|dogū creux|Objet ancien|figurine d’argile du Japon préhistorique
+1586187|modèle de Harris-Todaro||pourquoi les gens quittent la campagne pour la ville
+4993278|lampe Dalén|Invention|phare à gaz qui s’allume et s’éteint tout seul
+5477494|flamme fractale||images de flammes dessinées par des équations
+838205|pastèque sans pépins|Biologie|pastèque obtenue en triplant ses chromosomes
+7540752|Slingshot||machine qui rend potable n’importe quelle eau
+42164|statue colossale d’Amenhotep III||grande statue en granit rouge d’un pharaon
+4670566|Grotte d’Abukuma|Grotte|grotte calcaire de Fukushima, au Japon
+1316935|microsaccade|Biologie|minuscule mouvement involontaire des yeux
+7782348|théorème des trois moments||calcule la solidité d’une poutre
+24883533|acier KS|Invention|acier japonais pour des aimants très puissants
+5464250|théorème pliage-découpe||toute forme se découpe d’un seul coup de ciseaux
+63364|pliage humide|Méthode|origami en papier mouillé, aux formes arrondies
+18639374|civilisation de Kish|Théorie|ancienne civilisation supposée de Mésopotamie
+134995711|Polleke||chat momifié du XVe siècle, aux Pays-Bas
+7201224|hypothèse du planétarium|Paradoxe|et si le ciel que nous voyons était un décor ?
+355528|boussole de géologue|Invention|mesure la direction et la pente des roches
+1945137|monotonie de la déduction||ajouter une hypothèse ne détruit pas une conclusion
+4042000|KNM ER 1813||crâne d’Homo habilis trouvé au Kenya
+97360269|écriture gadabuursi||alphabet créé pour le somali
+11370708|site de Kamegaoka||village japonais de l’époque Jōmon
+1243007|double buste de Socrate et Sénèque||statue romaine du IIIe siècle
+6760432|théorème de la valeur marginale|Théorème|quand un animal doit changer d’endroit pour se nourrir
+17991314|Godzilla Megamullion|Lieu|immense relief sous-marin de la mer des Philippines
+10313555|pastèque 8424|Biologie|variété de pastèque très connue en Chine
+30590159|Amud 1||Néandertalien d’Israël, au plus gros crâne connu
+5866947|temple d’Anahita|Site archéologique|temple de l’eau à Bichapour, en Iran
+474533|ampère-tour|Unité de mesure|mesure la force d’un électroaimant
+4948613|respirateur Both|Médecine|poumon d’acier bon marché, en contreplaqué
+17143759|klecksographie|Méthode|l’art de faire des images avec des taches d’encre
+64494799|portrait de saint François Xavier||peinture japonaise du XVIIe siècle
+1328731|signature ElGamal||signature numérique
+60775409|projection Strebe 1995||carte du monde qui garde les surfaces
+842953|théorème de densité de Lebesgue||presque tout point d’un ensemble y est bien entouré
+12162842|bassin houiller de la Toungouska||un des plus grands gisements de charbon, en Sibérie
+60970735|statuette de Rällinge||petit dieu viking en bronze
+5037752|théorème d’existence de Carathéodory||quand une équation différentielle a une solution
+3358309|tablettes de Tanaïs||inscriptions grecques trouvées en Russie
+11289869|projections d’Eckert||six façons de dessiner la carte du monde
+4305401|culture de Mochtchiny||culture de l’âge du fer en Russie
+1006492|théorie de la dépendance aux médias||plus on dépend d’un média, plus il nous influence
+3894874|papyrus de Brooklyn||manuel égyptien contre les morsures de serpent
+7598336|conjectures standards sur les cycles algébriques||grandes conjectures de Grothendieck
+4953698|polynôme crochet||calcul qui distingue les nœuds
+56810020|faille de Palu-Koro||grande faille active de Sulawesi, en Indonésie
+462807|pierre runique de Frösö||la pierre runique la plus au nord de Suède
+7051622|théorème d’isomorphisme de résidu normique||résultat de Voïevodski, médaille Fields
+1786874|bogie Krauss-Helmholtz||aide les locomotives à prendre les virages
+12088785|Grotte de Verteba||grotte d’Ukraine habitée il y a 5 000 ans
+17063004|modèle de relation de Knapp||dix étapes d’une relation entre deux personnes
+365160|modèle de von Thünen||où placer chaque culture autour d’une ville
+38747|chutes de Turner||cascade de 23 mètres en Oklahoma
+1807062|shérardisation|Invention|protège le fer de la rouille avec du zinc en poudre
+7573790|mémoire distribuée éparse||modèle de la mémoire humaine
+7317833|principe de révélation||comment concevoir des enchères honnêtes
+6980626|Natural Tunnel|Lieu|tunnel naturel de 255 mètres en Virginie
+7391961|théorie de grande unification SO(10)||réunirait trois forces de la nature
+5642935|opale de la comète de Halley|Découverte|grosse opale noire trouvée l’année de la comète
+7245321|télégraphe imprimeur||télégraphe qui écrivait directement les lettres
+11628488|recueil des 36 poètes du Nishi Hongan-ji||manuscrit japonais décoré, vers 1112
+2518048|théorème d’annulation de Kodaira||résultat de géométrie complexe
+3984070|théorème fondamental du poker||jouer comme si on voyait les cartes des autres
+5583769|estimation de Good-Turing||estime la chance de voir quelque chose de jamais vu
+5594346|Grottes du Grand Canyon||grottes très sèches de l’Arizona
+4124463|culture de Volyntsevo||culture slave d’Ukraine, au VIIIe siècle
+6757284|théorème d’interpolation de Marcinkiewicz||outil d’analyse mathématique
+13434588|croix de Dagmar|Objet ancien|petite croix en or du Moyen Âge, au Danemark
+3984063|théorème de rigidité de Mostow||certains espaces courbes n’ont qu’une forme possible
+11299457|kurīmu pan (pain à la crème)||petit pain japonais fourré à la crème
+9294604|kinétographe||première caméra de cinéma
+7445692|automate Seeds|Informatique|jeu de cellules où tout meurt à chaque tour
+97661530|culture de Riazan-Oka||culture archéologique de Russie, du IIe au VIIe siècle
+2268108|culture Indépendance II||peuple arctique du nord du Groenland
+1276318|théorème des noyaux de Schwartz||résultat sur les distributions
+7143015|lemme de recollement||assemble deux fonctions continues
+6435819|lance de Kragehul|Objet ancien|bois de lance gravé de runes, au Danemark
+7429791|théorème du pétoncle||un microbe ne peut pas avancer en battant comme une coquille
+833631|tian yuan shu||algèbre chinoise du XIIIe siècle
+4223035|classification des composantes de Fatou||résultat sur les images fractales
+1242918|façade double peau|Invention|façade en deux couches qui isole un immeuble
+7751748|nuance de bleu manquante||peut-on imaginer une couleur jamais vue ?
+15830473|théorème de catégoricité de Morley||résultat de logique mathématique
+7202407|barbe de Platon||comment dire que quelque chose n’existe pas ?
+1703737|monstre de Spiegelman|Expérience|petit ARN qui évolue tout seul dans un tube
+4683187|formule d’adjonction||résultat de géométrie algébrique
+3903542|pierre d’Artognou||ardoise gravée trouvée au château de Tintagel
+2362281|principe d’horizontalité primaire||les couches de roche se déposent à plat
+124639421|théorème d’informativité de Blackwell||quand une source d’information vaut mieux qu’une autre
+266945|grille à reine||grille qui retient la reine des abeilles
+11108587|loi de continuité||principe de Leibniz sur le fini et l’infini
+1242398|théorème de décomposition de Doob||sépare la tendance et le hasard
+52162118|respirateur Black Veil||masque à gaz britannique de 1915
+117643|code Aiken|Informatique|façon d’écrire les chiffres avec quatre bits|p=Howard Aiken
+1660465|arroseur à impact|Invention|arroseur qui tourne par petits coups
+6864623|Ming Zuling||tombeau des ancêtres du premier empereur Ming
+85797076|crâne de Ribe|Objet ancien|morceau de crâne gravé de runes au VIIIe siècle
+382857|sémiotique nucléaire||prévenir du danger des déchets dans 10 000 ans
+900415|spectroscopie photoacoustique||écouter le son de la lumière absorbée
+5638321|théorème de continuité de Kolmogorov||quand un hasard dessine une courbe sans saut
+4135593|géographie créative|Idée|montage qui réunit des lieux éloignés au cinéma
+4680954|antenne Adcock||antenne des débuts de la navigation par radio
+6704822|lupophone|Instrument de musique|hautbois très grave
+5046174|dentelle de Carrickmacross|Invention|dentelle irlandaise
+5195103|bobine de limitation de courant||protège un réseau électrique
+3748370|formule de Barcan||règle de la logique du possible
+939688|rotolactor|Invention|manège qui trait les vaches à la chaîne
+16962410|stylo électrique d’Edison||stylo qui perçait le papier pour le copier
+6777133|théorème de représentation des martingales||base des calculs de la finance
+845664|morphométrie voxel à voxel||compare des images du cerveau point par point
+5187911|théorème de fluctuation de Crooks||relie travail et énergie à très petite échelle
+100736620|glandes tubaires||glandes salivaires découvertes en 2020 derrière le nez
+17082552|théorème de séparation des fonds||deux fonds suffisent pour un bon placement
+4237208|coefficient de recouvrement|Mathématiques|mesure la ressemblance de deux ensembles
+10816495|projection de Křovák||système des cartes tchèques
+7443739|méthode du second moment|Méthode|preuve par les probabilités
+85758403|théorème d’Eastin-Knill||limite de la correction d’erreurs quantique
+16135865|machine à enseigner||ancêtre des exercices sur ordinateur
+1179179|protocole Daytime||donne l’heure sur un réseau
+11658109|mine d’argent d’Innai||grande mine d’argent du Japon
+16960704|inscription d’Alekanovo||signes slaves jamais déchiffrés
+4271117|bassin houiller de Lviv-Volhynie||région minière d’Ukraine
+5422975|statue d’Eyrarland||petit bronze d’Islande, sans doute le dieu Thor
+19599738|automate des suffixes|Algorithme|retrouve vite un mot dans un texte
+7678798|inégalité de concentration de Talagrand||beaucoup de hasards donnent un résultat presque sûr
+5121616|nombre cyclomatique||compte les boucles d’un graphe
+16723250|mammouth Macha|Fossile|bébé mammouth trouvé en Sibérie en 1988
+137164|théorème de recouvrement de Besicovitch||recouvrir un ensemble avec peu de boules
+5900509|invariant de Hopf||classe des applications entre sphères
+4349092|premier théorème de la moyenne||une fonction continue atteint sa moyenne
+28199244|réseau Baradla-Domica||grottes entre la Hongrie et la Slovaquie
+2473965|théorème du vilain petit canard||sans a priori, un canard et un cygne se ressemblent autant
+6813106|théorème d’inversion de Mellin||permet de revenir en arrière après un calcul
+19580042|cascades d’Erin-Ijesha||cascades à sept étages au Nigeria
+7393254|SS Bessemer|Invention|bateau au salon suspendu contre le mal de mer
+1866136|homme de Liujiang||crâne d’Homo sapiens trouvé en Chine
+2459055|connecteur Tuchel||ancienne prise audio des studios
+16842628|établi pliant Workmate|Invention|établi pliant pour le bricolage
+11674013|forêt engloutie d’Uozu||souches de cèdres de 2 000 ans sous la mer, au Japon
+5612364|Grottes de García||grottes du Mexique
+2586069|taches de Vichnevski||taches de l’estomac qui prouvent une mort de froid
+3507155|méthode GMDH||construit un modèle à partir des données
+5884154|formule de Lefschetz holomorphe||compte les points fixes
+7576705|rotule sphérique|Invention|roulement qui accepte les angles
+12289333|Orlova Chuka||deuxième plus longue grotte de Bulgarie
+1424179|échelle de Rio||note l’importance d’un signal extraterrestre

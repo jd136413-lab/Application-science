@@ -11,6 +11,7 @@ import 'package:intl/intl.dart';
 
 import '../etat.dart';
 import '../langues.dart';
+import '../pubs.dart' show BandeauPub;
 import '../reglages.dart';
 import '../widgets.dart';
 import 'cartes/collection.dart' show rareteMega, couleursRaretes;
@@ -175,6 +176,7 @@ class _EcranTableauState extends State<EcranTableau> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: palette(context).fond,
+      bottomNavigationBar: const SafeArea(top: false, child: BandeauPub(jeux: true)),
       body: SafeArea(
         child: ListenableBuilder(
           listenable: cartes,
@@ -223,7 +225,7 @@ class _EcranTableauState extends State<EcranTableau> {
           Text('$n', style: police(policeTitres, taille: 34, graisse: FontWeight.w800, couleur: p.texte, hauteur: 1)),
           const SizedBox(width: 8),
           Expanded(
-            child: Text(tr('éléments sur 118'),
+            child: Text('/ 118',
                 style: police(policeTexte, taille: 14, graisse: FontWeight.w600, couleur: p.texteDiscret, hauteur: 1.3)),
           ),
           const PastilleRareteCarte(rareteMega),
@@ -231,7 +233,7 @@ class _EcranTableauState extends State<EcranTableau> {
         const SizedBox(height: 10),
         BarreProgres(valeur: n / 118, couleur: Color(couleursRaretes[rareteMega])),
         const SizedBox(height: 10),
-        Text(tr('Chaque élément est une carte Supernova, la plus rare de toutes : elle sort parfois d’une pochette de cartes.'),
+        Text(tr('Chaque élément est une carte Supernova, la plus rare de toutes.'),
             style: police(policeTexte, taille: 12.5, couleur: p.texteDiscret, hauteur: 1.35)),
       ]),
     );

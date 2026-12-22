@@ -44,10 +44,10 @@ const List<String> albums = ['decouvertes', 'savants', 'vivant', 'ciel', 'matier
 const List<int> poussiereDoubleCarte = [1, 2, 4, 8, 15, 30, 60, 120, 250, 500, 1000];
 const List<int> prixFabrication = [20, 40, 80, 160, 300, 600, 1200, 2400, 5000, 10000];
 
-/// Cartes Supernova : une pochette sur 25 en contient une, et jamais plus de 40 pochettes sans
-/// (réglable). L'élément est pris parmi ceux qui manquent, les plus abondants sur Terre plus souvent.
-const double chanceMegaParPochette = 1 / 25;
-const int garantieMega = 40;
+/// Cartes Supernova : une pochette sur 400 en contient une, soit 0,05 % par carte, un peu moins qu'une Légendaire (0,058 %)
+/// (Maxime, 22/12 ; avant : une sur 25, garantie à la 40e). L'élément est pris parmi ceux qui manquent, les plus
+/// abondants sur Terre plus souvent.
+const double chanceMegaParPochette = 1 / 400;
 
 /// Rythme des pochettes (21/12, avant : 3 h et 4) : une toutes les 6 h, 3 au maximum en attente. La réserve est pleine
 /// en 18 h : qui vient une fois par jour, même un peu plus tôt que la veille, trouve toujours 3 pochettes ; qui vient
@@ -67,6 +67,14 @@ int rareteTiree(double r) {
   return 0;
 }
 
+/// La chance qu'une carte d'une pochette soit de cette rareté (même calcul que [rareteTiree]).
+double chanceRarete(int r) {
+  const mega = chanceMegaParPochette / cartesParPochette;
+  if (r >= rareteMega) return mega;
+  final part = r > 0 ? cartesParRarete[r] / 1000000 : 1 - cartesParRarete.skip(1).fold(0, (s, n) => s + n) / 1000000;
+  return part * (1 - mega);
+}
+
 /// Une carte (format compact des morceaux du robot, voir .github/scripts/cartes_robot.py).
 class CarteCollection {
   final Map<String, Object?> d;
@@ -77,19 +85,23 @@ class CarteCollection {
   String get id => d['q'] as String? ?? '';
   int get numero => (d['n'] as num?)?.toInt() ?? 0;
 
-  /// Nom dans la langue : celui lu en ligne pour cette langue (traduireCartes), sinon français ou anglais,
-  /// sinon nom scientifique.
+  /// Nom dans la langue. En français : celui de la carte (relu par le robot), puis celui lu en ligne. Ailleurs : celui
+  /// lu en ligne (traduireCartes). À défaut le nom scientifique ; l'anglais ne sert que s'il n'y a rien d'autre
+  /// (nom propre d'une personne, d'une étoile, d'un satellite).
   String nom(String langue) {
     final lu = (d['ln'] as Map?)?[langue] as String?;
-    if (lu != null && lu.isNotEmpty) return apostrophes(_majuscule(lu));
     final fr = d['fr'] as String?, en = d['en'] as String?, sc = d['sc'] as String?;
-    final n = langue == 'fr' ? (fr ?? en ?? sc) : (en ?? fr ?? sc);
-    return (n == null || n.isEmpty) ? (sc ?? id) : apostrophes(_majuscule(n));
+    final choix = switch (langue) { 'fr' => [fr, lu, sc, en], 'en' => [lu, en, sc, fr], _ => [lu, sc, en, fr] };
+    final n = choix.where((x) => x != null && x.isNotEmpty).firstOrNull;
+    return n == null ? id : (n == sc ? n : apostrophes(_majuscule(n)));
   }
 
   String? get nomScientifique => d['sc'] as String?;
+
+  /// Description dans la langue, jamais dans une autre : null si on ne l'a pas.
   String? description(String langue) {
-    final t = ((d['ld'] as Map?)?[langue] ?? (langue == 'fr' ? (d['d'] ?? d['de']) : (d['de'] ?? d['d']))) as String?;
+    final lue = (d['ld'] as Map?)?[langue] as String?;
+    final t = switch (langue) { 'fr' => d['d'] as String? ?? lue, 'en' => lue ?? d['de'] as String?, _ => lue };
     return t == null ? null : apostrophes(t);
   }
 
@@ -102,6 +114,15 @@ class CarteCollection {
   /// Le nom et la description de cette langue ont-ils déjà été demandés en ligne ?
   bool connaitLangue(String langue) => (d['lq'] as List?)?.contains(langue) == true;
   void marquerLangue(String langue) => d['lq'] = [...?(d['lq'] as List?), langue];
+
+  /// Oublie ce qui a été lu en ligne (noms, descriptions, résumés), pour le relire.
+  void oublierLangues() => d.removeWhere((k, _) => const {'ln', 'ld', 'lq'}.contains(k) || k.startsWith('r_') || k.startsWith('w_'));
+
+  /// Découverte ou substance gagnée quand elle n'avait encore qu'un nom anglais (avant le 22/12/2026).
+  bool get nomAnglais {
+    final fr = (d['fr'] as String? ?? '').toLowerCase(), en = (d['en'] as String? ?? '').toLowerCase();
+    return const {'decouvertes', 'matiere'}.contains(album) && (fr.isEmpty || fr == en && titreWikipediaFr == null) || en.startsWith('name ');
+  }
 
   /// Identifiant Wikidata (Q…) : celui de la carte, ou celui retenu pour une carte d'élément (« el:79 »).
   String? get wikidataId => id.startsWith('Q') ? id : d['qid'] as String?;
@@ -214,6 +235,12 @@ class Collection {
 
   int get total => cartes.length;
 
+  /// Met [nouvelle] à la place d'une carte retirée du jeu (mêmes exemplaires, même date).
+  void remplacer(CarteCollection ancienne, CarteCollection nouvelle) {
+    final p = cartes.remove(ancienne.id);
+    if (p != null) cartes[nouvelle.id] = Possedee(nouvelle, p.exemplaires, p.depuis);
+  }
+
   /// Numéros atomiques des éléments gagnés (cartes Supernova).
   Set<int> get elementsGagnes => {for (final p in cartes.values) if (p.carte.album == albumElements && p.carte.z != null) p.carte.z!};
 
@@ -223,14 +250,8 @@ class Collection {
       .take(n)
       .toList();
 
-  /// Une pochette contient-elle une carte Supernova ? (r = nombre entre 0 et 1). Tient le compte des
-  /// pochettes ouvertes sans en avoir eu, pour la garantie.
-  bool megaDansPochette(double r) {
-    final sans = (extra['sm'] as num?)?.toInt() ?? 0;
-    final oui = r < chanceMegaParPochette || sans + 1 >= garantieMega;
-    extra['sm'] = oui ? 0 : sans + 1;
-    return oui;
-  }
+  /// Une pochette contient-elle une carte Supernova ? (r = nombre entre 0 et 1).
+  bool megaDansPochette(double r) => r < chanceMegaParPochette;
 
   /// Choisit l'élément d'une carte Supernova : parmi ceux qui manquent, au hasard pondéré par [poids]
   /// (118 poids, dans l'ordre des numéros atomiques) ; quand tout est gagné, n'importe lequel (un double).

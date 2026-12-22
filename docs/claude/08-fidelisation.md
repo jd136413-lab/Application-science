@@ -401,8 +401,8 @@ Fait (branche de travail, `[skip ci]`, pas compilé) :
   `ecran_defis.dart`, `pochettes_ui.dart`. `habitude.dart` ne garde que la série. Les jeux n'affichent plus de gain
   (« +1 pochette »…). L'ancienne sauvegarde du tableau est ignorée : tout le monde repart de zéro élément.
 - `cartes/collection.dart` : 11e rareté **Méga spéciale** (n° 10, cadre irisé), catégorie `elements`. Une pochette
-  sur 25 contient une carte d'élément, garantie au plus tard à la 40e (`chanceMegaParPochette`, `garantieMega`,
-  compteur `extra['sm']`). L'élément est pris parmi ceux qui manquent, pondéré par l'abondance (commun 32 →
+  sur 400 contient une carte d'élément (`chanceMegaParPochette`), soit 0,05 % par carte, un peu moins qu'une Légendaire
+  (0,058 %) : demande de Maxime du 22/12, 22h26 (avant : une sur 25, garantie à la 40e ; garantie retirée). L'élément est pris parmi ceux qui manquent, pondéré par l'abondance (commun 32 →
   artificiel 1, `poidsElements`). Double d'un élément : 1 000 poussières. Pas de fabrication des éléments.
   Identifiant stable `el:<Z>` (le Q Wikidata du robot est gardé dans `qid`).
 - Poussière d'étoile : celle de la collection de cartes (plus celle du tableau).
@@ -477,6 +477,10 @@ S1 à S5, E1 E2 E3 E4 E6, C1 C2 C3 C4 C7 C8 C11, M1 à M5, D1 à D5 (« ça dép
   des résultats des 3 jeux, bandeau en bas des fiches de cartes. Jamais pendant une question ni pendant l'ouverture d'une
   pochette (règles AdMob : pas à côté des boutons d'un jeu). Choix de Maxime
   (22 h 05) : pas de blocs AdMob à part, les jeux utilisent ceux de l'accueil et du bandeau.
+  22/12 16h24, Maxime en veut dans toute la partie Jouer, « discrètes mais qui rapportent quand même » : ajoutées avec les mêmes
+  blocs, bandeau en bas de « Toutes les cartes » et des catégories, petite annonce au bas du tableau des 118 éléments, de « Mes
+  raretés » et de « Doubles et fabrication », et après la 8e carte d'une recherche. Toujours rien pendant une question ni pendant
+  l'ouverture d'une pochette. Les pubs n'existent pas sur le site.
 - **Infos des fiches** : `TableInfos` (ecrans_cartes.dart), titres à gauche, valeurs sur une même colonne (maquette B, choisie
   par Maxime à 22 h 04).
 - **Mots en vrac plus difficile** (`mots_logique.dart`) : 3 sortes de questions à tour de rôle (définition → 6 mots ; mot →
@@ -634,3 +638,26 @@ collection » ; toucher la grande carte ouvre sa fiche. Textes : `traductions/fi
 pochette). Site : attendre la police de secours avant de figer un texte non latin (`attendrePoliceSecours`), sinon des carrés.
 Téléphone qui réduit les animations : pas de pochette ni de montée, les cartes directement (`test/ouverture_calme_test.dart`).
 Les 6 premiers essais du 22/12 à midi (carte lourde, fouilles, télescope…) n'ont pas été retenus.
+
+## Retouches du 22/12 au soir (demande de 21h23)
+
+- **Pochette** : la photo est sur la carte dès qu'on la retourne ; aucun texte pour dire comment ouvrir ; elle ne s'ouvre que si le
+  doigt part de la ligne de coupe et glisse dessus.
+- **Collection** : le total seulement (plus de « sur 1 000 000 », plus de « Mes plus rares »). **Toutes les cartes** : pastilles
+  de catégories et de raretés qui tiennent sur l'écran, 2 cartes par ligne. **Doubles et fabrication** : un seul bouton par
+  action. **Les probabilités** (ancien « Mes raretés ») : les pourcentages, sans explication.
+- **Widget du jeu du jour** : plus de « éléments 0 sur 118 ».
+- **Langue des cartes** : dans l'appli, un nom, une description ou un « En bref » n'est jamais montré en anglais à quelqu'un qui
+  n'est pas en anglais : à défaut, nom scientifique, traduction faite par le téléphone, ou rien (`cartes_reseau.dart`, `nom()` et
+  `description()` de `collection.dart`). Les cartes déjà gagnées sont relues une fois (`relireNoms`), celles retirées du jeu
+  échangées contre une carte de même rareté.
+- **Robot « Vérifier les cartes »** : noms français des substances (`cartes_chimie.py`, `matieres.txt`), des découvertes
+  (`decouvertes_fr.txt`, catégories relues dans `types.txt`), du ciel (`ciel_fr.txt`), des découvreurs (`decouvreurs_fr.txt`).
+  2 142 découvertes retirées (hors sujet ou sans nom français), remplacées par des espèces avec photo. Après chaque publication,
+  recopier les totaux par catégorie dans `totalAlbum` (`ecrans_cartes.dart`).
+- **Images** : jugées par le nom du fichier seulement. Pour les voir, il faut que Maxime autorise `commons.wikimedia.org` et
+  `upload.wikimedia.org` dans l'environnement cloud du projet.
+- **Pubs** : Maxime les trouvait trop grosses et trop basses. Choisi sur 3 maquettes : **B, bandeau entre les blocs dans Jouer
+  et dans Collection** ; fixe en bas des autres écrans de cartes. `pubs_mobile.dart` : `jeuxBande` (60 px, `BlocPubJeux`) et
+  `jeuxBandeau` (`BandeauPub(jeux: true)`) ; plus de gros bloc ni de petite annonce de 116 px. Une annonce arrivée en retard est
+  prise quand l'écran est caché (autre onglet, jeu ouvert par-dessus), jamais sous les yeux. Mêmes blocs AdMob.

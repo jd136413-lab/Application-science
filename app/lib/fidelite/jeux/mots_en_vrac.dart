@@ -517,7 +517,7 @@ class _EcranFin extends StatelessWidget {
               ],
             ]),
           ),
-          const BlocPubJeux(petit: true, marge: EdgeInsets.only(top: 16, bottom: 4)), // loin du bouton « Terminer »
+          const BlocPubJeux(marge: EdgeInsets.only(top: 16, bottom: 4)), // loin du bouton « Terminer »
           const SizedBox(height: 12),
           CarteJeu(
             padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),

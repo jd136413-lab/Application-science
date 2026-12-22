@@ -46,6 +46,10 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
 
 ## Dernières nouvelles
 
+- 22/12 (22h46), « compile » : **pochette, collection, probabilités et widget simplifiés, cartes sans anglais**, Supernova plus
+  rare que Légendaire (version 1.0.92). Pubs en bandeaux fins, visibles sans descendre (son choix). Détail : fin de 08-fidelisation.md.
+- 22/12 (17h), demande de Maxime : **plus de pubs discrètes dans la partie Jouer** (6 écrans de cartes), avec les blocs AdMob
+  existants. Compilé le 22/12 à 22h46 (1.0.92). Détail : 08-fidelisation.md, « Pubs dans Jouer ».
 - 22/12 (15h35), « c'est bien, compile » : **la nouvelle ouverture de pochette** (sachet métallisé à déchirer, cartes en grand,
   montée en puissance des cartes rares) remplace l'ancienne dans l'appli Android (1.0.91) et sur le site, en 20 langues, avec une
   version calme si le téléphone réduit les animations. Détail : fin de 08-fidelisation.md.
@@ -76,7 +80,7 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
   (V1 V3 V4 + population, S1-S5, E1-E4 E6, C1-C4 C7 C8 C11, M1-M5, D1-D5) + « À savoir » + « En bref » plus complet.
   Codé [skip ci], robot « infos » (branche cartes/infos) en file derrière le robot des images. Compilé en 1.0.88.
 - 21/12 (17h50) : à la demande de Maxime, le tableau périodique devient la **6e catégorie de cartes** (éléments =
-  cartes « Méga spéciale », une pochette sur 25, garantie à la 40e ; pochettes, défis et poussière du tableau
+  cartes « Méga spéciale », une pochette sur 400 depuis le 22/12 ; pochettes, défis et poussière du tableau
   retirés ; départ à zéro), fiche sans « Mettre en vitrine » ni « Grandes Wikipédias », noms et résumés dans la
   langue choisie. Compilé en 1.0.88. Robot gratuit « enrichir » lancé (plus de photos). Titres d'infos :
   doc https://claude.ai/artifact/NjX8fKsoschcZyTmPqQgTS (choix faits à 18h50).

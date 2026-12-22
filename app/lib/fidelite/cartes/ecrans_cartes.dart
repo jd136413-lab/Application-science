@@ -1,9 +1,9 @@
 // Écrans des cartes à collectionner (21/12/2026), d'après les planches 153-154 validées par Maxime (« OK, mets-le à la
 // place du tableau périodique, dans les jeux ») :
 //  • la carte « Ta collection » de l'onglet Jouer ;
-//  • l'écran Collection : compteur, pochettes, mes plus rares, 6 catégories (les 118 éléments = 6e, cartes
+//  • l'écran Collection : compteur, pochettes, 6 catégories (les 118 éléments = 6e, cartes
 //    « Supernova », 21/12) ;
-//  • un album, la fiche d'une carte (résumé Wikipédia), la recherche, mes raretés, doubles et fabrication ;
+//  • un album, la fiche d'une carte (résumé Wikipédia), la recherche, les probabilités, doubles et fabrication ;
 //  • l'ouverture d'une pochette : 5 cartes qu'on retourne, la plus rare en dernier (la scène est dans
 //    ouverture_paquet.dart, les effets par rareté dans montee.dart).
 
@@ -11,6 +11,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:intl/intl.dart' show NumberFormat;
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -45,7 +46,7 @@ String nomRarete(int r) => tr(nomsRaretes[r]);
     };
 
 /// Nombre total de cartes de chaque album (Release « cartes » vérifiée le 22/12/2026 ; l'index exact est lu en ligne).
-const Map<String, int> totalAlbum = {'decouvertes': 10002, 'savants': 127245, 'vivant': 677496, 'ciel': 146255, 'matiere': 39002};
+const Map<String, int> totalAlbum = {'decouvertes': 7860, 'savants': 127243, 'vivant': 679645, 'ciel': 146250, 'matiere': 39002};
 
 /// Groupes du vivant (iNaturalist) pour le filtre de l'album.
 const Map<String, String> groupesVivant = {
@@ -80,6 +81,97 @@ class Poussiere extends StatelessWidget {
         SizedBox(width: taille * 0.25),
         Text(texte, style: police(policeTexte, taille: taille, graisse: FontWeight.w800, couleur: const Color(0xFF8A4CF0))),
       ]);
+}
+
+/// Des pastilles rondes, toutes visibles d'un coup, sans rien faire glisser (Maxime, 22/12). Le nom du choix s'écrit à côté.
+class PastillesChoix extends StatelessWidget {
+  final List<(String?, IconData, Color, String)> choix; // valeur, icône, couleur, nom
+  final String? valeur;
+  final ValueChanged<String?> onChange;
+  const PastillesChoix({super.key, required this.choix, required this.valeur, required this.onChange});
+
+  @override
+  Widget build(BuildContext context) {
+    final p = palette(context);
+    return LayoutBuilder(builder: (context, c) {
+      final cote = math.min(46.0, c.maxWidth / choix.length - 4);
+      return Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+        for (final (v, icone, coul, nom) in choix)
+          Semantics(
+            button: true,
+            selected: v == valeur,
+            label: nom,
+            child: Tooltip(
+              message: nom,
+              excludeFromSemantics: true,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => onChange(v),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 5),
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 180),
+                    width: cote,
+                    height: cote,
+                    decoration: BoxDecoration(
+                        color: v == valeur ? coul : p.carte,
+                        shape: BoxShape.circle,
+                        boxShadow: [if (v == valeur) BoxShadow(color: coul.withValues(alpha: .45), blurRadius: 10, offset: const Offset(0, 3))]),
+                    child: Icon(icone, size: cote * .52, color: v == valeur ? Colors.white : coul),
+                  ),
+                ),
+              ),
+            ),
+          ),
+      ]);
+    });
+  }
+}
+
+/// Une pastille de couleur par rareté, de la plus commune à la plus rare ; toucher celle qui est choisie l'enlève.
+class PastillesRarete extends StatelessWidget {
+  final int? valeur;
+  final int max;
+  final ValueChanged<int?> onChange;
+  const PastillesRarete({super.key, required this.valeur, required this.onChange, this.max = rareteMega});
+
+  @override
+  Widget build(BuildContext context) {
+    final p = palette(context);
+    return Row(children: [
+      for (var r = 0; r <= max; r++)
+        Expanded(
+          child: Semantics(
+            button: true,
+            selected: r == valeur,
+            label: nomRarete(r),
+            child: Tooltip(
+              message: nomRarete(r),
+              excludeFromSemantics: true,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => onChange(r == valeur ? null : r),
+                child: SizedBox(
+                  height: 42,
+                  child: Center(
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 180),
+                      width: r == valeur ? 30 : 20,
+                      height: r == valeur ? 30 : 20,
+                      decoration: BoxDecoration(
+                          color: r == rareteMega ? null : couleurRarete(r),
+                          gradient: r == rareteMega ? const LinearGradient(colors: irise) : null,
+                          shape: BoxShape.circle,
+                          border: r == valeur ? Border.all(color: p.texte, width: 3) : null),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+    ]);
+  }
 }
 
 /// Dégradé irisé du cadre des cartes Supernova.
@@ -317,9 +409,9 @@ class _EcranCollectionState extends State<EcranCollection> {
               icon: const Icon(Icons.search_rounded),
               onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const EcranRechercheCartes()))),
           IconButton(
-              tooltip: tr('Mes raretés'),
-              icon: const Icon(Icons.leaderboard_rounded),
-              onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const EcranMesRaretes()))),
+              tooltip: tr('Les probabilités'),
+              icon: const Icon(Icons.percent_rounded),
+              onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const EcranProbabilites()))),
         ],
       ),
       body: ListenableBuilder(
@@ -327,39 +419,13 @@ class _EcranCollectionState extends State<EcranCollection> {
         builder: (context, _) {
           final c = cartes.col;
           final n = c.pochettesEnAttente;
-          final legendaires = c.combien(9);
           final (nbDoubles, _) = c.doubles();
           return ListView(padding: const EdgeInsets.fromLTRB(16, 0, 16, 28), children: [
-            Row(crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
-              Text(nombre(c.total), style: police(policeTitres, taille: 30, graisse: FontWeight.w800, couleur: p.texte)),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                    legendaires > 0
-                        ? trv('cartes sur 1 000 000 · {n} légendaires', {'n': nombre(legendaires)})
-                        : tr('cartes sur 1 000 000'),
-                    style: police(policeTexte, taille: 13, couleur: p.texteDiscret)),
-              ),
-            ]),
+            Text(c.total <= 1 ? trv('{n} carte', {'n': '${c.total}'}) : trv('{n} cartes', {'n': nombre(c.total)}),
+                style: police(policeTitres, taille: 30, graisse: FontWeight.w800, couleur: p.texte)),
             const SizedBox(height: 12),
             _BandeauPochettes(n: n),
-            if (c.total > 0) ...[
-              const SizedBox(height: 18),
-              _sousTitre(context, tr('Mes plus rares')),
-              const SizedBox(height: 8),
-              Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                for (final x in c.plusRares())
-                  GestureDetector(onTap: () => ouvrirFicheCarte(context, x.carte), child: VisuelCarte(carte: x.carte, largeur: 68)),
-              ]),
-              const SizedBox(height: 4),
-              Center(
-                child: TextButton.icon(
-                  onPressed: () => _partagerPlusRares(c),
-                  icon: const Icon(Icons.share_rounded, size: 18),
-                  label: Text(tr('Partager mes plus rares')),
-                ),
-              ),
-            ],
+            const BlocPubJeux(marge: EdgeInsets.only(top: 12)), // visible dès l'ouverture, entre les pochettes et les catégories
             const SizedBox(height: 18),
             _sousTitre(context, tr('Catégories')),
             const SizedBox(height: 8),
@@ -405,7 +471,6 @@ class _EcranCollectionState extends State<EcranCollection> {
                 onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const EcranDoublesCartes())),
               ),
             ),
-            const BlocPubJeux(),
             const SizedBox(height: 14),
             Text(tr('Plus une chose est lue sur Wikipédia, plus sa carte est rare. Photos et textes : Wikipédia, Wikimedia Commons, iNaturalist.'),
                 textAlign: TextAlign.center, style: police(policeTexte, taille: 11.5, couleur: p.texteDiscret, hauteur: 1.35)),
@@ -415,12 +480,6 @@ class _EcranCollectionState extends State<EcranCollection> {
     );
   }
 
-  Future<void> _partagerPlusRares(Collection c) async {
-    final noms = [for (final x in c.plusRares()) '• ${x.carte.nom(_langue)} (${nomRarete(x.carte.rarete)})'];
-    final texte = '${trv('Ma collection NovaSTEM : {n} cartes sur 1 000 000', {'n': nombre(c.total)})}\n${noms.join('\n')}\n\n'
-        '${tr('Télécharge NovaSTEM sur Google Play')} : https://play.google.com/store/apps/details?id=fr.novum.novum';
-    await SharePlus.instance.share(ShareParams(text: texte));
-  }
 }
 
 Widget _sousTitre(BuildContext context, String t) {
@@ -597,6 +656,7 @@ class _EcranAlbumCartesState extends State<EcranAlbumCartes> {
           ),
         ],
       ),
+      bottomNavigationBar: const SafeArea(top: false, child: BandeauPub(jeux: true)),
       body: ListenableBuilder(
         listenable: cartes,
         builder: (context, _) {
@@ -609,7 +669,7 @@ class _EcranAlbumCartesState extends State<EcranAlbumCartes> {
             parRarete[c.carte.rarete]++;
           }
           return LayoutBuilder(builder: (context, cont) {
-            final colonnes = math.max(3, (cont.maxWidth / 130).floor());
+            final colonnes = math.max(2, (cont.maxWidth / 200).floor());
             final largeur = (cont.maxWidth - 32) / colonnes - 12;
             return CustomScrollView(slivers: [
               SliverPadding(
@@ -638,13 +698,18 @@ class _EcranAlbumCartesState extends State<EcranAlbumCartes> {
                   ]),
                   if (groupes.length > 1) ...[
                     const SizedBox(height: 8),
-                    SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
-                      child: Row(children: [
-                        _filtre(context, tr('Toutes'), _groupe == null, () => setState(() => _groupe = null)),
-                        for (final g in groupes) _filtre(context, tr(groupesVivant[g]!), _groupe == g, () => setState(() => _groupe = g)),
-                      ]),
+                    PastillesChoix(
+                      valeur: _groupe,
+                      onChange: (g) => setState(() => _groupe = g),
+                      choix: [
+                        (null, Icons.apps_rounded, coul, tr('Toutes')),
+                        for (final g in groupes) (g, iconeGroupe(g), coul, tr(groupesVivant[g]!)),
+                      ],
                     ),
+                    if (_groupe != null) ...[
+                      const SizedBox(height: 6),
+                      Text(tr(groupesVivant[_groupe]!), textAlign: TextAlign.center, style: police(policeTexte, taille: 14, graisse: FontWeight.w800, couleur: p.texte)),
+                    ],
                   ],
                   const SizedBox(height: 8),
                 ]),
@@ -681,21 +746,6 @@ class _EcranAlbumCartesState extends State<EcranAlbumCartes> {
     );
   }
 
-  Widget _filtre(BuildContext context, String t, bool actif, VoidCallback f) {
-    final p = palette(context);
-    return Padding(
-      padding: const EdgeInsets.only(right: 6),
-      child: ChoiceChip(
-        label: Text(t, style: police(policeTexte, taille: 12.5, graisse: FontWeight.w700, couleur: actif ? p.surEncre : p.texte)),
-        selected: actif,
-        showCheckmark: false,
-        selectedColor: p.encre,
-        backgroundColor: p.pastille,
-        side: BorderSide.none,
-        onSelected: (_) => f(),
-      ),
-    );
-  }
 }
 
 // ------------------------------------------------------------------ la fiche d'une carte
@@ -810,7 +860,6 @@ class _EcranFicheCarteState extends State<EcranFicheCarte> {
         ],
         const SizedBox(height: 12),
         _EnBref(carte: c),
-        const SizedBox(height: 12),
         if (lien != null)
           BoutonJeu(
               texte: tr('Lire sur Wikipédia'),
@@ -932,43 +981,40 @@ class _EnBref extends StatefulWidget {
 }
 
 class _EnBrefState extends State<_EnBref> {
-  late final Future<(String, String)?> _resume = resumeWikipedia(widget.carte, _langue);
+  late final Future<Resume?> _resume = resumeWikipedia(widget.carte, _langue);
 
   @override
   Widget build(BuildContext context) {
     final p = palette(context);
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(color: p.carte, borderRadius: BorderRadius.circular(16)),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(children: [
-          Icon(Icons.menu_book_rounded, size: 17, color: p.texteDiscret),
-          const SizedBox(width: 6),
-          Text(tr('En bref'), style: police(policeTexte, taille: 13.5, graisse: FontWeight.w800, couleur: p.texte)),
-          const Spacer(),
-          Text(tr('Wikipédia'), style: police(policeTexte, taille: 11, couleur: p.texteDiscret)),
-        ]),
-        const SizedBox(height: 8),
-        FutureBuilder<(String, String)?>(
-          future: _resume,
-          builder: (context, s) {
-            if (s.connectionState != ConnectionState.done) {
-              return const Padding(padding: EdgeInsets.all(8), child: Center(child: SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.5))));
-            }
-            final r = s.data;
-            final t = r?.$1 ?? widget.carte.description(_langue) ?? tr('Pas de résumé pour cette carte pour l’instant.');
-            return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              if (r != null && r.$2 != _langue)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 6),
-                  child: Text(tr('Pas encore d’article dans ta langue : voici le résumé en anglais.'),
-                      style: police(policeTexte, taille: 11.5, couleur: p.texteDiscret, hauteur: 1.3)),
-                ),
-              Text(apostrophes(t), style: police(policeTexte, taille: 14, couleur: p.texte, hauteur: 1.4)),
-            ]);
-          },
-        ),
-      ]),
+    return FutureBuilder<Resume?>(
+      future: _resume,
+      builder: (context, s) {
+        final charge = s.connectionState != ConnectionState.done, r = s.data;
+        // la description est déjà affichée en haut de la fiche : sans article, le cadre disparaît
+        if (!charge && r == null) return const SizedBox.shrink();
+        return Container(
+          margin: const EdgeInsets.only(bottom: 12),
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(color: p.carte, borderRadius: BorderRadius.circular(16)),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Row(children: [
+              Icon(Icons.menu_book_rounded, size: 17, color: p.texteDiscret),
+              const SizedBox(width: 6),
+              Text(tr('En bref'), style: police(policeTexte, taille: 13.5, graisse: FontWeight.w800, couleur: p.texte)),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(tr(r?.traduit == true ? 'Wikipédia, traduit par ton téléphone' : 'Wikipédia'),
+                    textAlign: TextAlign.end, style: police(policeTexte, taille: 11, couleur: p.texteDiscret)),
+              ),
+            ]),
+            const SizedBox(height: 8),
+            if (charge)
+              const Padding(padding: EdgeInsets.all(8), child: Center(child: SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.5))))
+            else
+              Text(apostrophes(r!.texte), style: police(policeTexte, taille: 14, couleur: p.texte, hauteur: 1.4)),
+          ]),
+        );
+      },
     );
   }
 }
@@ -1118,6 +1164,7 @@ class _EcranRechercheCartesState extends State<EcranRechercheCartes> {
           decoration: InputDecoration(border: InputBorder.none, hintText: tr('Chercher dans ma collection')),
         ),
       ),
+      bottomNavigationBar: const SafeArea(top: false, child: BandeauPub(jeux: true)),
       body: ListView(padding: const EdgeInsets.fromLTRB(16, 4, 16, 24), children: [
         if (_texte.trim().isEmpty)
           Padding(
@@ -1130,7 +1177,7 @@ class _EcranRechercheCartesState extends State<EcranRechercheCartes> {
             padding: const EdgeInsets.all(20),
             child: Text(tr('Aucune carte trouvée.'), textAlign: TextAlign.center, style: police(policeTexte, taille: 14, couleur: p.texteDiscret)),
           ),
-        for (final r in res.take(200))
+        for (final r in res.take(200)) ...[
           ListTile(
             contentPadding: EdgeInsets.zero,
             leading: VisuelCarte(carte: r.carte, largeur: 36),
@@ -1140,61 +1187,58 @@ class _EcranRechercheCartesState extends State<EcranRechercheCartes> {
             trailing: Icon(Icons.chevron_right_rounded, color: p.texteDiscret),
             onTap: () => ouvrirFicheCarte(context, r.carte),
           ),
+        ],
       ]),
     );
   }
 }
 
-class EcranMesRaretes extends StatelessWidget {
-  const EcranMesRaretes({super.key});
+/// La chance de chaque rareté, pour une carte tirée d'une pochette (Maxime, 22/12 : le pourcentage, sans explication).
+class EcranProbabilites extends StatelessWidget {
+  const EcranProbabilites({super.key});
 
   @override
   Widget build(BuildContext context) {
     final p = palette(context);
-    final c = cartes.col;
+    final format = NumberFormat.percentPattern(_langue)
+      ..minimumFractionDigits = 0
+      ..maximumSignificantDigits = 2;
     return Scaffold(
       backgroundColor: p.fond,
       appBar: AppBar(
         backgroundColor: p.fond,
         surfaceTintColor: Colors.transparent,
         iconTheme: IconThemeData(color: p.texte),
-        title: Text(tr('Mes raretés'), style: police(policeTitres, taille: 20, graisse: FontWeight.w800, couleur: p.texte)),
+        title: Text(tr('Les probabilités'), style: police(policeTitres, taille: 20, graisse: FontWeight.w800, couleur: p.texte)),
       ),
+      bottomNavigationBar: const SafeArea(top: false, child: BandeauPub(jeux: true)),
       body: ListView(padding: const EdgeInsets.fromLTRB(16, 4, 16, 24), children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(4, 0, 4, 12),
+          child: Text(tr('Pour chaque carte d’une pochette'), style: police(policeTexte, taille: 14, couleur: p.texteDiscret)),
+        ),
         Container(
-          padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(color: p.carte, borderRadius: BorderRadius.circular(16)),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          decoration: BoxDecoration(color: p.carte, borderRadius: BorderRadius.circular(20)),
           child: Column(children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 5),
-              child: Row(children: [
-                Container(width: 11, height: 11, decoration: BoxDecoration(gradient: const LinearGradient(colors: irise), borderRadius: BorderRadius.circular(3))),
-                const SizedBox(width: 8),
-                Expanded(child: Text(nomRarete(rareteMega), style: police(policeTexte, taille: 13.5, graisse: FontWeight.w700, couleur: p.texte))),
-                Text('${nombre(c.elementsGagnes.length)} / 118', style: police(policeTexte, taille: 13, graisse: FontWeight.w700, couleur: p.texte)),
-              ]),
-            ),
-            for (var r = 9; r >= 0; r--)
+            for (var r = rareteMega; r >= 0; r--)
               Padding(
-                padding: const EdgeInsets.symmetric(vertical: 5),
+                padding: const EdgeInsets.symmetric(vertical: 9),
                 child: Row(children: [
-                  Container(width: 11, height: 11, decoration: BoxDecoration(color: couleurRarete(r), borderRadius: BorderRadius.circular(3))),
-                  const SizedBox(width: 8),
-                  Expanded(child: Text(nomRarete(r), style: police(policeTexte, taille: 13.5, graisse: FontWeight.w700, couleur: p.texte))),
-                  Text('${nombre(c.combien(r))} / ${nombre(cartesParRarete[r])}',
-                      style: police(policeTexte, taille: 13, graisse: FontWeight.w700, couleur: p.texte)),
+                  Container(
+                    width: 16,
+                    height: 16,
+                    decoration: BoxDecoration(
+                        color: r == rareteMega ? null : couleurRarete(r),
+                        gradient: r == rareteMega ? const LinearGradient(colors: irise) : null,
+                        shape: BoxShape.circle),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(child: Text(nomRarete(r), style: police(policeTexte, taille: 16, graisse: FontWeight.w700, couleur: p.texte))),
+                  Text(format.format(chanceRarete(r)), style: police(policeTitres, taille: 17, graisse: FontWeight.w800, couleur: p.texte)),
                 ]),
               ),
           ]),
-        ),
-        const SizedBox(height: 12),
-        Container(
-          padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(color: p.pastille, borderRadius: BorderRadius.circular(14)),
-          child: Text(
-              '${tr('Rareté = célébrité : le nombre de lectures de l’article Wikipédia en un an. Chaque carte d’une pochette a 75 % de chances d’être commune et 0,06 % d’être légendaire.')} '
-              '${tr('Les 118 éléments sont des cartes Supernova : une pochette sur 25 environ en contient une.')}',
-              style: police(policeTexte, taille: 13, couleur: p.texteDiscret, hauteur: 1.4)),
         ),
       ]),
     );
@@ -1209,9 +1253,16 @@ class EcranDoublesCartes extends StatefulWidget {
 }
 
 class _EcranDoublesCartesState extends State<EcranDoublesCartes> {
-  int _rarete = 0;
-  String? _album;
+  late int _rarete = _plusRarePossible();
   bool _enCours = false;
+
+  /// La plus belle rareté qu'on peut fabriquer tout de suite.
+  int _plusRarePossible() {
+    for (var r = 9; r > 0; r--) {
+      if (cartes.poussiere >= prixFabrication[r]) return r;
+    }
+    return 0;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -1224,89 +1275,80 @@ class _EcranDoublesCartesState extends State<EcranDoublesCartes> {
         iconTheme: IconThemeData(color: p.texte),
         title: Text(tr('Doubles et fabrication'), style: police(policeTitres, taille: 20, graisse: FontWeight.w800, couleur: p.texte)),
       ),
+      bottomNavigationBar: const SafeArea(top: false, child: BandeauPub(jeux: true)),
       body: ListenableBuilder(
         listenable: cartes,
         builder: (context, _) {
           final (n, pous) = cartes.col.doubles();
-          final prix = prixFabrication[_rarete];
+          final prix = prixFabrication[_rarete], cr = couleurRarete(_rarete), manque = prix - cartes.poussiere;
           return ListView(padding: const EdgeInsets.fromLTRB(16, 4, 16, 24), children: [
+            // la poussière qu'on a, et les doubles à y ajouter
             Container(
-              padding: const EdgeInsets.all(14),
+              padding: const EdgeInsets.fromLTRB(18, 14, 14, 14),
               decoration: BoxDecoration(
-                  gradient: const LinearGradient(colors: [Color(0xFF1B1F4A), Color(0xFF3D2A8A)]), borderRadius: BorderRadius.circular(18)),
+                  gradient: const LinearGradient(colors: [Color(0xFF1B1F4A), Color(0xFF3D2A8A)]), borderRadius: BorderRadius.circular(20)),
               child: Row(children: [
-                const Text('✦', style: TextStyle(fontSize: 30, color: Colors.white)),
-                const SizedBox(width: 12),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(nombre(cartes.poussiere), style: police(policeTitres, taille: 24, graisse: FontWeight.w800, couleur: Colors.white)),
-                    Text(tr('poussière d’étoile'),
-                        style: police(policeTexte, taille: 12, couleur: Colors.white.withValues(alpha: .85))),
+                    Row(children: [
+                      const Icon(Icons.auto_awesome_rounded, size: 22, color: Colors.white),
+                      const SizedBox(width: 8),
+                      Text(nombre(cartes.poussiere), style: police(policeTitres, taille: 26, graisse: FontWeight.w800, couleur: Colors.white, hauteur: 1.1)),
+                    ]),
+                    const SizedBox(height: 2),
+                    Text(tr('poussière d’étoile'), style: police(policeTexte, taille: 13, couleur: Colors.white.withValues(alpha: .85))),
                   ]),
                 ),
+                if (n > 0)
+                  Material(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(99),
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(99),
+                      onTap: () => cartes.recyclerDoubles(),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                        child: Column(children: [
+                          Text(n == 1 ? tr('Recycler 1 double') : trv('Recycler {n} doubles', {'n': nombre(n)}),
+                              style: police(policeTexte, taille: 13.5, graisse: FontWeight.w800, couleur: const Color(0xFF17161F))),
+                          Poussiere('+${nombre(pous)}', taille: 13),
+                        ]),
+                      ),
+                    ),
+                  ),
               ]),
             ),
-            const SizedBox(height: 12),
-            BoutonJeu(
-              texte: n == 0 ? tr('Pas de double à recycler') : trv('Recycler {n} doubles (+{p} ✦)', {'n': nombre(n), 'p': nombre(pous)}),
-              icone: Icons.recycling_rounded,
-              onPressed: n == 0 ? null : () => cartes.recyclerDoubles(),
-            ),
-            const SizedBox(height: 18),
-            Text(tr('Fabriquer une carte'), style: police(policeTitres, taille: 18, graisse: FontWeight.w800, couleur: p.texte)),
-            const SizedBox(height: 4),
-            Text(tr('Choisis une rareté et une catégorie : tu reçois une carte NOUVELLE au hasard, jamais un double.'),
-                style: police(policeTexte, taille: 13, couleur: p.texteDiscret, hauteur: 1.35)),
-            const SizedBox(height: 10),
-            Wrap(spacing: 6, runSpacing: 6, children: [
-              for (var r = 0; r < 10; r++)
-                ChoiceChip(
-                  label: Text('${nomRarete(r)} · ${nombre(prixFabrication[r])} ✦',
-                      style: police(policeTexte, taille: 12, graisse: FontWeight.w700, couleur: _rarete == r ? Colors.white : p.texte)),
-                  selected: _rarete == r,
-                  showCheckmark: false,
-                  selectedColor: couleurRarete(r),
-                  backgroundColor: p.pastille,
-                  side: BorderSide.none,
-                  onSelected: (_) => setState(() => _rarete = r),
-                ),
-            ]),
-            const SizedBox(height: 8),
-            Wrap(spacing: 6, runSpacing: 6, children: [
-              ChoiceChip(
-                label: Text(tr('Toutes les catégories'), style: police(policeTexte, taille: 12, graisse: FontWeight.w700, couleur: _album == null ? p.surEncre : p.texte)),
-                selected: _album == null,
-                showCheckmark: false,
-                selectedColor: p.encre,
-                backgroundColor: p.pastille,
-                side: BorderSide.none,
-                onSelected: (_) => setState(() => _album = null),
+            const SizedBox(height: 26),
+            Text(tr('Fabriquer une carte nouvelle'),
+                textAlign: TextAlign.center, style: police(policeTitres, taille: 20, graisse: FontWeight.w800, couleur: p.texte)),
+            const SizedBox(height: 16),
+            Center(
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 250),
+                decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(24), boxShadow: [BoxShadow(color: cr.withValues(alpha: .55), blurRadius: 30)]),
+                foregroundDecoration: BoxDecoration(borderRadius: BorderRadius.circular(20), border: Border.all(color: cr, width: 5)),
+                child: const DosCarte(largeur: 150),
               ),
-              for (final a in albums)
-                ChoiceChip(
-                  label: Text(infoAlbum(a).$3, style: police(policeTexte, taille: 12, graisse: FontWeight.w700, couleur: _album == a ? p.surEncre : p.texte)),
-                  selected: _album == a,
-                  showCheckmark: false,
-                  selectedColor: p.encre,
-                  backgroundColor: p.pastille,
-                  side: BorderSide.none,
-                  onSelected: (_) => setState(() => _album = a),
-                ),
-            ]),
+            ),
             const SizedBox(height: 14),
+            Text(nomRarete(_rarete), textAlign: TextAlign.center, style: police(policeTitres, taille: 20, graisse: FontWeight.w800, couleur: p.texte)),
+            const SizedBox(height: 10),
+            PastillesRarete(valeur: _rarete, max: 9, onChange: (r) => setState(() => _rarete = r ?? _rarete)),
+            const SizedBox(height: 18),
             if (_enCours)
               const Center(child: CircularProgressIndicator())
             else
               BoutonJeu(
                 texte: trv('Fabriquer pour {p} ✦', {'p': nombre(prix)}),
                 icone: Icons.auto_fix_high_rounded,
-                couleur: couleurRarete(_rarete),
-                onPressed: cartes.poussiere < prix ? null : _fabriquer,
+                couleur: cr,
+                onPressed: manque > 0 ? null : _fabriquer,
               ),
-            if (cartes.poussiere < prix) ...[
+            if (manque > 0) ...[
               const SizedBox(height: 6),
-              Text(trv('Il te manque {p} ✦', {'p': nombre(prix - cartes.poussiere)}),
-                  textAlign: TextAlign.center, style: police(policeTexte, taille: 12.5, couleur: p.texteDiscret)),
+              Text(trv('Il te manque {p} ✦', {'p': nombre(manque)}),
+                  textAlign: TextAlign.center, style: police(policeTexte, taille: 13, couleur: p.texteDiscret)),
             ],
           ]);
         },
@@ -1318,7 +1360,7 @@ class _EcranDoublesCartesState extends State<EcranDoublesCartes> {
     setState(() => _enCours = true);
     CarteCollection? c;
     try {
-      c = await cartes.fabriquer(_rarete, _album);
+      c = await cartes.fabriquer(_rarete, null);
     } catch (_) {
       c = null;
     }

@@ -353,7 +353,7 @@ class _EcranParcoursState extends State<EcranParcours> {
                 const SizedBox(height: 12),
                 ApercuTableau(gagnes: gagnes),
                 const SizedBox(height: 12),
-                Text(trv('{n} éléments sur 118', {'n': '${gagnes.length}'}), style: police(policeTexte, taille: 13, couleur: p.texteDiscret)),
+                Text('${gagnes.length} / 118', style: police(policeTexte, taille: 13, couleur: p.texteDiscret)),
               ]),
             ),
           ),

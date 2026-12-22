@@ -2,7 +2,7 @@
 // puis, après l'essai : « ne fais pas le truc où tu choisis ton paquet, ça saccade, pas de zoom pour une carte rare, juste
 // un petit effet en accord avec la carte »). Le déroulé :
 //  1. la pochette arrive en tournant et s'incline avec le doigt ou le téléphone ;
-//  2. on la déchire du doigt, dans le sens qu'on veut : la languette s'enroule, la lumière s'échappe ;
+//  2. on la déchire en glissant le doigt sur les pointillés, dans le sens qu'on veut (rien d'autre ne l'ouvre) : la languette s'enroule, la lumière s'échappe ;
 //  3. les cartes sortent, la pochette tombe ;
 //  4. on les retourne une à une, ou toutes d'un coup ; chaque carte a son petit effet (etincelles.dart) ;
 //  5. le bilan : la plus rare en grand, les quatre autres dessous.
@@ -51,7 +51,9 @@ class _Acteur {
   final bool nouvelle;
   _Acteur(this.carte, this.nouvelle);
 
-  ui.Image? image;
+  ui.Image? image, avant; // [avant] : la même carte sans sa photo, si elle a été montrée avant qu'elle arrive
+  double fondu = 1; // 0 : on voit encore [avant], 1 : la carte avec sa photo
+  bool complete = false; // la photo est là (ou il n'y en aura pas)
   List<Color> couleurs = const [Colors.white];
   final PinceauReflets reflets = PinceauReflets();
 
@@ -182,6 +184,7 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
     _t.dispose();
     for (final a in _acteurs) {
       a.image?.dispose();
+      a.avant?.dispose();
       a.reflets.liberer();
     }
     _decor?.liberer();
@@ -216,9 +219,10 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
   }
 
   /// La carte [k] a sa photo : on en fait une image fixe et on relève ses couleurs.
-  Future<void> _figer(int k, double dpr) async {
+  /// Photo arrivée en retard : la carte déjà retournée la reçoit en fondu.
+  Future<void> _figer(int k, double dpr, {bool complete = true}) async {
     final a = _acteurs[k];
-    if (a.image != null) return;
+    if (a.complete || (!complete && a.image != null)) return;
     try {
       await GoogleFonts.pendingFonts().timeout(const Duration(seconds: 2), onTimeout: () => const []);
     } catch (_) {
@@ -226,7 +230,7 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
     }
     await attendrePoliceSecours();
     await WidgetsBinding.instance.endOfFrame;
-    if (!mounted || a.image != null) return;
+    if (!mounted || a.complete || (!complete && a.image != null)) return;
     final b = _cles[k].currentContext?.findRenderObject();
     if (b is! RenderRepaintBoundary || !b.hasSize) return;
     final ui.Image image;
@@ -238,9 +242,19 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
       return;
     }
     if (!mounted) return image.dispose();
-    a.couleurs = await _couleurs(image, couleurRarete(a.r));
-    if (!mounted) return image.dispose();
-    setState(() => a.image = image);
+    final couleurs = await _couleurs(image, couleurRarete(a.r));
+    if (!mounted || a.complete || (!complete && a.image != null)) return image.dispose();
+    setState(() {
+      a.couleurs = couleurs;
+      a.complete = complete;
+      if (a.image != null) {
+        a.avant?.dispose();
+        a.avant = a.vue ? a.image : null;
+        a.fondu = a.vue ? 0 : 1;
+        if (!a.vue) a.image!.dispose();
+      }
+      a.image = image;
+    });
     _commencer();
   }
 
@@ -271,7 +285,7 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
 
   void _commencer() {
     if (!mounted || _phase != _Phase.prepare || _decor == null || _chauffe > 0) return;
-    if (_acteurs.any((a) => a.image == null && !a.sansImage) && !_delai) return;
+    if (_acteurs.any((a) => !a.complete && !a.sansImage) && !_delai) return;
     if (!_pochetteFinie) return; // téléphone lent : on attend la pochette, on ne la saute pas
     _chauffe = 1;
   }
@@ -297,11 +311,11 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
   double get _largeur => math.min(math.min(_ecran.width - 36, 400.0), (_basScene - _haut - 16) / 1.36);
   Offset get _centre => Offset(_ecran.width / 2, (_haut + _basScene) / 2);
   Size get _taillePochette {
-    final l = math.min(_ecran.width * .76, (_ecran.height - 180) / ratioPochette);
+    final l = math.min(_ecran.width * .80, (_ecran.height - 150) / ratioPochette);
     return Size(l, l * ratioPochette);
   }
 
-  Offset get _centrePochette => Offset(_ecran.width / 2, _haut + (_ecran.height - _haut - 92) / 2);
+  Offset get _centrePochette => Offset(_ecran.width / 2, _haut + (_ecran.height - _haut - 36) / 2);
   /// Là où la carte et ce qui l'entoure peuvent se placer pendant la montée.
   Rect get _zone => _phase == _Phase.bilan ? Rect.fromLTRB(0, 62, _ecran.width, _place(1).top - 18) : Rect.fromLTRB(0, _haut, _ecran.width, _basScene + 20);
   Rect _case(int k) => Rect.fromCenter(
@@ -435,6 +449,7 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
         if (photoIllisible(a.carte) || a.sansImage) scheduleMicrotask(() => mounted ? setState(() {}) : null);
       }
       a.lustre = math.max(0, a.lustre - dt * .75);
+      if (a.fondu < 1) a.fondu = math.min(1, a.fondu + dt * 2.4);
     }
   }
 
@@ -521,10 +536,10 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
   // ---------------------------------------------------------------- retourner
 
   /// Photo pas encore arrivée (réseau lent) : la carte est figée telle qu'elle est, puis elle se retourne. Elle ne change plus
-  /// ensuite, pour qu'aucune image n'apparaisse d'un coup.
+  /// ensuite d'un coup : sa photo la rejoint en fondu dès qu'elle arrive.
   void _figerRetards() {
     for (final (k, a) in _acteurs.indexed) {
-      if ((a.cible != 0 || identical(a, _enMontee)) && a.image == null) _figer(k, _dpr);
+      if ((a.cible != 0 || identical(a, _enMontee)) && a.image == null) _figer(k, _dpr, complete: false);
     }
   }
 
@@ -592,7 +607,8 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
     }
     switch (_phase) {
       case _Phase.paquet:
-        _finir();
+        // un toucher ne l'ouvre pas : il faut glisser sur la coupure (Maxime, 22/12) ; sauf avec un lecteur d'écran
+        if (MediaQuery.accessibleNavigationOf(context)) _finir();
       case _Phase.pile:
         _dessus.cible == 0 ? _retourner(1) : _suivante();
       case _Phase.bilan:
@@ -617,9 +633,18 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
   /// Où en était la scène quand le doigt s'est posé : un seul geste ne déchire pas ET ne retourne pas une carte.
   (_Phase, int)? _prise;
 
+  /// Le doigt s'est posé sur la ligne à déchirer : lui seul ouvre la pochette.
+  bool _coupe = false;
+  bool _surCoupure(Offset o, double ecart) {
+    final t = _taillePochette, y = _centrePochette.dy + t.height * (ligneDechirure - .5);
+    return (o.dy - y).abs() <= ecart && (o.dx - _centrePochette.dx).abs() <= t.width / 2 + 40;
+  }
+
   void _glisser(DragUpdateDetails d) {
     if (_prise != (_phase, _i) || _montee.active) return;
     if (_phase == _Phase.paquet && _finDechirure < 0) {
+      if (!_surCoupure(d.localPosition, 60)) _coupe = false; // le doigt s'est écarté : il faut reprendre sur la coupure
+      if (!_coupe) return;
       if (_sens == 0) {
         if (d.delta.dx.abs() < .5) return;
         _sens = d.delta.dx > 0 ? 1 : -1;
@@ -642,7 +667,7 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
   void _lacher(DragEndDetails? d) {
     _doigt = null;
     final v = d?.velocity.pixelsPerSecond.dx ?? 0;
-    if (_phase == _Phase.paquet && _dechire > .5) _finir();
+    _coupe = false;
     if (_phase == _Phase.pile && _tire) {
       _tire = false;
       _dessus.vf = (v / _largeur).clamp(-6, 6);
@@ -662,7 +687,7 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
       return Stack(clipBehavior: Clip.none, fit: StackFit.expand, children: [
         // l'atelier, caché derrière la scène : les cartes y sont dessinées une fois pour devenir des images
         for (final (k, a) in _acteurs.indexed)
-          if (a.image == null && !a.sansImage)
+          if (!a.complete && !a.sansImage)
             Positioned(
               left: 0,
               top: 0,
@@ -696,7 +721,10 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
               behavior: HitTestBehavior.opaque,
               dragStartBehavior: DragStartBehavior.down,
               onTapUp: (d) => _toucher(d.localPosition),
-              onPanDown: (_) => _prise = (_phase, _i),
+              onPanDown: (d) {
+                _prise = (_phase, _i);
+                _coupe = _phase == _Phase.paquet && _surCoupure(d.localPosition, 34);
+              },
               onPanUpdate: _glisser,
               onPanEnd: _lacher,
               onPanCancel: () => _lacher(null),
@@ -721,15 +749,6 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
         FittedBox(fit: BoxFit.scaleDown, child: Text(t, textAlign: TextAlign.center, maxLines: 1, style: police(famille, taille: taille, graisse: g, couleur: c)));
     final r = _dessus.r;
     final (String cle, Widget? contenu, double haut) = switch (_phase) {
-      _Phase.paquet => (
-          'paquet',
-          Column(mainAxisSize: MainAxisSize.min, children: [
-            ligne(tr('Déchire le haut avec ton doigt'), 19, Colors.white),
-            const SizedBox(height: 3),
-            ligne(tr('Dans le sens que tu veux'), 14, Colors.white70, FontWeight.w400, policeTexte),
-          ]),
-          _ecran.height - 78
-        ),
       _Phase.pile when _montee.active || (_dessus.cible != 0 && !_dessus.vue) => ('monte$_i', null, _basScene),
       _Phase.pile when _dessus.vue => (
           'nom$_i',
@@ -770,7 +789,7 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
           child: Column(children: [
             const SizedBox(width: 32, height: 32, child: CircularProgressIndicator(strokeWidth: 3, color: Colors.white54)),
             const SizedBox(height: 14),
-            ligne('${tr('Tes cartes arrivent…')} \u2066${_acteurs.where((a) => a.image != null || a.sansImage).length} / ${_acteurs.length}\u2069', 15, Colors.white70, FontWeight.w600, policeTexte),
+            ligne('${tr('Tes cartes arrivent…')} \u2066${_acteurs.where((a) => a.complete || a.sansImage).length} / ${_acteurs.length}\u2069', 15, Colors.white70, FontWeight.w600, policeTexte),
           ]),
         ),
       if (contenu != null)
@@ -1213,7 +1232,13 @@ class _Scene extends CustomPainter {
     final m = e._montee, monte = identical(a, e._enMontee);
     canvas.transform(_pose(a.p + (monte ? m.tremblement : Offset.zero), t, rx: rx - e._incl.dy * .16 * suit, ry: ry, rz: rz + (monte ? m.penche : 0), k: k * (1 + .05 * tranche) * (monte ? m.pouls : 1)).storage);
     final image = face ? a.image ?? d.dos : d.dos;
-    canvas.drawImageRect(image, Offset.zero & Size(image.width.toDouble(), image.height.toDouble()), Offset.zero & t, Paint()..filterQuality = k < .5 ? FilterQuality.medium : FilterQuality.low);
+    void poser(ui.Image i, double alpha) => canvas.drawImageRect(i, Offset.zero & Size(i.width.toDouble(), i.height.toDouble()), Offset.zero & t,
+        Paint()
+          ..filterQuality = k < .5 ? FilterQuality.medium : FilterQuality.low
+          ..color = Colors.white.withValues(alpha: alpha));
+    final fondu = face && a.avant != null && a.fondu < 1;
+    if (fondu) poser(a.avant!, 1);
+    poser(image, fondu ? Curves.easeInOut.transform(a.fondu) : 1);
     if (face && vive && a.image != null) {
       // la lumière balaie la carte quand elle arrive, puis suit la main
       final incl = Offset((e._incl.dx * .9 - 1.9 * a.lustre * (f < 0 ? -1 : 1)).clamp(-1.4, 1.4), (e._incl.dy * .9 - .9 * a.lustre).clamp(-1.2, 1.2));
