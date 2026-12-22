@@ -205,16 +205,30 @@ _ELEMENTS = re.compile(r'^(?:éléments? chimiques?|élément synthétique|litho
 MAUVAIS_FORMAT = ('.pdf', '.djvu', '.xcf', '.ogv', '.webm', '.ogg', '.stl')
 MAUVAISE_IMAGE = re.compile(r'(?<![a-zà-ÿ])(signature|firma|unterschrift|autograph\w*|autogramm|grave|gravestone|headstone|tombstone|tomb|grab|grabstein|grabmal|grabstätte|grabplatte|cemetery|friedhof|cimeti[eè]re|cimitero|logo|wappen|coat of arms|title page|titelblatt|frontispiece|book cover|gedenktafel|plaque|straßenschild|street sign|screenshot|birthplace|geburtshaus)(?![a-zà-ÿ])', re.I)
 
+# noms de fichiers collés ou en d'autres langues : « TombeRaphaëlSalem », « Могила академика… », « GróbCzesławaJury »
+TOMBES = re.compile(r'^tombe|\btombes? d|cmentarz|gr[oó]b(?:ie|owiec)?(?=[A-ZŁŚŻ ]|$)|friedhof|ehrengrab|cimeti[eè]re|могил|надгроб|кладбищ|graves?(?=[A-Z\d\-. ]|$)|(?<=[a-z])Grave|Plaque(?=[A-Z\d.])|(?<=[a-zA-Z])Plaque|Gedenktafel')
+RUES = re.compile(r'stra(?:ß|ss)e|\bstr\. ?\d|\bstreet \d|\brue |\bbuilding\b|\bavenue\b', re.I)
+# espèces : la carte de répartition, un cycle de vie ou des mesures ne montrent pas l'espèce
+CARTES_ESPECES = re.compile(r'(?<![a-z])(maps?|distribution|distribuci[oó]n|distribui[cç][aã]o|mapa|karte|verbreitung\w*|areal|r[eé]partition|verspreiding|dimensions|botanical regions|life ?cycle|locator|distmap|departamento|taxon names|comic ?con|cosplay)(?![a-zà-ÿ])'
+                            r'|(?<![a-z])(?:range|area)(?: ?\d*| \([^)]*\))\.\w+$|^c:(?:range |location|missing |guiam)|(?<=[a-z])dist[a-z]?\d|(?<=[a-z])map(?![a-zà-ÿ])', re.I)
+
 
 def image_ok(album, c):
     i = c.get('img') or ''
     if not i.startswith('c:'): return True
     bas = i.lower()
-    if bas.endswith(MAUVAIS_FORMAT): return False
+    if bas.endswith(MAUVAIS_FORMAT) or re.match(r'c:missing [a-z]+\.png$', bas): return False
     if album == 'savants':
         if bas.endswith('.svg'): return False
         m = MAUVAISE_IMAGE.search(bas.replace('_', ' '))
-        if m and m.group(1) not in plat((c.get('fr') or '') + ' ' + (c.get('en') or '')): return False
+        nom = plat((c.get('fr') or '') + ' ' + (c.get('en') or ''))
+        if m and m.group(1) not in nom: return False
+        if TOMBES.search(i[2:].replace('_', ' ')) and 'grave' not in nom: return False
+        if RUES.search(bas) and not any(len(x) > 3 and x in plat(bas) for x in nom.split()): return False
+    if album == 'vivant':
+        # seuls dessins vectoriels gardés : ceux, soignés, du Database Center for Life Science (« 202312 Humpback whale.svg »)
+        if bas.endswith('.svg') and not re.match(r'c:20\d{4} ', bas.replace('_', ' ')): return False
+        if CARTES_ESPECES.search(bas.replace('_', ' ')): return False
     if album == 'matiere' and 'syringe' in bas: return False
     return True
 
@@ -384,6 +398,8 @@ def etape_publier(entree, sortie, publie):
     for album, l in (('decouvertes', D), ('savants', S), ('ciel', C), ('matiere', M), ('vivant', V)):
         for c in l:
             if not image_ok(album, c): c.pop('img'); c.pop('cr', None); mauvaises[album] += 1
+            if album == 'vivant' and c.get('im2') and not image_ok(album, {**c, 'img': c['im2']}):  # espèce proche montrée par une carte
+                for k in ('im2', 'cr2', 'li'): c.pop(k, None)
     journal('mauvaises images retirées :', dict(mauvaises))
     images_especes(V)
     especes_proches(V)
@@ -409,7 +425,7 @@ def etape_publier(entree, sortie, publie):
 
     # raretés : même règle qu'à la fabrication (lectures par an, sur tout le million)
     for l in albums.values():
-        for c in l: c['score'] = celebrite(c, {c['q']: c['lu']} if c.get('lu') else {'-': 0})
+        for c in l: c['score'] = celebrite(c, {c.get('qid') or c['q']: c['lu']} if c.get('lu') else {'-': 0})
     tous = sorted((c for l in albums.values() for c in l), key=lambda c: (-c['score'], c['q']))
     n_tous, bornes, cumul = len(tous), [], 0
     for r in range(9, -1, -1):
