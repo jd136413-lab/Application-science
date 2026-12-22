@@ -209,7 +209,7 @@
     "annee": 1958,
     "famille": "space",
     "fr": {
-     "question": "Le 4 janvier 1958, Sputnik 1, le premier satellite artificiel, retombe dans l'atmosphère. Combien de temps est-il resté en orbite ?",
+     "question": "Le 4 janvier 1958, Spoutnik 1, le premier satellite artificiel, retombe dans l'atmosphère. Combien de temps est-il resté en orbite ?",
      "choix": [
       "Environ 3 ans",
       "Environ 3 mois",
@@ -855,7 +855,7 @@
       "L'astronomie"
      ],
      "bonne": 1,
-     "explication": "Enfant, sa chambre avait été tapissée de vieilles notes de cours de mathématiques : elle aurait appris en les déchiffrant sur les murs."
+     "explication": "Dans son enfance, les murs de sa chambre étaient tapissés de vieilles notes de cours de mathématiques : elle aurait appris en les déchiffrant."
     },
     "en": {
      "question": "Born on 15 January 1850, Russian Sofia Kovalevskaya became one of the world's first female university professors. In which subject?",
@@ -2034,10 +2034,10 @@
   "02-05": [
    {
     "id": "cj0205a",
-    "annee": 1907,
+    "annee": 1909,
     "famille": "physics",
     "fr": {
-     "question": "Le 5 février 1907, le chimiste Leo Baekeland annonce l'invention de la bakélite. De quoi s'agit-il ?",
+     "question": "Le 5 février 1909, le chimiste Leo Baekeland annonce l'invention de la bakélite. De quoi s'agit-il ?",
      "choix": [
       "Un médicament",
       "Le premier plastique entièrement synthétique",
@@ -2048,7 +2048,7 @@
      "explication": "Dure, isolante et résistante à la chaleur, elle a servi à fabriquer téléphones, radios et prises électriques."
     },
     "en": {
-     "question": "On 5 February 1907, chemist Leo Baekeland announced the invention of Bakelite. What is it?",
+     "question": "On 5 February 1909, chemist Leo Baekeland announced the invention of Bakelite. What is it?",
      "choix": [
       "A medicine",
       "The first fully synthetic plastic",

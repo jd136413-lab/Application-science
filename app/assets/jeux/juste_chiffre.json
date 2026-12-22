@@ -706,12 +706,12 @@
    "fr": {
     "question": "Quelle est la longueur du tunnel sous la Manche ?",
     "unite": "km",
-    "explication": "50,5 km, dont 37,9 km sous la mer : le plus long tunnel sous-marin du monde, ouvert en 1994."
+    "explication": "50,5 km, dont 37,9 km sous la mer : la plus longue partie sous-marine du monde. Il a ouvert en 1994."
    },
    "en": {
     "question": "How long is the Channel Tunnel?",
     "unite": "km",
-    "explication": "50.5 km, 37.9 km of it under the sea: the world's longest undersea tunnel, opened in 1994."
+    "explication": "50.5 km, 37.9 km of it under the sea: the world's longest undersea section. It opened in 1994."
    },
    "source": "https://en.wikipedia.org/wiki/Channel_Tunnel"
   },
@@ -2176,12 +2176,12 @@
    "fr": {
     "question": "Combien de gènes codant des protéines compte le génome humain ?",
     "unite": "gènes",
-    "explication": "Environ 20 000, à peine plus qu'un ver de terre ! Ces gènes n'occupent que 1 à 2 % de notre ADN."
+    "explication": "Environ 20 000, à peu près autant qu'un ver minuscule, le nématode ! Ces gènes n'occupent que 1 à 2 % de notre ADN."
    },
    "en": {
     "question": "How many protein-coding genes does the human genome contain?",
     "unite": "genes",
-    "explication": "About 20,000, barely more than an earthworm! These genes take up only 1 to 2% of our DNA."
+    "explication": "About 20,000, about as many as a tiny worm, the nematode! These genes take up only 1 to 2% of our DNA."
    },
    "source": "https://en.wikipedia.org/wiki/Human_genome"
   },
@@ -3686,12 +3686,12 @@
    "famille": "earth",
    "difficulte": 3,
    "fr": {
-    "question": "Quel est le record de pluie tombée en 24 heures, détenu par La Réunion (Cilaos, 1966) ?",
+    "question": "Quel est le record de pluie tombée en 24 heures, détenu par La Réunion (Foc-Foc, 1966) ?",
     "unite": "mm",
     "explication": "1 825 mm les 7 et 8 janvier 1966 : près de trois ans de pluie parisienne en une journée."
    },
    "en": {
-    "question": "What is the record rainfall in 24 hours, held by Réunion Island (Cilaos, 1966)?",
+    "question": "What is the record rainfall in 24 hours, held by Réunion Island (Foc-Foc, 1966)?",
     "unite": "mm",
     "explication": "1,825 mm on 7–8 January 1966: nearly three years of Paris rainfall in a single day."
    },
@@ -3854,12 +3854,12 @@
    "famille": "tech_other",
    "difficulte": 2,
    "fr": {
-    "question": "Quelle est la hauteur de la plus haute pile du viaduc de Millau ?",
+    "question": "Quelle est la hauteur totale du viaduc de Millau, au sommet de son plus haut pylône ?",
     "unite": "m",
     "explication": "343 m : le viaduc de Millau (2004) dépasse la tour Eiffel."
    },
    "en": {
-    "question": "How tall is the highest pier of the Millau Viaduct?",
+    "question": "How tall is the Millau Viaduct, at the top of its highest mast?",
     "unite": "m",
     "explication": "343 m: the Millau Viaduct (2004) is taller than the Eiffel Tower."
    },
