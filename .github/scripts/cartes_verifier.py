@@ -425,7 +425,7 @@ def etape_publier(entree, sortie, publie):
 
     # raretés : même règle qu'à la fabrication (lectures par an, sur tout le million)
     for l in albums.values():
-        for c in l: c['score'] = celebrite(c, {c['q']: c['lu']} if c.get('lu') else {'-': 0})
+        for c in l: c['score'] = celebrite(c, {c.get('qid') or c['q']: c['lu']} if c.get('lu') else {'-': 0})
     tous = sorted((c for l in albums.values() for c in l), key=lambda c: (-c['score'], c['q']))
     n_tous, bornes, cumul = len(tous), [], 0
     for r in range(9, -1, -1):
