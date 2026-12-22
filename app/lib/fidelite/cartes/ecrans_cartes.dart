@@ -46,7 +46,7 @@ String nomRarete(int r) => tr(nomsRaretes[r]);
     };
 
 /// Nombre total de cartes de chaque album (Release « cartes » vérifiée le 22/12/2026 ; l'index exact est lu en ligne).
-const Map<String, int> totalAlbum = {'decouvertes': 10002, 'savants': 127245, 'vivant': 677496, 'ciel': 146255, 'matiere': 39002};
+const Map<String, int> totalAlbum = {'decouvertes': 7860, 'savants': 127243, 'vivant': 679645, 'ciel': 146250, 'matiere': 39002};
 
 /// Groupes du vivant (iNaturalist) pour le filtre de l'album.
 const Map<String, String> groupesVivant = {

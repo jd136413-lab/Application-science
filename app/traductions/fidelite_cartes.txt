@@ -1745,26 +1745,26 @@ ko 카테고리
 id Kategori
 vi Danh mục
 
-@ Chaque élément est une carte Supernova, la plus rare de toutes : elle sort parfois d’une pochette de cartes.
-en Each element is a Supernova card, the rarest of all: it sometimes comes out of a card pack.
-es Cada elemento es una carta Supernova, la más rara de todas: a veces sale de un sobre de cartas.
-pt Cada elemento é uma carta Supernova, a mais rara de todas: às vezes sai de um pacote de cartas.
-de Jedes Element ist eine Supernova-Karte, die seltenste von allen: Sie steckt manchmal in einem Kartenpäckchen.
-it Ogni elemento è una carta Supernova, la più rara di tutte: a volte esce da una bustina di carte.
-nl Elk element is een Supernovakaart, de zeldzaamste van allemaal: soms zit hij in een kaartenpakje.
-pl Każdy pierwiastek to karta Supernowa, najrzadsza ze wszystkich: czasem trafia się w paczce kart.
-ru Каждый элемент — карта «Сверхновая», самая редкая из всех: иногда она выпадает из набора карт.
-uk Кожен елемент — картка «Наднова», найрідкісніша з усіх: іноді вона випадає з набору карток.
-tr Her element bir Süpernova kartıdır, hepsinin en nadiri: bazen bir kart paketinden çıkar.
-ar كل عنصر بطاقة سوبرنوفا، الأندر على الإطلاق: تظهر أحيانًا في حزمة بطاقات.
-hi हर तत्व एक सुपरनोवा कार्ड है, सबसे दुर्लभ: यह कभी-कभी कार्ड के पैकेट से निकलता है।
-bn প্রতিটি মৌল একটি সুপারনোভা কার্ড, সবচেয়ে দুর্লভ: কখনও কখনও এটি কার্ডের প্যাকেট থেকে বেরোয়।
-ur ہر عنصر ایک سپرنووا کارڈ ہے، سب سے نایاب: یہ کبھی کبھی کارڈز کے پیکٹ سے نکلتا ہے۔
-zh 每种元素都是一张超新星卡，是最稀有的卡：它有时会出现在卡包里。
-ja 元素はどれもスーパーノヴァカード。いちばんレアなカードで、ときどきカードパックから出てきます。
-ko 원소는 모두 슈퍼노바 카드로, 가장 희귀한 카드예요. 가끔 카드 팩에서 나와요.
-id Setiap unsur adalah kartu Supernova, yang paling langka: kadang muncul dari paket kartu.
-vi Mỗi nguyên tố là một thẻ Siêu tân tinh, hiếm nhất trong tất cả: thỉnh thoảng nó xuất hiện trong một gói thẻ.
+@ Chaque élément est une carte Supernova : elle sort parfois d’une pochette de cartes.
+en Each element is a Supernova card: it sometimes comes out of a card pack.
+es Cada elemento es una carta Supernova: a veces sale de un sobre de cartas.
+pt Cada elemento é uma carta Supernova: às vezes sai de um pacote de cartas.
+de Jedes Element ist eine Supernova-Karte: Sie steckt manchmal in einem Kartenpäckchen.
+it Ogni elemento è una carta Supernova: a volte esce da una bustina di carte.
+nl Elk element is een Supernovakaart: soms zit hij in een kaartenpakje.
+pl Każdy pierwiastek to karta Supernowa: czasem trafia się w paczce kart.
+ru Каждый элемент — карта «Сверхновая»: иногда она выпадает из набора карт.
+uk Кожен елемент — картка «Наднова»: іноді вона випадає з набору карток.
+tr Her element bir Süpernova kartıdır: bazen bir kart paketinden çıkar.
+ar كل عنصر بطاقة سوبرنوفا: تظهر أحيانًا في حزمة بطاقات.
+hi हर तत्व एक सुपरनोवा कार्ड है: यह कभी-कभी कार्ड के पैकेट से निकलता है।
+bn প্রতিটি মৌল একটি সুপারনোভা কার্ড: কখনও কখনও এটি কার্ডের প্যাকেট থেকে বেরোয়।
+ur ہر عنصر ایک سپرنووا کارڈ ہے: یہ کبھی کبھی کارڈز کے پیکٹ سے نکلتا ہے۔
+zh 每种元素都是一张超新星卡：它有时会出现在卡包里。
+ja 元素はどれもスーパーノヴァカード。ときどきカードパックから出てきます。
+ko 원소는 모두 슈퍼노바 카드예요. 가끔 카드 팩에서 나와요.
+id Setiap unsur adalah kartu Supernova: kadang muncul dari paket kartu.
+vi Mỗi nguyên tố là một thẻ Siêu tân tinh: thỉnh thoảng nó xuất hiện trong một gói thẻ.
 
 @ Pas encore dans ta collection. Cet élément se gagne en carte Supernova, dans une pochette de cartes.
 en Not in your collection yet. You win this element as a Supernova card, in a card pack.

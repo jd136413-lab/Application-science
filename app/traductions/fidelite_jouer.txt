@@ -1135,27 +1135,6 @@ ko 오늘 획득
 id Didapat hari ini
 vi Nhận hôm nay
 
-@ {n} éléments sur 118
-en {n} of 118 elements
-es {n} de 118 elementos
-pt {n} de 118 elementos
-de {n} von 118 Elementen
-it {n} elementi su 118
-nl {n} van 118 elementen
-pl {n} z 118 pierwiastków
-ru {n} из 118 элементов
-uk {n} з 118 елементів
-tr 118 elementten {n}
-ar {n} من 118 عنصرًا
-hi 118 में से {n} तत्व
-bn ১১৮টির মধ্যে {n}টি মৌল
-ur 118 میں سے {n} عناصر
-zh {n}/118 个元素
-ja 118元素中{n}
-ko 118개 중 {n}개 원소
-id {n} dari 118 elemen
-vi {n}/118 nguyên tố
-
 @ Les 118 éléments sont à toi. Nova n’en revient pas.
 en All 118 elements are yours. Nova can't believe it.
 es Los 118 elementos son tuyos. Nova no se lo cree.
