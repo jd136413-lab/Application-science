@@ -94,3 +94,4 @@ après chaque changement important.**
 - 21/12/2026 (minuit) — Page « Jouer » sur le site (jeux, collection, cartes), à la demande de Maxime. Robots des cartes corrigés (limite de demandes de GitHub atteinte pendant une publication : 5 morceaux perdus puis remis) et rangés sur main.
 - 22/12/2026 (0h30) — Images trop zoomées sur les cartes : 12 designs proposés, Maxime choisit la 10 « Affiche » avec des reflets dynamiques et réalistes ; codée, mise sur le site, [skip ci] pour Android.
 - 22/12/2026 (0h45) — Reflets refaits à la demande de Maxime : aucun sur les trois premières raretés, spectaculaires sur Mythique, Légendaire et Supernova ; portraits montrés entiers. Sur le site, [skip ci] pour Android.
+- 22/12/2026 (1h30) — Reflets : Maxime n'aime pas les cercles ; il choisit parmi 8 essais les faisceaux (Mythique), la foudre (Légendaire), la galaxie (Supernova). Premiers exemples d'illustrations 3D pour les éléments (12 images).

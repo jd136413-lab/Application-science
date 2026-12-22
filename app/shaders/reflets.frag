@@ -6,9 +6,10 @@
 //  • Rare : cadre en métal brossé ; Très rare : + vernis, le reflet d'une fenêtre glisse sur la photo ;
 //  • Super rare : + film holographique (couleurs de diffraction calculées comme sur un CD, d·u = m·λ) ; Épique : plus fort ;
 //    Ultra rare : deux films croisés, cadre arc-en-ciel ;
-//  • Mythique : disques « cosmos », paillettes, éclair le long du cadre ;
-//  • Légendaire : soleil d'or gravé dont les rayons tournent, étoiles ;
-//  • Supernova : éclats de glace, soleil arc-en-ciel, étoiles colorées, deux éclairs.
+//  • Mythique : grands faisceaux de lumière, paillettes, éclair le long du cadre ;
+//  • Légendaire : foudre d'or, étoiles ;
+//  • Supernova : galaxie profonde (nuages et étoiles sur plusieurs plans), étoiles colorées, deux éclairs.
+//  (choix de Maxime du 22/12 parmi 8 essais ; il n'aime pas les reflets en cercles)
 #include <flutter/runtime_effect.glsl>
 precision highp float;
 
@@ -47,21 +48,8 @@ vec3 diffraction(vec3 l, vec3 v, vec2 trait, float pas) {
 }
 float bord(vec2 p, vec2 b, float r) { vec2 q = abs(p) - b + r; return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r; }
 
-// film « cosmos » : des disques gravés de cercles, chacun fait tourner son propre arc-en-ciel comme un petit CD
-vec3 cosmos(vec2 p, vec3 l, vec3 v, float echelle, float graine) {
-  vec2 q = p * echelle + graine; vec3 c = vec3(0.0);
-  for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
-    vec2 g = floor(q) + vec2(float(x), float(y));
-    vec2 e = q - (g + 0.2 + 0.6 * h2(g + graine));
-    float rayon = 0.28 + 0.62 * h1(g + 4.0 + graine), dist = length(e);
-    if (dist < rayon) {
-      float net = smoothstep(rayon, rayon - 0.05, dist) * (0.55 + 0.45 * smoothstep(0.0, 0.2, dist));
-      float cercle = 0.78 + 0.22 * sin(dist * 60.0);
-      c += diffraction(l, v, e / max(dist, 0.001), 3300.0) * net * cercle * (0.45 + 0.75 * h1(g + 8.0));
-    }
-  }
-  return c;
-}
+float brume(vec2 p) { return 0.50 * bruit(p) + 0.27 * bruit(p * 2.1 + 7.0) + 0.15 * bruit(p * 4.3 + 3.0) + 0.08 * bruit(p * 8.7); }
+vec3 arc(float x) { return 0.10 + 1.15 * spectre(425.0 + 235.0 * fract(x)); }
 // étoile à quatre branches
 float etoile(vec2 f, float t) {
   f = abs(f) / t;
@@ -103,37 +91,40 @@ void main() {
       force = R < 5.5 ? 0.20 : (R < 6.5 ? 0.38 : 0.50);
       env = (R < 5.5 ? 0.05 : 0.18) + 1.05 * eclat;
     } else if (R < 8.5) {
-      // Mythique : cosmos, deux tailles de disques superposées
-      f = cosmos(p, L, V, 2.6, 0.0);
-      if (uPasse < 0.1) f += 0.6 * cosmos(p, L, V, 6.0, 13.0);            // petites cartes : une seule couche, plus léger
-      force = 0.62; env = 0.34 + 0.95 * eclat;
+      // Mythique : grands faisceaux de lumière qui balaient la carte, bords arc-en-ciel
+      vec2 e = p - vec2(-0.62, -1.02);
+      float an = atan(e.x, e.y) * 7.0 - uInclinaison.x * 1.5 - uInclinaison.y * 0.8 + uTemps * 0.10;
+      vec3 fa = vec3(bruit(vec2(an * 1.6, 2.0)), bruit(vec2(an * 1.6 + 0.16, 2.0)), bruit(vec2(an * 1.6 + 0.32, 2.0)));
+      vec3 fb = vec3(bruit(vec2(an * 5.0, 8.0)), bruit(vec2(an * 5.0 + 0.2, 8.0)), bruit(vec2(an * 5.0 + 0.4, 8.0)));
+      f = (1.9 * pow(fa, vec3(2.5)) + 0.7 * pow(fb, vec3(3.5))) * (1.5 - 0.45 * length(e)) * mix(vec3(1.0), uCouleur, 0.25);
+      f = max(mix(vec3(dot(f, vec3(0.33))), f, 1.9), 0.0);
+      force = 0.80; env = 0.78 + 0.45 * eclat;
     } else if (R < 9.5) {
-      // Légendaire : un soleil gravé. Les rayons tournent autour du sujet quand la carte bouge, et virent à l'or
-      vec2 e = p - vec2(0.0, -0.24); float dist = length(e), an = atan(e.y, e.x);
-      float rayons = 0.60 + 0.40 * sin(an * 36.0 + 2.0 * bruit(vec2(an * 5.0, 1.0)));
-      f = diffraction(L, V, e / max(dist, 0.001), 3600.0) * (0.35 + 0.95 * rayons);
-      if (uPasse < 0.1) f += 0.45 * cosmos(p, L, V, 7.0, 5.0);
-      vec3 or = vec3(1.30, 0.92, 0.38) * dot(f, vec3(0.36));
-      f = mix(f, or, 0.50);
-      force = 0.72; env = (0.42 + 0.95 * eclat) * smoothstep(0.02, 0.24, dist);
-    } else {
-      // Supernova : éclats de glace taillés, chacun orienté à sa façon, devant un soleil arc-en-ciel
-      vec2 q = p * 5.6, id = vec2(0.0); float mini = 9.0, second = 9.0;
-      for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
-        vec2 g = floor(q) + vec2(float(x), float(y));
-        float e = length(g + 0.15 + 0.7 * h2(g) - q);
-        if (e < mini) { second = mini; mini = e; id = g; } else if (e < second) { second = e; }
+      // Légendaire : foudre d'or, chaque éclair s'allume et s'éteint, et se déplace quand la carte bouge
+      f = vec3(0.0);
+      for (int k = 0; k < 3; k++) {
+        float K = float(k); vec2 q = p * (2.1 + 1.2 * K) + K * 17.0 + uInclinaison * (0.25 + 0.2 * K);
+        vec2 w = q + 0.55 * (vec2(brume(q * 2.0 + 3.0), brume(q * 2.0 + 8.0)) - 0.5) + 0.10 * (vec2(bruit(q * 14.0), bruit(q * 14.0 + 5.0)) - 0.5);
+        float e = abs(bruit(w) - 0.5);
+        float feu = pow(0.5 + 0.5 * sin(uTemps * (1.7 + K) + bruit(q * 0.8) * 9.0 + uInclinaison.x * 4.0 + K * 2.0), 3.0);
+        f += (vec3(1.0, 0.97, 0.86) * smoothstep(0.016, 0.0, e) * 1.5 + mix(vec3(1.0, 0.66, 0.10), vec3(1.0, 0.34, 0.05), bruit(q)) * exp(-e * 15.0) * 1.15) * (0.24 + 1.1 * feu) * (1.0 - 0.22 * K);
       }
-      float t = h1(id) * 6.2832;
-      vec3 l2 = normalize(L + 0.20 * vec3(h2(id + 5.0) - 0.5, 0.0));
-      f = diffraction(l2, V, vec2(cos(t), sin(t)), 2600.0) * (0.60 + 1.20 * h1(id + 9.0));
-      vec3 n = normalize(vec3((h2(id + 21.0) - 0.5) * 0.55, 1.0));       // facettes qui s'embrasent tour à tour
-      f += 1.5 * pow(max(dot(n, H), 0.0), 240.0);
-      f += 0.7 * (1.0 - smoothstep(0.0, 0.05, second - mini)) * (0.5 + 0.8 * spectre(420.0 + 250.0 * fract(dot(p, vec2(1.3, 0.9)) + uInclinaison.x * 0.6 + uInclinaison.y * 0.4)));
-      vec2 e = p - vec2(0.0, -0.24); float dist = length(e), an = atan(e.y, e.x);
-      f += 0.55 * diffraction(L, V, e / max(dist, 0.001), 3900.0) * (0.55 + 0.45 * sin(an * 28.0));
-      force = 0.66; env = 0.42 + 0.95 * eclat;
+      force = 0.84; env = 0.85 + 0.45 * eclat;
+    } else {
+      // Supernova : galaxie profonde. Nuages et étoiles sur plusieurs plans, qui glissent à des vitesses différentes
+      vec2 q = p * 2.0 - uInclinaison * 0.22;
+      float w = brume(q * 1.5 + 4.0), n = brume(q + 2.2 * w + uTemps * 0.02), m = brume(q * 1.7 + 11.0 + 1.6 * w);
+      f = vec3(0.85, 0.12, 0.65) * pow(n, 2.2) * 2.7 + vec3(0.10, 0.35, 1.0) * pow(m, 2.2) * 2.7 + vec3(1.0, 0.55, 0.20) * pow(max(n * m, 0.0), 2.4) * 7.0;
+      // les nuages restent sur les bords et assez sombres pour ne jamais brûler une photo claire ; les étoiles passent partout
+      f = min(f, vec3(0.95)) * 0.68 * mix(0.22, 1.0, smoothstep(0.16, 0.56, length((p - vec2(0.0, -0.22)) * vec2(1.0, 0.95))));
+      for (int k = 0; k < 4; k++) {
+        float K = float(k); vec2 g = p * (9.0 + 7.0 * K) - uInclinaison * (2.6 - 0.55 * K) + K * 21.0;
+        vec2 id = floor(g), e = fract(g) - 0.5 - 0.6 * (h2(id) - 0.5);
+        if (h1(id + 3.0) > 0.62) f += (0.5 + 0.8 * arc(h1(id + 6.0))) * etoile(e, k == 0 ? 0.42 : 0.26) * (0.55 + 0.45 * sin(uTemps * 2.0 + 30.0 * h1(id))) * 1.3;
+      }
+      force = 0.80; env = 0.86 + 0.30 * eclat;
     }
+    if (R > 7.5 && R < 9.5) env *= mix(0.62, 1.0, smoothstep(0.10, 0.34, length((p - vec2(0.0, -0.26)) * vec2(1.0, 1.15))));   // le sujet reste bien visible
     c = clamp(f, 0.0, 1.6) * force * env * interieur * texte;
     c = min(c, vec3(0.82));
     if (uPasse > 0.1) c *= 0.55;
