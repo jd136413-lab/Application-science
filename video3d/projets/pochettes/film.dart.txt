@@ -1,0 +1,369 @@
+// Écrans filmés pour la vidéo de présentation (22/12/2026). Absent de l'appli : vit seulement dans la copie qui sert à filmer.
+import 'dart:convert';
+import 'dart:math' as math;
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/scheduler.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:http/http.dart' as http;
+
+import 'etat.dart';
+import 'fidelite/cartes/collection.dart';
+import 'fidelite/cartes/ecran_catalogue.dart';
+import 'fidelite/cartes/ecrans_cartes.dart';
+import 'fidelite/cartes/etat_cartes.dart';
+import 'fidelite/cartes/ouverture_paquet.dart';
+import 'fidelite/cartes/pochette_brillante.dart';
+import 'fidelite/cartes/reflets.dart';
+import 'fidelite/ecran_tableau.dart';
+import 'film_cartes.dart';
+import 'reglages.dart';
+import 'widgets.dart';
+
+final Map<String, List<CarteCollection>> filmCartes = {
+  for (final e in (jsonDecode(jsonCartes) as Map).entries) e.key as String: [for (final c in e.value as List) CarteCollection.depuisJson(Map<String, Object?>.from(c as Map))]
+};
+String? _q(String k) => Uri.base.queryParameters[k];
+double _n(String k, double d) => double.tryParse(_q(k) ?? '') ?? d;
+double entre(double v, double a, double b, [Curve c = Curves.linear]) => c.transform(((v - a) / (b - a)).clamp(0.0, 1.0));
+
+class Film extends StatelessWidget {
+  const Film({super.key});
+  static final Future<void> _polices = () async {
+    for (final f in [policeTitres, policeTexte]) {
+      for (final g in [FontWeight.w400, FontWeight.w500, FontWeight.w600, FontWeight.w700, FontWeight.w800]) {
+        police(f, graisse: g);
+      }
+    }
+    await GoogleFonts.pendingFonts();
+    // signes rares (formules) : le navigateur va chercher une police de secours, il faut l'attendre avant de figer les cartes
+    TextPainter(text: TextSpan(text: 'C₁₇H₁₅O₇⁺ ₀₂₃₄₅₆₈₉ ⁻²³', style: police(policeTexte, graisse: FontWeight.w700)), textDirection: TextDirection.ltr).layout();
+    await Future<void>.delayed(const Duration(milliseconds: 3000));
+  }();
+  @override
+  Widget build(BuildContext context) => FutureBuilder(future: _polices, builder: (context, s) => s.connectionState == ConnectionState.done ? _scene() : const SizedBox());
+
+  Widget _scene() => switch (_q('sc')) {
+        'ouvrir' => Scaffold(
+            backgroundColor: const Color(0xFF070816),
+            body: OuverturePaquet(cartes: filmCartes['paquet']!, nouvelles: const [true, true, true, true, true], onFermer: () {}, boutons: const [])),
+        'pack' => const _ScenePack(),
+        'raretes' => const _SceneRaretes(),
+        'atlas' => const _Atlas(),
+        'pochette' => Scaffold(backgroundColor: Color(_q('f') == '1' ? 0xFFFFFFFF : 0xFF000000), body: FutureBuilder(future: PochetteBrillante.charger(), builder: (c, s) => s.data == null ? const SizedBox() : CustomPaint(painter: _Une(s.data!), size: Size.infinite))),
+        'carte' => Scaffold(backgroundColor: Colors.black, body: VisuelCarte(carte: filmCartes['raretes']![int.parse(_q('i') ?? '8')], largeur: 253, marge: false, reflets: false)),
+        'dos' => Scaffold(backgroundColor: const Color(0xFF000000), body: CustomPaint(painter: _Dos(), size: Size.infinite)),
+        _ => const _Ecrans(),
+      };
+}
+
+class _Une extends CustomPainter {
+  final PochetteBrillante p;
+  _Une(this.p);
+  @override
+  void paint(Canvas c, Size s) => p.entiere(c, Size(s.width, s.width * ratioPochette), incl: const Offset(.1, -.1), temps: 1.2);
+  @override
+  bool shouldRepaint(_) => false;
+}
+
+class _Dos extends CustomPainter {
+  @override
+  void paint(Canvas c, Size s) => peindreDosCarte(c, Size(s.width, s.width * 1.36));
+  @override
+  bool shouldRepaint(_) => false;
+}
+
+/// Les vrais écrans de la collection, avec une collection d'essai faite de vraies cartes.
+class _Ecrans extends StatelessWidget {
+  const _Ecrans();
+  @override
+  Widget build(BuildContext context) => FutureBuilder(
+      future: cartes.charger(),
+      builder: (context, s) {
+        if (s.connectionState != ConnectionState.done) return const SizedBox();
+        for (final c in [...filmCartes['paquet']!, ...filmCartes['raretes']!, ...filmCartes['mur']!]) {
+          cartes.col.cartes.putIfAbsent(c.id, () => Possedee(c, 1, '2026-12-22T10:00'));
+        }
+        return switch (_q('e')) {
+          'album' => EcranAlbumCartes(album: _q('a') ?? 'vivant'),
+          'tableau' => const EcranTableau(),
+          'catalogue' => const EcranCatalogue(),
+          _ => const EcranCollection(),
+        };
+      });
+}
+
+class _Atlas extends StatelessWidget {
+  const _Atlas();
+  @override
+  Widget build(BuildContext context) => Material(
+      color: const Color(0xFF0A0B1E),
+      child: Stack(children: [
+        for (final (i, c) in filmCartes['mur']!.indexed) Positioned(left: (i % 12) * 124.0, top: (i ~/ 12) * 168.0, child: VisuelCarte(carte: c, largeur: 120, marge: false)),
+      ]));
+}
+
+/// Base des scènes : un temps qui part de zéro au premier toucher.
+mixin _Temps<T extends StatefulWidget> on State<T>, SingleTickerProviderStateMixin<T> {
+  final ValueNotifier<double> t = ValueNotifier(0);
+  double _brut = 0, _zero = -1;
+  late final Ticker _tic = createTicker((d) {
+    _brut = d.inMicroseconds / 1e6;
+    if (_zero >= 0) t.value = _brut - _zero;
+  });
+  void lancer() => _zero = _brut;
+  @override
+  void initState() {
+    super.initState();
+    _tic.start();
+  }
+
+  @override
+  void dispose() {
+    _tic.dispose();
+    super.dispose();
+  }
+}
+
+Matrix4 pose(Offset centre, Size t, {double rx = 0, double ry = 0, double rz = 0, double k = 1}) => Matrix4.identity()
+  ..translateByDouble(centre.dx, centre.dy, 0, 1)
+  ..multiply(Matrix4.identity()..setEntry(3, 2, .0011))
+  ..rotateX(rx)
+  ..rotateY(ry)
+  ..rotateZ(rz)
+  ..scaleByDouble(k, k, 1, 1)
+  ..translateByDouble(-t.width / 2, -t.height / 2, 0, 1);
+
+void lueur(Canvas c, Offset o, double r, Color k, double a) {
+  if (a <= .003) return;
+  c.drawCircle(o, r, Paint()..blendMode = BlendMode.plus..shader = ui.Gradient.radial(o, r, [k.withValues(alpha: a.clamp(0, 1)), k.withValues(alpha: (a * .35).clamp(0, 1)), k.withValues(alpha: 0)], const [0, .42, 1]));
+}
+
+void rayons(Canvas c, Offset o, double r, Color k, double a, double tour, {int n = 34}) {
+  if (a <= .003) return;
+  final h = math.Random(3);
+  final p = Paint()..blendMode = BlendMode.plus..shader = ui.Gradient.radial(o, r, [k.withValues(alpha: a), k.withValues(alpha: a * .4), k.withValues(alpha: 0)], const [0, .5, 1]);
+  final f = Path();
+  for (var i = 0; i < n; i++) {
+    final g = tour + 2 * math.pi * i / n + h.nextDouble() * .3, l = (.012 + .05 * h.nextDouble() * h.nextDouble()) * 16 / math.max(n, 8);
+    f
+      ..moveTo(o.dx, o.dy)
+      ..lineTo(o.dx + math.cos(g - l) * r, o.dy + math.sin(g - l) * r)
+      ..lineTo(o.dx + math.cos(g + l) * r, o.dy + math.sin(g + l) * r)
+      ..close();
+  }
+  c.drawPath(f, p);
+}
+
+void poussieres(Canvas c, Size s, double t, Color k, {int n = 46, double vite = 1}) {
+  final h = math.Random(21);
+  for (var i = 0; i < n; i++) {
+    final z = h.nextDouble(), x = (h.nextDouble() * s.width + math.sin(t * .5 + i) * 16) % s.width, y = s.height - (h.nextDouble() * s.height + t * vite * (10 + 34 * z)) % s.height;
+    final gros = i % 6 == 0;
+    lueur(c, Offset(x, y), gros ? 14 + 18 * z : 1.6 + 2.6 * z, k, (gros ? .10 : .75) * (.6 + .4 * math.sin(t * 1.6 + i * 2.1)));
+  }
+}
+
+Future<ui.Image> _reseau(String u) async {
+  final b = await http.get(Uri.base.resolve(u));
+  final c = await ui.instantiateImageCodec(b.bodyBytes);
+  return (await c.getNextFrame()).image;
+}
+
+// ------------------------------------------------------------------ la pochette, et ce qui bouge dedans
+
+class _ScenePack extends StatefulWidget {
+  const _ScenePack();
+  @override
+  State<_ScenePack> createState() => _ScenePackState();
+}
+
+class _ScenePackState extends State<_ScenePack> with SingleTickerProviderStateMixin, _Temps {
+  PochetteBrillante? p;
+  ui.Image? dragon;
+  @override
+  void initState() {
+    super.initState();
+    Future.wait([PochetteBrillante.charger(), _reseau('/film/dragon_rayon.png')]).then((l) => setState(() {
+          p = l[0] as PochetteBrillante;
+          dragon = l[1] as ui.Image;
+        }));
+  }
+
+  @override
+  Widget build(BuildContext context) => GestureDetector(
+      behavior: HitTestBehavior.opaque, onTap: lancer, child: p == null || dragon == null ? const SizedBox.expand() : CustomPaint(painter: _PeintrePack(t, p!, dragon!, _q('fin') != null), size: Size.infinite));
+}
+
+class _PeintrePack extends CustomPainter {
+  final ValueNotifier<double> t;
+  final PochetteBrillante p;
+  final ui.Image dragon;
+  final bool fin;
+  _PeintrePack(this.t, this.p, this.dragon, this.fin) : super(repaint: t);
+
+  @override
+  void paint(Canvas c, Size s) {
+    final d = _n('d', 3.6), v = fin ? t.value - d : t.value, x = _n('x', 1.75); // au retour, tout finit exactement comme l'image du début
+    c.drawRect(Offset.zero & s, Paint()..color = const Color(0xFF070816));
+    final centre = Offset(s.width / 2, 327);
+    // le dragon s'allume dans le sachet
+    final vis = fin ? 0.0 : math.max(.55 * entre(v, .12, .30, Curves.easeOut) * (1 - entre(v, .42, .95)), entre(v, x - .12, x + .22, Curves.easeOut) * (1 - entre(v, d - .55, d - .1)));
+    final bat = .80 + .20 * math.sin((v - x) * 17);
+    lueur(c, centre, 420, Color.lerp(const Color(0xFF4A3BFF), const Color(0xFF1E8BFF), vis)!, .50 + .22 * vis);
+    rayons(c, centre, 620, Color.lerp(const Color(0xFF7A6BFF), const Color(0xFF55B8FF), vis)!, .16 + .28 * vis, v * .10 + 1);
+    poussieres(c, s, v + 5, const Color(0xFFBFD0FF));
+    const l = 288.0; // même largeur que dans l'appli
+    const taille = Size(l, l * ratioPochette);
+    final recule = fin ? 1 - entre(v, -d, 0, Curves.easeInOutCubic) : 1 - entre(v, 0, 1.5, Curves.easeOutCubic);
+    final rf = fin ? 0.0 : entre(v, d - .5, d, Curves.easeInOut); // rejoint la pose de l'appli
+    double vers(double a) => a * (1 - rf);
+    final secoue = vis * (1 - rf) * 1.0;
+    final k = 1 + (fin ? -.0 : .0) + .34 * (fin ? 1 - recule : recule);
+    final u = fin ? 1 - recule : recule;
+    final ry = vers(-.30 * u + .16 * math.sin(v * 1.5 + .4) * (1 - u)) + .010 * math.sin(v * 71) * secoue, rx = vers(.12 * u - .06 * math.sin(v * 1.1)) + .008 * math.sin(v * 57) * secoue;
+    final rz = vers(-.10 * u + .015 * math.sin(v * .9)) + .012 * math.sin(v * 63) * secoue;
+    final o = centre + Offset(-10 * u + 2.2 * math.sin(v * 80) * secoue, 26 * u + 5 * math.sin(v * 1.4) + 2 * math.cos(v * 66) * secoue);
+    lueur(c, o, 330, const Color(0xFF6FC3FF), .55 * vis * bat);
+    c.save();
+    c.transform(pose(o, taille, rx: rx, ry: ry, rz: rz, k: k * (1 + .022 * vis * bat)).storage);
+    final balaye = -1.15 + 2.3 * ((v * .42 + .30) % 1.25);
+    final incl = Offset(ry * 2.4 + balaye * .55, rx * 1.6 - .10);
+    p.entiere(c, taille, incl: incl, temps: v);
+    if (vis > .01) {
+      // comme une radio : le sachet s'assombrit, la silhouette brille au travers
+      c.save();
+      c.clipRRect(RRect.fromRectAndRadius(Rect.fromLTWH(l * .018, taille.height * .056, l * .964, taille.height * .888), const Radius.circular(3)));
+      c.drawRect(Offset.zero & taille, Paint()..color = const Color(0xFF050A2A).withValues(alpha: .78 * vis));
+      final ld = l * 1.62, hd = ld * dragon.height / dragon.width;
+      c.translate(l / 2 + 5 * math.sin(v * 2.2), taille.height * .49 + 6 * math.cos(v * 1.9));
+      c.rotate(-.16 + .10 * math.sin(v * 2.6));
+      c.drawImageRect(dragon, Offset.zero & Size(dragon.width.toDouble(), dragon.height.toDouble()), Rect.fromCenter(center: Offset.zero, width: ld, height: hd),
+          Paint()..blendMode = BlendMode.plus..filterQuality = FilterQuality.medium..color = Colors.white.withValues(alpha: (vis * bat).clamp(0, 1)));
+      c.restore();
+    }
+    c.restore();
+  }
+
+  @override
+  bool shouldRepaint(_) => true;
+}
+
+// ------------------------------------------------------------------ de la Commune à la Supernova
+
+class _SceneRaretes extends StatefulWidget {
+  const _SceneRaretes();
+  @override
+  State<_SceneRaretes> createState() => _SceneRaretesState();
+}
+
+class _SceneRaretesState extends State<_SceneRaretes> with SingleTickerProviderStateMixin, _Temps {
+  static const l = 208.0;
+  final liste = filmCartes['raretes']!;
+  late final cles = [for (final _ in liste) GlobalKey()];
+  late final List<ui.Image?> images = List.filled(liste.length, null);
+  final reflets = [for (var i = 0; i < 11; i++) PinceauReflets()];
+
+  Future<void> _figer(int k) async {
+    await Future<void>.delayed(const Duration(milliseconds: 1500));
+    await WidgetsBinding.instance.endOfFrame;
+    final b = cles[k].currentContext!.findRenderObject()! as RenderRepaintBoundary;
+    final i = await b.toImage(pixelRatio: 3.2);
+    setState(() => images[k] = i);
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    PinceauReflets.charger();
+  }
+
+  @override
+  Widget build(BuildContext context) => Material(
+      color: const Color(0xFF070816),
+      child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: lancer,
+          child: Stack(fit: StackFit.expand, children: [
+            for (final (k, c) in liste.indexed)
+              if (images[k] == null)
+                Positioned(left: 0, top: 0, child: RepaintBoundary(key: cles[k], child: VisuelCarte(carte: c, largeur: l, marge: false, reflets: false, onPret: () => _figer(k)))),
+            if (!images.contains(null)) CustomPaint(painter: _PeintreRaretes(t, images, reflets), size: Size.infinite),
+          ])));
+}
+
+class _PeintreRaretes extends CustomPainter {
+  final ValueNotifier<double> t;
+  final List<ui.Image?> images;
+  final List<PinceauReflets> reflets;
+  _PeintreRaretes(this.t, this.images, this.reflets) : super(repaint: t);
+
+  static const irises = [Color(0xFF00C8FF), Color(0xFF8A4CF0), Color(0xFFFF4F9A), Color(0xFFFFB800), Color(0xFF1FD6A0)];
+
+  @override
+  void paint(Canvas c, Size s) {
+    const l = _SceneRaretesState.l, h = l * 1.36;
+    final v = t.value, arrivee = _n('x', 2.0); // moment où la Supernova est là
+    c.drawRect(Offset.zero & s, Paint()..color = const Color(0xFF070816));
+    // position : un cran toutes les fractions de seconde, puis la Supernova reste
+    final q = entre(v, .15, arrivee) * 10;
+    final cran = q.floor(), fr = q - cran;
+    final u = v >= arrivee ? 10.0 : cran + Curves.easeInOutCubic.transform(fr);
+    final ici = u.round().clamp(0, 10), k = couleurRarete(ici), centre = Offset(s.width / 2, 263);
+    final apres = v - arrivee, boum = apres > 0 ? math.exp(-apres * 3.2) : 0.0, sup = entre(apres, -.05, .25);
+    if (apres > 0) c.translate(math.sin(apres * 83) * 9 * math.exp(-apres * 6), math.cos(apres * 69) * 9 * math.exp(-apres * 6));
+    final force = .30 + .035 * u;
+    lueur(c, centre, 430, sup > .5 ? const Color(0xFF7A3CFF) : k, force);
+    rayons(c, centre, 640, Color.lerp(k, Colors.white, .25)!, .05 + .025 * u + .12 * sup, v * .25);
+    if (sup > 0) {
+      for (var i = 0; i < 5; i++) {
+        rayons(c, centre, 640, irises[i], .20 * sup, v * (.22 + .05 * i) + i * 1.3, n: 9);
+      }
+    }
+    poussieres(c, s, v * (1 + sup) + 3, Color.lerp(k, Colors.white, .5)!, n: 40, vite: 2);
+    // du plus loin au plus près
+    final ordre = [for (var i = 0; i < 11; i++) i]..sort((a, b) => (b - u).abs().compareTo((a - u).abs()));
+    for (final i in ordre) {
+      final d = i - u;
+      if (d.abs() > 2.6) continue;
+      final a = d.abs(), signe = d.sign, serre = math.min(a, 1.0);
+      final x = signe * (serre * 176 + math.max(0, a - 1) * 90), z = 1 - .30 * serre - .10 * math.max(0, a - 1);
+      final ry = -signe * serre * .85 + (a < .5 ? .30 * math.sin(v * 1.7) * sup : 0), k1 = z * (i == 10 ? 1 + .07 * boum + .02 * math.sin(v * 2) : 1);
+      final o = centre + Offset(x, 5 * math.sin(v * 2 + i));
+      final cr = couleurRarete(i);
+      c.save();
+      if (i >= 3) {
+        c.save();
+        c.translate(o.dx, o.dy);
+        c.scale(1, 1.3);
+        lueur(c, Offset.zero, l * .86 * k1, i == 10 ? irises[(v * 6).floor() % 5] : cr, (.16 + .045 * i) * (1 - .6 * serre));
+        c.restore();
+      }
+      c.transform(pose(o, const Size(l, h), ry: ry, rx: i == 10 ? .10 * math.sin(v * 1.3) * sup : 0, k: k1).storage);
+      final im = images[i]!;
+      final r = Offset.zero & const Size(l, h);
+      c.drawImageRect(im, Offset.zero & Size(im.width.toDouble(), im.height.toDouble()), r, Paint()..filterQuality = FilterQuality.medium);
+      if (a < 1.4) {
+        final incl = Offset((-1.3 * d + (i == 10 ? .7 * math.sin(v * 1.7) : .2)).clamp(-1.4, 1.4), (-.35 + .3 * math.sin(v * 1.3)).clamp(-1, 1));
+        reflets[i].peindre(c, const Size(l, h), rarete: i, cadre: l * (i >= 6 ? .040 : i >= 3 ? .034 : .026), rayon: l * .10, inclinaison: incl, temps: v + 2);
+      }
+      if (serre > .02) c.drawRRect(RRect.fromRectAndRadius(r, const Radius.circular(l * .10)), Paint()..color = const Color(0xFF070816).withValues(alpha: .55 * serre));
+      c.restore();
+    }
+    if (boum > .01) {
+      final h2 = math.Random(5);
+      for (var i = 0; i < 130; i++) {
+        final g = h2.nextDouble() * 2 * math.pi, vit = 90 + 520 * h2.nextDouble(), dist = vit * (1 - math.exp(-apres * 2.2)) / 1.4 + 60;
+        lueur(c, centre + Offset(math.cos(g) * dist, math.sin(g) * dist * 1.25), 3 + 5 * h2.nextDouble(), Color.lerp(irises[i % 5], Colors.white, .35)!, (1.3 - apres * .9).clamp(0, 1));
+      }
+      for (final r in [900.0, 620.0]) {
+        lueur(c, centre, r, Color.lerp(const Color(0xFF9FD8FF), Colors.white, .5)!, .72 * math.exp(-apres * 7));
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_) => true;
+}

@@ -1,0 +1,125 @@
+diff --git a/app/lib/fidelite/cartes/etincelles.dart b/app/lib/fidelite/cartes/etincelles.dart
+index 858c85f..a4f0d14 100644
+--- a/app/lib/fidelite/cartes/etincelles.dart
++++ b/app/lib/fidelite/cartes/etincelles.dart
+@@ -46,7 +46,7 @@ class Etincelles {
+   static const _c = 128.0; // taille d'une case de la planche (les formes sont tracées sur 64)
+   static ui.Image? _planche;
+   final List<_Vol> _vols = [];
+-  final math.Random _h = math.Random();
++  final math.Random _h = math.Random(7);
+ 
+   bool get vide => _vols.isEmpty;
+ 
+diff --git a/app/lib/fidelite/cartes/montee.dart b/app/lib/fidelite/cartes/montee.dart
+index 51ad104..2596133 100644
+--- a/app/lib/fidelite/cartes/montee.dart
++++ b/app/lib/fidelite/cartes/montee.dart
+@@ -37,7 +37,7 @@ class Montee {
+   double _reste = 0;
+   Offset _o = Offset.zero;
+   double _l = 0;
+-  final math.Random _h = math.Random();
++  final math.Random _h = math.Random(7);
+ 
+   bool get active => _t >= 0;
+   double get age => _t;
+diff --git a/app/lib/fidelite/cartes/ouverture_paquet.dart b/app/lib/fidelite/cartes/ouverture_paquet.dart
+index eee3a11..42b0e3f 100644
+--- a/app/lib/fidelite/cartes/ouverture_paquet.dart
++++ b/app/lib/fidelite/cartes/ouverture_paquet.dart
+@@ -110,7 +110,7 @@ class OuverturePaquet extends StatefulWidget {
+ }
+ 
+ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProviderStateMixin {
+-  static const _petite = 44.0, _bas = 176.0, _haut = 50.0;
++  static const _petite = 44.0, _bas = 214.0, _haut = 50.0;
+ 
+   late final Ticker _horloge = createTicker(_pas);
+   final ValueNotifier<double> _t = ValueNotifier(0);
+@@ -733,7 +733,6 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
+           ),
+         ),
+         ..._textes(),
+-        Positioned(left: 4, top: 0, child: IconButton(tooltip: tr('Fermer'), icon: const Icon(Icons.close_rounded, color: Colors.white), onPressed: widget.onFermer)),
+       ]);
+     });
+   }
+@@ -755,29 +754,9 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
+           Column(mainAxisSize: MainAxisSize.min, children: [
+             FittedBox(fit: BoxFit.scaleDown, child: r >= 7 ? _NomEclatant(rarete: r) : ligne(r >= rareteAttendue ? '${nomRarete(r)} !' : nomRarete(r), r >= rareteAttendue ? 27 : 22, Color.lerp(couleurRarete(r), Colors.white, .35)!)),
+             const SizedBox(height: 2),
+-            ligne(tr('Touche pour continuer'), 13.5, Colors.white70, FontWeight.w400, policeTexte),
+-          ]),
++                      ]),
+           _basScene + 18
+         ),
+-      _Phase.pile => (
+-          'tourne$_i',
+-          Column(mainAxisSize: MainAxisSize.min, children: [
+-            ligne(r >= rareteAttendue ? tr('Celle-ci est spéciale…') : tr('Retourne la carte'), 17, Colors.white),
+-            const SizedBox(height: 8),
+-            if (_i == 0)
+-              SizedBox(
+-                height: 38,
+-                child: FilledButton.icon(
+-                  style: FilledButton.styleFrom(
+-                      backgroundColor: Colors.white.withValues(alpha: .16), foregroundColor: Colors.white, shape: const StadiumBorder(), textStyle: police(policeTexte, taille: 14, graisse: FontWeight.w700)),
+-                  onPressed: _toutes,
+-                  icon: const Icon(Icons.dashboard_customize_rounded, size: 18),
+-                  label: Text(tr('Toutes d’un coup')),
+-                ),
+-              ),
+-          ]),
+-          _basScene + 8
+-        ),
+       _ => ('', null, _basScene),
+     };
+     return [
+@@ -805,7 +784,7 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
+               curve: cle.startsWith('tourne') && _i > 0 ? const Interval(.6, 1) : Curves.linear,
+               builder: (_, v, e) => Opacity(opacity: v, child: e), child: Center(child: contenu)),
+         ),
+-      if (_phase == _Phase.pile)
++      if (false)
+         Positioned(right: 18, top: 15, child: Text('${_i + 1} / ${widget.cartes.length}', textDirection: TextDirection.ltr, style: police(policeTexte, taille: 14, graisse: FontWeight.w800, couleur: Colors.white70))),
+       if (_phase == _Phase.bilan) ...[
+         Positioned(
+diff --git a/app/lib/fidelite/cartes/pochette_brillante.dart b/app/lib/fidelite/cartes/pochette_brillante.dart
+index fd01868..82d7398 100644
+--- a/app/lib/fidelite/cartes/pochette_brillante.dart
++++ b/app/lib/fidelite/cartes/pochette_brillante.dart
+@@ -74,10 +74,10 @@ class PochetteBrillante {
+       return i;
+     }
+ 
+-    final devant = await image((c) => _dessiner(c, true), _l), dos = await image((c) => _dessiner(c, false), _l / 2);
++    final devant = await image((c) => _dessiner(c, true), _l * 2), dos = await image((c) => _dessiner(c, false), _l);
+     final s = p.fragmentShader();
+     _regler(s, const Size(_l, _h), Offset.zero, 0, 0, 1, devant, devant);
+-    final relief = await image((c) => c.drawRect(const Rect.fromLTWH(0, 0, _l, _h), Paint()..shader = s), _l);
++    final relief = await image((c) => c.drawRect(const Rect.fromLTWH(0, 0, _l, _h), Paint()..shader = s), _l * 2);
+     s.dispose();
+     return PochetteBrillante._(p, devant, dos, relief);
+   }
+diff --git a/app/lib/main.dart b/app/lib/main.dart
+index e2dcbd1..e4f0275 100644
+--- a/app/lib/main.dart
++++ b/app/lib/main.dart
+@@ -18,6 +18,7 @@ import 'detail.dart';
+ import 'donnees.dart';
+ import 'fidelite/cartes/demo_paquet.dart';
+ import 'fidelite/cartes/demo_reflets.dart';
++import 'film.dart';
+ import 'fidelite/habitude.dart';
+ import 'fidelite/jeux/ecran_jouer.dart';
+ import 'fidelite/jeux/jeux_logique.dart';
+@@ -225,7 +226,7 @@ class _AppNovaStemState extends State<AppNovaStem> {
+             // La clé reconstruit tous les écrans quand on change de langue.
+             return KeyedSubtree(
+               key: ValueKey(etat.langue),
+-              child: surSite ? switch (Uri.base.queryParameters['demo']) { 'reflets' => const DemoReflets(), 'paquet' => const DemoPaquet(), _ => const _JouerSurLeSite() } : (etat.premierLancementFait ? const Coquille() : const PremierLancement()),
++              child: surSite ? switch (Uri.base.queryParameters['demo']) { 'reflets' => const DemoReflets(), 'paquet' => const DemoPaquet(), 'film' => const Film(), _ => const _JouerSurLeSite() } : (etat.premierLancementFait ? const Coquille() : const PremierLancement()),
+             );
+           },
+         ),

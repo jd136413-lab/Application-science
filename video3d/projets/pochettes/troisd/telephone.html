@@ -1,0 +1,37 @@
+<!doctype html><meta charset=utf8><style>body{margin:0;background:#070816}canvas{display:block}</style><canvas id=c width=1080 height=1920></canvas>
+<script type="importmap">{"imports":{"three":"/three/node_modules/three/build/three.module.js"}}</script>
+<script type=module>
+import * as T from 'three';import {RoomEnvironment} from '/three/node_modules/three/examples/jsm/environments/RoomEnvironment.js';
+const r=new T.WebGLRenderer({canvas:c,antialias:true,preserveDrawingBuffer:true});r.setSize(1080,1920,false);r.toneMapping=T.NoToneMapping;
+const s=new T.Scene(),cam=new T.PerspectiveCamera(30,1080/1920,.1,100);cam.position.set(0,.16,12.2);
+s.environment=new T.PMREMGenerator(r).fromScene(new RoomEnvironment(),.03).texture;
+const tl=(u,m=true)=>new Promise((o,k)=>new T.TextureLoader().load(u,t=>{t.colorSpace=T.SRGBColorSpace;t.generateMipmaps=m;if(!m)t.minFilter=T.LinearFilter;t.anisotropy=8;o(t);},0,k));
+const hero=await Promise.all(['pochette','carte_dragon','c7','c5','c6','c9','c3','c1'].map(n=>tl('/film/'+n+'.png')));
+// fond : lueur violette, poussières
+const bg=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:{t:{value:0}},vertexShader:'varying vec2 u;void main(){u=position.xy;gl_Position=vec4(position.xy,1.,1.);}',
+fragmentShader:`varying vec2 u;uniform float t;float h(vec2 p){return fract(sin(dot(p,vec2(12.9,78.2)))*43758.5);}void main(){vec2 p=vec2(u.x*.5625,u.y+.04);float d=length(p*vec2(1.,.72));vec3 k=mix(vec3(.30,.20,.92),vec3(.027,.031,.086),smoothstep(0.,.78,d));k+=vec3(.55,.10,.62)*.38*exp(-9.*dot(p-vec2(.25,-.28),p-vec2(.25,-.28)));float a=atan(p.y,p.x);k+=vec3(.42,.36,1.)*.10*smoothstep(.75,1.,sin(a*13.+t*.35)*.5+.5+.25*sin(a*29.-t*.22))*smoothstep(.02,.2,d)*smoothstep(1.,.25,d);k+=(h(gl_FragCoord.xy)-.5)/255.;gl_FragColor=vec4(k,1.);}`}));bg.frustumCulled=false;bg.renderOrder=-10;s.add(bg);
+const rr=(w,h,a)=>{const p=new T.Shape(),x=-w/2,y=-h/2;p.moveTo(x+a,y);p.lineTo(x+w-a,y);p.quadraticCurveTo(x+w,y,x+w,y+a);p.lineTo(x+w,y+h-a);p.quadraticCurveTo(x+w,y+h,x+w-a,y+h);p.lineTo(x+a,y+h);p.quadraticCurveTo(x,y+h,x,y+h-a);p.lineTo(x,y+a);p.quadraticCurveTo(x,y,x+a,y);return p;};
+const P=new T.Group();s.add(P);const LW=2.06,LH=LW*16/9;
+const corps=new T.Mesh(new T.ExtrudeGeometry(rr(LW+.13,LH+.13,.27),{depth:.13,bevelEnabled:true,bevelThickness:.035,bevelSize:.035,bevelSegments:5,curveSegments:20}),new T.MeshStandardMaterial({color:0x23252f,metalness:.92,roughness:.24,envMapIntensity:1.1}));corps.position.z=-.17;P.add(corps);
+const face=new T.Mesh(new T.ShapeGeometry(rr(LW+.13,LH+.13,.27),20),new T.MeshBasicMaterial({color:0x05060a}));face.position.z=.004;P.add(face);
+const g=new T.ShapeGeometry(rr(LW,LH,.20),24);{const p=g.attributes.position,u=g.attributes.uv;for(let i=0;i<p.count;i++)u.setXY(i,p.getX(i)/LW+.5,p.getY(i)/LH+.5);}
+const ecran=new T.Mesh(g,new T.MeshBasicMaterial({color:0xffffff}));ecran.position.z=.010;P.add(ecran);
+const cam0=new T.Mesh(new T.CircleGeometry(.035,24),new T.MeshBasicMaterial({color:0x05060a}));cam0.position.set(0,LH/2-.075,.014);P.add(cam0);
+const verre=new T.Mesh(g,new T.MeshPhysicalMaterial({color:0,metalness:0,roughness:.08,transparent:true,opacity:.10,blending:T.AdditiveBlending,envMapIntensity:1.2,depthWrite:false}));verre.position.z=.018;P.add(verre);
+const mat=m=>new T.MeshBasicMaterial({map:m,transparent:true,side:T.DoubleSide,alphaTest:.02});
+const packs=[0,1,2].map(()=>{const m=new T.Mesh(new T.PlaneGeometry(1,1.66),mat(hero[0]));s.add(m);return m;});
+const cartes=[1,2,3,4,5,6,7].map(i=>{const m=new T.Mesh(new T.PlaneGeometry(1,1.36),mat(hero[i]));s.add(m);return m;});
+const li=(v,a,b)=>Math.min(1,Math.max(0,(v-a)/(b-a))),ios=x=>x*x*(3-2*x),out=x=>1-Math.pow(1-x,3),reb=x=>x<=0?0:x>=1?1:1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2);
+const PL=[[-1.24,.62,1.05,.42,.16],[1.26,.05,.9,-.40,-.13],[-1.16,-1.32,1.25,.36,-.12]];
+const CA=[[0,.0,3.6,0,.02],[-1.12,1.18,2.2,.35,.16],[1.10,1.10,2.4,-.35,-.14],[-1.10,-.35,2.8,.30,-.12],[1.10,-.42,2.7,-.3,.13],[-.72,-1.45,2.2,.2,.18],[.76,-1.52,2.3,-.2,-.17]];
+let der='';
+window.image=async(t,ecr)=>{ // t depuis le début du plan
+ if(ecr!==der){const o=ecran.material.map;ecran.material.map=await tl(ecr,false);ecran.material.needsUpdate=true;if(o)o.dispose();der=ecr;}
+ bg.material.uniforms.t.value=t;const e=out(li(t,0,.75));
+ const rec=ios(li(t,2.0,2.5));
+ P.position.set(0,-4.2*(1-e)-.34+.05*Math.sin(t*1.7),-1.2*(1-e)-.8*rec);P.rotation.set(-.12*(1-e)-.05+.02*Math.sin(t*1.3),-1.15*(1-e)+.30*Math.cos(t*1.05+.2)*(1-rec*.6),.05*(1-e)-.02);
+ packs.forEach((m,i)=>{const a=reb(li(t,.68+.35*i,1.05+.35*i)),q=PL[i],f=ios(li(t,2.0,2.35));m.visible=a>0&&f<1;m.position.set(q[0]*(1+.9*(1-a))*(1+f*1.2),q[1]-.22+.07*Math.sin(t*2+i*2),q[2]-.4*(1-a));m.rotation.set(.1*Math.sin(t*1.4+i),q[3]+.18*Math.sin(t*1.6+i*1.7)+(1-a)*2.4,q[4]);m.scale.setScalar(.82*a*(1-f*.2));m.material.opacity=1-f;});
+ cartes.forEach((m,i)=>{const a=out(li(t,2.05+.03*i,2.62+.03*i)),q=CA[i];m.visible=a>0;m.position.set(q[0]*a,q[1]*a-.24+.05*Math.sin(t*2+i),.05+q[2]*a);m.rotation.set(.08*Math.sin(t*1.5+i),q[3]*a+(1-a)*2.6*(i%2?1:-1)+.1*Math.sin(t*1.8+i),q[4]*a);m.scale.setScalar(.15+.62*a);m.renderOrder=i==0?20:5+i;});
+ r.render(s,cam);return c.toDataURL('image/jpeg',.95);};
+window.pret=1;
+</script>

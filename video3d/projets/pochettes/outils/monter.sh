@@ -1,0 +1,4 @@
+cd /home/claude/v/r; export NODE_PATH=$(npm root -g); L=${1:-fr}; rm -rf m_$L
+for k in 0 1 2 3; do PAGE="montage.html?l=$L" O=m_$L IMGS="Array.from({length:245},(_,i)=>i+245*$k).filter(i=>i<978).map(i=>[String(i).padStart(4,'0')+'.jpg',i])" node ../outils/trois.js & done; wait
+ffmpeg -y -v error -framerate 30 -i m_$L/%04d.jpg -i ../son_$L.wav -t 32.6 -c:v libx264 -preset slow -crf 19 -maxrate 13M -bufsize 24M -pix_fmt yuv420p -profile:v high -color_primaries bt709 -color_trc bt709 -colorspace bt709 -vf "scale=in_range=pc:out_range=tv:out_color_matrix=bt709" -af highpass=f=30,equalizer=f=48:t=q:w=1:g=-2.5,equalizer=f=2400:t=q:w=0.9:g=1.8,volume=-1.9dB,alimiter=limit=0.84:level=false:attack=2:release=60 -c:a aac -b:a 256k -ar 48000 -movflags +faststart ../pochettes_$L.mp4
+ls -la ../pochettes_$L.mp4

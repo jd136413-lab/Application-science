@@ -215,3 +215,15 @@ Le catalogue d'exemples se refait avec `apercu/styles.py`.
 - **video3d.yml** : un échec à l'étape « Installer » (`xz: File format not recognized`) vient d'un téléchargement raté
   de ffmpeg ; relancer tel quel.
 - **Rendu** : 12 vidéos lancées en même temps ≈ 8 à 10 min chacune (en parallèle).
+
+## 22/12/2026 — vidéo des pochettes : filmer la vraie appli
+
+- **Filmer l'appli** : compiler une copie pour le navigateur, arrêter l'horloge de la page (Playwright `clock`) et l'avancer
+  image par image : image parfaite en 1080 × 1920 sans carte graphique, 5 images par seconde environ. Une « courbe » temps vidéo →
+  temps appli permet de caler chaque carte sur un mot (`video3d/projets/pochettes/outils/film.js`).
+- Attendre que tout soit chargé **avant** d'arrêter l'horloge (24 s quand 4 films tournent ensemble), et les polices avant de
+  figer les cartes (sinon mauvaise police et carrés dans les formules).
+- **Deux passes identiques** (hasard à graine fixe), une avec l'animal et une sans : il peut sortir de sa carte sans trou.
+- **Voix Gemini** : une prise peut sauter les premières phrases. Vérifier avec les heures des mots (`banc-voix.yml`, moteur
+  `horaires`, qui lit `projets/<projet>/voix/*.mp3`) ; ne pas donner le texte attendu à Whisper, il invente ou saute le début.
+- Passer aussi le **montage final** dans `horaires` : si Whisper comprend tout malgré la musique, la voix est assez forte.
