@@ -200,8 +200,8 @@ class _JeuChiffreState extends State<JeuChiffre> with SingleTickerProviderStateM
         const SizedBox(height: 10),
         Text(
           _touche
-              ? tr('Une seule réponse : prenez votre temps !')
-              : tr('Faites glisser la réglette : elle accélère vers les bouts pour viser bien plus petit ou bien plus grand.'),
+              ? tr('Une seule réponse : prends ton temps !')
+              : tr('Fais glisser la réglette : elle accélère vers les bouts pour viser bien plus petit ou bien plus grand.'),
           textAlign: TextAlign.center,
           style: police(policeTexte, taille: 13, couleur: p.texteDiscret, hauteur: 1.35),
         ),
@@ -345,7 +345,7 @@ class _JeuChiffreState extends State<JeuChiffre> with SingleTickerProviderStateM
               gras: true),
           const SizedBox(height: 4),
           _LigneValeur(
-              libelle: tr('Vous'),
+              libelle: tr('Toi'),
               valeur: q.ecrire(partie.proposition, langue, auMoins: 2),
               couleur: p.texte),
         ]);
@@ -476,7 +476,7 @@ class _Reglette extends StatelessWidget {
           revele: revele,
           couleurPoints: pointsCouleur,
           p: p,
-          libelleVous: tr('Vous'),
+          libelleVous: tr('Toi'),
           libelleReponse: tr('Réponse'),
           bornes: (ecrireBorne(q, q.borneBasse, langue), ecrireBorne(q, q.borneHaute, langue)),
           bornesCourtes: (ecrireBorne(q, q.borneBasse, langue, court: true), ecrireBorne(q, q.borneHaute, langue, court: true)),
@@ -487,7 +487,7 @@ class _Reglette extends StatelessWidget {
       if (onChange == null) return peinture;
       return Semantics(
         slider: true,
-        label: tr('Votre estimation'),
+        label: tr('Ton estimation'),
         value: q.ecrire(q.arrondir(q.valeurA(position)), langue),
         onIncrease: () => onChange!((position + 0.02).clamp(0.0, 1.0)),
         onDecrease: () => onChange!((position - 0.02).clamp(0.0, 1.0)),

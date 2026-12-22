@@ -14,13 +14,13 @@
   N.monter("");
 
   const FR = {
-    raisons: [["bell", "Rien que vos domaines", "Choisissez Espace, Santé, IA… et recevez une notification le matin ou le soir, pas plus."],
-      ["star", "L’essentiel d’abord", "Chaque avancée notée de 1 à 5 étoiles : triez par importance et ne gardez que ce qui compte."],
-      ["bookmark", "Favoris et lecture hors ligne", "Gardez une fiche pour la relire dans le métro, même sans réseau."],
+    raisons: [["bell", "Rien que tes domaines", "Choisis Espace, Santé, IA… et reçois une notification le matin ou le soir, pas plus."],
+      ["star", "L’essentiel d’abord", "Chaque avancée notée de 1 à 5 étoiles : trie par importance et ne garde que ce qui compte."],
+      ["bookmark", "Favoris et lecture hors ligne", "Garde une fiche pour la relire dans le métro, même sans réseau."],
       ["sparkles", "Votre carnet de vocabulaire", "Les mots difficiles sont expliqués, puis rangés dans un carnet pour réviser."],
-      ["calendar", "Les rendez-vous à ne pas rater", "Lancements, éclipses, votes : l’appli vous prévient le jour J."],
-      ["shield", "Gratuite et sans compte", "Pas d’inscription, pas d’e-mail demandé. Vos réglages restent sur votre téléphone."]],
-    faq: [["Et sur iPhone ?", "L’appli n’existe pas encore sur l’App Store. En attendant, ce site fonctionne très bien sur iPhone : dans Safari, touchez Partager puis « Sur l’écran d’accueil » pour l’ouvrir comme une appli."],
+      ["calendar", "Les rendez-vous à ne pas rater", "Lancements, éclipses, votes : l’appli te prévient le jour J."],
+      ["shield", "Gratuite et sans compte", "Pas d’inscription, pas d’e-mail demandé. Tes réglages restent sur ton téléphone."]],
+    faq: [["Et sur iPhone ?", "L’appli n’existe pas encore sur l’App Store. En attendant, ce site fonctionne très bien sur iPhone : dans Safari, touche Partager puis « Sur l’écran d’accueil » pour l’ouvrir comme une appli."],
       ["Combien ça coûte ?", "Rien. NovaSTEM est gratuite, financée par une petite bannière publicitaire. Aucun compte n’est nécessaire."],
       ["Quelles données sont collectées ?", "Aucune donnée personnelle : seulement des statistiques anonymes (par exemple le nombre de fiches lues). Tout est détaillé dans la <a href=\"confidentialite.html\">politique de confidentialité</a>."],
       ["En quelles langues ?", "Les fiches sont écrites en français et traduites en anglais. L’interface existe en 20 langues."]],

@@ -9,13 +9,13 @@
   const IDEES = ["Mars", "fusion", "Alzheimer", "climat", "batteries", "James Webb", "IA", "vaccin", "dinosaure", "quantique"];
   $("idees").innerHTML = `<section class="carte"><h2>${N.ico("sparkles", 20)}Idées de recherche</h2><div class="puces">${IDEES.map((m) => `<a class="puce" href="recherche.html?q=${encodeURIComponent(m)}">${m}</a>`).join("")}</div></section>
     <section class="carte"><h2>Par domaine</h2>${[...N.FILS.science, ...N.FILS.tech].map((f) => `<a href="domaine.html?d=${f}" style="display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--texte);font-weight:600;font-size:15px">${N.tuile(f, 26, 14)}${N.esc(N.fam(f).nom)}</a>`).join("")}</section>`;
-  if (q.length < 2) { $("res").innerHTML = `<p style="margin:0;color:var(--discret)">Tapez au moins deux lettres pour chercher dans toutes les avancées et dans l’agenda.</p>`; return; }
+  if (q.length < 2) { $("res").innerHTML = `<p style="margin:0;color:var(--discret)">Tape au moins deux lettres pour chercher dans toutes les avancées et dans l’agenda.</p>`; return; }
   document.title = `« ${q} » · Recherche · NovaSTEM`;
   $("res").innerHTML = `<div class="squelette" style="height:140px"></div><div class="squelette" style="height:140px"></div>`;
 
   // Chaque mot doit apparaître dans le titre ou le résumé (accents compris)
   const mots = q.replace(/[(),.*%"\\:]/g, " ").split(/\s+/).filter((m) => m.length > 1).slice(0, 5);
-  if (!mots.length) { $("res").innerHTML = `<p style="margin:0;color:var(--discret)">Essayez avec des lettres ou des chiffres.</p>`; return; }
+  if (!mots.length) { $("res").innerHTML = `<p style="margin:0;color:var(--discret)">Essaie avec des lettres ou des chiffres.</p>`; return; }
   const ou = (cols) => mots.map((m) => `or(${cols.map((c) => `${c}.ilike.*${m}*`).join(",")})`);
   const etA = `(${ou(["title", "summary"]).join(",")})`, etE = `(${ou(["title", "prevu", "pourquoi"]).join(",")})`;
   let av = [], ev = [];
@@ -41,7 +41,7 @@
       ${ong !== "agenda" && l.length > 1 ? `<div class="seg" id="tri"><button type="button" data-t="pertinent" aria-selected="${tri === "pertinent"}">Pertinence</button><button type="button" data-t="recent" aria-selected="${tri === "recent"}">Plus récent</button></div>` : ""}</div>`;
     if ((ong === "tout" || ong === "agenda") && ev.length) h += `<h2 class="jour">À venir</h2>` + ev.map(evLigne).join("") + (ong === "tout" && l.length ? `<h2 class="jour">Avancées</h2>` : "");
     h += l.map((a) => N.rangee(a, surligne)).join("");
-    if (!av.length && !ev.length) h = `<div class="vide">${N.ico("search", 22)}<span>Aucun résultat pour « ${N.esc(q)} ». Essayez un mot plus court ou plus général, ou une idée ci-contre.</span></div>`;
+    if (!av.length && !ev.length) h = `<div class="vide">${N.ico("search", 22)}<span>Aucun résultat pour « ${N.esc(q)} ». Essaie un mot plus court ou plus général, ou une idée ci-contre.</span></div>`;
     $("res").innerHTML = h;
   }
   $("onglets").addEventListener("click", (e) => { const b = e.target.closest("[data-o]"); if (b) { ong = b.dataset.o; rendu(); } });

@@ -154,7 +154,7 @@ class _OngletChiffre extends StatelessWidget {
     final p = palette(context);
     final q = jeux.chiffreDuJour;
     if (q == null) {
-      return ListView(padding: _bordsOnglet, children: [PasDeQuestion(tr('Pas de défi aujourd’hui. Revenez demain !'))]);
+      return ListView(padding: _bordsOnglet, children: [PasDeQuestion(tr('Pas de défi aujourd’hui. Reviens demain !'))]);
     }
     final partie = jeux.partieDuJour;
     final maintenant = jeux.maintenant();
@@ -203,7 +203,7 @@ String texteResultat(int numero, int points) {
   final carre = points >= 80 ? '🟩' : (points >= 50 ? '🟨' : '🟧');
   return '${tr('NovaSTEM · Le Juste Chiffre n° {n}', n: numero)}\n'
       '🎯 $points/100  ${carre * pleins}${'⬜' * (5 - pleins)}\n'
-      '${tr('Et vous, vous diriez combien ?')}\n$lienWeb';
+      '${tr('Et toi, tu dirais combien ?')}\n$lienWeb';
 }
 
 class _OngletQuiz extends StatelessWidget {
@@ -219,7 +219,7 @@ class _OngletQuiz extends StatelessWidget {
     final maintenant = jeux.maintenant();
     if (q == null) {
       return ListView(
-          padding: _bordsOnglet, children: [PasDeQuestion(tr('Pas de question pour cette date. Revenez demain !'))]);
+          padding: _bordsOnglet, children: [PasDeQuestion(tr('Pas de question pour cette date. Reviens demain !'))]);
     }
     final r = jeux.reponseDuJour;
     final s = jeux.statsQuiz;

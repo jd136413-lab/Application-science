@@ -151,6 +151,7 @@ CIEL_SIMPLE = {'Étoile': 'étoile', 'Galaxie': 'galaxie', 'Exoplanète': 'plan�
                'Amas de galaxies': 'amas de galaxies', 'Satellite artificiel': 'satellite artificiel', 'Sonde spatiale': 'sonde spatiale', 'Lune': 'lune', 'Sursaut gamma': 'sursaut gamma',
                'Naine brune': 'naine brune', 'Trou noir': 'trou noir', 'Télescope spatial': 'télescope spatial', 'Station spatiale': 'station spatiale', 'Astérisme': 'groupe d’étoiles',
                'Constellation': 'constellation', 'Anneau': 'anneau', 'Planète naine': 'planète naine', 'Rover': 'rover'}
+LUNES = {'saturn': 'lune de Saturne', 'jupiter': 'lune de Jupiter', 'uranus': 'lune d’Uranus', 'neptune': 'lune de Neptune'}
 
 
 def description_ciel(c):
@@ -159,7 +160,7 @@ def description_ciel(c):
     base = None
     for m, f in CIEL_ANGLAIS:
         x = re.search(m, de, re.I)
-        if x: base = f or 'lune de ' + x.group(1).capitalize(); break
+        if x: base = f or LUNES[x.group(1).lower()]; break
     base = base or CIEL_SIMPLE.get(c.get('t'))
     if not base: return None
     lat = _LATIN.search(de.split('constellation', 1)[1]) if 'constellation' in de else None
@@ -357,6 +358,8 @@ def etape_publier(entree, sortie, publie):
         if 't' not in c.get('_fixe', ()): c['t'] = type_ciel(c.get('t'), c.get('d'), c.get('de'))
         if not c.get('d'): c['d'] = description_ciel(c)
         c['d'] = (c.get('d') or '').replace('asteroïde', 'astéroïde').replace('atéroïde', 'astéroïde') or None
+        if c.get('t') == 'Lune' and c['d']:  # un seul mot : « lune de Jupiter », pas « satellite naturel de Jupiter »
+            c['d'] = re.sub(r"^satellite (?:naturel )?(?=d[e'’])", 'lune ', c['d'])
         if not c.get('fr') and re.search(r' meteorite$', c.get('en') or '', re.I): c['fr'] = 'Météorite ' + c['en'][:-10]
     for c in C + D:
         if c.get('p') and francais.get(c['p']) and 'p' not in c.get('_fixe', ()): c['p'] = francais[c['p']]

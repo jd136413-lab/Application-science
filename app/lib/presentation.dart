@@ -89,7 +89,7 @@ class EcranPresentation extends StatelessWidget {
                         Text(tr('Le monde avance.'),
                             style: police(policeTitres,
                                 taille: 42, graisse: FontWeight.w800, couleur: Colors.white, hauteur: 1.02)),
-                        Text(tr('Suivez-le.'),
+                        Text(tr('Suis-le.'),
                             style: police(policeTitres,
                                 taille: 42, graisse: FontWeight.w800, couleur: couleurEtoiles, hauteur: 1.02)),
                         const SizedBox(height: 16),

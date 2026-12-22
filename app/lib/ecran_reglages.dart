@@ -322,7 +322,7 @@ class EcranLangue extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
               child: Text(
                   traductionArticlesPossible
-                      ? tr('Les articles sont traduits directement sur votre téléphone. La première fois, la langue est téléchargée (environ 30 Mo), puis tout fonctionne sans réseau.')
+                      ? tr('Les articles sont traduits directement sur ton téléphone. La première fois, la langue est téléchargée (environ 30 Mo), puis tout fonctionne sans réseau.')
                       : tr('Sur la version web, les articles restent en français.'),
                   style: police(policeTexte, taille: 14, couleur: p.texteDiscret, hauteur: 1.45)),
             ),
@@ -395,7 +395,7 @@ class _EcranPaysState extends State<EcranPays> {
           body: ListView(children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 4, 20, 10),
-              child: Text(tr('Sert à vous dire si une éclipse ou une pluie d’étoiles filantes est visible chez vous. Les heures suivent toujours l’horloge du téléphone.'),
+              child: Text(tr('Sert à te dire si une éclipse ou une pluie d’étoiles filantes est visible chez toi. Les heures suivent toujours l’horloge du téléphone.'),
                   style: police(policeTexte, taille: 14, couleur: p.texteDiscret, hauteur: 1.45)),
             ),
             Padding(
@@ -501,14 +501,14 @@ class _BlocAnnoncesState extends State<_BlocAnnonces> {
     final ok = await acheterSansPub();
     if (!ok && mounted) {
       ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(tr('Achat indisponible pour le moment. Réessayez plus tard.'))));
+          .showSnackBar(SnackBar(content: Text(tr('Achat indisponible pour le moment. Réessaie plus tard.'))));
     }
   }
 
   Future<void> _restaurer() async {
     await restaurerAchats();
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr('Recherche de vos achats…'))));
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr('Recherche de tes achats…'))));
   }
 
   @override
@@ -543,7 +543,7 @@ class _BlocAnnoncesState extends State<_BlocAnnonces> {
       builder: (context, _) {
         final enfants = <Widget>[];
         if (etat.sansPubAchete) {
-          enfants.add(ligne(tr('Annonces retirées'), tr('Merci pour votre soutien !'), icone: Icons.favorite_rounded));
+          enfants.add(ligne(tr('Annonces retirées'), tr('Merci pour ton soutien !'), icone: Icons.favorite_rounded));
           // Téléphone de Maxime (« hors statistiques ») seulement : revenir aux pubs de test
           // après un achat d'essai. Pour racheter, rembourser d'abord la commande dans la Play Console.
           if (etat.statsExclues) {
@@ -558,7 +558,7 @@ class _BlocAnnoncesState extends State<_BlocAnnonces> {
           }
         } else if (etat.fondateur && !etat.statsExclues) {
           enfants.add(ligne(tr('Membre fondateur'),
-              tr('Vous utilisiez NovaSTEM avant l’arrivée des annonces : vous n’en verrez jamais. Merci !'),
+              tr('Tu utilisais NovaSTEM avant l’arrivée des annonces : tu n’en verras jamais. Merci !'),
               icone: Icons.workspace_premium_rounded));
         } else {
           final prix = prixSansPub.value;

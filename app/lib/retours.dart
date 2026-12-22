@@ -60,7 +60,7 @@ Future<void> _envoyer(BuildContext context, String sujet, String corps) async {
   } catch (_) {}
   if (!ok && context.mounted) {
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('${tr('Aucune application e-mail trouvée. Écrivez-nous à :')} $adresseRetours')),
+      SnackBar(content: Text('${tr('Aucune application e-mail trouvée. Écris-nous à :')} $adresseRetours')),
     );
   }
 }
@@ -118,7 +118,7 @@ Future<String?> choisirMotif(BuildContext context, String question, List<(String
                 ),
               ),
             const SizedBox(height: 6),
-            Text(tr('Votre application e-mail s’ouvre avec un message déjà rempli : il ne reste qu’à l’envoyer.'),
+            Text(tr('Ton application e-mail s’ouvre avec un message déjà rempli : il ne reste qu’à l’envoyer.'),
                 style: police(policeTexte, taille: 12, couleur: p.texteDiscret, hauteur: 1.4)),
           ]),
         ),
@@ -132,7 +132,7 @@ Future<void> signalerErreur(BuildContext context, Avancee a) async {
   final motif = await choisirMotif(context, 'Qu’est-ce qui ne va pas avec cette avancée ?', motifsSignalement);
   if (motif == null || !context.mounted) return;
   stat('signalement', a: a, valeur: motif);
-  final corps = '${tr('Votre remarque (facultatif) :')}\n\n\n\n'
+  final corps = '${tr('Ta remarque (facultatif) :')}\n\n\n\n'
       '———\n'
       'Motif : $motif\n'
       'Avancée : ${a.titre}\n'
@@ -161,7 +161,7 @@ Future<void> signalerErreurEvenement(BuildContext context,
   final motif = await choisirMotif(context, 'Qu’est-ce qui ne va pas avec cet événement ?', motifsSignalementEvenement);
   if (motif == null || !context.mounted) return;
   stat('signalement', valeur: 'À venir · $motif');
-  final corps = '${tr('Votre remarque (facultatif) :')}\n\n\n\n'
+  final corps = '${tr('Ta remarque (facultatif) :')}\n\n\n\n'
       '———\n'
       'Motif : $motif\n'
       'Événement À venir : $titre ($date)\n'

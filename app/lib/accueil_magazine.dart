@@ -292,7 +292,7 @@ class _EcranMagazineState extends State<EcranMagazine> {
           Icon(Icons.check_circle_rounded, color: const Color(0xFF12A37F), size: 20),
           const SizedBox(width: 8),
           Expanded(
-              child: Text(tr('Vous êtes à jour'),
+              child: Text(tr('Tu es à jour'),
                   style: police(policeTexte, taille: 15, graisse: FontWeight.w600, couleur: p.texteDiscret))),
         ])
       else
@@ -365,7 +365,7 @@ class _EcranMagazineState extends State<EcranMagazine> {
     if (suivis.isEmpty) {
       return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         _TitreRubrique(titre: tr('Mes domaines suivis')),
-        Text(tr('Touchez « Suivre » sur la page d’un domaine pour le retrouver ici.'),
+        Text(tr('Touche « Suivre » sur la page d’un domaine pour le retrouver ici.'),
             style: police(policeTexte, taille: 14, couleur: p.texteDiscret, hauteur: 1.4)),
       ]);
     }
@@ -1127,7 +1127,7 @@ class EcranNouveautesMag extends StatelessWidget {
             ],
             liste: l,
             // Pendant le téléchargement : « Mise à jour… » plutôt que « Vous êtes à jour »
-            vide: filsAvancees.enCours.contains(fil) ? tr('Mise à jour…') : tr('Vous êtes à jour'),
+            vide: filsAvancees.enCours.contains(fil) ? tr('Mise à jour…') : tr('Tu es à jour'),
           );
         },
       );
@@ -1159,7 +1159,7 @@ class EcranNotifiees extends StatelessWidget {
                     style: police(policeTexte, taille: 13, couleur: p.texteDiscret)),
             ],
             liste: l,
-            vide: filsAvancees.enCours.contains(fil) ? tr('Mise à jour…') : tr('Vous êtes à jour'),
+            vide: filsAvancees.enCours.contains(fil) ? tr('Mise à jour…') : tr('Tu es à jour'),
           );
         },
       );
@@ -1480,7 +1480,7 @@ class EcranAnneeMag extends StatelessWidget {
 
 const Map<String, (String, String)> _nomsRubriques = {
   'une': ('À la une', 'La plus grande avancée du jour'),
-  'nouveau': ('À découvrir', 'Les nouveautés des domaines que vous ne suivez pas'),   // ex-« Nouveau pour vous » (25/11)
+  'nouveau': ('À découvrir', 'Les nouveautés des domaines que tu ne suis pas'),   // ex-« Nouveau pour vous » (25/11)
   'top': ('Le top de la semaine', 'Les 3 plus importantes'),
   'domaines': ('Ce mois-ci par domaine', 'Les tuiles de couleur'),
   'suivis': ('Mes domaines suivis', 'Une rubrique par domaine suivi'),

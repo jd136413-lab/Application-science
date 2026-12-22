@@ -203,12 +203,12 @@ const List<(int, int)> heuresArriveeParis = [(8, 30), (18, 30)];
 
 // Fenêtre affichée quand on appuie sur le bouton retour du téléphone dans le fil
 const String texteQuitterTitre = 'Quitter NovaSTEM ?';
-const String texteQuitterMessage = 'Voulez-vous vraiment quitter l’application ?';
+const String texteQuitterMessage = 'Veux-tu vraiment quitter l’application ?';
 const String texteAnnuler = 'Annuler';
 const String texteQuitter = 'Quitter';
 const String texteVideDetail = 'L’agent n’a encore rien publié dans ce fil.';
 const String texteErreur = 'Pas de connexion';
-const String texteErreurDetail = 'Impossible de charger les avancées. Vérifiez votre connexion, puis réessayez.';
+const String texteErreurDetail = 'Impossible de charger les avancées. Vérifie ta connexion, puis réessaie.';
 const String texteReessayer = 'Réessayer';
 
 // Onglets du fil : « Nouveautés » (jours = 0 : avancées marquées NOUVEAU),
@@ -242,14 +242,14 @@ const Duration dureeNouveaute = Duration(days: 3);
 const String texteTriRecent = 'Plus récent';
 const String texteTriImportant = 'Plus important';
 const String texteFiltres = 'Filtres';
-const String texteNouveautesVide = 'Vous êtes à jour';
+const String texteNouveautesVide = 'Tu es à jour';
 const String texteNouveautesVideDetail =
-    'Vous avez vu toutes les nouveautés. Les prochaines avancées arrivent bientôt.';
+    'Tu as vu toutes les nouveautés. Les prochaines avancées arrivent bientôt.';
 const String texteVoirSemaine = 'Voir cette semaine';
 
 // Premier lancement
-const String texteBienvenueTitre = 'Qu’est-ce qui vous passionne ?';
-const String texteBienvenueDetail = 'Choisissez vos domaines. Vous pourrez les changer à tout moment.';
+const String texteBienvenueTitre = 'Qu’est-ce qui te passionne ?';
+const String texteBienvenueDetail = 'Choisis tes domaines. Tu pourras les changer à tout moment.';
 
 // Barre du bas
 const String texteOngletActualites = 'Actualités';
@@ -268,7 +268,7 @@ const String lienConfidentialiteEn = 'https://jd136413-lab.github.io/Application
 const String lienContact = 'https://jd136413-lab.github.io/Application-science/contact.html';
 /// Numéro de version (1.0.<numéro de compilation>), fourni à la compilation.
 const String versionApp = String.fromEnvironment('VERSION', defaultValue: '1.0');
-const String texteVersion = 'NovaSTEM 1.0 · sans compte, vos choix restent sur ce téléphone';
+const String texteVersion = 'NovaSTEM 1.0 · sans compte, tes choix restent sur ce téléphone';
 
 // --------------------------- MISE EN PAGE ------------------------------
 const double tailleTitreCarte = 19;   // taille des titres dans les cartes

@@ -261,7 +261,7 @@ ko 연결 없음
 id Tidak ada koneksi
 vi Không có kết nối
 
-@ Impossible de charger les avancées. Vérifiez votre connexion, puis réessayez.
+@ Impossible de charger les avancées. Vérifie ta connexion, puis réessaie.
 en Couldn’t load the advances. Check your connection, then try again.
 es No se pudieron cargar los avances. Comprueba tu conexión e inténtalo de nuevo.
 pt Não foi possível carregar os avanços. Verifique a sua ligação e tente novamente.
@@ -269,8 +269,8 @@ de Die Fortschritte konnten nicht geladen werden. Prüfe deine Verbindung und ve
 it Impossibile caricare i progressi. Controlla la connessione e riprova.
 nl Kan de doorbraken niet laden. Controleer je verbinding en probeer het opnieuw.
 pl Nie udało się wczytać. Sprawdź połączenie i spróbuj ponownie.
-ru Не удалось загрузить материалы. Проверьте соединение и повторите попытку.
-uk Не вдалося завантажити матеріали. Перевірте з’єднання та спробуйте ще раз.
+ru Не удалось загрузить материалы. Проверь соединение и повтори попытку.
+uk Не вдалося завантажити матеріали. Перевір з’єднання та спробуй ще раз.
 tr Gelişmeler yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.
 ar تعذّر تحميل التطورات. تحقّق من اتصالك ثم حاول مجددًا.
 hi प्रगति लोड नहीं हो सकी। अपना कनेक्शन जाँचें और फिर से कोशिश करें।
@@ -513,7 +513,7 @@ ko 이번 주 보기
 id Lihat minggu ini
 vi Xem tuần này
 
-@ Qu’est-ce qui vous passionne ?
+@ Qu’est-ce qui te passionne ?
 en What are you passionate about?
 es ¿Qué te apasiona?
 pt O que o apaixona?
@@ -521,9 +521,9 @@ de Wofür begeisterst du dich?
 it Che cosa ti appassiona?
 nl Waar ben je gek op?
 pl Co cię pasjonuje?
-ru Что вас увлекает?
-uk Що вас захоплює?
-tr Neye tutkunsunuz?
+ru Что тебя увлекает?
+uk Що тебе захоплює?
+tr Neye tutkunsun?
 ar ما الذي يشغفك؟
 hi आपको किसमें रुचि है?
 bn আপনার আগ্রহ কিসে?
@@ -534,7 +534,7 @@ ko 어떤 분야에 관심 있나요?
 id Apa yang Anda minati?
 vi Bạn đam mê điều gì?
 
-@ Choisissez vos domaines. Vous pourrez les changer à tout moment.
+@ Choisis tes domaines. Tu pourras les changer à tout moment.
 en Pick your topics. You can change them at any time.
 es Elige tus temas. Podrás cambiarlos en cualquier momento.
 pt Escolha os seus temas. Pode alterá-los a qualquer momento.
@@ -542,9 +542,9 @@ de Wähle deine Themen. Du kannst sie jederzeit ändern.
 it Scegli i tuoi ambiti. Potrai cambiarli in qualsiasi momento.
 nl Kies je onderwerpen. Je kunt ze altijd wijzigen.
 pl Wybierz dziedziny. Możesz je zmienić w każdej chwili.
-ru Выберите темы. Их можно изменить в любой момент.
-uk Оберіть теми. Їх можна змінити будь-коли.
-tr Alanlarınızı seçin. İstediğiniz zaman değiştirebilirsiniz.
+ru Выбери темы. Их можно изменить в любой момент.
+uk Обери теми. Їх можна змінити будь-коли.
+tr Alanlarını seç. İstediğin zaman değiştirebilirsin.
 ar اختر مجالاتك. يمكنك تغييرها في أي وقت.
 hi अपने विषय चुनें। आप इन्हें कभी भी बदल सकते हैं।
 bn আপনার বিষয়গুলো বেছে নিন। যেকোনো সময় বদলাতে পারবেন।
@@ -639,7 +639,7 @@ ko 소식은 공신력 있는 과학·기술 출처에서 가져오며, 인공�
 id Kemajuan berasal dari sumber sains dan teknologi tepercaya. Dipilih dan diringkas oleh kecerdasan buatan; artikel sumber yang berlaku.
 vi Các tiến bộ được lấy từ những nguồn khoa học và công nghệ uy tín, được trí tuệ nhân tạo chọn lọc và tóm tắt; bài viết gốc là căn cứ.
 
-@ NovaSTEM 1.0 · sans compte, vos choix restent sur ce téléphone
+@ NovaSTEM 1.0 · sans compte, tes choix restent sur ce téléphone
 en NovaSTEM 1.0 · no account, your choices stay on this phone
 es NovaSTEM 1.0 · sin cuenta, tus preferencias se quedan en este teléfono
 pt NovaSTEM 1.0 · sem conta, as suas escolhas ficam neste telemóvel
@@ -647,9 +647,9 @@ de NovaSTEM 1.0 · ohne Konto, deine Auswahl bleibt auf diesem Telefon
 it NovaSTEM 1.0 · nessun account, le tue scelte restano su questo telefono
 nl NovaSTEM 1.0 · geen account, je keuzes blijven op deze telefoon
 pl NovaSTEM 1.0 · bez konta, twoje wybory zostają na tym telefonie
-ru NovaSTEM 1.0 · без аккаунта, ваши настройки хранятся на этом телефоне
-uk NovaSTEM 1.0 · без облікового запису, ваші налаштування зберігаються на цьому телефоні
-tr NovaSTEM 1.0 · hesap yok, tercihleriniz bu telefonda kalır
+ru NovaSTEM 1.0 · без аккаунта, твои настройки хранятся на этом телефоне
+uk NovaSTEM 1.0 · без облікового запису, твої налаштування зберігаються на цьому телефоні
+tr NovaSTEM 1.0 · hesap yok, tercihlerin bu telefonda kalır
 ar NovaSTEM 1.0 · بلا حساب، تبقى اختياراتك على هذا الهاتف
 hi NovaSTEM 1.0 · कोई खाता नहीं, आपकी पसंद इसी फ़ोन पर रहती है
 bn NovaSTEM 1.0 · কোনো অ্যাকাউন্ট নেই, আপনার পছন্দ এই ফোনেই থাকে
@@ -1164,7 +1164,7 @@ ko 자동(휴대폰 언어)
 id Otomatis (bahasa ponsel)
 vi Tự động (ngôn ngữ điện thoại)
 
-@ Les articles sont traduits directement sur votre téléphone. La première fois, la langue est téléchargée (environ 30 Mo), puis tout fonctionne sans réseau.
+@ Les articles sont traduits directement sur ton téléphone. La première fois, la langue est téléchargée (environ 30 Mo), puis tout fonctionne sans réseau.
 en Articles are translated right on your phone. The first time, the language is downloaded (about 30 MB); after that, it works offline.
 es Los artículos se traducen directamente en tu teléfono. La primera vez se descarga el idioma (unos 30 MB) y después funciona sin conexión.
 pt Os artigos são traduzidos diretamente no seu telemóvel. Da primeira vez, o idioma é transferido (cerca de 30 MB) e depois funciona sem rede.
@@ -1374,7 +1374,7 @@ ko 아직 즐겨찾기가 없어요
 id Belum ada favorit
 vi Chưa có mục yêu thích
 
-@ Touchez le marque-page sur une avancée pour la retrouver ici, même sans réseau.
+@ Touche le marque-page sur une avancée pour la retrouver ici, même sans réseau.
 en Tap the bookmark on an advance to find it here, even offline.
 es Toca el marcador de un avance para encontrarlo aquí, incluso sin conexión.
 pt Toque no marcador de um avanço para o encontrar aqui, mesmo sem rede.
@@ -1382,8 +1382,8 @@ de Tippe bei einem Fortschritt auf das Lesezeichen, um ihn hier wiederzufinden �
 it Tocca il segnalibro su un progresso per ritrovarlo qui, anche offline.
 nl Tik op de bladwijzer bij een doorbraak om die hier terug te vinden, ook offline.
 pl Dotknij zakładki przy wpisie, aby znaleźć go tutaj, nawet bez internetu.
-ru Нажмите на закладку, чтобы найти материал здесь даже без сети.
-uk Торкніться закладки, щоб знайти матеріал тут навіть без мережі.
+ru Нажми на закладку, чтобы найти материал здесь даже без сети.
+uk Торкнися закладки, щоб знайти матеріал тут навіть без мережі.
 tr Bir gelişmeyi burada, çevrimdışıyken bile bulmak için yer imine dokunun.
 ar اضغط على علامة الحفظ في أي تطور لتجده هنا، حتى دون اتصال.
 hi किसी प्रगति पर बुकमार्क दबाएँ, ताकि वह यहाँ मिले — बिना इंटरनेट के भी।
@@ -2237,15 +2237,15 @@ ko 알림이 꺼져 있습니다. 소식은 계속 뉴스 탭에서 볼 수 있�
 id Notifikasi dimatikan. Kemajuan tetap bisa dilihat di tab Berita.
 vi Thông báo đang tắt. Bạn vẫn xem được các tiến bộ trong thẻ Tin tức.
 
-@ Autorisez les notifications de NovaSTEM dans les réglages du téléphone.
+@ Autorise les notifications de NovaSTEM dans les réglages du téléphone.
 en Allow NovaSTEM notifications in your phone settings.
 es Permite las notificaciones de NovaSTEM en los ajustes del teléfono.
 pt Permita as notificações do NovaSTEM nas definições do telemóvel.
-de Erlauben Sie NovaSTEM-Benachrichtigungen in den Einstellungen des Telefons.
+de Erlaube NovaSTEM-Benachrichtigungen in den Einstellungen des Telefons.
 it Consenti le notifiche di NovaSTEM nelle impostazioni del telefono.
 nl Sta meldingen van NovaSTEM toe in de instellingen van je telefoon.
 pl Zezwól na powiadomienia NovaSTEM w ustawieniach telefonu.
-ru Разрешите уведомления NovaSTEM в настройках телефона.
+ru Разреши уведомления NovaSTEM в настройках телефона.
 uk Дозвольте сповіщення NovaSTEM у налаштуваннях телефона.
 tr Telefon ayarlarından NovaSTEM bildirimlerine izin verin.
 ar اسمح بإشعارات NovaSTEM من إعدادات الهاتف.
@@ -2489,17 +2489,17 @@ ko NovaSTEM을 종료할까요?
 id Keluar dari NovaSTEM?
 vi Thoát NovaSTEM?
 
-@ Voulez-vous vraiment quitter l’application ?
+@ Veux-tu vraiment quitter l’application ?
 en Do you really want to quit the app?
 es ¿Seguro que quieres salir de la aplicación?
 pt Tem certeza de que deseja sair do aplicativo?
-de Möchten Sie die App wirklich beenden?
+de Möchtest du die App wirklich beenden?
 it Vuoi davvero uscire dall’app?
 nl Wil je de app echt afsluiten?
 pl Czy na pewno chcesz zamknąć aplikację?
-ru Вы действительно хотите выйти из приложения?
-uk Ви справді хочете вийти із застосунку?
-tr Uygulamadan çıkmak istediğinize emin misiniz?
+ru Точно выйти из приложения?
+uk Точно вийти із застосунку?
+tr Uygulamadan çıkmak istediğine emin misin?
 ar هل تريد حقًا الخروج من التطبيق؟
 hi क्या आप सच में ऐप से बाहर निकलना चाहते हैं?
 bn আপনি কি সত্যিই অ্যাপ থেকে বের হতে চান?
@@ -2803,17 +2803,17 @@ ko 설정 완료: {a}와 {b}쯤 “{f}” 알림을 받습니다.
 id Beres: Anda akan menerima “{f}” sekitar pukul {a} dan {b}.
 vi Đã xong: bạn sẽ nhận “{f}” vào khoảng {a} và {b}.
 
-@ C’est noté : vous serez prévenu vers {a} et {b}.
+@ C’est noté : tu seras prévenu vers {a} et {b}.
 en Done: you’ll be notified around {a} and {b}.
 es Hecho: recibirás avisos hacia las {a} y las {b}.
 pt Pronto: você será avisado por volta de {a} e {b}.
-de Erledigt: Sie werden gegen {a} und {b} benachrichtigt.
+de Erledigt: Du wirst gegen {a} und {b} benachrichtigt.
 it Fatto: riceverai avvisi verso le {a} e le {b}.
 nl Genoteerd: je krijgt een melding rond {a} en {b}.
 pl Gotowe: powiadomienia przyjdą około {a} i {b}.
 ru Готово: уведомления будут приходить около {a} и {b}.
 uk Готово: сповіщення надходитимуть близько {a} і {b}.
-tr Tamam: yaklaşık {a} ve {b} saatlerinde bildirim alacaksınız.
+tr Tamam: yaklaşık {a} ve {b} saatlerinde bildirim alacaksın.
 ar تم: ستصلك الإشعارات نحو {a} و{b}.
 hi हो गया: आपको लगभग {a} और {b} बजे सूचना मिलेगी।
 bn হয়ে গেছে: প্রায় {a} ও {b}-এ আপনাকে জানানো হবে।
@@ -3570,7 +3570,7 @@ it Solo le svolte eccezionali. Molto raro, ma imperdibile.
 nl Alleen uitzonderlijke doorbraken. Heel zeldzaam, maar niet te missen.
 pl Tylko wyjątkowe przełomy. Bardzo rzadko, ale nie do przegapienia.
 ru Только исключительные прорывы. Очень редко, но пропустить нельзя.
-uk Лише виняткові прориви. Дуже рідко, але не пропустіть.
+uk Лише виняткові прориви. Дуже рідко, але не пропусти.
 tr Yalnızca olağanüstü atılımlar. Çok nadir ama kaçırılmaz.
 ar الاختراقات الاستثنائية فقط. نادرة جدًا، لكن لا تُفوَّت.
 hi सिर्फ़ असाधारण क्रांतिकारी खोजें। बहुत दुर्लभ, पर छोड़ने लायक नहीं।
@@ -3687,17 +3687,17 @@ ko 이 설정으로는
 id Dengan pengaturan ini
 vi Với cài đặt này
 
-@ Aucune famille gardée : vous ne recevrez aucune notification.
+@ Aucune famille gardée : tu ne recevras aucune notification.
 en No topic kept: you won’t get any notifications.
 es Ningún tema activado: no recibirás notificaciones.
 pt Nenhum tema ativo: não receberá notificações.
-de Kein Bereich aktiv: Sie erhalten keine Benachrichtigungen.
+de Kein Bereich aktiv: Du erhältst keine Benachrichtigungen.
 it Nessun argomento attivo: non riceverai notifiche.
 nl Geen onderwerp aan: je krijgt geen meldingen.
 pl Żadna dziedzina nie jest włączona: nie dostaniesz powiadomień.
 ru Ни одна тема не включена: уведомлений не будет.
 uk Жодну тему не ввімкнено: сповіщень не буде.
-tr Açık konu yok: hiç bildirim almayacaksınız.
+tr Açık konu yok: hiç bildirim almayacaksın.
 ar لا يوجد موضوع مفعّل: لن تصلك أي إشعارات.
 hi कोई विषय चालू नहीं: आपको कोई सूचना नहीं मिलेगी।
 bn কোনো বিষয় চালু নেই: আপনি কোনো বিজ্ঞপ্তি পাবেন না।
@@ -4361,17 +4361,17 @@ ko 아직 단어가 없습니다
 id Belum ada kata
 vi Chưa có từ nào
 
-@ Les mots à connaître des avancées que vous ouvrez apparaîtront ici.
+@ Les mots à connaître des avancées que tu ouvres apparaîtront ici.
 en The words to know from the advances you open will appear here.
 es Las palabras clave de los avances que abras aparecerán aquí.
 pt As palavras a conhecer dos avanços que abrir aparecerão aqui.
-de Die wichtigen Wörter der Fortschritte, die Sie öffnen, erscheinen hier.
+de Die wichtigen Wörter der Fortschritte, die du öffnest, erscheinen hier.
 it Le parole da sapere dei progressi che apri appariranno qui.
 nl De woorden om te kennen uit de vooruitgang die je opent, verschijnen hier.
 pl Tu pojawią się słowa do zapamiętania z postępów, które otworzysz.
-ru Здесь появятся слова из достижений, которые вы откроете.
-uk Тут з’являться слова з досягнень, які ви відкриєте.
-tr Açtığınız gelişmelerdeki bilinmesi gereken kelimeler burada görünecek.
+ru Здесь появятся слова из достижений, которые ты откроешь.
+uk Тут з’являться слова з досягнень, які ти відкриєш.
+tr Açtığın gelişmelerdeki bilinmesi gereken kelimeler burada görünecek.
 ar ستظهر هنا الكلمات المهمة من التقدّمات التي تفتحها.
 hi आप जो प्रगतियाँ खोलेंगे, उनके जानने लायक शब्द यहाँ दिखेंगे।
 bn আপনি যে অগ্রগতিগুলো খুলবেন, সেগুলোর জানার মতো শব্দ এখানে দেখা যাবে।
@@ -4445,17 +4445,17 @@ ko 알고 있었어요
 id Saya tahu
 vi Tôi biết rồi
 
-@ Tous vos mots sont connus. Bravo !
+@ Tous tes mots sont connus. Bravo !
 en You know all your words. Well done!
 es Ya conoces todas tus palabras. ¡Bravo!
 pt Já conhece todas as palavras. Parabéns!
-de Sie kennen alle Ihre Wörter. Bravo!
+de Du kennst alle deine Wörter. Bravo!
 it Conosci tutte le tue parole. Bravo!
 nl Je kent al je woorden. Goed gedaan!
 pl Znasz już wszystkie słowa. Brawo!
-ru Вы знаете все свои слова. Браво!
-uk Ви знаєте всі свої слова. Браво!
-tr Tüm kelimelerinizi biliyorsunuz. Tebrikler!
+ru Ты знаешь все свои слова. Браво!
+uk Ти знаєш усі свої слова. Браво!
+tr Tüm kelimelerini biliyorsun. Tebrikler!
 ar أنت تعرف كل كلماتك. أحسنت!
 hi आप अपने सभी शब्द जानते हैं। शाबाश!
 bn আপনি সব শব্দ জানেন। দারুণ!
@@ -4529,11 +4529,11 @@ ko 정의
 id Definisi
 vi Định nghĩa
 
-@ Touchez la carte pour voir la définition
+@ Touche la carte pour voir la définition
 en Tap the card to see the definition
 es Toca la tarjeta para ver la definición
 pt Toque no cartão para ver a definição
-de Tippen Sie auf die Karte, um die Definition zu sehen
+de Tippe auf die Karte, um die Definition zu sehen
 it Tocca la carta per vedere la definizione
 nl Tik op de kaart om de definitie te zien
 pl Dotknij karty, aby zobaczyć definicję
@@ -4740,15 +4740,15 @@ ko 세상은 나아갑니다.
 id Dunia terus bergerak.
 vi Thế giới đang tiến lên.
 
-@ Suivez-le.
+@ Suis-le.
 en Keep up.
 es Síguelo.
 pt Acompanhe.
-de Bleiben Sie dran.
+de Bleib dran.
 it Seguilo.
 nl Volg het.
 pl Bądź na bieżąco.
-ru Следите за ним.
+ru Следи за ним.
 uk Стежте за ним.
 tr Takip edin.
 ar تابِعه.
@@ -5393,11 +5393,11 @@ ko 기사나 사진이 열리지 않음
 id Artikel atau foto tidak bisa dibuka
 vi Không mở được bài viết hoặc ảnh
 
-@ Votre application e-mail s’ouvre avec un message déjà rempli : il ne reste qu’à l’envoyer.
+@ Ton application e-mail s’ouvre avec un message déjà rempli : il ne reste qu’à l’envoyer.
 en Your email app opens with a pre-filled message: just send it.
 es Tu aplicación de correo se abre con un mensaje ya rellenado: solo tienes que enviarlo.
 pt Seu app de e-mail abre com uma mensagem já preenchida: é só enviar.
-de Ihre E-Mail-App öffnet sich mit einer fertigen Nachricht: Sie müssen sie nur noch senden.
+de Deine E-Mail-App öffnet sich mit einer fertigen Nachricht: Du musst sie nur noch senden.
 it La tua app e-mail si apre con un messaggio già compilato: basta inviarlo.
 nl Je e-mailapp opent met een ingevuld bericht: je hoeft het alleen te versturen.
 pl Aplikacja pocztowa otworzy się z gotową wiadomością: wystarczy ją wysłać.
@@ -5414,17 +5414,17 @@ ko 메일 앱이 미리 작성된 메시지로 열립니다. 보내기만 하면
 id Aplikasi email Anda terbuka dengan pesan yang sudah terisi: tinggal kirim.
 vi Ứng dụng email sẽ mở với thư đã điền sẵn: bạn chỉ cần gửi.
 
-@ Votre remarque (facultatif) :
+@ Ta remarque (facultatif) :
 en Your comment (optional):
 es Tu comentario (opcional):
 pt Seu comentário (opcional):
-de Ihre Anmerkung (optional):
+de Deine Anmerkung (optional):
 it La tua osservazione (facoltativa):
 nl Je opmerking (optioneel):
 pl Twoja uwaga (opcjonalnie):
-ru Ваш комментарий (необязательно):
-uk Ваш коментар (необов’язково):
-tr Yorumunuz (isteğe bağlı):
+ru Твой комментарий (необязательно):
+uk Твій коментар (необов’язково):
+tr Yorumun (isteğe bağlı):
 ar ملاحظتك (اختياري):
 hi आपकी टिप्पणी (वैकल्पिक):
 bn আপনার মন্তব্য (ঐচ্ছিক):
@@ -5435,16 +5435,16 @@ ko 의견 (선택):
 id Catatan Anda (opsional):
 vi Nhận xét của bạn (không bắt buộc):
 
-@ Aucune application e-mail trouvée. Écrivez-nous à :
+@ Aucune application e-mail trouvée. Écris-nous à :
 en No email app found. Write to us at:
 es No se encontró ninguna aplicación de correo. Escríbenos a:
 pt Nenhum app de e-mail encontrado. Escreva para:
-de Keine E-Mail-App gefunden. Schreiben Sie uns an:
+de Keine E-Mail-App gefunden. Schreib uns an:
 it Nessuna app e-mail trovata. Scrivici a:
 nl Geen e-mailapp gevonden. Schrijf ons op:
 pl Nie znaleziono aplikacji pocztowej. Napisz do nas na:
-ru Почтовое приложение не найдено. Напишите нам:
-uk Поштовий застосунок не знайдено. Напишіть нам:
+ru Почтовое приложение не найдено. Напиши нам:
+uk Поштовий застосунок не знайдено. Напиши нам:
 tr E-posta uygulaması bulunamadı. Bize şu adresten yazın:
 ar لم يُعثر على تطبيق بريد. راسلنا على:
 hi कोई ईमेल ऐप नहीं मिला। हमें यहाँ लिखें:
@@ -5625,17 +5625,17 @@ ko 어제
 id Kemarin
 vi Hôm qua
 
-@ Vous êtes à jour
+@ Tu es à jour
 en You’re all caught up
 es Estás al día
 pt Você está em dia
-de Sie sind auf dem neuesten Stand
+de Du bist auf dem neuesten Stand
 it Sei aggiornato
 nl Je bent helemaal bij
 pl Jesteś na bieżąco
-ru Вы в курсе всего
-uk Ви в курсі всього
-tr Her şeyi gördünüz
+ru Ты в курсе всего
+uk Ти в курсі всього
+tr Her şeyi gördün
 ar أنت مطّلع على كل جديد
 hi आप पूरी तरह अपडेट हैं
 bn আপনি সব দেখে ফেলেছেন
@@ -5646,17 +5646,17 @@ ko 모두 확인했어요
 id Anda sudah melihat semuanya
 vi Bạn đã xem hết
 
-@ Vous avez vu toutes les nouveautés. Les prochaines avancées arrivent bientôt.
+@ Tu as vu toutes les nouveautés. Les prochaines avancées arrivent bientôt.
 en You’ve seen everything new. The next advances are on their way.
 es Has visto todas las novedades. Los próximos avances llegarán pronto.
 pt Você viu todas as novidades. Os próximos avanços chegam em breve.
-de Sie haben alle Neuheiten gesehen. Die nächsten Fortschritte kommen bald.
+de Du hast alle Neuheiten gesehen. Die nächsten Fortschritte kommen bald.
 it Hai visto tutte le novità. I prossimi progressi arrivano presto.
 nl Je hebt alles nieuws gezien. De volgende doorbraken komen eraan.
 pl Wszystkie nowości obejrzane. Kolejne osiągnięcia już wkrótce.
-ru Вы посмотрели всё новое. Следующие открытия скоро появятся.
-uk Ви переглянули все нове. Наступні відкриття скоро з’являться.
-tr Tüm yenilikleri gördünüz. Sıradaki gelişmeler yakında geliyor.
+ru Всё новое просмотрено. Следующие открытия скоро появятся.
+uk Усе нове переглянуто. Наступні відкриття скоро з’являться.
+tr Tüm yenilikleri gördün. Sıradaki gelişmeler yakında geliyor.
 ar لقد اطّلعت على كل الجديد. الإنجازات التالية قادمة قريبًا.
 hi आपने सभी नई खबरें देख लीं। अगली खोजें जल्द आएँगी।
 bn আপনি সব নতুন দেখে ফেলেছেন। পরের অগ্রগতি শীঘ্রই আসছে।
@@ -5804,7 +5804,7 @@ de Zum Einklappen tippen
 it Tocca per chiudere
 nl Tik om in te klappen
 pl Dotknij, aby zwinąć
-ru Нажмите, чтобы свернуть
+ru Нажми, чтобы свернуть
 uk Торкніться, щоб згорнути
 tr Daraltmak için dokunun
 ar المس للطي
@@ -5818,16 +5818,16 @@ id Ketuk untuk menutup
 vi Chạm để thu gọn
 
 # Proposition d'activer les notifications (maquette 50, 31/10/2026)
-@ Ne ratez pas les grandes avancées
+@ Ne rate pas les grandes avancées
 en Don’t miss the big advances
 es No te pierdas los grandes avances
 pt Não perca os grandes avanços
-de Verpassen Sie keine großen Fortschritte
+de Verpass keine großen Fortschritte
 it Non perdere le grandi scoperte
 nl Mis de grote doorbraken niet
 pl Nie przegap wielkich odkryć
-ru Не пропустите крупные открытия
-uk Не пропустіть великі відкриття
+ru Не пропусти крупные открытия
+uk Не пропусти великі відкриття
 tr Büyük gelişmeleri kaçırmayın
 ar لا تفوّت التطورات الكبرى
 hi बड़ी खोजों से न चूकें
@@ -5839,16 +5839,16 @@ ko 중요한 발전을 놓치지 마세요
 id Jangan lewatkan kemajuan besar
 vi Đừng bỏ lỡ những tiến bộ lớn
 
-@ Une notification vers {a} et {b}, seulement quand il y a du nouveau dans vos domaines.
+@ Une notification vers {a} et {b}, seulement quand il y a du nouveau dans tes domaines.
 en A notification around {a} and {b}, only when there’s something new in your topics.
 es Una notificación hacia las {a} y las {b}, solo cuando haya novedades en tus temas.
 pt Uma notificação por volta das {a} e das {b}, só quando houver novidades nos seus temas.
-de Eine Benachrichtigung gegen {a} und {b}, nur wenn es in Ihren Themen Neues gibt.
+de Eine Benachrichtigung gegen {a} und {b}, nur wenn es in deinen Themen Neues gibt.
 it Una notifica verso le {a} e le {b}, solo quando c’è qualcosa di nuovo nei tuoi temi.
 nl Een melding rond {a} en {b}, alleen als er iets nieuws is in je onderwerpen.
 pl Powiadomienie około {a} i {b}, tylko gdy w Twoich tematach jest coś nowego.
-ru Уведомление около {a} и {b}, только когда в ваших темах есть что-то новое.
-uk Сповіщення близько {a} і {b}, лише коли у ваших темах є щось нове.
+ru Уведомление около {a} и {b}, только когда в твоих темах есть что-то новое.
+uk Сповіщення близько {a} і {b}, лише коли у твоїх темах є щось нове.
 tr {a} ve {b} civarında, yalnızca konularınızda yenilik olduğunda bir bildirim.
 ar إشعار نحو {a} و{b}، فقط عند وجود جديد في مواضيعك.
 hi {a} और {b} के आसपास एक सूचना, सिर्फ़ तब जब आपके विषयों में कुछ नया हो।
@@ -5870,7 +5870,7 @@ nl Altijd aan te passen in Instellingen → Meldingen.
 pl Możesz to zmienić w dowolnej chwili w Ustawienia → Powiadomienia.
 ru Это можно изменить в любой момент в разделе Настройки → Уведомления.
 uk Це можна змінити будь-коли в Налаштування → Сповіщення.
-tr İstediğiniz zaman Ayarlar → Bildirimler bölümünden değiştirebilirsiniz.
+tr İstediğin zaman Ayarlar → Bildirimler bölümünden değiştirebilirsin.
 ar يمكنك تغيير ذلك في أي وقت من الإعدادات ← الإشعارات.
 hi इसे कभी भी सेटिंग्स → सूचनाएँ में बदला जा सकता है।
 bn যেকোনো সময় সেটিংস → বিজ্ঞপ্তি থেকে বদলানো যায়।
@@ -5965,16 +5965,16 @@ ko 새 기능: 알림
 id Baru: notifikasi
 vi Mới: thông báo
 
-@ Soyez prévenu des avancées de vos domaines, vers {a} et {b}.
+@ Sois prévenu des avancées de tes domaines, vers {a} et {b}.
 en Get notified about advances in your topics, around {a} and {b}.
 es Recibe avisos de los avances de tus temas, hacia las {a} y las {b}.
 pt Seja avisado dos avanços dos seus temas, por volta das {a} e das {b}.
-de Erfahren Sie von Fortschritten in Ihren Themen, gegen {a} und {b}.
+de Erfahre von Fortschritten in deinen Themen, gegen {a} und {b}.
 it Ricevi avvisi sulle scoperte dei tuoi temi, verso le {a} e le {b}.
 nl Krijg een melding over doorbraken in je onderwerpen, rond {a} en {b}.
 pl Otrzymuj powiadomienia o odkryciach w Twoich tematach, około {a} i {b}.
-ru Получайте уведомления об открытиях в ваших темах около {a} и {b}.
-uk Отримуйте сповіщення про відкриття у ваших темах близько {a} і {b}.
+ru Получай уведомления об открытиях в твоих темах около {a} и {b}.
+uk Отримуй сповіщення про відкриття у твоїх темах близько {a} і {b}.
 tr Konularınızdaki gelişmelerden {a} ve {b} civarında haberdar olun.
 ar احصل على تنبيه بتطورات مواضيعك نحو {a} و{b}.
 hi अपने विषयों की खोजों की सूचना {a} और {b} के आसपास पाएँ।
@@ -5986,17 +5986,17 @@ ko 관심 분야의 발전 소식을 {a}와 {b}쯤 받아 보세요.
 id Dapatkan kabar kemajuan di topik Anda sekitar {a} dan {b}.
 vi Nhận thông báo về tiến bộ trong chủ đề của bạn vào khoảng {a} và {b}.
 
-@ Vous pourrez les activer à tout moment dans Réglages → Notifications.
+@ Tu pourras les activer à tout moment dans Réglages → Notifications.
 en You can turn them on anytime in Settings → Notifications.
 es Podrás activarlas cuando quieras en Ajustes → Notificaciones.
 pt Poderá ativá-las a qualquer momento em Definições → Notificações.
-de Sie können sie jederzeit unter Einstellungen → Benachrichtigungen aktivieren.
+de Du kannst sie jederzeit unter Einstellungen → Benachrichtigungen aktivieren.
 it Potrai attivarle in qualsiasi momento in Impostazioni → Notifiche.
 nl Je kunt ze altijd inschakelen in Instellingen → Meldingen.
 pl Możesz je włączyć w dowolnej chwili w Ustawienia → Powiadomienia.
-ru Вы сможете включить их в любой момент в разделе Настройки → Уведомления.
-uk Ви зможете увімкнути їх будь-коли в Налаштування → Сповіщення.
-tr Bunları istediğiniz zaman Ayarlar → Bildirimler bölümünden açabilirsiniz.
+ru Их можно включить в любой момент в разделе Настройки → Уведомления.
+uk Їх можна увімкнути будь-коли в Налаштування → Сповіщення.
+tr Bunları istediğin zaman Ayarlar → Bildirimler bölümünden açabilirsin.
 ar يمكنك تفعيلها في أي وقت من الإعدادات ← الإشعارات.
 hi आप इन्हें कभी भी सेटिंग्स → सूचनाएँ में चालू कर सकते हैं।
 bn আপনি যেকোনো সময় সেটিংস → বিজ্ঞপ্তি থেকে এগুলো চালু করতে পারবেন।
@@ -6227,8 +6227,8 @@ de ≡ ziehen, um die Rubriken neu zu ordnen.
 it Trascina ≡ per cambiare l’ordine delle sezioni.
 nl Sleep ≡ om de volgorde van de rubrieken te wijzigen.
 pl Przeciągnij ≡, aby zmienić kolejność sekcji.
-ru Перетащите ≡, чтобы изменить порядок разделов.
-uk Перетягніть ≡, щоб змінити порядок розділів.
+ru Перетащи ≡, чтобы изменить порядок разделов.
+uk Перетягни ≡, щоб змінити порядок розділів.
 tr Bölümlerin sırasını değiştirmek için ≡ simgesini sürükleyin.
 ar اسحب ≡ لتغيير ترتيب الأقسام.
 hi अनुभागों का क्रम बदलने के लिए ≡ खींचें।
@@ -6534,16 +6534,16 @@ ko 완료
 id Selesai
 vi Xong
 
-@ Touchez « Suivre » sur la page d’un domaine pour le retrouver ici.
+@ Touche « Suivre » sur la page d’un domaine pour le retrouver ici.
 en Tap “Follow” on a field’s page to see it here.
 es Toca «Seguir» en la página de un campo para verlo aquí.
 pt Toque em «Seguir» na página de uma área para vê-la aqui.
-de Tippen Sie auf der Seite eines Gebiets auf „Folgen“, um es hier zu sehen.
+de Tippe auf der Seite eines Gebiets auf „Folgen“, um es hier zu sehen.
 it Tocca «Segui» nella pagina di un campo per vederlo qui.
 nl Tik op ‘Volgen’ op de pagina van een domein om het hier te zien.
 pl Dotknij „Obserwuj” na stronie dziedziny, aby widzieć ją tutaj.
-ru Нажмите «Следить» на странице области, чтобы видеть её здесь.
-uk Натисніть «Стежити» на сторінці галузі, щоб бачити її тут.
+ru Нажми «Следить» на странице области, чтобы видеть её здесь.
+uk Натисни «Стежити» на сторінці галузі, щоб бачити її тут.
 tr Burada görmek için bir alanın sayfasında “Takip et”e dokunun.
 ar اضغط «متابعة» في صفحة أحد المجالات لتجده هنا.
 hi किसी क्षेत्र के पेज पर “फ़ॉलो करें” दबाएँ, वह यहाँ दिखेगा।
@@ -6815,8 +6815,8 @@ de Gefolgt
 it Seguito
 nl Gevolgd
 pl Obserwujesz
-ru Вы следите
-uk Ви стежите
+ru Ты следишь
+uk Ти стежиш
 tr Takipte
 ar متابَع
 hi फ़ॉलो किया
@@ -7082,15 +7082,15 @@ ko ‘예정’ 알림
 id Pengingat “Segera”
 vi Nhắc “Sắp tới”
 
-@ Autorisez les notifications pour recevoir le rappel.
+@ Autorise les notifications pour recevoir le rappel.
 en Allow notifications to get the reminder.
 es Permite las notificaciones para recibir el recordatorio.
 pt Permita as notificações para receber o lembrete.
-de Erlauben Sie Benachrichtigungen, um die Erinnerung zu erhalten.
+de Erlaube Benachrichtigungen, um die Erinnerung zu erhalten.
 it Consenti le notifiche per ricevere il promemoria.
 nl Sta meldingen toe om de herinnering te krijgen.
 pl Zezwól na powiadomienia, aby otrzymać przypomnienie.
-ru Разрешите уведомления, чтобы получить напоминание.
+ru Разреши уведомления, чтобы получить напоминание.
 uk Дозвольте сповіщення, щоб отримати нагадування.
 tr Hatırlatıcıyı almak için bildirimlere izin verin.
 ar اسمح بالإشعارات لتلقي التذكير.
@@ -7743,7 +7743,7 @@ de Lesen, was es wirklich bringt
 it Leggi cosa porta davvero
 nl Lees wat het echt brengt
 pl Przeczytaj, co naprawdę wnosi
-ru Узнайте, что это даёт на самом деле
+ru Узнай, что это даёт на самом деле
 uk Дізнайтеся, що це дає насправді
 tr Gerçekte ne getirdiğini okuyun
 ar اقرأ ما يقدّمه فعلًا
@@ -7756,15 +7756,15 @@ ko 실제로 무엇이 달라지는지 읽어보세요
 id Baca apa yang sebenarnya dibawa
 vi Đọc xem nó thực sự mang lại gì
 
-@ Regardez le ciel, loin des lumières.
+@ Regarde le ciel, loin des lumières.
 en Look at the sky, away from city lights.
 es Mira al cielo, lejos de las luces.
 pt Olhe para o céu, longe das luzes.
-de Schauen Sie in den Himmel, fern von Lichtern.
+de Schau in den Himmel, fern von Lichtern.
 it Guarda il cielo, lontano dalle luci.
 nl Kijk naar de hemel, ver van de lichten.
 pl Spójrz w niebo, z dala od świateł.
-ru Смотрите на небо вдали от огней.
+ru Смотри на небо вдали от огней.
 uk Дивіться на небо подалі від вогнів.
 tr Işıklardan uzakta gökyüzüne bakın.
 ar انظر إلى السماء بعيدًا عن الأضواء.
@@ -7777,7 +7777,7 @@ ko 불빛이 적은 곳에서 하늘을 보세요.
 id Lihatlah langit, jauh dari cahaya lampu.
 vi Hãy ngắm bầu trời, tránh xa ánh đèn.
 
-@ La date a peut-être changé. On vous prévient dès qu’il y a du nouveau.
+@ La date a peut-être changé. On te prévient dès qu’il y a du nouveau.
 en The date may have changed. We’ll let you know as soon as there’s news.
 es Puede que la fecha haya cambiado. Te avisaremos en cuanto haya novedades.
 pt A data pode ter mudado. Avisaremos assim que houver novidades.
@@ -7787,7 +7787,7 @@ nl De datum is misschien veranderd. We laten het weten zodra er nieuws is.
 pl Data mogła się zmienić. Damy znać, gdy pojawią się wieści.
 ru Возможно, дата изменилась. Мы сообщим, как только появятся новости.
 uk Можливо, дату змінено. Ми повідомимо, щойно з’являться новини.
-tr Tarih değişmiş olabilir. Haber olur olmaz size bildireceğiz.
+tr Tarih değişmiş olabilir. Haber olur olmaz sana bildireceğiz.
 ar ربما تغيّر الموعد. سنخبرك فور وجود جديد.
 hi शायद तारीख बदल गई है। कोई खबर आते ही हम बताएँगे।
 bn তারিখ হয়তো বদলেছে। খবর এলেই জানাব।
@@ -7798,17 +7798,17 @@ ko 날짜가 바뀌었을 수 있어요. 소식이 생기면 바로 알려드릴
 id Tanggalnya mungkin berubah. Kami kabari begitu ada berita.
 vi Có thể ngày đã thay đổi. Chúng tôi sẽ báo ngay khi có tin mới.
 
-@ Vous serez prévenu dès que l’article sera publié.
+@ On te prévient dès que l’article est publié.
 en You’ll be notified as soon as the article is published.
 es Te avisaremos en cuanto se publique el artículo.
 pt Você será avisado assim que o artigo for publicado.
-de Sie werden benachrichtigt, sobald der Artikel erscheint.
+de Du wirst benachrichtigt, sobald der Artikel erscheint.
 it Riceverai un avviso appena l’articolo sarà pubblicato.
 nl Je krijgt een melding zodra het artikel verschijnt.
 pl Powiadomimy cię, gdy tylko artykuł się ukaże.
 ru Мы сообщим, как только статья будет опубликована.
 uk Ми повідомимо, щойно статтю буде опубліковано.
-tr Makale yayımlanır yayımlanmaz bildirim alacaksınız.
+tr Makale yayımlanır yayımlanmaz bildirim alacaksın.
 ar سنُعلمك فور نشر المقال.
 hi लेख प्रकाशित होते ही आपको सूचना मिलेगी।
 bn লেখাটি প্রকাশিত হলেই আপনাকে জানানো হবে।
@@ -7819,7 +7819,7 @@ ko 기사가 게시되면 바로 알려드릴게요.
 id Anda akan diberi tahu begitu artikelnya terbit.
 vi Bạn sẽ được báo ngay khi bài viết được đăng.
 
-@ Aucun article ne l’a encore annoncé. La date a peut-être changé : on vous prévient dès qu’il y a du nouveau.
+@ Aucun article ne l’a encore annoncé. La date a peut-être changé : on te prévient dès qu’il y a du nouveau.
 en No article has reported it yet. The date may have changed: we’ll let you know as soon as there’s news.
 es Ningún artículo lo ha anunciado todavía. Puede que la fecha haya cambiado: te avisaremos en cuanto haya novedades.
 pt Nenhum artigo anunciou ainda. A data pode ter mudado: avisaremos assim que houver novidades.
@@ -8429,17 +8429,17 @@ ko 생중계
 id Siaran langsung
 vi Trực tiếp
 
-@ En partie visible chez vous
+@ En partie visible chez toi
 en Partly visible where you are
 es Visible en parte donde estás
 pt Parcialmente visível onde você está
-de Bei Ihnen teilweise sichtbar
+de Bei dir teilweise sichtbar
 it Visibile in parte da te
-nl Bij u gedeeltelijk zichtbaar
+nl Bij jou gedeeltelijk zichtbaar
 pl U Ciebie widoczne częściowo
-ru У вас видно частично
-uk У вас видно частково
-tr Bulunduğunuz yerden kısmen görünür
+ru У тебя видно частично
+uk У тебе видно частково
+tr Bulunduğun yerden kısmen görünür
 ar مرئي جزئيًا من مكانك
 hi आपके यहाँ से आंशिक रूप से दिखेगा
 bn আপনার এলাকা থেকে আংশিক দেখা যাবে
@@ -8471,17 +8471,17 @@ ko 실용 정보
 id Info praktis
 vi Thông tin thực tế
 
-@ Heure de chez vous
+@ Heure de chez toi
 en Your local time
 es Tu hora local
 pt Seu horário local
-de Ihre Ortszeit
+de Deine Ortszeit
 it La tua ora locale
 nl Uw lokale tijd
 pl Twój czas lokalny
-ru Ваше местное время
-uk Ваш місцевий час
-tr Yerel saatiniz
+ru Твоё местное время
+uk Твій місцевий час
+tr Yerel saatin
 ar توقيتك المحلي
 hi आपका स्थानीय समय
 bn আপনার স্থানীয় সময়
@@ -8555,17 +8555,17 @@ ko 볼 수 있는 곳
 id Tempat melihatnya
 vi Xem ở đâu
 
-@ Pas visible chez vous
+@ Pas visible chez toi
 en Not visible where you are
 es No visible donde estás
 pt Não visível onde você está
-de Bei Ihnen nicht sichtbar
+de Bei dir nicht sichtbar
 it Non visibile da te
-nl Bij u niet zichtbaar
+nl Bij jou niet zichtbaar
 pl U Ciebie niewidoczne
-ru У вас не видно
-uk У вас не видно
-tr Bulunduğunuz yerden görünmez
+ru У тебя не видно
+uk У тебе не видно
+tr Bulunduğun yerden görünmez
 ar غير مرئي من مكانك
 hi आपके यहाँ से नहीं दिखेगा
 bn আপনার এলাকা থেকে দেখা যাবে না
@@ -8786,17 +8786,17 @@ ko 정상회의
 id KTT
 vi Hội nghị thượng đỉnh
 
-@ Visible chez vous
+@ Visible chez toi
 en Visible where you are
 es Visible donde estás
 pt Visível onde você está
-de Bei Ihnen sichtbar
+de Bei dir sichtbar
 it Visibile da te
-nl Bij u zichtbaar
+nl Bij jou zichtbaar
 pl U Ciebie widoczne
-ru У вас видно
-uk У вас видно
-tr Bulunduğunuz yerden görünür
+ru У тебя видно
+uk У тебе видно
+tr Bulunduğun yerden görünür
 ar مرئي من مكانك
 hi आपके यहाँ से दिखेगा
 bn আপনার এলাকা থেকে দেখা যাবে
@@ -8807,17 +8807,17 @@ ko 계신 곳에서 보여요
 id Terlihat dari tempat Anda
 vi Nơi bạn ở thấy được
 
-@ Votre rappel a été déplacé.
+@ Ton rappel a été déplacé.
 en Your reminder has been moved.
 es Tu recordatorio se ha movido.
 pt Seu lembrete foi remarcado.
-de Ihre Erinnerung wurde verschoben.
+de Deine Erinnerung wurde verschoben.
 it Il tuo promemoria è stato spostato.
 nl Je herinnering is verplaatst.
 pl Twoje przypomnienie zostało przesunięte.
-ru Ваше напоминание перенесено.
-uk Ваше нагадування перенесено.
-tr Hatırlatıcınız taşındı.
+ru Твоё напоминание перенесено.
+uk Твоє нагадування перенесено.
+tr Hatırlatıcın taşındı.
 ar تم نقل تذكيرك.
 hi आपका रिमाइंडर खिसका दिया गया है।
 bn আপনার রিমাইন্ডার সরানো হয়েছে।
@@ -8828,17 +8828,17 @@ ko 알림 시간이 옮겨졌어요.
 id Pengingat Anda sudah dipindahkan.
 vi Lời nhắc của bạn đã được dời lại.
 
-@ heure de chez vous
+@ heure de chez toi
 en your local time
 es tu hora local
 pt seu horário local
-de Ihre Ortszeit
+de Deine Ortszeit
 it tua ora locale
-nl uw lokale tijd
+nl je lokale tijd
 pl Twój czas lokalny
-ru ваше местное время
-uk ваш місцевий час
-tr yerel saatiniz
+ru твоё местное время
+uk твій місцевий час
+tr yerel saatin
 ar توقيتك المحلي
 hi आपका स्थानीय समय
 bn আপনার স্থানীয় সময়
@@ -8996,17 +8996,17 @@ ko 자동(휴대폰 국가)
 id Otomatis (negara ponsel)
 vi Tự động (quốc gia của điện thoại)
 
-@ Sert à vous dire si une éclipse ou une pluie d’étoiles filantes est visible chez vous. Les heures suivent toujours l’horloge du téléphone.
+@ Sert à te dire si une éclipse ou une pluie d’étoiles filantes est visible chez toi. Les heures suivent toujours l’horloge du téléphone.
 en Used to tell you whether an eclipse or a meteor shower is visible where you are. Times always follow your phone's clock.
 es Sirve para decirte si un eclipse o una lluvia de estrellas es visible donde estás. Las horas siguen siempre el reloj del teléfono.
 pt Serve para dizer se um eclipse ou uma chuva de meteoros é visível onde você está. Os horários seguem sempre o relógio do telefone.
-de Damit wir Ihnen sagen können, ob eine Finsternis oder ein Sternschnuppenstrom bei Ihnen sichtbar ist. Uhrzeiten folgen immer der Uhr des Telefons.
+de Damit wir dir sagen können, ob eine Finsternis oder ein Sternschnuppenstrom bei dir sichtbar ist. Uhrzeiten folgen immer der Uhr des Telefons.
 it Serve a dirti se un'eclissi o una pioggia di stelle cadenti è visibile da te. Gli orari seguono sempre l'orologio del telefono.
-nl Hiermee vertellen we of een eclips of meteorenregen bij u zichtbaar is. Tijden volgen altijd de klok van de telefoon.
+nl Hiermee vertellen we of een eclips of meteorenregen bij jou zichtbaar is. Tijden volgen altijd de klok van de telefoon.
 pl Pozwala powiedzieć, czy zaćmienie lub rój meteorów będzie u Ciebie widoczny. Godziny zawsze są według zegara telefonu.
-ru Нужно, чтобы сказать, видно ли у вас затмение или звездопад. Время всегда по часам телефона.
-uk Потрібно, щоб сказати, чи видно у вас затемнення або зорепад. Час завжди за годинником телефона.
-tr Bir tutulmanın veya meteor yağmurunun bulunduğunuz yerden görünüp görünmediğini söylemek için. Saatler her zaman telefonun saatine göredir.
+ru Нужно, чтобы сказать, видно ли у тебя затмение или звездопад. Время всегда по часам телефона.
+uk Потрібно, щоб сказати, чи видно у тебе затемнення або зорепад. Час завжди за годинником телефона.
+tr Bir tutulmanın veya meteor yağmurunun bulunduğun yerden görünüp görünmediğini söylemek için. Saatler her zaman telefonun saatine göredir.
 ar يُستخدم لإخبارك إن كان الكسوف أو زخّة الشهب مرئيًا من مكانك. تتبع الأوقات دائمًا ساعة الهاتف.
 hi इससे हम बताते हैं कि ग्रहण या उल्का वर्षा आपके यहाँ से दिखेगी या नहीं। समय हमेशा फ़ोन की घड़ी के अनुसार होता है।
 bn গ্রহণ বা উল্কাবৃষ্টি আপনার এলাকা থেকে দেখা যাবে কিনা জানাতে এটি লাগে। সময় সবসময় ফোনের ঘড়ি অনুযায়ী।
@@ -9354,17 +9354,17 @@ ko 구매 복원
 id Pulihkan pembelian saya
 vi Khôi phục giao dịch mua
 
-@ Recherche de vos achats…
+@ Recherche de tes achats…
 en Looking for your purchases…
-es Buscando sus compras…
+es Buscando tus compras…
 pt Procurando suas compras…
-de Ihre Käufe werden gesucht …
+de Deine Käufe werden gesucht …
 it Ricerca dei tuoi acquisti…
 nl Uw aankopen worden gezocht…
 pl Szukamy Twoich zakupów…
-ru Ищем ваши покупки…
-uk Шукаємо ваші покупки…
-tr Satın alımlarınız aranıyor…
+ru Ищем твои покупки…
+uk Шукаємо твої покупки…
+tr Satın alımların aranıyor…
 ar جارٍ البحث عن مشترياتك…
 hi आपकी खरीदारी खोजी जा रही है…
 bn আপনার কেনাকাটা খোঁজা হচ্ছে…
@@ -9375,7 +9375,7 @@ ko 구매 내역을 찾는 중…
 id Mencari pembelian Anda…
 vi Đang tìm giao dịch mua của bạn…
 
-@ Achat indisponible pour le moment. Réessayez plus tard.
+@ Achat indisponible pour le moment. Réessaie plus tard.
 en Purchase unavailable right now. Please try again later.
 es Compra no disponible por ahora. Inténtelo más tarde.
 pt Compra indisponível no momento. Tente novamente mais tarde.
@@ -9383,8 +9383,8 @@ de Kauf derzeit nicht möglich. Bitte später erneut versuchen.
 it Acquisto non disponibile al momento. Riprova più tardi.
 nl Aankoop momenteel niet beschikbaar. Probeer het later opnieuw.
 pl Zakup chwilowo niedostępny. Spróbuj później.
-ru Покупка сейчас недоступна. Попробуйте позже.
-uk Покупка зараз недоступна. Спробуйте пізніше.
+ru Покупка сейчас недоступна. Попробуй позже.
+uk Покупка зараз недоступна. Спробуй пізніше.
 tr Satın alma şu anda kullanılamıyor. Lütfen daha sonra tekrar deneyin.
 ar الشراء غير متاح حاليًا. حاول لاحقًا.
 hi खरीदारी अभी उपलब्ध नहीं है। बाद में फिर कोशिश करें।
@@ -9417,17 +9417,17 @@ ko 광고가 제거되었습니다
 id Iklan dihapus
 vi Đã gỡ quảng cáo
 
-@ Merci pour votre soutien !
+@ Merci pour ton soutien !
 en Thank you for your support!
-es ¡Gracias por su apoyo!
+es ¡Gracias por tu apoyo!
 pt Obrigado pelo seu apoio!
-de Danke für Ihre Unterstützung!
+de Danke für deine Unterstützung!
 it Grazie per il tuo sostegno!
-nl Bedankt voor uw steun!
+nl Bedankt voor je steun!
 pl Dziękujemy za wsparcie!
 ru Спасибо за поддержку!
 uk Дякуємо за підтримку!
-tr Desteğiniz için teşekkürler!
+tr Desteğin için teşekkürler!
 ar شكرًا على دعمك!
 hi आपके समर्थन के लिए धन्यवाद!
 bn আপনার সহায়তার জন্য ধন্যবাদ!
@@ -9459,17 +9459,17 @@ ko 창립 멤버
 id Anggota pendiri
 vi Thành viên sáng lập
 
-@ Vous utilisiez NovaSTEM avant l’arrivée des annonces : vous n’en verrez jamais. Merci !
+@ Tu utilisais NovaSTEM avant l’arrivée des annonces : tu n’en verras jamais. Merci !
 en You were using NovaSTEM before ads arrived, so you will never see any. Thank you!
 es Usaba NovaSTEM antes de que llegaran los anuncios: nunca verá ninguno. ¡Gracias!
 pt Você já usava o NovaSTEM antes dos anúncios: nunca verá nenhum. Obrigado!
-de Sie nutzten NovaSTEM schon vor der Werbung: Sie werden nie welche sehen. Danke!
+de Du hast NovaSTEM schon vor der Werbung genutzt: Du wirst nie welche sehen. Danke!
 it Usavi NovaSTEM prima dell’arrivo degli annunci: non ne vedrai mai. Grazie!
-nl U gebruikte NovaSTEM al vóór de advertenties: u ziet er nooit een. Bedankt!
+nl Je gebruikte NovaSTEM al vóór de advertenties: je ziet er nooit een. Bedankt!
 pl Używałeś NovaSTEM, zanim pojawiły się reklamy: nigdy ich nie zobaczysz. Dziękujemy!
-ru Вы пользовались NovaSTEM до появления рекламы — вы её никогда не увидите. Спасибо!
-uk Ви користувалися NovaSTEM до появи реклами — ви її ніколи не побачите. Дякуємо!
-tr NovaSTEM'i reklamlardan önce kullanıyordunuz: hiç reklam görmeyeceksiniz. Teşekkürler!
+ru NovaSTEM был у тебя ещё до появления рекламы: ты её никогда не увидишь. Спасибо!
+uk NovaSTEM був у тебе ще до появи реклами: ти її ніколи не побачиш. Дякуємо!
+tr NovaSTEM'i reklamlardan önce kullanıyordun: hiç reklam görmeyeceksin. Teşekkürler!
 ar كنت تستخدم NovaSTEM قبل وصول الإعلانات: لن ترى أي إعلان أبدًا. شكرًا!
 hi आप विज्ञापनों से पहले से NovaSTEM इस्तेमाल कर रहे थे: आपको कभी विज्ञापन नहीं दिखेंगे। धन्यवाद!
 bn বিজ্ঞাপন আসার আগে থেকেই আপনি NovaSTEM ব্যবহার করছেন: আপনি কখনও বিজ্ঞাপন দেখবেন না। ধন্যবাদ!
@@ -9756,8 +9756,8 @@ de Neu in deinen Bereichen
 it Le ultime nei tuoi ambiti
 nl Nieuwste in je domeinen
 pl Najnowsze w Twoich dziedzinach
-ru Последнее в ваших областях
-uk Найновіше у ваших галузях
+ru Последнее в твоих областях
+uk Найновіше у твоїх галузях
 tr Alanlarındaki son haberler
 ar الأحدث في مجالاتك
 hi आपके क्षेत्रों में नया
@@ -9838,8 +9838,8 @@ de Das hast du verpasst
 it Te le sei perse
 nl Deze heb je gemist
 pl Te przegapiłeś
-ru Вы пропустили
-uk Ви пропустили
+ru Ты пропустил(а)
+uk Ти пропустив(ла)
 tr Bunları kaçırdın
 ar فاتتك هذه
 hi ये आपसे छूट गईं
@@ -10334,17 +10334,17 @@ ko 아직 모르는 것
 id Yang belum kita ketahui
 vi Những điều chưa biết
 
-@ Les nouveautés des domaines que vous ne suivez pas
+@ Les nouveautés des domaines que tu ne suis pas
 en What's new in fields you don't follow
 es Novedades de los campos que no sigues
 pt Novidades das áreas que você não segue
-de Neues aus Bereichen, denen Sie nicht folgen
+de Neues aus Bereichen, denen du nicht folgst
 it Novità dei campi che non segui
 nl Nieuws uit domeinen die je niet volgt
 pl Nowości z dziedzin, których nie obserwujesz
-ru Новое в областях, на которые вы не подписаны
-uk Нове в галузях, які ви не відстежуєте
-tr Takip etmediğiniz alanlardaki yenilikler
+ru Новое в областях, за которыми ты не следишь
+uk Нове в галузях, за якими ти не стежиш
+tr Takip etmediğin alanlardaki yenilikler
 ar جديد المجالات التي لا تتابعها
 hi उन क्षेत्रों की नई खबरें जिन्हें आप फ़ॉलो नहीं करते
 bn যে বিষয়গুলো আপনি অনুসরণ করেন না, সেগুলোর নতুন খবর
