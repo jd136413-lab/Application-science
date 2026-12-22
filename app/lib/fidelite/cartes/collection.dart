@@ -44,10 +44,10 @@ const List<String> albums = ['decouvertes', 'savants', 'vivant', 'ciel', 'matier
 const List<int> poussiereDoubleCarte = [1, 2, 4, 8, 15, 30, 60, 120, 250, 500, 1000];
 const List<int> prixFabrication = [20, 40, 80, 160, 300, 600, 1200, 2400, 5000, 10000];
 
-/// Cartes Supernova : une pochette sur 25 en contient une, et jamais plus de 40 pochettes sans
-/// (réglable). L'élément est pris parmi ceux qui manquent, les plus abondants sur Terre plus souvent.
-const double chanceMegaParPochette = 1 / 25;
-const int garantieMega = 40;
+/// Cartes Supernova : une pochette sur 400 en contient une, soit 0,05 % par carte, un peu moins qu'une Légendaire (0,058 %)
+/// (Maxime, 22/12 ; avant : une sur 25, garantie à la 40e). L'élément est pris parmi ceux qui manquent, les plus
+/// abondants sur Terre plus souvent.
+const double chanceMegaParPochette = 1 / 400;
 
 /// Rythme des pochettes (21/12, avant : 3 h et 4) : une toutes les 6 h, 3 au maximum en attente. La réserve est pleine
 /// en 18 h : qui vient une fois par jour, même un peu plus tôt que la veille, trouve toujours 3 pochettes ; qui vient
@@ -67,7 +67,7 @@ int rareteTiree(double r) {
   return 0;
 }
 
-/// La chance qu'une carte d'une pochette soit de cette rareté (même calcul que [rareteTiree], sans compter la garantie Supernova).
+/// La chance qu'une carte d'une pochette soit de cette rareté (même calcul que [rareteTiree]).
 double chanceRarete(int r) {
   const mega = chanceMegaParPochette / cartesParPochette;
   if (r >= rareteMega) return mega;
@@ -250,14 +250,8 @@ class Collection {
       .take(n)
       .toList();
 
-  /// Une pochette contient-elle une carte Supernova ? (r = nombre entre 0 et 1). Tient le compte des
-  /// pochettes ouvertes sans en avoir eu, pour la garantie.
-  bool megaDansPochette(double r) {
-    final sans = (extra['sm'] as num?)?.toInt() ?? 0;
-    final oui = r < chanceMegaParPochette || sans + 1 >= garantieMega;
-    extra['sm'] = oui ? 0 : sans + 1;
-    return oui;
-  }
+  /// Une pochette contient-elle une carte Supernova ? (r = nombre entre 0 et 1).
+  bool megaDansPochette(double r) => r < chanceMegaParPochette;
 
   /// Choisit l'élément d'une carte Supernova : parmi ceux qui manquent, au hasard pondéré par [poids]
   /// (118 poids, dans l'ordre des numéros atomiques) ; quand tout est gagné, n'importe lequel (un double).

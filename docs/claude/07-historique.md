@@ -109,3 +109,4 @@ après chaque changement important.**
 - 22/12/2026 (16h) — « C'est bien, compile » : la nouvelle ouverture de pochette passe dans l'appli (version 1.0.91, test interne Google Play) et sur le site, traduite en 20 langues ; page des 6 premiers essais retirée.
 - 22/12/2026 (17h) — Pubs discrètes ajoutées dans 6 écrans de cartes, avec les blocs AdMob existants ; petits boutons au texte coupé réparés. Attend « compile ». [skip ci]
 - 22/12/2026 (22h30) — Retouches demandées par Maxime : pochette ouverte sur la coupure, écrans de cartes allégés, widget plus simple, plus aucun nom anglais sur les cartes (robot et appli), pubs en bandeaux fins (choix de Maxime : entre les blocs dans Jouer et Collection). Attend « compile ». [skip ci]
+- 22/12/2026 (22h35) — Supernova devient la carte la plus rare, à la demande de Maxime : 0,05 % par carte (1 pochette sur 400), sans garantie. Attend « compile ». [skip ci]

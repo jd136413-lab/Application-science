@@ -80,7 +80,7 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
   (V1 V3 V4 + population, S1-S5, E1-E4 E6, C1-C4 C7 C8 C11, M1-M5, D1-D5) + « À savoir » + « En bref » plus complet.
   Codé [skip ci], robot « infos » (branche cartes/infos) en file derrière le robot des images. Compilé en 1.0.88.
 - 21/12 (17h50) : à la demande de Maxime, le tableau périodique devient la **6e catégorie de cartes** (éléments =
-  cartes « Méga spéciale », une pochette sur 25, garantie à la 40e ; pochettes, défis et poussière du tableau
+  cartes « Méga spéciale », une pochette sur 400 depuis le 22/12 ; pochettes, défis et poussière du tableau
   retirés ; départ à zéro), fiche sans « Mettre en vitrine » ni « Grandes Wikipédias », noms et résumés dans la
   langue choisie. Compilé en 1.0.88. Robot gratuit « enrichir » lancé (plus de photos). Titres d'infos :
   doc https://claude.ai/artifact/NjX8fKsoschcZyTmPqQgTS (choix faits à 18h50).

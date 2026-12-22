@@ -233,7 +233,7 @@ class _EcranTableauState extends State<EcranTableau> {
         const SizedBox(height: 10),
         BarreProgres(valeur: n / 118, couleur: Color(couleursRaretes[rareteMega])),
         const SizedBox(height: 10),
-        Text(tr('Chaque élément est une carte Supernova : elle sort parfois d’une pochette de cartes.'),
+        Text(tr('Chaque élément est une carte Supernova, la plus rare de toutes.'),
             style: police(policeTexte, taille: 12.5, couleur: p.texteDiscret, hauteur: 1.35)),
       ]),
     );

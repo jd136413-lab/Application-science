@@ -72,21 +72,16 @@ void main() {
     expect(Collection.depuisTexte('abîmé').total, 0);
   });
 
-  test('Supernova : 1 pochette sur 25 environ, garantie à la 40e, éléments qui manquent d’abord', () {
+  test('Supernova : un peu plus rare qu’une Légendaire, éléments qui manquent d’abord', () {
+    expect(chanceRarete(rareteMega), closeTo(.0005, 1e-9));
+    for (var r = 0; r < rareteMega; r++) {
+      expect(chanceRarete(rareteMega), lessThan(chanceRarete(r)), reason: nomsRaretes[r]);
+    }
+    expect([for (var r = 0; r <= rareteMega; r++) chanceRarete(r)].reduce((a, b) => a + b), closeTo(1, 1e-9));
     final h = math.Random(3);
     final c = Collection();
-    var oui = 0, maxSans = 0, sans = 0;
-    for (var i = 0; i < 20000; i++) {
-      if (c.megaDansPochette(h.nextDouble())) {
-        oui++;
-        sans = 0;
-      } else {
-        sans++;
-        maxSans = math.max(maxSans, sans);
-      }
-    }
-    expect(oui / 20000, inInclusiveRange(0.045, 0.07)); // 1/25 + la garantie
-    expect(maxSans, lessThan(garantieMega));
+    final oui = [for (var i = 0; i < 400000; i++) c.megaDansPochette(h.nextDouble())].where((x) => x).length;
+    expect(oui, inInclusiveRange(880, 1120)); // une pochette sur 400
     final poids = List.filled(118, 1);
     final vus = <int>{};
     for (var i = 0; i < 118; i++) {

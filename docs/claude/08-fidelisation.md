@@ -401,8 +401,8 @@ Fait (branche de travail, `[skip ci]`, pas compilé) :
   `ecran_defis.dart`, `pochettes_ui.dart`. `habitude.dart` ne garde que la série. Les jeux n'affichent plus de gain
   (« +1 pochette »…). L'ancienne sauvegarde du tableau est ignorée : tout le monde repart de zéro élément.
 - `cartes/collection.dart` : 11e rareté **Méga spéciale** (n° 10, cadre irisé), catégorie `elements`. Une pochette
-  sur 25 contient une carte d'élément, garantie au plus tard à la 40e (`chanceMegaParPochette`, `garantieMega`,
-  compteur `extra['sm']`). L'élément est pris parmi ceux qui manquent, pondéré par l'abondance (commun 32 →
+  sur 400 contient une carte d'élément (`chanceMegaParPochette`), soit 0,05 % par carte, un peu moins qu'une Légendaire
+  (0,058 %) : demande de Maxime du 22/12, 22h26 (avant : une sur 25, garantie à la 40e ; garantie retirée). L'élément est pris parmi ceux qui manquent, pondéré par l'abondance (commun 32 →
   artificiel 1, `poidsElements`). Double d'un élément : 1 000 poussières. Pas de fabrication des éléments.
   Identifiant stable `el:<Z>` (le Q Wikidata du robot est gardé dans `qid`).
 - Poussière d'étoile : celle de la collection de cartes (plus celle du tableau).
