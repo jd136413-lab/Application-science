@@ -176,6 +176,19 @@ MOTEURS = {"edge": edge, "edge_virgules": edge_virgules, "kyutai": kyutai, "qwen
            "chatterbox3": chatterbox3, "kokoro": kokoro, "gemini": gemini}
 
 
+def mots(wav, langue):
+    """L'heure exacte de chaque mot (Whisper), dans un .mots.json à côté de la voix : pour caler sous-titres et images."""
+    import json
+    try:
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "faster-whisper"], check=True)
+        from faster_whisper import WhisperModel
+        seg, _ = WhisperModel("small", compute_type="int8").transcribe(wav, language=langue, word_timestamps=True, initial_prompt=TEXTE)
+        json.dump([{"mot": m.word.strip(), "de": round(m.start, 3), "a": round(m.end, 3)} for g in seg for m in g.words],
+                  open(wav.replace(".wav", ".mots.json"), "w"), ensure_ascii=False, indent=0)
+    except Exception as e:                          # la voix reste utilisable sans les horaires
+        print("horaires des mots indisponibles :", str(e)[:300])
+
+
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("--moteur", required=True, choices=sorted(MOTEURS))
@@ -196,6 +209,10 @@ def main():
         gemini(os.path.join(x.sortie, "gemini.wav"), tuple(v.strip() for v in os.environ["VOIX_GEMINI"].split(",")))
     else:
         MOTEURS[x.moteur](os.path.join(x.sortie, f"{x.moteur}.wav"))
+    if x.projet:
+        for f in sorted(os.listdir(x.sortie)):
+            if f.endswith(".wav"):
+                mots(os.path.join(x.sortie, f), "en" if ANGLAIS else "fr")
 
 
 if __name__ == "__main__":
