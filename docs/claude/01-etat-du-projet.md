@@ -46,6 +46,8 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
 
 ## Dernières nouvelles
 
+- 22/12 (12h30), **choix attendu de Maxime** : 6 systèmes pour ouvrir les pochettes avec la carte en grand (carte lourde, fouilles,
+  télescope, lampe torche, réacteur, grande pochette). Page d'essai : `jouer/index.html?demo=ouvertures`. Détail : fin de 08-fidelisation.md.
 - 22/12 (3h30), demande de Maxime : **vérification complète des jeux et des cartes** (textes, images, dates, cohérence). Site
   d'abord, puis dans l'appli Android avec la version 1.0.90 (« compile » du 22/12, 9h54). Détail et règles : fin de 08-fidelisation.md.
 - 22/12 (0h30), choix de Maxime : **carte « Affiche »** (planche 10 : photo entière en haut, fondue dans sa couleur, nom et

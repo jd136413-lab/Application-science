@@ -601,3 +601,14 @@ auraient laissé le robot « infos » presque vide : corrigé avant son passage.
   les molécules 92 %. Contrôle ensuite (`image_ok`) : plus de carte de répartition à la place d'une espèce (environ 3 000), ni
   de tombe, de rue ou de plaque à la place d'un savant ; l'espèce la plus proche en photo prend le relais, annoncée.
 - **Piège** : la rareté se calcule avec les lectures Wikipédia rangées par `qid` si la carte en a un, sinon par `q`.
+
+## Ouverture des pochettes en grand (22/12, 6 essais, choix attendu)
+
+Demande de Maxime : « change le système d'ouverture de carte pour qu'elle soit plus mise en valeur (plus grosse taille de
+carte), propose-moi 6 systèmes différents, innove ». Avant : 5 cartes de 112 points de large sur le même écran. Essais : une
+carte à la fois, environ 350 points de large, les cartes sorties se rangent en petit en bas, puis un bilan.
+Code : `app/lib/fidelite/cartes/demo_ouvertures.dart` (un widget par système, sur le site seulement).
+1 La carte lourde (retourner du doigt, plus lourde si rare), 2 Les fouilles (frotter le sable), 3 Le télescope (molette de mise au
+point), 4 La lampe torche (3 indices dans le noir), 5 Le réacteur (doigt appuyé, la rareté monte), 6 La grande pochette (déchirer,
+puis tirer la carte, le nom en dernier). Après son choix : passer le widget dans `EcranOuvertureCartes`, traduire les
+consignes en 20 langues, ajouter un bouton pour tout ouvrir d'un coup, badge NOUVEAU / DOUBLE, retirer la page d'essai.
