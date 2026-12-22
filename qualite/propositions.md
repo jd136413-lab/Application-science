@@ -41,6 +41,14 @@
   **21/12 soir : 3e cas** (pouce robotique, plus de 100 participants écrits dans l'encadré). **Fait** sans toucher
   l'appli : la phrase n'est plus ajoutée quand la fiche donne un effectif ou porte sur des animaux (voir
   corrections.md). Effet à mesurer sur 4 passages.
+- **FAIT (22/12 matin) — nouveau** — **Carte À venir retirée à tort (3e cas, après la fusée allemande et Epsilon S)** :
+  Hyperbola-3 (i-Space, premier vol en 2027) retirée comme « incohérente » avec pour raison « annoncée sans nom de
+  lancement officiel » : le juge n'avait pas reçu le nom officiel, il n'y avait donc rien à comparer. Corrigé dans
+  `a_venir.py` (sans nom officiel fourni, une carte ne peut plus être retirée pour incohérence ; ce refus ne bloque plus
+  la carte, qui pourra revenir seule).
+- **nouveau (22/12 matin)** — **Carte Vega-C : « premier lot » d'IRIDE faux** depuis sa création (39 satellites déjà en
+  orbite, ESA, 02/10/2026), passé au travers de deux corrections. Corrigé en texte. Idée gratuite pour le suivi : revérifier
+  le fond d'une carte à chaque report, pas seulement sa date.
 - **nouveau (21/12 soir)** — **Titre rendu plus affirmatif par la simplification « test du passant »** : « Webb repère
   des premières étoiles dans la galaxie Hebe » est devenu « le télescope spatial James Webb repère des toutes
   premières étoiles », alors que l'ESA écrit « may have provided the first look ». Corrigé en texte (« a peut-être
@@ -309,6 +317,11 @@
   quand la fiche du lancement (Launch Library) dit « Success », marquer la carte « Lancé » (statut nouveau, donc
   modification de l'app) avec une phrase courte. Coût : nul (pas d'appel à Claude).
 
+- **nouveau (22/12 matin)** — **L'agent pourrait s'arrêter tout seul le 30 ou le 31 décembre** : 2,45 $ dépensés après
+  43 passages, encore 19 passages d'ici le 31/12 à ≈ 0,055 $, soit **≈ 3,5 $ en fin de mois, juste au niveau de l'arrêt de
+  sécurité (3,50 $)**. Si l'arrêt se déclenche, il n'y a simplement pas de nouvelle fiche jusqu'au 1er janvier (rien n'est
+  cassé). Coût par passage normal. À décider par Maxime : ne rien faire (recommandé : au pire un ou deux passages sans
+  fiche), ou réduire les résumés À venir par passage jusqu'au 31.
 - **Budget du mois au-dessus de la cible** (06/12 soir : **0,66 $** pour un rythme visé de 0,42 $, soit ≈ 3,4 $ en fin de mois à ce rythme, juste sous l’arrêt de 3,50 $ ; 01/12 matin : nouveau mois, **0,06 $** après le premier passage de
   décembre, cible toujours 2,30 $ ; la décision reste à prendre avant fin décembre ; bilan de novembre, 30/11 soir : **2,94 $** dépensés pour 2,30 $ visés, sous l'arrêt de 3,50 $ ; 30/11 matin : **2,89 $**, fin du mois ce soir, sous l'arrêt de 3,50 $ ; 29/11 soir : **2,85 $** pour 2,30 $ visés ; 29/11 matin : 2,81 $ ; les passages coûtent
   maintenant ≈ 0,05 $, donc ≈ 2,9 $ attendus le 30/11 au soir, sous l'arrêt de 3,50 $. Pour décembre, une cible de

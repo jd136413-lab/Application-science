@@ -1,5 +1,47 @@
 # Journal qualité (un passage par section, le plus récent en haut)
 
+## 22/12/2026 · matin (8h20)
+
+- Run 50999146887 (succès, 21 min) · **4 fiches** (2 Technologies : premier étage de Starship version 3 rattrapé en vol
+  (Space.com, 5 sources) 2★, IA de 552 milliards de paramètres sur une carte graphique de joueur (Tom's Hardware ;
+  Magnitude, DeepSeek) 2★ ; 2 Sciences : ADN de microbes dans une stalagmite du Laos (Techno-Science ; université
+  d'Iéna, Nature Communications, 08/12) 2★, ver qui jette 61 % de son ADN (ScienceDaily ; université de Warwick, PNAS)
+  2★), 2 ignorées à raison (ventes de GTA 6 ; article promotionnel d'OpenAI), 0 doublon, 0 erreur · illisibles : 4 ·
+  À venir : aucune carte créée ; Ariane 6 déplacée au 23/12 à 1h36, Vega-C au 26/12 à 10h44, Starship passée en
+  « lancé » ; Hyperbola-3 **retirée à tort** · coût **0,0591 $** (normal). Budget de décembre : **2,45 $** pour 2,30 $
+  visés ; à ce rythme ≈ 3,5 $ le 31/12, **tout près de l'arrêt de sécurité** (voir propositions). 4 notifications.
+  Image : **1 sur 4** (image de la vidéo NASASpaceflight pour Starship ; titre de la vidéo sur le sujet, image non vue).
+- **Accès** : base et site toujours bloqués ; fiches et cartes lues dans une sauvegarde fraîche (workflow gratuit
+  « Sauvegarde de la base », run 51004908762) ; textes lus par l'agent dans le repo privé.
+- **Vérification sur les sources (priorité n° 1)** : 4 fiches sur 4 lues sur le texte de l'agent et **4 recoupées**
+  (Starship : SpaceQ, ShiftDelete ; IA : explainx.ai, Wccftech ; stalagmite : EurekAlert, université de Newcastle ; ver :
+  université de Warwick, prépublication). Cartes Ariane 6 (CNES, Clubic, SpaceX France), Vega-C (CNES, ESA,
+  NextSpaceflight) et Starship recoupées. **46 corrections** écrites (37 sur les fiches, 9 sur les cartes),
+  **46 appliquées sur 46** (run 51005573845).
+- Corrections principales : **IA géante** : **erreur de sens** (« experts, dont seulement 16 milliards servent » : ce sont
+  16 milliards de paramètres), DeepSeek jamais nommé et Magnitude jamais présenté, jargon retiré (VRAM, invites), 30 s
+  d'attente avant la réponse ajoutées, chiffres du développeur sans test indépendant ; **Starship** : lien faux (le
+  ravitaillement en orbite ne conditionne pas la réutilisation mais les missions lointaines), 3 captures précédentes
+  toutes en version 1, date, retour du vaisseau le 22/12 vers 20h45, limite répétée remplacée ; **stalagmite** : équipe,
+  revue, résultat principal et vraie limite (une seule stalagmite, pas d'« horloge à ADN ») ajoutés ; **ver** : raison
+  inconnue (limite principale), nature de l'ADN jeté (répétitions, 3 % des gènes), équipes et revue. **Ariane 6** :
+  chapô et limite encore à l'ancienne nuit, 3 reports et non 2 ; **Vega-C** : « premier lot » d'IRIDE **faux** (39
+  satellites déjà lancés), désaccord de dates signalé (26/12 dans les calendriers, 23/12 au CNES) ; **Starship** : 2
+  limites dépassées par le vol.
+- Fiches (notées telles que publiées) : moyenne **7,0/10** (8 · 7,5 · 6,75 · 5,75), comme hier soir ; moyenne glissante sur
+  6 passages : **6,70** (Exactitude 2,10 · Clarté 1,20 · Questions 1,20 · Chiffres 0,64 · Limites 0,44 · Économie 0,78 ·
+  Titre 0,40). Meilleure : ver (8). Moins bonne : IA géante (5,75, erreur de sens et produit jamais nommé).
+- Défauts : **équipe et revue absentes** (stalagmite, ver ; récurrent), **vraie limite absente** (les 4 fiches ; critère
+  le plus faible), objet jamais nommé (DeepSeek), jargon (IA). À noter : la source du ver dit 61 % mais donne 180 et 60
+  millions de lettres (soit 67 %) ; chiffres marqués « environ », écart non expliqué par la source. Étoiles cohérentes.
+- **Équilibre** : 2 Sciences, 2 Technologies (+). Sujets laissés : premier traitement de la maladie de Sjögren, tombe liée
+  à la famille de Ramsès, hélicoptère d'un gramme, capteur quantique sans GPS (en attente d'une page lisible).
+- Effet des corrections précédentes : limite « nombre de personnes » 0 cas (+) ; carte en double aucune (+) ; badges justes
+  (+) ; carte retirée à tort : **un nouveau cas** (−), garde-fou complété ce matin.
+- Taille des consignes : inchangée (21 023 · 3 364 · 4 472 · 1 215 car.) ; croissance nette 0.
+- Fait : 46 corrections de texte ; **2 corrections du programme** (`a_venir.py` : pas de carte retirée sans nom officiel à
+  comparer ; « nuit du X au Y » suit le report), vérification verte (run 51005619347), fusion squash sur main ; propositions à jour.
+
 ## 21/12/2026 · soir (18h20)
 
 - Run 50856637203 (succès, 14 min) · **4 fiches**, toutes Sciences (mutations d'un ADN non codant et diabète néonatal
