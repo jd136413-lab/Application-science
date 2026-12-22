@@ -378,7 +378,10 @@ def etude_ancienne(texte_sources: str, annee: int | None = None) -> str:
     """Année de parution annoncée par la source si elle est antérieure à l'année en cours, sinon ""."""
     import datetime
     annee = annee or datetime.date.today().year
-    vieilles = [a for a in ETUDE_DATEE.findall(texte_sources or "") if int(a) < annee]
+    # 22/12 soir (suivi qualité) : référence de revue « …: Planets, 2025; 130 (9) » en bas des pages ScienceDaily
+    # (soufre lunaire de septembre 2025 repris le 22/12/2026, 5e sujet ancien en deux semaines)
+    vieilles = [a for motif in (ETUDE_DATEE, REFERENCE_REVUE) for a in motif.findall(texte_sources or "")
+                if int(a) < annee]
     # 09/12 soir : DOI Springer Nature « s41467-025-… » = article enregistré en 2025 (inflammation UCL republiée)
     if datetime.date.today().month >= 4:
         doi = [a for a in DOI_NATURE.findall(texte_sources or "") if 2000 + int(a) < annee]
@@ -395,6 +398,7 @@ def etude_ancienne(texte_sources: str, annee: int | None = None) -> str:
     return ""
 
 
+REFERENCE_REVUE = re.compile(r",\s((?:19|20)\d\d);\s?\d+\s?\(")
 DOI_NATURE = re.compile(r"10\.1038/s\d{5}-0(\d\d)-")
 DOI_ELSEVIER = re.compile(r"10\.1016/j\.[a-z]+\.((?:19|20)\d\d)\.(\d\d)\.\d")
 

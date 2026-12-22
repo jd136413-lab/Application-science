@@ -426,3 +426,15 @@ refusé à la tâche ce soir (voir propositions).
 | Sujet ancien daté par son DOI (21/12 soir) | — | 1er passage : aucun sujet ancien, pas mesurable (=) |
 | Carte À venir créée en double (21/12 matin) | — | 2e passage : aucune (+) |
 | Badge « En vente » pour de la recherche (20/12 soir) | — | 3e passage : 4 badges justes (+) |
+
+## 22/12/2026 · soir (suivi automatique)
+
+| Défaut visé | Correction | Effet mesuré |
+|---|---|---|
+| Erreurs et passages flous des 2 fiches et des cartes Vega-C et Zelda (Lune : étude de septembre 2025 sans date, soufre 33 jamais cité, chercheur non présenté ; Haumea : « 1 250 miles », équipe et revue absentes, « forme figée » ; Vega-C : report sans nouvelle date ; Zelda : bande-annonce déjà diffusée) | 24 corrections via `corrections_texte.json`, appliquées par `corriger-cartes` (run 51129672491) | appliqué (24/24, aucune introuvable) |
+| Sujet ancien non repéré quand la source ne le date que par sa référence de revue (« Journal of Geophysical Research: Planets, 2025; 130 (9) » en bas des pages ScienceDaily) | `fiche_blocs.py` (`etude_ancienne`, nouvelle expression `REFERENCE_REVUE`) : une référence d'une année passée déclenche l'alerte existante au relecteur. Essai sur les 113 textes sources gardés : 10 références lues, 1 seule alerte (la Lune, à raison), 0 fausse. Gratuit, aucune ligne de consigne. Branche verif/, vérification verte, fusion squash. | à mesurer sur les 4 prochains passages |
+| Carte À venir retirée à tort (22/12 matin) | — | 1er passage : aucune carte retirée (+) |
+| « Nuit du X au Y » après un report (22/12 matin) | — | aucun report de ce type, pas mesurable (=) |
+| Limite « nombre de personnes non précisé » fausse (21/12 soir) | — | 2e passage : 0 cas (+) |
+| Carte À venir créée en double (21/12 matin) | — | 3e passage : aucune (+) |
+| Badge « En vente » pour de la recherche (20/12 soir) | — | 4e passage : 2 badges justes (+, mesure terminée) |

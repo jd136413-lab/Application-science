@@ -5611,5 +5611,222 @@
   },
   "raison": "Direct annoncé par le CNES",
   "fait": true
+ },
+ {
+  "date": "2026-12-22",
+  "table": "advances",
+  "id": "2b25a226-eb61-4f4d-b7b9-7278738fcb3d",
+  "avant": "Lune : des roches rapportées en 1972 révèlent un soufre inédit",
+  "apres": "Lune : des roches de 1972 contiennent un soufre différent de celui de la Terre",
+  "raison": "« Soufre inédit » vague (université Brown)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-22",
+  "table": "advances",
+  "id": "2b25a226-eb61-4f4d-b7b9-7278738fcb3d",
+  "avant": "Des roches lunaires scellées depuis 1972 révèlent un soufre à la signature chimique inconnue sur Terre. Les chercheurs ne savent pas encore quelle en est l'origine.",
+  "apres": "Des roches lunaires de la mission Apollo 17, scellées depuis 1972, contiennent un soufre très différent de celui de la Terre. L'étude de l'université Brown (États-Unis) est parue en septembre 2025 dans la revue JGR: Planets.",
+  "raison": "Sujet ancien présenté sans date : étude parue le 10/09/2025 (EurekAlert, université Brown), reprise par ScienceDaily le 22/12/2026 ; équipe et revue absentes",
+  "fait": true
+ },
+ {
+  "date": "2026-12-22",
+  "table": "advances",
+  "id": "2b25a226-eb61-4f4d-b7b9-7278738fcb3d",
+  "avant": "Plus de 5 décennies",
+  "apres": "Plus de 50 ans",
+  "raison": "Formulation",
+  "fait": true
+ },
+ {
+  "date": "2026-12-22",
+  "table": "advances",
+  "id": "2b25a226-eb61-4f4d-b7b9-7278738fcb3d",
+  "avant": "Profondeur approximative atteinte par le tube dans le sol lunaire",
+  "apres": "Profondeur atteinte dans le sol lunaire par le tube qui a prélevé les roches",
+  "raison": "Tube jamais présenté",
+  "fait": true
+ },
+ {
+  "date": "2026-12-22",
+  "table": "advances",
+  "id": "2b25a226-eb61-4f4d-b7b9-7278738fcb3d",
+  "avant": "On pensait que le manteau lunaire, la couche située sous la croûte, avait le même soufre que la Terre. Les valeurs mesurées sont très différentes de tout ce qu'on trouve sur Terre.",
+  "apres": "Ils pensaient trouver le même soufre que sur Terre. Le soufre existe en quatre versions stables, de masses un peu différentes. Or l'une d'elles, le soufre 33, est bien plus rare dans ces roches, qui semblent venir du manteau, la couche située sous la croûte de la Lune.",
+  "raison": "Résultat principal absent : le soufre 33 appauvri (université Brown, Sci.News)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-22",
+  "table": "advances",
+  "id": "2b25a226-eb61-4f4d-b7b9-7278738fcb3d",
+  "avant": "Pourquoi l'équipe a-t-elle refait ses analyses ?",
+  "apres": "Comment l'équipe a-t-elle analysé ces roches ?",
+  "raison": "La question ne correspondait pas à la réponse",
+  "fait": true
+ },
+ {
+  "date": "2026-12-22",
+  "table": "advances",
+  "id": "2b25a226-eb61-4f4d-b7b9-7278738fcb3d",
+  "avant": "Les échantillons ont été scellés dans une enceinte à l'hélium dès leur retour. Dottin a choisi des fragments volcaniques, qui semblent venir du manteau. Il a utilisé une méthode très sensible, la spectrométrie de masse à ions secondaires, indisponible en 1972. L'écart étant inattendu, il a refait ses mesures, et le résultat s'est confirmé.",
+  "apres": "La NASA a gardé les échantillons dans de l'hélium pour les conserver intacts. James Dottin, qui a dirigé l'étude, y a choisi des fragments volcaniques. Il a mesuré leur soufre avec une méthode très sensible, qui n'était pas disponible en 1972. Surpris par l'écart, il a vérifié toute sa démarche, sans trouver d'erreur.",
+  "raison": "Dottin jamais présenté, jargon, « refait ses mesures » plus fort que la source (« we went back to make sure we had done everything properly »)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-22",
+  "table": "advances",
+  "id": "2b25a226-eb61-4f4d-b7b9-7278738fcb3d",
+  "avant": "Pour Dottin, une atmosphère lunaire ancienne et temporaire aurait permis aux rayons ultraviolets de modifier le soufre. Autre piste, selon la théorie dominante de la formation de la Lune : des restes de Theia, un corps à peu près de la taille de Mars, qui aurait percuté la jeune Terre.",
+  "apres": "Première piste : la jeune Lune aurait eu une fine atmosphère, où les rayons ultraviolets du Soleil ont modifié le soufre, passé ensuite de la surface vers l'intérieur. Seconde piste : ce soufre viendrait de Theia, un corps de la taille de Mars. Selon la théorie dominante, il a percuté la jeune Terre, et la Lune est née des débris.",
+  "raison": "Phrase incomplète, lien entre Theia et la Lune non expliqué (université Brown)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-22",
+  "table": "advances",
+  "id": "2b25a226-eb61-4f4d-b7b9-7278738fcb3d",
+  "avant": "On ne sait pas encore laquelle des deux explications est la bonne.",
+  "apres": "L'étude ne permet pas de choisir entre les deux pistes : il faudra comparer avec le soufre de Mars et d'autres astres. Les roches analysées viennent d'un seul endroit de la Lune, la vallée de Taurus-Littrow.",
+  "raison": "Limite répétée du chapô ; ce qui manque pour trancher (université Brown)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-22",
+  "table": "advances",
+  "id": "0dfb8b54-dcaf-4df8-b1b7-0d88cd954165",
+  "avant": "Espace : Hubble révèle un cœur rocheux sous la glace de Haumea",
+  "apres": "Espace : Hubble révèle un cœur rocheux sous la glace de la planète naine Haumea",
+  "raison": "Haumea inconnue du grand public",
+  "fait": true
+ },
+ {
+  "date": "2026-12-22",
+  "table": "advances",
+  "id": "0dfb8b54-dcaf-4df8-b1b7-0d88cd954165",
+  "avant": "Le télescope Hubble confirme que Haumea, petite planète naine au-delà de Neptune, a un cœur rocheux et une couche de glace. Le résultat repose sur 20 ans d'observations du mouvement de ses deux lunes.",
+  "apres": "Haumea, une planète naine en forme d'œuf située au-delà de Neptune, cache un cœur rocheux sous une épaisse couche de glace. Une équipe menée par l'université de Floride centrale le confirme avec le télescope Hubble. L'étude est parue le 21 décembre 2026 dans The Astrophysical Journal Letters.",
+  "raison": "Équipe, revue et date absentes ; forme d'œuf absente (NASA, Sci.News) ; 20 ans déjà donnés plus bas",
+  "fait": true
+ },
+ {
+  "date": "2026-12-22",
+  "table": "advances",
+  "id": "0dfb8b54-dcaf-4df8-b1b7-0d88cd954165",
+  "avant": "1 250 miles",
+  "apres": "environ 2 000 km",
+  "raison": "Unité anglo-saxonne non convertie (NASA : 1,250 miles)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-22",
+  "table": "advances",
+  "id": "0dfb8b54-dcaf-4df8-b1b7-0d88cd954165",
+  "avant": "Largeur de l'équateur de Haumea, soit 16 % de celle de la Terre",
+  "apres": "Diamètre de Haumea à l'équateur, soit 16 % de celui de la Terre ; sa hauteur est deux fois plus petite",
+  "raison": "Clarté, hauteur ajoutée (NASA)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-22",
+  "table": "advances",
+  "id": "0dfb8b54-dcaf-4df8-b1b7-0d88cd954165",
+  "avant": "Épaisseur de la couche de glace externe",
+  "apres": "Épaisseur de la couche de glace, estimée par les modèles",
+  "raison": "Estimation et non mesure (NASA : « could broadly deduce »)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-22",
+  "table": "advances",
+  "id": "0dfb8b54-dcaf-4df8-b1b7-0d88cd954165",
+  "avant": "Haumea est trop petite et trop lointaine pour être photographiée. L'équipe a suivi pendant 20 ans, avec des données d'archives et de nouvelles observations, les orbites de ses deux lunes : leur mouvement révèle la répartition de la masse à l'intérieur. Des occultations stellaires, où la planète masque une étoile lointaine, avaient déjà permis de mesurer sa forme.",
+  "apres": "Grâce à ses deux lunes, suivies pendant 20 ans. Leur trajectoire dépend de la gravité de Haumea, donc de la façon dont sa masse est répartie à l'intérieur. Sa forme était déjà connue : elle a été mesurée quand Haumea est passée devant une étoile et a caché sa lumière.",
+  "raison": "Raisonnement non expliqué, « occultations stellaires », « photographiée » ambigu (NASA)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-22",
+  "table": "advances",
+  "id": "0dfb8b54-dcaf-4df8-b1b7-0d88cd954165",
+  "avant": "Un modèle à une seule couche ne fonctionne pas. Un modèle à deux couches, avec un cœur rocheux dense et une couche de glace externe, colle mieux aux mesures.",
+  "apres": "Un intérieur fait d'une seule matière, partout la même, ne correspond pas aux mesures. Un cœur rocheux dense entouré de glace y correspond mieux.",
+  "raison": "Clarté (NASA)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-22",
+  "table": "advances",
+  "id": "0dfb8b54-dcaf-4df8-b1b7-0d88cd954165",
+  "avant": "Pourquoi Haumea aurait-elle une forme figée ?",
+  "apres": "Pourquoi Haumea a-t-elle une forme d'œuf ?",
+  "raison": "« Forme figée » incompréhensible sans contexte",
+  "fait": true
+ },
+ {
+  "date": "2026-12-22",
+  "table": "advances",
+  "id": "0dfb8b54-dcaf-4df8-b1b7-0d88cd954165",
+  "avant": "Selon une hypothèse, Haumea était autrefois plus chaude et tournait plus vite. En refroidissant, elle a figé sa forme, avec un renflement qui persiste malgré une rotation plus lente.",
+  "apres": "Elle tourne si vite sur elle-même qu'elle s'est aplatie. Selon une hypothèse, elle était autrefois plus chaude et tournait encore plus vite. En refroidissant, elle aurait gardé la forme prise à cette époque, même si sa rotation a ralenti depuis.",
+  "raison": "Rôle de la rotation absent (NASA : « The spin has flattened it »)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-22",
+  "table": "advances",
+  "id": "0dfb8b54-dcaf-4df8-b1b7-0d88cd954165",
+  "avant": "L'étude ne peut pas déduire la composition exacte de Haumea de ces résultats.",
+  "apres": "Les mesures ne donnent ni la composition exacte de Haumea, ni la densité précise de son cœur, ni le nombre exact de couches.",
+  "raison": "Limite précisée (résumé de l'étude, arXiv 2609.36037)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-22",
+  "table": "advances",
+  "id": "0dfb8b54-dcaf-4df8-b1b7-0d88cd954165",
+  "avant": "Le passage par un océan d'eau liquide dans le passé de Haumea reste une hypothèse que l'étude ne peut pas trancher.",
+  "apres": "Haumea a peut-être abrité un océan sous sa glace : les auteurs le jugent probable, mais leur étude ne permet pas de le démontrer.",
+  "raison": "Clarté ; avis des auteurs (NASA)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-22",
+  "table": "upcoming_events",
+  "id": "b0a0a894-022e-43f3-adb9-6b465c660563",
+  "avant": "La date du 31 décembre 2026 vient des calendriers de lancements ; le CNES annonçait encore le 23 décembre au moment du changement.",
+  "apres": "Aucune nouvelle date n'est fixée : Avio doit l'annoncer dans les prochains jours. Le vol d'Ariane 6, repoussé à cause du vent en altitude, doit partir avant.",
+  "raison": "Limite dépassée : report annoncé par Avio (Reuters, 22/12/2026)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-22",
+  "table": "upcoming_events",
+  "id": "520b1442-501d-46a6-8909-c709027ee28a",
+  "avant": "Nintendo n'a pas dit combien de temps durera la présentation ni s'il s'agira d'une vraie bande-annonce. Le rôle de la Triforce, le symbole sacré de la série, reste aussi secret.",
+  "apres": "La présentation a eu lieu : une première bande-annonce de plus de deux minutes a été montrée. Nintendo n'a pas dévoilé le reste de l'histoire.",
+  "raison": "Limite dépassée : bande-annonce diffusée le 22/12 (Game Informer, Gematsu)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-22",
+  "table": "upcoming_events",
+  "id": "520b1442-501d-46a6-8909-c709027ee28a",
+  "avant": "Selon le site Deadline (août 2026), Uli Latukefu jouerait Ganondorf, le grand méchant de la série ; Nintendo ne l'a pas confirmé.",
+  "apres": "Uli Latukefu incarne Ganondorf, le grand méchant de la série.",
+  "raison": "Rôle confirmé le 22/12 (Game Informer, Gematsu)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-22",
+  "table": "upcoming_events",
+  "id": "b0a0a894-022e-43f3-adb9-6b465c660563",
+  "champs": {
+   "statut_raison": "report du vol d'Ariane 6, prévu juste avant"
+  },
+  "raison": "Reuters, Avio, 22/12/2026",
+  "fait": true
  }
 ]
