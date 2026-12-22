@@ -8,6 +8,7 @@ import 'package:novum/fidelite/journal.dart';
 import 'package:novum/fidelite/production.dart';
 import 'package:novum/fidelite/raretes.dart';
 import 'package:novum/fidelite/serie.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:novum/fidelite/cartes/etat_cartes.dart';
 
 Set<String> jours(DateTime fin, List<int> ilYA) => {for (final n in ilYA) cleJour(DateTime(fin.year, fin.month, fin.day - n))};

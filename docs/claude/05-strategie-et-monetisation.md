@@ -37,8 +37,8 @@ Reddit/Hacker News, viser d'autres pays en anglais.
   les listes (jamais en 1re position), bandeau en bas d'une avancée ou d'un événement ouvert. Jamais dans « À la une »,
   notifications, Favoris, Vocabulaire, Réglages. Annonces « tout public », catégories sensibles bloquées.
 - **Jouer** (choix de Maxime du 22/12 au soir : bandeaux fins, visibles sans descendre) : bandeau de 60 px entre « Ta
-  collection » et « Ta partie du jour », le même dans la Collection sous les pochettes ; fixe en bas des 3 jeux ; bandeau
-  fixe en bas des autres écrans de cartes. Jamais pendant une question ou l'ouverture d'une pochette, jamais à côté d'un bouton de jeu.
+  collection » et « Ta partie du jour », le même dans la Collection sous les pochettes ; fixe en bas des 3 jeux, questions comprises (demande de Maxime du 22/12, 23h10 ; 18 px d'écart avec les réponses) ; bandeau
+  fixe en bas des autres écrans de cartes. Jamais pendant l'ouverture d'une pochette.
 - Achat unique **« Retirer les annonces »** (~3,99 €) ; « membres fondateurs » (testeurs d'avant les pubs) sans pub.
 - Écran de chargement des pubs au démarrage (6 s au plus).
 
