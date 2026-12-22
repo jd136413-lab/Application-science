@@ -1455,7 +1455,7 @@ class _EcranDoublesCartesState extends State<EcranDoublesCartes> {
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text(nombre(cartes.poussiere), style: police(policeTitres, taille: 24, graisse: FontWeight.w800, couleur: Colors.white)),
-                    Text(tr('poussière d’étoile (la même que pour les 118 éléments)'),
+                    Text(tr('poussière d’étoile'),
                         style: police(policeTexte, taille: 12, couleur: Colors.white.withValues(alpha: .85))),
                   ]),
                 ),
@@ -1470,7 +1470,7 @@ class _EcranDoublesCartesState extends State<EcranDoublesCartes> {
             const SizedBox(height: 18),
             Text(tr('Fabriquer une carte'), style: police(policeTitres, taille: 18, graisse: FontWeight.w800, couleur: p.texte)),
             const SizedBox(height: 4),
-            Text(tr('Choisis une rareté et un album : tu reçois une carte NOUVELLE au hasard, jamais un double.'),
+            Text(tr('Choisis une rareté et une catégorie : tu reçois une carte NOUVELLE au hasard, jamais un double.'),
                 style: police(policeTexte, taille: 13, couleur: p.texteDiscret, hauteur: 1.35)),
             const SizedBox(height: 10),
             Wrap(spacing: 6, runSpacing: 6, children: [
@@ -1489,7 +1489,7 @@ class _EcranDoublesCartesState extends State<EcranDoublesCartes> {
             const SizedBox(height: 8),
             Wrap(spacing: 6, runSpacing: 6, children: [
               ChoiceChip(
-                label: Text(tr('Tous les albums'), style: police(policeTexte, taille: 12, graisse: FontWeight.w700, couleur: _album == null ? p.surEncre : p.texte)),
+                label: Text(tr('Toutes les catégories'), style: police(policeTexte, taille: 12, graisse: FontWeight.w700, couleur: _album == null ? p.surEncre : p.texte)),
                 selected: _album == null,
                 showCheckmark: false,
                 selectedColor: p.encre,

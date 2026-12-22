@@ -217,7 +217,7 @@ main.page { padding-top: 28px; padding-bottom: 96px; display: flex; flex-directi
 .promo .t { font: 800 17px/1.25 var(--titres); }
 .promo .d { font-size: 13.5px; line-height: 1.45; color: #A9A8B6; }
 .qr { background: #fff; border-radius: 12px; display: block; flex-shrink: 0; }
-@media (max-width: 900px) { .qr { display: none; } }
+@media (max-width: 900px) { .qr, #pc { display: none !important; } }
 .barre-source { display: none; }
 @media (max-width: 700px) {
   .barre-source { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; padding: 10px 14px calc(12px + env(safe-area-inset-bottom)); background: var(--carte); border-top: 1px solid var(--bord); gap: 10px; }
