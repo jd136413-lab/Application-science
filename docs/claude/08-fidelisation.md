@@ -686,3 +686,17 @@ grande écriture : rien ne défile, rien n'est coupé. À relancer si on ajoute 
   joué). Les pochettes bonus sont comptées à part (`pochettesBonus`) : aucune perdue, et elles ne bloquent pas l'arrivée des autres.
 - Il demande des idées pour que les cartes servent à quelque chose (un marché n'est pas réaliste pour l'instant) : liste envoyée
   dans le fil, en attente de ses numéros.
+
+## Mon musée (22/12, 23h49, idée 6 choisie par Maxime ; maquettes envoyées, en attente de son accord, rien de codé)
+
+Demande : exposer des cartes qui rapportent de la poussière chaque jour, plus la carte est rare plus elle rapporte ; peu
+d'emplacements au début, on en achète avec de la poussière ; onglet clair et ergonomique ; équilibrage confié à Claude.
+Maquettes et code Flutter de la maquette (à réutiliser) : /mnt/project-files/fidelisation/musee-23-12/ (`source/essai_musee.dart`,
+simulation `source/sim.py` et `sim3.py`).
+- Place : dans Collection, bascule « Mes cartes | Mon musée » ; une ligne « Mon musée, Récolter » dans Jouer sous la collection.
+- 6 salles de 4 tableaux = 24 emplacements, 3 offerts. Poussière par jour, de Commune à Supernova : 1, 2, 3, 4, 6, 8, 11, 15, 20, 28, 40.
+- Prix du 4e au 24e : 15, 20, 30, 50, 75, 100, 150, 200, 300, 400, 550, 750, 1000, 1300, 1700, 2200, 2800, 3500, 4300, 5200, 6200.
+- Salle de 4 cartes de la même catégorie : +20 %, le mur prend la couleur de la catégorie. Réserve : 3 jours au plus.
+- Simulation (joueur presque quotidien) : salle 1 pleine le 3e jour, salle 2 vers 9 jours, 3 vers 18, 4 vers 35, 5 vers 70, 6 vers 4 mois ;
+  environ 45 par jour à 1 semaine, 165 à 1 mois, 310 à 3 mois, 590 à 1 an.
+- Fabrication à remonter pour garder les plus rares rares : Mythique 5 000 à 8 000, Légendaire 10 000 à 20 000 (proposé).
