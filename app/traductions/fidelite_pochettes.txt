@@ -2136,14 +2136,14 @@ pt 1 pacote para abrir
 de 1 Päckchen zu öffnen
 it 1 bustina da aprire
 nl 1 pakje om te openen
-pl 1 saszetka do otwarcia
-ru 1 пакетик ждёт
-uk 1 пакетик чекає
+pl 1 paczka do otwarcia
+ru 1 набор ждёт
+uk 1 набір чекає
 tr Açılacak 1 paket
-ar ظرف واحد للفتح
-hi खोलने को 1 पैकेट
-bn খোলার জন্য ১টি প্যাকেট
-ur کھولنے کو 1 پیکٹ
+ar حزمة واحدة للفتح
+hi खोलने को 1 पैक
+bn খোলার জন্য ১টি প্যাক
+ur کھولنے کو 1 پیک
 zh 1 个卡包待打开
 ja 開けるパックが1つ
 ko 열 카드팩 1개
@@ -2157,14 +2157,14 @@ pt {n} pacotes para abrir
 de {n} Päckchen zu öffnen
 it {n} bustine da aprire
 nl {n} pakjes om te openen
-pl Saszetki do otwarcia: {n}
-ru Пакетиков ждёт: {n}
-uk Пакетиків чекає: {n}
+pl Paczki do otwarcia: {n}
+ru Наборов ждёт: {n}
+uk Наборів чекає: {n}
 tr Açılacak {n} paket
-ar {n} ظروف للفتح
-hi खोलने को {n} पैकेट
-bn খোলার জন্য {n}টি প্যাকেট
-ur کھولنے کو {n} پیکٹ
+ar الحزم للفتح: {n}
+hi खोलने को {n} पैक
+bn খোলার জন্য {n}টি প্যাক
+ur کھولنے کو {n} پیک
 zh {n} 个卡包待打开
 ja 開けるパックが{n}つ
 ko 열 카드팩 {n}개

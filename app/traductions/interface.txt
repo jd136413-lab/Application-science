@@ -600,7 +600,7 @@ vi Yêu thích
 @ Réglages
 en Settings
 es Ajustes
-pt Definições
+pt Configurações
 de Einstellungen
 it Impostazioni
 nl Instellingen
@@ -642,7 +642,7 @@ vi Các tiến bộ được lấy từ những nguồn khoa học và công ngh
 @ NovaSTEM 1.0 · sans compte, tes choix restent sur ce téléphone
 en NovaSTEM 1.0 · no account, your choices stay on this phone
 es NovaSTEM 1.0 · sin cuenta, tus preferencias se quedan en este teléfono
-pt NovaSTEM 1.0 · sem conta, as suas escolhas ficam neste telemóvel
+pt NovaSTEM 1.0 · sem conta, as suas escolhas ficam neste celular
 de NovaSTEM 1.0 · ohne Konto, deine Auswahl bleibt auf diesem Telefon
 it NovaSTEM 1.0 · nessun account, le tue scelte restano su questo telefono
 nl NovaSTEM 1.0 · geen account, je keuzes blijven op deze telefoon
@@ -1146,7 +1146,7 @@ vi Ngôn ngữ ứng dụng
 @ Automatique (langue du téléphone)
 en Automatic (phone language)
 es Automático (idioma del teléfono)
-pt Automático (idioma do telemóvel)
+pt Automático (idioma do celular)
 de Automatisch (Sprache des Telefons)
 it Automatico (lingua del telefono)
 nl Automatisch (taal van de telefoon)
@@ -1167,7 +1167,7 @@ vi Tự động (ngôn ngữ điện thoại)
 @ Les articles sont traduits directement sur ton téléphone. La première fois, la langue est téléchargée (environ 30 Mo), puis tout fonctionne sans réseau.
 en Articles are translated right on your phone. The first time, the language is downloaded (about 30 MB); after that, it works offline.
 es Los artículos se traducen directamente en tu teléfono. La primera vez se descarga el idioma (unos 30 MB) y después funciona sin conexión.
-pt Os artigos são traduzidos diretamente no seu telemóvel. Da primeira vez, o idioma é transferido (cerca de 30 MB) e depois funciona sem rede.
+pt Os artigos são traduzidos diretamente no seu celular. Da primeira vez, o idioma é transferido (cerca de 30 MB) e depois funciona sem rede.
 de Artikel werden direkt auf deinem Telefon übersetzt. Beim ersten Mal wird die Sprache heruntergeladen (ca. 30 MB), danach funktioniert alles offline.
 it Gli articoli vengono tradotti direttamente sul telefono. La prima volta la lingua viene scaricata (circa 30 MB), poi tutto funziona offline.
 nl Artikelen worden direct op je telefoon vertaald. De eerste keer wordt de taal gedownload (ongeveer 30 MB), daarna werkt alles offline.
@@ -1314,7 +1314,7 @@ vi Chưa lưu mục nào
 @ 1 avancée gardée sur ce téléphone
 en 1 advance saved on this phone
 es 1 avance guardado en este teléfono
-pt 1 avanço guardado neste telemóvel
+pt 1 avanço salvo neste celular
 de 1 Fortschritt auf diesem Telefon gespeichert
 it 1 progresso salvato su questo telefono
 nl 1 doorbraak bewaard op deze telefoon
@@ -1335,7 +1335,7 @@ vi Đã lưu trên điện thoại này: 1
 @ {n} avancées gardées sur ce téléphone
 en {n} advances saved on this phone
 es {n} avances guardados en este teléfono
-pt {n} avanços guardados neste telemóvel
+pt {n} avanços salvos neste celular
 de {n} Fortschritte auf diesem Telefon gespeichert
 it {n} progressi salvati su questo telefono
 nl {n} doorbraken bewaard op deze telefoon
@@ -2240,7 +2240,7 @@ vi Thông báo đang tắt. Bạn vẫn xem được các tiến bộ trong th�
 @ Autorise les notifications de NovaSTEM dans les réglages du téléphone.
 en Allow NovaSTEM notifications in your phone settings.
 es Permite las notificaciones de NovaSTEM en los ajustes del teléfono.
-pt Permita as notificações do NovaSTEM nas definições do telemóvel.
+pt Permita as notificações do NovaSTEM nas configurações do celular.
 de Erlaube NovaSTEM-Benachrichtigungen in den Einstellungen des Telefons.
 it Consenti le notifiche di NovaSTEM nelle impostazioni del telefono.
 nl Sta meldingen van NovaSTEM toe in de instellingen van je telefoon.
@@ -2408,7 +2408,7 @@ vi Tiến bộ mới
 @ Sur certains téléphones (Xiaomi, Huawei…), autorisez aussi le démarrage automatique de NovaSTEM pour recevoir les notifications.
 en On some phones (Xiaomi, Huawei…), also allow NovaSTEM to autostart to receive notifications.
 es En algunos teléfonos (Xiaomi, Huawei…), permite también el inicio automático de NovaSTEM para recibir notificaciones.
-pt Em alguns telemóveis (Xiaomi, Huawei…), permita também o arranque automático do NovaSTEM para receber notificações.
+pt Em alguns celulares (Xiaomi, Huawei…), permita também o arranque automático do NovaSTEM para receber notificações.
 de Auf manchen Telefonen (Xiaomi, Huawei…) müssen Sie auch den Autostart von NovaSTEM erlauben, um Benachrichtigungen zu erhalten.
 it Su alcuni telefoni (Xiaomi, Huawei…), consenti anche l'avvio automatico di NovaSTEM per ricevere le notifiche.
 nl Op sommige telefoons (Xiaomi, Huawei…) moet je ook automatisch starten van NovaSTEM toestaan om meldingen te krijgen.
@@ -3669,7 +3669,7 @@ vi mặc định
 @ Avec ces réglages
 en With these settings
 es Con estos ajustes
-pt Com estas definições
+pt Com estas configurações
 de Mit diesen Einstellungen
 it Con queste impostazioni
 nl Met deze instellingen
@@ -5017,7 +5017,7 @@ vi Bộ nhớ
 @ Données gardées sur ce téléphone
 en Data stored on this phone
 es Datos guardados en este teléfono
-pt Dados guardados neste telefone
+pt Dados salvos neste telefone
 de Auf diesem Telefon gespeicherte Daten
 it Dati salvati su questo telefono
 nl Gegevens op deze telefoon
@@ -5863,7 +5863,7 @@ vi Một thông báo vào khoảng {a} và {b}, chỉ khi có điều mới tron
 @ Réglable à tout moment dans Réglages → Notifications.
 en You can change this anytime in Settings → Notifications.
 es Puedes cambiarlo cuando quieras en Ajustes → Notificaciones.
-pt Pode mudar a qualquer momento em Definições → Notificações.
+pt Pode mudar a qualquer momento em Configurações → Notificações.
 de Jederzeit änderbar unter Einstellungen → Benachrichtigungen.
 it Modificabile in qualsiasi momento in Impostazioni → Notifiche.
 nl Altijd aan te passen in Instellingen → Meldingen.
@@ -5989,7 +5989,7 @@ vi Nhận thông báo về tiến bộ trong chủ đề của bạn vào khoả
 @ Tu pourras les activer à tout moment dans Réglages → Notifications.
 en You can turn them on anytime in Settings → Notifications.
 es Podrás activarlas cuando quieras en Ajustes → Notificaciones.
-pt Poderá ativá-las a qualquer momento em Definições → Notificações.
+pt Poderá ativá-las a qualquer momento em Configurações → Notificações.
 de Du kannst sie jederzeit unter Einstellungen → Benachrichtigungen aktivieren.
 it Potrai attivarle in qualsiasi momento in Impostazioni → Notifiche.
 nl Je kunt ze altijd inschakelen in Instellingen → Meldingen.

@@ -867,7 +867,7 @@ vi Siêu nặng
 @ découvertes partagées
 en discoveries shared
 es descubrimientos compartidos
-pt descobertas partilhadas
+pt descobertas compartilhadas
 de geteilte Entdeckungen
 it scoperte condivise
 nl gedeelde ontdekkingen

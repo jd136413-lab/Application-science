@@ -1979,7 +1979,7 @@ vi Mỗi nguyên tố là một thẻ Siêu tân tinh, hiếm nhất trong tất
 @ Pas encore dans ta collection. Cet élément se gagne en carte Supernova, dans une pochette de cartes.
 en Not in your collection yet. You win this element as a Supernova card, in a card pack.
 es Aún no está en tu colección. Este elemento se gana como carta Supernova, en un sobre de cartas.
-pt Ainda não está na tua coleção. Este elemento ganha-se como carta Supernova, num pacote de cartas.
+pt Ainda não está na sua coleção. Este elemento é ganho como carta Supernova, em um pacote de cartas.
 de Noch nicht in deiner Sammlung. Dieses Element bekommst du als Supernova-Karte in einem Kartenpäckchen.
 it Non è ancora nella tua collezione. Questo elemento si vince come carta Supernova, in una bustina di carte.
 nl Nog niet in je verzameling. Dit element win je als Supernovakaart, in een kaartenpakje.
@@ -2126,7 +2126,7 @@ vi Số hiệu nguyên tử
 @ Partager mes plus rares
 en Share my rarest
 es Compartir mis más raras
-pt Partilhar as minhas mais raras
+pt Compartilhar as minhas mais raras
 de Meine seltensten teilen
 it Condividi le mie più rare
 nl Mijn zeldzaamste delen
@@ -2147,7 +2147,7 @@ vi Chia sẻ thẻ hiếm nhất
 @ Pas encore d’article dans ta langue : voici le résumé en anglais.
 en No article in your language yet: here is the English summary.
 es Aún no hay artículo en tu idioma: aquí tienes el resumen en inglés.
-pt Ainda não há artigo na tua língua: eis o resumo em inglês.
+pt Ainda não há artigo no seu idioma: aqui está o resumo em inglês.
 de Noch kein Artikel in deiner Sprache: Hier ist die englische Zusammenfassung.
 it Non c'è ancora un articolo nella tua lingua: ecco il riassunto in inglese.
 nl Nog geen artikel in jouw taal: hier is de Engelse samenvatting.
