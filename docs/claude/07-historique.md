@@ -98,3 +98,4 @@ après chaque changement important.**
 - 22/12/2026 (1h50) — Éléments : Maxime veut de vraies photos très parlantes plutôt que des scènes 3D ; page d'essai pour le mercure (10 photos libres).
 - 22/12/2026 (2h10) — Éléments : photo n° 1 retenue pour le mercure ; page d'essai avec une vraie photo pour chacun des 118 éléments, Maxime juge avec « Bien » / « Moins bien ».
 - 22/12/2026 (2h30) — Éléments : les 118 photos validées par Maxime sont dans les cartes de la collection ; reflets allégés au milieu de toutes les cartes pour bien voir la photo. Sur le site, [skip ci] pour Android.
+- 22/12/2026 (3h30) — Grande vérification de tous les jeux et cartes demandée par Maxime (« la cohérence ») : questions relues, « tu » partout, types et métiers traduits en 20 langues, robot « Vérifier les cartes ». Détail : 08-fidelisation.md. [skip ci] pour Android.
