@@ -571,6 +571,10 @@ auraient laissé le robot « infos » presque vide : corrigé avant son passage.
   hélium, néon). Images : `/mnt/project-files/fidelisation/illustrations-elements/`. Style à choisir par Maxime.
 - Carte « pleine illustration » : l'image couvre toute la carte, le texte est posé sur le bas assombri.
 - 22/12, 1h33, avis de Maxime : il préfère les scènes, mais « on a du mal à reconnaître l'élément » ; il veut plutôt de vraies
-  photos trouvées sur internet, très représentatives et très graphiques. Essai avec le mercure : page du site
-  `jouer/index.html?demo=mercure` (`demo_photos.dart`), 10 photos de Wikimedia Commons dans la vraie carte, plus toutes les
-  autres photos libres de la catégorie, auteur et licence lus en direct. En attente de son numéro.
+  photos trouvées sur internet, très représentatives et très graphiques. Essai avec 10 photos de mercure : il choisit la
+  n° 1 (`Pouring liquid mercury bionerd.jpg`) et demande la même chose pour les 118 éléments.
+- Page du site `jouer/index.html?demo=elements` (`demo_elements.dart`) : les 118 cartes numérotées, jusqu'à 4 photos libres
+  de Wikimedia Commons par élément (auteur et licence lus en direct, rien sans licence libre), loupe pour en chercher
+  d'autres, boutons « Bien » / « Moins bien », puis « Copier mon avis ». À partir du fermium (100), aucune photo de
+  l'élément n'existe : on montre la personne ou le lieu qui lui a donné son nom, et la légende le dit.
+- En attente de son avis ; ensuite, mettre les photos retenues (avec auteur et licence) dans `carteElement`.

@@ -96,3 +96,4 @@ après chaque changement important.**
 - 22/12/2026 (0h45) — Reflets refaits à la demande de Maxime : aucun sur les trois premières raretés, spectaculaires sur Mythique, Légendaire et Supernova ; portraits montrés entiers. Sur le site, [skip ci] pour Android.
 - 22/12/2026 (1h30) — Reflets : Maxime n'aime pas les cercles ; il choisit parmi 8 essais les faisceaux (Mythique), la foudre (Légendaire), la galaxie (Supernova). Premiers exemples d'illustrations 3D pour les éléments (12 images).
 - 22/12/2026 (1h50) — Éléments : Maxime veut de vraies photos très parlantes plutôt que des scènes 3D ; page d'essai pour le mercure (10 photos libres).
+- 22/12/2026 (2h10) — Éléments : photo n° 1 retenue pour le mercure ; page d'essai avec une vraie photo pour chacun des 118 éléments, Maxime juge avec « Bien » / « Moins bien ».
