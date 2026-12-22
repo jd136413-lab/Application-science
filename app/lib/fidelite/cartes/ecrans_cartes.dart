@@ -89,7 +89,7 @@ Future<void> ouvrirCollection(BuildContext context) =>
 // ------------------------------------------------------------------ la carte dessinée
 
 /// Ce que montre une image liée : « Espèce proche : Renard roux », « A étudié ici : Sorbonne »…
-String texteLien((String, String) lien) => trv(
+String texteLien((String, String) lien) => lien.$1 == 'decouvreur' ? '${tr('Découvert par')} : ${lien.$2}' : trv(
     switch (lien.$1) {
       'genre' || 'famille' => 'Espèce proche : {n}',
       'nom' => 'Son nom vient de : {n}',

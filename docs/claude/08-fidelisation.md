@@ -577,4 +577,9 @@ auraient laissé le robot « infos » presque vide : corrigé avant son passage.
   de Wikimedia Commons par élément (auteur et licence lus en direct, rien sans licence libre), loupe pour en chercher
   d'autres, boutons « Bien » / « Moins bien », puis « Copier mon avis ». À partir du fermium (100), aucune photo de
   l'élément n'existe : on montre la personne ou le lieu qui lui a donné son nom, et la légende le dit.
-- En attente de son avis ; ensuite, mettre les photos retenues (avec auteur et licence) dans `carteElement`.
+- 22/12, 2h16 : Maxime valide les 118 photos (six changées : hydrogène, hélium, béryllium, néon, magnésium, erbium). La page
+  d'essai est retirée. `photos_elements.dart` contient la liste choisie ; l'appareil lit une fois l'auteur et la licence sur
+  Commons, les garde, et passe à la photo suivante si un fichier disparaît. Changer la liste : changer aussi `_cle`.
+  Quand la photo montre une personne ou un lieu, la carte l'écrit (« Son nom vient de : Niels Bohr »).
+- 22/12, 2h17 : « avec les reflets on ne voit quasiment plus les images » : dans `reflets.frag`, `milieu` réduit tous les
+  effets au centre de la photo (film 13 à 55 %, vernis 40 %, paillettes 28 %) ; ils restent forts sur le cadre et les bords.

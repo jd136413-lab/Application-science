@@ -11,6 +11,7 @@ import '../../etat.dart';
 import '../journal.dart';
 import 'cartes_reseau.dart';
 import 'collection.dart';
+import 'photos_elements.dart';
 
 class EtatCartes extends ChangeNotifier {
   Collection col = Collection();
@@ -34,6 +35,21 @@ class EtatCartes extends ChangeNotifier {
     col.avancer(maintenant());
     _charge = true;
     _minuteur = Timer.periodic(const Duration(seconds: 30), (_) => _tic());
+    notifyListeners();
+    unawaited(_photosElements());
+  }
+
+  /// Les cartes d'éléments gagnées avant le 22/12 prennent elles aussi la photo choisie.
+  Future<void> _photosElements() async {
+    final miennes = [for (final p in col.cartes.values) if (p.carte.album == albumElements && p.carte.z != null) p.carte];
+    if (miennes.isEmpty) return;
+    final photos = await lirePhotosElements();
+    var change = false;
+    for (final c in miennes) {
+      change = poserPhotoElement(c.d, c.z!, photos[c.z]) || change;
+    }
+    if (!change) return;
+    await _sauver();
     notifyListeners();
   }
 
