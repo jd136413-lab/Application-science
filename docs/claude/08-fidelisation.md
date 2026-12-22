@@ -661,3 +661,11 @@ Les 6 premiers essais du 22/12 à midi (carte lourde, fouilles, télescope…) n
   et dans Collection** ; fixe en bas des autres écrans de cartes. `pubs_mobile.dart` : `jeuxBande` (60 px, `BlocPubJeux`) et
   `jeuxBandeau` (`BandeauPub(jeux: true)`) ; plus de gros bloc ni de petite annonce de 116 px. Une annonce arrivée en retard est
   prise quand l'écran est caché (autre onglet, jeu ouvert par-dessus), jamais sous les yeux. Mêmes blocs AdMob.
+
+## 6 interfaces pour répondre dans les jeux (22/12, 23h10, en attente du choix de Maxime)
+
+Demande : interfaces ergonomiques et stylées pour Le Juste Chiffre, Ce jour-là et Mots en vrac, **sans aucun défilement**, avec la
+pub en bandeau en bas. Maquettes : 1 Grandes tuiles, 2 Cartes (conseillée), 3 Cadran, 4 Papier, 5 Console, 6 Voyage, dans
+/mnt/project-files/fidelisation/interfaces-jeux-22-12/ (code HTML dans source/ : `m.html?n=1..6`, `&long&w=360&h=640` = textes les
+plus longs sur petit écran). À coder : l'écriture rapetisse jusqu'à ce que tout tienne ; garder un espace entre la dernière
+réponse et la pub (clics par erreur, règle AdMob) ; l'explication après la réponse doit tenir aussi.
