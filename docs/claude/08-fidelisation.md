@@ -597,3 +597,7 @@ auraient laissé le robot « infos » presque vide : corrigé avant son passage.
   le traduire dans `app/traductions/cartes_types.txt` (métiers au masculin : `accordMetier` fait le féminin).
 - **Écriture** : apostrophe « ’ » partout (`apostrophes()`), « n° » selon la langue, un seul mot « catégorie » (plus « album »),
   XXIe siècle au lieu d'« Aujourd'hui », métiers sans répétition, longs mots jamais coupés sur les petites cartes.
+- **Images** : robot « Images des cartes » fini le 22/12 à 5h26 : vraie photo 41 → 64 % des cartes, avec les images liées et
+  les molécules 92 %. Contrôle ensuite (`image_ok`) : plus de carte de répartition à la place d'une espèce (environ 3 000), ni
+  de tombe, de rue ou de plaque à la place d'un savant ; l'espèce la plus proche en photo prend le relais, annoncée.
+- **Piège** : la rareté se calcule avec les lectures Wikipédia rangées par `qid` si la carte en a un, sinon par `q`.
