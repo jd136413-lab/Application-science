@@ -551,8 +551,9 @@ auraient laissé le robot « infos » presque vide : corrigé avant son passage.
 - `reflets.dart` + `shaders/reflets.frag`. Échelle voulue par Maxime (22/12, 0h29) : « pour les premières pas de reflets du
   tout, et pour les dernières des reflets de fou ». Commune, Peu commune, Assez rare : RIEN. Rare : cadre en métal. Très
   rare : + vernis (reflet de fenêtre). Super rare, Épique : film holographique, de plus en plus fort. Ultra rare : deux films
-  croisés. Mythique : disques « cosmos », paillettes, éclair sur le cadre, lueur. Légendaire : soleil d'or gravé, étoiles,
-  rayons dorés hors de la carte. Supernova : éclats de glace, étoiles colorées, deux éclairs, rayons arc-en-ciel.
+  croisés. Puis (choix de Maxime du 22/12, 1h14, parmi 8 essais ; il n'aime PAS les reflets en cercles) : Mythique =
+  grands faisceaux de lumière ; Légendaire = foudre d'or, avec des éclairs qui sortent du cadre ; Supernova = galaxie
+  profonde (nuages sur les bords, étoiles sur plusieurs plans), rayons arc-en-ciel. Avec paillettes et éclair sur le cadre.
   La lumière hors de la carte = `PeintreAura` (dès Mythique, grande carte seulement).
 - Lumière : accéléromètre (`sensors_plus`, sans autorisation), sinon doigt ou souris. Rien ne tourne quand aucune carte à
   reflets n'est à l'écran ; « réduire les animations » respecté.
@@ -560,3 +561,12 @@ auraient laissé le robot « infos » presque vide : corrigé avant son passage.
 - Petites cartes : reflets à partir de Rare, en version légère ; jamais sur une carte pas encore gagnée.
 - Régler le shader sans tout recompiler : relancer `impellerc --sksl` sur le fichier et remplacer
   `assets/shaders/reflets.frag` dans la version web du banc (0,1 s au lieu de 70 s).
+
+## Illustrations des 118 éléments (essai du 22/12/2026)
+
+- Demande de Maxime : « de belles illustrations pour les 118 cartes élément, aussi belles que des cartes Pokémon ».
+- Technique gratuite : scènes 3D écrites en Python, calculées par Blender (`pip install bpy`, moteur Cycles, 1 à 3 minutes
+  par image sur 4 cœurs). Aucune image d'IA, aucun droit d'auteur à respecter. Code : `illustrations/` du repo.
+- 12 exemples : 8 scènes (mercure, or, hélium, bismuth, fer, néon, uranium, carbone) et 4 créatures (mercure, carbone,
+  hélium, néon). Images : `/mnt/project-files/fidelisation/illustrations-elements/`. Style à choisir par Maxime.
+- Carte « pleine illustration » : l'image couvre toute la carte, le texte est posé sur le bas assombri.

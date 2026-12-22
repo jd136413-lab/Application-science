@@ -341,7 +341,7 @@ class _CarteVivanteState extends State<CarteVivante> with SingleTickerProviderSt
   }
 }
 
-/// Lumière qui déborde de la carte, derrière elle : lueur qui respire (Mythique), rayons d'or qui tournent (Légendaire),
+/// Lumière qui déborde de la carte, derrière elle : lueur qui respire (Mythique), éclairs d'or qui jaillissent du cadre (Légendaire),
 /// couronne arc-en-ciel et rayons (Supernova).
 class PeintreAura extends CustomPainter {
   final int rarete;
@@ -361,12 +361,47 @@ class PeintreAura extends CustomPainter {
     final cercle = Rect.fromCircle(center: centre, radius: r * 1.12);
     List<Color> tour(double alpha) => rarete >= 10 ? [for (final c in _irise) c.withValues(alpha: alpha)] : [for (final k in [1.0, .55, 1.0]) couleur.withValues(alpha: alpha * k)];
 
+    // éclairs : chacun vit une demi-seconde, puis repart d'un autre endroit du cadre
+    if (rarete == 9) {
+      final dw = s.width * .27, dh = s.height * .33;
+      for (var k = 0; k < 7; k++) {
+        final phase = t * 1.5 + k * .37, tour = phase.floor(), vie = phase - tour;
+        final h = math.Random(tour * 31 + k * 977);
+        final a = h.nextDouble() * 2 * math.pi;
+        // point du bord de la carte dans cette direction, puis une ligne brisée vers l'extérieur
+        final kx = dw / math.max(math.cos(a).abs(), .001), ky = dh / math.max(math.sin(a).abs(), .001);
+        final d0 = math.min(kx, ky) * .96, long = r * (.24 + .20 * h.nextDouble());
+        final trait = Path()..moveTo(centre.dx + math.cos(a) * d0, centre.dy + math.sin(a) * d0);
+        for (var j = 1; j <= 7; j++) {
+          final d = d0 + long * j / 7, e = (h.nextDouble() - .5) * r * .13;
+          final x = centre.dx + math.cos(a) * d - math.sin(a) * e, y = centre.dy + math.sin(a) * d + math.cos(a) * e;
+          trait.lineTo(x, y);
+          if (j == 3 || j == 5) {
+            final b = a + (h.nextBool() ? .7 : -.7), f = r * .10;
+            trait
+              ..lineTo(x + math.cos(b) * f, y + math.sin(b) * f)
+              ..moveTo(x, y);
+          }
+        }
+        final force = math.pow(1 - vie, 1.4) * (.75 + .25 * math.sin(vie * 40));
+        Paint pinceau(Color c, double l, double flou) => Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeJoin = StrokeJoin.round
+          ..strokeCap = StrokeCap.round
+          ..strokeWidth = l
+          ..color = c.withValues(alpha: (c.a * force).clamp(0.0, 1.0))
+          ..maskFilter = flou > 0 ? MaskFilter.blur(BlurStyle.normal, flou) : null;
+        canvas.drawPath(trait, pinceau(const Color(0xCCFFB300), 7, 6));
+        canvas.drawPath(trait, pinceau(const Color(0xFFFFD75A), 2.6, 1));
+        canvas.drawPath(trait, pinceau(const Color(0xFFFFFBE8), 1.2, 0));
+      }
+    }
     // rayons, de longueurs inégales, qui tournent lentement
-    if (rarete >= 9) {
+    if (rarete >= 10) {
       final rayons = Path();
-      final n = rarete >= 10 ? 22 : 16;
+      const n = 22;
       for (var k = 0; k < n; k++) {
-        final a = 2 * math.pi * k / n + t * (rarete >= 10 ? .16 : .10) + i.dx * .35;
+        final a = 2 * math.pi * k / n + t * .16 + i.dx * .35;
         final long = r * (1.02 + .22 * math.sin(k * 2.4 + t * .9));
         final e = .030 + .022 * math.sin(k * 5.1);
         rayons
@@ -380,7 +415,7 @@ class PeintreAura extends CustomPainter {
           Paint()
             ..shader = ui.Gradient.radial(centre, r * 1.2, [
               couleur.withValues(alpha: .75),
-              (rarete >= 10 ? const Color(0xFFB45CFF) : const Color(0xFFFFC93C)).withValues(alpha: .55),
+              const Color(0xFFB45CFF).withValues(alpha: .55),
               couleur.withValues(alpha: 0),
             ], [0, .70, 1])
             ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 5));
