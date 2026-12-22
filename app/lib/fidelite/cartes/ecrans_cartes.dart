@@ -770,7 +770,7 @@ class _EcranFicheCarteState extends State<EcranFicheCarte> {
               child: Row(mainAxisSize: MainAxisSize.min, children: [
                 Icon(icone, size: 13, color: Colors.white),
                 const SizedBox(width: 4),
-                Text('$nomAlbum · n° ${nombre(c.numero)}', style: police(policeTexte, taille: 11.5, graisse: FontWeight.w800, couleur: Colors.white)),
+                Text('$nomAlbum · ${trv('n° {n}', {'n': nombre(c.numero)})}', style: police(policeTexte, taille: 11.5, graisse: FontWeight.w800, couleur: Colors.white)),
               ]),
             ),
         ]),
@@ -944,7 +944,7 @@ class _EnBrefState extends State<_EnBref> {
           const SizedBox(width: 6),
           Text(tr('En bref'), style: police(policeTexte, taille: 13.5, graisse: FontWeight.w800, couleur: p.texte)),
           const Spacer(),
-          Text('Wikipédia', style: police(policeTexte, taille: 11, couleur: p.texteDiscret)),
+          Text(tr('Wikipédia'), style: police(policeTexte, taille: 11, couleur: p.texteDiscret)),
         ]),
         const SizedBox(height: 8),
         FutureBuilder<(String, String)?>(
@@ -962,7 +962,7 @@ class _EnBrefState extends State<_EnBref> {
                   child: Text(tr('Pas encore d’article dans ta langue : voici le résumé en anglais.'),
                       style: police(policeTexte, taille: 11.5, couleur: p.texteDiscret, hauteur: 1.3)),
                 ),
-              Text(t, style: police(policeTexte, taille: 14, couleur: p.texte, hauteur: 1.4)),
+              Text(apostrophes(t), style: police(policeTexte, taille: 14, couleur: p.texte, hauteur: 1.4)),
             ]);
           },
         ),

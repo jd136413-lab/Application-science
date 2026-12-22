@@ -377,7 +377,7 @@ List<InfoCarte> infosCarte(CarteCollection c) {
         if (y != null) InfoCarte(tr('Il y a combien de temps'), _ilYaTexte('découvert il y a {n} ans', y)),
         if (dia != null && dia > 0) InfoCarte(tr('Taille'), _taille(dia)),
         if (dist != null && dist > 0) InfoCarte(tr('Distance'), _distance(dist)),
-        if (numero != null) InfoCarte(tr('Numéro officiel'), numero == 1 ? tr('n° 1 : le tout premier numéroté') : 'n° ${_nb(numero)}'),
+        if (numero != null) InfoCarte(tr('Numéro officiel'), numero == 1 ? tr('n° 1 : le tout premier numéroté') : trv('n° {n}', {'n': _nb(numero)})),
       ];
     case 'matiere':
       final fo = d['fo'] as String?;

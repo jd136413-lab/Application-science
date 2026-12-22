@@ -3108,3 +3108,45 @@ ja 21世紀
 ko 21세기
 id Abad ke-21
 vi Thế kỷ 21
+
+@ n° {n}
+en No. {n}
+es n.º {n}
+pt n.º {n}
+de Nr. {n}
+it n. {n}
+nl nr. {n}
+pl nr {n}
+ru № {n}
+uk № {n}
+tr No. {n}
+ar رقم {n}
+hi क्र. {n}
+bn নং {n}
+ur نمبر {n}
+zh 第 {n} 号
+ja {n}番
+ko {n}번
+id No. {n}
+vi số {n}
+
+@ Wikipédia
+en Wikipedia
+es Wikipedia
+pt Wikipédia
+de Wikipedia
+it Wikipedia
+nl Wikipedia
+pl Wikipedia
+ru Википедия
+uk Вікіпедія
+tr Vikipedi
+ar ويكيبيديا
+hi विकिपीडिया
+bn উইকিপিডিয়া
+ur ویکیپیڈیا
+zh 维基百科
+ja ウィキペディア
+ko 위키백과
+id Wikipedia
+vi Wikipedia
