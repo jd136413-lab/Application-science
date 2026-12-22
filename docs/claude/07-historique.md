@@ -100,3 +100,4 @@ après chaque changement important.**
 - 22/12/2026 (2h30) — Éléments : les 118 photos validées par Maxime sont dans les cartes de la collection ; reflets allégés au milieu de toutes les cartes pour bien voir la photo. Sur le site, [skip ci] pour Android.
 - 22/12/2026 (3h30) — Grande vérification de tous les jeux et cartes demandée par Maxime (« la cohérence ») : questions relues, « tu » partout, types et métiers traduits en 20 langues, robot « Vérifier les cartes ». Détail : 08-fidelisation.md. [skip ci] pour Android.
 - 22/12/2026 (6h) — Robot des images fini (92 % des cartes ont une image, 64 % une vraie photo) ; images contrôlées, puis robot « Vérifier les cartes » lancé en complet (branche verifier-cartes/complet).
+- 22/12/2026 (7h30) — Le million de cartes vérifiées est en ligne sur le site (6 318 cartes hors sujet remplacées, 63 % de vraies photos, 92 % avec une image). L'appli Android attend « compile ».
