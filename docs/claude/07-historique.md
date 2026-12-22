@@ -101,3 +101,4 @@ après chaque changement important.**
 - 22/12/2026 (3h30) — Grande vérification de tous les jeux et cartes demandée par Maxime (« la cohérence ») : questions relues, « tu » partout, types et métiers traduits en 20 langues, robot « Vérifier les cartes ». Détail : 08-fidelisation.md. [skip ci] pour Android.
 - 22/12/2026 (6h) — Robot des images fini (92 % des cartes ont une image, 64 % une vraie photo) ; images contrôlées, puis robot « Vérifier les cartes » lancé en complet (branche verifier-cartes/complet).
 - 22/12/2026 (7h30) — Le million de cartes vérifiées est en ligne sur le site (6 318 cartes hors sujet remplacées, 63 % de vraies photos, 92 % avec une image). L'appli Android attend « compile ».
+- 22/12/2026 (9h55) — « Compile » de Maxime : version 1.0.90 (cartes « Affiche », reflets, 118 photos d'éléments, dessins, « tu » partout, types et métiers traduits) lancée vers le test interne Google Play.

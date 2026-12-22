@@ -47,16 +47,16 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
 ## Dernières nouvelles
 
 - 22/12 (3h30), demande de Maxime : **vérification complète des jeux et des cartes** (textes, images, dates, cohérence). Site
-  d'abord ; Android à la prochaine compilation (attendre « compile »). Détail et règles : fin de 08-fidelisation.md.
+  d'abord, puis dans l'appli Android avec la version 1.0.90 (« compile » du 22/12, 9h54). Détail et règles : fin de 08-fidelisation.md.
 - 22/12 (0h30), choix de Maxime : **carte « Affiche »** (planche 10 : photo entière en haut, fondue dans sa couleur, nom et
   deux infos) avec **reflets dynamiques** (lumière qui suit l'inclinaison du téléphone, le doigt ou la souris), aucun sur les
   trois premières raretés, spectaculaires sur les trois dernières. Sur le site
-  d'abord ; dans l'appli Android à la prochaine compilation (attendre « compile »). Page d'essai :
+  d'abord ; dans l'appli Android depuis la 1.0.90. Page d'essai :
   https://jd136413-lab.github.io/Application-science/jouer/index.html?demo=reflets . Détail : 08-fidelisation.md.
 - 21/12 (minuit), demande de Maxime : **les jeux et les cartes aussi sur le site**. Page « Jouer » (`site/jouer.html`) :
   l'écran Jouer de l'appli compilé pour le web, dans un cadre ; cartes copiées dans `cartes/` du site (un navigateur n'a pas
   le droit de lire une Release GitHub). La collection du site est gardée dans le navigateur, séparée de celle du téléphone.
-  L'appli Android lira aussi cette copie (Release en secours) à partir de la prochaine compilation.
+  L'appli Android lira aussi cette copie (Release en secours) à partir de la 1.0.90.
 - 21/12 (23h), demande de Maxime : **le plus d'images possible sur les cartes**, gratuitement. Robot « Images des cartes »
   (`images-cartes.yml`, branches `images/especes` et `images/wiki`) lancé ; dans l'appli, codé [skip ci] (attendre
   « compile ») : molécules, objets du ciel et initiales des savants **dessinés** quand il n'y a pas de photo, images liées
