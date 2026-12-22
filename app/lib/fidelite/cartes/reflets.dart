@@ -219,6 +219,33 @@ class _PeintreReflets extends CustomPainter {
       o.rarete != rarete || o.aviver != aviver || o.cadre != cadre || o.rayon != rayon || o.film != film || o.inclinaison != inclinaison;
 }
 
+/// Les mêmes reflets, posés directement sur un dessin (l'ouverture de pochette peint toute sa scène d'un seul coup).
+/// Un pinceau par carte visible.
+class PinceauReflets {
+  ui.FragmentShader? _film, _lumiere;
+  static void charger() => _chargerProgramme();
+
+  void peindre(Canvas canvas, Size t, {required int rarete, required double cadre, required double rayon, required Offset inclinaison, required double temps}) {
+    final p = programmeReflets.value;
+    if (rarete < rareteReflets || p == null) return;
+    _PeintreReflets(
+            film: _film ??= p.fragmentShader(),
+            lumiere: _lumiere ??= p.fragmentShader(),
+            aviver: true,
+            rarete: rarete,
+            cadre: cadre,
+            rayon: rayon,
+            inclinaison: AlwaysStoppedAnimation(inclinaison),
+            temps: AlwaysStoppedAnimation(temps))
+        .paint(canvas, t);
+  }
+
+  void liberer() {
+    _film?.dispose();
+    _lumiere?.dispose();
+  }
+}
+
 // ------------------------------------------------------------------ la grande carte en relief
 
 /// La grande carte (fiche) : elle s'incline avec le téléphone ou le doigt, sa lumière et son ombre bougent avec elle.

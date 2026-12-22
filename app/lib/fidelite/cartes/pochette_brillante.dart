@@ -1,6 +1,7 @@
 // La pochette de cartes : un sachet métallisé en relief (22/12/2026). Le dessin (nuit étoilée, N, les cinq catégories
 // en orbite) et le relief sont peints une seule fois dans des images ; shaders/pochette.frag y fait glisser la lumière.
 // Elle peut être dessinée entière, de dos, ou déchirée le long de la soudure du haut, la languette qui s'enroule.
+// Fluidité (22/12, Maxime : « ça saccade ») : ni découpe ni flou pendant l'animation, deux dessins par image au plus.
 
 import 'dart:math' as math;
 import 'dart:ui' as ui;
@@ -21,8 +22,6 @@ const double ligneDechirure = .092;
 class PochetteBrillante {
   final ui.FragmentProgram _programme;
   final ui.Image devant, dos, relief;
-  final List<ui.FragmentShader> _reserve = [];
-  int _suivant = 0;
   PochetteBrillante._(this._programme, this.devant, this.dos, this.relief);
 
   static Future<PochetteBrillante>? _pret;
@@ -60,9 +59,9 @@ class PochetteBrillante {
     return PochetteBrillante._(p, devant, dos, relief);
   }
 
-  static void _regler(ui.FragmentShader s, Size t, Offset i, double temps, double passe, double lum, ui.Image dessin, ui.Image relief) {
+  static void _regler(ui.FragmentShader s, Size t, Offset i, double temps, double passe, double lum, ui.Image dessin, ui.Image relief, [double de = 0, double a = 0]) {
     var k = 0;
-    for (final v in [t.width, t.height, i.dx, i.dy, temps, passe, lum]) {
+    for (final v in [t.width, t.height, i.dx, i.dy, temps, passe, lum, de, a]) {
       s.setFloat(k++, v);
     }
     s
@@ -70,99 +69,52 @@ class PochetteBrillante {
       ..setImageSampler(1, relief);
   }
 
-  /// À appeler au début de chaque image : chaque pochette dessinée ensuite a son propre programme.
-  void nouvelleImage() => _suivant = 0;
+  late final ui.FragmentShader _corps = _programme.fragmentShader(), _ruban = _programme.fragmentShader();
 
-  Paint _peinture(Size t, Offset incl, double temps, double lum, double alpha, bool dos) {
-    if (_suivant == _reserve.length) _reserve.add(_programme.fragmentShader());
-    final s = _reserve[_suivant++];
-    _regler(s, t, incl, temps, 1, lum, dos ? this.dos : devant, relief);
-    return Paint()
-      ..shader = s
-      ..color = Colors.white.withValues(alpha: alpha.clamp(0, 1));
-  }
-
-  /// La pochette entière, coin haut gauche à l'origine.
-  void entiere(Canvas c, Size t, {Offset incl = Offset.zero, double temps = 0, double lum = 1, double alpha = 1, bool dos = false}) =>
-      c.drawRect(Offset.zero & t, _peinture(t, incl, temps, lum, alpha, dos));
-
-  /// Le bord déchiré, de [de] à [a].
-  static Path bord(Size t, double de, double a, {double decale = 0}) {
-    final p = Path(), y = t.height * ligneDechirure, pas = t.width / 46;
-    final h = math.Random(8);
-    final dents = [for (var k = 0; k <= 46; k++) (h.nextDouble() - .5) * t.width * (k % 5 == 0 ? .026 : .012)];
-    var premier = true;
-    for (var k = 0; k <= 46; k++) {
-      final x = k * pas;
-      if (x < de - pas || x > a + pas) continue;
-      final xx = x.clamp(de, a), yy = y + dents[k] + decale;
-      premier ? p.moveTo(xx, yy) : p.lineTo(xx, yy);
-      premier = false;
-    }
-    return p;
+  /// La pochette entière, coin haut gauche à l'origine. [dos] : vue de derrière.
+  void entiere(Canvas c, Size t, {Offset incl = Offset.zero, double temps = 0, bool dos = false}) {
+    _regler(_corps, t, incl, temps, 1, 1, dos ? this.dos : devant, relief);
+    c.drawRect(Offset.zero & t, Paint()..shader = _corps);
   }
 
   /// La pochette en train d'être déchirée. [part] : 0..1, [sens] : 1 de gauche à droite, -1 de droite à gauche.
-  /// [envol] : 0..1, la languette détachée s'envole.
-  void dechiree(Canvas c, Size t, {required double part, required int sens, double envol = 0, Offset incl = Offset.zero, double temps = 0, double lum = 1}) {
+  /// [envol] : 0..1, la languette détachée s'envole. Aucune découpe : tout est calculé par la puce graphique.
+  void dechiree(Canvas c, Size t, {required double part, required int sens, double envol = 0, Offset incl = Offset.zero, double temps = 0}) {
     final L = t.width, y = t.height * ligneDechirure;
-    final x = sens > 0 ? L * part : L * (1 - part);
-    final corps = _peinture(t, incl, temps, lum, 1, false);
-    c.save();
-    c.clipPath(bord(t, 0, L)
-      ..lineTo(L, t.height)
-      ..lineTo(0, t.height)
-      ..close());
-    c.drawRect(Offset.zero & t, corps);
-    c.restore();
-    // encore soudée, devant le doigt
-    if (part < 1) {
-      c.save();
-      c.clipPath(bord(t, sens > 0 ? x : 0, sens > 0 ? L : x)
-        ..lineTo(sens > 0 ? L : x, -4)
-        ..lineTo(sens > 0 ? x : 0, -4)
-        ..close());
-      c.drawRect(Offset.zero & t, corps);
-      c.restore();
-    }
+    _regler(_corps, t, incl, temps, 2, 1, devant, relief, sens > 0 ? -1 : 1 - part, sens > 0 ? part : 2);
+    c.drawRect(Offset.zero & t, Paint()..shader = _corps);
     if (part <= 0 || envol >= 1) return;
     // la languette arrachée : des tranches fines qui tournent chacune un peu plus, comme un ruban qui s'enroule
-    const n = 22;
-    final long = L * part, l = long / n, courbe = (.035 + .050 * part) * (1 + 1.2 * envol) * sens;
+    const n = 18;
+    final x = sens > 0 ? L * part : L * (1 - part), long = L * part, l = long / n;
+    final courbe = (.042 + .060 * part) * (1 + 1.2 * envol) * sens;
+    _regler(_ruban, t, incl + Offset(.25 * sens, -.35 - envol), temps, 3, 1.05, devant, relief);
+    final pinceau = Paint()..shader = _ruban;
     c.save();
     if (envol > 0) {
-      c.translate(sens * L * .55 * envol, -L * 1.1 * envol + L * 1.0 * envol * envol);
+      c.translate(sens * L * .55 * envol, -L * 1.25 * envol);
       c.translate(L / 2, y);
       c.rotate(sens * 2.6 * envol);
+      c.scale(1 - .35 * envol);
       c.translate(-L / 2, -y);
     }
-    final ruban = _peinture(t, incl + Offset(.25 * sens, -.35 - envol), temps, lum * 1.1, 1 - math.pow(envol, 3).toDouble(), false);
     for (var j = 0; j < n; j++) {
       final charniere = x - sens * l * j;
       c.translate(charniere, y);
       c.rotate(courbe * (.35 + 1.3 * j / n));
       c.translate(-charniere, -y);
-      final b = charniere - sens * (l + .6);
-      c.save();
-      c.clipRect(Rect.fromLTRB(math.min(charniere, b), -4, math.max(charniere, b), y));
-      c.drawRect(Offset.zero & t, ruban);
-      c.restore();
+      final b = charniere - sens * (l + .8);
+      c.drawRect(Rect.fromLTRB(math.min(charniere, b), 0, math.max(charniere, b), y + t.height * .008), pinceau);
     }
     c.restore();
   }
 
   /// L'intérieur du sachet, derrière les cartes : seulement là où il est ouvert.
-  void interieur(Canvas c, Size t, {required double part, required int sens}) {
-    if (part <= 0) return;
-    final L = t.width, de = sens > 0 ? L * .015 : L * (1 - part), a = sens > 0 ? L * part : L * .985;
+  static void interieur(Canvas c, Size t, {required double part, required int sens}) {
+    final L = t.width, de = sens > 0 ? L * .02 : L * (1 - part), a = sens > 0 ? L * part : L * .98, y = t.height * ligneDechirure;
     if (a <= de) return;
-    final y = t.height * ligneDechirure;
-    c.drawPath(
-        bord(t, de, a, decale: -L * .030)
-          ..lineTo(a, y + L * .12)
-          ..lineTo(de, y + L * .12)
-          ..close(),
-        Paint()..shader = ui.Gradient.linear(Offset(0, y - L * .04), Offset(0, y + L * .10), const [Color(0xFFB9BEDA), Color(0xFF4A4E78), Color(0xFF14152C)], const [0, .35, 1]));
+    c.drawRect(Rect.fromLTRB(de, y - L * .018, a, y + L * .12),
+        Paint()..shader = ui.Gradient.linear(Offset(0, y - L * .02), Offset(0, y + L * .10), const [Color(0xFFB9BEDA), Color(0xFF4A4E78), Color(0xFF14152C)], const [0, .35, 1]));
   }
 
   // ---------------------------------------------------------------- le dessin

@@ -8,8 +8,9 @@ precision highp float;
 uniform vec2 uTaille;
 uniform vec2 uIncl;    // orientation de la pochette, -1..1
 uniform float uTemps;
-uniform float uPasse;  // 0 : relief, 1 : lumière
-uniform float uLum;    // 1 : devant nous ; moins : au fond
+uniform float uPasse;  // 0 : relief, 1 : entière, 2 : le corps déchiré, 3 : la languette
+uniform float uLum;    // force de la lumière
+uniform vec2 uDechire; // partie déchirée, de x à x (0..1)
 uniform sampler2D uDessin;
 uniform sampler2D uRelief;
 
@@ -48,6 +49,12 @@ float forme(vec2 uv) {
   return smoothstep(0.0, 0.006, bx) * smoothstep(0.0, 0.004, by);
 }
 
+// bord déchiré : dents irrégulières autour de la ligne
+float dechirure(float x) {
+  float a = x * 46.0, i = floor(a), f = fract(a);
+  return 0.092 + (mix(h1(vec2(i, 3.0)), h1(vec2(i + 1.0, 3.0)), f) - 0.5) * 0.011;
+}
+
 void main() {
   vec2 uv = FlutterFragCoord().xy / uTaille;
   if (uPasse < 0.5) {
@@ -61,6 +68,15 @@ void main() {
   }
   vec4 t = texture(uRelief, uv);
   float a = t.b;
+  if (a < 0.004) { fragColor = vec4(0.0); return; }
+  float bordD = uv.y - dechirure(uv.x), blanc = 0.0;
+  if (uPasse > 2.5) {
+    a *= smoothstep(0.0015, -0.0015, bordD);
+    blanc = smoothstep(-0.007, 0.0, bordD);
+  } else if (uPasse > 1.5 && uv.x > uDechire.x && uv.x < uDechire.y) {
+    a *= smoothstep(-0.0015, 0.0015, bordD);
+    blanc = smoothstep(0.007, 0.0, bordD);
+  }
   if (a < 0.004) { fragColor = vec4(0.0); return; }
   vec2 n = (t.rg * 2.0 - 1.0);
   vec3 art = texture(uDessin, uv).rgb;
@@ -83,6 +99,6 @@ void main() {
   float al = h1(gi), ecl = pow(max(0.0, cos(6.2831 * (al + e.x * 1.7 + e.y * 1.1))), 40.0);
   c += vec3(1.0, 0.96, 0.86) * ecl * step(0.80, h1(gi + 9.0)) * smoothstep(0.42, 0.05, length(fract(g) - 0.5)) * (0.25 + 0.9 * lampe);
   c *= mix(0.62, 1.0, smoothstep(0.0, 0.05, min(uv.x, 1.0 - uv.x)));
-  c = c / (1.0 + 0.18 * c) * 1.08 * uLum;
+  c = c / (1.0 + 0.18 * c) * 1.08 * uLum + vec3(1.0, 0.95, 0.82) * blanc;
   fragColor = vec4(clamp(c, 0.0, 1.0) * a, a);
 }

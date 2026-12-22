@@ -26,6 +26,13 @@ String get _langue => etat.langue;
 /// Hauteur d'une carte pour une largeur donnée (les grilles s'en servent).
 double hauteurCarte(double largeur) => largeur * 1.36;
 
+/// Épaisseur du cadre et arrondi d'une carte (les reflets doivent tomber juste dessus).
+double cadreCarte(double largeur, int rarete) => largeur * (rarete >= 6 ? .040 : rarete >= rareteReflets ? .034 : .026);
+double rayonCarte(double largeur) => largeur * .10;
+
+/// Sur le site, certaines photos peuvent être montrées par le navigateur mais pas lues : impossible d'en faire une image fixe.
+bool photoIllisible(CarteCollection c) => kIsWeb && ((c.image ?? '').contains('api.gbif.org') || (c.image ?? '').contains('Special:FilePath'));
+
 /// Une carte : [largeur] sans la marge de 5 autour. [inclinaison] et [temps] : donnés par CarteVivante (la grande carte) ;
 /// sinon les reflets suivent la lumière commune.
 class VisuelCarte extends StatefulWidget {
@@ -39,6 +46,7 @@ class VisuelCarte extends StatefulWidget {
   final bool reflets; // faux : carte pas encore gagnée, sans lumière
   final ValueListenable<Offset>? inclinaison;
   final ValueListenable<double>? temps;
+  final VoidCallback? onPret; // la photo est là (ou il n'y en aura pas)
   const VisuelCarte(
       {super.key,
       required this.carte,
@@ -50,7 +58,8 @@ class VisuelCarte extends StatefulWidget {
       this.marge = true,
       this.reflets = true,
       this.inclinaison,
-      this.temps});
+      this.temps,
+      this.onPret});
 
   @override
   State<VisuelCarte> createState() => _VisuelCarteState();
@@ -65,8 +74,7 @@ class _VisuelCarteState extends State<VisuelCarte> {
     final r = carte.rarete;
     final cr = couleurRarete(r);
     final L = largeur, h = hauteurCarte(largeur);
-    final cadre = L * (r >= 6 ? .040 : r >= rareteReflets ? .034 : .026);
-    final rayon = L * .10;
+    final cadre = cadreCarte(L, r), rayon = rayonCarte(L);
     final grande = L >= 150;
     final corps = Container(
       width: L,
@@ -88,7 +96,7 @@ class _VisuelCarteState extends State<VisuelCarte> {
       padding: EdgeInsets.all(cadre),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(rayon - cadre),
-        child: _Affiche(carte: carte, largeur: L - 2 * cadre, hauteur: h - 2 * cadre, vignette: vignette, grande: grande, echelle: L, parBalise: () => setState(() => _parBalise = true)),
+        child: _Affiche(onPret: widget.onPret, carte: carte, largeur: L - 2 * cadre, hauteur: h - 2 * cadre, vignette: vignette, grande: grande, echelle: L, parBalise: () => setState(() => _parBalise = true)),
       ),
     );
     final avecReflets = reflets && r >= rareteReflets
@@ -267,8 +275,9 @@ class _Affiche extends StatefulWidget {
   final double largeur, hauteur, echelle;
   final bool vignette, grande;
   final VoidCallback parBalise;
+  final VoidCallback? onPret;
   const _Affiche(
-      {required this.parBalise, required this.carte, required this.largeur, required this.hauteur, required this.vignette, required this.grande, required this.echelle});
+      {this.onPret, required this.parBalise, required this.carte, required this.largeur, required this.hauteur, required this.vignette, required this.grande, required this.echelle});
 
   @override
   State<_Affiche> createState() => _AfficheState();
@@ -306,16 +315,21 @@ class _AfficheState extends State<_Affiche> {
     _oreille = null;
   }
 
+  void _signaler() {
+    if (widget.onPret != null) WidgetsBinding.instance.addPostFrameCallback((_) => widget.onPret?.call());
+  }
+
   void _charger(String? adresse, {bool secours = false}) {
     _arreter();
     _adresse = adresse;
-    if (adresse == null) return;
+    if (adresse == null) return _signaler();
     if (kIsWeb && (adresse.contains('api.gbif.org') || adresse.contains('Special:FilePath'))) {
       _parBalise = true;
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
         setState(() {});
         widget.parBalise();
+        widget.onPret?.call();
       });
       return;
     }
@@ -336,9 +350,14 @@ class _AfficheState extends State<_Affiche> {
       if (!mounted || _adresse != adresse) return copie.dispose();
       _photo?.image.dispose();
       setState(() => _photo = _Photo(copie, teinte ?? _teinteAlbum));
+      _signaler();
     }, onError: (Object e, StackTrace? s) {
       final autre = widget.carte.imageSecours;
-      if (mounted && !secours && autre != null) _charger(autre, secours: true);
+      if (mounted && !secours && autre != null) {
+        _charger(autre, secours: true);
+      } else {
+        _signaler();
+      }
     });
     _flux!.addListener(_oreille!);
   }
