@@ -47,7 +47,7 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
 ## Dernières nouvelles
 
 - 22/12 (15h35), « c'est bien, compile » : **la nouvelle ouverture de pochette** (sachet métallisé à déchirer, cartes en grand,
-  montée en puissance des cartes rares) remplace l'ancienne dans l'appli Android et sur le site, en 20 langues, avec une
+  montée en puissance des cartes rares) remplace l'ancienne dans l'appli Android (1.0.91) et sur le site, en 20 langues, avec une
   version calme si le téléphone réduit les animations. Détail : fin de 08-fidelisation.md.
 - 22/12 (3h30), demande de Maxime : **vérification complète des jeux et des cartes** (textes, images, dates, cohérence). Site
   d'abord, puis dans l'appli Android avec la version 1.0.90 (« compile » du 22/12, 9h54). Détail et règles : fin de 08-fidelisation.md.
