@@ -1323,26 +1323,26 @@ ko 희귀도 = 유명도: 위키백과 문서가 1년에 읽힌 횟수. 카드�
 id Kelangkaan = ketenaran: berapa kali artikel Wikipedia dibaca setahun. Tiap kartu 75% umum dan 0,06% legendaris.
 vi Độ hiếm = độ nổi tiếng: số lần bài Wikipedia được đọc mỗi năm. Mỗi thẻ có 75% là phổ biến và 0,06% là huyền thoại.
 
-@ poussière d’étoile (la même que pour les 118 éléments)
-en stardust (the same as for the 118 elements)
-es polvo de estrellas (el mismo que para los 118 elementos)
-pt poeira estelar (a mesma dos 118 elementos)
-de Sternenstaub (derselbe wie für die 118 Elemente)
-it polvere di stelle (la stessa dei 118 elementi)
-nl sterrenstof (hetzelfde als voor de 118 elementen)
-pl gwiezdny pył (ten sam co dla 118 pierwiastków)
-ru звёздная пыль (та же, что для 118 элементов)
-uk зоряний пил (той самий, що для 118 елементів)
-tr yıldız tozu (118 elementle aynı)
-ar غبار النجوم (نفسه للعناصر الـ118)
-hi तारा-धूल (118 तत्वों वाली ही)
-bn তারার ধুলো (১১৮ মৌলের মতোই)
-ur ستاروں کی دھول (118 عناصر والی ہی)
-zh 星尘（与 118 种元素通用）
-ja 星くず（118の元素と共通）
-ko 별가루 (118개 원소와 같아요)
-id debu bintang (sama dengan 118 unsur)
-vi bụi sao (dùng chung với 118 nguyên tố)
+@ poussière d’étoile
+en stardust
+es polvo de estrellas
+pt poeira estelar
+de Sternenstaub
+it polvere di stelle
+nl sterrenstof
+pl gwiezdny pył
+ru звёздная пыль
+uk зоряний пил
+tr yıldız tozu
+ar غبار النجوم
+hi तारा-धूल
+bn তারার ধুলো
+ur ستاروں کی دھول
+zh 星尘
+ja 星くず
+ko 별가루
+id debu bintang
+vi bụi sao
 
 @ Pas de double à recycler
 en No duplicates to recycle
@@ -1407,47 +1407,47 @@ ko 카드 만들기
 id Buat kartu
 vi Chế tạo thẻ
 
-@ Choisis une rareté et un album : tu reçois une carte NOUVELLE au hasard, jamais un double.
-en Pick a rarity and an album: you get a random NEW card, never a duplicate.
-es Elige una rareza y un álbum: recibes una carta NUEVA al azar, nunca repetida.
-pt Escolha uma raridade e um álbum: você recebe uma carta NOVA ao acaso, nunca repetida.
-de Wähle Seltenheit und Album: du bekommst eine zufällige NEUE Karte, nie eine doppelte.
-it Scegli una rarità e un album: ricevi una carta NUOVA a caso, mai un doppione.
-nl Kies een zeldzaamheid en een album: je krijgt een willekeurige NIEUWE kaart, nooit een dubbele.
-pl Wybierz rzadkość i album: dostaniesz losową NOWĄ kartę, nigdy duplikat.
-ru Выбери редкость и альбом: получишь случайную НОВУЮ карточку, никогда не дубль.
-uk Обери рідкість і альбом: отримаєш випадкову НОВУ картку, ніколи не дубль.
-tr Bir nadirlik ve albüm seç: rastgele YENİ bir kart alırsın, asla kopya değil.
-ar اختر ندرة وألبومًا: تحصل على بطاقة جديدة عشوائية، وليست مكررة أبدًا.
-hi दुर्लभता और एल्बम चुनें: आपको एक नया कार्ड मिलेगा, कभी डुप्लिकेट नहीं।
-bn বিরলতা ও অ্যালবাম বেছে নাও: একটি নতুন কার্ড পাবে, কখনো ডুপ্লিকেট নয়।
-ur نایابی اور البم چنیں: آپ کو نیا کارڈ ملے گا، کبھی ڈپلیکیٹ نہیں۔
-zh 选择稀有度和相册：随机得到一张新卡，绝不重复。
-ja レア度とアルバムを選ぶと、ランダムな新しいカードがもらえます（ダブりなし）。
-ko 희귀도와 앨범을 고르면 새 카드를 무작위로 받아요. 중복은 없어요.
-id Pilih kelangkaan dan album: kamu dapat kartu BARU acak, tidak pernah duplikat.
-vi Chọn độ hiếm và album: bạn nhận một thẻ MỚI ngẫu nhiên, không bao giờ trùng.
+@ Choisis une rareté et une catégorie : tu reçois une carte NOUVELLE au hasard, jamais un double.
+en Pick a rarity and a category: you get a random NEW card, never a duplicate.
+es Elige una rareza y una categoría: recibes una carta NUEVA al azar, nunca repetida.
+pt Escolha uma raridade e uma categoria: você recebe uma carta NOVA ao acaso, nunca repetida.
+de Wähle Seltenheit und Kategorie: du bekommst eine zufällige NEUE Karte, nie eine doppelte.
+it Scegli una rarità e una categoria: ricevi una carta NUOVA a caso, mai un doppione.
+nl Kies een zeldzaamheid en een categorie: je krijgt een willekeurige NIEUWE kaart, nooit een dubbele.
+pl Wybierz rzadkość i kategorię: dostaniesz losową NOWĄ kartę, nigdy duplikat.
+ru Выбери редкость и категорию: получишь случайную НОВУЮ карточку, никогда не дубль.
+uk Обери рідкість і категорію: отримаєш випадкову НОВУ картку, ніколи не дубль.
+tr Bir nadirlik ve kategori seç: rastgele YENİ bir kart alırsın, asla kopya değil.
+ar اختر ندرة وفئة: تحصل على بطاقة جديدة عشوائية، وليست مكررة أبدًا.
+hi दुर्लभता और श्रेणी चुनें: आपको एक नया कार्ड मिलेगा, कभी डुप्लिकेट नहीं।
+bn বিরলতা ও বিভাগ বেছে নাও: একটি নতুন কার্ড পাবে, কখনো ডুপ্লিকেট নয়।
+ur نایابی اور زمرہ چنیں: آپ کو نیا کارڈ ملے گا، کبھی ڈپلیکیٹ نہیں۔
+zh 选择稀有度和类别：随机得到一张新卡，绝不重复。
+ja レア度とカテゴリーを選ぶと、ランダムな新しいカードがもらえます（ダブりなし）。
+ko 희귀도와 카테고리를 고르면 새 카드를 무작위로 받아요. 중복은 없어요.
+id Pilih kelangkaan dan kategori: kamu dapat kartu BARU acak, tidak pernah duplikat.
+vi Chọn độ hiếm và danh mục: bạn nhận một thẻ MỚI ngẫu nhiên, không bao giờ trùng.
 
-@ Tous les albums
-en All albums
-es Todos los álbumes
-pt Todos os álbuns
-de Alle Alben
-it Tutti gli album
-nl Alle albums
-pl Wszystkie albumy
-ru Все альбомы
-uk Усі альбоми
-tr Tüm albümler
-ar كل الألبومات
-hi सभी एल्बम
-bn সব অ্যালবাম
-ur تمام البم
-zh 全部相册
-ja すべてのアルバム
-ko 모든 앨범
-id Semua album
-vi Tất cả album
+@ Toutes les catégories
+en All categories
+es Todas las categorías
+pt Todas as categorias
+de Alle Kategorien
+it Tutte le categorie
+nl Alle categorieën
+pl Wszystkie kategorie
+ru Все категории
+uk Усі категорії
+tr Tüm kategoriler
+ar كل الفئات
+hi सभी श्रेणियाँ
+bn সব বিভাগ
+ur تمام زمرے
+zh 全部类别
+ja すべてのカテゴリー
+ko 모든 카테고리
+id Semua kategori
+vi Tất cả danh mục
 
 @ Fabriquer pour {p} ✦
 en Craft for {p} ✦
@@ -1979,7 +1979,7 @@ vi Mỗi nguyên tố là một thẻ Siêu tân tinh, hiếm nhất trong tất
 @ Pas encore dans ta collection. Cet élément se gagne en carte Supernova, dans une pochette de cartes.
 en Not in your collection yet. You win this element as a Supernova card, in a card pack.
 es Aún no está en tu colección. Este elemento se gana como carta Supernova, en un sobre de cartas.
-pt Ainda não está na tua coleção. Este elemento ganha-se como carta Supernova, num pacote de cartas.
+pt Ainda não está na sua coleção. Este elemento é ganho como carta Supernova, em um pacote de cartas.
 de Noch nicht in deiner Sammlung. Dieses Element bekommst du als Supernova-Karte in einem Kartenpäckchen.
 it Non è ancora nella tua collezione. Questo elemento si vince come carta Supernova, in una bustina di carte.
 nl Nog niet in je verzameling. Dit element win je als Supernovakaart, in een kaartenpakje.
@@ -2126,7 +2126,7 @@ vi Số hiệu nguyên tử
 @ Partager mes plus rares
 en Share my rarest
 es Compartir mis más raras
-pt Partilhar as minhas mais raras
+pt Compartilhar as minhas mais raras
 de Meine seltensten teilen
 it Condividi le mie più rare
 nl Mijn zeldzaamste delen
@@ -2147,7 +2147,7 @@ vi Chia sẻ thẻ hiếm nhất
 @ Pas encore d’article dans ta langue : voici le résumé en anglais.
 en No article in your language yet: here is the English summary.
 es Aún no hay artículo en tu idioma: aquí tienes el resumen en inglés.
-pt Ainda não há artigo na tua língua: eis o resumo em inglês.
+pt Ainda não há artigo no seu idioma: aqui está o resumo em inglês.
 de Noch kein Artikel in deiner Sprache: Hier ist die englische Zusammenfassung.
 it Non c'è ancora un articolo nella tua lingua: ecco il riassunto in inglese.
 nl Nog geen artikel in jouw taal: hier is de Engelse samenvatting.

@@ -5,7 +5,7 @@
 @ Partager cette découverte
 en Share this discovery
 es Compartir este descubrimiento
-pt Partilhar esta descoberta
+pt Compartilhar esta descoberta
 de Diese Entdeckung teilen
 it Condividi questa scoperta
 nl Deze ontdekking delen
@@ -131,7 +131,7 @@ vi Liên kết tới bài, dán ở đâu tùy bạn.
 @ Partager en image
 en Share as an image
 es Compartir como imagen
-pt Partilhar como imagem
+pt Compartilhar como imagem
 de Als Bild teilen
 it Condividi come immagine
 nl Delen als afbeelding
@@ -194,7 +194,7 @@ vi Dọc
 @ L’image est créée sur ton téléphone, dans la langue de l’appli.
 en The image is created on your phone, in the app’s language.
 es La imagen se crea en tu teléfono, en el idioma de la app.
-pt A imagem é criada no teu telemóvel, no idioma da app.
+pt A imagem é criada no seu celular, no idioma da app.
 de Das Bild wird auf deinem Handy erstellt, in der Sprache der App.
 it L’immagine viene creata sul tuo telefono, nella lingua dell’app.
 nl De afbeelding wordt op je telefoon gemaakt, in de taal van de app.
@@ -215,7 +215,7 @@ vi Hình được tạo ngay trên điện thoại, bằng ngôn ngữ của ứ
 @ Partager l’image
 en Share the image
 es Compartir la imagen
-pt Partilhar a imagem
+pt Compartilhar a imagem
 de Bild teilen
 it Condividi l’immagine
 nl Afbeelding delen
@@ -257,7 +257,7 @@ vi Tải hình về
 @ Image téléchargée
 en Image downloaded
 es Imagen descargada
-pt Imagem descarregada
+pt Imagem baixada
 de Bild heruntergeladen
 it Immagine scaricata
 nl Afbeelding gedownload
@@ -341,7 +341,7 @@ vi Hẹn hằng ngày
 @ Ta dose de science, à l’heure que tu as choisie
 en Your daily dose of science, at the time you chose
 es Tu dosis de ciencia, a la hora que elegiste
-pt A tua dose de ciência, à hora que escolheste
+pt Sua dose de ciência, na hora que você escolheu
 de Deine Portion Wissenschaft, zu deiner Wunschzeit
 it La tua dose di scienza, all’ora che hai scelto
 nl Je dosis wetenschap, op het tijdstip dat jij kiest
@@ -362,7 +362,7 @@ vi Liều khoa học của bạn, vào giờ bạn chọn
 @ Ta dose de science, c’est quand ?
 en When do you want your dose of science?
 es ¿Cuándo quieres tu dosis de ciencia?
-pt Quando queres a tua dose de ciência?
+pt Quando você quer sua dose de ciência?
 de Wann willst du deine Portion Wissenschaft?
 it Quando vuoi la tua dose di scienza?
 nl Wanneer wil je je dosis wetenschap?
@@ -614,7 +614,7 @@ vi Không nhắc
 @ Pas de rappel. Tu pourras en choisir un dans Réglages → Notifications.
 en No reminder. You can pick one later in Settings → Notifications.
 es Sin recordatorio. Podrás elegir uno en Ajustes → Notificaciones.
-pt Sem lembrete. Podes escolher um em Definições → Notificações.
+pt Sem lembrete. Você pode escolher um em Configurações → Notificações.
 de Keine Erinnerung. Du kannst sie in Einstellungen → Benachrichtigungen wählen.
 it Nessun promemoria. Potrai sceglierne uno in Impostazioni → Notifiche.
 nl Geen herinnering. Je kunt er een kiezen in Instellingen → Meldingen.
@@ -656,7 +656,7 @@ vi Đã ghi nhận: hẹn bạn mỗi ngày lúc {heure}.
 @ Les notifications sont bloquées : autorise-les dans les réglages du téléphone.
 en Notifications are blocked: allow them in your phone’s settings.
 es Las notificaciones están bloqueadas: actívalas en los ajustes del teléfono.
-pt As notificações estão bloqueadas: autoriza-as nas definições do telemóvel.
+pt As notificações estão bloqueadas: autorize-as nas configurações do celular.
 de Benachrichtigungen sind blockiert: Erlaube sie in den Handy-Einstellungen.
 it Le notifiche sono bloccate: consentile nelle impostazioni del telefono.
 nl Meldingen zijn geblokkeerd: sta ze toe in de instellingen van je telefoon.
@@ -677,7 +677,7 @@ vi Thông báo đang bị chặn: hãy cho phép trong cài đặt điện tho�
 @ Ton rendez-vous science
 en Your science break
 es Tu cita con la ciencia
-pt O teu encontro com a ciência
+pt Seu encontro com a ciência
 de Deine Wissenschafts-Pause
 it Il tuo appuntamento con la scienza
 nl Jouw wetenschapsmoment
@@ -719,7 +719,7 @@ vi Hai phút để biết điều gì thật sự tiến bộ.
 @ C’est l’heure de ta dose de science
 en Time for your dose of science
 es Es la hora de tu dosis de ciencia
-pt É hora da tua dose de ciência
+pt É hora da sua dose de ciência
 de Zeit für deine Portion Wissenschaft
 it È l’ora della tua dose di scienza
 nl Tijd voor je dosis wetenschap
@@ -824,7 +824,7 @@ vi Mỗi ngày một thông báo về các khám phá trong ngày. Không bao gi
 @ À quelle heure veux-tu ton rendez-vous science ?
 en What time would you like your science moment?
 es ¿A qué hora quieres tu cita con la ciencia?
-pt A que horas queres o teu encontro com a ciência?
+pt A que horas você quer seu encontro com a ciência?
 de Um wie viel Uhr möchtest du deine Wissenschaftsverabredung?
 it A che ora vuoi il tuo appuntamento con la scienza?
 nl Hoe laat wil je je wetenschapsmoment?
@@ -887,7 +887,7 @@ vi Các khám phá hôm nay đã sẵn sàng, sắp xếp theo mức độ quan 
 @ Le jeu du jour t’attend
 en Today's game is waiting for you
 es El juego del día te espera
-pt O jogo do dia está à tua espera
+pt O jogo do dia está esperando você
 de Das Spiel des Tages wartet auf dich
 it Il gioco del giorno ti aspetta
 nl Het spel van de dag wacht op je

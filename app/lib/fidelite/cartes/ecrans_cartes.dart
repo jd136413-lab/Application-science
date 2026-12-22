@@ -770,7 +770,7 @@ class _EcranFicheCarteState extends State<EcranFicheCarte> {
               child: Row(mainAxisSize: MainAxisSize.min, children: [
                 Icon(icone, size: 13, color: Colors.white),
                 const SizedBox(width: 4),
-                Text('$nomAlbum · n° ${nombre(c.numero)}', style: police(policeTexte, taille: 11.5, graisse: FontWeight.w800, couleur: Colors.white)),
+                Text('$nomAlbum · ${trv('n° {n}', {'n': nombre(c.numero)})}', style: police(policeTexte, taille: 11.5, graisse: FontWeight.w800, couleur: Colors.white)),
               ]),
             ),
         ]),
@@ -944,7 +944,7 @@ class _EnBrefState extends State<_EnBref> {
           const SizedBox(width: 6),
           Text(tr('En bref'), style: police(policeTexte, taille: 13.5, graisse: FontWeight.w800, couleur: p.texte)),
           const Spacer(),
-          Text('Wikipédia', style: police(policeTexte, taille: 11, couleur: p.texteDiscret)),
+          Text(tr('Wikipédia'), style: police(policeTexte, taille: 11, couleur: p.texteDiscret)),
         ]),
         const SizedBox(height: 8),
         FutureBuilder<(String, String)?>(
@@ -962,7 +962,7 @@ class _EnBrefState extends State<_EnBref> {
                   child: Text(tr('Pas encore d’article dans ta langue : voici le résumé en anglais.'),
                       style: police(policeTexte, taille: 11.5, couleur: p.texteDiscret, hauteur: 1.3)),
                 ),
-              Text(t, style: police(policeTexte, taille: 14, couleur: p.texte, hauteur: 1.4)),
+              Text(apostrophes(t), style: police(policeTexte, taille: 14, couleur: p.texte, hauteur: 1.4)),
             ]);
           },
         ),
@@ -1455,7 +1455,7 @@ class _EcranDoublesCartesState extends State<EcranDoublesCartes> {
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text(nombre(cartes.poussiere), style: police(policeTitres, taille: 24, graisse: FontWeight.w800, couleur: Colors.white)),
-                    Text(tr('poussière d’étoile (la même que pour les 118 éléments)'),
+                    Text(tr('poussière d’étoile'),
                         style: police(policeTexte, taille: 12, couleur: Colors.white.withValues(alpha: .85))),
                   ]),
                 ),
@@ -1470,7 +1470,7 @@ class _EcranDoublesCartesState extends State<EcranDoublesCartes> {
             const SizedBox(height: 18),
             Text(tr('Fabriquer une carte'), style: police(policeTitres, taille: 18, graisse: FontWeight.w800, couleur: p.texte)),
             const SizedBox(height: 4),
-            Text(tr('Choisis une rareté et un album : tu reçois une carte NOUVELLE au hasard, jamais un double.'),
+            Text(tr('Choisis une rareté et une catégorie : tu reçois une carte NOUVELLE au hasard, jamais un double.'),
                 style: police(policeTexte, taille: 13, couleur: p.texteDiscret, hauteur: 1.35)),
             const SizedBox(height: 10),
             Wrap(spacing: 6, runSpacing: 6, children: [
@@ -1489,7 +1489,7 @@ class _EcranDoublesCartesState extends State<EcranDoublesCartes> {
             const SizedBox(height: 8),
             Wrap(spacing: 6, runSpacing: 6, children: [
               ChoiceChip(
-                label: Text(tr('Tous les albums'), style: police(policeTexte, taille: 12, graisse: FontWeight.w700, couleur: _album == null ? p.surEncre : p.texte)),
+                label: Text(tr('Toutes les catégories'), style: police(policeTexte, taille: 12, graisse: FontWeight.w700, couleur: _album == null ? p.surEncre : p.texte)),
                 selected: _album == null,
                 showCheckmark: false,
                 selectedColor: p.encre,
