@@ -42,8 +42,8 @@ String nomRarete(int r) => tr(nomsRaretes[r]);
       _ => (Icons.diamond_rounded, const Color(0xFF1E8FE0), tr('Terre et matière')),
     };
 
-/// Nombre total de cartes de chaque album (Release « cartes » du 21/12/2026 ; l'index exact est lu en ligne).
-const Map<String, int> totalAlbum = {'decouvertes': 11713, 'savants': 130642, 'vivant': 671178, 'ciel': 146369, 'matiere': 40098};
+/// Nombre total de cartes de chaque album (Release « cartes » vérifiée le 22/12/2026 ; l'index exact est lu en ligne).
+const Map<String, int> totalAlbum = {'decouvertes': 10002, 'savants': 127245, 'vivant': 677496, 'ciel': 146255, 'matiere': 39002};
 
 /// Groupes du vivant (iNaturalist) pour le filtre de l'album.
 const Map<String, String> groupesVivant = {

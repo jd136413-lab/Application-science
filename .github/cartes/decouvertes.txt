@@ -678,3 +678,8 @@ théorème central limite | p=Pierre-Simon de Laplace ; y=1810
 transformateur | t=Invention
 constante d'Euler-Mascheroni | t=Mathématiques
 flocon | t=Phénomène
+limite de Shockley-Queisser | t=Loi ou principe
+Treasure of Los Almadenes | p=
+clear | p=
+La main de Prêles | p=
+Golden Orphism Book | p=

@@ -158,7 +158,6 @@ class CarteCollection {
   int? get lecturesParAn => (d['lu'] as num?)?.toInt();
   int? get observations => (d['obs'] as num?)?.toInt();
   String? get groupe => d['g'] as String?; // vivant : Aves, Mammalia, Plantae…
-  String? get personneOuType => (d['p'] ?? d['t']) as String?;
   bool get disparue => d['ext'] == true;
 
   Map<String, Object?> versJson() => {'a': album, 'r': rarete, 'd': d};

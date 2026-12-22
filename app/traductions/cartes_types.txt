@@ -1,0 +1,3110 @@
+# Types des cartes et métiers des savants (listes fermées du robot « Vérifier les cartes », 22/12/2026).
+# Métiers au masculin : le féminin est fait par accordMetier (infos_cartes.dart).
+
+@ Théorème
+en Theorem
+es Teorema
+pt Teorema
+de Satz
+it Teorema
+nl Stelling
+pl Twierdzenie
+ru Теорема
+uk Теорема
+tr Teorem
+ar مبرهنة
+hi प्रमेय
+bn উপপাদ্য
+ur مسئلہ اثباتی
+zh 定理
+ja 定理
+ko 정리
+id Teorema
+vi Định lý
+
+@ Conjecture
+en Conjecture
+es Conjetura
+pt Conjectura
+de Vermutung
+it Congettura
+nl Vermoeden
+pl Hipoteza
+ru Гипотеза
+uk Гіпотеза
+tr Sanı
+ar حدسية
+hi अनुमान
+bn অনুমান
+ur قیاس
+zh 猜想
+ja 予想
+ko 추측
+id Konjektur
+vi Giả thuyết
+
+@ Paradoxe
+en Paradox
+es Paradoja
+pt Paradoxo
+de Paradoxon
+it Paradosso
+nl Paradox
+pl Paradoks
+ru Парадокс
+uk Парадокс
+tr Paradoks
+ar مفارقة
+hi विरोधाभास
+bn কূটাভাস
+ur تضاد
+zh 悖论
+ja パラドックス
+ko 역설
+id Paradoks
+vi Nghịch lý
+
+@ Algorithme
+en Algorithm
+es Algoritmo
+pt Algoritmo
+de Algorithmus
+it Algoritmo
+nl Algoritme
+pl Algorytm
+ru Алгоритм
+uk Алгоритм
+tr Algoritma
+ar خوارزمية
+hi एल्गोरिद्म
+bn অ্যালগরিদম
+ur الگورتھم
+zh 算法
+ja アルゴリズム
+ko 알고리즘
+id Algoritma
+vi Thuật toán
+
+@ Informatique
+en Computing
+es Informática
+pt Informática
+de Informatik
+it Informatica
+nl Informatica
+pl Informatyka
+ru Информатика
+uk Інформатика
+tr Bilişim
+ar معلوماتية
+hi कंप्यूटिंग
+bn কম্পিউটিং
+ur کمپیوٹنگ
+zh 计算机
+ja コンピューター
+ko 컴퓨터
+id Komputasi
+vi Tin học
+
+@ Particule
+en Particle
+es Partícula
+pt Partícula
+de Teilchen
+it Particella
+nl Deeltje
+pl Cząstka
+ru Частица
+uk Частинка
+tr Parçacık
+ar جسيم
+hi कण
+bn কণা
+ur ذرہ
+zh 粒子
+ja 粒子
+ko 입자
+id Partikel
+vi Hạt
+
+@ Fossile
+en Fossil
+es Fósil
+pt Fóssil
+de Fossil
+it Fossile
+nl Fossiel
+pl Skamieniałość
+ru Окаменелость
+uk Скам’янілість
+tr Fosil
+ar أحفورة
+hi जीवाश्म
+bn জীবাশ্ম
+ur فوسل
+zh 化石
+ja 化石
+ko 화석
+id Fosil
+vi Hóa thạch
+
+@ Grotte
+en Cave
+es Cueva
+pt Caverna
+de Höhle
+it Grotta
+nl Grot
+pl Jaskinia
+ru Пещера
+uk Печера
+tr Mağara
+ar كهف
+hi गुफा
+bn গুহা
+ur غار
+zh 洞穴
+ja 洞窟
+ko 동굴
+id Gua
+vi Hang động
+
+@ Site archéologique
+en Archaeological site
+es Yacimiento arqueológico
+pt Sítio arqueológico
+de Archäologische Stätte
+it Sito archeologico
+nl Archeologische vindplaats
+pl Stanowisko archeologiczne
+ru Археологический памятник
+uk Археологічна пам’ятка
+tr Arkeolojik alan
+ar موقع أثري
+hi पुरातात्विक स्थल
+bn প্রত্নস্থল
+ur آثارِ قدیمہ کا مقام
+zh 考古遗址
+ja 遺跡
+ko 고고학 유적
+id Situs arkeologi
+vi Di chỉ khảo cổ
+
+@ Objet ancien
+en Ancient object
+es Objeto antiguo
+pt Objeto antigo
+de Alter Gegenstand
+it Oggetto antico
+nl Oud voorwerp
+pl Dawny przedmiot
+ru Древний предмет
+uk Давній предмет
+tr Eski eser
+ar قطعة أثرية
+hi प्राचीन वस्तु
+bn প্রাচীন বস্তু
+ur قدیم شے
+zh 古代器物
+ja 古代の遺物
+ko 고대 유물
+id Benda kuno
+vi Cổ vật
+
+@ Île
+en Island
+es Isla
+pt Ilha
+de Insel
+it Isola
+nl Eiland
+pl Wyspa
+ru Остров
+uk Острів
+tr Ada
+ar جزيرة
+hi द्वीप
+bn দ্বীপ
+ur جزیرہ
+zh 岛屿
+ja 島
+ko 섬
+id Pulau
+vi Đảo
+
+@ Volcan ou montagne
+en Volcano or mountain
+es Volcán o montaña
+pt Vulcão ou montanha
+de Vulkan oder Berg
+it Vulcano o montagna
+nl Vulkaan of berg
+pl Wulkan lub góra
+ru Вулкан или гора
+uk Вулкан або гора
+tr Yanardağ veya dağ
+ar بركان أو جبل
+hi ज्वालामुखी या पर्वत
+bn আগ্নেয়গিরি বা পর্বত
+ur آتش فشاں یا پہاڑ
+zh 火山或山
+ja 火山・山
+ko 화산 또는 산
+id Gunung berapi atau gunung
+vi Núi lửa hoặc núi
+
+@ Cratère
+en Crater
+es Cráter
+pt Cratera
+de Krater
+it Cratere
+nl Krater
+pl Krater
+ru Кратер
+uk Кратер
+tr Krater
+ar فوهة
+hi क्रेटर
+bn গহ্বর
+ur گڑھا
+zh 陨击坑
+ja クレーター
+ko 충돌구
+id Kawah
+vi Hố va chạm
+
+@ Gisement
+en Deposit
+es Yacimiento
+pt Jazida
+de Lagerstätte
+it Giacimento
+nl Vindplaats
+pl Złoże
+ru Месторождение
+uk Родовище
+tr Maden yatağı
+ar مكمن معادن
+hi खनिज भंडार
+bn খনিজ ভান্ডার
+ur معدنی ذخیرہ
+zh 矿床
+ja 鉱床
+ko 광상
+id Cebakan mineral
+vi Mỏ
+
+@ Lieu
+en Place
+es Lugar
+pt Lugar
+de Ort
+it Luogo
+nl Plaats
+pl Miejsce
+ru Место
+uk Місце
+tr Yer
+ar مكان
+hi स्थान
+bn স্থান
+ur مقام
+zh 地点
+ja 場所
+ko 장소
+id Tempat
+vi Địa điểm
+
+@ Astronomie
+en Astronomy
+es Astronomía
+pt Astronomia
+de Astronomie
+it Astronomia
+nl Astronomie
+pl Astronomia
+ru Астрономия
+uk Астрономія
+tr Astronomi
+ar علم الفلك
+hi खगोल विज्ञान
+bn জ্যোতির্বিজ্ঞান
+ur فلکیات
+zh 天文学
+ja 天文学
+ko 천문학
+id Astronomi
+vi Thiên văn học
+
+@ Maladie
+en Disease
+es Enfermedad
+pt Doença
+de Krankheit
+it Malattia
+nl Ziekte
+pl Choroba
+ru Болезнь
+uk Хвороба
+tr Hastalık
+ar مرض
+hi रोग
+bn রোগ
+ur بیماری
+zh 疾病
+ja 病気
+ko 질병
+id Penyakit
+vi Bệnh
+
+@ Médecine
+en Medicine
+es Medicina
+pt Medicina
+de Medizin
+it Medicina
+nl Geneeskunde
+pl Medycyna
+ru Медицина
+uk Медицина
+tr Tıp
+ar طب
+hi चिकित्सा
+bn চিকিৎসাবিজ্ঞান
+ur طب
+zh 医学
+ja 医学
+ko 의학
+id Kedokteran
+vi Y học
+
+@ Biologie
+en Biology
+es Biología
+pt Biologia
+de Biologie
+it Biologia
+nl Biologie
+pl Biologia
+ru Биология
+uk Біологія
+tr Biyoloji
+ar علم الأحياء
+hi जीव विज्ञान
+bn জীববিজ্ঞান
+ur حیاتیات
+zh 生物学
+ja 生物学
+ko 생물학
+id Biologi
+vi Sinh học
+
+@ Chimie
+en Chemistry
+es Química
+pt Química
+de Chemie
+it Chimica
+nl Scheikunde
+pl Chemia
+ru Химия
+uk Хімія
+tr Kimya
+ar كيمياء
+hi रसायन विज्ञान
+bn রসায়ন
+ur کیمیا
+zh 化学
+ja 化学
+ko 화학
+id Kimia
+vi Hóa học
+
+@ Unité de mesure
+en Unit of measurement
+es Unidad de medida
+pt Unidade de medida
+de Maßeinheit
+it Unità di misura
+nl Meeteenheid
+pl Jednostka miary
+ru Единица измерения
+uk Одиниця вимірювання
+tr Ölçü birimi
+ar وحدة قياس
+hi माप की इकाई
+bn পরিমাপের একক
+ur پیمائش کی اکائی
+zh 计量单位
+ja 計量単位
+ko 측정 단위
+id Satuan ukur
+vi Đơn vị đo
+
+@ Loi ou principe
+en Law or principle
+es Ley o principio
+pt Lei ou princípio
+de Gesetz oder Prinzip
+it Legge o principio
+nl Wet of principe
+pl Prawo lub zasada
+ru Закон или принцип
+uk Закон або принцип
+tr Yasa veya ilke
+ar قانون أو مبدأ
+hi नियम या सिद्धांत
+bn সূত্র বা নীতি
+ur قانون یا اصول
+zh 定律或原理
+ja 法則・原理
+ko 법칙 또는 원리
+id Hukum atau prinsip
+vi Định luật hoặc nguyên lý
+
+@ Expérience
+en Experiment
+es Experimento
+pt Experimento
+de Experiment
+it Esperimento
+nl Experiment
+pl Eksperyment
+ru Эксперимент
+uk Експеримент
+tr Deney
+ar تجربة
+hi प्रयोग
+bn পরীক্ষা
+ur تجربہ
+zh 实验
+ja 実験
+ko 실험
+id Percobaan
+vi Thí nghiệm
+
+@ Théorie
+en Theory
+es Teoría
+pt Teoria
+de Theorie
+it Teoria
+nl Theorie
+pl Teoria
+ru Теория
+uk Теорія
+tr Teori
+ar نظرية
+hi सिद्धांत
+bn তত্ত্ব
+ur نظریہ
+zh 理论
+ja 理論
+ko 이론
+id Teori
+vi Lý thuyết
+
+@ Mathématiques
+en Mathematics
+es Matemáticas
+pt Matemática
+de Mathematik
+it Matematica
+nl Wiskunde
+pl Matematyka
+ru Математика
+uk Математика
+tr Matematik
+ar رياضيات
+hi गणित
+bn গণিত
+ur ریاضی
+zh 数学
+ja 数学
+ko 수학
+id Matematika
+vi Toán học
+
+@ Instrument de musique
+en Musical instrument
+es Instrumento musical
+pt Instrumento musical
+de Musikinstrument
+it Strumento musicale
+nl Muziekinstrument
+pl Instrument muzyczny
+ru Музыкальный инструмент
+uk Музичний інструмент
+tr Müzik aleti
+ar آلة موسيقية
+hi वाद्य यंत्र
+bn বাদ্যযন্ত্র
+ur ساز
+zh 乐器
+ja 楽器
+ko 악기
+id Alat musik
+vi Nhạc cụ
+
+@ Écriture ou langue
+en Writing or language
+es Escritura o lengua
+pt Escrita ou língua
+de Schrift oder Sprache
+it Scrittura o lingua
+nl Schrift of taal
+pl Pismo lub język
+ru Письменность или язык
+uk Писемність або мова
+tr Yazı veya dil
+ar كتابة أو لغة
+hi लिपि या भाषा
+bn লিপি বা ভাষা
+ur رسم الخط یا زبان
+zh 文字或语言
+ja 文字・言語
+ko 문자 또는 언어
+id Aksara atau bahasa
+vi Chữ viết hoặc ngôn ngữ
+
+@ Phénomène
+en Phenomenon
+es Fenómeno
+pt Fenômeno
+de Phänomen
+it Fenomeno
+nl Verschijnsel
+pl Zjawisko
+ru Явление
+uk Явище
+tr Olay
+ar ظاهرة
+hi घटना
+bn ঘটনা
+ur مظہر
+zh 现象
+ja 現象
+ko 현상
+id Fenomena
+vi Hiện tượng
+
+@ Invention
+en Invention
+es Invento
+pt Invenção
+de Erfindung
+it Invenzione
+nl Uitvinding
+pl Wynalazek
+ru Изобретение
+uk Винахід
+tr Buluş
+ar اختراع
+hi आविष्कार
+bn উদ্ভাবন
+ur ایجاد
+zh 发明
+ja 発明
+ko 발명
+id Invensi
+vi Phát minh
+
+@ Méthode
+en Method
+es Método
+pt Método
+de Methode
+it Metodo
+nl Methode
+pl Metoda
+ru Метод
+uk Метод
+tr Yöntem
+ar طريقة
+hi विधि
+bn পদ্ধতি
+ur طریقہ
+zh 方法
+ja 方法
+ko 방법
+id Metode
+vi Phương pháp
+
+@ Idée
+en Idea
+es Idea
+pt Ideia
+de Idee
+it Idea
+nl Idee
+pl Idea
+ru Идея
+uk Ідея
+tr Fikir
+ar فكرة
+hi विचार
+bn ধারণা
+ur خیال
+zh 思想
+ja 考え方
+ko 아이디어
+id Gagasan
+vi Ý tưởng
+
+@ Découverte
+en Discovery
+es Descubrimiento
+pt Descoberta
+de Entdeckung
+it Scoperta
+nl Ontdekking
+pl Odkrycie
+ru Открытие
+uk Відкриття
+tr Keşif
+ar اكتشاف
+hi खोज
+bn আবিষ্কার
+ur دریافت
+zh 发现
+ja 発見
+ko 발견
+id Penemuan
+vi Khám phá
+
+@ Carte géographique
+en Map
+es Mapa
+pt Mapa
+de Landkarte
+it Mappa
+nl Landkaart
+pl Mapa
+ru Карта
+uk Мапа
+tr Harita
+ar خريطة
+hi मानचित्र
+bn মানচিত্র
+ur نقشہ
+zh 地图
+ja 地図
+ko 지도
+id Peta
+vi Bản đồ
+
+@ Géologie
+en Geology
+es Geología
+pt Geologia
+de Geologie
+it Geologia
+nl Geologie
+pl Geologia
+ru Геология
+uk Геологія
+tr Jeoloji
+ar جيولوجيا
+hi भूविज्ञान
+bn ভূতত্ত্ব
+ur ارضیات
+zh 地质学
+ja 地質学
+ko 지질학
+id Geologi
+vi Địa chất học
+
+@ Télescope spatial
+en Space telescope
+es Telescopio espacial
+pt Telescópio espacial
+de Weltraumteleskop
+it Telescopio spaziale
+nl Ruimtetelescoop
+pl Teleskop kosmiczny
+ru Космический телескоп
+uk Космічний телескоп
+tr Uzay teleskobu
+ar تلسكوب فضائي
+hi अंतरिक्ष दूरबीन
+bn মহাকাশ দূরবীন
+ur خلائی دوربین
+zh 太空望远镜
+ja 宇宙望遠鏡
+ko 우주 망원경
+id Teleskop antariksa
+vi Kính thiên văn vũ trụ
+
+@ Station spatiale
+en Space station
+es Estación espacial
+pt Estação espacial
+de Raumstation
+it Stazione spaziale
+nl Ruimtestation
+pl Stacja kosmiczna
+ru Космическая станция
+uk Космічна станція
+tr Uzay istasyonu
+ar محطة فضائية
+hi अंतरिक्ष स्टेशन
+bn মহাকাশ স্টেশন
+ur خلائی اسٹیشن
+zh 空间站
+ja 宇宙ステーション
+ko 우주 정거장
+id Stasiun antariksa
+vi Trạm vũ trụ
+
+@ Rover
+en Rover
+es Róver
+pt Rover
+de Rover
+it Rover
+nl Rover
+pl Łazik
+ru Ровер
+uk Ровер
+tr Gezgin araç
+ar مركبة جوالة
+hi रोवर
+bn রোভার
+ur روور
+zh 探测车
+ja 探査車
+ko 탐사차
+id Rover
+vi Xe tự hành
+
+@ Satellite artificiel
+en Artificial satellite
+es Satélite artificial
+pt Satélite artificial
+de Künstlicher Satellit
+it Satellite artificiale
+nl Kunstmatige satelliet
+pl Sztuczny satelita
+ru Искусственный спутник
+uk Штучний супутник
+tr Yapay uydu
+ar قمر صناعي
+hi कृत्रिम उपग्रह
+bn কৃত্রিম উপগ্রহ
+ur مصنوعی سیارہ
+zh 人造卫星
+ja 人工衛星
+ko 인공위성
+id Satelit buatan
+vi Vệ tinh nhân tạo
+
+@ Exoplanète
+en Exoplanet
+es Exoplaneta
+pt Exoplaneta
+de Exoplanet
+it Esopianeta
+nl Exoplaneet
+pl Egzoplaneta
+ru Экзопланета
+uk Екзопланета
+tr Ötegezegen
+ar كوكب خارجي
+hi बाह्यग्रह
+bn বহির্গ্রহ
+ur بیرونی سیارہ
+zh 系外行星
+ja 太陽系外惑星
+ko 외계 행성
+id Eksoplanet
+vi Ngoại hành tinh
+
+@ Lune
+en Moon
+es Luna
+pt Lua
+de Mond
+it Luna
+nl Maan
+pl Księżyc
+ru Спутник планеты
+uk Супутник планети
+tr Doğal uydu
+ar قمر
+hi चंद्रमा
+bn চাঁদ
+ur چاند
+zh 卫星
+ja 衛星
+ko 위성
+id Bulan
+vi Mặt trăng
+
+@ Anneau
+en Ring
+es Anillo
+pt Anel
+de Ring
+it Anello
+nl Ring
+pl Pierścień
+ru Кольцо
+uk Кільце
+tr Halka
+ar حلقة
+hi वलय
+bn বলয়
+ur حلقہ
+zh 行星环
+ja 環
+ko 고리
+id Cincin
+vi Vành đai
+
+@ Planète naine
+en Dwarf planet
+es Planeta enano
+pt Planeta anão
+de Zwergplanet
+it Pianeta nano
+nl Dwergplaneet
+pl Planeta karłowata
+ru Карликовая планета
+uk Карликова планета
+tr Cüce gezegen
+ar كوكب قزم
+hi बौना ग्रह
+bn বামন গ্রহ
+ur بونا سیارہ
+zh 矮行星
+ja 準惑星
+ko 왜행성
+id Planet katai
+vi Hành tinh lùn
+
+@ Comète
+en Comet
+es Cometa
+pt Cometa
+de Komet
+it Cometa
+nl Komeet
+pl Kometa
+ru Комета
+uk Комета
+tr Kuyruklu yıldız
+ar مذنب
+hi धूमकेतु
+bn ধূমকেতু
+ur دم دار ستارہ
+zh 彗星
+ja 彗星
+ko 혜성
+id Komet
+vi Sao chổi
+
+@ Météorite
+en Meteorite
+es Meteorito
+pt Meteorito
+de Meteorit
+it Meteorite
+nl Meteoriet
+pl Meteoryt
+ru Метеорит
+uk Метеорит
+tr Göktaşı
+ar نيزك
+hi उल्कापिंड
+bn উল্কাপিণ্ড
+ur شہابِ ثاقب
+zh 陨石
+ja 隕石
+ko 운석
+id Meteorit
+vi Thiên thạch
+
+@ Astéroïde
+en Asteroid
+es Asteroide
+pt Asteroide
+de Asteroid
+it Asteroide
+nl Planetoïde
+pl Planetoida
+ru Астероид
+uk Астероїд
+tr Asteroit
+ar كويكب
+hi क्षुद्रग्रह
+bn গ্রহাণু
+ur سیارچہ
+zh 小行星
+ja 小惑星
+ko 소행성
+id Asteroid
+vi Tiểu hành tinh
+
+@ Objet transneptunien
+en Trans-Neptunian object
+es Objeto transneptuniano
+pt Objeto transnetuniano
+de Transneptunisches Objekt
+it Oggetto transnettuniano
+nl Transneptunisch object
+pl Obiekt transneptunowy
+ru Транснептуновый объект
+uk Транснептуновий об’єкт
+tr Neptün ötesi cisim
+ar جرم وراء نبتون
+hi नेपच्यून-पार पिंड
+bn নেপচুনোত্তর বস্তু
+ur نیپچون سے پرے جسم
+zh 海王星外天体
+ja 太陽系外縁天体
+ko 해왕성 바깥 천체
+id Objek trans-Neptunus
+vi Thiên thể ngoài Sao Hải Vương
+
+@ Planète
+en Planet
+es Planeta
+pt Planeta
+de Planet
+it Pianeta
+nl Planeet
+pl Planeta
+ru Планета
+uk Планета
+tr Gezegen
+ar كوكب
+hi ग्रह
+bn গ্রহ
+ur سیارہ
+zh 行星
+ja 惑星
+ko 행성
+id Planet
+vi Hành tinh
+
+@ Trou noir
+en Black hole
+es Agujero negro
+pt Buraco negro
+de Schwarzes Loch
+it Buco nero
+nl Zwart gat
+pl Czarna dziura
+ru Чёрная дыра
+uk Чорна діра
+tr Kara delik
+ar ثقب أسود
+hi ब्लैक होल
+bn কৃষ্ণগহ্বর
+ur بلیک ہول
+zh 黑洞
+ja ブラックホール
+ko 블랙홀
+id Lubang hitam
+vi Lỗ đen
+
+@ Quasar
+en Quasar
+es Cuásar
+pt Quasar
+de Quasar
+it Quasar
+nl Quasar
+pl Kwazar
+ru Квазар
+uk Квазар
+tr Kuasar
+ar كوازار
+hi क्वासर
+bn কোয়েসার
+ur کوازار
+zh 类星体
+ja クエーサー
+ko 퀘이사
+id Kuasar
+vi Chuẩn tinh
+
+@ Pulsar
+en Pulsar
+es Púlsar
+pt Pulsar
+de Pulsar
+it Pulsar
+nl Pulsar
+pl Pulsar
+ru Пульсар
+uk Пульсар
+tr Pulsar
+ar نجم نابض
+hi पल्सर
+bn পালসার
+ur پلسار
+zh 脉冲星
+ja パルサー
+ko 펄서
+id Pulsar
+vi Sao xung
+
+@ Nova
+en Nova
+es Nova
+pt Nova
+de Nova
+it Nova
+nl Nova
+pl Nowa
+ru Новая звезда
+uk Нова зоря
+tr Nova
+ar مستعر
+hi नोवा
+bn নোভা
+ur نووا
+zh 新星
+ja 新星
+ko 신성
+id Nova
+vi Sao mới
+
+@ Sursaut gamma
+en Gamma-ray burst
+es Brote de rayos gamma
+pt Explosão de raios gama
+de Gammablitz
+it Lampo gamma
+nl Gammaflits
+pl Rozbłysk gamma
+ru Гамма-всплеск
+uk Гамма-спалах
+tr Gama ışını patlaması
+ar انفجار أشعة غاما
+hi गामा-किरण विस्फोट
+bn গামা-রশ্মি বিস্ফোরণ
+ur گاما شعاعوں کا دھماکا
+zh 伽马射线暴
+ja ガンマ線バースト
+ko 감마선 폭발
+id Semburan sinar gama
+vi Chớp gamma
+
+@ Amas de galaxies
+en Galaxy cluster
+es Cúmulo de galaxias
+pt Aglomerado de galáxias
+de Galaxienhaufen
+it Ammasso di galassie
+nl Cluster van sterrenstelsels
+pl Gromada galaktyk
+ru Скопление галактик
+uk Скупчення галактик
+tr Galaksi kümesi
+ar عنقود مجرات
+hi आकाशगंगा समूह
+bn ছায়াপথ স্তবক
+ur کہکشاؤں کا جھرمٹ
+zh 星系团
+ja 銀河団
+ko 은하단
+id Gugus galaksi
+vi Cụm thiên hà
+
+@ Galaxie
+en Galaxy
+es Galaxia
+pt Galáxia
+de Galaxie
+it Galassia
+nl Sterrenstelsel
+pl Galaktyka
+ru Галактика
+uk Галактика
+tr Galaksi
+ar مجرة
+hi आकाशगंगा
+bn ছায়াপথ
+ur کہکشاں
+zh 星系
+ja 銀河
+ko 은하
+id Galaksi
+vi Thiên hà
+
+@ Nébuleuse
+en Nebula
+es Nebulosa
+pt Nebulosa
+de Nebel
+it Nebulosa
+nl Nevel
+pl Mgławica
+ru Туманность
+uk Туманність
+tr Bulutsu
+ar سديم
+hi नीहारिका
+bn নীহারিকা
+ur سحابیہ
+zh 星云
+ja 星雲
+ko 성운
+id Nebula
+vi Tinh vân
+
+@ Amas d’étoiles
+en Star cluster
+es Cúmulo estelar
+pt Aglomerado estelar
+de Sternhaufen
+it Ammasso stellare
+nl Sterrenhoop
+pl Gromada gwiazd
+ru Звёздное скопление
+uk Зоряне скупчення
+tr Yıldız kümesi
+ar عنقود نجمي
+hi तारा समूह
+bn তারাস্তবক
+ur ستاروں کا جھرمٹ
+zh 星团
+ja 星団
+ko 성단
+id Gugus bintang
+vi Cụm sao
+
+@ Constellation
+en Constellation
+es Constelación
+pt Constelação
+de Sternbild
+it Costellazione
+nl Sterrenbeeld
+pl Gwiazdozbiór
+ru Созвездие
+uk Сузір’я
+tr Takımyıldız
+ar كوكبة
+hi तारामंडल
+bn তারামণ্ডল
+ur مجمع النجوم
+zh 星座
+ja 星座
+ko 별자리
+id Rasi bintang
+vi Chòm sao
+
+@ Astérisme
+en Asterism
+es Asterismo
+pt Asterismo
+de Asterismus
+it Asterismo
+nl Asterisme
+pl Asteryzm
+ru Астеризм
+uk Астеризм
+tr Yıldız deseni
+ar تشكيلة نجمية
+hi तारा आकृति
+bn তারকাচিত্র
+ur ستاروں کی شکل
+zh 星群
+ja アステリズム
+ko 성군
+id Asterisme
+vi Mảng sao
+
+@ Naine brune
+en Brown dwarf
+es Enana marrón
+pt Anã marrom
+de Brauner Zwerg
+it Nana bruna
+nl Bruine dwerg
+pl Brązowy karzeł
+ru Коричневый карлик
+uk Коричневий карлик
+tr Kahverengi cüce
+ar قزم بني
+hi भूरा बौना
+bn বাদামি বামন
+ur بھورا بونا
+zh 褐矮星
+ja 褐色矮星
+ko 갈색 왜성
+id Katai cokelat
+vi Sao lùn nâu
+
+@ Étoile
+en Star
+es Estrella
+pt Estrela
+de Stern
+it Stella
+nl Ster
+pl Gwiazda
+ru Звезда
+uk Зоря
+tr Yıldız
+ar نجم
+hi तारा
+bn তারা
+ur ستارہ
+zh 恒星
+ja 恒星
+ko 별
+id Bintang
+vi Ngôi sao
+
+@ Objet céleste
+en Celestial object
+es Objeto celeste
+pt Objeto celeste
+de Himmelsobjekt
+it Oggetto celeste
+nl Hemellichaam
+pl Obiekt niebieski
+ru Небесный объект
+uk Небесний об’єкт
+tr Gök cismi
+ar جرم سماوي
+hi खगोलीय पिंड
+bn মহাজাগতিক বস্তু
+ur فلکی جسم
+zh 天体
+ja 天体
+ko 천체
+id Benda langit
+vi Thiên thể
+
+@ Composé chimique
+en Chemical compound
+es Compuesto químico
+pt Composto químico
+de Chemische Verbindung
+it Composto chimico
+nl Chemische verbinding
+pl Związek chemiczny
+ru Химическое соединение
+uk Хімічна сполука
+tr Kimyasal bileşik
+ar مركب كيميائي
+hi रासायनिक यौगिक
+bn রাসায়নিক যৌগ
+ur کیمیائی مرکب
+zh 化合物
+ja 化合物
+ko 화합물
+id Senyawa kimia
+vi Hợp chất hóa học
+
+@ Minéral
+en Mineral
+es Mineral
+pt Mineral
+de Mineral
+it Minerale
+nl Mineraal
+pl Minerał
+ru Минерал
+uk Мінерал
+tr Mineral
+ar معدن
+hi खनिज
+bn খনিজ
+ur معدن
+zh 矿物
+ja 鉱物
+ko 광물
+id Mineral
+vi Khoáng vật
+
+@ Médicament
+en Drug
+es Medicamento
+pt Medicamento
+de Arzneimittel
+it Farmaco
+nl Geneesmiddel
+pl Lek
+ru Лекарство
+uk Ліки
+tr İlaç
+ar دواء
+hi दवा
+bn ওষুধ
+ur دوا
+zh 药物
+ja 医薬品
+ko 의약품
+id Obat
+vi Thuốc
+
+@ Pierre précieuse
+en Gemstone
+es Piedra preciosa
+pt Pedra preciosa
+de Edelstein
+it Pietra preziosa
+nl Edelsteen
+pl Kamień szlachetny
+ru Драгоценный камень
+uk Коштовний камінь
+tr Değerli taş
+ar حجر كريم
+hi रत्न
+bn রত্নপাথর
+ur قیمتی پتھر
+zh 宝石
+ja 宝石
+ko 보석
+id Batu permata
+vi Đá quý
+
+@ Protéine
+en Protein
+es Proteína
+pt Proteína
+de Protein
+it Proteina
+nl Eiwit
+pl Białko
+ru Белок
+uk Білок
+tr Protein
+ar بروتين
+hi प्रोटीन
+bn প্রোটিন
+ur پروٹین
+zh 蛋白质
+ja タンパク質
+ko 단백질
+id Protein
+vi Protein
+
+@ médecin
+en physician
+es médico
+pt médico
+de Arzt
+it medico
+nl arts
+pl lekarz
+ru врач
+uk лікар
+tr hekim
+ar طبيب
+hi चिकित्सक
+bn চিকিৎসক
+ur طبیب
+zh 医生
+ja 医師
+ko 의사
+id dokter
+vi bác sĩ
+
+@ ingénieur
+en engineer
+es ingeniero
+pt engenheiro
+de Ingenieur
+it ingegnere
+nl ingenieur
+pl inżynier
+ru инженер
+uk інженер
+tr mühendis
+ar مهندس
+hi इंजीनियर
+bn প্রকৌশলী
+ur انجینئر
+zh 工程师
+ja 技術者
+ko 공학자
+id insinyur
+vi kỹ sư
+
+@ botaniste
+en botanist
+es botánico
+pt botânico
+de Botaniker
+it botanico
+nl botanicus
+pl botanik
+ru ботаник
+uk ботанік
+tr botanikçi
+ar عالم نبات
+hi वनस्पतिशास्त्री
+bn উদ্ভিদবিজ্ঞানী
+ur ماہرِ نباتیات
+zh 植物学家
+ja 植物学者
+ko 식물학자
+id ahli botani
+vi nhà thực vật học
+
+@ mathématicien
+en mathematician
+es matemático
+pt matemático
+de Mathematiker
+it matematico
+nl wiskundige
+pl matematyk
+ru математик
+uk математик
+tr matematikçi
+ar عالم رياضيات
+hi गणितज्ञ
+bn গণিতবিদ
+ur ریاضی دان
+zh 数学家
+ja 数学者
+ko 수학자
+id matematikawan
+vi nhà toán học
+
+@ physicien
+en physicist
+es físico
+pt físico
+de Physiker
+it fisico
+nl natuurkundige
+pl fizyk
+ru физик
+uk фізик
+tr fizikçi
+ar عالم فيزياء
+hi भौतिकशास्त्री
+bn পদার্থবিজ্ঞানী
+ur ماہرِ طبیعیات
+zh 物理学家
+ja 物理学者
+ko 물리학자
+id fisikawan
+vi nhà vật lý
+
+@ chimiste
+en chemist
+es químico
+pt químico
+de Chemiker
+it chimico
+nl scheikundige
+pl chemik
+ru химик
+uk хімік
+tr kimyager
+ar عالم كيمياء
+hi रसायनशास्त्री
+bn রসায়নবিদ
+ur کیمیا دان
+zh 化学家
+ja 化学者
+ko 화학자
+id kimiawan
+vi nhà hóa học
+
+@ scientifique
+en scientist
+es científico
+pt cientista
+de Wissenschaftler
+it scienziato
+nl wetenschapper
+pl naukowiec
+ru учёный
+uk науковець
+tr bilim insanı
+ar عالم
+hi वैज्ञानिक
+bn বিজ্ঞানী
+ur سائنس دان
+zh 科学家
+ja 科学者
+ko 과학자
+id ilmuwan
+vi nhà khoa học
+
+@ chercheur
+en researcher
+es investigador
+pt pesquisador
+de Forscher
+it ricercatore
+nl onderzoeker
+pl badacz
+ru исследователь
+uk дослідник
+tr araştırmacı
+ar باحث
+hi शोधकर्ता
+bn গবেষক
+ur محقق
+zh 研究员
+ja 研究者
+ko 연구자
+id peneliti
+vi nhà nghiên cứu
+
+@ astronome
+en astronomer
+es astrónomo
+pt astrônomo
+de Astronom
+it astronomo
+nl astronoom
+pl astronom
+ru астроном
+uk астроном
+tr gökbilimci
+ar عالم فلك
+hi खगोलशास्त्री
+bn জ্যোতির্বিজ্ঞানী
+ur ماہرِ فلکیات
+zh 天文学家
+ja 天文学者
+ko 천문학자
+id astronom
+vi nhà thiên văn học
+
+@ biologiste
+en biologist
+es biólogo
+pt biólogo
+de Biologe
+it biologo
+nl bioloog
+pl biolog
+ru биолог
+uk біолог
+tr biyolog
+ar عالم أحياء
+hi जीवविज्ञानी
+bn জীববিজ্ঞানী
+ur ماہرِ حیاتیات
+zh 生物学家
+ja 生物学者
+ko 생물학자
+id ahli biologi
+vi nhà sinh vật học
+
+@ informaticien
+en computer scientist
+es informático
+pt cientista da computação
+de Informatiker
+it informatico
+nl informaticus
+pl informatyk
+ru информатик
+uk інформатик
+tr bilgisayar bilimci
+ar عالم حاسوب
+hi कंप्यूटर वैज्ञानिक
+bn কম্পিউটার বিজ্ঞানী
+ur کمپیوٹر سائنس دان
+zh 计算机科学家
+ja 計算機科学者
+ko 컴퓨터 과학자
+id ilmuwan komputer
+vi nhà khoa học máy tính
+
+@ géologue
+en geologist
+es geólogo
+pt geólogo
+de Geologe
+it geologo
+nl geoloog
+pl geolog
+ru геолог
+uk геолог
+tr jeolog
+ar عالم جيولوجيا
+hi भूविज्ञानी
+bn ভূতত্ত্ববিদ
+ur ماہرِ ارضیات
+zh 地质学家
+ja 地質学者
+ko 지질학자
+id ahli geologi
+vi nhà địa chất học
+
+@ zoologiste
+en zoologist
+es zoólogo
+pt zoólogo
+de Zoologe
+it zoologo
+nl zoöloog
+pl zoolog
+ru зоолог
+uk зоолог
+tr zoolog
+ar عالم حيوان
+hi प्राणीशास्त्री
+bn প্রাণিবিজ্ঞানী
+ur ماہرِ حیوانیات
+zh 动物学家
+ja 動物学者
+ko 동물학자
+id ahli zoologi
+vi nhà động vật học
+
+@ entomologiste
+en entomologist
+es entomólogo
+pt entomólogo
+de Entomologe
+it entomologo
+nl entomoloog
+pl entomolog
+ru энтомолог
+uk ентомолог
+tr böcek bilimci
+ar عالم حشرات
+hi कीटविज्ञानी
+bn কীটতত্ত্ববিদ
+ur ماہرِ حشرات
+zh 昆虫学家
+ja 昆虫学者
+ko 곤충학자
+id ahli serangga
+vi nhà côn trùng học
+
+@ chirurgien
+en surgeon
+es cirujano
+pt cirurgião
+de Chirurg
+it chirurgo
+nl chirurg
+pl chirurg
+ru хирург
+uk хірург
+tr cerrah
+ar جراح
+hi सर्जन
+bn শল্যচিকিৎসক
+ur سرجن
+zh 外科医生
+ja 外科医
+ko 외과 의사
+id ahli bedah
+vi bác sĩ phẫu thuật
+
+@ explorateur
+en explorer
+es explorador
+pt explorador
+de Entdecker
+it esploratore
+nl ontdekkingsreiziger
+pl odkrywca
+ru путешественник
+uk мандрівник
+tr kâşif
+ar مستكشف
+hi अन्वेषक
+bn অভিযাত্রী
+ur مہم جو
+zh 探险家
+ja 探検家
+ko 탐험가
+id penjelajah
+vi nhà thám hiểm
+
+@ inventeur
+en inventor
+es inventor
+pt inventor
+de Erfinder
+it inventore
+nl uitvinder
+pl wynalazca
+ru изобретатель
+uk винахідник
+tr mucit
+ar مخترع
+hi आविष्कारक
+bn উদ্ভাবক
+ur موجد
+zh 发明家
+ja 発明家
+ko 발명가
+id penemu
+vi nhà phát minh
+
+@ paléontologue
+en palaeontologist
+es paleontólogo
+pt paleontólogo
+de Paläontologe
+it paleontologo
+nl paleontoloog
+pl paleontolog
+ru палеонтолог
+uk палеонтолог
+tr paleontolog
+ar عالم متحجرات
+hi जीवाश्म विज्ञानी
+bn জীবাশ্মবিদ
+ur ماہرِ رکازیات
+zh 古生物学家
+ja 古生物学者
+ko 고생물학자
+id ahli paleontologi
+vi nhà cổ sinh vật học
+
+@ naturaliste
+en naturalist
+es naturalista
+pt naturalista
+de Naturforscher
+it naturalista
+nl natuuronderzoeker
+pl przyrodnik
+ru натуралист
+uk натураліст
+tr doğa bilimci
+ar عالم طبيعة
+hi प्रकृतिवादी
+bn প্রকৃতিবিদ
+ur ماہرِ فطرت
+zh 博物学家
+ja 博物学者
+ko 박물학자
+id naturalis
+vi nhà tự nhiên học
+
+@ psychiatre
+en psychiatrist
+es psiquiatra
+pt psiquiatra
+de Psychiater
+it psichiatra
+nl psychiater
+pl psychiatra
+ru психиатр
+uk психіатр
+tr psikiyatr
+ar طبيب نفسي
+hi मनोचिकित्सक
+bn মনোরোগ বিশেষজ্ঞ
+ur ماہرِ نفسی امراض
+zh 精神科医生
+ja 精神科医
+ko 정신과 의사
+id psikiater
+vi bác sĩ tâm thần
+
+@ biochimiste
+en biochemist
+es bioquímico
+pt bioquímico
+de Biochemiker
+it biochimico
+nl biochemicus
+pl biochemik
+ru биохимик
+uk біохімік
+tr biyokimyager
+ar عالم كيمياء حيوية
+hi जैव रसायनशास्त्री
+bn প্রাণরসায়নবিদ
+ur حیاتی کیمیا دان
+zh 生物化学家
+ja 生化学者
+ko 생화학자
+id ahli biokimia
+vi nhà hóa sinh
+
+@ ornithologue
+en ornithologist
+es ornitólogo
+pt ornitólogo
+de Ornithologe
+it ornitologo
+nl ornitholoog
+pl ornitolog
+ru орнитолог
+uk орнітолог
+tr kuş bilimci
+ar عالم طيور
+hi पक्षीविज्ञानी
+bn পাখিবিশারদ
+ur ماہرِ طیور
+zh 鸟类学家
+ja 鳥類学者
+ko 조류학자
+id ahli burung
+vi nhà điểu học
+
+@ philosophe
+en philosopher
+es filósofo
+pt filósofo
+de Philosoph
+it filosofo
+nl filosoof
+pl filozof
+ru философ
+uk філософ
+tr filozof
+ar فيلسوف
+hi दार्शनिक
+bn দার্শনিক
+ur فلسفی
+zh 哲学家
+ja 哲学者
+ko 철학자
+id filsuf
+vi nhà triết học
+
+@ psychologue
+en psychologist
+es psicólogo
+pt psicólogo
+de Psychologe
+it psicologo
+nl psycholoog
+pl psycholog
+ru психолог
+uk психолог
+tr psikolog
+ar عالم نفس
+hi मनोवैज्ञानिक
+bn মনোবিজ্ঞানী
+ur ماہرِ نفسیات
+zh 心理学家
+ja 心理学者
+ko 심리학자
+id psikolog
+vi nhà tâm lý học
+
+@ agronome
+en agronomist
+es agrónomo
+pt agrônomo
+de Agronom
+it agronomo
+nl landbouwkundige
+pl agronom
+ru агроном
+uk агроном
+tr ziraatçı
+ar عالم زراعة
+hi कृषि वैज्ञानिक
+bn কৃষিবিজ্ঞানী
+ur ماہرِ زراعت
+zh 农学家
+ja 農学者
+ko 농학자
+id ahli pertanian
+vi nhà nông học
+
+@ neuroscientifique
+en neuroscientist
+es neurocientífico
+pt neurocientista
+de Neurowissenschaftler
+it neuroscienziato
+nl neurowetenschapper
+pl neurobiolog
+ru нейробиолог
+uk нейробіолог
+tr sinirbilimci
+ar عالم أعصاب
+hi तंत्रिका वैज्ञानिक
+bn স্নায়ুবিজ্ঞানী
+ur ماہرِ اعصابیات
+zh 神经科学家
+ja 神経科学者
+ko 신경과학자
+id ahli ilmu saraf
+vi nhà khoa học thần kinh
+
+@ statisticien
+en statistician
+es estadístico
+pt estatístico
+de Statistiker
+it statistico
+nl statisticus
+pl statystyk
+ru статистик
+uk статистик
+tr istatistikçi
+ar عالم إحصاء
+hi सांख्यिकीविद
+bn পরিসংখ্যানবিদ
+ur ماہرِ شماریات
+zh 统计学家
+ja 統計学者
+ko 통계학자
+id ahli statistik
+vi nhà thống kê
+
+@ écologue
+en ecologist
+es ecólogo
+pt ecólogo
+de Ökologe
+it ecologo
+nl ecoloog
+pl ekolog
+ru эколог
+uk еколог
+tr ekolog
+ar عالم بيئة
+hi पारिस्थितिकीविद
+bn বাস্তুবিজ্ঞানী
+ur ماہرِ ماحولیات
+zh 生态学家
+ja 生態学者
+ko 생태학자
+id ahli ekologi
+vi nhà sinh thái học
+
+@ mycologue
+en mycologist
+es micólogo
+pt micólogo
+de Mykologe
+it micologo
+nl mycoloog
+pl mykolog
+ru миколог
+uk міколог
+tr mantar bilimci
+ar عالم فطريات
+hi कवकविज्ञानी
+bn ছত্রাকবিজ্ঞানী
+ur ماہرِ فطریات
+zh 真菌学家
+ja 菌類学者
+ko 균류학자
+id ahli jamur
+vi nhà nấm học
+
+@ généticien
+en geneticist
+es genetista
+pt geneticista
+de Genetiker
+it genetista
+nl geneticus
+pl genetyk
+ru генетик
+uk генетик
+tr genetikçi
+ar عالم وراثة
+hi आनुवंशिकीविद
+bn জিনতত্ত্ববিদ
+ur ماہرِ جینیات
+zh 遗传学家
+ja 遺伝学者
+ko 유전학자
+id ahli genetika
+vi nhà di truyền học
+
+@ microbiologiste
+en microbiologist
+es microbiólogo
+pt microbiólogo
+de Mikrobiologe
+it microbiologo
+nl microbioloog
+pl mikrobiolog
+ru микробиолог
+uk мікробіолог
+tr mikrobiyolog
+ar عالم أحياء دقيقة
+hi सूक्ष्मजीवविज्ञानी
+bn অণুজীববিজ্ঞানী
+ur ماہرِ خرد حیاتیات
+zh 微生物学家
+ja 微生物学者
+ko 미생물학자
+id ahli mikrobiologi
+vi nhà vi sinh vật học
+
+@ pharmacien
+en pharmacist
+es farmacéutico
+pt farmacêutico
+de Apotheker
+it farmacista
+nl apotheker
+pl farmaceuta
+ru фармацевт
+uk фармацевт
+tr eczacı
+ar صيدلي
+hi फार्मासिस्ट
+bn ফার্মাসিস্ট
+ur دوا ساز
+zh 药剂师
+ja 薬剤師
+ko 약사
+id apoteker
+vi dược sĩ
+
+@ neurologue
+en neurologist
+es neurólogo
+pt neurologista
+de Neurologe
+it neurologo
+nl neuroloog
+pl neurolog
+ru невролог
+uk невролог
+tr nörolog
+ar طبيب أعصاب
+hi तंत्रिका रोग विशेषज्ञ
+bn স্নায়ুরোগ বিশেষজ্ঞ
+ur ماہرِ امراضِ اعصاب
+zh 神经科医生
+ja 神経科医
+ko 신경과 의사
+id ahli saraf
+vi bác sĩ thần kinh
+
+@ anthropologue
+en anthropologist
+es antropólogo
+pt antropólogo
+de Anthropologe
+it antropologo
+nl antropoloog
+pl antropolog
+ru антрополог
+uk антрополог
+tr antropolog
+ar عالم إنسان
+hi मानवविज्ञानी
+bn নৃবিজ্ঞানী
+ur ماہرِ بشریات
+zh 人类学家
+ja 人類学者
+ko 인류학자
+id antropolog
+vi nhà nhân học
+
+@ archéologue
+en archaeologist
+es arqueólogo
+pt arqueólogo
+de Archäologe
+it archeologo
+nl archeoloog
+pl archeolog
+ru археолог
+uk археолог
+tr arkeolog
+ar عالم آثار
+hi पुरातत्वविद
+bn প্রত্নতত্ত্ববিদ
+ur ماہرِ آثارِ قدیمہ
+zh 考古学家
+ja 考古学者
+ko 고고학자
+id arkeolog
+vi nhà khảo cổ học
+
+@ géographe
+en geographer
+es geógrafo
+pt geógrafo
+de Geograf
+it geografo
+nl geograaf
+pl geograf
+ru географ
+uk географ
+tr coğrafyacı
+ar عالم جغرافيا
+hi भूगोलवेत्ता
+bn ভূগোলবিদ
+ur جغرافیہ دان
+zh 地理学家
+ja 地理学者
+ko 지리학자
+id ahli geografi
+vi nhà địa lý học
+
+@ vétérinaire
+en veterinarian
+es veterinario
+pt veterinário
+de Tierarzt
+it veterinario
+nl dierenarts
+pl weterynarz
+ru ветеринар
+uk ветеринар
+tr veteriner
+ar طبيب بيطري
+hi पशु चिकित्सक
+bn পশুচিকিৎসক
+ur ماہرِ امراضِ حیوانات
+zh 兽医
+ja 獣医師
+ko 수의사
+id dokter hewan
+vi bác sĩ thú y
+
+@ météorologue
+en meteorologist
+es meteorólogo
+pt meteorologista
+de Meteorologe
+it meteorologo
+nl meteoroloog
+pl meteorolog
+ru метеоролог
+uk метеоролог
+tr meteorolog
+ar عالم أرصاد
+hi मौसम विज्ञानी
+bn আবহাওয়াবিদ
+ur ماہرِ موسمیات
+zh 气象学家
+ja 気象学者
+ko 기상학자
+id ahli meteorologi
+vi nhà khí tượng học
+
+@ architecte
+en architect
+es arquitecto
+pt arquiteto
+de Architekt
+it architetto
+nl architect
+pl architekt
+ru архитектор
+uk архітектор
+tr mimar
+ar مهندس معماري
+hi वास्तुकार
+bn স্থপতি
+ur ماہرِ تعمیرات
+zh 建筑师
+ja 建築家
+ko 건축가
+id arsitek
+vi kiến trúc sư
+
+@ gynécologue
+en gynaecologist
+es ginecólogo
+pt ginecologista
+de Gynäkologe
+it ginecologo
+nl gynaecoloog
+pl ginekolog
+ru гинеколог
+uk гінеколог
+tr jinekolog
+ar طبيب نساء
+hi स्त्री रोग विशेषज्ञ
+bn স্ত্রীরোগ বিশেষজ্ঞ
+ur ماہرِ امراضِ نسواں
+zh 妇科医生
+ja 婦人科医
+ko 산부인과 의사
+id dokter kandungan
+vi bác sĩ phụ khoa
+
+@ astrophysicien
+en astrophysicist
+es astrofísico
+pt astrofísico
+de Astrophysiker
+it astrofisico
+nl astrofysicus
+pl astrofizyk
+ru астрофизик
+uk астрофізик
+tr astrofizikçi
+ar عالم فيزياء فلكية
+hi खगोल भौतिकशास्त्री
+bn জ্যোতির্পদার্থবিজ্ঞানী
+ur ماہرِ فلکی طبیعیات
+zh 天体物理学家
+ja 天体物理学者
+ko 천체물리학자
+id astrofisikawan
+vi nhà vật lý thiên văn
+
+@ pharmacologue
+en pharmacologist
+es farmacólogo
+pt farmacologista
+de Pharmakologe
+it farmacologo
+nl farmacoloog
+pl farmakolog
+ru фармаколог
+uk фармаколог
+tr farmakolog
+ar عالم أدوية
+hi औषधविज्ञानी
+bn ঔষধবিজ্ঞানী
+ur ماہرِ ادویات
+zh 药理学家
+ja 薬理学者
+ko 약리학자
+id ahli farmakologi
+vi nhà dược lý học
+
+@ spationaute
+en astronaut
+es astronauta
+pt astronauta
+de Astronaut
+it astronauta
+nl astronaut
+pl astronauta
+ru космонавт
+uk космонавт
+tr astronot
+ar رائد فضاء
+hi अंतरिक्ष यात्री
+bn মহাকাশচারী
+ur خلا باز
+zh 宇航员
+ja 宇宙飛行士
+ko 우주 비행사
+id astronaut
+vi phi hành gia
+
+@ immunologiste
+en immunologist
+es inmunólogo
+pt imunologista
+de Immunologe
+it immunologo
+nl immunoloog
+pl immunolog
+ru иммунолог
+uk імунолог
+tr immünolog
+ar عالم مناعة
+hi प्रतिरक्षाविज्ञानी
+bn রোগপ্রতিরোধবিজ্ঞানী
+ur ماہرِ مناعیات
+zh 免疫学家
+ja 免疫学者
+ko 면역학자
+id ahli imunologi
+vi nhà miễn dịch học
+
+@ cartographe
+en cartographer
+es cartógrafo
+pt cartógrafo
+de Kartograf
+it cartografo
+nl cartograaf
+pl kartograf
+ru картограф
+uk картограф
+tr haritacı
+ar رسام خرائط
+hi मानचित्रकार
+bn মানচিত্রকার
+ur نقشہ نگار
+zh 制图师
+ja 地図製作者
+ko 지도 제작자
+id kartografer
+vi nhà bản đồ học
+
+@ psychanalyste
+en psychoanalyst
+es psicoanalista
+pt psicanalista
+de Psychoanalytiker
+it psicoanalista
+nl psychoanalyticus
+pl psychoanalityk
+ru психоаналитик
+uk психоаналітик
+tr psikanalist
+ar محلل نفسي
+hi मनोविश्लेषक
+bn মনোবিশ্লেষক
+ur ماہرِ تحلیلِ نفسی
+zh 精神分析学家
+ja 精神分析家
+ko 정신분석가
+id psikoanalis
+vi nhà phân tâm học
+
+@ aviateur
+en aviator
+es aviador
+pt aviador
+de Flieger
+it aviatore
+nl vliegenier
+pl lotnik
+ru лётчик
+uk льотчик
+tr havacı
+ar طيار
+hi विमान चालक
+bn বৈমানিক
+ur ہوا باز
+zh 飞行家
+ja 飛行家
+ko 비행사
+id penerbang
+vi phi công
+
+@ géophysicien
+en geophysicist
+es geofísico
+pt geofísico
+de Geophysiker
+it geofisico
+nl geofysicus
+pl geofizyk
+ru геофизик
+uk геофізик
+tr jeofizikçi
+ar عالم جيوفيزياء
+hi भूभौतिकीविद
+bn ভূপদার্থবিজ্ঞানী
+ur ماہرِ ارضی طبیعیات
+zh 地球物理学家
+ja 地球物理学者
+ko 지구물리학자
+id ahli geofisika
+vi nhà địa vật lý
+
+@ physicien théoricien
+en theoretical physicist
+es físico teórico
+pt físico teórico
+de Theoretischer Physiker
+it fisico teorico
+nl theoretisch natuurkundige
+pl fizyk teoretyczny
+ru физик-теоретик
+uk фізик-теоретик
+tr kuramsal fizikçi
+ar عالم فيزياء نظرية
+hi सैद्धांतिक भौतिकशास्त्री
+bn তাত্ত্বিক পদার্থবিজ্ঞানী
+ur ماہرِ نظری طبیعیات
+zh 理论物理学家
+ja 理論物理学者
+ko 이론물리학자
+id fisikawan teoretis
+vi nhà vật lý lý thuyết
+
+@ minéralogiste
+en mineralogist
+es mineralogista
+pt mineralogista
+de Mineraloge
+it mineralogista
+nl mineraloog
+pl mineralog
+ru минералог
+uk мінералог
+tr mineralog
+ar عالم معادن
+hi खनिज विज्ञानी
+bn খনিজবিজ্ঞানী
+ur ماہرِ معدنیات
+zh 矿物学家
+ja 鉱物学者
+ko 광물학자
+id ahli mineralogi
+vi nhà khoáng vật học
+
+@ virologue
+en virologist
+es virólogo
+pt virologista
+de Virologe
+it virologo
+nl viroloog
+pl wirusolog
+ru вирусолог
+uk вірусолог
+tr virolog
+ar عالم فيروسات
+hi विषाणुविज्ञानी
+bn ভাইরাসবিজ্ঞানী
+ur ماہرِ وائرسیات
+zh 病毒学家
+ja ウイルス学者
+ko 바이러스 학자
+id ahli virologi
+vi nhà virus học
+
+@ anatomiste
+en anatomist
+es anatomista
+pt anatomista
+de Anatom
+it anatomista
+nl anatoom
+pl anatom
+ru анатом
+uk анатом
+tr anatomist
+ar عالم تشريح
+hi शरीर रचना विज्ञानी
+bn শারীরস্থানবিদ
+ur ماہرِ تشریح الاعضا
+zh 解剖学家
+ja 解剖学者
+ko 해부학자
+id ahli anatomi
+vi nhà giải phẫu học
+
+@ alpiniste
+en mountaineer
+es alpinista
+pt alpinista
+de Bergsteiger
+it alpinista
+nl alpinist
+pl alpinista
+ru альпинист
+uk альпініст
+tr dağcı
+ar متسلق جبال
+hi पर्वतारोही
+bn পর্বতারোহী
+ur کوہ پیما
+zh 登山家
+ja 登山家
+ko 등산가
+id pendaki gunung
+vi nhà leo núi
+
+@ épidémiologiste
+en epidemiologist
+es epidemiólogo
+pt epidemiologista
+de Epidemiologe
+it epidemiologo
+nl epidemioloog
+pl epidemiolog
+ru эпидемиолог
+uk епідеміолог
+tr epidemiyolog
+ar عالم أوبئة
+hi महामारी विज्ञानी
+bn মহামারিবিদ
+ur ماہرِ وبائیات
+zh 流行病学家
+ja 疫学者
+ko 역학자
+id ahli epidemiologi
+vi nhà dịch tễ học
+
+@ physiologiste
+en physiologist
+es fisiólogo
+pt fisiologista
+de Physiologe
+it fisiologo
+nl fysioloog
+pl fizjolog
+ru физиолог
+uk фізіолог
+tr fizyolog
+ar عالم وظائف الأعضاء
+hi शरीरक्रिया विज्ञानी
+bn শারীরবিজ্ঞানী
+ur ماہرِ فعلیات
+zh 生理学家
+ja 生理学者
+ko 생리학자
+id ahli fisiologi
+vi nhà sinh lý học
+
+@ navigateur
+en navigator
+es navegante
+pt navegador
+de Seefahrer
+it navigatore
+nl zeevaarder
+pl żeglarz
+ru мореплаватель
+uk мореплавець
+tr denizci
+ar ملاح
+hi नाविक
+bn নাবিক
+ur جہاز راں
+zh 航海家
+ja 航海者
+ko 항해가
+id pelaut
+vi nhà hàng hải
+
+@ herpétologue
+en herpetologist
+es herpetólogo
+pt herpetólogo
+de Herpetologe
+it erpetologo
+nl herpetoloog
+pl herpetolog
+ru герпетолог
+uk герпетолог
+tr herpetolog
+ar عالم زواحف
+hi सरीसृप विज्ञानी
+bn সরীসৃপবিজ্ঞানী
+ur ماہرِ خزندیات
+zh 爬虫学家
+ja 爬虫両生類学者
+ko 파충류학자
+id ahli herpetologi
+vi nhà bò sát học
+
+@ biophysicien
+en biophysicist
+es biofísico
+pt biofísico
+de Biophysiker
+it biofisico
+nl biofysicus
+pl biofizyk
+ru биофизик
+uk біофізик
+tr biyofizikçi
+ar عالم فيزياء حيوية
+hi जैव भौतिकशास्त्री
+bn জীবপদার্থবিজ্ঞানী
+ur ماہرِ حیاتی طبیعیات
+zh 生物物理学家
+ja 生物物理学者
+ko 생물물리학자
+id ahli biofisika
+vi nhà lý sinh
+
+@ neurochirurgien
+en neurosurgeon
+es neurocirujano
+pt neurocirurgião
+de Neurochirurg
+it neurochirurgo
+nl neurochirurg
+pl neurochirurg
+ru нейрохирург
+uk нейрохірург
+tr beyin cerrahı
+ar جراح أعصاب
+hi न्यूरोसर्जन
+bn নিউরোসার্জন
+ur نیورو سرجن
+zh 神经外科医生
+ja 脳神経外科医
+ko 신경외과 의사
+id ahli bedah saraf
+vi bác sĩ phẫu thuật thần kinh
+
+@ cryptologue
+en cryptographer
+es criptólogo
+pt criptólogo
+de Kryptologe
+it crittologo
+nl cryptoloog
+pl kryptolog
+ru криптолог
+uk криптолог
+tr kriptolog
+ar عالم تعمية
+hi क्रिप्टोलॉजिस्ट
+bn গুপ্তলিপিবিদ
+ur ماہرِ خفیہ نویسی
+zh 密码学家
+ja 暗号学者
+ko 암호학자
+id ahli kriptologi
+vi nhà mật mã học
+
+@ cancérologue
+en oncologist
+es oncólogo
+pt oncologista
+de Onkologe
+it oncologo
+nl oncoloog
+pl onkolog
+ru онколог
+uk онколог
+tr onkolog
+ar طبيب أورام
+hi कैंसर विशेषज्ञ
+bn ক্যান্সার বিশেষজ্ঞ
+ur ماہرِ سرطان
+zh 肿瘤学家
+ja がん専門医
+ko 종양학자
+id ahli onkologi
+vi bác sĩ ung thư
+
+@ océanographe
+en oceanographer
+es oceanógrafo
+pt oceanógrafo
+de Ozeanograf
+it oceanografo
+nl oceanograaf
+pl oceanograf
+ru океанограф
+uk океанограф
+tr okyanus bilimci
+ar عالم محيطات
+hi समुद्र विज्ञानी
+bn সমুদ্রবিজ্ঞানী
+ur ماہرِ بحریات
+zh 海洋学家
+ja 海洋学者
+ko 해양학자
+id ahli oseanografi
+vi nhà hải dương học
+
+@ climatologue
+en climatologist
+es climatólogo
+pt climatologista
+de Klimatologe
+it climatologo
+nl klimatoloog
+pl klimatolog
+ru климатолог
+uk кліматолог
+tr iklim bilimci
+ar عالم مناخ
+hi जलवायु विज्ञानी
+bn জলবায়ুবিজ্ঞানী
+ur ماہرِ آب و ہوا
+zh 气候学家
+ja 気候学者
+ko 기후학자
+id ahli klimatologi
+vi nhà khí hậu học
+
+@ ichtyologiste
+en ichthyologist
+es ictiólogo
+pt ictiólogo
+de Ichthyologe
+it ittiologo
+nl ichtyoloog
+pl ichtiolog
+ru ихтиолог
+uk іхтіолог
+tr balık bilimci
+ar عالم أسماك
+hi मत्स्य विज्ञानी
+bn মৎস্যবিজ্ঞানী
+ur ماہرِ سمکیات
+zh 鱼类学家
+ja 魚類学者
+ko 어류학자
+id ahli ikan
+vi nhà ngư học
+
+@ pédiatre
+en paediatrician
+es pediatra
+pt pediatra
+de Kinderarzt
+it pediatra
+nl kinderarts
+pl pediatra
+ru педиатр
+uk педіатр
+tr çocuk doktoru
+ar طبيب أطفال
+hi बाल रोग विशेषज्ञ
+bn শিশুরোগ বিশেষজ্ঞ
+ur ماہرِ امراضِ اطفال
+zh 儿科医生
+ja 小児科医
+ko 소아과 의사
+id dokter anak
+vi bác sĩ nhi khoa
+
+@ logicien
+en logician
+es lógico
+pt lógico
+de Logiker
+it logico
+nl logicus
+pl logik
+ru логик
+uk логік
+tr mantıkçı
+ar عالم منطق
+hi तर्कशास्त्री
+bn যুক্তিবিদ
+ur ماہرِ منطق
+zh 逻辑学家
+ja 論理学者
+ko 논리학자
+id ahli logika
+vi nhà logic học
+
+@ bactériologiste
+en bacteriologist
+es bacteriólogo
+pt bacteriologista
+de Bakteriologe
+it batteriologo
+nl bacterioloog
+pl bakteriolog
+ru бактериолог
+uk бактеріолог
+tr bakteriyolog
+ar عالم بكتيريا
+hi जीवाणुविज्ञानी
+bn ব্যাকটেরিয়াবিজ্ঞানী
+ur ماہرِ جرثومیات
+zh 细菌学家
+ja 細菌学者
+ko 세균학자
+id ahli bakteriologi
+vi nhà vi khuẩn học
+
+@ ophtalmologue
+en ophthalmologist
+es oftalmólogo
+pt oftalmologista
+de Augenarzt
+it oftalmologo
+nl oogarts
+pl okulista
+ru офтальмолог
+uk офтальмолог
+tr göz doktoru
+ar طبيب عيون
+hi नेत्र रोग विशेषज्ञ
+bn চক্ষু বিশেষজ্ঞ
+ur ماہرِ امراضِ چشم
+zh 眼科医生
+ja 眼科医
+ko 안과 의사
+id dokter mata
+vi bác sĩ nhãn khoa
+
+@ géochimiste
+en geochemist
+es geoquímico
+pt geoquímico
+de Geochemiker
+it geochimico
+nl geochemicus
+pl geochemik
+ru геохимик
+uk геохімік
+tr jeokimyacı
+ar عالم كيمياء أرضية
+hi भू-रसायनशास्त्री
+bn ভূরসায়নবিদ
+ur ماہرِ ارضی کیمیا
+zh 地球化学家
+ja 地球化学者
+ko 지구화학자
+id ahli geokimia
+vi nhà địa hóa học
+
+@ chirurgien-dentiste
+en dentist
+es dentista
+pt dentista
+de Zahnarzt
+it dentista
+nl tandarts
+pl dentysta
+ru стоматолог
+uk стоматолог
+tr diş hekimi
+ar طبيب أسنان
+hi दंत चिकित्सक
+bn দন্তচিকিৎসক
+ur دندان ساز
+zh 牙医
+ja 歯科医師
+ko 치과 의사
+id dokter gigi
+vi nha sĩ
+
+@ cardiologue
+en cardiologist
+es cardiólogo
+pt cardiologista
+de Kardiologe
+it cardiologo
+nl cardioloog
+pl kardiolog
+ru кардиолог
+uk кардіолог
+tr kardiyolog
+ar طبيب قلب
+hi हृदय रोग विशेषज्ञ
+bn হৃদরোগ বিশেষজ্ঞ
+ur ماہرِ امراضِ قلب
+zh 心脏科医生
+ja 心臓専門医
+ko 심장 전문의
+id dokter jantung
+vi bác sĩ tim mạch
+
+@ planétologue
+en planetary scientist
+es planetólogo
+pt planetólogo
+de Planetologe
+it planetologo
+nl planetoloog
+pl planetolog
+ru планетолог
+uk планетолог
+tr gezegen bilimci
+ar عالم كواكب
+hi ग्रह वैज्ञानिक
+bn গ্রহবিজ্ঞানী
+ur ماہرِ سیارات
+zh 行星科学家
+ja 惑星科学者
+ko 행성과학자
+id ahli planetologi
+vi nhà khoa học hành tinh
+
+@ alchimiste
+en alchemist
+es alquimista
+pt alquimista
+de Alchemist
+it alchimista
+nl alchemist
+pl alchemik
+ru алхимик
+uk алхімік
+tr simyacı
+ar خيميائي
+hi कीमियागर
+bn আলকেমিস্ট
+ur کیمیا گر
+zh 炼金术士
+ja 錬金術師
+ko 연금술사
+id alkemis
+vi nhà giả kim
+
+@ cosmologiste
+en cosmologist
+es cosmólogo
+pt cosmólogo
+de Kosmologe
+it cosmologo
+nl kosmoloog
+pl kosmolog
+ru космолог
+uk космолог
+tr kozmolog
+ar عالم كونيات
+hi ब्रह्मांड विज्ञानी
+bn সৃষ্টিতত্ত্ববিদ
+ur ماہرِ کونیات
+zh 宇宙学家
+ja 宇宙論学者
+ko 우주론 학자
+id ahli kosmologi
+vi nhà vũ trụ học
+
+@ infirmier
+en nurse
+es enfermero
+pt enfermeiro
+de Krankenpfleger
+it infermiere
+nl verpleegkundige
+pl pielęgniarz
+ru фельдшер
+uk медбрат
+tr hemşire
+ar ممرض
+hi नर्स
+bn নার্স
+ur نرس
+zh 护士
+ja 看護師
+ko 간호사
+id perawat
+vi điều dưỡng
+
+@ hydrologue
+en hydrologist
+es hidrólogo
+pt hidrólogo
+de Hydrologe
+it idrologo
+nl hydroloog
+pl hydrolog
+ru гидролог
+uk гідролог
+tr hidrolog
+ar عالم مياه
+hi जलविज्ञानी
+bn জলবিজ্ঞানী
+ur ماہرِ آبیات
+zh 水文学家
+ja 水文学者
+ko 수문학자
+id ahli hidrologi
+vi nhà thủy văn học
+
+@ primatologue
+en primatologist
+es primatólogo
+pt primatólogo
+de Primatologe
+it primatologo
+nl primatoloog
+pl prymatolog
+ru приматолог
+uk приматолог
+tr primatolog
+ar عالم رئيسيات
+hi प्राइमेट विज्ञानी
+bn প্রাইমেটবিজ্ঞানী
+ur ماہرِ پرائمیٹس
+zh 灵长类学家
+ja 霊長類学者
+ko 영장류학자
+id ahli primata
+vi nhà linh trưởng học
+
+@ sismologue
+en seismologist
+es sismólogo
+pt sismólogo
+de Seismologe
+it sismologo
+nl seismoloog
+pl sejsmolog
+ru сейсмолог
+uk сейсмолог
+tr sismolog
+ar عالم زلازل
+hi भूकंप विज्ञानी
+bn ভূকম্পবিদ
+ur ماہرِ زلزلیات
+zh 地震学家
+ja 地震学者
+ko 지진학자
+id ahli seismologi
+vi nhà địa chấn học
+
+@ éthologue
+en ethologist
+es etólogo
+pt etólogo
+de Ethologe
+it etologo
+nl etholoog
+pl etolog
+ru этолог
+uk етолог
+tr etolog
+ar عالم سلوك الحيوان
+hi पशु व्यवहार विज्ञानी
+bn প্রাণী-আচরণবিদ
+ur ماہرِ حیوانی رویہ
+zh 动物行为学家
+ja 動物行動学者
+ko 동물행동학자
+id ahli etologi
+vi nhà tập tính học
+
+@ volcanologue
+en volcanologist
+es vulcanólogo
+pt vulcanólogo
+de Vulkanologe
+it vulcanologo
+nl vulkanoloog
+pl wulkanolog
+ru вулканолог
+uk вулканолог
+tr volkanolog
+ar عالم براكين
+hi ज्वालामुखी विज्ञानी
+bn আগ্নেয়গিরিবিদ
+ur ماہرِ آتش فشاں
+zh 火山学家
+ja 火山学者
+ko 화산학자
+id ahli vulkanologi
+vi nhà núi lửa học
+
+@ glaciologue
+en glaciologist
+es glaciólogo
+pt glaciólogo
+de Glaziologe
+it glaciologo
+nl glacioloog
+pl glacjolog
+ru гляциолог
+uk гляціолог
+tr buzul bilimci
+ar عالم جليديات
+hi हिमनद विज्ञानी
+bn হিমবাহবিজ্ঞানী
+ur ماہرِ گلیشیئر
+zh 冰川学家
+ja 雪氷学者
+ko 빙하학자
+id ahli glasiologi
+vi nhà băng hà học
+
+@ XXIe siècle
+en 21st century
+es Siglo XXI
+pt Século XXI
+de 21. Jahrhundert
+it XXI secolo
+nl 21e eeuw
+pl XXI wiek
+ru XXI век
+uk XXI століття
+tr 21. yüzyıl
+ar القرن الحادي والعشرون
+hi 21वीं सदी
+bn একবিংশ শতাব্দী
+ur اکیسویں صدی
+zh 21 世纪
+ja 21世紀
+ko 21세기
+id Abad ke-21
+vi Thế kỷ 21
