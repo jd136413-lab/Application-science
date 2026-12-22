@@ -46,6 +46,8 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
 
 ## Dernières nouvelles
 
+- 22/12 (22h30), demandes de Maxime : **pochette, collection, probabilités et widget simplifiés, cartes sans anglais**. Codé, pas
+  compilé : attendre « compile ». Pubs en bandeau : attendre son choix entre A, B et C. Détail : fin de 08-fidelisation.md.
 - 22/12 (17h), demande de Maxime : **plus de pubs discrètes dans la partie Jouer** (6 écrans de cartes), avec les blocs AdMob
   existants. Codé, pas compilé : attendre « compile ». Détail : 08-fidelisation.md, « Pubs dans Jouer ».
 - 22/12 (15h35), « c'est bien, compile » : **la nouvelle ouverture de pochette** (sachet métallisé à déchirer, cartes en grand,

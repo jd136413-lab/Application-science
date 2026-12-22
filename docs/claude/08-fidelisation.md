@@ -638,3 +638,24 @@ collection » ; toucher la grande carte ouvre sa fiche. Textes : `traductions/fi
 pochette). Site : attendre la police de secours avant de figer un texte non latin (`attendrePoliceSecours`), sinon des carrés.
 Téléphone qui réduit les animations : pas de pochette ni de montée, les cartes directement (`test/ouverture_calme_test.dart`).
 Les 6 premiers essais du 22/12 à midi (carte lourde, fouilles, télescope…) n'ont pas été retenus.
+
+## Retouches du 22/12 au soir (demande de 21h23)
+
+- **Pochette** : la photo est sur la carte dès qu'on la retourne ; aucun texte pour dire comment ouvrir ; elle ne s'ouvre que si le
+  doigt part de la ligne de coupe et glisse dessus.
+- **Collection** : le total seulement (plus de « sur 1 000 000 », plus de « Mes plus rares »). **Toutes les cartes** : pastilles
+  de catégories et de raretés qui tiennent sur l'écran, 2 cartes par ligne. **Doubles et fabrication** : un seul bouton par
+  action. **Les probabilités** (ancien « Mes raretés ») : les pourcentages, sans explication.
+- **Widget du jeu du jour** : plus de « éléments 0 sur 118 ».
+- **Langue des cartes** : dans l'appli, un nom, une description ou un « En bref » n'est jamais montré en anglais à quelqu'un qui
+  n'est pas en anglais : à défaut, nom scientifique, traduction faite par le téléphone, ou rien (`cartes_reseau.dart`, `nom()` et
+  `description()` de `collection.dart`). Les cartes déjà gagnées sont relues une fois (`relireNoms`), celles retirées du jeu
+  échangées contre une carte de même rareté.
+- **Robot « Vérifier les cartes »** : noms français des substances (`cartes_chimie.py`, `matieres.txt`), des découvertes
+  (`decouvertes_fr.txt`, catégories relues dans `types.txt`), du ciel (`ciel_fr.txt`), des découvreurs (`decouvreurs_fr.txt`).
+  2 142 découvertes retirées (hors sujet ou sans nom français), remplacées par des espèces avec photo. Après chaque publication,
+  recopier les totaux par catégorie dans `totalAlbum` (`ecrans_cartes.dart`).
+- **Images** : jugées par le nom du fichier seulement. Pour les voir, il faut que Maxime autorise `commons.wikimedia.org` et
+  `upload.wikimedia.org` dans l'environnement cloud du projet.
+- **Pubs, à choisir** : Maxime les trouve trop grosses et trop basses, il préfère des bandeaux. 3 maquettes : A toujours en bas,
+  B entre les blocs, C tout en haut.
