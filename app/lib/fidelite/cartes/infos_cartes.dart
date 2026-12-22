@@ -166,7 +166,7 @@ String epoque(int annee) => tr(switch (annee) {
       < 1800 => 'Siècle des Lumières',
       < 1900 => 'XIXe siècle',
       < 2000 => 'XXe siècle',
-      _ => 'Aujourd’hui',
+      _ => 'XXIe siècle',
     });
 
 int _ilYa(int annee) => DateTime.now().year - annee;
@@ -223,8 +223,20 @@ int? numeroOfficiel(CarteCollection c) {
 /// Sorte de découverte, d'après son type (Wikidata, en français) : pour écrire « Inventé par », « Énoncé par »…
 enum SorteDecouverte { invention, idee, decouverte }
 
-SorteDecouverte sorteDecouverte(String? type) {
-  final t = (type ?? '').toLowerCase();
+/// Les types des cartes « Découvertes » forment une liste fermée (robot « Vérifier les cartes ») ; tout le reste (site,
+/// fossile, particule, maladie…) est une découverte.
+SorteDecouverte sorteDecouverte(String? type) => switch (type) {
+      'Invention' || 'Informatique' || 'Algorithme' || 'Méthode' || 'Instrument de musique' || 'Écriture ou langue' ||
+      'Unité de mesure' || 'Carte' =>
+        SorteDecouverte.invention,
+      'Théorème' || 'Théorie' || 'Loi ou principe' || 'Conjecture' || 'Paradoxe' || 'Idée' => SorteDecouverte.idee,
+      _ => _sorteAncienne(type),
+    };
+
+/// Cartes déjà gagnées avant la vérification du 22/12/2026 : leur type est un mot libre (« machine à vapeur »).
+SorteDecouverte _sorteAncienne(String? type) {
+  final t = type ?? '';
+  if (t.isEmpty || t[0] != t[0].toLowerCase()) return SorteDecouverte.decouverte; // liste fermée : avec une majuscule
   const inventions = ['invention', 'machine', 'appareil', 'instrument', 'outil', 'dispositif', 'véhicule', 'moteur',
     'technologie', 'technique', 'logiciel', 'langage', 'procédé', 'arme', 'avion', 'ordinateur', 'jeu', 'produit'];
   const idees = ['théorème', 'loi', 'conjecture', 'théorie', 'équation', 'principe', 'modèle', 'formule', 'constante',
@@ -232,6 +244,74 @@ SorteDecouverte sorteDecouverte(String? type) {
   if (inventions.any(t.contains)) return SorteDecouverte.invention;
   if (idees.any(t.contains)) return SorteDecouverte.idee;
   return SorteDecouverte.decouverte;
+}
+
+// ------------------------------------------------------------------ types et métiers dans la langue de l'appli
+
+String _maj(String s) => s.isEmpty ? s : s[0].toUpperCase() + s.substring(1);
+
+/// Type d'une carte (« Théorème », « Exoplanète »…) dans la langue de l'appli.
+String? typeCarte(CarteCollection c) {
+  final t = c.d['t'] as String?;
+  // « Carte » seul se confond avec les cartes à collectionner : on écrit « Carte géographique »
+  return t == null || t.isEmpty ? null : tr(t == 'Carte' ? 'Carte géographique' : t);
+}
+
+/// Métier d'un savant (« physicienne et chimiste ») dans la langue de l'appli, accordé quand la langue le demande.
+String? metierCarte(CarteCollection c) {
+  final p = c.d['p'] as String?;
+  if (p == null || p.isEmpty) return null;
+  if (_langue == 'fr') return _maj(p);
+  final femme = c.d['sx'] == 'f';
+  return _maj([
+    for (final m in p.split(' et ')) accordMetier(tr(metierMasculin(m)), _langue, femme: femme),
+  ].join(', '));
+}
+
+/// « chercheuse » → « chercheur » : les traductions sont rangées au masculin.
+String metierMasculin(String m) {
+  const autres = {
+    'physicienne théoricienne': 'physicien théoricien', 'chirurgienne-dentiste': 'chirurgien-dentiste',
+    'infirmière': 'infirmier', 'ingénieure': 'ingénieur', 'chercheuse': 'chercheur',
+  };
+  if (autres[m] != null) return autres[m]!;
+  if (m.endsWith('ienne')) return m.substring(0, m.length - 2);
+  if (m.endsWith('trice')) return '${m.substring(0, m.length - 5)}teur';
+  return m;
+}
+
+/// Féminin d'un métier en allemand, espagnol, portugais, italien et arabe ; les autres langues gardent un seul mot.
+String accordMetier(String m, String langue, {required bool femme}) {
+  if (!femme) return m;
+  String fin(String mot, String retire, String ajoute) => mot.substring(0, mot.length - retire.length) + ajoute;
+  switch (langue) {
+    case 'de':
+      if (m == 'Theoretischer Physiker') return 'Theoretische Physikerin';
+      if (m.endsWith('arzt')) return fin(m, 'arzt', 'ärztin');
+      if (m == 'Arzt') return 'Ärztin';
+      return m.endsWith('e') ? fin(m, 'e', 'in') : '${m}in';
+    case 'es' || 'pt' || 'it':
+      return m.split(' ').map((mot) {
+        if (mot == 'da' || mot == 'computação') return mot;
+        if (mot.endsWith('ão')) return fin(mot, 'ão', 'ã');
+        if (mot.endsWith('tore')) return fin(mot, 'tore', 'trice');
+        if (mot.endsWith('iere') || mot.endsWith('nere')) return fin(mot, 'e', 'a');
+        if (mot.endsWith('or')) return '${mot}a';
+        return mot.endsWith('o') ? fin(mot, 'o', 'a') : mot;
+      }).join(' ');
+    case 'ar':
+      final mots = m.split(' ');
+      return ['${mots.first}ة', ...mots.skip(1)].join(' ');
+    default:
+      return m;
+  }
+}
+
+/// Les auteurs d'une découverte : « Samuel Morse et Alfred Vail » ; hors du français, une simple virgule.
+String? auteursCarte(CarteCollection c) {
+  final p = c.d['p'] as String?;
+  if (p == null || p.isEmpty) return null;
+  return _langue == 'fr' ? _maj(p) : _maj(p.replaceAll(' et ', ', '));
 }
 
 // ------------------------------------------------------------------ les lignes de chaque catégorie
@@ -254,7 +334,7 @@ List<InfoCarte> infosCarte(CarteCollection c) {
       InfoCarte(tr('Connu depuis'), texteAnneeDecouverte(el.z)),
     ];
   }
-  final y = c.annee, p = d['p'] as String?, t = d['t'] as String?;
+  final y = c.annee, p = c.album == 'savants' ? metierCarte(c) : auteursCarte(c), t = typeCarte(c);
   switch (c.album) {
     case 'vivant':
       final pop = (d['pop'] as num?);
@@ -297,7 +377,7 @@ List<InfoCarte> infosCarte(CarteCollection c) {
         if (y != null) InfoCarte(tr('Il y a combien de temps'), _ilYaTexte('découvert il y a {n} ans', y)),
         if (dia != null && dia > 0) InfoCarte(tr('Taille'), _taille(dia)),
         if (dist != null && dist > 0) InfoCarte(tr('Distance'), _distance(dist)),
-        if (numero != null) InfoCarte(tr('Numéro officiel'), numero == 1 ? tr('n° 1 : le tout premier numéroté') : 'n° ${_nb(numero)}'),
+        if (numero != null) InfoCarte(tr('Numéro officiel'), numero == 1 ? tr('n° 1 : le tout premier numéroté') : trv('n° {n}', {'n': _nb(numero)})),
       ];
     case 'matiere':
       final fo = d['fo'] as String?;
@@ -306,7 +386,7 @@ List<InfoCarte> infosCarte(CarteCollection c) {
       return [
         if (fo != null) InfoCarte(tr('Formule'), formuleJolie(fo)),
         if (comp != null)
-          InfoCarte(tr('Fait de'), [for (final z in comp.keys) elements[z - 1].nom.toLowerCase()].join(' + '), elements: comp.keys.toList()),
+          InfoCarte(tr('Fait de'), [for (final z in comp.keys) _langue == 'de' ? elements[z - 1].nom : elements[z - 1].nom.toLowerCase()].join(' + '), elements: comp.keys.toList()),
         if (atomes != null) InfoCarte(tr('Atomes par molécule'), _nb(atomes)),
         if (comp != null)
           InfoCarte(tr('Masse d’une molécule'),
@@ -314,7 +394,7 @@ List<InfoCarte> infosCarte(CarteCollection c) {
         if (t != null) InfoCarte(tr('Type'), t),
       ];
     default: // découvertes : les titres changent selon la sorte de découverte
-      final sorte = sorteDecouverte(t);
+      final sorte = sorteDecouverte(d['t'] as String?);
       return [
         if (y != null)
           InfoCarte(
@@ -392,7 +472,7 @@ List<String> aSavoir(CarteCollection c) {
 /// Ce qui s'écrit sous le nom, sur la grande carte : une ligne, puis deux infos courtes au plus. Rien d'inventé : une
 /// info inconnue n'apparaît pas.
 (String?, List<String>) resumeCarte(CarteCollection c) {
-  final d = c.d, z = c.z, t = d['t'] as String?;
+  final d = c.d, z = c.z, t = typeCarte(c);
   List<String> deux(List<String?> l) => l.whereType<String>().where((s) => s.trim().isNotEmpty).take(2).toList();
   if (z != null && z >= 1 && z <= 118) {
     final el = elements[z - 1];
@@ -406,7 +486,7 @@ List<String> aSavoir(CarteCollection c) {
           deux([grandsGroupes[c.groupe] == null ? null : tr(grandsGroupes[c.groupe]!), nomReference(c, d['fam'])]));
     case 'savants':
       final pays = [for (final r in (d['pays'] as List?) ?? const []) nomReference(c, r)].whereType<String>();
-      return (d['p'] as String?, deux([y == null ? null : (y2 == null ? _an(y) : '${_an(y)} – ${_an(y2)}'), pays.isEmpty ? null : pays.first]));
+      return (metierCarte(c), deux([y == null ? null : (y2 == null ? _an(y) : '${_an(y)} – ${_an(y2)}'), pays.isEmpty ? null : pays.first]));
     case 'ciel':
       final dia = d['dia'] as num?, dist = d['dist'] as num?;
       return (t, deux([dia != null && dia >= 1 ? '${_deux(dia)} km' : null, dist != null && dist > 0 ? _distance(dist) : null, y == null ? null : _an(y)]));
@@ -415,6 +495,6 @@ List<String> aSavoir(CarteCollection c) {
       final comp = fo == null ? null : composition(fo);
       return (t, deux([fo == null ? null : formuleJolie(fo), comp == null ? null : '${NumberFormat('#,##0.##', _langue).format(masseMolaire(comp))} g/mol']));
     default:
-      return (t, deux([y == null ? null : _an(y), d['p'] as String?]));
+      return (t, deux([y == null ? null : _an(y), auteursCarte(c)]));
   }
 }

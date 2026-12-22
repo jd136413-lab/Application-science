@@ -23,6 +23,8 @@ MORCEAU = 2000
 
 PREFIXES = '''PREFIX wd: <http://www.wikidata.org/entity/>
 PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX p: <http://www.wikidata.org/prop/>
+PREFIX pq: <http://www.wikidata.org/prop/qualifier/>
 PREFIX wikibase: <http://wikiba.se/ontology#>
 PREFIX schema: <http://schema.org/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -104,7 +106,8 @@ def get(url, accept='application/json', essais=5, delai=70):
             r = urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': accept}), timeout=delai * 10)
             return r.read()
         except Exception as x:
-            journal('  erreur', type(x).__name__, str(x)[:200], '→ nouvel essai dans', 15 * (e + 1), 's')
+            detail = x.read()[:400].decode('utf-8', 'replace') if isinstance(x, urllib.error.HTTPError) else ''
+            journal('  erreur', type(x).__name__, str(x)[:200], detail, '→ nouvel essai dans', 15 * (e + 1), 's')
             time.sleep(15 * (e + 1))
     raise SystemExit('Échec définitif : ' + url[:200])
 

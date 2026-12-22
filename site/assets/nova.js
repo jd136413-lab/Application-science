@@ -162,7 +162,7 @@ window.NOVA = window.NOVA || {};
     <svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="true"><path d="M1.5 1.2 14 14 1.5 26.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4z" fill="#00D7FE"/><path d="M18.3 9.7 14 14l-12.5-12.8c.4-.3 1-.4 1.7 0z" fill="#00F076"/><path d="M18.3 18.3 3.2 26.8c-.7.4-1.3.3-1.7 0L14 14z" fill="#FF3A44"/><path d="M23.6 12.7c1 .6 1 2 0 2.6l-5.3 3L14 14l4.3-4.3z" fill="#FFD400"/></svg>
     <span><small>Disponible sur</small><strong>Google Play</strong></span></a>`;
   N.secTitre = (titre, sous, lien, href) => `<div class="sec-titre"><div><h2>${titre}</h2>${sous ? `<p>${sous}</p>` : ""}</div>${lien ? `<a class="lien-fleche" href="${href}">${lien}${N.ico("arrow", 17)}</a>` : ""}</div>`;
-  N.erreur = (el, msg) => { el.innerHTML = `<div class="vide">${N.ico("info", 22)}<span>${msg || "Impossible de charger les avancées pour le moment. Vérifiez votre connexion et rechargez la page."}</span></div>`; };
+  N.erreur = (el, msg) => { el.innerHTML = `<div class="vide">${N.ico("info", 22)}<span>${msg || "Impossible de charger les avancées pour le moment. Vérifie ta connexion et recharge la page."}</span></div>`; };
 
   // ------------------------------------------------------------------ en-tête et pied de page
   const LOGO = `<a class="logo" href="./" aria-label="NovaSTEM, accueil"><span class="case"><span class="num">102</span><span class="no">No</span></span>va<span class="stem">STEM</span></a>`;

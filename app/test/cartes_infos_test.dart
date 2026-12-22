@@ -1,7 +1,10 @@
 // Infos des cartes (21/12/2026) : formules chimiques, masses, numéro des astéroïdes, sorte de découverte.
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:novum/fidelite/cartes/collection.dart';
 import 'package:novum/fidelite/cartes/infos_cartes.dart';
+import 'package:novum/textes_traduits.dart';
 
 void main() {
   test('composition des formules (indices, parenthèses, hydrates, charges)', () {
@@ -40,5 +43,37 @@ void main() {
     expect(sorteDecouverte('théorème'), SorteDecouverte.idee);
     expect(sorteDecouverte('fossile'), SorteDecouverte.decouverte);
     expect(sorteDecouverte(null), SorteDecouverte.decouverte);
+    // liste fermée du 22/12/2026
+    expect(sorteDecouverte('Informatique'), SorteDecouverte.invention);
+    expect(sorteDecouverte('Loi ou principe'), SorteDecouverte.idee);
+    expect(sorteDecouverte('Objet ancien'), SorteDecouverte.decouverte);
+  });
+
+  test('métiers : retour au masculin puis accord dans chaque langue', () {
+    expect(metierMasculin('physicienne'), 'physicien');
+    expect(metierMasculin('inventrice'), 'inventeur');
+    expect(metierMasculin('chercheuse'), 'chercheur');
+    expect(metierMasculin('botaniste'), 'botaniste');
+    expect(accordMetier('Physiker', 'de', femme: true), 'Physikerin');
+    expect(accordMetier('Biologe', 'de', femme: true), 'Biologin');
+    expect(accordMetier('Tierarzt', 'de', femme: true), 'Tierärztin');
+    expect(accordMetier('ricercatore', 'it', femme: true), 'ricercatrice');
+    expect(accordMetier('ingegnere', 'it', femme: true), 'ingegnera');
+    expect(accordMetier('cirurgião', 'pt', femme: true), 'cirurgiã');
+    expect(accordMetier('físico teórico', 'es', femme: true), 'física teórica');
+    expect(accordMetier('investigador', 'es', femme: true), 'investigadora');
+    expect(accordMetier('naturalista', 'es', femme: true), 'naturalista');
+    expect(accordMetier('físico', 'es', femme: false), 'físico');
+  });
+
+  test('types et métiers de la liste fermée : traduits dans les 19 autres langues', () {
+    final cles = {
+      for (final l in File('traductions/cartes_types.txt').readAsLinesSync())
+        if (l.startsWith('@ ')) l.substring(2),
+    };
+    expect(cles.length, greaterThan(140));
+    for (final langue in textesTraduits.keys) {
+      expect(cles.where((k) => (textesTraduits[langue]![k] ?? '').isEmpty), isEmpty, reason: langue);
+    }
   });
 }

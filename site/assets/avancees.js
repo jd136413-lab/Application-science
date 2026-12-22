@@ -58,7 +58,7 @@
       a.importance >= etat.note && etat.preuves.includes(niveau(a)));
     if (etat.tri === "important") l.sort((x, y) => y.importance - x.importance || y.published_at.localeCompare(x.published_at));
     const total = l.length;
-    $("nb-res").innerHTML = `<strong>${total} avancée${total > 1 ? "s" : ""}</strong> <span style="color:var(--discret)">${total ? "correspondent à vos filtres" : ""}</span>`;
+    $("nb-res").innerHTML = `<strong>${total} avancée${total > 1 ? "s" : ""}</strong> <span style="color:var(--discret)">${total ? "correspondent à tes filtres" : ""}</span>`;
     if (!total) {
       $("liste").innerHTML = `<div class="vide">${N.ico("calendar", 22)}<span>${etat.periode === "jour" ? "Rien de nouveau depuis hier avec ces filtres. " : "Aucune avancée avec ces filtres. "}
         <a href="#" id="elargir">${etat.periode === "jour" ? "Voir cette semaine" : "Élargir à toute l’année"}</a></span></div>`;

@@ -1,0 +1,1011 @@
+# Noms et descriptions en français des découvertes qui n’en avaient qu’en anglais, traduits un par un (22/12/2026).
+# Écriture : numéro Wikidata | nom français | description (« - » : carte retirée, hors sujet)
+Q192445 | triangulation de Delaunay | découpage d’une surface en triangles les plus réguliers possible
+Q3042917 | découverte du Brésil | -
+Q2975212 | Sceau du roi de Na | sceau d’or chinois trouvé au Japon
+Q836117 | Épée de Goujian | épée de la Chine antique
+Q626500 | chiffrement par substitution | code secret où chaque lettre est remplacée par une autre
+Q840688 | pâte à modeler | matière molle à modeler avec les doigts
+Q691783 | cylindre phonographique | premier support pour enregistrer et réécouter le son
+Q1543519 | halligan | outil des pompiers pour ouvrir une porte de force
+Q2533735 | Découverte de la tombe de Toutânkhamon | fouille d’une tombe royale égyptienne en 1922
+Q357569 | Hashcash | système contre les courriels indésirables
+Q1162673 | Holter cardiaque | appareil portable qui enregistre le cœur pendant 24 heures
+Q400083 | effet Aharonov-Bohm | effet quantique dans une zone sans champ électrique ni magnétique
+Q1367487 | coopération-réciprocité-pardon | stratégie gagnante du « dilemme du prisonnier » : coopérer, puis imiter l’autre
+Q7572183 | cristal temporel | matière dont les particules répètent sans fin le même mouvement
+Q1326869 | système HANS | protection de la tête et du cou des pilotes automobiles
+Q286020 | nœud sinu-atrial | petit groupe de cellules qui donne le rythme du cœur
+Q1065257 | théorème des gendarmes | une fonction coincée entre deux autres de même limite a aussi cette limite
+Q957386 | principe de substitution de Liskov | règle pour écrire des programmes informatiques solides
+Q1332342 | théorie des vagues d'Elliott | méthode d’analyse des marchés financiers
+Q137645127 | 2025 Gelsenkirchen heist | -
+Q649999 | Réaction de Friedel-Crafts | réaction chimique qui accroche un groupe d’atomes à un cycle comme le benzène
+Q507295 | régulateur de vitesse | système qui garde une voiture à vitesse constante
+Q4877328 | lignes de Beau | sillons en travers des ongles, souvent après une maladie
+Q43219517 | Pseudo-inverse de Moore-Penrose | inverse d’une matrice qui n’en a pas vraiment
+Q768549 | Nuancier de Munsell | système pour classer les couleurs
+Q612596 | close encounter | -
+Q828284 | Théorème des axes parallèles | calcule la résistance d’un objet à la rotation autour d’un autre axe
+Q1450682 | défibrillateur cardiaque | appareil qui relance un cœur par un choc électrique
+Q1080745 | Théorie du champ unifié | théorie qui réunirait toutes les forces de la nature
+Q374591 | Hercule Farnèse | statue antique d’Hercule, au musée de Naples
+Q389963 | mycète radiotrophe | champignon qui semble tirer de l’énergie de la radioactivité
+Q898570 | plastination | technique qui conserve les corps en remplaçant l’eau par du plastique
+Q1365139 | couscous israelien | petites perles de pâtes grillées
+Q1146554 | pont de diodes | montage de quatre diodes qui transforme l’alternatif en continu
+Q420778 | Disque compact enregistrable | disque qu’on enregistre une fois et qu’on relit à volonté
+Q2312817 | VVT-i | système de Toyota qui règle l’ouverture des soupapes du moteur
+Q281922 | algorithme hongrois | algorithme qui répartit au mieux des tâches entre des personnes
+Q831774 | matrice densité | tableau de nombres qui décrit l’état d’un système quantique
+Q41492 | test exact de Fisher | test statistique pour les petits échantillons
+Q1968950 | chirurgie de Mohs | chirurgie de la peau contrôlée au microscope
+Q2297641 | sensibilité au glutamate monosodique | syndrome attribué au glutamate, jamais prouvé par la science
+Q9298753 | Runes d'Armanen | -
+Q516354 | stèle de Tel Dan | stèle brisée trouvée en 1993 en Israël, avec l’expression « maison de David »
+Q39343893 | Journal de Merer | carnet de bord d’un chantier de la pyramide de Khéops, vers 2500 av. J.-C.
+Q1476188 | Resusci Anne | mannequin pour apprendre le massage cardiaque
+Q4904822 | Aiguille bifurquée | aiguille à deux pointes utilisée contre la variole
+Q4302793 | Morkovcha | -
+Q30688561 | Mélange d'experts | technique d’apprentissage automatique qui réunit plusieurs modèles
+Q594666 | Procédé de Czochralski | méthode pour fabriquer de grands cristaux, comme le silicium des puces
+Q272172 | distance de Hamming | nombre de différences entre deux suites de chiffres ou de lettres
+Q10861254 | Théorème de Stokes | relie l’intérieur d’une surface à ce qui se passe sur son bord
+Q7856908 | momie de Toutânkhamon | momie du pharaon Toutânkhamon
+Q3267775 | preuve de l'irrationalité de π | démonstration que π n’est pas une fraction
+Q2920739 | solution de lactate de Ringer | perfusion d’eau et de sels minéraux
+Q642514 | Online Analytical Processing | outil informatique pour analyser de grandes quantités de données
+Q214166 | hydrogénation | réaction chimique qui ajoute de l’hydrogène à une molécule
+Q902739 | Gélignite | explosif à base de nitroglycérine
+Q564946 | Tore de Stanford | projet d’habitat spatial en forme d’anneau
+Q17010710 | enmeshment | -
+Q292238 | AGA cooker | -
+Q855112 | tenseur de Riemann | outil mathématique qui mesure la courbure de l’espace
+Q3748369 | Aire algébrique d'un polygone | formule pour calculer l’aire d’un polygone
+Q220620 | effet Meissner | un supraconducteur repousse le champ magnétique
+Q2622089 | tendances périodiques | motifs qui se répètent dans le tableau périodique
+Q1135405 | régression vers la moyenne | après un résultat extrême, le suivant est souvent plus moyen
+Q833640 | Boids | programme de 1986 qui imite le vol des oiseaux en groupe
+Q1069861 | Five Punishments | -
+Q1573777 | Bouteille Codd | bouteille de limonade fermée par une bille
+Q28765 | Pile zinc-carbone | pile sèche bon marché
+Q3558152 | études de sciences occultes d'Isaac Newton | écrits de Newton sur l’alchimie et la religion
+Q1068747 | métrique de Kerr | solution des équations d’Einstein pour un trou noir qui tourne
+Q43744058 | Réseau neuronal résiduel | réseau de neurones artificiels à raccourcis
+Q1151289 | D-IX | -
+Q192902 | Multipurpose Internet Mail Extensions | norme qui permet les pièces jointes dans les courriels
+Q16034390 | Fontaine de chaîne | chaîne qui jaillit toute seule hors de son pot
+Q2723897 | Valve Schrader | valve des pneus de voiture et de vélo
+Q279559 | carte babylonienne du monde | tablette d’argile babylonienne, l’une des plus vieilles cartes du monde
+Q2699744 | Dernier homme | -
+Q83086 | Échelle de Turin | échelle du danger des astéroïdes proches de la Terre
+Q861364 | Projection de Winkel-Tripel | carte du monde qui déforme peu les continents
+Q1326992 | condensateur électrolytique | composant électrique qui stocke des charges
+Q753170 | code Baudot | un des premiers codes pour transmettre des lettres par télégraphe
+Q816151 | réaction de Belousov-Zhabotinsky | mélange chimique qui change de couleur tout seul, encore et encore
+Q309949 | Arbre kd | façon de ranger des points pour les retrouver vite
+Q2259977 | fibre acrylique | fibre synthétique qui ressemble à la laine
+Q1068173 | Modèle de Kano | théorie de la satisfaction des clients
+Q1139051 | régression | retour à un comportement plus jeune face au stress
+Q17149311 | position originelle | idée de John Rawls : choisir des règles justes sans connaître sa place
+Q2289477 | théorie de la guerre du peuple | -
+Q617388 | Loi de Little | relie le nombre de clients dans une file et leur temps d’attente
+Q303288 | énergie solaire thermique | chaleur du Soleil captée pour chauffer
+Q107285102 | Réseaux de neurones informés par la physique | réseaux de neurones qui respectent les lois de la physique
+Q556036 | Théorie de Brønsted-Lowry | théorie des acides et des bases par échange de protons
+Q742982 | métrique de Friedmann-Lemaître-Robertson-Walker | description mathématique d’un Univers en expansion
+Q1427463 | rire enregistré | rires ajoutés à la bande-son d’une comédie
+Q56320892 | NOVA | classement des aliments selon leur degré de transformation
+Q738422 | coordonnées barycentriques | repérage d’un point par des masses placées aux sommets
+Q579176 | International Standard Atmosphere | modèle de l’atmosphère utilisé en aviation
+Q30314274 | barre | -
+Q925854 | Théorème de la bissectrice | la bissectrice d’un triangle coupe le côté opposé dans un rapport connu
+Q804316 | formule de Baker-Campbell-Hausdorff | formule pour multiplier des exponentielles de matrices
+Q829915 | Chiffre de Playfair | code secret qui chiffre les lettres deux par deux
+Q320577 | lemme de Yoneda | théorème central de la théorie des catégories
+Q3175821 | Satan | -
+Q1412452 | dimension fractale | nombre qui mesure à quel point une forme est découpée
+Q2224989 | pompe à feu | une des premières machines à vapeur
+Q701096 | Stèle de Kwanggaet'o | stèle coréenne de l’an 414 à la gloire d’un roi
+Q749635 | Pile Daniell | pile électrique de 1836, au zinc et au cuivre
+Q50358922 | abdicating life-long tenure of leading cadres | -
+Q275294 | Baromètre de FitzRoy | baromètre et carnet de conseils météo
+Q627199 | effet de Frey | micro-ondes perçues comme un son
+Q1614482 | dialectique du maître et de l'esclave | passage célèbre de la philosophie de Hegel
+Q1068675 | division d'un polynôme | division de deux polynômes, posée comme une division de nombres
+Q117749 | vaccin contre l'hépatite B | vaccin contre l’hépatite B
+Q1337916 | émique et étique | deux façons d’étudier une culture : du dedans ou du dehors
+Q1133018 | thérapie rationnelle-émotive | psychothérapie qui remet en question les pensées irrationnelles
+Q9251472 | effet rouge à lèvres | en temps de crise, on achète davantage de petits luxes
+Q1545585 | équation différentielle stochastique | équation où intervient le hasard
+Q1241067 | Old Europe | hypothèse d’une civilisation européenne d’avant les Indo-Européens
+Q2016868 | Bouclier de tunnelier | protection des ouvriers pendant le creusement d’un tunnel
+Q1047822 | effet Hall quantique entier | la conductance électrique varie par paliers exacts
+Q570496 | élagage alpha-beta | algorithme qui réfléchit plus vite aux échecs en coupant les mauvais coups
+Q1707667 | Classes de fonctionnement d'un amplificateur électronique | façons de classer les amplificateurs électroniques
+Q17102763 | Poisson de fer porte-bonheur | poisson de fer à cuire avec les aliments contre l’anémie
+Q83886 | algorithme de Viterbi | algorithme qui retrouve la suite d’événements la plus probable
+Q590890 | WorldWideWeb | premier navigateur web, créé par Tim Berners-Lee
+Q11321390 | Thomasson | -
+Q2607372 | Zicral | alliage d’aluminium très résistant
+Q188057 | View-Master | jumelles pour regarder des photos en relief
+Q585169 | Principe de Dilbert | -
+Q1022471 | stéréolithographie | impression 3D par un laser qui durcit une résine
+Q3815580 | abjection | -
+Q210745 | Capteur à pixels actifs | capteur d’image des téléphones et appareils photo
+Q3062477 | expérience de la gomme quantique à choix retardé | expérience où une mesure faite après coup semble changer le passé
+Q931001 | théorème d'inversion locale | condition pour qu’une fonction puisse être inversée autour d’un point
+Q17008494 | Jeune femme dansant | statuette de bronze de Mohenjo-daro, vieille de 4 500 ans
+Q1110301 | théorème de Kennelly | astuce pour simplifier un circuit électrique
+Q28136564 | fête de la révélation | -
+Q1341651 | stabilité de Liapounov | un système légèrement dérangé reste proche de son équilibre
+Q863448 | reification | -
+Q7198576 | Puits du désespoir | expérience de Harry Harlow sur l’isolement des singes
+Q1887516 | Score de Mallampati | score qui prévoit si une intubation sera difficile
+Q24386 | régime Dukan | -
+Q766722 | théorème de Liouville | en mécanique, la densité des états se conserve
+Q1327077 | moto électrique | moto à batterie
+Q3003861 | kugelblitz | trou noir formé uniquement de lumière, en théorie
+Q5170214 | Mémoire à tores tressés | mémoire de l’ordinateur des missions Apollo
+Q133265426 | Camp d’extermination de Jalisco | -
+Q3179760 | tarmac | revêtement de route fait de pierres et de goudron
+Q2044612 | Développement de Laplace | méthode pour calculer un déterminant
+Q163889 | Volksempfänger | poste de radio bon marché de l’Allemagne nazie
+Q466313 | Ruche Langstroth | ruche moderne à cadres mobiles
+Q260780 | Thuluth | style de calligraphie arabe
+Q866116 | théorème de Hahn-Banach | théorème qui prolonge certaines fonctions à un espace entier
+Q494312 | Cabine photographique | cabine qui prend des photos automatiquement
+Q118417 | Horloge de Cox | horloge remontée par la pression de l’air
+Q728507 | algorithme de Strassen | façon plus rapide de multiplier deux matrices
+Q1151519 | cellules souches embryonnaires | cellules capables de devenir n’importe quel tissu du corps
+Q1144925 | Curryfication | transformer une fonction à plusieurs variables en suite de fonctions à une variable
+Q25326547 | Dr. Young's Ideal Rectal Dilators | -
+Q11293194 | Projection Authagraph | carte du monde qui respecte la taille des continents
+Q1070305 | inégalité de Chernoff | borne sur la probabilité d’un résultat très éloigné de la moyenne
+Q1866654 | Teddy Ruxpin | -
+Q124743 | Wronskien | déterminant qui teste l’indépendance de fonctions
+Q1622794 | inégalité de Hoeffding | borne sur l’écart entre une somme de hasards et sa moyenne
+Q1467199 | Classement Glicko | classement des joueurs d’échecs et de jeux en ligne
+Q788594 | personnalité autoritaire | trait de personnalité étudié en psychologie
+Q1488571 | Trésor de Villena | trésor de l’âge du bronze trouvé en Espagne en 1963
+Q7642783 | Super Soaker | pistolet à eau inventé par un ingénieur de la NASA
+Q881336 | Anastomose de Blalock-Taussig | opération du cœur qui a sauvé les « bébés bleus »
+Q28778432 | Loi de Cunningham | pour avoir la bonne réponse sur Internet, poster une réponse fausse
+Q1353185 | Métier à tisser mécanique | métier à tisser actionné par une machine
+Q15807308 | Momie d’edmontosaure SMF R 4036 | dinosaure fossilisé avec sa peau, musée Senckenberg
+Q470228 | chambre d'Ames | pièce déformée qui crée une illusion d’optique
+Q1117817 | Tsushima Maru | -
+Q5600103 | Grande Discordance | énorme trou dans l’histoire racontée par les roches
+Q131917961 | Paradoxe de Solomon | -
+Q4210298 | poche de stomie | poche qui recueille les déchets après une opération de l’intestin
+Q5420352 | L'existence précède l'essence | idée centrale de l’existentialisme de Sartre
+Q4454926 | théorème de Bloch | comportement des électrons dans un cristal
+Q1503309 | conjecture de géométrisation | toute forme à trois dimensions se découpe en 8 géométries, prouvé par Perelman
+Q27519 | Shayba | gisement de pétrole en Arabie saoudite
+Q1023483 | nombre de Courant | condition pour qu’une simulation reste stable
+Q844833 | translittération Wylie | façon d’écrire le tibétain en lettres latines
+Q260060 | symétrie CPT | les lois de la physique restent les mêmes dans un miroir d’antimatière à l’envers du temps
+Q112150238 | Optimisation de Politique proximale | algorithme d’apprentissage par renforcement
+Q207351 | Libor | -
+Q1476656 | Rolodex | fichier rotatif de cartes de visite
+Q616172 | processus de Penrose | façon théorique de tirer de l’énergie d’un trou noir qui tourne
+Q1579982 | conjecture de Schanuel | grande question ouverte sur les nombres comme e et π
+Q5203161 | D'Nealian | -
+Q375647 | régulateur à boules | régulateur à deux boules de la machine à vapeur
+Q1154449 | Bogie jacobs | roues partagées entre deux wagons, comme sur le TGV
+Q987969 | Paxos | méthode pour que des ordinateurs peu fiables se mettent d’accord
+Q2143621 | topos | univers mathématique abstrait qui généralise les ensembles
+Q1784680 | Bruits de Korotkoff | bruits écoutés pour mesurer la tension artérielle
+Q412542 | nocicepteur | neurone qui détecte la douleur
+Q112166688 | PESEL registry | -
+Q821603 | Neandertal 1 | squelette qui a donné son nom à l’homme de Néandertal
+Q4390366 | Céramique de la période Jōmon | poteries japonaises parmi les plus vieilles du monde
+Q386111 | îles Diego Ramirez | îles à l’extrême sud du Chili
+Q2712971 | Coincidentia oppositorum | -
+Q640562 | aire tegmentale ventrale | zone du cerveau liée au plaisir et à la motivation
+Q220986 | modèle de Baddeley | modèle de la mémoire de travail
+Q1366142 | MB Trac | -
+Q2916584 | Synchronisation menstruelle | idée que les cycles de femmes vivant ensemble s’accordent, non confirmée
+Q967917 | John Muir Trail | -
+Q1788845 | Kriegspiel | jeu de guerre de l’armée prussienne
+Q591399 | parachute de freinage | parachute qui freine un avion ou un bolide
+Q111912471 | Muteki no Hito | -
+Q1632678 | syndrome de Mallory-Weiss | déchirure entre l’estomac et l’œsophage
+Q1420407 | ITX | petit format de carte mère d’ordinateur
+Q5157342 | pensée computationnelle | résoudre un problème comme le ferait un ordinateur
+Q2576999 | Xorshift | générateur de nombres pris au hasard, très rapide
+Q96105395 | Born Sexy Yesterday | -
+Q25304698 | Axe du mal cosmologique | alignement troublant du fond cosmologique avec le Système solaire
+Q1515631 | Transistor à contact ponctuel | premier transistor, en 1947
+Q1751958 | Relaxation musculaire progressive | contracter puis relâcher les muscles pour se détendre
+Q856395 | épée d'Inariyama | épée de fer japonaise trouvée dans un tumulus
+Q1961443 | Pire est meilleur | en informatique, le plus simple l’emporte souvent sur le plus complet
+Q2444417 | Méthode d'Otsu | sépare automatiquement un objet de son fond sur une image
+Q7288992 | Cahiers de Ramanujan | cahiers de formules du mathématicien indien Ramanujan
+Q1777287 | Flûte de Divje Babe | os percé de Slovénie, peut-être la plus vieille flûte du monde
+Q2621270 | Critère de Routh-Hurwitz | dit si un système automatique est stable
+Q202145 | altostratus | nuage gris en voile, à moyenne altitude
+Q1805481 | potentialisation à long terme | renforcement durable des liens entre neurones, base de la mémoire
+Q1162410 | cryptosystème d'ElGamal | méthode de chiffrement à clé publique
+Q795160 | Photogramme | une des nombreuses images fixes d’un film
+Q912188 | Infini absolu | idée d’un infini plus grand que tous les autres
+Q2755101 | anesthésique général | médicament qui endort pendant une opération
+Q2428138 | questionnaire 16PF | test de personnalité à 16 facteurs
+Q1434462 | Maiden | -
+Q898934 | méthode de Kjeldahl | mesure de la quantité d’azote, donc de protéines, d’un aliment
+Q63950371 | Régime de santé planétaire | alimentation surtout végétale, bonne pour la santé et la planète
+Q311585 | Troisième forme normale | règle pour bien ranger une base de données
+Q48989064 | Instant Pot | -
+Q119938397 | Bathysphère | sphère d’acier suspendue à un câble pour explorer les abysses
+Q176011 | Transistor Darlington | deux transistors reliés pour amplifier davantage
+Q1042034 | Définition (ε, δ) de la limite | définition rigoureuse de la limite d’une fonction
+Q879996 | BlackBerry Messenger | -
+Q1340688 | cale étalon | blocs d’acier ultra précis pour vérifier des mesures
+Q113516783 | Problème des neuf points | relier neuf points en quatre traits sans lever le crayon
+Q938102 | fonction elliptique | famille de fonctions doublement périodiques
+Q192970 | chambre à bulles | cuve où les particules laissent une trace de bulles
+Q567843 | courbe remplissante | courbe qui passe par tous les points d’un carré
+Q2131379 | Beverly Hilton Hotel | -
+Q25220262 | Titane TA6V | alliage de titane léger et très résistant, utilisé en avion
+Q1751823 | impossibilité du clonage quantique | on ne peut pas copier exactement un état quantique inconnu
+Q464384 | Fresques de la Tombe du Plongeur | fresques grecques d’une tombe de Paestum, en Italie
+Q522906 | Atanasoff–Berry Computer | un des premiers ordinateurs électroniques
+Q865019 | méthode d'exhaustion | calcul d’une aire en la remplissant de polygones, chez les Grecs
+Q1853499 | compresseur Roots | compresseur à deux rotors
+Q739403 | théorème de Stewart | relie les longueurs des côtés d’un triangle et d’un segment intérieur
+Q1753035 | machine de Wimshurst | machine à électricité statique qui fait des étincelles
+Q1014918 | équation de Burgers | équation des ondes de choc et du trafic
+Q746007 | cumulant | nombres qui résument une loi de probabilité
+Q45163 | loi de Starling | plus le cœur se remplit, plus il se contracte fort
+Q5192552 | CueCat | lecteur de codes-barres en forme de chat
+Q29564079 | Strong Thermal Emission Velocity Enhancement | ruban de lumière mauve dans le ciel, proche des aurores
+Q13163896 | Nouilles instantanées en gobelet | nouilles déshydratées à préparer dans leur gobelet
+Q1783264 | contrafactualité (philosophie) | phrase du type « si… alors » sur ce qui n’est pas arrivé
+Q900175 | Monel | alliages de nickel et de cuivre très résistants à la corrosion
+Q11831723 | saturomètre | appareil qui mesure l’oxygène du sang au bout du doigt
+Q2466334 | linguistique structurale | étude d’une langue comme un système
+Q17506009 | Somme des premiers entiers | 1 + 2 + 3 + … + n = n(n + 1)/2
+Q176235 | diode à effet tunnel | diode très rapide qui utilise l’effet tunnel quantique
+Q2011742 | objet a | -
+Q2510765 | Réfrigérateur d’Einstein | réfrigérateur sans pièce mobile inventé par Einstein et Szilárd
+Q136775322 | hyperstition | -
+Q107479468 | Amulettes de Ketef Hinnom | petits rouleaux d’argent portant un des plus vieux textes de la Bible
+Q473367 | ammonal | explosif à base d’aluminium
+Q276864 | Manuscrits de Dunhuang | milliers de manuscrits médiévaux trouvés dans des grottes en Chine
+Q1044361 | réseau de Feistel | structure de nombreux codes secrets informatiques
+Q709588 | Finger | ancien protocole Internet
+Q2005893 | skip list | façon de ranger des données pour les retrouver vite
+Q1259372 | Évangile secret de Marc | -
+Q7251002 | prostitution chez les animaux | -
+Q1139225 | Chien de Pavlov | expérience célèbre du réflexe conditionné
+Q1256630 | four rotatif | four tournant qui fabrique le ciment
+Q7920564 | Venus for Men | -
+Q1075349 | Générateur Cockcroft-Walton | montage qui produit de très hautes tensions
+Q1815054 | Luzia | squelette de femme de 11 000 ans trouvé au Brésil
+Q2638931 | Théorème de convolution | transforme un calcul difficile en simple multiplication
+Q980531 | ligne Heihe-Tengchong | ligne imaginaire qui sépare la Chine peuplée de la Chine vide
+Q1330496 | Stèle de Baška | stèle croate du XIe siècle
+Q279082 | théorie des twisteurs | théorie de Penrose qui décrit l’espace-temps à partir des rayons de lumière
+Q257387 | ensemble de Vitali | ensemble de nombres dont on ne peut pas mesurer la longueur
+Q23907747 | Bassin houiller du Donets | grand gisement de charbon en Ukraine et en Russie
+Q604374 | Modèle de Kuramoto | modèle d’objets qui se synchronisent, comme des lucioles
+Q6469117 | accident vasculaire cérébral lacunaire | petit accident vasculaire dans les zones profondes du cerveau
+Q151103 | Loi de Metcalfe | la valeur d’un réseau grandit avec le carré du nombre d’utilisateurs
+Q787194 | Automatic Packet Reporting System | système de radioamateurs qui transmet des positions
+Q601796 | Équation de Korteweg–de Vries | équation des vagues solitaires qui avancent sans se déformer
+Q1707730 | Nsibidi | écriture ancienne du Nigeria et du Cameroun
+Q944041 | problème de tournées de véhicules | trouver les meilleurs trajets pour une flotte de camions de livraison
+Q1068976 | théorème des zéros de Hilbert | relie l’algèbre des polynômes et la géométrie
+Q2362604 | Aqua-lung | premier scaphandre autonome moderne, de Cousteau et Gagnan
+Q826841 | polynôme de Bernstein | polynôme utilisé pour dessiner des courbes par ordinateur
+Q883038 | effet Kerr | un champ électrique change la façon dont une matière dévie la lumière
+Q5479652 | Groupe fossile de Franceville | fossiles du Gabon de 2 milliards d’années, peut-être les premiers êtres à plusieurs cellules
+Q110877550 | Tête de Corleck | tête de pierre à trois visages de l’âge du fer, en Irlande
+Q2301141 | théorème de Wiener-Khintchine | relie les répétitions d’un signal et ses fréquences
+Q135766 | courbe de Lebesgue | chemin en Z qui parcourt une image en gardant les points voisins proches
+Q189061 | CW-complexe | espace construit en collant des morceaux simples
+Q125552344 | Micro QR code rectangulaire | code-barres en rectangle inventé en 2022
+Q1382809 | Welfare queen | -
+Q320796 | Lances de Schöningen | lances en bois de 300 000 ans trouvées en Allemagne
+Q903715 | pyromètre | thermomètre qui mesure à distance de très hautes températures
+Q954087 | fouet électrique | appareil de cuisine qui bat et mélange
+Q859047 | Jika-tabi | -
+Q1699956 | Tube de Ranque-Hilsch | tube qui sépare un gaz comprimé en air chaud et air froid
+Q910563 | inégalité de Young | inégalité sur le produit de deux nombres
+Q1503275 | Angle de chasse | inclinaison de la direction qui garde une roue bien droite
+Q1580122 | structure hyperboloïde | structure courbe faite de poutres droites, légère et solide
+Q1202252 | navette volante | outil de tissage breveté par John Kay en 1733
+Q123530727 | Particule Amaterasu | particule venue de l’espace d’une énergie gigantesque, vue en 2021
+Q18154799 | Nvidia NVENC | -
+Q2261156 | Modèle Heckscher-Ohlin-Samuelson | théorie du commerce entre pays
+Q1276292 | Radeau muisca | petit radeau d’or à l’origine de la légende de l’Eldorado
+Q1791122 | vis à billes | vis qui roule sur des billes, sans presque de frottement
+Q206451 | formule de Weizsäcker | formule qui estime la masse d’un noyau d’atome
+Q490154 | Roue mecanum | roue à rouleaux qui permet d’avancer dans toutes les directions
+Q1756222 | principe de plaisir | idée de Freud : nous cherchons le plaisir et évitons la douleur
+Q25423 | touche fonction | touches F1 à F12 d’un clavier
+Q2663400 | Distribution Walschaerts | mécanisme qui distribue la vapeur dans une locomotive
+Q76138037 | Scotty (dinosaure) | un des plus grands tyrannosaures connus, trouvé au Canada
+Q110564788 | sacred–profane dichotomy | -
+Q4878587 | Triade cognitive de Beck | trois pensées négatives typiques de la dépression
+Q6666764 | Arbre LSM | façon de ranger des données pour les écrire très vite
+Q898815 | Microscope à contraste de phase | microscope qui rend visibles des cellules transparentes
+Q1434261 | Test de McNemar | test statistique pour comparer un avant et un après
+Q28134950 | moulin à discipline | roue à marches des prisons anglaises du XIXe siècle
+Q656598 | Épuisement du moi | théorie selon laquelle la volonté s’use quand on s’en sert, aujourd’hui contestée
+Q453132 | Algorithme QR | calcul des nombres propres d’une matrice
+Q7045226 | Théorème « no free lunch » | aucun algorithme d’apprentissage n’est le meilleur partout
+Q39086215 | Écran toujours allumé | écran de téléphone qui affiche l’heure même en veille
+Q17061432 | K-anonymisation | protège les données personnelles en rendant chacun impossible à distinguer
+Q5645805 | Poids de Hamming | nombre de chiffres non nuls dans une suite
+Q1574458 | Linn LM-1 | première boîte à rythmes avec de vrais sons de batterie
+Q1463293 | Laguna Copperplate Inscription | plaque de cuivre de l’an 900, plus vieux texte des Philippines
+Q7680497 | Tama-chan | -
+Q3392302 | demi-carré | -
+Q1205196 | communication interculturelle | étude des échanges entre des personnes de cultures différentes
+Q313702 | Film instantané | pellicule qui se développe toute seule en quelques minutes
+Q1066143 | Phénomène d'Uhthoff | aggravation de la vision ou des nerfs quand le corps chauffe
+Q668802 | Starlite | matière résistante à une chaleur extrême, dont le secret est perdu
+Q1575003 | abatteuse | machine forestière qui coupe et prépare les arbres
+Q21114084 | Épissage alternatif | un même gène peut donner plusieurs protéines
+Q4348672 | mauvaise foi | chez Sartre, se mentir à soi-même sur sa propre liberté
+Q595592 | loi d'Okun | relie la croissance économique et le chômage
+Q193223 | mouvement propre | déplacement apparent d’une étoile dans le ciel
+Q2411312 | théorème du codage de source | limite de compression d’un fichier sans perte
+Q3110764 | Google Takeout | -
+Q58392 | plasmon | vague d’électrons à la surface d’un métal
+Q282853 | Modèle de probabilité d’élaboration | deux façons d’être convaincu : par les arguments ou par l’apparence
+Q15149343 | Entraînement du référentiel | un astre qui tourne entraîne l’espace-temps avec lui
+Q617417 | théorème isopérimétrique | à surface égale, la sphère contient le plus grand volume
+Q4376276 | Personnalité autoritaire de droite | trait de personnalité étudié en psychologie politique
+Q1347174 | photographie interférentielle | premier procédé de photo en couleurs, de Gabriel Lippmann
+Q2226868 | théorème de la moyenne géométrique | dans un triangle rectangle, la hauteur est une moyenne des deux morceaux de l’hypoténuse
+Q298684 | Commandes Hayes | langage de commande des premiers modems
+Q1856307 | espalier de gymnastique | -
+Q1147813 | Caractères chinois de l’impératrice Wu | caractères inventés par une impératrice de Chine, puis oubliés
+Q2036525 | Méthode Taguchi | méthode statistique pour améliorer la qualité des produits
+Q855917 | Rubik's Magic | casse-tête inventé par Ernő Rubik
+Q1749812 | Identités de Newton | relient les racines d’un polynôme et ses coefficients
+Q143899 | Pompe à engrenages | pompe à engrenages qui déplace un liquide
+Q107055182 | variant Delta du SARS-CoV-2 | variant du virus du Covid-19, dominant en 2021
+Q610863 | liaison de Watt | mécanisme de James Watt qui change une rotation en ligne presque droite
+Q910893 | Planche de Carnéade | dilemme moral : deux naufragés pour une seule planche
+Q1088375 | chronoviseur | -
+Q422009 | régression des moindres carrés partiels | méthode statistique pour des données très nombreuses et liées
+Q247170 | Hématimètre | lame de verre quadrillée pour compter les cellules du sang
+Q4120528 | rêve du première année | calcul faux en général, mais vrai dans certains mondes de nombres
+Q1542114 | théorème de Bézout | compte les points où deux courbes se croisent
+Q2222575 | théorème de Newton | une boule attire comme si toute sa masse était en son centre
+Q2657425 | Distance de Damerau-Levenshtein | nombre de fautes de frappe entre deux mots
+Q238337 | montagnes russes quadridimensionnelles | -
+Q2266397 | Théorème des cordes sécantes | relie les morceaux de deux cordes qui se croisent dans un cercle
+Q5319218 | diagramme de Dynkine | petits dessins de points et de traits qui classent les symétries
+Q1501864 | test projectif | test où l’on décrit une image floue, comme des taches d’encre
+Q845088 | théorèmes de Guldin | calcule l’aire et le volume d’un objet tournant avec son centre de gravité
+Q2898393 | Détermination de la vitesse de la lumière par Ole Rømer | première preuve, en 1676, que la lumière a une vitesse
+Q2613728 | Indice de Sørensen-Dice | mesure de la ressemblance entre deux ensembles
+Q7206456 | Univers de poche | idée d’Alan Guth : notre Univers serait une bulle parmi d’autres
+Q2726585 | Ticket Edmondson | petit billet de train en carton numéroté
+Q953960 | parcmètre | appareil qui fait payer le stationnement
+Q914099 | critère de convergence des séries alternées | test pour savoir si une somme infinie de signes alternés a un résultat
+Q278770 | Théorie des ensembles de von Neumann–Bernays–Gödel | règles de base de la théorie des ensembles
+Q1191905 | Échantillonnage de Gibbs | algorithme qui tire des valeurs au hasard une par une
+Q1070472 | topologie produit | façon naturelle de combiner plusieurs espaces
+Q978688 | théorème de Gerschgorin | localise les valeurs propres d’une matrice dans des disques
+Q4420119 | syndrome de Geschwind | changements de personnalité liés à une épilepsie
+Q2039117 | identité trigonométrique pythagoricienne | sin² + cos² = 1 : le théorème de Pythagore dans un cercle
+Q966038 | Pavlopetri | ville grecque de l’âge du bronze engloutie sous la mer
+Q26273242 | Porcelaine d’Arita | porcelaine japonaise fabriquée depuis le XVIIe siècle
+Q1334332 | Problème du sous-tableau maximal | trouver la suite de nombres voisins dont la somme est la plus grande
+Q1536253 | Pierre d'horlogerie | petit rubis qui réduit le frottement dans une montre
+Q652568 | signe d'Argyll Robertson | pupille qui s’adapte à la distance mais plus à la lumière
+Q2278354 | formule de Sherman-Morrison | met à jour l’inverse d’une matrice sans tout recalculer
+Q2054719 | Cycle de la violence | modèle qui décrit la répétition des violences dans un couple
+Q1210504 | Gestion de l'impression | efforts faits pour contrôler l’image que l’on donne de soi
+Q1751504 | métier continu à filer | machine à filer le coton mue par l’eau, 1769
+Q340600 | lentille achromatique | lentille qui évite les franges colorées
+Q575941 | Disque Secchi | disque blanc et noir plongé dans l’eau pour mesurer sa transparence
+Q312159 | diagramme d'enthalpie | graphique de l’énergie d’un fluide, utilisé pour les frigos
+Q11060227 | Ressort moteur | ressort qui donne son énergie à une montre mécanique
+Q1322820 | Pyraminx | casse-tête en forme de pyramide
+Q1255377 | cable radio | -
+Q17141273 | Clip de rechargement (arme) | -
+Q860810 | graphique de circulation | graphique qui montre tous les trains d’une ligne au fil du temps
+Q1931541 | machine à papier | machine qui fabrique le papier en continu
+Q124452435 | altermagnétisme | nouvelle forme de magnétisme, confirmée en 2024
+Q139547055 | ClickFix | -
+Q1142359 | UIC classification of locomotive axle arrangements | -
+Q569091 | Anomalie Pioneer | ralentissement inexpliqué des sondes Pioneer, dû en fait à leur propre chaleur
+Q1089219 | chuckwagon | -
+Q2304371 | Générateur électrostatique | machine qui accumule des charges électriques
+Q2709660 | Critère de Sylvester | test pour savoir si une matrice est positive
+Q953062 | Théorème de transport de Reynolds | suit une quantité dans un fluide en mouvement
+Q583721 | anneau de Waldeyer | anneau de défense de la gorge, avec les amygdales
+Q156530 | antineutron | antiparticule du neutron
+Q637418 | théorème de Napoléon | trois triangles équilatéraux posés sur un triangle en font apparaître un quatrième
+Q17030463 | Méthode de Holm-Bonferroni | évite les fausses découvertes quand on fait beaucoup de tests
+Q124357753 | Strangler fig pattern | -
+Q793674 | équation différentielle de Bernoulli | équation différentielle étudiée par Jacques Bernoulli
+Q4219301 | Earring Magic Ken | -
+Q233047 | théorie des deux sources | hypothèse sur l’origine des Évangiles de Matthieu et de Luc
+Q864996 | Réduction de Birch | réaction chimique qui ouvre partiellement un cycle aromatique
+Q1809539 | théorème de la pizza | couper une pizza hors du centre et la partager quand même en deux parts égales
+Q65089898 | grandma pizza | -
+Q277967 | Quantification de Landau | dans un champ magnétique, l’énergie des électrons varie par marches
+Q1028161 | paradoxe de Grelling-Nelson | le mot « hétérologique » se décrit-il lui-même ?
+Q3927837 | Quickselect | algorithme qui trouve la k-ième plus petite valeur
+Q2746387 | Interpolation newtonienne | courbe qui passe par des points donnés
+Q1130216 | instabilité de Jeans | un nuage de gaz trop lourd s’effondre et forme des étoiles
+Q2345282 | deuxième théorème de Shannon | vitesse maximale d’une transmission sans erreur
+Q1151539 | relation de Jacobi | règle suivie par le produit vectoriel
+Q678734 | Ombrage de Phong | calcul des reflets brillants en images de synthèse
+Q723561 | Lampe de Nernst | lampe de 1897 qui n’avait pas besoin de vide
+Q28408283 | Fujifilm X-Trans sensor | -
+Q1757359 | asthénie neuro-circulatoire | fatigue et palpitations sans maladie du cœur
+Q11596618 | Inaniwa udon | -
+Q753033 | Classification de Raunkier | classement des plantes selon leur façon de passer l’hiver
+Q899456 | effet Pockels | un champ électrique modifie la lumière dans un cristal
+Q1359305 | Amplificateur optique | amplifie la lumière des fibres optiques sans la changer en électricité
+Q1441904 | conjecture de Pólya | conjecture sur les nombres premiers, démontrée fausse en 1958
+Q2233466 | Femme assise de Çatalhöyük | statuette de Turquie de 8 000 ans
+Q66370905 | Gleam | -
+Q387743 | formule sommatoire de Poisson | relie une somme de valeurs et la somme de ses fréquences
+Q1059964 | Livre sacré du Grand Esprit invisible | -
+Q1571899 | Käsekrainer | -
+Q141529 | ombrage de Gouraud | calcul de dégradés de lumière en images de synthèse
+Q252376 | Vase François | grand vase grec à plus de 200 personnages
+Q371150 | lampe de mineur | lampe sans danger pour les mines de charbon
+Q1734853 | Kachagan | gisement de pétrole sous la mer Caspienne, au Kazakhstan
+Q111913984 | Rosa (loutre de mer) | -
+Q5421824 | Second Level Address Translation | -
+Q899663 | Réaction de Reimer-Tiemann | réaction chimique qui donne l’aldéhyde salicylique
+Q59939083 | Atlanta Beltline | -
+Q137102858 | Variant BA.3.2 du SARS-CoV-2 | un des variants d’Omicron
+Q1701243 | truthiness | -
+Q933263 | laser à rubis | premier laser de l’histoire, en 1960
+Q467205 | théorème du bien-être | théorème sur l’efficacité des marchés parfaits
+Q109316840 | défilement infini | page web qui se charge sans fin quand on descend
+Q7520885 | Bruit de simplexe | hasard régulier pour dessiner des paysages par ordinateur
+Q5020186 | California-style pizza | -
+Q311388 | Constantinian shift | -
+Q7605386 | Pelle à vapeur | pelleteuse à vapeur
+Q861413 | Pédagogie de la maîtrise | on passe à la suite quand la leçon est vraiment acquise
+Q385555 | Échelle de dépression de Hamilton | questionnaire médical qui mesure une dépression
+Q543770 | véhicule à moteur à combustion interne à hydrogène | voiture qui brûle de l’hydrogène au lieu d’essence
+Q1392543 | flexibilité des horaires de travail | -
+Q47319 | loi des proportions multiples | loi de Dalton : les éléments se combinent en rapports simples
+Q97704248 | lemme LTE | astuce de calcul sur les puissances des nombres premiers
+Q2330213 | Tablette de Dispilió | tablette de bois gravée il y a 7 000 ans, en Grèce
+Q1120460 | Communicating sequential processes | langage pour décrire des programmes qui se parlent
+Q913012 | Filtre de Lanczos | calcul qui agrandit une image en restant net
+Q1419777 | stèle de la famine | inscription égyptienne sur une famine de sept ans
+Q19729966 | Pacu Jalur | -
+Q1196465 | équation différentielle d'Euler | équation différentielle résolue par Euler
+Q7102120 | potence orgastique | -
+Q1501341 | praxinoscope | jouet optique de 1877 qui anime des dessins avec des miroirs
+Q8012871 | Sojunghwa | -
+Q4273033 | Poumon de Momsen | appareil pour s’échapper d’un sous-marin coulé
+Q2302681 | cathéter de Swan-Ganz | tuyau fin glissé dans le cœur pour mesurer la pression
+Q4167999 | dreadnought | -
+Q1861183 | Système tychonique | système de Tycho Brahe : le Soleil tourne autour de la Terre, les planètes autour du Soleil
+Q805284 | Ballistite | poudre sans fumée inventée par Alfred Nobel
+Q25099402 | théorème de Kolmogorov-Arnold | toute fonction à plusieurs variables se réduit à des fonctions à une variable
+Q4928133 | Problème des deux sigmas de Bloom | un élève suivi seul par un tuteur réussit bien mieux
+Q900897 | Van Eck phreaking | espionnage d’un écran grâce à ses ondes
+Q3984056 | théorème d'impossibilité de la communication | l’intrication quantique ne permet pas d’envoyer un message plus vite que la lumière
+Q799897 | Bootstrap aggregating | apprentissage automatique qui fait voter plusieurs modèles
+Q944090 | cohéreur | premier détecteur d’ondes radio
+Q20311491 | automatic content recognition | -
+Q1536036 | Trésor de Panagyurishte | trésor d’or thrace trouvé en Bulgarie
+Q2372945 | échelle de Borg | échelle de l’effort ressenti pendant le sport
+Q360686 | Modèle de Bohr-Sommerfeld | atome où les électrons suivent des ellipses
+Q565368 | Sphère de Bernal | projet de cité spatiale en forme de boule
+Q588736 | théorème de Millman | astuce pour calculer la tension d’un circuit
+Q1936665 | Antenne hélice axiale | antenne en forme de ressort
+Q125576797 | electric organ | -
+Q4115648 | végétalisation du désert | faire repousser des plantes dans un désert
+Q17071919 | No Pants Subway Ride | -
+Q213936 | globule de Bok | petit nuage sombre où naissent des étoiles
+Q3149137 | Immunoglobuline anti-D | médicament qui protège le bébé en cas d’incompatibilité de rhésus
+Q1246609 | Trésor de l'Oxus | 180 objets d’or et d’argent de la Perse antique
+Q167098 | Appareil de Brannock | instrument qui mesure la pointure du pied
+Q631556 | signe de Kernig | signe médical de la méningite
+Q846705 | règle de Cauchy | test pour savoir si une somme infinie a un résultat
+Q2018606 | chronémie | étude du temps dans la communication
+Q1436211 | Rentier capitalism | -
+Q8032602 | Bœuf de bois | brouette chinoise attribuée à Zhuge Liang
+Q947377 | Ludion | petit plongeur qui monte et descend dans une bouteille
+Q5182709 | Cravath System | -
+Q1155313 | comparaison série-intégrale | compare une somme infinie à une aire
+Q137916343 | Bombay sandwich | -
+Q1471374 | waterphone | instrument aux sons étranges, utilisé au cinéma
+Q372499 | Ken-ken | casse-tête japonais de chiffres et d’opérations
+Q7981210 | syndrome de Wellens | signe d’un infarctus proche sur l’électrocardiogramme
+Q4811327 | Coefficient phi | mesure le lien entre deux réponses oui/non
+Q2292874 | lemme de l’étoile | montre qu’un langage est trop complexe pour un automate simple
+Q2438447 | ferro-ciment | mortier renforcé par un grillage de fer
+Q11613088 | Jieitaikakutōjutsu | -
+Q99147642 | Chauffe-eau solaire | eau chauffée par le Soleil
+Q1196263 | Suikinkutsu | vase enterré où des gouttes d’eau font de la musique, au Japon
+Q1094365 | machine à tricoter | machine qui tricote
+Q901483 | relations de réciprocité d'Onsager | relations entre courants de chaleur et d’électricité, prix Nobel 1968
+Q5260922 | Réalisme dépressif | hypothèse : les personnes déprimées jugeraient plus juste
+Q6093538 | Écriture italique | écriture penchée née en Italie
+Q1320068 | tectonic weapon | -
+Q1541818 | Ostéo-intégration | l’os se soude directement à un implant en titane
+Q3318159 | Modélisation Data Vault | -
+Q23043453 | Petit Satan | -
+Q3748897 | Odic force | -
+Q1756828 | Construction de Cayley–Dickson | construit les complexes, puis les quaternions, puis les octonions
+Q927051 | théorème de l'application conforme | toute surface sans trou se déforme en disque en gardant les angles
+Q17104932 | Zozobra | -
+Q5971082 | Moment Minsky | effondrement brutal des marchés après une longue euphorie
+Q911088 | Loi de Kleiber | un gros animal dépense moins d’énergie par kilo qu’un petit
+Q631222 | Équation de Saha | relie la température d’une étoile et ses atomes ionisés
+Q1548347 | rabot à fromage | -
+Q4833077 | Marx's theory of human nature | -
+Q2460153 | Forme normale de Boyce-Codd | règle pour bien ranger une base de données
+Q744654 | Variation solaire | changements de l’énergie envoyée par le Soleil
+Q921919 | Kumadori | maquillage des acteurs de kabuki
+Q48524668 | jean jacket | -
+Q1801707 | horloge de Lamport | met en ordre les événements entre plusieurs ordinateurs
+Q1189744 | Pfaffien | racine carrée de certains déterminants
+Q282825 | loi d'airain des salaires | idée du XIXe siècle : les salaires tendent vers le minimum vital
+Q578076 | Prismes de Taylor et de Sennachérib | prismes d’argile racontant les guerres d’un roi assyrien
+Q538557 | Formule de Leibniz | formule qui calcule un déterminant
+Q2046647 | Théorème de Karhunen-Loève | décompose un signal aléatoire en formes simples
+Q12901539 | Ploutonion de Hiérapolis | sanctuaire de Turquie d’où sort un gaz mortel
+Q5914418 | symétrie miroir | deux espaces très différents donnent la même physique
+Q5102047 | Chisanbop | méthode coréenne pour compter sur ses doigts
+Q1338171 | Compensation | compenser une faiblesse par une réussite ailleurs
+Q2247012 | algorithme chandy et lamport | photographie l’état d’un réseau d’ordinateurs en marche
+Q955341 | Fractale burning ship | fractale qui ressemble à un navire en feu
+Q1784119 | hyperthermophile | microbe qui vit au-dessus de 60 °C
+Q543956 | monodromie | ce qui change quand on fait le tour d’un point singulier
+Q6503509 | théorème de transfert (ou de transport) | calcule la moyenne d’une fonction du hasard
+Q6549968 | lysat d'amoebocyte de limule | test de pureté des vaccins avec le sang bleu de la limule
+Q4358367 | théorème d'utilité de von Neumann-Morgenstern | un choix logique revient à maximiser une « utilité »
+Q6801942 | McKinley Tariff | -
+Q336439 | Convertisseur Ćuk | circuit qui change une tension continue
+Q976033 | théorème de Gelfond-Schneider | prouve que des nombres comme 2 à la puissance √2 sont transcendants
+Q55612406 | Effet d'amnésie Gell-Mann | on repère les erreurs d’un journal sur son métier, puis on croit la page suivante
+Q1794703 | Transformation de Joukovsky | transforme un cercle en profil d’aile d’avion
+Q7575076 | spectacle | -
+Q700728 | Vénus de Galgenberg | statuette autrichienne de 36 000 ans
+Q2226691 | théorème de Kirchhoff | compte les façons de relier tous les points d’un réseau
+Q25053701 | Apprentissage expérientiel de Kolb | apprendre en faisant, puis en réfléchissant
+Q897769 | théorème de Kőnig | dans un réseau à deux groupes, couplage maximal = couverture minimale
+Q123509784 | Note G | premier programme informatique, écrit par Ada Lovelace
+Q2039330 | théorie du chasseur et de l'agriculteur | hypothèse : l’hyperactivité serait un héritage des chasseurs
+Q891841 | chambre de Schmidt | enceinte pour étudier les oiseaux en cage prêts à migrer
+Q375444 | calcul félicifique | calcul du plaisir proposé par Bentham
+Q17142579 | Micarta | matière dure faite de tissu et de résine
+Q8037587 | robe portefeuille | -
+Q15124338 | Soie artificielle | fibre fabriquée qui imite la soie
+Q5611613 | Lampe horticole | lampe qui fait pousser les plantes
+Q11334470 | Ligne de Blakiston | frontière entre les animaux de deux îles du Japon
+Q4760299 | Conjecture d’André-Oort | grande conjecture de géométrie, démontrée en 2021
+Q615941 | Violon à pavillon | violon amplifié par un pavillon, avant l’électricité
+Q11141463 | RMN en deux dimensions | méthode qui révèle la forme des molécules
+Q124288052 | Grand anneau | immense anneau de galaxies de 1,3 milliard d’années-lumière
+Q14994971 | Natural Earth projection | carte du monde de 2012 aux bords arrondis
+Q2353540 | Tube de Krasnikov | tunnel imaginaire pour voyager plus vite que la lumière
+Q2631152 | théorème d'extension de Carathéodory | permet de définir la longueur d’ensembles compliqués
+Q1349727 | Loi de Finagle | tout ce qui peut mal tourner tournera mal, au pire moment
+Q6774499 | Effet Martha Mitchell | prendre une histoire vraie pour un délire
+Q6795830 | Hyperplan de marge maximale | frontière qui sépare le mieux deux groupes de données
+Q1038716 | Théorème d’unicité du prolongement analytique | quelques valeurs suffisent pour connaître toute une fonction
+Q7135236 | Paramétron | circuit logique japonais des années 1950
+Q4866552 | baseball rubbing mud | -
+Q18145565 | MPL-50 | -
+Q1812946 | vaccin contre le choléra | vaccin contre le choléra
+Q48998684 | Nvidia NVDEC | -
+Q10355424 | pudim abade de priscos | -
+Q2378676 | string bag | -
+Q318813 | cône d'or de Berlin | haut chapeau d’or de l’âge du bronze, avec un calendrier
+Q11300563 | état de Greenberger-Horne-Zeilinger | trois particules intriquées ensemble
+Q3273707 | sparadrap | ruban adhésif pour les pansements
+Q3943927 | Écosystème des grands fonds | êtres vivants des abysses
+Q153808 | Télégramme Höfle | document nazi qui prouve l’ampleur du génocide
+Q130609110 | Statue colossale de Ramsès II | statue de granite de 83 tonnes, au Grand Musée égyptien
+Q11992842 | Nouveau nationalisme | -
+Q810944 | Bouclier de Battersea | bouclier celte de bronze trouvé dans la Tamise
+Q2248822 | school choice | -
+Q110796 | zetta | préfixe qui veut dire mille milliards de milliards
+Q12010762 | wobble board | -
+Q3577445 | Échelle de Sheldon | -
+Q2579914 | équation de Schrödinger non linéaire | équation des impulsions de lumière et des vagues géantes
+Q884409 | Ombrage de Blinn-Phong | calcul rapide des reflets en images de synthèse
+Q23680041 | Tiny Banker Trojan | -
+Q656922 | saxophone sopranino | petit saxophone très aigu
+Q2537880 | Brandy de xérès | -
+Q1356431 | Jasperware | poterie mate bleu et blanc de Wedgwood
+Q84858228 | Barrage de la mer du Nord | projet de digue géante contre la montée des eaux
+Q15897387 | Grand Bouddha de Mengshan | bouddha sculpté en Chine au VIe siècle
+Q17103352 | théorème de transfert de puissance maximale | condition pour tirer le plus de puissance d’une pile
+Q1316377 | station d'anesthésie | appareil qui endort et fait respirer le patient
+Q1760788 | open individualism | -
+Q15080858 | critical realism | -
+Q1540138 | Nano-impression | graver des motifs minuscules avec un moule
+Q906809 | théorème de Hellmann-Feynman | calcule les forces entre les atomes d’une molécule
+Q27163629 | Trix | squelette de tyrannosaure du musée de Leyde
+Q1344633 | circulation entéro-hépatique | la bile est réutilisée entre l’intestin et le foie
+Q616007 | Forwarder | engin qui transporte les troncs hors de la forêt
+Q4745894 | Fenêtre d’Ames | trapèze qui tourne et semble osciller
+Q4454958 | théorème min-max | encadre les valeurs propres d’une matrice
+Q2488476 | Principe du bon ordre | tout ensemble d’entiers positifs a un plus petit élément
+Q249546 | Êta aquarides | étoiles filantes de début mai, poussières de la comète de Halley
+Q1461834 | anarchie organisée | -
+Q7832459 | Protocole du feu rouge | quatre couleurs pour dire à qui une information peut être montrée
+Q518524 | théorème du point fixe de Kakutani | théorème utilisé par Nash pour prouver l’équilibre des jeux
+Q1323473 | univers ekpyrotique | idée que le Big Bang vient du choc de deux univers
+Q2731491 | procédé Bergius | fabrique de l’essence à partir du charbon
+Q5105174 | Procédé Chorleywood | fabrication rapide du pain industriel
+Q2290344 | Sistema Sac Actun | immense grotte inondée du Mexique
+Q1639846 | Monte Carlo Hamiltonien | tirage au hasard guidé par la physique
+Q1328435 | Elevenie | -
+Q28132900 | Systèmes de numération asymétriques | méthode moderne de compression des fichiers
+Q7187861 | fusée photonique | fusée imaginaire poussée par de la lumière
+Q1246014 | Lamelles de Pyrgi | trois feuilles d’or en étrusque et en phénicien
+Q7660984 | Effet de Sylvia Plath | -
+Q688945 | spineur de Dirac | objet mathématique qui décrit l’électron
+Q902629 | méthode de Rietveld | révèle la structure d’un cristal à partir d’une poudre
+Q2296346 | Détonateur | petit explosif qui en déclenche un plus gros
+Q1047749 | théorème de Turán | nombre maximal de liens d’un réseau sans grand groupe d’amis
+Q1154978 | cliquet de Muller | sans reproduction sexuée, les mutations nuisibles s’accumulent
+Q3895095 | paradoxe de Loschmidt | pourquoi le temps a-t-il un sens si les lois n’en ont pas ?
+Q221905 | Big Four | -
+Q816054 | Paradoxe des vaisseaux de Bell | une corde tendue entre deux fusées casse à cause de la relativité
+Q2331759 | Modèle de Vasicek | modèle de l’évolution des taux d’intérêt
+Q816195 | belted plaid | -
+Q1062242 | topologie de Grothendieck | généralise l’idée de voisinage, clé de la géométrie moderne
+Q851797 | Horloge-éléphant | horloge du savant médiéval Al-Jazari
+Q387152 | malariathérapie | soin de la syphilis en donnant le paludisme, prix Nobel 1927
+Q204176 | épidermolyse toxinique staphylococcique du nouveau-né | maladie du nourrisson où une bactérie fait peler la peau
+Q630548 | Kinémacolor | premier cinéma en couleurs à succès, 1908
+Q937921 | droite de Simson | trois points toujours alignés au pied d’un triangle
+Q899853 | théorème H | théorème de Boltzmann : le désordre augmente
+Q1078884 | Tonic sol-fa | méthode pour apprendre à chanter
+Q303363 | Berlin-Uhr | horloge de Berlin qui donne l’heure en lumières
+Q683131 | méthode des moments généralisée | méthode statistique des économistes
+Q5377039 | Energy dome | -
+Q2312489 | Inégalité des moyennes | classe les quatre moyennes : harmonique, géométrique, arithmétique, quadratique
+Q5395425 | erotic target location error | -
+Q1890213 | paradoxe d'Allais | nos choix face au risque ne sont pas logiques
+Q710066 | equal-field system | -
+Q1151850 | Crible quadratique | décompose de grands nombres en facteurs premiers
+Q927721 | Hommes de Weerdinge | deux corps de l’âge du fer conservés dans une tourbière
+Q2778162 | Na Nah Nahma Nahman Meouman | -
+Q28407399 | Lance de Clacton | pointe de bois de 400 000 ans, plus vieil outil en bois connu
+Q3503093 | Sugidama | -
+Q2203476 | Capteur rétro-éclairé | capteur photo plus sensible quand il fait sombre
+Q15720503 | traces de pas de Happisburgh | empreintes humaines de 850 000 ans en Angleterre
+Q447852 | aluminothermie | réaction très chaude entre l’aluminium et un oxyde
+Q3001792 | Couverture de Markov | ensemble des variables qui suffisent pour en prédire une
+Q4165224 | lumière lente | lumière ralentie presque jusqu’à l’arrêt
+Q2377195 | Luhmann's systems theory | -
+Q166760 | gestion de la couleur | garde les mêmes couleurs de l’écran à l’imprimante
+Q976607 | théorème d'Erdős-Szekeres | toute longue suite de nombres cache une suite qui monte ou descend
+Q901189 | métal de Rose | alliage qui fond dans l’eau chaude
+Q1107170 | Clavier Jankó | clavier de piano à plusieurs rangées
+Q1804923 | longue droite | ligne si longue qu’elle dépasse toutes les autres
+Q2742627 | Gastro Norm | -
+Q1677755 | syndrome de Jacobsen | maladie rare due à un morceau manquant du chromosome 11
+Q4345786 | Joy valve gear | -
+Q27534 | mutoscope | ancien appareil où un film se regarde en tournant une manivelle
+Q1900244 | kayak démontable | kayak qui se plie dans un sac
+Q107264908 | Expérience de Libet | le cerveau s’active avant que l’on ait conscience de décider
+Q4041253 | Icyball | réfrigérateur des années 1920 sans électricité
+Q3954590 | Séparation commande–requête | règle de programmation : agir ou répondre, jamais les deux
+Q1746206 | formule de Klein-Nishina | façon dont les photons rebondissent sur les électrons
+Q1188392 | théorème de Zeckendorf | tout entier est une somme unique de nombres de Fibonacci
+Q1291359 | corps de Howell-Jolly | reste d’ADN dans un globule rouge
+Q2066005 | Jockey de l'Artémision | statue de bronze grecque repêchée en mer
+Q2431064 | Patch à la nicotine | timbre collé sur la peau pour arrêter de fumer
+Q1056961 | Connectivisme | théorie de l’apprentissage par les réseaux
+Q18814414 | Vote majoritaire de Boyer-Moore | trouve l’élément majoritaire en un seul passage
+Q6382635 | Inscription de Kedukan Bukit | pierre indonésienne de l’an 683
+Q5488867 | investigative judgment | -
+Q842427 | principe de superposition | les couches de roche les plus récentes sont au-dessus
+Q596345 | Deacy Amp | -
+Q2668248 | Éphèbe d'Anticythère | statue de bronze grecque trouvée dans une épave
+Q1026877 | Projection Van der Grinten | carte du monde dans un cercle
+Q411641 | g-quadruplexe | repli de l’ADN à quatre brins
+Q868561 | PCI-X | -
+Q3554935 | Colosses de Ramsès II | statue couchée de Ramsès II, à Memphis
+Q17105475 | mécanique quantique relationnelle | une mesure dépend toujours de l’observateur
+Q17096297 | Groupes de Lancefield | classement des streptocoques
+Q890530 | Archer d'Amesbury | homme de l’âge du bronze enterré près de Stonehenge
+Q3957888 | Série de Dyson | calcul par étapes en physique quantique
+Q2114682 | crochet de Iverson | vaut 1 si une phrase est vraie, 0 sinon
+Q2889000 | encoding/decoding model of communication | -
+Q495068 | Paralysie de Todd | faiblesse passagère après une crise d’épilepsie
+Q3979918 | Protocole Tabata | 20 secondes d’effort, 10 de repos, huit fois
+Q5927514 | Pouch Attachment Ladder System | -
+Q3798188 | Indice de lisibilité de Gunning | mesure la difficulté de lecture d’un texte
+Q1793123 | Monolithe de Kurkh | stèles des rois assyriens trouvées en Turquie
+Q2908764 | WEDWay PeopleMover | -
+Q5602039 | Greek pizza | -
+Q537792 | tube de Geissler | tube à gaz lumineux, ancêtre du néon
+Q2294371 | Apollon de Véies | statue étrusque en terre cuite
+Q3855429 | Pirsig's metaphysics of Quality | -
+Q115331930 | gun-powered mousetrap | -
+Q2345806 | Axial | volcan sous-marin très surveillé au large des États-Unis
+Q15783743 | Sanctuaire d'Anubis | statue du dieu chacal de la tombe de Toutânkhamon
+Q139032 | réservoir Ommaya | petit réservoir sous le cuir chevelu pour donner un médicament
+Q28403965 | formule d'itération de Pascal | chaque nombre du triangle est la somme des deux du dessus
+Q1960545 | Flexagone | papier plié qui cache plusieurs faces
+Q1852142 | Seax de Beagnoth | couteau saxon portant l’alphabet runique complet
+Q326362 | Chapeau d’or de Schifferstadt | chapeau d’or de l’âge du bronze
+Q2556417 | effet expérimentateur | le chercheur influence les participants sans le vouloir
+Q4669895 | Absorption | facilité à se plonger totalement dans une expérience
+Q7525546 | SipHash | -
+Q1475650 | futurism | -
+Q1786292 | théorème de Schur | dans tout coloriage des entiers, on trouve x + y = z de la même couleur
+Q124655829 | fried onion burger | -
+Q5768917 | Gamme hirajoshi | gamme de cinq notes japonaise
+Q6497890 | Enregistreur de vol | « boîte noire » d’un avion
+Q898470 | Appareil de Kipp | appareil de laboratoire qui produit un gaz
+Q2635326 | Théorème de Böhm-Jacopini | trois structures suffisent pour écrire tout programme
+Q176059 | Diode Shockley | diode à quatre couches
+Q3565078 | Trois types d’autorité de Weber | autorité par la tradition, le charisme ou la loi
+Q837902 | Théorème de Kuratowski | dit si un réseau se dessine sans croisement
+Q5204797 | DECtalk | voix de synthèse utilisée par Stephen Hawking
+Q4120618 | poodle skirt | -
+Q4960382 | Divergence de Bregman | mesure de différence entre deux points
+Q2097438 | étau limeur | machine-outil qui rabote le métal
+Q797529 | Bab edh-Dhra | ville de l’âge du bronze au bord de la mer Morte
+Q929361 | effet Early | effet qui modifie le courant d’un transistor
+Q383519 | Turbovoile | propulsion de navire par le vent, de l’équipe Cousteau
+Q1584373 | Flash de rayons gamma terrestres | éclair de rayons gamma produit par les orages
+Q5245186 | Hommes de Skhul et Qafzeh | fossiles d’Homo sapiens de 100 000 ans, en Israël
+Q1370201 | principe de l'argument | compte les zéros d’une fonction en suivant un contour
+Q6691399 | Love Tester | -
+Q863424 | Machine à écrire japonaise | machine à écrire à plus de 2 000 caractères
+Q4850900 | Balikbayan box | -
+Q784688 | sphérification | petites billes gélifiées de la cuisine moléculaire
+Q2627735 | théâtre romain de Carthago Nova | théâtre romain de Carthagène, en Espagne
+Q805218 | îles Balleny | îles inhabitées près de l’Antarctique
+Q98078848 | NNUE | petit réseau de neurones des programmes d’échecs
+Q17075276 | espace perfectoïde | espace inventé par Peter Scholze, médaille Fields
+Q462254 | expérience de Fermi-Pasta-Ulam | simulation de 1953 où un désordre attendu ne vient jamais
+Q15662673 | Pollinose | allergie au pollen
+Q3181145 | écriture rencong | ancienne écriture de Sumatra
+Q837771 | folium de Descartes | courbe en forme de boucle étudiée par Descartes
+Q16933138 | Métier à bas | première machine à tricoter, 1589
+Q1361825 | schéma d'axiomes de remplacement | règle de base de la théorie des ensembles
+Q5183373 | creamed honey | -
+Q805083 | stud finder | -
+Q2996944 | loi des cosinus sphérique | calcule les distances sur une sphère, comme la Terre
+Q5312423 | Pirogue de Dufuna | pirogue de 8 000 ans trouvée au Nigeria
+Q2532833 | stèle n° 1 de La Mojarra | stèle du Mexique couverte d’une écriture ancienne
+Q838442 | polyèdre de Szilassi | solide à sept faces qui se touchent toutes
+Q2614323 | Bande sombre d’Alexandre | ciel plus sombre entre deux arcs-en-ciel
+Q1413349 | horloge vectorielle | met en ordre les événements entre plusieurs ordinateurs
+Q2004664 | loi du zéro un de Kolmogorov | certains événements sont soit certains, soit impossibles
+Q1103999 | Échappement coaxial | mécanisme de montre qui frotte très peu
+Q1170729 | préconscient | chez Freud, ce qui peut devenir conscient
+Q1469010 | dish drying cabinet | -
+Q901501 | effet Fano | résonance de forme dissymétrique
+Q1320722 | Halemaʻumaʻu | cratère du volcan Kīlauea, à Hawaï
+Q518428 | Cloche tamoule | cloche indienne trouvée en Nouvelle-Zélande
+Q1186808 | théorème de Lucas | calcule vite certains coefficients avec un nombre premier
+Q7524563 | Théorème de Sinkhorn | équilibre un tableau de nombres ligne par ligne et colonne par colonne
+Q284938 | paradoxe de D'Alembert | sans frottement, un fluide ne freinerait pas un objet
+Q7435555 | Scotchgard | -
+Q390016 | Animal-machine | idée de Descartes : les animaux seraient des machines
+Q13417140 | Gauchissement | torsion des ailes pour diriger les premiers avions
+Q22815202 | 1re édition de Magic : L'Assemblée | -
+Q811591 | Méthode des tableaux | méthode de démonstration automatique
+Q7560435 | Sommar | -
+Q2661283 | Pierre de Singapour | pierre gravée dont l’écriture n’est pas déchiffrée
+Q7059673 | Northrop Grumman Bat | -
+Q2961488 | chat d'Arnold | mélange d’une image qui finit par revenir à l’original
+Q1657279 | Thérapie du miroir | un miroir soulage la douleur d’un membre absent
+Q7974340 | Projection Waterman papillon | carte du monde en forme de papillon
+Q974490 | Non-recouvrement des magistères | idée de Stephen Jay Gould : science et religion ne parlent pas de la même chose
+Q18430596 | Théorème du trident | propriété des cercles d’un triangle
+Q4381742 | Masque à gaz de Zelinsky | premier masque à gaz efficace au charbon, 1915
+Q906907 | faisceau cohérent | outil de géométrie algébrique
+Q104868759 | SONiC | -
+Q48808817 | Tombe du guerrier au griffon | tombe grecque de l’âge du bronze, à Pylos
+Q591805 | enfumoir de ruche | appareil qui calme les abeilles avec de la fumée
+Q1614464 | théorème de Cauchy-Kowalevski | garantit une solution à certaines équations
+Q384549 | Générateur électrostatique de Kelvin | deux filets d’eau qui créent des étincelles
+Q2817293 | Ruban de Broselow | ruban qui donne la dose de médicament selon la taille de l’enfant
+Q643855 | Moteur à rotor bobiné | moteur électrique qui démarre en douceur
+Q7572598 | Miroir spatial | satellites géants imaginés pour refroidir la Terre
+Q4385634 | modèle Cox-Ingersoll-Ross | modèle de l’évolution des taux d’intérêt
+Q1476013 | plastic flamingo | -
+Q7847333 | TrueSkill | -
+Q1763277 | production désirante | -
+Q21169666 | Finish | -
+Q583147 | théorème de Sard | presque aucune valeur d’une fonction lisse n’est critique
+Q3908420 | Popples | -
+Q4830558 | axiome du déterminité | règle des ensembles fondée sur des jeux infinis
+Q1108687 | Théorème du facteur | lie les racines et les facteurs d’un polynôme
+Q531092 | hypothèse de Farrer | -
+Q1050230 | Principe du maximum | une fonction complexe est la plus grande sur son bord
+Q848950 | Satellites naturels de Hauméa | Hiʻiaka et Namaka, deux petites lunes glacées
+Q618740 | Disjoncteur à réenclenchement | rétablit seul le courant après une coupure
+Q4019520 | White Diamonds | -
+Q1097021 | théorème de Minkowski | toute forme symétrique assez grande contient un point entier
+Q9347524 | mythe slave de la création | -
+Q3622161 | Béhaviorisme radical | théorie de B. F. Skinner sur le comportement
+Q15940470 | théorème des trois carrés | quels nombres sont une somme de trois carrés
+Q1391812 | fantôme de Faddeev–Popov | particule fictive qui rend les calculs quantiques justes
+Q217647 | Libavcodec | -
+Q7089262 | Olympus XA | -
+Q17011747 | sexécologie | -
+Q4389449 | Harisen | -
+Q63020365 | micro-forêt | petite forêt dense plantée en ville
+Q1109683 | Dilemme de Collingridge | on ne voit les effets d’une technologie qu’une fois trop tard
+Q2338929 | lemme de Steinitz | règle de base sur la dimension d’un espace
+Q3333764 | métrique de Fubini-Study | façon de mesurer les distances entre états quantiques
+Q1935689 | lemme de classe monotone | outil de base de la théorie de la mesure
+Q1088166 | fusil photographique | appareil de Marey qui photographiait 12 images par seconde, 1882
+Q1416406 | base de données réseau | ancien modèle de base de données
+Q202926 | Vasconic substratum theory | -
+Q735732 | Raccord Storz | raccord rapide des tuyaux de pompiers
+Q1468211 | algorithme de Borůvka | relie tous les points d’un réseau au moindre coût
+Q20707880 | DNS Certification Authority Authorization | -
+Q6410042 | kimchi refrigerator | -
+Q2682761 | hypominéralisation molaires incisives | défaut de l’émail des premières molaires de l’enfant
+Q1688105 | maladie de Freiberg | maladie d’un os du pied
+Q3501413 | stèle de Baal au foudre | stèle du dieu de l’orage, trouvée à Ougarit
+Q4997555 | Théorie du faisceau | un objet ne serait que la somme de ses propriétés
+Q4442609 | Coke bottle styling | -
+Q17099544 | règle de Pascal | chaque nombre du triangle de Pascal est la somme des deux du dessus
+Q2796967 | Maison de Barents | abri où l’équipage de Barents passa l’hiver 1596
+Q1316958 | gerbe atmosphérique | pluie de particules créée par un rayon cosmique
+Q902606 | Équation de Johnson-Mehl-Avrami-Kolmogorov | vitesse à laquelle un solide change de structure
+Q11487461 | Poterie Yayoi | poterie du Japon ancien
+Q375489 | Forme de Chern-Simons | outil de géométrie devenu utile en physique
+Q277606 | nodule de Lisch | petites taches de l’iris qui signalent une maladie génétique
+Q28509 | algèbre vertex conforme | structure algébrique de la théorie des cordes
+Q1333681 | Divisions successives | méthode simple pour tester si un nombre est premier
+Q996437 | Polynôme HOMFLY | polynôme qui distingue les nœuds
+Q42235 | Aboutyou | chien de garde royal enterré comme un noble en Égypte
+Q440818 | Sphère d'Ewald | dessin qui prévoit la diffraction d’un cristal
+Q902872 | Briquet Döbereiner | premier briquet, à hydrogène et platine, 1823
+Q1134776 | théorème de Dilworth | découpe un ensemble ordonné en chaînes
+Q4467269 | Turing tarpit | -
+Q2166265 | Vélocipède à vapeur Roper | une des premières motos, à vapeur, vers 1867
+Q3424054 | Relation période-luminosité | loi d’Henrietta Leavitt qui mesure les distances des galaxies
+Q1001112 | Buddy memory allocation | façon de partager la mémoire d’un ordinateur
+Q3954162 | swivel chair | -
+Q2267175 | Théorème tangente-sécante | relie une tangente et une sécante d’un cercle
+Q6422626 | Knismésis et gargalésis | les deux sortes de chatouilles
+Q3215912 | Lacune d'Olson | extinction de masse il y a 273 millions d’années
+Q3640026 | Billroth II | opération qui retire une partie de l’estomac
+Q2110857 | principe de bivalence | une phrase est soit vraie, soit fausse
+Q42376996 | Roll Out Solar Array | panneau solaire de l’espace qui se déroule
+Q748233 | théorème de Sylvester-Gallai | des points non alignés ont toujours une droite qui en touche juste deux
+Q615297 | Equation de Starling | échanges d’eau entre le sang et les tissus
+Q1970917 | Tsukahara | saut de gymnastique
+Q1713773 | Amortisseur Stockbridge | petits haltères qui calment les lignes électriques
+Q18204908 | AIXI | modèle théorique d’une intelligence artificielle parfaite
+Q111633441 | Romanisation Yale | -
+Q11550994 | Edo kiriko | verre taillé japonais
+Q355423 | Carénage NACA | capot qui réduit la traînée d’un moteur d’avion
+Q3972841 | Stèle Raimondi | stèle sculptée du Pérou ancien
+Q5165492 | Lemme de l'Application Continue | outil de probabilités sur les limites
+Q1075109 | Jaune de chrome | pigment jaune utilisé par Van Gogh
+Q353202 | identité de Ward-Takahashi | égalité de la théorie quantique de la lumière
+Q3527252 | théorème des trois longueurs | des points posés à angle régulier ne laissent que trois écarts
+Q1469423 | Invariants de similitude | classe les matrices selon leur forme
+Q1737359 | Projection Kavrayskiy VII | carte du monde russe de 1939
+Q1140119 | théorème de Morera | reconnaît une fonction complexe dérivable par ses intégrales
+Q3858176 | Milü | 355/113, valeur chinoise très précise de π
+Q2937612 | Capsule de Vidie | capsule sans liquide des baromètres
+Q927892 | Économie morale | -
+Q893304 | Voyelle cardinale | voyelles de référence pour décrire toutes les langues
+Q2543426 | Satyre de Mazara del Vallo | satyre dansant de bronze repêché au large de la Sicile
+Q11787725 | idée surévaluée | idée fixe qui envahit la vie d’une personne
+Q751120 | théorème de Roth | limite la précision des fractions proches d’un nombre
+Q498144 | algorithme de Christofides | trajet du voyageur de commerce, au plus 50 % trop long
+Q2539852 | trompettes de Toutankhamon | plus vieilles trompettes encore jouables
+Q1204392 | Analyse LALR | méthode de lecture d’un langage informatique
+Q7782437 | Théorie des générations | idée que chaque génération partage une même vision
+Q65042800 | Loi de la racine cubique | taille d’un parlement selon la population
+Q878737 | Bit blit | copie rapide d’images dans la mémoire d’un ordinateur
+Q1476051 | Méthode de Halley | calcul rapide des racines d’une équation, par l’astronome Halley
+Q1150675 | preuve assistée par ordinateur | preuve qu’un ordinateur vérifie en partie
+Q18206266 | Théorème d'Euclide-Euler | donne la forme de tous les nombres parfaits pairs
+Q124340 | lumière fatiguée | ancienne théorie, fausse, qui expliquait l’expansion de l’Univers
+Q5795781 | Dôme de Gesell | salle à miroir sans tain pour observer des enfants
+Q1820708 | Pierre de lecture | loupe du Moyen Âge, ancêtre des lunettes
+Q2734114 | 2N3055 | transistor de puissance très répandu
+Q7251704 | Effet Proteus | notre avatar change notre comportement
+Q609612 | théorème de Knaster-Tarski | garantit qu’une fonction croissante a un point fixe
+Q23808145 | Mancha negra | mystérieuse tache noire des routes de Caracas
+Q2040587 | Langue d'Arnold | zones où deux oscillations se synchronisent
+Q5300062 | Apprentissage en double boucle | apprendre en remettant aussi en cause ses règles
+Q3148743 | illumination de Köhler | éclairage parfait d’un microscope
+Q2109761 | théorème d'uniformisation | toute surface complexe se ramène à trois modèles
+Q2474925 | lemme fondamental du calcul des variations | base des calculs qui cherchent le chemin le plus court
+Q856336 | Oscillateur de Pierce | circuit à quartz qui bat la mesure des appareils
+Q2709131 | théâtre optique | dessins animés d’Émile Reynaud, avant le cinéma
+Q508315 | Division de Cassini | grand vide entre les anneaux de Saturne
+Q2071773 | Méthode Rosen | -
+Q4926751 | blink | -
+Q98113986 | Télescope à lentille gravitationnelle solaire | projet : utiliser le Soleil comme une loupe géante
+Q3153674 | Intonarumori | machines à bruit du futuriste Luigi Russolo
+Q4445094 | Caractère subjectif de l’expérience | quel effet cela fait d’être une chauve-souris ?
+Q7669010 | T206 | -
+Q5121504 | théorème des empilements de cercles | tout réseau dessinable se représente par des cercles qui se touchent
+Q2962940 | cheval de Tchebychev | mécanisme qui trace une ligne presque droite
+Q172298 | décomposition primaire | généralise la décomposition en nombres premiers
+Q381371 | Aerobie | -
+Q5067368 | largeur arborescente | mesure si un réseau ressemble à un arbre
+Q542871 | Angarium | poste à cheval de la Perse antique
+Q61270797 | Brique silico-calcaire | brique de sable et de chaux
+Q733336 | lemme de Sperner | coloriage d’un triangle qui prouve un théorème de point fixe
+Q1972441 | psychoticisme | -
+Q3147957 | Idéal du Moi - Moi idéal | -
+Q3926180 | Q-ball | boule de matière hypothétique née après le Big Bang
+Q7226098 | Poly1305 | -
+Q5203328 | D-module | outil d’algèbre pour les équations différentielles
+Q1494346 | alternateur d'Alexanderson | machine qui a permis la première émission de radio parlée
+Q7224760 | Mitchourinisme | fausse biologie imposée en URSS
+Q2410467 | inégalité d'Azuma | borne sur les écarts d’un jeu de hasard
+Q1361031 | théorème de Frobenius | seuls les réels, les complexes et les quaternions permettent de diviser
+Q121097500 | Lésion de Morel-Lavallée | peau décollée sous un choc
+Q1584911 | Hachage coucou | rangement de données qui déplace les anciennes, comme le coucou
+Q1394557 | Vase flammé Jōmon | poterie japonaise de 5 000 ans en forme de flammes
+Q1030382 | nombre de Pisot-Vijayaraghavan | nombre dont les puissances approchent des entiers
+Q2069216 | Notation graphique de Penrose | calculs de tenseurs sous forme de dessins
+Q15926005 | Inscription de Yanran | inscription chinoise de l’an 89 retrouvée en Mongolie
+Q18208182 | interpersonal theory of suicide | -
+Q68925665 | agential realism | -
+Q2270424 | noyau sous-thalamique | petite zone du cerveau stimulée contre la maladie de Parkinson
+Q110971835 | Suisse secrets | -
+Q928813 | théorème de Menger | compte les chemins séparés entre deux points
+Q163261 | Réaction acrosomique | le spermatozoïde s’ouvre un passage dans l’ovule
+Q7692481 | Technological Pedagogical Content Knowledge | -
+Q11680524 | carbone acétylénique linéaire | chaîne d’atomes de carbone, plus solide que le diamant en théorie
+Q3819289 | syndrome d'Ulysse | stress extrême des personnes migrantes
+Q646477 | réseau de tri | circuit qui trie toujours dans le même ordre
+Q5456260 | Brassard des cinq étoiles | brocart chinois ancien trouvé au Xinjiang
+Q3890115 | notation de Conway des polyèdres | écriture courte qui décrit les polyèdres
+Q591818 | Effet Einstein-de Haas | aimanter un objet le fait tourner
+Q110726242 | data mesh | -
+Q4408070 | théorème de Finetti | donne un sens aux probabilités subjectives
+Q1144542 | MD4 | ancienne fonction de sécurité informatique
+Q2345824 | algorithme de Johnson | plus courts chemins entre tous les points d’un réseau
+Q1467124 | ensemble simplicial | espace construit avec des triangles abstraits
+Q2711120 | Lumière cendrée de Vénus | faible lueur vue sur la nuit de Vénus, jamais expliquée
+Q25221697 | Varvakeion Athena | copie romaine de la statue géante du Parthénon
+Q5262626 | catégorie dérivée | outil abstrait de l’algèbre moderne
+Q1548194 | Approximation de Kubelka-Munk | prévoit la couleur d’une peinture
+Q1789863 | théorème de Routh | rapport des aires dans un triangle découpé
+Q116518 | strophe spensérienne | -
+Q2346904 | critère d'Euler | dit si un nombre est un carré, modulo un nombre premier
+Q3484987 | Singularité BKL | naissance chaotique de l’Univers
+Q3363342 | paradoxe du coiffeur | le barbier rase ceux qui ne se rasent pas : se rase-t-il ?
+Q60768019 | rope worms | -
+Q4491919 | Théorème d’Isserlis | calcule des moyennes de produits de hasards normaux
+Q1812811 | lifeboat ethics | -
+Q14907212 | Crémaillère Abt | train de montagne à roues dentées
+Q2903467 | billard mathématique | une balle qui rebondit sans fin, pour étudier le chaos
+Q1547975 | théorème de Mermin–Wagner | pas d’aimant parfait à deux dimensions
+Q1516988 | algorithme de Hopcroft-Karp | algorithme qui forme le plus de paires possible
+Q54628934 | Bande d’Esmarch | bande élastique qui vide un membre de son sang avant une opération
+Q130395434 | Blindsight | implant de Neuralink qui veut rendre la vue
+Q2334103 | statue d'un prince parthe | grande statue de bronze iranienne
+Q947851 | ligne de partage des eaux | découpe une image comme un relief où monte l’eau
+Q907802 | Dolby Surround | son enregistré pour entourer le spectateur
+Q178483 | hypernoyau | noyau d’atome qui contient une particule étrange
+Q5763587 | Problème de Simon | problème où l’ordinateur quantique gagne largement
+Q1401274 | effet de désinformation | des informations reçues après coup modifient un souvenir
+Q512897 | théorème de Brooks | nombre de couleurs pour colorier un réseau
+Q17146653 | Calibration de Platt | transforme le score d’une IA en probabilité
+Q1936133 | min-max heap | -
+Q14915206 | Phonebloks | projet de téléphone en blocs à remplacer
+Q1513707 | psychothérapie positive | psychothérapie fondée sur les capacités de la personne
+Q2915613 | Bélier dans un fourré | statuettes d’or et de lapis-lazuli de Mésopotamie
+Q5420828 | expectancy violations theory | -
+Q3505496 | Thermomètre à alcool | thermomètre sans mercure
+Q1346677 | théorème de prolongement de Tietze | prolonge une fonction continue à tout un espace
+Q3268533 | Dot plot | graphique fait de points empilés
+Q473991 | friction de Coulomb | le frottement dépend du poids, pas de la surface

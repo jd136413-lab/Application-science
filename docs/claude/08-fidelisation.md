@@ -583,3 +583,17 @@ auraient laissé le robot « infos » presque vide : corrigé avant son passage.
   Quand la photo montre une personne ou un lieu, la carte l'écrit (« Son nom vient de : Niels Bohr »).
 - 22/12, 2h17 : « avec les reflets on ne voit quasiment plus les images » : dans `reflets.frag`, `milieu` réduit tous les
   effets au centre de la photo (film 13 à 55 %, vernis 40 %, paillettes 28 %) ; ils restent forts sur le cadre et les bords.
+
+## Grande vérification des jeux et des cartes (22/12, 2h34, demande de Maxime : « le maître mot est la cohérence »)
+
+- **Ton** : tout en « tu » (appli, site, traductions à la forme familière), sauf la page Confidentialité (texte légal, « vous »).
+- **Jeux** : les 200 questions du Juste Chiffre et les 732 de Ce jour-là relues en français (l'anglais : par comparaison
+  des réponses et sur un échantillon) ; 11 questions corrigées. Mots en vrac relu.
+- **Cartes** : robot « Vérifier les cartes » (`cartes_verifier.py`, `cartes_regles.py`, listes à la main dans
+  `.github/cartes/`). Il retire les intrus, corrige types, métiers, dates et auteurs, retire les mauvaises images, met les
+  noms au propre, puis remplace chaque carte retirée pour garder **exactement 1 000 000** de cartes et les raretés exactes.
+  Branche `verifier-cartes/…` : « essai » dans le nom = rien n'est publié.
+- **Listes fermées** : types (`TYPES_DECOUVERTES`, `TYPES_CIEL`) et métiers (`METIERS`). Ajouter un type ou un métier oblige à
+  le traduire dans `app/traductions/cartes_types.txt` (métiers au masculin : `accordMetier` fait le féminin).
+- **Écriture** : apostrophe « ’ » partout (`apostrophes()`), « n° » selon la langue, un seul mot « catégorie » (plus « album »),
+  XXIe siècle au lieu d'« Aujourd'hui », métiers sans répétition, longs mots jamais coupés sur les petites cartes.

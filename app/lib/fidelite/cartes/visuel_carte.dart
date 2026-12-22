@@ -505,7 +505,7 @@ class _AfficheState extends State<_Affiche> {
                 maxLines: widget.grande ? 3 : 2,
                 overflow: TextOverflow.ellipsis,
                 style: police(policeTitres,
-                    taille: widget.grande ? e * (c.nom(_langue).length > 26 ? .082 : .10) : math.max(9, e * .097),
+                    taille: _tailleNom(c.nom(_langue), e),
                     graisse: FontWeight.w800,
                     couleur: Colors.white,
                     hauteur: 1.06)
@@ -541,6 +541,14 @@ class _AfficheState extends State<_Affiche> {
         ),
       ]),
     );
+  }
+
+  /// Taille du nom : un mot très long (« Méthylphénidate ») rétrécit un peu au lieu d'être coupé en deux.
+  double _tailleNom(String nom, double e) {
+    final base = widget.grande ? e * (nom.length > 26 ? .082 : .10) : math.max(9.0, e * .097);
+    final mot = nom.split(RegExp(r'[\s\-]')).fold<int>(0, (m, x) => math.max(m, x.length));
+    final place = e * .87 / math.max(1, mot) / .62; // une lettre large ≈ 0,62 fois la taille
+    return place >= base ? base : math.max(base * .68, place);
   }
 
   /// Où le fondu devient plein, dans la zone qui commence à la même hauteur que lui.

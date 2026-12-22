@@ -21,7 +21,7 @@ Widget? dessinCarte(CarteCollection c, double largeur, Color couleur) {
     'matiere' || 'decouvertes' when Molecule.lire(c.molecule) != null =>
       CustomPaint(painter: PeintreMolecule(Molecule.lire(c.molecule)!, couleur), size: Size.infinite),
     'matiere' when (c.d['fo'] as String? ?? '').isNotEmpty => _Formule(c.d['fo'] as String, largeur, couleur),
-    'ciel' => CustomPaint(painter: PeintreCiel(genreCiel(c), graineDe(c.id), c.d['t'] as String? ?? ''), size: Size.infinite),
+    'ciel' => CustomPaint(painter: PeintreCiel(genreCiel(c), graineDe(c.id), '${c.d['t'] ?? ''} ${c.d['d'] ?? ''}'), size: Size.infinite),
     'savants' => _Initiales(c.nom('fr'), largeur, couleur),
     _ => null,
   };
@@ -271,7 +271,25 @@ enum GenreCiel { asteroide, comete, etoile, etoileDouble, planete, galaxie, grou
 
 /// Le genre de dessin, d'après le type et la description de la carte.
 GenreCiel genreCiel(CarteCollection c) {
+  final direct = switch (c.d['t']) {
+    'Astéroïde' || 'Objet transneptunien' => GenreCiel.asteroide,
+    'Comète' => GenreCiel.comete,
+    'Météorite' => GenreCiel.meteorite,
+    'Exoplanète' || 'Planète' || 'Planète naine' || 'Lune' => GenreCiel.planete,
+    'Galaxie' || 'Quasar' => GenreCiel.galaxie,
+    'Amas de galaxies' => GenreCiel.groupe,
+    'Amas d’étoiles' => GenreCiel.amas,
+    'Nébuleuse' || 'Supernova' || 'Nova' => GenreCiel.nebuleuse,
+    'Constellation' || 'Astérisme' => GenreCiel.asterisme,
+    'Satellite artificiel' || 'Sonde spatiale' || 'Télescope spatial' || 'Station spatiale' || 'Rover' => GenreCiel.satellite,
+    'Pulsar' || 'Naine brune' => GenreCiel.etoile,
+    _ => null,
+  };
+  if (direct != null) return direct;
   final t = '${c.d['t'] ?? ''} ${c.d['d'] ?? ''} ${c.d['de'] ?? ''}'.toLowerCase();
+  if (c.d['t'] == 'Étoile') {
+    return ['binaire', 'étoile double', 'binary star', 'double star', 'étoiles doubles'].any(t.contains) ? GenreCiel.etoileDouble : GenreCiel.etoile;
+  }
   bool a(List<String> mots) => mots.any(t.contains);
   if (a(['météorite', 'meteorite'])) return GenreCiel.meteorite;
   if (a(['famille des comètes', 'comète', 'comet'])) return GenreCiel.comete;

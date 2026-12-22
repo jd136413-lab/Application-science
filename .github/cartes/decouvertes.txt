@@ -1,0 +1,685 @@
+# Corrections à la main des cartes « Découvertes » les plus rares (vérification du 22/12/2026).
+# - nom ; nom ; …            cartes retirées (rien à voir avec une découverte scientifique ou technique)
+# nom | champ=valeur ; …     t = type, y = année (« y= » vide : pas d'année sûre), p = qui, fr = nom, d = description
+- MDMA ; football américain ; eugénisme ; pilates ; génocide ; hot-dog ; poulet tikka masala ; merdification ; ouija ; poupée russe ; Maneki-neko ; margarine ; deus ex machina ; surhomme ; directive Hannibal ; Kusanagi ; Untermensch ; gnome ; ondine ; licorne ; Festival international du film de Berlin ; Sybian ; salade Waldorf ; bâtonnet de crâbe ; Blåhaj ; nugget de poulet ; café frappé ; Sea-Monkeys ; minijupe ; Plan Morgenthau ; picross ; angostura ; Stracciatella ; credit default swap ; Transcendental Meditation technique ; Signal d'Appel au Secours ; Sealioning ; Waffle House Index ; Stanley Meyer ; Envie du pénis ; sexualité infantile en psychanalyse ; castration ; pulsion de mort ; Mewing ; Billiken ; cookie aux pépites de chocolat ; spiritualisme moderne anglo-saxon ; Paradise Papers ; Les Crados ; Pet Rock ; Walt Disney Studios Burbank ; propagande par le fait ; Ampelmännchen ; criminalité en col blanc ; chocolat ruby ; casque Brodie ; Capsule Sarco ; Amen break ; théorie critique ; hégémonie culturelle ; artillerie navale ; Pistis Sophia ; Titan ; Moog ; karaoké ; francophonie ; somatotype ; argument ontologique ; huile de tournesol ; brutalisme ; âgisme ; seuil de pauvreté ; communication non-violente ; théorie triangulaire de l’amour ; Système Familial Intérieur ; Four-sides model ; test du canard ; maté ; Éternel retour ; autrui ; doctrine du double effet ; Monomythe ; unité d'habitation ; seconde topique ; syndrome de Paris ; Mondegreen ; mondegreen ; eggcorn ; flow ; Fenêtre de Johari ; bicaméralité ; exercice de Kegel ; Zone de la mort de Yellowstone ; écoblanchiment ; Extreme programming ; Santiago ; journal ; risque d'information ; tautologie ; triade Macdonald ; Période axiale ; histoire de l'intelligence artificielle ; Titan (sous-marin) ; théorie des intelligences multiples ; vélocité ; tragédie des biens communs ; Carmina Burana ; dodécaphonisme ; sfumato ; Locus de contrôle ; cultures à haut et à bas contexte ; La théorie des dimensions culturelles de Hofstede ; comptabilité en partie double ; billet de banque
+cookie | fr=Cookie (Internet) ; t=Informatique ; y=1994
+ChatGPT | t=Informatique ; y=2022
+tableau périodique des éléments | t=Chimie ; y=1869
+wiki | t=Informatique ; y=1995 ; p=Ward Cunningham
+code QR | t=Invention ; y=1994 ; p=Masahiro Hara
+hypothèse de Riemann | t=Conjecture ; y=1859 ; p=Bernhard Riemann
+alphabet phonétique international | y=1888 ; p=Association phonétique internationale
+Internet | p=Vint Cerf et Bob Kahn ; y=1983
+indice de développement humain | t=Méthode ; y=1990 ; p=Mahbub ul Haq et Amartya Sen
+World Wide Web | t=Informatique ; p=Tim Berners-Lee ; y=1989
+Machu Picchu | t=Site archéologique ; y=1911
+ordinateur | y=1945 ; p=
+langues indo-européennes | y=1786
+syndrome d'immunodéficience acquise | y=1981
+Big Bang | t=Théorie ; y=1927
+code Morse | y=1838 ; p=Samuel Morse et Alfred Vail
+HTML | y=1991
+G (lettre) | fr=Lettre G
+espéranto | y=1887
+Sainte-Hélène | t=Île
+route de la soie | t=Lieu
+sclérose en plaques | t=Maladie ; y=1868
+E (nombre) | fr=Nombre e ; t=Mathématiques ; y=1683
+méthylphénidate | t=Médecine
+vitesse de la lumière dans le vide | y=1676 ; p=Ole Rømer
+lois du mouvement de Newton | y=1687
+îles Vierges des États-Unis | t=Île
+Tasmanie | t=Île ; y=1642
+grotte de Nutty Putty | en=Nutty Putty Cave
+courrier électronique | y=1971
+automobile | y=1886 ; p=Carl Benz
+Bluetooth | y=1994
+théorème de Pythagore | p=Pythagore
+machine d'Anticythère | t=Objet ancien
+îles Caïmans | p=Christophe Colomb
+paludisme | y=1880 ; p=Alphonse Laveran
+télévision | y=1927
+JavaScript Object Notation | fr=JSON ; t=Informatique
+ibuprofène | t=Médecine ; y=1961
+piano | t=Instrument de musique
+Néolithique | t=Période préhistorique ; y=1865 ; p=John Lubbock
+Rust (langage) | fr=Rust ; y=2010 ; p=Graydon Hoare
+théorie de la relativité | y=1905
+pénicilline | t=Médecine ; p=Alexander Fleming
+projection equal-earth | t=Carte
+fluoxétine | t=Médecine ; y=1972
+Silicon Valley | y=1971
+gravitation | t=Phénomène ; y=1687
+photographie | p=Nicéphore Niépce ; y=1827
+classification de Köppen | y=1884
+Événement de la Toungouska | t=Phénomène
+Enigma | t=Invention ; p=Arthur Scherbius
+civilisation mycénienne | t=Site archéologique ; y=1876
+Hypertext Transfer Protocol | fr=HTTP ; y=1991
+Olympus Mons | y=1971
+IPhone 2G | fr=Premier iPhone ; t=Invention ; y=2007
+cunéiforme | y=-3300
+avion | p=Orville et Wilbur Wright
+potentiel hydrogène | fr=pH (potentiel hydrogène) ; t=Unité de mesure ; y=1909 ; p=Søren Sørensen
+dernier théorème de Fermat | y=1637 ; p=Pierre de Fermat
+Persépolis | p= ; y=
+constante de Planck | y=1900
+indice de masse corporelle | y=1832
+groupe sanguin | t=Médecine ; y=1901
+degré Fahrenheit | y=1724
+boson de Higgs | p=ATLAS et CMS (CERN)
+électricité | y= ; p=
+projection de Mercator | t=Carte
+acier | y=
+transistor | p=John Bardeen, Walter Brattain et William Shockley
+logarithme | y=1614 ; p=John Napier
+relativité générale | y=1915
+pied d'éléphant | t=Lieu ; fr=Pied d'éléphant (Tchernobyl)
+série de Taylor | t=Mathématiques ; y=1715
+scorbut | y=1747 ; p=James Lind
+test de Turing | t=Expérience ; y=1950
+mème | t=Idée
+acide chlorhydrique | p= ; y=
+détroit de Magellan | y=1520
+pôle d'inaccessibilité | t=Lieu
+modèle transformeur | p=Ashish Vaswani et collègues de Google
+calcul infinitésimal | p=Isaac Newton et Leibniz ; y=1684
+Expérience de Milgram | y=1963
+singularité technologique | t=Idée ; y=1993
+émoji | t=Informatique
+vitamine B12 | y=1948
+téléphone | p=Alexander Graham Bell
+conjecture de Poincaré | y=1904
+condensateur | y=1745
+chaîne de blocs | t=Informatique ; y=2008
+signal Wow! | t=Astronomie ; p=Jerry Ehman
+disque compact | y=1982 ; p=Philips et Sony
+napalm | t=Chimie ; y=1942
+expression rationnelle | t=Informatique
+technique Pomodoro | t=Méthode
+cigarette électronique | t=Invention ; p=Herbert Gilbert
+rayon X | t=Phénomène ; y=1895
+acier inoxydable | y=1913
+Perséides | y=36
+méthode de Monte-Carlo | y=1949 ; p=Stanislaw Ulam et John von Neumann
+photon | y=1905 ; p=Albert Einstein
+Modèle Kübler-Ross | t=Théorie ; y=1969 ; d=étapes émotionnelles traversées face à une mort prochaine ou à un deuil
+équivalence masse-énergie | t=Loi ou principe
+principe d'incertitude | t=Loi ou principe
+mot-balise | fr=Hashtag (mot-dièse) ; y=2007
+laser | t=Invention ; p=Theodore Maiman
+Network Time Protocol | y=1985
+thalidomide | t=Médecine ; y=1954
+diode électroluminescente | fr=LED (diode électroluminescente) ; t=Invention ; y=1907
+grotte de Lascaux | t=Grotte ; y=1940
+saxophone | t=Instrument de musique ; y=1846
+tablette de plainte à Ea-nasir | t=Objet ancien ; y=
+Permien | t=Période géologique ; p=Roderick Murchison
+syndrome de Turner | y=1938 ; d=anomalie chromosomique : une fille naît avec un seul chromosome X
+rayonnement électromagnétique | t=Phénomène
+relativité restreinte | t=Théorie
+théorèmes d'incomplétude de Gödel | y=1931 ; p=Kurt Gödel
+Lucy | t=Fossile ; p=Donald Johanson, Yves Coppens et Maurice Taieb
+pulsar | p=Jocelyn Bell et Antony Hewish
+radar | y=1904
+ballon dirigeable | p=Henri Giffard
+machine de Turing | t=Informatique ; y=1936
+locomotive à vapeur | t=Invention ; y=1804 ; p=Richard Trevithick
+maladie de Kawasaki | y=1967
+fonction gamma | y=1729
+conjecture de Syracuse | y=1937
+thérémine | t=Instrument de musique ; y=1920 ; p=Léon Theremin
+Pegasus | y=2016
+Zeppelin | t=Invention ; p=Ferdinand von Zeppelin
+circuit intégré | p=Jack Kilby
+force de Coriolis | t=Phénomène
+daguerréotype | t=Invention
+conjecture jacobienne | y=1939 ; d=conjecture de géométrie algébrique sur les applications polynomiales
+disque dur | p=IBM
+théorème de Bayes | p=Thomas Bayes
+gogol | y=1938
+satellite artificiel | t=Invention
+Doggerland | t=Lieu
+vélo | y=1817
+moteur à combustion interne | y=1876
+effet Vavilov-Tcherenkov | y=1934 ; p=Pavel Tcherenkov et Sergueï Vavilov
+ordinateur personnel | y=1973
+papier | t=Invention ; y=105
+radiodiffusion | t=Invention ; y=1906 ; p=Reginald Fessenden
+chambre chinoise | t=Expérience
+loi universelle de la gravitation | y=1687 ; p=Isaac Newton
+polypropylène | y=1951
+zéro absolu | t=Unité de mesure ; y=1848 ; p=William Thomson (Lord Kelvin)
+effet Doppler | p=Christian Doppler
+fond diffus cosmologique | p=Arno Penzias et Robert Wilson
+cage de Faraday | t=Invention ; y=1836
+loi de Coulomb | y=1785
+infrarouge | t=Phénomène ; y=1800
+lithographie | p=Aloys Senefelder
+lidar | p=Hughes Aircraft Company
+cassette audio | t=Invention ; y=1963
+bactériophage | t=Biologie ; y=1917
+presse typographique | y=1450
+cybernétique | y=1948
+UTF-8 | t=Informatique ; p=Ken Thompson et Rob Pike
+disque phonographique | t=Invention
+suite des protocoles Internet | p=Vint Cerf et Bob Kahn ; y=1974
+ukulélé | t=Instrument de musique
+quaternion | t=Mathématiques
+pression sanguine | t=Médecine ; y=1905 ; p=Nikolaï Korotkov
+moteur Wankel | y=1957
+Quaternaire | t=Période géologique ; p=Jules Desnoyers
+diode | y=1874 ; p=Ferdinand Braun
+Borobudur | y=1814
+réfrigérateur | y=1913
+four à micro-ondes | p=Percy Spencer
+césium 137 | t=Chimie ; y=1941
+diagramme de Gantt | t=Méthode ; y=1910
+clarinette | t=Instrument de musique ; y=1700 ; p=Johann Christoph Denner
+La Passion–Clipperton | fr=Île Clipperton
+Mohenjo-daro | y=1922
+apprentissage profond | t=Informatique ; p=
+WD-40 | t=Chimie ; y=1953
+hormone | t=Biologie ; p=William Bayliss et Ernest Starling
+atoll | t=Île
+trompette | t=Instrument de musique ; p= ; y=
+ceinture de Van Allen | p=James Van Allen
+Transistor à effet de champ à grille métal-oxyde | fr=Transistor MOSFET ; t=Invention ; y=1959
+Point Nemo | t=Lieu
+souris | fr=Souris d'ordinateur ; y=1968
+moteur électrique | p=Moritz von Jacobi
+linéaire B | y=1952 ; p=Michael Ventris
+biais cognitif | t=Phénomène ; y=1972
+guitare électrique | t=Instrument de musique ; y=1931
+érythrocyte | fr=Globule rouge
+île de Géorgie du Sud | p=Anthony de la Roché
+constante d’Avogadro | y=1865
+cellulose | y=1838
+graphène | t=Chimie ; p=Andre Geim et Konstantin Novoselov
+béribéri | p=Jacobus Bontius
+syndrome de Kessler | t=Théorie
+datation par le carbone 14 | t=Méthode ; y=1949
+pile électrique | t=Invention
+synthétiseur | t=Instrument de musique ; y=1964
+HeLa | fr=Cellules HeLa ; t=Biologie ; y=1951
+tube cathodique | y=1897
+horloge atomique | p=Louis Essen
+crayon | y=1795
+théorie des ensembles | t=Mathématiques ; y=1874
+machine à écrire | y=1868 ; p=Christopher Latham Sholes
+bibliothèque de Nag Hammadi | t=Objet ancien
+nombre de Reynolds | y=1883 ; p=Osborne Reynolds
+Mouvement brownien | t=Phénomène
+sextant | y=1757
+formule du binôme de Newton | t=Théorème
+théorie des graphes | y=1736
+maladie de Kaposi | y=1872
+pasteurisation | t=Méthode
+tube électronique | t=Invention ; p=John Ambrose Fleming
+eau gazeuse | t=Invention ; p=Joseph Priestley
+sélection naturelle | y=1859
+Pando | t=Biologie ; y=1976 ; p=Burton Barnes
+smiley | t=Idée ; y=1963
+Cerveau de Boltzmann | t=Expérience
+deutérium | t=Chimie
+effet bouba/kiki | t=Phénomène
+indice h | t=Méthode ; y=2005
+lunettes de vue | t=Invention ; y=1286
+régression linéaire | y=1805 ; p=Adrien-Marie Legendre
+inégalité de Cauchy-Schwarz | y=1821 ; p=Augustin Louis Cauchy
+Clustered Regularly Interspaced Short Palindromic Repeats | fr=CRISPR ; t=Biologie ; d=séquences d'ADN répétées des bactéries, à l'origine des « ciseaux génétiques »
+règle de L'Hôpital | y=1696
+microscope | y=1590 ; p=Zacharias Janssen
+gyroscope | t=Invention
+feu de circulation | y=1868
+piézoélectricité | y=1880 ; p=Pierre et Jacques Curie
+loi de Student | t=Mathématiques ; y=1908
+distillation | t=Chimie ; p=
+linéaire A | y=1900
+méthode des moindres carrés | y=1805
+Technicolor | y=1916
+Grand Autel de Pergame | y=1878
+Évangile de Judas | t=Objet ancien
+ensemencement des nuages | y=1946
+polyméthacrylate de méthyle | fr=Plexiglas (polyméthacrylate de méthyle)
+tokamak | y=1951 ; p=Andreï Sakharov et Igor Tamm
+transformée de Fourier rapide | y=1965 ; p=James Cooley et John Tukey
+nylon | p=Wallace Carothers
+stylo à bille | t=Invention ; p=John Loud
+Grande Tache rouge | p=Samuel Heinrich Schwabe
+Kevlar | p=Stephanie Kwolek
+Lignes de Blaschko | t=Biologie
+expérience de la goutte de poix | t=Expérience ; y=1927
+Endianness | fr=Boutisme (endianness)
+test de Student | t=Mathématiques ; y=1908 ; p=William Gosset
+géocentrisme | t=Théorie
+consommation maximale d'oxygène | fr=VO2 max (consommation maximale d'oxygène) ; t=Biologie ; d=quantité maximale d'oxygène que le corps peut utiliser pendant un effort
+signe égal | t=Mathématiques
+radioactivité | y=1896
+52 hertz | fr=Baleine 52 hertz ; t=Biologie
+réseau neuronal convolutif | t=Informatique ; y=1980
+diagramme de causes et effets | fr=Diagramme d'Ishikawa ; t=Méthode
+principe anthropique | y=1973
+Tours de Hanoï | y=1883
+grotte d'Altamira | y=1879 ; p=Marcelino Sanz de Sautuola
+Chữ Quốc ngữ | y=1651 ; p=Alexandre de Rhodes
+Serial ATA | t=Informatique ; y=2000
+télescope | y=1608
+Cylindre de Cyrus | t=Objet ancien
+accélération | t=Phénomène ; p= ; y=
+Paliers d'acquisition | fr=Stades de développement de Piaget ; t=Théorie ; d=théorie de Jean Piaget sur les étapes de l'intelligence chez l'enfant
+générateur électrique | y=1831 ; p=Michael Faraday
+clé USB | y=1999
+onde gravitationnelle | p=LIGO et Virgo
+moteur asynchrone | y=1888 ; p=Nikola Tesla
+câble coaxial | t=Invention ; y=1880
+nitrocellulose | y=1846
+électrolyse | t=Chimie ; y=1800 ; p=William Nicholson et Anthony Carlisle
+phonème | t=Écriture ou langue
+field-programmable gate array | fr=FPGA (circuit logique programmable) ; t=Invention ; y=1985
+holographie | p=Dennis Gabor
+premier principe de la thermodynamique | y=1842 ; p=Julius von Mayer
+Cuisine sous vide | t=Méthode
+turboréacteur | t=Invention ; y=1930 ; p=Frank Whittle
+tri rapide | p=Tony Hoare ; y=1961
+gogolplex | y=1938
+régression logistique | t=Mathématiques ; y=1944
+conjecture abc | p=Joseph Oesterlé et David Masser
+sonar | y=1915
+empreinte digitale | t=Biologie
+équation de Dirac | y=1928
+transformation de Lorentz | y=1904
+algorithme A* | y=1968 ; p=Peter Hart, Nils Nilsson et Bertram Raphael
+thermite | y=1893
+théorème des quatre couleurs | y=1976 ; p=Kenneth Appel et Wolfgang Haken
+pile à combustible | t=Invention ; y=1839 ; p=William Grove
+conteneur | t=Invention ; y=1956 ; p=Malcom McLean
+paradoxe de Russell | p=Bertrand Russell
+régression | t=Mathématiques
+orgue Hammond | t=Instrument de musique ; y=1934
+microprocesseur | p=Intel
+chaîne alimentaire | t=Biologie ; d=suite d'êtres vivants où chacun mange le précédent
+guichet automatique bancaire | y=1967 ; p=John Shepherd-Barron
+carte perforée | t=Informatique ; y=1725 ; p=Basile Bouchon
+moteur à quatre temps | p=Nicolaus Otto
+méthodes de Runge-Kutta | t=Méthode ; y=1901 ; p=Carl Runge et Martin Kutta
+kaléidoscope | t=Invention
+Crater Lake | t=Lieu ; p=
+interface graphique | p=Xerox PARC
+apophénie | t=Phénomène
+théorème de Bell | y=1964 ; p=John Stewart Bell
+lambda-calcul | t=Informatique ; y=1936
+boîte à moustaches | t=Mathématiques ; p=John Tukey
+trisomie 18 | y=1960 ; d=maladie génétique due à un chromosome 18 en trop
+appareil de Golgi | y=1898
+raisonnement déductif | t=Méthode ; p=
+enfants de Llullaillaco | t=Fossile ; d=momies incas découvertes en 1999 près du sommet du volcan Llullaillaco
+compteur Geiger | y=1928 ; p=Hans Geiger et Walther Müller
+constante MRB | d=constante mathématique décrite par Marvin Ray Burns
+Sanxingdui | t=Site archéologique
+bobine Tesla | t=Invention
+lois de De Morgan | y=1847 ; p=Auguste De Morgan
+Échelle de Fujita | y=1971 ; p=Tetsuya Fujita
+dual-clutch transmission | fr=Boîte de vitesses à double embrayage ; t=Invention ; y=1939 ; d=boîte de vitesses qui change de rapport sans couper la puissance
+distance de Levenshtein | y=1965
+lentille de Fresnel | y=1822
+somme | t=Mathématiques ; p= ; y=
+acier Corten | y=1933
+Blood Falls | t=Lieu
+courant-jet | t=Phénomène ; y=1926
+principe d'exclusion de Pauli | t=Loi ou principe ; y=1925
+Buste de la reine Néfertiti | p=Ludwig Borchardt
+peroxyde d'acétone | y=1895
+turbine à vapeur | p=Charles Parsons
+Contrôle de redondance cyclique | t=Informatique ; y=1961
+thermomètre | y=1592 ; p=Galilée
+éthologie | t=Biologie
+civilisation de Hallstatt | y=1846 ; p=Johann Georg Ramsauer
+horloge à quartz | p=Warren Marrison
+Segway PT | y=2001
+hydroponie | t=Méthode ; p= ; y=
+constante de structure fine | y=1916
+batterie au plomb | p=Gaston Planté
+échelle de Likert | d=échelle de réponse des questionnaires (de « pas du tout d'accord » à « tout à fait d'accord »)
+loi de Zipf | t=Mathématiques ; y=1935
+théorème de Noether | y=1918
+gouffre Veryovkina | y=1968
+modèle entité-association | t=Informatique ; y=1976
+Matrices progressives de Raven | t=Médecine ; d=test de raisonnement à base de figures, sans mots
+théorème d'échantillonnage | d=théorème qui dit à quel rythme mesurer un signal pour ne rien perdre
+grande roue | t=Invention ; p=George Ferris
+paradoxe de l'œuf et de la poule | y=
+oscilloscope | y=1897 ; p=Ferdinand Braun
+tronçonneuse | t=Invention ; y=1926 ; p=Andreas Stihl
+version étendue du tableau périodique des éléments | fr=Tableau périodique étendu ; t=Chimie ; y=1969 ; p=Glenn Seaborg
+stéthoscope | t=Invention ; y=1816
+vaccin antivariolique | y=1796
+cellule photovoltaïque | y=1954 ; p=Bell Labs
+vaccin contre la poliomyélite | y=1955
+bleu outremer | y=1826
+Web 2.0 | y=2004
+triangle de Sierpiński | p=Wacław Sierpiński
+règle de la chaîne | t=Théorème
+copyleft | t=Idée ; p=Richard Stallman
+grue | y= ; p=
+axiome du choix | t=Théorème
+effet Flynn | t=Phénomène ; p=James Flynn ; d=hausse des résultats aux tests d'intelligence au cours du XXe siècle
+conjecture de Hodge | y=1950 ; p=William Hodge ; d=l'un des sept problèmes du millénaire, en géométrie algébrique
+méthode des éléments finis | t=Méthode ; y=1943 ; p=Richard Courant
+I2C | t=Informatique ; p=Philips ; d=liaison série reliant les puces d'un appareil électronique
+préservatif féminin | t=Invention
+indicatrice d'Euler | y=1763
+maladie de Wilson | y=1912 ; p=Samuel Alexander Kinnier Wilson ; d=maladie héréditaire où le cuivre s'accumule dans le corps
+harmonium | t=Instrument de musique ; y=1842 ; p=Alexandre Debain
+béton armé | t=Invention ; y=1867
+dispositif intra-utérin | fr=Stérilet (dispositif intra-utérin) ; t=Invention
+pilule combinée | fr=Pilule contraceptive ; y=1960 ; p=Gregory Pincus
+île d'Ellesmere | y=1616 ; p=William Baffin
+méthode de Heimlich | y=1974 ; p=Henry Heimlich
+espace de Minkowski | t=Mathématiques
+génome mitochondrial | fr=ADN mitochondrial
+Sue | fr=Sue (tyrannosaure) ; t=Fossile
+complementary metal oxide semi-conductor | fr=CMOS ; y=1963
+masque jetable | y=1917
+cathéter | p= ; y=
+conception pilotée par le domaine | p=Eric Evans ; y=2003
+grotte Sơn Đông | y=1990 ; p=Hồ Khanh
+Super 8 | t=Invention ; y=1965 ; p=Kodak
+maladie de Carré | y=1905
+perceptron | y=1957
+kwashiorkor | y=1933
+Découverte du corps de Richard III | t=Site archéologique ; y=2012
+verre borosilicate | t=Chimie ; y=1887
+masque d'Agamemnon | t=Objet ancien
+Hyperloop | t=Invention ; y=2013
+hexagone de Saturne | p=Voyager
+fibre de carbone | p=Roger Bacon
+paradoxe de Banach-Tarski | p=Stefan Banach et Alfred Tarski
+machine analytique | y=1837
+cyanotypie | t=Invention ; y=1842 ; p=John Herschel
+coloration de Gram | t=Médecine ; y=1884
+implant cochléaire | t=Médecine ; y=1961
+raisonnement par récurrence | t=Mathématiques ; p=Blaise Pascal ; y=1654
+Romanisation McCune-Reischauer | y=1937
+théorème des nombres premiers | y=1896 ; p=Jacques Hadamard et Charles-Jean de La Vallée Poussin
+méthode Trachtenberg | t=Méthode
+magnétron | t=Invention ; y=1940 ; p=John Randall et Harry Boot
+lamarckisme | t=Théorie ; y=1809
+optogénétique | y=2005 ; p=Karl Deisseroth
+Tourbillon | y=1801 ; p=Abraham-Louis Breguet
+règle 68-95-99.7 | t=Mathématiques
+haut-parleur | y=1925 ; p=Chester Rice et Edward Kellogg
+formule de Stirling | y=1730 ; p=James Stirling
+cyanoacrylate | fr=Cyanoacrylate (colle forte) ; y=1942
+empreinte Torx | t=Invention ; y=1967
+algorithme minimax | y=1928 ; p=John von Neumann
+point exclarrogatif | t=Écriture ou langue
+fermeture autoagrippante | fr=Velcro (fermeture autoagrippante) ; t=Invention ; d=fermeture à crochets et boucles, inspirée des fruits de la bardane
+arbre de Merkle | y=1979
+équation d'onde | y=1746
+chlorofluorocarbure | fr=CFC (chlorofluorocarbure) ; d=gaz longtemps utilisé dans les frigos et les aérosols, qui détruit la couche d'ozone
+carcasse de baleine | t=Biologie
+puzzle | t=Invention
+thyristor | p=Bell Labs
+règle de Cramer | t=Théorème ; y=1750 ; p=Gabriel Cramer
+tube de Pitot | t=Invention ; y=1732
+noyau intérieur | fr=Graine de la Terre (noyau interne) ; t=Géologie
+machine à vecteurs de support | t=Algorithme ; y=1963 ; p=Vladimir Vapnik et Alexeï Tchervonenkis
+Aimant au néodyme | t=Invention ; p=Masato Sagawa
+conservation de la masse | t=Loi ou principe ; y=1789
+microplastique | t=Chimie ; y=2004
+microscope électronique à balayage | y=1937
+Métier Jacquard | t=Invention ; y=1804
+embrayage | p= ; y=
+Nombre RSA | y=1991
+télégraphe électrique | p=Francis Ronalds ; d=premier système pour envoyer du texte par des fils électriques
+racine carrée inverse rapide | t=Algorithme ; p= ; d=calcul astucieux rendu célèbre par le jeu Quake III
+Camouflage Dazzle | y=1917
+La Chose | fr=La Chose (micro espion) ; y=1945
+Courbe de l'oubli | t=Phénomène
+test du miroir | t=Expérience ; p=Gordon Gallup
+rhinite allergique | fr=Rhume des foins (rhinite allergique) ; t=Maladie ; y=1819
+diapason | y=1711
+Macintosh 128K | t=Invention ; y=1984 ; p=Apple
+assistance gravitationnelle | t=Méthode ; y=1925
+CD-ROM | y=1985 ; p=Philips et Sony
+tunnelier | y=1825 ; p=Marc Isambard Brunel
+microscope électronique | p=Ernst Ruska et Max Knoll
+NE555 | t=Invention ; y=1971
+équation de la chaleur | d=équation décrivant comment la chaleur se répand
+égreneuse en coton | fr=Égreneuse à coton ; t=Invention
+lampe à lave | y=1963
+filtre de Bloom | y=1970
+maladie de Tay-Sachs | y=1881 ; p=Warren Tay et Bernard Sachs
+conjecture de Birch et Swinnerton-Dyer | y=1965 ; p=Bryan Birch et Peter Swinnerton-Dyer ; d=l'un des sept problèmes du millénaire
+Abaque de Smith | p=Phillip Smith ; d=graphique d'aide au calcul des lignes de transmission radio
+théorie cellulaire | t=Biologie ; y=1839 ; p=Matthias Schleiden et Theodor Schwann
+pion | y=1947 ; p=César Lattes, Giuseppe Occhialini et Cecil Powell
+Système des trois âges | t=Méthode ; y=1836 ; d=découpage de la préhistoire en âges de la pierre, du bronze et du fer
+principe des tiroirs | t=Théorème
+Problème de Bâle | t=Mathématiques ; d=somme des inverses des carrés, trouvée par Euler en 1735 : π²/6
+Théorie microbienne | y=1861 ; p=Louis Pasteur ; d=théorie selon laquelle des microbes causent les maladies infectieuses
+Test de Léger | y=1982 ; t=Expérience ; d=course navette à vitesse croissante pour mesurer l'endurance
+Harappa | y=1921
+réseau de neurones récurrents | t=Informatique
+transistor à effet de champ | y=1925
+balance | p= ; y=
+forêt d'arbres décisionnels | y=2001
+grotte des Cristaux | y=2000
+géométrie hyperbolique | y=1829 ; p=Nikolaï Lobatchevski
+lysosome | y=1955
+test du marshmallow | y=1972
+table de Karnaugh | t=Informatique ; y=1953 ; d=méthode graphique pour simplifier les calculs logiques
+test de Mann-Whitney | t=Mathématiques ; y=1947
+bateau à vapeur | p=Claude de Jouffroy d'Abbans
+loupe | y= ; p=
+projection de Robinson | t=Carte ; y=1963 ; d=carte du monde équilibrée entre surfaces et formes
+escalier mécanique | t=Invention ; y=1892
+potentiomètre | t=Invention ; y=1841 ; p=Johann Christian Poggendorff
+dispositif à transfert de charge | fr=Capteur CCD ; p=Willard Boyle et George Smith
+télégraphe | y=1832
+procédé Fischer-Tropsch | p=Franz Fischer et Hans Tropsch
+International Klein Blue | y=1960
+Georges le solitaire | t=Biologie ; y=1971
+carte à puce | y=1974
+catalyse | t=Chimie ; y=1835
+instrument à clavier | p= ; y=
+bootstrap | t=Mathématiques ; y=1979
+The purpose of a system is what it does | fr=« Le but d'un système est ce qu'il fait » ; t=Idée
+arbre B | p=Rudolf Bayer et Edward McCreight
+électrodynamique quantique | t=Théorie ; y=1927
+réseaux antagonistes génératifs | t=Informatique
+flocon de Koch | t=Mathématiques
+transit de Vénus | y=1639
+Solution de lugol | t=Médecine ; y=1829 ; p=Jean Lugol
+onde stationnaire | t=Phénomène
+constante cosmologique | y=1917
+pic pétrolier | t=Théorie ; y=1956
+algorithme de parcours en largeur | y=1959 ; p=Edward Moore
+génération spontanée | p= ; y=
+théorème de Kruskal | y=1960 ; p=Joseph Kruskal ; d=théorème sur les arbres, en mathématiques
+générateur de Van de Graaff | t=Invention ; y=1929 ; d=machine électrostatique produisant de très hautes tensions
+locomotive électrique | y=1837
+structure sous-marine de Yonaguni | t=Lieu
+aquarium | t=Invention ; y=1832
+kinétoscope | t=Invention
+test de Kolmogorov-Smirnov | t=Mathématiques ; d=test statistique comparant deux répartitions
+superfluide | y=1937 ; p=Piotr Kapitsa
+Code de Reed-Solomon | t=Informatique ; y=1960
+antenne Yagi | p=Shintaro Uda et Hidetsugu Yagi
+Test d'Ishihara | y=1917
+télécommande | y=1955
+Théorie du développement moral de Kohlberg | d=théorie des étapes du jugement moral
+pascaline | t=Invention ; y=1642
+sphère cornue d'Alexander | y=1924 ; d=surface surprenante, équivalente à une sphère
+Pierre du Soleil | y=1790 ; p=
+nombre de Catalan | y= 
+Bombe électromécanique | t=Invention ; y=1940
+bosons W et Z | p=CERN
+algèbre de Lie | p=Sophus Lie
+vaccin à ARN | p=Katalin Karikó et Drew Weissman ; y=2005
+Pepper's ghost | t=Invention ; y=1862 ; p=John Henry Pepper
+Convertisseur de couple | t=Invention
+nombre de Bernoulli | y=1713
+douche | t=Invention
+amylase | y=1833
+trilemme de Münchhausen | t=Paradoxe ; p=
+décohérence quantique | t=Phénomène
+hypothèse du continu | t=Conjecture ; y=1878
+Porcelaine de Saxe | y=1708 ; p=Ehrenfried Walther von Tschirnhaus et Johann Friedrich Böttger
+Rhodes | fr=Piano Rhodes ; t=Instrument de musique
+Hang | t=Instrument de musique ; p=Felix Rohner et Sabina Schärer
+Shebang | t=Informatique
+Pôle Nord magnétique | t=Lieu
+algorithme de jour du Jugement dernier | y=1973 ; d=méthode pour trouver de tête le jour de la semaine d'une date
+aire de Broca | t=Biologie ; y=1861
+long short-term memory | fr=LSTM (réseau de neurones à mémoire) ; y=1997
+cellule souche pluripotente induite | y=2006 ; d=cellule adulte reprogrammée pour redevenir comme une cellule d'embryon
+théorème CAP | t=Informatique ; y=2000 ; d=un système réparti ne peut garantir à la fois cohérence, disponibilité et résistance aux coupures
+mécanisme de Brout-Englert-Higgs-Hagen-Guralnik-Kibble | fr=Mécanisme de Higgs ; y=1964 ; p=Robert Brout, François Englert et Peter Higgs
+Schémathérapie | d=forme de psychothérapie
+Bronzes de Riace | t=Objet ancien
+MTProto | d=protocole de messagerie de Telegram
+bruit de Perlin | y=1983 ; d=texture aléatoire utilisée dans les images de synthèse
+îlot de stabilité | t=Théorie
+ondes de matière | t=Phénomène ; y=1924
+théorie des perspectives | y=1979 ; p=Daniel Kahneman et Amos Tversky
+thermistance | y=1930 ; p=Samuel Ruben ; d=composant dont la résistance change avec la température
+jour julien | y=1583
+cellule galvanique | t=Invention
+Palette de Narmer | p=James Quibell
+mise en conserve | p=Nicolas Appert
+microscope optique | y=1590
+argument | t=Idée
+diagramme d'Euler | y=1768 ; d=dessin où des cercles représentent des ensembles
+similarité cosinus | t=Mathématiques
+cerveau dans une cuve | t=Expérience ; p=Hilary Putnam ; y=1981
+effet Zeeman | d=division des raies de lumière d'un atome par un champ magnétique
+théorème de Thévenin | y=1883 ; p=Léon Charles Thévenin ; d=tout circuit électrique simple se remplace par une pile et une résistance
+Projection de Fuller | t=Carte ; d=carte du monde dépliée à partir d'un icosaèdre
+score d'Apgar | y=1952
+Post-it | y=1968 ; p=Spencer Silver et Arthur Fry
+plateforme de glace de Ross | t=Lieu ; y=1841
+AltaVista | t=Informatique ; y=1995
+règle de Leibniz pour les intégrales | d=règle pour dériver sous le signe intégral
+triangle de Penrose | y=1934 ; p=Oscar Reutersvärd
+fil de fer barbelé | t=Invention ; y=1874 ; d=clôture en fil d'acier à pointes
+effet Tyndall | t=Phénomène ; d=diffusion de la lumière par des particules fines, comme dans le brouillard
+syllabaire cherokee | y=1821
+SHA-1 | t=Informatique ; y=1995 ; p=NSA ; d=fonction de hachage cryptographique, aujourd'hui dépassée
+bec Bunsen | y=1855 ; p=Robert Bunsen ; d=brûleur à gaz des laboratoires
+Session Initiation Protocol | y=1999
+pile voltaïque | p=Alessandro Volta
+effet Djanibekov | t=Phénomène
+paradoxe d'Olbers | y=1823 ; p=Heinrich Olbers
+CubeSat | t=Invention ; y=1999 ; p=Jordi Puig-Suari et Bob Twiggs
+bibliothèque d'Assurbanipal | t=Objet ancien ; p=Austen Henry Layard et Hormuzd Rassam
+pavage de Penrose | d=pavage du plan qui ne se répète jamais
+maladie de Hirschsprung | p=Harald Hirschsprung
+piano-forte | t=Instrument de musique ; y=1700
+anesthésique | y=1846 ; p=William Morton ; d=produit qui supprime la douleur pendant une opération
+TensorFlow | y=2015 ; p=Google
+quartz | fr=Quartz (électronique)
+Zone proximale de développement | d=écart entre ce qu'un élève sait faire seul et avec de l'aide
+turbine Francis | t=Invention
+machine différentielle | t=Invention ; y=1822
+alphabet Gaj | y=1830
+photographie couleur | y=1861 ; p=James Clerk Maxwell
+réacteur nucléaire naturel | fr=Réacteur nucléaire naturel d'Oklo ; p=Francis Perrin
+loi du déplacement de Wien | y=1893 ; d=plus un corps est chaud, plus sa lumière tire vers le bleu
+Réflexe de Moro | t=Biologie ; y=1918 ; d=réflexe du nouveau-né surpris, qui écarte les bras
+température de Curie | t=Phénomène ; y=1895 ; p=Pierre Curie
+îles Shetland du Sud | y=1819
+four à arc électrique | p=Paul Héroult
+gramophone | y=1887 ; p=Emile Berliner
+taxon Lazare | t=Biologie
+surfaceuse | y=1949
+budésonide | t=Médecine
+Équation de Darcy-Weisbach | t=Loi ou principe ; p=Henry Darcy et Julius Weisbach
+Magdalénien | t=Période préhistorique ; p=Gabriel de Mortillet
+architecture hexagonale | t=Informatique ; y=2005
+transmission sans fil | t=Invention ; p=Guglielmo Marconi
+théorie du phlogistique | y=1667 ; d=ancienne théorie, abandonnée, qui expliquait le feu
+Ghawar | d=plus grand gisement de pétrole du monde, en Arabie saoudite
+Coprolithe de la Lloyds Bank | t=Fossile
+Paradoxe de Moravec | p=Hans Moravec ; d=pour un ordinateur, raisonner est facile, voir et bouger est difficile
+spirale d'Ulam | t=Mathématiques
+appareil photographique | t=Invention
+Djebel Irhoud | y=1961 ; p=
+distance de Mahalanobis | y=1936
+pepsine | y=1836
+îlot de Langerhans | t=Biologie ; y=1869
+éolipyle | t=Invention ; p=Héron d'Alexandrie ; y=
+pyramide de Ball | t=Île
+cycle de Kondratiev | d=longs cycles supposés de l'économie mondiale
+argument de la diagonale de Cantor | y=1891 ; p=Georg Cantor
+boîte quantique | t=Phénomène ; y=1981 ; p=Alexeï Ekimov
+cycle de Rankine | t=Loi ou principe ; y=1859
+Spanning tree protocol | t=Informatique
+Machine de Cox-Zucker | p=David Cox et Steven Zucker
+indice et distance de Jaccard | y=1901
+lune de Pluton | fr=Lunes de Pluton ; t=Astronomie ; y=1978 ; p=James Christy
+Erlenmeyer | t=Invention ; y=1860
+Espèce clé de voûte | y=1969 ; p=Robert Paine
+spirale d'Archimède | y=-225
+graphème | t=Écriture ou langue
+lampe à arc | t=Invention ; p=Humphry Davy
+cœur artificiel | t=Invention ; y=1937
+Chapman Stick | y=1969 ; d=instrument à cordes de la famille de la guitare, joué en tapant
+perceptron multicouche | t=Informatique
+thermostat | y=1883
+diagramme de Pareto | t=Méthode
+memristor | y=1971 ; p=Leon Chua ; d=composant électronique qui garde la mémoire du courant passé
+caldeira de Santorin | p= ; y= ; d=caldeira volcanique de l'île de Santorin, en Grèce
+filtre de Butterworth | t=Invention ; y=1930
+saxophone alto | t=Instrument de musique
+escalier de Penrose | p=Lionel et Roger Penrose
+Géants de mont Prama | t=Objet ancien
+lymphome de Burkitt | p=Denis Burkitt ; d=cancer du sang à croissance rapide
+Mari | p=André Parrot
+proxémie | t=Idée ; y=1963
+Ondes Martenot | t=Instrument de musique ; y=1928
+dilatation gravitationnelle du temps | t=Phénomène ; p=Albert Einstein ; d=le temps passe plus lentement près d'une grande masse
+ensemble de Julia | y=1918
+portemine | t=Invention ; y=1822
+faisceau | fr=Faisceau (mathématiques)
+A4 | fr=Format A4 ; t=Invention ; y=1922
+Internet Message Access Protocol | fr=IMAP ; y=1986
+critère d'information d'Akaike | y=1973
+syndrome oculo-urétro-synovial | y=1916
+méthode des moindres carrés ordinaire | t=Mathématiques ; p=Adrien-Marie Legendre et Carl Friedrich Gauss
+calculatrice mécanique | t=Invention ; p=Blaise Pascal
+Code universel des produits | fr=Code-barres UPC ; t=Invention ; y=1973 ; d=code-barres des produits vendus en Amérique du Nord
+couteau à lame rétractable | t=Invention
+interpolation lagrangienne | y=1795
+Moustérien | t=Période préhistorique ; y=1872
+axiome des parallèles | p=Euclide
+chambre à brouillard | t=Invention ; p=Charles Wilson
+Web sémantique | t=Informatique ; y=2001
+lemme d'Itô | y=1951 ; p=Kiyoshi Itô ; d=formule de base du calcul avec le hasard
+soliton | t=Phénomène
+modèle linéaire généralisé | t=Mathématiques ; y=1972
+Hypothèse de l'univers à un électron | t=Théorie ; d=idée amusante de Wheeler : tous les électrons n'en seraient qu'un seul
+paradoxe de Braess | y=1968
+technique d'Ilizarov | t=Médecine ; d=appareil fixé autour d'un os pour le réparer ou l'allonger
+notation positionnelle | t=Mathématiques ; p=
+bascule de Schmitt | y=1934
+procédé Martin-Siemens | t=Invention
+recycleur | t=Invention ; p=Henry Fleuss ; d=appareil de plongée qui recycle l'air expiré
+monstrous moonshine | t=Mathématiques ; p=John Conway et Simon Norton ; d=lien inattendu entre un groupe géant, le « Monstre », et les fonctions modulaires
+cordite | p=James Dewar et Frederick Abel
+paradoxe de Saint-Pétersbourg | y=1738 ; d=paradoxe sur un jeu de pile ou face au gain infini
+S-Video | t=Informatique ; d=ancien format de signal vidéo
+Effet d'échelle | t=Loi ou principe ; y=1638
+aiguille hypodermique | t=Médecine ; y=1844 ; d=aiguille creuse pour injecter un produit sous la peau
+vecteur de Poynting | t=Phénomène
+nombre d'Euler | t=Mathématiques
+théorème central limite | p=Pierre-Simon de Laplace ; y=1810
+transformateur | t=Invention
+constante d'Euler-Mascheroni | t=Mathématiques
+flocon | t=Phénomène
+limite de Shockley-Queisser | t=Loi ou principe
+Treasure of Los Almadenes | p=
+clear | p=
+La main de Prêles | p=
+Golden Orphism Book | p=

@@ -150,7 +150,7 @@ class CarteExplication extends StatelessWidget {
         Row(children: [
           Icon(Icons.lightbulb_outline_rounded, size: 18, color: p.texteDiscret),
           const SizedBox(width: 6),
-          SurTitre(tr('Le saviez-vous ?')),
+          SurTitre(tr('Le savais-tu ?')),
         ]),
         const SizedBox(height: 8),
         Text(insecables(texte), style: police(policeTexte, taille: 15, couleur: p.texte, hauteur: 1.45)),

@@ -81,15 +81,17 @@ class CarteCollection {
   /// sinon nom scientifique.
   String nom(String langue) {
     final lu = (d['ln'] as Map?)?[langue] as String?;
-    if (lu != null && lu.isNotEmpty) return _majuscule(lu);
+    if (lu != null && lu.isNotEmpty) return apostrophes(_majuscule(lu));
     final fr = d['fr'] as String?, en = d['en'] as String?, sc = d['sc'] as String?;
     final n = langue == 'fr' ? (fr ?? en ?? sc) : (en ?? fr ?? sc);
-    return (n == null || n.isEmpty) ? (sc ?? id) : _majuscule(n);
+    return (n == null || n.isEmpty) ? (sc ?? id) : apostrophes(_majuscule(n));
   }
 
   String? get nomScientifique => d['sc'] as String?;
-  String? description(String langue) =>
-      ((d['ld'] as Map?)?[langue] ?? (langue == 'fr' ? (d['d'] ?? d['de']) : (d['de'] ?? d['d']))) as String?;
+  String? description(String langue) {
+    final t = ((d['ld'] as Map?)?[langue] ?? (langue == 'fr' ? (d['d'] ?? d['de']) : (d['de'] ?? d['d']))) as String?;
+    return t == null ? null : apostrophes(t);
+  }
 
   /// Garde le nom et la description lus en ligne dans une langue (gardés avec la carte dans la collection).
   void retenirLangue(String langue, {String? nom, String? description}) {
@@ -158,7 +160,6 @@ class CarteCollection {
   int? get lecturesParAn => (d['lu'] as num?)?.toInt();
   int? get observations => (d['obs'] as num?)?.toInt();
   String? get groupe => d['g'] as String?; // vivant : Aves, Mammalia, Plantae…
-  String? get personneOuType => (d['p'] ?? d['t']) as String?;
   bool get disparue => d['ext'] == true;
 
   Map<String, Object?> versJson() => {'a': album, 'r': rarete, 'd': d};
@@ -377,10 +378,14 @@ class Collection {
   }
 }
 
+/// Même apostrophe partout : « l’eau », pas « l'eau » (les textes de Wikipédia et Wikidata mélangent les deux).
+String apostrophes(String s) => s.replaceAllMapped(_apostrophe, (m) => '’');
+final RegExp _apostrophe = RegExp(r"(?<=\p{L})'(?=\p{L})", unicode: true);
+
 String _plat(String s) {
   const de = 'àâäáãåçéèêëíìîïñóòôöõúùûüýÿœæ', vers = 'aaaaaaceeeeiiiinooooouuuuyyoa';
   final b = StringBuffer();
-  for (final ch in s.toLowerCase().split('')) {
+  for (final ch in s.toLowerCase().replaceAll('’', "'").split('')) {
     final i = de.indexOf(ch);
     b.write(i >= 0 ? vers[i] : ch);
   }

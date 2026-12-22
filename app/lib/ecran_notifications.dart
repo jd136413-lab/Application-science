@@ -148,7 +148,7 @@ class _EcranNotificationsState extends State<EcranNotifications> {
     etat.changerNotifications(actives: true);
     _stat();
     final (a, b) = heuresArrivee(context);
-    _confirmer(tr('C’est noté : vous serez prévenu vers {a} et {b}.').replaceAll('{a}', a).replaceAll('{b}', b));
+    _confirmer(tr('C’est noté : tu seras prévenu vers {a} et {b}.').replaceAll('{a}', a).replaceAll('{b}', b));
   }
 
   @override
@@ -363,7 +363,7 @@ class _EcranNotificationsState extends State<EcranNotifications> {
                     Switch(value: etat.notifActives, activeTrackColor: p.encre, onChanged: _basculerActives),
                   ]),
                 ], padding: const EdgeInsets.fromLTRB(16, 12, 10, 12)),
-                if (_refusee) aide(tr('Autorisez les notifications de NovaSTEM dans les réglages du téléphone.')),
+                if (_refusee) aide(tr('Autorise les notifications de NovaSTEM dans les réglages du téléphone.')),
 
                 if (etat.notifActives) ...[
                   // 1. Quel fil
@@ -419,7 +419,7 @@ class _EcranNotificationsState extends State<EcranNotifications> {
                     ],
                   ], padding: const EdgeInsets.fromLTRB(16, 4, 12, 8)),
 
-                  if (toutCoupe) aide(tr('Aucune famille gardée : vous ne recevrez aucune notification.')),
+                  if (toutCoupe) aide(tr('Aucune famille gardée : tu ne recevras aucune notification.')),
                 ],
               ],
             ],

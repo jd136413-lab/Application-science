@@ -1,0 +1,41 @@
+# Vérifie toutes les cartes publiées (cartes_verifier.py) : intrus retirés et remplacés, types et métiers toujours écrits
+# pareil, textes en français, mauvaises images enlevées, raretés refaites. Gratuit, sans IA.
+# Claude la lance en poussant une branche « verifier-cartes/… » (avec « essai » dans le nom : rien n'est publié).
+name: Vérifier les cartes
+
+on:
+  push:
+    branches: ["verifier-cartes/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write      # relancer le site
+
+concurrency:
+  group: ${{ contains(github.ref_name, 'essai') && 'cartes-essai' || 'cartes' }}
+
+env:
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v5
+      - name: Copie complète des cartes publiées
+        run: |
+          mkdir entree sortie
+          curl -sfL --retry 5 "https://github.com/$GITHUB_REPOSITORY/releases/download/cartes/cartes-tout.tar" -o tout.tar
+          tar xf tout.tar -C entree && rm tout.tar
+      - name: Cartes de remplacement (fossiles, espèces avec photo)
+        run: python3 .github/scripts/cartes_verifier.py remplacants entree sortie
+      - name: Tout vérifier et corriger
+        run: |
+          python3 .github/scripts/cartes_verifier.py publier entree sortie publie/cartes
+          cat publie/stats.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with: { name: cartes-verifiees, path: publie, retention-days: 5 }
+      - if: ${{ !contains(github.ref_name, 'essai') }}
+        run: bash .github/scripts/publier_cartes.sh publie/cartes cartes publie/stats.md

@@ -15,7 +15,7 @@ PAGES = {
     "recherche.html": ("Rechercher · NovaSTEM", "Rechercher une découverte dans NovaSTEM.", "recherche.js", ""),
     "methode.html": ("Comment NovaSTEM choisit et note les découvertes", "Les sources, le rôle de l’IA, le barème des étoiles et la solidité des preuves.", "methode.js", ""),
     "jouer.html": ("Jouer : jeux du jour et cartes à collectionner · NovaSTEM", "Trois petits jeux de science par jour et un million de cartes à collectionner : espèces, savants, étoiles, molécules et découvertes. Gratuit, sans compte.", "jouer.js", "page-jouer"),
-    "favoris.html": ("Mes favoris · NovaSTEM", "Les avancées que vous avez gardées sur cet appareil.", "favoris.js", ""),
+    "favoris.html": ("Mes favoris · NovaSTEM", "Les avancées que tu as gardées sur cet appareil.", "favoris.js", ""),
     "app.html": ("NovaSTEM : l’appli gratuite (Android)", "Les plus grandes avancées scientifiques et technologiques, résumées en 30 secondes et notées de 1 à 5 étoiles. Gratuit sur Google Play.", "appli.js", ""),
 }
 # Version des fichiers = empreinte de leur contenu : après chaque modification, les navigateurs
