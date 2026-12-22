@@ -5198,7 +5198,7 @@
   "avant": "Un petit ver, Auanema rhodense, élimine environ 61 % de son ADN pendant son développement embryonnaire. Seules deux cellules gardent le génome complet, celles qui devraient donner œufs et spermatozoïdes.",
   "apres": "Un ver minuscule, Auanema rhodense, jette environ 61 % de son ADN alors qu'il n'est encore qu'un embryon. Seules deux cellules gardent l'ADN complet : sans doute celles qui donneront les œufs et les spermatozoïdes. L'étude, des universités de Warwick et Stanford et de l'institut Wellcome Sanger, est parue dans la revue PNAS.",
   "raison": "Équipes et revue absentes, « génome » non expliqué (université de Warwick, PNAS)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-22",
@@ -5207,7 +5207,7 @@
   "avant": "180 millions de lettres",
   "apres": "Environ 180 millions de lettres",
   "raison": "La source donne un ordre de grandeur (« approximately »)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-22",
@@ -5216,7 +5216,7 @@
   "avant": "60 millions de lettres",
   "apres": "Environ 60 millions de lettres",
   "raison": "La source donne un ordre de grandeur (« around »)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-22",
@@ -5225,7 +5225,7 @@
   "avant": "Points de découpe précis de l'ADN",
   "apres": "Endroits précis où l'ADN est coupé",
   "raison": "Clarté",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-22",
@@ -5234,7 +5234,7 @@
   "avant": "Vers 30 cellules, l'essentiel de l'ADN a déjà été éliminé.",
   "apres": "Vers 30 cellules, l'essentiel du tri est fait. L'ADN jeté est surtout fait de longues séquences répétées ; il ne contient que 3 % des gènes du ver.",
   "raison": "Phrase ambiguë (« l'essentiel de l'ADN éliminé ») et information clé absente : nature de l'ADN jeté (université de Warwick)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-22",
@@ -5243,7 +5243,7 @@
   "avant": "Le génome avait été séquencé en 2019, mais la technique peinait avec l'ADN très répétitif. Une nouvelle méthode de séquençage à longues lectures, qui lit de longs segments d'ADN, a révélé l'ampleur du phénomène.",
   "apres": "L'ADN du ver avait été lu une première fois en 2019, mais la technique peinait avec les séquences répétées : il paraissait donc anormalement petit. Une méthode plus récente, qui lit de bien plus longs morceaux d'ADN, a révélé la partie manquante.",
   "raison": "Clarté : jargon (« séquençage à longues lectures »), lien de cause absent (université de Warwick)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-22",
@@ -5252,7 +5252,7 @@
   "avant": "Non, mais son cas est hors norme : Oscheius tipulae, une espèce voisine, n'en retire que 0,6 %. Chez trois espèces du genre Caenorhabditis, la perte va de 0,7 % à 2,3 %.",
   "apres": "Non, d'autres vers ronds le font, mais à une échelle bien plus petite : Oscheius tipulae, une espèce voisine, ne retire que 0,6 % de son ADN. Chez trois vers du genre Caenorhabditis, la perte va de 0,7 % à 2,3 %.",
   "raison": "Clarté : « n'en retire », les autres espèces ne sont pas présentées comme des vers",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-22",
@@ -5261,7 +5261,7 @@
   "avant": "Des outils d'édition du génome sont envisagés, mais l'équipe doit d'abord comprendre comment le processus fonctionne.",
   "apres": "L'équipe ne sait pas encore pourquoi le ver jette autant d'ADN. Elle espère en tirer un jour des outils pour retirer de grands morceaux d'ADN, mais il faut d'abord comprendre le mécanisme.",
   "raison": "Limite principale absente : la raison du phénomène est inconnue (université de Warwick)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-22",
@@ -5270,7 +5270,7 @@
   "avant": "Un logiciel gratuit fait tourner une IA de 552 milliards de paramètres sur une carte graphique de joueur, la RTX 3060 de 12 Go. Il lit la plupart du modèle depuis un disque SSD, ce qui la rend très lente.",
   "apres": "Magnitude, un logiciel gratuit, fait tourner V4.1 Flash, une IA géante du chinois DeepSeek, sur une RTX 3060, une carte graphique de joueur sortie en 2021. Cette IA compte 552 milliards de paramètres (ses réglages internes). La plus grande partie est lue sur le disque SSD de l'ordinateur : les réponses sont donc lentes.",
   "raison": "DeepSeek jamais nommé, Magnitude cité sans être présenté, « la plupart du modèle » incorrect, jargon (Tom's Hardware)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-22",
@@ -5279,7 +5279,7 @@
   "avant": "Vitesse mesurée par le développeur sur la version d'octobre, avec 12 Go de VRAM et 32 Go de RAM",
   "apres": "Vitesse mesurée par le développeur sur une RTX 3060, avec 32 Go de mémoire vive (un token = un mot ou un bout de mot)",
   "raison": "Jargon : VRAM, RAM, token non expliqué",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-22",
@@ -5288,7 +5288,7 @@
   "avant": "80 %",
   "apres": "Plus de 80 %",
   "raison": "La source dit « over 80% »",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-22",
@@ -5297,7 +5297,7 @@
   "avant": "Taille du modèle compressé, contre 12 Go de VRAM sur la carte",
   "apres": "Taille du modèle compressé, contre 12 Go de mémoire sur la carte graphique",
   "raison": "Jargon : VRAM",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-22",
@@ -5306,7 +5306,7 @@
   "avant": "Le modèle est découpé en experts, dont seulement 16 milliards servent à la fois. Les plus utilisés restent en mémoire rapide, les autres en RAM ou sur disque SSD, plus lent. Magnitude précharge à l'avance les experts nécessaires, et la carte graphique fait tous les calculs.",
   "apres": "Le modèle est divisé en parties spécialisées, appelées « experts ». Pour chaque mot, seuls quelques experts travaillent, soit environ 16 milliards de paramètres. Les plus utilisés restent dans la mémoire rapide de la carte graphique, d'autres dans la mémoire vive, le reste sur le disque SSD, plus lent. Magnitude devine lesquels vont servir et les charge à l'avance.",
   "raison": "Erreur de sens : 16 milliards de paramètres, pas 16 milliards d'experts (Tom's Hardware)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-22",
@@ -5315,7 +5315,7 @@
   "avant": "Comment se comparent les cartes plus puissantes ?",
   "apres": "Et avec une carte graphique plus puissante ?",
   "raison": "Question peu claire",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-22",
@@ -5324,7 +5324,7 @@
   "avant": "Une RTX 3090 atteint 15 tokens par seconde, et une RTX 5090 31, mais toutes deux avec 64 Go de RAM, contre 32 Go dans le test. Les tokens sont les petits morceaux de texte que le modèle traite à chaque étape.",
   "apres": "C'est plus rapide : 15 tokens par seconde avec une RTX 3090, et 31 avec une RTX 5090, la plus puissante des trois. Mais ces deux ordinateurs avaient aussi deux fois plus de mémoire vive (64 Go au lieu de 32), ce qui aide.",
   "raison": "Clarté : nombres collés (« RTX 5090 31 »), définition des tokens placée trop tard (Tom's Hardware)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-22",
@@ -5333,7 +5333,7 @@
   "avant": "Comment sait-on que cela fonctionne ?",
   "apres": "À quelle vitesse répond-elle en pratique ?",
   "raison": "La question ne correspondait pas à la réponse",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-22",
@@ -5342,7 +5342,7 @@
   "avant": "Le chiffre de 6 tokens par seconde vient d'un test de Magnitude sur la version d'octobre, avec des invites d'environ 4 000 tokens. Dans ces conditions, une réponse de 300 tokens prend environ 50 secondes.",
   "apres": "Lors du test de Magnitude, sur la version d'octobre du modèle, il fallait environ 30 secondes pour lire une longue question (4 000 tokens), puis environ 50 secondes pour écrire quelques courts paragraphes (300 tokens).",
   "raison": "Jargon (« invites ») et temps d'attente avant la réponse oublié (Tom's Hardware)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-22",
@@ -5351,7 +5351,7 @@
   "avant": "Pour la version récente du modèle, le développeur annonce 5 tokens par seconde, mais c'est une estimation et non un test.",
   "apres": "Toutes ces vitesses viennent du développeur de Magnitude, sans test indépendant connu. Pour la version de décembre du modèle, il annonce environ 5 tokens par seconde : une simple estimation.",
   "raison": "Limite principale absente : chiffres du développeur, non reproduits (explainx.ai, Wccftech)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-22",
@@ -5360,7 +5360,7 @@
   "avant": "Au 16e vol d'essai de Starship, SpaceX a rattrapé en vol, avec des bras de tour, le premier étage de sa fusée géante. C'est la première fois depuis près de deux ans.",
   "apres": "Le 21 décembre 2026, au 16e vol d'essai de sa fusée géante Starship, SpaceX a rattrapé le premier étage en vol, avec les bras mécaniques de sa tour de lancement, au Texas. C'est une première pour la nouvelle version de la fusée, plus puissante.",
   "raison": "Date et lieu absents, « bras de tour » peu clair, nouveauté réelle (première capture d'une version 3) absente du chapô (Space.com, SpaceQ)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-22",
@@ -5369,7 +5369,7 @@
   "avant": "Moment du rattrapage après le décollage",
   "apres": "Temps entre le décollage et le rattrapage",
   "raison": "Clarté",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-22",
@@ -5378,7 +5378,7 @@
   "avant": "Starlink V3 emportés par le vaisseau",
   "apres": "Starlink V3 (Internet) mis en orbite pendant le vol",
   "raison": "Déploiement terminé (Space.com) ; Starlink non expliqué",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-22",
@@ -5387,7 +5387,7 @@
   "avant": "Raptor 3 du premier étage",
   "apres": "Raptor 3 qui propulsent le premier étage",
   "raison": "Clarté",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-22",
@@ -5396,7 +5396,7 @@
   "avant": "Le dernier rattrapage d'un premier étage remontait à mars 2025, lors du vol 8. Celui-ci concerne la version 3, la nouvelle génération du premier étage, et c'est la première fois qu'elle est rattrapée. Au vol 15, le premier étage n'avait pas pu être récupéré : une alarme de carburant bas l'avait fait amerrir en mer, où il a explosé.",
   "apres": "SpaceX avait déjà rattrapé trois premiers étages, mais de la toute première version, et le dernier en mars 2025. Au vol 15, le 13 novembre, une alerte de carburant trop bas avait obligé le premier étage, déjà en version 3, à finir en mer, où il a explosé. Pour éviter cela, SpaceX lui a laissé cette fois plus de carburant pour le retour.",
   "raison": "Rattrapages précédents (3, tous en version 1) absents, « amerrir en mer » ; ce qui a changé depuis l'échec du vol 15 absent (Space.com, SpaceQ)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-22",
@@ -5405,7 +5405,7 @@
   "avant": "Il freine ensuite au-dessus de la tour, où ses bras mécaniques le saisissent.",
   "apres": "Il freine ensuite avec ses moteurs juste au-dessus de la tour, dont les bras mécaniques le saisissent.",
   "raison": "« ses bras » ambigu : ce sont ceux de la tour (Space.com)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-22",
@@ -5414,7 +5414,7 @@
   "avant": "Comment saura-t-on si le vaisseau peut revenir se poser ?",
   "apres": "Et le vaisseau, l'étage du haut ?",
   "raison": "Le lecteur ne sait pas ce qu'est « le vaisseau »",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-22",
@@ -5423,7 +5423,7 @@
   "avant": "Le vaisseau reste en orbite basse presque un jour, avec trois points de contrôle. S'ils sont normaux, il doit revenir à Starbase le lendemain ; sinon, il amerrira dans l'océan pour éviter un risque pour la base.",
   "apres": "Il doit rester presque un jour en orbite, avec trois contrôles à distance. Si tout est normal, la même tour doit le rattraper lui aussi, le 22 décembre, vers 20 h 45 (heure de Paris). Sinon, il finira dans l'océan, pour ne pas mettre en danger la base et ses environs.",
   "raison": "Starbase non expliquée, date et heure du retour absentes (Space.com : 19 h 45 GMT)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-22",
@@ -5432,7 +5432,7 @@
   "avant": "Le retour du vaisseau, prévu le lendemain, dépend des trois contrôles en orbite.",
   "apres": "Le retour du vaisseau n'avait pas encore eu lieu quand cette fiche a été écrite : s'il réussit, ce sera la première fusée de ce type récupérée en entier après un vol en orbite.",
   "raison": "Limite répétée mot pour mot du paragraphe précédent ; enjeu absent (Space.com)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-22",
@@ -5441,7 +5441,7 @@
   "avant": "Le ravitaillement en orbite et le stockage du carburant très froid dans l'espace restent à maîtriser avant la réutilisation complète.",
   "apres": "Pour des missions plus lointaines, il restera à maîtriser le ravitaillement en orbite et le stockage de carburant très froid dans l'espace.",
   "raison": "Lien faux : ces étapes ne conditionnent pas la réutilisation mais les objectifs plus ambitieux (Space.com)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-22",
@@ -5450,7 +5450,7 @@
   "avant": "Dans une grotte du nord du Laos, une stalagmite de 60 cm conserve des traces d'ADN de microorganismes accumulées pendant près de 38 000 ans. Ces traces pourraient servir à mesurer le passage du temps.",
   "apres": "Dans une grotte du nord du Laos, une stalagmite de 60 cm a gardé l'ADN de microbes déposé pendant près de 38 000 ans. Cet ADN s'abîme avec l'âge, assez régulièrement pour aider à classer les couches de la plus jeune à la plus vieille, selon une étude menée par l'université d'Iéna (Allemagne) dans Nature Communications.",
   "raison": "Équipe et revue absentes, résultat principal flou (université d'Iéna sur EurekAlert)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-22",
@@ -5459,7 +5459,7 @@
   "avant": "Prélèvements découpés dans la stalagmite",
   "apres": "Prélevés sur toute la longueur, environ un par centimètre",
   "raison": "Clarté (Techno-Science)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-22",
@@ -5468,7 +5468,7 @@
   "avant": "Prélèvements dont l'ADN a pu être analysé",
   "apres": "Contenaient assez d'ADN pour être analysés",
   "raison": "Clarté",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-22",
@@ -5477,7 +5477,7 @@
   "avant": "Échantillons contenant les six groupes microbiens identifiés",
   "apres": "Part des échantillons où l'on retrouve six mêmes groupes de microbes",
   "raison": "Clarté",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-22",
@@ -5486,7 +5486,7 @@
   "avant": "Croissance représentée par chaque prélèvement",
   "apres": "Durée de croissance de la roche couverte par chaque échantillon, en moyenne",
   "raison": "Clarté ; la source dit « en moyenne »",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-22",
@@ -5495,7 +5495,7 @@
   "avant": "avec des exceptions à la base de la roche.",
   "apres": "sauf à la base, où le calcaire n'a pas la même structure.",
   "raison": "Exception non expliquée (Techno-Science)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-22",
@@ -5504,7 +5504,7 @@
   "avant": "L'âge des couches est établi par la désintégration radioactive de l'uranium, c'est-à-dire la transformation lente de cet élément en un autre, ce qui donne un calendrier. Les chercheurs comparent ainsi l'état de conservation du matériel génétique selon l'époque.",
   "apres": "Grâce à l'uranium piégé dans la roche : cet élément radioactif se transforme en un autre à un rythme connu, ce qui donne l'âge de chaque couche. Les chercheurs ont ensuite comparé cet âge avec l'état de l'ADN.",
   "raison": "Clarté : phrase longue, « matériel génétique »",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-22",
@@ -5513,7 +5513,7 @@
   "avant": "Pas encore : l'équipe peut déjà ordonner les échantillons grâce à cette usure. Dater directement par l'ADN exigera d'autres stalagmites, formées dans des conditions différentes.",
   "apres": "Pas encore. L'usure de l'ADN permet de ranger les échantillons dans l'ordre, mais pas de leur donner un âge précis. Elle pourrait déjà aider à repérer les grottes où il vaut la peine de chercher de l'ADN ancien.",
   "raison": "« cette usure » jamais présentée ; usage concret absent (université d'Iéna, université de Newcastle)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-22",
@@ -5522,7 +5522,7 @@
   "avant": "Cette étude ne rapporte aucune identification d'ADN humain ou animal, et le rôle des microbes dans la formation de la stalagmite reste une hypothèse.",
   "apres": "Une seule stalagmite a été étudiée : il faut refaire l'essai avec d'autres, formées sous d'autres climats, avant de parler d'une « horloge à ADN ». Le rôle des microbes dans la formation de la roche reste une hypothèse.",
   "raison": "Limite principale absente (université d'Iéna : pas d'horloge universelle)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-22",
@@ -5531,7 +5531,7 @@
   "avant": "dans la nuit du 21 au 22 décembre. Le lancement a déjà été repoussé deux fois : un problème au sol le 17 décembre, puis des vents trop forts en altitude.",
   "apres": "dans la nuit du 22 au 23 décembre, à 1 h 36 (heure de Paris). Le lancement a déjà été repoussé trois fois : un problème au sol dans la nuit du 17 au 18 décembre, puis deux fois des vents trop forts en altitude.",
   "raison": "Ancienne date restée dans le chapô après le 3e report (CNES, Clubic, SpaceX France)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-22",
@@ -5540,7 +5540,7 @@
   "avant": "Le décollage, repoussé à la nuit de lundi à mardi, dépend encore des vents en altitude.",
   "apres": "Le décollage, repoussé à la nuit de mardi à mercredi, dépend encore des vents en altitude.",
   "raison": "Ancien jour resté dans la limite (CNES)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-22",
@@ -5549,7 +5549,7 @@
   "avant": "doit décoller de Kourou avec le premier lot de la constellation IRIDE : six satellites d'observation de la Terre.",
   "apres": "doit décoller de Kourou avec six satellites radar Nimbus SAR, qui observent la Terre même de nuit et à travers les nuages. Ils rejoindront les 39 satellites de la constellation IRIDE déjà lancés depuis janvier 2025.",
   "raison": "Faux : ce n'est pas le premier lot d'IRIDE, 39 satellites déjà en orbite (ESA, 02/10/2026 ; CNES)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-22",
@@ -5558,7 +5558,7 @@
   "avant": "doit lancer le premier lot de la constellation IRIDE, dédiée à l'observation de la Terre.",
   "apres": "doit lancer six satellites radar de la constellation italienne IRIDE, dédiée à l'observation de la Terre.",
   "raison": "Faux : pas le premier lot (ESA)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-22",
@@ -5567,7 +5567,7 @@
   "avant": "C'est le premier lancement dédié à IRIDE, la constellation d'observation de la Terre de l'Italie, sur une fusée européenne.",
   "apres": "Ces satellites compléteront IRIDE, la constellation italienne qui surveille la Terre.",
   "raison": "« Premier lancement dédié » non confirmé par les sources (ESA, CNES)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-22",
@@ -5576,7 +5576,7 @@
   "avant": "La date du 26 décembre 2026 n'est pas encore confirmée : les satellites sont arrivés en retard en Guyane et le lancement peut être décalé.",
   "apres": "La date du 26 décembre 2026 vient des calendriers de lancements ; le CNES annonçait encore le 23 décembre au moment du changement.",
   "raison": "Contradiction entre les sources signalée (NextSpaceflight : 26/12, CNES : 23/12)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-22",
@@ -5585,7 +5585,7 @@
   "avant": "La date peut encore glisser : la tentative du 20 décembre a été annulée à cause d'une fuite de carburant au sol.",
   "apres": "Le premier étage a bien été rattrapé par la tour ; le retour du vaisseau, prévu presque un jour après le décollage, restait à réussir.",
   "raison": "Limite dépassée : le vol est parti le 21/12 (Space.com, SpaceQ)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-22",
@@ -5594,7 +5594,7 @@
   "avant": "La récupération des deux étages reste incertaine, car le vol doit d'abord réussir.",
   "apres": "Récupérer les deux étages lors d'un même vol n'a encore jamais été réussi.",
   "raison": "Limite dépassée : le vol est parti (Space.com)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-22",
@@ -5610,6 +5610,6 @@
    ]
   },
   "raison": "Direct annoncé par le CNES",
-  "fait": false
+  "fait": true
  }
 ]
