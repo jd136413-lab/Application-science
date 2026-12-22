@@ -613,14 +613,23 @@ point), 4 La lampe torche (3 indices dans le noir), 5 Le réacteur (doigt appuy�
 puis tirer la carte, le nom en dernier). Après son choix : passer le widget dans `EcranOuvertureCartes`, traduire les
 consignes en 20 langues, ajouter un bouton pour tout ouvrir d'un coup, badge NOUVEAU / DOUBLE, retirer la page d'essai.
 
-## La grande ouverture « comme TCG Pocket » (22/12, à valider)
+## L'ouverture de pochette, version 2 (22/12, à valider)
 
-Demande de Maxime (12h45) : « une très belle animation comme TCG Pocket où on ouvre le paquet et après on sort toutes les
-cartes ou on les retourne une à une, mets le paquet ». Remplace les 6 essais. Déroulé : manège de 7 pochettes, on touche
-celle de devant, elle vient en grand, on déchire le haut du doigt dans le sens qu'on veut (la languette s'enroule, la
-lumière prend la couleur de la meilleure carte), les cartes sortent, on les retourne une à une ou « Toutes d'un coup »,
-bilan avec la plus rare en grand. Épique et plus : la carte bat comme un cœur, puis sa photo remplit l'écran.
-Code : `ouverture_paquet.dart` (toute la scène), `pochette_brillante.dart` + `shaders/pochette.frag` (sachet métallisé),
-`demo_paquet.dart` (page d'essai), `test/ouverture_paquet_test.dart`. Rien n'est copié de Pokémon : dessin et effets à nous.
-Après son accord : brancher `OuverturePaquet` dans `EcranOuvertureCartes` (`choisir: false` pour les pochettes suivantes),
-traduire les textes en 20 langues, version calme si le téléphone réduit les animations, retirer `demo_ouvertures.dart`.
+Demandes de Maxime : 12h45, « une très belle animation comme TCG Pocket où on ouvre le paquet et après on sort toutes les cartes
+ou on les retourne une à une, mets le paquet » ; 13h28, après la v1 : **pas de choix du paquet, pas de zoom sur la photo d'une
+carte rare, juste un petit effet en accord avec la carte, aucune saccade, aucune image qui apparaît d'un coup**.
+Déroulé : la pochette arrive, on déchire le haut du doigt (la languette s'enroule), les cartes sortent, on les retourne une à une
+ou « Toutes d'un coup », bilan avec la plus rare en grand.
+Petit effet (`etincelles.dart`, `themeCarte`), couleurs prises dans la photo, quantité selon la rareté (rien pour les deux
+premières) : plumes (oiseaux), pétales (plantes), papillons (insectes), bulles (poissons, mollusques), spores (champignons),
+feuilles (autres êtres vivants), étoiles filantes (ciel), formules (savants), étincelles (découvertes), atomes (molécules),
+cristaux (éléments).
+Règles de fluidité à garder (`ouverture_paquet.dart`) :
+- chaque carte devient une image fixe avant de commencer ; pendant l'animation, un seul dessin pour toute la scène ;
+- aucun flou calculé en direct, aucun élément ajouté ou retiré en route (c'est ce qui faisait clignoter une image) ;
+- une photo en retard ne remplace jamais une carte déjà retournée ; un téléphone lent attend la pochette, il ne la saute pas ;
+- un même geste ne peut pas déchirer la pochette et retourner une carte.
+Code : `ouverture_paquet.dart` (la scène), `pochette_brillante.dart` + `shaders/pochette.frag` (sachet métallisé),
+`etincelles.dart` (effets), `demo_paquet.dart` (page d'essai). Rien n'est copié de Pokémon : dessin et effets à nous.
+Après son accord : brancher `OuverturePaquet` dans `EcranOuvertureCartes`, traduire les textes en 20 langues, version calme si
+le téléphone réduit les animations, retirer `demo_ouvertures.dart`.

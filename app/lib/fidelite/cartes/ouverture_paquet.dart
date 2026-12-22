@@ -126,7 +126,7 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
   bool _bilanFini = false;
 
   Color _teinte = const Color(0xFF3A48C8);
-  double _force = .35, _rayons = 0, _eclair = 0;
+  double _force = .35, _rayons = 0, _eclair = 0, _blanc = 0;
   Size _ecran = Size.zero;
 
   _Acteur get _dessus => _acteurs[_i];
@@ -331,7 +331,8 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
     _teinte = Color.lerp(_teinte, c, k)!;
     _force += (f - _force) * k;
     _rayons += (rayons - _rayons) * k;
-    _eclair = math.max(0, _eclair - dt * 3.2);
+    _eclair = math.max(0, _eclair - dt * 2.6);
+    _blanc += (_eclair - _blanc) * (1 - math.exp(-14 * dt)); // la lumière monte et descend, elle n'éclate pas sur une seule image
     _vols.avancer(dt);
     _t.value = t;
   }
@@ -652,7 +653,12 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
           right: 16,
           top: haut,
           child: TweenAnimationBuilder<double>(
-              key: ValueKey(cle), tween: Tween(begin: 0, end: 1), duration: const Duration(milliseconds: 240), builder: (_, v, e) => Opacity(opacity: v, child: e), child: Center(child: contenu)),
+              key: ValueKey(cle),
+              tween: Tween(begin: 0, end: 1),
+              // la carte d'avant part se ranger en passant ici : le texte attend qu'elle soit passée
+              duration: Duration(milliseconds: cle.startsWith('tourne') && _i > 0 ? 650 : 240),
+              curve: cle.startsWith('tourne') && _i > 0 ? const Interval(.6, 1) : Curves.linear,
+              builder: (_, v, e) => Opacity(opacity: v, child: e), child: Center(child: contenu)),
         ),
       if (_phase == _Phase.pile)
         Positioned(right: 18, top: 15, child: Text('${_i + 1} / ${widget.cartes.length}', style: police(policeTexte, taille: 14, graisse: FontWeight.w800, couleur: Colors.white70))),
@@ -826,7 +832,7 @@ class _Scene extends CustomPainter {
       default:
     }
     e._vols.peindre(canvas);
-    if (e._eclair > 0) canvas.drawRect((Offset.zero & s).inflate(60), Paint()..color = Colors.white.withValues(alpha: e._eclair * e._eclair));
+    if (e._blanc > .02) canvas.drawRect((Offset.zero & s).inflate(60), Paint()..color = Colors.white.withValues(alpha: e._blanc * e._blanc));
   }
 
   void _fond(Canvas canvas, Size s) {

@@ -546,7 +546,7 @@ class _AfficheState extends State<_Affiche> {
                       child: Container(
                         padding: EdgeInsets.symmetric(horizontal: e * .038, vertical: e * .017),
                         decoration: BoxDecoration(color: Colors.white.withValues(alpha: .17), borderRadius: BorderRadius.circular(99)),
-                        child: Text(t,
+                        child: Text.rich(formuleSansSignes(t, e * .036),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: police(policeTexte, taille: e * .05, graisse: FontWeight.w800, couleur: Colors.white)),
@@ -575,4 +575,15 @@ class _AfficheState extends State<_Affiche> {
     final haut = math.min(hp * (schema ? .80 : .70), H * .60);
     return ((math.min(hp, H * .94) - haut) / (H - haut)).clamp(.05, 1.0);
   }
+}
+
+/// « C₈H₁₀N₄O₂ » avec de vrais petits chiffres : le signe ₈ manque dans nos polices, et la carte devient une image avant que le
+/// navigateur ait trouvé une police de secours (on verrait des carrés).
+TextSpan formuleSansSignes(String t, double petite) {
+  const petits = '₀₁₂₃₄₅₆₇₈₉';
+  if (!t.split('').any(petits.contains)) return TextSpan(text: t);
+  return TextSpan(children: [
+    for (final m in RegExp('[$petits]+|[^$petits]+').allMatches(t))
+      if (petits.contains(m[0]![0])) TextSpan(text: m[0]!.split('').map(petits.indexOf).join(), style: TextStyle(fontSize: petite)) else TextSpan(text: m[0]),
+  ]);
 }
