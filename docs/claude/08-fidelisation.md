@@ -670,14 +670,14 @@ pub en bandeau en bas. Maquettes : 1 Grandes tuiles, 2 Cartes (conseillée), 3 C
 plus longs sur petit écran). À coder : l'écriture rapetisse jusqu'à ce que tout tienne ; garder un espace entre la dernière
 réponse et la pub (clics par erreur, règle AdMob) ; l'explication après la réponse doit tenir aussi.
 
-**Codée le 22/12 à minuit** (attend « compile »). `app/lib/fidelite/jeux/tuiles.dart` : `CadreJeu` (fond de couleur, titre, pub fixe en
+**Codée le 22/12 à minuit** (version 1.0.93). `app/lib/fidelite/jeux/tuiles.dart` : `CadreJeu` (fond de couleur, titre, pub fixe en
 bas), `QuestionEtTuiles` (mesure le texte, choisit 1 ou 2 colonnes et la plus grande écriture qui tient), `AjusteHauteur` (résultats :
 réduit l'ensemble au lieu de défiler). `regle_graduee.dart` : la règle qui glisse sous un repère fixe. Un écran par jeu (plus
 d'onglets) ; à la fin, un bouton mène au jeu qui reste. Le bandeau sous les résultats est remplacé par la pub fixe du bas. Essai
 automatique `test/tuiles_test.dart` : toutes les questions, en français et en anglais, sur un écran de 360 × 640, 20 langues, très
 grande écriture : rien ne défile, rien n'est coupé. À relancer si on ajoute des questions longues.
 
-## Jouer, Mon parcours et pochettes de série (22/12, 23h24 et 23h30, demandes de Maxime ; attend « compile »)
+## Jouer, Mon parcours et pochettes de série (22/12, 23h24 et 23h30, demandes de Maxime ; version 1.0.93)
 
 - Bouton « Voir ma collection » retiré du bas de l'écran Jouer (la carte du haut l'ouvre déjà).
 - Mon parcours : les 118 éléments retirés.
@@ -687,7 +687,7 @@ grande écriture : rien ne défile, rien n'est coupé. À relancer si on ajoute 
 - Il demande des idées pour que les cartes servent à quelque chose (un marché n'est pas réaliste pour l'instant) : liste envoyée
   dans le fil, en attente de ses numéros.
 
-## Mon musée, achat de cartes et doubles (nuit du 22 au 23/12) : codé [skip ci], attend « compile »
+## Mon musée, achat de cartes et doubles (nuit du 22 au 23/12) : version 1.0.93
 
 Demandes de Maxime : musée (idée 6), réserve pleine en un jour mais poussière en continu, cartes achetées en gros par
 catégorie, doubles changés tout seuls en poussière (écran « Doubles et fabrication » supprimé), n'importe quelle carte à
