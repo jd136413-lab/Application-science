@@ -1,0 +1,56 @@
+{
+ "titre": "Il y a peut-être un dragon dans cette pochette",
+ "version": "v1 du 22/12/2026",
+ "langue": "fr",
+ "moteur": "flutter+three (voir ../pochettes/README.md)",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Glaucus_atlanticus",
+  "https://www.padi.com/za/en/blog/blue-sea-dragon-facts"
+ ],
+ "consigne_voix": "Lis ce texte en français comme un créateur de vidéos courtes passionné qui ouvre une pochette de cartes devant ses amis : voix jeune, complice, souriante, rythmée, pleine d'énergie sans crier. Le début est intrigant, presque chuchoté. « Et la dernière » est dit lentement, avec du suspense. « Le dragon bleu ! » explose de joie. Marque un vrai silence d'une demi-seconde entre les phrases : ",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "Dans cette pochette, il y a peut-être un dragon. Un vrai !"
+  },
+  {
+   "id": "p2",
+   "texte": "On l'ouvre ?"
+  },
+  {
+   "id": "p3",
+   "texte": "Un oiseau. Une molécule. Une galaxie. Ici, toutes les cartes existent pour de vrai."
+  },
+  {
+   "id": "p4",
+   "texte": "Et la dernière..."
+  },
+  {
+   "id": "p5",
+   "texte": "Le dragon bleu ! 3 centimètres, et il vole le venin de ses proies.",
+   "dit": "Le dragon bleu ! Trois centimètres, et il vole le venin de ses proies."
+  },
+  {
+   "id": "p6",
+   "texte": "Il y a un million de cartes à collectionner."
+  },
+  {
+   "id": "p7",
+   "texte": "De la plus commune, à la Supernova."
+  },
+  {
+   "id": "p8",
+   "texte": "Une nouvelle pochette toutes les 6 heures, et c'est gratuit.",
+   "dit": "Une nouvelle pochette toutes les six heures, et c'est gratuit."
+  },
+  {
+   "id": "p9",
+   "texte": "Cherche NovaSTEM sur Google Play.",
+   "dit": "Cherche Nova Stème sur Google Play."
+  },
+  {
+   "id": "p10",
+   "texte": "Et toi, tu vas tomber sur quoi ?"
+  }
+ ]
+}

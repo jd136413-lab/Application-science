@@ -130,6 +130,7 @@ def kokoro(sortie):
 
 
 ANGLAIS = False
+CONSIGNE_PROJET = ""                                # champ « consigne_voix » du script.json (22/12) : un ton propre à la vidéo
 
 
 def gemini(sortie, voix=("Charon", "Orus", "Puck", "Kore")):
@@ -147,6 +148,7 @@ def gemini(sortie, voix=("Charon", "Orus", "Puck", "Kore")):
     if ANGLAIS:                                     # projets « -en » (12/12 : Puck aussi en anglais)
         consigne = ("Read this text in English like a science documentary narrator for social media: calm, natural, "
                     "warm, a little enthusiastic, with clear pauses at commas and full stops: ")
+    consigne = CONSIGNE_PROJET or consigne
     modeles = ["gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts"]
     for k, v in enumerate(voix):
         for modele in list(modeles):
@@ -181,10 +183,11 @@ def main():
     a.add_argument("--projet", default="", help="lire le texte final d'une vidéo (projets/<projet>/script.json)")
     x = a.parse_args()
     if x.projet:                                    # texte exact de la vidéo (champ « dit » s'il existe)
-        global TEXTE, ANGLAIS
+        global TEXTE, ANGLAIS, CONSIGNE_PROJET
         ANGLAIS = x.projet.endswith("-en")
         import json
         sc = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "projets", x.projet, "script.json")))
+        CONSIGNE_PROJET = sc.get("consigne_voix", "")
         TEXTE = " ".join(p.get("dit", p["texte"]) for p in sc["plans"])
         os.makedirs(x.sortie, exist_ok=True)
         open(os.path.join(x.sortie, "texte.txt"), "w", encoding="utf-8").write(TEXTE)
