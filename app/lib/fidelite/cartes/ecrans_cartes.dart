@@ -414,7 +414,6 @@ class _EcranCollectionState extends State<EcranCollection> {
               onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const EcranProbabilites()))),
         ],
       ),
-      bottomNavigationBar: const SafeArea(top: false, child: BandeauPub(jeux: true)),
       body: ListenableBuilder(
         listenable: cartes,
         builder: (context, _) {
@@ -426,6 +425,7 @@ class _EcranCollectionState extends State<EcranCollection> {
                 style: police(policeTitres, taille: 30, graisse: FontWeight.w800, couleur: p.texte)),
             const SizedBox(height: 12),
             _BandeauPochettes(n: n),
+            const BlocPubJeux(marge: EdgeInsets.only(top: 12)), // visible dès l'ouverture, entre les pochettes et les catégories
             const SizedBox(height: 18),
             _sousTitre(context, tr('Catégories')),
             const SizedBox(height: 8),

@@ -139,10 +139,10 @@ enum FormatPub {
   /// Bandeau adaptatif en bas d'une avancée ouverte.
   bandeau,
 
-  /// Partie « Jouer » (choix de Maxime du 22/12 au soir) : bandeau fin entre deux blocs, sur l'onglet Jouer et sous les résultats.
+  /// Partie « Jouer » (choix de Maxime du 22/12 au soir) : bandeau fin entre deux blocs (onglet Jouer, Collection, résultats des jeux).
   jeuxBande,
 
-  /// Partie « Jouer » : bandeau fixe en bas de la Collection et de tous les écrans de cartes.
+  /// Partie « Jouer » : bandeau fixe en bas des autres écrans de cartes.
   jeuxBandeau;
 
   bool get estBandeau => this == bandeau || this == jeuxBandeau;
@@ -168,7 +168,7 @@ class _Reserve {
     FormatPub.liste: 2,
     FormatPub.evenement: 2,
     FormatPub.bandeau: 2,
-    FormatPub.jeuxBande: 1,
+    FormatPub.jeuxBande: 2, // Jouer, puis Collection
     FormatPub.jeuxBandeau: 2,
   };
 
