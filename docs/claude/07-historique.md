@@ -95,3 +95,4 @@ après chaque changement important.**
 - 22/12/2026 (0h30) — Images trop zoomées sur les cartes : 12 designs proposés, Maxime choisit la 10 « Affiche » avec des reflets dynamiques et réalistes ; codée, mise sur le site, [skip ci] pour Android.
 - 22/12/2026 (0h45) — Reflets refaits à la demande de Maxime : aucun sur les trois premières raretés, spectaculaires sur Mythique, Légendaire et Supernova ; portraits montrés entiers. Sur le site, [skip ci] pour Android.
 - 22/12/2026 (1h30) — Reflets : Maxime n'aime pas les cercles ; il choisit parmi 8 essais les faisceaux (Mythique), la foudre (Légendaire), la galaxie (Supernova). Premiers exemples d'illustrations 3D pour les éléments (12 images).
+- 22/12/2026 (1h50) — Éléments : Maxime veut de vraies photos très parlantes plutôt que des scènes 3D ; page d'essai pour le mercure (10 photos libres).

@@ -570,3 +570,7 @@ auraient laissé le robot « infos » presque vide : corrigé avant son passage.
 - 12 exemples : 8 scènes (mercure, or, hélium, bismuth, fer, néon, uranium, carbone) et 4 créatures (mercure, carbone,
   hélium, néon). Images : `/mnt/project-files/fidelisation/illustrations-elements/`. Style à choisir par Maxime.
 - Carte « pleine illustration » : l'image couvre toute la carte, le texte est posé sur le bas assombri.
+- 22/12, 1h33, avis de Maxime : il préfère les scènes, mais « on a du mal à reconnaître l'élément » ; il veut plutôt de vraies
+  photos trouvées sur internet, très représentatives et très graphiques. Essai avec le mercure : page du site
+  `jouer/index.html?demo=mercure` (`demo_photos.dart`), 10 photos de Wikimedia Commons dans la vraie carte, plus toutes les
+  autres photos libres de la catégorie, auteur et licence lus en direct. En attente de son numéro.
