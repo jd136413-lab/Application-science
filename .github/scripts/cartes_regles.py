@@ -304,6 +304,17 @@ def _trouve(texte, regex, formes):
     return [formes[m.group(1)] for m in regex.finditer(x)]
 
 
+# un métier précis contient déjà le métier général : « physicien théoricien », pas « physicien et physicien théoricien »
+_ANIMAUX = {'entomologiste', 'ornithologue', 'herpétologue', 'ichtyologiste', 'primatologue'}
+_COMPRIS = {
+    'physicien': {'physicien théoricien'}, 'chimiste': {'biochimiste', 'géochimiste'},
+    'chirurgien': {'neurochirurgien', 'chirurgien-dentiste'}, 'zoologiste': _ANIMAUX, 'microbiologiste': {'virologue', 'bactériologiste'},
+    'biologiste': _ANIMAUX | {'botaniste', 'zoologiste', 'mycologue', 'microbiologiste', 'virologue', 'bactériologiste'},
+    'médecin': {'chirurgien', 'neurochirurgien', 'psychiatre', 'neurologue', 'cardiologue', 'cancérologue', 'gynécologue', 'pédiatre', 'ophtalmologue'},
+    'chercheur': {'scientifique'},
+}
+
+
 def metiers(d, de, p, sx=None):
     """Métiers scientifiques d'une personne, dans l'ordre de sa description → ([(masculin, féminin)], 'h' / 'f' / None)."""
     fr = _trouve(d, _FR_RE, _FR_FORMES) if d else []
@@ -316,8 +327,11 @@ def metiers(d, de, p, sx=None):
     for x in fr + [e for e in en]:
         if x[0] not in vus:
             vus.add(x[0]); liste.append((x[0], x[1]))
-    precis = [x for x in liste if x[0] not in _VAGUES]
-    return precis + [x for x in liste if x[0] in _VAGUES], g
+    liste = [x for x in liste if x[0] not in _VAGUES] + [x for x in liste if x[0] in _VAGUES]
+    if any(x[0] not in ('chercheur', 'scientifique') for x in liste):
+        liste = [x for x in liste if x[0] not in ('chercheur', 'scientifique')]
+    noms = {x[0] for x in liste}
+    return [x for x in liste if not noms & _COMPRIS.get(x[0], set())], g
 
 
 def metier_wikidata(p):
