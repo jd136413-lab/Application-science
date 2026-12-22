@@ -6,7 +6,9 @@
 //   - un petit bandeau en bas d'une avancée ouverte (BandeauPub()) ;
 //   - partie « Jouer » (21/12/2026, demande de Maxime, même style) : un bloc dans l'onglet Jouer et un dans la
 //     Collection (BlocPubJeux()), une annonce sous les résultats des jeux (BlocPubJeux(petit: true)), le petit
-//     bandeau en bas d'une fiche de carte (BandeauPub(jeux: true)).
+//     bandeau en bas d'une fiche de carte (BandeauPub(jeux: true)) ;
+//     22/12 : le même bandeau en bas de « Toutes les cartes » et des catégories, une petite annonce au bas du tableau
+//     des éléments, de « Mes raretés » et de « Doubles et fabrication », et après la 8e carte d'une recherche.
 // Jamais : « À la une », notifications, favoris, réglages, présentation ; ni pendant une question d'un jeu ou
 // l'ouverture d'une pochette (AdMob déconseille les bannières sur un écran où l'on joue : clics par erreur).
 //
@@ -140,10 +142,10 @@ enum FormatPub {
   /// Partie « Jouer » : le même bloc que l'accueil (onglet Jouer, Collection).
   jeuxBloc,
 
-  /// Partie « Jouer » : annonce de la taille de celles des listes, sous les résultats d'un jeu.
+  /// Partie « Jouer » : annonce de la taille de celles des listes, sous les résultats d'un jeu et au bas des petits écrans.
   jeuxPetit,
 
-  /// Partie « Jouer » : le même bandeau, en bas d'une fiche de carte.
+  /// Partie « Jouer » : le même bandeau, en bas d'une fiche de carte, d'une catégorie et de « Toutes les cartes ».
   jeuxBandeau;
 
   bool get estBandeau => this == bandeau || this == jeuxBandeau;

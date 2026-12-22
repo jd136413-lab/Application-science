@@ -477,6 +477,10 @@ S1 à S5, E1 E2 E3 E4 E6, C1 C2 C3 C4 C7 C8 C11, M1 à M5, D1 à D5 (« ça dép
   des résultats des 3 jeux, bandeau en bas des fiches de cartes. Jamais pendant une question ni pendant l'ouverture d'une
   pochette (règles AdMob : pas à côté des boutons d'un jeu). Choix de Maxime
   (22 h 05) : pas de blocs AdMob à part, les jeux utilisent ceux de l'accueil et du bandeau.
+  22/12 16h24, Maxime en veut dans toute la partie Jouer, « discrètes mais qui rapportent quand même » : ajoutées avec les mêmes
+  blocs, bandeau en bas de « Toutes les cartes » et des catégories, petite annonce au bas du tableau des 118 éléments, de « Mes
+  raretés » et de « Doubles et fabrication », et après la 8e carte d'une recherche. Toujours rien pendant une question ni pendant
+  l'ouverture d'une pochette. Les pubs n'existent pas sur le site.
 - **Infos des fiches** : `TableInfos` (ecrans_cartes.dart), titres à gauche, valeurs sur une même colonne (maquette B, choisie
   par Maxime à 22 h 04).
 - **Mots en vrac plus difficile** (`mots_logique.dart`) : 3 sortes de questions à tour de rôle (définition → 6 mots ; mot →

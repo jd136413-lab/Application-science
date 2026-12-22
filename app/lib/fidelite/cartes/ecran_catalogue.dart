@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 
 import '../../etat.dart';
 import '../../langues.dart';
+import '../../pubs.dart' show BandeauPub;
 import '../../reglages.dart';
 import '../../widgets.dart';
 import '../ecran_tableau.dart' show nombre;
@@ -80,6 +81,7 @@ class _EcranCatalogueState extends State<EcranCatalogue> {
         iconTheme: IconThemeData(color: p.texte),
         title: Text(tr('Toutes les cartes'), style: police(policeTitres, taille: 20, graisse: FontWeight.w800, couleur: p.texte)),
       ),
+      bottomNavigationBar: const SafeArea(top: false, child: BandeauPub(jeux: true)),
       body: SafeArea(
         top: false,
         child: _erreur

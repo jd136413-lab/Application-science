@@ -597,6 +597,7 @@ class _EcranAlbumCartesState extends State<EcranAlbumCartes> {
           ),
         ],
       ),
+      bottomNavigationBar: const SafeArea(top: false, child: BandeauPub(jeux: true)),
       body: ListenableBuilder(
         listenable: cartes,
         builder: (context, _) {
@@ -686,7 +687,7 @@ class _EcranAlbumCartesState extends State<EcranAlbumCartes> {
     return Padding(
       padding: const EdgeInsets.only(right: 6),
       child: ChoiceChip(
-        label: Text(t, style: police(policeTexte, taille: 12.5, graisse: FontWeight.w700, couleur: actif ? p.surEncre : p.texte)),
+        label: Text(t, style: police(policeTexte, taille: 12.5, graisse: FontWeight.w700, couleur: actif ? p.surEncre : p.texte), overflow: TextOverflow.visible),
         selected: actif,
         showCheckmark: false,
         selectedColor: p.encre,
@@ -1130,7 +1131,8 @@ class _EcranRechercheCartesState extends State<EcranRechercheCartes> {
             padding: const EdgeInsets.all(20),
             child: Text(tr('Aucune carte trouvée.'), textAlign: TextAlign.center, style: police(policeTexte, taille: 14, couleur: p.texteDiscret)),
           ),
-        for (final r in res.take(200))
+        for (final (i, r) in res.take(200).indexed) ...[
+          if (i == 8) const BlocPubJeux(petit: true, marge: EdgeInsets.symmetric(vertical: 10)), // comme dans les listes d’avancées : jamais en tête
           ListTile(
             contentPadding: EdgeInsets.zero,
             leading: VisuelCarte(carte: r.carte, largeur: 36),
@@ -1140,6 +1142,7 @@ class _EcranRechercheCartesState extends State<EcranRechercheCartes> {
             trailing: Icon(Icons.chevron_right_rounded, color: p.texteDiscret),
             onTap: () => ouvrirFicheCarte(context, r.carte),
           ),
+        ],
       ]),
     );
   }
@@ -1196,6 +1199,7 @@ class EcranMesRaretes extends StatelessWidget {
               '${tr('Les 118 éléments sont des cartes Supernova : une pochette sur 25 environ en contient une.')}',
               style: police(policeTexte, taille: 13, couleur: p.texteDiscret, hauteur: 1.4)),
         ),
+        const BlocPubJeux(petit: true, marge: EdgeInsets.only(top: 16)),
       ]),
     );
   }
@@ -1262,7 +1266,7 @@ class _EcranDoublesCartesState extends State<EcranDoublesCartes> {
               for (var r = 0; r < 10; r++)
                 ChoiceChip(
                   label: Text('${nomRarete(r)} · ${nombre(prixFabrication[r])} ✦',
-                      style: police(policeTexte, taille: 12, graisse: FontWeight.w700, couleur: _rarete == r ? Colors.white : p.texte)),
+                      style: police(policeTexte, taille: 12, graisse: FontWeight.w700, couleur: _rarete == r ? Colors.white : p.texte), overflow: TextOverflow.visible),
                   selected: _rarete == r,
                   showCheckmark: false,
                   selectedColor: couleurRarete(r),
@@ -1274,7 +1278,7 @@ class _EcranDoublesCartesState extends State<EcranDoublesCartes> {
             const SizedBox(height: 8),
             Wrap(spacing: 6, runSpacing: 6, children: [
               ChoiceChip(
-                label: Text(tr('Toutes les catégories'), style: police(policeTexte, taille: 12, graisse: FontWeight.w700, couleur: _album == null ? p.surEncre : p.texte)),
+                label: Text(tr('Toutes les catégories'), style: police(policeTexte, taille: 12, graisse: FontWeight.w700, couleur: _album == null ? p.surEncre : p.texte), overflow: TextOverflow.visible),
                 selected: _album == null,
                 showCheckmark: false,
                 selectedColor: p.encre,
@@ -1284,7 +1288,7 @@ class _EcranDoublesCartesState extends State<EcranDoublesCartes> {
               ),
               for (final a in albums)
                 ChoiceChip(
-                  label: Text(infoAlbum(a).$3, style: police(policeTexte, taille: 12, graisse: FontWeight.w700, couleur: _album == a ? p.surEncre : p.texte)),
+                  label: Text(infoAlbum(a).$3, style: police(policeTexte, taille: 12, graisse: FontWeight.w700, couleur: _album == a ? p.surEncre : p.texte), overflow: TextOverflow.visible),
                   selected: _album == a,
                   showCheckmark: false,
                   selectedColor: p.encre,
@@ -1308,6 +1312,7 @@ class _EcranDoublesCartesState extends State<EcranDoublesCartes> {
               Text(trv('Il te manque {p} ✦', {'p': nombre(prix - cartes.poussiere)}),
                   textAlign: TextAlign.center, style: police(policeTexte, taille: 12.5, couleur: p.texteDiscret)),
             ],
+            const BlocPubJeux(petit: true, marge: EdgeInsets.only(top: 32)), // loin du bouton « Fabriquer »
           ]);
         },
       ),
