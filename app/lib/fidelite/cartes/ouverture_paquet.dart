@@ -55,6 +55,7 @@ class _Acteur {
   Offset p = Offset.zero, vp = Offset.zero; // centre
   double l = 0, vl = 0; // largeur
   double f = 0, vf = 0, cible = 0; // retournement : 0 dos, ±1 face
+  double suit = 0; // 0 = posée, 1 = suit la main (passe de l'un à l'autre en douceur)
   double attente = 0; // avant de se retourner toute seule
   bool partie = false; // rangée en bas
   bool vue = false; // son effet a été joué
@@ -357,7 +358,9 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
       }
     }
     if (_phase.index < _Phase.pile.index) return;
+    final tenue = _phase == _Phase.bilan ? _acteurs[_ordre.first] : _dessus;
     for (final a in _acteurs) {
+      a.suit += ((identical(a, tenue) ? 1 : 0) - a.suit) * (1 - math.exp(-8 * dt));
       if (a.attente > 0) {
         a.attente -= dt;
         if (a.attente <= 0) {
@@ -916,12 +919,15 @@ class _Scene extends CustomPainter {
     final v = e._depuis, t = e._taillePochette, p = e._pochette!, sens = e._sens == 0 ? 1 : e._sens;
     final descente = _entre(v, .22, 1.05, Curves.easeInOutCubic), chute = _entre(v, .98, 1.60, Curves.easeInCubic), envol = _entre(v, 0, .70, Curves.easeOut);
     final lumiere = _entre(v, 0, .16) * (1 - _entre(v, 1.0, 1.5)), couleur = Color.lerp(const Color(0xFFFFF0CC), couleurRarete(e._derniere.r), _entre(v, .15, .7) * .75)!;
-    final m = _pose(e._centrePochette + Offset(math.sin(v * 80) * 7 * math.exp(-v * 7), descente * t.height * .27 + chute * e._ecran.height * .9), t,
-        rx: -.10 * descente - .5 * chute, ry: e._incl.dx * .2 * (1 - chute), rz: -.30 * chute);
+    // même pose que dans la main au départ (_pochetteEnMain) : rien ne saute quand le haut se détache
+    final temps = e._t.value, main = 1 - descente;
+    final centre = e._centrePochette + Offset(math.sin(v * 80) * 7 * math.exp(-v * 7), 5 * math.sin(temps * 1.4) * main + descente * t.height * .27 + chute * e._ecran.height * .9);
+    final m = _pose(centre, t, rx: -e._incl.dy * .20 * main - .10 * descente - .5 * chute, ry: e._incl.dx * .34 * (1 - chute), rz: .012 * math.sin(temps * .9) * main - .30 * chute);
+    _lueur(canvas, Rect.fromCenter(center: centre + const Offset(0, 16), width: t.width * .98, height: 1), Colors.black, .55 * main, gonfle: 1.12);
     canvas.save();
     canvas.transform(m.storage);
     PochetteBrillante.interieur(canvas, t, part: 1, sens: sens);
-    _gerbe(canvas, t, 0, t.width, 1.1 * lumiere, couleur);
+    _gerbe(canvas, t, 0, t.width, math.max(1.1 * lumiere, .90 * (1 - _entre(v, 0, .3))), couleur);
     canvas.restore();
     final pose = math.sin(_entre(v, 1.0, 1.85, Curves.easeInOut) * math.pi);
     for (final a in e._acteurs.reversed) {
@@ -929,7 +935,13 @@ class _Scene extends CustomPainter {
     }
     canvas.save();
     canvas.transform(m.storage);
-    p.dechiree(canvas, t, part: 1, sens: sens, envol: envol, incl: _lumiere(0) + Offset(0, -.3 * descente), temps: e._t.value);
+    p.dechiree(canvas, t, part: 1, sens: sens, envol: envol, incl: _lumiere(0) + Offset(0, -.3 * descente), temps: temps);
+    final doigt = 1 - _entre(v, 0, .28);
+    if (doigt > 0) {
+      final o = Offset(sens > 0 ? t.width : 0, t.height * ligneDechirure);
+      _halo(canvas, o, 90, const Color(0xFFFFF3C8), .95 * doigt);
+      _halo(canvas, o, 34, Colors.white, doigt);
+    }
     if (lumiere > 0) {
       final y = t.height * ligneDechirure;
       _teinter(canvas, e._decor!.lueur, Rect.fromCenter(center: Offset(t.width / 2, y), width: t.width * 1.7, height: 74), const Color(0xFFFFE9B0), .85 * lumiere, lumiere: true);
@@ -984,7 +996,7 @@ class _Scene extends CustomPainter {
       _halo(canvas, Offset.zero, a.rect.height * .74, Color.lerp(cr, Colors.white, .30)!, tranche * (.45 + .045 * r));
       canvas.restore();
     }
-    final suit = vive ? 1.0 : 0.0;
+    final suit = a.suit;
     final ry = (face ? f - f.sign : f) * math.pi + e._incl.dx * .22 * suit;
     canvas.save();
     canvas.transform(_pose(a.p, t, rx: rx - e._incl.dy * .16 * suit, ry: ry, rz: rz, k: k * (1 + .05 * tranche)).storage);
@@ -999,7 +1011,7 @@ class _Scene extends CustomPainter {
       final x = L * (.5 + e._incl.dx * .9);
       canvas.drawRRect(
           RRect.fromRectAndRadius(Offset.zero & t, Radius.circular(rayonCarte(L))),
-          Paint()..blendMode = BlendMode.plus..shader = ui.Gradient.linear(Offset(x - L * .35, 0), Offset(x + L * .35, L * .25), const [Color(0x00FFFFFF), Color(0x2EFFFFFF), Color(0x00FFFFFF)], const [0, .5, 1]));
+          Paint()..blendMode = BlendMode.plus..shader = ui.Gradient.linear(Offset(x - L * .35, 0), Offset(x + L * .35, L * .25), [const Color(0x00FFFFFF), Colors.white.withValues(alpha: .18 * suit), const Color(0x00FFFFFF)], const [0, .5, 1]));
     }
     if (badge && a.nouvelle && a.vue) {
       final l = L * (vive ? .20 : .62) * _entre(1 - a.lustre, .1, .4, Curves.easeOut);
