@@ -130,6 +130,7 @@ def kokoro(sortie):
 
 
 ANGLAIS = False
+PROJET = ""
 CONSIGNE_PROJET = ""                                # champ « consigne_voix » du script.json (22/12) : un ton propre à la vidéo
 
 
@@ -173,7 +174,16 @@ def gemini(sortie, voix=("Charon", "Orus", "Puck", "Kore")):
 
 
 MOTEURS = {"edge": edge, "edge_virgules": edge_virgules, "kyutai": kyutai, "qwen3": qwen3,
-           "chatterbox3": chatterbox3, "kokoro": kokoro, "gemini": gemini}
+           "chatterbox3": chatterbox3, "kokoro": kokoro, "gemini": gemini, "horaires": lambda s: horaires(os.path.dirname(s))}
+
+
+def horaires(sortie):
+    """Pas de nouvelle voix : seulement l'heure des mots des prises déjà gardées dans projets/<projet>/voix/."""
+    import glob
+    ici = os.path.dirname(os.path.abspath(__file__))
+    for f in sorted(glob.glob(os.path.join(ici, "projets", PROJET, "voix", "*.mp3"))):
+        wav = os.path.join(sortie, os.path.basename(f).replace(".mp3", ".wav"))
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", f, wav], check=True)
 
 
 def mots(wav, langue):
@@ -182,7 +192,7 @@ def mots(wav, langue):
     try:
         subprocess.run([sys.executable, "-m", "pip", "install", "-q", "faster-whisper"], check=True)
         from faster_whisper import WhisperModel
-        seg, _ = WhisperModel("small", compute_type="int8").transcribe(wav, language=langue, word_timestamps=True, initial_prompt=TEXTE)
+        seg, _ = WhisperModel("small", compute_type="int8").transcribe(wav, language=langue, word_timestamps=True, condition_on_previous_text=False)
         json.dump([{"mot": m.word.strip(), "de": round(m.start, 3), "a": round(m.end, 3)} for g in seg for m in g.words],
                   open(wav.replace(".wav", ".mots.json"), "w"), ensure_ascii=False, indent=0)
     except Exception as e:                          # la voix reste utilisable sans les horaires
@@ -196,7 +206,8 @@ def main():
     a.add_argument("--projet", default="", help="lire le texte final d'une vidéo (projets/<projet>/script.json)")
     x = a.parse_args()
     if x.projet:                                    # texte exact de la vidéo (champ « dit » s'il existe)
-        global TEXTE, ANGLAIS, CONSIGNE_PROJET
+        global TEXTE, ANGLAIS, CONSIGNE_PROJET, PROJET
+        PROJET = x.projet
         ANGLAIS = x.projet.endswith("-en")
         import json
         sc = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "projets", x.projet, "script.json")))
