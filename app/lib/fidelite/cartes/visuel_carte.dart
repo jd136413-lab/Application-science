@@ -459,8 +459,11 @@ class _AfficheState extends State<_Affiche> {
     final lien = c.lienImage(_langue);
     final (sous, infos) = resumeCarte(c);
     final cr = couleurRarete(c.rarete);
+    // Une carte de pochette est figée dès que sa photo arrive : pas de fondu, sinon on fige l'instant où la photo est encore
+    // invisible (Maxime, 22/12 : « l'image apparaît que quand on va dans le détail »).
+    final fondu = widget.onPret != null ? Duration.zero : const Duration(milliseconds: 260);
     return AnimatedContainer(
-      duration: const Duration(milliseconds: 260),
+      duration: fondu,
       color: teinte,
       child: Stack(fit: StackFit.expand, children: [
         Positioned(
@@ -469,7 +472,7 @@ class _AfficheState extends State<_Affiche> {
           top: 0,
           height: hp,
           child: AnimatedSwitcher(
-            duration: const Duration(milliseconds: 260),
+            duration: fondu,
             layoutBuilder: (actuel, anciens) => Stack(fit: StackFit.expand, children: [...anciens, if (actuel != null) actuel]),
             child: KeyedSubtree(key: ValueKey(photo != null || _parBalise), child: visuel),
           ),

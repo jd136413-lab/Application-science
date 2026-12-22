@@ -398,7 +398,6 @@ class _EcranWidgetsState extends State<EcranWidgets> {
           ] else
           ...[
             _Interrupteur('Série (flamme et nombre de jours)', r.serie, (v) => _modifier((r) => r.serie = v)),
-            _Interrupteur('Tableau périodique (prochain élément)', r.tableau, (v) => _modifier((r) => r.tableau = v)),
           ],
         ]),
       ),
@@ -942,7 +941,6 @@ class _Jeu extends StatelessWidget {
   Widget build(BuildContext context) {
     final j = widgetsAccueil.etatJeux();
     final EtatSerie s = widgetsAccueil.serie();
-    final t = r.tableau ? widgetsAccueil.etatTableau() : null;
     final g = taille == 'grand', petit = taille == 'petit';
     final jeux = [if (r.jeux != 'quiz') 'chiffre', if (r.jeux != 'chiffre') 'quiz'];
 
@@ -1012,64 +1010,6 @@ class _Jeu extends StatelessWidget {
       ],
     ];
 
-    Widget? tableau() {
-      if (t == null || petit) return null;
-      final cote = g ? 46.0 : 28.0;
-      final encore = t.encore;
-      final barre = ClipRRect(
-        borderRadius: BorderRadius.circular(8),
-        child: SizedBox(
-          height: g ? 8 : 6,
-          child: Stack(children: [
-            Positioned.fill(child: ColoredBox(color: st.piste)),
-            FractionallySizedBox(
-              widthFactor: t.part,
-              child: Container(
-                decoration: BoxDecoration(
-                    color: st.mode == 'couleur' ? Colors.white : t.couleur, borderRadius: BorderRadius.circular(8)),
-              ),
-            ),
-          ]),
-        ),
-      );
-      return Padding(
-        padding: EdgeInsets.only(top: g ? 12 : 9),
-        child: Row(children: [
-          Container(
-            width: cote,
-            height: cote,
-            decoration: BoxDecoration(
-                color: st.mode == 'couleur' ? const Color(0x38FFFFFF) : t.couleur, borderRadius: BorderRadius.circular(10)),
-            child: Stack(children: [
-              Center(child: Text(t.symbole, style: _st(g ? 19 : 12, Colors.white, gras: true, hauteur: 1))),
-              if (g)
-                PositionedDirectional(
-                    start: 5, top: 4, child: Text('${t.z}', style: _st(8.5, const Color(0xD9FFFFFF), gras: true, hauteur: 1))),
-            ]),
-          ),
-          SizedBox(width: g ? 12 : 9),
-          Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Row(children: [
-                Expanded(
-                  child: Text(t.titre,
-                      maxLines: 1, overflow: TextOverflow.ellipsis, style: _st(g ? 14 : 11.5, st.texte, gras: true)),
-                ),
-                if (!g) Padding(padding: const EdgeInsetsDirectional.only(start: 6), child: Text(encore, style: _st(11, st.discret))),
-              ]),
-              SizedBox(height: g ? 6 : 5),
-              barre,
-              if (g) ...[
-                const SizedBox(height: 5),
-                Text('${tr('{n} éléments sur 118', n: t.gagnes)}  ·  $encore',
-                    maxLines: 1, overflow: TextOverflow.ellipsis, style: _st(11.5, st.discret)),
-              ],
-            ]),
-          ),
-        ]),
-      );
-    }
-
     Widget serieBloc() {
       final avec = s.serie > 0;
       final c = avec ? st.serie : st.discret;
@@ -1100,7 +1040,6 @@ class _Jeu extends StatelessWidget {
       );
     }
 
-    final tb = tableau();
     return Stack(fit: StackFit.expand, children: [
       _Decor(st: st, symbole: Icons.sports_esports_rounded, rayon: r.coins.toDouble(), opacite: r.opacite / 100),
       Padding(
@@ -1114,7 +1053,6 @@ class _Jeu extends StatelessWidget {
           if (g && r.serie) serieBloc(),
           SizedBox(height: petit ? 8 : (g ? 12 : 9)),
           Expanded(child: petit ? Column(children: tuiles) : Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: tuiles)),
-          if (tb != null) tb,
         ]),
       ),
     ]);

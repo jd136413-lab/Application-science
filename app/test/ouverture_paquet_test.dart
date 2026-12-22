@@ -17,14 +17,19 @@ Future<void> _ouvrir(WidgetTester t, List<int> raretes) async {
   await t.pumpWidget(MaterialApp(
       home: Scaffold(body: OuverturePaquet(cartes: _cartes(raretes), nouvelles: const [true, false, true, false, true], boutons: const [Text('Suite')], onFermer: () {}))));
   // la pochette et les cartes deviennent des images hors du temps simulé
-  for (var k = 0; k < 60 && find.text('Déchire le haut avec ton doigt').evaluate().isEmpty; k++) {
+  for (var k = 0; k < 60 && (k == 0 || find.textContaining('Tes cartes arrivent').evaluate().isNotEmpty); k++) {
     await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
     await _attendre(t, 100);
   }
-  expect(find.text('Déchire le haut avec ton doigt'), findsOneWidget);
-  await _attendre(t, 2500); // rien ne s'ouvre tout seul
-  expect(find.text('Déchire le haut avec ton doigt'), findsOneWidget);
-  await t.dragFrom(const Offset(60, 190), const Offset(290, 0));
+  expect(find.textContaining('Tes cartes arrivent'), findsNothing);
+  await _attendre(t, 2500);
+  // seul le doigt qui glisse sur la coupure ouvre la pochette : ni un toucher, ni un geste ailleurs
+  await t.tapAt(const Offset(195, 217));
+  await t.tapAt(const Offset(195, 430));
+  await t.dragFrom(const Offset(60, 430), const Offset(290, 0));
+  await _attendre(t, 3500);
+  expect(find.text('Retourne la carte'), findsNothing);
+  await t.dragFrom(const Offset(60, 217), const Offset(290, 0));
   // les cartes sortent de la pochette : cette étape ne doit pas être sautée
   await _attendre(t, 900);
   expect(find.text('Retourne la carte'), findsNothing);

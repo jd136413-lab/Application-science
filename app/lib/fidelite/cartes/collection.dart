@@ -67,6 +67,14 @@ int rareteTiree(double r) {
   return 0;
 }
 
+/// La chance qu'une carte d'une pochette soit de cette rareté (même calcul que [rareteTiree], sans compter la garantie Supernova).
+double chanceRarete(int r) {
+  const mega = chanceMegaParPochette / cartesParPochette;
+  if (r >= rareteMega) return mega;
+  final part = r > 0 ? cartesParRarete[r] / 1000000 : 1 - cartesParRarete.skip(1).fold(0, (s, n) => s + n) / 1000000;
+  return part * (1 - mega);
+}
+
 /// Une carte (format compact des morceaux du robot, voir .github/scripts/cartes_robot.py).
 class CarteCollection {
   final Map<String, Object?> d;

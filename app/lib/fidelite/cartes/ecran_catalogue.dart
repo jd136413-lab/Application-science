@@ -117,49 +117,53 @@ class _EcranCatalogueState extends State<EcranCatalogue> {
         : a.carte.numero.compareTo(b.carte.numero));
     final n = _aMoi ? miennes.length : cat.total;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      _rangee([
-        _Puce(texte: tr('Toutes'), actif: _album == null, onTap: () => _changer(() => _album = null)),
-        for (final a in albums)
-          _Puce(texte: infoAlbum(a).$3, icone: infoAlbum(a).$1, couleur: infoAlbum(a).$2, actif: _album == a, onTap: () => _changer(() {
-                _album = a;
-                if (_rarete == rareteMega) _rarete = null;
-              })),
-        _Puce(
-            texte: tr('Les 118 éléments'),
-            icone: Icons.grid_on_rounded,
-            couleur: couleurRarete(rareteMega),
-            actif: _album == albumElements,
-            onTap: () => _changer(() {
-                  _album = albumElements;
-                  _rarete = null;
-                })),
-      ]),
-      if (_album != albumElements)
-        _rangee([
-          _Puce(texte: tr('Toutes les raretés'), actif: _rarete == null, onTap: () => _changer(() => _rarete = null)),
-          for (var r = _album == null ? rareteMega : 9; r >= 0; r--)
-            _Puce(texte: nomRarete(r), couleur: couleurRarete(r), actif: _rarete == r, onTap: () => _changer(() => _rarete = r)),
-        ]),
       Padding(
-        padding: const EdgeInsets.fromLTRB(16, 4, 8, 4),
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 2),
+        child: PastillesChoix(
+          valeur: _album,
+          onChange: (a) => _changer(() {
+            _album = a;
+            if (a == albumElements || (a != null && _rarete == rareteMega)) _rarete = null;
+          }),
+          choix: [
+            (null, Icons.apps_rounded, p.encre, tr('Toutes les catégories')),
+            for (final a in albums) (a, infoAlbum(a).$1, infoAlbum(a).$2, infoAlbum(a).$3),
+            (albumElements, Icons.grid_on_rounded, couleurRarete(rareteMega), tr('Les 118 éléments')),
+          ],
+        ),
+      ),
+      if (_album != albumElements)
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14),
+          child: PastillesRarete(valeur: _rarete, max: _album == null ? rareteMega : 9, onChange: (r) => _changer(() => _rarete = r)),
+        ),
+      Padding(
+        padding: const EdgeInsets.fromLTRB(16, 4, 4, 4),
         child: Row(children: [
           Expanded(
-            child: Text(trv('{n} cartes · tu en as {m}', {'n': nombre(cat.total), 'm': nombre(miennes.length)}),
-                style: police(policeTexte, taille: 13, graisse: FontWeight.w700, couleur: p.texte)),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(
+                  [
+                    _album == null ? tr('Toutes les catégories') : (_album == albumElements ? tr('Les 118 éléments') : infoAlbum(_album!).$3),
+                    if (_rarete != null) nomRarete(_rarete!),
+                  ].join(' · '),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: police(policeTitres, taille: 17, graisse: FontWeight.w800, couleur: p.texte)),
+              Text(trv('{n} cartes · tu en as {m}', {'n': nombre(cat.total), 'm': nombre(miennes.length)}),
+                  style: police(policeTexte, taille: 13, couleur: p.texteDiscret)),
+            ]),
           ),
           IconButton(
             tooltip: _aMoi ? tr('Voir toutes les cartes') : tr('Voir seulement mes cartes'),
-            visualDensity: VisualDensity.compact,
             icon: Icon(_aMoi ? Icons.check_circle_rounded : Icons.check_circle_outline_rounded, color: _aMoi ? vertJuste : p.texteDiscret),
             onPressed: () => _changer(() => _aMoi = !_aMoi),
           ),
           if (_rarete == null && _album != albumElements)
-            TextButton.icon(
+            IconButton(
+              tooltip: _raresDabord ? tr('Rares d’abord') : tr('Communes d’abord'),
+              icon: Icon(Icons.swap_vert_rounded, color: p.texte),
               onPressed: () => _changer(() => _raresDabord = !_raresDabord),
-              style: TextButton.styleFrom(foregroundColor: p.texte, visualDensity: VisualDensity.compact),
-              icon: const Icon(Icons.swap_vert_rounded, size: 18),
-              label: Text(_raresDabord ? tr('Rares d’abord') : tr('Communes d’abord'),
-                  style: police(policeTexte, taille: 13, graisse: FontWeight.w800, couleur: p.texte)),
             ),
         ]),
       ),
@@ -167,7 +171,7 @@ class _EcranCatalogueState extends State<EcranCatalogue> {
         child: n == 0
             ? _message(context, tr('Pas encore de carte ici. Ouvre des pochettes !'))
             : LayoutBuilder(builder: (context, c) {
-                final colonnes = math.max(3, (c.maxWidth / 130).floor());
+                final colonnes = math.max(2, (c.maxWidth / 200).floor());
                 final largeur = (c.maxWidth - 32) / colonnes - 12;
                 return Scrollbar(
                   controller: _defilement,
@@ -216,55 +220,6 @@ class _EcranCatalogueState extends State<EcranCatalogue> {
                   ),
                 ),
               ]),
-      ),
-    );
-  }
-
-  Widget _rangee(List<Widget> puces) => SizedBox(
-        height: 44,
-        child: ListView.separated(
-          scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-          itemCount: puces.length,
-          separatorBuilder: (c, i) => const SizedBox(width: 6),
-          itemBuilder: (_, i) => puces[i],
-        ),
-      );
-}
-
-class _Puce extends StatelessWidget {
-  final String texte;
-  final IconData? icone;
-  final Color? couleur;
-  final bool actif;
-  final VoidCallback onTap;
-  const _Puce({required this.texte, this.icone, this.couleur, required this.actif, required this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    final p = palette(context);
-    final t = actif ? p.surEncre : p.texte;
-    return Semantics(
-      button: true,
-      selected: actif,
-      child: Material(
-        color: actif ? p.encre : p.carte,
-        borderRadius: BorderRadius.circular(99),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(99),
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12),
-            child: Row(mainAxisSize: MainAxisSize.min, children: [
-              if (icone != null) ...[Icon(icone, size: 16, color: actif ? t : couleur), const SizedBox(width: 6)]
-              else if (couleur != null) ...[
-                Container(width: 10, height: 10, decoration: BoxDecoration(color: couleur, shape: BoxShape.circle)),
-                const SizedBox(width: 6),
-              ],
-              Text(texte, style: police(policeTexte, taille: 13, graisse: FontWeight.w700, couleur: t)),
-            ]),
-          ),
-        ),
       ),
     );
   }
