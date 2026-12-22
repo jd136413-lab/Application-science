@@ -782,6 +782,7 @@ class _FouillesState extends State<_Fouilles> with TickerProviderStateMixin {
   void _frotter(Offset global) {
     if (_finie || _sable == null) return;
     final s = widget.scene, o = global - s.carte.topLeft, rayon = s.largeur * .14;
+    if (_avant != null && (o - _avant!).distance < 4) return;
     if (_avant == null) {
       _trace
         ..moveTo(o.dx, o.dy)
@@ -859,16 +860,18 @@ class _PeintreSable extends CustomPainter {
     canvas.saveLayer((Offset.zero & s).inflate(2), Paint());
     canvas.clipRRect(r);
     canvas.drawImageRect(sable, Offset.zero & Size(sable.width.toDouble(), sable.height.toDouble()), (Offset.zero & s).inflate(1), Paint()..filterQuality = FilterQuality.medium);
-    Paint brosse(double l, double flou, double a) => Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = l
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round
-      ..blendMode = BlendMode.dstOut
-      ..color = Colors.black.withValues(alpha: a)
-      ..maskFilter = MaskFilter.blur(BlurStyle.normal, flou);
-    canvas.drawPath(trace, brosse(largeur * .32, 9, .55)); // bord poudreux
-    canvas.drawPath(trace, brosse(largeur * .24, 3, 1));
+    // bord poudreux : des passages de plus en plus fins, sans flou (trop lent sur un petit téléphone)
+    for (final (l, a) in const [(.34, .22), (.31, .30), (.28, .45), (.25, 1.0)]) {
+      canvas.drawPath(
+          trace,
+          Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = largeur * l
+            ..strokeCap = StrokeCap.round
+            ..strokeJoin = StrokeJoin.round
+            ..blendMode = BlendMode.dstOut
+            ..color = Colors.black.withValues(alpha: a));
+    }
     canvas.restore();
   }
 
