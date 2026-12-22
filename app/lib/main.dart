@@ -17,6 +17,7 @@ import 'coquille.dart';
 import 'detail.dart';
 import 'donnees.dart';
 import 'fidelite/cartes/demo_ouvertures.dart';
+import 'fidelite/cartes/demo_paquet.dart';
 import 'fidelite/cartes/demo_reflets.dart';
 import 'fidelite/habitude.dart';
 import 'fidelite/jeux/ecran_jouer.dart';
@@ -225,7 +226,7 @@ class _AppNovaStemState extends State<AppNovaStem> {
             // La clé reconstruit tous les écrans quand on change de langue.
             return KeyedSubtree(
               key: ValueKey(etat.langue),
-              child: surSite ? switch (Uri.base.queryParameters['demo']) { 'reflets' => const DemoReflets(), 'ouvertures' => const DemoOuvertures(), _ => const _JouerSurLeSite() } : (etat.premierLancementFait ? const Coquille() : const PremierLancement()),
+              child: surSite ? switch (Uri.base.queryParameters['demo']) { 'reflets' => const DemoReflets(), 'ouvertures' => const DemoOuvertures(), 'paquet' => const DemoPaquet(), _ => const _JouerSurLeSite() } : (etat.premierLancementFait ? const Coquille() : const PremierLancement()),
             );
           },
         ),
