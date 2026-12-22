@@ -63,7 +63,7 @@ class Etincelles {
   }
 
   void _ajouter(_Vol v) {
-    if (_vols.length < 260) _vols.add(v);
+    if (_vols.length < 760) _vols.add(v);
   }
 
   /// Un point au hasard du bord de [r], et la direction vers l'extérieur.
@@ -126,6 +126,30 @@ class Etincelles {
     }
   }
 
+  /// Un trait de lumière qui file vers la carte [r] : l'énergie se rassemble.
+  void energie(Rect r, Color c, double force) {
+    final a = _h.nextDouble() * 2 * math.pi, u = Offset(math.cos(a), math.sin(a)), R = r.longestSide * (.72 + .45 * _h.nextDouble()), v = r.longestSide * (1.0 + .7 * _h.nextDouble()) * force;
+    final but = r.center + Offset(u.dx * r.width * .50, u.dy * r.height * .50), o = r.center + u * R, d = but - o, long = d.distance;
+    if (long < 20) return;
+    _ajouter(_Vol(Forme.trait, o, d / long * v, Color.lerp(c, Colors.white, .25)!, duree: long / v, taille: 26 + 34 * _h.nextDouble(), angle: d.direction, frein: 0));
+  }
+
+  /// Un éclat projeté du bord de la carte [r] au moment où elle apparaît.
+  void eclat(Rect r, Color c, double force) {
+    final (o, u) = _bord(r);
+    final k = r.width / 350, v = (110 + 560 * math.pow(_h.nextDouble(), 1.6)) * k * force, trait = _h.nextInt(4) == 0;
+    final d = Offset(math.cos(u.direction + (_h.nextDouble() - .5) * .5), math.sin(u.direction + (_h.nextDouble() - .5) * .5));
+    _ajouter(_Vol(trait ? Forme.trait : (_h.nextInt(3) == 0 ? Forme.etoile : Forme.lueur), o, d * v.toDouble() * (trait ? 1.5 : 1), c,
+        duree: (trait ? .5 : .9) + .9 * _h.nextDouble(), taille: (trait ? 40 + 40 * _h.nextDouble() : 6 + 13 * _h.nextDouble()) * k, angle: trait ? d.direction : _h.nextDouble() * 6, tour: trait ? 0 : 2 * (_h.nextDouble() - .5), poids: trait ? 0 : 120 * k, frein: 1.9, attente: _h.nextDouble() * .06));
+  }
+
+  /// Une paillette qui tombe du haut de l'écran.
+  void pluie(Size s, Color c) {
+    final papier = _h.nextInt(3) == 0;
+    _ajouter(_Vol(papier ? Forme.papier : Forme.lueur, Offset(_h.nextDouble() * s.width, -12), Offset((_h.nextDouble() - .5) * 40, 110 + 190 * _h.nextDouble()), c,
+        duree: 2.4 + 1.6 * _h.nextDouble(), taille: papier ? 6 + 5 * _h.nextDouble() : 5 + 8 * _h.nextDouble(), angle: _h.nextDouble() * 6, tour: (_h.nextDouble() - .5) * 9, poids: 70, frein: .35, balance: 22, phase: _h.nextDouble() * 6));
+  }
+
   /// Les morceaux de sachet qui volent quand on déchire.
   void confettis(Offset o, int n, {double force = 1}) {
     for (var k = 0; k < n; k++) {
@@ -137,12 +161,12 @@ class Etincelles {
 
   // ---------------------------------------------------------------- dessin
 
-  final Float32List _poses = Float32List(400 * 4), _cases = Float32List(400 * 4);
-  final Int32List _teintes = Int32List(400);
+  final Float32List _poses = Float32List(900 * 4), _cases = Float32List(900 * 4);
+  final Int32List _teintes = Int32List(900);
   int _n = 0;
 
   void _poser(Forme f, Offset p, double taille, double angle, Color c, double alpha) {
-    if (_n >= 400 || alpha <= .01) return;
+    if (_n >= 900 || alpha <= .01) return;
     final e = taille / _c, co = math.cos(angle) * e, si = math.sin(angle) * e, j = _n * 4, x = (f.index % 6) * _c, y = (f.index ~/ 6) * _c;
     _poses[j] = co;
     _poses[j + 1] = si;

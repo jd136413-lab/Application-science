@@ -28,6 +28,7 @@ import '../../widgets.dart';
 import 'collection.dart';
 import 'ecrans_cartes.dart' show couleurRarete, irise, nomRarete;
 import 'etincelles.dart';
+import 'montee.dart';
 import 'pochette_brillante.dart';
 import 'reflets.dart';
 import 'visuel_carte.dart';
@@ -54,7 +55,7 @@ class _Acteur {
 
   Offset p = Offset.zero, vp = Offset.zero; // centre
   double l = 0, vl = 0; // largeur
-  double f = 0, vf = 0, cible = 0; // retournement : 0 dos, ±1 face
+  double f = 0, vf = 0, cible = 0; // retournement, en demi-tours : 0 dos, ±1 face, ±3 face après un tour de plus
   double suit = 0; // 0 = posée, 1 = suit la main (passe de l'un à l'autre en douceur)
   double attente = 0; // avant de se retourner toute seule
   bool partie = false; // rangée en bas
@@ -63,7 +64,8 @@ class _Acteur {
   double lustre = 0; // 1 au moment où elle apparaît, puis redescend : la lumière la balaie
 
   int get r => carte.rarete;
-  bool get deFace => f.abs() > .5;
+  bool get deFace => cible != 0 && f.abs() > cible.abs() - .5;
+  bool get posee => cible != 0 && (f.abs() - cible.abs()).abs() < .25;
 
   /// Vers (centre, largeur), raideur en 1/s².
   void aller(Offset c, double largeur, double dt, double raideur) {
@@ -110,6 +112,9 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
   late final List<_Acteur> _acteurs = [for (final (i, c) in widget.cartes.indexed) _Acteur(c, widget.nouvelles[i])];
   late final List<GlobalKey> _cles = [for (final _ in widget.cartes) GlobalKey()];
   final Etincelles _vols = Etincelles();
+  final Montee _montee = Montee();
+  _Acteur? _enMontee;
+  double _sens2 = 1; // sens du retournement après la montée
   PochetteBrillante? _pochette;
   _Decor? _decor;
   bool _delai = false; // on a assez attendu les photos
@@ -130,7 +135,7 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
   bool _bilanFini = false;
 
   Color _teinte = const Color(0xFF3A48C8);
-  double _force = .35, _rayons = 0, _eclair = 0, _blanc = 0;
+  double _force = .35, _rayons = 0, _eclair = 0, _blanc = 0, _ombre = 0;
   Size _ecran = Size.zero;
 
   _Acteur get _dessus => _acteurs[_i];
@@ -285,6 +290,8 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
   }
 
   Offset get _centrePochette => Offset(_ecran.width / 2, _haut + (_ecran.height - _haut - 92) / 2);
+  /// Là où la carte et ce qui l'entoure peuvent se placer pendant la montée.
+  Rect get _zone => _phase == _Phase.bilan ? Rect.fromLTRB(0, 62, _ecran.width, _place(1).top - 18) : Rect.fromLTRB(0, _haut, _ecran.width, _basScene + 20);
   Rect _case(int k) => Rect.fromCenter(
       center: Offset(_ecran.width / 2 + (k - (widget.cartes.length - 1) / 2) * (_petite + 9), _ecran.height - 12 - hauteurCarte(_petite) / 2),
       width: _petite,
@@ -325,6 +332,15 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
       _placerSortie(v);
       if (v > 1.95) _versPile();
     }
+    // la montée en puissance d'une belle carte, puis son retournement
+    if (_montee.avancer(dt, _vols, _enMontee?.rect ?? Rect.zero, _ecran)) {
+      final a = _enMontee!;
+      a.cible = _sens2 * (a.r >= rareteAttendue ? 3 : 1);
+      a.vf = _sens2 * (a.r >= rareteAttendue ? 5 : 2);
+      HapticFeedback.mediumImpact();
+      if (a.image == null) _figerRetards();
+      scheduleMicrotask(() => mounted ? setState(() {}) : null);
+    }
     // petits pas réguliers : les ressorts restent doux même si le téléphone perd des images
     final n = (dt / .009).ceil();
     for (var k = 0; k < n; k++) {
@@ -343,6 +359,7 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
       _Phase.prepare || _Phase.arrivee => (const Color(0xFF3A48C8), .38, 0.0),
       _Phase.paquet => (const Color(0xFF5B4CF0), .36 + .25 * _dechire, 0.0),
       _Phase.sortie => (couleurRarete(_derniere.r), .52, 0.0),
+      _ when _enMontee != null => (couleurRarete(_montee.r), .30 + .5 * _montee.p, _montee.p * _montee.p * math.max(0, .16 * (_montee.r - 4))),
       _Phase.pile => _dessus.vue ? (couleurRarete(_dessus.r), .30 + .045 * _dessus.r, _forceRayons(_dessus.r)) : (_dessus.r >= rareteAttendue ? couleurRarete(_dessus.r) : const Color(0xFF3A48C8), .26, 0.0),
       _Phase.bilan => _acteurs[_ordre.first].vue ? (couleurRarete(_acteurs[_ordre.first].r), .55, _forceRayons(_acteurs[_ordre.first].r)) : (const Color(0xFF3A48C8), .30, 0.0),
     };
@@ -352,6 +369,7 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
     _rayons += (rayons - _rayons) * k;
     _eclair = math.max(0, _eclair - dt * 2.6);
     _blanc += (_eclair - _blanc) * (1 - math.exp(-14 * dt)); // la lumière monte et descend, elle n'éclate pas sur une seule image
+    _ombre += (_montee.ombre - _ombre) * (1 - math.exp(-9 * dt));
     _vols.avancer(dt);
     _t.value = t;
   }
@@ -366,13 +384,18 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
           a.aller(c.center, _petite, dt, 105);
         } else {
           final j = k - _i;
-          a.aller(_centre + Offset(0, -6.0 * j - .010 * j * hauteurCarte(_largeur)), _largeur * (1 - .020 * j), dt, 150);
+          var (c, l) = (_centre + Offset(0, -6.0 * j - .010 * j * hauteurCarte(_largeur)), _largeur * (1 - .020 * j));
+          final monte = _montee.active && identical(a, _enMontee);
+          if (monte) (c, l) = _montee.recul(_zone, c, l);
+          a.aller(c, l, dt, monte ? 60 : 150);
         }
       }
     } else if (_phase == _Phase.bilan) {
       for (final (rang, k) in _ordre.indexed) {
         final r = _place(rang);
-        _acteurs[k].aller(r.center, r.width, dt, 88);
+        final monte = _montee.active && identical(_acteurs[k], _enMontee);
+        final (c, l) = monte ? _montee.recul(_zone, r.center, r.width) : (r.center, r.width);
+        _acteurs[k].aller(c, l, dt, monte ? 60 : 88);
       }
     }
     if (_phase.index < _Phase.pile.index) return;
@@ -382,7 +405,13 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
       if (a.attente > 0) {
         a.attente -= dt;
         if (a.attente <= 0) {
-          a.cible = 1;
+          if (identical(a, _derniere) && Montee.dureeDe(a.r) > 0) {
+            _sens2 = 1;
+            _enMontee = a;
+            _montee.demarrer(a.carte);
+          } else {
+            a.cible = 1;
+          }
           _figerRetards();
           HapticFeedback.lightImpact();
         }
@@ -399,7 +428,17 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
       ..vue = true
       ..lustre = 1;
     a.r >= 5 ? HapticFeedback.heavyImpact() : HapticFeedback.mediumImpact();
-    if (a.r >= 5) _eclair = math.max(_eclair, .05 * (a.r - 3));
+    if (identical(a, _enMontee)) {
+      _enMontee = null;
+      _montee.exploser(a.rect, a.r, _vols, a.couleurs);
+      if (a.r >= 5) _rayons = math.max(_rayons, .55 + .09 * (a.r - 5));
+      if (a.r >= 7) _eclair = .62 + .06 * (a.r - 7);
+      if (a.r >= 8) {
+        for (var k = 1; k < 4; k++) {
+          Future.delayed(Duration(milliseconds: 90 * k), HapticFeedback.heavyImpact);
+        }
+      }
+    }
     _vols.effet(a.carte, a.rect, a.couleurs);
     // le tour de texte change au prochain affichage, pas pendant le calcul de l'image
     scheduleMicrotask(() {
@@ -469,13 +508,19 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
   /// ensuite, pour qu'aucune image n'apparaisse d'un coup.
   void _figerRetards() {
     for (final (k, a) in _acteurs.indexed) {
-      if (a.cible != 0 && a.image == null) _figer(k, _dpr);
+      if ((a.cible != 0 || identical(a, _enMontee)) && a.image == null) _figer(k, _dpr);
     }
   }
 
   void _retourner(double sens) {
-    if (_dessus.cible != 0) return;
-    _dessus.cible = sens;
+    if (_dessus.cible != 0 || _montee.active) return;
+    if (Montee.dureeDe(_dessus.r) > 0) {
+      _sens2 = sens;
+      _enMontee = _dessus;
+      _montee.demarrer(_dessus.carte);
+    } else {
+      _dessus.cible = sens;
+    }
     _figerRetards();
     HapticFeedback.selectionClick();
     setState(() {});
@@ -492,7 +537,7 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
   }
 
   void _suivante() {
-    if (!_dessus.vue || (_dessus.f.abs() - 1).abs() > .25) return;
+    if (!_dessus.vue || !_dessus.posee) return;
     if (_i == widget.cartes.length - 1) {
       _terminer();
       _passer(_Phase.bilan);
@@ -508,7 +553,7 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
 
   /// Toutes d'un coup : les cartes se posent, se retournent en cascade, la plus rare en dernier.
   void _toutes() {
-    if (_phase != _Phase.pile || _i > 0 || _dessus.cible != 0) return;
+    if (_phase != _Phase.pile || _i > 0 || _dessus.cible != 0 || _montee.active) return;
     HapticFeedback.mediumImpact();
     final n = widget.cartes.length;
     for (var k = 0; k < n; k++) {
@@ -525,6 +570,10 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
   }
 
   void _toucher(Offset o) {
+    if (_montee.active) {
+      if (_montee.age > .5) _montee.vite = true; // pressé : la montée s'accélère
+      return;
+    }
     switch (_phase) {
       case _Phase.paquet:
         _finir();
@@ -552,7 +601,7 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
   (_Phase, int)? _prise;
 
   void _glisser(DragUpdateDetails d) {
-    if (_prise != (_phase, _i)) return;
+    if (_prise != (_phase, _i) || _montee.active) return;
     if (_phase == _Phase.paquet && _finDechirure < 0) {
       if (_sens == 0) {
         if (d.delta.dx.abs() < .5) return;
@@ -562,10 +611,11 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
       if (_dechire >= .86) _finir();
     } else if (_phase == _Phase.pile && _dessus.cible == 0) {
       _tire = true;
+      final seuil = Montee.dureeDe(_dessus.r) > 0 ? .5 - .035 * _dessus.r : .5; // une belle carte résiste : elle se charge d'abord
       _dessus
-        ..f = (_dessus.f + d.delta.dx / _largeur * 1.15 / (1 + .05 * _dessus.r)).clamp(-.62, .62)
+        ..f = (_dessus.f + d.delta.dx / _largeur * 1.15 / (1 + .05 * _dessus.r)).clamp(-seuil * 1.2, seuil * 1.2)
         ..vf = 0;
-      if (_dessus.f.abs() >= .5) {
+      if (_dessus.f.abs() >= seuil) {
         _tire = false;
         _retourner(_dessus.f.sign);
       }
@@ -646,10 +696,11 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
           ]),
           _ecran.height - 78
         ),
+      _Phase.pile when _montee.active || (_dessus.cible != 0 && !_dessus.vue) => ('monte$_i', null, _basScene),
       _Phase.pile when _dessus.vue => (
           'nom$_i',
           Column(mainAxisSize: MainAxisSize.min, children: [
-            FittedBox(fit: BoxFit.scaleDown, child: ligne(r >= rareteAttendue ? '${nomRarete(r)} !' : nomRarete(r), r >= rareteAttendue ? 27 : 22, Color.lerp(couleurRarete(r), Colors.white, .35)!)),
+            FittedBox(fit: BoxFit.scaleDown, child: r >= 7 ? _NomEclatant(rarete: r) : ligne(r >= rareteAttendue ? '${nomRarete(r)} !' : nomRarete(r), r >= rareteAttendue ? 27 : 22, Color.lerp(couleurRarete(r), Colors.white, .35)!)),
             const SizedBox(height: 2),
             ligne('Touche pour continuer', 13.5, Colors.white70, FontWeight.w400, policeTexte),
           ]),
@@ -859,7 +910,11 @@ class _Scene extends CustomPainter {
     canvas.drawRect((Offset.zero & s).inflate(60), Paint()..color = _nuit);
     if (e._decor == null) return;
     if (e._phase == _Phase.prepare && e._chauffe > 0 && e._chauffe <= e._nbChauffes) _repetition(canvas, s, e._chauffe - 1);
+    final m = e._montee, secousse = m.secousse;
+    canvas.translate(secousse.dx, secousse.dy);
     _fond(canvas, s);
+    final vedette = e._enMontee ?? (e._phase == _Phase.bilan ? e._acteurs[e._ordre.first] : e._dessus);
+    if (e._phase.index >= _Phase.pile.index) m.peindreFond(canvas, s, e._zone, vedette.rect, e._decor!.faisceau, _teinter);
     switch (e._phase) {
       case _Phase.arrivee || _Phase.paquet:
         _pochetteEnMain(canvas);
@@ -890,6 +945,7 @@ class _Scene extends CustomPainter {
         ..l = e._largeur
         ..suit = 1
         ..lustre = .5
+        ..cible = 1
         ..vue = true;
       for (final f in const [.25, .75, 1.0]) {
         a.f = f;
@@ -901,8 +957,23 @@ class _Scene extends CustomPainter {
         ..f = 0
         ..suit = 0
         ..lustre = 0
+        ..cible = 0
         ..vue = false;
       _carte(canvas, a);
+      if (Montee.dureeDe(a.r) > 0) {
+        final m = e._montee;
+        e._enMontee = a;
+        a.l = e._largeur;
+        for (final q in const [.5, .95]) {
+          m.poser(a.carte, q);
+          m.peindreFond(canvas, s, e._zone, a.rect, e._decor!.faisceau, _teinter);
+          _carte(canvas, a, vive: true);
+        }
+        m.poserImpact(a.rect, a.r, .3);
+        m.peindreFond(canvas, s, e._zone, a.rect, e._decor!.faisceau, _teinter);
+        m.effacer();
+        e._enMontee = null;
+      }
     } else if (k < n + 3 && e._pochette != null) {
       e
         .._sens = 1
@@ -941,6 +1012,7 @@ class _Scene extends CustomPainter {
   void _fond(Canvas canvas, Size s) {
     final d = e._decor!, t = e._t.value, c = e._teinte;
     _teinter(canvas, d.projecteurs, (Offset.zero & s).inflate(2), c, e._force);
+    if (e._ombre > .01) canvas.drawRect((Offset.zero & s).inflate(60), Paint()..color = Colors.black.withValues(alpha: e._ombre));
     if (e._rayons > .01) {
       final o = e._phase == _Phase.bilan ? e._place(0).center : e._centre, r = s.longestSide * .72;
       canvas.save();
@@ -1075,7 +1147,7 @@ class _Scene extends CustomPainter {
   /// Une carte, de dos ou de face. [vive] : elle suit le doigt, avec ses reflets et sa lumière.
   void _carte(Canvas canvas, _Acteur a, {bool vive = false, double rx = 0, double rz = 0, bool badge = false}) {
     final d = e._decor!, L = e._largeur, t = Size(L, hauteurCarte(L)), k = a.l / L, r = a.r, cr = couleurRarete(r), temps = e._t.value;
-    final f = a.f, tranche = math.sin(f.abs().clamp(0.0, 1.0) * math.pi), face = a.deFace;
+    final f = a.f, tranche = math.sin(f * math.pi).abs(), face = a.deFace;
     // l'attente d'une belle carte : une lueur qui respire
     final attend = vive && !a.vue && r >= rareteAttendue && e._phase == _Phase.pile ? math.min(1.0, e._attente * .8) * (.55 + .45 * math.sin(e._attente * 5.4 - 1.5)) : 0.0;
     // l'ombre et la lueur se resserrent avec la carte quand elle tourne
@@ -1097,9 +1169,11 @@ class _Scene extends CustomPainter {
       canvas.restore();
     }
     final suit = a.suit;
-    final ry = (face ? f - f.sign : f) * math.pi + e._incl.dx * .22 * suit;
+    // de dos ou de face, l'image n'est jamais vue à l'envers
+    final ry = (math.cos(f * math.pi) < 0 ? f - f.sign : f) * math.pi + e._incl.dx * .22 * suit;
     canvas.save();
-    canvas.transform(_pose(a.p, t, rx: rx - e._incl.dy * .16 * suit, ry: ry, rz: rz, k: k * (1 + .05 * tranche)).storage);
+    final m = e._montee, monte = identical(a, e._enMontee);
+    canvas.transform(_pose(a.p + (monte ? m.tremblement : Offset.zero), t, rx: rx - e._incl.dy * .16 * suit, ry: ry, rz: rz + (monte ? m.penche : 0), k: k * (1 + .05 * tranche) * (monte ? m.pouls : 1)).storage);
     final image = face ? a.image ?? d.dos : d.dos;
     canvas.drawImageRect(image, Offset.zero & Size(image.width.toDouble(), image.height.toDouble()), Offset.zero & t, Paint()..filterQuality = k < .5 ? FilterQuality.medium : FilterQuality.low);
     if (face && vive && a.image != null) {
@@ -1113,6 +1187,7 @@ class _Scene extends CustomPainter {
           RRect.fromRectAndRadius(Offset.zero & t, Radius.circular(rayonCarte(L))),
           Paint()..blendMode = BlendMode.plus..shader = ui.Gradient.linear(Offset(x - L * .35, 0), Offset(x + L * .35, L * .25), [const Color(0x00FFFFFF), Colors.white.withValues(alpha: .18 * suit), const Color(0x00FFFFFF)], const [0, .5, 1]));
     }
+    if (monte && !face) m.peindreFissures(canvas, t);
     if (badge && a.nouvelle && a.vue) {
       final l = L * (vive ? .20 : .62) * _entre(1 - a.lustre, .1, .4, Curves.easeOut);
       if (l > 1) canvas.drawImageRect(d.nouveau, Offset.zero & Size(d.nouveau.width.toDouble(), d.nouveau.height.toDouble()), Rect.fromLTWH(L - l + L * .03, -l * .16, l, l * 44 / 150), _doux);
@@ -1190,4 +1265,30 @@ void peindreDosCarte(Canvas canvas, Size s) {
     ..layout();
   p.paint(canvas, c - Offset(p.width / 2, p.height / 2));
   p.dispose();
+}
+
+/// Le nom d'une très belle rareté, qui arrive lettre par lettre (dès Ultra rare). Supernova : aux couleurs de l'arc-en-ciel.
+class _NomEclatant extends StatelessWidget {
+  final int rarete;
+  const _NomEclatant({required this.rarete});
+
+  @override
+  Widget build(BuildContext context) {
+    final nom = '${nomRarete(rarete)} !', lettres = nom.characters.toList(), pas = rarete >= 9 ? .11 : .05, duree = pas * lettres.length + .40;
+    Widget lettre(int k, double t) {
+      final v = ((t - pas * k) / .40).clamp(0.0, 1.0), e = Curves.easeOutBack.transform(v);
+      final c = rarete >= rareteMega ? HSVColor.fromAHSV(1, (190 + k * 34) % 360, .45, 1).toColor() : Color.lerp(couleurRarete(rarete), Colors.white, .35)!;
+      return Transform.translate(
+          offset: Offset(0, 20 * (1 - e)),
+          child: Transform.scale(
+              scale: 1.7 - .7 * e, child: Text(lettres[k], style: police(policeTitres, taille: 31 + 2.0 * (rarete - 7), graisse: FontWeight.w800, couleur: c.withValues(alpha: math.min(1, v * 2.5)), hauteur: 1.1))));
+    }
+
+    return Semantics(
+      label: nom,
+      excludeSemantics: true,
+      child: TweenAnimationBuilder<double>(
+          tween: Tween(begin: 0, end: duree), duration: Duration(milliseconds: (duree * 1000).round()), builder: (_, t, vide) => Row(mainAxisSize: MainAxisSize.min, children: [for (var k = 0; k < lettres.length; k++) lettre(k, t)])),
+    );
+  }
 }

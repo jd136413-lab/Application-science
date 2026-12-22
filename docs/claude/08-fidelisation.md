@@ -624,8 +624,17 @@ Petit effet (`etincelles.dart`, `themeCarte`), couleurs prises dans la photo, qu
 premières) : plumes (oiseaux), pétales (plantes), papillons (insectes), bulles (poissons, mollusques), spores (champignons),
 feuilles (autres êtres vivants), étoiles filantes (ciel), formules (savants), étincelles (découvertes), atomes (molécules),
 cristaux (éléments).
+Montée en puissance (`montee.dart`, 22/12 14h27 : « plus impressionnant quand on révèle une carte de rareté élevée », sur le
+modèle de sa démonstration des 11 raretés). Tout se passe avant le retournement ou autour de la carte, la photo n'est jamais
+agrandie. Chaque rareté garde les effets d'avant et en ajoute un : Rare et Très rare tremblent ; Super rare, écran sombre et
+onde de choc ; Épique, battements de cœur et triple retournement ; Ultra rare, énergie, éclair et nom lettre par lettre ;
+Mythique, fissures de lumière ; Légendaire, faisceaux et pluie d'or ; Supernova, tableau périodique qui s'allume jusqu'à la case
+de l'élément. Durée avant le retournement : 0,3 s (Rare) à 4 s (Supernova) ; toucher l'écran l'accélère.
 Règles de fluidité à garder (`ouverture_paquet.dart`) :
 - chaque carte devient une image fixe avant de commencer ; pendant l'animation, un seul dessin pour toute la scène ;
+- pendant le chargement, `_repetition` dessine une fois chaque carte, reflet et effet sous le fond : sinon l'image se fige à la
+  première apparition (Maxime, 14h23 : « gros lag pour le premier paquet »). Tout nouvel effet doit y être ajouté ;
+- la pochette n'arrive que quand toutes les photos sont là (10 s au plus) ; celles d'après se chargent pendant le bilan ;
 - aucun flou calculé en direct, aucun élément ajouté ou retiré en route (c'est ce qui faisait clignoter une image) ;
 - une photo en retard ne remplace jamais une carte déjà retournée ; un téléphone lent attend la pochette, il ne la saute pas ;
 - un même geste ne peut pas déchirer la pochette et retourner une carte.

@@ -50,7 +50,7 @@ void main() {
     await _ouvrir(t, [0, 1, 2, 3, 9]);
     for (var i = 0; i < 5; i++) {
       await t.tapAt(const Offset(195, 350));
-      await _attendre(t, 1500);
+      await _attendre(t, i == 4 ? 6000 : 1900);
       expect(find.text('Touche pour continuer'), findsOneWidget, reason: 'carte ${i + 1}');
       await t.tapAt(const Offset(195, 350));
       await _attendre(t, 900);
