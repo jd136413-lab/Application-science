@@ -40,7 +40,7 @@ class EcranFavoris extends StatelessWidget {
                 ? MessageCentre(
                     icone: Icons.bookmark_border_rounded,
                     titre: tr('Pas encore de favori'),
-                    detail: tr('Touchez le marque-page sur une avancée pour la retrouver ici, même sans réseau.'),
+                    detail: tr('Touche le marque-page sur une avancée pour la retrouver ici, même sans réseau.'),
                   )
                 : ListView.separated(
                     padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),

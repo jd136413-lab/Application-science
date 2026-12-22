@@ -5,7 +5,7 @@
   N.monter("favoris");
   const ids = N.favoris().filter((x) => /^[0-9a-f-]{36}$/i.test(x)).slice(0, 200);
   if (!ids.length) {
-    $("liste").innerHTML = `<div class="vide">${N.ico("bookmark", 22)}<span>Aucun favori pour l’instant. Touchez ${N.ico("bookmark", 16)} sur une avancée pour la garder ici. <a href="avancees.html">Voir les avancées</a></span></div>`;
+    $("liste").innerHTML = `<div class="vide">${N.ico("bookmark", 22)}<span>Aucun favori pour l’instant. Touche ${N.ico("bookmark", 16)} sur une avancée pour la garder ici. <a href="avancees.html">Voir les avancées</a></span></div>`;
     return;
   }
   let l;

@@ -410,7 +410,7 @@ Future<bool> _programmer(Evenement e) async {
           : e.heure != null
               ? '${tr('C’est aujourd’hui')} · ${_heureTexte(e.heure!)}'
               : tr('Ce soir'),
-      texte: '$titre · ${tr('Regardez le ciel, loin des lumières.')}',
+      texte: '$titre · ${tr('Regarde le ciel, loin des lumières.')}',
       payload: 'avenir:${e.id}',
     );
   }
@@ -418,7 +418,7 @@ Future<bool> _programmer(Evenement e) async {
     id: idRappel(e),
     quandUtc: quand,
     titre: tr('Pas encore de nouvelles'),
-    texte: '$titre · ${tr('La date a peut-être changé. On vous prévient dès qu’il y a du nouveau.')}',
+    texte: '$titre · ${tr('La date a peut-être changé. On te prévient dès qu’il y a du nouveau.')}',
     payload: 'avenir:${e.id}',
   );
 }
@@ -446,7 +446,7 @@ Future<void> basculerRappel(BuildContext context, Evenement e) async {
   final permis = await demanderAutorisation();
   if (!context.mounted) return;
   if (!permis) {
-    afficherMessage(context, tr('Autorisez les notifications pour recevoir le rappel.'),
+    afficherMessage(context, tr('Autorise les notifications pour recevoir le rappel.'),
         icone: Icons.notifications_off_outlined);
     return;
   }
@@ -468,7 +468,7 @@ Future<void> basculerRappel(BuildContext context, Evenement e) async {
             : '${tr('vers')} 21 h 30';
     afficherMessage(context, '${tr('Rappel prévu')} · ${dateEvenement(e)} $h', icone: Icons.notifications_active_outlined);
   } else {
-    afficherMessage(context, tr('Vous serez prévenu dès que l’article sera publié.'),
+    afficherMessage(context, tr('On te prévient dès que l’article est publié.'),
         icone: Icons.notifications_active_outlined);
   }
 }
@@ -874,15 +874,15 @@ List<Widget> ligneCarte(BuildContext context, Evenement e, {bool statutSeulement
   } else if (e.type == 'ciel') {
     switch (visibiliteIci(e.visibleRegions, e.visiblePartiel)) {
       case Visibilite.totale:
-        texte = _compose((_) => '✓ ${tr('Visible chez vous')}');
+        texte = _compose((_) => '✓ ${tr('Visible chez toi')}');
         couleur = estSombre(context) ? const Color(0xFF6EE2BE) : _vertTexte;
         gras = true;
       case Visibilite.partielle:
-        texte = _compose((_) => '◐ ${tr('En partie visible chez vous')}');
+        texte = _compose((_) => '◐ ${tr('En partie visible chez toi')}');
         couleur = estSombre(context) ? const Color(0xFF6EE2BE) : _vertTexte;
         gras = true;
       case Visibilite.aucune:
-        texte = _compose((_) => '✕ ${tr('Pas visible chez vous')}');
+        texte = _compose((_) => '✕ ${tr('Pas visible chez toi')}');
         couleur = estSombre(context) ? const Color(0xFFFFC56B) : _orangeTexte;
         gras = true;
       case Visibilite.inconnue:
@@ -975,7 +975,7 @@ List<Widget> bandeauxEvenement(BuildContext context, Evenement e) {
         Icons.update_rounded,
         trv('Reporté au {date}', {'date': dateEvenement(e, longue: true)}),
         _compose((t) => '${tr('prévu d’abord le')} ${DateFormat('d MMMM', etat.langue).format(e.datePrecedente!)}. ${raison(t)}'
-            '${etat.rappels.contains(e.id) ? tr('Votre rappel a été déplacé.') : ''}'.trim())));
+            '${etat.rappels.contains(e.id) ? tr('Ton rappel a été déplacé.') : ''}'.trim())));
   } else if (e.precision == 'avant') {
     l.add(_bandeau(context, _bleuFond, _bleuTexte, Icons.event_note_rounded, dateEvenement(e),
         _compose((_) => tr('Date précise pas encore annoncée. On la met dès qu’elle paraît.'))));
@@ -984,11 +984,11 @@ List<Widget> bandeauxEvenement(BuildContext context, Evenement e) {
     final zone = e.visibleTexte;
     switch (visibiliteIci(e.visibleRegions, e.visiblePartiel)) {
       case Visibilite.totale:
-        l.add(_bandeau(context, _vertFond, _vertTexte, Icons.check_circle_rounded, tr('Visible chez vous'), zone));
+        l.add(_bandeau(context, _vertFond, _vertTexte, Icons.check_circle_rounded, tr('Visible chez toi'), zone));
       case Visibilite.partielle:
-        l.add(_bandeau(context, _vertFond, _vertTexte, Icons.contrast_rounded, tr('En partie visible chez vous'), zone));
+        l.add(_bandeau(context, _vertFond, _vertTexte, Icons.contrast_rounded, tr('En partie visible chez toi'), zone));
       case Visibilite.aucune:
-        l.add(_bandeau(context, _orangeFond, _orangeTexte, Icons.cancel_rounded, tr('Pas visible chez vous'),
+        l.add(_bandeau(context, _orangeFond, _orangeTexte, Icons.cancel_rounded, tr('Pas visible chez toi'),
             _compose((t) => '${t(zone)}${(e.lienDirect ?? '').isNotEmpty ? ' · ${tr('À suivre en direct sur Internet.')}' : ''}')));
       case Visibilite.inconnue:
         if ((zone ?? '').isNotEmpty) {
@@ -1007,7 +1007,7 @@ Widget? blocPratique(BuildContext context, Evenement e) {
     if (e.instantExact != null)
       (
         'heure',
-        _compose((_) => tr('Heure de chez vous')),
+        _compose((_) => tr('Heure de chez toi')),
         _compose((_) => '${DateFormat('EEEE d MMMM', etat.langue).format(e.instantExact!.toLocal())} · ${heureLocale(e.instantExact!)}')
       ),
     if (e.fin != null && e.fin!.isAfter(e.date))
@@ -1252,7 +1252,7 @@ class _EcranEvenementState extends State<EcranEvenement> {
       ]);
     }
     final heure = e.instantExact != null
-        ? ', ${heureLocale(e.instantExact!)} (${tr('heure de chez vous')})'
+        ? ', ${heureLocale(e.instantExact!)} (${tr('heure de chez toi')})'
         : e.heure == null
             ? ''
             : ', ${tr('vers')} ${e.heure!.replaceFirst(':', ' h ').replaceAll(' h 00', ' h')} (${tr('heure de Paris')})';
@@ -1360,7 +1360,7 @@ class _EcranEvenementState extends State<EcranEvenement> {
                       Text(tr('Pas encore de nouvelles'),
                           style: police(policeTexte, taille: 14, graisse: FontWeight.w800, couleur: p.texte)),
                       const SizedBox(height: 4),
-                      Text(tr('Aucun article ne l’a encore annoncé. La date a peut-être changé : on vous prévient dès qu’il y a du nouveau.'),
+                      Text(tr('Aucun article ne l’a encore annoncé. La date a peut-être changé : on te prévient dès qu’il y a du nouveau.'),
                           style: police(policeTexte, taille: 13.5, couleur: p.texte, hauteur: 1.45)),
                     ]),
                   ),

@@ -120,7 +120,7 @@ class _EcranVocabulaireState extends State<EcranVocabulaire> {
                 ? MessageCentre(
                     icone: Icons.menu_book_outlined,
                     titre: tr('Pas encore de mots'),
-                    detail: tr('Les mots à connaître des avancées que vous ouvrez apparaîtront ici.'),
+                    detail: tr('Les mots à connaître des avancées que tu ouvres apparaîtront ici.'),
                   )
                 : ListView(controller: _defilement, padding: const EdgeInsets.fromLTRB(16, 0, 16, 28), children: [
                     if (carte != null) ...[
@@ -175,7 +175,7 @@ class _EcranVocabulaireState extends State<EcranVocabulaire> {
                         child: Column(children: [
                           const Icon(Icons.emoji_events_outlined, color: couleurEtoiles, size: 36),
                           const SizedBox(height: 8),
-                          Text(tr('Tous vos mots sont connus. Bravo !'),
+                          Text(tr('Tous tes mots sont connus. Bravo !'),
                               textAlign: TextAlign.center,
                               style: police(policeTexte, taille: 16, graisse: FontWeight.w700, couleur: p.texte)),
                           const SizedBox(height: 12),
@@ -227,7 +227,7 @@ class _EcranVocabulaireState extends State<EcranVocabulaire> {
             textAlign: TextAlign.center,
             style: police(policeTitres, taille: 30, graisse: FontWeight.w800, couleur: p.surEncre, hauteur: 1.15)),
         const SizedBox(height: 14),
-        Text(tr('Touchez la carte pour voir la définition'),
+        Text(tr('Touche la carte pour voir la définition'),
             textAlign: TextAlign.center,
             style: police(policeTexte, taille: 12, couleur: p.surEncre.withValues(alpha: 0.7))),
       ]),
@@ -269,7 +269,7 @@ class _EcranVocabulaireState extends State<EcranVocabulaire> {
 
     return Semantics(
       button: true,
-      label: _verso ? tr('Retourner la carte') : tr('Touchez la carte pour voir la définition'),
+      label: _verso ? tr('Retourner la carte') : tr('Touche la carte pour voir la définition'),
       child: CarteRetournable(
         key: ValueKey('carte-${m.mot}'),
         verso: _verso,

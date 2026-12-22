@@ -317,7 +317,7 @@ ko 도전 #{n}
 id Tantangan #{n}
 vi Thử thách số {n}
 
-@ Et vous, vous diriez combien ?
+@ Et toi, tu dirais combien ?
 en What would you guess?
 es Y tú, ¿cuánto dirías?
 pt E você, quanto diria?
@@ -325,8 +325,8 @@ de Und du, was schätzt du?
 it E tu, quanto diresti?
 nl En jij, wat zou jij zeggen?
 pl A ty, ile byś obstawił?
-ru А вы сколько скажете?
-uk А ви скільки скажете?
+ru А ты сколько скажешь?
+uk А ти скільки скажеш?
 tr Peki sen kaç derdin?
 ar وأنت، كم تقدّر؟
 hi आप क्या अंदाज़ा लगाएँगे?
@@ -548,7 +548,7 @@ ko {x}배 적음
 id {x}× terlalu rendah
 vi nhỏ hơn {x} lần
 
-@ Une seule réponse : prenez votre temps !
+@ Une seule réponse : prends ton temps !
 en Only one answer: take your time!
 es Solo una respuesta: ¡tómate tu tiempo!
 pt Só uma resposta: sem pressa!
@@ -557,7 +557,7 @@ it Una sola risposta: prenditi il tuo tempo!
 nl Maar één antwoord: neem je tijd!
 pl Tylko jedna odpowiedź: nie spiesz się!
 ru Ответ только один: не торопитесь!
-uk Відповідь лише одна: не поспішайте!
+uk Відповідь лише одна: не поспішай!
 tr Tek cevap hakkın var: acele etme!
 ar إجابة واحدة فقط: خذ وقتك!
 hi सिर्फ़ एक जवाब: आराम से सोचें!
@@ -611,7 +611,7 @@ ko 연속 일수
 id Hari berturut-turut
 vi Ngày liên tiếp
 
-@ Le saviez-vous ?
+@ Le savais-tu ?
 en Did you know?
 es ¿Sabías que…?
 pt Você sabia?
@@ -619,8 +619,8 @@ de Schon gewusst?
 it Lo sapevi?
 nl Wist je dat?
 pl Czy wiesz, że…?
-ru А вы знали?
-uk А ви знали?
+ru А ты знал(а)?
+uk А ти знав(ла)?
 tr Biliyor muydun?
 ar هل تعلم؟
 hi क्या आप जानते हैं?
@@ -842,7 +842,7 @@ ko 내 결과 공유
 id Bagikan hasil saya
 vi Chia sẻ kết quả
 
-@ Pas de défi aujourd’hui. Revenez demain !
+@ Pas de défi aujourd’hui. Reviens demain !
 en No challenge today. Come back tomorrow!
 es Hoy no hay reto. ¡Vuelve mañana!
 pt Sem desafio hoje. Volte amanhã!
@@ -863,7 +863,7 @@ ko 오늘은 도전이 없어요. 내일 다시 오세요!
 id Tidak ada tantangan hari ini. Kembali besok ya!
 vi Hôm nay chưa có thử thách. Mai quay lại nhé!
 
-@ Pas de question pour cette date. Revenez demain !
+@ Pas de question pour cette date. Reviens demain !
 en No question for this date. Come back tomorrow!
 es No hay pregunta para esta fecha. ¡Vuelve mañana!
 pt Sem pergunta para esta data. Volte amanhã!
@@ -905,7 +905,7 @@ ko 정답
 id Jawaban
 vi Đáp án
 
-@ Vous
+@ Toi
 en You
 es Tú
 pt Você
@@ -913,8 +913,8 @@ de Du
 it Tu
 nl Jij
 pl Ty
-ru Вы
-uk Ви
+ru Ты
+uk Ти
 tr Sen
 ar أنت
 hi आप
@@ -947,7 +947,7 @@ ko 확인
 id Kirim
 vi Xác nhận
 
-@ Votre estimation
+@ Ton estimation
 en Your guess
 es Tu estimación
 pt Sua estimativa
@@ -955,8 +955,8 @@ de Deine Schätzung
 it La tua stima
 nl Jouw schatting
 pl Twoja ocena
-ru Ваша оценка
-uk Ваша оцінка
+ru Твоя оценка
+uk Твоя оцінка
 tr Tahminin
 ar تقديرك
 hi आपका अनुमान
@@ -1052,7 +1052,7 @@ ko 조금 늘리기
 id Sedikit lebih besar
 vi Thêm một chút
 
-@ Faites glisser la réglette : elle accélère vers les bouts pour viser bien plus petit ou bien plus grand.
+@ Fais glisser la réglette : elle accélère vers les bouts pour viser bien plus petit ou bien plus grand.
 en Slide the ruler: it speeds up towards the ends so you can aim much smaller or much bigger.
 es Desliza la regla: acelera hacia los extremos para apuntar mucho más pequeño o mucho más grande.
 pt Desliza a régua: acelera nas pontas para apontar muito mais pequeno ou muito maior.
@@ -1060,9 +1060,9 @@ de Schiebe den Regler: Zu den Enden hin wird er schneller, so kannst du viel kle
 it Fai scorrere il cursore: accelera verso le estremità per puntare molto più in basso o molto più in alto.
 nl Schuif de liniaal: naar de uiteinden gaat hij sneller, zodat je veel kleiner of veel groter kunt gokken.
 pl Przesuń suwak: przy końcach przyspiesza, by celować w dużo mniejsze lub dużo większe wartości.
-ru Двигайте шкалу: к краям она ускоряется, чтобы можно было назвать гораздо меньшее или большее число.
-uk Рухайте шкалу: до країв вона пришвидшується, щоб можна було назвати набагато менше або більше число.
-tr Cetveli kaydırın: uçlara doğru hızlanır, böylece çok daha küçük ya da çok daha büyük tahmin edebilirsiniz.
+ru Двигай шкалу: к краям она ускоряется, чтобы можно было назвать гораздо меньшее или большее число.
+uk Рухай шкалу: до країв вона пришвидшується, щоб можна було назвати набагато менше або більше число.
+tr Cetveli kaydır: uçlara doğru hızlanır, böylece çok daha küçük ya da çok daha büyük tahmin edebilirsin.
 ar حرّك المسطرة: تتسارع نحو الطرفين لتختار قيمة أصغر بكثير أو أكبر بكثير.
 hi स्केल खिसकाएँ: किनारों की ओर यह तेज़ हो जाता है, ताकि आप बहुत छोटा या बहुत बड़ा अनुमान लगा सकें।
 bn স্কেলটি সরান: প্রান্তের দিকে এটি দ্রুত চলে, যাতে অনেক ছোট বা অনেক বড় মান বেছে নিতে পারেন।

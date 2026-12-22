@@ -64,9 +64,9 @@
     $("cote").innerHTML = (ciel ? `<section class="ciel"><span style="font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#B3AAFF">Dans le ciel bientôt</span>
       <h2>${N.esc(ciel.title.replace(/^Ciel\s*:\s*/i, ""))}</h2><p>${N.dateLongue(ciel.event_date).replace(/ \d{4}$/, "")}. ${N.esc(ciel.prevu || "")}</p>
       <a class="btn" style="background:#fff;color:#16141F;border:0;align-self:flex-start" href="#${ciel.id}">${N.ico("eye", 17)}Comment l’observer</a></section>` : "") +
-      `<section class="carte"><h2>Tout l’agenda dans votre calendrier</h2><p>Téléchargez les ${evts.length} rendez-vous d’un coup et ouvrez le fichier : ils s’ajoutent à Google Agenda, Apple Calendrier ou Outlook.</p>
+      `<section class="carte"><h2>Tout l’agenda dans ton calendrier</h2><p>Télécharge les ${evts.length} rendez-vous d’un coup et ouvrez le fichier : ils s’ajoutent à Google Agenda, Apple Calendrier ou Outlook.</p>
       <button type="button" class="btn plein" data-ics="tout">${N.ico("calendar", 17)}Télécharger l’agenda</button>
-      <p style="font-size:13.5px;color:var(--discret)">Pour être prévenu des reports, installez l’appli : elle met les dates à jour toute seule.</p></section>`;
+      <p style="font-size:13.5px;color:var(--discret)">Pour être prévenu des reports, installe l’appli : elle met les dates à jour toute seule.</p></section>`;
   }
 
   function liste() {

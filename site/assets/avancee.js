@@ -80,7 +80,7 @@ function retenirMots(a) {
       if (v) { corps += `<section style="display:flex;flex-direction:column;gap:10px"><h2>${t}</h2><p>${souligner(v)}</p></section>`; texte += v; }
   }
   if (N.url(a.video_url)) corps += `<a class="carte" href="${N.esc(N.url(a.video_url))}" target="_blank" rel="noopener" style="padding:18px 20px;flex-direction:row;gap:14px;align-items:center">${N.ico("eye", 24)}<span style="display:flex;flex-direction:column"><b>Voir la vidéo du sujet</b><span style="color:var(--discret);font-size:14px">${N.esc(a.video_titre || "")}</span></span></a>`;
-  corps += `<div class="mention">${N.ico("info", 20)}<span>Ce résumé a été écrit par une IA à partir de l’article de <strong>${N.esc(a.source_name || "la source")}</strong>, puis relu automatiquement. En cas de doute, l’article source fait foi. Une erreur ? <a href="contact.html?sujet=${encodeURIComponent("Erreur : " + a.title)}">Signalez-la</a>.</span></div>`;
+  corps += `<div class="mention">${N.ico("info", 20)}<span>Ce résumé a été écrit par une IA à partir de l’article de <strong>${N.esc(a.source_name || "la source")}</strong>, puis relu automatiquement. En cas de doute, l’article source fait foi. Une erreur ? <a href="contact.html?sujet=${encodeURIComponent("Erreur : " + a.title)}">Signale-la</a>.</span></div>`;
   const minutes = Math.max(1, Math.round(texte.split(/\s+/).length / 200));
 
   // ---- colonne
@@ -95,8 +95,8 @@ function retenirMots(a) {
   const partage = `<section class="carte"><h2>${N.ico("share", 20)}Partager</h2><div style="display:flex;gap:8px;flex-wrap:wrap">
     <button type="button" class="btn" data-copier>${N.ico("link", 16)}Copier le lien</button>${navigator.share ? `<button type="button" class="btn" data-partager>${N.ico("share", 16)}Partager</button>` : ""}
     <a class="btn" href="mailto:?subject=${encodeURIComponent(a.title)}&body=${encodeURIComponent(location.href)}">${N.ico("doc", 16)}E-mail</a></div></section>`;
-  const promo = `<section class="promo"><div style="display:flex;flex-direction:column;gap:8px;flex:1"><span class="t">Recevez les avancées de ${N.esc(f.nom)}</span>
-    <span class="d">Une notification par jour, rien que vos domaines. Appli gratuite, Android.</span><a href="app.html?s=fiche">Installer NovaSTEM</a></div>${N.qr(96)}</section>`;
+  const promo = `<section class="promo"><div style="display:flex;flex-direction:column;gap:8px;flex:1"><span class="t">Reçois les avancées de ${N.esc(f.nom)}</span>
+    <span class="d">Une notification par jour, rien que tes domaines. Appli gratuite, Android.</span><a href="app.html?s=fiche">Installer NovaSTEM</a></div>${N.qr(96)}</section>`;
 
   const img = N.url(a.image_url) ? `<figure class="fiche-img" style="margin:0"><img src="${N.esc(N.url(a.image_url))}" alt="">${N.credit(a)}</figure>` : "";
   $("fiche").outerHTML = `<header class="fiche-tete">

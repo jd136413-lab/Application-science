@@ -51,12 +51,12 @@ Future<void> accepterNotifs(BuildContext context) async {
     etat.activerNotifsDepuisProposition();
     stat('notif_formule', valeur: 'proposition');
     final (a, b) = heuresArrivee(context);
-    afficherMessage(context, tr('C’est noté : vous serez prévenu vers {a} et {b}.').replaceAll('{a}', a).replaceAll('{b}', b),
+    afficherMessage(context, tr('C’est noté : tu seras prévenu vers {a} et {b}.').replaceAll('{a}', a).replaceAll('{b}', b),
         icone: Icons.notifications_active_rounded);
   } else {
     // Refus dans la fenêtre d'Android : on ne repropose plus.
     etat.reporterPropositionNotif(definitif: true);
-    afficherMessage(context, tr('Vous pourrez les activer à tout moment dans Réglages → Notifications.'),
+    afficherMessage(context, tr('Tu pourras les activer à tout moment dans Réglages → Notifications.'),
         icone: Icons.notifications_off_outlined);
   }
 }
@@ -91,11 +91,11 @@ class _FeuilleNotifs extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.fromLTRB(22, 0, 22, 16),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Text(tr('Ne ratez pas les grandes avancées'),
+          Text(tr('Ne rate pas les grandes avancées'),
               style: police(policeTitres, taille: 24, graisse: FontWeight.w800, couleur: p.texte, hauteur: 1.15)),
           const SizedBox(height: 8),
           Text(
-              tr('Une notification vers {a} et {b}, seulement quand il y a du nouveau dans vos domaines.')
+              tr('Une notification vers {a} et {b}, seulement quand il y a du nouveau dans tes domaines.')
                   .replaceAll('{a}', a)
                   .replaceAll('{b}', b),
               style: police(policeTexte, taille: 15, couleur: p.texteDiscret, hauteur: 1.45)),
@@ -188,7 +188,7 @@ class CarteNotifs extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.only(right: 8),
           child: Text(
-              tr('Soyez prévenu des avancées de vos domaines, vers {a} et {b}.').replaceAll('{a}', a).replaceAll('{b}', b),
+              tr('Sois prévenu des avancées de tes domaines, vers {a} et {b}.').replaceAll('{a}', a).replaceAll('{b}', b),
               style: police(policeTexte, taille: 14, couleur: p.surEncre.withValues(alpha: 0.85), hauteur: 1.45)),
         ),
         const SizedBox(height: 12),
