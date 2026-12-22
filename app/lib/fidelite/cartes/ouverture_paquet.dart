@@ -753,7 +753,7 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
       _Phase.pile when _dessus.vue => (
           'nom$_i',
           Column(mainAxisSize: MainAxisSize.min, children: [
-            FittedBox(fit: BoxFit.scaleDown, child: r >= 7 ? _NomEclatant(rarete: r) : ligne(r >= rareteAttendue ? '${nomRarete(r)} !' : nomRarete(r), r >= rareteAttendue ? 27 : 22, Color.lerp(couleurRarete(r), Colors.white, .35)!)),
+            FittedBox(fit: BoxFit.scaleDown, child: r >= 7 ? _NomEclatant(rarete: r) : ligne(r >= rareteAttendue ? exclame(nomRarete(r)) : nomRarete(r), r >= rareteAttendue ? 27 : 22, Color.lerp(couleurRarete(r), Colors.white, .35)!)),
             const SizedBox(height: 2),
             ligne(tr('Touche pour continuer'), 13.5, Colors.white70, FontWeight.w400, policeTexte),
           ]),
@@ -1337,7 +1337,7 @@ class _NomEclatant extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final nom = '${nomRarete(rarete)} !';
+    final nom = exclame(nomRarete(rarete));
     // arabe, ourdou, hindi, bengali : les lettres sont liées, le nom arrive d'un bloc
     final lie = MediaQuery.disableAnimationsOf(context) || RegExp(r'[\u0590-\u09FF]').hasMatch(nom);
     final lettres = lie ? [nom] : nom.characters.toList(), pas = rarete >= 9 ? .11 : .05, duree = pas * lettres.length + .40;

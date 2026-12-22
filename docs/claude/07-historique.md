@@ -111,3 +111,4 @@ après chaque changement important.**
 - 22/12/2026 (22h30) — Retouches demandées par Maxime : pochette ouverte sur la coupure, écrans de cartes allégés, widget plus simple, plus aucun nom anglais sur les cartes (robot et appli), pubs en bandeaux fins (choix de Maxime : entre les blocs dans Jouer et Collection). Attend « compile ». [skip ci]
 - 22/12/2026 (22h35) — Supernova devient la carte la plus rare, à la demande de Maxime : 0,05 % par carte (1 pochette sur 400), sans garantie. Attend « compile ». [skip ci]
 - 22/12/2026 (22h50) — « Compile » : tout ce qui précède passe dans l'appli (version 1.0.92, test interne Google Play) et sur le site.
+- 22/12/2026 (minuit) — Jeux : interface « Grandes tuiles » (choix de Maxime, la 1 sur 6), rien ne défile, pub fixe en bas. Mon parcours sans les 118 éléments, pochettes bonus chaque jour selon la série (1 à 5), bouton « Voir ma collection » retiré de Jouer. Attend « compile ». [skip ci]

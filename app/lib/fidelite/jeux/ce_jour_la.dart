@@ -1,6 +1,9 @@
 // « Ce jour-là » en quiz (maquette 132, demande de Maxime du 18/12/2026 : « sous forme de quiz,
-// au même endroit que le Juste Chiffre »). Un anniversaire de la science, 4 choix, la réponse
-// en couleur douce (vert / rose), l'explication et la source. Une seule question par jour (20/12).
+// au même endroit que le Juste Chiffre »). Un anniversaire de la science, 4 choix, puis l'explication et la source.
+// Une seule question par jour (20/12). Interface « Grandes tuiles », sans défilement, depuis le 22/12 (tuiles.dart) :
+// la tuile touchée passe au vert ou au rouge, puis l'histoire prend la place des tuiles.
+
+import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -12,6 +15,17 @@ import '../../reglages.dart';
 import '../../widgets.dart';
 import 'jeux_commun.dart';
 import 'jeux_logique.dart';
+import 'tuiles.dart';
+
+/// Temps pendant lequel la bonne tuile reste affichée avant l'explication (un appui passe à la suite).
+const Duration dureeReponse = Duration(milliseconds: 1300);
+
+/// « il y a 49 ans » (vide si l'année est inconnue ou en cours). Avant notre ère, pas d'an 0 dans le calcul.
+String ilYA(QuestionQuiz q, DateTime jour) {
+  final annee = q.annee;
+  final n = annee == null ? 0 : jour.year - annee - (annee < 0 ? 1 : 0);
+  return n > 0 ? tr('il y a {n} ans', n: n) : '';
+}
 
 /// Une question du quiz, avec ses 4 choix.
 class JeuQuiz extends StatefulWidget {
@@ -19,156 +33,109 @@ class JeuQuiz extends StatefulWidget {
   final ReponseQuiz? reponse;
   final void Function(int choix) repondre;
   final DateTime jour;
-  const JeuQuiz({super.key, required this.question, this.reponse, required this.repondre, required this.jour});
+
+  /// Sous l'explication : les scores, le bouton du jeu suivant et « Nouvelle question dans… ».
+  final List<(String, String)> Function() stats;
+  final Widget? boutons;
+  final String compteur;
+  const JeuQuiz(
+      {super.key,
+      required this.question,
+      this.reponse,
+      required this.repondre,
+      required this.jour,
+      required this.stats,
+      this.boutons,
+      required this.compteur});
 
   @override
   State<JeuQuiz> createState() => _JeuQuizState();
 }
 
 class _JeuQuizState extends State<JeuQuiz> {
-  /// Réponse donnée pendant cette visite : l'explication apparaît avec une animation.
-  bool _anime = false;
+  /// La réponse vient d'être donnée : on montre les tuiles colorées un instant.
+  Timer? _montre;
 
   @override
-  Widget build(BuildContext context) {
-    final p = palette(context);
-    final q = widget.question;
-    final t = q.texte(langueJeux);
-    final r = widget.reponse;
-    final ocre = ocreJeu(context);
-    final annee = q.annee;
-    // Années avant notre ère (ex. -585) : « 585 av. J.-C. », et pas d'an 0 dans le calcul de l'écart.
-    final anneeTexte = annee == null ? '' : (annee < 0 ? ' ${tr('{n} av. J.-C.', n: -annee)}' : ' $annee');
-    final ecartAns = annee == null ? 0 : widget.jour.year - annee - (annee < 0 ? 1 : 0);
-    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Padding(
-        padding: const EdgeInsets.only(left: 4, bottom: 2),
-        child: Wrap(crossAxisAlignment: WrapCrossAlignment.end, spacing: 10, children: [
-          Text(
-            '${DateFormat('d MMM', etat.langue).format(widget.jour)}$anneeTexte',
-            style: police(policeTitres, taille: 34, graisse: FontWeight.w800, couleur: ocre, hauteur: 1.1),
-          ),
-          if (annee != null && ecartAns > 0)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 6),
-              child: Text(tr('il y a {n} ans', n: ecartAns),
-                  style: police(policeTexte, taille: 14, couleur: p.texteDiscret)),
-            ),
-        ]),
-      ),
-      const SizedBox(height: 10),
-      CarteJeu(
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          LigneFamille(q.famille),
-          const SizedBox(height: 12),
-          Text(insecables(t.question),
-              style: police(policeTitres, taille: 19, graisse: FontWeight.w800, couleur: p.texte, hauteur: 1.25)),
-        ]),
-      ),
-      const SizedBox(height: 12),
-      for (var i = 0; i < t.choix.length; i++)
-        Padding(
-          padding: const EdgeInsets.only(bottom: 8),
-          child: _Choix(
-            lettre: String.fromCharCode(65 + i),
-            texte: insecables(t.choix[i]),
-            etat: r == null
-                ? _EtatChoix.libre
-                : i == t.bonne
-                    ? _EtatChoix.juste
-                    : i == r.choix
-                        ? _EtatChoix.faux
-                        : _EtatChoix.eteint,
-            onTap: r != null
-                ? null
-                : () {
-                    HapticFeedback.selectionClick();
-                    setState(() => _anime = true);
-                    widget.repondre(i);
-                  },
-          ),
-        ),
-      if (r != null)
-        TweenAnimationBuilder<double>(
-          tween: Tween(begin: _anime ? 0 : 1, end: 1),
-          duration: const Duration(milliseconds: 500),
-          curve: Curves.easeOutCubic,
-          builder: (context, a, enfant) =>
-              Opacity(opacity: a, child: Transform.translate(offset: Offset(0, 14 * (1 - a)), child: enfant)),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            const SizedBox(height: 4),
-            Row(children: [
-              Icon(r.juste ? Icons.check_circle_rounded : Icons.info_rounded,
-                  color: r.juste ? vertJuste : p.texteDiscret, size: 22),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(r.juste ? tr('Bonne réponse !') : tr('Pas cette fois… voici l’histoire.'),
-                    style: police(policeTitres, taille: 18, graisse: FontWeight.w800, couleur: p.texte)),
-              ),
-            ]),
-            const SizedBox(height: 10),
-            CarteExplication(texte: t.explication, source: q.source),
-          ]),
-        ),
-    ]);
+  void dispose() {
+    _montre?.cancel();
+    super.dispose();
   }
-}
 
-enum _EtatChoix { libre, juste, faux, eteint }
-
-class _Choix extends StatelessWidget {
-  final String lettre, texte;
-  final _EtatChoix etat;
-  final VoidCallback? onTap;
-  const _Choix({required this.lettre, required this.texte, required this.etat, this.onTap});
+  void _suite() {
+    _montre?.cancel();
+    if (mounted) setState(() => _montre = null);
+  }
 
   @override
   Widget build(BuildContext context) {
-    final p = palette(context);
-    final sombre = estSombre(context);
-    final (fond, bord, pastille) = switch (etat) {
-      _EtatChoix.juste => (Color.alphaBlend(vertJuste.withValues(alpha: sombre ? 0.22 : 0.13), p.carte), vertJuste, vertJuste),
-      _EtatChoix.faux => (Color.alphaBlend(rougeDoux.withValues(alpha: sombre ? 0.2 : 0.11), p.carte), rougeDoux, rougeDoux),
-      _ => (p.carte, p.bordure, p.pastille),
-    };
-    return AnimatedOpacity(
-      duration: const Duration(milliseconds: 350),
-      opacity: etat == _EtatChoix.eteint ? 0.5 : 1,
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          borderRadius: BorderRadius.circular(16),
-          onTap: onTap,
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 350),
-            curve: Curves.easeOutCubic,
-            padding: const EdgeInsets.fromLTRB(12, 12, 14, 12),
-            decoration: BoxDecoration(
-              color: fond,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: bord, width: etat == _EtatChoix.libre || etat == _EtatChoix.eteint ? 1.2 : 2),
-            ),
-            child: Row(children: [
-              AnimatedContainer(
-                duration: const Duration(milliseconds: 350),
-                width: 30,
-                height: 30,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(color: pastille, shape: BoxShape.circle),
-                child: switch (etat) {
-                  _EtatChoix.juste => const Icon(Icons.check_rounded, size: 18, color: Colors.white),
-                  _EtatChoix.faux => const Icon(Icons.close_rounded, size: 18, color: Colors.white),
-                  _ => Text(lettre, style: police(policeTexte, taille: 13.5, graisse: FontWeight.w800, couleur: p.texte)),
-                },
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(texte,
-                    style: police(policeTexte, taille: 15, graisse: FontWeight.w600, couleur: p.texte, hauteur: 1.3)),
-              ),
-            ]),
-          ),
-        ),
+    final r = widget.reponse;
+    return AnimatedSwitcher(
+      duration: const Duration(milliseconds: 380),
+      child: r == null || _montre != null ? _question(context, r) : _resultat(context, r),
+    );
+  }
+
+  /// « 5 sept. 1977 » ; années avant notre ère (ex. -585) : « 585 av. J.-C. ».
+  String get _date {
+    final annee = widget.question.annee;
+    final a = annee == null ? '' : (annee < 0 ? ' ${tr('{n} av. J.-C.', n: -annee)}' : ' $annee');
+    return '${DateFormat('d MMM', etat.langue).format(widget.jour)}$a';
+  }
+
+  Widget _question(BuildContext context, ReponseQuiz? r) {
+    final t = widget.question.texte(langueJeux);
+    return GestureDetector(
+      key: const ValueKey('question'),
+      behavior: HitTestBehavior.opaque,
+      onTap: r == null ? null : _suite,
+      child: QuestionEtTuiles(
+        haut: Text(_date, style: police(policeTitres, taille: 36, graisse: FontWeight.w800, couleur: Colors.white, hauteur: 1.1)),
+        hauteurHaut: 42,
+        question: insecables(t.question),
+        questionMax: 28,
+        reponses: [for (final c in t.choix) insecables(c)],
+        lettres: true,
+        etat: (k) => r == null
+            ? EtatTuile.libre
+            : k == t.bonne
+                ? EtatTuile.juste
+                : (k == r.choix ? EtatTuile.faux : EtatTuile.eteint),
+        onTap: r != null
+            ? null
+            : (k) {
+                k == t.bonne ? HapticFeedback.lightImpact() : HapticFeedback.mediumImpact();
+                setState(() => _montre = Timer(dureeReponse, _suite));
+                widget.repondre(k);
+              },
+      ),
+    );
+  }
+
+  Widget _resultat(BuildContext context, ReponseQuiz r) {
+    final t = widget.question.texte(langueJeux);
+    return LayoutBuilder(
+      key: const ValueKey('resultat'),
+      builder: (context, c) => AjusteHauteur(
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+          Verdict(juste: r.juste, texte: r.juste ? tr('Bonne réponse !') : tr('Pas cette fois… voici l’histoire.')),
+          const SizedBox(height: 14),
+          Text(insecables(t.question),
+              textAlign: TextAlign.center,
+              style: police(policeTexte, taille: 15.5, graisse: FontWeight.w700, couleur: Colors.white, hauteur: 1.3)),
+          const SizedBox(height: 14),
+          ReponsesDonnees(
+              bonne: insecables(t.choix[t.bonne]),
+              fausse: r.juste || r.choix < 0 || r.choix >= t.choix.length ? null : insecables(t.choix[r.choix])),
+          const SizedBox(height: 12),
+          CarteExplication(texte: t.explication, source: widget.question.source),
+          if (c.maxHeight >= 480) ...[const SizedBox(height: 12), BandeStats(widget.stats())],
+          if (widget.boutons != null) ...[const SizedBox(height: 14), widget.boutons!],
+          const SizedBox(height: 10),
+          Text(widget.compteur,
+              textAlign: TextAlign.center,
+              style: police(policeTexte, taille: 13, graisse: FontWeight.w600, couleur: Colors.white.withValues(alpha: .92))),
+        ]),
       ),
     );
   }

@@ -300,7 +300,7 @@ class _CarteCollectionJouerState extends State<CarteCollectionJouer> {
       listenable: cartes,
       builder: (context, _) {
         final c = cartes.col;
-        final n = c.pochettesEnAttente;
+        final n = c.pochettesAOuvrir;
         final leg = c.combien(9);
         final compte = c.total == 0
             ? tr('1 000 000 de cartes à trouver')
@@ -418,7 +418,7 @@ class _EcranCollectionState extends State<EcranCollection> {
         listenable: cartes,
         builder: (context, _) {
           final c = cartes.col;
-          final n = c.pochettesEnAttente;
+          final n = c.pochettesAOuvrir;
           final (nbDoubles, _) = c.doubles();
           return ListView(padding: const EdgeInsets.fromLTRB(16, 0, 16, 28), children: [
             Text(c.total <= 1 ? trv('{n} carte', {'n': '${c.total}'}) : trv('{n} cartes', {'n': nombre(c.total)}),
@@ -1025,7 +1025,7 @@ class _EnBrefState extends State<_EnBref> {
 /// l'onglet Jouer, ce bouton doit l'ouvrir (21/12 : il ramenait à Jouer, il semblait ne rien faire).
 Future<void> ouvrirPochettesCartes(BuildContext context, {bool depuisCollection = false}) async {
   await cartes.charger();
-  if (cartes.col.pochettesEnAttente <= 0 || !context.mounted) return;
+  if (cartes.col.pochettesAOuvrir <= 0 || !context.mounted) return;
   await Navigator.of(context).push(MaterialPageRoute(builder: (_) => EcranOuvertureCartes(depuisCollection: depuisCollection), fullscreenDialog: true));
 }
 
@@ -1092,7 +1092,7 @@ class _EcranOuvertureCartesState extends State<EcranOuvertureCartes> {
 
   @override
   Widget build(BuildContext context) {
-    final o = _o, reste = cartes.col.pochettesEnAttente;
+    final o = _o, reste = cartes.col.pochettesAOuvrir;
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light.copyWith(statusBarColor: Colors.transparent, systemNavigationBarColor: const Color(0xFF070816)),
       child: Scaffold(

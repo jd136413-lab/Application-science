@@ -662,10 +662,27 @@ Les 6 premiers essais du 22/12 à midi (carte lourde, fouilles, télescope…) n
   `jeuxBandeau` (`BandeauPub(jeux: true)`) ; plus de gros bloc ni de petite annonce de 116 px. Une annonce arrivée en retard est
   prise quand l'écran est caché (autre onglet, jeu ouvert par-dessus), jamais sous les yeux. Mêmes blocs AdMob.
 
-## 6 interfaces pour répondre dans les jeux (22/12, 23h10, en attente du choix de Maxime)
+## 6 interfaces pour répondre dans les jeux (22/12, 23h10 ; choix de Maxime à 23h18 : la 1, « Grandes tuiles »)
 
 Demande : interfaces ergonomiques et stylées pour Le Juste Chiffre, Ce jour-là et Mots en vrac, **sans aucun défilement**, avec la
 pub en bandeau en bas. Maquettes : 1 Grandes tuiles, 2 Cartes (conseillée), 3 Cadran, 4 Papier, 5 Console, 6 Voyage, dans
 /mnt/project-files/fidelisation/interfaces-jeux-22-12/ (code HTML dans source/ : `m.html?n=1..6`, `&long&w=360&h=640` = textes les
 plus longs sur petit écran). À coder : l'écriture rapetisse jusqu'à ce que tout tienne ; garder un espace entre la dernière
 réponse et la pub (clics par erreur, règle AdMob) ; l'explication après la réponse doit tenir aussi.
+
+**Codée le 22/12 à minuit** (attend « compile »). `app/lib/fidelite/jeux/tuiles.dart` : `CadreJeu` (fond de couleur, titre, pub fixe en
+bas), `QuestionEtTuiles` (mesure le texte, choisit 1 ou 2 colonnes et la plus grande écriture qui tient), `AjusteHauteur` (résultats :
+réduit l'ensemble au lieu de défiler). `regle_graduee.dart` : la règle qui glisse sous un repère fixe. Un écran par jeu (plus
+d'onglets) ; à la fin, un bouton mène au jeu qui reste. Le bandeau sous les résultats est remplacé par la pub fixe du bas. Essai
+automatique `test/tuiles_test.dart` : toutes les questions, en français et en anglais, sur un écran de 360 × 640, 20 langues, très
+grande écriture : rien ne défile, rien n'est coupé. À relancer si on ajoute des questions longues.
+
+## Jouer, Mon parcours et pochettes de série (22/12, 23h24 et 23h30, demandes de Maxime ; attend « compile »)
+
+- Bouton « Voir ma collection » retiré du bas de l'écran Jouer (la carte du haut l'ouvre déjà).
+- Mon parcours : les 118 éléments retirés.
+- **Pochettes bonus chaque jour actif selon la série** : 1 dès 3 jours, 2 dès 7, 3 dès 30, 4 dès 100, 5 dès 365
+  (`pochettesPourSerie`, `serie.dart` ; données par `EtatCartes.bonusSerie`, une fois par jour, quand une fiche est lue ou un jeu
+  joué). Les pochettes bonus sont comptées à part (`pochettesBonus`) : aucune perdue, et elles ne bloquent pas l'arrivée des autres.
+- Il demande des idées pour que les cartes servent à quelque chose (un marché n'est pas réaliste pour l'instant) : liste envoyée
+  dans le fil, en attente de ses numéros.

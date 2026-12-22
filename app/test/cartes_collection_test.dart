@@ -38,7 +38,10 @@ void main() {
     expect(c.pochettesEnAttente, pochettesMaxEnAttente);
     expect(c.avantProchaine(t0.add(const Duration(days: 2))), isNull);
     c.bonus();
-    expect(c.pochettesEnAttente, pochettesMaxEnAttente + 1);
+    expect(c.pochettesEnAttente, pochettesMaxEnAttente);
+    expect(c.pochettesAOuvrir, pochettesMaxEnAttente + 1);
+    c.bonus(5); // série d'un an : rien n'est perdu
+    expect(Collection.depuisTexte(c.versTexte()).pochettesAOuvrir, pochettesMaxEnAttente + 6);
   });
 
   test('ouverture : la plus rare en dernier, doubles comptés, recyclage et fabrication', () {

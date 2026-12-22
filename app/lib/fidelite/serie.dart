@@ -21,6 +21,14 @@ const List<String> actionsActives = ['lecture', 'jeu_chiffre', 'quiz_jour', 'voc
 /// Paliers de série fêtés.
 const List<int> paliersSerie = [3, 7, 30, 100, 365];
 
+/// Pochettes bonus gagnées chaque jour actif selon la série (demande de Maxime du 22/12) : 1 dès 3 jours, 2 dès 7,
+/// 3 dès 30, 4 dès 100, 5 dès 365.
+int pochettesPourSerie(int serie) => paliersSerie.where((p) => serie >= p).length;
+
+/// « 2 pochettes bonus aujourd’hui grâce à ta série ! »
+String texteBonusSerie(int n) =>
+    n == 1 ? tr('1 pochette bonus aujourd’hui grâce à ta série !') : tr('{n} pochettes bonus aujourd’hui grâce à ta série !', n: n);
+
 /// Jokers au plus en réserve.
 const int jokersMax = 2;
 

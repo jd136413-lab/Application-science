@@ -9,6 +9,7 @@ import 'package:flutter/foundation.dart';
 
 import '../../etat.dart';
 import '../journal.dart';
+import '../serie.dart';
 import 'cartes_reseau.dart';
 import 'collection.dart';
 import 'photos_elements.dart';
@@ -108,10 +109,24 @@ class EtatCartes extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Les pochettes bonus de la série de jours, une fois par jour actif. Renvoie le nombre donné (0 : rien ou déjà donné).
+  Future<int> bonusSerie(EtatSerie s) async {
+    final n = s.aujourdhuiActif ? pochettesPourSerie(s.serie) : 0;
+    if (n == 0) return 0;
+    await charger();
+    final jour = cleJour(journal.maintenant());
+    if (col.extra['serie'] == jour) return 0;
+    col.extra['serie'] = jour;
+    col.bonus(n);
+    await _sauver();
+    notifyListeners();
+    return n;
+  }
+
   /// Ouvre une pochette : tire 5 cartes (téléchargement d'un petit morceau par carte), les range.
   /// Lance une erreur s'il n'y a pas internet : la pochette reste alors à ouvrir.
   Future<Ouverture> ouvrirPochette() async {
-    if (col.pochettesEnAttente <= 0) throw StateError('aucune pochette');
+    if (col.pochettesAOuvrir <= 0) throw StateError('aucune pochette');
     // une carte Supernova (un élément) de temps en temps ; si internet coupe, le compteur n'avance pas
     final avant = col.extra['sm'];
     final mega = col.megaDansPochette(_hasard.nextDouble());

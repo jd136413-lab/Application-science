@@ -48,58 +48,6 @@ Color _encreTeinte(BuildContext context, Color c) =>
 /// « 1 240 » : nombre écrit dans la langue de l'appli.
 String nombre(int n) => NumberFormat.decimalPattern(etat.langue).format(n);
 
-// ------------------------------------------------------------------ aperçu (Mon parcours, Collection)
-
-/// Petit tableau sans texte : cases gagnées en couleur, les autres en filigrane.
-class ApercuTableau extends StatelessWidget {
-  final Set<int> gagnes;
-  const ApercuTableau({super.key, required this.gagnes});
-
-  @override
-  Widget build(BuildContext context) {
-    final p = palette(context);
-    return LayoutBuilder(builder: (context, c) {
-      final l = c.maxWidth;
-      return SizedBox(
-        width: l,
-        height: hauteurTableau(l),
-        child: CustomPaint(painter: _PeintreApercu(gagnes, p.bordure, estSombre(context))),
-      );
-    });
-  }
-}
-
-class _PeintreApercu extends CustomPainter {
-  final Set<int> gagnes;
-  final Color bordure;
-  final bool sombre;
-  final int _empreinte;
-  _PeintreApercu(this.gagnes, this.bordure, this.sombre) : _empreinte = gagnes.length;
-
-  @override
-  void paint(Canvas canvas, Size taille) {
-    final c = tailleCase(taille.width);
-    for (final e in elements) {
-      final (li, co) = e.place;
-      final r = RRect.fromRectAndRadius(rectCase(li, co, c), Radius.circular(c * 0.22));
-      if (gagnes.contains(e.z)) {
-        canvas.drawRRect(r, Paint()..color = e.couleur);
-      } else {
-        canvas.drawRRect(r, Paint()..color = e.couleur.withValues(alpha: sombre ? 0.12 : 0.08));
-        canvas.drawRRect(
-            r.deflate(0.5),
-            Paint()
-              ..color = bordure
-              ..style = PaintingStyle.stroke
-              ..strokeWidth = 0.8);
-      }
-    }
-  }
-
-  @override
-  bool shouldRepaint(_PeintreApercu ancien) => ancien._empreinte != _empreinte || ancien.sombre != sombre;
-}
-
 /// Barre d'avancement arrondie (dégradé bleu → rose de Nova, ou une couleur).
 class BarreProgres extends StatelessWidget {
   final double valeur;

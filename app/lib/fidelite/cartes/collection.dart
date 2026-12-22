@@ -231,6 +231,10 @@ class Collection {
   /// Pochettes en attente (sans compter celles qui arrivent avec le temps) et heure de la dernière arrivée.
   int pochettesEnAttente = 3; // trois pochettes de bienvenue, pour commencer une vraie collection dès le premier jour
   DateTime? derniereArrivee;
+
+  /// Pochettes bonus (série de jours, jeux du jour finis) : à part, pour ne jamais en perdre ni bloquer l'arrivée des autres.
+  int pochettesBonus = 0;
+  int get pochettesAOuvrir => pochettesEnAttente + pochettesBonus;
   int pochettesOuvertes = 0;
 
   int get total => cartes.length;
@@ -296,8 +300,8 @@ class Collection {
     return reste.isNegative ? Duration.zero : reste;
   }
 
-  /// Pochette bonus (jeu du jour…) : peut dépasser le maximum d'une pochette.
-  void bonus() => pochettesEnAttente = math.min(pochettesEnAttente + 1, pochettesMaxEnAttente + 1);
+  /// Pochettes bonus gagnées (jeux du jour, série de jours).
+  void bonus([int n = 1]) => pochettesBonus += n;
 
   /// Range les cartes tirées d'une pochette ouverte. La plus rare est mise en dernier.
   Ouverture ranger(List<CarteCollection> tirees, DateTime maintenant) {
@@ -314,7 +318,12 @@ class Collection {
         nouvelles.add(false);
       }
     }
-    if (pochettesEnAttente > 0) pochettesEnAttente--;
+    // d'abord celles qui arrivent avec le temps : leur réserve se vide, la suivante peut arriver
+    if (pochettesEnAttente > 0) {
+      pochettesEnAttente--;
+    } else if (pochettesBonus > 0) {
+      pochettesBonus--;
+    }
     pochettesOuvertes++;
     return Ouverture(ordre, nouvelles, 0); // les doubles se recyclent ensuite (écran « Doubles »)
   }
@@ -371,6 +380,7 @@ class Collection {
         'c': [for (final p in cartes.values) {...p.carte.versJson(), 'x': p.exemplaires, 't': p.depuis}],
         'po': poussiere,
         'pa': pochettesEnAttente,
+        'pb': pochettesBonus,
         'da': derniereArrivee?.toIso8601String(),
         'ou': pochettesOuvertes,
         'ex': extra,
@@ -388,6 +398,7 @@ class Collection {
       }
       col.poussiere = (j['po'] as num?)?.toInt() ?? 0;
       col.pochettesEnAttente = (j['pa'] as num?)?.toInt() ?? 1;
+      col.pochettesBonus = (j['pb'] as num?)?.toInt() ?? 0;
       final da = j['da'] as String?;
       col.derniereArrivee = da == null ? null : DateTime.tryParse(da);
       col.pochettesOuvertes = (j['ou'] as num?)?.toInt() ?? 0;
