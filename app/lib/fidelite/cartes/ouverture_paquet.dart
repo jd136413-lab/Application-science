@@ -23,6 +23,8 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../etat.dart';
+import '../../langues.dart';
 import '../../reglages.dart';
 import '../../widgets.dart';
 import 'collection.dart';
@@ -65,6 +67,7 @@ class _Acteur {
 
   int get r => carte.rarete;
   bool get deFace => cible != 0 && f.abs() > cible.abs() - .5;
+  bool calee = false; // elle ne tourne plus du tout
   bool get posee => cible != 0 && (f.abs() - cible.abs()).abs() < .25;
 
   /// Vers (centre, largeur), raideur en 1/s².
@@ -95,7 +98,10 @@ class OuverturePaquet extends StatefulWidget {
 
   /// Les cartes de la pochette d'après : leurs photos se chargent pendant qu'on regarde le bilan.
   final List<CarteCollection> suivantes;
-  const OuverturePaquet({super.key, required this.cartes, required this.nouvelles, required this.boutons, required this.onFermer, this.suivantes = const []});
+
+  /// Au bilan, toucher la grande carte ouvre sa fiche.
+  final void Function(CarteCollection)? onFiche;
+  const OuverturePaquet({super.key, required this.cartes, required this.nouvelles, required this.boutons, required this.onFermer, this.suivantes = const [], this.onFiche});
 
   @override
   State<OuverturePaquet> createState() => _OuverturePaquetState();
@@ -121,6 +127,10 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
   bool _pochetteFinie = false; // la pochette est prête, ou impossible à dessiner sur cet appareil
 
   // pochette en main
+  /// La personne a réduit les animations de son téléphone : pas de pochette à déchirer, pas de secousse ni de pluie, les cartes
+  /// se retournent simplement.
+  bool _calme = false;
+  double _monteeDe(_Acteur a) => _calme ? 0 : Montee.dureeDe(a.r);
   Offset _incl = Offset.zero;
   Offset? _doigt;
   double _dechire = 0, _finDechirure = -1;
@@ -198,6 +208,7 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
     } catch (_) {
       // sans réseau : la police du téléphone
     }
+    await attendrePoliceSecours([tr('NOUVEAU')]);
     final d = await _Decor.preparer(_ecran, math.min(900, _largeur * dpr));
     if (!mounted) return d.liberer();
     _decor = d;
@@ -213,6 +224,7 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
     } catch (_) {
       // idem
     }
+    await attendrePoliceSecours();
     await WidgetsBinding.instance.endOfFrame;
     if (!mounted || a.image != null) return;
     final b = _cles[k].currentContext?.findRenderObject();
@@ -272,7 +284,7 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
 
   void _repeter() {
     if (_chauffe == 0 || ++_chauffe <= _nbChauffes + 2) return;
-    if (_pochette == null) {
+    if (_pochette == null || _calme) {
       _versPile(); // appareil qui ne sait pas dessiner la pochette : les cartes directement
       return;
     }
@@ -315,8 +327,8 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
     _dernier = t;
     if (_ecran.isEmpty || dt <= 0) return;
     // inclinaison : le doigt, sinon le téléphone, sinon un léger balancement
-    final l = Lumiere.instance, libre = Offset(math.sin(t * .8) * .34, math.sin(t * .57 + 1) * .22);
-    final cible = _doigt ?? (l.capteur ? l.valeur + libre * .35 : libre);
+    final l = Lumiere.instance, libre = _calme ? Offset.zero : Offset(math.sin(t * .8) * .34, math.sin(t * .57 + 1) * .22);
+    final cible = _calme ? Offset.zero : _doigt ?? (l.capteur ? l.valeur + libre * .35 : libre);
     _incl = Offset.lerp(_incl, cible, 1 - math.pow(.002, dt).toDouble())!;
 
     if (_phase == _Phase.prepare) _repeter();
@@ -351,7 +363,7 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
       if (_dessus.r >= rareteAttendue && (_attente / 1.15).floor() != _souffles) {
         _souffles = (_attente / 1.15).floor();
         if (_souffles <= 4) HapticFeedback.lightImpact();
-        _vols.souffle(_dessus.rect, couleurRarete(_dessus.r), 7);
+        if (!_calme) _vols.souffle(_dessus.rect, couleurRarete(_dessus.r), 7);
       }
     }
     // ambiance : la couleur de la carte qu'on regarde
@@ -405,7 +417,7 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
       if (a.attente > 0) {
         a.attente -= dt;
         if (a.attente <= 0) {
-          if (identical(a, _derniere) && Montee.dureeDe(a.r) > 0) {
+          if (identical(a, _derniere) && _monteeDe(a) > 0) {
             _sens2 = 1;
             _enMontee = a;
             _montee.demarrer(a.carte);
@@ -418,6 +430,10 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
       }
       if (!(_tire && identical(a, _dessus)) && (a.cible == 0 || a.image != null || a.sansImage)) a.tourner(dt);
       if (!a.vue && a.deFace && a.cible != 0) _reveler(a);
+      if (a.vue && !a.calee && (a.f - a.cible).abs() < .01 && a.vf.abs() < .05) {
+        a.calee = true;
+        if (photoIllisible(a.carte) || a.sansImage) scheduleMicrotask(() => mounted ? setState(() {}) : null);
+      }
       a.lustre = math.max(0, a.lustre - dt * .75);
     }
   }
@@ -439,7 +455,7 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
         }
       }
     }
-    _vols.effet(a.carte, a.rect, a.couleurs);
+    if (!_calme) _vols.effet(a.carte, a.rect, a.couleurs);
     // le tour de texte change au prochain affichage, pas pendant le calcul de l'image
     scheduleMicrotask(() {
       if (!mounted) return;
@@ -514,7 +530,7 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
 
   void _retourner(double sens) {
     if (_dessus.cible != 0 || _montee.active) return;
-    if (Montee.dureeDe(_dessus.r) > 0) {
+    if (_monteeDe(_dessus) > 0) {
       _sens2 = sens;
       _enMontee = _dessus;
       _montee.demarrer(_dessus.carte);
@@ -593,6 +609,7 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
             return;
           }
         }
+        if (_place(0).contains(o)) widget.onFiche?.call(_acteurs[_ordre[0]].carte);
       default:
     }
   }
@@ -611,7 +628,7 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
       if (_dechire >= .86) _finir();
     } else if (_phase == _Phase.pile && _dessus.cible == 0) {
       _tire = true;
-      final seuil = Montee.dureeDe(_dessus.r) > 0 ? .5 - .035 * _dessus.r : .5; // une belle carte résiste : elle se charge d'abord
+      final seuil = _monteeDe(_dessus) > 0 ? .5 - .035 * _dessus.r : .5; // une belle carte résiste : elle se charge d'abord
       _dessus
         ..f = (_dessus.f + d.delta.dx / _largeur * 1.15 / (1 + .05 * _dessus.r)).clamp(-seuil * 1.2, seuil * 1.2)
         ..vf = 0;
@@ -637,6 +654,7 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
 
   @override
   Widget build(BuildContext context) {
+    _calme = MediaQuery.disableAnimationsOf(context);
     final dpr = _dpr = MediaQuery.devicePixelRatioOf(context);
     return LayoutBuilder(builder: (context, contraintes) {
       _ecran = contraintes.biggest;
@@ -654,13 +672,22 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
         Positioned.fill(child: RepaintBoundary(child: CustomPaint(isComplex: true, willChange: true, painter: _Scene(this)))),
         // photo que le navigateur montre sans la laisser lire (site seulement) : la vraie carte par-dessus, au repos
         for (final a in _acteurs)
-          if ((photoIllisible(a.carte) || a.sansImage) && a.vue && (_phase == _Phase.pile ? identical(a, _dessus) : _bilanFini && identical(a, _acteurs[_ordre.first])))
+          if ((photoIllisible(a.carte) || a.sansImage) && a.calee && (_phase == _Phase.pile ? identical(a, _dessus) : _bilanFini && identical(a, _acteurs[_ordre.first])))
             Positioned.fromRect(
               rect: _phase == _Phase.pile ? Rect.fromCenter(center: _centre, width: _largeur, height: hauteurCarte(_largeur)) : _place(0),
-              child: IgnorePointer(child: VisuelCarte(carte: a.carte, largeur: _phase == _Phase.pile ? _largeur : _place(0).width, marge: false)),
+              child: IgnorePointer(
+                  child: TweenAnimationBuilder<double>(
+                      key: ValueKey('photo-${a.carte.id}'),
+                      tween: Tween(begin: 0, end: 1),
+                      duration: const Duration(milliseconds: 260),
+                      builder: (_, v, e) => Opacity(opacity: v, child: e),
+                      child: VisuelCarte(carte: a.carte, largeur: _phase == _Phase.pile ? _largeur : _place(0).width, marge: false))),
             ),
         Positioned.fill(
-          child: Listener(
+          child: Semantics(
+            liveRegion: true,
+            label: _vueParLecteur,
+            child: Listener(
             onPointerDown: (e) => _viser(e.localPosition),
             onPointerMove: (e) => _viser(e.localPosition),
             onPointerUp: (_) => _doigt = null,
@@ -675,24 +702,31 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
               onPanCancel: () => _lacher(null),
             ),
           ),
+          ),
         ),
         ..._textes(),
-        Positioned(left: 4, top: 0, child: IconButton(tooltip: 'Fermer', icon: const Icon(Icons.close_rounded, color: Colors.white), onPressed: widget.onFermer)),
+        Positioned(left: 4, top: 0, child: IconButton(tooltip: tr('Fermer'), icon: const Icon(Icons.close_rounded, color: Colors.white), onPressed: widget.onFermer)),
       ]);
     });
   }
 
+  /// Pour un lecteur d'écran, la scène n'est qu'un dessin : on lui dit la carte qu'on voit.
+  String? get _vueParLecteur {
+    final a = _phase == _Phase.pile ? _dessus : (_phase == _Phase.bilan ? _acteurs[_ordre.first] : null);
+    return a == null || !a.vue ? null : '${a.carte.nom(etat.langue)}, ${nomRarete(a.r)}';
+  }
+
   List<Widget> _textes() {
     Widget ligne(String t, double taille, Color c, [FontWeight g = FontWeight.w800, String famille = policeTitres]) =>
-        Text(t, textAlign: TextAlign.center, style: police(famille, taille: taille, graisse: g, couleur: c));
+        FittedBox(fit: BoxFit.scaleDown, child: Text(t, textAlign: TextAlign.center, maxLines: 1, style: police(famille, taille: taille, graisse: g, couleur: c)));
     final r = _dessus.r;
     final (String cle, Widget? contenu, double haut) = switch (_phase) {
       _Phase.paquet => (
           'paquet',
           Column(mainAxisSize: MainAxisSize.min, children: [
-            ligne('Déchire le haut avec ton doigt', 19, Colors.white),
+            ligne(tr('Déchire le haut avec ton doigt'), 19, Colors.white),
             const SizedBox(height: 3),
-            ligne('Dans le sens que tu veux', 14, Colors.white70, FontWeight.w400, policeTexte),
+            ligne(tr('Dans le sens que tu veux'), 14, Colors.white70, FontWeight.w400, policeTexte),
           ]),
           _ecran.height - 78
         ),
@@ -702,14 +736,14 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
           Column(mainAxisSize: MainAxisSize.min, children: [
             FittedBox(fit: BoxFit.scaleDown, child: r >= 7 ? _NomEclatant(rarete: r) : ligne(r >= rareteAttendue ? '${nomRarete(r)} !' : nomRarete(r), r >= rareteAttendue ? 27 : 22, Color.lerp(couleurRarete(r), Colors.white, .35)!)),
             const SizedBox(height: 2),
-            ligne('Touche pour continuer', 13.5, Colors.white70, FontWeight.w400, policeTexte),
+            ligne(tr('Touche pour continuer'), 13.5, Colors.white70, FontWeight.w400, policeTexte),
           ]),
           _basScene + 18
         ),
       _Phase.pile => (
           'tourne$_i',
           Column(mainAxisSize: MainAxisSize.min, children: [
-            ligne(r >= rareteAttendue ? 'Celle-ci est spéciale…' : 'Retourne la carte', 17, Colors.white),
+            ligne(r >= rareteAttendue ? tr('Celle-ci est spéciale…') : tr('Retourne la carte'), 17, Colors.white),
             const SizedBox(height: 8),
             if (_i == 0)
               SizedBox(
@@ -719,7 +753,7 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
                       backgroundColor: Colors.white.withValues(alpha: .16), foregroundColor: Colors.white, shape: const StadiumBorder(), textStyle: police(policeTexte, taille: 14, graisse: FontWeight.w700)),
                   onPressed: _toutes,
                   icon: const Icon(Icons.dashboard_customize_rounded, size: 18),
-                  label: const Text('Toutes d’un coup'),
+                  label: Text(tr('Toutes d’un coup')),
                 ),
               ),
           ]),
@@ -736,7 +770,7 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
           child: Column(children: [
             const SizedBox(width: 32, height: 32, child: CircularProgressIndicator(strokeWidth: 3, color: Colors.white54)),
             const SizedBox(height: 14),
-            ligne('Tes cartes arrivent… ${_acteurs.where((a) => a.image != null || a.sansImage).length} / ${_acteurs.length}', 15, Colors.white70, FontWeight.w600, policeTexte),
+            ligne('${tr('Tes cartes arrivent…')} \u2066${_acteurs.where((a) => a.image != null || a.sansImage).length} / ${_acteurs.length}\u2069', 15, Colors.white70, FontWeight.w600, policeTexte),
           ]),
         ),
       if (contenu != null)
@@ -753,15 +787,19 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
               builder: (_, v, e) => Opacity(opacity: v, child: e), child: Center(child: contenu)),
         ),
       if (_phase == _Phase.pile)
-        Positioned(right: 18, top: 15, child: Text('${_i + 1} / ${widget.cartes.length}', style: police(policeTexte, taille: 14, graisse: FontWeight.w800, couleur: Colors.white70))),
+        Positioned(right: 18, top: 15, child: Text('${_i + 1} / ${widget.cartes.length}', textDirection: TextDirection.ltr, style: police(policeTexte, taille: 14, graisse: FontWeight.w800, couleur: Colors.white70))),
       if (_phase == _Phase.bilan) ...[
         Positioned(
           left: 56,
           right: 56,
           top: 16,
           child: Column(children: [
-            ligne('Ta pochette', 20, Colors.white),
+            ligne(tr('Ta pochette'), 20, Colors.white),
             if (_bilanFini) FittedBox(fit: BoxFit.scaleDown, child: ligne(nomRarete(_acteurs[_ordre.first].r), 17, Color.lerp(couleurRarete(_acteurs[_ordre.first].r), Colors.white, .35)!)),
+            if (_bilanFini && widget.onFiche != null)
+              Padding(
+                  padding: const EdgeInsets.only(top: 1),
+                  child: FittedBox(fit: BoxFit.scaleDown, child: ligne(tr('Touche la grande carte pour lire sa fiche.'), 12, Colors.white60, FontWeight.w400, policeTexte))),
           ]),
         ),
         if (_bilanFini)
@@ -859,7 +897,7 @@ class _Decor {
     final dos = await _image(largeurDos, hauteurCarte(largeurDos), peindreDosCarte);
     final nouveau = await _image(150, 44, (c, s) {
       c.drawRRect(RRect.fromRectAndRadius(Offset.zero & s, const Radius.circular(22)), Paint()..color = const Color(0xFFFF5A8A));
-      final p = TextPainter(text: TextSpan(text: 'NOUVEAU', style: police(policeTexte, taille: 23, graisse: FontWeight.w800, couleur: Colors.white, hauteur: 1)), textDirection: TextDirection.ltr)..layout();
+      final p = TextPainter(text: TextSpan(text: tr('NOUVEAU'), style: police(policeTexte, taille: 23, graisse: FontWeight.w800, couleur: Colors.white, hauteur: 1)), textDirection: TextDirection.ltr)..layout();
       final k = math.min(1.0, 128 / p.width);
       c.translate(75, 22);
       c.scale(k);
@@ -1017,7 +1055,7 @@ class _Scene extends CustomPainter {
       final o = e._phase == _Phase.bilan ? e._place(0).center : e._centre, r = s.longestSide * .72;
       canvas.save();
       canvas.translate(o.dx, o.dy);
-      canvas.rotate(t * .06);
+      canvas.rotate(e._calme ? .1 : t * .06);
       _teinter(canvas, d.rayons, Rect.fromCircle(center: Offset.zero, radius: r), Color.lerp(c, Colors.white, .25)!, e._rayons * .55, lumiere: true);
       canvas.restore();
     }
@@ -1179,7 +1217,7 @@ class _Scene extends CustomPainter {
     if (face && vive && a.image != null) {
       // la lumière balaie la carte quand elle arrive, puis suit la main
       final incl = Offset((e._incl.dx * .9 - 1.9 * a.lustre * (f < 0 ? -1 : 1)).clamp(-1.4, 1.4), (e._incl.dy * .9 - .9 * a.lustre).clamp(-1.2, 1.2));
-      a.reflets.peindre(canvas, t, rarete: r, cadre: cadreCarte(L, r), rayon: rayonCarte(L), inclinaison: incl, temps: temps);
+      a.reflets.peindre(canvas, t, rarete: r, cadre: cadreCarte(L, r), rayon: rayonCarte(L), inclinaison: e._calme ? Offset.zero : incl, temps: e._calme ? 3 : temps);
     } else if (!face && vive) {
       // un lustre glisse sur le dos
       final x = L * (.5 + e._incl.dx * .9);
@@ -1197,7 +1235,7 @@ class _Scene extends CustomPainter {
 
   /// La lumière qui déborde des trois plus hautes raretés : lueur (Mythique), petits éclairs (Légendaire), arc-en-ciel (Supernova).
   void _aura(Canvas canvas, _Acteur a, Color c) {
-    final t = e._t.value, r = a.rect, souffle = .5 + .5 * math.sin(t * 1.6);
+    final t = e._t.value, r = a.rect, souffle = e._calme ? .5 : .5 + .5 * math.sin(t * 1.6);
     if (a.r >= rareteMega) {
       for (var k = 0; k < 5; k++) {
         final g = t * .5 + k * 2 * math.pi / 5;
@@ -1206,7 +1244,7 @@ class _Scene extends CustomPainter {
     } else {
       _lueur(canvas, r, c, .16 + .20 * souffle, gonfle: 1.05 + .03 * souffle);
     }
-    if (a.r != 9) return;
+    if (a.r != 9 || e._calme) return;
     for (var k = 0; k < 4; k++) {
       final phase = t * 1.3 + k * .43, tour = phase.floor(), vie = phase - tour, h = math.Random(tour * 31 + k * 977);
       final ang = h.nextDouble() * 2 * math.pi, u = Offset(math.cos(ang), math.sin(ang)), n = Offset(-u.dy, u.dx);
@@ -1274,7 +1312,10 @@ class _NomEclatant extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final nom = '${nomRarete(rarete)} !', lettres = nom.characters.toList(), pas = rarete >= 9 ? .11 : .05, duree = pas * lettres.length + .40;
+    final nom = '${nomRarete(rarete)} !';
+    // arabe, ourdou, hindi, bengali : les lettres sont liées, le nom arrive d'un bloc
+    final lie = MediaQuery.disableAnimationsOf(context) || RegExp(r'[\u0590-\u09FF]').hasMatch(nom);
+    final lettres = lie ? [nom] : nom.characters.toList(), pas = rarete >= 9 ? .11 : .05, duree = pas * lettres.length + .40;
     Widget lettre(int k, double t) {
       final v = ((t - pas * k) / .40).clamp(0.0, 1.0), e = Curves.easeOutBack.transform(v);
       final c = rarete >= rareteMega ? HSVColor.fromAHSV(1, (190 + k * 34) % 360, .45, 1).toColor() : Color.lerp(couleurRarete(rarete), Colors.white, .35)!;

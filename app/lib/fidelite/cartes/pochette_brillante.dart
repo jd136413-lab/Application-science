@@ -6,9 +6,12 @@
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../etat.dart';
+import '../../langues.dart';
 import '../../reglages.dart';
 import '../../widgets.dart';
 import 'ecrans_cartes.dart' show infoAlbum;
@@ -19,19 +22,38 @@ const double ratioPochette = 1.66;
 /// Où passe la déchirure (part de la hauteur).
 const double ligneDechirure = .092;
 
+/// Langues dont les lettres manquent dans nos polices : sur le site, le navigateur va en chercher une de secours.
+const _alphabetSecours = {'ru', 'uk', 'ar', 'hi', 'bn', 'ur', 'zh', 'ja', 'ko'};
+
+/// À attendre avant de figer [textes] dans une image, sinon on y verrait des carrés (site seulement).
+Future<void> attendrePoliceSecours([List<String> textes = const []]) async {
+  if (!kIsWeb || !_alphabetSecours.contains(etat.langue)) return;
+  for (final t in textes) {
+    TextPainter(text: TextSpan(text: t, style: police(policeTitres, graisse: FontWeight.w800)), textDirection: TextDirection.ltr)
+      ..layout()
+      ..dispose();
+  }
+  await Future<void>.delayed(const Duration(milliseconds: 1500));
+}
+
 class PochetteBrillante {
   final ui.FragmentProgram _programme;
   final ui.Image devant, dos, relief;
   PochetteBrillante._(this._programme, this.devant, this.dos, this.relief);
 
   static Future<PochetteBrillante>? _pret;
+  static String? _langue; // ses textes sont dessinés : on la refait si la langue change
 
   /// Préparée une fois pour toute l'appli (environ 6 Mo d'images).
-  static Future<PochetteBrillante> charger() => _pret ??= _preparer().catchError((Object e) {
-        _pret = null;
-        debugPrint('Pochette indisponible : $e');
-        throw e;
-      });
+  static Future<PochetteBrillante> charger() {
+    if (_langue != etat.langue) _pret = null;
+    _langue = etat.langue;
+    return _pret ??= _preparer().catchError((Object e) {
+      _pret = null;
+      debugPrint('Pochette indisponible : $e');
+      throw e;
+    });
+  }
 
   static const _l = 560.0, _h = _l * ratioPochette;
 
@@ -42,6 +64,7 @@ class PochetteBrillante {
       police(policeTitres, graisse: g);
     }
     await GoogleFonts.pendingFonts().timeout(const Duration(seconds: 2), onTimeout: () => const []).catchError((Object _) => const <void>[]);
+    await attendrePoliceSecours([tr('Cartes à collectionner'), tr('5 CARTES'), tr('NOUVEAU')]);
     Future<ui.Image> image(void Function(Canvas) peindre, double l) async {
       final e = ui.PictureRecorder();
       peindre(Canvas(e)..scale(l / _l));
@@ -140,8 +163,12 @@ class PochetteBrillante {
       _etoile(c, Offset(L * (.05 + .90 * h.nextDouble()), H * (.10 + .80 * h.nextDouble())), 5 + 9 * h.nextDouble(), Colors.white.withValues(alpha: .85));
     }
     void texte(String t, double y, double taille, FontWeight g, {double espace = 0, List<Color> couleurs = const [Colors.white, Colors.white], Color halo = const Color(0x99000022)}) {
-      final style = police(policeTitres, taille: taille, graisse: g, hauteur: 1).copyWith(letterSpacing: espace);
-      TextPainter p(TextStyle s) => TextPainter(text: TextSpan(text: t, style: s), textDirection: TextDirection.ltr)..layout();
+      // écritures aux lettres liées (arabe, hindi…) : surtout pas d'espace entre elles
+      if (RegExp(r'[\u0590-\u09FF]').hasMatch(t)) espace = 0;
+      final sens = const {'ar', 'ur'}.contains(etat.langue) ? TextDirection.rtl : TextDirection.ltr;
+      TextPainter p(TextStyle s) => TextPainter(text: TextSpan(text: t, style: s), textDirection: sens)..layout();
+      TextStyle taillee(double k) => police(policeTitres, taille: taille * k, graisse: g, hauteur: 1).copyWith(letterSpacing: espace * k);
+      final style = taillee(math.min(1, L * .80 / p(taillee(1)).width));
       final ombre = p(style.copyWith(foreground: Paint()
         ..color = halo
         ..maskFilter = MaskFilter.blur(BlurStyle.normal, taille * .12)));
@@ -221,8 +248,8 @@ class PochetteBrillante {
       p.paint(c, q - Offset(p.width / 2, p.height / 2));
     }
     texte('NovaSTEM', H * .125, L * .165, FontWeight.w800, couleurs: const [Colors.white, Color(0xFFBFE6FF)]);
-    texte('CARTES À COLLECTIONNER', H * .222, L * .046, FontWeight.w700, espace: 3);
-    texte('5 CARTES', H * .815, L * .098, FontWeight.w800, espace: 4, couleurs: or);
+    texte(tr('Cartes à collectionner').toUpperCase(), H * .222, L * .046, FontWeight.w700, espace: 3);
+    texte(tr('5 CARTES'), H * .815, L * .098, FontWeight.w800, espace: 4, couleurs: or);
   }
 
   static void _etoile(Canvas c, Offset o, double r, Color k) {

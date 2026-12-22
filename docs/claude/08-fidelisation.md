@@ -602,18 +602,7 @@ auraient laissé le robot « infos » presque vide : corrigé avant son passage.
   de tombe, de rue ou de plaque à la place d'un savant ; l'espèce la plus proche en photo prend le relais, annoncée.
 - **Piège** : la rareté se calcule avec les lectures Wikipédia rangées par `qid` si la carte en a un, sinon par `q`.
 
-## Ouverture des pochettes en grand (22/12, 6 essais, choix attendu)
-
-Demande de Maxime : « change le système d'ouverture de carte pour qu'elle soit plus mise en valeur (plus grosse taille de
-carte), propose-moi 6 systèmes différents, innove ». Avant : 5 cartes de 112 points de large sur le même écran. Essais : une
-carte à la fois, environ 350 points de large, les cartes sorties se rangent en petit en bas, puis un bilan.
-Code : `app/lib/fidelite/cartes/demo_ouvertures.dart` (un widget par système, sur le site seulement).
-1 La carte lourde (retourner du doigt, plus lourde si rare), 2 Les fouilles (frotter le sable), 3 Le télescope (molette de mise au
-point), 4 La lampe torche (3 indices dans le noir), 5 Le réacteur (doigt appuyé, la rareté monte), 6 La grande pochette (déchirer,
-puis tirer la carte, le nom en dernier). Après son choix : passer le widget dans `EcranOuvertureCartes`, traduire les
-consignes en 20 langues, ajouter un bouton pour tout ouvrir d'un coup, badge NOUVEAU / DOUBLE, retirer la page d'essai.
-
-## L'ouverture de pochette, version 2 (22/12, à valider)
+## L'ouverture de pochette, (validée le 22/12 à 15h35, dans l'appli et sur le site)
 
 Demandes de Maxime : 12h45, « une très belle animation comme TCG Pocket où on ouvre le paquet et après on sort toutes les cartes
 ou on les retourne une à une, mets le paquet » ; 13h28, après la v1 : **pas de choix du paquet, pas de zoom sur la photo d'une
@@ -640,5 +629,8 @@ Règles de fluidité à garder (`ouverture_paquet.dart`) :
 - un même geste ne peut pas déchirer la pochette et retourner une carte.
 Code : `ouverture_paquet.dart` (la scène), `pochette_brillante.dart` + `shaders/pochette.frag` (sachet métallisé),
 `etincelles.dart` (effets), `demo_paquet.dart` (page d'essai). Rien n'est copié de Pokémon : dessin et effets à nous.
-Après son accord : brancher `OuverturePaquet` dans `EcranOuvertureCartes`, traduire les textes en 20 langues, version calme si
-le téléphone réduit les animations, retirer `demo_ouvertures.dart`.
+Dans l'appli : `EcranOuvertureCartes` ouvre directement sur la pochette ; à la fin, « Pochette suivante (n) » et « Voir ma
+collection » ; toucher la grande carte ouvre sa fiche. Textes : `traductions/fidelite_ouverture.txt` (aussi ceux imprimés sur la
+pochette). Site : attendre la police de secours avant de figer un texte non latin (`attendrePoliceSecours`), sinon des carrés.
+Téléphone qui réduit les animations : pas de pochette ni de montée, les cartes directement (`test/ouverture_calme_test.dart`).
+Les 6 premiers essais du 22/12 à midi (carte lourde, fouilles, télescope…) n'ont pas été retenus.

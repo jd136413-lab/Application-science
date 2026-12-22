@@ -1497,27 +1497,6 @@ ko 매우 희귀한 원소다!
 id Satu unsur sangat langka!
 vi Một nguyên tố rất hiếm!
 
-@ Que des doubles cette fois
-en Only duplicates this time
-es Solo repetidas esta vez
-pt Só repetidas desta vez
-de Diesmal nur doppelte
-it Solo doppioni stavolta
-nl Alleen dubbele deze keer
-pl Tym razem same duble
-ru На этот раз только дубли
-uk Цього разу лише дублі
-tr Bu sefer hepsi tekrar
-ar كلها مكررة هذه المرة
-hi इस बार सब दोहरे
-bn এবার সবই ডুপ্লিকেট
-ur اس بار سب دہرے
-zh 这次全是重复的
-ja 今回はダブりだけ
-ko 이번엔 모두 중복
-id Kali ini dobel semua
-vi Lần này toàn thẻ trùng
-
 @ Un nouvel élément !
 en A new element!
 es ¡Un elemento nuevo!
@@ -1580,27 +1559,6 @@ ja ダブったカードは星くずになり、足りない元素を作れま�
 ko 중복 카드는 별가루가 되어, 없는 원소를 만들 수 있어요.
 id Kartu dobel menjadi debu bintang untuk membuat unsur yang belum kamu punya.
 vi Thẻ trùng biến thành bụi sao để tạo ra nguyên tố bạn còn thiếu.
-
-@ Touche une carte pour lire sa fiche.
-en Tap a card to read about it.
-es Toca una carta para leer su ficha.
-pt Toque numa carta para ler a ficha dela.
-de Tippe auf eine Karte, um mehr darüber zu lesen.
-it Tocca una carta per leggere la sua scheda.
-nl Tik op een kaart om er meer over te lezen.
-pl Dotknij karty, by przeczytać jej opis.
-ru Нажми на карту, чтобы прочитать о ней.
-uk Торкнися картки, щоб прочитати про неї.
-tr Hakkında okumak için bir karta dokun.
-ar المس بطاقة لتقرأ عنها.
-hi किसी कार्ड के बारे में पढ़ने के लिए उसे छुएँ।
-bn কোনো কার্ড সম্পর্কে পড়তে সেটি ছোঁও।
-ur کسی کارڈ کے بارے میں پڑھنے کے لیے اسے چھوئیں۔
-zh 点一张卡，了解这个元素。
-ja カードをタップして説明を読もう。
-ko 카드를 누르면 설명을 볼 수 있어요.
-id Ketuk kartu untuk membaca tentangnya.
-vi Chạm vào thẻ để đọc về nó.
 
 # Défis (écran)
 

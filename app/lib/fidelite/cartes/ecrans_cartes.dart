@@ -4,12 +4,13 @@
 //  • l'écran Collection : compteur, pochettes, mes plus rares, 6 catégories (les 118 éléments = 6e, cartes
 //    « Supernova », 21/12) ;
 //  • un album, la fiche d'une carte (résumé Wikipédia), la recherche, mes raretés, doubles et fabrication ;
-//  • l'ouverture d'une pochette : 5 cartes qu'on retourne, la plus rare en dernier, animation selon la rareté
-//    (durée 0,45 s × 1,35^rareté, étincelles doublées à chaque rareté, comme la démo validée).
+//  • l'ouverture d'une pochette : 5 cartes qu'on retourne, la plus rare en dernier (la scène est dans
+//    ouverture_paquet.dart, les effets par rareté dans montee.dart).
 
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -26,6 +27,7 @@ import 'collection.dart';
 import 'ecran_catalogue.dart' show ouvrirCatalogue;
 import 'etat_cartes.dart';
 import 'infos_cartes.dart';
+import 'ouverture_paquet.dart';
 import 'visuel_carte.dart';
 
 export 'visuel_carte.dart' show VisuelCarte;
@@ -991,46 +993,28 @@ class EcranOuvertureCartes extends StatefulWidget {
 
 class _EcranOuvertureCartesState extends State<EcranOuvertureCartes> {
   Ouverture? _o;
-  int _retournees = 0;
-  bool _enCours = false;
-  String? _erreur;
-  int? _celebre; // rareté de la carte qu'on fête en grand (Épique et plus)
+  bool _enCours = false, _erreur = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _ouvrir();
+  }
 
   Future<void> _ouvrir() async {
     if (_enCours) return;
     setState(() {
       _enCours = true;
-      _erreur = null;
+      _erreur = false;
+      _o = null;
     });
     try {
       final o = await cartes.ouvrirPochette();
-      if (!mounted) return;
-      setState(() {
-        _o = o;
-        _retournees = 0;
-      });
+      if (mounted) setState(() => _o = o);
     } catch (_) {
-      if (mounted) setState(() => _erreur = tr('Pas de connexion : la pochette t’attend, réessaie dans un moment.'));
+      if (mounted) setState(() => _erreur = true);
     } finally {
       if (mounted) setState(() => _enCours = false);
-    }
-  }
-
-  void _retourner(int i) {
-    final o = _o!;
-    if (i != _retournees) {
-      if (i < _retournees) ouvrirFicheCarte(context, o.cartes[i]);
-      return;
-    }
-    final r = o.cartes[i].rarete;
-    setState(() {
-      _retournees = i + 1;
-      if (r >= 6) _celebre = r;
-    });
-    if (r >= 6) {
-      Future.delayed(dureeAnimation(r) + const Duration(milliseconds: 600), () {
-        if (mounted && _celebre == r) setState(() => _celebre = null);
-      });
     }
   }
 
@@ -1043,265 +1027,66 @@ class _EcranOuvertureCartesState extends State<EcranOuvertureCartes> {
     }
   }
 
-  void _suivante() => setState(() {
-        _o = null;
-        _retournees = 0;
-        _celebre = null;
-      });
-
-  @override
-  Widget build(BuildContext context) {
-    final p = palette(context);
-    final o = _o;
-    final reste = cartes.col.pochettesEnAttente;
-    final fini = o != null && _retournees >= o.cartes.length;
-    return Scaffold(
-      backgroundColor: p.fond,
-      appBar: AppBar(
-        backgroundColor: p.fond,
-        surfaceTintColor: Colors.transparent,
-        leading: IconButton(icon: Icon(Icons.close_rounded, color: p.texte), tooltip: tr('Fermer'), onPressed: () => Navigator.of(context).maybePop()),
-        title: Text(tr('Pochette de cartes'), style: police(policeTitres, taille: 19, graisse: FontWeight.w800, couleur: p.texte)),
-      ),
-      body: Stack(children: [
-        SafeArea(
-          child: LayoutBuilder(builder: (context, c) {
-            final largeur = math.min(112.0, (c.maxWidth - 32 - 3 * 10) / 3);
-            return ListView(padding: const EdgeInsets.fromLTRB(16, 8, 16, 24), children: [
-              if (o == null) ..._fermee(context, reste) else ...[
-                const SizedBox(height: 12),
-                Wrap(alignment: WrapAlignment.center, spacing: 6, runSpacing: 10, children: [
-                  for (var i = 0; i < o.cartes.length; i++)
-                    GestureDetector(
-                      onTap: () => _retourner(i),
-                      child: _Retournement(
-                        visible: i < _retournees,
-                        rarete: o.cartes[i].rarete,
-                        dos: DosCarte(largeur: largeur),
-                        face: VisuelCarte(
-                          carte: o.cartes[i],
-                          largeur: largeur,
-                          badge: o.nouvelles[i] ? tr('NOUVEAU') : tr('DOUBLE'),
-                          couleurBadge: o.nouvelles[i] ? const Color(0xFFFF5A8A) : p.texte,
-                        ),
-                      ),
-                    ),
-                ]),
-                const SizedBox(height: 18),
-                if (!fini)
-                  Text(_retournees == 0 ? tr('Touche une carte pour la retourner') : tr('La plus rare est toujours la dernière…'),
-                      textAlign: TextAlign.center, style: police(policeTitres, taille: 18, graisse: FontWeight.w800, couleur: p.texte))
-                else ...[
-                  Text(_titre(o), textAlign: TextAlign.center, style: police(policeTitres, taille: 22, graisse: FontWeight.w800, couleur: p.texte)),
-                  const SizedBox(height: 6),
-                  Text(tr('Touche une carte pour lire sa fiche.'),
-                      textAlign: TextAlign.center, style: police(policeTexte, taille: 13, couleur: p.texteDiscret)),
-                  const SizedBox(height: 18),
-                  if (reste > 0) ...[
-                    BoutonJeu(texte: tr('Pochette suivante ({n})', n: reste), icone: Icons.redeem_rounded, onPressed: _suivante),
-                    const SizedBox(height: 10),
-                  ],
-                  BoutonJeu(
-                      texte: tr('Voir ma collection'), icone: Icons.grid_view_rounded, contour: reste > 0, onPressed: _voirCollection),
-                ],
-              ],
-            ]);
-          }),
-        ),
-        if (_celebre != null) Positioned.fill(child: IgnorePointer(child: _Fete(rarete: _celebre!))),
-      ]),
-    );
-  }
-
-  List<Widget> _fermee(BuildContext context, int reste) {
-    final p = palette(context);
-    return [
-      const SizedBox(height: 30),
-      Center(
-        child: GestureDetector(
-          onTap: _ouvrir,
-          child: TweenAnimationBuilder<double>(
-            tween: Tween(begin: .9, end: 1),
-            duration: const Duration(milliseconds: 900),
-            curve: Curves.elasticOut,
-            builder: (context, v, e) => Transform.scale(scale: v, child: e),
-            child: Transform.rotate(
-              angle: -.06,
-              child: Container(
-                width: 160,
-                height: 214,
-                decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                      begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF3D5AFE), Color(0xFF8A4CF0), Color(0xFFC03BD6)]),
-                  borderRadius: BorderRadius.circular(20),
-                  boxShadow: const [BoxShadow(color: Color(0x553D2A8A), blurRadius: 24, offset: Offset(0, 10))],
-                ),
-                child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                  Text('N', style: police(policeTitres, taille: 46, graisse: FontWeight.w800, couleur: Colors.white)),
-                  Text(tr('5 CARTES'), style: police(policeTexte, taille: 12, graisse: FontWeight.w800, couleur: Colors.white).copyWith(letterSpacing: 1.2)),
-                ]),
-              ),
-            ),
+  /// Boutons sur fond de nuit, dans les deux thèmes.
+  Widget _bouton(String texte, IconData icone, VoidCallback action, {bool contour = false}) => SizedBox(
+        height: 48,
+        child: OutlinedButton(
+          style: OutlinedButton.styleFrom(
+            backgroundColor: contour ? Colors.transparent : Colors.white,
+            foregroundColor: contour ? Colors.white : const Color(0xFF0B0D1E),
+            side: BorderSide(color: contour ? Colors.white54 : Colors.white, width: 1.4),
+            shape: const StadiumBorder(),
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            textStyle: police(policeTexte, taille: 14.5, graisse: FontWeight.w700),
           ),
+          onPressed: action,
+          child: FittedBox(fit: BoxFit.scaleDown, child: Row(mainAxisSize: MainAxisSize.min, children: [Icon(icone, size: 19), const SizedBox(width: 7), Text(texte, maxLines: 1)])),
+        ),
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    final o = _o, reste = cartes.col.pochettesEnAttente;
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light.copyWith(statusBarColor: Colors.transparent, systemNavigationBarColor: const Color(0xFF070816)),
+      child: Scaffold(
+        backgroundColor: const Color(0xFF070816),
+        body: SafeArea(
+          child: o != null
+              ? OuverturePaquet(
+                  key: ObjectKey(o),
+                  cartes: o.cartes,
+                  nouvelles: o.nouvelles,
+                  onFermer: () => Navigator.of(context).maybePop(),
+                  onFiche: (c) => ouvrirFicheCarte(context, c),
+                  boutons: [
+                    if (reste > 0) _bouton(tr('Pochette suivante ({n})', n: reste), Icons.redeem_rounded, _ouvrir),
+                    _bouton(tr('Voir ma collection'), Icons.grid_view_rounded, _voirCollection, contour: reste > 0),
+                  ],
+                )
+              : Stack(children: [
+                  Center(
+                    child: _erreur
+                        ? Padding(
+                            padding: const EdgeInsets.all(28),
+                            child: Column(mainAxisSize: MainAxisSize.min, children: [
+                              const Icon(Icons.wifi_off_rounded, size: 40, color: Colors.white70),
+                              const SizedBox(height: 14),
+                              Text(tr('Pas de connexion : la pochette t’attend, réessaie dans un moment.'),
+                                  textAlign: TextAlign.center, style: police(policeTexte, taille: 16, graisse: FontWeight.w600, couleur: Colors.white, hauteur: 1.35)),
+                              const SizedBox(height: 20),
+                              _bouton(tr('Réessayer'), Icons.refresh_rounded, _ouvrir),
+                            ]),
+                          )
+                        : const SizedBox(width: 32, height: 32, child: CircularProgressIndicator(strokeWidth: 3, color: Colors.white54)),
+                  ),
+                  Positioned(
+                      left: 4, top: 0, child: IconButton(tooltip: tr('Fermer'), icon: const Icon(Icons.close_rounded, color: Colors.white), onPressed: () => Navigator.of(context).maybePop())),
+                ]),
         ),
       ),
-      const SizedBox(height: 26),
-      Text(reste == 1 ? tr('1 pochette à ouvrir') : tr('{n} pochettes à ouvrir', n: reste),
-          textAlign: TextAlign.center, style: police(policeTitres, taille: 22, graisse: FontWeight.w800, couleur: p.texte)),
-      const SizedBox(height: 6),
-      Text(tr('Une nouvelle pochette toutes les 6 heures (3 au maximum en attente), et une en bonus quand tu as joué aux jeux du jour.'),
-          textAlign: TextAlign.center, style: police(policeTexte, taille: 13.5, couleur: p.texteDiscret, hauteur: 1.35)),
-      const SizedBox(height: 22),
-      if (_erreur != null) ...[
-        Text(_erreur!, textAlign: TextAlign.center, style: police(policeTexte, taille: 13.5, graisse: FontWeight.w700, couleur: const Color(0xFFF0466B))),
-        const SizedBox(height: 12),
-      ],
-      if (_enCours)
-        const Center(child: CircularProgressIndicator())
-      else
-        BoutonJeu(texte: tr('Ouvrir'), icone: Icons.auto_awesome_rounded, onPressed: _ouvrir),
-    ];
-  }
-
-  String _titre(Ouverture o) {
-    final meilleure = o.cartes.last;
-    final nouvelles = o.nouvelles.where((n) => n).length;
-    if (meilleure.rarete >= 3) return '${nomRarete(meilleure.rarete)} !'; // Supernova comprise
-    if (nouvelles == 0) return tr('Que des doubles cette fois');
-    return nouvelles == 1 ? tr('Une nouvelle carte !') : tr('{n} nouvelles cartes !', n: nouvelles);
-  }
-}
-
-/// Durée de l'animation d'une rareté : 0,45 s × 1,35^rareté (de 0,45 s à 6,7 s), comme la démo validée.
-/// Supernova (10) dure comme Légendaire : la fête est différente (couleurs irisées), pas plus longue.
-Duration dureeAnimation(int r) => Duration(milliseconds: (450 * math.pow(1.35, math.min(r, 9))).round());
-
-/// Une carte qui se retourne ; plus elle est rare, plus le retournement est long et brillant.
-class _Retournement extends StatelessWidget {
-  final bool visible;
-  final int rarete;
-  final Widget dos, face;
-  const _Retournement({required this.visible, required this.rarete, required this.dos, required this.face});
-
-  @override
-  Widget build(BuildContext context) {
-    final d = visible ? Duration(milliseconds: math.min(2400, dureeAnimation(rarete).inMilliseconds)) : const Duration(milliseconds: 300);
-    return TweenAnimationBuilder<double>(
-      tween: Tween(end: visible ? 1 : 0),
-      duration: d,
-      curve: rarete >= 5 ? Curves.easeInOutBack : Curves.easeInOutCubic,
-      builder: (context, v, _) {
-        final faceVisible = v >= .5;
-        final angle = faceVisible ? (1 - v) * math.pi : v * math.pi;
-        final carte = Transform(
-          alignment: Alignment.center,
-          transform: Matrix4.identity()
-            ..setEntry(3, 2, .0012)
-            ..rotateY(angle),
-          child: faceVisible ? face : dos,
-        );
-        if (!faceVisible || rarete < 2) return carte;
-        // halo et étincelles : de plus en plus nombreuses (×2 par rareté, plafonnées pour le téléphone)
-        return CustomPaint(
-          painter: _Etincelles(rarete: rarete, t: (v - .5) * 2, couleur: couleurRarete(rarete)),
-          child: carte,
-        );
-      },
     );
   }
-}
-
-class _Etincelles extends CustomPainter {
-  final int rarete;
-  final double t;
-  final Color couleur;
-  _Etincelles({required this.rarete, required this.t, required this.couleur});
-
-  @override
-  void paint(Canvas canvas, Size s) {
-    final centre = s.center(Offset.zero);
-    final halo = Paint()
-      ..shader = RadialGradient(colors: [couleur.withValues(alpha: .55 * (1 - t * .4)), couleur.withValues(alpha: 0)])
-          .createShader(Rect.fromCircle(center: centre, radius: s.longestSide * (.55 + .1 * rarete)));
-    canvas.drawCircle(centre, s.longestSide * (.55 + .1 * rarete), halo);
-    final n = math.min(160, 6 * math.pow(2, rarete - 1).round());
-    final h = math.Random(rarete * 97);
-    final pt = Paint();
-    for (var i = 0; i < n; i++) {
-      final a = h.nextDouble() * 2 * math.pi;
-      final v = .4 + h.nextDouble() * .9;
-      final dist = s.longestSide * (.25 + t * v * (.5 + .08 * rarete));
-      final o = centre + Offset(math.cos(a) * dist, math.sin(a) * dist);
-      pt.color = (i.isEven ? Colors.white : couleur).withValues(alpha: (1 - t).clamp(0, 1));
-      canvas.drawCircle(o, 1.2 + h.nextDouble() * 2.2, pt);
-    }
-  }
-
-  @override
-  bool shouldRepaint(_Etincelles o) => o.t != t;
-}
-
-/// Grande fête plein écran pour Épique, Ultra rare, Mythique et Légendaire : rayons qui tournent et le nom de la rareté.
-class _Fete extends StatelessWidget {
-  final int rarete;
-  const _Fete({required this.rarete});
-
-  @override
-  Widget build(BuildContext context) {
-    final c = couleurRarete(rarete);
-    return TweenAnimationBuilder<double>(
-      tween: Tween(begin: 0, end: 1),
-      duration: dureeAnimation(rarete),
-      builder: (context, v, _) {
-        final apparition = (v * 4).clamp(0.0, 1.0);
-        final disparition = v > .8 ? (1 - (v - .8) * 5) : 1.0;
-        final o = (apparition * disparition).clamp(0.0, 1.0);
-        return Opacity(
-          opacity: o,
-          child: Stack(fit: StackFit.expand, children: [
-            if (rarete >= 8) Container(color: Colors.white.withValues(alpha: (1 - v * 6).clamp(0.0, .8))), // éclair
-            CustomPaint(painter: _Rayons(couleur: c, angle: v * math.pi * (rarete - 4), nombre: 8 + 4 * (rarete - 6))),
-            Align(
-              alignment: const Alignment(0, -.55),
-              child: Transform.scale(
-                scale: .6 + .4 * Curves.elasticOut.transform(apparition),
-                child: Text('${nomRarete(rarete).toUpperCase()} !',
-                    textAlign: TextAlign.center,
-                    style: police(policeTitres, taille: 34, graisse: FontWeight.w800, couleur: c).copyWith(letterSpacing: 1.5).copyWith(
-                        shadows: [Shadow(color: c.withValues(alpha: .7), blurRadius: 18), const Shadow(color: Colors.black54, blurRadius: 4)])),
-              ),
-            ),
-          ]),
-        );
-      },
-    );
-  }
-}
-
-class _Rayons extends CustomPainter {
-  final Color couleur;
-  final double angle;
-  final int nombre;
-  _Rayons({required this.couleur, required this.angle, required this.nombre});
-
-  @override
-  void paint(Canvas canvas, Size s) {
-    final centre = Offset(s.width / 2, s.height * .42);
-    final r = s.longestSide;
-    final pt = Paint()..color = couleur.withValues(alpha: .16);
-    for (var i = 0; i < nombre; i++) {
-      final a = angle + i * 2 * math.pi / nombre;
-      final path = Path()
-        ..moveTo(centre.dx, centre.dy)
-        ..lineTo(centre.dx + math.cos(a - .07) * r, centre.dy + math.sin(a - .07) * r)
-        ..lineTo(centre.dx + math.cos(a + .07) * r, centre.dy + math.sin(a + .07) * r)
-        ..close();
-      canvas.drawPath(path, pt);
-    }
-  }
-
-  @override
-  bool shouldRepaint(_Rayons o) => o.angle != angle;
 }
 
 // ------------------------------------------------------------------ chercher, raretés, doubles

@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:novum/fidelite/cartes/collection.dart';
 import 'package:novum/fidelite/cartes/ecrans_cartes.dart' show nomRarete;
 import 'package:novum/fidelite/cartes/ouverture_paquet.dart';
+import 'package:novum/etat.dart' show etat;
 
 List<CarteCollection> _cartes(List<int> raretes) =>
     [for (final (i, r) in raretes.indexed) CarteCollection({'q': 'essai$i', 'fr': 'Molécule $i', 'fo': 'H2O', 'n': 1}, 'matiere', r)];
@@ -40,6 +41,7 @@ Future<void> _attendre(WidgetTester t, int ms) async {
 
 void main() {
   setUp(() {
+    etat.langueChoisie = 'fr';
     // pas de capteur d'inclinaison pendant les essais
     final m = TestWidgetsFlutterBinding.ensureInitialized().defaultBinaryMessenger;
     m.setMockMethodCallHandler(const MethodChannel('dev.fluttercommunity.plus/sensors/method'), (_) async => null);
