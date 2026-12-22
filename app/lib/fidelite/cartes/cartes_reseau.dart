@@ -22,6 +22,7 @@ import '../elements.dart';
 import '../raretes.dart' show rareteDe;
 import 'collection.dart';
 import 'infos_cartes.dart' show referencesDe;
+import 'photos_elements.dart';
 
 /// Adresse des cartes : la copie publiée avec le site (site.yml), toujours complète et remplacée d'un seul coup.
 /// Sur le site lui-même : le dossier à côté de la page.
@@ -102,7 +103,12 @@ Future<List<Map<String, Object?>>> _lireMorceau(String nom) async {
 
 /// Les cartes d'un morceau, dans l'ordre (écran « Toutes les cartes »). Les 118 éléments : une seule liste.
 Future<List<CarteCollection>> cartesDuMorceau(String album, int rarete, int k) async {
-  if (album == albumElements) return _elements ??= [for (final e in elements) await carteElement(e.z)];
+  if (album == albumElements) {
+    if (_elements case final l?) return l;
+    final l = [for (final e in elements) await carteElement(e.z)];
+    // photos pas toutes connues (réseau coupé) : on redemandera la prochaine fois
+    return (await lirePhotosElements()).length == elements.length ? _elements = l : l;
+  }
   await _morceau(album, rarete, k);
   return cartesEnMemoire(album, rarete, k)!;
 }
@@ -217,24 +223,26 @@ Future<List<CarteCollection>> tirerPochette(math.Random hasard, {int? element}) 
 /// (commun 32, peu commun 16, rare 8, très rare 4, fugace 2, artificiel 1).
 final List<int> poidsElements = [for (final e in elements) 32 >> rareteDe(e.z).index];
 
-/// La carte Supernova d'un élément : celle du robot (photo, articles) si on peut la lire, sinon celle
-/// fabriquée à partir des données de l'appli.
+/// La carte Supernova d'un élément : celle du robot (articles, dates) si on peut la lire, sinon celle fabriquée à
+/// partir des données de l'appli ; avec la photo choisie par Maxime.
 Future<CarteCollection> carteElement(int z) async {
   final e = elements[z - 1];
-  final local = <String, Object?>{'q': 'el:$z', 'z': z, 'sym': e.symbole, 'fr': e.nomFr, 'en': e.nomEn, 'd': e.usageFr, 'de': e.usageEn, 'n': z};
+  final d = <String, Object?>{'q': 'el:$z', 'z': z, 'sym': e.symbole, 'fr': e.nomFr, 'en': e.nomEn, 'd': e.usageFr, 'de': e.usageEn, 'n': z};
   try {
     final idx = await indexCartes();
     if (idx.cartesDe(albumElements, rareteMega) > 0) {
       for (final c in await _morceau(albumElements, rareteMega, 0)) {
         if ((c['z'] as num?)?.toInt() == z) {
           // le nom et l'usage de l'appli (relus par Maxime) restent prioritaires ; le reste vient du robot
-          return CarteCollection({...c, 'q': local['q'], 'qid': c['q'], 'sym': e.symbole, 'fr': e.nomFr, 'en': e.nomEn, 'd': e.usageFr, 'de': e.usageEn, 'n': z},
-              albumElements, rareteMega);
+          c.forEach((cle, v) => d.putIfAbsent(cle, () => v));
+          d['qid'] = c['q'];
+          break;
         }
       }
     }
   } catch (_) {}
-  return CarteCollection(local, albumElements, rareteMega);
+  poserPhotoElement(d, z, (await lirePhotosElements())[z]);
+  return CarteCollection(d, albumElements, rareteMega);
 }
 
 // ------------------------------------------------------------------ la collection sur le téléphone

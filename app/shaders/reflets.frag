@@ -74,6 +74,9 @@ void main() {
   float cadre = 1.0 - smoothstep(uCadre - 0.7, uCadre + 0.7, d);
   float interieur = 1.0 - cadre;
   float texte = mix(1.0, 0.42, smoothstep(0.54, 0.72, px.y / uTaille.y));   // moins fort sous le texte : il reste lisible
+  // 1 au milieu de la photo, 0 le long du cadre : les effets forts vivent sur les bords et laissent voir la photo
+  // (Maxime, 22/12 : « avec les reflets on ne voit quasiment plus les images »)
+  float milieu = smoothstep(0.015, 0.17, (d - uCadre) / uTaille.x);
   vec3 c = vec3(0.0);
 
   if (uPasse < 0.5) {
@@ -116,7 +119,7 @@ void main() {
       float w = brume(q * 1.5 + 4.0), n = brume(q + 2.2 * w + uTemps * 0.02), m = brume(q * 1.7 + 11.0 + 1.6 * w);
       f = vec3(0.85, 0.12, 0.65) * pow(n, 2.2) * 2.7 + vec3(0.10, 0.35, 1.0) * pow(m, 2.2) * 2.7 + vec3(1.0, 0.55, 0.20) * pow(max(n * m, 0.0), 2.4) * 7.0;
       // les nuages restent sur les bords et assez sombres pour ne jamais brûler une photo claire ; les étoiles passent partout
-      f = min(f, vec3(0.95)) * 0.68 * mix(0.22, 1.0, smoothstep(0.16, 0.56, length((p - vec2(0.0, -0.22)) * vec2(1.0, 0.95))));
+      f = min(f, vec3(0.95)) * 0.80 * mix(0.35, 1.0, 1.0 - milieu);
       for (int k = 0; k < 4; k++) {
         float K = float(k); vec2 g = p * (9.0 + 7.0 * K) - uInclinaison * (2.6 - 0.55 * K) + K * 21.0;
         vec2 id = floor(g), e = fract(g) - 0.5 - 0.6 * (h2(id) - 0.5);
@@ -124,7 +127,7 @@ void main() {
       }
       force = 0.80; env = 0.86 + 0.30 * eclat;
     }
-    if (R > 7.5 && R < 9.5) env *= mix(0.62, 1.0, smoothstep(0.10, 0.34, length((p - vec2(0.0, -0.26)) * vec2(1.0, 1.15))));   // le sujet reste bien visible
+    env *= mix(1.0, R < 7.5 ? 0.55 : (R < 9.5 ? 0.22 : 0.13), milieu);
     c = clamp(f, 0.0, 1.6) * force * env * interieur * texte;
     c = min(c, vec3(0.82));
     if (uPasse > 0.1) c *= 0.55;
@@ -139,7 +142,7 @@ void main() {
       fen *= 0.82 + 0.18 * smoothstep(0.012, 0.035, abs(q.x));             // le montant de la fenêtre
       float fresnel = pow(1.0 - max(V.z, 0.0), 3.0);
       float doux = pow(max(H.z, 0.0), 36.0);
-      c += (0.18 * fen + (0.12 + 0.14 * gloire) * doux + 0.5 * fresnel) * mix(0.75, 1.0, texte) * interieur * vec3(1.0, 0.985, 0.96);
+      c += (0.18 * fen + (0.12 + 0.14 * gloire) * doux + 0.5 * fresnel) * mix(1.0, 0.40, milieu) * mix(0.75, 1.0, texte) * interieur * vec3(1.0, 0.985, 0.96);
     }
 
     // ---------------------------------------------------------------- cadre en métal brossé (à partir de Rare)
@@ -168,7 +171,7 @@ void main() {
           vec3 n = normalize(vec3((h2(id) - 0.5) * 0.85, 1.0));
           float e = pow(max(dot(n, H), 0.0), 380.0) * (0.75 + 0.25 * sin(uTemps * 2.2 + 40.0 * h1(id + 1.0)));
           vec3 teinte = R > 9.5 ? 0.45 + 0.9 * spectre(420.0 + 260.0 * h1(id + 2.0)) : mix(vec3(1.0), uCouleur, 0.35) + 0.12;
-          c += teinte * e * smoothstep(0.42, 0.05, length(f)) * 1.25 * mix(1.0, texte, 0.8);
+          c += teinte * e * smoothstep(0.42, 0.05, length(f)) * 1.25 * mix(1.0, texte, 0.8) * mix(1.0, 0.28, milieu);
         }
       }
     }
@@ -179,7 +182,7 @@ void main() {
         vec3 n = normalize(vec3((h2(id + 11.0) - 0.5) * 0.62, 1.0));
         float e = pow(max(dot(n, H), 0.0), 150.0) * (0.55 + 0.45 * sin(uTemps * 1.7 + 30.0 * h1(id)));
         if (h1(id + 19.0) > 0.42)
-          c += (R > 9.5 ? 0.55 + 0.8 * spectre(430.0 + 240.0 * h1(id + 2.0)) : vec3(1.0, 0.90, 0.62)) * e * etoile(f, 0.30 + 0.22 * h1(id + 6.0)) * mix(1.0, texte, 0.75);
+          c += (R > 9.5 ? 0.55 + 0.8 * spectre(430.0 + 240.0 * h1(id + 2.0)) : vec3(1.0, 0.90, 0.62)) * e * etoile(f, 0.30 + 0.22 * h1(id + 6.0)) * mix(1.0, texte, 0.75) * mix(1.0, 0.30, milieu);
       }
     }
     c = clamp(c, 0.0, 1.0);
