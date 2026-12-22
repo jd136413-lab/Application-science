@@ -6,7 +6,7 @@ for(const [n,f,g] of [['Titre','p1','800'],['Texte','p2','700'],['Texte','p3','8
 const M=await(await fetch('/voix/'+L+'.json')).json();
 const icone=await im('/film/icone.png'),dragon=await im('/ph/dragon_detoure.png');
 const li=(v,a,b)=>Math.min(1,Math.max(0,(v-a)/(b-a))),ios=x=>x*x*(3-2*x),out=x=>1-Math.pow(1-x,3),mix=(a,b,t)=>a+(b-a)*t,reb=x=>x<=0?0:x>=1?1:1+2.7*Math.pow(x-1,3)+1.7*Math.pow(x-1,2);
-const T=EN?{un:[['In',.15]],}:{accroche:[["Dans cette pochette,"],["il y a peut-être"],["UN DRAGON"]],vrai:"Un vrai !",cat:['Le vivant','Le ciel','Les savants','Les découvertes','Terre et matière','Les 118 éléments'],rar:['Commune','Peu commune','Assez rare','Rare','Très rare','Super rare','Épique','Ultra rare','Mythique','Légendaire','Supernova'],pct:['75 %','10 %','6 %','3,6 %','2 %','1,4 %','0,6 %','0,3 %','0,1 %','0,06 %','1 pochette sur 25'],chance:'des cartes',six:['1 nouvelle pochette','toutes les 6 h'],gratuit:'GRATUIT',ch:'Rechercher une appli',sous:'Application gratuite',inst:'Installer',grat:'gratuit sur Google Play',venin:'le venin volé est stocké ici',cm:'3 cm',fin:[["Et toi,"],["tu vas tomber"],["SUR QUOI ?"]]};
+const T=EN?{un:[['In',.15]],}:{accroche:[["Dans cette pochette,"],["il y a peut-être"],["UN DRAGON"]],vrai:"Un vrai !",cat:['Le vivant','Le ciel','Les savants','Les découvertes','Terre et matière','Les 118 éléments'],rar:['Commune','Peu commune','Assez rare','Rare','Très rare','Super rare','Épique','Ultra rare','Mythique','Légendaire','Supernova'],pct:['75 %','10 %','6 %','3,6 %','2 %','1,5 %','0,6 %','0,3 %','0,1 %','0,06 %','0,05 %'],chance:'des cartes',six:['1 nouvelle pochette','toutes les 6 h'],gratuit:'GRATUIT',ch:'Rechercher une appli',sous:'Application gratuite',inst:'Installer',grat:'gratuit sur Google Play',venin:'le venin volé est stocké ici',cm:'3 cm',fin:[["Et toi,"],["tu vas tomber"],["SUR QUOI ?"]]};
 const RC=['#A7A9B4','#25B78A','#19B3AC','#2A9BF0','#5B73FF','#9A5CFF','#CF4BE0','#FF4F73','#FF8A33','#F5BE1A','#5CE1FF'];
 // ---- le dragon : la photo détourée, posée sur une grille souple qui ondule
 const G=w.getContext('webgl',{alpha:true,premultipliedAlpha:true,preserveDrawingBuffer:true,antialias:true});
@@ -82,7 +82,7 @@ window.image=async F=>{const t=F/30;X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;
  if(t>=21.78&&t<26.5){ // les raretés
   const k=Math.min(140,Math.max(0,Math.round(F-21.8*30)));const a=ios(li(t,21.78,21.9));base(await img('/r/s7/'+n4(k)),a,1+.25*(1-out(li(t,21.78,22.05))),820);marque(t,a);
   const q=li(t,21.95,24.5)*10,i=t>=24.5?10:Math.round(Math.floor(q)+ios(q%1)),d=t>=24.5?t-24.5:Math.abs(q%1-.5)<.001?0:((q+.5)%1)*.255,p=reb(li(d,-.02,i==10?.3:.12)),big=i==10;
-  txt(T.rar[i],520,big?1348:1326,big?132:92,{k:RC[i],ech:(big?.6:.88)+(big?.4:.12)*p,a});txt(big?T.pct[i]:T.pct[i]+' '+T.chance,520,big?1418:1404,big?54:50,{f:'Texte',a,ech:.9+.1*p});eclair('#CFE6FF',t>=24.5?.12*Math.exp(-(t-24.5)*10):0);}
+  txt(T.rar[i],520,big?1348:1326,big?132:92,{k:RC[i],ech:(big?.6:.88)+(big?.4:.12)*p,a});txt(T.pct[i]+' '+T.chance,520,big?1418:1404,big?54:50,{f:'Texte',a,ech:.9+.1*p});eclair('#CFE6FF',t>=24.5?.12*Math.exp(-(t-24.5)*10):0);}
  if(t>=26.28&&t<29.12){ // le téléphone
   const k=Math.min(87,Math.max(0,Math.round(F-26.3*30))),a=ios(li(t,26.28,26.42));base(await img('/r/s8/'+n4(k)),a);marque(t,a);
   T.six.forEach((q,i)=>{const p=reb(li(t,[26.55,27.15][i],[26.85,27.45][i]));if(p>0)txt(q,500,[412,508][i],[66,100][i],{ech:.6+.4*p,a:li(t,[26.55,27.15][i],[26.65,27.25][i]),k:i?OR:'#fff'});});

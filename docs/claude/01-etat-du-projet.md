@@ -50,7 +50,7 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
   cette pochette », 32 s, français). Envoyée dans le fil, **en attente de son avis** : rien n'est programmé ni publié. Avant de
   la publier, il faut passer la version avec les cartes en **production** sur Google Play (la version publique date du 7/12 et
   n'a pas les cartes). Metricool est plein jusqu'à fin mars. Version anglaise à faire après son accord (voix à relire : les
-  deux prises anglaises ont perdu les premières phrases). Fabrication : `video3d/projets/pochettes/README.md`.
+  deux prises anglaises ont perdu les premières phrases).  Les chances affichées dans la vidéo (Supernova 0,05 %) suivent le réglage du 22/12 au soir : les revoir si elles changent. Fabrication : `video3d/projets/pochettes/README.md`.
 - 22/12 (15h35), « c'est bien, compile » : **la nouvelle ouverture de pochette** (sachet métallisé à déchirer, cartes en grand,
   montée en puissance des cartes rares) remplace l'ancienne dans l'appli Android (1.0.91) et sur le site, en 20 langues, avec une
   version calme si le téléphone réduit les animations. Détail : fin de 08-fidelisation.md.
