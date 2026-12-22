@@ -444,6 +444,11 @@ def _date_dans_blocs(db, e: dict, ancienne: str, nouvelle: str, log) -> None:
         neuf = texte
         for a in fr(ancienne):
             neuf = neuf.replace(a, fr(nouvelle)[0])
+        # 22/12 (suivi qualité, Ariane 6 : « dans la nuit du 21 au 22 décembre » gardé après le report au 23)
+        jn, mn = int(nouvelle[8:10]), _MOIS_FR[int(nouvelle[5:7]) - 1]
+        ja, ma = int(ancienne[8:10]), _MOIS_FR[int(ancienne[5:7]) - 1]
+        if jn > 1:
+            neuf = re.sub(rf"\bnuit du {ja - 1} au {ja} {ma}\b", f"nuit du {jn - 1} au {jn} {mn}", neuf)
         if neuf != texte:
             _modifier(db, e, {"blocs": json.loads(neuf)})
             log(f"  ✎ À venir : ancienne date remplacée dans le résumé de « {e['title'][:50]} »")
@@ -934,7 +939,8 @@ SCHEMA_DOUBLONS = {
 
 REFUS: set[str] = set()            # adresses des cartes déjà retirées (table upcoming_refus, migration 016)
 REFUS_TABLE = True
-PAS_CONTRADICTION = re.compile(r"rien de contradictoire|aucune contradiction|pas de contradiction|correspond (?:bien )?au", re.I)
+PAS_CONTRADICTION = re.compile(r"rien de contradictoire|aucune contradiction|pas de contradiction|correspond (?:bien )?au"
+                               r"|sans nom (?:de lancement )?officiel", re.I)
 
 
 def lire_refus(db, log) -> None:
@@ -1048,7 +1054,9 @@ def verifier_doublons(db, client, futurs: list[dict], log) -> float:
             # 19/12 soir : le juge liste parfois une carte tout en écrivant « rien de contradictoire » (Epsilon S retirée)
             if PAS_CONTRADICTION.search(x.get("raison") or ""):
                 continue
-            if isinstance(n, int) and 0 <= n < len(cartes) and str(cartes[n].get("source_url", "")).startswith(LL2):
+            # 22/12 : sans nom officiel sous les yeux (« [base : …] »), rien à comparer (Hyperbola-3 retirée à tort)
+            if isinstance(n, int) and 0 <= n < len(cartes) and str(cartes[n].get("source_url", "")).startswith(LL2) \
+                    and "[base : " in lignes[n]:
                 a_retirer.setdefault(n, f"texte incohérent avec le lancement ({x.get('raison', '')[:80]})")
         retirees = 0
         for n, raison in list(a_retirer.items())[:SUPPRESSIONS_MAX]:
