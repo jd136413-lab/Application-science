@@ -5828,5 +5828,447 @@
   },
   "raison": "Reuters, Avio, 22/12/2026",
   "fait": true
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "5c59fa4d-96cf-411a-a995-1a948df5890e",
+  "avant": "Étude parue en 2024 dans Nature Communications : des cristaux du temps, dont le motif se répète dans le temps, ont fini par battre au même rythme sur une même puce. Des physiciens allemands et argentins ont observé ce calage, qui pourrait servir à de futures horloges.",
+  "apres": "Sur une même puce, jusqu'à trois cristaux du temps se sont mis à battre au même rythme. Un cristal du temps est un état de la matière qui oscille de lui-même, à intervalles réguliers. L'étude, parue le 21 décembre 2026 dans Nature Communications, vient de l'institut Paul-Drude (Berlin) et du Centre atomique de Bariloche (Argentine).",
+  "raison": "Date fausse : 2024 est la date d'une étude précédente ; institutions absentes, notion non expliquée (Nature Communications 21/12/2026, DOI 10.1038/s41467-026-79765-2 ; New Atlas)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "5c59fa4d-96cf-411a-a995-1a948df5890e",
+  "avant": "Fréquence commune des oscillations synchronisées",
+  "apres": "Rythme commun : environ 20 milliards de battements par seconde",
+  "raison": "Unité expliquée (Nature Communications 21/12/2026, DOI 10.1038/s41467-026-79765-2 ; New Atlas)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "5c59fa4d-96cf-411a-a995-1a948df5890e",
+  "avant": "Distance du troisième cristal, toujours en phase",
+  "apres": "Distance entre le troisième cristal et le plus proche des deux autres (0,013 mm)",
+  "raison": "Distance à quoi ? ; « en phase » non expliqué (Nature Communications 21/12/2026, DOI 10.1038/s41467-026-79765-2 ; New Atlas)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "5c59fa4d-96cf-411a-a995-1a948df5890e",
+  "avant": "Des condensats de lumière et de matière, éclairés par un laser, oscillent d'eux-mêmes en motif répétitif. Un condensat oscillant peut pousser son voisin à devenir cristal du temps. Les vibrations du semi-conducteur, créées par ces oscillations, leur servent de rythme commun.",
+  "apres": "Dans la puce, un laser crée des particules mi-lumière, mi-matière. Enfermées dans de minuscules pièges, elles se comportent comme un seul objet, qui se met à osciller tout seul. Quand un piège oscille, il peut entraîner son voisin. Ces oscillations font aussi vibrer la puce, et cette vibration leur sert de métronome commun. Pour le troisième cristal, plus éloigné, les calculs suggèrent que la lumière qui s'échappe des pièges aide à garder le rythme.",
+  "raison": "Jargon « condensats » non expliqué ; rôle de la lumière pour le cristal éloigné absent (Nature Communications 21/12/2026, DOI 10.1038/s41467-026-79765-2 ; New Atlas)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "5c59fa4d-96cf-411a-a995-1a948df5890e",
+  "avant": "Selon les chercheurs, ces réseaux pourraient donner à terme de minuscules horloges optiques, au-delà de 100 GHz. Les applications citées sont les télécommunications et la photonique intégrée.",
+  "apres": "À terme, ces réseaux pourraient donner de minuscules horloges optiques, battant plus de 100 milliards de fois par seconde. Elles serviraient aux télécommunications et aux puces qui utilisent la lumière à la place de l'électricité.",
+  "raison": "« photonique intégrée » et GHz non expliqués (Nature Communications 21/12/2026, DOI 10.1038/s41467-026-79765-2 ; New Atlas)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "5c59fa4d-96cf-411a-a995-1a948df5890e",
+  "avant": "Expériences limitées à quelques cristaux refroidis à 5 kelvin, avec des mesures directes sur 1,3 nanoseconde.",
+  "apres": "L'expérience porte sur trois cristaux au plus, refroidis à environ -268 °C.",
+  "raison": "Kelvin converti, nombre exact (Nature Communications 21/12/2026, DOI 10.1038/s41467-026-79765-2 ; New Atlas)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "5c59fa4d-96cf-411a-a995-1a948df5890e",
+  "avant": "Les chercheurs veulent encore comprendre dans quelles conditions différents comportements collectifs apparaissent.",
+  "apres": "Ce rythme commun n'a été mesuré directement que pendant environ 1,3 milliardième de seconde.",
+  "raison": "Projet de l'équipe remplacé par une vraie limite (Nature Communications 21/12/2026, DOI 10.1038/s41467-026-79765-2 ; New Atlas)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "1cbf5586-fa6f-4755-9e32-f3bbe9eb420c",
+  "avant": "Un médicament injecté sous la peau fait baisser la protéine tau dans le liquide qui entoure le cerveau, chez 42 volontaires sains. Ce premier essai testait surtout la sécurité : son effet sur la maladie d'Alzheimer reste inconnu.",
+  "apres": "La protéine tau s'accumule dans le cerveau des malades d'Alzheimer. Injecté sous la peau, le médicament ARO-MAPT de l'entreprise américaine Arrowhead la fait baisser dans le liquide qui entoure le cerveau. Dans ce premier essai, 42 volontaires sains l'ont reçu et 15 ont reçu un placebo, un produit sans effet. Son effet sur la maladie reste inconnu.",
+  "raison": "Médicament, entreprise et groupe placebo absents ; rôle de tau non expliqué (Arrowhead 14/10/2026, RTTNews, Yahoo News UK, IBTimes, HRA ; New Atlas)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "1cbf5586-fa6f-4755-9e32-f3bbe9eb420c",
+  "avant": "Baisse moyenne de la protéine tau dans le liquide céphalorachidien",
+  "apres": "Baisse moyenne de la protéine tau autour du cerveau, avec la dose la plus forte",
+  "raison": "73 % ne vaut que pour la dose la plus forte ; jargon (Arrowhead 14/10/2026, RTTNews, Yahoo News UK, IBTimes, HRA ; New Atlas)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "1cbf5586-fa6f-4755-9e32-f3bbe9eb420c",
+  "avant": "Délai entre la seconde injection et la mesure",
+  "apres": "Délai entre la première injection et cette mesure",
+  "raison": "Erreur de la source : jour 105 compté depuis la première injection (Arrowhead 14/10/2026, RTTNews, Yahoo News UK, IBTimes, HRA ; New Atlas)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "1cbf5586-fa6f-4755-9e32-f3bbe9eb420c",
+  "avant": "Le premier essai a testé le produit sur des personnes en bonne santé, pour vérifier surtout la sécurité et la dose. Les effets indésirables ont été légers, selon les chercheurs. La baisse de 73 % a été obtenue avec la dose la plus forte, deux injections espacées de deux semaines.",
+  "apres": "L'essai vérifiait surtout la sécurité et la dose. La plus forte, donnée en deux injections espacées de deux semaines, fait le plus baisser la protéine. Avec les deux doses plus faibles, la baisse est de 40 % et de 69 %. Selon l'entreprise, les effets indésirables ont surtout été légers : réactions à l'endroit de la piqûre, bleus, rhumes, maux de dos ou de tête.",
+  "raison": "Résultats des autres doses et effets indésirables précis absents (Arrowhead 14/10/2026, RTTNews, Yahoo News UK, IBTimes, HRA ; New Atlas)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "1cbf5586-fa6f-4755-9e32-f3bbe9eb420c",
+  "avant": "Des études animales ont aussi soulevé des inquiétudes sur la sécurité à long terme.",
+  "apres": "Des études animales ont aussi soulevé des inquiétudes sur la sécurité à long terme, car la protéine tau normale est utile aux cellules nerveuses.",
+  "raison": "Raison de l'inquiétude absente (Arrowhead 14/10/2026, RTTNews, Yahoo News UK, IBTimes, HRA ; New Atlas)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "1cbf5586-fa6f-4755-9e32-f3bbe9eb420c",
+  "avant": "Le nouvel essai, chez des personnes de 50 à 80 ans, ne fait que commencer.",
+  "apres": "Aucun résultat n'existe chez des malades : l'essai chez des personnes de 50 à 80 ans, au début de la maladie, ne fait que commencer.",
+  "raison": "Limite principale pas dite clairement (Arrowhead 14/10/2026, RTTNews, Yahoo News UK, IBTimes, HRA ; New Atlas)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "1cbf5586-fa6f-4755-9e32-f3bbe9eb420c",
+  "avant": "Aucun article n'est encore relu par d'autres chercheurs.",
+  "apres": "Ces résultats, annoncés en octobre 2026 par l'entreprise, n'ont pas encore été relus par d'autres chercheurs pour une revue.",
+  "raison": "Date et origine des résultats absentes (Arrowhead 14/10/2026, RTTNews, Yahoo News UK, IBTimes, HRA ; New Atlas)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "1cbf5586-fa6f-4755-9e32-f3bbe9eb420c",
+  "avant": "Aucun groupe de comparaison n'est mentionné.",
+  "apres": "L'annonce ne dit pas comment la protéine a évolué chez les volontaires sous placebo.",
+  "raison": "FAUX : l'essai a un groupe placebo de 15 personnes (Arrowhead 14/10/2026, RTTNews, Yahoo News UK, IBTimes, HRA ; New Atlas)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "5916fd89-90f2-4037-8bb8-35a8732880f6",
+  "avant": "Une intelligence artificielle pilote désormais les électrolyseurs, appareils qui fabriquent de l'hydrogène vert, et réduit leur usure d'environ 60 % par rapport à une conduite fondée sur le seul coût de l'électricité, selon des chercheurs du MIT.",
+  "apres": "Au MIT, aux États-Unis, une intelligence artificielle a piloté un électrolyseur, l'appareil qui fabrique de l'hydrogène en cassant l'eau avec de l'électricité. Lors des essais, l'usure a été réduite d'environ 60 % par rapport à une conduite réglée sur le seul prix de l'électricité.",
+  "raison": "« pilote désormais les électrolyseurs » trop affirmatif : essais de recherche ; phrase de 37 mots (MIT News, 22/12/2026)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "5916fd89-90f2-4037-8bb8-35a8732880f6",
+  "avant": "Une méthode qui ne regarde que le prix de l'électricité coupe ou relance l'appareil selon les tarifs. La nouvelle, qui intègre l'usure, produit une quantité d'hydrogène comparable, selon une estimation, sans modifier le matériel.",
+  "apres": "D'habitude, on arrête et on relance l'appareil selon le prix de l'électricité, et ces à-coups l'abîment. L'IA adapte la vitesse des changements. Quand l'électricité est chère, elle garde souvent un petit courant au lieu de tout couper. La quantité d'hydrogène produite reste comparable, selon une estimation, sans changer le matériel.",
+  "raison": "Ce que fait vraiment l'IA (petit courant maintenu) absent (MIT News, 22/12/2026)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "5916fd89-90f2-4037-8bb8-35a8732880f6",
+  "avant": "Un modèle simule l'appareil, puis un apprentissage par renforcement teste des stratégies sur des prix fluctuants et retient celles qui limitent les à-coups de courant, source d'usure.",
+  "apres": "Un premier programme, nourri de mesures réelles, prédit comment l'appareil réagit et s'use. Un second s'entraîne sur cette simulation, un peu comme une IA apprend un jeu vidéo : il essaie des centaines de stratégies et garde les meilleures à long terme.",
+  "raison": "« apprentissage par renforcement » non expliqué (MIT News, 22/12/2026)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "5916fd89-90f2-4037-8bb8-35a8732880f6",
+  "avant": "Les chercheurs ont mesuré l'augmentation moyenne de tension de l'électrolyseur, signe de dégradation, pendant les essais comparés à la stratégie classique.",
+  "apres": "Plus un électrolyseur s'use, plus il réclame une tension électrique élevée. Les chercheurs ont donc comparé cette hausse avec les deux façons de le conduire. L'étude est parue dans la revue Nature Chemical Engineering.",
+  "raison": "Lien entre tension et usure peu clair ; revue absente (MIT News, 22/12/2026)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "5916fd89-90f2-4037-8bb8-35a8732880f6",
+  "avant": "Les essais portent sur un type précis d'électrolyseur, à membrane échangeuse d'anions, et le gain pourrait ne pas suffire à développer l'hydrogène vert.",
+  "apres": "Un seul type d'électrolyseur a été testé, sur une courte durée : le gain sur toute la vie d'un appareil n'a pas été mesuré.",
+  "raison": "Limite principale absente (MIT News, 22/12/2026)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "5916fd89-90f2-4037-8bb8-35a8732880f6",
+  "avant": "Ni durée de vie ni date de commercialisation ne sont annoncées.",
+  "apres": "Selon les chercheurs, ce progrès pourrait ne pas suffire, à lui seul, à généraliser l'hydrogène vert, celui produit avec une électricité propre.",
+  "raison": "Phrase automatique sans objet pour un logiciel (MIT News, 22/12/2026)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "0ae5991a-b1a3-49df-8fe9-91c488e60b1d",
+  "avant": "Solaire : un solvant à base d'urée décolle les panneaux en 10 minutes",
+  "apres": "Solaire : un solvant à base d'urée aide à recycler les panneaux usagés",
+  "raison": "Titre ambigu : « décolle les panneaux » (pv magazine, 22/12/2026 ; Journal of Cleaner Production)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "0ae5991a-b1a3-49df-8fe9-91c488e60b1d",
+  "avant": "Un solvant à base d'urée détache en 10 minutes l'EVA, la colle des modules solaires en fin de vie, à 62,3 °C. Selon les chercheurs, il pourrait éviter la chaleur intense et les solvants toxiques, mais coûte davantage.",
+  "apres": "Pour recycler un panneau solaire, il faut d'abord séparer ses couches. Un nouveau solvant à base d'urée détache leur colle, un plastique appelé EVA, en 10 minutes à environ 62 °C. Selon les chercheurs, il pourrait éviter la forte chaleur et les solvants toxiques.",
+  "raison": "But (recyclage) jamais dit ; « coûte davantage » sans dire que quoi (pv magazine, 22/12/2026 ; Journal of Cleaner Production)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "0ae5991a-b1a3-49df-8fe9-91c488e60b1d",
+  "avant": "Résidu de silicium sur l'EVA, avec le solvant UL",
+  "apres": "Silicium resté sur la colle avec le solvant rapide (le moins possible est le mieux)",
+  "raison": "Sigle UL jamais expliqué (pv magazine, 22/12/2026 ; Journal of Cleaner Production)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "0ae5991a-b1a3-49df-8fe9-91c488e60b1d",
+  "avant": "Vitesse du solvant UL par rapport au solvant UA",
+  "apres": "Gain de vitesse du solvant rapide sur l'autre solvant testé",
+  "raison": "Sigles UL et UA jamais expliqués (pv magazine, 22/12/2026 ; Journal of Cleaner Production)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "0ae5991a-b1a3-49df-8fe9-91c488e60b1d",
+  "avant": "Les méthodes courantes chauffent à 500-550 °C avec des solvants organiques très toxiques. Le solvant UA, plus lent (360 minutes à 60 °C), laisse 8,28 % de résidu de silicium ; le solvant UL, en 10 minutes à 62,3 °C, descend à 6,58 %. UL coûte aussi plus cher : environ 11,557 CNY par kilogramme de module contre 2,584 CNY pour UA, selon une estimation préliminaire et partielle.",
+  "apres": "Aujourd'hui, on chauffe les panneaux à 500-550 °C, ce qui consomme beaucoup d'énergie, ou on emploie des solvants très toxiques comme le toluène. L'équipe a testé deux mélanges à base d'urée. Avec de l'acide acétique, il faut 6 heures ; avec de l'acide laurique, quelques minutes suffisent. Mais ce mélange rapide coûte plus de quatre fois plus cher : environ 11,6 yuans (1,40 €) par kilogramme de panneau, contre 2,6 yuans (0,30 €).",
+  "raison": "FAUX : chaleur et solvants toxiques sont deux méthodes différentes ; sigles, monnaie non convertie (pv magazine, 22/12/2026 ; Journal of Cleaner Production)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "0ae5991a-b1a3-49df-8fe9-91c488e60b1d",
+  "avant": "Pourquoi deux solvants agissent-ils différemment ?",
+  "apres": "Pourquoi l'un des solvants est-il beaucoup plus rapide ?",
+  "raison": "Question plus claire (pv magazine, 22/12/2026 ; Journal of Cleaner Production)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "0ae5991a-b1a3-49df-8fe9-91c488e60b1d",
+  "avant": "UA agit surtout sur les parties polaires de l'EVA, riches en acétate de vinyle, par liaisons hydrogène (attractions entre molécules). UL gonfle les parties apolaires, riches en éthylène, par interactions de dispersion (attractions faibles entre molécules). Les chercheurs attribuent à ces deux mécanismes l'écart de vitesse.",
+  "apres": "La colle est faite de deux sortes de zones. Le mélange à l'acide acétique s'accroche surtout aux zones riches en acétate de vinyle. Celui à l'acide laurique, un acide gras, fait gonfler les zones riches en éthylène. Les chercheurs expliquent ainsi l'écart de vitesse.",
+  "raison": "Jargon de chimie (polaire, liaisons hydrogène, dispersion) (pv magazine, 22/12/2026 ; Journal of Cleaner Production)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "0ae5991a-b1a3-49df-8fe9-91c488e60b1d",
+  "avant": "Comment les conditions optimales ont-elles été trouvées ?",
+  "apres": "Comment l'équipe a-t-elle trouvé les bons réglages ?",
+  "raison": "Question plus simple (pv magazine, 22/12/2026 ; Journal of Cleaner Production)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "0ae5991a-b1a3-49df-8fe9-91c488e60b1d",
+  "avant": "Après un retrait du verre à 120 °C pendant 15 minutes, l'équipe a cherché les conditions optimales avec une méthode statistique, les surfaces de réponse, en mesurant le résidu de silicium, les fissures et un indice de décollement. Les deux solvants restent opérationnels sur 10 cycles de réutilisation, même si certaines mesures ont nettement augmenté.",
+  "apres": "Le verre est d'abord retiré en 15 minutes à 120 °C. L'équipe a ensuite fait varier les réglages, en mesurant le silicium resté sur la colle et les fissures. Les deux solvants fonctionnent encore après 10 réutilisations, même si certains indicateurs changent nettement. L'étude est parue dans le Journal of Cleaner Production.",
+  "raison": "Jargon statistique ; revue absente (pv magazine, 22/12/2026 ; Journal of Cleaner Production)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "0ae5991a-b1a3-49df-8fe9-91c488e60b1d",
+  "avant": "On ne sait pas si les cellules intactes ou l'argent peuvent être récupérés.",
+  "apres": "La méthode récupère du verre et une matière riche en silicium ; l'étude ne parle ni de cellules intactes ni d'argent, le métal précieux des panneaux.",
+  "raison": "Limite plus précise (pv magazine, 22/12/2026 ; Journal of Cleaner Production)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "0ae5991a-b1a3-49df-8fe9-91c488e60b1d",
+  "avant": "Ni durée de vie ni date de commercialisation ne sont annoncées.",
+  "apres": "Le coût est une première estimation, qui ne couvre qu'une partie du traitement.",
+  "raison": "Phrase automatique sans objet pour un procédé de recyclage (pv magazine, 22/12/2026 ; Journal of Cleaner Production)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-23",
+  "table": "upcoming_events",
+  "id": "f83cbcf4-6b78-45d8-97d8-791b9526db83",
+  "avant": "La NASA remplit de carburant cryogénique le réservoir central de sa fusée SLS, sans upper stage, pour tester des raccords rénovés qui fuyaient lors des missions Artemis I et II. Le test inclut un compte à rebours répété jusqu'aux 10 dernières minutes.",
+  "apres": "La NASA remplit les réservoirs de l'étage principal de sa fusée SLS, sans étage supérieur ni capsule, pour tester de nouveaux raccords : les anciens fuyaient lors d'Artemis I et II. Les équipes répètent aussi les 10 dernières minutes du compte à rebours.",
+  "raison": "Mot anglais « upper stage » ; compte à rebours décrit à l'envers (NASA, communiqué de couverture du test ; NASA, invitation aux médias)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-23",
+  "table": "upcoming_events",
+  "id": "f83cbcf4-6b78-45d8-97d8-791b9526db83",
+  "avant": "Ce test prépare la mission Artemis III, qui doit ramener des astronautes vers la Lune.",
+  "apres": "Ce test prépare Artemis III, un vol habité autour de la Terre prévu en 2027, avant un retour sur la Lune avec Artemis IV.",
+  "raison": "FAUX : Artemis III reste en orbite basse terrestre (NASA, communiqué de couverture du test ; NASA, invitation aux médias)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-23",
+  "table": "upcoming_events",
+  "id": "f83cbcf4-6b78-45d8-97d8-791b9526db83",
+  "avant": "La NASA doit remplir de carburant cryogénique la fusée SLS d'Artemis III, sans étage supérieur, pour tester des raccords rénovés.",
+  "apres": "La NASA doit remplir la fusée SLS d'Artemis III d'hydrogène et d'oxygène liquides, très froids, pour vérifier que ses nouveaux raccords ne fuient pas. La fusée n'aura ni étage supérieur ni capsule, et ne décollera pas.",
+  "raison": "« cryogénique » non expliqué ; le test n'est pas un vol (NASA, communiqué de couverture du test ; NASA, invitation aux médias)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-23",
+  "table": "upcoming_events",
+  "id": "f83cbcf4-6b78-45d8-97d8-791b9526db83",
+  "avant": "Ces raccords ont déjà connu des fuites d'hydrogène pendant Artemis I et II. Ils ont été refaits, fabriqués puis installés, et doivent maintenant prouver qu'ils tiennent avec du carburant.",
+  "apres": "Ils relient la fusée aux tuyaux de remplissage au sol, puis se détachent au décollage. Ceux d'Artemis I et II ont laissé fuir de l'hydrogène. De nouveaux ont été dessinés et installés ; ils doivent maintenant prouver qu'ils restent étanches.",
+  "raison": "Rôle des raccords non expliqué (NASA, communiqué de couverture du test ; NASA, invitation aux médias)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-23",
+  "table": "upcoming_events",
+  "id": "f83cbcf4-6b78-45d8-97d8-791b9526db83",
+  "avant": "Le compte à rebours sera répété jusqu'aux 10 dernières minutes, puis arrêté juste après T-30 secondes, quand le contrôle passe au séquenceur automatique. Les équipes repartiront ensuite de T-10 minutes, soit 10 minutes avant le décollage, pour un test de pressurisation des lignes cryogéniques.",
+  "apres": "Une fois les réservoirs pleins, les équipes répéteront les 10 dernières minutes du compte à rebours. Elles l'arrêteront environ 30 secondes avant la fin, au moment où un système automatique prend la main. Elles remonteront ensuite l'horloge à 10 minutes pour tester la pression dans les tuyaux du sol.",
+  "raison": "Contradiction et jargon (T-30, séquenceur, lignes cryogéniques) (NASA, communiqué de couverture du test ; NASA, invitation aux médias)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-23",
+  "table": "upcoming_events",
+  "id": "f83cbcf4-6b78-45d8-97d8-791b9526db83",
+  "avant": "Artemis III doit emmener trois astronautes de la NASA et Luca Parmitano, de l'ESA, à bord d'Orion. La mission doit préparer les futurs alunissages, à partir d'Artemis IV en 2028.",
+  "apres": "Artemis III doit emmener trois astronautes de la NASA et l'Italien Luca Parmitano, de l'Agence spatiale européenne, en orbite autour de la Terre. Leur capsule Orion s'y entraînera à s'amarrer à des versions d'essai des atterrisseurs lunaires de SpaceX et de Blue Origin. Le retour sur la Lune est prévu à partir d'Artemis IV, en 2028.",
+  "raison": "But réel de la mission absent (NASA, communiqué de couverture du test ; NASA, invitation aux médias)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-23",
+  "table": "upcoming_events",
+  "id": "4f26633c-07ae-4ffa-8c45-3a587a4e38c8",
+  "avant": "Rocket Lab lance LOXSAT 1, un petit satellite de démonstration qui teste en orbite un système de gestion de l'oxygène liquide, pour de futures missions spatiales.",
+  "apres": "Rocket Lab a lancé avec succès LOXSAT, un petit satellite de la NASA et de l'entreprise Eta Space. Il doit tester pendant neuf mois comment garder et transférer de l'oxygène liquide, très froid, en orbite.",
+  "raison": "Lancement réussi le 23/12 à 6 h 16 ; « système de gestion » vague (Rocket Lab, 23/12/2026)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-23",
+  "table": "upcoming_events",
+  "id": "4f26633c-07ae-4ffa-8c45-3a587a4e38c8",
+  "avant": "C'est une technologie clé pour préparer les voyages plus lointains, comme ceux vers la Lune ou Mars.",
+  "apres": "C'est une étape vers des stations de ravitaillement en orbite, utiles pour aller plus loin, vers la Lune ou Mars.",
+  "raison": "But concret (dépôt Cryo-Dock) (Rocket Lab, 23/12/2026)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-23",
+  "table": "upcoming_events",
+  "id": "4f26633c-07ae-4ffa-8c45-3a587a4e38c8",
+  "champs": {
+   "statut": "lance"
+  },
+  "raison": "Lancement réussi le 23/12/2026 à 5 h 16 UTC (Rocket Lab)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-23",
+  "table": "upcoming_events",
+  "id": "4fd3b604-d9e6-46b8-a9ce-c915e9e4ddc5",
+  "avant": "Le décollage a déjà été repoussé à cause du vent en altitude.",
+  "apres": "Le décollage, déjà repoussé quatre fois, est maintenant attendu début janvier 2027.",
+  "raison": "Nouveau report (Arianespace 22/12/2026, repris par Geekiki, SpaceX France et le Forum de la conquête spatiale)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-23",
+  "table": "upcoming_events",
+  "id": "4fd3b604-d9e6-46b8-a9ce-c915e9e4ddc5",
+  "avant": "dans la nuit du 22 au 23 décembre, à 1 h 36 (heure de Paris). Le lancement a déjà été repoussé trois fois : un problème au sol dans la nuit du 17 au 18 décembre, puis deux fois des vents trop forts en altitude.",
+  "apres": "début janvier 2027. Le lancement a déjà été repoussé quatre fois : un problème au sol dans la nuit du 17 au 18 décembre, deux fois des vents trop forts en altitude, puis un nouveau problème technique au sol, annoncé le 22 décembre.",
+  "raison": "Nouveau report (Arianespace 22/12/2026, repris par Geekiki, SpaceX France et le Forum de la conquête spatiale)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-23",
+  "table": "upcoming_events",
+  "id": "4fd3b604-d9e6-46b8-a9ce-c915e9e4ddc5",
+  "avant": "Pourquoi le vent en altitude fait-il reporter le lancement ?",
+  "apres": "Pourquoi le vent en altitude a-t-il fait reporter le lancement ?",
+  "raison": "Le dernier report n'est pas dû au vent (Arianespace 22/12/2026, repris par Geekiki, SpaceX France et le Forum de la conquête spatiale)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-23",
+  "table": "upcoming_events",
+  "id": "4fd3b604-d9e6-46b8-a9ce-c915e9e4ddc5",
+  "avant": "Le décollage, repoussé à la nuit de mardi à mercredi, dépend encore des vents en altitude.",
+  "apres": "La date exacte de la prochaine tentative n'est pas encore annoncée, et la panne au sol n'a pas été détaillée.",
+  "raison": "Limite dépassée (Arianespace 22/12/2026, repris par Geekiki, SpaceX France et le Forum de la conquête spatiale)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-23",
+  "table": "upcoming_events",
+  "id": "4fd3b604-d9e6-46b8-a9ce-c915e9e4ddc5",
+  "champs": {
+   "event_date": "2027-01-01",
+   "precision": "mois",
+   "event_utc": null,
+   "event_time": null,
+   "previous_date": "2026-12-23",
+   "statut": "reporte",
+   "statut_raison": "problème technique au sol"
+  },
+  "raison": "Report à début janvier 2027 (Arianespace, 22/12/2026)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-23",
+  "table": "upcoming_events",
+  "id": "b0a0a894-022e-43f3-adb9-6b465c660563",
+  "avant": "Aucune nouvelle date n'est fixée : Avio doit l'annoncer dans les prochains jours. Le vol d'Ariane 6, repoussé à cause du vent en altitude, doit partir avant.",
+  "apres": "Aucune nouvelle date n'est fixée : fin janvier n'est qu'une estimation. Le vol d'Ariane 6, repoussé à début janvier, doit partir avant.",
+  "raison": "Ariane 6 repoussée à janvier (Reuters 22/12/2026 ; report d'Ariane 6 annoncé par Arianespace)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-23",
+  "table": "upcoming_events",
+  "id": "b0a0a894-022e-43f3-adb9-6b465c660563",
+  "champs": {
+   "event_date": "2027-01-31",
+   "precision": "avant"
+  },
+  "raison": "Ne peut plus partir d'ici le 31/12 : Ariane 6, qui doit partir avant, est repoussée à début janvier",
+  "fait": false
  }
 ]
