@@ -20,8 +20,12 @@ sont bloqués dans les sessions), donc rien ici sur l'image elle-même. À lire 
 - **On ne peut pas prévoir laquelle** : même format, même durée, résultat × 400. Il faut plusieurs essais d'un même format.
 - **Ordre de grandeur** (OverseerOS, 32 016 Shorts, été 2026, échantillon non aléatoire) : parmi les chaînes à moins de
   10 000 vues habituelles, 19 sur 284 (environ 7 %) ont eu une vidéo à 1 million en 3 mois.
-- **Piste pour nous (hypothèse)** : partir d'une scène réelle et étrange, visible dès la 1re image, plutôt que d'un chiffre
-  abstrait. Viser 30 à 35 s. Sujets à vérifier : yeux peints sur les vaches, balles noires sur un réservoir, sable des trains.
+- **Piste pour nous (hypothèse)** : série « Pourquoi font-ils ça ? », 30 à 35 s, une scène réelle et étrange visible dès la
+  1re image, plutôt qu'un chiffre abstrait.
+- **Consigne de Maxime (23/12)** : les vidéos gardent un minimum de lien avec l'appli. Partir d'une fiche NovaSTEM et finir
+  sur « la fiche est dans l'appli ». 10 sujets proposés depuis les fiches : moustiques et dengue, fusée rattrapée, tabac
+  anticancer, neurones et chien robot, barge rousse, wallabies en bateau, drone au laser, ver qui jette son ADN, mot à
+  travers un mur, porc-épic qui brille. En attente de son choix.
 - **Prudence avec les chaînes « squelette 3D »** (Helix², Dr. Data) : de gros chiffres, mais Dr. Data affiche moins de vues au total que la somme de ses vidéos
   listées : des vidéos semblent avoir été retirées.
 
