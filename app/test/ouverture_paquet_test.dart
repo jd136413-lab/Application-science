@@ -72,10 +72,9 @@ void main() {
     // chaque étape a son son, dans l'ordre ; les doubles (2e et 4e) ont celui de la poussière
     final suite = [for (final s in _sons) if (!s.startsWith('cran_')) s];
     expect(_sons.where((s) => s.startsWith('cran_')), isNotEmpty);
-    expect(suite.where((s) => s != 'glisse' && s != 'poussiere'), [
+    expect(suite.where((s) => s != 'poussiere'), [
       'ouvre', // à l'ouverture de la pochette : la déchirure et rien d'autre
-      'retourne', 'revele_0', 'retourne', 'revele_1', 'retourne', 'revele_2', //
-      'montee_3', 'retourne', 'revele_3', 'montee_9', 'tournoie', 'revele_9',
+      'revele_0', 'revele_1', 'revele_2', 'montee_3', 'revele_3', 'montee_9', 'revele_9', // puis seulement la musique
     ]);
     expect(suite.where((s) => s == 'poussiere').length, 2);
     await t.pumpWidget(const SizedBox());

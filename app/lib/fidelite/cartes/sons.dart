@@ -1,5 +1,5 @@
 // Les sons de l'ouverture des pochettes (23/12/2026, demande de Maxime) : la déchirure, puis une harpe et un petit orchestre
-// selon la rareté. Fabriqués par app/sons/fabriquer_sons.py (gratuits, libres de droits). On peut les couper avec le haut-parleur en haut de l'écran d'ouverture ; le choix est gardé.
+// selon la rareté. Aucun bruit de carte (retournement, rangement) : Maxime ne veut que la musique. Fabriqués par app/sons/fabriquer_sons.py (gratuits, libres de droits). On peut les couper avec le haut-parleur en haut de l'écran d'ouverture ; le choix est gardé.
 //
 // Ils sont lus avec le volume « jeux et musique » du téléphone, sans jamais arrêter la musique que la personne écoute.
 // Un souci de son (appareil, navigateur) ne doit jamais gêner l'ouverture : toutes les erreurs sont ignorées.
@@ -25,7 +25,7 @@ class Sons {
 
   /// Combien de fois un même son peut se chevaucher.
   static final Map<String, int> _nombre = {
-    'ouvre': 1, 'tournoie': 1, 'glisse': 2, 'poussiere': 2, 'retourne': 3, //
+    'ouvre': 1, 'poussiere': 2, //
     for (var k = 0; k < crans; k++) 'cran_$k': 2,
     for (var r = 3; r <= 10; r++) 'montee_$r': 1,
     for (var r = 0; r <= 10; r++) 'revele_$r': r < 5 ? 2 : 1,

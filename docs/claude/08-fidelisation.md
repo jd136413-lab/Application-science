@@ -753,10 +753,11 @@ l'unité un peu plus chère qu'en gros, Supernova achetables mais très chères,
 - **Sons** (choix de Maxime à 12h18 parmi 3 propositions : la 2, « harpe et petit orchestre », en plus simple) : fabriqués par
   `app/sons/fabriquer_sons.py` à partir de bruitages CC0 (`app/sons/bruitages/`) et de vrais instruments enregistrés (FluidR3, MIT),
   rangés dans `app/assets/sons/` (moins de 1 Mo). **À l'ouverture de la pochette, seulement la déchirure**, qui suit le doigt : pas de
-  musique, pas de son d'arrivée ni de sortie des cartes. Ensuite : retournement, carte rangée, poussière d'un double, une **montée**
+  musique, pas de son d'arrivée ni de sortie des cartes. Ensuite, **seulement de la musique**, aucun bruit de carte
+  (demande de 12h23) : deux notes de harpe pour la poussière d'un double, une **montée**
   de violons par rareté dès Rare et une **révélation** par rareté (une note de harpe de plus à chaque rareté, violons dès la 6e, cors
   dès la 8e, trois accords et chœur doux pour la Supernova). Volume discret, qui monte avec la rareté. Tout en ré majeur.
-- `montee_N` dure exactement comme l'animation (`Montee._durees`) et bat aux mêmes instants : si l'un change, refaire l'autre.
+- `montee_N` dure exactement comme l'animation (`Montee._durees`) : si l'un change, refaire l'autre.
 - Lecture : `sons.dart` (paquet gratuit `audioplayers`, mode « lowLatency », volume des médias, n'arrête pas la musique en cours).
   Haut-parleur à côté de la croix, choix gardé (`sons_cartes`). `Sons.temoin` sert aux essais et aux vidéos.
 - **Alerte** : `alerte_pochettes.dart`. Cloche sur la carte « Ta collection » (la phrase entière, puis une cloche jaune une fois

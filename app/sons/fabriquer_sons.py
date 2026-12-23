@@ -1,6 +1,7 @@
 """Fabrique les sons de l'ouverture des pochettes (23/12/2026, choix de Maxime : la proposition 2, en plus simple).
 
-À l'ouverture de la pochette : seulement la déchirure, aucune musique. Ensuite, une harpe, rejointe par des violons, puis par
+À l'ouverture de la pochette : seulement la déchirure, aucune musique. Ensuite, seulement de la musique,
+aucun bruit de carte : une harpe, rejointe par des violons, puis par
 des cors et un chœur doux pour les cartes les plus rares. Tout est gratuit et libre de droits : voir bruitages/LICENCE.md.
 
     apt-get install ffmpeg fluidsynth fluid-soundfont-gm ; pip install numpy
@@ -152,33 +153,6 @@ def ouvre():
 
 # ------------------------------------------------------------------ les cartes
 
-def retourne():
-    """Une carte qu'on retourne."""
-    p = vide(.36)
-    poser(p, bruitage("carte-retournee", .95), 0, .6)
-    poser(p, bruitage("carte-glisse", 1.4), 0, .4)
-    poser(p, bruitage("carte-posee", .9), .185, .45)
-    poser(p, bruitage("papier", 1.2), .18, .25)
-    return p, -28
-
-
-def tournoie():
-    """Une carte rare fait trois demi-tours très vite."""
-    p = vide(.75)
-    for k in range(3):
-        poser(p, bruitage("carte-retournee", .9 + .12 * k), .13 * k, .6 + .12 * k, (-.4, .4, 0)[k])
-        poser(p, bruitage("carte-glisse", 1.3 + .1 * k), .13 * k, .35)
-    return salle(p, .3, .15), -27
-
-
-def glisse():
-    """La carte va se ranger en bas."""
-    p = vide(.36)
-    poser(p, bruitage("carte-glisse", 1.15), 0, .8)
-    poser(p, bruitage("carte-posee", .75), .27, .12)
-    return p, -32
-
-
 def poussiere():
     """Un double devient de la poussière : deux petites notes de harpe qui descendent."""
     p = vide(.9)
@@ -189,14 +163,10 @@ def poussiere():
 def montee(r):
     """L'attente avant une belle carte : des violons qui enflent, puis se retiennent quand la carte part."""
     d = MONTEES[r]
-    p = vide(d + .3)
-    gonfle = [(0, .06), (d * .5, .30), (d * .94, 1), (d + .02, .18), (d + .29, 0)]
+    p = vide(d + .5)
+    gonfle = [(0, .06), (d * .5, .30), (d * .94, 1), (d + .1, .30), (d + .49, 0)]
     accord = {3: (69,), 4: (69,), 5: (57, 69), 6: (57, 69), 7: (57, 64, 69), 8: (57, 64, 69), 9: (45, 57, 64, 69), 10: (45, 57, 61, 64, 69)}[r]
     poser(p, enveloppe(instrument(VIOLONS, [(0, n, 78, d) for n in accord], len(p) / SR), gonfle))
-    if r >= 6:
-        # deux coups doux de timbale par battement de la carte (montee.dart : (r - 3) · p^1,5)
-        coups = [(d * (k / (r - 3)) ** (2 / 3) + e, 38, (36 + 34 * k / (r - 3)) * f, .3) for k in range(r - 3) for e, f in ((0, 1), (.15, .7))]
-        poser(p, instrument(TIMBALE, coups, len(p) / SR), 0, 1.4)
     if r >= 9:
         poser(p, enveloppe(instrument(CHOEUR, [(0, n, 74, d) for n in (57, 64, 69)], len(p) / SR), gonfle), 0, .7)
     return salle(p, .6 + .08 * (r - 3), .2), -33 + 1.75 * (r - 3)
@@ -238,7 +208,7 @@ def revele(r):
 
 SONS = {
     **{f"cran_{k}": (lambda k=k: cran(k)) for k in range(CRANS)},
-    "ouvre": ouvre, "retourne": retourne, "tournoie": tournoie, "glisse": glisse, "poussiere": poussiere,
+    "ouvre": ouvre, "poussiere": poussiere,
     **{f"montee_{r}": (lambda r=r: montee(r)) for r in MONTEES},
     **{f"revele_{r}": (lambda r=r: revele(r)) for r in range(11)},
 }

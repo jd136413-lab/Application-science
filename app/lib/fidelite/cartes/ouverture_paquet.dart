@@ -421,7 +421,6 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
       final apres = x.vues(_age);
       if (apres != avant) {
         if (apres % 4 == 0 || apres == x.simples) HapticFeedback.selectionClick();
-        if (apres % 3 == 0 || apres == x.simples) Sons.instance.jouer('retourne', volume: .5);
         scheduleMicrotask(() => mounted ? setState(() {}) : null); // les comptes
       }
       if (_age >= x.fin) _finirAvalanche();
@@ -433,7 +432,6 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
       a.vf = _sens2 * (a.r >= rareteAttendue ? 5 : 2);
       HapticFeedback.mediumImpact();
       if (_montee.vite) Sons.instance.arreter('montee_${a.r}');
-      Sons.instance.jouer(a.r >= rareteAttendue ? 'tournoie' : 'retourne');
       if (a.image == null) _figerRetards();
       scheduleMicrotask(() => mounted ? setState(() {}) : null);
     }
@@ -508,7 +506,6 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
             Sons.instance.jouer('montee_${a.r}');
           } else {
             a.cible = 1;
-            Sons.instance.jouer('retourne', volume: .7);
           }
           _figerRetards();
           HapticFeedback.lightImpact();
@@ -605,7 +602,6 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
         ..vl = 0;
     }
     HapticFeedback.mediumImpact();
-    Sons.instance.jouer('glisse');
     _attente = 0;
     _passer(_Phase.pile);
   }
@@ -656,7 +652,6 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
       Sons.instance.jouer('montee_${_dessus.r}');
     } else {
       _dessus.cible = sens;
-      Sons.instance.jouer('retourne');
     }
     _figerRetards();
     HapticFeedback.selectionClick();
@@ -675,7 +670,6 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
 
   void _suivante() {
     if (!_dessus.vue || !_dessus.posee) return;
-    Sons.instance.jouer('glisse');
     if (_i == widget.cartes.length - 1) {
       _terminer();
       _passer(_Phase.bilan);
@@ -693,7 +687,6 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
   void _toutes() {
     if (_phase != _Phase.pile || _i > 0 || _dessus.cible != 0 || _montee.active) return;
     HapticFeedback.mediumImpact();
-    Sons.instance.jouer('glisse');
     final n = widget.cartes.length;
     for (var k = 0; k < n; k++) {
       _acteurs[k].attente = k < n - 1 ? .75 + .24 * k : .75 + .24 * k + (_derniere.r >= rareteAttendue ? .75 : .30);
