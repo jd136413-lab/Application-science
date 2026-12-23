@@ -358,7 +358,6 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
       _versPile(); // appareil qui ne sait pas dessiner la pochette : les cartes directement
       return;
     }
-    Sons.instance.jouer('arrivee');
     _passer(_Phase.arrivee);
   }
 
@@ -563,7 +562,7 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
     if (cran <= _cran) return;
     _cran = cran;
     HapticFeedback.selectionClick();
-    Sons.instance.jouer('cran_${cran % 3}');
+    Sons.instance.jouer('cran_${cran * 5 % 7 % Sons.crans}');
     final t = _taillePochette, x = _sens > 0 ? t.width * _dechire : t.width * (1 - _dechire);
     _vols.confettis(_centrePochette + Offset(x - t.width / 2, t.height * (ligneDechirure - .5)), 6, force: .8);
   }
@@ -577,7 +576,6 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
   void _ouvrir() {
     HapticFeedback.heavyImpact();
     Sons.instance.jouer('ouvre');
-    Sons.instance.jouer(_avalanche == null ? 'sortie' : 'gerbe');
     _doigt = null;
     _dechire = 1;
     _eclair = .62;

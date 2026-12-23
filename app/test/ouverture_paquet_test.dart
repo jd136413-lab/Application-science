@@ -73,7 +73,7 @@ void main() {
     final suite = [for (final s in _sons) if (!s.startsWith('cran_')) s];
     expect(_sons.where((s) => s.startsWith('cran_')), isNotEmpty);
     expect(suite.where((s) => s != 'glisse' && s != 'poussiere'), [
-      'arrivee', 'ouvre', 'sortie', //
+      'ouvre', // à l'ouverture de la pochette : la déchirure et rien d'autre
       'retourne', 'revele_0', 'retourne', 'revele_1', 'retourne', 'revele_2', //
       'montee_3', 'retourne', 'revele_3', 'montee_9', 'tournoie', 'revele_9',
     ]);

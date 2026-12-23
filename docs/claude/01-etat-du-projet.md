@@ -46,7 +46,7 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
 
 ## Dernières nouvelles
 
-- 23/12 (12h), **attend « compile »** : **sons à l'ouverture des pochettes** (30 sons faits maison, haut-parleur pour couper) et
+- 23/12 (12h), **attend « compile »** : **sons à l'ouverture des pochettes** (déchirure seule à l'ouverture, puis harpe et petit orchestre selon la rareté ; gratuits, haut-parleur pour couper) et
   **alerte « Me prévenir quand tout est prêt »** (cloche dans Jouer, réglage dans Notifications). Détail : fin de `08-fidelisation.md`.
 - 23/12, compilé à 3h20 (version 1.0.95) : jeu de vocabulaire « Mots en vrac » **supprimé**, onglet Jouer sur une seule page avec la pub fixe en bas,
   **bug des pubs en « Erreur d'affichage » corrigé** (même annonce affichée à deux endroits). Détail : fin de `08-fidelisation.md`.
