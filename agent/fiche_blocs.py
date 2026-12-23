@@ -440,7 +440,10 @@ def pour_la_base(f, prof):
     deja_produit = re.search(r"produit|production|industri|grande échelle|commerciali|durée de vie",
                              " ".join(f.get("limites", [])), re.I)
     # 27/11 soir (suivi qualité) : « durée de vie » n'a pas de sens pour un logiciel ou un modèle d'IA (cyclones)
-    deja_produit = deja_produit or re.search(r"\b(modèle|logiciel|algorithme)s? d'(IA|intelligence artificielle)|\blogiciel"
+    deja_produit = deja_produit or re.search(r"\b(modèle|logiciel|algorithme)s? d['’](IA|intelligence artificielle)|\blogiciel"
+                                             # 23/12 soir : ni pour « une intelligence artificielle » (IA du MIT qui
+                                             # ménage les électrolyseurs)
+                                             r"|\bune (?:IA|intelligence artificielle)\b"
                                              # 29/11 soir : ni pour des calculs ou simulations, ni pour un réseau de
                                              # neurones (ailes d'avion, module EDM)
                                              r"|\bcalculs?\b|\bsimulations?\b|\bréseaux? de neurones",
