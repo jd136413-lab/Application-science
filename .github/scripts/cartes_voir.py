@@ -17,7 +17,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cartes_enrichir as ce
-from cartes_enrichir import UA, get, journal, morceaux, q_de, qlever
+from cartes_enrichir import UA, get, journal, lire_qids, morceaux, q_de, qlever
 from cartes_images import COMBIEN, COMMONS, GRAPHIQUE, MONTRE, ecrire, fichier, lire, par_lots, photos_du_ciel
 
 ESSAI = os.environ.get('ESSAI') == '1'
@@ -96,6 +96,125 @@ class Autres:
         return any(m in self.prenoms and m not in siens for m in mots)
 
 
+# ------------------------------------------------------------------ fiches des fichiers Commons : catégories (50 fichiers par demande)
+
+def poster(url, champs, essais=5):
+    corps = urllib.parse.urlencode(champs).encode()
+    for e in range(essais):
+        try:
+            r = json.loads(urllib.request.urlopen(urllib.request.Request(url, data=corps, headers={'User-Agent': UA}), timeout=120).read())
+            if (r.get('error') or {}).get('code') != 'maxlag': return r
+            time.sleep(6)
+        except urllib.error.HTTPError as x:
+            a = x.headers.get('Retry-After') or ''
+            time.sleep(int(a) if a.isdigit() else 15 * (e + 1))
+        except Exception:
+            time.sleep(8 * (e + 1))
+    return {}
+
+
+def fiches_commons(fichiers, minutes=200):
+    """fichier → catégories visibles, ou None si le fichier n'existe plus."""
+    res, fin, fichiers = {}, time.time() + minutes * 60, list(dict.fromkeys(fichiers))
+    for i in range(0, len(fichiers), 50):
+        if time.time() > fin: journal(f'  fiches : arrêt à l’heure limite, {len(res)} lues'); break
+        lot = fichiers[i:i + 50]
+        champs = {'action': 'query', 'prop': 'categories', 'clshow': '!hidden', 'cllimit': 500, 'redirects': 1, 'format': 'json', 'formatversion': 2,
+                  'maxlag': 5, 'titles': '|'.join('File:' + f for f in lot)}
+        suite, cats, vers, absents = {}, collections.defaultdict(list), {}, set()
+        for _ in range(12):
+            q = poster('https://commons.wikimedia.org/w/api.php', {**champs, **suite})
+            time.sleep(1)
+            for x in q.get('query', {}).get('normalized', []) + q.get('query', {}).get('redirects', []): vers[x['from']] = x['to']
+            for p in q.get('query', {}).get('pages', []):
+                if p.get('missing'): absents.add(p['title'])
+                cats[p['title']] += [c['title'].split(':', 1)[1] for c in p.get('categories', [])]
+            suite = q.get('continue')
+            if not suite: break
+        for f in lot:
+            t = 'File:' + f
+            for _ in range(3): t = vers.get(t, t)
+            if t in absents: res[f] = None
+            elif t in cats: res[f] = cats[t][:40]
+        if (i // 50) % 300 == 0: journal(f'  fiches Commons : {i + len(lot)} / {len(fichiers)}')
+    return res
+
+
+def serre(s):
+    return re.sub(r'[\W_]+', '', plat(s))
+
+
+SYNONYMES = 'SELECT DISTINCT ?i ?n WHERE {{ VALUES ?i {{ {ids} }} ?i wdt:P1420|wdt:P566|wdt:P694 ?s . ?s wdt:P225 ?n }}'
+CHOISIE = 'SELECT ?i ?img WHERE {{ VALUES ?i {{ {ids} }} ?i wdt:P18 ?img }}'
+CATEGORIE = 'SELECT ?i ?cat WHERE {{ VALUES ?i {{ {ids} }} ?i wdt:P373 ?cat }}'
+
+
+def nom_present(album, noms, texte):
+    """Un des noms de la carte est-il dans ce texte (nom de fichier ou de catégorie) ?"""
+    t = serre(texte)
+    for n in noms:
+        x = serre(re.sub(r'\([^)]*\)', '', n))
+        if len(x) >= (5 if album == 'vivant' else 3) and re.search(re.escape(x) + (r'(?!\d)' if x[-1].isdigit() else ''), t):
+            if len(x) > 4 or re.search(r'(?<![^\W_])' + re.escape(plat(n)) + r'(?![^\W_])', plat(texte)): return True
+    return False
+
+
+def autre_espece(sc, f):
+    """Le nom du fichier donne-t-il une AUTRE espèce du même genre ? (« Fosterella elata » sur la carte de Fosterella rusbyi)"""
+    m = plat(sc).split()
+    if len(m) < 2: return False
+    x = re.search(r'(?<![^\W_])' + re.escape(m[0]) + r'[ _]+(?:cf\.? |aff\.? )?([a-z]{4,})', plat(f))
+    return bool(x) and x.group(1) != m[-1] and m[-1] not in plat(f)
+
+
+def preuves_des_autres(entree, sortie, portraits):
+    """Ciel, matière, découvertes, vivant : l'image Commons montre-t-elle bien le sujet ? {q: 'ok' ou raison}"""
+    l = {c['q']: (a, c) for a, c in cartes_de(entree, {'ciel', 'matiere', 'decouvertes', 'vivant'}) if (c.get('img') or '').startswith('c:')}
+    qids = lire_qids()
+    wd = {q: (c.get('qid') or qids.get(q) if a == 'vivant' else q) for q, (a, c) in l.items()}
+    fiches = fiches_commons(portraits[::4 if ESSAI else 1] + [c['img'][2:] for _, c in list(l.values())[::4 if ESSAI else 1]])
+    ecrire(f'{sortie}/cfiches.json', {f: v for f, v in fiches.items() if v is None or f in set(portraits)})
+    noms = {q: [c[k] for k in (('sc', 'fr', 'en', 'wf', 'we') if a == 'vivant' else ('fr', 'en', 'wf', 'we')) if c.get(k)] for q, (a, c) in l.items()}
+    rep = {}
+
+    def juger(q, noms, choisie, categorie, montre):
+        a, c = l[q]
+        f = c['img'][2:]
+        if fiches.get(f, []) is None: return 'fichier disparu'
+        cats = fiches.get(f) or []
+        if a == 'vivant':
+            especes = {x for x in cats if re.match(r'^[A-Z][a-z]+ [a-z-]{3,}$', x)}
+            if len(especes) >= 3 and not nom_present(a, noms, f): return 'planche de plusieurs espèces'
+            sc = plat(c.get('sc') or '').split()
+            if len(sc) > 1 and sc[0] in plat(f) and sc[-1] in plat(f): return 'ok'
+        if nom_present(a, noms, f) and not (a == 'vivant' and autre_espece(c.get('sc') or '', f)): return 'ok'
+        if f in montre: return 'ok'
+        if any(x == categorie or nom_present(a, noms, x) and len(serre(x)) < 60 for x in cats): return 'ok'
+        if a == 'vivant' and autre_espece(c.get('sc') or '', f): return 'une autre espèce'
+        if f in choisie: return 'ok' if a == 'vivant' else 'choisie'       # choisie sur sa fiche Wikidata : à confirmer en la regardant
+        return 'pas de preuve'
+    for q in l: rep[q] = juger(q, noms[q], (), None, ())
+    reste = [q for q, v in rep.items() if v not in ('ok', 'fichier disparu') and re.fullmatch(r'Q\d+', wd[q] or '')]
+    journal(f'images Commons des autres catégories : {len(l)}, prouvées par leur nom ou leur catégorie : {sum(v == "ok" for v in rep.values())}, à creuser : {len(reste)}')
+    vers = collections.defaultdict(list)
+    for q in reste: vers[wd[q]].append(q)
+    ids, plus, choisie, categorie, montre = sorted(vers), collections.defaultdict(set), collections.defaultdict(set), {}, collections.defaultdict(set)
+    for req in (NOMS, SYNONYMES):
+        for x in par_lots(req, ids, taille=8000):
+            if x.get('n'): plus[q_de(x['i'])].add(x['n'])
+    for x in par_lots(CHOISIE, ids): choisie[q_de(x['i'])].add(fichier(x.get('img') or ''))
+    for x in par_lots(CATEGORIE, ids): categorie[q_de(x['i'])] = x['cat']
+    wikidata, ce.QLEVER = ce.QLEVER, COMMONS
+    try:
+        for x in par_lots(MONTRE, ids): montre[q_de(x['i'])].add(fichier(x.get('u') or ''))
+    finally:
+        ce.QLEVER = wikidata
+    for w, qs in vers.items():
+        for q in qs: rep[q] = juger(q, noms[q] + sorted(plus[w]), choisie[w], categorie.get(w), montre[w])
+    ecrire(f'{sortie}/cpreuves.json', rep)
+    journal('preuves', collections.Counter((l[q][0], v) for q, v in rep.items()).most_common(40))
+
+
 PHOTOS = 'SELECT ?i ?img ?cat WHERE {{ VALUES ?i {{ {ids} }} {{ ?i wdt:P18 ?img }} UNION {{ ?i wdt:P373 ?cat }} }}'
 NOMS = ('PREFIX skos: <http://www.w3.org/2004/02/skos/core#> SELECT DISTINCT ?i ?n WHERE {{ VALUES ?i {{ {ids} }} '
         '{{ ?i rdfs:label ?n }} UNION {{ ?i skos:altLabel ?n }} }}')
@@ -166,6 +285,8 @@ def etape_chercher(entree, sortie):
             l.append([f, p])
         l = [x for x in l if preuve(x[1])] or l[:1]          # sans preuve, inutile de la regarder
         if l: res[q] = l[:3 if any('f' in p for _, p in l) else 6]
+    voulus = [f for l in res.values() for f, _ in l]
+    preuves_des_autres(entree, sortie, voulus)
     ecrire(f'{sortie}/candidats.json', res)
     journal(f'savants avec au moins une image à regarder : {len(res)}, images : {sum(map(len, res.values()))} ; preuves',
             collections.Counter(p for l in res.values() for _, p in l).most_common(25))
@@ -257,17 +378,23 @@ def a_regarder(entree, sortie, source):
     """{adresse: texte de la carte, ou None}, dans l'ordre d'importance."""
     l = {}
     def ajoute(u, texte=None):
-        if u and (u.startswith('c:') == (source == 'commons')) and 'hips2fits' not in u: l.setdefault(u, texte)
+        if u and source == ('commons' if u.startswith('c:') else 'gbif' if 'gbif' in u else 'inat') and 'hips2fits' not in u: l.setdefault(u, texte)
     if source == 'commons':
-        for v in lire(f'{sortie}/candidats.json', {}).values():
-            for f, _ in v: ajoute('c:' + f)
+        cand, rang = lire(f'{sortie}/candidats.json', {}), {}
+        for a, c in cartes_de(entree, {'savants'}): rang[c['q']] = c.get('n') or 0       # les plus connus d'abord
+        for k in range(6):                                                                # la première image de chacun, puis la deuxième…
+            for q in sorted(cand, key=lambda q: rang.get(q, 0)):
+                if len(cand[q]) > k and k < 3: ajoute('c:' + cand[q][k][0])
         # témoins : des universités et des villes qui étaient montrées à la place d'un savant ; aucune ne doit passer pour un portrait
         t = 0
         for _, c in cartes_de(entree, {'savants'}):
-            if c.get('im2') and t < (300 if ESSAI else 3000) and int(hashlib.md5(c['q'].encode()).hexdigest(), 16) % 4 == 0: ajoute(c['im2']); t += 1
+            if c.get('im2') and t < 300 and int(hashlib.md5(c['q'].encode()).hexdigest(), 16) % 40 == 0: ajoute(c['im2']); t += 1
+    pr = lire(f'{sortie}/cpreuves.json', {})
+    utile = lambda c: not (c.get('img') or '').startswith('c:') or pr.get(c['q']) in ('ok', 'choisie')      # déjà écartée : inutile de la regarder
     for a, c in cartes_de(entree, {'ciel', 'matiere', 'decouvertes'}):
-        ajoute(c.get('img'), ('The ' + (c.get('en') or c.get('fr') or '') + (', ' + c['de'] if c.get('de') else ''))[:220] if a != 'ciel' else None)
-    for _, c in cartes_de(entree, {'vivant'}): ajoute(c.get('img'))
+        if utile(c): ajoute(c.get('img'), ('The ' + (c.get('en') or c.get('fr') or '') + (', ' + c['de'] if c.get('de') else ''))[:220] if a != 'ciel' else None)
+    for _, c in cartes_de(entree, {'vivant'}):
+        if utile(c): ajoute(c.get('img'))
     return l
 
 
@@ -282,8 +409,8 @@ def etape_voir(entree, sortie, fini):
     for f in glob.glob(f'{sortie}/vues-*.json'): vues.update(json.load(open(f, encoding='utf-8')))
     tout = a_regarder(entree, sortie, source)
     textes = sorted({t for t in tout.values() if t}, key=lambda t: hashlib.md5(t.encode()).hexdigest())[:400]
-    liste = [u for u in tout if u not in vues and int(hashlib.md5(u.encode()).hexdigest(), 16) % parts == part]
-    if ESSAI: liste = liste[:900] + liste[900::max(1, len(liste) // 600)]      # les savants d’abord, puis un peu de tout
+    liste = [u for u in tout if u not in vues and (parts == 1 or int(hashlib.md5(u.encode()).hexdigest(), 16) % parts == part)]
+    if ESSAI: liste = liste[::max(1, len(liste) // (400 if source == 'commons' else 800))]
     journal(f'{source} : {len(tout)} images, {len(vues)} déjà vues, à regarder ici : {len(liste)}')
     if not liste: return
     torch.set_num_threads(os.cpu_count())
@@ -355,8 +482,8 @@ def etape_voir(entree, sortie, fini):
                 res[u] = d
             if (k // 128) % 40 == 1:
                 journal(f'  {k} / {len(liste)}, {k / (time.time() - t0):.1f} images par seconde, ratées {dict(rates)}, freins {dict(freins)}')
-                ecrire(f'{fini}/vues-{source}-{part}-{os.environ.get("GITHUB_RUN_ID", "0")}.json', res)
-    ecrire(f'{fini}/vues-{source}-{part}-{os.environ.get("GITHUB_RUN_ID", "0")}.json', res)
+                ecrire(f'{fini}/vues-{source}-{part}-{os.environ.get("TOUR", "0")}-{os.environ.get("GITHUB_RUN_ID", "0")}.json', res)
+    ecrire(f'{fini}/vues-{source}-{part}-{os.environ.get("TOUR", "0")}-{os.environ.get("GITHUB_RUN_ID", "0")}.json', res)
     journal(f'::notice title=Images regardées::{source} {part} : {len(res)} sur {len(liste)}, ratées {dict(rates)}, freins {dict(freins)}, {len(res) / (time.time() - t0):.1f} par seconde')
 
 
@@ -397,6 +524,20 @@ def preuve(p):
     return ('f' in p or 'n' in p) and 'a' not in p
 
 
+CATEGORIES_NON = re.compile(r'group photo|group portraits|\bgraves?\b|tomb|cemeter|friedhof|signatures? of|autographs?|plaques?\b|streets? |streets in|buildings? |houses? in|churches|coats? of arms|\blogos?\b|letters|manuscripts|book covers|title pages|\bmaps? |diagrams|stolperstein', re.I)
+GROUPE_NOM = re.compile(r'\b(?:team|group|groupe|gruppe|gruppenbild|participants|teilnehmer|conference|congress|meeting|delegates|staff|faculty|family|famille|familie|class of|committee|members|colleagues|students|laureates|wedding)\b', re.I)
+
+
+def mauvais_nom(c, f, cats):
+    """Le nom du fichier ou ses catégories disent-ils que ce n'est pas un portrait ?"""
+    from cartes_verifier import image_ok
+    nom = plat((c.get('fr') or '') + ' ' + (c.get('en') or ''))
+    if not image_ok('savants', {**c, 'img': 'c:' + f}): return True
+    m = GROUPE_NOM.search(f.replace('_', ' '))
+    if m and m.group(0).lower() not in nom: return True
+    return any(CATEGORIES_NON.search(x) for x in cats) and not any(re.search(r'portrait', x, re.I) for x in cats)
+
+
 CIEL_NON = re.compile(r'\bIAU\.svg$|constellation ?map|location|\bmap\b|orbit|size compar|color comparison|light ?curve|finder|chart|observatory|spectrum|diagram|logo|patch|insignia|\bvs?\. ', re.I)
 LIEU_CARTE = re.compile(r'location ?map|relief ?map|locator|\bblank map\b|position ?map|\bin [A-Z]\w+\.svg$|districts?\.svg$', re.I)
 PAS_ASTRE = ('portrait', 'ancien', 'buste', 'groupe', 'batiment', 'observatoire', 'ville', 'paysage', 'carte', 'document', 'tombe', 'logo', 'schema', 'animal', 'plante', 'champignon', 'objet')
@@ -414,7 +555,7 @@ def porte_son_nom(album, c, f):
     return False
 
 
-def image_juste(album, c, vues, partages):
+def image_juste(album, c, vues, partages, preuves):
     """(bonne ?, pourquoi pas) pour le ciel, la matière, les découvertes et le vivant."""
     i = c['img']
     if 'hips2fits' in i: return True, ''                         # relevé du ciel pris à l'endroit exact de l'astre
@@ -426,7 +567,10 @@ def image_juste(album, c, vues, partages):
     if album == 'ciel':
         if t not in ('Constellation', 'Astérisme') and (CIEL_NON.search(f) or GRAPHIQUE.search(f)): return False, 'carte ou schéma'
     if album == 'decouvertes' and LIEU_CARTE.search(f): return False, 'carte de situation'
-    if not isinstance(v, dict): return True, 'pas vue'
+    pr = preuves.get(c['q'], 'pas de preuve') if f else 'ok'                 # photos iNaturalist et GBIF : espèce certifiée par le site
+    if pr not in ('ok', 'choisie'): return False, pr
+    if not isinstance(v, dict): return pr == 'ok', 'pas vue' if pr == 'ok' else 'à regarder avant de la montrer'
+    if pr == 'choisie' and album == 'decouvertes' and v.get('t', 0) < .70: return False, 'sans rapport avec le texte'
     g = groupes(v)
     if v['e'] <= 3: return False, 'image vide'
     if album == 'ciel':
@@ -453,6 +597,7 @@ def etape_publier(entree, sortie, publie):
     vues = {}
     for f in sorted(glob.glob(f'{sortie}/vues-*.json')): vues.update(json.load(open(f, encoding='utf-8')))
     candidats, ciel = lire(f'{sortie}/candidats.json', {}), lire(f'{sortie}/ciel.json', {})
+    preuves, fiches = lire(f'{sortie}/cpreuves.json', {}), lire(f'{sortie}/cfiches.json', {})
     tout = [(ch, album_de(ch), cs) for ch, cs in morceaux(entree) if not ESSAI or ch.endswith('-0.json.gz')]
     partages = collections.Counter(c['img'] for _, a, cs in tout if a != 'savants' for c in cs if c.get('img'))
     bilan, raisons, exemples = collections.defaultdict(collections.Counter), collections.defaultdict(collections.Counter), collections.defaultdict(list)
@@ -466,9 +611,14 @@ def etape_publier(entree, sortie, publie):
             bons = []
             for rang, (f, p) in enumerate(candidats.get(c['q'], [])):
                 if not preuve(p): pourquoi = 'pas de preuve que c’est cette personne'; continue
-                ok, r = portrait(vues.get('c:' + f), c.get('y2'), c.get('y'))
+                v = vues.get('c:' + f)
+                if f in fiches and fiches[f] is None: pourquoi = 'fichier disparu'; continue
+                if mauvais_nom(c, f, fiches.get(f) or []): pourquoi = 'tombe, groupe, bâtiment…'; continue
+                if v is None and ('a' in p or 'g' in p or not ('m' in p or 'N' in p and 'f' in p)): pourquoi = 'à regarder avant de la montrer'; continue
+                ok, r = portrait(v, c.get('y2'), c.get('y')) if v is not None else (True, '')
                 if not ok: pourquoi = r; continue
-                g = groupes(vues['c:' + f])
+                if v is None: bilan['savants']['pas vue'] += 1
+                g = groupes(v) if v else collections.defaultdict(int)
                 # preuves d'abord, puis vraie photo plutôt que statue, puis l'image actuelle
                 bons.append((-('f' in p) - ('n' in p) - 1.5 * ('N' in p) - ('m' in p), g['buste'] > 50, rang, f, p))
             if bons: choix[c['q']] = [x[3:] for x in sorted(bons)]
@@ -505,7 +655,7 @@ def etape_publier(entree, sortie, publie):
                     for k in ('im2', 'cr2', 'li'): c.pop(k, None)
                     b['image liée retirée'] += 1
                 if avant:
-                    ok, r = image_juste(album, c, vues, partages)
+                    ok, r = image_juste(album, c, vues, partages, preuves)
                     if r == 'pas vue': b['pas vue'] += 1
                     if not ok:
                         b['retirée'] += 1; raisons[album][r] += 1
@@ -536,8 +686,8 @@ def etape_publier(entree, sortie, publie):
         for k, l in exemples.items(): f.write(f'## {k} : {len(l)}\n' + '\n'.join(l) + '\n')
     import random
     for k, l in exemples.items(): journal(f'## {k} ({len(l)}) :', *random.Random(3).sample(l, min(45, len(l))), sep='\n   ')
-    if not ESSAI and (manque > .02 * len(a_voir) or total['pas vue'] > .02 * total['image avant'] or total['cartes'] < 1_000_000):
-        raise SystemExit('trop d’images pas encore regardées : rien n’est publié, relancer une passe')
+    if not ESSAI and (total['cartes'] < 1_000_000 or bilan['savants']['bonne'] < 25_000 or total['bonne'] < 400_000):
+        raise SystemExit('bilan anormal : rien n’est publié')
 
 
 def etape_mesurer(entree):

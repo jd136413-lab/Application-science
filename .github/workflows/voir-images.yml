@@ -35,7 +35,7 @@ jobs:
       - name: Passages précédents
         run: |
           for r in $(grep -v '^#' .github/cartes/voir_runs.txt); do
-            rm -rf lot; gh run download "$r" -R "$GITHUB_REPOSITORY" -p "vues-*" -p recherche -D lot
+            rm -rf lot; gh run download "$r" -R "$GITHUB_REPOSITORY" -p "vues-*" -p recherche -D lot || true
             find lot -name '*.json' -exec mv -n {} sortie/ \;
           done; ls -lh sortie
       - name: Vitesse de Wikimedia
@@ -44,7 +44,7 @@ jobs:
       - name: Preuves d'identité et autres photos possibles
         run: |
           pip install -q mocpy astropy
-          [ -s sortie/candidats.json ] || python3 .github/scripts/cartes_voir.py chercher entree sortie
+          [ -s sortie/cpreuves.json ] || python3 .github/scripts/cartes_voir.py chercher entree sortie
       - uses: actions/upload-artifact@v4
         with: { name: entree, path: entree, retention-days: 7 }
       - uses: actions/upload-artifact@v4
@@ -54,27 +54,20 @@ jobs:
         with: { name: anciennes, path: anciennes, retention-days: 7 }
   voir:
     needs: [chercher]
-    if: ${{ !contains(github.ref_name, 'mesure') }}
+    if: ${{ !contains(github.ref_name, 'mesure') && !contains(github.ref_name, 'publier') }}
     runs-on: ubuntu-latest
     timeout-minutes: 350
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { source: commons, part: 0, parts: 8 }
-          - { source: commons, part: 1, parts: 8 }
-          - { source: commons, part: 2, parts: 8 }
-          - { source: commons, part: 3, parts: 8 }
-          - { source: commons, part: 4, parts: 8 }
-          - { source: commons, part: 5, parts: 8 }
-          - { source: commons, part: 6, parts: 8 }
-          - { source: commons, part: 7, parts: 8 }
-          - { source: autres, part: 0, parts: 5 }
-          - { source: autres, part: 1, parts: 5 }
-          - { source: autres, part: 2, parts: 5 }
-          - { source: autres, part: 3, parts: 5 }
-          - { source: autres, part: 4, parts: 5 }
-    env: { SOURCE: "${{ matrix.source }}", PART: "${{ matrix.part }}", PARTS: "${{ matrix.parts }}", MINUTES: "310", FILS: "${{ matrix.source == 'commons' && '4' || '12' }}" }
+          - { source: inat, part: 0, parts: 3 }        # fichiers ouverts d'iNaturalist : pas de limite
+          - { source: inat, part: 1, parts: 3 }
+          - { source: inat, part: 2, parts: 3 }
+          - { source: gbif, part: 0, parts: 3 }
+          - { source: gbif, part: 1, parts: 3 }
+          - { source: gbif, part: 2, parts: 3 }
+    env: { SOURCE: "${{ matrix.source }}", PART: "${{ matrix.part }}", PARTS: "${{ matrix.parts }}", MINUTES: "310", FILS: "${{ matrix.source == 'inat' && '12' || '2' }}" }
     steps:
       - uses: actions/checkout@v5
       - uses: actions/download-artifact@v4
@@ -92,12 +85,42 @@ jobs:
       - if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with: { name: "vues-${{ matrix.source }}-${{ matrix.part }}", path: fini, retention-days: 14, if-no-files-found: ignore }
+  commons:      # Wikimedia demande d'aller doucement (≈ 1 photo par seconde) : UNE machine à la fois, l'une après l'autre
+    needs: [chercher]
+    if: ${{ !contains(github.ref_name, 'mesure') && !contains(github.ref_name, 'publier') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    concurrency: { group: wikimedia-photos }
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix: { tour: "${{ fromJSON(contains(github.ref_name, 'essai') && '[1]' || '[1,2,3,4,5,6,7,8,9,10,11,12]') }}" }
+    env: { SOURCE: commons, PART: "0", PARTS: "1", TOUR: "${{ matrix.tour }}", MINUTES: "${{ contains(github.ref_name, 'essai') && '12' || '325' }}", FILS: "2" }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with: { name: entree, path: entree }
+      - uses: actions/download-artifact@v4
+        with: { name: recherche, path: sortie }
+      - uses: actions/download-artifact@v4
+        with: { name: anciennes, path: sortie }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "vues-commons-*", merge-multiple: true, path: sortie }
+      - run: |
+          pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install -q open_clip_torch opencv-python-headless
+          curl -sfL --retry 5 https://media.githubusercontent.com/media/opencv/opencv_zoo/main/models/face_detection_yunet/face_detection_yunet_2023mar.onnx -o yunet.onnx
+          ls -l yunet.onnx
+          python3 .github/scripts/cartes_voir.py voir entree sortie fini
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with: { name: "vues-commons-${{ matrix.tour }}", path: fini, retention-days: 14, if-no-files-found: ignore }
   publier:
     if: ${{ !cancelled() && needs.chercher.result == 'success' }}
-    needs: [chercher, voir]
+    needs: [chercher, voir, commons]
     runs-on: ubuntu-latest
     timeout-minutes: 300
-    concurrency: { group: "${{ contains(github.ref_name, 'publier') && 'cartes' || github.run_id }}" }
+    concurrency: { group: "${{ contains(github.ref_name, 'publier') && 'cartes' || format('voir-{0}', github.run_id) }}" }
     steps:
       - uses: actions/checkout@v5
       - uses: actions/download-artifact@v4
