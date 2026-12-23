@@ -54,7 +54,7 @@ jobs:
         with: { name: anciennes, path: anciennes, retention-days: 7 }
   voir:
     needs: [chercher]
-    if: ${{ !contains(github.ref_name, 'mesure') && !contains(github.ref_name, 'publier') }}
+    if: ${{ !contains(github.ref_name, 'mesure') && !contains(github.ref_name, 'publier') && !contains(github.ref_name, 'bilan') }}
     runs-on: ubuntu-latest
     timeout-minutes: 350
     strategy:
@@ -88,7 +88,7 @@ jobs:
         with: { name: "vues-${{ matrix.source }}-${{ matrix.part }}", path: fini, retention-days: 14, if-no-files-found: ignore }
   commons:      # Wikimedia demande d'aller doucement (≈ 1 photo par seconde) : UNE machine à la fois, l'une après l'autre
     needs: [chercher]
-    if: ${{ !contains(github.ref_name, 'mesure') && !contains(github.ref_name, 'publier') }}
+    if: ${{ !contains(github.ref_name, 'mesure') && !contains(github.ref_name, 'publier') && !contains(github.ref_name, 'bilan') }}
     runs-on: ubuntu-latest
     timeout-minutes: 350
     concurrency: { group: wikimedia-photos }
