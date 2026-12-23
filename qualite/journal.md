@@ -1,5 +1,41 @@
 # Journal qualité (un passage par section, le plus récent en haut)
 
+## 23/12/2026 · soir (18h20)
+
+- Run 51392949589 (succès, 24 min) · **4 fiches** (2 Technologies : Starship récupérée en entier (The Guardian, 5 sources) 3★,
+  10 621 faisceaux laser synchronisés en Chine (Clubic) 1★ ; 2 Sciences : atome lu sans être éclairé (MIT News ; Physical
+  Review X) 2★, 100 nouveaux signaux d'ondes gravitationnelles (Space.com ; LIGO-Virgo-KAGRA) 2★), 0 ignorée, 2 doublons à
+  raison (Starship ; rétatrutide : source ajoutée), 0 erreur · illisibles : 2 · À venir : 1 carte créée (Starship en Floride),
+  2 mises à jour (Vega-C au 28/12, Longue Marche 12A à fin 2027), 1 « C'est arrivé » (Starship) · coût **0,0660 $** (normal).
+  Budget de décembre : **2,64 $** pour 2,30 $ visés ; encore 16 passages : l'arrêt de sécurité (3,50 $) jouerait vers le
+  31/12 (voir propositions). 4 notifications. Images : **0 sur 4**.
+- **Accès** : base et site toujours bloqués ; fiches et cartes lues dans une sauvegarde fraîche (workflow gratuit
+  « Sauvegarde de la base », run 51399611673) ; textes lus par l'agent dans le repo privé.
+- **Vérification sur les sources (priorité n° 1)** : 4 fiches sur 4 lues sur le texte de l'agent et **4 recoupées**. Cartes
+  Vega-C (Avio, repris par Teleborsa et MeteoWeb), Starship en Floride et Longue Marche 12A vérifiées. L'article de Space.com
+  à l'origine de la carte Floride n'a pas pu être ouvert : vérifiée sur d'autres pages. Les autres cartes n'ont eu qu'un
+  contrôle de date par l'agent : non revérifiées. **44 corrections** écrites (34 sur les fiches, dont 2 sur la fiche Starship
+  du 22/12 matin, et 10 sur les cartes), **44 appliquées sur 44** (run 51400958428).
+- Corrections principales : **lasers** : la fiche citait **le commentaire d'un lecteur** de Clubic comme une critique de
+  l'article → retiré ; « 365 fois » n'est pas la puissance du laser, équipe et revue ajoutées ; **Starship** : le premier étage
+  a été rattrapé le 21/12, pas le 22 ; phrase sur Artemis 3 refaite, vraie limite (plein en orbite) ; **atome** : principe de la
+  lecture expliqué, fiabilité encore faible ajoutée (47 % en une fois, 79 % en répétant, 99 % visés ; version préliminaire) ;
+  **ondes gravitationnelles** : sept signaux de trous noirs d'environ 100 Soleils selon les équipes (huit selon Space.com),
+  études pas encore publiées dans une revue ; **carte Floride** : « deux fois plus haute qu'un immeuble de 40 étages » **faux**
+  (124 m, soit 40 étages) ; **Vega-C** : limite encore à l'ancienne estimation ; **Starship** (fiche et carte du 21-22/12) :
+  retour du vaisseau réussi.
+- Fiches (notées telles que publiées) : moyenne **6,88/10** (7,25 · 7,25 · 7 · 6), contre 5,94 ce matin ; moyenne glissante sur
+  6 passages : **6,83** (Exactitude 2,10 · Clarté 1,17 · Questions 1,16 · Chiffres 0,62 · Limites 0,48 · Économie 0,84 ·
+  Titre 0,45). Meilleures : Starship et ondes gravitationnelles (7,25). Moins bonne : lasers (6). Carte Floride : 4.
+- Défauts : commentaire de lecteur pris pour une source (1er cas, corrigé dans le programme) ; limites creuses ou pratiques
+  (3 fiches ; récurrent) ; jargon (atome) ; équipe et revue absentes (lasers ; récurrent). Étoiles cohérentes.
+- **Équilibre** : 2 Sciences, 2 Technologies (+). Laissés : plus grand génome assemblé (gui), feuille artificielle, ciment en 20
+  secondes, premier Cybercab livré. En attente d'une page lisible : traitement de la maladie de Huntington, téléchirurgie.
+- Effet des corrections précédentes : date d'une autre étude 0 cas (+) ; référence de revue 0 cas (=) ; carte retirée à tort
+  aucune (+) ; limite « nombre de personnes » 0 cas (+, mesure terminée).
+- Taille des consignes : inchangée (21 023 · 3 364 · 4 472 · 1 215 car.) ; croissance nette 0.
+- Fait : 44 corrections ; **2 corrections du programme** (`main.py`, `fiche_blocs.py`), branche `verif/qualite-2026-12-23-soir`, vérification du code en file d'attente (run 51401030203), fusion ensuite ; propositions à jour.
+
 ## 23/12/2026 · matin (8h20)
 
 - Run 51274895080 (succès, 23 min) · **4 fiches** (2 Sciences : médicament contre la protéine tau (New Atlas ; Arrowhead)

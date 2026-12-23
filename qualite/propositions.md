@@ -50,9 +50,15 @@
   15 volontaires sous placebo, absents de l'article lu par l'agent). Quand la source se tait, le programme affirme un manque
   que le lecteur prend pour un défaut de l'étude. 1er cas. Idée gratuite si cela revient : écrire « L'article ne parle pas
   de groupe de comparaison » (phrase traduite dans l'appli : à changer aux deux endroits).
-- **nouveau (23/12 matin)** — **Phrase « Ni durée de vie ni date de commercialisation » encore hors sujet** (IA du MIT,
+- **FAIT (23/12 soir)** — **Phrase « Ni durée de vie ni date de commercialisation » encore hors sujet** (IA du MIT,
   solvant de recyclage). Correction mineure prévue au prochain passage (plafond de 2 atteint ce matin) : ne plus l'ajouter
   quand le chapô parle d'« une intelligence artificielle », comme c'est déjà le cas pour « modèle d'IA » et « logiciel ».
+- **nouveau (23/12 soir)** — **Comparaison de taille fausse dans une carte À venir** (Starship « deux fois plus haute qu'un
+  immeuble de 40 étages » : elle fait 124 m, soit 40 étages). Corrigé en texte, 1er cas. Idée gratuite si cela revient :
+  alerte au relecteur des cartes quand le texte dit « fois plus » et que ce rapport n'est pas dans la source.
+- **nouveau (23/12 soir)** — **Fiche dépassée le lendemain** : la fiche Starship du 22/12 matin annonçait encore le retour du
+  vaisseau après son succès, et la carte du vol disait « jamais réussi ». Corrigé en texte. Idée gratuite pour le suivi :
+  relire les fiches et cartes de la semaine sur le même sujet dès qu'une suite est publiée.
 - **nouveau (23/12 matin)** — **Report d'Ariane 6 non vu par l'agent** : annoncé le 22/12 au soir, la carte affichait encore
   le 23/12 à 1 h 36 après le passage de 8h20. Corrigé en texte. Idée gratuite : au passage qui suit l'heure prévue d'un
   lancement, revérifier sa carte en premier dans le calendrier officiel.
@@ -342,7 +348,7 @@
   sécurité (3,50 $)**. Si l'arrêt se déclenche, il n'y a simplement pas de nouvelle fiche jusqu'au 1er janvier (rien n'est
   cassé). Coût par passage normal. À décider par Maxime : ne rien faire (recommandé : au pire un ou deux passages sans
   fiche), ou réduire les résumés À venir par passage jusqu'au 31.
-- **Budget du mois au-dessus de la cible** (23/12 matin : **2,57 $**, encore 17 passages d'ici le 31/12, soit ≈ 3,6 $ à ≈ 0,06 $ par passage : l'arrêt de sécurité de 3,50 $ jouerait vers le 31/12 ; 22/12 soir : **2,51 $** pour 2,30 $ visés ; au rythme actuel (≈ 0,057 $ par passage), ≈ 3,5 $ le 31/12 : l’arrêt de sécurité de 3,50 $ pourrait bloquer le tout dernier passage du mois ; 06/12 soir : **0,66 $** pour un rythme visé de 0,42 $, soit ≈ 3,4 $ en fin de mois à ce rythme, juste sous l’arrêt de 3,50 $ ; 01/12 matin : nouveau mois, **0,06 $** après le premier passage de
+- **Budget du mois au-dessus de la cible** (23/12 soir : **2,64 $**, encore 16 passages, soit ≈ 3,6 $ à ≈ 0,06 $ par passage : seul le dernier passage du 31/12 serait sans doute bloqué ; 23/12 matin : **2,57 $**, encore 17 passages d'ici le 31/12, soit ≈ 3,6 $ à ≈ 0,06 $ par passage : l'arrêt de sécurité de 3,50 $ jouerait vers le 31/12 ; 22/12 soir : **2,51 $** pour 2,30 $ visés ; au rythme actuel (≈ 0,057 $ par passage), ≈ 3,5 $ le 31/12 : l’arrêt de sécurité de 3,50 $ pourrait bloquer le tout dernier passage du mois ; 06/12 soir : **0,66 $** pour un rythme visé de 0,42 $, soit ≈ 3,4 $ en fin de mois à ce rythme, juste sous l’arrêt de 3,50 $ ; 01/12 matin : nouveau mois, **0,06 $** après le premier passage de
   décembre, cible toujours 2,30 $ ; la décision reste à prendre avant fin décembre ; bilan de novembre, 30/11 soir : **2,94 $** dépensés pour 2,30 $ visés, sous l'arrêt de 3,50 $ ; 30/11 matin : **2,89 $**, fin du mois ce soir, sous l'arrêt de 3,50 $ ; 29/11 soir : **2,85 $** pour 2,30 $ visés ; 29/11 matin : 2,81 $ ; les passages coûtent
   maintenant ≈ 0,05 $, donc ≈ 2,9 $ attendus le 30/11 au soir, sous l'arrêt de 3,50 $. Pour décembre, une cible de
   ≈ 3 $ correspondrait au rythme actuel). Historique : 2,57 $ dépensés le 26/11 pour 2,30 $ visés sur le mois
