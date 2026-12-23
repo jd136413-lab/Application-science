@@ -12,7 +12,7 @@
 # Règle absolue de Maxime (23/12/2026, 17 h 59) : l'image EST le sujet de la carte (sa photo ou son dessin), jamais « un truc qui
 # ressemble » ; sinon pas d'image. Règle d'un portrait : une PREUVE que c'est cette personne ET une image où l'on voit une seule personne. Dans le doute : pas
 # de photo, l'appli dessine les initiales. Aucune « image liée » (université, ville, observatoire, auteur, espèce voisine).
-import collections, glob, gzip, hashlib, io, json, os, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
+import collections, difflib, glob, gzip, hashlib, io, json, os, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -151,20 +151,34 @@ CATEGORIE = 'SELECT ?i ?cat WHERE {{ VALUES ?i {{ {ids} }} ?i wdt:P373 ?cat }}'
 
 def nom_present(album, noms, texte):
     """Un des noms de la carte est-il dans ce texte (nom de fichier ou de catégorie) ?"""
+    if album == 'ciel':                                          # « NGC 0647 », « N647s » et « NGC647 » valent « NGC 647 »
+        texte = re.sub(r'(?<![A-Za-z])N(?=\d{2,4}s?\b)', 'NGC ', texte)
+        texte = re.sub(r'(?<=[A-Za-z _-])0+(?=\d)', '', texte)
     t = serre(texte)
     for n in noms:
-        x = serre(re.sub(r'\([^)]*\)', '', n))
-        if len(x) >= (5 if album == 'vivant' else 3) and re.search(re.escape(x) + (r'(?!\d)' if x[-1].isdigit() else ''), t):
-            if len(x) > 4 or re.search(r'(?<![^\W_])' + r'[\W_]*'.join(re.findall(r'[^\W\d_]+|\d+', plat(n))) + r'(?![^\W_])', plat(texte)): return True
+        n = re.sub(r'\([^)]*\)', '', n) if len(re.sub(r'\([^)]*\)', '', n).strip()) >= 3 else n
+        x = serre(n)
+        if len(x) >= 3 and re.search(re.escape(x) + (r'(?!\d)' if x[-1].isdigit() else ''), t):
+            if len(x) > 6 or re.search(r'(?<![^\W_])' + r'[\W_]*'.join(re.findall(r'[^\W\d_]+|\d+', plat(n))) + r'(?!\d)' + ('' if x[-1].isdigit() else r'(?![^\W_])'), plat(texte)): return True
     return False
 
 
-def autre_espece(sc, f):
-    """Le nom du fichier donne-t-il une AUTRE espèce du même genre ? (« Fosterella elata » sur la carte de Fosterella rusbyi)"""
+def proche(a, b):
+    """Même mot à une faute près (« madagascarensis » pour « madagascariensis »)"""
+    return a == b or min(len(a), len(b)) >= 8 and difflib.SequenceMatcher(None, a, b).ratio() >= .92
+
+
+def espece_du_fichier(sc, f):
+    """'même', 'autre' ou None : l'espèce écrite dans le nom du fichier, si elle est du genre de la carte."""
     m = plat(sc).split()
-    if len(m) < 2: return False
-    x = re.search(r'(?<![^\W_])' + re.escape(m[0]) + r'[ _]+(?:cf\.? |aff\.? )?([a-z]{4,})', plat(f))
-    return bool(x) and x.group(1) != m[-1] and m[-1] not in plat(f)
+    if len(m) < 2: return None
+    for x in re.finditer(r'(?<![^\W_])([A-Z][a-z]+)[ _]+(?:cf\.? |aff\.? )?([a-zë-]{4,})', f):
+        if proche(plat(x.group(1)), m[0]): return 'même' if proche(plat(x.group(2)), m[-1]) else 'autre'
+    return None
+
+
+COURANTS = set('theoreme theorem theorie theory principe principle methode method systeme system projection equation fonction function structure probleme problem '
+               'experience experiment paradoxe paradox science sciences nombre number musee museum ancien ancient illustration diagram grotte statue'.split())
 
 
 def preuves_des_autres(entree, sortie, portraits):
@@ -172,7 +186,11 @@ def preuves_des_autres(entree, sortie, portraits):
     l = {c['q']: (a, c) for a, c in cartes_de(entree, {'ciel', 'matiere', 'decouvertes', 'vivant'}) if (c.get('img') or '').startswith('c:')}
     qids = lire_qids()
     wd = {q: (c.get('qid') or qids.get(q) if a == 'vivant' else q) for q, (a, c) in l.items()}
-    fiches = fiches_commons(portraits[::4 if ESSAI else 1] + [c['img'][2:] for _, c in list(l.values())[::4 if ESSAI else 1]])
+    # inutile de lire la fiche d'un fichier qui porte déjà le nom scientifique complet
+    def clair(a, c):
+        sc = plat(c.get('sc') or '-').split()
+        return a == 'vivant' and len(sc) > 1 and sc[0] in plat(c['img']) and sc[-1] in plat(c['img'])
+    fiches = fiches_commons([c['img'][2:] for a, c in list(l.values())[::4 if ESSAI else 1] if not clair(a, c)] + portraits[::4 if ESSAI else 1])
     ecrire(f'{sortie}/cfiches.json', {f: v for f, v in fiches.items() if v is None or f in set(portraits)})
     noms = {q: [c[k] for k in (('sc', 'fr', 'en', 'wf', 'we') if a == 'vivant' else ('fr', 'en', 'wf', 'we')) if c.get(k)] for q, (a, c) in l.items()}
     rep = {}
@@ -187,11 +205,16 @@ def preuves_des_autres(entree, sortie, portraits):
             if len(especes) >= 3 and not nom_present(a, noms, f): return 'planche de plusieurs espèces'
             sc = plat(c.get('sc') or '').split()
             if len(sc) > 1 and sc[0] in plat(f) and sc[-1] in plat(f): return 'ok'
-        if nom_present(a, noms, f) and not (a == 'vivant' and autre_espece(c.get('sc') or '', f)): return 'ok'
+        esp = espece_du_fichier(c.get('sc') or '', f) if a == 'vivant' else None
+        if esp == 'même' or esp is None and nom_present(a, noms, f): return 'ok'
+        fo = serre(''.join(str(unicodedata.digit(x, x)) for x in c.get('fo') or ''))       # « TiB2.png »
+        if a == 'matiere' and len(fo) >= 3 and re.search(r'(?<![^\W_])' + re.escape(fo) + r'(?![^\W_])', plat(f)): return 'ok'
         if f in montre: return 'ok'
         if any(x == categorie or nom_present(a, noms, x) and len(serre(x)) < 60 for x in cats): return 'ok'
-        if a == 'vivant' and autre_espece(c.get('sc') or '', f): return 'une autre espèce'
+        if esp == 'autre': return 'une autre espèce'
         if f in choisie: return 'ok' if a == 'vivant' else 'choisie'       # choisie sur sa fiche Wikidata : à confirmer en la regardant
+        # un mot important du nom est dans celui du fichier : à confirmer en la regardant
+        if a == 'decouvertes' and {m for n in noms for m in MOT.findall(plat(n)) if len(m) >= 6 and m not in COURANTS} & {m for m in MOT.findall(plat(re.sub(r'(?<=[a-z])(?=[A-Z])', ' ', f)))}: return 'choisie'
         return 'pas de preuve'
     for q in l: rep[q] = juger(q, noms[q], (), None, ())
     reste = [q for q, v in rep.items() if v not in ('ok', 'fichier disparu') and re.fullmatch(r'Q\d+', wd[q] or '')]
@@ -264,7 +287,7 @@ def etape_chercher(entree, sortie):
     cherche = [q for q in ids if q in categorie and not photos.get(q) and not par_q.get(q)]
     if ESSAI: cherche = cherche[:300]
     journal(f'catégories Commons à lire : {len(cherche)}')
-    fin = time.time() + 200 * 60
+    fin = time.time() + 90 * 60
     for k, q in enumerate(cherche):
         if time.time() > fin: journal('arrêt à l’heure limite'); break
         brut = get('https://commons.wikimedia.org/w/api.php?' + urllib.parse.urlencode({'action': 'query', 'list': 'categorymembers', 'cmtitle': 'Category:' + categorie[q],
@@ -374,25 +397,34 @@ def telecharger(u):
     return None
 
 
+def texte_de(album, c):
+    return None if album == 'ciel' else ('The ' + (c.get('en') or c.get('fr') or '') + (', ' + c['de'] if c.get('de') else ''))[:220]
+
+
 def a_regarder(entree, sortie, source):
     """{adresse: texte de la carte, ou None}, dans l'ordre d'importance."""
     l = {}
     def ajoute(u, texte=None):
         if u and source == ('commons' if u.startswith('c:') else 'gbif' if 'gbif' in u else 'inat') and 'hips2fits' not in u: l.setdefault(u, texte)
     if source == 'commons':
-        cand, rang = lire(f'{sortie}/candidats.json', {}), {}
-        for a, c in cartes_de(entree, {'savants'}): rang[c['q']] = c.get('n') or 0       # les plus connus d'abord
-        for k in range(6):                                                                # la première image de chacun, puis la deuxième…
-            for q in sorted(cand, key=lambda q: rang.get(q, 0)):
-                if len(cand[q]) > k and k < 3: ajoute('c:' + cand[q][k][0])
         # témoins : des universités et des villes qui étaient montrées à la place d'un savant ; aucune ne doit passer pour un portrait
-        t = 0
         for _, c in cartes_de(entree, {'savants'}):
-            if c.get('im2') and t < 300 and int(hashlib.md5(c['q'].encode()).hexdigest(), 16) % 40 == 0: ajoute(c['im2']); t += 1
+            if c.get('im2') and int(hashlib.md5(c['q'].encode()).hexdigest(), 16) % 200 == 0: ajoute(c['im2'])
+        cand, savants = lire(f'{sortie}/candidats.json', {}), {c['q']: c for _, c in cartes_de(entree, {'savants'})}
+        ordre = sorted(cand, key=lambda q: savants[q].get('n') or 0) if cand else []            # les plus connus d'abord
+        sur = lambda q, f, p: savants[q].get('img') == 'c:' + f and re.search('[nNm]', p) and not set('agx') & set(p) and not PLUSIEURS.search(f)
+        attente = [q for q in ordre if not any(sur(q, f, p) for f, p in cand[q])]
+        for k in range(3):                                                                       # d'abord les savants qui n'ont pas encore de portrait sûr
+            for q in attente:
+                if len(cand[q]) > k: ajoute('c:' + cand[q][k][0])
+        pr = lire(f'{sortie}/cpreuves.json', {})
+        for a, c in cartes_de(entree, {'ciel', 'matiere', 'decouvertes'}):
+            if pr.get(c['q']) == 'choisie': ajoute(c['img'], texte_de(a, c))
+        for q in ordre: ajoute('c:' + cand[q][0][0])
     pr = lire(f'{sortie}/cpreuves.json', {})
     utile = lambda c: not (c.get('img') or '').startswith('c:') or pr.get(c['q']) in ('ok', 'choisie')      # déjà écartée : inutile de la regarder
     for a, c in cartes_de(entree, {'ciel', 'matiere', 'decouvertes'}):
-        if utile(c): ajoute(c.get('img'), ('The ' + (c.get('en') or c.get('fr') or '') + (', ' + c['de'] if c.get('de') else ''))[:220] if a != 'ciel' else None)
+        if utile(c): ajoute(c.get('img'), texte_de(a, c))
     for _, c in cartes_de(entree, {'vivant'}):
         if utile(c): ajoute(c.get('img'))
     return l
@@ -525,35 +557,28 @@ def preuve(p):
 
 
 CATEGORIES_NON = re.compile(r'group photo|group portraits|\bgraves?\b|tomb|cemeter|friedhof|signatures? of|autographs?|plaques?\b|streets? |streets in|buildings? |houses? in|churches|coats? of arms|\blogos?\b|letters|manuscripts|book covers|title pages|\bmaps? |diagrams|stolperstein', re.I)
+PLUSIEURS = re.compile(r' (?:and|et|und|y|e|i|with|mit|avec|con) (?=[A-ZÉÀ])|&|, .*, | - [A-Z]\w+ [A-Z]\w+ - ')
 GROUPE_NOM = re.compile(r'\b(?:team|group|groupe|gruppe|gruppenbild|participants|teilnehmer|conference|congress|meeting|delegates|staff|faculty|family|famille|familie|class of|committee|members|colleagues|students|laureates|wedding)\b', re.I)
 
 
-def mauvais_nom(c, f, cats):
-    """Le nom du fichier ou ses catégories disent-ils que ce n'est pas un portrait ?"""
+def mauvais_nom(c, f, cats, vue=False):
+    """Le nom du fichier ou ses catégories disent-ils que ce n'est pas un portrait ? (une image déjà regardée : seulement tombes et signatures)"""
     from cartes_verifier import image_ok
     nom = plat((c.get('fr') or '') + ' ' + (c.get('en') or ''))
     if not image_ok('savants', {**c, 'img': 'c:' + f}): return True
     if re.search(r'^tombe|\btombe(?:au)?\b|gravestone|headstone|^plaque|\bplaque\b|signature|autograph', f, re.I): return True
+    if vue: return False
     m = GROUPE_NOM.search(f.replace('_', ' '))
     if m and m.group(0).lower() not in nom: return True
     return any(CATEGORIES_NON.search(x) for x in cats) and not any(re.search(r'portrait', x, re.I) for x in cats)
 
 
-CIEL_NON = re.compile(r'\bIAU\.svg$|constellation ?map|location|\bmap\b|orbit|size compar|color comparison|light ?curve|finder|chart|observatory|spectrum|diagram|logo|patch|insignia|\bvs?\. ', re.I)
+CIEL_NON = re.compile(r'\bIAU\.svg$|constellation ?map|location|\bmap\b|\borbits?\b|\borbital\b|orbita\b|size compar|color comparison|light ?curve|finder|chart|observatory|spectrum|diagram|logo|patch|insignia|\bvs?\. ', re.I)
 LIEU_CARTE = re.compile(r'location ?map|relief ?map|locator|\bblank map\b|position ?map|\bin [A-Z]\w+\.svg$|districts?\.svg$', re.I)
 PAS_ASTRE = ('portrait', 'ancien', 'buste', 'groupe', 'batiment', 'observatoire', 'ville', 'paysage', 'carte', 'document', 'tombe', 'logo', 'schema', 'animal', 'plante', 'champignon', 'objet')
 PAS_VIVANT = ('portrait', 'ancien', 'buste', 'groupe', 'batiment', 'observatoire', 'ville', 'carte', 'document', 'tombe', 'logo', 'schema', 'machine', 'engin', 'astre')
 PAS_MATIERE = ('portrait', 'ancien', 'buste', 'groupe', 'batiment', 'observatoire', 'ville', 'paysage', 'carte', 'tombe', 'logo', 'engin', 'astre', 'animal')
 ENGINS = {'Satellite artificiel', 'Sonde spatiale', 'Télescope spatial', 'Station spatiale', 'Rover'}
-
-
-def porte_son_nom(album, c, f):
-    """Le nom complet de la carte est-il dans celui du fichier ? (« NGC6499 » vaut « NGC 6499 », « M 31 » ne vaut pas « M 310 »)"""
-    t = re.sub(r'[\W_]+', '', plat(f.rsplit('.', 1)[0]))
-    for k in ('sc',) if album == 'vivant' else ('fr', 'en', 'we', 'wf'):
-        n = re.sub(r'[\W_]+', '', plat(re.sub(r'\([^)]*\)', '', c.get(k) or '')))
-        if len(n) >= 3 and re.search(re.escape(n) + (r'(?!\d)' if n[-1].isdigit() else ''), t): return True
-    return False
 
 
 def image_juste(album, c, vues, partages, preuves):
@@ -563,10 +588,10 @@ def image_juste(album, c, vues, partages, preuves):
     v = vues.get(i)
     if v == 'absente' or v == 'illisible': return False, v
     f = i[2:].replace('_', ' ') if i.startswith('c:') else ''
-    if partages[i] > 1 and not porte_son_nom(album, c, f): return False, 'même image sur plusieurs cartes'
+    if partages[i] > 1 and not nom_present(album, [c['sc']] if album == 'vivant' else [c[k] for k in ('fr', 'en', 'we', 'wf') if c.get(k)], f): return False, 'même image sur plusieurs cartes'
     t = c.get('t') or ''
     if album == 'ciel':
-        if t not in ('Constellation', 'Astérisme') and (CIEL_NON.search(f) or GRAPHIQUE.search(f)): return False, 'carte ou schéma'
+        if t not in ENGINS | {'Constellation', 'Astérisme'} and (CIEL_NON.search(f) or GRAPHIQUE.search(f)): return False, 'carte ou schéma'
     if album == 'decouvertes' and LIEU_CARTE.search(f): return False, 'carte de situation'
     pr = preuves.get(c['q'], 'pas de preuve') if f else 'ok'                 # photos iNaturalist et GBIF : espèce certifiée par le site
     if pr not in ('ok', 'choisie'): return False, pr
@@ -588,7 +613,7 @@ def image_juste(album, c, vues, partages, preuves):
         if g['logo'] >= 80 and t not in ('Informatique', 'Invention'): return False, 'logo'
         if g['tombe'] >= 80: return False, 'tombe'
         # le visage de l'auteur n'est pas la découverte (un théorème, une loi) ; un fossile ou une statue découverte, si
-        if g['portrait'] + g['ancien'] + g['groupe'] >= 70 and v['v'] and v['v'][0] >= 15 and not porte_son_nom(album, c, f): return False, 'portrait de l’auteur'
+        if g['portrait'] + g['ancien'] + g['groupe'] >= 70 and v['v'] and v['v'][0] >= 15 and not nom_present(album, [c[k] for k in ('fr', 'en') if c.get(k)], f): return False, 'portrait de l’auteur'
         if v.get('t', 1) < .40: return False, 'sans rapport avec le texte'
     return True, ''
 
@@ -614,15 +639,16 @@ def etape_publier(entree, sortie, publie):
                 if not preuve(p): pourquoi = 'pas de preuve que c’est cette personne'; continue
                 v = vues.get('c:' + f)
                 if f in fiches and fiches[f] is None: pourquoi = 'fichier disparu'; continue
-                if mauvais_nom(c, f, fiches.get(f) or []): pourquoi = 'tombe, groupe, bâtiment…'; continue
-                if v is None and ('a' in p or 'g' in p or not ('m' in p or 'N' in p and 'f' in p)): pourquoi = 'à regarder avant de la montrer'; continue
+                actuelle = c.get('img') == 'c:' + f
+                if mauvais_nom(c, f, fiches.get(f) or [], vue=isinstance(v, dict)): pourquoi = 'tombe, groupe, bâtiment…'; continue
+                if not actuelle and not ('N' in p or 'f' in p): continue
+                if v is None and not (actuelle and ('n' in p or 'N' in p or 'm' in p) and not set('agx') & set(p) and not PLUSIEURS.search(f)): pourquoi = 'à regarder avant de la montrer'; continue
                 ok, r = portrait(v, c.get('y2'), c.get('y')) if v is not None else (True, '')
                 if not ok: pourquoi = r; continue
                 if v is None: bilan['savants']['pas vue'] += 1
                 g = groupes(v) if v else collections.defaultdict(int)
-                # preuves d'abord, puis vraie photo plutôt que statue, puis l'image actuelle
-                bons.append((-('f' in p) - ('n' in p) - 1.5 * ('N' in p) - ('m' in p), g['buste'] > 50, rang, f, p))
-            if bons: choix[c['q']] = [x[3:] for x in sorted(bons)]
+                bons.append((not actuelle, g['buste'] > 50, -('f' in p) - ('n' in p) - 1.5 * ('N' in p) - ('m' in p), rang, f, p))      # on ne change pas un bon portrait
+            if bons: choix[c['q']] = [x[4:] for x in sorted(bons)]
             else: raisons['savants'][pourquoi] += 1
     for q, l in choix.items():
         for f, p in l[:1]: pris.setdefault(f, []).append((q, p))
