@@ -779,3 +779,18 @@ Maxime choisit la proposition 1 sur 6, à condition que le texte en grand soit *
   « X peut désigner » : pas de cadre.
 - Les mots repères existent en 10 langues ; ailleurs, on garde la définition et la phrase suivante.
 - Limite : dans la session, on ne peut pas lire les articles en masse. Les essais imitent de vrais débuts d'articles.
+
+## Images des cartes : le sujet, ou rien (23/12/2026, 17h59, règle absolue de Maxime)
+
+« L'image de la carte doit être la photo du sujet de la carte : un savant sa photo, un animal son dessin ou sa photo, un astéroïde son
+dessin. Je préfère pas d'image plutôt qu'un truc qui ressemble. » → plus **aucune** image liée (champs `im2`, `cr2`, `li` : université,
+ville, observatoire, parrain, auteur, espèce voisine), dans tous les robots. Avant : 265 000 cartes en avaient une.
+- Robot « Voir les images des cartes » (`voir-images.yml`, `cartes_voir.py`), gratuit : les machines de GitHub regardent chaque image
+  avec deux modèles libres (CLIP : que montre-t-elle ? YuNet : combien de visages ?). Branches `voir-images/…` : « essai » = petite
+  partie, « publier » = remplace les cartes et garde les anciennes (`cartes-avant-verification-images.tar` dans la Release).
+- **Savants** : il faut une preuve que c'est la personne (image choisie sur sa fiche Wikidata, « montre : … » sur Commons, prénom et nom
+  dans le nom du fichier) ET une image où l'on voit une seule personne. Photo de groupe, bâtiment, tombe, nom de quelqu'un d'autre, photo
+  de quelqu'un mort avant 1839 : refusé, l'appli dessine les initiales. Il cherche aussi des portraits pour ceux qui n'en ont pas.
+- **Ciel** : ni carte de constellation, ni orbite, ni observatoire ; à la place, vraie photo du ciel à l'endroit de l'astre, sinon dessin.
+- Même image sur plusieurs cartes : gardée seulement par celle dont elle porte le nom.
+- `cartes_voir.py publier` décide sans tout regarder à nouveau : les passages sont repris (`.github/cartes/voir_runs.txt`).

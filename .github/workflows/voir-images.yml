@@ -18,7 +18,7 @@ concurrency:
   group: voir-${{ github.ref_name }}
 
 env:
-  ESSAI: ${{ contains(github.ref_name, 'essai') && '1' || '0' }}
+  ESSAI: ${{ (contains(github.ref_name, 'essai') || contains(github.ref_name, 'mesure')) && '1' || '0' }}
   GH_TOKEN: ${{ github.token }}
 
 jobs:
@@ -38,6 +38,9 @@ jobs:
             rm -rf lot; gh run download "$r" -R "$GITHUB_REPOSITORY" -p "vues-*" -p recherche -D lot
             find lot -name '*.json' -exec mv -n {} sortie/ \;
           done; ls -lh sortie
+      - name: Vitesse de Wikimedia
+        if: ${{ contains(github.ref_name, 'mesure') }}
+        run: python3 .github/scripts/cartes_voir.py mesurer entree && exit 1      # rien d'autre à faire
       - name: Preuves d'identité et autres photos possibles
         run: |
           pip install -q mocpy astropy
@@ -51,6 +54,7 @@ jobs:
         with: { name: anciennes, path: anciennes, retention-days: 7 }
   voir:
     needs: [chercher]
+    if: ${{ !contains(github.ref_name, 'mesure') }}
     runs-on: ubuntu-latest
     timeout-minutes: 350
     strategy:

@@ -164,7 +164,8 @@ def etape_chercher(entree, sortie):
             p = ('f' if f in photos.get(q, []) else '') + ['', 'n', 'N'][nomme(f, noms[q])] + ('a' if autres(f, q, noms[q]) else '') + ('m' if qui.get(q) == 1 else 'g' if q in qui else '') \
                 + ('c' if f in cat.get(q, []) else '') + ('x' if qui and q not in qui else '')     # x : la fiche dit que c'est quelqu'un d'autre
             l.append([f, p])
-        if l: res[q] = l
+        l = [x for x in l if preuve(x[1])] or l[:1]          # sans preuve, inutile de la regarder
+        if l: res[q] = l[:3 if any('f' in p for _, p in l) else 6]
     ecrire(f'{sortie}/candidats.json', res)
     journal(f'savants avec au moins une image à regarder : {len(res)}, images : {sum(map(len, res.values()))} ; preuves',
             collections.Counter(p for l in res.values() for _, p in l).most_common(25))
@@ -210,6 +211,9 @@ CLASSES = [
 G = [g for g, _ in CLASSES]
 
 
+LARGEUR = os.environ.get('LARGEUR', '250')      # tailles déjà prêtes chez Wikimedia : 250, 330, 500 ; les autres sont lentes
+
+
 def adresses(u):
     """Petite version de l'image (la grande ne sert à rien ici), puis adresse de secours."""
     if not u.startswith('c:'):
@@ -217,12 +221,13 @@ def adresses(u):
     n = u[2:].replace(' ', '_')
     n = n[0].upper() + n[1:]
     h, e, bas = hashlib.md5(n.encode()).hexdigest(), urllib.parse.quote(n), n.lower()
-    fin = f'330px-{e}' + ('.png' if bas.endswith('.svg') else '.jpg' if bas.endswith('.webp') else '')
-    if bas.endswith(('.tif', '.tiff')): fin = f'lossy-page1-330px-{e}.jpg'
-    return [f'https://upload.wikimedia.org/wikipedia/commons/thumb/{h[0]}/{h[:2]}/{e}/{fin}', f'https://commons.wikimedia.org/wiki/Special:FilePath/{urllib.parse.quote(u[2:])}?width=330']
+    fin = f'{LARGEUR}px-{e}' + ('.png' if bas.endswith('.svg') else '.jpg' if bas.endswith('.webp') else '')
+    if bas.endswith(('.tif', '.tiff')): fin = f'lossy-page1-{LARGEUR}px-{e}.jpg'
+    return [f'https://upload.wikimedia.org/wikipedia/commons/thumb/{h[0]}/{h[:2]}/{e}/{fin}', f'https://commons.wikimedia.org/wiki/Special:FilePath/{urllib.parse.quote(u[2:])}?width={LARGEUR}']
 
 
 _attendre = [0.0]
+freins = collections.Counter()
 
 
 def telecharger(u):
@@ -233,13 +238,15 @@ def telecharger(u):
             try:
                 return urllib.request.urlopen(urllib.request.Request(a, headers={'User-Agent': UA}), timeout=60).read(20_000_000)
             except urllib.error.HTTPError as x:
+                freins[x.code] += 1
                 if x.code in (429, 503):                      # le site demande de ralentir : tout le monde attend
                     r = x.headers.get('Retry-After') or ''
                     _attendre[0] = max(_attendre[0], time.time() + (int(r) if r.isdigit() else 15 * (e + 1)))
                     continue
                 if x.code in (400, 403, 404, 410): break
                 time.sleep(2)
-            except Exception:
+            except Exception as x:
+                freins[type(x).__name__] += 1
                 time.sleep(2 * (e + 1))
         else:
             return 'occupé'
@@ -347,10 +354,10 @@ def etape_voir(entree, sortie, fini):
                     d['t'] = round(float(((v[i:i + 1] @ vt.T)[0] < s).float().mean()), 2)
                 res[u] = d
             if (k // 128) % 40 == 1:
-                journal(f'  {k} / {len(liste)}, {k / (time.time() - t0):.1f} images par seconde, ratées {dict(rates)}')
+                journal(f'  {k} / {len(liste)}, {k / (time.time() - t0):.1f} images par seconde, ratées {dict(rates)}, freins {dict(freins)}')
                 ecrire(f'{fini}/vues-{source}-{part}-{os.environ.get("GITHUB_RUN_ID", "0")}.json', res)
     ecrire(f'{fini}/vues-{source}-{part}-{os.environ.get("GITHUB_RUN_ID", "0")}.json', res)
-    journal(f'::notice title=Images regardées::{source} {part} : {len(res)} sur {len(liste)}, ratées {dict(rates)}, {len(res) / (time.time() - t0):.1f} par seconde')
+    journal(f'::notice title=Images regardées::{source} {part} : {len(res)} sur {len(liste)}, ratées {dict(rates)}, freins {dict(freins)}, {len(res) / (time.time() - t0):.1f} par seconde')
 
 
 # ------------------------------------------------------------------ décider
@@ -527,11 +534,24 @@ def etape_publier(entree, sortie, publie):
     journal('\n'.join(lignes))
     with open(f'{publie}/../exemples.txt', 'w', encoding='utf-8') as f:
         for k, l in exemples.items(): f.write(f'## {k} : {len(l)}\n' + '\n'.join(l) + '\n')
+    import random
+    for k, l in exemples.items(): journal(f'## {k} ({len(l)}) :', *random.Random(3).sample(l, min(45, len(l))), sep='\n   ')
     if not ESSAI and (manque > .02 * len(a_voir) or total['pas vue'] > .02 * total['image avant'] or total['cartes'] < 1_000_000):
         raise SystemExit('trop d’images pas encore regardées : rien n’est publié, relancer une passe')
 
 
+def etape_mesurer(entree):
+    """À quelle vitesse Wikimedia donne-t-il ses images ? (quelques centaines d'images, pour régler le robot)"""
+    global LARGEUR
+    l = [c['img'] for _, c in cartes_de(entree, {'savants', 'vivant'}) if (c.get('img') or '').startswith('c:')][::23]
+    for n, (LARGEUR, fils) in enumerate([('250', 2), ('330', 2), ('500', 2), ('250', 1), ('250', 6)]):
+        freins.clear(); _attendre[0] = 0; t = time.time()
+        with ThreadPoolExecutor(fils) as p: r = list(p.map(telecharger, l[n * 60:n * 60 + 60]))
+        journal(f'largeur {LARGEUR}, {fils} à la fois : {60 / (time.time() - t):.1f} par seconde, manquées {sum(not isinstance(x, bytes) for x in r)}, freins {dict(freins)}')
+
+
 if __name__ == '__main__':
+    if sys.argv[1] == 'mesurer': etape_mesurer(sys.argv[2])
     if sys.argv[1] == 'chercher': etape_chercher(sys.argv[2], sys.argv[3])
     elif sys.argv[1] == 'voir': etape_voir(sys.argv[2], sys.argv[3], sys.argv[4])
     elif sys.argv[1] == 'publier': etape_publier(sys.argv[2], sys.argv[3], sys.argv[4])
