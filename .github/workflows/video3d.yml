@@ -10,7 +10,7 @@ on:
         description: "Projet (dossier video3d/projets/<projet>)"
         default: "tardigrade"
       etape:
-        description: "voix = test des voix ; complet = la vidéo"
+        description: "voix = test des voix ; complet = la vidéo ; virale = images de video3d/virales/<projet>.json"
         default: "complet"
       voix:
         description: "Moteur de voix pour « complet » (ex. edge:en-US-AndrewMultilingualNeural, chatterbox:0.55, kokoro:am_michael)"
@@ -18,6 +18,9 @@ on:
       qualite:
         description: "brouillon (≈ 1 h 15, pour valider) ou finale (≈ 4-6 h, à lancer le soir : 1080 × 1920 natif, moins de grain)"
         default: "brouillon"
+      scenes:
+        description: "Pour « virale » : scènes à refaire, séparées par des virgules (vide = toutes)"
+        default: ""
       run_id:
         description: "Pour « monter » : numéro de l'exécution dont on réutilise la voix et les images 3D"
         default: ""
@@ -57,6 +60,72 @@ jobs:
       - name: Déposer sur la branche rendus-video
         run: |
           bash video3d/deposer.sh video3d/sorties/voix voix "Voix - extraits de test"
+
+  # ------------------------------------------------------------------ vidéos « virales » (video3d/virales) : images seules
+  # Le son, les textes et le montage se font ensuite dans la session Claude. 15 serveurs au plus : il en reste pour l'appli.
+  virale-plan:
+    if: github.event.inputs.etape == 'virale'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      morceaux: ${{ steps.m.outputs.morceaux }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: m
+        env:
+          SCENES: ${{ github.event.inputs.scenes }}
+        run: echo "morceaux=$(python3 video3d/virales/morceaux.py "$PROJET" "$SCENES")" >> "$GITHUB_OUTPUT"
+
+  virale-images:
+    needs: virale-plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      max-parallel: 15
+      matrix:
+        morceau: ${{ fromJson(needs.virale-plan.outputs.morceaux) }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Installer Blender (module Python)
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q libxrender1 libxi6 libxkbcommon0 libsm6 libgl1 libegl1
+          pip install -q bpy==5.3.1 scipy
+      - name: Rendu ${{ matrix.morceau.scene }} ${{ matrix.morceau.images }}
+        run: |
+          python -W ignore video3d/virales/rendre.py --film "$PROJET" --scene ${{ matrix.morceau.scene }} --duree ${{ matrix.morceau.duree }} \
+            --images ${{ matrix.morceau.images }} --res 75 --ech 20 --sortie /tmp/rendu | grep -v Saved
+          test "$(ls /tmp/rendu/${{ matrix.morceau.scene }} | wc -l)" = "${{ matrix.morceau.nombre }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: img-${{ matrix.morceau.scene }}-${{ matrix.morceau.images }}
+          path: /tmp/rendu
+          retention-days: 3
+
+  virale-depot:
+    needs: virale-images
+    if: always() && needs.virale-images.result != 'skipped' && github.event.inputs.etape == 'virale'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: img-*
+          path: /tmp/rendu
+          merge-multiple: true
+      - name: Une vidéo par scène, puis dépôt sur la branche rendus-video
+        run: |
+          which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          mkdir -p /tmp/scenes
+          for d in /tmp/rendu/*/; do s=$(basename "$d"); echo "$s : $(ls "$d" | wc -l) images"
+            ffmpeg -y -v error -framerate 30 -i "$d/%04d.jpg" -c:v libx264 -preset slow -crf 13 -pix_fmt yuv444p "/tmp/scenes/$s.mp4"; done
+          ls -la /tmp/scenes
+          # un dossier par envoi : refaire une scène n'efface pas les autres
+          bash video3d/deposer.sh /tmp/scenes "images-${{ github.run_number }}" "Images 3D - $PROJET"
 
   # ------------------------------------------------------------------ 1. voix + calage + découpage
   preparer:

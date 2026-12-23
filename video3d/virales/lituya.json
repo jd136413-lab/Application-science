@@ -1,0 +1,90 @@
+{
+ "film": "lituya",
+ "images": 1170,
+ "plans": [
+  {
+   "scene": "accroche",
+   "debut": 0,
+   "n": 164,
+   "duree": 5.4667,
+   "poids": 3
+  },
+  {
+   "scene": "seisme",
+   "debut": 164,
+   "n": 181,
+   "duree": 6.0333,
+   "poids": 1
+  },
+  {
+   "scene": "gifle",
+   "debut": 345,
+   "n": 183,
+   "duree": 6.1,
+   "poids": 1
+  },
+  {
+   "scene": "course",
+   "debut": 528,
+   "n": 96,
+   "duree": 3.2,
+   "poids": 2
+  },
+  {
+   "scene": "pont",
+   "debut": 624,
+   "n": 75,
+   "duree": 2.5,
+   "poids": 1.5
+  },
+  {
+   "scene": "ancre",
+   "debut": 699,
+   "n": 57,
+   "duree": 1.9,
+   "poids": 1
+  },
+  {
+   "scene": "mur",
+   "debut": 756,
+   "n": 52,
+   "duree": 1.7333,
+   "poids": 2
+  },
+  {
+   "scene": "casse",
+   "debut": 808,
+   "n": 31,
+   "duree": 1.0333,
+   "poids": 1.5
+  },
+  {
+   "scene": "saute",
+   "debut": 839,
+   "n": 34,
+   "duree": 1.1333,
+   "poids": 1.5
+  },
+  {
+   "scene": "calme",
+   "debut": 873,
+   "n": 57,
+   "duree": 1.9,
+   "poids": 1
+  },
+  {
+   "scene": "espace",
+   "debut": 930,
+   "n": 173,
+   "duree": 5.7667,
+   "poids": 1
+  },
+  {
+   "scene": "boucle",
+   "debut": 1103,
+   "n": 67,
+   "duree": 2.2333,
+   "poids": 3
+  }
+ ]
+}
