@@ -1,0 +1,58 @@
+{
+ "titre": "La tête dans l'accélérateur de particules",
+ "version": "v1 du 23/12/2026",
+ "langue": "fr",
+ "moteur": "blender (voir ../../virales/README.md)",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Anatoli_Bugorski"
+ ],
+ "consigne_voix": "Lis ce texte en français comme un créateur de vidéos courtes passionné qui raconte à ses amis une histoire vraie complètement folle : voix jeune, complice, captivante, rythmée, pleine d'énergie sans crier. La toute première phrase attrape l'oreille. Marque un vrai silence d'une demi-seconde entre les phrases. « Mais elle tourne encore » est grave. « Et il ne sent rien » est stupéfait. « Il finit même sa thèse » est amusé et admiratif. Ton respectueux, cet homme existe vraiment : ",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "Cet homme a mis sa tête dans un accélérateur de particules."
+  },
+  {
+   "id": "p2",
+   "texte": "Et il a survécu."
+  },
+  {
+   "id": "p3",
+   "texte": "1978, en URSS. Anatoli Bugorski, physicien, se penche sur une machine en panne. Mais elle tourne encore.",
+   "dit": "Dix-neuf cent soixante-dix-huit, en U R S S. Anatoli Bougorski, physicien, se penche sur une machine en panne. Mais elle tourne encore."
+  },
+  {
+   "id": "p4",
+   "texte": "Des protons, presque à la vitesse de la lumière, entrent derrière sa tête, et ressortent par le nez."
+  },
+  {
+   "id": "p5",
+   "texte": "Il voit un éclair plus brillant que mille soleils. Et il ne sent rien."
+  },
+  {
+   "id": "p6",
+   "texte": "Sur ce trait, il a reçu des centaines de fois la dose mortelle."
+  },
+  {
+   "id": "p7",
+   "texte": "Il n'en parle à personne. Puis son visage gonfle."
+  },
+  {
+   "id": "p8",
+   "texte": "Les médecins attendent sa mort. Elle ne vient pas. Il finit même sa thèse !"
+  },
+  {
+   "id": "p9",
+   "texte": "Et la moitié paralysée de son visage n'a pas pris une ride."
+  },
+  {
+   "id": "p10",
+   "texte": "Cherche NovaSTEM sur Google Play.",
+   "dit": "Cherche Nova Stème sur Google Play."
+  },
+  {
+   "id": "p11",
+   "texte": "Et toi, tu l'aurais dit à quelqu'un ?"
+  }
+ ]
+}

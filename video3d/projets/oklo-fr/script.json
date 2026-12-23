@@ -1,0 +1,62 @@
+{
+ "titre": "Le réacteur nucléaire que personne n'a construit",
+ "version": "v1 du 23/12/2026",
+ "langue": "fr",
+ "moteur": "blender (voir ../../virales/README.md)",
+ "sources": [
+  "https://www.scientificamerican.com/article/ancient-nuclear-reactor/",
+  "https://www.iaea.org/"
+ ],
+ "consigne_voix": "Lis ce texte en français comme un créateur de vidéos courtes passionné qui raconte à ses amis une histoire vraie complètement folle : voix jeune, complice, captivante, rythmée, pleine d'énergie sans crier. La toute première phrase attrape l'oreille. Marque un vrai silence d'une demi-seconde entre les phrases. « Un vol ? » est soupçonneux, « Non. » est sec. « Et ça recommence » est amusé. La dernière question est chuchotée : ",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "Cette roche a été un réacteur nucléaire."
+  },
+  {
+   "id": "p2",
+   "texte": "Il y a presque 2 milliards d'années. Et personne ne l'a construit !",
+   "dit": "Il y a presque deux milliards d'années. Et personne ne l'a construit !"
+  },
+  {
+   "id": "p3",
+   "texte": "1972. Une usine française contrôle de l'uranium venu du Gabon.",
+   "dit": "Dix-neuf cent soixante-douze. Une usine française contrôle de l'uranium venu du Gabon."
+  },
+  {
+   "id": "p4",
+   "texte": "Il en manque 200 kilos. De quoi faire 6 bombes.",
+   "dit": "Il en manque deux cents kilos. De quoi faire six bombes."
+  },
+  {
+   "id": "p5",
+   "texte": "Un vol ? Non. Il avait déjà brûlé, tout seul, sous la terre."
+  },
+  {
+   "id": "p6",
+   "texte": "L'eau s'infiltre dans la roche. Elle ralentit les neutrons, et la réaction démarre."
+  },
+  {
+   "id": "p7",
+   "texte": "Ça chauffe, l'eau s'évapore... et tout s'arrête."
+  },
+  {
+   "id": "p8",
+   "texte": "30 minutes allumé, 2 heures et demie éteint. Et ça recommence !",
+   "dit": "Trente minutes allumé, deux heures et demie éteint. Et ça recommence !"
+  },
+  {
+   "id": "p9",
+   "texte": "Pendant des centaines de milliers d'années."
+  },
+  {
+   "id": "p10",
+   "texte": "Cherche NovaSTEM sur Google Play.",
+   "dit": "Cherche Nova Stème sur Google Play."
+  },
+  {
+   "id": "p11",
+   "texte": "Et sous tes pieds, il y a quoi ?"
+  }
+ ]
+}

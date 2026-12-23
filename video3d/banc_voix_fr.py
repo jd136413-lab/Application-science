@@ -130,6 +130,8 @@ def kokoro(sortie):
 
 
 ANGLAIS = False
+PROJET = ""
+CONSIGNE_PROJET = ""                                # champ « consigne_voix » du script.json (22/12) : un ton propre à la vidéo
 
 
 def gemini(sortie, voix=("Charon", "Orus", "Puck", "Kore")):
@@ -147,6 +149,7 @@ def gemini(sortie, voix=("Charon", "Orus", "Puck", "Kore")):
     if ANGLAIS:                                     # projets « -en » (12/12 : Puck aussi en anglais)
         consigne = ("Read this text in English like a science documentary narrator for social media: calm, natural, "
                     "warm, a little enthusiastic, with clear pauses at commas and full stops: ")
+    consigne = CONSIGNE_PROJET or consigne
     modeles = ["gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts"]
     for k, v in enumerate(voix):
         for modele in list(modeles):
@@ -171,7 +174,29 @@ def gemini(sortie, voix=("Charon", "Orus", "Puck", "Kore")):
 
 
 MOTEURS = {"edge": edge, "edge_virgules": edge_virgules, "kyutai": kyutai, "qwen3": qwen3,
-           "chatterbox3": chatterbox3, "kokoro": kokoro, "gemini": gemini}
+           "chatterbox3": chatterbox3, "kokoro": kokoro, "gemini": gemini, "horaires": lambda s: horaires(os.path.dirname(s))}
+
+
+def horaires(sortie):
+    """Pas de nouvelle voix : seulement l'heure des mots des prises déjà gardées dans projets/<projet>/voix/."""
+    import glob
+    ici = os.path.dirname(os.path.abspath(__file__))
+    for f in sorted(glob.glob(os.path.join(ici, "projets", PROJET, "voix", "*.mp3"))):
+        wav = os.path.join(sortie, os.path.basename(f).replace(".mp3", ".wav"))
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", f, wav], check=True)
+
+
+def mots(wav, langue):
+    """L'heure exacte de chaque mot (Whisper), dans un .mots.json à côté de la voix : pour caler sous-titres et images."""
+    import json
+    try:
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "faster-whisper"], check=True)
+        from faster_whisper import WhisperModel
+        seg, _ = WhisperModel("small", compute_type="int8").transcribe(wav, language=langue, word_timestamps=True, condition_on_previous_text=False)
+        json.dump([{"mot": m.word.strip(), "de": round(m.start, 3), "a": round(m.end, 3)} for g in seg for m in g.words],
+                  open(wav.replace(".wav", ".mots.json"), "w"), ensure_ascii=False, indent=0)
+    except Exception as e:                          # la voix reste utilisable sans les horaires
+        print("horaires des mots indisponibles :", str(e)[:300])
 
 
 def main():
@@ -181,10 +206,12 @@ def main():
     a.add_argument("--projet", default="", help="lire le texte final d'une vidéo (projets/<projet>/script.json)")
     x = a.parse_args()
     if x.projet:                                    # texte exact de la vidéo (champ « dit » s'il existe)
-        global TEXTE, ANGLAIS
+        global TEXTE, ANGLAIS, CONSIGNE_PROJET, PROJET
+        PROJET = x.projet
         ANGLAIS = x.projet.endswith("-en")
         import json
         sc = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "projets", x.projet, "script.json")))
+        CONSIGNE_PROJET = sc.get("consigne_voix", "")
         TEXTE = " ".join(p.get("dit", p["texte"]) for p in sc["plans"])
         os.makedirs(x.sortie, exist_ok=True)
         open(os.path.join(x.sortie, "texte.txt"), "w", encoding="utf-8").write(TEXTE)
@@ -193,6 +220,10 @@ def main():
         gemini(os.path.join(x.sortie, "gemini.wav"), tuple(v.strip() for v in os.environ["VOIX_GEMINI"].split(",")))
     else:
         MOTEURS[x.moteur](os.path.join(x.sortie, f"{x.moteur}.wav"))
+    if x.projet:
+        for f in sorted(os.listdir(x.sortie)):
+            if f.endswith(".wav"):
+                mots(os.path.join(x.sortie, f), "en" if ANGLAIS else "fr")
 
 
 if __name__ == "__main__":

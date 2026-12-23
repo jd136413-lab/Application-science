@@ -1,0 +1,69 @@
+{
+ "titre": "La vague plus haute que la tour Eiffel",
+ "version": "v1 du 23/12/2026",
+ "langue": "fr",
+ "moteur": "blender (voir ../../virales/README.md)",
+ "sources": [
+  "https://pubs.usgs.gov/pp/0354c/report.pdf",
+  "https://earthquake.alaska.edu/60-years-ago-1958-earthquake-and-lituya-bay-megatsunami",
+  "https://science.nasa.gov/earth/earth-observatory/lituya-bays-apocalyptic-wave-147557/"
+ ],
+ "consigne_voix": "Lis ce texte en français comme un créateur de vidéos courtes passionné qui raconte à ses amis une histoire vraie complètement folle : voix jeune, complice, captivante, rythmée, pleine d'énergie sans crier. La toute première phrase attrape l'oreille. Marque un vrai silence d'une demi-seconde entre les phrases. Le compte « cent, trois cents, cinq cent vingt-quatre mètres » monte, de plus en plus impressionné. « La chaîne casse » est tendu, « et le bateau passe par-dessus » explose de soulagement. La dernière question est posée droit dans les yeux : ",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "Cette vague est montée plus haut que la tour Eiffel."
+  },
+  {
+   "id": "p2",
+   "texte": "Et en face, il y avait un enfant de 7 ans.",
+   "dit": "Et en face, il y avait un enfant de sept ans."
+  },
+  {
+   "id": "p3",
+   "texte": "Alaska, 1958.",
+   "dit": "Alaska, dix-neuf cent cinquante-huit."
+  },
+  {
+   "id": "p4",
+   "texte": "Un séisme décroche presque 12 pyramides de roche, d'un seul coup.",
+   "dit": "Un séisme décroche presque douze pyramides de roche, d'un seul coup."
+  },
+  {
+   "id": "p5",
+   "texte": "L'eau gifle la montagne d'en face. 100 mètres, 300 mètres, 524 mètres !",
+   "dit": "L'eau gifle la montagne d'en face. Cent mètres, trois cents mètres, cinq cent vingt-quatre mètres !"
+  },
+  {
+   "id": "p6",
+   "texte": "Puis elle fonce vers la mer, à plus de 150 km/h.",
+   "dit": "Puis elle fonce vers la mer, à plus de cent cinquante kilomètres heure."
+  },
+  {
+   "id": "p7",
+   "texte": "Dans la baie, un père et son fils sont à l'ancre. Et l'ancre est coincée."
+  },
+  {
+   "id": "p8",
+   "texte": "Un mur de 20 mètres arrive. La chaîne casse... et le bateau passe par-dessus !",
+   "dit": "Un mur de vingt mètres arrive. La chaîne casse... et le bateau passe par-dessus !"
+  },
+  {
+   "id": "p9",
+   "texte": "Ils s'en sortent. Tous les deux."
+  },
+  {
+   "id": "p10",
+   "texte": "Et la cicatrice, dans la forêt, se voit encore depuis l'espace."
+  },
+  {
+   "id": "p11",
+   "texte": "Cherche NovaSTEM sur Google Play.",
+   "dit": "Cherche Nova Stème sur Google Play."
+  },
+  {
+   "id": "p12",
+   "texte": "Et toi, face à elle, tu fais quoi ?"
+  }
+ ]
+}

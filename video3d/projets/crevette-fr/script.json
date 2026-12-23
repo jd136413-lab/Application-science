@@ -1,0 +1,61 @@
+{
+ "titre": "La crevette qui tire au pistolet",
+ "version": "v1 du 23/12/2026",
+ "langue": "fr",
+ "moteur": "blender (voir ../../virales/README.md)",
+ "sources": [
+  "https://www.whoi.edu/oceanus/feature/snap-chat-eavesdropping-on-snapping-shrimp-communication/",
+  "https://www.nature.com/nature/journal/v413/n6855/full/413477a0.html",
+  "https://ris.utwente.nl/ws/files/6960804/Versluis00how.pdf"
+ ],
+ "consigne_voix": "Lis ce texte en français comme un créateur de vidéos courtes passionné qui raconte à ses amis une histoire vraie complètement folle : voix jeune, complice, captivante, rythmée, pleine d'énergie sans crier. La toute première phrase attrape l'oreille. Marque un vrai silence d'une demi-seconde entre les phrases. « Elle l'arme... » est lent, avec du suspense, puis « et clac ! » claque très vite. « Sans même la toucher » est épaté : ",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "Cette crevette a un pistolet."
+  },
+  {
+   "id": "p2",
+   "texte": "Et son tir est presque aussi chaud que le Soleil !"
+  },
+  {
+   "id": "p3",
+   "texte": "Elle est plus petite que ton pouce. Mais regarde sa pince."
+  },
+  {
+   "id": "p4",
+   "texte": "Elle l'arme... et clac !"
+  },
+  {
+   "id": "p5",
+   "texte": "L'eau part à 100 km/h. Si vite qu'elle se déchire : une bulle apparaît.",
+   "dit": "L'eau part à cent kilomètres heure. Si vite qu'elle se déchire : une bulle apparaît."
+  },
+  {
+   "id": "p6",
+   "texte": "Puis la bulle s'écrase sur elle-même."
+  },
+  {
+   "id": "p7",
+   "texte": "Plus de 4 000 degrés, un éclair, et un bang plus fort qu'un coup de feu.",
+   "dit": "Plus de quatre mille degrés, un éclair, et un bang plus fort qu'un coup de feu."
+  },
+  {
+   "id": "p8",
+   "texte": "La proie est assommée. Sans même être touchée !"
+  },
+  {
+   "id": "p9",
+   "texte": "Pendant la guerre, leur vacarme brouillait même les sonars des sous-marins."
+  },
+  {
+   "id": "p10",
+   "texte": "Cherche NovaSTEM sur Google Play.",
+   "dit": "Cherche Nova Stème sur Google Play."
+  },
+  {
+   "id": "p11",
+   "texte": "Et toi, tu la prendrais dans ta main ?"
+  }
+ ]
+}
