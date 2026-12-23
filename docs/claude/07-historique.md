@@ -109,3 +109,4 @@ après chaque changement important.**
 - 22/12/2026 (16h) — « C'est bien, compile » : la nouvelle ouverture de pochette passe dans l'appli (version 1.0.91, test interne Google Play) et sur le site, traduite en 20 langues ; page des 6 premiers essais retirée.
 - 22/12/2026 (22h45) — Vidéo de 32 s sur les pochettes et la collection (vraie appli filmée image par image, dragon bleu, galaxie d'un million de cartes), envoyée à Maxime pour avis ; rien de publié.
 - 22/12/2026 (23h25) — Vidéo des pochettes : Maxime approuve la version française ; version anglaise (34,4 s) fabriquée et envoyée. Rien de publié : la version avec cartes doit d'abord passer en production, et Metricool est plein jusqu'à fin mars. [skip ci]
+- 23/12/2026 (2h30) — Vidéo des pochettes, français et anglais : chance de la Supernova corrigée à 0,02 % (seul chiffre changé). [skip ci]
