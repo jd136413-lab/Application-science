@@ -629,7 +629,7 @@ def etape_publier(entree, sortie, publie):
     bilan, raisons, exemples = collections.defaultdict(collections.Counter), collections.defaultdict(collections.Counter), collections.defaultdict(list)
     pris = {}                                                    # une image = un seul savant
     # 1. savants : toutes les paires (carte, image) sûres
-    choix = {}
+    choix, pourquoi_q = {}, {}
     for _, album, cs in tout:
         if album != 'savants': continue
         for c in cs:
@@ -649,7 +649,7 @@ def etape_publier(entree, sortie, publie):
                 g = groupes(v) if v else collections.defaultdict(int)
                 bons.append((not actuelle, g['buste'] > 50, -('f' in p) - ('n' in p) - 1.5 * ('N' in p) - ('m' in p), rang, f, p))      # on ne change pas un bon portrait
             if bons: choix[c['q']] = [x[4:] for x in sorted(bons)]
-            else: raisons['savants'][pourquoi] += 1
+            else: raisons['savants'][pourquoi] += 1; pourquoi_q[c['q']] = f'{pourquoi} {candidats.get(c["q"], [])[:2]}'
     for q, l in choix.items():
         for f, p in l[:1]: pris.setdefault(f, []).append((q, p))
     for f, l in pris.items():
@@ -671,7 +671,7 @@ def etape_publier(entree, sortie, publie):
                 f = (choix.get(c['q']) or [[None]])[0][0]
                 if avant and avant != (f and 'c:' + f):
                     b['changée' if f else 'retirée'] += 1
-                    if len(exemples['savants ' + ('changée' if f else 'retirée')]) < 4000: exemples['savants ' + ('changée' if f else 'retirée')].append(f'{c.get("fr") or c.get("en")} : {avant} → {f}')
+                    if len(exemples['savants ' + ('changée' if f else 'retirée')]) < 4000: exemples['savants ' + ('changée' if f else 'retirée')].append(f'{c.get("fr") or c.get("en")} : {avant} → {f} ({pourquoi_q.get(c["q"], "")})')
                 if f and not avant: b['trouvée'] += 1; exemples['savants trouvée'].append(f'{c.get("fr") or c.get("en")} : {f}')
                 if f:
                     if avant != 'c:' + f: c.pop('cr', None)
