@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import '../../etat.dart';
 import '../../langues.dart';
 import '../../notifications.dart';
+import '../../pubs_commun.dart' show pubsAffichees;
 import '../../reglages.dart';
 import '../../widgets.dart';
 import 'collection.dart';
@@ -61,7 +62,8 @@ class AlertePochettes {
 final alertePochettes = AlertePochettes();
 
 /// Allume ou coupe l'alerte, et le dit en une phrase en bas de l'écran.
-Future<void> basculerAlertePochettes(BuildContext context) async {
+/// [surPub] : la phrase se place au-dessus du bandeau de pub, qu'AdMob interdit de recouvrir.
+Future<void> basculerAlertePochettes(BuildContext context, {bool surPub = false}) async {
   final oui = !etat.alertePochettes;
   final ok = !oui || await demanderAutorisation();
   if (ok) etat.changerAlertePochettes(oui);
@@ -71,6 +73,7 @@ Future<void> basculerAlertePochettes(BuildContext context) async {
     ..hideCurrentSnackBar()
     ..showSnackBar(SnackBar(
       behavior: SnackBarBehavior.floating,
+      margin: EdgeInsets.fromLTRB(16, 0, 16, surPub && pubsAffichees ? 76 : 10),
       backgroundColor: p.encre,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       duration: const Duration(seconds: 4),
@@ -112,7 +115,7 @@ class BoutonAlertePochettes extends StatelessWidget {
                 shape: const StadiumBorder(side: BorderSide(color: Color(0x40FFFFFF))),
                 clipBehavior: Clip.antiAlias,
                 child: InkWell(
-                  onTap: () => basculerAlertePochettes(context),
+                  onTap: () => basculerAlertePochettes(context, surPub: true),
                   child: AnimatedSize(
                     duration: const Duration(milliseconds: 220),
                     curve: Curves.easeOutCubic,
