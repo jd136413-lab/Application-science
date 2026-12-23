@@ -24,9 +24,8 @@ chaque nouvelle vidéo, sans que Maxime ait à le rappeler. Ce qui ne change pas
 - **Mode d'emploi Buffer** : `upload_asset` avec l'adresse publique de la vidéo (raw.githubusercontent.com, branche
   `rendus-video`), puis `create_post` (Reel, Reel, Short ; `customScheduled` à l'heure du tableau ; case IA cochée sur
   Instagram ; YouTube catégorie 28). Tant que Maxime n'a pas validé : `saveToDraft`.
-- **Déjà programmé dans Metricool jusqu'au 23/03 sur les 4 réseaux** : on laisse, sans le recréer dans Buffer (doublons).
-  Si un mois est à 20/20 et qu'il faut une place pour TikTok, passer des publications Instagram, Facebook ou YouTube de ce
-  mois de Metricool à Buffer (créer dans Buffer d'abord, puis retirer de Metricool).
+- **Pas de doublon** : pour passer une publication de Metricool à Buffer, la créer dans Buffer d'abord, puis mettre la
+  copie Metricool en brouillon. À faire aussi quand TikTok manque de place dans un mois à 20/20.
 - **Statistiques** : dans Metricool pour les 4 réseaux (il montre aussi les vidéos publiées ailleurs) ; ne pas les délier.
 - Vérifier après chaque sortie que les 4 publications sont bien parties.
 
@@ -49,7 +48,7 @@ chaque nouvelle vidéo, sans que Maxime ait à le rappeler. Ce qui ne change pas
 
 ## Règles
 
-- Une vidéo = un jour, sur les 4 réseaux. Environ une vidéo par semaine, sans trou dans le calendrier.
+- Une vidéo = un jour, sur les 4 réseaux. **3 vidéos par semaine** (mardi, jeudi, samedi), demande de Maxime du 23/12.
 - Description : accroche + chute + question au lecteur (« Tu l'aurais deviné ? 👇 »), puis l'appel vers l'appli.
 - Lien de suivi `https://jd136413-lab.github.io/Application-science/app.html?s=<réseau>&v=<vidéo>&l=<langue>` sur
   Facebook et YouTube ; « lien en bio » ou « cherche NovaSTEM sur Google Play » sur Instagram et TikTok.
@@ -72,31 +71,36 @@ chaque nouvelle vidéo, sans que Maxime ait à le rappeler. Ce qui ne change pas
 **Fabriquées mais jamais programmées** (rendus finaux FR et EN sur la branche `rendus-video`) :
 « Le rayon de soleil a 170 000 ans » (`lumiere`) et « Une cuillère qui pèse l'Everest » (`neutrons`).
 
-## Calendrier programmé (relevé et corrigé le 23/12/2026)
+## Calendrier programmé (vérifié le 23/12/2026 au soir)
 
-Demande de Maxime du 23/12 : publications **réparties uniformément**. 28 publications déplacées (dates seulement, ni
-texte, ni vidéo, ni heure), rien de supprimé. Une vidéo tous les 4 à 7 jours (avant : de 1 à 13 jours).
+Demande de Maxime du 23/12 : 3 vidéos par semaine sur chaque réseau, Buffer dès le 24/12, et TikTok plus fréquent début
+janvier pour que chaque vidéo sorte ensuite le même jour partout. Ce calendrier remplace tous les précédents.
 
-| Date | Vidéo | Avant | Remarque |
+| Date | Vidéo | Instagram, Facebook, YouTube | TikTok |
 |---|---|---|---|
-| 17/12 → 01/01 | — | — | rien : décembre est à 20/20 |
-| 02/01 | Périhélie + Quadrantides | — | date fixe (événement du 3 janvier) |
-| 07/01 | Mercure (EN) | 03/01 | Facebook et YouTube seulement |
-| 12/01 | Verre d'eau | 07/01 | 4 réseaux |
-| 17/01 | Arbres (EN) | 09/01 | Facebook et YouTube seulement |
-| 21/01 | Super Lune du 22/01 | — | date fixe |
-| 27/01 | ADN jusqu'à Pluton | 14/01 | 4 réseaux ; **janvier 20/20** |
-| 03/02 | Feuille pliée 42 fois | — | 4 réseaux |
-| 09/02 | Paquet de cartes | 08/02 | 4 réseaux |
-| 14/02 | Cléopâtre | 13/02 | 4 réseaux |
-| 20/02 | Anniversaires | 18/02 | 4 réseaux |
-| 25/02 | Vénus | 23/02 | 4 réseaux ; **février 20/20** |
-| 03/03 | Requins | — | 4 réseaux |
-| 08/03 | Billes | — | 4 réseaux |
-| 13/03 | Trois portes | — | 4 réseaux |
-| 18/03 | Pendules | — | 4 réseaux |
-| 23/03 | Bouchon | — | 4 réseaux ; **mars 20/20** |
-| avril | — | — | rien de programmé |
+| jeu. 24/12 | Pendules | Buffer | 04/01 |
+| sam. 26/12 | Requins | Buffer | 06/01 |
+| mar. 29/12 | Vénus | Buffer | 08/01 |
+| jeu. 31/12 | Trois portes | Buffer | 11/01 |
+| sam. 02/01 | Périhélie (date fixe) | Metricool | même jour |
+| mar. 05/01 | Feuille pliée 42 fois | Buffer | même jour |
+| jeu. 07/01 | Cléopâtre | Buffer | même jour |
+| sam. 09/01 | Billes | Buffer | même jour |
+| mar. 12/01 | Verre d'eau | Metricool | même jour |
+| jeu. 14/01 | Paquet de cartes | Buffer | même jour |
+| sam. 16/01 | Anniversaires | Buffer | même jour |
+| mar. 19/01 | ADN jusqu'à Pluton | à passer dans Buffer (secours Metricool : 02/02) | même jour |
+| jeu. 21/01 | Super Lune (date fixe) | Buffer | même jour |
+| sam. 23/01 | Bouchon | à passer dans Buffer (secours Metricool : 23/03) | même jour |
+| mar. 26/01 | Mercure (EN) | Facebook et YouTube, à passer dans Buffer (secours : 04/02) | déjà publiée le 14/12 |
+| jeu. 28/01 | Arbres (EN) | Facebook et YouTube, à passer dans Buffer (secours : 06/02) | — |
+
+- TikTok ne peut pas reprendre avant le 1er janvier : Metricool est à 20/20 en décembre. Janvier est aussi à 20/20.
+- Buffer est plein (10 en attente par réseau). Les 4 vidéos « à passer dans Buffer » y vont vers le 1er janvier, quand
+  les sorties de décembre ont libéré des places.
+- Les 30 brouillons Metricool (Instagram, Facebook, YouTube) sont les doubles de Buffer : **ne pas les réactiver**.
+- **Fin du stock** : 23/01 pour TikTok et Instagram, 28/01 pour Facebook et YouTube. Ensuite, 3 nouvelles vidéos validées
+  par semaine.
 
 ## Points à vérifier avec Maxime
 

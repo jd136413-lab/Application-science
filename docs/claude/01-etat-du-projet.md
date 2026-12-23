@@ -46,8 +46,11 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
 
 ## Dernières nouvelles
 
+- 23/12 (17h15), demande de Maxime : **3 vidéos par semaine sur chaque réseau** (mardi, jeudi, samedi). Buffer démarre le 24/12,
+  TikTok (Metricool) reprend le 02/01 et rattrape les autres le 11/01. **Il faudra de nouvelles vidéos validées avant le 23/01**
+  (fin du stock TikTok et Instagram ; 28/01 pour Facebook et YouTube). Calendrier : `video3d/PUBLICATION.md`.
 - 23/12 (16h40), demande de Maxime : **publications Metricool réparties régulièrement** en janvier et février (28 dates changées,
-  rien de supprimé). Calendrier et règles : `video3d/PUBLICATION.md`.
+  rien de supprimé). Remplacé à 17h15 par le calendrier ci-dessus.
 - 23/12 (17h) : **Buffer ajouté** (compte gratuit de Maxime, relié à Claude) pour Instagram, Facebook et YouTube ; Metricool
   garde TikTok et les statistiques. Vidéo d'essai « rayon de soleil » en brouillon pour le 28/12, en attente de son accord.
 - 23/12, « compile » à 12h39 (version 1.0.96) : **sons à l'ouverture des pochettes** (chœur qui suit le doigt à l'ouverture, puis harpe et petit orchestre selon la rareté ; gratuits, haut-parleur pour couper) et

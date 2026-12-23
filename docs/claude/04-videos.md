@@ -15,12 +15,13 @@ aussi dans Metricool. Le chemin vers l'app est montré dans la vidéo
 Lien suivi : `app.html?s=<réseau>&v=<vidéo>`.
 
 **Depuis le 23/12/2026 : Metricool pour TikTok, Buffer pour Instagram, Facebook et YouTube** (règle permanente de Maxime,
-appliquée sans la lui redemander). Détail : `video3d/PUBLICATION.md`.
+appliquée sans la lui redemander). **3 vidéos par semaine**, la même vidéo le même jour sur chaque réseau. Détail :
+`video3d/PUBLICATION.md`.
 
 ## Règle de validation (décision de Maxime du 15/12/2026)
 
 Plus d'autonomie complète : Claude **propose les sujets**, Maxime choisit ; Claude **fabrique** les vidéos choisies,
-les **envoie à Maxime** pour vérification, et ne les **programme dans Metricool qu'après son accord**. Détail dans
+les **envoie à Maxime** pour vérification, et ne les **programme (Metricool, Buffer) qu'après son accord**. Détail dans
 `video3d/CONSIGNES.md`. Règles de publication par réseau : `video3d/PUBLICATION.md`.
 
 ## Règles clés
