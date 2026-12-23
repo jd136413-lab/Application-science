@@ -13,7 +13,8 @@ relire son état toutes les 45 s jusqu'à `completed`. Résultats : `git fetch o
 
 ## Déroulé d'un passage (la session principale est en Opus)
 
-1. **Collecte** (`mode=collecte`, environ 5 à 10 min).
+1. **Collecte** (`mode=collecte`, environ 5 min). Si `meta.json` (champ `heure`) date de moins de 3 h, réutiliser cette
+   collecte : une nouvelle ne rendrait presque rien, car les articles déjà vus sont retirés.
 2. **Choix et dossiers : par un sous-agent Sonnet** (outil Agent, `model: "sonnet"`). Lui donner les points de la section
    « Consignes du sous-agent » ci-dessous.
 3. **Écriture (toi, Opus)** : lire `choix.json` et SEULEMENT les textes cités (`textes/<n>.txt`). Lire les consignes de
@@ -32,6 +33,8 @@ relire son état toutes les 45 s jusqu'à `completed`. Résultats : `git fetch o
    ```
    Les champs et valeurs permises des cartes sont ceux de `SCHEMA` dans `agent/a_venir.py` (`meme_que` = id de la carte
    déjà présente, vide sinon).
+   Si `n` est une page lue à la demande (`L1`…), ajouter `"source_nom"` (« Université Waseda ») et `"source_date"`
+   (`AAAA-MM-JJ`).
 5. **Contrôle** (`mode=controle`, `inputs[branche]=<ta branche>`, `inputs[fichier]=chaine/travail.json`). Lire
    `resultats/controle.json` et `resultats/rapport.txt`.
 6. **Relecture** : corriger chaque alerte et vérifier chaque chiffre, nom et affirmation contre les textes (grille de
@@ -39,7 +42,9 @@ relire son état toutes les 45 s jusqu'à `completed`. Résultats : `git fetch o
    (`title`, `avant`, `decouverte`, `apres`, `blocs` avec EXACTEMENT le même nombre d'éléments, `mots`).
 7. Pousser, puis `mode=publier` avec `inputs[ecrire]=non` (essai) et vérifier que le rapport n'a pas d'erreur et que
    `traduction_acceptee` est vrai. `inputs[ecrire]=oui` seulement après l'accord écrit de Maxime (à noter ici avec sa date).
-8. Ajouter une ligne à `chaine/journal.md` sur ta branche privée (date, nombre de fiches, alertes restantes).
+8. Pendant l'essai : écrire les fiches françaises, lisibles, dans `/mnt/project-files/essai-chaine/AAAA-MM-JJ.md` (titre, ★,
+   texte, sources, alertes restantes) pour que Maxime puisse les comparer à celles de l'agent.
+9. Ajouter une ligne à `chaine/journal.md` sur ta branche privée (date, nombre de fiches, alertes restantes).
 
 ## Consignes du sous-agent Sonnet
 

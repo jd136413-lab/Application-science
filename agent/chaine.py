@@ -125,6 +125,13 @@ def corps_texte(depot: Depot, n: str) -> str:
 def article(depot: Depot, candidats: dict, f: dict) -> dict:
     """L'article cité par la fiche (f["n"]) et ses autres sources (f["complements"])."""
     art = date(dict(candidats[f["n"]]))
+    if f["n"].startswith("L"):                    # page lue à la demande : nom et date donnés par la session
+        art["source_name"] = une_ligne(f.get("source_nom")) or art["source_name"]
+        try:
+            d = datetime.fromisoformat(str(f.get("source_date", ""))).replace(tzinfo=timezone.utc)
+            art["published_at"] = min(d, art["published_at"])
+        except ValueError:
+            pass
     texte = corps_texte(depot, f["n"])
     extra = "".join(SEPARATEUR.format(candidats[c]["source_name"]) + corps_texte(depot, c)
                     for c in f.get("complements", []) if c in candidats and c != f["n"])
