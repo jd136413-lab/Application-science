@@ -276,7 +276,7 @@ def etape_voir(entree, sortie, fini):
     tout = a_regarder(entree, sortie, source)
     textes = sorted({t for t in tout.values() if t}, key=lambda t: hashlib.md5(t.encode()).hexdigest())[:400]
     liste = [u for u in tout if u not in vues and int(hashlib.md5(u.encode()).hexdigest(), 16) % parts == part]
-    if ESSAI: liste = liste[:1500]
+    if ESSAI: liste = liste[:900] + liste[900::max(1, len(liste) // 600)]      # les savants d’abord, puis un peu de tout
     journal(f'{source} : {len(tout)} images, {len(vues)} déjà vues, à regarder ici : {len(liste)}')
     if not liste: return
     torch.set_num_threads(os.cpu_count())
