@@ -46,7 +46,7 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
 
 ## Dernières nouvelles
 
-- 23/12 (17h), **attend « compile »** : « En bref » des fiches de cartes refait, l'essentiel en grand sur la couleur de la catégorie, la suite
+- 23/12, « compile » à 16h55 (version 1.0.97) : « En bref » des fiches de cartes refait, l'essentiel en grand sur la couleur de la catégorie, la suite
   dessous sans répéter (détail : fin de `08-fidelisation.md`).
 - 23/12, « compile » à 12h39 (version 1.0.96) : **sons à l'ouverture des pochettes** (chœur qui suit le doigt à l'ouverture, puis harpe et petit orchestre selon la rareté ; gratuits, haut-parleur pour couper) et
   **alerte « Me prévenir quand tout est prêt »** (cloche dans Jouer, réglage dans Notifications). Détail : fin de `08-fidelisation.md`.
