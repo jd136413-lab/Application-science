@@ -34,7 +34,7 @@
 - Effet des corrections précédentes : date d'une autre étude 0 cas (+) ; référence de revue 0 cas (=) ; carte retirée à tort
   aucune (+) ; limite « nombre de personnes » 0 cas (+, mesure terminée).
 - Taille des consignes : inchangée (21 023 · 3 364 · 4 472 · 1 215 car.) ; croissance nette 0.
-- Fait : 44 corrections ; **2 corrections du programme** (`main.py`, `fiche_blocs.py`), branche `verif/qualite-2026-12-23-soir`, vérification du code en file d'attente (run 51401030203), fusion ensuite ; propositions à jour.
+- Fait : 44 corrections ; **2 corrections du programme** (`main.py`, `fiche_blocs.py`), vérification du code verte (run 51401030203, « 2 issues found »), fusion squash sur main ; propositions à jour.
 
 ## 23/12/2026 · matin (8h20)
 
