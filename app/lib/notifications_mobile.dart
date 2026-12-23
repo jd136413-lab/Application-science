@@ -475,6 +475,43 @@ Future<bool> programmerRendezVous({
   }
 }
 
+/// « Tes pochettes sont prêtes » (fidelite/cartes/alerte_pochettes.dart, 23/12/2026) : programmée dans le téléphone, sur
+/// son propre canal « Pochettes prêtes » (réglable à part dans Android).
+Future<void> programmerAlertePochettes({
+  required int id,
+  required DateTime quand,
+  required String titre,
+  required String texte,
+  required String payload,
+}) async {
+  if (!notificationsPossibles) return;
+  try {
+    if (!_fuseauxPrets) {
+      tz_donnees.initializeTimeZones();
+      _fuseauxPrets = true;
+    }
+    final langue = _langue(await SharedPreferences.getInstance());
+    await _local.zonedSchedule(
+      id,
+      titre,
+      texte,
+      tz.TZDateTime.from(quand.toUtc(), tz.UTC),
+      NotificationDetails(
+        android: AndroidNotificationDetails(
+          'pochettes',
+          _tr('Pochettes prêtes', langue),
+          importance: Importance.high,
+          priority: Priority.high,
+          color: logoEncreRose,
+        ),
+        iOS: const DarwinNotificationDetails(),
+      ),
+      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      payload: payload,
+    );
+  } catch (_) {}
+}
+
 /// Le téléphone autorise-t-il les notifications de l'appli ? null si on ne sait pas.
 Future<bool?> notificationsAutorisees() async {
   if (!notificationsPossibles) return null;

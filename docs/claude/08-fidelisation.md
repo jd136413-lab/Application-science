@@ -734,7 +734,7 @@ l'unité un peu plus chère qu'en gros, Supernova achetables mais très chères,
   Affiché 1,2 s au moins, pour ne pas clignoter.
 - **En bref** et « À savoir » : titre au centre, première phrase en grand, paragraphes courts justifiés (`CadreEnBref`).
 
-## Jouer sur une page, « Mots en vrac » supprimé, pubs réparées (23/12, 2h40, demandes de Maxime)
+## Jouer sur une page, « Mots en vrac » supprimé, pubs réparées (23/12, 2h40, demandes de Maxime) : version 1.0.95
 
 - **« Mots en vrac » n'existe plus** (écran, règles, essais, 30 textes). La liste des mots appris reste : « Mes mots (n) », en haut à
   droite de Jouer (`ouvrirTousLesMots`, `vocabulaire.dart`). La pochette bonus demande donc les **2** jeux. Les jours de série gagnés
@@ -747,3 +747,21 @@ l'unité un peu plus chère qu'en gros, Supernova achetables mais très chères,
   `onAdFailedToLoad`. L'annonce déjà affichée repartait dans la réserve, puis servait à un 2e endroit (« This AdWidget is already in
   the Widget tree »), ou était détruite à l'écran. Désormais, seule la première réponse compte (`repondu`, `pubs_mobile.dart`) ; un
   renouvellement met juste la taille à jour. `test/pubs_test.dart` le reproduit (à lancer avec les 3 `--dart-define` écrits en tête).
+
+## Sons des pochettes et alerte « pochettes prêtes » (23/12, 11h42, demandes de Maxime)
+
+- **Sons** (choix de Maxime du 23/12, 12h18 à 12h39, après une vingtaine d'essais) : fabriqués par `app/sons/fabriquer_sons.py`
+  avec de vrais instruments enregistrés (FluidR3, licence MIT, gratuit), rangés dans `app/assets/sons/` (moins de 1 Mo). Tout en ré majeur.
+  - **Ouverture de la pochette** : « Souffle et chœur » (n° 9). 11 morceaux `cran_N` suivent le doigt le long de la coupure, puis
+    `ouvre`. Refusés : musique d'arrivée, déchirure imitée par ordinateur (pas réaliste), bruitages (glace, zip, laser…) sans rapport
+    avec la révélation. L'ouverture doit être **en accord avec la révélation**.
+  - **Révélation** : seulement de la musique, **aucun bruit de carte** (ni retournement, ni frottement, ni rangement). Une **montée**
+    de violons dès Rare, puis une note de harpe de plus à chaque rareté, violons dès la 6e, cors dès la 8e, trois accords et chœur
+    doux pour la Supernova. Deux notes de harpe pour la poussière d'un double. Volume discret, qui monte avec la rareté.
+- `montee_N` dure exactement comme l'animation (`Montee._durees`) : si l'un change, refaire l'autre.
+- Lecture : `sons.dart` (paquet gratuit `audioplayers`, mode « lowLatency », volume des médias, n'arrête pas la musique en cours).
+  Haut-parleur à côté de la croix, choix gardé (`sons_cartes`). `Sons.temoin` sert aux essais et aux vidéos.
+- **Alerte** : `alerte_pochettes.dart`. Cloche sur la carte « Ta collection » (la phrase entière, puis une cloche jaune une fois
+  allumée ; cloche seule sur un petit téléphone) et interrupteur « Pochettes prêtes » en haut de Réglages → Notifications, séparé de
+  « Nouvelles avancées ». Éteinte au départ. Une seule notification locale, quand les 3 pochettes sont arrivées ; entre 22 h et 8 h,
+  elle attend 8 h. La toucher ouvre Jouer. Absente du site (pas de notifications).

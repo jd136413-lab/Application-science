@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:novum/fidelite/cartes/collection.dart';
 import 'package:novum/fidelite/cartes/ecrans_cartes.dart' show nomRarete;
 import 'package:novum/fidelite/cartes/ouverture_paquet.dart';
+import 'package:novum/fidelite/cartes/sons.dart';
 import 'package:novum/etat.dart' show etat;
 
 List<CarteCollection> _cartes(List<int> raretes) =>
@@ -44,8 +45,12 @@ Future<void> _attendre(WidgetTester t, int ms) async {
   }
 }
 
+final _sons = <String>[]; // les sons demandés, dans l'ordre
+
 void main() {
   setUp(() {
+    _sons.clear();
+    Sons.temoin = (nom, _) => _sons.add(nom);
     etat.langueChoisie = 'fr';
     // pas de capteur d'inclinaison pendant les essais
     final m = TestWidgetsFlutterBinding.ensureInitialized().defaultBinaryMessenger;
@@ -64,6 +69,19 @@ void main() {
     }
     expect(find.text('Ta pochette'), findsOneWidget);
     expect(find.text('Suite'), findsOneWidget);
+    // chaque étape a son son, dans l'ordre ; les doubles (2e et 4e) ont celui de la poussière
+    final suite = [for (final s in _sons) if (!s.startsWith('cran_')) s];
+    // le chœur suit le doigt : jamais en arrière, jamais deux fois le même morceau, jusqu'au dernier
+    final crans = [for (final s in _sons) if (s.startsWith('cran_')) int.parse(s.substring(5))];
+    expect(crans.last, Sons.crans - 1);
+    for (var k = 1; k < crans.length; k++) {
+      expect(crans[k], greaterThan(crans[k - 1]));
+    }
+    expect(suite.where((s) => s != 'poussiere'), [
+      'ouvre',
+      'revele_0', 'revele_1', 'revele_2', 'montee_3', 'revele_3', 'montee_9', 'revele_9', // puis seulement la musique
+    ]);
+    expect(suite.where((s) => s == 'poussiere').length, 2);
     await t.pumpWidget(const SizedBox());
 
     // une deuxième pochette, toutes les cartes d’un coup (même essai : le dessin de la pochette n’est préparé qu’une fois)

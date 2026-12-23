@@ -17,12 +17,14 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../etat.dart';
 import '../../langues.dart';
+import '../../notifications.dart' show notificationsPossibles;
 import '../../pubs.dart';
 import '../../reglages.dart';
 import '../../widgets.dart';
 import '../ecran_tableau.dart' show ouvrirTableau, nombre, BlocProduction, toucherElement;
 import '../elements.dart';
 import '../jeux/jeux_commun.dart' show BoutonJeu, insecables;
+import 'alerte_pochettes.dart';
 import 'cartes_reseau.dart';
 import 'chargement_cartes.dart';
 import 'collection.dart';
@@ -338,6 +340,11 @@ class _CarteCollectionJouerState extends State<CarteCollectionJouer> {
               Material(
                   color: Colors.transparent,
                   child: Semantics(button: true, label: tr('Voir ma collection'), child: InkWell(onTap: () => ouvrirCollection(context)))),
+              if (notificationsPossibles)
+                LayoutBuilder(
+                    builder: (context, t) => Align(
+                        alignment: AlignmentDirectional.topEnd,
+                        child: Padding(padding: const EdgeInsets.all(10), child: BoutonAlertePochettes(court: t.maxHeight < 170)))),
               PositionedDirectional(
                 start: 20,
                 end: 16,

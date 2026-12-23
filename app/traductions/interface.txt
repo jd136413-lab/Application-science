@@ -1733,27 +1733,6 @@ ko 알림
 id Notifikasi
 vi Thông báo
 
-@ Recevoir des notifications
-en Receive notifications
-es Recibir notificaciones
-pt Receber notificações
-de Benachrichtigungen erhalten
-it Ricevi notifiche
-nl Meldingen ontvangen
-pl Otrzymuj powiadomienia
-ru Получать уведомления
-uk Отримувати сповіщення
-tr Bildirim al
-ar تلقي الإشعارات
-hi सूचनाएँ प्राप्त करें
-bn বিজ্ঞপ্তি পান
-ur اطلاعات وصول کریں
-zh 接收通知
-ja 通知を受け取る
-ko 알림 받기
-id Terima notifikasi
-vi Nhận thông báo
-
 @ Quand de nouvelles avancées arrivent, selon vos choix ci-dessous
 en When new breakthroughs arrive, based on your choices below
 es Cuando lleguen nuevos avances, según tus elecciones de abajo
