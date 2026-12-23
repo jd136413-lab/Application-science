@@ -26,6 +26,12 @@ sont bloqués dans les sessions), donc rien ici sur l'image elle-même. À lire 
   sur « la fiche est dans l'appli ». 10 sujets proposés depuis les fiches : moustiques et dengue, fusée rattrapée, tabac
   anticancer, neurones et chien robot, barge rousse, wallabies en bateau, drone au laser, ver qui jette son ADN, mot à
   travers un mur, porc-épic qui brille. En attente de son choix.
+- **Consigne de Maxime (23/12)** : « vraiment intéressantes ». Test avant de proposer un sujet : est-ce qu'on le raconterait
+  à un ami en une phrase, et la suite surprend-elle encore après la question ? Sinon, on jette. Retenus et proposés :
+  1. coma : un tiers des 41 patients changent un bip par la pensée (fiche du 13/12, revue Brain) ;
+  2. barge rousse B6 : 4 à 5 mois, 13 560 km en **11 jours** (13 au 24 octobre 2022, USGS et NPR ; notre fiche écrit le 26,
+     à corriger), la moitié de son poids perdue ;
+  3. neurones humains qui guident un chien robot (fiche fin octobre 2026, pas encore relu par des pairs).
 - **Prudence avec les chaînes « squelette 3D »** (Helix², Dr. Data) : de gros chiffres, mais Dr. Data affiche moins de vues au total que la somme de ses vidéos
   listées : des vidéos semblent avoir été retirées.
 
