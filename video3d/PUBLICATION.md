@@ -23,7 +23,10 @@ Marque Metricool « ohlalaviral » (id **8527929**, fuseau **Europe/Paris**), 4 
   février. Décision de Maxime (15/12) : **on ne touche pas à janvier** (pas de retrait, toujours 4 réseaux).
 - **Programmé le 15/12 avec l'accord de Maxime** (24 publications, 4 réseaux chacune, heures habituelles
   IG FR 10 h, FB EN 15 h, TikTok FR 18 h, YT EN 22 h) : 03/02 feuille, 08/02 cartes, 13/02 Cléopâtre,
-  18/02 anniversaires, 23/02 Vénus (février = **20/20, complet**), 03/03 requins (mars : 4/20).
+  18/02 anniversaires, 23/02 Vénus (février = **20/20, complet**), 03/03 requins (mars : 4/20). Dates de janvier et de
+  février **changées le 23/12** : voir « Calendrier programmé ».
+- Règle exacte (aide Metricool, vérifiée le 23/12) : 20 publications **réellement publiées par mois civil**, compteur
+  remis à zéro le 1er ; les brouillons ne comptent pas ; au-delà, on peut programmer mais rien ne part.
 - Demande de Maxime pour chaque description : **inciter à télécharger l'appli** et **poser une question** qui pousse
   à commenter (ligne 💬 avant la ligne 📲). Garder ce modèle pour les prochaines vidéos.
 
@@ -52,18 +55,31 @@ Marque Metricool « ohlalaviral » (id **8527929**, fuseau **Europe/Paris**), 4 
 **Fabriquées mais jamais programmées** (rendus finaux FR et EN sur la branche `rendus-video`) :
 « Le rayon de soleil a 170 000 ans » (`lumiere`) et « Une cuillère qui pèse l'Everest » (`neutrons`).
 
-## Calendrier programmé (relevé le 15/12/2026)
+## Calendrier programmé (relevé et corrigé le 23/12/2026)
 
-| Date | Vidéo | Remarque |
-|---|---|---|
-| 16/12 | Arbres vs étoiles (FR) | Instagram 10 h, Facebook **12 h en FR**, YouTube **16 h en FR**, TikTok 18 h ; versions EN Instagram 19 h et TikTok 21 h restées en **brouillon** |
-| 17/12 → 01/01 | — | **trou de deux semaines** : sujets à proposer à Maxime |
-| 02/01 | Périhélie + Quadrantides | 4 réseaux, règle du tableau |
-| 03/01 | Mercure (EN) | Facebook et YouTube seulement |
-| 07/01 | Verre d'eau | 4 réseaux |
-| 09/01 | Arbres (EN) | Facebook et YouTube seulement |
-| 14/01 | ADN jusqu'à Pluton | 4 réseaux |
-| 21/01 | Super Lune du 22/01 | 4 réseaux |
+Demande de Maxime du 23/12 : publications **réparties uniformément**. 28 publications déplacées (dates seulement, ni
+texte, ni vidéo, ni heure), rien de supprimé. Une vidéo tous les 4 à 7 jours (avant : de 1 à 13 jours).
+
+| Date | Vidéo | Avant | Remarque |
+|---|---|---|---|
+| 17/12 → 01/01 | — | — | rien : décembre est à 20/20 |
+| 02/01 | Périhélie + Quadrantides | — | date fixe (événement du 3 janvier) |
+| 07/01 | Mercure (EN) | 03/01 | Facebook et YouTube seulement |
+| 12/01 | Verre d'eau | 07/01 | 4 réseaux |
+| 17/01 | Arbres (EN) | 09/01 | Facebook et YouTube seulement |
+| 21/01 | Super Lune du 22/01 | — | date fixe |
+| 27/01 | ADN jusqu'à Pluton | 14/01 | 4 réseaux ; **janvier 20/20** |
+| 03/02 | Feuille pliée 42 fois | — | 4 réseaux |
+| 09/02 | Paquet de cartes | 08/02 | 4 réseaux |
+| 14/02 | Cléopâtre | 13/02 | 4 réseaux |
+| 20/02 | Anniversaires | 18/02 | 4 réseaux |
+| 25/02 | Vénus | 23/02 | 4 réseaux ; **février 20/20** |
+| 03/03 | Requins | — | 4 réseaux |
+| 08/03 | Billes | — | 4 réseaux |
+| 13/03 | Trois portes | — | 4 réseaux |
+| 18/03 | Pendules | — | 4 réseaux |
+| 23/03 | Bouchon | — | 4 réseaux ; **mars 20/20** |
+| avril | — | — | rien de programmé |
 
 ## Points à vérifier avec Maxime
 
