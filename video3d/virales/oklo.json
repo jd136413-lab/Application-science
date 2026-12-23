@@ -1,0 +1,62 @@
+{
+ "film": "oklo",
+ "images": 1152,
+ "plans": [
+  {
+   "scene": "accroche",
+   "debut": 0,
+   "n": 207,
+   "duree": 6.9,
+   "poids": 1
+  },
+  {
+   "scene": "usine",
+   "debut": 207,
+   "n": 228,
+   "duree": 7.6,
+   "poids": 1
+  },
+  {
+   "scene": "coupe",
+   "debut": 435,
+   "n": 143,
+   "duree": 4.7667,
+   "poids": 1
+  },
+  {
+   "scene": "eau",
+   "debut": 578,
+   "n": 46,
+   "duree": 1.5333,
+   "poids": 1
+  },
+  {
+   "scene": "neutrons",
+   "debut": 624,
+   "n": 102,
+   "duree": 3.4,
+   "poids": 1
+  },
+  {
+   "scene": "chauffe",
+   "debut": 726,
+   "n": 87,
+   "duree": 2.9,
+   "poids": 1
+  },
+  {
+   "scene": "cycle",
+   "debut": 813,
+   "n": 273,
+   "duree": 9.1,
+   "poids": 1
+  },
+  {
+   "scene": "boucle",
+   "debut": 1086,
+   "n": 66,
+   "duree": 2.2,
+   "poids": 1
+  }
+ ]
+}

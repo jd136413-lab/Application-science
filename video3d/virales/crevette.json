@@ -1,0 +1,69 @@
+{
+ "film": "crevette",
+ "images": 1020,
+ "plans": [
+  {
+   "scene": "accroche",
+   "debut": 0,
+   "n": 153,
+   "duree": 5.1,
+   "poids": 1.2
+  },
+  {
+   "scene": "pouce",
+   "debut": 153,
+   "n": 94,
+   "duree": 3.1333,
+   "poids": 1.2
+  },
+  {
+   "scene": "arme",
+   "debut": 247,
+   "n": 52,
+   "duree": 1.7333,
+   "poids": 1
+  },
+  {
+   "scene": "jet",
+   "debut": 299,
+   "n": 149,
+   "duree": 4.9667,
+   "poids": 1.2
+  },
+  {
+   "scene": "ecrase",
+   "debut": 448,
+   "n": 68,
+   "duree": 2.2667,
+   "poids": 0.8
+  },
+  {
+   "scene": "eclair",
+   "debut": 516,
+   "n": 138,
+   "duree": 4.6,
+   "poids": 0.8
+  },
+  {
+   "scene": "proie",
+   "debut": 654,
+   "n": 89,
+   "duree": 2.9667,
+   "poids": 1
+  },
+  {
+   "scene": "sonar",
+   "debut": 743,
+   "n": 194,
+   "duree": 6.4667,
+   "poids": 1
+  },
+  {
+   "scene": "boucle",
+   "debut": 937,
+   "n": 83,
+   "duree": 2.7667,
+   "poids": 1.2
+  }
+ ]
+}

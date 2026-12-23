@@ -14,6 +14,8 @@ LI = lambda v, a, b: np.clip((v - a) / (b - a), 0, 1)
 IOS = lambda x: x * x * (3 - 2 * x)
 MIX = lambda a, b, t: a + (b - a) * t
 SS = lambda v, a, b: IOS(LI(v, a, b))
+OUT = lambda x: 1 - (1 - x) ** 3
+BACK = lambda x: 0.0 if x <= 0 else 1.0 if x >= 1 else 1 + 2.7 * (x - 1) ** 3 + 1.7 * (x - 1) ** 2
 
 
 # ------------------------------------------------------------------ scène
@@ -218,11 +220,13 @@ class Mat:
         self.met(k.inputs[0], f)
         return k.outputs[0]
 
-    def tex(self, im, v, sx=1.0, sy=None, dx=0.0, dy=0.0, cubique=False):
+    def tex(self, im, v, sx=1.0, sy=None, dx=0.0, dy=0.0, cubique=False, boite=False):
         """Lit une texture ; renvoie (rouge, vert, bleu)."""
         k = self.t.nodes.new("ShaderNodeTexImage")
         k.image, k.interpolation, k.extension = im, "Cubic" if cubique else "Linear", "REPEAT"
-        self.met(k.inputs[0], self.n("Mapping", v, Scale=(sx, sx if sy is None else sy, 1.0), Location=(dx, dy, 0.0)))
+        if boite:                                    # posée sur les six faces d'une boîte : pas d'étirement sur un volume
+            k.projection, k.projection_blend = "BOX", .35
+        self.met(k.inputs[0], self.n("Mapping", v, Scale=(sx, sx if sy is None else sy, sx if boite else 1.0), Location=(dx, dy, 0.0)))
         return self.n("SeparateColor", k.outputs[0], sortie=None).outputs
 
     def bruit(self, v, ech, detail=4, rug=0.55, dist=0.0, sortie=0):
@@ -283,7 +287,7 @@ def lampe(p, force, couleur=(1, 1, 1), rayon=0.2, type_="POINT", cible=None, tai
     d = bpy.data.lights.new("lampe", type_)
     d.energy, d.color = force, couleur
     if type_ == "AREA":
-        d.size = taille
+        d.shape, d.size = "DISK", taille
     else:
         d.shadow_soft_size = rayon
     o = lier(bpy.data.objects.new("lampe", d))
@@ -403,7 +407,7 @@ def tube(points, r, mat, nom="tube", cotes=8):
     return maillage(nom, co.reshape(-1, 3), f, mat)
 
 
-def fuseau(points, rx, rz, mat, nom="fuseau", cotes=24, n=40, haut=(0, 0, 1), bosse=None):
+def fuseau(points, rx, rz, mat, nom="fuseau", cotes=24, n=40, haut=(0, 0, 1), bosse=None, ouvert=False):
     """Volume organique : section ovale (rx de côté, rz vers le haut) le long d'une courbe lissée, bouts fermés.
     Attribut « u » : 0 au début, 1 au bout ; « v » : angle autour (0..1)."""
     from scipy.interpolate import CubicSpline, PchipInterpolator
@@ -413,6 +417,15 @@ def fuseau(points, rx, rz, mat, nom="fuseau", cotes=24, n=40, haut=(0, 0, 1), bo
     C = CubicSpline(k, P)(t) if len(P) > 2 else P[0] + t[:, None] * (P[1] - P[0])
     f = lambda r: np.maximum(PchipInterpolator(np.linspace(0, 1, len(np.atleast_1d(r))), r)(t) if np.size(r) > 1 else np.full(n, float(r)), 1e-4)
     RX, RZ = f(rx), f(rz)
+    # bouts arrondis : trois anneaux de plus de chaque côté, qui se referment
+    e0, e1 = C[0] - C[1], C[-1] - C[-2]
+    e0, e1 = e0 / np.linalg.norm(e0), e1 / np.linalg.norm(e1)
+    q = np.array([.45, .8, .99])
+    r0, r1, c = min(RX[0], RZ[0]), min(RX[-1], RZ[-1]) * (-.6 if ouvert else 1), np.sqrt(1 - q ** 2)      # ouvert : creux au bout
+    C = np.concatenate([(C[0] + e0 * (q * r0)[:, None])[::-1], C, C[-1] + e1 * (q * r1 * (3 if ouvert else 1))[:, None]])
+    RX, RZ = (np.concatenate([(R[0] * c)[::-1], R, R[-1] * c]) for R in (RX, RZ))
+    t = np.concatenate([[0, 0, 0], t, [1, 1, 1]])
+    n += 6
     T = np.gradient(C, axis=0)
     T /= np.linalg.norm(T, axis=1)[:, None]
     U = np.cross(T, np.asarray(haut, float))
