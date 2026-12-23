@@ -3,6 +3,28 @@
 Demandé par Maxime le 07/12/2026 : « à chaque fois que tu progresses dans la réalisation de vidéo, tu le notes pour
 mieux l'utiliser ensuite ». À relire AVANT chaque nouvelle vidéo, avec `CONSIGNES.md`. Le plus récent en haut.
 
+## 23/12 — Une vidéo à plusieurs millions sur une chaîne à petites vues (but ultime de Maxime)
+Relevés sur vidIQ (48 dernières vidéos listées par chaîne) et dans la presse ; vidéos **non regardées** (YouTube et TikTok
+sont bloqués dans les sessions), donc rien ici sur l'image elle-même. À lire : la vue « habituelle » est la médiane.
+
+| Chaîne | IA ? | Habituel | Vidéo qui explose |
+|---|---|---|---|
+| Hominid History Hub (vie il y a des millions d'années) | non précisé | 7 600 | 2,0 M : survivre à la tempête (`QFLNJVMMqZA`, 8 min 42) |
+| Clear Physics (expériences de physique) | non précisé | 38 000 | 24,4 M : « Gen Z Will Never Know! » (`1a8baa7-Q0k`) |
+| Discovery Dose (nature, 32 à 38 s) | en partie | 84 000 | 32,9 M : « Why Japan Dumps Fish in The Sewer » (`-D83tlBFzks`) |
+| Josh Sowin (simulations, TikTok, 2022) | non | très peu | 1 M : simulation de gouttes de pluie, sa 2e vidéo |
+| Time Traveller POV (TikTok, 2025) | oui | compte neuf | 19,5 M : « POV: You wake up in 1351 » (peste noire) |
+
+- **Discovery Dose est le meilleur modèle** : 9 vidéos sur 48 dépassent le million, avec le même format que celles qui
+  font 30 000. Titre type : « Pourquoi [des gens ou un animal] font [un geste bizarre et visible] ».
+- **On ne peut pas prévoir laquelle** : même format, même durée, résultat × 400. Il faut plusieurs essais d'un même format.
+- **Ordre de grandeur** (OverseerOS, 32 016 Shorts, été 2026, échantillon non aléatoire) : parmi les chaînes à moins de
+  10 000 vues habituelles, 19 sur 284 (environ 7 %) ont eu une vidéo à 1 million en 3 mois.
+- **Piste pour nous (hypothèse)** : partir d'une scène réelle et étrange, visible dès la 1re image, plutôt que d'un chiffre
+  abstrait. Viser 30 à 35 s. Sujets à vérifier : yeux peints sur les vaches, balles noires sur un réservoir, sable des trains.
+- **Prudence avec les chaînes « squelette 3D »** (Helix², Dr. Data) : de gros chiffres, mais Dr. Data affiche moins de vues au total que la somme de ses vidéos
+  listées : des vidéos semblent avoir été retirées.
+
 ## 11/12 (soir) — Le fond avant la forme : test de 3 formats (avis de Maxime sur la vidéo astéroïde)
 - **Diagnostic de Maxime** : le graphisme et la voix vont, mais le *contenu* était trop pauvre. La vidéo racontait une
   actu sans chute : on reste sur sa faim. Une vidéo courte a besoin d'une **récompense finale**, une révélation qui
