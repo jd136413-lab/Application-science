@@ -32,6 +32,11 @@ sont bloqués dans les sessions), donc rien ici sur l'image elle-même. À lire 
   2. barge rousse B6 : 4 à 5 mois, 13 560 km en **11 jours** (13 au 24 octobre 2022, USGS et NPR ; notre fiche écrit le 26,
      à corriger), la moitié de son poids perdue ;
   3. neurones humains qui guident un chien robot (fiche fin octobre 2026, pas encore relu par des pairs).
+- **Précision de Maxime (23/12, 17h28)** : pas forcément des fiches, « juste des trucs scientifiques méga intéressants ». Le
+  lien avec l'appli peut donc se limiter à la fin de la vidéo. Histoires vraies proposées : baie de Lituya 1958 (l'eau monte
+  à 524 m sur la pente ; ce n'est pas la hauteur de la vague au large), lac Nyos 1986, réacteur nucléaire naturel d'Oklo
+  (découvert en 1972 grâce à Pierrelatte), Anatoli Bugorski et son faisceau de protons (1978), crevette-pistolet, plus le
+  coma (Brain, 2026).
 - **Prudence avec les chaînes « squelette 3D »** (Helix², Dr. Data) : de gros chiffres, mais Dr. Data affiche moins de vues au total que la somme de ses vidéos
   listées : des vidéos semblent avoir été retirées.
 
