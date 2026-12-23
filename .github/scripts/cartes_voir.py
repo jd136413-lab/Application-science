@@ -155,7 +155,7 @@ def nom_present(album, noms, texte):
     for n in noms:
         x = serre(re.sub(r'\([^)]*\)', '', n))
         if len(x) >= (5 if album == 'vivant' else 3) and re.search(re.escape(x) + (r'(?!\d)' if x[-1].isdigit() else ''), t):
-            if len(x) > 4 or re.search(r'(?<![^\W_])' + re.escape(plat(n)) + r'(?![^\W_])', plat(texte)): return True
+            if len(x) > 4 or re.search(r'(?<![^\W_])' + r'[\W_]*'.join(re.findall(r'[^\W\d_]+|\d+', plat(n))) + r'(?![^\W_])', plat(texte)): return True
     return False
 
 
@@ -533,6 +533,7 @@ def mauvais_nom(c, f, cats):
     from cartes_verifier import image_ok
     nom = plat((c.get('fr') or '') + ' ' + (c.get('en') or ''))
     if not image_ok('savants', {**c, 'img': 'c:' + f}): return True
+    if re.search(r'^tombe|\btombe(?:au)?\b|gravestone|headstone|^plaque|\bplaque\b|signature|autograph', f, re.I): return True
     m = GROUPE_NOM.search(f.replace('_', ' '))
     if m and m.group(0).lower() not in nom: return True
     return any(CATEGORIES_NON.search(x) for x in cats) and not any(re.search(r'portrait', x, re.I) for x in cats)
