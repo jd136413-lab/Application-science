@@ -586,7 +586,9 @@ class BoutonRecolter extends StatelessWidget {
 
 /// Dans l'onglet Jouer, sous la collection : le musée et sa récolte. Rien tant qu'il n'y a aucune carte.
 class LigneMusee extends StatelessWidget {
-  const LigneMusee({super.key});
+  /// Petit téléphone : ligne plus basse.
+  final bool serre;
+  const LigneMusee({super.key, this.serre = false});
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
@@ -596,35 +598,37 @@ class LigneMusee extends StatelessWidget {
           if (!cartes.charge || col.total == 0) return const SizedBox.shrink();
           final vide = col.musee.nombre == 0;
           return Padding(
-            padding: const EdgeInsets.only(top: 12),
+            padding: EdgeInsets.only(top: serre ? 7 : 11),
             child: Material(
               color: p.carte,
-              borderRadius: BorderRadius.circular(24),
+              borderRadius: BorderRadius.circular(serre ? 18 : 24),
               clipBehavior: Clip.antiAlias,
               child: InkWell(
                 onTap: () => ouvrirCollection(context, musee: true),
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 11, 11, 11),
+                  padding: serre ? const EdgeInsets.fromLTRB(12, 6, 8, 6) : const EdgeInsets.fromLTRB(16, 10, 11, 10),
                   child: Row(children: [
                     Container(
-                        width: 44,
-                        height: 44,
+                        width: serre ? 36 : 44,
+                        height: serre ? 36 : 44,
                         decoration: BoxDecoration(color: _couleurMur('vivant'), shape: BoxShape.circle),
-                        child: const Icon(Icons.museum_rounded, color: _or, size: 24)),
+                        child: Icon(Icons.museum_rounded, color: _or, size: serre ? 20 : 24)),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Text(tr('Mon musée'), style: police(policeTitres, taille: 17, graisse: FontWeight.w800, couleur: p.texte)),
+                        Text(tr('Mon musée'), maxLines: 1, overflow: TextOverflow.ellipsis, style: police(policeTitres, taille: serre ? 15 : 17, graisse: FontWeight.w800, couleur: p.texte)),
                         Text(
                             vide
                                 ? tr('Expose tes cartes : elles rapportent de la poussière')
                                 : '+${nombre(col.museeParJour.round())} ${tr('par jour')}',
-                            style: police(policeTexte, taille: 13, couleur: p.texteDiscret, hauteur: 1.3)),
+                            maxLines: vide && !serre ? 2 : 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: police(policeTexte, taille: serre ? 12 : 13, couleur: p.texteDiscret, hauteur: 1.3)),
                       ]),
                     ),
                     const SizedBox(width: 10),
                     if (col.musee.reserve >= 1)
-                      ConstrainedBox(constraints: const BoxConstraints(maxWidth: 160), child: const BoutonRecolter(onTap: recolterMusee, hauteur: 44))
+                      ConstrainedBox(constraints: const BoxConstraints(maxWidth: 160), child: BoutonRecolter(onTap: recolterMusee, hauteur: serre ? 38 : 44))
                     else
                       Padding(padding: const EdgeInsets.only(right: 6), child: Icon(Icons.chevron_right_rounded, color: p.texteDiscret)),
                   ]),

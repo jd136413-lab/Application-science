@@ -9,8 +9,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:novum/etat.dart';
 import 'package:novum/fidelite/jeux/ecran_jeux.dart';
 import 'package:novum/fidelite/jeux/jeux_logique.dart';
-import 'package:novum/fidelite/jeux/mots_en_vrac.dart';
-import 'package:novum/fidelite/jeux/mots_logique.dart';
 import 'package:novum/fidelite/jeux/tuiles.dart';
 import 'package:novum/langues.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -68,7 +66,6 @@ void main() {
     await initializeDateFormatting();
     await _polices();
     await jeux.assurerCharge(lire: (c) => File(c).readAsString());
-    await motsEnVrac.assurerCharge();
   });
   tearDown(() {
     jeux.chiffre.clear();
@@ -130,42 +127,5 @@ void main() {
         }
       }
     }
-  });
-
-  testWidgets('Mots en vrac : toute une partie, sans défilement', (t) async {
-    t.view.physicalSize = const Size(360, 580);
-    t.view.devicePixelRatio = 1;
-    addTearDown(t.view.reset);
-    final quiz = [for (var i = 0; i < 60; i++) jeux.donnees!.quiz[i * 2].texte('fr')];
-    etat.vocabulaire = [
-      for (final q in quiz)
-        MotAppris(
-            mot: q.choix[q.bonne],
-            definition: q.explication,
-            idAvancee: 'a',
-            titreAvancee: 'x',
-            famille: 'life',
-            appris: DateTime(2026, 12, 1),
-            statut: 'nouveau')
-    ];
-    await _montrer(t, const EcranMotsEnVrac());
-    await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
-    await t.pump();
-    await t.pump(const Duration(seconds: 1));
-    expect(find.byType(TuileReponse), findsWidgets, reason: '${find.byType(Text).evaluate().map((e) => (e.widget as Text).data)}');
-    for (var i = 0; find.byType(TuileReponse).evaluate().isNotEmpty; i++) {
-      _rienDeCoupe(t, 'mots, question $i', min: 9);
-      await t.tap(find.byType(TuileReponse).first);
-      await t.pump(const Duration(milliseconds: 100));
-      _rienDeCoupe(t, 'mots, couleurs $i', min: 9);
-      await t.pump(const Duration(seconds: 2));
-      await t.pump(const Duration(seconds: 1));
-      _rienDeCoupe(t, 'mots, réponse $i');
-      await t.tap(find.byType(BoutonTuile));
-      await t.pump();
-      await t.pump(const Duration(seconds: 1));
-    }
-    expect(find.textContaining(RegExp('mots maîtrisés', caseSensitive: false)), findsWidgets, reason: '${find.byType(Text).evaluate().map((e) => (e.widget as Text).data)}');
-    _rienDeCoupe(t, 'mots, fin');
   });
 }

@@ -116,3 +116,4 @@ après chaque changement important.**
 - 23/12/2026 (1h) — « Compile » : « Grandes tuiles », pochettes de série, « Mon musée » et achat de cartes passent dans l'appli (version 1.0.93, test interne Google Play) et sur le site.
 - 23/12/2026 (1h55) — 8 retouches demandées par Maxime : « Mes cartes » sans défilement, Supernova à 0,02 % et 20 par jour au musée, bas du musée centré, date de « Ce jour-là » écrite une seule fois, questions propres à chaque joueur, cartes sans texte sur la photo, écran de chargement au logo, « En bref » refait. Attend « compile ». [skip ci]
 - 23/12/2026 (2h) — « Compile » : les 8 retouches passent dans l'appli (version 1.0.94, test interne Google Play) et sur le site.
+- 23/12/2026 (3h) — « Compile » : jeu « Mots en vrac » supprimé, onglet Jouer sur une page avec la pub fixe en bas, pubs en « Erreur d'affichage » réparées.

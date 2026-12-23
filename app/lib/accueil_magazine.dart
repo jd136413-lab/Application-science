@@ -1559,7 +1559,7 @@ void ouvrirPersonnalisation(BuildContext context) {
               Icon(Icons.sports_esports_rounded, size: 18, color: p.texteDiscret),
               const SizedBox(width: 8),
               Expanded(
-                child: Text(tr('Les jeux du jour et le jeu de vocabulaire sont dans l’onglet Jouer, en bas de l’écran.'),
+                child: Text(tr('Les jeux du jour et ta collection sont dans l’onglet Jouer, en bas de l’écran.'),
                     style: police(policeTexte, taille: 12.5, couleur: p.texteDiscret, hauteur: 1.3)),
               ),
             ]),

@@ -27,7 +27,7 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
   (tâche « Agent Novum », requête vers l'API GitHub). ≈ 4 fiches par passage, ≈ 0,05 $ par passage (Haiku 5.5).
   Le dimanche soir il fait aussi le « contrôle de la semaine », le samedi soir il lance la « vidéo de la semaine ».
 - **Contenu** : deux fils, **Sciences** et **Technologies**, + onglet **À venir** (lancements, éclipses, salons…),
-  onglet Jouer (jeux du jour, jeu de vocabulaire « Mots en vrac », tableau périodique ; il remplace l'onglet
+  onglet Jouer (Le Juste Chiffre, Ce jour-là, collection de cartes, musée ; il remplace l'onglet
   Vocabulaire depuis le 20/12), Favoris, onglet Soumettre (mode administrateur), notifications Firebase, 20 langues.
 - **Résumé « à blocs »** (depuis le 25/11) : chapô, « En chiffres », questions-réponses, limites.
 - **Pubs AdMob** (scénario D, format B) et achat « Retirer les annonces » : code en place.
@@ -46,6 +46,8 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
 
 ## Dernières nouvelles
 
+- 23/12 (3h), « compile » : jeu de vocabulaire « Mots en vrac » **supprimé**, onglet Jouer sur une seule page avec la pub fixe en bas,
+  **bug des pubs en « Erreur d'affichage » corrigé** (même annonce affichée à deux endroits). Détail : fin de `08-fidelisation.md`.
 - 23/12, compilé à 2h (version 1.0.94) : 8 retouches (Mes cartes sur un écran, Supernova 0,02 %, bas du musée, questions propres à
   chaque joueur, écran de chargement avec le logo, « En bref »). Détail : fin de `08-fidelisation.md`.
 - 23/12 (1h), compilé à 1h (version 1.0.93) : « Mon musée », achat de cartes (lots par catégorie, à l'unité, Supernova comprises) avec

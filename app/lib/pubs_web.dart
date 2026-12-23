@@ -26,15 +26,8 @@ class PubEvenement extends StatelessWidget {
 }
 
 class BandeauPub extends StatelessWidget {
-  final bool jeux;
-  const BandeauPub({super.key, this.jeux = false});
-  @override
-  Widget build(BuildContext context) => const SizedBox.shrink();
-}
-
-class BlocPubJeux extends StatelessWidget {
-  final EdgeInsets marge;
-  const BlocPubJeux({super.key, this.marge = const EdgeInsets.only(top: 16)});
+  final bool jeux, place;
+  const BandeauPub({super.key, this.jeux = false, this.place = false});
   @override
   Widget build(BuildContext context) => const SizedBox.shrink();
 }

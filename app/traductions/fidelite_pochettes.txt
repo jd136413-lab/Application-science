@@ -674,27 +674,6 @@ ko 숫자 맞히기
 id Angka yang Tepat
 vi Con số chính xác
 
-@ Parties jouées
-en Games played
-es Partidas jugadas
-pt Partidas jogadas
-de Gespielte Runden
-it Partite giocate
-nl Gespeelde potjes
-pl Rozegrane gry
-ru Сыграно игр
-uk Зіграно ігор
-tr Oynanan oyunlar
-ar الجولات الملعوبة
-hi खेले गए खेल
-bn খেলা গেম
-ur کھیلے گئے کھیل
-zh 已玩局数
-ja プレイ回数
-ko 플레이한 판
-id Permainan dimainkan
-vi Số lượt đã chơi
-
 @ Viser juste
 en Sharp aim
 es Buena puntería
