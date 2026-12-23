@@ -1,6 +1,6 @@
 // Liste des mots (planches 35 et 36) : les « mots à connaître » des avancées ouvertes, gardés sur le
-// téléphone. Depuis le 20/12/2026, ce n'est plus un onglet : l'onglet « Jouer » propose le jeu
-// « Mots en vrac » avec ces mots, et cet écran s'ouvre en sous-écran (« Tous mes mots »).
+// téléphone. Depuis le 20/12/2026, ce n'est plus un onglet : cet écran s'ouvre avec « Mes mots », en haut de
+// l'onglet « Jouer ». Le jeu « Mots en vrac », qui s'en servait, a été supprimé le 23/12 (demande de Maxime).
 // - Une carte à retourner : le mot d'un côté, la définition de l'autre.
 // - « Je savais » range le mot dans les mots connus ; « À revoir » le garde
 //   pour plus tard. Un mot qu'on vient d'apprendre est « À revoir » (Nouveau).
@@ -19,6 +19,13 @@ import 'reglages.dart';
 import 'texte_article.dart';
 import 'stats.dart';
 import 'widgets.dart';
+
+/// La liste complète des mots (l'ancien onglet Vocabulaire), en sous-écran.
+void ouvrirTousLesMots(BuildContext context) => Navigator.of(context).push(MaterialPageRoute(
+    builder: (context) => Scaffold(
+          backgroundColor: palette(context).fond,
+          body: const SafeArea(child: EcranVocabulaire(sousEcran: true)),
+        )));
 
 class EcranVocabulaire extends StatefulWidget {
   /// true : ouvert depuis l'onglet Jouer (flèche retour, titre « Mes mots »).

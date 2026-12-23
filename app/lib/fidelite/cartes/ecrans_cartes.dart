@@ -242,7 +242,8 @@ String dureeCourte(Duration d) {
 
 // ------------------------------------------------------------------ dans l'onglet Jouer
 
-/// Carte « Ta collection » de l'onglet Jouer (à la place de l'ancienne carte du tableau périodique).
+/// Carte « Ta collection » de l'onglet Jouer (à la place de l'ancienne carte du tableau périodique). Elle remplit la
+/// place qu'on lui donne (23/12 : l'onglet tient sur une page).
 class CarteCollectionJouer extends StatefulWidget {
   const CarteCollectionJouer({super.key});
 
@@ -319,10 +320,13 @@ class _CarteCollectionJouerState extends State<CarteCollectionJouer> {
           color: _nuit,
           borderRadius: BorderRadius.circular(28),
           clipBehavior: Clip.antiAlias,
-          child: SizedBox(
-            height: 236,
+          child: SizedBox.expand(
             child: Stack(fit: StackFit.expand, children: [
-              if (cartes.charge) _fond(c),
+              if (cartes.charge)
+                // tablette : le mur de cartes est agrandi pour couvrir toute la carte
+                LayoutBuilder(
+                    builder: (context, t) =>
+                        Transform.scale(scale: math.max(1.0, math.max(t.maxWidth / 430, t.maxHeight / 330)), child: _fond(c))),
               const DecoratedBox(
                 decoration: BoxDecoration(
                     gradient: LinearGradient(
@@ -342,7 +346,11 @@ class _CarteCollectionJouerState extends State<CarteCollectionJouer> {
                   Expanded(
                     child: IgnorePointer(
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Text(tr('Ta collection'), style: police(policeTitres, taille: 25, graisse: FontWeight.w800, couleur: Colors.white, hauteur: 1.15)),
+                        FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: AlignmentDirectional.centerStart,
+                            child: Text(tr('Ta collection'),
+                                style: police(policeTitres, taille: 25, graisse: FontWeight.w800, couleur: Colors.white, hauteur: 1.15))),
                         const SizedBox(height: 2),
                         Text(compte, style: police(policeTexte, taille: 13, graisse: FontWeight.w600, couleur: Colors.white70, hauteur: 1.3)),
                         if (cartes.charge && n == 0)

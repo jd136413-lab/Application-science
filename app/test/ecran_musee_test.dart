@@ -13,6 +13,8 @@ import 'package:novum/fidelite/cartes/ecran_musee.dart';
 import 'package:novum/fidelite/cartes/ecrans_cartes.dart';
 import 'package:novum/fidelite/cartes/etat_cartes.dart';
 import 'package:novum/fidelite/cartes/musee.dart';
+import 'package:novum/fidelite/jeux/ecran_jouer.dart';
+import 'package:novum/fidelite/jeux/jeux_logique.dart';
 import 'package:novum/langues.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -129,6 +131,29 @@ void main() {
         expect(bas, lessThan(taille.height), reason: '$l $taille : la dernière catégorie est visible');
       }
     }
+  });
+
+  testWidgets('Onglet « Jouer » : tout est visible sans glisser (barre du bas et pub déjà retirées de la hauteur)', (t) async {
+    await t.runAsync(() => jeux.assurerCharge(lire: (c) => File(c).readAsString()));
+    for (final l in ['fr', 'de', 'ru', 'ar', 'hi', 'ja']) {
+      etat.changerLangue(l);
+      for (final (taille, texte) in [(const Size(360, 440), 1.0), (const Size(360, 480), 1.6), (const Size(360, 565), 1.6), (const Size(412, 700), 1.0), (const Size(412, 700), 1.6), (const Size(800, 1050), 1.0)]) {
+        _preparer();
+        await _montrer(t, const Scaffold(body: EcranJouer()), texte: texte);
+        t.view.physicalSize = taille * 2;
+        await t.pump(const Duration(milliseconds: 100));
+        expect(t.takeException(), isNull, reason: '$l $taille ×$texte');
+        expect(find.byType(Scrollable), findsNothing, reason: '$l $taille ×$texte : rien ne défile');
+        expect(t.getSize(find.byType(CarteCollectionJouer)).height, greaterThan(110), reason: '$l $taille ×$texte');
+        expect(t.getRect(find.byIcon(Icons.play_arrow_rounded)).bottom, lessThan(taille.height), reason: '$l $taille : le gros bouton est visible');
+      }
+    }
+    // téléphone couché : on peut glisser, rien n'est écrasé
+    await _montrer(t, const Scaffold(body: EcranJouer()));
+    t.view.physicalSize = const Size(800, 300) * 2;
+    await t.pump(const Duration(milliseconds: 100));
+    expect(t.takeException(), isNull);
+    expect(find.byType(Scrollable), findsWidgets);
   });
 
   testWidgets('textes agrandis dans les réglages du téléphone : rien ne casse', (t) async {

@@ -156,7 +156,7 @@ en simplifiant sa compréhension […] tu peux aussi en faire gagner avec les je
   l'accueil (`BoutonJeux`) est retirée ; « Personnaliser l'accueil » dit que les jeux sont dans l'onglet Jouer.
   L'écran des jeux (`ecran_jeux.dart`) s'ouvre depuis les tuiles et les widgets Android (inchangé). Ancien nom
   d'onglet `vocabulaire` → `jouer` (coquille.dart).
-- **Jeu de vocabulaire « Mots en vrac »** (`mots_logique.dart` : règles et mémoire `jeu_mots` ; `mots_en_vrac.dart` :
+- **Jeu de vocabulaire « Mots en vrac »** (SUPPRIMÉ le 23/12/2026, voir la fin de ce fichier) (`mots_logique.dart` : règles et mémoire `jeu_mots` ; `mots_en_vrac.dart` :
   écran) : avec les mots soulignés des fiches lues (`etat.vocabulaire`). Partie de 5 questions, en alternance
   « Quel mot correspond ? » (une définition, 4 mots) et « Que veut dire ce mot ? » (un mot, 4 définitions), le mot
   caché dans sa propre définition, les autres choix pris de préférence dans le même domaine. Série de bonnes réponses
@@ -733,3 +733,17 @@ l'unité un peu plus chère qu'en gros, Supernova achetables mais très chères,
 - **Écran de chargement** (`chargement_cartes.dart`) : logo NovaSTEM, 5 cartes en orbite qui s'allument quand elles sont prêtes.
   Affiché 1,2 s au moins, pour ne pas clignoter.
 - **En bref** et « À savoir » : titre au centre, première phrase en grand, paragraphes courts justifiés (`CadreEnBref`).
+
+## Jouer sur une page, « Mots en vrac » supprimé, pubs réparées (23/12, 2h40, demandes de Maxime)
+
+- **« Mots en vrac » n'existe plus** (écran, règles, essais, 30 textes). La liste des mots appris reste : « Mes mots (n) », en haut à
+  droite de Jouer (`ouvrirTousLesMots`, `vocabulaire.dart`). La pochette bonus demande donc les **2** jeux. Les jours de série gagnés
+  avec ce jeu comptent toujours (`actionsActives` garde `vocabulaire`).
+- **Jouer tient sur une page** (`ecran_jouer.dart`) : la carte de la collection prend la hauteur qui reste ; version serrée (`serre`)
+  sous 620 px de haut ; on ne peut glisser que téléphone couché (moins de 430 px). Essai « Onglet Jouer » dans `ecran_musee_test`.
+- **Pub** : `BandeauPub(jeux: true, place: true)`, fixe en bas. Sa hauteur est gardée dès le départ, l'annonce peut donc arriver à tout
+  moment sans faire bouger l'écran. Le bandeau entre deux blocs (`BlocPubJeux`, `jeuxBande`) est supprimé.
+- **« Erreur d'affichage » à la place d'une pub** : AdMob renouvelle seul l'annonce d'un bandeau (30 à 60 s) et rappelle `onAdLoaded` ou
+  `onAdFailedToLoad`. L'annonce déjà affichée repartait dans la réserve, puis servait à un 2e endroit (« This AdWidget is already in
+  the Widget tree »), ou était détruite à l'écran. Désormais, seule la première réponse compte (`repondu`, `pubs_mobile.dart`) ; un
+  renouvellement met juste la taille à jour. `test/pubs_test.dart` le reproduit (à lancer avec les 3 `--dart-define` écrits en tête).

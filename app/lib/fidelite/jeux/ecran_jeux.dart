@@ -15,8 +15,6 @@ import 'ce_jour_la.dart';
 import 'jeux_commun.dart';
 import 'jeux_logique.dart';
 import 'juste_chiffre.dart';
-import 'mots_en_vrac.dart';
-import 'mots_logique.dart';
 import 'tuiles.dart';
 
 /// Ouvre un des deux jeux (0 = Juste Chiffre, 1 = Ce jour-là).
@@ -31,9 +29,7 @@ const Color roseJeux = Color(0xFFFF5A8A);
     ? (tr('Le Juste Chiffre'), const EcranJeux())
     : jeux.quizDuJour != null && jeux.reponseDuJour == null
         ? (tr('Ce jour-là'), const EcranJeux(onglet: 1))
-        : motsEnVrac.charge && motsEnVrac.resteAJouer
-            ? (tr('Mots en vrac'), const EcranMotsEnVrac())
-            : null;
+        : null;
 
 /// Bouton vers le jeu qui reste à faire, à la place de l'écran ouvert ; null si tout est joué.
 Widget? boutonJeuSuivant(BuildContext context, CouleursJeu couleurs) {
@@ -64,12 +60,11 @@ class _EcranJeuxState extends State<EcranJeux> {
   void initState() {
     super.initState();
     jeux.assurerCharge();
-    motsEnVrac.assurerCharge();
   }
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
-        listenable: Listenable.merge([jeux, motsEnVrac, etat]),
+        listenable: Listenable.merge([jeux, etat]),
         builder: (context, _) => widget.onglet == 0 ? _chiffre(context) : _quiz(context),
       );
 

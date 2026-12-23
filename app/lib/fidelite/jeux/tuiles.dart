@@ -26,7 +26,6 @@ class CouleursJeu {
 
 const couleursChiffre = CouleursJeu(Color(0xFF4480F5), Color(0xFF2347C4), Color(0xFF0F1B45));
 const couleursJour = CouleursJeu(Color(0xFFD96F2C), Color(0xFFA23E0B), Color(0xFF3D1604));
-const couleursMots = CouleursJeu(Color(0xFF8A6BF5), Color(0xFF5232CC), Color(0xFF24125F));
 
 /// Pastilles des lettres A, B, C, D (ni vert ni rouge : ces couleurs disent juste ou faux).
 const List<Color> _couleursLettres = [Color(0xFF3D7BFF), Color(0xFF8A4CF0), Color(0xFF0F8F8F), Color(0xFFC77700)];

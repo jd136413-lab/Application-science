@@ -21,7 +21,6 @@ import 'fidelite/cartes/demo_reflets.dart';
 import 'fidelite/habitude.dart';
 import 'fidelite/jeux/ecran_jouer.dart';
 import 'fidelite/jeux/jeux_logique.dart';
-import 'fidelite/jeux/mots_logique.dart';
 import 'fidelite/journal.dart';
 import 'fidelite/rendez_vous.dart';
 import 'fidelite/parcours.dart' show ouvrirDepuisBandeau;
@@ -246,7 +245,6 @@ class _JouerSurLeSiteState extends State<_JouerSurLeSite> {
   @override
   void initState() {
     super.initState();
-    motsEnVrac.assurerCharge();
     jeux.assurerCharge();
   }
 

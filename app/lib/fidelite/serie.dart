@@ -16,6 +16,7 @@ import '../widgets.dart';
 import 'journal.dart';
 
 /// Actions du journal qui font compter une journée.
+// 'vocabulaire' : le jeu a été supprimé le 23/12/2026, mais les jours où il a été joué comptent toujours.
 const List<String> actionsActives = ['lecture', 'jeu_chiffre', 'quiz_jour', 'vocabulaire'];
 
 /// Paliers de série fêtés.
