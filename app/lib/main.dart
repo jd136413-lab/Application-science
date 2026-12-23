@@ -22,6 +22,7 @@ import 'fidelite/habitude.dart';
 import 'fidelite/jeux/ecran_jouer.dart';
 import 'fidelite/jeux/jeux_logique.dart';
 import 'fidelite/journal.dart';
+import 'fidelite/cartes/alerte_pochettes.dart';
 import 'fidelite/rendez_vous.dart';
 import 'fidelite/parcours.dart' show ouvrirDepuisBandeau;
 import 'fidelite/widgets_accueil.dart' show widgetsAccueil;
@@ -96,6 +97,7 @@ class _AppNovaStemState extends State<AppNovaStem> {
     _cycle ??= AppLifecycleListener(onResume: () {
       unawaited(statsActivite());
       unawaited(statsFidelite());
+      alertePochettes.demarrer(); // « Me prévenir quand tout est prêt » (onglet Jouer)
       unawaited(rendezVous.reprogrammer()); // rendez-vous : aujourd'hui sauté, 7 jours devant
       filsAvancees.rafraichirSiAncien();
       widgetsAccueil.planifier(); // widgets de l'écran d'accueil remis à jour au retour dans l'appli
@@ -124,6 +126,11 @@ class _AppNovaStemState extends State<AppNovaStem> {
       // Rendez-vous quotidien (19/12) : l'accueil, remis en haut.
       stat('notif_ouverte', valeur: 'rendez_vous');
       demandeHautDuFil.value++;
+      return;
+    }
+    if (contenu == payloadPochettes) {
+      stat('notif_ouverte', valeur: 'pochettes');
+      demandeOngletJouer.value++;
       return;
     }
     if (contenu.startsWith('avenir:')) {

@@ -747,3 +747,17 @@ l'unité un peu plus chère qu'en gros, Supernova achetables mais très chères,
   `onAdFailedToLoad`. L'annonce déjà affichée repartait dans la réserve, puis servait à un 2e endroit (« This AdWidget is already in
   the Widget tree »), ou était détruite à l'écran. Désormais, seule la première réponse compte (`repondu`, `pubs_mobile.dart`) ; un
   renouvellement met juste la taille à jour. `test/pubs_test.dart` le reproduit (à lancer avec les 3 `--dart-define` écrits en tête).
+
+## Sons des pochettes et alerte « pochettes prêtes » (23/12, 11h42, demandes de Maxime)
+
+- **Sons** : fabriqués par `app/sons/fabriquer_sons.py` (numpy et ffmpeg, note par note : gratuits, sans droits), rangés dans
+  `app/assets/sons/` (moins de 1 Mo en tout). Tous en ré majeur. Un son par étape : arrivée, déchirure (suit le doigt), ouverture, sortie des
+  cartes, retournement, carte rangée, poussière d'un double, gros lot ; une **montée** par rareté dès Rare et une **révélation** par
+  rareté, de plus en plus grandes (Légendaire : fanfare d'or ; Supernova : trois accords et chœur).
+- `montee_N` dure exactement comme l'animation (`Montee._durees`) et bat aux mêmes instants : si l'un change, refaire l'autre.
+- Lecture : `sons.dart` (paquet gratuit `audioplayers`, mode « lowLatency », volume des médias, n'arrête pas la musique en cours).
+  Haut-parleur à côté de la croix, choix gardé (`sons_cartes`). `Sons.temoin` sert aux essais et aux vidéos.
+- **Alerte** : `alerte_pochettes.dart`. Cloche sur la carte « Ta collection » (la phrase entière, puis une cloche jaune une fois
+  allumée ; cloche seule sur un petit téléphone) et interrupteur « Pochettes prêtes » en haut de Réglages → Notifications, séparé de
+  « Nouvelles avancées ». Éteinte au départ. Une seule notification locale, quand les 3 pochettes sont arrivées ; entre 22 h et 8 h,
+  elle attend 8 h. La toucher ouvre Jouer. Absente du site (pas de notifications).

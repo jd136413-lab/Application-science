@@ -59,6 +59,9 @@ class EtatApp extends ChangeNotifier {
 
   // Notifications (Réglages → Notifications)
   bool notifActives = false;
+
+  /// Une alerte quand toutes les pochettes de cartes sont prêtes (fidelite/cartes/alerte_pochettes.dart).
+  bool alertePochettes = false;
   /// Présentation de l'onglet Actualités : accueil « magazine » (maquette 64, 01/11/2026)
   /// ou liste classique (onglets de période). Réglages → Présentation de l'accueil.
   bool accueilMagazine = true;
@@ -92,6 +95,7 @@ class EtatApp extends ChangeNotifier {
       final pc = p.getString('pays') ?? '';
       paysChoisi = pc.length == 2 ? pc : null;
       notifActives = p.getBool('notif_actives') ?? false;
+      alertePochettes = p.getBool('alerte_pochettes') ?? false;
       notifPropositions = p.getInt('notif_propositions') ?? 0;
       accueilMagazine = p.getBool('accueil_magazine') ?? true;
       triDomainesImportance = p.getBool('tri_domaines_importance') ?? false;
@@ -243,6 +247,7 @@ class EtatApp extends ChangeNotifier {
     p.setStringList('sources_masquees', sourcesMasquees.toList());
     p.setString('vocabulaire', jsonEncode([for (final m in vocabulaire) m.versJson()]));
     p.setBool('notif_actives', notifActives);
+    p.setBool('alerte_pochettes', alertePochettes);
     p.setInt('notif_propositions', notifPropositions);
     p.setBool('accueil_magazine', accueilMagazine);
     p.setBool('tri_domaines_importance', triDomainesImportance);
@@ -384,6 +389,12 @@ class EtatApp extends ChangeNotifier {
           if (minDeFamille(f) > 0)
             for (var i = minDeFamille(f); i <= 5; i++) 'n_${f}_$i',
     };
+  }
+
+  void changerAlertePochettes(bool oui) {
+    alertePochettes = oui;
+    _enregistrer();
+    notifyListeners();
   }
 
   void changerNotifications({bool? actives, String? fil, int? min}) {

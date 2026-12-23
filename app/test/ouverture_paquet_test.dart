@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:novum/fidelite/cartes/collection.dart';
 import 'package:novum/fidelite/cartes/ecrans_cartes.dart' show nomRarete;
 import 'package:novum/fidelite/cartes/ouverture_paquet.dart';
+import 'package:novum/fidelite/cartes/sons.dart';
 import 'package:novum/etat.dart' show etat;
 
 List<CarteCollection> _cartes(List<int> raretes) =>
@@ -44,8 +45,12 @@ Future<void> _attendre(WidgetTester t, int ms) async {
   }
 }
 
+final _sons = <String>[]; // les sons demandés, dans l'ordre
+
 void main() {
   setUp(() {
+    _sons.clear();
+    Sons.temoin = (nom, _) => _sons.add(nom);
     etat.langueChoisie = 'fr';
     // pas de capteur d'inclinaison pendant les essais
     final m = TestWidgetsFlutterBinding.ensureInitialized().defaultBinaryMessenger;
@@ -64,6 +69,15 @@ void main() {
     }
     expect(find.text('Ta pochette'), findsOneWidget);
     expect(find.text('Suite'), findsOneWidget);
+    // chaque étape a son son, dans l'ordre ; les doubles (2e et 4e) ont celui de la poussière
+    final suite = [for (final s in _sons) if (!s.startsWith('cran_')) s];
+    expect(_sons.where((s) => s.startsWith('cran_')), isNotEmpty);
+    expect(suite.where((s) => s != 'glisse' && s != 'poussiere'), [
+      'arrivee', 'ouvre', 'sortie', //
+      'retourne', 'revele_0', 'retourne', 'revele_1', 'retourne', 'revele_2', //
+      'montee_3', 'retourne', 'revele_3', 'montee_9', 'tournoie', 'revele_9',
+    ]);
+    expect(suite.where((s) => s == 'poussiere').length, 2);
     await t.pumpWidget(const SizedBox());
 
     // une deuxième pochette, toutes les cartes d’un coup (même essai : le dessin de la pochette n’est préparé qu’une fois)

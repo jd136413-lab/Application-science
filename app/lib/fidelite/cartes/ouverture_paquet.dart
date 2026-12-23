@@ -36,6 +36,7 @@ import 'etincelles.dart';
 import 'montee.dart';
 import 'pochette_brillante.dart';
 import 'reflets.dart';
+import 'sons.dart';
 import 'visuel_carte.dart';
 
 const _nuit = Color(0xFF070816);
@@ -181,6 +182,7 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
     super.initState();
     _horloge.start();
     Lumiere.instance.demander();
+    Sons.instance.preparer();
     Future.wait([
       (widget.album == null ? PochetteBrillante.charger() : PochetteBrillante.duLot(widget.album!, widget.lot?.cartes.length ?? widget.cartes.length)).then<PochetteBrillante?>((p) => p, onError: (Object _) => null),
       Etincelles.preparer(),
@@ -205,6 +207,7 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
   @override
   void dispose() {
     Lumiere.instance.rendre();
+    Sons.instance.silence();
     _horloge.dispose();
     _t.dispose();
     for (final a in _acteurs) {
@@ -355,6 +358,7 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
       _versPile(); // appareil qui ne sait pas dessiner la pochette : les cartes directement
       return;
     }
+    Sons.instance.jouer('arrivee');
     _passer(_Phase.arrivee);
   }
 
@@ -418,6 +422,7 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
       final apres = x.vues(_age);
       if (apres != avant) {
         if (apres % 4 == 0 || apres == x.simples) HapticFeedback.selectionClick();
+        if (apres % 3 == 0 || apres == x.simples) Sons.instance.jouer('retourne', volume: .5);
         scheduleMicrotask(() => mounted ? setState(() {}) : null); // les comptes
       }
       if (_age >= x.fin) _finirAvalanche();
@@ -428,6 +433,8 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
       a.cible = _sens2 * (a.r >= rareteAttendue ? 3 : 1);
       a.vf = _sens2 * (a.r >= rareteAttendue ? 5 : 2);
       HapticFeedback.mediumImpact();
+      if (_montee.vite) Sons.instance.arreter('montee_${a.r}');
+      Sons.instance.jouer(a.r >= rareteAttendue ? 'tournoie' : 'retourne');
       if (a.image == null) _figerRetards();
       scheduleMicrotask(() => mounted ? setState(() {}) : null);
     }
@@ -499,8 +506,10 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
             _sens2 = 1;
             _enMontee = a;
             _montee.demarrer(a.carte);
+            Sons.instance.jouer('montee_${a.r}');
           } else {
             a.cible = 1;
+            Sons.instance.jouer('retourne', volume: .7);
           }
           _figerRetards();
           HapticFeedback.lightImpact();
@@ -523,6 +532,8 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
       ..vue = true
       ..lustre = 1;
     a.r >= 5 ? HapticFeedback.heavyImpact() : HapticFeedback.mediumImpact();
+    Sons.instance.jouer('revele_${a.r}');
+    if (!a.nouvelle) Future.delayed(const Duration(milliseconds: 340), () => mounted ? Sons.instance.jouer('poussiere') : null);
     if (identical(a, _enMontee)) {
       _enMontee = null;
       _montee.exploser(a.rect, a.r, _vols, a.couleurs);
@@ -552,6 +563,7 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
     if (cran <= _cran) return;
     _cran = cran;
     HapticFeedback.selectionClick();
+    Sons.instance.jouer('cran_${cran % 3}');
     final t = _taillePochette, x = _sens > 0 ? t.width * _dechire : t.width * (1 - _dechire);
     _vols.confettis(_centrePochette + Offset(x - t.width / 2, t.height * (ligneDechirure - .5)), 6, force: .8);
   }
@@ -564,6 +576,8 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
 
   void _ouvrir() {
     HapticFeedback.heavyImpact();
+    Sons.instance.jouer('ouvre');
+    Sons.instance.jouer(_avalanche == null ? 'sortie' : 'gerbe');
     _doigt = null;
     _dechire = 1;
     _eclair = .62;
@@ -593,6 +607,7 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
         ..vl = 0;
     }
     HapticFeedback.mediumImpact();
+    Sons.instance.jouer('glisse');
     _attente = 0;
     _passer(_Phase.pile);
   }
@@ -640,8 +655,10 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
       _sens2 = sens;
       _enMontee = _dessus;
       _montee.demarrer(_dessus.carte);
+      Sons.instance.jouer('montee_${_dessus.r}');
     } else {
       _dessus.cible = sens;
+      Sons.instance.jouer('retourne');
     }
     _figerRetards();
     HapticFeedback.selectionClick();
@@ -660,6 +677,7 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
 
   void _suivante() {
     if (!_dessus.vue || !_dessus.posee) return;
+    Sons.instance.jouer('glisse');
     if (_i == widget.cartes.length - 1) {
       _terminer();
       _passer(_Phase.bilan);
@@ -677,6 +695,7 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
   void _toutes() {
     if (_phase != _Phase.pile || _i > 0 || _dessus.cible != 0 || _montee.active) return;
     HapticFeedback.mediumImpact();
+    Sons.instance.jouer('glisse');
     final n = widget.cartes.length;
     for (var k = 0; k < n; k++) {
       _acteurs[k].attente = k < n - 1 ? .75 + .24 * k : .75 + .24 * k + (_derniere.r >= rareteAttendue ? .75 : .30);
@@ -847,6 +866,19 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
         ),
         ..._textes(),
         Positioned(left: 4, top: 0, child: IconButton(tooltip: tr('Fermer'), icon: const Icon(Icons.close_rounded, color: Colors.white), onPressed: widget.onFermer)),
+        if (!_bilanFini)
+          Positioned(
+            left: 48,
+            top: 0,
+            child: ValueListenableBuilder(
+              valueListenable: Sons.instance.actif,
+              builder: (_, oui, __) => IconButton(
+                tooltip: oui ? tr('Couper le son') : tr('Remettre le son'),
+                icon: Icon(oui ? Icons.volume_up_rounded : Icons.volume_off_rounded, color: oui ? Colors.white : Colors.white54),
+                onPressed: Sons.instance.basculer,
+              ),
+            ),
+          ),
       ]);
     });
   }
@@ -877,7 +909,7 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
     }
     return [
       if (_age > x.debutVague - .4)
-        Positioned(left: 90, right: 90, top: 12, child: Center(child: ligne('\u2066$vues / ${x.n}\u2069', 26, Colors.white))),
+        Positioned(left: 100, right: 100, top: 12, child: Center(child: ligne('\u2066$vues / ${x.n}\u2069', 26, Colors.white))),
       Positioned(
         left: 14,
         right: 14,
