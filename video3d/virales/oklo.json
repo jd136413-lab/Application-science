@@ -1,6 +1,6 @@
 {
  "film": "oklo",
- "images": 1152,
+ "images": 1122,
  "plans": [
   {
    "scene": "accroche",
@@ -19,15 +19,15 @@
   {
    "scene": "coupe",
    "debut": 435,
-   "n": 143,
-   "duree": 4.7667,
+   "n": 141,
+   "duree": 4.7,
    "poids": 1
   },
   {
    "scene": "eau",
-   "debut": 578,
-   "n": 46,
-   "duree": 1.5333,
+   "debut": 576,
+   "n": 48,
+   "duree": 1.6,
    "poids": 1
   },
   {
@@ -47,13 +47,13 @@
   {
    "scene": "cycle",
    "debut": 813,
-   "n": 273,
-   "duree": 9.1,
-   "poids": 1
+   "n": 243,
+   "duree": 8.1,
+   "poids": 0.8
   },
   {
    "scene": "boucle",
-   "debut": 1086,
+   "debut": 1056,
    "n": 66,
    "duree": 2.2,
    "poids": 1

@@ -159,7 +159,7 @@ def accroche(duree):
 
 
 def usine(duree):
-    """1972 : des fûts d'uranium à perte de vue ; six disparaissent (4,0 s), six silhouettes rouges restent."""
+    """1972 : des fûts d'uranium à perte de vue ; six disparaissent (4,25 s), six silhouettes rouges restent."""
     nuit((.012, .016, .022), (.002, .003, .004))
     BR = ((.010, .014, .020), 34.0, 1.0)
     A = texture("beton", tuile_bruit(1024, 1.5, 2, 5), tuile_bruit(1024, 1.0, 12, 2))
@@ -224,7 +224,7 @@ def usine(duree):
     c = Camera(40)
 
     def image(t):
-        d = t - 4.02
+        d = t - 4.25
         for o in V:
             o.hide_render = bool(d >= 0)
         for o in G:
