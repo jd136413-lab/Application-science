@@ -1,15 +1,15 @@
 {"phrases":[
-{"de": 0, "a": 3.72, "t": 0.0, "texte": "This wave climbed higher than the Eiffel Tower.", "titre": true, "vite": 1.18},
-{"de": 3.82, "a": 7.26, "t": 2.86, "texte": "And right in front of it was a 7-year-old boy.", "titre": true, "vite": 1.18},
-{"de": 7.68, "a": 9.52, "t": 5.6, "texte": "Alaska, 1958."},
-{"de": 9.92, "a": 14.82, "t": 7.7, "texte": "An earthquake rips loose almost 12 pyramids of rock, all at once.", "vite": 1.18},
-{"de": 15.1, "a": 17.52, "t": 11.75, "texte": "The water slaps the mountain across the bay.", "vite": 1.18},
-{"de": 17.76, "a": 22.66, "t": 13.55, "texte": "300 feet, 1,000 feet, 1,720 feet!", "vite": 1.18},
-{"de": 22.96, "a": 26.6, "t": 17.6, "texte": "Then it races toward the sea at over 90 miles an hour.", "vite": 1.167},
-{"de": 26.6, "a": 31.76, "t": 20.78, "texte": "In the bay, a father and his son are at anchor. And the anchor is stuck.", "vite": 1.137},
-{"de": 32.18, "a": 34.56, "t": 25.38, "texte": "A 65-foot wall is coming.", "vite": 1.18},
-{"de": 35.02, "a": 41.04, "t": 27.0, "texte": "The chain snaps... and the boat rides over the top! They make it. Both of them.", "vite": 1.18},
-{"de": 41.18, "a": 44.76, "t": 31.08, "texte": "And the scar in the forest can still be seen from space."},
-{"de": 45.2, "a": 47.38, "t": 34.85, "texte": "Search NovaSTEM on Google Play.", "vite": 1.153},
-{"de": 47.38, "a": 50.44, "t": 36.8, "texte": "So, facing that, what would you do?", "titre": true, "vite": 1.18}
+{"de": 0, "a": 2.72, "t": 0, "texte": "This wave climbed higher than the Eiffel Tower.", "vite": 1.0, "titre": true},
+{"de": 2.82, "a": 4.88, "t": 2.86, "texte": "And facing it: a 7-year-old boy.", "vite": 1.0, "titre": true},
+{"de": 5.08, "a": 6.36, "t": 5.6, "texte": "Alaska, 1958.", "vite": 1.0},
+{"de": 6.62, "a": 8.94, "t": 7.7, "texte": "An earthquake drops almost 12 pyramids of rock.", "vite": 1.0},
+{"de": 9.06, "a": 10.46, "t": 11.75, "texte": "The water slaps the far side.", "vite": 1.0},
+{"de": 10.54, "a": 13.7, "t": 13.55, "texte": "300 feet, 1,000 feet, 1,720 feet!", "vite": 1.0},
+{"de": 13.76, "a": 16.1, "t": 17.6, "texte": "Then it races to sea at over 90 miles an hour.", "vite": 1.0},
+{"de": 16.28, "a": 20.64, "t": 20.78, "texte": "In the bay, a father and his son are at anchor. And the anchor is stuck.", "vite": 1.0},
+{"de": 20.84, "a": 22.42, "t": 25.38, "texte": "A 65-foot wall!", "vite": 1.0},
+{"de": 22.48, "a": 26.1, "t": 27.0, "texte": "The chain snaps... the boat rides over the top! They both make it.", "vite": 1.0},
+{"de": 26.08, "a": 28.22, "t": 31.08, "texte": "And the scar in the forest can still be seen from space.", "vite": 1.0},
+{"de": 28.22, "a": 30.22, "t": 34.81, "texte": "Search NovaSTEM on Google Play.", "vite": 1.0},
+{"de": 30.28, "a": 31.56, "t": 36.84, "texte": "So, what would you do?", "vite": 1.0, "titre": true}
 ]}
