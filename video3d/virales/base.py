@@ -403,6 +403,35 @@ def tube(points, r, mat, nom="tube", cotes=8):
     return maillage(nom, co.reshape(-1, 3), f, mat)
 
 
+def fuseau(points, rx, rz, mat, nom="fuseau", cotes=24, n=40, haut=(0, 0, 1), bosse=None):
+    """Volume organique : section ovale (rx de côté, rz vers le haut) le long d'une courbe lissée, bouts fermés.
+    Attribut « u » : 0 au début, 1 au bout ; « v » : angle autour (0..1)."""
+    from scipy.interpolate import CubicSpline, PchipInterpolator
+    P = np.asarray(points, float)
+    k = np.linspace(0, 1, len(P))
+    t = np.linspace(0, 1, n)
+    C = CubicSpline(k, P)(t) if len(P) > 2 else P[0] + t[:, None] * (P[1] - P[0])
+    f = lambda r: np.maximum(PchipInterpolator(np.linspace(0, 1, len(np.atleast_1d(r))), r)(t) if np.size(r) > 1 else np.full(n, float(r)), 1e-4)
+    RX, RZ = f(rx), f(rz)
+    T = np.gradient(C, axis=0)
+    T /= np.linalg.norm(T, axis=1)[:, None]
+    U = np.cross(T, np.asarray(haut, float))
+    U /= np.linalg.norm(U, axis=1)[:, None]
+    V = np.cross(U, T)
+    a = np.linspace(0, 2 * np.pi, cotes, endpoint=False)
+    b = 1 if bosse is None else bosse(t[:, None], a[None])[..., None]
+    co = C[:, None] + b * (RX[:, None, None] * np.cos(a)[None, :, None] * U[:, None] + RZ[:, None, None] * np.sin(a)[None, :, None] * V[:, None])
+    co = np.concatenate([co.reshape(-1, 3), C[:1], C[-1:]])
+    fa = [(i * cotes + j, i * cotes + (j + 1) % cotes, (i + 1) * cotes + (j + 1) % cotes, (i + 1) * cotes + j) for i in range(n - 1) for j in range(cotes)]
+    z = n * cotes
+    fa += [(z, (j + 1) % cotes, j, z) for j in range(cotes)] + [(z + 1, (n - 1) * cotes + j, (n - 1) * cotes + (j + 1) % cotes, z + 1) for j in range(cotes)]
+    # les triangles des bouts : on passe par des quadrilatères aplatis d'un sommet
+    q = [x for x in fa if len(set(x)) == 4]
+    o = maillage(nom, co, q, mat, attrs=("u", "v"))
+    bouge(o, u=np.concatenate([np.repeat(t, cotes), [0, 1]]), v=np.concatenate([np.tile(a / 2 / np.pi, n), [0, 0]]))
+    return o
+
+
 def boite(c, d, mat, nom="boite", biseau=0.0):
     x, y, z = np.array(d) / 2
     co = np.array([(a * x, b * y, e * z) for a in (-1, 1) for b in (-1, 1) for e in (-1, 1)])

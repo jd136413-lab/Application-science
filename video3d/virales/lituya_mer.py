@@ -236,7 +236,8 @@ def accroche(duree):
         q, z_ = k, IOS(LI(t, 2.45, 4.9))
         A, V = np.array([10.5 - 4 * q, -31 + 4.0 * q, 3.4 - 0.6 * q]), np.array([0.4, 5, 9.2 + 1.2 * q])
         c.pose(MIX(A, np.array([2.6, -10.6 + 0.5 * q, z + 3.5]), z_), MIX(V, np.array([0.1, 2.0, z + 6.6]), z_), MIX(25 - 2 * q, 19.5, z_), tremble=0.22, t=t)
-        return {"crete": (0, 20, 27)}
+        bpy.context.view_layer.update()
+        return {"crete": (0, 20, 27), "fils": tuple(b.r.matrix_world @ Vector((0.30, -1.8, 1.75)))}
     return image
 
 
@@ -315,7 +316,7 @@ def mur(duree, t0=0.0):
         eau.pose(P, 0.015 * (1 - 0.6 * age))
         q, h = t / 3.9, SS(t, 1.4, 3.0)
         c.pose((MIX(27, 23, q), MIX(-15, -17, q), MIX(z * 0.8 + 4.0, 27.5, h)), (0, MIX(5.0, 1.0, q), MIX(z * 0.86 + 5.0, z + 2.6, h)), MIX(20, 24, q), tremble=0.3, t=t)
-        return {"bas": (6, -14, 0.5), "haut": (6, yc - 2, 21), "bateau": (0, 0, z + 3)}
+        return {"bas": (4, yc - 27, 0.5), "haut": (4, yc - 2, 21), "bateau": (0, 0, z + 3)}
     return image
 
 
