@@ -1,5 +1,6 @@
 """Sons des vidéos virales : musique et bruitages entièrement calculés ici (aucun droit d'auteur).
 Chaque film a sa partition (<film>_son.py) : from son import * ; S0 = Son(durée) ; S0.pose(...) ; S0.finir(film, dossier)."""
+import os
 import numpy as np
 import soundfile as sf
 from scipy.signal import butter, sosfilt, fftconvolve
@@ -131,6 +132,7 @@ class Son:
         s.enreg = x * g[:, None]
 
     def finir(s, film, W, musique=.40, effets=.44, sortie=None):
+        if os.environ.get('LG') == 'en': film += '-en'; sortie = None                       # LG=en : voix anglaise, mêmes sons
         N = s.N
         ri = np.stack([rng.standard_normal(int(1.9 * S)), rng.standard_normal(int(1.9 * S))], 1) * np.exp(-T(1.9) / .42)[:, None]; ri = fil(ri, 'band', (250, 6500)); ri /= np.sqrt((ri ** 2).sum(0))
         rv = lambda x: np.stack([fftconvolve(x[:, c], ri[:, c])[:len(x)] for c in (0, 1)], 1)

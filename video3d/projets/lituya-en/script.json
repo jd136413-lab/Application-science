@@ -8,7 +8,7 @@
   "https://earthquake.alaska.edu/60-years-ago-1958-earthquake-and-lituya-bay-megatsunami",
   "https://science.nasa.gov/earth/earth-observatory/lituya-bays-apocalyptic-wave-147557/"
  ],
- "consigne_voix": "Read in English, from the first to the last word, the text that follows. You are a passionate short-video creator telling your friends a completely crazy true story: young, warm, captivating American voice, fast and lively pace, full of energy without shouting, with a short silence between sentences. Text: ",
+ "consigne_voix": "Read in English, from the first to the last word, the text that follows. You are a passionate short-video creator telling your friends a completely crazy true story: young, warm, captivating American voice, full of energy without shouting. Speak very fast, much faster than a normal conversation, with only a tiny silence between sentences. The whole text lasts about 35 seconds.",
  "plans": [
   {
    "id": "p1",
@@ -16,8 +16,8 @@
   },
   {
    "id": "p2",
-   "texte": "And right in front of it was a 7-year-old boy.",
-   "dit": "And right in front of it was a seven year old boy."
+   "texte": "And facing it: a 7-year-old boy.",
+   "dit": "And facing it: a seven-year-old boy."
   },
   {
    "id": "p3",
@@ -26,12 +26,12 @@
   },
   {
    "id": "p4",
-   "texte": "An earthquake rips loose almost 12 pyramids of rock, all at once.",
-   "dit": "An earthquake rips loose almost twelve pyramids of rock, all at once."
+   "texte": "An earthquake drops almost 12 pyramids of rock.",
+   "dit": "An earthquake drops almost twelve pyramids of rock."
   },
   {
    "id": "p5",
-   "texte": "The water slaps the mountain across the bay."
+   "texte": "The water slaps the far side."
   },
   {
    "id": "p6",
@@ -40,8 +40,8 @@
   },
   {
    "id": "p7",
-   "texte": "Then it races toward the sea at over 90 miles an hour.",
-   "dit": "Then it races toward the sea at over ninety miles an hour."
+   "texte": "Then it races to sea at over 90 miles an hour.",
+   "dit": "Then it races to sea at over ninety miles an hour."
   },
   {
    "id": "p8",
@@ -49,12 +49,12 @@
   },
   {
    "id": "p9",
-   "texte": "A 65-foot wall is coming.",
-   "dit": "A sixty-five foot wall is coming."
+   "texte": "A 65-foot wall!",
+   "dit": "A sixty-five-foot wall!"
   },
   {
    "id": "p10",
-   "texte": "The chain snaps... and the boat rides over the top! They make it. Both of them."
+   "texte": "The chain snaps... the boat rides over the top! They both make it."
   },
   {
    "id": "p11",
@@ -67,7 +67,7 @@
   },
   {
    "id": "p13",
-   "texte": "So, facing that, what would you do?"
+   "texte": "So, what would you do?"
   }
  ]
 }

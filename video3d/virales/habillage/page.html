@@ -1,5 +1,5 @@
 <!doctype html><meta charset=utf8><style>body{margin:0;background:#000}</style><canvas id=c width=1080 height=1920></canvas>
 <script type=module>
 const f=new URL(location).searchParams.get('film'),m=await import('/habillage/commun.js');
-try{await m.prepare(f);const s=await import('/habillage/'+f+'.js');window.image=F=>m.rendre(F,s);window.pret=1;}catch(e){window.pret=String(e&&e.stack||e);}
+try{await m.prepare(f);const s=await import('/habillage/'+f.replace(/-en$/,'')+'.js');window.image=F=>m.rendre(F,s);window.pret=1;}catch(e){window.pret=String(e&&e.stack||e);}
 </script>
