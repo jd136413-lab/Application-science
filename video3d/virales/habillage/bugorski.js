@@ -18,7 +18,7 @@ export async function dessine(t,F){
  if(s=='course'){const v=fen(d,.05,2.2,.16,.1),k=99.99*out(li(d,.1,1.3));if(v>0){halo(540,560,420,'#2A8CFF',.35*v);txt(k.toFixed(2).replace('.',',')+' %',540,560,190,{k:k>99.98?OR:'#fff',ech:v*(k>99.98?1+.12*Math.exp(-(d-1.2)*6):1),b:.065});txt('de la vitesse de la lumière',540,640,54,{g:700,a:li(v,0,.5)});}}
  if(s=='traverse'){
   const p=ancre(s,'pointe',d);if(d>=.33)onde(...(ancre(s,'nuque',d)||[300,800]).slice(0,2),li(d,.35,.8),'#FFD9A0',420);
-  const a=ancre(s,'nuque',d),b=ancre(s,'nez',d);if(a)note([a[0],a[1]],[Math.max(190,Math.min(890,a[0])),470],'la nuque',56,{p2:li(d,1.15,1.6),a:1-li(d,2.62,2.76)});if(b&&d>2.05)note([b[0],b[1]],[Math.max(190,Math.min(860,b[0])),1180],'le nez',56,{p2:li(d,2.05,2.4),f:OR,k:OR,a:1-li(d,2.62,2.76)});
+  const a=ancre(s,'nuque',d),b=ancre(s,'nez',d);if(a)note([a[0],a[1]],[Math.max(190,Math.min(890,a[0])),470],'la nuque',56,{p2:li(d,.95,1.3),a:1-li(d,2.0,2.15)});if(b&&d>2.05)note([b[0],b[1]],[Math.max(190,Math.min(860,b[0])),1180],'le nez',56,{p2:li(d,2.05,2.4),f:OR,k:OR,a:1-li(d,2.62,2.76)});
  }
  if(s=='oeil'){
   const e=d-.55;if(e>=0){eclair('#FFF4DC',1.0*Math.exp(-e*4.5));const v=fen(d,.75,2.45,.18,.2);if(v>0){halo(540,500,520,'#FFC93F',.4*v);txt('× '+nb(Math.max(1,Math.round(1000*out(li(d,.8,1.9))))),540,520,230,{k:OR,ech:v,b:.065});txt('soleils',540,610,72,{g:700,a:li(v,0,.5)});}}
@@ -42,7 +42,7 @@ export async function dessine(t,F){
  }
  if(s=='rides'&&t<app){
   const h=ancre(s,'haut',d),q=ancre(s,'bas',d),v=li(d,.3,.7)*(1-li(t,app-.2,app-.05));if(h&&q&&v>0){X.save();X.globalAlpha=.75*v;X.setLineDash([14,16]);X.lineWidth=5;X.strokeStyle='#fff';X.shadowColor='rgba(0,0,0,.6)';X.shadowBlur=8;X.beginPath();X.moveTo(mix(h[0],h[0],1),mix(h[1],470,.9));X.lineTo(mix(h[0],q[0],1),q[1]+20);X.stroke();X.restore();}
-  const n=Math.round(mix(0,40,ios(li(d,.55,2.5)))),w=reb(li(d,.45,.65))*(1-li(t,app-.2,app-.05));if(w>0)txt('+ '+n+' ans',540,430,120,{k:OR,ech:w,b:.08});
+  const n=Math.round(mix(0,19,ios(li(d,.55,2.5)))),w=reb(li(d,.45,.65))*(1-li(t,app-.2,app-.05));if(w>0)txt('+ '+n+' ans',540,430,120,{k:OR,ech:w,b:.08});
   pastille('paralysée',820,1290,50,{f:CY,ech:reb(li(d,.75,1.0))*(1-li(t,app-.2,app-.05))});pastille('normale',255,1290,50,{f:'#fff',ech:reb(li(d,1.0,1.25))*(1-li(t,app-.2,app-.05))});
  }
  if(t>=app&&s=='rides')H.recherche(t-app);
