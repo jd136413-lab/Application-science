@@ -15,7 +15,7 @@ export async function dessine(t,F){
   if(t>=m[9][1]){const q=ancre(s,'pince',d);if(q)halo(q[0],q[1],380,'#FFB040',.55*(1-li(t,4.95,5.1)));}
  }
  if(s=='pouce'){
-  const a=ancre(s,'queue',d),b=ancre(s,'tete',d),v=out(li(d,.35,.7))*(1-li(d,1.45,1.58));if(a&&b&&v>0)crochet([a[0],a[1]-215],[b[0],b[1]-215],'3,5 cm',{u:v,t:80});
+  const a=ancre(s,'queue',d),b=ancre(s,'tete',d),v=out(li(d,.35,.7))*(1-li(d,1.45,1.58));if(a&&b&&v>0)crochet([62,a[1]-190],[862,a[1]-190],'3,5 cm',{u:v,t:80});
   pastille('ton pouce : 6 cm',540,470,58,{f:'#fff',ech:reb(li(d,1.0,1.22))*(1-li(d,1.5,1.62))});
   const p=ancre(s,'pince',d),z=li(d,2.35,2.8);if(p&&z>0){cercle(p[0]+30,p[1],250,li(d,2.2,2.6),{k:OR,l:12});note([p[0]+30,p[1]-250],[540,430],'presque la moitié de son corps',48,{p2:z,f:OR,k:OR});}
  }
@@ -50,7 +50,7 @@ export async function dessine(t,F){
    const br=li(d,.9,2.2);let g=1+Math.floor(d*15)*7919;const rn=()=>(g=(g*16807)%2147483647)/2147483647;X.fillStyle='#8CFFC9';const N=Math.round(900*br);for(let i=0;i<N;i++){const r=R*Math.sqrt(rn()),q=rn()*6.283;X.globalAlpha=.25+.7*rn();const z=2+5*rn();X.fillRect(Math.cos(q)*r,Math.sin(q)*r,z,z);}
    X.globalAlpha=1-.85*br;X.beginPath();X.arc(96,-62,15,0,7);X.fill();X.restore();}
   const z=t-M[10].mots[5][1];if(z>=0)pastille('BROUILLÉ',540,625,96,{f:RG,k:'#fff',rot:-.08,ech:(2-out(li(z,0,.16)))*(1-li(t,app-.15,app-.03)),a:li(z,0,.06)});
-  pastille('Seconde Guerre mondiale',540,350,46,{ech:reb(li(d,.15,.4))*(1-li(t,app-.15,app-.03)),f:OR});
+  pastille('Seconde Guerre mondiale',540,880,46,{ech:reb(li(d,.15,.4))*(1-li(t,app-.15,app-.03)),f:OR});
  }
  if(t>=app&&s=='sonar')H.recherche(t-app);
  if(s=='boucle'){const m=M.at(-1).mots;titre(t,B+.08,99,m.slice(0,2),m.slice(2,5),'DANS TA MAIN ?',m[5][1],{y:1290,T:150});}

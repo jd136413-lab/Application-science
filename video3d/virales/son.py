@@ -136,8 +136,15 @@ class Son:
         v = fil(v, 'high', 85); v = v + .25 * fil(v, 'high', 3500); c = np.maximum(fil(np.abs(v), 'low', 25, 1), 1e-4); v = v * np.minimum(1, (.11 / c) ** .45); v *= .215 / np.sqrt(np.mean(v[np.abs(v) > .02] ** 2))
         pr = np.clip(fil((np.abs(v) > .02).astype(float), 'low', 3.2, 1) * 1.5, 0, 1); duck = 1 - .58 * pr
         mu, ef = music * musique * duck[:, None], eff * effets * (1 - .45 * pr)[:, None]
-        mix = np.tanh((mu + ef + v[:, None]) * 1.05) / np.tanh(1.05) * .93
+        # la voix d'abord : la bande de la parole (300-4500 Hz) des autres sons descend juste assez pour rester 8 dB dessous
+        fond = mu + ef; medium = np.stack([fil(fond[:, c], 'band', (300, 4500), 2) for c in (0, 1)], 1)
+        niv = lambda x, f: np.sqrt(np.maximum(fil(x ** 2, 'low', f, 1), 1e-9))
+        lv, lm = niv(fil(v, 'band', (300, 4500), 2), 3.0), niv(medium.mean(1), 8.0)
+        g = np.clip(lv / (lm * 2.5), .22, 1); g = np.where(pr > .12, g, 1); g = np.clip(fil(g, 'low', 9, 1), .2, 1)
+        fond = fond - medium * (1 - g)[:, None]
+        mix = np.tanh((fond + v[:, None]) * 1.05) / np.tanh(1.05) * .93
         f = int(.006 * S); mix[:f] *= np.linspace(0, 1, f)[:, None]; mix[-f:] *= np.linspace(1, 0, f)[:, None]
         sf.write(sortie or f"{W}/son_{film}.wav", mix, S)
         r = lambda x: 20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-9); q = pr > .6
+        m2 = medium * g[:, None]; print('bande de la parole : reste %.1f, voix %.1f' % (r(m2[q]), r(fil(v, 'band', (300, 4500), 2)[q])))
         print('pendant la voix : musique %.1f, effets %.1f, voix %.1f' % (r(mu[q]), r(ef[q]), r(v[q])))
