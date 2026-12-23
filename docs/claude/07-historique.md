@@ -120,3 +120,4 @@ après chaque changement important.**
 - 23/12/2026 (12h) — Sons à l'ouverture des pochettes (faits maison) et alerte « Me prévenir quand tout est prêt ». Attend « compile ». [skip ci]
 - 23/12/2026 (12h40) — Sons choisis par Maxime : ouverture « Souffle et chœur » (n° 9) qui suit le doigt, puis harpe et petit orchestre selon la rareté, sans aucun bruit de carte. « Compile » à 12h39, avec l'alerte des pochettes.
 - 23/12/2026 (16h40) — Metricool : 28 publications de janvier et février déplacées à la demande de Maxime pour un rythme régulier (une vidéo tous les 4 à 7 jours), rien de supprimé. Limite confirmée : 20 publications publiées par mois civil. [skip ci]
+- 23/12/2026 (17h) — Buffer ajouté pour dépasser les 20 publications par mois. Règle permanente de Maxime : Metricool pour TikTok, Buffer pour Instagram, Facebook et YouTube, sans avoir à le redire. [skip ci]

@@ -1,4 +1,4 @@
-# Publication des vidéos via Metricool
+# Publication des vidéos via Metricool et Buffer
 
 > Règles reconstituées le 15/12/2026 d'après les publications programmées dans Metricool.
 > **À confirmer par Maxime** (voir « Points à vérifier » en bas). Rappel : aucune vidéo n'est programmée sans
@@ -12,6 +12,23 @@ Marque Metricool « ohlalaviral » (id **8527929**, fuseau **Europe/Paris**), 4 
 | Facebook (Reel) | page NovaSTEM | anglais | 15 h |
 | TikTok | @ohlalaviral | français, texte court | 18 h |
 | YouTube (Short) | chaîne NovaSTEM | anglais | 22 h |
+
+## Qui publie quoi (règle permanente de Maxime, 23/12/2026)
+
+**Metricool publie TikTok ; Buffer publie Instagram, Facebook et YouTube.** Claude applique cette répartition tout seul pour
+chaque nouvelle vidéo, sans que Maxime ait à le rappeler. Ce qui ne change pas : aucune vidéo ne part sans son accord.
+
+- **Buffer gratuit** (connecteur Claude, « My organization ») : 10 publications en attente par réseau, 1 Short YouTube par
+  jour, pas de limite par mois affichée, pas de premier commentaire Instagram. Au-delà de 10 en attente, garder la suite
+  prête et recharger quand une place se libère.
+- **Mode d'emploi Buffer** : `upload_asset` avec l'adresse publique de la vidéo (raw.githubusercontent.com, branche
+  `rendus-video`), puis `create_post` (Reel, Reel, Short ; `customScheduled` à l'heure du tableau ; case IA cochée sur
+  Instagram ; YouTube catégorie 28). Tant que Maxime n'a pas validé : `saveToDraft`.
+- **Déjà programmé dans Metricool jusqu'au 23/03 sur les 4 réseaux** : on laisse, sans le recréer dans Buffer (doublons).
+  Si un mois est à 20/20 et qu'il faut une place pour TikTok, passer des publications Instagram, Facebook ou YouTube de ce
+  mois de Metricool à Buffer (créer dans Buffer d'abord, puis retirer de Metricool).
+- **Statistiques** : dans Metricool pour les 4 réseaux (il montre aussi les vidéos publiées ailleurs) ; ne pas les délier.
+- Vérifier après chaque sortie que les 4 publications sont bien parties.
 
 ## Limite de Metricool (rappel de Maxime, 15/12/2026)
 

@@ -14,6 +14,9 @@ aussi dans Metricool. Le chemin vers l'app est montré dans la vidéo
 (bandeau de fin : on tape « NovaSTEM » dans Google Play), car TikTok et les Shorts n'ont pas de lien cliquable.
 Lien suivi : `app.html?s=<réseau>&v=<vidéo>`.
 
+**Depuis le 23/12/2026 : Metricool pour TikTok, Buffer pour Instagram, Facebook et YouTube** (règle permanente de Maxime,
+appliquée sans la lui redemander). Détail : `video3d/PUBLICATION.md`.
+
 ## Règle de validation (décision de Maxime du 15/12/2026)
 
 Plus d'autonomie complète : Claude **propose les sujets**, Maxime choisit ; Claude **fabrique** les vidéos choisies,
