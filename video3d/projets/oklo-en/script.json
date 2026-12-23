@@ -1,0 +1,99 @@
+{
+ "titre": "The nuclear reactor nobody built",
+ "version": "v1 du 23/12/2026",
+ "langue": "en",
+ "moteur": "blender (voir ../../virales/README.md)",
+ "sources": [
+  "https://www.scientificamerican.com/article/ancient-nuclear-reactor/",
+  "https://www.iaea.org/"
+ ],
+ "consigne_voix": "Read in English, from the first to the last word, the text that follows. You are a passionate short-video creator telling your friends a completely crazy true story: young, warm, captivating American voice, fast and lively pace, full of energy without shouting, with a short silence between sentences. Text: ",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "This rock was a nuclear reactor, almost 2 billion years ago.",
+   "dit": "This rock was a nuclear reactor, almost two billion years ago."
+  },
+  {
+   "id": "p2",
+   "texte": "And nobody built it!"
+  },
+  {
+   "id": "p3",
+   "texte": "1972.",
+   "dit": "Nineteen seventy-two."
+  },
+  {
+   "id": "p4",
+   "texte": "A French plant is checking uranium from Gabon."
+  },
+  {
+   "id": "p5",
+   "texte": "440 pounds are missing!",
+   "dit": "Four hundred and forty pounds are missing!"
+  },
+  {
+   "id": "p6",
+   "texte": "Enough for 6 bombs.",
+   "dit": "Enough for six bombs."
+  },
+  {
+   "id": "p7",
+   "texte": "Stolen?"
+  },
+  {
+   "id": "p8",
+   "texte": "No!"
+  },
+  {
+   "id": "p9",
+   "texte": "It had already burned, all by itself, underground!"
+  },
+  {
+   "id": "p10",
+   "texte": "Water seeps into the rock."
+  },
+  {
+   "id": "p11",
+   "texte": "It slows down the neutrons,"
+  },
+  {
+   "id": "p12",
+   "texte": "and the reaction starts."
+  },
+  {
+   "id": "p13",
+   "texte": "It heats up, the water boils away..."
+  },
+  {
+   "id": "p14",
+   "texte": "and everything stops."
+  },
+  {
+   "id": "p15",
+   "texte": "30 minutes on,",
+   "dit": "Thirty minutes on,"
+  },
+  {
+   "id": "p16",
+   "texte": "two and a half hours off."
+  },
+  {
+   "id": "p17",
+   "texte": "And it starts again,"
+  },
+  {
+   "id": "p18",
+   "texte": "for hundreds of thousands of years!"
+  },
+  {
+   "id": "p19",
+   "texte": "Search NovaSTEM on Google Play.",
+   "dit": "Search Nova Stem on Google Play."
+  },
+  {
+   "id": "p20",
+   "texte": "So, what's under your feet?"
+  }
+ ]
+}

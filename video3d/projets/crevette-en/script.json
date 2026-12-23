@@ -1,0 +1,69 @@
+{
+ "titre": "The shrimp that has a gun",
+ "version": "v1 du 23/12/2026",
+ "langue": "en",
+ "moteur": "blender (voir ../../virales/README.md)",
+ "sources": [
+  "https://www.whoi.edu/oceanus/feature/snap-chat-eavesdropping-on-snapping-shrimp-communication/",
+  "https://www.nature.com/nature/journal/v413/n6855/full/413477a0.html",
+  "https://ris.utwente.nl/ws/files/6960804/Versluis00how.pdf"
+ ],
+ "consigne_voix": "Read in English, from the first to the last word, the text that follows. You are a passionate short-video creator telling your friends a completely crazy true story: young, warm, captivating American voice, fast and lively pace, full of energy without shouting, with a short silence between sentences. Text: ",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "This shrimp has a gun."
+  },
+  {
+   "id": "p2",
+   "texte": "And its shot is almost as hot as the Sun!"
+  },
+  {
+   "id": "p3",
+   "texte": "It's smaller than your thumb."
+  },
+  {
+   "id": "p4",
+   "texte": "But look at that claw."
+  },
+  {
+   "id": "p5",
+   "texte": "It cocks it... and snap!"
+  },
+  {
+   "id": "p6",
+   "texte": "Water shoots out at 60 miles an hour.",
+   "dit": "Water shoots out at sixty miles an hour."
+  },
+  {
+   "id": "p7",
+   "texte": "So fast that it tears apart: a bubble appears."
+  },
+  {
+   "id": "p8",
+   "texte": "Then the bubble collapses on itself."
+  },
+  {
+   "id": "p9",
+   "texte": "Over 7,000 degrees, a flash, and a bang louder than a gunshot.",
+   "dit": "Over seven thousand degrees, a flash, and a bang louder than a gunshot."
+  },
+  {
+   "id": "p10",
+   "texte": "The prey is knocked out. Without even being touched!"
+  },
+  {
+   "id": "p11",
+   "texte": "During the war, their noise even jammed submarine sonar."
+  },
+  {
+   "id": "p12",
+   "texte": "Search NovaSTEM on Google Play.",
+   "dit": "Search Nova Stem on Google Play."
+  },
+  {
+   "id": "p13",
+   "texte": "So, would you hold it in your hand?"
+  }
+ ]
+}

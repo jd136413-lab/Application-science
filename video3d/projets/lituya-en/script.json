@@ -1,0 +1,73 @@
+{
+ "titre": "The wave taller than the Eiffel Tower",
+ "version": "v1 du 23/12/2026",
+ "langue": "en",
+ "moteur": "blender (voir ../../virales/README.md)",
+ "sources": [
+  "https://pubs.usgs.gov/pp/0354c/report.pdf",
+  "https://earthquake.alaska.edu/60-years-ago-1958-earthquake-and-lituya-bay-megatsunami",
+  "https://science.nasa.gov/earth/earth-observatory/lituya-bays-apocalyptic-wave-147557/"
+ ],
+ "consigne_voix": "Read in English, from the first to the last word, the text that follows. You are a passionate short-video creator telling your friends a completely crazy true story: young, warm, captivating American voice, fast and lively pace, full of energy without shouting, with a short silence between sentences. Text: ",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "This wave climbed higher than the Eiffel Tower."
+  },
+  {
+   "id": "p2",
+   "texte": "And right in front of it was a 7-year-old boy.",
+   "dit": "And right in front of it was a seven year old boy."
+  },
+  {
+   "id": "p3",
+   "texte": "Alaska, 1958.",
+   "dit": "Alaska, nineteen fifty-eight."
+  },
+  {
+   "id": "p4",
+   "texte": "An earthquake rips loose almost 12 pyramids of rock, all at once.",
+   "dit": "An earthquake rips loose almost twelve pyramids of rock, all at once."
+  },
+  {
+   "id": "p5",
+   "texte": "The water slaps the mountain across the bay."
+  },
+  {
+   "id": "p6",
+   "texte": "300 feet, 1,000 feet, 1,720 feet!",
+   "dit": "Three hundred feet, one thousand feet, seventeen hundred and twenty feet!"
+  },
+  {
+   "id": "p7",
+   "texte": "Then it races toward the sea at over 90 miles an hour.",
+   "dit": "Then it races toward the sea at over ninety miles an hour."
+  },
+  {
+   "id": "p8",
+   "texte": "In the bay, a father and his son are at anchor. And the anchor is stuck."
+  },
+  {
+   "id": "p9",
+   "texte": "A 65-foot wall is coming.",
+   "dit": "A sixty-five foot wall is coming."
+  },
+  {
+   "id": "p10",
+   "texte": "The chain snaps... and the boat rides over the top! They make it. Both of them."
+  },
+  {
+   "id": "p11",
+   "texte": "And the scar in the forest can still be seen from space."
+  },
+  {
+   "id": "p12",
+   "texte": "Search NovaSTEM on Google Play.",
+   "dit": "Search Nova Stem on Google Play."
+  },
+  {
+   "id": "p13",
+   "texte": "So, facing that, what would you do?"
+  }
+ ]
+}
