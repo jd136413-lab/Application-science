@@ -126,3 +126,4 @@ après chaque changement important.**
 - 23/12/2026 (17h31) — Maxime choisit 4 sujets pour devenir viral (Lituya, Oklo, Bugorski, crevette-pistolet), animation au niveau supérieur. Nouvelle chaîne 3D gratuite `video3d/virales/` (Blender Cycles, 39 scènes calculées en morceaux sur GitHub, étape `virale`). [skip ci]
 - 23/12/2026 (21h15) — Lituya et crevette envoyées à Maxime. Crevette : musique refaite à sa demande (vrais instruments, bien plus basse) ; même méthode pour Oklo et Bugorski. [skip ci]
 - 23/12/2026 (22h20) — Les 4 vidéos virales FR sont envoyées. Crevette sans musique à la demande de Maxime, musique de Lituya gardée, Oklo et Bugorski proposées avec et sans musique. Rien de programmé, avis attendu ; anglais ensuite. [skip ci]
+- 23/12/2026 (22h50) — Accord de Maxime pour les 4 vidéos virales. Versions anglaises fabriquées (mêmes images, voix et textes anglais), sorties fixées aux 26, 28, 30/01 et 02/02. [skip ci]

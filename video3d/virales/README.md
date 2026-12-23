@@ -41,3 +41,11 @@ Tout est fait en code et tout est gratuit : aucune image, aucun son, aucun modè
 - `orchestre.py` et `<film>_musique.py` jouent une partition avec de vrais instruments (FluidR3, licence MIT ; `apt install fluidsynth
   fluid-soundfont-gm`, `pip install mido`). Refusé pour la crevette, pas utilisé pour l'instant.
 - Contrôle : chercher les images isolées avant l'habillage (l'image 1 de la scène `jet` de la crevette est à remplacer par l'image 0).
+
+## Version anglaise d'un film
+
+1. Texte : `projets/<film>-en/script.json`, **même nombre de phrases** que le français ; viser plus court (l'anglais de Puck est plus lent).
+2. Voix : workflow « banc-voix », projet `<film>-en` → `voix/<film>-en.wav` et `.mots.json`.
+3. `python placer_en.py <film> .` (pose les phrases aux heures du français), puis `python voix.py <film>-en .`
+4. Textes à l'écran : `habillage/en.js` ; les titres dépendent de la position des mots (`EN?…:…` dans `habillage/<film>.js`).
+5. `LG=en python <film>_son….py .`, puis `monter.sh <film>-en . habiller`, `son`, `video`.

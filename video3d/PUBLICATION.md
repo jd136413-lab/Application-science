@@ -71,7 +71,7 @@ chaque nouvelle vidéo, sans que Maxime ait à le rappeler. Ce qui ne change pas
 **Fabriquées mais jamais programmées** (rendus finaux FR et EN sur la branche `rendus-video`) :
 « Le rayon de soleil a 170 000 ans » (`lumiere`) et « Une cuillère qui pèse l'Everest » (`neutrons`).
 
-## Calendrier programmé (vérifié le 23/12/2026 au soir)
+## Calendrier programmé (vérifié le 23/12/2026 à 22 h 50)
 
 Demande de Maxime du 23/12 : 3 vidéos par semaine sur chaque réseau, Buffer dès le 24/12, et TikTok plus fréquent début
 janvier pour que chaque vidéo sorte ensuite le même jour partout. Ce calendrier remplace tous les précédents.
@@ -92,15 +92,26 @@ janvier pour que chaque vidéo sorte ensuite le même jour partout. Ce calendrie
 | mar. 19/01 | ADN jusqu'à Pluton | à passer dans Buffer (secours Metricool : 02/02) | même jour |
 | jeu. 21/01 | Super Lune (date fixe) | Buffer | même jour |
 | sam. 23/01 | Bouchon | à passer dans Buffer (secours Metricool : 23/03) | même jour |
-| mar. 26/01 | Mercure (EN) | Facebook et YouTube, à passer dans Buffer (secours : 04/02) | déjà publiée le 14/12 |
-| jeu. 28/01 | Arbres (EN) | Facebook et YouTube, à passer dans Buffer (secours : 06/02) | — |
+| mar. 26/01 | **Lituya** (virale) | Buffer, en brouillon | même jour |
+| jeu. 28/01 | **Crevette-pistolet** (virale) | Buffer, en brouillon | même jour |
+| sam. 30/01 | **Oklo** (virale) | Buffer, en brouillon | même jour |
+| mar. 02/02 | **Bugorski** (virale) | Buffer, en brouillon | même jour |
+| jeu. 04/02 | Mercure (EN) | Metricool, Facebook et YouTube | déjà publiée le 14/12 |
+| sam. 06/02 | Arbres (EN) | Metricool, Facebook et YouTube | — |
 
-- TikTok ne peut pas reprendre avant le 1er janvier : Metricool est à 20/20 en décembre. Janvier est aussi à 20/20.
-- Buffer est plein (10 en attente par réseau). Les 4 vidéos « à passer dans Buffer » y vont vers le 1er janvier, quand
-  les sorties de décembre ont libéré des places.
+- **Vidéos virales** (accord de Maxime le 23/12 à 22h21, « prends les 2 avec de la musique et publie à la suite ») : les 4 TikTok
+  sont programmés dans Metricool ; les 12 autres publications sont prêtes dans Buffer **en brouillon**, avec leur date, car
+  Buffer est plein. Il suffit de les passer en « programmé » quand une place se libère.
+- **Places à libérer** : le 24/12 au soir, passer périhélie (Instagram, Facebook, YouTube) de Metricool à Buffer, sinon janvier
+  dépasse 20 dans Metricool (23 programmées) ; le 01/01, ADN, bouchon et Lituya ; le 08/01, crevette, Oklo et Bugorski.
+- TikTok ne peut pas reprendre avant le 1er janvier : Metricool est à 20/20 en décembre. Janvier est aussi plein.
+- Buffer est plein (10 en attente par réseau).
 - Les 30 brouillons Metricool (Instagram, Facebook, YouTube) sont les doubles de Buffer : **ne pas les réactiver**.
-- **Fin du stock** : 23/01 pour TikTok et Instagram, 28/01 pour Facebook et YouTube. Ensuite, 3 nouvelles vidéos validées
+- **Fin du stock** : 02/02 pour TikTok et Instagram, 06/02 pour Facebook et YouTube. Ensuite, 3 nouvelles vidéos validées
   par semaine.
+- **Adresse publique d'une vidéo** depuis une session : la pousser dans `video3d/publier/` de la branche de travail (8 Mbit/s,
+  30 à 40 Mo), donner l'adresse raw.githubusercontent.com à Buffer et Metricool (ils en gardent une copie), puis la retirer.
+  L'envoi direct vers uploads.buffer.com est bloqué dans les sessions.
 
 ## Points à vérifier avec Maxime
 
