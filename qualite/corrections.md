@@ -438,3 +438,16 @@ refusé à la tâche ce soir (voir propositions).
 | Limite « nombre de personnes non précisé » fausse (21/12 soir) | — | 2e passage : 0 cas (+) |
 | Carte À venir créée en double (21/12 matin) | — | 3e passage : aucune (+) |
 | Badge « En vente » pour de la recherche (20/12 soir) | — | 4e passage : 2 badges justes (+, mesure terminée) |
+
+## 23/12/2026 · matin (suivi automatique)
+
+| Défaut visé | Correction | Effet mesuré |
+|---|---|---|
+| Erreurs et passages flous des 4 fiches et des cartes Artemis III, LOXSAT, Ariane 6 et Vega-C (cristaux du temps : « parue en 2024 » faux ; Alzheimer : groupe placebo nié, délai compté depuis la mauvaise injection ; solaire : deux méthodes confondues, sigles, chimie, prix non converti ; hydrogène : chapô trop affirmatif ; Artemis III : « vers la Lune » faux ; Ariane 6 : report à janvier) | 48 corrections via `corrections_texte.json`, appliquées par `corriger-cartes` (run 51282640465) | appliqué (48/48, aucune introuvable) |
+| Fiche neuve datée d'une ancienne année : l'alerte « étude ancienne » lisait la date d'une autre étude citée par la source (« In a separate study published in 2024 ») | `fiche_blocs.py` (`etude_ancienne`, nouvelle expression `AUTRE_ETUDE`) : une date précédée dans la même phrase de « separate », « previous », « earlier », « since », « années »… ne compte plus. Essai sur les 109 textes sources gardés : 3 fausses alertes de moins, les vrais cas anciens (dont la Lune du 22/12) toujours vus. Gratuit, aucune ligne de consigne. Branche verif/, vérification verte, fusion squash. | à mesurer sur les 4 prochains passages |
+| Heure exacte impossible à effacer après un report sans date (Ariane 6 : l'appli aurait gardé « 23 décembre, 1 h 36 ») | `corriger_cartes.py` (`CHAMPS_REPARABLES`) : `event_utc` et `event_time` ajoutés aux champs réparables. Gratuit. Même branche. | utilisé ce matin sur la carte Ariane 6 (+) |
+| Référence de revue ScienceDaily (22/12 soir) | — | 1er passage : aucun cas, pas mesurable (=) |
+| Carte À venir retirée à tort (22/12 matin) | — | 2e passage : aucune (+) |
+| « Nuit du X au Y » après un report (22/12 matin) | — | le report d'Ariane 6 n'a pas été vu par l'agent, pas mesurable (=) |
+| Limite « nombre de personnes non précisé » fausse (21/12 soir) | — | 3e passage : 0 cas (+) |
+| Carte À venir créée en double (21/12 matin) | — | 4e passage : aucune (+, mesure terminée) |
