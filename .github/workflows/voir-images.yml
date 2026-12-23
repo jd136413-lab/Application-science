@@ -142,6 +142,10 @@ jobs:
       - name: Garder l'ancienne version, puis publier
         if: ${{ contains(github.ref_name, 'publier') }}
         run: |
-          tar cf cartes-avant-verification-images.tar -C entree .
-          gh release upload cartes cartes-avant-verification-images.tar --clobber
+          # la copie d'avant le robot n'est faite qu'une fois : les publications suivantes ne doivent pas l'écraser
+          gh release view cartes --json assets -q '.assets[].name' > noms.txt
+          if ! grep -qx cartes-avant-verification-images.tar noms.txt; then
+            tar cf cartes-avant-verification-images.tar -C entree .
+            gh release upload cartes cartes-avant-verification-images.tar
+          fi
           bash .github/scripts/publier_cartes.sh publie/cartes cartes publie/stats.md
