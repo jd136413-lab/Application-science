@@ -1127,6 +1127,17 @@ def _meta(page: str, *noms: str) -> str:
 TEXTE_REDACTION = 10000   # 25/11 (choix de Maxime) : la rédaction lit 10 000 caractères de l'article (le tri garde 6 000)
 
 
+# 23/12 soir (suivi qualité) : les commentaires des lecteurs, sous l'article, ne sont pas une source (lasers chinois :
+# la fiche citait « un commentaire de l'article », celui d'un lecteur de Clubic).
+DEBUT_COMMENTAIRES = re.compile(r"\b(?:Commentaires?|Comments?)\s*\(\d+\)")
+
+
+def sans_commentaires(texte: str) -> str:
+    """Coupe le texte au titre « Commentaires (2) », seulement dans sa seconde moitié (sinon c'est un lien de menu)."""
+    m = DEBUT_COMMENTAIRES.search(texte, len(texte) // 2)
+    return texte[:m.start()].rstrip() if m else texte
+
+
 def lire_page(art: dict, n: int = 6000, page: str | None = None) -> None:
     """Qualité des résumés (02/11) : on lit l'article lui-même (chapeau et paragraphes,
     6 000 caractères au plus) au lieu du seul extrait du flux, pour que Claude ait les
@@ -1183,7 +1194,7 @@ def lire_page(art: dict, n: int = 6000, page: str | None = None) -> None:
             art["lecture"] = "trafilatura"
     except Exception:
         pass
-    long_ = texte
+    long_ = sans_commentaires(texte)
     texte = nettoyer_texte(long_, n_court)
     if len(texte) > len(art.get("text", "")):
         art["text"] = texte
