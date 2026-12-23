@@ -114,6 +114,23 @@ void main() {
     }
   });
 
+  testWidgets('« Mes cartes » : tout est visible sans glisser, petits et grands téléphones, tablette', (t) async {
+    for (final l in ['fr', 'de', 'ru', 'ar', 'hi', 'ja']) {
+      etat.changerLangue(l);
+      for (final (taille, texte) in [(const Size(360, 580), 1.0), (const Size(360, 580), 1.6), (const Size(412, 855), 1.0), (const Size(412, 855), 1.6), (const Size(800, 1220), 1.0)]) {
+        _preparer();
+        await _montrer(t, const EcranCollection(), texte: texte);
+        t.view.physicalSize = taille * 2;
+        await t.pump(const Duration(milliseconds: 100));
+        expect(t.takeException(), isNull, reason: '$l $taille ×$texte');
+        final pouvantGlisser = t.stateList<ScrollableState>(find.byType(Scrollable)).where((s) => s.position.maxScrollExtent > .5 || s.position.physics is! NeverScrollableScrollPhysics);
+        expect(pouvantGlisser, isEmpty, reason: '$l $taille ×$texte : rien ne défile');
+        final bas = t.getRect(find.text(tr('Les 118 éléments'))).bottom;
+        expect(bas, lessThan(taille.height), reason: '$l $taille : la dernière catégorie est visible');
+      }
+    }
+  });
+
   testWidgets('textes agrandis dans les réglages du téléphone : rien ne casse', (t) async {
     for (final l in ['fr', 'de', 'ru', 'ar']) {
       etat.changerLangue(l);

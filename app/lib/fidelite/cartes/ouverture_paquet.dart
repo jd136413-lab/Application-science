@@ -29,6 +29,7 @@ import '../../langues.dart';
 import '../../reglages.dart';
 import '../../widgets.dart';
 import 'avalanche.dart';
+import 'chargement_cartes.dart';
 import 'collection.dart';
 import 'ecrans_cartes.dart' show couleurRarete, infoAlbum, irise, nomRarete;
 import 'etincelles.dart';
@@ -115,7 +116,10 @@ class OuverturePaquet extends StatefulWidget {
 
   /// Au bilan, toucher la grande carte ouvre sa fiche.
   final void Function(CarteCollection)? onFiche;
-  const OuverturePaquet({super.key, required this.cartes, required this.nouvelles, required this.boutons, required this.onFermer, this.suivantes = const [], this.album, this.lot, this.onFiche});
+
+  /// L'écran d'attente déjà affiché pendant le tirage : il continue ici sans repartir de zéro.
+  final GlobalKey? chargement;
+  const OuverturePaquet({super.key, this.chargement, required this.cartes, required this.nouvelles, required this.boutons, required this.onFermer, this.suivantes = const [], this.album, this.lot, this.onFiche});
 
   @override
   State<OuverturePaquet> createState() => _OuverturePaquetState();
@@ -346,6 +350,7 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
 
   void _repeter() {
     if (_chauffe == 0 || ++_chauffe <= _nbChauffes + 2) return;
+    if (_t.value < 1.2 && !_calme) return; // le temps que le logo se compose : pas d'écran qui ne fait que clignoter
     if (_pochette == null || _calme) {
       _versPile(); // appareil qui ne sait pas dessiner la pochette : les cartes directement
       return;
@@ -931,17 +936,20 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
       _ => ('', null, _basScene),
     };
     return [
-      if (_phase == _Phase.prepare)
-        Positioned(
-          left: 16,
-          right: 16,
-          top: _centrePochette.dy - 40,
-          child: Column(children: [
-            const SizedBox(width: 32, height: 32, child: CircularProgressIndicator(strokeWidth: 3, color: Colors.white54)),
-            const SizedBox(height: 14),
-            ligne('${tr('Tes cartes arrivent…')} \u2066${_avalanche == null ? _acteurs.where((a) => a.complete || a.sansImage).length : math.min(_mosaiquePretes, _avalanche!.n)} / ${_avalanche?.n ?? _acteurs.length}\u2069', 15, Colors.white70, FontWeight.w600, policeTexte),
-          ]),
+      Positioned.fill(
+        child: IgnorePointer(
+          child: AnimatedSwitcher(
+            duration: Duration.zero,
+            reverseDuration: const Duration(milliseconds: 420),
+            child: _phase != _Phase.prepare
+                ? const SizedBox.shrink()
+                : ChargementCartes(
+                    key: widget.chargement,
+                    pretes: _avalanche == null ? _acteurs.where((a) => a.complete || a.sansImage).length : math.min(_mosaiquePretes, _avalanche!.n),
+                    total: _avalanche?.n ?? _acteurs.length),
+          ),
         ),
+      ),
       if (_phase == _Phase.avalanche) ..._comptes(ligne),
       if (_poussiereRendue case final n when n > 0)
         Positioned(

@@ -495,49 +495,51 @@ class _Salle extends StatelessWidget {
   }
 }
 
-/// En bas : ce que le musée rapporte, la réserve qui se remplit en un jour, et « Récolter ».
+/// En bas : ce que le musée rapporte, la réserve qui se remplit en un jour, et « Récolter ». Tout est centré, l'un sous
+/// l'autre, avec un bouton sur toute la largeur, sous le pouce (Maxime, 23/12).
 class _Caisse extends StatelessWidget {
   final VoidCallback onRecolter;
   const _Caisse({required this.onRecolter});
 
   @override
   Widget build(BuildContext context) {
-    final p = palette(context);
+    final p = palette(context), court = _court(context);
     final col = cartes.col;
     final avant = col.museeAvantPlein, plein = avant == Duration.zero;
     return Container(
       color: p.carte,
-      padding: _court(context) ? const EdgeInsets.fromLTRB(16, 7, 16, 8) : const EdgeInsets.fromLTRB(16, 12, 16, 14),
-      child: Row(children: [
-        Expanded(
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-            FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Text.rich(TextSpan(children: [
-                TextSpan(text: '+${nombre(col.museeParJour.round())} ', style: police(policeTitres, taille: 22, graisse: FontWeight.w800, couleur: p.texte)),
-                TextSpan(text: tr('par jour'), style: police(policeTexte, taille: 13.5, graisse: FontWeight.w700, couleur: p.texteDiscret)),
-              ])),
+      alignment: Alignment.center,
+      padding: court ? const EdgeInsets.fromLTRB(16, 6, 16, 8) : const EdgeInsets.fromLTRB(20, 11, 20, 14),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 460),
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text.rich(
+              TextSpan(children: [
+                TextSpan(text: '+${nombre(col.museeParJour.round())} ', style: police(policeTitres, taille: court ? 19 : 23, graisse: FontWeight.w800, couleur: p.texte)),
+                TextSpan(text: tr('par jour'), style: police(policeTexte, taille: 14, graisse: FontWeight.w700, couleur: p.texte)),
+                TextSpan(text: '   ·   ', style: police(policeTexte, taille: 14, couleur: p.texteDiscret)),
+                TextSpan(
+                    text: avant == null
+                        ? tr('Expose une carte pour commencer')
+                        : plein
+                            ? tr('Réserve pleine')
+                            : trv('Pleine dans {temps}', {'temps': dureeCourte(avant + const Duration(seconds: 59))}),
+                    style: police(policeTexte, taille: 14, graisse: plein ? FontWeight.w800 : FontWeight.w500, couleur: plein ? _violetTexte(context) : p.texteDiscret)),
+              ]),
+              maxLines: 1,
             ),
-            const SizedBox(height: 4),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(5),
-              child: LinearProgressIndicator(value: col.museeRemplie, minHeight: 7, color: _violet, backgroundColor: p.pastille),
-            ),
-            const SizedBox(height: 4),
-            Text(
-                avant == null
-                    ? tr('Expose une carte pour commencer')
-                    : plein
-                        ? tr('Réserve pleine')
-                        : trv('Pleine dans {temps}', {'temps': dureeCourte(avant + const Duration(seconds: 59))}),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: police(policeTexte, taille: 12.5, graisse: plein ? FontWeight.w800 : FontWeight.w500, couleur: plein ? _violetTexte(context) : p.texteDiscret)),
-          ]),
-        ),
-        const SizedBox(width: 14),
-        Flexible(child: BoutonRecolter(onTap: onRecolter)),
-      ]),
+          ),
+          SizedBox(height: court ? 5 : 8),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(5),
+            child: LinearProgressIndicator(value: col.museeRemplie, minHeight: court ? 6 : 8, color: _violet, backgroundColor: p.pastille),
+          ),
+          SizedBox(height: court ? 7 : 11),
+          SizedBox(width: double.infinity, child: BoutonRecolter(onTap: onRecolter, hauteur: court ? 42 : 52)),
+        ]),
+      ),
     );
   }
 }

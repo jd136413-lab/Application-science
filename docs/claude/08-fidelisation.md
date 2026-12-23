@@ -699,7 +699,7 @@ l'unité un peu plus chère qu'en gros, Supernova achetables mais très chères,
 
 - Collection : bascule « Mes cartes | Mon musée ». 6 salles de 4 tableaux, 3 emplacements offerts, une seule récolte, rien ne
   défile, pub fixe en bas. Ligne « Mon musée » dans Jouer (récolte directe), cachée tant qu'il n'y a aucune carte.
-- Poussière par jour, de Commune à Supernova : 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12. Salle de 4 cartes de la même catégorie : +20 %.
+- Poussière par jour, de Commune à Supernova : 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 20. Salle de 4 cartes de la même catégorie : +20 %.
 - Prix du 4e au 24e emplacement : 20, 40, 80, 130, 190, 270, 380, 540, 760, 1 050, 1 450, 2 000, 2 800, 3 900, 5 400, 7 500,
   10 000, 13 500, 18 000, 24 000, 32 000 (124 010 en tout).
 - Doubles, de Commune à Supernova : 1, 2, 3, 5, 10, 20, 40, 80, 150, 300, 600. Rendus dès l'ouverture, écrits sous la carte et
@@ -716,3 +716,20 @@ l'unité un peu plus chère qu'en gros, Supernova achetables mais très chères,
   l'animation habituelle, et enfin tout le lot. Toutes les faces sont UNE image préparée au chargement (fluidité).
 - Tout se paie seulement avec la poussière gagnée en jouant : aucun argent réel.
 
+## Huit retouches du 23/12 (1h39, demandes de Maxime) : codées [skip ci], attendent « compile »
+
+- **Mes cartes** tient sur un écran, sans glisser : total, pochettes, « Acheter des cartes » et « Toutes les cartes » côte à côte,
+  6 catégories qui prennent la hauteur restante, pub fixe en bas (comme dans le musée). La phrase sur Wikipédia est passée dans
+  « Les probabilités ».
+- **Supernova** : 0,02 % par carte (1 pochette sur 1 000), 20 poussières par jour au musée.
+- **Bas du musée** : gains et durée centrés sur une ligne, réserve dessous, bouton « Récolter » sur toute la largeur.
+- **Ce jour-là** : la date n'est plus écrite en grand au-dessus ; elle est en jaune dans la question (`dateDansQuestion`).
+- **Questions propres à chaque personne** : un nombre tiré au hasard (`graine`, gardé dans `jeux_resultats`) donne son ordre ;
+  `prochaineQuestion` prend parmi les questions les moins vues. On n'avance que quand on joue : une fois par semaine = 7 fois plus
+  long. « Ce jour-là » n'est donc plus l'anniversaire du jour, mais une date de l'histoire des sciences (732 questions).
+  Le Juste Chiffre a 200 questions. Mots en vrac fonctionnait déjà ainsi. Le partage du score contient la question.
+- **Cartes** : plus de texte « A travaillé ici : … », « Espèce proche : … » sur la carte ; il reste en bas de la fiche et sous
+  la photo en grand (la photo n'est pas celle du sujet, il faut le dire quelque part).
+- **Écran de chargement** (`chargement_cartes.dart`) : logo NovaSTEM, 5 cartes en orbite qui s'allument quand elles sont prêtes.
+  Affiché 1,2 s au moins, pour ne pas clignoter.
+- **En bref** et « À savoir » : titre au centre, première phrase en grand, paragraphes courts justifiés (`CadreEnBref`).

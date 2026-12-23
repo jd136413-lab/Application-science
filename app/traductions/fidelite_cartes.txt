@@ -1619,27 +1619,6 @@ ko 카드 100만 장: 발견, 과학자, 생물, 하늘, 물질 그리고 118개
 id 1.000.000 kartu: penemuan, ilmuwan, makhluk hidup, langit, materi, dan 118 unsur
 vi 1.000.000 thẻ: khám phá, nhà khoa học, sinh vật, bầu trời, vật chất và 118 nguyên tố
 
-@ Catégories
-en Categories
-es Categorías
-pt Categorias
-de Kategorien
-it Categorie
-nl Categorieën
-pl Kategorie
-ru Категории
-uk Категорії
-tr Kategoriler
-ar الفئات
-hi श्रेणियाँ
-bn বিভাগ
-ur زمرے
-zh 类别
-ja カテゴリー
-ko 카테고리
-id Kategori
-vi Danh mục
-
 @ Chaque élément est une carte Supernova, la plus rare de toutes.
 en Each element is a Supernova card, the rarest of all.
 es Cada elemento es una carta Supernova, la más rara de todas.

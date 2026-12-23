@@ -2,10 +2,12 @@
 //
 // Deux jeux, au même endroit (écran « Le jeu du jour », ouvert par la manette de l'en-tête de l'accueil) :
 //  - « Le Juste Chiffre » : une question d'estimation par jour (style « make an educated guess »),
-//    la même pour tout le monde. On répond avec une réglette élargie (on peut viser bien plus petit
+//    choisie pour chaque personne (voir plus bas). On répond avec une réglette élargie (on peut viser bien plus petit
 //    ou bien plus grand que la réponse) ; des points sur 100 selon l'écart.
-//  - « Ce jour-là » : un quiz à 4 choix sur un anniversaire de la science (la date du jour).
+//  - « Ce jour-là » : un quiz à 4 choix sur une date de l'histoire des sciences.
 // Une seule question par jour et par jeu (demande de Maxime du 20/12 : plus d'entraînement ni de bonus).
+// Chaque personne a son propre ordre, et n'avance que quand elle joue (Maxime, 23/12) : qui joue une fois par
+// semaine met 7 fois plus de temps à voir toutes les questions. Avant : la même question pour tous, selon la date.
 //
 // Tout est sur le téléphone : questions dans app/assets/jeux/*.json, résultats dans
 // shared_preferences. Rien n'est envoyé, rien n'est payé.
@@ -303,14 +305,18 @@ class QuestionQuiz {
   final String famille;
   final Map<String, TexteQuiz> textes;
   final String? source;
-  const QuestionQuiz({required this.id, this.annee, this.famille = 'other', required this.textes, this.source});
+
+  /// La date de l'événement (mois 1 à 12, jour), d'après sa place dans le fichier.
+  final int? mois, jour;
+  const QuestionQuiz({required this.id, this.annee, this.famille = 'other', required this.textes, this.source, this.mois, this.jour});
 
   TexteQuiz texte(String langue) => textes[langue == 'fr' ? 'fr' : 'en'] ?? textes.values.first;
 
-  static QuestionQuiz? lire(Object? brut) {
+  static QuestionQuiz? lire(Object? brut, {String date = ''}) {
     try {
       final j = brut as Map<String, dynamic>;
       final textes = <String, TexteQuiz>{};
+      final d = date.split('-');
       for (final l in const ['fr', 'en']) {
         final t = j[l];
         if (t is! Map) continue;
@@ -326,6 +332,8 @@ class QuestionQuiz {
         famille: '${j['famille'] ?? 'other'}',
         textes: textes,
         source: j['source'] as String?,
+        mois: d.length == 2 ? int.tryParse(d[0]) : null,
+        jour: d.length == 2 ? int.tryParse(d[1]) : null,
       );
     } catch (_) {
       return null;
@@ -339,8 +347,11 @@ class QuestionQuiz {
 /// l'écran affiche alors un message gentil, rien ne plante.
 class DonneesJeux {
   final List<QuestionChiffre> chiffres;
-  final Map<String, List<QuestionQuiz>> jours; // "12-19" -> questions (a, puis b : une par an)
+  final Map<String, List<QuestionQuiz>> jours; // "12-19" -> questions
   DonneesJeux(this.chiffres, this.jours);
+
+  /// Toutes les questions « Ce jour-là », toutes dates confondues.
+  late final List<QuestionQuiz> quiz = [for (final l in jours.values) ...l];
 
   static const fichierChiffres = 'assets/jeux/juste_chiffre.json';
   static const fichiersQuiz = ['assets/jeux/ce_jour_la_1.json', 'assets/jeux/ce_jour_la_2.json'];
@@ -362,7 +373,7 @@ class DonneesJeux {
       try {
         final j = jsonDecode(await lire(f)) as Map<String, dynamic>;
         for (final e in (j['jours'] as Map<String, dynamic>? ?? const {}).entries) {
-          final l = [for (final q in e.value as List) QuestionQuiz.lire(q)].whereType<QuestionQuiz>().toList();
+          final l = [for (final q in e.value as List) QuestionQuiz.lire(q, date: e.key)].whereType<QuestionQuiz>().toList();
           if (l.isNotEmpty) (jours[e.key] ??= []).addAll(l);
         }
       } catch (_) {}
@@ -372,51 +383,30 @@ class DonneesJeux {
     }
     return DonneesJeux(chiffres, jours);
   }
+}
 
-  // ---------------------------------------------- la question du jour (la même pour tous)
-
-  /// Premier jour du jeu : le défi n° 1.
-  static final DateTime debut = DateTime.utc(2026, 12, 19);
-
-  /// Numéro du jour depuis [debut] (0 le premier jour), d'après la date du téléphone.
-  static int numeroJour(DateTime d) => DateTime.utc(d.year, d.month, d.day).difference(debut).inDays;
-
-  final Map<int, List<QuestionChiffre>> _ordres = {};
-
-  /// Ordre des questions pendant le tour n° [tour] : mélangé, mais le même sur tous les
-  /// téléphones (graine fixe, calcul identique sur Android et sur le web).
-  List<QuestionChiffre> ordreDuTour(int tour) => _ordres.putIfAbsent(tour, () {
-        final l = List.of(chiffres);
-        final cles = {for (final q in l) q.id: melanger(hacher('${q.id}#$tour'))};
-        l.sort((a, b) {
-          final c = cles[a.id]!.compareTo(cles[b.id]!);
-          return c != 0 ? c : a.id.compareTo(b.id);
-        });
-        return l;
-      });
-
-  /// Question du jour n° [j] : on fait le tour de toutes les questions (une par jour, sans
-  /// répétition), puis un nouveau tour recommence dans un autre ordre.
-  QuestionChiffre? chiffreDuNumero(int j) {
-    final n = chiffres.length;
-    if (n == 0) return null;
-    final tour = (j / n).floor();
-    return ordreDuTour(tour)[j - tour * n];
+/// La prochaine question d'une personne : parmi celles qu'elle a le moins vues (jamais vues d'abord), la première dans
+/// son ordre à elle, tiré de sa [graine]. Tant qu'elle ne joue pas ([deja] ne change pas), c'est toujours la même. Toutes les
+/// questions passent avant qu'une seule revienne ; elles reviennent alors dans un autre ordre.
+T? prochaineQuestion<T>(List<T> toutes, String Function(T) id, Iterable<String> deja, int graine) {
+  if (toutes.isEmpty) return null;
+  final vues = <String, int>{};
+  for (final x in deja) {
+    vues[x] = (vues[x] ?? 0) + 1;
   }
-
-  QuestionChiffre? chiffreDuJour(DateTime d) => chiffreDuNumero(numeroJour(d));
-
-  /// Clé du quiz « Ce jour-là » : "12-19".
-  static String cleQuiz(DateTime d) => '${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
-
-  /// LA question « Ce jour-là » du jour (null s'il n'y en a pas pour cette date). Quand le fichier en
-  /// propose deux pour une date (a, b), on prend l'une une année, l'autre l'année suivante : une seule
-  /// question par jour (demande de Maxime du 20/12).
-  QuestionQuiz? quizDuJour(DateTime d) {
-    final l = jours[cleQuiz(d)];
-    if (l == null || l.isEmpty) return null;
-    return l[d.year % l.length];
+  final moins = toutes.map((q) => vues[id(q)] ?? 0).reduce(math.min);
+  T? choix;
+  int? cle;
+  for (final q in toutes) {
+    final i = id(q);
+    if ((vues[i] ?? 0) != moins || (toutes.length > 1 && deja.isNotEmpty && i == deja.last)) continue;
+    final k = melanger(hacher('$i#$graine#$moins'));
+    if (cle == null || k < cle || (k == cle && i.compareTo(id(choix as T)) < 0)) {
+      choix = q;
+      cle = k;
+    }
   }
+  return choix ?? toutes.first;
 }
 
 /// Hachage FNV-1a sur 32 bits, écrit pour donner le même résultat sur Android et sur le web
@@ -613,6 +603,12 @@ class MemoireJeux extends ChangeNotifier {
   final Map<String, ReponseQuiz> quiz = {};
 
   DonneesJeux? donnees;
+
+  /// L'ordre des questions de cette personne : un nombre tiré au hasard une fois, gardé sur le téléphone.
+  int graine = 0;
+
+  /// Vieilles parties du Juste Chiffre effacées de la mémoire (pour que le numéro du défi continue).
+  int _oubliees = 0;
   bool _charge = false;
   bool get charge => _charge;
   Future<void>? _enCours;
@@ -640,9 +636,15 @@ class MemoireJeux extends ChangeNotifier {
           final x = ReponseQuiz.depuis(e.value);
           if (x != null) quiz[e.key] = x;
         }
+        graine = (j['graine'] as num?)?.toInt() ?? 0;
+        _oubliees = (j['oubliees'] as num?)?.toInt() ?? 0;
       }
     } catch (_) {
       // Mémoire illisible : on repart de zéro plutôt que de bloquer.
+    }
+    if (graine == 0) {
+      graine = 1 + math.Random().nextInt(1 << 30);
+      await _sauver(); // tout de suite : la question ne doit pas changer à la prochaine ouverture
     }
     _charge = true;
     notifyListeners();
@@ -657,7 +659,9 @@ class MemoireJeux extends ChangeNotifier {
       }
     }
 
+    final avant = chiffre.length;
     tronquer(chiffre);
+    _oubliees += avant - chiffre.length;
     tronquer(quiz);
     try {
       final p = await SharedPreferences.getInstance();
@@ -666,17 +670,38 @@ class MemoireJeux extends ChangeNotifier {
           jsonEncode({
             'chiffre': {for (final e in chiffre.entries) e.key: e.value.versJson()},
             'quiz': {for (final e in quiz.entries) e.key: e.value.versJson()},
+            'graine': graine,
+            'oubliees': _oubliees,
           }));
     } catch (_) {}
   }
 
   // ---------------------------------------------- Juste Chiffre
 
-  QuestionChiffre? get chiffreDuJour => donnees?.chiffreDuJour(maintenant());
+  (Object?, int, String, int)? _cleChiffre, _cleQuiz;
+  QuestionChiffre? _chiffreSuivant;
+  QuestionQuiz? _quizSuivant;
+
+  /// La question à jouer aujourd'hui : celle déjà jouée ce jour, sinon la prochaine de cette personne.
+  QuestionChiffre? get chiffreDuJour {
+    final toutes = donnees?.chiffres ?? const <QuestionChiffre>[], faite = partieDuJour?.id;
+    if (faite != null) {
+      for (final q in toutes) {
+        if (q.id == faite) return q;
+      }
+    }
+    final cle = (donnees, chiffre.length, chiffre.isEmpty ? '' : chiffre.values.last.id, graine);
+    if (cle != _cleChiffre) {
+      _cleChiffre = cle;
+      _chiffreSuivant = prochaineQuestion(toutes, (q) => q.id, chiffre.values.map((x) => x.id), graine);
+    }
+    return _chiffreSuivant;
+  }
+
   PartieChiffre? get partieDuJour => chiffre[aujourdhui];
 
-  /// Numéro du défi (n° 1 le 19/12/2026).
-  int get numeroDefi => DonneesJeux.numeroJour(maintenant()) + 1;
+  /// Numéro du défi de cette personne : 1 pour sa première partie.
+  int get numeroDefi => _oubliees + chiffre.length + (partieDuJour == null ? 1 : 0);
 
   /// Joue la question du jour (une seule fois par jour). Renvoie les points.
   int jouerChiffre(QuestionChiffre q, double proposition) {
@@ -708,7 +733,21 @@ class MemoireJeux extends ChangeNotifier {
 
   // ---------------------------------------------- Ce jour-là
 
-  QuestionQuiz? get quizDuJour => donnees?.quizDuJour(maintenant());
+  QuestionQuiz? get quizDuJour {
+    final toutes = donnees?.quiz ?? const <QuestionQuiz>[], faite = reponseDuJour?.id;
+    if (faite != null) {
+      for (final q in toutes) {
+        if (q.id == faite) return q;
+      }
+    }
+    final cle = (donnees, quiz.length, quiz.isEmpty ? '' : quiz.values.last.id, graine);
+    if (cle != _cleQuiz) {
+      _cleQuiz = cle;
+      _quizSuivant = prochaineQuestion(toutes, (q) => q.id, quiz.values.map((x) => x.id), graine);
+    }
+    return _quizSuivant;
+  }
+
   ReponseQuiz? get reponseDuJour => quiz[aujourdhui];
 
   /// Répond au quiz du jour. Une seule réponse par jour.
@@ -748,6 +787,7 @@ class MemoireJeux extends ChangeNotifier {
     chiffre.clear();
     quiz.clear();
     _enCours = null;
+    graine = _oubliees = 0;
     donnees = null;
     _charge = false;
   }
