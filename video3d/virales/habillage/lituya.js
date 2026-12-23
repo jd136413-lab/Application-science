@@ -8,7 +8,7 @@ export async function dessine(t,F){
  marque(t,li(t,5.6,5.9)*(1-li(t,app-.1,app))) ;
  if(s=='accroche'){
   EN?titre(t,-.3,2.86,mots(0,0,3),mots(0,3,6),'EIFFEL TOWER',M[0].mots[6][1],{y:1312}):titre(t,-.3,2.86,mots(0,0,4),mots(0,4,7),'LA TOUR EIFFEL',M[0].mots[7][1],{y:1312});
-  const e=M[1].mots,te=e[EN?8:6][1];titre(t,3.0,5.46,e.slice(0,EN?4:3),EN?e.slice(4,7):e.slice(3,6),EN?'A 7-YEAR-OLD BOY':'UN ENFANT DE 7 ANS',te,{y:470,v:0,T:128,k:'#FFE14D',hc:'#FF7A2A'});
+  const e=M[1].mots,te=e[EN?4:6][1];titre(t,3.0,5.46,e.slice(0,3),EN?null:e.slice(3,6),EN?'A 7-YEAR-OLD BOY':'UN ENFANT DE 7 ANS',te,{y:470,v:0,T:128,k:'#FFE14D',hc:'#FF7A2A'});
   const p=ancre(s,'fils',d),a=li(t,te,te+.4);if(p&&a>0)cercle(p[0],p[1],mix(46,104,ios(li(d,3.4,4.9))),a,{k:'#FFE14D',a:1-li(t,5.3,5.45)});
  }
  if(s=='seisme'){
@@ -39,7 +39,7 @@ export async function dessine(t,F){
  if(s=='calme'){const v=reb(li(t,30.3,30.55));if(v>0){halo(520,560,560,'#FFC93F',.35*v);txt('SAUVÉS',520,600,220,{k:OR,ech:(.6+.4*v),a:li(v,0,.4),b:.07});}}
  if(s=='espace'&&t<app){const p=ancre(s,'cicatrice',d);const v=li(d,.35,.85);if(p)note([p[0],p[1]],[470,430],'Forêt arrachée en 1958',56,{a:1-li(t,app-.2,app-.05),p2:v,f:OR,k:OR});if(d>1.9)pastille('visible par satellite',500,530,44,{ech:reb(li(d,1.95,2.2))*(1-li(t,app-.2,app-.05))});}
  if(t>=app&&s=='espace')H.recherche(t-app);
- if(s=='boucle'){const m=M.at(-1).mots;EN?titre(t,H.debut('boucle')+.02,99,m.slice(0,3),null,'WHAT WOULD YOU DO?',m[3][1],{y:1340}):titre(t,H.debut('boucle')+.02,99,m.slice(0,2),m.slice(2,5),'TU FAIS QUOI ?',m[5][1]);}
+ if(s=='boucle'){const m=M.at(-1).mots;EN?titre(t,H.debut('boucle')+.02,99,m.slice(0,1),null,'WHAT WOULD YOU DO?',m[1][1],{y:1340}):titre(t,H.debut('boucle')+.02,99,m.slice(0,2),m.slice(2,5),'TU FAIS QUOI ?',m[5][1]);}
  if(!['accroche','boucle','gifle'].includes(s))soustitres(t,s=='espace'&&t>=app?1330:1500);
  if(s=='gifle')soustitres(t,1540);
  // fondu de lumière aux coupes fortes
