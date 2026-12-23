@@ -1,5 +1,5 @@
-// Les sons de l'ouverture des pochettes (23/12/2026, demande de Maxime) : la déchirure, puis une harpe et un petit orchestre
-// selon la rareté. Aucun bruit de carte (retournement, rangement) : Maxime ne veut que la musique. Fabriqués par app/sons/fabriquer_sons.py (gratuits, libres de droits). On peut les couper avec le haut-parleur en haut de l'écran d'ouverture ; le choix est gardé.
+// Les sons de l'ouverture des pochettes (23/12/2026, demande de Maxime) : un chœur qui se lève sous le doigt, puis une harpe
+// et un petit orchestre selon la rareté. Aucun bruit de carte (retournement, rangement) : Maxime ne veut que la musique. Fabriqués par app/sons/fabriquer_sons.py (gratuits, libres de droits). On peut les couper avec le haut-parleur en haut de l'écran d'ouverture ; le choix est gardé.
 //
 // Ils sont lus avec le volume « jeux et musique » du téléphone, sans jamais arrêter la musique que la personne écoute.
 // Un souci de son (appareil, navigateur) ne doit jamais gêner l'ouverture : toutes les erreurs sont ignorées.
@@ -20,13 +20,13 @@ class Sons {
   /// Le choix de la personne.
   final ValueNotifier<bool> actif = ValueNotifier(true);
 
-  /// Morceaux de déchirure différents : jamais deux fois le même de suite, sinon l'oreille entend une machine.
-  static const crans = 6;
+  /// Morceaux de l'ouverture, du début à la fin de la coupure.
+  static const crans = 11;
 
   /// Combien de fois un même son peut se chevaucher.
   static final Map<String, int> _nombre = {
     'ouvre': 1, 'poussiere': 2, //
-    for (var k = 0; k < crans; k++) 'cran_$k': 2,
+    for (var k = 0; k < crans; k++) 'cran_$k': 1,
     for (var r = 3; r <= 10; r++) 'montee_$r': 1,
     for (var r = 0; r <= 10; r++) 'revele_$r': r < 5 ? 2 : 1,
   };

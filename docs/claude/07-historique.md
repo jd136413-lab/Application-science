@@ -118,4 +118,4 @@ après chaque changement important.**
 - 23/12/2026 (2h) — « Compile » : les 8 retouches passent dans l'appli (version 1.0.94, test interne Google Play) et sur le site.
 - 23/12/2026 (3h) — « Compile » : jeu « Mots en vrac » supprimé, onglet Jouer sur une page avec la pub fixe en bas, pubs en « Erreur d'affichage » réparées (version 1.0.95, test interne Google Play, et site).
 - 23/12/2026 (12h) — Sons à l'ouverture des pochettes (faits maison) et alerte « Me prévenir quand tout est prêt ». Attend « compile ». [skip ci]
-- 23/12/2026 (12h30) — Sons refaits, choix de Maxime : seulement la déchirure à l'ouverture, puis « harpe et petit orchestre » en version simple, sans aucun bruit de carte. Attend « compile ». [skip ci]
+- 23/12/2026 (12h40) — Sons choisis par Maxime : ouverture « Souffle et chœur » (n° 9) qui suit le doigt, puis harpe et petit orchestre selon la rareté, sans aucun bruit de carte. « Compile » à 12h39, avec l'alerte des pochettes.

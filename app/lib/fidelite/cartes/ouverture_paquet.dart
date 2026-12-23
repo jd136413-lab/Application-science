@@ -557,9 +557,10 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
     _dechire = v.clamp(0.0, 1.0);
     final cran = (_dechire * 22).floor();
     if (cran <= _cran) return;
+    final son = (cran - 1) ~/ 2; // le son avance avec le doigt : un morceau tous les deux crans
+    if (_cran == 0 || son != (_cran - 1) ~/ 2) Sons.instance.jouer('cran_$son');
     _cran = cran;
     HapticFeedback.selectionClick();
-    Sons.instance.jouer('cran_${cran * 5 % 7 % Sons.crans}');
     final t = _taillePochette, x = _sens > 0 ? t.width * _dechire : t.width * (1 - _dechire);
     _vols.confettis(_centrePochette + Offset(x - t.width / 2, t.height * (ligneDechirure - .5)), 6, force: .8);
   }

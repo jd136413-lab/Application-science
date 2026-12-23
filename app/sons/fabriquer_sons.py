@@ -1,8 +1,8 @@
-"""Fabrique les sons de l'ouverture des pochettes (23/12/2026, choix de Maxime : la proposition 2, en plus simple).
+"""Fabrique les sons de l'ouverture des pochettes (23/12/2026, choix de Maxime après une vingtaine d'essais).
 
-À l'ouverture de la pochette : seulement la déchirure, aucune musique. Ensuite, seulement de la musique,
-aucun bruit de carte : une harpe, rejointe par des violons, puis par
-des cors et un chœur doux pour les cartes les plus rares. Tout est gratuit et libre de droits : voir bruitages/LICENCE.md.
+À l'ouverture de la pochette : « Souffle et chœur », des voix qui se lèvent à mesure que le doigt avance. Ensuite, dans la même
+gamme, une harpe, rejointe par des violons, puis par des cors et un chœur doux pour les cartes les plus rares. Aucun bruit de carte.
+Les notes viennent de vrais instruments enregistrés (banque FluidR3 GM de Frank Wen, licence MIT) : gratuit, usage commercial permis.
 
     apt-get install ffmpeg fluidsynth fluid-soundfont-gm ; pip install numpy
     python3 app/sons/fabriquer_sons.py                      (écrit app/assets/sons/*.mp3)
@@ -28,7 +28,7 @@ ICI = Path(__file__).resolve().parent
 SORTIE = ICI.parent / "assets" / "sons"
 BANQUE = "/usr/share/sounds/sf2/FluidR3_GM.sf2"
 MONTEES = {3: 0.30, 4: 0.45, 5: 0.90, 6: 1.25, 7: 1.70, 8: 2.40, 9: 3.10, 10: 4.00}  # montee.dart
-CRANS = 6  # morceaux de déchirure (sons.dart)
+CRANS = 11  # morceaux de l'ouverture, du début à la fin de la coupure (sons.dart)
 HARPE, TIMBALE, VIOLONS, CHOEUR, COR = 46, 47, 48, 52, 60  # numéros « General MIDI »
 rng = np.random.default_rng(1)
 
@@ -42,13 +42,6 @@ def vide(d):
 def lire(fichier):
     r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(fichier), "-ar", str(SR), "-ac", "2", "-f", "f32le", "-"], capture_output=True, check=True)
     return np.frombuffer(r.stdout, "<f4").reshape(-1, 2).astype(float)
-
-
-def bruitage(nom, vitesse=1.0):
-    x = lire(ICI / "bruitages" / f"{nom}.wav")
-    i = np.arange(0, len(x) - 1, vitesse)
-    x = np.stack([np.interp(i, np.arange(len(x)), x[:, c]) for c in (0, 1)], 1)
-    return x / np.abs(x).max()
 
 
 def enveloppe(x, points):
@@ -116,39 +109,43 @@ def instrument(numero, notes, duree):
     return np.concatenate([x, np.zeros((int(duree * SR) - len(x), 2))])
 
 
-# ------------------------------------------------------------------ la pochette : rien que la déchirure
+# ------------------------------------------------------------------ la pochette : souffle et chœur
 
-def dechirure(d, vitesse=1.0):
-    """Du film qu'on déchire : un vrai bruit d'arrachement, et des fibres qui cèdent à des instants irréguliers."""
-    x = bruitage("dechirure", vitesse)
-    x = x[int(.15 * len(x)):int(.85 * len(x))]
-    pas = len(x) // 2
-    p = vide(d + 1)
-    for i in range(0, len(p), pas):
-        poser(p, x * np.hanning(len(x))[:, None], i / SR)
-    p = p[pas:pas + int(d * SR)] * .8
-    for _ in range(int(620 * d)):
-        n = int(rng.uniform(.0006, .0035) * SR)
-        c = rng.standard_normal(n) * np.exp(-4 * np.arange(n) / n) * min(rng.exponential(.28), 1.6)
-        poser(p, np.stack([c, c], 1), rng.uniform(0, d), 1, rng.uniform(-.35, .35))
-    # la main n'arrache jamais avec une force égale
-    k = np.interp(np.arange(len(p)) / SR, np.arange(0, d + .06, .045), rng.uniform(.55, 1.15, len(np.arange(0, d + .06, .045))))
-    return filtre(p * k[:, None], 650, 8200)
+def fondu(x, debut, fin):
+    """Le son apparaît en [debut] secondes et s'efface en [fin] secondes."""
+    n = len(x)
+    t = np.arange(n) / SR
+    return x * (np.minimum(1, t / debut) * np.minimum(1, (n / SR - t) / fin))[:, None]
+
+
+def souffle(d, bas, haut):
+    n = int(d * SR)
+    y = filtre(rng.standard_normal((n + 2000, 1)), bas, haut)[1000:1000 + n]
+    return np.repeat(y / np.sqrt((y ** 2).mean()) * .3, 2, axis=1)
+
+
+def au_niveau(x):
+    """Ramène la partie la plus forte à un volume connu, pour doser les mélanges."""
+    return x / np.sqrt(np.convolve((x ** 2).mean(1), np.ones(2205) / 2205, "same").max()) * .1
 
 
 def cran(k):
-    """Un petit bout de la déchirure, joué sous le doigt : ils se recouvrent et se fondent en un seul bruit."""
-    y = dechirure(.15, .92 + .05 * k)
-    n = len(y)
-    return y * (np.minimum(1, np.arange(n) / (.012 * SR)) * np.linspace(1, 0, n) ** 1.2)[:, None], -32.5
+    """Un petit bout du chœur, joué sous le doigt : ils se recouvrent et se fondent en une seule montée."""
+    p = vide(1.9)
+    for t, notes in ((0, (57, 62)), (.35, (69,)), (.6, (74,))):  # les voix entrent l'une après l'autre
+        poser(p, instrument(CHOEUR, [(t, n, 80, 1.8 - t) for n in notes], 1.9))
+    i = int((.15 + .066 * k) * SR)
+    p = fondu(au_niveau(p[int(.15 * SR):])[i - int(.15 * SR):][:int(.24 * SR)], .07, .12)
+    poser(p, fondu(souffle(.24, 500 + 90 * k, 3200 + 250 * k), .07, .12), 0, .10)
+    return salle(p, .8, .28), (-45.7, -42.9, -41.4, -39.6, -38.1, -37.1, -35.5, -33.8, -33.1, -32.8, -32.1)[k]
 
 
 def ouvre():
-    """Le dernier bout cède : la déchirure s'arrête net, le film retombe."""
-    p = vide(.55)
-    poser(p, enveloppe(dechirure(.2, 1.12), [(0, 1), (.1, 1), (.2, 0)]))
-    poser(p, bruitage("papier", .9), .10, .45)
-    return p, -28
+    """La pochette s'ouvre : l'accord complet, un souffle, deux notes de harpe qui annoncent la première carte."""
+    p = au_niveau(enveloppe(instrument(CHOEUR, [(0, n, 84, .7) for n in (62, 66, 69, 74)], 1.7), [(0, .6), (.15, 1), (.6, .6), (1.7, 0)]))
+    poser(p, enveloppe(souffle(.7, 400, 4200), [(0, 0), (.04, 1), (.7, 0)]), 0, .22)
+    poser(p, au_niveau(instrument(HARPE, [(0, 74, 54, 1.6), (.035, 81, 56, 1.6)], 1.7)), 0, .7)
+    return salle(p, 1.2, .3), -24
 
 
 # ------------------------------------------------------------------ les cartes

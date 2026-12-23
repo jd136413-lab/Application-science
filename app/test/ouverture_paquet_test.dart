@@ -71,9 +71,14 @@ void main() {
     expect(find.text('Suite'), findsOneWidget);
     // chaque étape a son son, dans l'ordre ; les doubles (2e et 4e) ont celui de la poussière
     final suite = [for (final s in _sons) if (!s.startsWith('cran_')) s];
-    expect(_sons.where((s) => s.startsWith('cran_')), isNotEmpty);
+    // le chœur suit le doigt : jamais en arrière, jamais deux fois le même morceau, jusqu'au dernier
+    final crans = [for (final s in _sons) if (s.startsWith('cran_')) int.parse(s.substring(5))];
+    expect(crans.last, Sons.crans - 1);
+    for (var k = 1; k < crans.length; k++) {
+      expect(crans[k], greaterThan(crans[k - 1]));
+    }
     expect(suite.where((s) => s != 'poussiere'), [
-      'ouvre', // à l'ouverture de la pochette : la déchirure et rien d'autre
+      'ouvre',
       'revele_0', 'revele_1', 'revele_2', 'montee_3', 'revele_3', 'montee_9', 'revele_9', // puis seulement la musique
     ]);
     expect(suite.where((s) => s == 'poussiere').length, 2);

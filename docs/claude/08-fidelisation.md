@@ -750,13 +750,14 @@ l'unité un peu plus chère qu'en gros, Supernova achetables mais très chères,
 
 ## Sons des pochettes et alerte « pochettes prêtes » (23/12, 11h42, demandes de Maxime)
 
-- **Sons** (choix de Maxime à 12h18 parmi 3 propositions : la 2, « harpe et petit orchestre », en plus simple) : fabriqués par
-  `app/sons/fabriquer_sons.py` à partir de bruitages CC0 (`app/sons/bruitages/`) et de vrais instruments enregistrés (FluidR3, MIT),
-  rangés dans `app/assets/sons/` (moins de 1 Mo). **À l'ouverture de la pochette, seulement la déchirure**, qui suit le doigt : pas de
-  musique, pas de son d'arrivée ni de sortie des cartes. Ensuite, **seulement de la musique**, aucun bruit de carte
-  (demande de 12h23) : deux notes de harpe pour la poussière d'un double, une **montée**
-  de violons par rareté dès Rare et une **révélation** par rareté (une note de harpe de plus à chaque rareté, violons dès la 6e, cors
-  dès la 8e, trois accords et chœur doux pour la Supernova). Volume discret, qui monte avec la rareté. Tout en ré majeur.
+- **Sons** (choix de Maxime du 23/12, 12h18 à 12h39, après une vingtaine d'essais) : fabriqués par `app/sons/fabriquer_sons.py`
+  avec de vrais instruments enregistrés (FluidR3, licence MIT, gratuit), rangés dans `app/assets/sons/` (moins de 1 Mo). Tout en ré majeur.
+  - **Ouverture de la pochette** : « Souffle et chœur » (n° 9). 11 morceaux `cran_N` suivent le doigt le long de la coupure, puis
+    `ouvre`. Refusés : musique d'arrivée, déchirure imitée par ordinateur (pas réaliste), bruitages (glace, zip, laser…) sans rapport
+    avec la révélation. L'ouverture doit être **en accord avec la révélation**.
+  - **Révélation** : seulement de la musique, **aucun bruit de carte** (ni retournement, ni frottement, ni rangement). Une **montée**
+    de violons dès Rare, puis une note de harpe de plus à chaque rareté, violons dès la 6e, cors dès la 8e, trois accords et chœur
+    doux pour la Supernova. Deux notes de harpe pour la poussière d'un double. Volume discret, qui monte avec la rareté.
 - `montee_N` dure exactement comme l'animation (`Montee._durees`) : si l'un change, refaire l'autre.
 - Lecture : `sons.dart` (paquet gratuit `audioplayers`, mode « lowLatency », volume des médias, n'arrête pas la musique en cours).
   Haut-parleur à côté de la croix, choix gardé (`sons_cartes`). `Sons.temoin` sert aux essais et aux vidéos.
