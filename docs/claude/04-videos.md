@@ -69,6 +69,14 @@ les **envoie à Maxime** pour vérification, et ne les **programme (Metricool, B
 - Autre chaîne, plus ancienne : **« Vidéo de la semaine »** (`video.yml`, `agent/video_semaine.py`), lancée
   automatiquement le samedi soir par l'agent ; avancées déjà faites dans `agent/videos_faites.json`.
 
+## Vidéos « virales » en vraie 3D (depuis le 23/12/2026)
+
+- Dossier `video3d/virales/` : une scène Blender par plan, textes et mesures dessinés par-dessus, voix Puck, sons fabriqués par le code.
+  Notice complète : `video3d/virales/README.md`. Aucun service payant.
+- Calcul des images : workflow `video3d.yml`, étape `virale`, projet `lituya`, `crevette`, `oklo` ou `bugorski` (champ `scenes` pour n'en
+  refaire que certaines). Un morceau prend 15 à 35 minutes, un film 1 h 30 à 2 h. Résultat sur la branche `rendus-video`.
+- Montage : `video3d/virales/monter.sh`. Maxime voit la version française avant toute publication, puis on fait l'anglais.
+
 ## Vidéos existantes (projets dans `video3d/projets/`)
 
 tardigrade (3D), astéroïde quasi-lune (FR/EN), verre, ADN, lumière, étoiles à neutrons, Mercure, arbres vs étoiles,

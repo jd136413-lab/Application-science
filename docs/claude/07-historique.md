@@ -123,3 +123,4 @@ après chaque changement important.**
 - 23/12/2026 (17h) — Buffer ajouté pour dépasser les 20 publications par mois. Règle permanente de Maxime : Metricool pour TikTok, Buffer pour Instagram, Facebook et YouTube, sans avoir à le redire. [skip ci]
 - 23/12/2026 (17h15) — Demande de Maxime : 3 vidéos par semaine sur chaque réseau. Buffer démarre le 24/12 (30 publications), TikTok rattrape son retard du 4 au 11 janvier, puis même jour partout. Stock de vidéos épuisé fin janvier. [skip ci]
 - 23/12/2026 (17h30) — But ultime fixé par Maxime : une vidéo à plusieurs millions de vues sur un réseau. Étude des petites chaînes dont une vidéo a explosé : `video3d/APPRENTISSAGES.md`. [skip ci]
+- 23/12/2026 (17h31) — Maxime choisit 4 sujets pour devenir viral (Lituya, Oklo, Bugorski, crevette-pistolet), animation au niveau supérieur. Nouvelle chaîne 3D gratuite `video3d/virales/` (Blender Cycles, 39 scènes calculées en morceaux sur GitHub, étape `virale`). [skip ci]

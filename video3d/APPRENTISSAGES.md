@@ -252,3 +252,14 @@ Le catalogue d'exemples se refait avec `apercu/styles.py`.
 - **video3d.yml** : un échec à l'étape « Installer » (`xz: File format not recognized`) vient d'un téléchargement raté
   de ffmpeg ; relancer tel quel.
 - **Rendu** : 12 vidéos lancées en même temps ≈ 8 à 10 min chacune (en parallèle).
+
+## 23/12/2026 — les 4 vidéos « virales » en 3D (Lituya, crevette, Oklo, Bugorski)
+
+- **Contrôler sur images fixes** chaque scène, puis un aperçu animé en petit avec les textes, avant de lancer le calcul final (1 h 30 à 2 h).
+- **Première image** : vérifier la toute première seconde à part. Celle de Bugorski était noire (caméra derrière le mur du tunnel).
+- **Lumières trop blanches** : baisser d'abord la force des matières lumineuses, pas l'exposition.
+- **Objets près de la caméra** (bulles, coraux, poussières) : les supprimer, ils cachent tout.
+- **Taille d'un petit animal** : une règle graduée se comprend mieux qu'un pouce en 3D.
+- **Réaction en chaîne** : chaque noyau cassé doit toucher les suivants, sinon tout semble partir du même point.
+- **Personne réelle** : buste de verre anonyme, jamais son visage.
+- **Boucle** : la dernière scène reprend l'image de l'accroche pour que la vidéo recommence sans coupure.

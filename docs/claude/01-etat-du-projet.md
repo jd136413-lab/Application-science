@@ -46,6 +46,9 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
 
 ## Dernières nouvelles
 
+- 23/12 (17h31 à 20h) : Maxime a choisi **4 vidéos « virales »** (vague de Lituya, réacteur d'Oklo, Bugorski, crevette-pistolet), au niveau
+  graphique supérieur. Français d'abord, à lui envoyer avant toute publication ; anglais ensuite. Code et notice : `video3d/virales/README.md`.
+  Langues confirmées à 17h44 : anglais sur YouTube et Facebook, français sur TikTok et Instagram.
 - 23/12 (17h15), demande de Maxime : **3 vidéos par semaine sur chaque réseau** (mardi, jeudi, samedi). Buffer démarre le 24/12,
   TikTok (Metricool) reprend le 02/01 et rattrape les autres le 11/01. **Il faudra de nouvelles vidéos validées avant le 23/01**
   (fin du stock TikTok et Instagram ; 28/01 pour Facebook et YouTube). Calendrier : `video3d/PUBLICATION.md`.
