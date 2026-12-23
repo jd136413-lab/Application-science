@@ -1,7 +1,5 @@
-"""Oklo : bruitages (calculés) + musique de vrais instruments (oklo_musique.py), loin derrière la voix."""
-import subprocess
+"""Oklo : voix et bruitages calculés, sans musique."""
 import sys
-from pathlib import Path
 from son import *
 W = sys.argv[1]; s = Son(37.4); P = s.pose
 def bourdon(d, f=55):                                       # le chant du réacteur : grave, doux
@@ -41,5 +39,4 @@ s.impact(32.55, .6, 54, 0); s.appli(33.15)
 P('fx', passe(.6, 400, 3000), 34.95, .28)
 for i in range(9): P('fx', cailloux(.25, 10 + 4 * i, .2), 35.8 + i * .18, .30 + .05 * i)
 s.impact(36.45, .4, 60, 0)
-m = f'{W}/mus_oklo.wav'; subprocess.run([sys.executable, str(Path(__file__).with_name('oklo_musique.py')), m], check=True)
-s.piste(m, trous=((25.95, 27.05),)); s.finir('oklo', W, musique=-15.0, effets=.34)   # musique : dB sous la voix
+s.finir('oklo', W, musique=None, effets=.34)          # sans musique (oklo_musique.py : partition prête, pas utilisée)

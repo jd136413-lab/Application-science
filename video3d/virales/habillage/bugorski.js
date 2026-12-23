@@ -8,7 +8,7 @@ export async function dessine(t,F){
  if(s=='accroche'){
   eclair('#BFE2FF',.8*Math.exp(-(d-.38)*8)*(d>=.38));onde(540,925,li(d,.38,1.0),'#9CD0FF',1100);
   const m=M[0].mots;titre(t,-.3,3.5,m.slice(0,4),m.slice(4,8),'ACCÉLÉRATEUR',m[8][1],{y:1290,T:140});
-  const e=M[1].mots;titre(t,3.6,4.98,e.slice(0,3),null,'SURVÉCU !',e[3][1],{y:1340,T:185,k:CY,hc:'#2A8CFF'});
+  const e=M[1].mots;titre(t,3.6,4.98,e.slice(0,3),null,'SURVÉCU !',e[3][1],{y:1318,T:150,k:CY,hc:'#2A8CFF'});
  }
  if(s=='tunnel'){
   const a=fen(d,.05,1.75,.16,.12);if(a>0){txt('1978',540,560,250,{ech:.7+.3*a,a:li(a,0,.5),b:.06});txt('URSS · 13 juillet',540,650,64,{g:700,a:li(a,.3,1),k:OR,b:.1});}

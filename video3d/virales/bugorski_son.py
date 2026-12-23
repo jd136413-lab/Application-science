@@ -1,7 +1,5 @@
-"""Bugorski : bruitages (calculés) + musique de vrais instruments (bugorski_musique.py), loin derrière la voix."""
-import subprocess
+"""Bugorski : voix et bruitages calculés, sans musique."""
 import sys
-from pathlib import Path
 from son import *
 W = sys.argv[1]; s = Son(37.4); P = s.pose
 def arc(d): t = T(d); return fil(bruit(d), 'band', (900, 7000)) * (rng.random(len(t)) > .35) * .6      # grésillement électrique
@@ -40,5 +38,4 @@ s.appli(33.45)
 # 35,5 → 37,4 : la tête s'approche… et ça recommence
 P('fx', boum(1.4, 54), 35.5, .6)
 for t in (35.7, 36.4, 37.05): s.coeur(t, .38)
-m = f'{W}/mus_bugorski.wav'; subprocess.run([sys.executable, str(Path(__file__).with_name('bugorski_musique.py')), m], check=True)
-s.piste(m, trous=((18.7, 19.75),)); s.finir('bugorski', W, musique=-15.0, effets=.34)   # musique : dB sous la voix
+s.finir('bugorski', W, musique=None, effets=.34)          # sans musique (bugorski_musique.py : partition prête, pas utilisée)

@@ -34,9 +34,10 @@ Tout est fait en code et tout est gratuit : aucune image, aucun son, aucun modè
 - Blanc cramé : baisser la force d'émission avant de changer la couleur (la couleur revient).
 - Vraie personne vivante (Bugorski) : buste de verre anonyme, aucune ressemblance.
 
-## Musique avec de vrais instruments (depuis le 23/12 au soir)
+## Musique (état au 23/12 au soir)
 
-Maxime a trouvé la première musique de la crevette bizarre et trop forte. `orchestre.py` joue une partition écrite en Python avec les sons
-enregistrés FluidR3 (`apt install fluidsynth fluid-soundfont-gm`, `pip install mido`). `<film>_musique.py` contient la partition, avec un nombre
-entier de mesures pour que la boucle tombe juste. `<film>_son.py` ajoute les bruitages puis `s.piste(...)` et `s.finir(..., musique=-15)`
-(musique 15 dB sous la voix, un peu plus bas quand elle parle). Lituya garde pour l'instant l'ancienne musique calculée.
+- Lituya : musique calculée (`lituya_son.py`), gardée par Maxime. Crevette : **sans musique** à sa demande (`crevette_son.py`).
+- Oklo et Bugorski : deux versions envoyées, sans musique (`<film>_son.py`) et avec la musique calculée, plus basse (`<film>_son_musique.py`).
+- `orchestre.py` et `<film>_musique.py` jouent une partition avec de vrais instruments (FluidR3, licence MIT ; `apt install fluidsynth
+  fluid-soundfont-gm`, `pip install mido`). Refusé pour la crevette, pas utilisé pour l'instant.
+- Contrôle : chercher les images isolées avant l'habillage (l'image 1 de la scène `jet` de la crevette est à remplacer par l'image 0).

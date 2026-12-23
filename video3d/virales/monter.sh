@@ -15,7 +15,7 @@ habiller) rm -rf fin/$f; mkdir -p fin/$f; for p in 0 1 2 3; do node $V/filmer.js
 son)     # mise à −14 LUFS
   L=$(ffmpeg -hide_banner -nostats -i son_$f.wav -af ebur128=framelog=quiet -f null - 2>&1 | awk '/ I:/{print $2}' | tail -1)
   G=$($PY -c "print(round(-14-($L),2))"); echo "$L LUFS, gain $G dB"
-  ffmpeg -v error -y -i son_$f.wav -af "highpass=f=30,volume=${G}dB,alimiter=limit=0.7:level=disabled" -t $D son_$f.final.wav;;
+  ffmpeg -v error -y -i son_$f.wav -af "highpass=f=30,volume=${G}dB,aresample=192000,alimiter=limit=0.6:level=disabled,aresample=48000" -t $D son_$f.final.wav;;
 video)   ffmpeg -v error -y -framerate 30 -i fin/$f/%04d.jpg -i son_$f.final.wav -t $D -c:v libx264 -preset medium -crf 18 -maxrate 14M -bufsize 28M -pix_fmt yuv420p -profile:v high \
     -color_primaries bt709 -color_trc bt709 -colorspace bt709 -vf "scale=in_range=pc:out_range=tv:out_color_matrix=bt709" -c:a aac -b:a 256k -ar 48000 -movflags +faststart $f-fr.mp4
   ffmpeg -hide_banner -i $f-fr.mp4 2>&1 | grep -E "Duration|Stream"; ffmpeg -hide_banner -nostats -i $f-fr.mp4 -af ebur128=peak=true:framelog=quiet -f null - 2>&1 | grep -E " I:|Peak:";;

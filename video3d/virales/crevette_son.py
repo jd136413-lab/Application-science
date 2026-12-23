@@ -1,7 +1,5 @@
-"""Crevette : bruitages (calculés) + musique de vrais instruments (crevette_musique.py). La musique reste loin derrière la voix."""
-import subprocess
+"""Crevette : voix et bruitages calculés, sans musique."""
 import sys
-from pathlib import Path
 from son import *
 W = sys.argv[1]; s = Son(34.0); P = s.pose
 def clac(g=1.):                                           # le claquement de la pince : sec, puis l'eau qui résonne
@@ -37,7 +35,4 @@ s.impact(26.70, .5, 60, 0); s.appli(29.183)
 P('fx', boum(1.4, 56), 31.233, .5)
 for i in range(10): cran(32.2 + i * .125, 620 + 80 * i, .20 + .02 * i)
 s.impact(33.36, .4, 62, 0)
-# la musique
-m = f'{W}/mus_crevette.wav'; subprocess.run([sys.executable, str(Path(__file__).with_name('crevette_musique.py')), m], check=True)
-s.piste(m, trous=((16.75, 17.2),))
-s.finir('crevette', W, musique=-15.0, effets=.34)          # musique : dB sous la voix
+s.finir('crevette', W, musique=None, effets=.34)          # sans musique (demande de Maxime, 23/12) ; crevette_musique.py n'est plus utilisé

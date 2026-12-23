@@ -142,10 +142,11 @@ class Son:
         v, sv = sf.read(f"{W}/voix/{film}.place.wav"); v = np.interp(np.arange(N) / S, np.arange(len(v)) / sv, v)
         v = fil(v, 'high', 85); v = v + .25 * fil(v, 'high', 3500); c = np.maximum(fil(np.abs(v), 'low', 25, 1), 1e-4); v = v * np.minimum(1, (.11 / c) ** .45); v *= .215 / np.sqrt(np.mean(v[np.abs(v) > .02] ** 2))
         pr = np.clip(fil((np.abs(v) > .02).astype(float), 'low', 3.2, 1) * 1.5, 0, 1); duck = 1 - .58 * pr
+        if musique is None: musique = 0; s.__dict__.pop('enreg', None)          # sans aucune musique : voix et bruitages
         mu, ef = music * max(musique, 0) * duck[:, None], eff * effets * (1 - .45 * pr)[:, None]
         # la voix d'abord : la bande de la parole (300-4500 Hz) des autres sons descend juste assez pour rester 8 dB dessous
         if hasattr(s, 'enreg'):                               # niveau constant, `musique` dB par rapport à la voix, à peine baissé quand elle parle
-            q0 = pr > .6; dehors = s.enreg / np.sqrt(np.mean(s.enreg ** 2)) * np.sqrt(np.mean(v[q0] ** 2)) * 10 ** (musique / 20); mu = dehors * (1 - .25 * pr)[:, None]
+            q0 = pr > .6; dehors = s.enreg / np.sqrt(np.mean(s.enreg ** 2) + 1e-12) * np.sqrt(np.mean(v[q0] ** 2)) * 10 ** (musique / 20); mu = dehors * (1 - .25 * pr)[:, None]
         fond = mu + ef; medium = np.stack([fil(fond[:, c], 'band', (300, 4500), 2) for c in (0, 1)], 1)
         niv = lambda x, f: np.sqrt(np.maximum(fil(x ** 2, 'low', f, 1), 1e-9))
         lv, lm = niv(fil(v, 'band', (300, 4500), 2), 3.0), niv(medium.mean(1), 8.0)

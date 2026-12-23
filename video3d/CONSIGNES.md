@@ -84,5 +84,6 @@ Ces règles valent pour **toutes** les vidéos, présentes et futures. Modèle v
 ## Vérification avant envoi
 - Aperçu de chaque plan avant le rendu complet, puis planche d'images de la vidéo finale.
 - Faits scientifiques vérifiés (pas d'exagération), ton enthousiaste mais exact.
-- **Musique (Maxime, 23/12/2026)** : jamais de musique électronique « bizarre » ni qui prend le dessus. Vrais instruments, mélodie simple,
-  environ 17 dB sous la voix. Modèle : `video3d/virales/orchestre.py` et `<film>_musique.py` (gratuit, instruments FluidR3, licence MIT).
+- **Musique (Maxime, 23/12/2026)** : la voix d'abord. Une musique « bizarre » ou qui « prend trop le dessus » est refusée. Sur la crevette, il a refusé
+  la musique électronique puis une musique légère (marimba, harpe) et choisi **aucune musique**. Il garde celle de Lituya. En cas de doute,
+  lui envoyer la vidéo avec et sans musique.

@@ -119,7 +119,8 @@ jobs:
           merge-multiple: true
       - name: Une vidéo par scène, puis dépôt sur la branche rendus-video
         run: |
-          which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          which ffmpeg || timeout 300 bash -c "sudo apt-get update -q && sudo apt-get install -y -q ffmpeg" \
+            || timeout 300 bash -c "sudo apt-get update -q && sudo apt-get install -y -q ffmpeg"   # apt reste parfois bloqué
           mkdir -p /tmp/scenes
           for d in /tmp/rendu/*/; do s=$(basename "$d"); echo "$s : $(ls "$d" | wc -l) images"
             ffmpeg -y -v error -framerate 30 -i "$d/%04d.jpg" -c:v libx264 -preset slow -crf 13 -pix_fmt yuv444p "/tmp/scenes/$s.mp4"; done
