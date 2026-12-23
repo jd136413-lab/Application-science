@@ -351,23 +351,6 @@ def images_especes(cartes):
     journal(f'espèces : {n} photos d’une autre espèce maintenant annoncées comme « espèce proche »')
 
 
-def especes_proches(cartes):
-    """Une espèce sans photo montre l'espèce la plus lue du même genre qui en a une, en le disant."""
-    vedette = {}
-    for c in cartes:
-        if c.get('img'):
-            k = (c.get('g'), c['sc'].split(' ')[0])
-            if k not in vedette or (c.get('lu') or 0) > (vedette[k].get('lu') or 0): vedette[k] = c
-    n = 0
-    for c in cartes:
-        v = vedette.get((c.get('g'), c['sc'].split(' ')[0]))
-        if c.get('img') or c.get('im2') or not v: continue
-        c['im2'], c['li'] = v['img'], ['genre', None, v.get('fr') or v['sc'], v.get('en') or v['sc']]
-        if v.get('cr'): c['cr2'] = v['cr']
-        n += 1
-    journal(f'espèces : {n} photos d’espèces proches ajoutées')
-
-
 # ------------------------------------------------------------------ remplaçantes : fossiles puis espèces avec photo
 
 GROUPES = {'Aves': 'Q5113', 'Mammalia': 'Q7377', 'Reptilia': 'Q10811', 'Amphibia': 'Q10908', 'Actinopterygii': 'Q127282', 'Insecta': 'Q1390', 'Arachnida': 'Q1358',
@@ -519,7 +502,10 @@ def etape_publier(entree, sortie, publie):
                 for k in ('im2', 'cr2', 'li'): c.pop(k, None)
     journal('mauvaises images retirées :', dict(mauvaises))
     images_especes(V)
-    especes_proches(V)
+    # 23/12/2026, règle absolue de Maxime : l'image est le sujet de la carte ; plus jamais d'espèce voisine ni d'image liée
+    for l in (D, S, C, M, V):
+        for c in l:
+            for k in ('im2', 'cr2', 'li'): c.pop(k, None)
 
     albums = {'decouvertes': D, 'savants': S, 'ciel': C, 'matiere': M, 'vivant': V}
     manque = total - sum(len(l) for l in albums.values())

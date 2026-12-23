@@ -1,0 +1,119 @@
+# Regarde chaque image du million de cartes et corrige (cartes_voir.py) : portrait prouvé pour chaque savant, vraie photo du
+# ciel, plus aucune image « liée ». Gratuit : petits modèles libres qui tournent sur les machines de GitHub, aucun service payant.
+# Claude la lance en poussant une branche « voir-images/… » : « essai » dans le nom = petite partie ; « publier » dans le nom =
+# les cartes corrigées remplacent les anciennes (sinon, seulement le bilan). Les passages déjà faits, dont les numéros sont dans
+# .github/cartes/voir_runs.txt, sont repris : rien n'est regardé deux fois.
+name: Voir les images des cartes
+
+on:
+  push:
+    branches: ["voir-images/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write      # relire les passages précédents, relancer le site
+
+concurrency:
+  group: voir-${{ github.ref_name }}
+
+env:
+  ESSAI: ${{ contains(github.ref_name, 'essai') && '1' || '0' }}
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  chercher:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v5
+      - name: Copie complète des cartes publiées
+        run: |
+          mkdir entree sortie
+          curl -sfL --retry 5 "https://github.com/$GITHUB_REPOSITORY/releases/download/cartes/cartes-tout.tar" -o tout.tar
+          tar xf tout.tar -C entree && rm tout.tar
+      - name: Passages précédents
+        run: |
+          for r in $(grep -v '^#' .github/cartes/voir_runs.txt); do
+            rm -rf lot; gh run download "$r" -R "$GITHUB_REPOSITORY" -p "vues-*" -p recherche -D lot
+            find lot -name '*.json' -exec mv -n {} sortie/ \;
+          done; ls -lh sortie
+      - name: Preuves d'identité et autres photos possibles
+        run: |
+          pip install -q mocpy astropy
+          [ -s sortie/candidats.json ] || python3 .github/scripts/cartes_voir.py chercher entree sortie
+      - uses: actions/upload-artifact@v4
+        with: { name: entree, path: entree, retention-days: 7 }
+      - uses: actions/upload-artifact@v4
+        with: { name: recherche, path: "sortie/c*.json", retention-days: 14 }
+      - run: mkdir anciennes && (mv sortie/vues-* anciennes/ || true) && touch anciennes/rien
+      - uses: actions/upload-artifact@v4
+        with: { name: anciennes, path: anciennes, retention-days: 7 }
+  voir:
+    needs: [chercher]
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { source: commons, part: 0, parts: 8 }
+          - { source: commons, part: 1, parts: 8 }
+          - { source: commons, part: 2, parts: 8 }
+          - { source: commons, part: 3, parts: 8 }
+          - { source: commons, part: 4, parts: 8 }
+          - { source: commons, part: 5, parts: 8 }
+          - { source: commons, part: 6, parts: 8 }
+          - { source: commons, part: 7, parts: 8 }
+          - { source: autres, part: 0, parts: 5 }
+          - { source: autres, part: 1, parts: 5 }
+          - { source: autres, part: 2, parts: 5 }
+          - { source: autres, part: 3, parts: 5 }
+          - { source: autres, part: 4, parts: 5 }
+    env: { SOURCE: "${{ matrix.source }}", PART: "${{ matrix.part }}", PARTS: "${{ matrix.parts }}", MINUTES: "310", FILS: "${{ matrix.source == 'commons' && '4' || '12' }}" }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with: { name: entree, path: entree }
+      - uses: actions/download-artifact@v4
+        with: { name: recherche, path: sortie }
+      - uses: actions/download-artifact@v4
+        with: { name: anciennes, path: sortie }
+      - run: |
+          pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install -q open_clip_torch opencv-python-headless
+          curl -sfL --retry 5 https://media.githubusercontent.com/media/opencv/opencv_zoo/main/models/face_detection_yunet/face_detection_yunet_2023mar.onnx -o yunet.onnx
+          ls -l yunet.onnx
+          python3 .github/scripts/cartes_voir.py voir entree sortie fini
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with: { name: "vues-${{ matrix.source }}-${{ matrix.part }}", path: fini, retention-days: 14, if-no-files-found: ignore }
+  publier:
+    if: ${{ !cancelled() && needs.chercher.result == 'success' }}
+    needs: [chercher, voir]
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    concurrency: { group: "${{ contains(github.ref_name, 'publier') && 'cartes' || github.run_id }}" }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with: { name: entree, path: entree }
+      - uses: actions/download-artifact@v4
+        with: { name: recherche, path: sortie }
+      - uses: actions/download-artifact@v4
+        with: { name: anciennes, path: sortie }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "vues-*", merge-multiple: true, path: sortie }
+      - run: |
+          python3 .github/scripts/cartes_voir.py publier entree sortie publie/cartes || echo "INCOMPLET=1" >> "$GITHUB_ENV"
+          cat publie/stats.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with: { name: cartes-corrigees, path: publie, retention-days: 14 }
+      - if: ${{ env.INCOMPLET == '1' }}
+        run: exit 1
+      - name: Garder l'ancienne version, puis publier
+        if: ${{ contains(github.ref_name, 'publier') }}
+        run: |
+          tar cf cartes-avant-verification-images.tar -C entree .
+          gh release upload cartes cartes-avant-verification-images.tar --clobber
+          bash .github/scripts/publier_cartes.sh publie/cartes cartes publie/stats.md
