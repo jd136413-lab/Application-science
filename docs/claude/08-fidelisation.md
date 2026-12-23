@@ -794,3 +794,10 @@ ville, observatoire, parrain, auteur, espèce voisine), dans tous les robots. Av
 - **Ciel** : ni carte de constellation, ni orbite, ni observatoire ; à la place, vraie photo du ciel à l'endroit de l'astre, sinon dessin.
 - Même image sur plusieurs cartes : gardée seulement par celle dont elle porte le nom.
 - `cartes_voir.py publier` décide sans tout regarder à nouveau : les passages sont repris (`.github/cartes/voir_runs.txt`).
+- Premier passage (23/12 au soir), bilan : savants 52 335 avec portrait sur 127 243 ; ciel 34 601 sur 146 250 ; découvertes 4 093 sur
+  7 860 ; matière 10 768 photos et 21 340 molécules sur 39 002 ; vivant 506 190 sur 679 645. Le reste montre le dessin de l'appli.
+- Ce passage se fie aux fiches des photos, pas encore à leur contenu. Environ 8 800 savants attendent que leur photo soit ouverte avant
+  d'être montrée : le deuxième passage commence par eux. Wikimedia ne donne qu'environ une photo par seconde : une seule machine, ne pas
+  contourner. Pour republier : pousser la branche de travail sur `voir-images/publier` (sans `[skip ci]`).
+- Les anciens robots d'images de `main` (`images-cartes.yml`, `verifier-cartes.yml`) remettent des images liées tant que cette branche
+  n'est pas fusionnée : ne pas les relancer avant.
