@@ -6,7 +6,7 @@
  "sources": [
   "https://en.wikipedia.org/wiki/Anatoli_Bugorski"
  ],
- "consigne_voix": "Lis ce texte en français comme un créateur de vidéos courtes passionné qui raconte à ses amis une histoire vraie complètement folle : voix jeune, complice, captivante, rythmée, pleine d'énergie sans crier. La toute première phrase attrape l'oreille. Marque un vrai silence d'une demi-seconde entre les phrases. « Mais elle tourne encore » est grave. « Et il ne sent rien » est stupéfait. « Il finit même sa thèse » est amusé et admiratif. Ton respectueux, cet homme existe vraiment : ",
+ "consigne_voix": "Lis en français, du premier au dernier mot, le texte qui suit. Tu es un créateur de vidéos courtes passionné qui raconte à ses amis une histoire vraie complètement folle : voix jeune, complice, captivante, débit rapide et dynamique, pleine d'énergie sans crier, avec un court silence entre les phrases. Texte : ",
  "plans": [
   {
    "id": "p1",
@@ -18,12 +18,12 @@
   },
   {
    "id": "p3",
-   "texte": "1978, en URSS. Anatoli Bugorski, physicien, se penche sur une machine en panne. Mais elle tourne encore.",
-   "dit": "Dix-neuf cent soixante-dix-huit, en U R S S. Anatoli Bougorski, physicien, se penche sur une machine en panne. Mais elle tourne encore."
+   "texte": "1978, en URSS. Anatoli Bugorski répare une machine en panne. Mais elle tourne encore.",
+   "dit": "Dix-neuf cent soixante-dix-huit, en U R S S. Anatoli Bougorski répare une machine en panne. Mais elle tourne encore."
   },
   {
    "id": "p4",
-   "texte": "Des protons, presque à la vitesse de la lumière, entrent derrière sa tête, et ressortent par le nez."
+   "texte": "Des protons, presque à la vitesse de la lumière, lui traversent la tête, de la nuque jusqu'au nez."
   },
   {
    "id": "p5",
