@@ -716,7 +716,7 @@ l'unité un peu plus chère qu'en gros, Supernova achetables mais très chères,
   l'animation habituelle, et enfin tout le lot. Toutes les faces sont UNE image préparée au chargement (fluidité).
 - Tout se paie seulement avec la poussière gagnée en jouant : aucun argent réel.
 
-## Huit retouches du 23/12 (1h39, demandes de Maxime) : codées [skip ci], attendent « compile »
+## Huit retouches du 23/12 (1h39, demandes de Maxime) : version 1.0.94
 
 - **Mes cartes** tient sur un écran, sans glisser : total, pochettes, « Acheter des cartes » et « Toutes les cartes » côte à côte,
   6 catégories qui prennent la hauteur restante, pub fixe en bas (comme dans le musée). La phrase sur Wikipédia est passée dans

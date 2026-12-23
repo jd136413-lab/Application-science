@@ -46,7 +46,7 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
 
 ## Dernières nouvelles
 
-- 23/12 (2h30), **attend « compile »** : 8 retouches (Mes cartes sur un écran, Supernova 0,02 %, bas du musée, questions propres à
+- 23/12, compilé à 2h (version 1.0.94) : 8 retouches (Mes cartes sur un écran, Supernova 0,02 %, bas du musée, questions propres à
   chaque joueur, écran de chargement avec le logo, « En bref »). Détail : fin de `08-fidelisation.md`.
 - 23/12 (1h), compilé à 1h (version 1.0.93) : « Mon musée », achat de cartes (lots par catégorie, à l'unité, Supernova comprises) avec
   la poussière, doubles changés tout seuls, animation des gros lots, poussière plus lente à gagner. Détail : `08-fidelisation.md`.
