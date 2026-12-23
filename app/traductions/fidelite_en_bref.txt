@@ -1,0 +1,41 @@
+@ Lire la suite
+en Read more
+es Leer más
+pt Ler mais
+de Weiterlesen
+it Continua a leggere
+nl Lees verder
+pl Czytaj dalej
+ru Читать дальше
+uk Читати далі
+tr Devamını oku
+ar اقرأ المزيد
+hi आगे पढ़ें
+bn আরও পড়ুন
+ur مزید پڑھیں
+zh 继续阅读
+ja 続きを読む
+ko 더 읽기
+id Baca selengkapnya
+vi Đọc tiếp
+
+@ D’après Wikipédia
+en From Wikipedia
+es Según Wikipedia
+pt Segundo a Wikipédia
+de Nach Wikipedia
+it Da Wikipedia
+nl Volgens Wikipedia
+pl Na podstawie Wikipedii
+ru По материалам Википедии
+uk За матеріалами Вікіпедії
+tr Vikipedi’den
+ar عن ويكيبيديا
+hi विकिपीडिया से
+bn উইকিপিডিয়া থেকে
+ur ویکیپیڈیا سے
+zh 来自维基百科
+ja ウィキペディアより
+ko 위키백과에서
+id Dari Wikipedia
+vi Theo Wikipedia

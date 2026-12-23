@@ -31,6 +31,7 @@ import 'collection.dart';
 import 'ecran_catalogue.dart' show ouvrirCatalogue;
 import 'ecran_lots.dart';
 import 'ecran_musee.dart';
+import 'en_bref.dart';
 import 'etat_cartes.dart';
 import 'infos_cartes.dart';
 import 'ouverture_paquet.dart';
@@ -1156,16 +1157,6 @@ class _ASavoir extends StatelessWidget {
   }
 }
 
-/// Coupe un résumé en petits paragraphes : la première phrase seule, puis des groupes de phrases courts.
-List<String> paragraphes(String texte) {
-  final phrases = texte.trim().split(RegExp(r'(?<=[\p{L}\p{N}\)»]{3}[.!?])\s+(?=[\p{Lu}«])', unicode: true));
-  final l = <String>[phrases.first];
-  for (final (i, x) in phrases.skip(1).indexed) {
-    i > 0 && l.last.length + x.length < 240 ? l.last = '${l.last} $x' : l.add(x);
-  }
-  return l;
-}
-
 class _EnBref extends StatefulWidget {
   final CarteCollection carte;
   const _EnBref({required this.carte});
@@ -1182,47 +1173,13 @@ class _EnBrefState extends State<_EnBref> {
         future: _resume,
         builder: (context, s) {
           final charge = s.connectionState != ConnectionState.done, r = s.data;
-          // la description est déjà affichée en haut de la fiche : sans article, le cadre disparaît
-          if (!charge && r == null) return const SizedBox.shrink();
-          return CadreEnBref(texte: charge ? null : apostrophes(r!.texte), traduit: r?.traduit == true, couleur: infoAlbum(widget.carte.album).$2);
+          final texte = r == null ? null : apostrophes(r.texte);
+          // sans article (ou simple page « X peut désigner »), le cadre disparaît : la description est déjà en haut de la fiche
+          if (!charge && (texte == null || !enBrefPossible(texte))) return const SizedBox.shrink();
+          return CadreEnBref(
+              texte: charge ? null : texte, traduit: r?.traduit == true, couleur: infoAlbum(widget.carte.album).$2, langue: _langue, nom: widget.carte.nom(_langue));
         },
       );
-}
-
-/// Le cadre « En bref » (refait le 23/12, Maxime : « collé vers la gauche, c'est pas beau ») : titre au centre, la première
-/// phrase en plus grand, puis des paragraphes courts aux bords bien droits.
-class CadreEnBref extends StatelessWidget {
-  final String? texte; // null : en train d'arriver
-  final bool traduit;
-  final Color couleur;
-  const CadreEnBref({super.key, required this.texte, this.traduit = false, required this.couleur});
-
-  @override
-  Widget build(BuildContext context) {
-    final p = palette(context), l = texte == null ? const <String>[] : paragraphes(texte!);
-    return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
-      decoration: BoxDecoration(color: p.carte, borderRadius: BorderRadius.circular(20)),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        _TitreCadre(Icons.menu_book_rounded, couleur, tr('En bref')),
-        const SizedBox(height: 12),
-        if (texte == null)
-          const Padding(padding: EdgeInsets.all(8), child: Center(child: SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.5)))),
-        for (final (i, x) in l.indexed) ...[
-          if (i > 0) const SizedBox(height: 10),
-          Text(x,
-              textAlign: i == 0 ? TextAlign.center : TextAlign.justify,
-              style: police(policeTexte, taille: i == 0 ? 16 : 14.5, graisse: i == 0 ? FontWeight.w700 : FontWeight.w400, couleur: p.texte, hauteur: i == 0 ? 1.35 : 1.5)),
-        ],
-        if (texte != null) ...[
-          const SizedBox(height: 12),
-          Text(tr(traduit ? 'Wikipédia, traduit par ton téléphone' : 'Wikipédia'),
-              textAlign: TextAlign.center, style: police(policeTexte, taille: 11.5, couleur: p.texteDiscret)),
-        ],
-      ]),
-    );
-  }
 }
 
 // ------------------------------------------------------------------ ouvrir les pochettes

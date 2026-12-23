@@ -3130,23 +3130,3 @@ ko {n}번
 id No. {n}
 vi số {n}
 
-@ Wikipédia
-en Wikipedia
-es Wikipedia
-pt Wikipédia
-de Wikipedia
-it Wikipedia
-nl Wikipedia
-pl Wikipedia
-ru Википедия
-uk Вікіпедія
-tr Vikipedi
-ar ويكيبيديا
-hi विकिपीडिया
-bn উইকিপিডিয়া
-ur ویکیپیڈیا
-zh 维基百科
-ja ウィキペディア
-ko 위키백과
-id Wikipedia
-vi Wikipedia

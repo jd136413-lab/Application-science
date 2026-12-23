@@ -119,3 +119,4 @@ après chaque changement important.**
 - 23/12/2026 (3h) — « Compile » : jeu « Mots en vrac » supprimé, onglet Jouer sur une page avec la pub fixe en bas, pubs en « Erreur d'affichage » réparées (version 1.0.95, test interne Google Play, et site).
 - 23/12/2026 (12h) — Sons à l'ouverture des pochettes (faits maison) et alerte « Me prévenir quand tout est prêt ». Attend « compile ». [skip ci]
 - 23/12/2026 (12h40) — Sons choisis par Maxime : ouverture « Souffle et chœur » (n° 9) qui suit le doigt, puis harpe et petit orchestre selon la rareté, sans aucun bruit de carte. « Compile » à 12h39, avec l'alerte des pochettes.
+- 23/12/2026 (17h) — « En bref » des cartes refait (proposition 1, « L'essentiel en grand ») : définition nettoyée et phrase la plus marquante en grand, la suite dessous sans répéter. Attend « compile ». [skip ci]

@@ -732,7 +732,7 @@ l'unité un peu plus chère qu'en gros, Supernova achetables mais très chères,
   la photo en grand (la photo n'est pas celle du sujet, il faut le dire quelque part).
 - **Écran de chargement** (`chargement_cartes.dart`) : logo NovaSTEM, 5 cartes en orbite qui s'allument quand elles sont prêtes.
   Affiché 1,2 s au moins, pour ne pas clignoter.
-- **En bref** et « À savoir » : titre au centre, première phrase en grand, paragraphes courts justifiés (`CadreEnBref`).
+- **En bref** et « À savoir » : titre au centre, première phrase en grand, paragraphes courts justifiés (`CadreEnBref`). Remplacé le 23/12 au soir, voir « En bref : l'essentiel en grand » à la fin.
 
 ## Jouer sur une page, « Mots en vrac » supprimé, pubs réparées (23/12, 2h40, demandes de Maxime) : version 1.0.95
 
@@ -765,3 +765,17 @@ l'unité un peu plus chère qu'en gros, Supernova achetables mais très chères,
   allumée ; cloche seule sur un petit téléphone) et interrupteur « Pochettes prêtes » en haut de Réglages → Notifications, séparé de
   « Nouvelles avancées ». Éteinte au départ. Une seule notification locale, quand les 3 pochettes sont arrivées ; entre 22 h et 8 h,
   elle attend 8 h. La toucher ouvre Jouer. Absente du site (pas de notifications).
+
+## « En bref » : l'essentiel en grand (23/12/2026, 16h42)
+
+Maxime choisit la proposition 1 sur 6, à condition que le texte en grand soit **toujours pertinent** et que celui du dessous le
+**complète**. Code : `lib/fidelite/cartes/en_bref.dart` (sans IA, gratuit, calculé sur le téléphone), essais : `test/en_bref_test.dart`.
+- **En grand** : la définition de l'article, sans parenthèses, dates de vie, autres noms ni classement (déjà dans le tableau), puis LA
+  phrase la plus marquante (découverte, record, première fois, prix, ce à quoi on reconnaît l'espèce, usage). 260 lettres au plus,
+  sauf si la définition seule est plus longue.
+- **Dessous** : toutes les autres phrases, dans l'ordre, jamais répétées. Plus de 4 lignes : « Lire la suite » / « Voir moins ».
+- **Garde-fous** : une phrase qui dépend de la précédente (« Ce symbole… », « Cependant… ») ou dont le « il/elle » peut désigner
+  quelqu'un d'autre (« Sa fille… Elle… ») n'est jamais montée en grand ; dans le doute, la phrase d'origine reste entière. Page
+  « X peut désigner » : pas de cadre.
+- Les mots repères existent en 10 langues ; ailleurs, on garde la définition et la phrase suivante.
+- Limite : dans la session, on ne peut pas lire les articles en masse. Les essais imitent de vrais débuts d'articles.
