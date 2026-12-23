@@ -40,7 +40,7 @@ class EtatCartes extends ChangeNotifier {
     _charge = true;
     _minuteur = Timer.periodic(const Duration(seconds: 30), (_) => _tic());
     notifyListeners();
-    unawaited(_photosElements().then((_) => relireNoms()));
+    unawaited(_photosElements().then((_) => relireNoms()).then((_) => _revoirImages()));
   }
 
   /// Cartes gagnées avant le 22/12/2026 : certaines gardaient un nom anglais. Les noms des espèces sont relus, les
@@ -69,6 +69,26 @@ class EtatCartes extends ChangeNotifier {
     await traduireCartes(aLire, langue);
     await _sauver();
     notifyListeners();
+  }
+
+  /// Le robot vérifie les images des cartes et retire les mauvaises : les cartes déjà gagnées suivent, quelques-unes à
+  /// chaque démarrage pour ne pas user le forfait (une carte ouverte est mise à jour tout de suite).
+  Future<void> _revoirImages() async {
+    const parDemarrage = 25;
+    try {
+      final version = (await indexCartes()).version;
+      final aVoir = [
+        for (final p in col.cartes.values)
+          if (p.carte.album != albumElements && p.carte.image != null && p.carte.d['mv'] != version) p.carte,
+      ].take(parDemarrage).toList();
+      var change = false;
+      for (final c in aVoir) {
+        change = await rafraichirCarte(c) || change;
+      }
+      if (!change) return;
+      await _sauver();
+      notifyListeners();
+    } catch (_) {} // pas de réseau : au prochain démarrage
   }
 
   /// Les cartes d'éléments gagnées avant le 22/12 prennent elles aussi la photo choisie.

@@ -801,3 +801,5 @@ ville, observatoire, parrain, auteur, espèce voisine), dans tous les robots. Av
   contourner. Pour republier : pousser la branche de travail sur `voir-images/publier` (sans `[skip ci]`).
 - Les anciens robots d'images de `main` (`images-cartes.yml`, `verifier-cartes.yml`) remettent des images liées tant que cette branche
   n'est pas fusionnée : ne pas les relancer avant.
+- Appli (attend « compile ») : une image liée n'est plus jamais montrée, sauf sur les cartes d'éléments choisies par Maxime ; une photo
+  retirée par le robot disparaît aussi des cartes déjà gagnées (`poserDonnees`), à l'ouverture de la fiche ou 25 cartes par démarrage.
