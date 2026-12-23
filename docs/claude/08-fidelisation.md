@@ -734,7 +734,7 @@ l'unité un peu plus chère qu'en gros, Supernova achetables mais très chères,
   Affiché 1,2 s au moins, pour ne pas clignoter.
 - **En bref** et « À savoir » : titre au centre, première phrase en grand, paragraphes courts justifiés (`CadreEnBref`).
 
-## Jouer sur une page, « Mots en vrac » supprimé, pubs réparées (23/12, 2h40, demandes de Maxime)
+## Jouer sur une page, « Mots en vrac » supprimé, pubs réparées (23/12, 2h40, demandes de Maxime) : version 1.0.95
 
 - **« Mots en vrac » n'existe plus** (écran, règles, essais, 30 textes). La liste des mots appris reste : « Mes mots (n) », en haut à
   droite de Jouer (`ouvrirTousLesMots`, `vocabulaire.dart`). La pochette bonus demande donc les **2** jeux. Les jours de série gagnés
