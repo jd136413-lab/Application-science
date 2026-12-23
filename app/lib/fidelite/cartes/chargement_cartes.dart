@@ -63,7 +63,7 @@ class _ChargementCartesState extends State<ChargementCartes> with SingleTickerPr
                   ),
                   child: Center(
                     // le logo en version claire, sur la nuit
-                    child: Theme(data: ThemeData(brightness: Brightness.dark), child: LogoNovaStem(taille: taille, boucle: !_calme)),
+                    child: Theme(data: ThemeData(brightness: Brightness.dark), child: LogoNovaStem(taille: taille, boucle: !_calme, cycle: const Duration(seconds: 9))),
                   ),
                 ),
               ),
