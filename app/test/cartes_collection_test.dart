@@ -83,8 +83,8 @@ void main() {
     expect(Collection.depuisTexte('abîmé').total, 0);
   });
 
-  test('Supernova : un peu plus rare qu’une Légendaire, éléments qui manquent d’abord', () {
-    expect(chanceRarete(rareteMega), closeTo(.0005, 1e-9));
+  test('Supernova : une pochette sur 1 000, plus rare qu’une Légendaire, éléments qui manquent d’abord', () {
+    expect(chanceRarete(rareteMega), closeTo(.0002, 1e-9));
     for (var r = 0; r < rareteMega; r++) {
       expect(chanceRarete(rareteMega), lessThan(chanceRarete(r)), reason: nomsRaretes[r]);
     }
@@ -92,7 +92,7 @@ void main() {
     final h = math.Random(3);
     final c = Collection();
     final oui = [for (var i = 0; i < 400000; i++) c.megaDansPochette(h.nextDouble())].where((x) => x).length;
-    expect(oui, inInclusiveRange(880, 1120)); // une pochette sur 400
+    expect(oui, inInclusiveRange(330, 470)); // une pochette sur 400
     final poids = List.filled(118, 1);
     final vus = <int>{};
     for (var i = 0; i < 118; i++) {

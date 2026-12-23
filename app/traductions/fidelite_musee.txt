@@ -754,27 +754,6 @@ ko 카드 {n}장 모두 보기
 id Lihat semua {n} kartu
 vi Xem cả {n} thẻ
 
-@ Des lots par catégorie, avec ta poussière
-en Bundles by category, paid with your dust
-es Lotes por categoría, con tu polvo
-pt Lotes por categoria, com sua poeira
-de Sets nach Kategorie, mit deinem Staub
-it Lotti per categoria, con la tua polvere
-nl Sets per categorie, met je stof
-pl Zestawy według kategorii, za twój pył
-ru Наборы по категориям, за твою пыль
-uk Набори за категоріями, за твій пил
-tr Kategoriye göre setler, tozunla
-ar مجموعات حسب الفئة، بغبارك
-hi श्रेणी के अनुसार सेट, तुम्हारी धूल से
-bn বিভাগ অনুযায়ী সেট, তোমার ধুলো দিয়ে
-ur زمرے کے مطابق سیٹ، تمہاری دھول سے
-zh 按类别成套购买，用你的星尘
-ja カテゴリー別セット、星くずで購入
-ko 분류별 묶음, 별가루로 구매
-id Paket per kategori, dengan debumu
-vi Bộ thẻ theo loại, mua bằng bụi sao
-
 @ Déjà dans ta collection : +{n} ✦
 en Already in your collection: +{n} ✦
 es Ya está en tu colección: +{n} ✦

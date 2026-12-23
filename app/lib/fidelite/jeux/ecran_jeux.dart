@@ -111,7 +111,7 @@ class _EcranJeuxState extends State<EcranJeux> {
                       icone: Icons.ios_share_rounded,
                       couleur: couleursChiffre.pour(context).bouton,
                       discret: suivant != null,
-                      onPressed: () => partagerResultat(jeux.numeroDefi, jeux.partieDuJour?.points ?? 0),
+                      onPressed: () => partagerResultat(jeux.numeroDefi, jeux.partieDuJour?.points ?? 0, q.texte(langueJeux).question),
                     ),
                   ),
                 ),
@@ -134,12 +134,11 @@ class _EcranJeuxState extends State<EcranJeux> {
           ? null
           : Text(depuis, style: police(policeTexte, taille: 13.5, graisse: FontWeight.w800, couleur: Colors.white)),
       child: q == null
-          ? _attente(tr('Pas de question pour cette date. Reviens demain !'))
+          ? _attente(tr('Pas de défi aujourd’hui. Reviens demain !'))
           : JeuQuiz(
               key: ValueKey(q.id),
               question: q,
               reponse: r?.id == q.id ? r : null,
-              jour: maintenant,
               repondre: (i) => jeux.repondreQuiz(q, i, langueJeux),
               stats: () {
                 final s = jeux.statsQuiz;
@@ -156,15 +155,16 @@ class _EcranJeuxState extends State<EcranJeux> {
   }
 }
 
-/// Partage du résultat façon Wordle : le score et des carrés de couleur, jamais la réponse.
-Future<void> partagerResultat(int numero, int points) async {
-  await SharePlus.instance.share(ShareParams(text: texteResultat(numero, points)));
+/// Partage du résultat façon Wordle : la question (chacun a la sienne), le score et des carrés de couleur, jamais la réponse.
+Future<void> partagerResultat(int numero, int points, String question) async {
+  await SharePlus.instance.share(ShareParams(text: texteResultat(numero, points, question)));
 }
 
-String texteResultat(int numero, int points) {
+String texteResultat(int numero, int points, String question) {
   final pleins = (points / 20).round().clamp(0, 5);
   final carre = points >= 80 ? '🟩' : (points >= 50 ? '🟨' : '🟧');
   return '${tr('NovaSTEM · Le Juste Chiffre n° {n}', n: numero)}\n'
+      '$question\n'
       '🎯 $points/100  ${carre * pleins}${'⬜' * (5 - pleins)}\n'
       '${tr('Et toi, tu dirais combien ?')}\n$lienWeb';
 }

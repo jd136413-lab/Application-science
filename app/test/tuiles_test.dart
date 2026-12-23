@@ -78,32 +78,30 @@ void main() {
 
   for (final langue in ['fr', 'en']) {
     for (final resultat in [false, true]) {
-      testWidgets('une année de questions tient à l’écran ($langue, ${resultat ? 'résultats' : 'questions'})', (t) async {
+      testWidgets('toutes les questions tiennent à l’écran ($langue, ${resultat ? 'résultats' : 'questions'})', (t) async {
         t.view.physicalSize = const Size(360, 580);
         t.view.devicePixelRatio = 1;
         addTearDown(t.view.reset);
         etat.langueChoisie = langue;
-        for (final annee in [2027, 2028]) {
-          for (var i = 0; i < 366; i += resultat ? 3 : 1) {
-            final jour = DateTime(annee, 1, 1 + i, 10);
-            jeux.maintenant = () => jour;
-            jeux.chiffre.clear();
-            jeux.quiz.clear();
-            final q = jeux.quizDuJour, c = jeux.chiffreDuJour;
-            if (q != null) {
-              if (resultat) jeux.quiz[jeux.aujourdhui] = ReponseQuiz(q.id, (q.texte(langue).bonne + 1) % 4, false);
-              await _montrer(t, const EcranJeux(onglet: 1));
-              await t.pump(const Duration(seconds: 1));
-              _rienDeCoupe(t, '${q.id} $langue');
-            }
-            if (c != null && annee == 2027) {
-              if (resultat) jeux.chiffre[jeux.aujourdhui] = PartieChiffre(c.id, c.reponse, 100);
-              await _montrer(t, const EcranJeux());
-              await t.pump(const Duration(seconds: 2));
-              _rienDeCoupe(t, '${c.id} $langue');
-            }
+        jeux.maintenant = () => DateTime(2027, 5, 1, 10);
+        final toutes = jeux.donnees!;
+        for (var i = 0; i < toutes.quiz.length; i += resultat ? 6 : 1) {
+          final q = toutes.quiz[i], c = i < toutes.chiffres.length ? toutes.chiffres[i] : null;
+          jeux.donnees = DonneesJeux([if (c != null) c], {'x': [q]}); // la seule question qui reste
+          jeux.chiffre.clear();
+          jeux.quiz.clear();
+          if (resultat) jeux.quiz[jeux.aujourdhui] = ReponseQuiz(q.id, (q.texte(langue).bonne + 1) % 4, false);
+          await _montrer(t, const EcranJeux(onglet: 1));
+          await t.pump(const Duration(seconds: 1));
+          _rienDeCoupe(t, '${q.id} $langue');
+          if (c != null) {
+            if (resultat) jeux.chiffre[jeux.aujourdhui] = PartieChiffre(c.id, c.reponse, 100);
+            await _montrer(t, const EcranJeux());
+            await t.pump(const Duration(seconds: 2));
+            _rienDeCoupe(t, '${c.id} $langue');
           }
         }
+        jeux.donnees = toutes;
       });
     }
   }
@@ -138,7 +136,7 @@ void main() {
     t.view.physicalSize = const Size(360, 580);
     t.view.devicePixelRatio = 1;
     addTearDown(t.view.reset);
-    final quiz = [for (var i = 0; i < 60; i++) jeux.donnees!.quizDuJour(DateTime(2027, 1, 1 + i))!.texte('fr')];
+    final quiz = [for (var i = 0; i < 60; i++) jeux.donnees!.quiz[i * 2].texte('fr')];
     etat.vocabulaire = [
       for (final q in quiz)
         MotAppris(

@@ -6,7 +6,10 @@ import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:novum/etat.dart';
+import 'package:novum/fidelite/jeux/ce_jour_la.dart';
 import 'package:novum/fidelite/jeux/ecran_jeux.dart' show texteResultat;
+import 'package:novum/fidelite/jeux/jeux_commun.dart' show insecables;
 import 'package:novum/fidelite/jeux/jeux_logique.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -42,8 +45,8 @@ void main() {
       final d = await DonneesJeux.charger(lire: (c) async => c.contains('chiffre') ? '{pas du json' : throw 'absent');
       expect(d.chiffres, isEmpty);
       expect(d.jours, isEmpty);
-      expect(d.chiffreDuJour(DateTime(2026, 12, 19)), isNull);
-      expect(d.quizDuJour(DateTime(2026, 12, 19)), isNull);
+      expect(d.quiz, isEmpty);
+      expect(prochaineQuestion(d.chiffres, (x) => x.id, const [], 1), isNull);
     });
 
     test('questions incohérentes ignorées', () async {
@@ -66,33 +69,36 @@ void main() {
     });
   });
 
-  group('question du jour', () {
-    final d = DonneesJeux([for (var i = 1; i <= 7; i++) q('jc000$i')], {});
+  group('les questions de chaque personne', () {
+    final ids = [for (var i = 1; i <= 7; i++) 'jc000$i'];
+    List<String> parties(int graine, int n) {
+      final l = <String>[];
+      for (var i = 0; i < n; i++) {
+        l.add(prochaineQuestion(ids, (x) => x, l, graine)!);
+      }
+      return l;
+    }
 
-    test('la même pour tous, quel que soit l’ordre du fichier', () {
-      final d2 = DonneesJeux(d.chiffres.reversed.toList(), {});
-      for (var j = -10; j < 40; j++) {
-        expect(d2.chiffreDuNumero(j)!.id, d.chiffreDuNumero(j)!.id);
+    test('chacun son ordre, toujours le même pour la même personne', () {
+      expect(parties(12, 7), parties(12, 7));
+      expect({for (var g = 1; g <= 20; g++) parties(g, 7).join()}.length, greaterThan(15));
+      expect(prochaineQuestion(ids.reversed.toList(), (x) => x, const [], 5), prochaineQuestion(ids, (x) => x, const [], 5));
+    });
+
+    test('toutes les questions passent avant qu’une seule revienne, et jamais deux fois de suite', () {
+      for (var g = 1; g <= 30; g++) {
+        final l = parties(g, 28);
+        for (var tour = 0; tour < 4; tour++) {
+          expect(l.sublist(tour * 7, tour * 7 + 7).toSet().length, 7);
+        }
+        for (var i = 1; i < l.length; i++) {
+          expect(l[i], isNot(l[i - 1]));
+        }
       }
     });
 
-    test('pas de répétition avant d’avoir fait le tour', () {
-      for (var tour = -1; tour < 4; tour++) {
-        final ids = {for (var k = 0; k < 7; k++) d.chiffreDuNumero(tour * 7 + k)!.id};
-        expect(ids.length, 7);
-      }
-    });
-
-    test('les tours sont mélangés différemment', () {
-      final t0 = [for (var k = 0; k < 7; k++) d.chiffreDuNumero(k)!.id];
-      final t1 = [for (var k = 7; k < 14; k++) d.chiffreDuNumero(k)!.id];
-      expect(t0, isNot(equals(t1)));
-    });
-
-    test('numéro du jour selon la date du téléphone', () {
-      expect(DonneesJeux.numeroJour(DateTime(2026, 12, 19, 0, 1)), 0);
-      expect(DonneesJeux.numeroJour(DateTime(2026, 12, 19, 23, 59)), 0);
-      expect(DonneesJeux.numeroJour(DateTime(2027, 3, 28, 12)), 99); // passage à l'heure d'été inclus
+    test('questions ajoutées dans une mise à jour : elles passent d’abord', () {
+      expect(prochaineQuestion([...ids, 'neuve'], (x) => x, parties(3, 7), 3), 'neuve');
     });
 
     test('hachage identique partout (valeurs de référence FNV-1a)', () {
@@ -102,16 +108,6 @@ void main() {
       expect(melanger(1), 0x514e28b7);
       expect(melanger(0x811c9dc5), 0xab3e7c0b);
       expect(melanger(0xFFFFFFFF), 0x81f16f39);
-    });
-
-    test('quiz : clé MM-JJ, une seule question par jour (a une année, b la suivante)', () {
-      final a = QuestionQuiz(id: 'cj0101a', textes: const {'fr': TexteQuiz('?', ['1', '2', '3', '4'], 0, '')});
-      final b = QuestionQuiz(id: 'cj0101b', textes: const {'fr': TexteQuiz('?', ['1', '2', '3', '4'], 0, '')});
-      final dq = DonneesJeux(const [], {'01-01': [a, b]});
-      expect(DonneesJeux.cleQuiz(DateTime(2027, 1, 1)), '01-01');
-      expect(dq.quizDuJour(DateTime(2026, 1, 1))!.id, 'cj0101a');
-      expect(dq.quizDuJour(DateTime(2027, 1, 1))!.id, 'cj0101b');
-      expect(dq.quizDuJour(DateTime(2027, 1, 2)), isNull);
     });
   });
 
@@ -294,11 +290,12 @@ void main() {
   });
 
   test('partage façon Wordle : le score, jamais la réponse', () {
-    final t = texteResultat(12, 82);
+    final t = texteResultat(12, 82, 'Combien ?');
     expect(t, contains('82/100'));
     expect(t, contains('🟩🟩🟩🟩⬜'));
     expect(t, contains('12'));
-    expect(texteResultat(1, 30), contains('🟧🟧⬜⬜⬜'));
+    expect(t, contains('Combien ?'));
+    expect(texteResultat(1, 30, 'Combien ?'), contains('🟧🟧⬜⬜⬜'));
   });
 
   group('mémoire des résultats', () {
@@ -327,6 +324,47 @@ void main() {
       expect(s.moyenne, closeTo((100 + pointsPour(q2, q2.reponse * 2)) / 2, 0.01));
       jeux.maintenant = () => DateTime(2026, 12, 22, 9);
       expect(jeux.statsChiffre.serie, 0);
+    });
+
+    test('on n’avance que quand on joue : ne pas venir ne fait sauter aucune question', () async {
+      final premiere = jeux.chiffreDuJour!.id, quiz1 = jeux.quizDuJour!.id;
+      jeux.maintenant = () => DateTime(2027, 2, 3, 9);
+      expect(jeux.chiffreDuJour!.id, premiere);
+      expect(jeux.quizDuJour!.id, quiz1);
+      expect(jeux.numeroDefi, 1);
+      jeux.jouerChiffre(jeux.chiffreDuJour!, 3);
+      expect(jeux.chiffreDuJour!.id, premiere, reason: 'jouée aujourd’hui : elle reste affichée');
+      expect(jeux.numeroDefi, 1);
+      jeux.maintenant = () => DateTime(2027, 2, 10, 9);
+      expect(jeux.chiffreDuJour!.id, isNot(premiere));
+      expect(jeux.numeroDefi, 2);
+      // après avoir fermé l'appli : le même ordre, la même question
+      final suivante = jeux.chiffreDuJour!.id, graine = jeux.graine;
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      jeux.chiffre.clear();
+      jeux.quiz.clear();
+      jeux.vider();
+      await jeux.assurerCharge(lire: lireVrai);
+      expect(jeux.graine, graine);
+      expect(jeux.chiffreDuJour!.id, suivante);
+      expect(jeux.quizDuJour!.id, quiz1);
+    });
+
+    test('la date de chaque question est trouvée une fois, dans les deux langues', () {
+      for (final q in jeux.donnees!.quiz) {
+        expect(q.mois, inInclusiveRange(1, 12));
+        for (final l in ['fr', 'en']) {
+          expect(dateDansQuestion.allMatches(insecables(q.texte(l).question)).length, 1, reason: '${q.id} $l');
+          expect(dateDansQuestion.firstMatch(q.texte(l).question)![0], contains('${q.annee!.abs()}'), reason: '${q.id} $l');
+        }
+      }
+    });
+
+    test('« il y a … ans » compte l’anniversaire du jour exact', () {
+      const q = QuestionQuiz(id: 'x', annee: 1977, mois: 9, jour: 5, textes: {});
+      etat.langueChoisie = 'fr';
+      expect(ilYA(q, DateTime(2026, 9, 4)), contains('48'));
+      expect(ilYA(q, DateTime(2026, 9, 5)), contains('49'));
     });
 
     test('quiz : juste ou faux, une seule réponse par jour', () {

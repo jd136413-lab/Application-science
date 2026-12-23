@@ -13,7 +13,7 @@ import 'dart:math' as math;
 import 'collection.dart';
 
 /// Poussière par jour d'une carte exposée, de Commune (0) à Supernova (10).
-const List<int> gainMusee = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12];
+const List<int> gainMusee = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 20];
 
 /// 6 salles de 4 tableaux ; les 3 premiers emplacements sont offerts.
 const int sallesMusee = 6, parSalle = 4, emplacementsOfferts = 3;

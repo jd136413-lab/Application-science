@@ -50,10 +50,10 @@ const List<int> poussiereDoubleCarte = [1, 2, 3, 5, 10, 20, 40, 80, 150, 300, 60
 /// Les Supernova (éléments) ne sont pas dans les lots : on les achète une par une, très cher (Maxime, 23/12).
 const List<int> prixCarte = [25, 50, 100, 200, 400, 800, 1600, 3200, 10000, 27000, 100000];
 
-/// Cartes Supernova : une pochette sur 400 en contient une, soit 0,05 % par carte, un peu moins qu'une Légendaire (0,058 %)
-/// (Maxime, 22/12 ; avant : une sur 25, garantie à la 40e). L'élément est pris parmi ceux qui manquent, les plus
+/// Cartes Supernova : une pochette sur 1 000 en contient une, soit 0,02 % par carte, trois fois moins qu'une Légendaire
+/// (0,058 %) (Maxime, 23/12 ; avant : une sur 400, et au début une sur 25). L'élément est pris parmi ceux qui manquent, les plus
 /// abondants sur Terre plus souvent.
-const double chanceMegaParPochette = 1 / 400;
+const double chanceMegaParPochette = 1 / 1000;
 
 /// Rythme des pochettes (21/12, avant : 3 h et 4) : une toutes les 6 h, 3 au maximum en attente. La réserve est pleine
 /// en 18 h : qui vient une fois par jour, même un peu plus tôt que la veille, trouve toujours 3 pochettes ; qui vient

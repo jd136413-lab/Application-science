@@ -444,7 +444,6 @@ class _AfficheState extends State<_Affiche> {
       hp = c.album == 'ciel' ? H : L * 1.02;
       visuel = _dessin(L);
     }
-    final lien = c.lienImage(_langue);
     final (sous, infos) = resumeCarte(c);
     final cr = couleurRarete(c.rarete);
     // Une carte de pochette est figée dès que sa photo arrive : pas de fondu, sinon on fige l'instant où la photo est encore
@@ -485,22 +484,6 @@ class _AfficheState extends State<_Affiche> {
             ),
           ),
         ),
-        // image liée : on écrit toujours ce que c'est (jamais présentée comme la carte elle-même)
-        if (lien != null && e >= 84 && (photo != null || _parBalise))
-          Positioned(
-            left: 0,
-            right: 0,
-            top: 0,
-            child: Container(
-              color: Colors.black.withValues(alpha: .5),
-              padding: EdgeInsets.symmetric(horizontal: 5, vertical: e * .018),
-              child: Text(texteLien(lien),
-                  maxLines: widget.grande ? 1 : 2,
-                  overflow: TextOverflow.ellipsis,
-                  textAlign: TextAlign.center,
-                  style: police(policeTexte, taille: math.max(7.5, e * .05), graisse: FontWeight.w700, couleur: Colors.white, hauteur: 1.15)),
-            ),
-          ),
         Positioned(
           left: e * .065,
           right: e * .065,

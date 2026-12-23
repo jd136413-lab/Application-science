@@ -432,9 +432,12 @@ TextStyle styleTuile(FontWeight graisse) => police(policeTexte, graisse: graisse
 /// La question et ses réponses, sur toute la place disponible et sans jamais défiler.
 class QuestionEtTuiles extends StatefulWidget {
   /// Au-dessus de la question (date, consigne…) et sa hauteur.
-  final Widget haut;
+  final Widget? haut;
   final double hauteurHaut;
   final String question;
+
+  /// Partie de la question écrite en jaune (la date).
+  final RegExp? accent;
   final double questionMax;
   final List<String> reponses;
   final double reponseMax;
@@ -444,8 +447,9 @@ class QuestionEtTuiles extends StatefulWidget {
   final void Function(int k)? onTap;
   const QuestionEtTuiles({
     super.key,
-    required this.haut,
-    this.hauteurHaut = 30,
+    this.haut,
+    double hauteurHaut = 30,
+    this.accent,
     required this.question,
     this.questionMax = 30,
     required this.reponses,
@@ -454,7 +458,7 @@ class QuestionEtTuiles extends StatefulWidget {
     this.lettres = false,
     required this.etat,
     required this.onTap,
-  });
+  }) : hauteurHaut = haut == null ? 0 : hauteurHaut;
 
   @override
   State<QuestionEtTuiles> createState() => _QuestionEtTuilesState();
@@ -521,6 +525,7 @@ class _QuestionEtTuilesState extends State<QuestionEtTuiles> with EcoutePolices 
               haut: widget.haut,
               hauteurHaut: widget.hauteurHaut,
               question: widget.question,
+              accent: widget.accent,
               max: widget.questionMax,
             ),
           ),
@@ -557,21 +562,21 @@ class _QuestionEtTuilesState extends State<QuestionEtTuiles> with EcoutePolices 
 
 /// La question en grand, avec sa ligne du dessus, au milieu de la place qui reste.
 class HautCentre extends StatelessWidget {
-  final Widget haut;
+  final Widget? haut;
   final double hauteurHaut;
   final String question;
+  final RegExp? accent;
   final double max;
-  const HautCentre({super.key, required this.haut, required this.hauteurHaut, required this.question, required this.max});
+  const HautCentre({super.key, required this.haut, required this.hauteurHaut, required this.question, this.accent, required this.max});
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
         builder: (context, c) => Center(
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-            SizedBox(height: hauteurHaut, child: FittedBox(fit: BoxFit.scaleDown, child: haut)),
-            const SizedBox(height: 10),
+            if (haut != null) ...[SizedBox(height: hauteurHaut, child: FittedBox(fit: BoxFit.scaleDown, child: haut)), const SizedBox(height: 10)],
             ConstrainedBox(
               constraints: BoxConstraints(maxHeight: math.max(0, c.maxHeight - hauteurHaut - 10)),
-              child: QuestionEnGrand(question, max: max),
+              child: QuestionEnGrand(question, max: max, accent: accent),
             ),
           ]),
         ),
@@ -582,7 +587,8 @@ class HautCentre extends StatelessWidget {
 class QuestionEnGrand extends StatefulWidget {
   final String texte;
   final double max;
-  const QuestionEnGrand(this.texte, {super.key, this.max = 30});
+  final RegExp? accent;
+  const QuestionEnGrand(this.texte, {super.key, this.max = 30, this.accent});
 
   @override
   State<QuestionEnGrand> createState() => _QuestionEnGrandState();
@@ -608,7 +614,17 @@ class _QuestionEnGrandState extends State<QuestionEnGrand> with EcoutePolices {
         _cle = cle;
         _taille = tailleQuiTient(context, widget.texte, style, c.biggest, widget.max, 7);
       }
-      return Text(widget.texte, textAlign: TextAlign.center, style: style.copyWith(fontSize: _taille));
+      final a = widget.accent?.firstMatch(widget.texte), t = widget.texte;
+      return Text.rich(
+          TextSpan(children: [
+            if (a == null) TextSpan(text: t) else ...[
+              TextSpan(text: t.substring(0, a.start)),
+              TextSpan(text: a[0], style: const TextStyle(color: Color(0xFFFFE27A))),
+              TextSpan(text: t.substring(a.end)),
+            ],
+          ]),
+          textAlign: TextAlign.center,
+          style: style.copyWith(fontSize: _taille));
     });
   }
 }
