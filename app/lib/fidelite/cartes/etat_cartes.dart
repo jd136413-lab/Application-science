@@ -76,11 +76,10 @@ class EtatCartes extends ChangeNotifier {
   Future<void> _revoirImages() async {
     const parDemarrage = 25;
     try {
+      final avecImage = [for (final p in col.cartes.values) if (p.carte.album != albumElements && p.carte.image != null) p.carte];
+      if (avecImage.isEmpty) return;
       final version = (await indexCartes()).version;
-      final aVoir = [
-        for (final p in col.cartes.values)
-          if (p.carte.album != albumElements && p.carte.image != null && p.carte.d['mv'] != version) p.carte,
-      ].take(parDemarrage).toList();
+      final aVoir = avecImage.where((c) => c.d['mv'] != version).take(parDemarrage).toList();
       var change = false;
       for (final c in aVoir) {
         change = await rafraichirCarte(c) || change;

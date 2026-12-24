@@ -1,5 +1,5 @@
 // « Me prévenir quand tout est prêt » (23/12/2026, demande de Maxime) : une notification du téléphone au moment où les
-// 3 pochettes sont arrivées. Le bouton est sur la carte « Ta collection » de l'onglet Jouer ; le même réglage est dans
+// 3 pochettes sont arrivées (le nombre annoncé compte aussi les pochettes de la série de jours). Le bouton est sur la carte « Ta collection » de l'onglet Jouer ; le même réglage est dans
 // Réglages → Notifications. Une seule alerte par réserve pleine, jamais entre 22 h et 8 h. Rien ne passe par internet.
 
 import 'dart:async';
@@ -31,31 +31,46 @@ DateTime? quandAlerter(Collection c, DateTime maintenant) {
   return t;
 }
 
-class AlertePochettes {
-  String? _prevue; // ce qui est programmé dans le téléphone (null : pas encore regardé)
+/// Le nombre annoncé : la réserve pleine, plus les pochettes bonus (série de jours, jeux finis) pas encore ouvertes.
+int pochettesAnnoncees(Collection c) => pochettesMaxEnAttente + c.pochettesBonus;
 
-  /// À appeler une fois les notifications prêtes : l'alerte suit ensuite la collection et le réglage toute seule.
+typedef Programmer = Future<void> Function({required int id, required DateTime quand, required String titre, required String texte, required String payload});
+
+class AlertePochettes {
+  /// Le banc d'essai remplace les notifications du téléphone.
+  final Programmer programmer;
+  final Future<void> Function(int id) annuler;
+  AlertePochettes({this.programmer = programmerAlertePochettes, this.annuler = annulerRappel});
+
+  String? _prevue; // ce qui est programmé dans le téléphone (null : pas encore regardé)
+  bool _demarree = false;
+  Future<void> _suite = Future.value(); // l'une après l'autre : la dernière demande gagne toujours
+
+  /// À l'ouverture de l'appli (une fois les notifications prêtes) et à chaque retour dessus. L'alerte suit ensuite la
+  /// collection et le réglage toute seule : chaque pochette ouverte la repousse.
   void demarrer() {
-    if (!notificationsPossibles) return;
-    cartes.addListener(_actualiser);
-    etat.addListener(_actualiser);
+    if (!_demarree) {
+      _demarree = true;
+      cartes.addListener(_actualiser);
+      etat.addListener(_actualiser);
+    }
+    _prevue = null; // le téléphone a pu l'oublier (redémarrage, mise à jour) : on la repose
     _actualiser();
   }
 
   void _actualiser() {
-    if (!cartes.charge) return;
+    if (!cartes.charge) return; // rien n'a pu être ouvert : l'alerte déjà posée reste juste
     final quand = etat.alertePochettes ? quandAlerter(cartes.col, cartes.maintenant()) : null;
-    final voulue = quand == null ? '' : '${quand.toIso8601String()} ${etat.langue}';
+    final n = pochettesAnnoncees(cartes.col);
+    final voulue = quand == null ? '' : '${quand.toIso8601String()} $n ${etat.langue}';
     if (voulue == _prevue) return;
     _prevue = voulue;
-    unawaited(quand == null
-        ? annulerRappel(_idAlerte)
-        : programmerAlertePochettes(
-            id: _idAlerte,
-            quand: quand,
-            titre: tr('Tes {n} pochettes sont prêtes !', n: pochettesMaxEnAttente),
-            texte: tr('Ouvre-les pour que les suivantes puissent arriver.'),
-            payload: payloadPochettes));
+    final titre = tr('Tes {n} pochettes sont prêtes !', n: n), texte = tr('Ouvre-les pour que les suivantes puissent arriver.');
+    _suite = _suite.then((_) async {
+      if (voulue != _prevue) return; // déjà dépassée
+      await annuler(_idAlerte);
+      if (quand != null) await programmer(id: _idAlerte, quand: quand, titre: titre, texte: texte, payload: payloadPochettes);
+    }).catchError((_) {});
   }
 }
 

@@ -46,6 +46,8 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
 
 ## Dernières nouvelles
 
+- 24/12, 10h20 : l'alerte « Tes pochettes sont prêtes » sonnait trop tôt (recalculée au retour dans l'appli, pas à l'ouverture depuis zéro).
+  Corrigé, et elle annonce le vrai nombre (3 + pochettes de la série). **Attend « compile »** avec le nettoyage des cartes déjà gagnées.
 - 23/12, 22h30 : **robot qui vérifie l'image de chaque carte** (règle absolue de Maxime : la vraie image du sujet, sinon aucune). Premier
   passage fait sur le million (fiches des photos), publication lancée ; deuxième passage (ouvrir les photos une par une) en arrière-plan
   pendant plusieurs jours, puis nouvelle publication. Côté appli, **attend « compile »** : les cartes déjà
