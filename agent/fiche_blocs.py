@@ -141,7 +141,7 @@ def chiffre_creux(v: str, sens: str) -> bool:
         return True
     # 04/12 soir (suivi qualité) : la taille de l'équipe (« 10 pays | Pays réunis dans l'équipe ») n'est pas un résultat.
     if re.search(r"\b(?:pays|chercheurs|institutions|laboratoires|universités|auteurs)\b", v, re.I) and \
-            re.search(r"[ée]quipe|collaboration|auteurs", sens, re.I):
+            re.search(r"[ée]quipe|collabor|auteurs", sens, re.I):    # 24/12 : « Pays ayant collaboré aux deux études »
         return True
     # 04/12 (suivi qualité) : « 2,5 fois » ou « plus de 500 fois » sans point de comparaison ne disent rien.
     if re.search(r"\bfois\b", v, re.I) and not re.search(
@@ -202,6 +202,9 @@ EXTRAIT_FOURNI = re.compile(
 # 02/12 soir (suivi qualité) : « fondée sur des sources peu fiables » (statut interne du calendrier des lancements)
 # inquiète le lecteur sans rien lui apprendre (5 cartes À venir) : on coupe ce bout, la limite reste.
 PEU_FIABLES = re.compile(r"\s*[,;]?\s*(?:et |car )?fond[ée]es? sur des sources (?:jug[ée]es )?peu fiables(?: ou interpr[ée]t[ée]es)?", re.I)
+# 24/12 (suivi qualité) : « la source ne décrit ni réseau… », « les sources ne précisent pas… » : la fiche parle de ce que
+# l'agent a lu au lieu de l'étude (une quinzaine de fiches en un mois). Simple alerte au relecteur, qui reformule.
+LA_SOURCE_NE = re.compile(r"\b(?:la source|les sources|l['’]article) (?:ne |n['’])", re.I)
 DANS_LA_SOURCE = re.compile(r"\s+(?:dans|par) (?:la|les|l')\s?(?:sources?|articles?|extraits?)(?= *[.,;]| *$)", re.I)
 # 08/12 soir (suivi qualité) : limites passe-partout ajoutées en plus de vraies limites (défaut récurrent,
 # 9 passages). Elles ne sont retirées que s'il reste au moins une autre limite : une fiche n'est jamais
@@ -341,6 +344,9 @@ def nettoyer(f, sources, fil, prof, importance, n_car):
         for p in re.split(r"(?<=[.!?])\s+", t):
             if len(p.split()) > 28:
                 al.append(f"phrase de {len(p.split())} mots dans {k}")
+        if LA_SOURCE_NE.search(t):
+            al.append(f"{k} parle de la source au lieu de l'étude (dis ce qui reste inconnu, ou supprime) : "
+                      f"« {LA_SOURCE_NE.search(t).group(0).strip()}… »")
         if FORMULES_CREUSES.search(t):
             al.append(f"formule creuse dans {k} : {FORMULES_CREUSES.search(t).group(0)}")
     vus = {}
