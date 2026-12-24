@@ -50,7 +50,9 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
   `nyos` (lac Nyos). Français d'abord, à lui envoyer avant toute publication ; anglais ensuite. Textes, voix, personnage 3D, 48 scènes,
   légendes, sons et montage faits : les 3 vidéos FR sont envoyées à Maxime le 24/12 après-midi.
   Sa réponse (17h37) : « très bien », mais **remettre l'animation Google Play à la fin** (le but reste le téléchargement de l'appli), puis faire
-  l'anglais. Fait : les 6 vidéos (FR et EN) sont envoyées le soir, son accord pour programmer est attendu. Notice : `video3d/virales/README.md`.
+  l'anglais. Fait : les 6 vidéos (FR et EN) sont envoyées le soir.
+  **« programme » à 17h59** : sorties les 04, 06 et 09/02 sur les 4 réseaux (Mercure et arbres EN décalées aux 11 et 13/02).
+  TikTok programmé ; le reste en brouillon daté dans Buffer, à activer le 17/01. Notice : `video3d/virales/README.md`.
 - 24/12 : **recette des vidéos à 1 million de vues** (34 vidéos étudiées), voir `video3d/APPRENTISSAGES.md`, section 24/12, et
   https://claude.ai/artifact/KF5tcjxSnZGGAh8UWHBxDe. Proposés à Maxime (acceptés le 24/12) : « trou à travers la Terre »,
   « 14 secondes dans le vide » et « lac Nyos » au nouveau format (60 s, « mais… donc… », sans pub dans la voix).
@@ -60,8 +62,8 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
   sur les 4 réseaux ; TikTok programmé, le reste prêt en brouillon dans Buffer (plein), à activer les 01/01 et 08/01.
   Langues confirmées à 17h44 : anglais sur YouTube et Facebook, français sur TikTok et Instagram.
 - 23/12 (17h15), demande de Maxime : **3 vidéos par semaine sur chaque réseau** (mardi, jeudi, samedi). Buffer démarre le 24/12,
-  TikTok (Metricool) reprend le 02/01 et rattrape les autres le 11/01. **Il faudra de nouvelles vidéos validées avant le 02/02**
-  (fin du stock TikTok et Instagram ; 06/02 pour Facebook et YouTube). Calendrier : `video3d/PUBLICATION.md`.
+  TikTok (Metricool) reprend le 02/01 et rattrape les autres le 11/01. **Il faudra de nouvelles vidéos validées avant le 09/02**
+  (fin du stock TikTok et Instagram ; 13/02 pour Facebook et YouTube). Calendrier : `video3d/PUBLICATION.md`.
 - 23/12 (16h40), demande de Maxime : **publications Metricool réparties régulièrement** en janvier et février (28 dates changées,
   rien de supprimé). Remplacé à 17h15 par le calendrier ci-dessus.
 - 23/12 (17h) : **Buffer ajouté** (compte gratuit de Maxime, relié à Claude) pour Instagram, Facebook et YouTube ; Metricool
