@@ -78,11 +78,11 @@ janvier pour que chaque vidéo sorte ensuite le même jour partout. Ce calendrie
 
 | Date | Vidéo | Instagram, Facebook, YouTube | TikTok |
 |---|---|---|---|
-| jeu. 24/12 | Pendules | Buffer | 04/01 |
+| jeu. 24/12 | Pendules | Buffer, **publiée** | 04/01 |
 | sam. 26/12 | Requins | Buffer | 06/01 |
 | mar. 29/12 | Vénus | Buffer | 08/01 |
 | jeu. 31/12 | Trois portes | Buffer | 11/01 |
-| sam. 02/01 | Périhélie (date fixe) | Metricool | même jour |
+| sam. 02/01 | Périhélie (date fixe) | Buffer | même jour |
 | mar. 05/01 | Feuille pliée 42 fois | Buffer | même jour |
 | jeu. 07/01 | Cléopâtre | Buffer | même jour |
 | sam. 09/01 | Billes | Buffer | même jour |
@@ -107,12 +107,11 @@ janvier pour que chaque vidéo sorte ensuite le même jour partout. Ce calendrie
   Buffer est plein. Il suffit de les passer en « programmé » quand une place se libère.
 - **Trou, 14 secondes, lac Nyos** (« programme », Maxime, 24/12 à 17h59) : mêmes règles que les 4 premières (TikTok programmé dans
   Metricool, le reste en brouillon daté dans Buffer).
-- **Places à libérer** : le 24/12 au soir, passer périhélie (Instagram, Facebook, YouTube) de Metricool à Buffer, sinon janvier
-  dépasse 20 dans Metricool (23 programmées) ; le 01/01, ADN, bouchon et Lituya ; le 08/01, crevette, Oklo et Bugorski ;
+- **Places à libérer** (périhélie est passée dans Buffer le 24/12 à 22h20, janvier Metricool = 20/20) : le 01/01, ADN, bouchon et Lituya ; le 08/01, crevette, Oklo et Bugorski ;
   le 17/01, trou, 14 secondes et lac Nyos.
 - TikTok ne peut pas reprendre avant le 1er janvier : Metricool est à 20/20 en décembre. Janvier est aussi plein.
 - Buffer est plein (10 en attente par réseau).
-- Les 30 brouillons Metricool (Instagram, Facebook, YouTube) sont les doubles de Buffer : **ne pas les réactiver**.
+- Les 33 brouillons Metricool (Instagram, Facebook, YouTube) sont les doubles de Buffer : **ne pas les réactiver**.
 - **Fin du stock** : 09/02 pour TikTok et Instagram, 13/02 pour Facebook et YouTube. Ensuite, 3 nouvelles vidéos validées
   par semaine.
 - **Adresse publique d'une vidéo** depuis une session : la pousser dans `video3d/publier/` de la branche de travail (8 Mbit/s,
