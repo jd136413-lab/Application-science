@@ -37,6 +37,13 @@ for q in C["phrases"]:
         h = np.interp(lo[:-1] / lo[-1], lw / lw[-1], [w["de"] for w in m] + [m[-1]["a"]])
     if h[0] - a > .25 * v: h = [a + .05] + list(h[1:])                 # la transcription entend parfois le premier mot en retard
     M.append(dict(t=t, f=round(t + (b - a) / v, 3), texte=q["texte"], titre=q.get("titre", False), mots=[[z, round(max(0, float(u) - a) / v + t, 3)] for z, u in zip(aff, h)]))
+# prise trop douce ou irrégulière (−31 dB pour « nyos-en », −20 d'habitude) : on remonte les passages faibles, puis tout au même niveau
+db = lambda z: 20 * np.log10(np.sqrt(np.mean(z ** 2)) + 1e-6)
+actif = np.concatenate([y[int(m["t"] * sr):int(m["f"] * sr)] for m in M])
+if db(actif) < -26:
+    n = int(.25 * sr); e = np.sqrt(np.convolve(y ** 2, np.ones(n) / n, "same") + 1e-12); ref = np.sqrt(np.mean(actif ** 2))
+    g = np.where(e > 10 ** (-58 / 20), np.clip((ref / e) ** .65, .6, 4.5), 1); g = np.convolve(g, np.ones(n // 3) / (n // 3), "same"); y *= g
+    y *= 10 ** (-20 / 20) / np.sqrt(np.mean((np.concatenate([y[int(m["t"] * sr):int(m["f"] * sr)] for m in M])) ** 2)); y = np.tanh(y / .8) * .8
 sf.write(f"{W}/voix/{film}.place.wav", y[:int(D * sr)], sr)
 json.dump(M, open(f"{W}/voix/{film}.json", "w"), ensure_ascii=False)
 for m in M:
