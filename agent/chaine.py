@@ -5,32 +5,46 @@ fait ce qu'elle ne peut pas faire depuis sa session :
   • collecte : lit les flux et les articles, dépose tout dans le repo privé (branche « chaine-donnees ») ;
   • lire     : lit en entier les adresses demandées (communiqué, autre média) ;
   • controle : passe les fiches écrites dans les contrôles du programme (citations, longueur, répétitions…) ;
-  • publier  : la même chose puis, seulement avec ECRIRE=oui, écrit en base et envoie les notifications.
+  • publier  : la même chose, puis tout ce que l'agent fait après la rédaction (titres, vidéos, images, traductions,
+    onglet « À venir », notifications, bilan des sources), avec le code de l'agent et le relais (relais.py) :
+    les questions partent dans le repo privé, la session y répond, on relance. Rien n'est écrit sans ECRIRE=oui ;
+  • semaine, video, lecteurs : contrôle du dimanche, texte de la vidéo du samedi, propositions des lecteurs (idem).
 Les journaux sont publics : on n'y écrit que des nombres. Voir qualite/CHAINE.md.
 """
 
+import contextlib
+import io
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
 import time
 from concurrent.futures import ThreadPoolExecutor, wait
 from datetime import datetime, timedelta, timezone
-
-import requests
+from types import SimpleNamespace
 
 import a_venir
+import a_venir_blocs
+import bilan_sources
 import fiche_blocs as fb
+import images
 import main as m
 import notifications
 import redaction_blocs
+import relais
+import titres
 import traduction
+import traduction_a_venir
+import videos
 
 BRANCHE = "chaine-donnees"
 META_ARTICLE = ("source_name", "url", "fil_source", "title", "published_at", "image_url", "image_credit",
                 "photo", "credit_page", "credit_mode", "image_motif", "credit_requis", "videos")
 TEXTE_CHAINE = 12000
+FAMILLES_TECH = {"mobile", "computing", "ai_software", "mobility", "aerospace", "energy_home", "gaming", "tech_other"}
+MEMOIRES = ("memoire_tri.json", "stats_sources.json")     # mémoires de l'agent, gardées dans le repo privé
 SEPARATEUR = "\n\n--- Autre source sur le même sujet : {} ---\n"
 
 
@@ -62,6 +76,9 @@ class Depot:
         """Contenu d'un fichier déposé par la session sur sa propre branche."""
         self.git("fetch", "-q", "--depth", "1", "origin", branche)
         return self.git("show", f"FETCH_HEAD:{chemin}").stdout
+
+    def vider(self, dossier: str) -> None:
+        shutil.rmtree(self.chemin(dossier), ignore_errors=True)
 
     def chemin(self, *p) -> str:
         return os.path.join(self.dossier, *p)
@@ -153,6 +170,8 @@ def collecte(depot: Depot, db) -> None:
     debut = maintenant - timedelta(hours=24)
     if meta.get("heure"):
         debut = max(maintenant - timedelta(days=3), datetime.fromisoformat(meta["heure"]) - timedelta(hours=1))
+    if os.environ.get("AVANT", "").strip():         # essai comparatif : tout ce que l'agent a pu lire depuis la veille au soir
+        debut, vus = datetime.fromisoformat(os.environ["AVANT"].strip()) - timedelta(hours=14), {}
     depuis = (maintenant - timedelta(days=90)).isoformat()
     urls = {m.normaliser_url(x["source_url"]) for x in db._toutes_les_lignes(db.base, {
         "select": "source_url", "created_at": f"gte.{depuis}", "order": "source_url.asc"})}
@@ -161,7 +180,16 @@ def collecte(depot: Depot, db) -> None:
         c, p = m.lire_sources(urls, g)
         listes.append(c)
         pannes += p
-    nouveaux = [a for a in m.melanger(listes) if a["published_at"] >= debut and m.normaliser_url(a["url"]) not in vus]
+    # Fiches supprimées par l'administrateur : jamais reproposées. Articles mis en attente (illisibles) : retentés 3 jours.
+    supprimees = {m.normaliser_url(x["url"]) for x in db._toutes_les_lignes(db.base_vus, {
+        "select": "url", "reason": "eq.retiree_admin", "order": "url.asc"})}
+    limite = (maintenant - timedelta(days=m.ATTENTE_JOURS)).isoformat()
+    attente = {u: d for u, d in depot.lire("attente.json", {}).items() if d >= limite}
+    nouveaux = [a for a in m.melanger(listes) if m.normaliser_url(a["url"]) not in supprimees
+                and (m.normaliser_url(a["url"]) in attente
+                     or a["published_at"] >= debut and m.normaliser_url(a["url"]) not in vus)]
+    depot.vider(relais.DOSSIER)
+    depot.vider("resultats")
 
     # Ménage des anciens textes, puis lecture : un site à la fois par hôte (évite les blocages), hôtes en parallèle.
     for nom in os.listdir(depot.chemin("textes")) if os.path.isdir(depot.chemin("textes")) else []:
@@ -197,6 +225,14 @@ def collecte(depot: Depot, db) -> None:
     depot.ecrire("a_venir.txt", "".join(
         f"{e['id']} | {e['event_date']} | {e.get('statut') or ''} | {e.get('family') or ''} | {une_ligne(e['title'])}"
         f"{' | déjà arrivé' if e.get('advance_id') else ''}\n" for e in cartes))
+    # Mêmes repères que le tri de l'agent : événements attendus en ce moment et familles au plafond
+    a_venir.preparer_attendus(db, m.log)
+    eq = m.Equilibre(db.familles_recentes())
+    depot.ecrire("equilibre.txt", f"Part visée des Technologies : {m.PART_TECH:.0%} des fiches.\n" + "".join(
+        f"{m.FIL_NOM[fil]}, 7 derniers jours : {eq.resume(fil)}. Familles AU PLAFOND (seulement un sujet ★★★ ou plus) : "
+        f"{', '.join(f for f in m.FAMILLES_PAR_FIL[fil] if eq.trop(fil, f)) or 'aucune'}.\n" for fil in ("science", "tech"))
+        + "\n" + a_venir.texte_attendus())
+    depot.ecrire("attente.json", attente)
     depot.ecrire("titres.tsv", "".join(
         f"{n}\t{a['fil_source']}\t{a['source_name']}\t{etats[n]}\t{une_ligne(a['title'])}\n" for n, a in candidats.items()))
     depot.ecrire("candidats.json", {n: {k: a.get(k) for k in META_ARTICLE} for n, a in candidats.items()})
@@ -270,132 +306,190 @@ def traduction_en(ligne: dict, en: dict | None) -> dict | None:
     return t
 
 
-def cartes(db, depot: Depot, candidats: dict, demandes: list, arrives: list, ajoutes: dict, ecrire: bool,
-           rapport: list) -> None:
-    """Onglet « À venir » : mêmes règles que a_venir.passage_agent, les décisions venant de la session."""
-    aujourd_hui = datetime.now(a_venir.PARIS).date()
-    existants = a_venir._lire(db, aujourd_hui - timedelta(days=7)) or []
-    futurs = [e for e in existants if e["event_date"] >= aujourd_hui.isoformat()]
-    par_id = {str(e["id"]): e for e in existants}
-    a_venir.QUOTA = a_venir.Quota(db, m.log)
-    a_venir.lire_refus(db, m.log)
-    if ecrire:
-        a_venir.calendrier(db, existants, futurs, aujourd_hui, m.log)
-    for r in demandes:
-        try:
-            art = date(dict(candidats[r["n"]]))
-            d = a_venir._date_valide(str(r.get("date", "")), aujourd_hui)
-            statut = r.get("statut") if r.get("statut") in ("prevu", "reporte", "annule") else "prevu"
-            type_ = r.get("type") if r.get("type") in a_venir.TYPES else "evenement"
-            utc = a_venir._instant(d.isoformat(), str(r.get("heure", "")).strip(), str(r.get("fuseau", "")).strip()) if d else None
-            if r.get("meme_que"):
-                e = par_id.get(str(r["meme_que"]))
-                if e and (d or statut == "annule"):
-                    rapport.append(f"carte mise à jour : {e['title']}")
-                    if ecrire:
-                        quand = a_venir._champs_quand(d, r.get("precision", "jour"), utc) if d else \
-                            {"event_date": e["event_date"], "precision": e.get("precision") or "jour"}
-                        a_venir._changement(db, e, quand, statut, une_ligne(r.get("raison"))[:80], m.log)
-                continue
-            ch = a_venir._champs_pratiques(r, type_)
-            fam = r.get("famille") or None
-            tech = {"mobile", "computing", "ai_software", "mobility", "aerospace", "energy_home", "gaming", "tech_other"}
-            ligne = {"title": str(r.get("titre", "")).strip().rstrip(".")[:200], "prevu": une_ligne(r.get("prevu")) or None,
-                     "pourquoi": une_ligne(r.get("pourquoi")) or None, "type": type_, "family": fam,
-                     "feed": "tech" if fam in tech else "science",
-                     **(a_venir._champs_quand(d, r.get("precision", "jour"), utc) if d else {}),
-                     "event_end": a_venir._fin_valide(str(r.get("fin", "")), d) if d else None,
-                     "importance": max(1, min(5, int(r.get("importance") or 2))),
-                     "source_url": art["url"], "source_name": art["source_name"], **ch, "statut": "prevu",
-                     "verifie_le": datetime.now(timezone.utc).isoformat()}
-            motif = ("date manquante ou passée" if not d else "sans titre" if not ligne["title"]
-                     else "lieu ou visibilité manquants" if not a_venir._complet(ch, type_)
-                     else "même événement qu'une carte existante" if a_venir._jumelle(futurs, ligne)
-                     else "domaine déjà à 25 %" if not a_venir.place_libre(futurs, fam, ligne["importance"])
-                     else a_venir.QUOTA.accepte(fam, ligne["feed"], ligne["importance"]))
-            if motif:
-                rapport.append(f"carte refusée ({motif}) : {ligne['title']}")
-                continue
-            rapport.append(f"carte ajoutée : {ligne['event_date']} {ligne['title']}")
-            if ecrire:
-                cree = a_venir._inserer(db, ligne)
-                if cree:
-                    futurs.append(cree)
-                    a_venir.QUOTA.compter(fam, ligne["feed"])
-        except Exception as ex:
-            rapport.append(f"carte en erreur ({ex.__class__.__name__}: {ex})")
-    for x in arrives:
-        e, fiche = par_id.get(str(x.get("carte"))), ajoutes.get(x.get("n"))
-        if e and not e.get("advance_id") and fiche:
-            rapport.append(f"c'est arrivé : {e['title']} → {fiche['title']}")
-            if ecrire:
-                requests.patch(a_venir._url(db), headers=dict(db.headers, Prefer="return=minimal"), timeout=30,
-                               params={"id": f"eq.{e['id']}"}, json={"advance_id": fiche["id"]}).raise_for_status()
-                notifications.envoyer_arrive(e, fiche, m.log)
+def suite(depot: Depot, db, client, candidats: dict, travail: dict, ajoutes: list[dict]) -> None:
+    """Tout ce que main.py fait après la rédaction, dans le même ordre et avec les mêmes programmes."""
+    modele, conso = m.MODELES["haiku"], {"in": 0, "out": 0}
+    titres.passage_agent(db, client, ajoutes, m.log)
+    for l in ajoutes:
+        if l.get("_videos"):
+            videos.attacher(db.base, db.headers, l["id"], l["title"], l.get("summary", ""), l["_videos"], client,
+                            modele["id"], conso, m.log)
+    videos.passage_chaines(db.base, db.headers, client, modele["id"], conso, m.log)
+    images.passage(db.base, db.headers, client, modele["id"], ajoutes, conso, m.log)
+    traduction.passage_agent(db, client, ajoutes, m.log)
+    for c in travail.get("cartes", []):
+        if c["n"] in candidats:
+            art = date(dict(candidats[c["n"]]))
+            a_venir.CANDIDATS.append(dict(art, text=corps_texte(depot, c["n"]), _famille_avenir=c.get("famille")))
+    # Les cartes sont traduites après l'écriture de leur résumé (l'agent, lui, attend le passage suivant)
+    traduire, traduction_a_venir.passage = traduction_a_venir.passage, lambda *a, **k: 0.0
+    a_venir.passage_agent(db, client, modele["id"], ajoutes, m.log, m.sans_et_apres, modele["prix"],
+                          set(m.FAMILLES_THEMES) - FAMILLES_TECH - {"technology"}, FAMILLES_TECH, m.lire_debut_page)
+    a_venir_blocs.passage(db, client, modele["id"], modele["prix"], m.lire_page, m.log, par_lot=False)
+    traduction_a_venir.passage = traduire
+    traduire(db, client, m.log, (datetime.now(a_venir.PARIS).date() - timedelta(days=7)).isoformat())
 
 
-def publier(depot: Depot, db, travail: dict, ecrire: bool) -> None:
-    depot.ouvrir()
+def publier(depot: Depot, db, travail: dict, reponses: dict, mode: str, ecrire: bool) -> None:
+    """« controle » : les fiches seulement. « publier » : tout le passage, rejoué jusqu'à ce qu'il n'y ait plus de question."""
     candidats = depot.lire("candidats.json", {})
-    rapport, controle, ajoutes, traduites = [], [], {}, 0
-    for f in travail.get("fiches", [])[:6]:
-        try:
-            art, ligne, alertes = preparer(depot, candidats, f)
-            entree = {"n": f["n"], "alertes": alertes, "a_traduire": a_traduire(ligne),
-                      "blocs": ligne.get("blocs"), "type_etude": ligne.get("type_etude")}
-            en = traduction_en(ligne, f.get("en"))
-            entree["traduction_acceptee"] = en is not None
-            controle.append(entree)
-            if not ecrire:
-                ajoutes[f["n"]] = ligne
-                continue
-            if db.inserer(ligne) == "doublon":
-                rapport.append(f"déjà publiée (même lien) : {ligne['title']}")
-                continue
-            ajoutes[f["n"]] = ligne
-            if en:
-                ligne["traductions"] = {"en": en}
-                traduction.enregistrer(db, ligne)
-                traduites += 1
-            rapport.append(f"publiée : {ligne['title']}")
-        except Exception as ex:
-            rapport.append(f"fiche {f.get('n')} en erreur ({ex.__class__.__name__}: {ex})")
-    if travail.get("doublons"):
-        recentes = db.fiches_recentes()
-        for x in travail["doublons"]:
+    rapport, controle, ajoutes, articles, doublons = [], [], [], {}, []
+    for nom in MEMOIRES:
+        if os.path.exists(depot.chemin("memoire", nom)):
+            shutil.copy(depot.chemin("memoire", nom), nom)
+
+    def passage(client, sim):
+        if mode == "publier":
+            db.corriger_credits()
+        for f in travail.get("fiches", [])[:6]:
+            try:
+                art, ligne, alertes = preparer(depot, candidats, f)
+                en = traduction_en(ligne, f.get("en"))
+                controle.append({"n": f["n"], "alertes": alertes, "a_traduire": a_traduire(ligne), "blocs": ligne.get("blocs"),
+                                 "type_etude": ligne.get("type_etude"), "traduction_acceptee": en is not None})
+                if mode != "publier":
+                    continue
+                if db.inserer(ligne) == "doublon":
+                    doublons.append((art, "même lien"))
+                    rapport.append(f"déjà publiée (même lien) : {ligne['title']}")
+                    continue
+                ajoutes.append(ligne)
+                articles[ligne["id"]] = art
+                if en:
+                    ligne["traductions"] = {"en": en}
+                    traduction.enregistrer(db, ligne)
+                rapport.append(f"fiche : {ligne['title']}")
+            except Exception as ex:
+                rapport.append(f"fiche {f.get('n')} en erreur ({ex.__class__.__name__}: {ex})")
+        if mode != "publier":
+            return
+        recentes = db.fiches_recentes() if travail.get("doublons") else []
+        for x in travail.get("doublons", []):
             fiche = next((r for r in recentes if m.titres_proches(r["title"], x.get("cible", ""))), None)
             if fiche and x.get("n") in candidats:
-                rapport.append(f"source ajoutée à : {fiche['title']}")
-                if ecrire:
-                    db.ajouter_source(fiche, m.fiche_source(date(dict(candidats[x["n"]]))))
-    try:
-        cartes(db, depot, candidats, travail.get("a_venir", []), travail.get("arrives", []), ajoutes, ecrire, rapport)
-    except Exception as ex:
-        rapport.append(f"onglet À venir en erreur ({ex.__class__.__name__}: {ex})")
-    envoyees = 0
-    if ecrire and ajoutes:
-        envoyees, _ = notifications.envoyer(list(ajoutes.values()), m.log)
+                art = date(dict(candidats[x["n"]]))
+                doublons.append((art, "déjà publiée"))
+                if db.ajouter_source(fiche, m.fiche_source(art)):
+                    rapport.append(f"source ajoutée à : {fiche['title']}")
+        suite(depot, db, client, candidats, travail, ajoutes)
+        if ajoutes:
+            notifications.envoyer(ajoutes, m.log)
+
+    client, sim = simuler(depot, reponses, passage)
     depot.ecrire("resultats/controle.json", controle)
-    depot.ecrire("resultats/rapport.txt", f"{'PUBLICATION' if ecrire else 'À BLANC, rien écrit en base'}\n"
-                 + "".join(x + "\n" for x in rapport))
-    depot.pousser("Publication" if ecrire else "Contrôle")
-    print(f"{len(controle)} fiche(s) contrôlée(s), {sum(len(c['alertes']) for c in controle)} alerte(s), "
-          f"{len(ajoutes) if ecrire else 0} publiée(s), {traduites} traduite(s), {envoyees} notification(s), "
-          f"{sum(1 for x in rapport if 'erreur' in x)} erreur(s)")
+    publiees = terminer(depot, db, client, sim, rapport, ecrire)
+    if publiees is not None:
+        for simule, vrai in publiees.items():
+            if vrai and simule in articles:
+                ligne = next(l for l in ajoutes if l["id"] == simule)
+                m.garder_source(articles[simule], dict(ligne, id=vrai))
+        choisis = {f["n"] for f in travail.get("fiches", [])}
+        proches = {c for f in travail.get("fiches", []) for c in f.get("complements", [])}
+        tous = [dict(date(dict(a)), note_tri=n in choisis | proches or None, _meme_sujet=n in proches)
+                for n, a in candidats.items() if not n.startswith("L")]
+        bilan_sources.enregistrer(tous, {candidats[n]["url"] for n in choisis if n in candidats},
+                                  [l for l in ajoutes if publiees.get(l["id"])], doublons, [], [], m.MAINTENANT)
+        bilan_sources.ecrire_rapport(m.SOURCES, m.MAINTENANT)
+        shutil.copy(bilan_sources.RAPPORT, depot.chemin("resultats", "bilan_sources.md"))
+        for nom in MEMOIRES:
+            if os.path.exists(nom):
+                os.makedirs(depot.chemin("memoire"), exist_ok=True)
+                shutil.copy(nom, depot.chemin("memoire", nom))
+        attente = depot.lire("attente.json", {})
+        for n in travail.get("attente", []):
+            if n in candidats:
+                attente.setdefault(m.normaliser_url(candidats[n]["url"]), datetime.now(timezone.utc).isoformat())
+        for n in choisis & set(candidats):
+            attente.pop(m.normaliser_url(candidats[n]["url"]), None)
+        depot.ecrire("attente.json", attente)
+    avant = os.environ.get("AVANT", "").strip()
+    if avant and mode == "publier":
+        depot.ecrire("resultats/agent.json", relais.ajoute_depuis(avant, db.headers))
+    depot.pousser("Publication" if publiees is not None else "Contrôle")
+    if publiees is not None:
+        import export_suivi                         # copie privée des sources et des lectures, comme après l'agent
+        export_suivi.main()
+    print(f"{len(controle)} fiche(s) contrôlée(s), {sum(len(c['alertes']) for c in controle)} alerte(s)")
+
+
+# ------------------------------------------------------------- relais
+
+def simuler(depot: Depot, reponses: dict, passage):
+    client = relais.ClientRelais(reponses)
+    sim = relais.Simulation(depot, m.FAMILLE_DU_THEME.get)
+    relais.installer(client, sim)
+    with sim, contextlib.redirect_stdout(io.StringIO()) as sortie:       # les journaux GitHub sont publics
+        try:
+            passage(client, sim)
+        except relais.SansReponse:
+            pass
+    JOURNAL.extend(sortie.getvalue().splitlines())
+    return client, sim
+
+
+def terminer(depot: Depot, db, client, sim, rapport: list, ecrire: bool) -> dict | None:
+    """Dépose questions, écritures prévues et journal ; écrit vraiment si c'est demandé et qu'il ne reste aucune question."""
+    client.deposer(depot)
+    depot.ecrire("resultats/ecritures.json", sim.ecritures)
+    depot.ecrire("resultats/ajouts.json", sim.ajoutees)
+    restantes, publiees, erreurs = client.restantes(), None, 0
+    if ecrire and not restantes:
+        publiees, erreurs = sim.appliquer(db.headers, lambda nom, args: getattr(ENVOIS, nom)(*args, m.log))
+    titre = ("PUBLICATION" if publiees is not None else "RIEN ÉCRIT : il reste des questions" if restantes
+             else "À BLANC, rien écrit en base")
+    depot.ecrire("resultats/rapport.txt", f"{titre}\nQuestions sans réponse : {restantes}\nÉcritures refusées par la base : {erreurs}\n"
+                 + "".join(x + "\n" for x in rapport) + "\nJournal :\n" + "\n".join(JOURNAL) + "\n")
+    print(f"{titre} — {len(client.questions)} question(s), {client.reportees} reportée(s), {len(sim.ecritures)} écriture(s) "
+          f"prévue(s), {erreurs} refusée(s), {sum(('⚠' in x or 'erreur' in x) and 'SansReponse' not in x for x in rapport + JOURNAL)} avertissement(s)")
+    return publiees
+
+
+def autre_tache(depot: Depot, db, reponses: dict, mode: str, ecrire: bool) -> None:
+    """Contrôle du dimanche, texte de la vidéo du samedi, propositions des lecteurs."""
+    def passage(client, sim):
+        if mode == "semaine":
+            import controle_semaine
+            controle_semaine.main()
+        elif mode == "lecteurs":
+            import soumissions
+            soumissions.principal()
+        else:
+            import video_semaine
+            fiche, texte = video_semaine.ecrire_texte(video_semaine.choisir_avancees())
+            depot.ecrire("resultats/video.json", {"avancee": fiche["id"], "titre": fiche["title"], "texte": dict(texte, choix=0)})
+
+    client, sim = simuler(depot, reponses, passage)
+    terminer(depot, db, client, sim, [f"Tâche : {mode}"], ecrire and mode == "lecteurs")
+    depot.pousser(f"Tâche {mode}")
+
+
+JOURNAL: list[str] = []
+ENVOIS = SimpleNamespace(envoyer=notifications.envoyer, envoyer_arrive=notifications.envoyer_arrive,
+                         envoyer_changement=notifications.envoyer_changement)
 
 
 def lancer() -> int:
     mode = os.environ.get("MODE", "collecte")
-    m.log = lambda *a, **k: None
+    m.log = lambda *a, **k: JOURNAL.append(" ".join(map(str, a)))
+    relais.comme_avant(os.environ.get("AVANT", "").strip())
     depot = Depot()
     db = m.Supabase(os.environ["SUPABASE_URL"], os.environ["SUPABASE_SECRET_KEY"])
     if mode == "collecte":
         collecte(depot, db)
     elif mode == "lire":
         lire(depot, [u for u in os.environ.get("URLS", "").split() if u.startswith("https://")])
-    elif mode in ("controle", "publier"):
-        travail = json.loads(depot.fichier_de(os.environ["BRANCHE_TRAVAIL"], os.environ["FICHIER"]))
-        publier(depot, db, travail, mode == "publier" and os.environ.get("ECRIRE") == "oui")
+    elif mode in ("controle", "publier", "semaine", "video", "lecteurs"):
+        branche, fichier = os.environ.get("BRANCHE_TRAVAIL", ""), os.environ.get("FICHIER") or "chaine/travail.json"
+        depot.ouvrir()
+        try:
+            reponses = json.loads(depot.fichier_de(branche, os.path.join(os.path.dirname(fichier), "reponses.json")))
+        except subprocess.CalledProcessError:
+            reponses = {}                           # pas encore de réponse
+        ecrire = mode != "controle" and os.environ.get("ECRIRE") == "oui" and not os.environ.get("AVANT")
+        if mode in ("controle", "publier"):
+            publier(depot, db, json.loads(depot.fichier_de(branche, fichier)), reponses, mode, ecrire)
+        else:
+            autre_tache(depot, db, reponses, mode, ecrire)
     else:
         print("mode inconnu")
         return 1

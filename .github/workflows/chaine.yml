@@ -8,7 +8,7 @@ on:
     inputs:
       mode:
         type: choice
-        options: [collecte, lire, controle, publier]
+        options: [collecte, lire, controle, publier, semaine, video, lecteurs]
         default: collecte
       urls:
         description: "mode lire : adresses https séparées par des espaces"
@@ -24,6 +24,9 @@ on:
         type: choice
         options: ["non", "oui"]
         default: "non"
+      avant:
+        description: "essai comparatif : lire la base comme elle était à cet instant (2026-12-25T08:00:00+01:00) ; rien n'est écrit"
+        type: string
       jeton:
         description: "repère libre pour retrouver le lancement"
         type: string
@@ -47,6 +50,8 @@ jobs:
           cache: pip
           cache-dependency-path: agent/requirements.txt
       - run: pip install -r agent/requirements.txt
+      - if: ${{ inputs.mode == 'video' }}
+        run: pip install numpy pillow soundfile
       - name: Chaîne
         working-directory: agent
         env:
@@ -55,6 +60,7 @@ jobs:
           BRANCHE_TRAVAIL: ${{ inputs.branche }}
           FICHIER: ${{ inputs.fichier }}
           ECRIRE: ${{ inputs.ecrire }}
+          AVANT: ${{ inputs.avant }}
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
           SUIVI_TOKEN: ${{ secrets.SUIVI_TOKEN }}

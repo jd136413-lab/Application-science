@@ -179,6 +179,9 @@ SCHEMA = {
 
 
 def ecrire_texte(fiches):
+    if os.environ.get("TEXTE_VIDEO", "").strip():   # 24/12 : texte déjà écrit par la session Claude (chaine.py, mode video)
+        COUTS["haiku"] = 0.0
+        return fiches[0], json.loads(os.environ["TEXTE_VIDEO"])
     import anthropic
     client = anthropic.Anthropic()
     blocs = []

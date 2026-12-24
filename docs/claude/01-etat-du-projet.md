@@ -46,6 +46,11 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
 
 ## Dernières nouvelles
 
+- 24/12, 21h : la **chaîne « Sonnet + Opus » fait maintenant tout ce que fait l'agent** (demande de Maxime) : titres, vidéos, images vérifiées,
+  onglet « À venir » (cartes, lancements, résumés, doublons, « C'est arrivé »), traductions, contrôle du dimanche, texte de la vidéo du samedi,
+  propositions des lecteurs. Les programmes de l'agent tournent tels quels et posent leurs questions à la session Claude au lieu de l'API
+  payante (`agent/relais.py`). En plus : 2e source pour les affirmations fortes, et phrase « équipe, revue, date ». **Toujours en essai, rien
+  n'est publié.** Dernier test comparatif le 25/12 au soir, puis Maxime décide de remplacer l'agent ou non (étapes : fin de `qualite/CHAINE.md`).
 - 24/12, 10h20 : l'alerte « Tes pochettes sont prêtes » sonnait trop tôt (recalculée au retour dans l'appli, pas à l'ouverture depuis zéro).
   Corrigé, et elle annonce le vrai nombre (3 + pochettes de la série). « Compile » du 24/12 à 10h29 (1.0.98 attendue), avec le nettoyage des cartes déjà gagnées.
 - 23/12, 22h30 : **robot qui vérifie l'image de chaque carte** (règle absolue de Maxime : la vraie image du sujet, sinon aucune). Premier
