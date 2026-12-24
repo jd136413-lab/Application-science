@@ -463,3 +463,16 @@ refusé à la tâche ce soir (voir propositions).
 | Référence de revue ScienceDaily (22/12 soir) | — | 2e passage : aucun cas, pas mesurable (=) |
 | Carte À venir retirée à tort (22/12 matin) | — | 3e passage : aucune (+) |
 | Limite « nombre de personnes non précisé » fausse (21/12 soir) | — | 4e passage : 0 cas (+, mesure terminée) |
+
+## 24/12/2026 · matin (suivi automatique)
+
+| Défaut visé | Correction | Effet mesuré |
+|---|---|---|
+| Erreurs et passages flous des 4 fiches (quantique : atomes « dans » la fibre, durée record d'un autre montage ; IA et molécules : prépublication non signalée, jargon, aucun chiffre de comparaison ; vaccin : « 5 à 6 milliards » de porteurs contredit par la source, groupe de comparaison absent ; bois : résistance valable seulement dans le sens des fibres) | 39 corrections via `corrections_texte.json`, appliquées par `corriger-cartes` (run 51540883138) | appliqué (39/39, aucune introuvable) |
+| Fiche qui parle de « la source » au lieu de l'étude (« la source ne décrit ni réseau… », « les sources ne précisent pas… ») : 16 cas sur les 220 fiches en base, récurrent | `fiche_blocs.py` (`nettoyer`, nouvelle expression `LA_SOURCE_NE`) : simple alerte au relecteur, qui passe déjà sur chaque fiche. Essai sur la base : 16 signalés, tous à raison. Aucune ligne de consigne. Branche verif/, vérification verte, fusion squash. | à mesurer sur les 4 prochains passages |
+| Chiffre creux : le nombre de pays de l'équipe (« Près de 15 pays : pays ayant collaboré… » ; le filtre du 04/12 ne connaissait que « équipe » et « collaboration ») | `fiche_blocs.py` (`chiffre_creux`) : « collaboré » reconnu aussi. Essai sur les 528 chiffres en base : 1 retiré en plus, le bon. Même branche. | à mesurer sur les 4 prochains passages |
+| Commentaire de lecteur pris pour une source (23/12 soir) | — | 1er passage : 0 cas (+) |
+| Phrase « Ni durée de vie… » pour une IA (23/12 soir) | — | 1er passage : 0 cas, avec une fiche sur une IA (+) |
+| Date d'une autre étude ignorée (23/12 matin) | — | 2e passage : 0 cas (+) |
+| Référence de revue ScienceDaily (22/12 soir) | — | 3e passage : une fiche ScienceDaily datée de 2026, aucune fausse alerte (+) |
+| Carte À venir retirée à tort (22/12 matin) | — | 4e passage : aucune (+, mesure terminée) |

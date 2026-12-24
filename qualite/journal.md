@@ -1,5 +1,43 @@
 # Journal qualité (un passage par section, le plus récent en haut)
 
+## 24/12/2026 · matin (8h20)
+
+- Run 51534907620 (succès, 20 min) · **4 fiches** (2 Technologies : IA de Google et structure des molécules (Google Research ;
+  prépublication arXiv) 1★, plus de 100 atomes reliés à une fibre optique (The Quantum Insider ; Waseda et RIKEN, Science
+  Advances) 1★ ; 2 Sciences : film de bois transparent (ScienceDaily ; université de Linköping) 1★, vaccin contre le cancer de
+  l'estomac chez la souris (STAT News ; université d'Umeå, Science Translational Medicine) 2★), 0 ignorée, 0 doublon,
+  0 erreur · illisibles : 3 · À venir : aucune carte créée ni mise à jour (dates revérifiées par l'agent ; 3 propositions
+  écartées, déjà 8 nouvelles cartes en 7 jours) · coût **0,0511 $** (normal). Budget de décembre : **2,69 $** pour 2,30 $
+  visés ; encore 15 passages : l'arrêt de sécurité (3,50 $) jouerait toujours vers le 31/12 (voir propositions).
+  4 notifications. Images : **0 sur 4** (1 image de communiqué écartée à raison : un logo).
+- **Accès** : base et site toujours bloqués ; fiches lues dans une sauvegarde fraîche (workflow gratuit « Sauvegarde de la
+  base », run 51540273968) ; textes lus par l'agent dans le repo privé.
+- **Vérification sur les sources (priorité n° 1)** : 4 fiches sur 4 lues sur le texte de l'agent et **4 recoupées**. Pour le
+  vaccin, les deux études finales n'ont pas pu être ouvertes : les nombres de souris viennent de la version préliminaire de
+  2023 (bioRxiv), et la fiche le dit. Pour le bois, les chiffres (80 % de lumière, résistance en travers) viennent de deux
+  articles qui citent l'étude, pas de l'étude elle-même. Aucune carte À venir réécrite ; les cartes n'ont eu qu'un contrôle
+  de date par l'agent : non revérifiées, sauf Vega-C (28/12), dont la date n'a pas pu être reconfirmée ce matin (pages du
+  CNES et du calendrier des lancements pas encore à jour). **39 corrections** écrites, **39 appliquées sur 39** (run 51540883138).
+- Corrections principales : **quantique** : les atomes sont **le long** de la fibre, pas « dans » ; les 460 millisecondes
+  viennent d'un autre montage que les 155 atomes (260 millisecondes pour celui-ci) ; preuve « un seul atome » expliquée ;
+  vraie limite (moins de 1 % de la lumière captée) ; **IA et molécules** : étude pas encore relue par d'autres scientifiques,
+  non signalé ; « guidée par des chimistes » trompeur ; résultats des autres IA ajoutés (50 à 80 %) ; **vaccin** : « 5 à
+  6 milliards » de porteurs contredit par la même source (environ la moitié de l'humanité) ; comparaison avec des souris non
+  vaccinées et échec du premier essai ajoutés ; **bois** : aussi résistant que l'aluminium **seulement dans le sens des
+  fibres**, balsa seul testé.
+- Fiches (notées telles que publiées) : moyenne **6,38/10** (7,25 · 6,25 · 6 · 6), contre 6,88 hier soir ; moyenne glissante
+  sur 6 passages : **6,68** (Exactitude 2,08 · Clarté 1,16 · Questions 1,14 · Chiffres 0,59 · Limites 0,42 · Économie 0,85 ·
+  Titre 0,44). Meilleure : vaccin (7,25). Moins bonnes : quantique et bois (6).
+- Défauts : **revue et date absentes** (3 fiches ; récurrent, cause trouvée : voir propositions) ; **limites creuses** (les
+  4 fiches ; récurrent), dont une qui parle de « la source » au lieu de l'étude (16 cas en un mois) ; chiffre creux (nombre de
+  pays de l'équipe) ; aucun chiffre pour le bois. Étoiles cohérentes.
+- **Équilibre** : 2 Sciences, 2 Technologies (+). Pas de fiche pour : plus grand génome assemblé (gui), premier Cybercab livré,
+  feuille artificielle. En attente d'une page lisible : maladie de Huntington, téléchirurgie, deux réseaux de neurones reliés.
+- Effet des corrections précédentes : commentaire de lecteur 0 cas (+) ; phrase « durée de vie » 0 cas (+) ; date d'une autre
+  étude 0 cas (+) ; carte retirée à tort aucune (+, mesure terminée).
+- Taille des consignes : inchangée (21 023 · 3 364 · 4 472 · 1 215 car.) ; croissance nette 0.
+- Fait : 39 corrections ; **2 corrections du programme** (`fiche_blocs.py`), vérification du code verte (run 51540921407, « 2 issues found »), fusion squash sur main ; propositions à jour.
+
 ## 23/12/2026 · soir (18h20)
 
 - Run 51392949589 (succès, 24 min) · **4 fiches** (2 Technologies : Starship récupérée en entier (The Guardian, 5 sources) 3★,
