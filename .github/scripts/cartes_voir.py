@@ -671,11 +671,15 @@ def etape_publier(entree, sortie, publie):
                 f = (choix.get(c['q']) or [[None]])[0][0]
                 if avant and avant != (f and 'c:' + f):
                     b['changée' if f else 'retirée'] += 1
-                    if len(exemples['savants ' + ('changée' if f else 'retirée')]) < 4000: exemples['savants ' + ('changée' if f else 'retirée')].append(f'{c.get("fr") or c.get("en")} : {avant} → {f} ({pourquoi_q.get(c["q"], "")})')
-                if f and not avant: b['trouvée'] += 1; exemples['savants trouvée'].append(f'{c.get("fr") or c.get("en")} : {f}')
+                    if len(exemples['savants ' + ('changée' if f else 'retirée')]) < 4000: exemples['savants ' + ('changée' if f else 'retirée')].append(f'{c.get("fr") or c.get("en")} : {avant} → {f} ({pourquoi_q.get(c["q"]) or choix[c["q"]][0][1]})')
+                if f and not avant: b['trouvée'] += 1; exemples['savants trouvée'].append(f'{c.get("fr") or c.get("en")} : {f} ({choix[c["q"]][0][1]})')
                 if f:
                     if avant != 'c:' + f: c.pop('cr', None)
                     c['img'] = 'c:' + f
+                    p = choix[c['q']][0][1]
+                    b2 = 'gardée, prouvée par ' + ('sa fiche Wikidata' if 'f' in p else 'la fiche du fichier' if 'm' in p else 'son nom et sa catégorie' if 'c' in p else 'son nom seulement')
+                    raisons['savants avec portrait'][b2] += 1
+                    if not set('fm') & set(p) and avant == 'c:' + f: exemples['savants gardée sans fiche'].append(f'{c.get("fr")} ({c.get("d") or c.get("de")}, {c.get("y")}) : {f} ({p})')
                 else: c.pop('img', None); c.pop('cr', None)
             else:
                 if c.get('im2'):
@@ -712,7 +716,7 @@ def etape_publier(entree, sortie, publie):
     with open(f'{publie}/../exemples.txt', 'w', encoding='utf-8') as f:
         for k, l in exemples.items(): f.write(f'## {k} : {len(l)}\n' + '\n'.join(l) + '\n')
     import random
-    for k, l in exemples.items(): journal(f'## {k} ({len(l)}) :', *random.Random(3).sample(l, min(45, len(l))), sep='\n   ')
+    for k, l in exemples.items(): journal(f'## {k} ({len(l)}) :', *random.Random(3).sample(l, min(230 if 'trouvée' in k or 'changée' in k else 120 if 'sans fiche' in k else 25, len(l))), sep='\n   ')
     if not ESSAI and (total['cartes'] < 1_000_000 or bilan['savants']['bonne'] < 25_000 or total['bonne'] < 400_000):
         raise SystemExit('bilan anormal : rien n’est publié')
 
