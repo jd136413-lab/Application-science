@@ -7025,7 +7025,7 @@
   "avant": "Cancer : un conjugué anticorps réduit de 32 % le risque de décès",
   "apres": "Cancer de l'endomètre : un médicament ciblé réduit de 32 % le risque de décès",
   "raison": "Titre : jargon « conjugué anticorps », cancer concerné non dit",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -7034,7 +7034,7 @@
   "avant": "Un nouveau médicament, le sacituzumab tirumotecan, réduit de 32 % le risque de décès d'un cancer de l'endomètre avancé, selon un essai de phase 3.",
   "apres": "Le sacituzumab tirumotecan (sac-TMT) réduit de 32 % le risque de décès par rapport à une chimiothérapie, chez des femmes atteintes d'un cancer avancé de l'endomètre, la muqueuse de l'utérus. C'est le résultat d'un grand essai clinique de phase 3, publié en octobre 2026 dans The Lancet.",
   "raison": "Comparaison, revue et date absentes (ASCO Post, 10/12/2026)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -7043,7 +7043,7 @@
   "avant": "Survie globale médiane sous sac-TMT",
   "apres": "Avec le sac-TMT : la moitié des patientes ont vécu plus longtemps que cette durée",
   "raison": "Jargon « survie globale médiane »",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -7052,7 +7052,7 @@
   "avant": "Survie globale médiane sous chimiothérapie",
   "apres": "Avec une chimiothérapie : même mesure",
   "raison": "Jargon « survie globale médiane »",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -7061,7 +7061,7 @@
   "avant": "L'essai a suivi 776 femmes dont la maladie est revenue après une chimiothérapie au platine et une immunothérapie, dans plus de 200 centres de 29 pays.",
   "apres": "Sur des femmes dont le cancer a progressé ou est revenu après une chimiothérapie au platine et une immunothérapie, un traitement qui aide les défenses du corps à attaquer la tumeur. Elles ont été suivies dans plus de 200 centres de 29 pays.",
   "raison": "Jargon ; nombre de patientes déjà donné dans l'encadré",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -7070,7 +7070,7 @@
   "avant": "386 patientes ont reçu le sac-TMT et 390 une chimiothérapie standard, tirées au sort. Le risque de progression ou de décès baisse de 41 % avec le nouveau traitement, et le risque de décès de 32 %.",
   "apres": "Oui. Les patientes ont été tirées au sort : 386 ont reçu le sac-TMT et 390 une chimiothérapie. Le cancer est resté sous contrôle 7,2 mois contre 3,9 mois (valeurs médianes), et la tumeur a nettement rétréci chez 35 % des patientes contre 17 %.",
   "raison": "Répétition des 32 % ; durées réelles ajoutées (ASCO Post, 10/12/2026)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -7079,7 +7079,7 @@
   "avant": "L'anticorps reconnaît la protéine Trop-2, présente dans plus de 90 % de ces cancers, puis libère une substance qui bloque la division cellulaire et provoque la mort de la tumeur. Selon la chercheuse Domenica Lorusso, cet effet se propage aux cellules voisines.",
   "apres": "C'est un anticorps qui transporte une substance toxique. Il reconnaît la protéine Trop-2, présente dans plus de 90 % de ces cancers, entre dans la cellule et y libère la substance, qui la tue. L'effet s'étend aux cellules voisines, selon Domenica Lorusso, auteure de l'étude.",
   "raison": "Principe du médicament non expliqué",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -7088,7 +7088,7 @@
   "avant": "Son efficacité dans d'autres tumeurs (sein, ovaire, pancréas, prostate) doit encore être validée par des études spécifiques.",
   "apres": "Les effets indésirables sévères sont plus fréquents qu'avec la chimiothérapie (54 % contre 41 %), surtout l'anémie et les inflammations de la bouche.",
   "raison": "Limite creuse ; effets indésirables sévères absents de la fiche (ASCO Post, 10/12/2026 ; OncoDaily)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -7097,7 +7097,7 @@
   "avant": "Aucune date ni aucun pays de disponibilité n'est annoncé.",
   "apres": "Il n'est pas encore autorisé contre ce cancer aux États-Unis : l'agence du médicament (FDA) doit se prononcer d'ici le 15 juin 2027.",
   "raison": "Phrase automatique fausse : date connue (CancerNetwork, 03/11/2026 ; Fierce Pharma)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -7106,7 +7106,7 @@
   "avant": "Un sursaut radio rapide, éclair d'ondes radio venu de très loin, est le plus lointain connu selon les chercheurs. Il a été capté en 2024 par le radiotélescope MeerKAT, en Afrique du Sud.",
   "apres": "C'est le sursaut radio rapide le plus lointain jamais observé : un éclair d'ondes radio de quelques millièmes de seconde. Capté en mars 2024 par le radiotélescope MeerKAT, en Afrique du Sud, il est décrit en octobre 2026 dans la revue Science par une équipe internationale menée par Manisha Caleb (université de Sydney).",
   "raison": "Durée de l'éclair, revue, date et équipe absentes (Sky & Telescope, 08/10/2026 ; Universe Today)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -7115,7 +7115,7 @@
   "avant": "500 millions de Soleils",
   "apres": "Environ 1 an",
   "raison": "« 500 millions de Soleils » : comparaison ambiguë, non retrouvée ailleurs ; environ un an de rayonnement du Soleil (Sky & Telescope ; 10^41 ergs dans l'étude)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -7124,7 +7124,7 @@
   "avant": "Étoiles comme le Soleil, dont l'énergie égale celle du sursaut",
   "apres": "Temps qu'il faudrait au Soleil pour rayonner autant d'énergie que cet éclair",
   "raison": "Même correction",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -7133,7 +7133,7 @@
   "avant": "Pourquoi la source lointaine surprend-elle les chercheurs ?",
   "apres": "Pourquoi la galaxie d'origine surprend-elle les chercheurs ?",
   "raison": "Question ambiguë : c'est la galaxie qui surprend",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -7142,7 +7142,7 @@
   "avant": "Ils attendaient un monstre, ils ont trouvé une souris : une petite galaxie naine, où les étoiles se forment activement. Sa lumière nous parvient telle qu'elle était à l'époque du pic de formation d'étoiles.",
   "apres": "Ils s'attendaient à une grande galaxie. Ils ont trouvé une galaxie naine, environ 1 000 fois moins massive que celles d'où viennent d'habitude ces sursauts, mais où naissent beaucoup d'étoiles. On la voit telle qu'elle était quand l'Univers avait environ 3 milliards d'années, contre 13,8 aujourd'hui.",
   "raison": "Image « monstre / souris » obscure ; époque non chiffrée (Space in Africa, CGTN)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -7151,7 +7151,7 @@
   "avant": "Comment a-t-on retrouvé la source du signal ?",
   "apres": "Comment a-t-on trouvé cette galaxie ?",
   "raison": "C'est la galaxie qui est trouvée, pas la source du signal",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -7160,7 +7160,7 @@
   "avant": "Les télescopes au sol n'ont pas identifié la source. Les chercheurs ont alors utilisé les données du télescope spatial James-Webb, qui a permis de repérer cette galaxie.",
   "apres": "À l'endroit du signal, les télescopes au sol ne voyaient rien. Le télescope spatial James-Webb y a repéré une galaxie très pâle, et l'analyse de sa lumière a donné sa distance.",
   "raison": "Méthode de mesure de la distance absente (Sky & Telescope)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -7169,7 +7169,7 @@
   "avant": "Deux théories sont les plus probables. La fusion de deux étoiles à neutrons est peu probable. Ces astres très denses restent après l'explosion d'une étoile. La galaxie est trop jeune pour que ce scénario ait eu le temps de se produire. Reste l'hypothèse des magnétars, des étoiles à neutrons au champ magnétique extrêmement fort. Ils se forment lorsque le cœur d'une étoile massive s'effondre après son explosion en supernova.",
   "apres": "On ne le sait pas encore avec certitude. La piste préférée est celle des magnétars : des étoiles à neutrons au champ magnétique extrêmement fort, nées de l'explosion d'étoiles massives. L'autre piste, la fusion de deux étoiles à neutrons, est peu probable ici : elle demande en général très longtemps, et cette galaxie est jeune.",
   "raison": "Paragraphe contradictoire (« les plus probables » puis « peu probable »)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -7178,7 +7178,7 @@
   "avant": "Ce sursaut n'a pas de source confirmée : les magnétars restent une hypothèse.",
   "apres": "Le lien avec cette galaxie est très probable, mais pas certain (97,5 % selon la version préliminaire de l'étude), et l'astre qui a émis le signal n'a pas été vu.",
   "raison": "Limite qui répétait le paragraphe précédent (arXiv 2508.01648)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -7187,7 +7187,7 @@
   "avant": "Aéronautique : un statoréacteur à hydrogène tient Mach 5 au sol",
   "apres": "Aéronautique : un moteur à hydrogène réussit un essai au sol à Mach 5",
   "raison": "Jargon dans le titre ; « tient » ambigu",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -7196,7 +7196,7 @@
   "avant": "Le 16 avril 2026, la JAXA et trois universités japonaises ont testé au sol un statoréacteur à hydrogène réglé pour Mach 5. Aucun avion n’a décollé ; le programme vise un avion hypersonique vers 2040.",
   "apres": "Un moteur à hydrogène pour avion très rapide a fonctionné au sol dans les conditions d'un vol à Mach 5, cinq fois la vitesse du son (environ 5 400 km/h). Rien n'a volé : l'essai, annoncé en avril 2026, a été mené par l'agence spatiale japonaise (JAXA) et trois universités, dont Waseda.",
   "raison": "Le 16 avril est la date de l'annonce, pas de l'essai (université Waseda) ; Mach 5 et JAXA non expliqués",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -7205,7 +7205,7 @@
   "avant": "Longueur du dispositif testé au sol",
   "apres": "Longueur du modèle testé",
   "raison": "Mot vague",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -7214,7 +7214,7 @@
   "avant": "Altitude de croisière visée par le dispositif",
   "apres": "Altitude de vol reproduite pendant l'essai, plus de deux fois celle d'un avion de ligne",
   "raison": "25 km = altitude simulée pendant l'essai (Bluewin, Gadget Review)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -7223,7 +7223,7 @@
   "avant": "Mach 5 et altitude : à quoi comparer ce test ?",
   "apres": "Que représente Mach 5 ?",
   "raison": "Question maladroite",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -7232,7 +7232,7 @@
   "avant": "Mach 5 est six fois plus rapide qu’un avion de ligne conventionnel, et deux fois plus rapide que le Concorde, qui volait entre 10 et 20 km d’altitude.",
   "apres": "C'est environ six fois la vitesse d'un avion de ligne et deux fois et demie celle du Concorde. À cette vitesse, l'air comprimé autour de l'appareil atteint environ 1 000 °C. Pendant l'essai, une protection légère a permis à l'électronique de fonctionner normalement.",
   "raison": "Concorde : Mach 2, donc 2,5 fois et non 2 ; il volait à 18 km au plus et non 20 ; résultat principal (chaleur) absent (université Waseda)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -7241,7 +7241,7 @@
   "avant": "Il n’a pas de pièces mobiles. Il reçoit et mélange le carburant, ici de l’hydrogène, avec l’air comprimé, puis l’allume pour créer une poussée. À Mach 5, les ondes de choc frappent directement l’entrée d’air, donc moteur et cellule doivent être conçus ensemble.",
   "apres": "Dans un statoréacteur, rien ne tourne : c'est la vitesse de l'appareil qui comprime l'air à l'entrée. L'hydrogène est mélangé à cet air puis brûlé, ce qui crée la poussée. Comme la forme de l'avion change l'air qui entre dans le moteur, les deux doivent être conçus ensemble.",
   "raison": "Le principe (air comprimé par la vitesse) n'était pas expliqué",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -7250,7 +7250,7 @@
   "avant": "La prochaine étape est un véhicule expérimental qui lancera une fusée-sonde hypersonique pour voler à Mach 5. Ce programme en deux phases mènera ensuite à un avion-passagers. Un avion commercial conventionnel prend 10 ans à développer, selon le professeur Hideki Taguchi, de l’Université de Tokyo.",
   "apres": "Prochaine étape : fixer l'appareil d'essai sur une fusée-sonde, une petite fusée de recherche, pour un vrai vol à Mach 5. Un avion de passagers, qui traverserait le Pacifique en deux heures environ, n'est pas espéré avant les années 2040.",
   "raison": "FAUX : c'est la fusée-sonde qui lancera l'appareil, pas l'inverse (université Waseda, heise)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -7259,7 +7259,7 @@
   "avant": "Aucune date n’est donnée pour la fusée-sonde qui doit voler à Mach 5.",
   "apres": "Le modèle testé est bien plus petit qu'un avion de passagers, et aucune date n'est donnée pour son premier vol.",
   "raison": "Même erreur sur la fusée-sonde",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -7268,7 +7268,7 @@
   "avant": "Cancer de la prostate : des protéines sanguines signalent un risque précoce",
   "apres": "Cancer de la prostate : des indices dans le sang 15 ans avant le diagnostic",
   "raison": "« Risque précoce » ambigu",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -7277,7 +7277,7 @@
   "avant": "Une prise de sang pourrait révéler un risque de cancer de la prostate 15 ans avant le diagnostic, selon une étude de chercheurs d'Oxford.",
   "apres": "Douze protéines du sang sont liées à des cancers de la prostate diagnostiqués plus de 15 ans après la prise de sang. Ce n'est pas un test de dépistage : l'étude de l'université d'Oxford, publiée en octobre 2026 dans European Urology, aide surtout à comprendre comment la maladie apparaît.",
   "raison": "Chapô plus affirmatif que l'étude ; revue et date absentes (université d'Oxford)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -7286,7 +7286,7 @@
   "avant": "Participants sans cancer, groupe de comparaison",
   "apres": "Hommes tirés au sort dans la même étude, pour comparer",
   "raison": "« Sans cancer » inexact : participants choisis au hasard (université d'Oxford)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -7295,7 +7295,7 @@
   "avant": "Les prises de sang d'hommes ayant développé un cancer de la prostate ont été comparées à celles de participants restés sans cancer, issus de l'étude EPIC (European Prospective Investigation into Cancer and Nutrition).",
   "apres": "Sur des participants d'EPIC, une grande étude européenne qui suit la santé de volontaires pendant des années. Leur sang a été prélevé bien avant tout diagnostic. Les chercheurs ont ensuite comparé les hommes qui ont eu un cancer de la prostate à des participants tirés au sort.",
   "raison": "« Restés sans cancer » inexact ; sigle anglais inutile",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -7304,7 +7304,7 @@
   "avant": "Plus de 6 000 protéines ont été mesurées dans chaque prise de sang. Douze sont associées à un diagnostic posé plus de 15 ans après le prélèvement. Sept sont associées aux cancers agressifs, ceux qui se propagent ou s'avèrent fatals, et sont présentes environ dix ans avant le diagnostic.",
   "apres": "Ils ont mesuré plus de 6 000 protéines dans chaque échantillon, puis cherché celles qui étaient liées à un cancer apparu plus tard. Sept sont liées aux formes agressives, celles qui se propagent ou tuent ; pour certaines, le lien concerne des cancers diagnostiqués environ dix ans après.",
   "raison": "Les dix ans ne valent que pour certaines des sept protéines (université d'Oxford)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -7313,7 +7313,7 @@
   "avant": "Quels processus biologiques sont concernés ?",
   "apres": "À quoi servent ces protéines dans le corps ?",
   "raison": "Question en jargon",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -7322,7 +7322,7 @@
   "avant": "Ces protéines touchent la réponse immunitaire, l'adhésion cellulaire et la formation de nouveaux vaisseaux sanguins (angiogenèse). La granzyme K, produite par des lymphocytes T et des cellules NK, retient particulièrement l'attention.",
   "apres": "Elles jouent un rôle dans les défenses du corps, dans la façon dont les cellules s'accrochent entre elles et dans la formation de nouveaux vaisseaux sanguins. La plus étonnante est la granzyme K, fabriquée par des cellules de défense : on pensait que ce cancer réagissait peu au système immunitaire.",
   "raison": "Jargon (adhésion cellulaire, angiogenèse, lymphocytes T, NK) ; intérêt de la granzyme K non dit",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -7331,6 +7331,6 @@
   "avant": "On ignore encore si ces protéines serviront un jour au dépistage ; des études plus larges et diversifiées sont nécessaires.",
   "apres": "La plupart des liens sont modestes, et tous n'ont pas été confirmés par d'autres études. Un lien ne veut pas dire qu'un cancer était déjà présent lors de la prise de sang.",
   "raison": "Limite creuse (université d'Oxford)",
-  "fait": false
+  "fait": true
  }
 ]
