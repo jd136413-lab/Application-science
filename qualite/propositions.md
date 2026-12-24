@@ -59,6 +59,14 @@
 - **nouveau (23/12 soir)** — **Fiche dépassée le lendemain** : la fiche Starship du 22/12 matin annonçait encore le retour du
   vaisseau après son succès, et la carte du vol disait « jamais réussi ». Corrigé en texte. Idée gratuite pour le suivi :
   relire les fiches et cartes de la semaine sur le même sujet dès qu'une suite est publiée.
+- **nouveau (24/12 matin)** — **Pourquoi la revue et la date manquent si souvent** (3 fiches sur 4 ce matin ; récurrent) : la
+  consigne du rédacteur (règle 9 de `redaction_blocs.py`) interdit d'écrire « publié dans » et « la revue », alors que le
+  suivi qualité les rajoute presque à chaque passage. **À décider par Maxime** (gratuit, consigne pas plus longue) : remplacer
+  cette interdiction par « une seule phrase courte en fin de chapô : équipe, date et revue ; dire si l'étude n'est pas encore
+  relue ». Recommandé : oui, environ une correction de moins par fiche.
+- **nouveau (24/12 matin)** — **Prépublication non signalée** (IA de Google : étude déposée sur arXiv, pas encore relue par
+  d'autres scientifiques ; le blog lu par l'agent ne le disait pas clairement). Corrigé en texte. La proposition ci-dessus
+  réglerait aussi ce cas.
 - **nouveau (23/12 matin)** — **Report d'Ariane 6 non vu par l'agent** : annoncé le 22/12 au soir, la carte affichait encore
   le 23/12 à 1 h 36 après le passage de 8h20. Corrigé en texte. Idée gratuite : au passage qui suit l'heure prévue d'un
   lancement, revérifier sa carte en premier dans le calendrier officiel.
