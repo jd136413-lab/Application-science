@@ -139,7 +139,9 @@ def etape_inat(entree, sortie):
 # images directes de la carte autres que P18 : objet, variante, logo, schéma, vue aérienne, collage
 AUTRES = 'SELECT ?i ?img WHERE {{ VALUES ?i {{ {ids} }} ?i wdt:P2716|wdt:P5555|wdt:P8592|wdt:P154|wdt:P6655|wdt:P3451 ?img }}'
 # images liées : sorte → (albums, chemin)
-LIEES = [('nom', ('ciel', 'decouvertes', 'matiere'), 'wdt:P138'), ('auteur', ('decouvertes', 'matiere'), 'wdt:P61|wdt:P50|wdt:P170|wdt:P178'),
+# 23/12/2026, règle absolue de Maxime : l'image est le SUJET de la carte, jamais une image liée → liste vidée ('LIEES = LIEES_AVANT' pour revenir)
+LIEES = []
+LIEES_AVANT = [('nom', ('ciel', 'decouvertes', 'matiere'), 'wdt:P138'), ('auteur', ('decouvertes', 'matiere'), 'wdt:P61|wdt:P50|wdt:P170|wdt:P178'),
          ('travail', ('savants',), 'wdt:P108'), ('etudes', ('savants',), 'wdt:P69'), ('naissance', ('savants',), 'wdt:P19'),
          ('partie', ('ciel', 'decouvertes', 'matiere'), 'wdt:P361|wdt:P1269|wdt:P179'), ('sorte', ('decouvertes', 'matiere'), 'wdt:P279'),
          ('trouve', ('ciel', 'matiere'), 'wdt:P189|wdt:P65')]
@@ -326,13 +328,19 @@ def photos_du_ciel(ids, genre):
     lon, lat = Longitude([pos[q][0] for q in qs] * u.deg), Latitude([pos[q][1] for q in qs] * u.deg)
     couvre = {}
     for hips, _ in RELEVES[:2]:
-        for essai in ('https://alasky.cds.unistra.fr/MocServer/query?' + urllib.parse.urlencode({'ID': hips, 'get': 'moc', 'fmt': 'fits'}),
+        for essai in ('https://alasky.cds.unistra.fr/MocServer/query?' + urllib.parse.urlencode({'ID': hips, 'get': 'moc', 'order': 9, 'fmt': 'json'}),
+                      'https://alasky.cds.unistra.fr/MocServer/query?' + urllib.parse.urlencode({'ID': hips, 'get': 'moc', 'fmt': 'fits'}),
                       f'https://alasky.cds.unistra.fr/{hips.replace("CDS/P/", "")}/Moc.fits'):
-            brut = get(essai, '*/*', essais=2)
-            if not brut or brut[:6] != b'SIMPLE': continue
-            open('moc.fits', 'wb').write(brut)
+            brut = get(essai, '*/*', essais=1)
+            if not brut or brut[:1] != b'{' and brut[:6] != b'SIMPLE': continue
             try:
-                couvre[hips] = MOC.from_fits('moc.fits').contains_lonlat(lon, lat)
+                if brut[:1] == b'{':                              # 23/12/2026 : les cartes de couverture ont changé de format
+                    j = json.loads(brut)
+                    carte = MOC.from_json({k: v for k, v in (j.get('s') or j).items() if k.isdigit()})
+                else:
+                    open('moc.fits', 'wb').write(brut)
+                    carte = MOC.from_fits('moc.fits')
+                couvre[hips] = carte.contains_lonlat(lon, lat)
             except Exception as x:
                 journal(f'  carte de couverture illisible ({essai[:70]}) :', str(x)[:120])
                 continue
@@ -460,7 +468,6 @@ def etape_publier(entree, sortie, publie):
             elif c['q'] in gbif: c['img'], c['cr'] = gbif[c['q']][:2]
             elif q in mol: c['mol'] = mol[q]
             elif q in ciel: c['img'], c['cr'] = ciel[q]
-            elif q in liees: c['im2'], c['li'] = liees[q]
             if c.get('img'):
                 for k in ('mol', 'im2', 'cr2', 'li'): c.pop(k, None)
         tout.append((chemin, album, cartes))
@@ -475,7 +482,7 @@ def etape_publier(entree, sortie, publie):
                 if cle[2] and (cle not in vedette or (c.get('lu') or 0) > (vedette[cle].get('lu') or 0)): vedette[cle] = c
     for chemin, album, cartes in tout:
         for c in cartes:
-            if parente and album == 'vivant' and not c.get('img'):
+            if False and parente and album == 'vivant' and not c.get('img'):      # espèce voisine : plus jamais (23/12/2026)
                 g, f = parente.get(c['q'], [None, None])
                 for sorte, nom in (('genre', g or (c.get('sc') or '').split(' ')[0]), ('famille', f)):
                     v = vedette.get((c.get('g'), sorte, nom)) if nom else None

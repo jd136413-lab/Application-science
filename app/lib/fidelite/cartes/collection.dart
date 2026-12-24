@@ -139,19 +139,23 @@ class CarteCollection {
   /// Molécule à dessiner (robot des images), ou null.
   String? get molecule => d['mol'] as String?;
 
-  /// La carte n'a pas de photo d'elle-même mais une image LIÉE (espèce proche, personne qui lui a donné son nom,
-  /// université du savant…) : de quoi il s'agit, à écrire sur la carte. Sinon null.
+  /// Règle de Maxime (23/12/2026) : l'image montre le sujet de la carte, sinon pas d'image. Les cartes gagnées avant ont
+  /// encore une image LIÉE (université du savant, observatoire, espèce voisine) : on ne la montre plus. Seuls les
+  /// éléments en gardent une, choisie par Maxime (la personne ou le lieu qui a donné son nom à l'élément).
+  String? get _imageLiee => album == albumElements ? d['im2'] as String? : null;
+
+  /// La carte d'élément montre ce qui lui a donné son nom : de quoi il s'agit, à écrire sur la carte. Sinon null.
   (String, String)? lienImage(String langue) {
     final l = d['li'] as List?;
-    if (l == null || l.length < 4 || (d['img'] as String? ?? '').isNotEmpty || (d['im2'] as String? ?? '').isEmpty) return null;
+    if (l == null || l.length < 4 || (d['img'] as String? ?? '').isNotEmpty || (_imageLiee ?? '').isEmpty) return null;
     final nom = (langue == 'fr' ? (l[2] ?? l[3]) : (l[3] ?? l[2])) as String?;
     return nom == null ? null : (l[0] as String, _majuscule(nom));
   }
 
-  /// Adresse de l'image (Commons en 960 px de large, ou photo iNaturalist ; à défaut l'image liée), ou null.
+  /// Adresse de l'image (Commons en 960 px de large, ou photo iNaturalist), ou null.
   String? get image {
     var i = d['img'] as String?;
-    if (i == null || i.isEmpty) i = d['im2'] as String?;
+    if (i == null || i.isEmpty) i = _imageLiee;
     if (i == null || i.isEmpty) return null;
     return i.startsWith('c:') ? adresseCommons(i.substring(2), 960) : i;
   }
@@ -164,7 +168,7 @@ class CarteCollection {
 
   String? get _fichierCommons {
     var i = d['img'] as String?;
-    if (i == null || i.isEmpty) i = d['im2'] as String?;
+    if (i == null || i.isEmpty) i = _imageLiee;
     return i != null && i.startsWith('c:') ? i.substring(2) : null;
   }
 
@@ -178,7 +182,9 @@ class CarteCollection {
   /// Crédit de la photo (iNaturalist) ; pour Commons, l'auteur est sur la page du fichier.
   String? get credit {
     final vraie = (d['img'] as String? ?? '').isNotEmpty;
-    return d[vraie ? 'cr' : 'cr2'] as String? ?? ((d[vraie ? 'img' : 'im2'] as String?)?.startsWith('c:') == true ? 'Wikimedia Commons' : null);
+    final i = vraie ? d['img'] as String? : _imageLiee;
+    if (i == null || i.isEmpty) return null;
+    return d[vraie ? 'cr' : 'cr2'] as String? ?? (i.startsWith('c:') ? 'Wikimedia Commons' : null);
   }
   String? get titreWikipediaFr => d['wf'] as String?;
   String? get titreWikipediaEn => d['we'] as String?;

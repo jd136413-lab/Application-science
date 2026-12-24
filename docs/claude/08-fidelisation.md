@@ -779,3 +779,33 @@ Maxime choisit la proposition 1 sur 6, à condition que le texte en grand soit *
   « X peut désigner » : pas de cadre.
 - Les mots repères existent en 10 langues ; ailleurs, on garde la définition et la phrase suivante.
 - Limite : dans la session, on ne peut pas lire les articles en masse. Les essais imitent de vrais débuts d'articles.
+
+## Images des cartes : le sujet, ou rien (23/12/2026, 17h59, règle absolue de Maxime)
+
+« L'image de la carte doit être la photo du sujet de la carte : un savant sa photo, un animal son dessin ou sa photo, un astéroïde son
+dessin. Je préfère pas d'image plutôt qu'un truc qui ressemble. » → plus **aucune** image liée (champs `im2`, `cr2`, `li` : université,
+ville, observatoire, parrain, auteur, espèce voisine), dans tous les robots. Avant : 265 000 cartes en avaient une.
+- Robot « Voir les images des cartes » (`voir-images.yml`, `cartes_voir.py`), gratuit : les machines de GitHub regardent chaque image
+  avec deux modèles libres (CLIP : que montre-t-elle ? YuNet : combien de visages ?). Branches `voir-images/…` : « essai » = petite
+  partie, « publier » = remplace les cartes et garde les anciennes (`cartes-avant-verification-images.tar` dans la Release).
+- **Savants** : il faut une preuve que c'est la personne (image choisie sur sa fiche Wikidata, « montre : … » sur Commons, prénom et nom
+  dans le nom du fichier) ET une image où l'on voit une seule personne. Photo de groupe, bâtiment, tombe, nom de quelqu'un d'autre, photo
+  de quelqu'un mort avant 1839 : refusé, l'appli dessine les initiales. Il cherche aussi des portraits pour ceux qui n'en ont pas.
+- **Ciel** : ni carte de constellation, ni orbite, ni observatoire ; à la place, vraie photo du ciel à l'endroit de l'astre, sinon dessin.
+- Même image sur plusieurs cartes : gardée seulement par celle dont elle porte le nom.
+- `cartes_voir.py publier` décide sans tout regarder à nouveau : les passages sont repris (`.github/cartes/voir_runs.txt`).
+- Premier passage (23/12 au soir), bilan : savants 52 335 avec portrait sur 127 243 ; ciel 34 601 sur 146 250 ; découvertes 4 093 sur
+  7 860 ; matière 10 768 photos et 21 340 molécules sur 39 002 ; vivant 506 190 sur 679 645. Le reste montre le dessin de l'appli.
+- Ce passage se fie aux fiches des photos, pas encore à leur contenu. Environ 8 800 savants attendent que leur photo soit ouverte avant
+  d'être montrée : le deuxième passage commence par eux. Wikimedia ne donne qu'environ une photo par seconde : une seule machine, ne pas
+  contourner. Pour republier : pousser la branche de travail sur `voir-images/publier` (sans `[skip ci]`).
+- Les anciens robots d'images de `main` (`images-cartes.yml`, `verifier-cartes.yml`) remettent des images liées tant que cette branche
+  n'est pas fusionnée : ne pas les relancer avant.
+- Appli (1.0.98) : une image liée n'est plus jamais montrée, sauf sur les cartes d'éléments choisies par Maxime ; une photo
+  retirée par le robot disparaît aussi des cartes déjà gagnées (`poserDonnees`), à l'ouverture de la fiche ou 25 cartes par démarrage.
+- 24/12, règle durcie après relecture (homonymes, orchidée « Moore », machine « Church ») : un portrait n'est montré que s'il est choisi sur
+  la fiche Wikidata du savant, si la fiche du fichier ne montre que lui, ou si le fichier porte son nom complet **et rien d'autre**
+  (`identite_sure`, `nom_seul`). Témoins : 12 781 vues de villes et d'universités regardées, aucune prise pour un portrait.
+- Chaque publication repart des images d'avant le robot (`restaurer`) : une photo retirée en attendant d'être regardée peut revenir.
+- Bilan du 24/12 au matin : 57 796 savants avec portrait, 610 992 cartes avec image ; il reste environ 233 000 photos Wikimedia et 60 000
+  photos GBIF à ouvrir.

@@ -6,7 +6,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:novum/etat.dart';
 import 'package:novum/fidelite/cartes/alerte_pochettes.dart';
 import 'package:novum/fidelite/cartes/collection.dart';
+import 'package:novum/fidelite/cartes/etat_cartes.dart';
 import 'package:novum/fidelite/cartes/sons.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   test('l’alerte part quand la dernière des 3 pochettes arrive, jamais la nuit, jamais si elles sont déjà là', () {
@@ -28,6 +30,47 @@ void main() {
     final quand = quandAlerter(c, m)!;
     c.avancer(quand);
     expect(c.pochettesEnAttente, pochettesMaxEnAttente);
+  });
+
+  test('dès l’ouverture de l’appli : une pochette ouverte repousse l’alerte, et le nombre annoncé compte la série', () async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    SharedPreferences.setMockInitialValues({});
+    final vraie = cartes.maintenant;
+    var m = DateTime(2026, 12, 24, 9);
+    cartes.maintenant = () => m;
+    await cartes.charger();
+    cartes.col
+      ..pochettesEnAttente = 2
+      ..pochettesBonus = 0
+      ..derniereArrivee = m;
+    etat
+      ..langueChoisie = 'fr'
+      ..alertePochettes = true;
+    final prevu = <(DateTime, String)?>[];
+    final alerte = AlertePochettes(
+      programmer: ({required id, required quand, required titre, required texte, required payload}) async => prevu.add((quand, titre)),
+      annuler: (id) async => prevu.add(null),
+    )..demarrer();
+    await pumpEventQueue();
+    expect(prevu.last, (DateTime(2026, 12, 24, 15), 'Tes 3 pochettes sont prêtes !'));
+    // une pochette ouverte : il en manque deux, l'alerte de 15 h est annulée et repoussée
+    cartes.col.pochettesEnAttente = 1;
+    cartes.notifyListeners();
+    await pumpEventQueue();
+    expect(prevu.last!.$1, DateTime(2026, 12, 24, 21));
+    // deux pochettes de série en plus : 5 à ouvrir quand la réserve sera pleine
+    cartes.col.pochettesBonus = 2;
+    cartes.notifyListeners();
+    await pumpEventQueue();
+    expect(prevu.last, (DateTime(2026, 12, 24, 21), 'Tes 5 pochettes sont prêtes !'));
+    // retour dans l'appli une fois tout arrivé : plus d'alerte
+    m = DateTime(2026, 12, 24, 21, 30);
+    cartes.col.avancer(m);
+    alerte.demarrer();
+    await pumpEventQueue();
+    expect(prevu.last, isNull);
+    etat.alertePochettes = false;
+    cartes.maintenant = vraie;
   });
 
   test('chaque son existe, aucun fichier en trop', () {

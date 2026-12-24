@@ -24,8 +24,8 @@ LICENCES_LIBRES = {'cc0', 'cc-by', 'cc-by-sa'}   # l'appli a des pubs : pas de Â
 DEBUT = time.time()
 
 
-def journal(*a):
-    print(time.strftime('%H:%M:%S'), *a, flush=True)
+def journal(*a, sep=" "):
+    print(time.strftime("%H:%M:%S"), *a, sep=sep, flush=True)
 
 
 _dernier = [0.0]

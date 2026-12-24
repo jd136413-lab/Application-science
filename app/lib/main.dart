@@ -97,7 +97,7 @@ class _AppNovaStemState extends State<AppNovaStem> {
     _cycle ??= AppLifecycleListener(onResume: () {
       unawaited(statsActivite());
       unawaited(statsFidelite());
-      alertePochettes.demarrer(); // « Me prévenir quand tout est prêt » (onglet Jouer)
+      alertePochettes.demarrer();
       unawaited(rendezVous.reprogrammer()); // rendez-vous : aujourd'hui sauté, 7 jours devant
       filsAvancees.rafraichirSiAncien();
       widgetsAccueil.planifier(); // widgets de l'écran d'accueil remis à jour au retour dans l'appli
@@ -107,6 +107,7 @@ class _AppNovaStemState extends State<AppNovaStem> {
     demandeOuverture.addListener(_ouvrirDepuisNotification);
     unawaited(initialiserNotifications().then((_) {
       unawaited(rendezVous.reprogrammer()); // notifications locales du rendez-vous quotidien
+      alertePochettes.demarrer(); // « Me prévenir quand tout est prêt » (onglet Jouer), dès l'ouverture
       return synchroniserSujets(etat.sujetsNotif);
     }));
   }

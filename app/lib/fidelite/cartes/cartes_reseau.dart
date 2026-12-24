@@ -221,6 +221,15 @@ Future<(Map<String, Object?>, int)?> _chercherCarte(CarteCollection c, int raret
   return await dans(ici - 1) ?? await dans(ici + 1);
 }
 
+/// Remplace les données d'une carte par celles du robot. Ce que le robot a retiré (une photo qui n'était pas la bonne)
+/// disparaît aussi ; ce que l'appli a ajouté (noms et résumés lus en ligne) reste.
+void poserDonnees(Map<String, Object?> d, Map<String, Object?> neuve) {
+  d.removeWhere((cle, _) => !_cleLocale(cle) && !neuve.containsKey(cle));
+  neuve.forEach((cle, v) {
+    if (!_cleLocale(cle)) d[cle] = v;
+  });
+}
+
 /// Met à jour une carte de la collection avec la dernière version du robot (textes corrigés, infos et photos ajoutées
 /// depuis qu'on l'a gagnée). true si changée. [retiree] est appelée si la carte n'existe plus dans aucune rareté.
 Future<bool> rafraichirCarte(CarteCollection c, {void Function()? retiree}) async {
@@ -244,9 +253,7 @@ Future<bool> rafraichirCarte(CarteCollection c, {void Function()? retiree}) asyn
     if (trouvee == null) return true;
     final (neuve, k) = trouvee;
     c.d['mk'] = k;
-    neuve.forEach((cle, v) {
-      if (!_cleLocale(cle)) c.d[cle] = v;
-    });
+    poserDonnees(c.d, neuve);
     return true;
   } catch (_) {
     return false; // pas de réseau : on réessaiera
