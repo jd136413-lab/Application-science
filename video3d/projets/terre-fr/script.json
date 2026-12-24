@@ -1,0 +1,81 @@
+{
+ "titre": "Un trou à travers la Terre",
+ "version": "v1 du 24/12/2026",
+ "langue": "fr",
+ "moteur": "blender (voir ../../virales/README.md)",
+ "sources": [
+  "https://www.livescience.com/50312-how-long-to-fall-through-earth.html",
+  "https://arxiv.org/pdf/1308.1342",
+  "https://en.wikipedia.org/wiki/South_Pole",
+  "https://www.livescience.com/planet-earth/geology/how-hot-is-earths-core"
+ ],
+ "consigne_voix": "Lis en français, du premier au dernier mot, le texte qui suit. Tu es un créateur de vidéos courtes passionné qui raconte à ses amis une histoire complètement folle : voix jeune, complice, captivante, débit très rapide et dynamique, une pointe d'humour, pleine d'énergie sans crier, avec un silence très court entre les phrases. Texte : ",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "Si tu creuses un trou à travers la Terre et que tu sautes dedans, tu ressors de l'autre côté."
+  },
+  {
+   "id": "p2",
+   "texte": "Sauf que depuis la France, l'autre côté, c'est l'océan. Et il se vide dans ton trou !"
+  },
+  {
+   "id": "p3",
+   "texte": "Donc tu pars d'Espagne. En face, c'est la Nouvelle-Zélande."
+  },
+  {
+   "id": "p4",
+   "texte": "Mais la Terre tourne. Et le haut du trou tourne plus vite que le bas. Donc tu t'écrases contre le mur."
+  },
+  {
+   "id": "p5",
+   "texte": "Donc tu creuses d'un pôle à l'autre, pile dans l'axe."
+  },
+  {
+   "id": "p6",
+   "texte": "Mais l'air te freine : 200 km/h, pas plus. Et tu restes coincé au milieu.",
+   "dit": "Mais l'air te freine : deux cents kilomètres heure, pas plus. Et tu restes coincé au milieu."
+  },
+  {
+   "id": "p7",
+   "texte": "Donc tu enlèves tout l'air. Et là, tu fonces : 1 000, 10 000, 35 000 km/h !",
+   "dit": "Donc tu enlèves tout l'air. Et là, tu fonces : mille, dix mille, trente-cinq mille kilomètres heure !"
+  },
+  {
+   "id": "p8",
+   "texte": "Mais au centre, il fait plus de 5 000 degrés. Comme à la surface du Soleil.",
+   "dit": "Mais au centre, il fait plus de cinq mille degrés. Comme à la surface du Soleil."
+  },
+  {
+   "id": "p9",
+   "texte": "Donc tu mets une combinaison qui n'existe pas."
+  },
+  {
+   "id": "p10",
+   "texte": "Et au centre, surprise : tu ne pèses plus rien. La Terre te tire de tous les côtés à la fois."
+  },
+  {
+   "id": "p11",
+   "texte": "Mais avec ton élan, tu remontes. 38 minutes après ton saut, tu vois la sortie !",
+   "dit": "Mais avec ton élan, tu remontes. Trente-huit minutes après ton saut, tu vois la sortie !"
+  },
+  {
+   "id": "p12",
+   "texte": "Sauf que le pôle Sud est perché sur la glace, à 2 800 mètres. Il te manque 2 800 mètres... et tu retombes.",
+   "dit": "Sauf que le pôle Sud est perché sur la glace, à deux mille huit cents mètres. Il te manque deux mille huit cents mètres... et tu retombes."
+  },
+  {
+   "id": "p13",
+   "texte": "Donc tu refais tout, en partant du pôle Sud. Et cette fois, tu jaillis du trou, 2 800 mètres au-dessus de la banquise !",
+   "dit": "Donc tu refais tout, en partant du pôle Sud. Et cette fois, tu jaillis du trou, deux mille huit cents mètres au-dessus de la banquise !"
+  },
+  {
+   "id": "p14",
+   "texte": "Félicitations, tu as inventé la plus grande balançoire du monde."
+  },
+  {
+   "id": "p15",
+   "texte": "Et maintenant, comment tu descends ?"
+  }
+ ]
+}
