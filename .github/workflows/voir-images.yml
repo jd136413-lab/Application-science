@@ -93,7 +93,7 @@ jobs:
         with: { name: "vues-${{ matrix.source }}-${{ matrix.part }}", path: fini, retention-days: 14, if-no-files-found: ignore }
   commons:      # Wikimedia demande d'aller doucement (≈ 1 photo par seconde) : UNE machine à la fois, l'une après l'autre
     needs: [chercher]
-    if: ${{ !contains(github.ref_name, 'mesure') && !contains(github.ref_name, 'publier') && !contains(github.ref_name, 'bilan') }}
+    if: ${{ !contains(github.ref_name, 'mesure') && !contains(github.ref_name, 'publier') && !contains(github.ref_name, 'bilan') && !contains(github.ref_name, 'gbif') }}      # « gbif » : seulement iNaturalist et GBIF
     runs-on: ubuntu-latest
     timeout-minutes: 350
     concurrency: { group: wikimedia-photos }
