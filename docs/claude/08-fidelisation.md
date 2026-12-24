@@ -803,3 +803,9 @@ ville, observatoire, parrain, auteur, espèce voisine), dans tous les robots. Av
   n'est pas fusionnée : ne pas les relancer avant.
 - Appli (attend « compile ») : une image liée n'est plus jamais montrée, sauf sur les cartes d'éléments choisies par Maxime ; une photo
   retirée par le robot disparaît aussi des cartes déjà gagnées (`poserDonnees`), à l'ouverture de la fiche ou 25 cartes par démarrage.
+- 24/12, règle durcie après relecture (homonymes, orchidée « Moore », machine « Church ») : un portrait n'est montré que s'il est choisi sur
+  la fiche Wikidata du savant, si la fiche du fichier ne montre que lui, ou si le fichier porte son nom complet **et rien d'autre**
+  (`identite_sure`, `nom_seul`). Témoins : 12 781 vues de villes et d'universités regardées, aucune prise pour un portrait.
+- Chaque publication repart des images d'avant le robot (`restaurer`) : une photo retirée en attendant d'être regardée peut revenir.
+- Bilan du 24/12 au matin : 57 796 savants avec portrait, 610 992 cartes avec image ; il reste environ 233 000 photos Wikimedia et 60 000
+  photos GBIF à ouvrir.
