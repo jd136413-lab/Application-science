@@ -64,6 +64,8 @@
   suivi qualité les rajoute presque à chaque passage. **À décider par Maxime** (gratuit, consigne pas plus longue) : remplacer
   cette interdiction par « une seule phrase courte en fin de chapô : équipe, date et revue ; dire si l'étude n'est pas encore
   relue ». Recommandé : oui, environ une correction de moins par fiche.
+  **24/12, 20h37** : Maxime dit oui pour la chaîne « Sonnet + Opus » (fait dans `CHAINE.md`). La consigne de l'agent payant n'est
+  pas changée avant le test comparatif du 25/12, pour ne pas fausser la comparaison.
   **24/12 soir** : encore 3 fiches sur 4 sans revue.
 - **nouveau (24/12 soir)** — **Erreur recopiée d'un article mal traduit** (Journal du Geek, Mach 5 : « utiliser un véhicule
   expérimental pour lancer une fusée-sonde », c'est l'inverse). Le relecteur ne compare la fiche qu'à cet article : il ne peut

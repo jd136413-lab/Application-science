@@ -307,13 +307,14 @@ class Simulation:
                 if table not in ("advances", "upcoming_events"):
                     self.ecritures.append(note)
                     return _json(201, [], url)
-                lien = corps.get("source_url")
-                deja = [l for l in self.ajoutees.get(table, []) if l.get("source_url") == lien] or \
-                    self.lire(session, url, {"params": {"select": "id", "source_url": f"eq.{lien}"},
+                # une fiche par lien ET par fil (un article « les deux » en donne deux), une carte par lien
+                unique = {c: corps.get(c) for c in (("source_url", "feed") if table == "advances" else ("source_url",))}
+                deja = [l for l in self.ajoutees.get(table, []) if all(l.get(c) == v for c, v in unique.items())] or \
+                    self.lire(session, url, {"params": {"select": "id", **{c: f"eq.{v}" for c, v in unique.items()}},
                                              "headers": k.get("headers")}).json()
                 if deja:
                     return _json(201, [], url) if "ignore-duplicates" in prefer else _json(409, {}, url)
-                ligne = dict(note["corps"], id=str(uuid.uuid5(uuid.NAMESPACE_URL, f"{table} {lien}")),
+                ligne = dict(note["corps"], id=str(uuid.uuid5(uuid.NAMESPACE_URL, f"{table} {json.dumps(unique)}")),
                              created_at=datetime.now(timezone.utc).isoformat())
                 ligne.setdefault("traductions", {})
                 ligne.setdefault("blocs", [])

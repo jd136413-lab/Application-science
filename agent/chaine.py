@@ -170,6 +170,8 @@ def collecte(depot: Depot, db) -> None:
     debut = maintenant - timedelta(hours=24)
     if meta.get("heure"):
         debut = max(maintenant - timedelta(days=3), datetime.fromisoformat(meta["heure"]) - timedelta(hours=1))
+    if os.environ.get("AVANT", "").strip():         # essai comparatif : tout ce que l'agent a pu lire depuis la veille au soir
+        debut, vus = datetime.fromisoformat(os.environ["AVANT"].strip()) - timedelta(hours=14), {}
     depuis = (maintenant - timedelta(days=90)).isoformat()
     urls = {m.normaliser_url(x["source_url"]) for x in db._toutes_les_lignes(db.base, {
         "select": "source_url", "created_at": f"gte.{depuis}", "order": "source_url.asc"})}
