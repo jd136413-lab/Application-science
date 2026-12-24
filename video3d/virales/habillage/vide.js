@@ -8,7 +8,7 @@ export async function dessine(t,F){
  const z=CH.find(q=>t>=q[0]&&t<q[1]);
  if(z){const v=mix(z[2],z[3],li(t,z[0],z[1])),n=Math.ceil(v-.001),a=z===CH[0]||z===CH[1]?reb(li(t,z[0],z[0]+.22)):1;H.chrono(v/14,String(n),a,{k:n<=4?RG:OR,...(s=='poumons'?{x:900,y:380,R:92}:{})});}
  if(s=='accroche'&&d<.5)eclair('#fff',.35*Math.exp(-d*9));
- if(s=='chambre'){pastille('NASA, 1966',540,430,62,{ech:fen(d,.35,1.85)});const a=fen(d,2.0,5.5);if(a>0){const v=1-ios(li(d,2.1,5.0));txt('air',540,410,52,{g:700,a});X.save();X.globalAlpha=li(a,0,.5);X.fillStyle='rgba(6,14,32,.7)';boite(290,440,500,46,23);X.fill();X.fillStyle=v<.25?RG:CY;boite(297,447,Math.max(32,486*v),32,16);X.fill();X.restore();}}
+ if(s=='chambre'){H.petit('scène reconstituée, personnage imaginaire',fen(d,.35,3.6));pastille('NASA, 1966',540,430,62,{ech:fen(d,.35,1.85)});const a=fen(d,2.0,5.5);if(a>0){const v=1-ios(li(d,2.1,5.0));txt('air',540,410,52,{g:700,a});X.save();X.globalAlpha=li(a,0,.5);X.fillStyle='rgba(6,14,32,.7)';boite(290,440,500,46,23);X.fill();X.fillStyle=v<.25?RG:CY;boite(297,447,Math.max(32,486*v),32,16);X.fill();X.restore();}}
  if(s=='tuyau'){const e=d-1.42;if(e>0)eclair('#fff',.5*Math.exp(-e*12));}
  if(s=='explose'){const e=d-1.72;if(e>0)eclair('#fff',.35*Math.exp(-e*12));}
  if(s=='pression'){pastille("l'air appuie",540,440,60,{f:'#2E7BFF',k:'#fff',ech:fen(d,1.55,2.75)});pastille('le couvercle : l’air',540,440,54,{f:'#2E7BFF',k:'#fff',ech:fen(d,3.75,5.1)});}

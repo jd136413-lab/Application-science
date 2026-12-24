@@ -661,7 +661,6 @@ def chaud(d):
     def image(t):
         z = 4.6 - 3.4 * (1 - math.exp(-1.0 * t)) - .12 * t
         h, br = SS(t, .3, 1.5), SS(t, 2.10, 2.35)
-        b.couleur(tuple(MIX(V(*ORANGE), V(1.0, .03, .005), h)), .45, emission=((1.0, .06, .005), .35 * h))
         b.couleur(tuple(MIX(V(.80, .47, .30), V(.95, .07, .035), h)), quoi="peau", emission=((1.0, .06, .02), .22 * h))
         cl = 1.0 if not (2.55 < t < 2.66 or 2.85 < t < 2.94) else .08
         b.pose((0, -.1, z), rot(-14 + 8 * math.sin(t * 3), 8 * math.sin(t * 4), 180 + 10 * math.sin(t * 2.3) * (1 - br)), 2.1, mele(agite("chute", t, 4.5, .12), "mou", br), tete=(12 * (1 - br), 0, 0),
@@ -690,7 +689,7 @@ def combi(d):
     T, L = decor(90, 0, 0, vert=False)
     b, s, c = Bonhomme("a", habit=ORANGE), Bonhomme("s", habit=ARGENT, metal=1.0, rug=.22), Camera(30)
     s.met_casque(True)
-    b.couleur((1.0, .03, .005), emission=((1.0, .06, .005), .35)), b.couleur((.95, .07, .035), quoi="peau", emission=((1.0, .06, .02), .22))
+    b.couleur((.95, .07, .035), quoi="peau", emission=((1.0, .06, .02), .22))
     on = revolution([(1.0, -.03), (1.06, 0), (1.0, .03), (.94, 0), (1.0, -.03)], uni("anneau", (.45, .95, 1.0), emission=5), cotes=64)
     sc = etoiles4(7, 1)
     rg = np.random.default_rng(3)
