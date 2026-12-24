@@ -127,3 +127,4 @@ après chaque changement important.**
 - 23/12/2026 (21h15) — Lituya et crevette envoyées à Maxime. Crevette : musique refaite à sa demande (vrais instruments, bien plus basse) ; même méthode pour Oklo et Bugorski. [skip ci]
 - 23/12/2026 (22h20) — Les 4 vidéos virales FR sont envoyées. Crevette sans musique à la demande de Maxime, musique de Lituya gardée, Oklo et Bugorski proposées avec et sans musique. Rien de programmé, avis attendu ; anglais ensuite. [skip ci]
 - 23/12/2026 (22h50) — Accord de Maxime pour les 4 vidéos virales. Versions anglaises fabriquées (mêmes images, voix et textes anglais), sorties fixées aux 26, 28, 30/01 et 02/02. [skip ci]
+- 24/12/2026 — Étude de 34 vidéos à environ 1 million de vues envoyées par Maxime : recette et 10 sujets proposés (`video3d/APPRENTISSAGES.md`, section 24/12). En attente de son choix. [skip ci]

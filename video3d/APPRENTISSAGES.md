@@ -263,3 +263,22 @@ Le catalogue d'exemples se refait avec `apercu/styles.py`.
 - **Réaction en chaîne** : chaque noyau cassé doit toucher les suivants, sinon tout semble partir du même point.
 - **Personne réelle** : buste de verre anonyme, jamais son visage.
 - **Boucle** : la dernière scène reprend l'image de l'accroche pour que la vidéo recommence sans coupure.
+
+## 24/12/2026 — étude de 34 vidéos à environ 1 million de vues (envoyées par Maxime)
+
+Document complet pour Maxime : https://claude.ai/artifact/KF5tcjxSnZGGAh8UWHBxDe. Vues indiquées par Maxime, non vérifiées ;
+étude sur images fixes (1 par seconde), son mesuré mais pas écouté. Que des réussites : la recette augmente les chances, sans garantie.
+
+- **Moteur de l'histoire** : « Mais [problème]. Donc [solution]. » toutes les 5 à 8 s, jusqu'à 10 fois. Pas une suite de faits.
+- **Durée** : médiane 65 s (de 22 à 139 s). Débit 3,2 à 4 mots par seconde, soit environ 200 mots pour 60 s. Les nôtres : 34 à 39 s, 95 à 124 mots.
+- **Première image** : l'action est déjà en cours, l'objet est gros et au centre, aucun logo. Souvent l'échec ou le résultat, puis on rembobine.
+- **Première phrase** : absurdité, danger ou chiffre. 10 sur 34 commencent par « Si… » (« Si tu tailles un bâton, tu as une épée »).
+- **5 familles** : tu construis quelque chose (11), pourquoi cet objet fait ça (8), il a fait un truc fou (7), et si / compte à rebours (6), animal et danger (2).
+- **Vue en coupe** : au moins 19 sur 34. Un seul lieu qui évolue. Le même test refait à chaque étape.
+- **Caméra** : soit continue (19 vidéos de 1 à 5 plans), soit très coupée (9 vidéos, 1,5 à 2,6 s par plan). Passages par mouvement rapide flou.
+- **Image** : claire (49 % contre 41 % chez nous), 3D propre mais pas photoréaliste, couleurs opposées, rouge = danger, vert = tient, bleu = eau ou air.
+- **À l'écran** : une seule étiquette à la fois, collée à l'objet ; chrono, compteur ou jauge en fil rouge ; petits sous-titres blancs de 1 à 4 mots.
+- **Comparaison du quotidien filmée**, question du spectateur dite à voix haute, une touche d'humour.
+- **Fin** : gag, réponse au début, « Félicitations, tu as construit… » (7) ou boucle (9). Une seule demande un « j'aime », aucune pub parlée vue.
+- **Trame** : 0-3 s phrase absurde + action ; 3-8 s premier échec ; 8-45 s 5 à 7 « mais… donc… » ; vers 25 s la question ; 45-55 s l'idée
+  scientifique + comparaison ; 55-60 s chute puis retour à la première image.

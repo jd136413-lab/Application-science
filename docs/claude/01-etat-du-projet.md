@@ -46,6 +46,9 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
 
 ## Dernières nouvelles
 
+- 24/12 : **recette des vidéos à 1 million de vues** (34 vidéos étudiées), voir `video3d/APPRENTISSAGES.md`, section 24/12, et
+  https://claude.ai/artifact/KF5tcjxSnZGGAh8UWHBxDe. Proposé à Maxime, en attente : fabriquer « trou à travers la Terre »,
+  « 14 secondes dans le vide » et « lac Nyos » au nouveau format (60 s, « mais… donc… », sans pub dans la voix).
 - 23/12 (17h31 à 20h) : Maxime a choisi **4 vidéos « virales »** (vague de Lituya, réacteur d'Oklo, Bugorski, crevette-pistolet), au niveau
   graphique supérieur. Français d'abord, à lui envoyer avant toute publication ; anglais ensuite. Code et notice : `video3d/virales/README.md`.
   **Accord de Maxime à 22h21** (crevette sans musique, les 3 autres avec). Versions anglaises faites. Sorties : 26, 28, 30/01 et 02/02
