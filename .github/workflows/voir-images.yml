@@ -32,6 +32,11 @@ jobs:
           mkdir entree sortie
           curl -sfL --retry 5 "https://github.com/$GITHUB_REPOSITORY/releases/download/cartes/cartes-tout.tar" -o tout.tar
           tar xf tout.tar -C entree && rm tout.tar
+          # les images d'avant le robot : celles retirées en attendant d'être regardées peuvent revenir
+          if curl -sfL --retry 5 "https://github.com/$GITHUB_REPOSITORY/releases/download/cartes/cartes-avant-verification-images.tar" -o avant.tar; then
+            mkdir avant && tar xf avant.tar -C avant && rm avant.tar
+            python3 .github/scripts/cartes_voir.py restaurer entree avant
+          fi
       - name: Passages précédents
         run: |
           for r in $(grep -v '^#' .github/cartes/voir_runs.txt); do

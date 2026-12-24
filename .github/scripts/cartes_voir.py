@@ -717,6 +717,23 @@ def etape_publier(entree, sortie, publie):
         raise SystemExit('bilan anormal : rien n’est publié')
 
 
+def etape_restaurer(entree, avant):
+    """Remet les images d'avant le robot sur les cartes publiées : une image retirée en attendant d'être regardée doit pouvoir revenir."""
+    cles_image = ('img', 'cr', 'im2', 'cr2', 'li')
+    vieilles = {(album_de(ch), c['q']): {k: c[k] for k in cles_image if c.get(k)} for ch, cs in morceaux(avant) for c in cs}
+    n = 0
+    for ch, cs in list(morceaux(entree)):
+        if album_de(ch) == 'elements': continue
+        for c in cs:
+            v = vieilles.get((album_de(ch), c['q']))
+            if v is None: continue
+            n += v.get('img') != c.get('img')
+            for k in cles_image: c.pop(k, None)
+            c.update(v)
+        with gzip.open(ch, 'wt', encoding='utf-8') as f: json.dump(cs, f, ensure_ascii=False, separators=(',', ':'))
+    journal(f'images d’avant le robot remises pour être jugées à nouveau : {n}')
+
+
 def etape_mesurer(entree):
     """À quelle vitesse Wikimedia donne-t-il ses images ? (quelques centaines d'images, pour régler le robot)"""
     global LARGEUR
@@ -729,6 +746,7 @@ def etape_mesurer(entree):
 
 if __name__ == '__main__':
     if sys.argv[1] == 'mesurer': etape_mesurer(sys.argv[2])
+    if sys.argv[1] == 'restaurer': etape_restaurer(sys.argv[2], sys.argv[3])
     if sys.argv[1] == 'chercher': etape_chercher(sys.argv[2], sys.argv[3])
     elif sys.argv[1] == 'voir': etape_voir(sys.argv[2], sys.argv[3], sys.argv[4])
     elif sys.argv[1] == 'publier': etape_publier(sys.argv[2], sys.argv[3], sys.argv[4])
