@@ -671,7 +671,7 @@ def etape_publier(entree, sortie, publie):
                 f = (choix.get(c['q']) or [[None]])[0][0]
                 if avant and avant != (f and 'c:' + f):
                     b['changée' if f else 'retirée'] += 1
-                    if len(exemples['savants ' + ('changée' if f else 'retirée')]) < 4000: exemples['savants ' + ('changée' if f else 'retirée')].append(f'{c.get("fr") or c.get("en")} : {avant} → {f} ({pourquoi_q.get(c["q"]) or choix[c["q"]][0][1]})')
+                    if len(exemples['savants ' + ('changée' if f else 'retirée')]) < 4000: exemples['savants ' + ('changée' if f else 'retirée')].append(f'{c.get("fr") or c.get("en")} : {avant} → {f} ({pourquoi_q.get(c["q"]) or (choix.get(c["q"]) or [["", "même photo pour deux savants"]])[0][1]})')
                 if f and not avant: b['trouvée'] += 1; exemples['savants trouvée'].append(f'{c.get("fr") or c.get("en")} : {f} ({choix[c["q"]][0][1]})')
                 if f:
                     if avant != 'c:' + f: c.pop('cr', None)
