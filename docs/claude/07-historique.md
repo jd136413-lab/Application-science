@@ -129,3 +129,4 @@ après chaque changement important.**
 - 23/12/2026 (22h50) — Accord de Maxime pour les 4 vidéos virales. Versions anglaises fabriquées (mêmes images, voix et textes anglais), sorties fixées aux 26, 28, 30/01 et 02/02. [skip ci]
 - 24/12/2026 — Étude de 34 vidéos à environ 1 million de vues envoyées par Maxime : recette et 10 sujets proposés (`video3d/APPRENTISSAGES.md`, section 24/12). En attente de son choix. [skip ci]
 - 24/12/2026 (11h50) — Maxime choisit les 3 premiers sujets au nouveau format : trou à travers la Terre, 14 secondes dans le vide, lac Nyos. Fabrication en cours, français d'abord, rien n'est publié sans son accord. [skip ci]
+- 24/12/2026 (15h10) — Les 3 vidéos FR au nouveau format (trou, vide, lac Nyos) sont finies et envoyées à Maxime. Accord attendu ; anglais et programmation ensuite. [skip ci]
