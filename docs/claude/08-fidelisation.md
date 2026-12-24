@@ -801,7 +801,7 @@ ville, observatoire, parrain, auteur, espèce voisine), dans tous les robots. Av
   contourner. Pour republier : pousser la branche de travail sur `voir-images/publier` (sans `[skip ci]`).
 - Les anciens robots d'images de `main` (`images-cartes.yml`, `verifier-cartes.yml`) remettent des images liées tant que cette branche
   n'est pas fusionnée : ne pas les relancer avant.
-- Appli (attend « compile ») : une image liée n'est plus jamais montrée, sauf sur les cartes d'éléments choisies par Maxime ; une photo
+- Appli (1.0.98) : une image liée n'est plus jamais montrée, sauf sur les cartes d'éléments choisies par Maxime ; une photo
   retirée par le robot disparaît aussi des cartes déjà gagnées (`poserDonnees`), à l'ouverture de la fiche ou 25 cartes par démarrage.
 - 24/12, règle durcie après relecture (homonymes, orchidée « Moore », machine « Church ») : un portrait n'est montré que s'il est choisi sur
   la fiche Wikidata du savant, si la fiche du fichier ne montre que lui, ou si le fichier porte son nom complet **et rien d'autre**

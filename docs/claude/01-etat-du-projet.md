@@ -47,10 +47,10 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
 ## Dernières nouvelles
 
 - 24/12, 10h20 : l'alerte « Tes pochettes sont prêtes » sonnait trop tôt (recalculée au retour dans l'appli, pas à l'ouverture depuis zéro).
-  Corrigé, et elle annonce le vrai nombre (3 + pochettes de la série). **Attend « compile »** avec le nettoyage des cartes déjà gagnées.
+  Corrigé, et elle annonce le vrai nombre (3 + pochettes de la série). « Compile » du 24/12 à 10h29 (1.0.98 attendue), avec le nettoyage des cartes déjà gagnées.
 - 23/12, 22h30 : **robot qui vérifie l'image de chaque carte** (règle absolue de Maxime : la vraie image du sujet, sinon aucune). Premier
   passage fait sur le million (fiches des photos), publication lancée ; deuxième passage (ouvrir les photos une par une) en arrière-plan
-  pendant plusieurs jours, puis nouvelle publication. Côté appli, **attend « compile »** : les cartes déjà
+  pendant plusieurs jours, puis nouvelle publication. Côté appli (« compile » du 24/12 à 10h29, 1.0.98) : les cartes déjà
   gagnées perdent elles aussi leurs mauvaises images (avant, une photo retirée par le robot restait sur la carte gagnée). Détail : fin de `08-fidelisation.md`.
 - 23/12 soir : **chaîne « Sonnet + Opus » construite** pour remplacer l'agent payant (collecte, contrôles et publication gratuits : `chaine.yml` ; consignes :
   `qualite/CHAINE.md`). **En essai, rien n'est publié** ; l'agent payant continue. Pas encore repris : vidéos, photos vérifiées, résumés et traductions des
