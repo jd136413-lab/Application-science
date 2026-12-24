@@ -1,0 +1,136 @@
+{
+ "titre": "The lake that killed 1,746 people",
+ "version": "v1 du 24/12/2026",
+ "langue": "en",
+ "moteur": "blender (voir ../../virales/README.md)",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Lake_Nyos_disaster",
+  "https://en.wikipedia.org/wiki/Lake_Nyos",
+  "https://www.usgs.gov/media/images/exploding-lakes-cameroon",
+  "https://ui.adsabs.harvard.edu/abs/2020JAfES.16703575H",
+  "https://www.livescience.com/planet-earth/geology/lake-kivu-the-ticking-time-bomb-that-could-one-day-explode-and-unleash-a-massive-deadly-gas-cloud"
+ ],
+ "consigne_voix": "Read in English, from the first to the last word, the text that follows. You are a passionate short-video creator telling your friends a completely crazy true story: young, warm, captivating American voice, very fast and lively pace, a touch of humor, full of energy without shouting, with a very short silence between sentences. Text: ",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "This lake killed 1,746 people in one night.",
+   "dit": "This lake killed one thousand seven hundred forty-six people in one night."
+  },
+  {
+   "id": "p2",
+   "texte": "And nobody drowned."
+  },
+  {
+   "id": "p3",
+   "texte": "1986, Cameroon.",
+   "dit": "Nineteen eighty-six, Cameroon."
+  },
+  {
+   "id": "p4",
+   "texte": "Under Lake Nyos, a volcano leaks carbon dioxide.",
+   "dit": "Under Lake Nee-oss, a volcano leaks carbon dioxide."
+  },
+  {
+   "id": "p5",
+   "texte": "The same gas as in your soda."
+  },
+  {
+   "id": "p6",
+   "texte": "But the water presses so hard, the gas stays trapped at the bottom. Invisible."
+  },
+  {
+   "id": "p7",
+   "texte": "So it builds up, for years."
+  },
+  {
+   "id": "p8",
+   "texte": "Like a giant bottle you keep shaking but never open."
+  },
+  {
+   "id": "p9",
+   "texte": "Then on August 21, something opens it. Maybe a landslide.",
+   "dit": "Then on August twenty-first, something opens it. Maybe a landslide."
+  },
+  {
+   "id": "p10",
+   "texte": "One bubble rises. It drags water up, which makes more bubbles..."
+  },
+  {
+   "id": "p11",
+   "texte": "and the lake explodes, 330 feet high!",
+   "dit": "and the lake explodes, three hundred thirty feet high!"
+  },
+  {
+   "id": "p12",
+   "texte": "But you can't see the worst part."
+  },
+  {
+   "id": "p13",
+   "texte": "This gas is heavier than air. So it doesn't float away:"
+  },
+  {
+   "id": "p14",
+   "texte": "it flows down the valleys, like a river."
+  },
+  {
+   "id": "p15",
+   "texte": "160 feet thick, up to 15 miles from the lake.",
+   "dit": "One hundred sixty feet thick, up to fifteen miles from the lake."
+  },
+  {
+   "id": "p16",
+   "texte": "And it takes the place of the air."
+  },
+  {
+   "id": "p17",
+   "texte": "Wait, so the lake is empty now?"
+  },
+  {
+   "id": "p18",
+   "texte": "No. It's refilling."
+  },
+  {
+   "id": "p19",
+   "texte": "So you have to drain it... without waking it up."
+  },
+  {
+   "id": "p20",
+   "texte": "The idea: a 650-foot pipe.",
+   "dit": "The idea: a six hundred fifty foot pipe."
+  },
+  {
+   "id": "p21",
+   "texte": "Pump up a little deep water, then switch off the pump."
+  },
+  {
+   "id": "p22",
+   "texte": "And it keeps going!"
+  },
+  {
+   "id": "p23",
+   "texte": "The gas pushes the water by itself: a 120-foot jet, with no motor.",
+   "dit": "The gas pushes the water by itself: a one hundred twenty foot jet, with no motor."
+  },
+  {
+   "id": "p24",
+   "texte": "Today, Lake Nyos is under control.",
+   "dit": "Today, Lake Nee-oss is under control."
+  },
+  {
+   "id": "p25",
+   "texte": "But there's another one, much bigger: Lake Kivu.",
+   "dit": "But there's another one, much bigger: Lake Kee-voo."
+  },
+  {
+   "id": "p26",
+   "texte": "And 2 million people live around it.",
+   "dit": "And two million people live around it."
+  },
+  {
+   "id": "p27",
+   "texte": "Search NovaSTEM on Google Play.",
+   "dit": "Search Nova-stem on Google Play."
+  }
+ ]
+}
