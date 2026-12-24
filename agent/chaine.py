@@ -402,6 +402,9 @@ def publier(depot: Depot, db, travail: dict, reponses: dict, mode: str, ecrire: 
         for n in choisis & set(candidats):
             attente.pop(m.normaliser_url(candidats[n]["url"]), None)
         depot.ecrire("attente.json", attente)
+    avant = os.environ.get("AVANT", "").strip()
+    if avant and mode == "publier":
+        depot.ecrire("resultats/agent.json", relais.ajoute_depuis(avant, db.headers))
     depot.pousser("Publication" if publiees is not None else "Contrôle")
     if publiees is not None:
         import export_suivi                         # copie privée des sources et des lectures, comme après l'agent

@@ -28,7 +28,7 @@ from requests.structures import CaseInsensitiveDict
 DOSSIER = "relais"
 TAILLE_MAX = 3_000_000
 _INSTANT = re.compile(r"(\d{4}-\d\d-\d\d)T\d\d:\d\d[\d:.]*(?:Z|[+-]\d\d:?\d\d)?")
-_ORIGINE = requests.sessions.Session.request
+_ORIGINE = _VRAIE = requests.sessions.Session.request
 
 
 def _sha(*x) -> str:
@@ -204,6 +204,17 @@ def comme_avant(instant: str) -> None:
             k["params"] = dict(k.get("params") or {}, **{"and": f'(created_at.lt."{instant}")'})
         return vraie(session, method, url, **k)
     _ORIGINE = requests.sessions.Session.request = request
+
+
+def ajoute_depuis(instant: str, entetes: dict) -> dict:
+    """Essai comparatif : ce que l'agent a publié depuis cet instant (texte actuel, donc après correction)."""
+    res = {}
+    for table in ("advances", "upcoming_events"):
+        r = _VRAIE(requests.Session(), "GET", _supabase() + table, headers=entetes, timeout=30, params={
+            "select": "*", "created_at": f"gte.{instant}", "order": "created_at.asc", "limit": "100"})
+        r.raise_for_status()
+        res[table] = r.json()
+    return res
 
 
 class Simulation:

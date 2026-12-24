@@ -36,6 +36,7 @@ fiches et cartes finales (image, vidéo, traduction comprises), `resultats/rappo
    collecte : une nouvelle ne rendrait presque rien, car les articles déjà vus sont retirés.
    Pendant l'essai comparatif, ajouter `inputs[avant]=<jour>T08:00:00+01:00` à la collecte (toujours en refaire une) ET à `publier` : la base est lue
    comme avant les deux passages de l'agent du jour, pour partir de la même situation que lui (rien ne peut alors être écrit).
+   `publier` dépose alors aussi `resultats/agent.json` : les fiches et cartes de l'agent du jour, telles que corrigées.
 2. **Choix et dossiers : par un sous-agent Sonnet** (outil Agent, `model: "sonnet"`). Lui donner les points de la section
    « Consignes du sous-agent » ci-dessous.
 3. **Écriture (toi, Opus)** : lire `choix.json` et SEULEMENT les textes cités (`textes/<n>.txt`). Lire les consignes de
