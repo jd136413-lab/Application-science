@@ -128,3 +128,4 @@ après chaque changement important.**
 - 23/12/2026 (22h20) — Les 4 vidéos virales FR sont envoyées. Crevette sans musique à la demande de Maxime, musique de Lituya gardée, Oklo et Bugorski proposées avec et sans musique. Rien de programmé, avis attendu ; anglais ensuite. [skip ci]
 - 23/12/2026 (22h50) — Accord de Maxime pour les 4 vidéos virales. Versions anglaises fabriquées (mêmes images, voix et textes anglais), sorties fixées aux 26, 28, 30/01 et 02/02. [skip ci]
 - 24/12/2026 — Étude de 34 vidéos à environ 1 million de vues envoyées par Maxime : recette et 10 sujets proposés (`video3d/APPRENTISSAGES.md`, section 24/12). En attente de son choix. [skip ci]
+- 24/12/2026 (11h50) — Maxime choisit les 3 premiers sujets au nouveau format : trou à travers la Terre, 14 secondes dans le vide, lac Nyos. Fabrication en cours, français d'abord, rien n'est publié sans son accord. [skip ci]

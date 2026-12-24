@@ -17,6 +17,13 @@ Tout est fait en code et tout est gratuit : aucune image, aucun son, aucun modè
 | `son.py`, `<film>_son.py` | instruments et bruitages synthétiques, partition du film |
 | `habillage/`, `filmer.js` | titres, sous-titres, mesures, recherche Google Play, dessinés par-dessus les images |
 
+## Nouveau format (24/12/2026) : `terre`, `vide`, `nyos`
+Environ 60 s, « mais… donc… » toutes les 5 à 8 s, action dès la première image, une seule étiquette à la fois, pas de pub dans la voix.
+- `perso.py` : le personnage jouet articulé (`Bonhomme`, `pose`, `POSES`), réutilisable, styles aventurier, astronaute, technicien, scaphandre.
+- `plans.py <film> <images>` et `place.py <film> <vitesse> <pause>` : fabriquent `<film>.json` et `<film>.voix.json`.
+- `habillage/commun.js` : `sous` (petites légendes), `logo`, `compteur`, `chrono`, `petit` ; option `teinte` de `fond` pour les couleurs.
+- `son.py` : `Son.fond` = fond musical discret ; `SM=1` fabrique la version sans musique (`son_<film>_sm.wav`).
+
 ## Étapes
 1. Voix : workflow « Banc d'essai des voix FR » (Gemini « Puck », gratuit). Ne jamais citer une phrase du texte dans
    `consigne_voix` : la voix la lit.

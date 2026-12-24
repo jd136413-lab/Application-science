@@ -72,7 +72,7 @@ def eclats(d, n, f=(2200, 7000)):
 def cailloux(d, n, g0=.2, grave=300):
     o = np.zeros((int((d + .3) * S), 2))
     for _ in range(n):
-        l = rng.uniform(.02, .14); x = fil(bruit(l), 'band', (rng.uniform(80, grave), rng.uniform(600, 3000))) * np.exp(-T(l) / (l * .25)); i = int(rng.random() * d * S); p = rng.uniform(-.8, .8)
+        l = rng.uniform(.02, .14); x = fil(bruit(l), 'band', (rng.uniform(80, grave), rng.uniform(max(600, grave * 1.3), 3000))) * np.exp(-T(l) / (l * .25)); i = int(rng.random() * d * S); p = rng.uniform(-.8, .8)
         o[i:i + len(x)] += np.stack([x * (1 - p), x * (1 + p)], 1) * rng.uniform(.2, 1) * g0
     return o
 
@@ -131,8 +131,28 @@ class Son:
         for a, z in trous: i, j, f = int(a * S), int(z * S), int(.12 * S); g[i - f:i] = np.linspace(1, 0, f); g[i:j] = 0
         s.enreg = x * g[:, None]
 
+    def fond(s, t0, t1, suite, style='marche', temps=.5, g=1.):
+        """Fond musical discret de t0 à t1 : un accord de `suite` toutes les 4 pulsations. doux = nappe et notes rares ; marche = basse, notes et charleston ; tendu = nappe basse et pouls."""
+        n = max(1, round((t1 - t0) / temps)); temps = (t1 - t0) / n; L = suite.split()
+        for k in range(n):
+            t = t0 + k * temps; a = L[(k // 4) % len(L)]; acc = ACC[a]
+            if k % 4 == 0:
+                d = min(4, n - k) * temps
+                s.nappe(a, t, d * 1.02, 900 if style == 'tendu' else 1300, .055 * g)
+                if style != 'marche': s.basse(a, t, d * .9, .20 * g, 260)
+            if style == 'marche':
+                if k % 2 == 0: s.basse(a, t, temps * .8, .24 * g, 420); s.pose('bat', kick(), t, .26 * g)
+                s.pose('bat', charl(), t + temps / 2, .22 * g)
+                for i in range(2): s.pose('mus', pluck(hz(acc[(0, 2, 1, 3, 2, 1, 3, 2)[(2 * k + i) % 8]] + 12), .38, 2200), t + i * temps / 2, .19 * g, (-.45, .45)[i])
+            elif style == 'doux':
+                s.pose('mus', pluck(hz(acc[(0, 2, 3, 1)[k % 4]] + 12), .6, 1700), t, .17 * g, (-.4, .4)[k % 2])
+            else:
+                s.pose('bat', kick(), t, .20 * g)
+                if k % 2: s.pose('mus', pluck(hz(acc[0]), .3, 900), t + temps / 2, .15 * g)
+
     def finir(s, film, W, musique=.40, effets=.44, sortie=None):
-        if os.environ.get('LG') == 'en': film += '-en'; sortie = None                       # LG=en : voix anglaise, mêmes sons
+        if os.environ.get('SM'): musique, sortie = None, sortie or f"{W}/son_{film}{'-en' if os.environ.get('LG') == 'en' else ''}_sm.wav"      # SM=1 : version sans musique
+        if os.environ.get('LG') == 'en': film += '-en'; sortie = sortie if os.environ.get('SM') else None                       # LG=en : voix anglaise, mêmes sons
         N = s.N
         ri = np.stack([rng.standard_normal(int(1.9 * S)), rng.standard_normal(int(1.9 * S))], 1) * np.exp(-T(1.9) / .42)[:, None]; ri = fil(ri, 'band', (250, 6500)); ri /= np.sqrt((ri ** 2).sum(0))
         rv = lambda x: np.stack([fftconvolve(x[:, c], ri[:, c])[:len(x)] for c in (0, 1)], 1)

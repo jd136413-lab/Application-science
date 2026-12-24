@@ -1,7 +1,7 @@
 #!/bin/bash
 # monter.sh <film ou film-en> <dossier de travail> <étape : images | habiller | son | video> : assemble la vidéo finale
 set -e
-f=$1; B=${f%-en}; W=$(realpath "$2"); V=$(realpath "$(dirname "$0")"); cd "$W"; S=$f; [ $f = $B ] && S=$f-fr; PY=${PY:-env/bin/python}
+f=$1; B=${f%_sm}; B=${B%-en}; W=$(realpath "$2"); V=$(realpath "$(dirname "$0")"); cd "$W"; S=$f; [ $f = $B ] && S=$f-fr; PY=${PY:-env/bin/python}
 N=$($PY -c "import json;print(json.load(open('$V/$B.json'))['images'])"); D=$($PY -c "print($N/30)")
 case $3 in
 images)  # scènes de la branche rendus-video (déjà extraites dans rendus/<film>/) → une image par fichier
