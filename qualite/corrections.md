@@ -476,3 +476,15 @@ refusé à la tâche ce soir (voir propositions).
 | Date d'une autre étude ignorée (23/12 matin) | — | 2e passage : 0 cas (+) |
 | Référence de revue ScienceDaily (22/12 soir) | — | 3e passage : une fiche ScienceDaily datée de 2026, aucune fausse alerte (+) |
 | Carte À venir retirée à tort (22/12 matin) | — | 4e passage : aucune (+, mesure terminée) |
+
+## 24/12/2026 · soir (suivi automatique)
+
+| Défaut visé | Correction | Effet mesuré |
+|---|---|---|
+| Erreurs et passages flous des 4 fiches (Mach 5 : prochaine étape à l'envers ; endomètre : fausse absence de date, effets indésirables sévères absents ; sursaut radio : comparaison au Soleil ambiguë ; prostate : chapô trop affirmatif, groupe de comparaison mal décrit) | 35 corrections via `corrections_texte.json`, appliquées par `corriger-cartes` (run 51639203670) | appliqué (35/35, aucune introuvable) |
+| Bloc coupé faute de place, puis annoncé comme une information absente (« Aucune date ni aucun pays de disponibilité n'est annoncé » alors que le bloc « disponible » venait d'être retiré) ; effets indésirables d'un traitement perdus de la même façon | `fiche_blocs.py` (`nettoyer`) : une clé coupée sort de la liste des « absents » ; le texte des effets indésirables coupés est donné au relecteur pour en garder une phrase. Essai sur une fiche fictive : phrase fausse disparue, phrase vraie conservée. Aucune ligne de consigne. Branche verif/, vérification verte, fusion squash. | à mesurer sur les 4 prochains passages |
+| Étude de l'année en cours vieille de plusieurs mois, non datée (récurrent ; l'alerte ne connaissait que les années passées) | `fiche_blocs.py` (`etude_ancienne`) : « publiée en octobre 2026 » lue au moins 2 mois plus tard → alerte au relecteur, qui date la fiche. Essai sur les 113 textes gardés dans le repo privé : 1 signalé, à raison (prostate) ; portée limitée, car beaucoup de médias ne datent pas l'étude. Même branche. | à mesurer sur les 4 prochains passages |
+| Fiche qui parle de « la source » ; nombre de pays de l'équipe (24/12 matin) | — | 1er passage : 0 cas pour les deux (+) |
+| Commentaire de lecteur ; phrase « Ni durée de vie… » (23/12 soir) | — | 2e passage : 0 cas pour les deux (+) |
+| Date d'une autre étude ignorée (23/12 matin) | — | 3e passage : 0 cas (+) |
+| Référence de revue ScienceDaily (22/12 soir) | — | 4e passage : pas de fiche ScienceDaily ce soir (=, mesure terminée) |

@@ -1,5 +1,40 @@
 # Journal qualité (un passage par section, le plus récent en haut)
 
+## 24/12/2026 · soir (18h20)
+
+- Run 51633314650 (succès, 17 min) · **4 fiches** (3 Sciences : médicament contre le cancer de l'endomètre (Futura Sciences ; The
+  Lancet) 2★, sursaut radio le plus lointain (Wired ; Science) 2★, protéines du sang et cancer de la prostate (Futura
+  Sciences ; European Urology) 2★ ; 1 Technologies : moteur à hydrogène japonais à Mach 5 (Journal du Geek ; JAXA et
+  université Waseda) 1★), 5 ignorées (WhatsApp, médicament imprimé aux Pays-Bas, Cybercab, record de drone, vieux processeurs
+  AMD), 1 doublon à raison (recharge éclair BYD : source ajoutée), 0 erreur · illisibles : 0 · À venir : aucune carte créée ni
+  réécrite (3 propositions écartées) · coût **0,0597 $** (normal). Budget de décembre : **2,75 $** pour 2,30 $ visés ;
+  encore 14 passages : l'arrêt de sécurité (3,50 $) jouerait vers le 31/12 (voir propositions). 4 notifications.
+  Images : **0 sur 4** (sujets sans chose précise à montrer).
+- **Accès** : base et site toujours bloqués ; fiches et cartes lues dans une sauvegarde fraîche (workflow gratuit
+  « Sauvegarde de la base », run 51638700860) ; textes lus par l'agent dans le repo privé.
+- **Vérification sur les sources (priorité n° 1)** : 4 fiches sur 4 lues sur le texte de l'agent et **4 recoupées**. Les articles
+  du Lancet, de Science et d'European Urology n'ont pas été lus eux-mêmes : chiffres vérifiés sur les comptes rendus de congrès,
+  la version préliminaire (arXiv) et le communiqué d'Oxford. Cartes À venir : contenu identique à celui du matin
+  (comparaison des deux sauvegardes) ; seule Vega-C, la prochaine, a été revérifiée : 28/12 à 10h44, heure de Paris, confirmé
+  (Avionews, 23/12). **35 corrections** écrites, **35 appliquées sur 35** (run 51639203670).
+- Corrections principales : **Mach 5** : la prochaine étape était **à l'envers** (c'est la fusée-sonde qui lancera l'appareil, pas
+  l'inverse ; l'erreur était déjà dans l'article lu) ; le 16 avril est la date de l'annonce, pas de l'essai ; 2,5 fois le
+  Concorde et non 2 ; **endomètre** : « aucune date de disponibilité » **faux** (l'agence américaine doit se prononcer d'ici le
+  15/06/2027), effets indésirables sévères plus fréquents ajoutés (54 % contre 41 %) ; **sursaut radio** : « 500 millions de
+  Soleils » remplacé par environ un an de rayonnement du Soleil, paragraphe contradictoire refait ; **prostate** : chapô trop
+  affirmatif (ce n'est pas un test), groupe de comparaison tiré au sort et non « sans cancer », liens modestes.
+- Fiches (notées telles que publiées) : moyenne **5,88/10** (6,5 · 6,25 · 6 · 4,75), contre 6,38 ce matin ; moyenne glissante
+  sur 6 passages : **6,48** (Exactitude 2,03 · Clarté 1,06 · Questions 1,11 · Chiffres 0,60 · Limites 0,39 · Économie 0,86 ·
+  Titre 0,42), en baisse (6,68 ce matin). Meilleure : prostate (6,5). Moins bonne : Mach 5 (4,75).
+- Défauts : **sujets anciens, 4 sur 4** (annonce d'avril ; études d'octobre), reprises tardives de médias, une seule datée ;
+  **revue absente** (3 fiches ; récurrent) ; **limites creuses** (4 fiches ; récurrent) ; jargon (4 fiches). Étoiles cohérentes.
+- **Équilibre** : 3 Sciences, 1 Technologies. Pas de fiche pour : plus grand génome assemblé (gui), feuille artificielle,
+  « super microscope » chinois, vieux continent du Botswana. En attente d'une page lisible : deux réseaux de neurones reliés.
+- Effet des corrections précédentes : fiche qui parle de « la source » 0 cas (+) ; nombre de pays de l'équipe 0 cas (+) ;
+  commentaire de lecteur 0 cas (+) ; phrase « durée de vie » 0 cas (+) ; date d'une autre étude 0 cas (+).
+- Taille des consignes : inchangée (21 023 · 3 364 · 4 472 · 1 215 car.) ; croissance nette 0.
+- Fait : 35 corrections ; **2 corrections du programme** (`fiche_blocs.py`), vérification du code verte (run 51639619876, « 2 issues found »), fusion squash sur main ; propositions à jour.
+
 ## 24/12/2026 · matin (8h20)
 
 - Run 51534907620 (succès, 20 min) · **4 fiches** (2 Technologies : IA de Google et structure des molécules (Google Research ;

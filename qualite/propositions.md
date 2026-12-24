@@ -64,6 +64,11 @@
   suivi qualité les rajoute presque à chaque passage. **À décider par Maxime** (gratuit, consigne pas plus longue) : remplacer
   cette interdiction par « une seule phrase courte en fin de chapô : équipe, date et revue ; dire si l'étude n'est pas encore
   relue ». Recommandé : oui, environ une correction de moins par fiche.
+  **24/12 soir** : encore 3 fiches sur 4 sans revue.
+- **nouveau (24/12 soir)** — **Erreur recopiée d'un article mal traduit** (Journal du Geek, Mach 5 : « utiliser un véhicule
+  expérimental pour lancer une fusée-sonde », c'est l'inverse). Le relecteur ne compare la fiche qu'à cet article : il ne peut
+  pas la voir. Corrigé en texte, 1er cas. Idée gratuite si cela revient : pour une fiche à une seule source généraliste,
+  préférer le communiqué d'origine quand l'article en donne le lien.
 - **nouveau (24/12 matin)** — **Prépublication non signalée** (IA de Google : étude déposée sur arXiv, pas encore relue par
   d'autres scientifiques ; le blog lu par l'agent ne le disait pas clairement). Corrigé en texte. La proposition ci-dessus
   réglerait aussi ce cas.
@@ -274,6 +279,11 @@
   corrections appliquées ce matin). Plus rien à faire.
 
 - **nouveau (05/12 soir, mis à jour 09/12 soir : RÉCURRENT, alerte posée puis complétée)** — **Sujets anciens présentés comme des actualités** :
+  **24/12 soir : 4 fiches sur 4** (moteur japonais à Mach 5 : annonce du 16/04/2026, reprise par le Journal du Geek le 24/12 ;
+  endomètre : The Lancet et congrès ESMO d'octobre, repris par Futura ; prostate : European Urology du 21/10, repris par
+  Futura ; sursaut radio : Science du 8/10, repris par Wired). Pire passage à ce jour. Alerte étendue ce soir aux mois de
+  l'année en cours, mais elle ne voit que les médias qui datent l'étude (1 texte sur 113). **Décision de Maxime toujours
+  attendue : écarter ou dater.** Recommandé : dater, et écarter au-delà de 6 mois (gratuit).
   **18/12 soir : encore 1 fiche** (vitamine B3 contre le déficit en NAXD : Journal of Inherited Metabolic Disease,
   communiqué du 29/07/2026, republié par ScienceDaily le 17/12 ; datée par correction). 8 passages sur les 9 derniers.
   **Piste gratuite (nouveau)** : 5 des derniers cas viennent de ScienceDaily (ADN, bactérie, transistor, plastique,
@@ -356,7 +366,7 @@
   sécurité (3,50 $)**. Si l'arrêt se déclenche, il n'y a simplement pas de nouvelle fiche jusqu'au 1er janvier (rien n'est
   cassé). Coût par passage normal. À décider par Maxime : ne rien faire (recommandé : au pire un ou deux passages sans
   fiche), ou réduire les résumés À venir par passage jusqu'au 31.
-- **Budget du mois au-dessus de la cible** (23/12 soir : **2,64 $**, encore 16 passages, soit ≈ 3,6 $ à ≈ 0,06 $ par passage : seul le dernier passage du 31/12 serait sans doute bloqué ; 23/12 matin : **2,57 $**, encore 17 passages d'ici le 31/12, soit ≈ 3,6 $ à ≈ 0,06 $ par passage : l'arrêt de sécurité de 3,50 $ jouerait vers le 31/12 ; 22/12 soir : **2,51 $** pour 2,30 $ visés ; au rythme actuel (≈ 0,057 $ par passage), ≈ 3,5 $ le 31/12 : l’arrêt de sécurité de 3,50 $ pourrait bloquer le tout dernier passage du mois ; 06/12 soir : **0,66 $** pour un rythme visé de 0,42 $, soit ≈ 3,4 $ en fin de mois à ce rythme, juste sous l’arrêt de 3,50 $ ; 01/12 matin : nouveau mois, **0,06 $** après le premier passage de
+- **Budget du mois au-dessus de la cible** (24/12 soir : **2,75 $**, encore 14 passages, soit ≈ 3,6 $ : toujours un ou deux passages bloqués le 31/12 ; 23/12 soir : **2,64 $**, encore 16 passages, soit ≈ 3,6 $ à ≈ 0,06 $ par passage : seul le dernier passage du 31/12 serait sans doute bloqué ; 23/12 matin : **2,57 $**, encore 17 passages d'ici le 31/12, soit ≈ 3,6 $ à ≈ 0,06 $ par passage : l'arrêt de sécurité de 3,50 $ jouerait vers le 31/12 ; 22/12 soir : **2,51 $** pour 2,30 $ visés ; au rythme actuel (≈ 0,057 $ par passage), ≈ 3,5 $ le 31/12 : l’arrêt de sécurité de 3,50 $ pourrait bloquer le tout dernier passage du mois ; 06/12 soir : **0,66 $** pour un rythme visé de 0,42 $, soit ≈ 3,4 $ en fin de mois à ce rythme, juste sous l’arrêt de 3,50 $ ; 01/12 matin : nouveau mois, **0,06 $** après le premier passage de
   décembre, cible toujours 2,30 $ ; la décision reste à prendre avant fin décembre ; bilan de novembre, 30/11 soir : **2,94 $** dépensés pour 2,30 $ visés, sous l'arrêt de 3,50 $ ; 30/11 matin : **2,89 $**, fin du mois ce soir, sous l'arrêt de 3,50 $ ; 29/11 soir : **2,85 $** pour 2,30 $ visés ; 29/11 matin : 2,81 $ ; les passages coûtent
   maintenant ≈ 0,05 $, donc ≈ 2,9 $ attendus le 30/11 au soir, sous l'arrêt de 3,50 $. Pour décembre, une cible de
   ≈ 3 $ correspondrait au rythme actuel). Historique : 2,57 $ dépensés le 26/11 pour 2,30 $ visés sur le mois
