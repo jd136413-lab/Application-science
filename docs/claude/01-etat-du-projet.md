@@ -50,6 +50,9 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
   passage fait sur le million (fiches des photos), publication lancée ; deuxième passage (ouvrir les photos une par une) en arrière-plan
   pendant plusieurs jours, puis nouvelle publication. Côté appli, **attend « compile »** : les cartes déjà
   gagnées perdent elles aussi leurs mauvaises images (avant, une photo retirée par le robot restait sur la carte gagnée). Détail : fin de `08-fidelisation.md`.
+- 23/12 soir : **chaîne « Sonnet + Opus » construite** pour remplacer l'agent payant (collecte, contrôles et publication gratuits : `chaine.yml` ; consignes :
+  `qualite/CHAINE.md`). **En essai, rien n'est publié** ; l'agent payant continue. Pas encore repris : vidéos, photos vérifiées, résumés et traductions des
+  cartes « À venir », lancements de fusées, contrôle du dimanche, vidéo de la semaine, propositions des lecteurs.
 - 23/12, « compile » à 16h55 (version 1.0.97) : « En bref » des fiches de cartes refait, l'essentiel en grand sur la couleur de la catégorie, la suite
   dessous sans répéter (détail : fin de `08-fidelisation.md`).
 - 23/12, « compile » à 12h39 (version 1.0.96) : **sons à l'ouverture des pochettes** (chœur qui suit le doigt à l'ouverture, puis harpe et petit orchestre selon la rareté ; gratuits, haut-parleur pour couper) et

@@ -6270,5 +6270,401 @@
   },
   "raison": "Ne peut plus partir d'ici le 31/12 : Ariane 6, qui doit partir avant, est repoussée à début janvier",
   "fait": true
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "3cddd76a-4fc4-4158-9052-18a60d02753f",
+  "avant": "Des chercheurs chinois affirment avoir synchronisé 10 621 faisceaux laser, une première mondiale annoncée à Changsha. Un laser seul chauffe et perd en qualité, d’où l’intérêt de les combiner.",
+  "apres": "Une équipe de l’Université nationale des technologies de défense, à Changsha (Chine), affirme avoir synchronisé 10 621 faisceaux laser, un record mondial. L’idée : réunir beaucoup de faisceaux, car un laser seul, poussé trop fort, chauffe et perd en qualité.",
+  "raison": "Équipe absente, but peu clair (Clubic 23/12/2026 ; Interesting Engineering 22/12/2026)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "3cddd76a-4fc4-4158-9052-18a60d02753f",
+  "avant": "Synchronisées par Thales en 2011, selon l’article",
+  "apres": "Fibres optiques synchronisées par le français Thales en 2011",
+  "raison": "Clarté (Clubic 23/12/2026 ; Interesting Engineering 22/12/2026)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "3cddd76a-4fc4-4158-9052-18a60d02753f",
+  "avant": "Éléments synchronisés en novembre dernier, par l’université",
+  "apres": "Précédent record de la même équipe, en novembre 2026",
+  "raison": "Répétition, date sans année (Clubic 23/12/2026 ; Interesting Engineering 22/12/2026)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "3cddd76a-4fc4-4158-9052-18a60d02753f",
+  "avant": "Les lumières se renforcent quand leurs vagues arrivent ensemble, et s’annulent sinon. Une simple vibration suffit à les décaler. L’équipe a repéré les faisceaux en avance ou en retard, puis les a remis dans le rythme.",
+  "apres": "La lumière avance comme des vagues. Quand les bosses de deux faisceaux arrivent ensemble, ils se renforcent ; quand une bosse tombe dans un creux, ils s’annulent. Une simple vibration suffit à les décaler. Ici, une caméra très rapide repère les faisceaux en avance ou en retard, puis un autre appareil les remet en rythme.",
+  "raison": "Explication trop courte, méthode absente (Clubic 23/12/2026 ; Interesting Engineering 22/12/2026)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "3cddd76a-4fc4-4158-9052-18a60d02753f",
+  "avant": "Les chercheurs ont recréé des perturbations en laboratoire, puis mesuré le gain : une fois la correction activée, la puissance passant par un minuscule trou a été multipliée par 365. La lumière est restée stable pendant le fonctionnement continu du système.",
+  "apres": "En laboratoire, les chercheurs ont perturbé les faisceaux, puis activé la correction : la lumière qui passe par un minuscule trou est devenue 365 fois plus intense, et elle est restée stable. Ce chiffre mesure une lumière mieux concentrée en un point, pas un laser 365 fois plus puissant. L’étude est parue dans le Chinese Journal of Lasers.",
+  "raison": "« 365 » prêtait à confusion, revue absente (Clubic 23/12/2026 ; Interesting Engineering 22/12/2026)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "3cddd76a-4fc4-4158-9052-18a60d02753f",
+  "avant": "Ce record dépasse-t-il vraiment celui de Thales ?",
+  "apres": "Où en était-on avant ce record ?",
+  "raison": "Question fondée sur un commentaire de lecteur",
+  "fait": true
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "3cddd76a-4fc4-4158-9052-18a60d02753f",
+  "avant": "En 2011, Thales synchronisait la lumière de fibres optiques, tandis que l’université est passée de 107 éléments en 2020 à 1 027 en 2023, puis à 5 167 en novembre dernier. Un commentaire de l’article juge la comparaison trompeuse, les fibres de Thales ayant été amplifiées indépendamment.",
+  "apres": "La même équipe est passée de 107 faisceaux en 2020 à 1 027 en 2023, puis à plus de 5 000 en novembre 2026 : elle vient donc de doubler son propre record. Les premiers essais, comme celui de Thales, portaient sur quelques dizaines de faisceaux.",
+  "raison": "La fiche citait comme source le commentaire d'un lecteur sous l'article (Clubic 23/12/2026 ; Interesting Engineering 22/12/2026)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "3cddd76a-4fc4-4158-9052-18a60d02753f",
+  "avant": "Tous les faisceaux venaient d’une seule source laser, et non de lasers indépendants ; une arme ou une machine surpuissante n’est pas encore prête à l’emploi.",
+  "apres": "Tous les faisceaux venaient d’une seule source laser : il reste à réussir avec des milliers de lasers puissants et indépendants. La fusion nucléaire et l’usage militaire ne sont encore que des pistes.",
+  "raison": "Vraie limite et usages précisés (Clubic 23/12/2026 ; Interesting Engineering 22/12/2026)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "3f02f0e2-650e-4bd5-b07a-f948250d10d1",
+  "avant": "SpaceX a rattrapé entièrement sa fusée Starship, vaisseau et booster (le premier étage), dans les bras d'une tour au Texas, le 22 décembre 2026. Selon SpaceX, c'est une première pour une fusée orbitale.",
+  "apres": "SpaceX a récupéré en entier sa fusée géante Starship : le premier étage le 21 décembre 2026, puis le vaisseau le 22, tous deux saisis par les bras mécaniques de sa tour, au Texas. C'est la première fois qu'une fusée orbitale revient entière.",
+  "raison": "Le premier étage a été rattrapé le 21, pas le 22 (SpacePolicyOnline, New Atlas, Universe Today 22/12/2026)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "3f02f0e2-650e-4bd5-b07a-f948250d10d1",
+  "avant": "Durée du vol en orbite avant le retour",
+  "apres": "Temps entre le décollage et le rattrapage du vaisseau",
+  "raison": "22,5 h = du décollage au rattrapage (SpacePolicyOnline, New Atlas, Universe Today 22/12/2026)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "3f02f0e2-650e-4bd5-b07a-f948250d10d1",
+  "avant": "Délai de récupération du booster après décollage",
+  "apres": "Temps entre le décollage et le rattrapage du premier étage",
+  "raison": "Clarté (SpacePolicyOnline, New Atlas, Universe Today 22/12/2026)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "3f02f0e2-650e-4bd5-b07a-f948250d10d1",
+  "avant": "6 minutes",
+  "apres": "6,5 minutes",
+  "raison": "6 min 29 s (New Atlas 22/12/2026)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "3f02f0e2-650e-4bd5-b07a-f948250d10d1",
+  "avant": "Avant, SpaceX avait capturé soit le booster, soit le vaisseau, jamais les deux lors d'un même vol. Le vol précédent avait capturé le vaisseau mais raté le booster.",
+  "apres": "SpaceX avait déjà rattrapé soit le premier étage, soit le vaisseau, jamais les deux lors d'un même vol. En novembre, au vol précédent, le vaisseau avait été rattrapé, mais le premier étage avait fini en mer.",
+  "raison": "Précision (SpacePolicyOnline, New Atlas, Universe Today 22/12/2026)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "3f02f0e2-650e-4bd5-b07a-f948250d10d1",
+  "avant": "Le booster revient vers le site, se retourne, freine avec ses moteurs, puis descend entre les bras de la tour. Le vaisseau se redresse en vol et descend sur ses moteurs jusqu'aux mêmes bras.",
+  "apres": "Le premier étage se retourne, revient vers le site, freine avec ses moteurs, puis descend entre les bras de la tour. Le vaisseau traverse l'atmosphère à plat ventre, protégé par son bouclier thermique, puis se redresse et descend sur ses moteurs jusqu'aux mêmes bras.",
+  "raison": "Étapes dans le mauvais ordre, rentrée du vaisseau absente (SpacePolicyOnline, New Atlas, Universe Today 22/12/2026)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "3f02f0e2-650e-4bd5-b07a-f948250d10d1",
+  "avant": "Selon la NASA, Starship doit aider à construire une base lunaire. Une variante doit tester la fusée en orbite terrestre lors d'Artemis 3, en 2027. Un atterrissage d'astronautes sur la Lune est envisagé dès 2028 si ces tests réussissent.",
+  "apres": "Réutiliser toute la fusée doit rendre les lancements moins chers. La NASA compte aussi sur Starship pour poser des astronautes sur la Lune : en 2027, lors de la mission Artemis 3, une variante doit s'amarrer à la capsule Orion en orbite autour de la Terre. Si tout réussit, un alunissage est envisagé dès 2028.",
+  "raison": "Phrase incompréhensible sur Artemis 3, but principal absent (SpacePolicyOnline, New Atlas, Universe Today 22/12/2026)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "3f02f0e2-650e-4bd5-b07a-f948250d10d1",
+  "avant": "Vol d'essai : le vaisseau et le booster doivent encore voler à nouveau, sans date annoncée.",
+  "apres": "Elon Musk assure que les deux étages revoleront, mais sans date. Pour aller vers la Lune, il faudra aussi savoir refaire le plein de carburant en orbite, ce qui n'a pas encore été démontré.",
+  "raison": "Vraie limite (SpacePolicyOnline, New Atlas, Universe Today 22/12/2026)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "9c117c13-1912-4e96-9ffb-7d652cbf24df",
+  "avant": "Il doit rester presque un jour en orbite, avec trois contrôles à distance. Si tout est normal, la même tour doit le rattraper lui aussi, le 22 décembre, vers 20 h 45 (heure de Paris). Sinon, il finira dans l'océan, pour ne pas mettre en danger la base et ses environs.",
+  "apres": "Il est resté presque un jour en orbite. Puis la même tour l'a rattrapé à son tour, le 22 décembre, vers 20 h 45 (heure de Paris), environ 22 heures et demie après le décollage.",
+  "raison": "Dépassé : retour réussi (SpacePolicyOnline, New Atlas, Universe Today 22/12/2026)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "9c117c13-1912-4e96-9ffb-7d652cbf24df",
+  "avant": "Le retour du vaisseau n'avait pas encore eu lieu quand cette fiche a été écrite : s'il réussit, ce sera la première fusée de ce type récupérée en entier après un vol en orbite.",
+  "apres": "SpaceX assure que les deux étages, récupérés en bon état, revoleront, mais aucune date n'est annoncée.",
+  "raison": "Dépassé : retour réussi (SpacePolicyOnline, New Atlas, Universe Today 22/12/2026)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "475beab8-b852-47c4-93f9-49cc709eaf63",
+  "avant": "Cela pourrait accélérer la lecture des qubits, les bits quantiques, des futurs ordinateurs.",
+  "apres": "Cela pourrait accélérer une étape clé des futurs ordinateurs quantiques : lire leurs qubits, leurs unités de calcul.",
+  "raison": "Phrase confuse (MIT News 23/12/2026)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "475beab8-b852-47c4-93f9-49cc709eaf63",
+  "avant": "Plus vite que les méthodes habituelles de détection de l'état d'un atome",
+  "apres": "Gain de vitesse face aux méthodes de lecture habituelles",
+  "raison": "Clarté (MIT News 23/12/2026)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "475beab8-b852-47c4-93f9-49cc709eaf63",
+  "avant": "Atomes (qubits) nécessaires à un ordinateur quantique d'échelle utile, selon les chercheurs",
+  "apres": "Atomes qu'il faudrait dans un ordinateur quantique vraiment utile",
+  "raison": "Clarté (MIT News 23/12/2026)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "475beab8-b852-47c4-93f9-49cc709eaf63",
+  "avant": "Régimes d'interaction observés entre les polaritons et l'atome selon la distance",
+  "apres": "Comportements différents de l'atome selon la distance",
+  "raison": "Jargon (MIT News 23/12/2026)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "475beab8-b852-47c4-93f9-49cc709eaf63",
+  "avant": "Des photons sont transformés en polaritons, quasi-particules à moitié lumière et à moitié matière. Ces polaritons interagissent avec un atome placé hors du faisceau. Selon la distance, l'interaction passe du classique au quantique, et l'atome peut sauter vers les polaritons.",
+  "apres": "L'équipe envoie des grains de lumière (photons) un par un dans un nuage d'atomes. Ils y deviennent des « polaritons », moitié lumière, moitié matière, capables de réagir à un autre atome placé hors du faisceau. Le nombre de photons qui ressortent du nuage révèle alors l'état de cet atome.",
+  "raison": "Le principe de la lecture manquait (MIT News 23/12/2026)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "475beab8-b852-47c4-93f9-49cc709eaf63",
+  "avant": "Cette lecture est-elle plus rapide que l'habitude ?",
+  "apres": "Qu'est-ce que cela change par rapport à la méthode habituelle ?",
+  "raison": "Question mal formulée",
+  "fait": true
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "475beab8-b852-47c4-93f9-49cc709eaf63",
+  "avant": "La méthode habituelle éclaire l'atome directement, ce qui détruit son état quantique. Ici, les photons mesurés ne viennent pas de l'atome, mais portent la trace de son état, et la lecture est bien plus rapide.",
+  "apres": "D'habitude, on éclaire l'atome et on recueille la lumière qu'il renvoie, ce qui détruit son état quantique. Ici, les photons mesurés ne viennent pas de l'atome : son état est lu en quelques dizaines de millionièmes de seconde, sans être détruit.",
+  "raison": "Durée et avantage principal absents (MIT News 23/12/2026)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "475beab8-b852-47c4-93f9-49cc709eaf63",
+  "avant": "Dans une étude publiée dans Physical Review X, l'équipe a fait varier la distance entre un nuage de polaritons et un atome placé à l'extérieur, et mesuré à chaque fois leur force d'interaction. Ils ont observé des régimes distincts : classique de près, quantique de loin, et une zone de transition où l'atome saute entièrement vers les polaritons. Selon les chercheurs, c'est la première fois que cette transition est caractérisée.",
+  "apres": "L'équipe a changé la distance entre l'atome et les polaritons. De près, ils réagissent comme des objets ordinaires ; de loin, selon les règles quantiques. Entre les deux, l'atome saute vers les polaritons, puis revient : c'est la première fois que ce passage est décrit, selon les chercheurs. L'étude est parue dans Physical Review X.",
+  "raison": "Phrases de plus de 30 mots, jargon (MIT News 23/12/2026)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "475beab8-b852-47c4-93f9-49cc709eaf63",
+  "avant": "Il s'agit d'une expérience de laboratoire sur un seul atome ; son usage pour lire des qubits reste une possibilité, selon les auteurs.",
+  "apres": "La lecture se trompe encore souvent : selon la version préliminaire de l'étude, sa fiabilité est de 47 % en une seule fois et de 79 % en la répétant, contre 99 % visés pour un ordinateur quantique.",
+  "raison": "Vraie limite, absente du communiqué (prépublication arXiv 2601.06345)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "c540af8f-cef4-4aaf-9379-d5494d7c76fc",
+  "avant": "Les détecteurs LIGO, Virgo et KAGRA ont enregistré 100 nouveaux signaux d'ondes gravitationnelles, issus de la quatrième campagne d'observation, qui a duré de mai 2023 à novembre 2025. Huit viendraient de trous noirs de plus de 100 masses solaires, que la théorie d'une naissance par effondrement d'étoile ne devrait pas permettre.",
+  "apres": "Les détecteurs LIGO (États-Unis), Virgo (Italie) et KAGRA (Japon) ajoutent 100 signaux d'ondes gravitationnelles à leur catalogue, captés à la fin de leur campagne 2023-2025. Au moins sept viendraient de trous noirs d'environ 100 fois la masse du Soleil ou plus, trop lourds pour être nés d'une seule étoile.",
+  "raison": "Sept selon les équipes, huit selon Space.com ; phrase de 25 mots simplifiée (communiqué LIGO-Virgo-KAGRA (EurekAlert, université de Glasgow, 16/12/2026))",
+  "fait": true
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "c540af8f-cef4-4aaf-9379-d5494d7c76fc",
+  "avant": "Détections d'ondes gravitationnelles au total",
+  "apres": "Signaux d'ondes gravitationnelles détectés depuis 2015",
+  "raison": "Précision (communiqué LIGO-Virgo-KAGRA (EurekAlert, université de Glasgow, 16/12/2026))",
+  "fait": true
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "c540af8f-cef4-4aaf-9379-d5494d7c76fc",
+  "avant": "Distance en années-lumière de l'événement GW250207",
+  "apres": "Distance, en années-lumière, d'un des signaux les plus nets",
+  "raison": "GW250207 jamais expliqué (communiqué LIGO-Virgo-KAGRA (EurekAlert, université de Glasgow, 16/12/2026))",
+  "fait": true
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "c540af8f-cef4-4aaf-9379-d5494d7c76fc",
+  "avant": "Les trous noirs issus de l'effondrement d'étoiles massives ont une masse limitée, selon la théorie, qui exclut ceux de plus de 100 fois la masse du Soleil. Huit des nouveaux signaux semblent pourtant venir de tels trous noirs, ce qui suggère qu'ils ont déjà fusionné avant.",
+  "apres": "Quand une étoile massive s'effondre, elle peut laisser un trou noir, mais sa masse est limitée : selon la théorie, elle ne devrait pas atteindre 100 fois celle du Soleil. Ces trous noirs seraient donc nés autrement, en fusionnant déjà avec d'autres trous noirs.",
+  "raison": "Clarté, nombre harmonisé (communiqué LIGO-Virgo-KAGRA (EurekAlert, université de Glasgow, 16/12/2026))",
+  "fait": true
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "c540af8f-cef4-4aaf-9379-d5494d7c76fc",
+  "avant": "Neuf signaux montrent une rotation mesurable, ce qui appuie cette hypothèse.",
+  "apres": "Neuf signaux gardent la trace de la rotation des trous noirs. Dans deux cas, elle n'est pas alignée avec leur trajectoire l'un autour de l'autre, un indice en faveur d'une rencontre dans un amas.",
+  "raison": "Lien entre rotation et hypothèse non expliqué (communiqué LIGO-Virgo-KAGRA (EurekAlert, université de Glasgow, 16/12/2026))",
+  "fait": true
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "c540af8f-cef4-4aaf-9379-d5494d7c76fc",
+  "avant": "L'explication par des amas d'étoiles reste une hypothèse des chercheurs.",
+  "apres": "L'explication par des amas d'étoiles reste une hypothèse, et les trois études, en ligne depuis décembre 2026, n'ont pas encore été publiées dans une revue.",
+  "raison": "Prépublications soumises à The Astrophysical Journal Letters (communiqué LIGO-Virgo-KAGRA (EurekAlert, université de Glasgow, 16/12/2026))",
+  "fait": true
+ },
+ {
+  "date": "2026-12-23",
+  "table": "advances",
+  "id": "c540af8f-cef4-4aaf-9379-d5494d7c76fc",
+  "avant": "La prochaine campagne d'observation (IR1) doit commencer au premier semestre 2027.",
+  "apres": "Les 100 signaux ne sont pas tous certains : un signal est retenu dès qu'il a au moins une chance sur deux de venir vraiment de l'espace.",
+  "raison": "Information pratique et non limite ; seuil de probabilité de 0,5 (arXiv 2612.23563)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-23",
+  "table": "upcoming_events",
+  "id": "b0a0a894-022e-43f3-adb9-6b465c660563",
+  "avant": "Aucune nouvelle date n'est fixée : fin janvier n'est qu'une estimation. Le vol d'Ariane 6, repoussé à début janvier, doit partir avant.",
+  "apres": "Cette nouvelle date a été annoncée par Avio le 23 décembre, après le report d'Ariane 6. Elle peut encore changer.",
+  "raison": "Nouvelle date : 28/12 à 10 h 44 (Avio, repris par Teleborsa, MeteoWeb, Avionews 23/12/2026)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-23",
+  "table": "upcoming_events",
+  "id": "be5d0ab0-383b-4043-8733-4c97b950e270",
+  "avant": "Ce site, d'où partirent les missions Apollo vers la Lune, doit accueillir une fusée deux fois plus haute qu'un immeuble de 40 étages.",
+  "apres": "Ce site, d'où partirent les missions Apollo vers la Lune, doit accueillir une fusée de 124 m, aussi haute qu'un immeuble de 40 étages.",
+  "raison": "Faux : 124 m, soit environ 40 étages et non 80 (Space.com)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-23",
+  "table": "upcoming_events",
+  "id": "be5d0ab0-383b-4043-8733-4c97b950e270",
+  "avant": "Le nouveau pas de tir est conçu pour une fusée de 40 étages, la plus grande au monde. Décoller de Floride en toute sécurité est jugé crucial pour les projets de SpaceX.",
+  "apres": "Jusqu'ici, Starship n'est partie que du Texas. Une deuxième base doit permettre de la lancer plus souvent. C'est aussi de Floride que sa variante lunaire doit partir en 2027 pour la mission Artemis 3 de la NASA.",
+  "raison": "La réponse ne répondait pas à la question (Space.com, Universe Today 22/12/2026)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-23",
+  "table": "upcoming_events",
+  "id": "be5d0ab0-383b-4043-8733-4c97b950e270",
+  "avant": "La NASA a confié à SpaceX l'alunissage des astronautes d'Artemis. SpaceX doit aussi multiplier les lancements pour mettre en orbite davantage de satellites Starlink et tester le transfert de carburant en orbite.",
+  "apres": "Starship est l'un des deux vaisseaux choisis par la NASA pour poser des astronautes sur la Lune, avec le Blue Moon de Blue Origin. SpaceX doit aussi tester le transfert de carburant en orbite et lancer davantage de satellites Internet Starlink.",
+  "raison": "Blue Origin a aussi un contrat (SpacePolicyOnline 22/12/2026)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-23",
+  "table": "upcoming_events",
+  "id": "be5d0ab0-383b-4043-8733-4c97b950e270",
+  "avant": "Les sources donnent seulement le début 2027, sans jour précis.",
+  "apres": "Aucun jour n'est fixé : la fin janvier 2027 est évoquée.",
+  "raison": "Précision (Spacelaunchschedule, Neoteo d'après Aviation Week et ClickOrlando)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-23",
+  "table": "upcoming_events",
+  "id": "930301e3-3346-47fc-9f29-77a7b1c20aee",
+  "avant": "pour un second vol d'essai. Une tentative de récupération du premier étage est prévue.",
+  "apres": "pour un deuxième vol d'essai. Au premier, le 23 décembre 2025, elle avait atteint l'orbite, mais le retour du premier étage avait échoué.",
+  "raison": "Résultat du premier vol absent (AIAA, SpaceDaily 23/12/2025)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-23",
+  "table": "upcoming_events",
+  "id": "930301e3-3346-47fc-9f29-77a7b1c20aee",
+  "avant": "Réussir cette récupération ferait progresser la fusée réutilisable chinoise, selon les informations disponibles. Si le premier étage est récupéré, il doit atterrir sur une plateforme située à Minqin, dans la province du Gansu.",
+  "apres": "Un premier étage récupéré peut revoler, ce qui rend les lancements moins chers. Il doit tenter de se poser sur une plateforme située à Minqin, dans la province du Gansu.",
+  "raison": "Réponse circulaire",
+  "fait": true
+ },
+ {
+  "date": "2026-12-23",
+  "table": "upcoming_events",
+  "id": "930301e3-3346-47fc-9f29-77a7b1c20aee",
+  "avant": "La date n'est pas encore confirmée : la fenêtre indiquée, le 31 décembre 2027, n'est qu'une estimation approximative qui peut changer.",
+  "apres": "Aucune date n'est confirmée : les calendriers de lancement indiquent seulement 2027.",
+  "raison": "« Fenêtre » d'un an présentée comme un jour (Space Launch Now)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-23",
+  "table": "upcoming_events",
+  "id": "d3c7ae1e-69be-412f-bb9a-f33b1c73a059",
+  "avant": "Le premier étage a bien été rattrapé par la tour ; le retour du vaisseau, prévu presque un jour après le décollage, restait à réussir.",
+  "apres": "Le vol est terminé et réussi : le premier étage, puis le vaisseau, ont été rattrapés par la tour.",
+  "raison": "Dépassé (SpacePolicyOnline, New Atlas, Universe Today 22/12/2026)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-23",
+  "table": "upcoming_events",
+  "id": "d3c7ae1e-69be-412f-bb9a-f33b1c73a059",
+  "avant": "Récupérer les deux étages lors d'un même vol n'a encore jamais été réussi.",
+  "apres": "Aucune date n'est annoncée pour faire revoler ces deux étages.",
+  "raison": "Faux depuis le 22/12/2026 (SpacePolicyOnline, New Atlas, Universe Today 22/12/2026)",
+  "fait": true
  }
 ]

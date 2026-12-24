@@ -1,0 +1,62 @@
+# Chaîne « Sonnet + Opus » : collecte, lecture, contrôle et publication, SANS aucun appel à l'API Claude
+# (aucune clé Anthropic ici, donc aucun coût). Lancé par la tâche Claude ; voir qualite/CHAINE.md.
+name: Chaîne Claude
+run-name: "Chaîne ${{ inputs.mode }} ${{ inputs.jeton }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [collecte, lire, controle, publier]
+        default: collecte
+      urls:
+        description: "mode lire : adresses https séparées par des espaces"
+        type: string
+      branche:
+        description: "mode controle/publier : branche du repo privé où la session a déposé son travail"
+        type: string
+      fichier:
+        description: "mode controle/publier : chemin du fichier de travail (JSON)"
+        type: string
+      ecrire:
+        description: "publier : écrire réellement en base (oui) ou à blanc (non)"
+        type: choice
+        options: ["non", "oui"]
+        default: "non"
+      jeton:
+        description: "repère libre pour retrouver le lancement"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: chaine
+  cancel-in-progress: false
+
+jobs:
+  chaine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: agent/requirements.txt
+      - run: pip install -r agent/requirements.txt
+      - name: Chaîne
+        working-directory: agent
+        env:
+          MODE: ${{ inputs.mode }}
+          URLS: ${{ inputs.urls }}
+          BRANCHE_TRAVAIL: ${{ inputs.branche }}
+          FICHIER: ${{ inputs.fichier }}
+          ECRIRE: ${{ inputs.ecrire }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          SUIVI_TOKEN: ${{ secrets.SUIVI_TOKEN }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: python chaine.py
