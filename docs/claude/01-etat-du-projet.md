@@ -48,7 +48,9 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
 
 - 24/12 (11h50) : Maxime a choisi **les sujets 1, 2 et 3** : `terre` (trou à travers la Terre), `vide` (14 secondes dans le vide),
   `nyos` (lac Nyos). Français d'abord, à lui envoyer avant toute publication ; anglais ensuite. Textes, voix, personnage 3D, 48 scènes,
-  légendes, sons et montage faits : les 3 vidéos FR sont envoyées à Maxime le 24/12 après-midi, accord attendu (avec et sans musique). Notice : `video3d/virales/README.md`.
+  légendes, sons et montage faits : les 3 vidéos FR sont envoyées à Maxime le 24/12 après-midi.
+  Sa réponse (17h37) : « très bien », mais **remettre l'animation Google Play à la fin** (le but reste le téléchargement de l'appli), puis faire
+  l'anglais. Fait : les 6 vidéos (FR et EN) sont envoyées le soir, son accord pour programmer est attendu. Notice : `video3d/virales/README.md`.
 - 24/12 : **recette des vidéos à 1 million de vues** (34 vidéos étudiées), voir `video3d/APPRENTISSAGES.md`, section 24/12, et
   https://claude.ai/artifact/KF5tcjxSnZGGAh8UWHBxDe. Proposés à Maxime (acceptés le 24/12) : « trou à travers la Terre »,
   « 14 secondes dans le vide » et « lac Nyos » au nouveau format (60 s, « mais… donc… », sans pub dans la voix).

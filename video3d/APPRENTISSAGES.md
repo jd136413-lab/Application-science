@@ -282,3 +282,4 @@ Document complet pour Maxime : https://claude.ai/artifact/KF5tcjxSnZGGAh8UWHBxDe
 - **Fin** : gag, réponse au début, « Félicitations, tu as construit… » (7) ou boucle (9). Une seule demande un « j'aime », aucune pub parlée vue.
 - **Trame** : 0-3 s phrase absurde + action ; 3-8 s premier échec ; 8-45 s 5 à 7 « mais… donc… » ; vers 25 s la question ; 45-55 s l'idée
   scientifique + comparaison ; 55-60 s chute puis retour à la première image.
+- **24/12, correction de Maxime** : la recette disait « pas de pub ». Non : chaque vidéo garde l'animation Google Play (2,5 s) à la fin, juste avant la boucle.

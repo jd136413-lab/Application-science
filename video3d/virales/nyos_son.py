@@ -1,7 +1,7 @@
 """Lac Nyos : bruitages et fond musical discret (SM=1 : sans musique)."""
 import sys
 from son import *
-W = sys.argv[1]; s = Son(60.0); P = s.pose
+W = sys.argv[1]; s = Son(60.0, 58.300, 2.700); P = s.pose
 def pop(t, f=480, g=.35): u = T(.2); P('fx', np.sin(2 * np.pi * np.cumsum(f * (1 + 1.6 * u / .2)) / S) * np.exp(-u / .06), t, g)
 def souffle(t, d, g=.5, f=(90, 700)): x = fil(bruit(d), 'band', f); P('fx', x / np.std(x) * .22 * np.interp(T(d)[:len(x)], (0, .35 * d, .8 * d, d), (0, 1, .8, 0)), t, g)
 def jet(t, d, c, g=.6): x = fil(bruit(d), 'band', (250, 5000)); P('fx', x / np.std(x) * .18 * np.interp(T(d)[:len(x)], *zip(*c)), t, g)
@@ -38,6 +38,7 @@ P('fx', balai(.5, 250, 3500), 47.1, .4); s.impact(47.55, .7, 54, 0); jet(47.5, 6
 for k, m in enumerate((72, 76, 79)): P('fx', cloche(hz(m), 1.2), 48.0 + .10 * k, .14)
 # 53,9 → 60 : le lac Kivu, puis ça gronde
 P('fx', passe(.8, 1800, 350), 53.7, .35); s.impact(55.9, .45, 50, 0); P('fx', grondement(4.6, 26, 140, [(0, .1), (2.4, .8), (4.0, 1.4), (4.6, 1.6)]), 55.4, 1.0); P('fx', bulles(1.6, 90), 58.3, .14); P('fx', balai(1.5, 120, 4200), 58.5, .6)
+s.pause_appli('F G', 0.2)
 F = s.fond
 F(1.2, 4.65, 'Am', 'tendu', .5); F(4.7, 16.7, 'Am F C G Dm E', 'marche', .5); F(16.7, 19.0, 'E', 'tendu', .3); F(22.0, 24.55, 'E', 'tendu', .26, 1.1)
 F(27.25, 37.0, 'Am F Dm E', 'doux', .61, 1.1); F(37.8, 47.45, 'F G Am Am C', 'marche', .5); F(47.55, 53.9, 'C G F', 'marche', .5); F(54.0, 58.3, 'Am E', 'tendu', .5)

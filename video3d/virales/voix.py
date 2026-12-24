@@ -24,7 +24,7 @@ for q in C["phrases"]:
     for w in Wm:
         if not (a - .1 <= w["de"] < b - .08) or not re.search(r"\w", w["mot"]):
             continue
-        if m and (w["mot"][0] in "'-" or m[-1]["mot"].lower() in ("l", "d", "s", "n", "c", "qu", "jusqu", "quelqu")):
+        if m and (w["mot"][0] in "'-" or re.match(r",\d", w["mot"]) or m[-1]["mot"].lower() in ("l", "d", "s", "n", "c", "qu", "jusqu", "quelqu")):
             m[-1] = dict(m[-1], mot=m[-1]["mot"] + w["mot"]); continue
         m.append(w)
     if "heures" in q:
@@ -35,6 +35,7 @@ for q in C["phrases"]:
         print("!!", len(aff), len(m), q["texte"], "|", " ".join(w["mot"] for w in m))
         lo = np.cumsum([0] + [len(z) + 1.5 for z in aff]); lw = np.cumsum([0] + [len(w["mot"]) + 1.5 for w in m])
         h = np.interp(lo[:-1] / lo[-1], lw / lw[-1], [w["de"] for w in m] + [m[-1]["a"]])
+    if h[0] - a > .25 * v: h = [a + .05] + list(h[1:])                 # la transcription entend parfois le premier mot en retard
     M.append(dict(t=t, f=round(t + (b - a) / v, 3), texte=q["texte"], titre=q.get("titre", False), mots=[[z, round(max(0, float(u) - a) / v + t, 3)] for z, u in zip(aff, h)]))
 sf.write(f"{W}/voix/{film}.place.wav", y[:int(D * sr)], sr)
 json.dump(M, open(f"{W}/voix/{film}.json", "w"), ensure_ascii=False)

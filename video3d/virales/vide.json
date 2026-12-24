@@ -1,8 +1,18 @@
 {
  "film": "vide",
- "images": 1770,
+ "images": 1845,
  "res": 70,
  "ech": 12,
+ "montage": {
+  "apres": 1736,
+  "n": 75,
+  "scene": "boucle",
+  "centre": 44,
+  "amp": 10,
+  "appli": 0.02,
+  "voix": 0.1,
+  "forme": "sin"
+ },
  "plans": [
   {
    "scene": "accroche",

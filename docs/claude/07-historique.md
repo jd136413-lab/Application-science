@@ -130,3 +130,4 @@ après chaque changement important.**
 - 24/12/2026 — Étude de 34 vidéos à environ 1 million de vues envoyées par Maxime : recette et 10 sujets proposés (`video3d/APPRENTISSAGES.md`, section 24/12). En attente de son choix. [skip ci]
 - 24/12/2026 (11h50) — Maxime choisit les 3 premiers sujets au nouveau format : trou à travers la Terre, 14 secondes dans le vide, lac Nyos. Fabrication en cours, français d'abord, rien n'est publié sans son accord. [skip ci]
 - 24/12/2026 (15h10) — Les 3 vidéos FR au nouveau format (trou, vide, lac Nyos) sont finies et envoyées à Maxime. Accord attendu ; anglais et programmation ensuite. [skip ci]
+- 24/12/2026 (18h) — À la demande de Maxime, l'animation « Cherche NovaSTEM sur Google Play » revient à la fin de toutes les vidéos virales, même au nouveau format. Versions anglaises du trou, du vide et du lac Nyos faites. [skip ci]

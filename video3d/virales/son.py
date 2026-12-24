@@ -90,11 +90,14 @@ FOND = {'Am': 33, 'F': 29, 'C': 36, 'G': 31, 'E': 28, 'Dm': 38, 'Em': 28, 'A': 3
 
 
 class Son:
-    def __init__(s, D):
+    def __init__(s, D, coupe=None, trou=0.):
+        """coupe, trou : à `coupe` s, on insère `trou` s (l'appli) ; tout ce qui commence après est décalé d'autant."""
+        s.coupe, s.trou = coupe, trou; D += trou
         s.D, s.N = D, int(D * S)
         s.mus, s.bas, s.fx, s.bat = (np.zeros((s.N + 5 * S, 2)) for _ in range(4)); s.pompes = []
 
     def pose(s, bus, x, t, g=1., pan=0.):
+        if s.coupe is not None and t >= s.coupe - 1e-6: t += s.trou
         bus = getattr(s, bus)
         if t < 0: x = x[int(-t * S):]; t = 0
         i = int(t * S); n = min(len(x), len(bus) - i)
@@ -123,6 +126,12 @@ class Son:
 
     def appli(s, t):                                          # la recherche Google Play : mêmes temps que l'habillage
         s.tape(t + .38); s.pose('fx', cloche(1568, .7), t + 1.0, .22); s.pose('fx', cloche(2093, .9), t + 1.08, .20); s.pose('fx', fil(bruit(.04), 'band', (900, 4000)) * np.exp(-T(.04) / .008), t + 1.62, .8)
+
+    def pause_appli(s, suite, dec=.02):
+        """L'animation Google Play dans le temps inséré à `coupe`, sur un fond musical doux."""
+        c, s.coupe = s.coupe, None
+        s.pose('fx', passe(.45, 500, 2600), c + dec - .12, .30); s.appli(c + dec); s.fond(c + dec, c + s.trou, suite, 'marche', .5)
+        s.pose('fx', balai(.35, 300, 2600), c + s.trou - .33, .25); s.coupe = c
 
     def piste(s, chemin, trous=()):                           # une vraie musique enregistrée à la place des instruments calculés
         x, sx = sf.read(chemin); assert sx == S

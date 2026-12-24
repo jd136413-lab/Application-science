@@ -24,6 +24,11 @@ Environ 60 s, « mais… donc… » toutes les 5 à 8 s, action dès la premièr
 - `habillage/commun.js` : `sous` (petites légendes), `logo`, `compteur`, `chrono`, `petit` ; option `teinte` de `fond` pour les couleurs.
 - `son.py` : `Son.fond` = fond musical discret ; `SM=1` fabrique la version sans musique (`son_<film>_sm.wav`).
 
+- **L'appli à la fin, toujours** (Maxime, 24/12) : bloc `montage` de `<film>.json` = images ajoutées juste avant la boucle, sans nouveau calcul 3D
+  (la scène va et vient, floue, derrière `H.appli`) ; dans `<film>_son.py`, `Son(durée, coupe, trou)` et `pause_appli`.
+- Anglais : `python serrer.py <film>-en .` raccourcit les silences de la prise avant `placer_en.py <film> . 1.35`. Seuil de silence −56 dB :
+  plus haut, la fin douce des phrases est coupée.
+
 ## Étapes
 1. Voix : workflow « Banc d'essai des voix FR » (Gemini « Puck », gratuit). Ne jamais citer une phrase du texte dans
    `consigne_voix` : la voix la lit.

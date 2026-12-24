@@ -1,7 +1,7 @@
 """14 secondes dans le vide : bruitages et fond musical discret (SM=1 : sans musique)."""
 import sys
 from son import *
-W = sys.argv[1]; s = Son(59.0); P = s.pose
+W = sys.argv[1]; s = Son(59.0, 57.867, 2.500); P = s.pose
 def fuite(t, d, c, g=.5):                                  # l'air qui s'échappe
     x = fil(bruit(d), 'high', 1800); P('fx', x * np.interp(T(d)[:len(x)], *zip(*c)), t, .22 * g)
 def tic(t, g=.3): P('fx', fil(bruit(.03), 'band', (1800, 6000)) * np.exp(-T(.03) / .004), t, g); P('fx', metal(1900, .08), t, g * .35)
@@ -50,6 +50,7 @@ P('fx', passe(.4, 500, 2200), 51.0, .3); P('fx', metal(1650, .5), 51.35, .22); P
 # 52,6 → 59 : le souvenir pétille ; le tuyau ; la boucle
 ebull(54.2, 1.7, 150, .18); P('fx', eclats(1.6, 46, (3000, 8000)), 54.2, .18)
 P('fx', balai(.5, 300, 1800), 55.9, .3); P('fx', metal(640, .4), 57.0, .28); P('fx', metal(520, .3), 57.9, .24); P('fx', balai(.9, 250, 4200), 58.1, .42)
+s.pause_appli('C G', 0.02)
 F = s.fond
 F(1.85, 3.45, 'Am', 'tendu', .4); F(3.5, 9.9, 'Am F C G', 'marche', .5); F(10.5, 15.95, 'Am E', 'tendu', .46); F(16.0, 20.1, 'Dm Am', 'tendu', .5)
 F(20.15, 30.2, 'F G Am Am F G', 'marche', .5); F(30.25, 36.3, 'Dm E', 'tendu', .43, 1.1); F(36.35, 41.5, 'Am F E', 'doux', .43)

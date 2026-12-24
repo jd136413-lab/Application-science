@@ -1,8 +1,18 @@
 {
  "film": "nyos",
- "images": 1800,
+ "images": 1881,
  "res": 70,
  "ech": 12,
+ "montage": {
+  "apres": 1749,
+  "n": 81,
+  "scene": "kivu",
+  "centre": 118,
+  "amp": 12,
+  "appli": 0.2,
+  "voix": 0.28,
+  "forme": "cos"
+ },
  "plans": [
   {
    "scene": "accroche",

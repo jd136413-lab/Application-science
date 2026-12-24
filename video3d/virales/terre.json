@@ -1,8 +1,18 @@
 {
  "film": "terre",
- "images": 1740,
+ "images": 1815,
  "res": 70,
  "ech": 12,
+ "montage": {
+  "apres": 1699,
+  "n": 75,
+  "scene": "fin",
+  "centre": 49,
+  "amp": 12,
+  "appli": 0.02,
+  "voix": 0.1,
+  "forme": "sin"
+ },
  "plans": [
   {
    "scene": "saut",

@@ -1,7 +1,7 @@
 """Trou à travers la Terre : bruitages et fond musical discret (SM=1 : sans musique)."""
 import sys
 from son import *
-W = sys.argv[1]; s = Son(58.0); P = s.pose
+W = sys.argv[1]; s = Son(58.0, 56.633, 2.500); P = s.pose
 def vent(t, d, c, f=(180, 1500), g=.5):                    # l'air qui siffle, suivant une courbe de force
     x = fil(bruit(d), 'band', f); x = x / np.std(x) * .22; P('fx', x * np.interp(T(d)[:len(x)], *zip(*c)), t, g)
 def rebond(t, f=300, g=.4): u = T(.28); P('fx', np.sin(2 * np.pi * np.cumsum(f * (1 + 1.3 * u / .28)) / S) * np.exp(-u / .10), t, g)
@@ -47,6 +47,7 @@ for k, t in enumerate((52.1, 52.85, 53.6, 54.35)): P('fx', passe(.7, (400, 1800)
 for k, m in enumerate((72, 76, 79, 84)): P('fx', cloche(hz(m), 1.0), 52.25 + .09 * k, .17)
 rebond(55.15, 300, .35); vent(55.0, 3.0, [(0, 0), (.6, .5), (3, .5)], g=.4); rebond(56.75, 210, .35); P('fx', balai(.5, 300, 1800), 57.5, .25)
 # musique : légère, elle s'arrête au centre de la Terre
+s.pause_appli('C G', 0.02)
 F = s.fond
 F(0, 14.72, 'C G Am F'); F(15.2, 23.3, 'Am F C G'); F(23.3, 26.85, 'Am E', 'tendu', .3); F(26.9, 32.5, 'Dm Am', 'tendu', .5); F(33.4, 37.0, 'C F', 'doux', .6, .8)
 F(37.0, 40.72, 'F G', 'marche', .47); F(40.8, 45.0, 'Am Em', 'doux', .55); F(46.4, 48.7, 'E', 'tendu', .3, 1.1); F(48.77, 52.0, 'C G', 'marche', .45); F(52.05, 58.0, 'F G C G', 'marche', .5)
