@@ -6674,7 +6674,7 @@
   "avant": "Des chercheurs de Waseda et du RIKEN relient plus de 100 atomes à une seule fibre optique, une étape vers des réseaux quantiques.",
   "apres": "Au Japon, des chercheurs de l'université Waseda et de l'institut RIKEN ont relié plus de 100 atomes à une seule fibre optique. C'est une étape vers des réseaux d'ordinateurs quantiques. L'étude est parue mi-décembre 2026 dans Science Advances.",
   "raison": "Équipe non présentée, revue et date absentes (Université Waseda, prépublication arXiv 2603.21812)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -6683,7 +6683,7 @@
   "avant": "Selon les auteurs, leur piégeage tient environ dix fois plus longtemps que dans les pièges précédents.",
   "apres": "Selon l'équipe, les atomes restent en place environ dix fois plus longtemps que dans les pièges du même genre.",
   "raison": "Phrase peu claire (Université Waseda, prépublication arXiv 2603.21812)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -6692,7 +6692,7 @@
   "avant": "Atomes de césium piégés en moyenne dans la fibre",
   "apres": "Atomes de césium piégés en moyenne le long de la fibre (au moins 108, selon le calcul le plus prudent)",
   "raison": "Faux : les atomes sont à côté de la fibre, pas dedans (Université Waseda, prépublication arXiv 2603.21812)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -6701,7 +6701,7 @@
   "avant": "Durée maximale de piégeage, obtenue avec une fibre plus fine de 280 nm",
   "apres": "Durée maximale du piégeage, avec 100 pièges et une fibre plus fine ; 260 millisecondes avec les 200 pièges",
   "raison": "Record obtenu dans un autre montage que celui des 155 atomes (Université Waseda, prépublication arXiv 2603.21812)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -6710,7 +6710,7 @@
   "avant": "310 nm",
   "apres": "310 nanomètres",
   "raison": "Unité abrégée",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -6719,7 +6719,7 @@
   "avant": "Épaisseur de la fibre utilisée dans l'expérience principale",
   "apres": "Épaisseur de la fibre, plus de 100 fois plus fine qu'un cheveu",
   "raison": "Ordre de grandeur pour le lecteur",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -6728,7 +6728,7 @@
   "avant": "Pièges optiques espacés de 5 micromètres le long de la fibre",
   "apres": "Pièges créés par laser le long de la fibre, espacés de 5 millièmes de millimètre",
   "raison": "Jargon",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -6737,7 +6737,7 @@
   "avant": "Des pinces optiques, faisceaux laser focalisés, maintiennent 200 sites d'atomes le long de la fibre, sans envoyer de lumière de piégeage puissante dans celle-ci. Un second laser excite un atome à la fois ; ses photons entrent dans la fibre et sont guidés.",
   "apres": "Des « pinces optiques », des faisceaux laser très concentrés, retiennent chaque atome à moins d'un millième de millimètre du verre. Un autre laser éclaire un atome à la fois. L'atome renvoie alors des photons, des grains de lumière, dont une petite partie entre dans la fibre, qui les guide jusqu'à un détecteur.",
   "raison": "Jargon, « 200 » répété (Université Waseda, prépublication arXiv 2603.21812)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -6746,7 +6746,7 @@
   "avant": "Comment vérifie-t-on qu'un seul atome occupe chaque site ?",
   "apres": "Comment sait-on que chaque piège retient un atome seul ?",
   "raison": "Tous les pièges ne sont pas occupés (Université Waseda, prépublication arXiv 2603.21812)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -6755,7 +6755,7 @@
   "avant": "Les mesures confirment que chaque site contient un seul atome et non un amas. La détection des photons aux extrémités de la fibre montre que chaque atome reste accessible optiquement, individuellement.",
   "apres": "Un atome seul ne peut émettre qu'un photon à la fois. Or les photons sortis de la fibre arrivent le plus souvent un par un : ils viennent donc d'atomes isolés, pas de groupes. Environ un piège sur quatre reste vide.",
   "raison": "La réponse n'expliquait pas la preuve ; 77,5 % des pièges occupés (Université Waseda, prépublication arXiv 2603.21812)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -6764,7 +6764,7 @@
   "avant": "Résultats de laboratoire : la source ne décrit ni réseau ni ordinateur quantique fonctionnel.",
   "apres": "Moins de 1 % de la lumière émise par un atome entre dans la fibre : l'équipe juge que ce point reste à améliorer nettement.",
   "raison": "Limite creuse qui parle de la source (Université Waseda, prépublication arXiv 2603.21812)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -6773,7 +6773,7 @@
   "avant": "Stockage des informations par les atomes et transmission par photons entre appareils restent des perspectives, selon les auteurs.",
   "apres": "Aucune information quantique n'a encore été stockée dans ces atomes, ni transmise d'un appareil à un autre.",
   "raison": "Phrase sans verbe clair (Université Waseda, prépublication arXiv 2603.21812)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -6782,7 +6782,7 @@
   "avant": "IA : une IA retrouve la structure de molécules à partir de spectres RMN",
   "apres": "IA : Google retrouve la structure de molécules à partir de mesures de laboratoire",
   "raison": "« IA » répété, sigle RMN dans le titre",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -6791,7 +6791,7 @@
   "avant": "Une intelligence artificielle, guidée par des chimistes, retrouve la structure exacte de la plupart des molécules testées au premier essai. Google Research présente le système ; les tests ont porté sur des problèmes de la base publique NMRBank.",
   "apres": "Un système d'intelligence artificielle de Google retrouve, le plus souvent du premier coup, la structure exacte de molécules. Il part de spectres RMN, des mesures courantes en chimie. Connaître cette structure est indispensable pour mettre au point un médicament.",
   "raison": "« Guidée par des chimistes » faux : le système travaille seul pendant le test ; intérêt absent (Prépublication arXiv 2612.28288 (résumé), blog Google Research)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -6800,7 +6800,7 @@
   "avant": "Structures exactes présentes parmi les trois propositions",
   "apres": "Molécules dont la bonne structure figure parmi ses trois premières propositions",
   "raison": "Phrase peu claire (Prépublication arXiv 2612.28288 (résumé), blog Google Research)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -6809,7 +6809,7 @@
   "avant": "Qu'est-ce qui est nouveau par rapport à l'agent unique ?",
   "apres": "Fait-il mieux que les autres IA ?",
   "raison": "« Agent unique » jamais expliqué",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -6818,7 +6818,7 @@
   "avant": "L'équipe d'agents spécialisés, comparée à un seul agent de référence, double presque ses résultats. Les auteurs comparent aussi leur système à d'autres modèles d'IA de pointe, qu'ils disent dépasser.",
   "apres": "Oui, sur ce test. Des modèles d'IA récents interrogés seuls, dont ceux d'OpenAI et d'Anthropic, trouvent entre 50 et 80 % des structures. Le système de Google réunit plusieurs IA spécialisées, des « agents » qui se répartissent le travail et se contrôlent.",
   "raison": "Aucun chiffre de comparaison, jargon (Prépublication arXiv 2612.28288 (résumé), blog Google Research)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -6827,7 +6827,7 @@
   "avant": "Un simulateur calcule le spectre RMN de chaque candidat, puis le compare aux mesures réelles. Une équipe de relecture adverse repère les écarts, corrige la structure et renvoie le candidat dans la boucle de test.",
   "apres": "Le système connaît le nombre d'atomes de chaque sorte, mais pas leur disposition. Il propose des dizaines de structures. Un simulateur calcule le spectre que donnerait chacune et le compare à la mesure réelle. D'autres agents cherchent les erreurs, corrigent la structure et la font tester à nouveau.",
   "raison": "Jargon (« candidat », « relecture adverse ») ; la formule chimique est donnée au départ (Prépublication arXiv 2612.28288 (résumé), blog Google Research)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -6836,7 +6836,7 @@
   "avant": "Les résultats ont été vérifiés contre les articles scientifiques d'origine liés aux données. Le système produit une liste classée de candidats, avec une trace des preuves utilisées.",
   "apres": "Ces molécules sont déjà connues : elles viennent de la base publique NMRBank, et les données ont été contrôlées dans les articles scientifiques d'origine. Il suffit de comparer la réponse de l'IA à la structure connue.",
   "raison": "Ce sont les énoncés du test, pas les résultats, qui ont été contrôlés (Prépublication arXiv 2612.28288 (résumé), blog Google Research)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -6845,7 +6845,7 @@
   "avant": "Le test porte sur un jeu restreint de problèmes, dont la moitié ont été choisis parmi ceux que l'agent unique réussissait mal.",
   "apres": "Le test est petit, et la moitié des molécules ont été choisies parce qu'elles étaient difficiles pour une IA de Google utilisée seule.",
   "raison": "Jargon (Prépublication arXiv 2612.28288 (résumé), blog Google Research)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -6854,7 +6854,7 @@
   "avant": "Les performances sur des molécules hors de ce jeu de test ne sont pas données.",
   "apres": "Google a mené le test lui-même et l'étude n'a pas encore été relue par d'autres scientifiques : il faudra confirmer sur beaucoup plus de molécules.",
   "raison": "Prépublication non signalée (arXiv 2612.28288, 17/12/2026)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -6863,7 +6863,7 @@
   "avant": "Un vaccin testé sur des souris les protège du cancer de l'estomac, selon une équipe suédoise. Il vise Helicobacter pylori, principal facteur de risque de ce cancer.",
   "apres": "Un vaccin expérimental a protégé des souris du cancer de l'estomac, selon une équipe internationale menée par l'université d'Umeå, en Suède. Il vise Helicobacter pylori, une bactérie de l'estomac, principal facteur de risque de ce cancer. Deux études sont parues le 23 décembre 2026 dans Science Translational Medicine.",
   "raison": "Université, revue et date absentes, bactérie non présentée (STAT News 23/12/2026 ; Brightsurf)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -6872,7 +6872,7 @@
   "avant": "5 à 6 milliards",
   "apres": "Environ la moitié",
   "raison": "Contredit par la même source, qui dit « environ la moitié de la population mondiale », soit 4 milliards (STAT News 23/12/2026)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -6881,7 +6881,7 @@
   "avant": "Personnes porteuses de la bactérie dans le monde",
   "apres": "Part de l'humanité qui porte la bactérie, le plus souvent sans symptôme",
   "raison": "Suite de la correction précédente (STAT News 23/12/2026)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -6890,7 +6890,7 @@
   "avant": "Porteurs à vacciner en priorité, selon l'équipe",
   "apres": "Part des porteurs qui produisent trop peu d'anticorps protecteurs, selon l'équipe",
   "raison": "Dire ce que mesure le chiffre (STAT News 23/12/2026)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -6899,7 +6899,7 @@
   "avant": "Près de 15 pays",
   "apres": "Près d'un million",
   "raison": "Chiffre creux (taille de l'équipe) remplacé (STAT News 23/12/2026)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -6908,7 +6908,7 @@
   "avant": "Pays ayant collaboré aux deux études",
   "apres": "Nouveaux cas de cancer de l'estomac dans le monde chaque année",
   "raison": "Chiffre creux remplacé (STAT News 23/12/2026 ; Brightsurf)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -6917,7 +6917,7 @@
   "avant": "Cette première étape mène aux ulcères, à la gastrite et à une inflammation chronique pouvant conduire au cancer. Le corps produit des anticorps qui bloquent BabA. Le vaccin, à base de protéine, reprend la partie centrale de BabA pour en stimuler la production.",
   "apres": "Chez certaines personnes, cela finit par provoquer une inflammation durable, des ulcères, parfois un cancer. La plupart des porteurs fabriquent des anticorps, des protéines de défense, qui bloquent BabA. Le vaccin contient la partie centrale de BabA : il pousse le corps à produire davantage de ces anticorps.",
   "raison": "« Mène aux ulcères » trop affirmatif : la plupart des porteurs restent en bonne santé (STAT News 23/12/2026)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -6926,7 +6926,7 @@
   "avant": "Des sérums de personnes d'Europe, d'Asie du Sud-Est, d'Amérique latine et des États-Unis ont été mesurés. Chez les porteurs, un taux faible d'anticorps bloquants va de pair avec davantage d'ulcères et de cancers. Chez les souris vaccinées, aucun cas de cancer de l'estomac n'a été observé ; le nombre de souris testées n'est pas précisé.",
   "apres": "Dans le sang de porteurs de plusieurs continents, un faible taux de ces anticorps va de pair avec davantage d'ulcères et de cancers. Chez les souris vaccinées, aucun cancer de l'estomac n'est apparu. Une version préliminaire de 2023 donnait un exemple : 0 cancer sur 21 souris vaccinées, contre 5 sur 16 sans vaccin.",
   "raison": "Effectifs et groupe de comparaison absents (prépublication bioRxiv 2023.05.25.542131)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -6935,7 +6935,7 @@
   "avant": "Selon Thomas Borén, il faut repérer les personnes qui produisent peu d'anticorps et les vacciner en priorité, car chez elles la bactérie s'accroche trop et provoque une inflammation. Le vaccin pourrait ensuite être étendu à un nombre croissant de personnes.",
   "apres": "Les personnes qui produisent peu d'anticorps, répond le biochimiste Thomas Borén, qui a mené les travaux : chez elles, la bactérie s'accroche trop et provoque une inflammation. Le vaccin pourrait ensuite être proposé plus largement.",
   "raison": "Chercheur non présenté (STAT News 23/12/2026)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -6944,7 +6944,7 @@
   "avant": "Testé seulement chez la souris, sans essai chez l'humain ; l'équipe espère passer en clinique.",
   "apres": "La protection contre le cancer n'a été observée que chez la souris, et aucun essai du vaccin chez l'humain n'est annoncé. Dans la version de 2023, un premier essai sur 60 souris n'avait pas fait baisser les cancers.",
   "raison": "Projet présenté comme limite ; échec du premier essai absent (prépublication bioRxiv 2023.05.25.542131)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -6953,7 +6953,7 @@
   "avant": "Matériaux : du bois transparent, flexible et, à densité égale, aussi résistant que l'aluminium",
   "apres": "Matériaux : un film de bois transparent, aussi résistant que l'aluminium à poids égal",
   "raison": "Titre long ; c'est un film fin (Université de Linköping (EurekAlert, SciTechDaily))",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -6962,7 +6962,7 @@
   "avant": "Des chercheurs de l'université de Linköping, en Suède, ont rendu le bois transparent et flexible grâce à un traitement chimique.",
   "apres": "À l'université de Linköping, en Suède, des chercheurs ont transformé du balsa, un bois très léger, en un film transparent, souple et très résistant. L'étude est parue le 27 novembre 2026 dans Advanced Functional Materials.",
   "raison": "Revue et date absentes, matériau de départ rejeté en fin de fiche (Université de Linköping (EurekAlert, SciTechDaily))",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -6971,7 +6971,7 @@
   "avant": "Comment un traitement chimique rend-il le bois plus dense ?",
   "apres": "Comment rend-on du bois transparent ?",
   "raison": "Question plus proche de ce que se demande le lecteur",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -6980,7 +6980,7 @@
   "avant": "Le bois est surtout constitué d'espace vide. Le traitement retire la lignine et l'hémicellulose, puis modifie la cellulose restante, ce qui densifie le bois sans compression mécanique.",
   "apres": "Le bois est surtout fait de vide. Des bains chimiques retirent la lignine et l'hémicellulose, qui soudent ses fibres, puis modifient la cellulose restante. En séchant à l'air, le bois se resserre tout seul, sans presse. Le film obtenu laisse passer jusqu'à 80 % de la lumière, avec un aspect un peu voilé.",
   "raison": "Jargon ; transparence non expliquée ni chiffrée (Université de Linköping (EurekAlert, SciTechDaily) ; StudyFinds, Alliance Chemical)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -6989,7 +6989,7 @@
   "avant": "Par rapport à quoi la résistance est-elle comparée ?",
   "apres": "Est-il vraiment aussi solide que l'aluminium ?",
   "raison": "Question maladroite",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -6998,7 +6998,7 @@
   "avant": "À densité égale, la résistance à la traction est comparable à celle de l'aluminium. Elle dépasse plusieurs fois celle du nylon et du polypropylène, selon les auteurs.",
   "apres": "À poids égal, oui, quand on tire dessus dans le sens des fibres : il fait aussi plusieurs fois mieux que le nylon ou le polypropylène, deux plastiques courants. En travers des fibres, il résiste au moins cinq fois moins.",
   "raison": "Jargon ; nuance importante absente : 400 MPa dans le sens des fibres, 70 au mieux en travers (StudyFinds, Alliance Chemical)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -7007,7 +7007,7 @@
   "avant": "Le procédé doit être plus simple, adaptable à l'industrie et plus respectueux de l'environnement. Pour l'instant, l'équipe sait fabriquer des films plus épais et un peu plus grands.",
   "apres": "Un procédé plus simple, adapté à de grandes quantités et moins polluant. L'équipe dit déjà pouvoir faire des films plus épais et un peu plus grands, mais avec davantage de travail.",
   "raison": "Phrase ambiguë (Université de Linköping (EurekAlert, SciTechDaily))",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-24",
@@ -7016,6 +7016,6 @@
   "avant": "Le film a été fabriqué en laboratoire, à partir de bois de balsa, et le procédé reste à l'échelle de la recherche.",
   "apres": "Seul le balsa a été testé, sur de petits échantillons de laboratoire : rien ne dit que d'autres bois donneraient le même résultat.",
   "raison": "Répétition de la question précédente (StudyFinds, Université de Linköping (EurekAlert, SciTechDaily))",
-  "fait": false
+  "fait": true
  }
 ]
