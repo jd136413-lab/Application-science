@@ -556,6 +556,35 @@ def preuve(p):
     return ('f' in p or 'n' in p) and 'a' not in p
 
 
+NEUTRES = set('portrait portraits portret portrat portraet retrato ritratto porträtt photo photos photograph photography foto fotografie fotografia picture image img dsc file scan '
+              'cropped crop cut retouched restored edited edit version colorized colourised color colour bw black white headshot head shot profile official wikipedia wikimedia commons wiki '
+              'professor prof dr doctor doctora docteur doktor sir lord lady dame phd msc bsc mrs mister miss ing engineer scientist physicist chemist botanist biologist zoologist '
+              'mathematician astronomer physician surgeon geologist naturalist professeur chirurgien medecin wellcome lithograph engraving mezzotint stipple line oil painting drawing '
+              'photogravure woodcut etching bust buste relief medaillon caricature circa about young old older student studio uniform portr bib eth the der die als von van'.split()) - {'von', 'van'}
+
+
+def nom_seul(f, noms):
+    """Le nom du fichier est-il le nom de la personne et rien d'autre (dates et mots neutres permis) ? « Anton Thraen 1890.jpg » oui ;
+    « Charles Thackrah Building.jpg », « Fredrika Runeberg » pour Fredrik, « Jackie Coogan as Uncle Fester » non."""
+    siens = {m for n in noms for m in MOT.findall(plat(n)) if len(m) >= 2}
+    reste, vus = [m for m in MOT.findall(plat(f.rsplit('.', 1)[0])) if len(m) >= 3 and m not in NEUTRES], 0
+    for m in reste:
+        if m not in siens:                                       # « AntonThraen » : les noms collés
+            for x in sorted(siens, key=len, reverse=True):
+                if len(x) >= 3 and x in m: m = m.replace(x, '', 1); vus += 1
+            if m: return False
+        else: vus += 1
+    return vus >= 2
+
+
+def identite_sure(f, p, noms, actuelle):
+    """Sûr que c'est elle ? Choisie sur sa fiche Wikidata, ou la fiche du fichier ne montre qu'elle, ou le fichier porte son nom et rien
+    d'autre. Un nom de famille dans un nom de fichier ne prouve rien (l'orchidée « Moore51 », la machine « Church »)."""
+    if 'f' in p: return actuelle or 'n' in p or 'N' in p or 'm' in p or not set('agx') & set(p)
+    if 'm' in p and (actuelle or 'a' not in p): return True
+    return 'N' in p and nom_seul(f, noms)
+
+
 CATEGORIES_NON = re.compile(r'group photo|group portraits|\bgraves?\b|tomb|cemeter|friedhof|signatures? of|autographs?|plaques?\b|streets? |streets in|buildings? |houses? in|churches|coats? of arms|\blogos?\b|letters|manuscripts|book covers|title pages|\bmaps? |diagrams|stolperstein', re.I)
 PLUSIEURS = re.compile(r' (?:and|et|und|y|e|i|with|mit|avec|con) (?=[A-ZÉÀ])|&|, .*, | - [A-Z]\w+ [A-Z]\w+ - ')
 GROUPE_NOM = re.compile(r'\b(?:team|group|groupe|gruppe|gruppenbild|participants|teilnehmer|conference|congress|meeting|delegates|staff|faculty|family|famille|familie|class of|committee|members|colleagues|students|laureates|wedding)\b', re.I)
@@ -629,6 +658,10 @@ def etape_publier(entree, sortie, publie):
     bilan, raisons, exemples = collections.defaultdict(collections.Counter), collections.defaultdict(collections.Counter), collections.defaultdict(list)
     pris = {}                                                    # une image = un seul savant
     # 1. savants : toutes les paires (carte, image) sûres
+    noms = collections.defaultdict(set)                          # leurs noms dans toutes les langues, quand seul le nom du fichier peut faire foi
+    for l in par_lots(NOMS, sorted(q for q, l in candidats.items() if any(not set('fm') & set(p) for _, p in l)), taille=8000):
+        if l.get('n') and len(l['n']) < 80: noms[q_de(l['i'])].add(l['n'])
+    journal(f'noms dans toutes les langues : {len(noms)} savants')
     choix, pourquoi_q = {}, {}
     for _, album, cs in tout:
         if album != 'savants': continue
@@ -641,7 +674,7 @@ def etape_publier(entree, sortie, publie):
                 if f in fiches and fiches[f] is None: pourquoi = 'fichier disparu'; continue
                 actuelle = c.get('img') == 'c:' + f
                 if mauvais_nom(c, f, fiches.get(f) or [], vue=isinstance(v, dict)): pourquoi = 'tombe, groupe, bâtiment…'; continue
-                if not actuelle and not ('N' in p or 'f' in p): continue
+                if not identite_sure(f, p, noms[c['q']] | {c[k] for k in ('fr', 'en', 'wf', 'we') if c.get(k)}, actuelle): pourquoi = 'pas de preuve que c’est cette personne'; continue
                 if v is None and not (actuelle and ('n' in p or 'N' in p or 'm' in p) and not set('agx') & set(p) and not PLUSIEURS.search(f)): pourquoi = 'à regarder avant de la montrer'; continue
                 ok, r = portrait(v, c.get('y2'), c.get('y')) if v is not None else (True, '')
                 if not ok: pourquoi = r; continue
