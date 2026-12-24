@@ -320,8 +320,16 @@ def nettoyer(f, sources, fil, prof, importance, n_car):
         b["question"] = q
         blocs.append(b)                     # ordre choisi par le rédacteur
     if len(blocs) > n_max:
-        al.append(f"{len(blocs)} blocs : {n_max} au plus, retirés : {[b['cle'] for b in blocs[n_max:]]}")
+        trop = {b["cle"]: b.get("texte", "") for b in blocs[n_max:]}
+        al.append(f"{len(blocs)} blocs : {n_max} au plus, retirés : {list(trop)}")
         blocs = blocs[:n_max]
+        # 24/12 soir (suivi qualité) : un bloc retiré faute de place n'est pas une information absente (cancer de l'endomètre :
+        # « Aucune date… de disponibilité » alors que le bloc « disponible » venait d'être coupé), et les effets
+        # indésirables d'un traitement ne doivent pas disparaître avec leur bloc.
+        f["absents"] = [k for k in f.get("absents") or [] if k not in trop]
+        if trop.get("effets_indesirables"):
+            al.append("effets indésirables perdus avec leur bloc : garde-les en une phrase courte dans un bloc existant : "
+                      f"« {trop['effets_indesirables']} »")
     f["blocs"] = blocs
     f["en_chiffres"] = chiffres_clairs(f.get("en_chiffres"), al)
     if f.get("en_chiffres") and len(f["en_chiffres"]) < 2:
