@@ -136,6 +136,7 @@ class Points:
     def pose(self, p, r, **attrs):
         self.pc.attributes["position"].data.foreach_set("vector", np.asarray(p, np.float32).ravel())
         r = np.broadcast_to(np.asarray(r, np.float32), (self.n,)).copy()
+        attrs = {a: np.broadcast_to(np.asarray(v, np.float32), (self.n,)).copy() for a, v in attrs.items()}
         if "op" in attrs:                            # une bouffée invisible ne doit rien coûter
             r[np.asarray(attrs["op"]) < 0.01] = 0
         self.pc.attributes["radius"].data.foreach_set("value", r)

@@ -1,0 +1,186 @@
+{
+ "phrases": [
+  {
+   "de": 0.233,
+   "a": 3.556,
+   "t": 0.0,
+   "vite": 1.07,
+   "texte": "Ce lac a tué 1 746 personnes en une nuit."
+  },
+  {
+   "de": 3.657,
+   "a": 5.111,
+   "t": 3.206,
+   "vite": 1.07,
+   "texte": "Et personne ne s'est noyé."
+  },
+  {
+   "de": 5.382,
+   "a": 7.785,
+   "t": 4.686,
+   "vite": 1.07,
+   "texte": "1986, au Cameroun."
+  },
+  {
+   "de": 7.926,
+   "a": 11.047,
+   "t": 7.051,
+   "vite": 1.07,
+   "texte": "Sous le lac Nyos, un volcan laisse fuir du gaz carbonique."
+  },
+  {
+   "de": 11.151,
+   "a": 12.313,
+   "t": 10.072,
+   "vite": 1.07,
+   "texte": "Le même que dans ton soda."
+  },
+  {
+   "de": 12.467,
+   "a": 16.171,
+   "t": 11.278,
+   "vite": 1.07,
+   "texte": "Mais l'eau appuie si fort que le gaz reste coincé au fond. Invisible."
+  },
+  {
+   "de": 16.245,
+   "a": 18.202,
+   "t": 14.813,
+   "vite": 1.07,
+   "texte": "Donc il s'accumule, pendant des années."
+  },
+  {
+   "de": 18.246,
+   "a": 20.654,
+   "t": 16.686,
+   "vite": 1.07,
+   "texte": "Comme une bouteille géante qu'on secoue sans jamais l'ouvrir."
+  },
+  {
+   "de": 20.853,
+   "a": 23.912,
+   "t": 19.057,
+   "vite": 1.07,
+   "texte": "Et le 21 août, quelque chose l'ouvre. Peut-être un éboulement."
+  },
+  {
+   "de": 24.016,
+   "a": 26.84,
+   "t": 22.02,
+   "vite": 1.07,
+   "texte": "Une bulle remonte. Elle entraîne l'eau, qui fait d'autres bulles..."
+  },
+  {
+   "de": 26.72,
+   "a": 29.471,
+   "t": 24.539,
+   "vite": 1.07,
+   "texte": "et le lac explose, à 100 mètres de haut !"
+  },
+  {
+   "de": 29.676,
+   "a": 31.291,
+   "t": 27.23,
+   "vite": 1.07,
+   "texte": "Mais le pire ne se voit pas."
+  },
+  {
+   "de": 31.463,
+   "a": 34.03,
+   "t": 28.859,
+   "vite": 1.07,
+   "texte": "Ce gaz est plus lourd que l'air. Donc il ne s'envole pas :"
+  },
+  {
+   "de": 33.91,
+   "a": 35.837,
+   "t": 31.139,
+   "vite": 1.07,
+   "texte": "il coule dans les vallées, comme une rivière."
+  },
+  {
+   "de": 36.068,
+   "a": 39.252,
+   "t": 33.059,
+   "vite": 1.07,
+   "texte": "50 mètres d'épaisseur, jusqu'à 25 kilomètres du lac."
+  },
+  {
+   "de": 39.608,
+   "a": 41.209,
+   "t": 36.155,
+   "vite": 1.07,
+   "texte": "Et il prend la place de l'air."
+  },
+  {
+   "de": 41.638,
+   "a": 43.643,
+   "t": 37.772,
+   "vite": 1.07,
+   "texte": "Attends, donc le lac est vide, maintenant ?"
+  },
+  {
+   "de": 44.037,
+   "a": 45.69,
+   "t": 39.766,
+   "vite": 1.07,
+   "texte": "Non. Il se recharge."
+  },
+  {
+   "de": 45.786,
+   "a": 47.808,
+   "t": 41.407,
+   "vite": 1.07,
+   "texte": "Donc il faut le vider... sans le réveiller."
+  },
+  {
+   "de": 48.181,
+   "a": 50.175,
+   "t": 43.417,
+   "vite": 1.07,
+   "texte": "L'idée : un tuyau de 200 mètres."
+  },
+  {
+   "de": 50.431,
+   "a": 52.55,
+   "t": 45.401,
+   "vite": 1.07,
+   "texte": "On pompe un peu d'eau du fond, puis on coupe la pompe."
+  },
+  {
+   "de": 52.858,
+   "a": 53.848,
+   "t": 47.501,
+   "vite": 1.07,
+   "texte": "Et ça continue tout seul !"
+  },
+  {
+   "de": 54.004,
+   "a": 57.405,
+   "t": 48.547,
+   "vite": 1.07,
+   "texte": "Le gaz pousse l'eau lui-même : un jet de 36 mètres, sans moteur."
+  },
+  {
+   "de": 57.862,
+   "a": 60.013,
+   "t": 51.846,
+   "vite": 1.07,
+   "texte": "Aujourd'hui, le lac Nyos est sous contrôle."
+  },
+  {
+   "de": 60.33,
+   "a": 63.296,
+   "t": 53.976,
+   "vite": 1.07,
+   "texte": "Mais il en existe un autre, bien plus grand : le lac Kivu."
+  },
+  {
+   "de": 63.836,
+   "a": 65.54,
+   "t": 56.868,
+   "vite": 1.07,
+   "texte": "Et 2 millions de personnes vivent autour."
+  }
+ ]
+}

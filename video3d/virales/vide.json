@@ -1,0 +1,127 @@
+{
+ "film": "vide",
+ "images": 1770,
+ "res": 70,
+ "ech": 12,
+ "plans": [
+  {
+   "scene": "accroche",
+   "debut": 0,
+   "n": 104,
+   "duree": 3.467,
+   "poids": 1
+  },
+  {
+   "scene": "chambre",
+   "debut": 104,
+   "n": 167,
+   "duree": 5.567,
+   "poids": 1
+  },
+  {
+   "scene": "tuyau",
+   "debut": 271,
+   "n": 100,
+   "duree": 3.333,
+   "poids": 1
+  },
+  {
+   "scene": "explose",
+   "debut": 371,
+   "n": 108,
+   "duree": 3.6,
+   "poids": 1
+  },
+  {
+   "scene": "gele",
+   "debut": 479,
+   "n": 125,
+   "duree": 4.167,
+   "poids": 1
+  },
+  {
+   "scene": "pression",
+   "debut": 604,
+   "n": 154,
+   "duree": 5.133,
+   "poids": 1
+  },
+  {
+   "scene": "everest",
+   "debut": 758,
+   "n": 78,
+   "duree": 2.6,
+   "poids": 1
+  },
+  {
+   "scene": "bout",
+   "debut": 836,
+   "n": 71,
+   "duree": 2.367,
+   "poids": 1
+  },
+  {
+   "scene": "langue",
+   "debut": 907,
+   "n": 85,
+   "duree": 2.833,
+   "poids": 1
+  },
+  {
+   "scene": "sang",
+   "debut": 992,
+   "n": 98,
+   "duree": 3.267,
+   "poids": 1
+  },
+  {
+   "scene": "poumons",
+   "debut": 1090,
+   "n": 158,
+   "duree": 5.267,
+   "poids": 1
+  },
+  {
+   "scene": "tombe",
+   "debut": 1248,
+   "n": 62,
+   "duree": 2.067,
+   "poids": 1
+  },
+  {
+   "scene": "vannes",
+   "debut": 1310,
+   "n": 156,
+   "duree": 5.2,
+   "poids": 1
+  },
+  {
+   "scene": "oreille",
+   "debut": 1466,
+   "n": 68,
+   "duree": 2.267,
+   "poids": 1
+  },
+  {
+   "scene": "midi",
+   "debut": 1534,
+   "n": 44,
+   "duree": 1.467,
+   "poids": 1
+  },
+  {
+   "scene": "souvenir",
+   "debut": 1578,
+   "n": 104,
+   "duree": 3.467,
+   "poids": 1
+  },
+  {
+   "scene": "boucle",
+   "debut": 1682,
+   "n": 88,
+   "duree": 2.933,
+   "poids": 1
+  }
+ ]
+}

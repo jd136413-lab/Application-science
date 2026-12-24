@@ -1,0 +1,186 @@
+{
+ "phrases": [
+  {
+   "de": 0.11,
+   "a": 1.936,
+   "t": 0.0,
+   "vite": 1.07,
+   "texte": "Sa combinaison vient de lâcher."
+  },
+  {
+   "de": 2.224,
+   "a": 3.857,
+   "t": 1.827,
+   "vite": 1.07,
+   "texte": "Il lui reste 14 secondes."
+  },
+  {
+   "de": 4.104,
+   "a": 6.056,
+   "t": 3.473,
+   "vite": 1.07,
+   "texte": "1966, à la NASA."
+  },
+  {
+   "de": 6.328,
+   "a": 10.055,
+   "t": 5.418,
+   "vite": 1.07,
+   "texte": "Un ingénieur teste une combinaison spatiale dans une chambre vidée de son air."
+  },
+  {
+   "de": 10.398,
+   "a": 12.487,
+   "t": 9.02,
+   "vite": 1.07,
+   "texte": "Mais le tuyau qui la gonfle se détache."
+  },
+  {
+   "de": 12.722,
+   "a": 14.074,
+   "t": 11.092,
+   "vite": 1.07,
+   "texte": "Et toute la pression s'échappe."
+  },
+  {
+   "de": 14.508,
+   "a": 16.14,
+   "t": 12.476,
+   "vite": 1.07,
+   "texte": "Il va exploser, comme dans les films ?"
+  },
+  {
+   "de": 16.471,
+   "a": 18.37,
+   "t": 14.122,
+   "vite": 1.07,
+   "texte": "Non. Sa peau est bien assez solide."
+  },
+  {
+   "de": 18.78,
+   "a": 20.472,
+   "t": 16.017,
+   "vite": 1.07,
+   "texte": "Il va geler ? Non plus."
+  },
+  {
+   "de": 20.795,
+   "a": 23.282,
+   "t": 17.719,
+   "vite": 1.07,
+   "texte": "Dans le vide, il n'y a pas d'air pour emporter sa chaleur."
+  },
+  {
+   "de": 23.519,
+   "a": 24.859,
+   "t": 20.164,
+   "vite": 1.07,
+   "texte": "Mais il y a pire."
+  },
+  {
+   "de": 25.353,
+   "a": 27.117,
+   "t": 21.536,
+   "vite": 1.07,
+   "texte": "D'habitude, l'air appuie sur toi."
+  },
+  {
+   "de": 27.355,
+   "a": 29.391,
+   "t": 23.305,
+   "vite": 1.07,
+   "texte": "Et c'est lui qui empêche l'eau de bouillir trop tôt."
+  },
+  {
+   "de": 29.914,
+   "a": 32.53,
+   "t": 25.327,
+   "vite": 1.07,
+   "texte": "En haut de l'Everest, elle bout déjà vers 70 degrés."
+  },
+  {
+   "de": 32.731,
+   "a": 35.146,
+   "t": 27.892,
+   "vite": 1.07,
+   "texte": "Et dans le vide, la chaleur de ton corps suffit."
+  },
+  {
+   "de": 35.498,
+   "a": 38.413,
+   "t": 30.269,
+   "vite": 1.07,
+   "texte": "Donc sur sa langue, sa salive se met à bouillir !"
+  },
+  {
+   "de": 38.871,
+   "a": 42.233,
+   "t": 33.113,
+   "vite": 1.07,
+   "texte": "Et son sang ? Il tient : ses vaisseaux le gardent sous pression."
+  },
+  {
+   "de": 42.472,
+   "a": 46.651,
+   "t": 36.375,
+   "vite": 1.07,
+   "texte": "Mais ses poumons travaillent à l'envers : ils vident son sang de son oxygène."
+  },
+  {
+   "de": 46.888,
+   "a": 48.093,
+   "t": 40.4,
+   "vite": 1.07,
+   "texte": "Et son cerveau s'éteint."
+  },
+  {
+   "de": 48.65,
+   "a": 50.712,
+   "t": 41.646,
+   "vite": 1.07,
+   "texte": "14 secondes. Il s'effondre."
+  },
+  {
+   "de": 50.924,
+   "a": 53.674,
+   "t": 43.693,
+   "vite": 1.07,
+   "texte": "Donc ses collègues ouvrent les vannes à fond. L'air revient."
+  },
+  {
+   "de": 53.98,
+   "a": 56.544,
+   "t": 46.383,
+   "vite": 1.07,
+   "texte": "Et 87 secondes plus tard... il ouvre les yeux."
+  },
+  {
+   "de": 56.918,
+   "a": 59.226,
+   "t": 48.899,
+   "vite": 1.07,
+   "texte": "Il n'a rien. Juste mal à une oreille."
+  },
+  {
+   "de": 59.556,
+   "a": 61.001,
+   "t": 51.175,
+   "vite": 1.07,
+   "texte": "Il rentre même déjeuner chez lui."
+  },
+  {
+   "de": 61.327,
+   "a": 64.905,
+   "t": 52.645,
+   "vite": 1.07,
+   "texte": "Son dernier souvenir ? Sa salive qui pétillait sur sa langue."
+  },
+  {
+   "de": 65.411,
+   "a": 67.287,
+   "t": 56.109,
+   "vite": 1.07,
+   "texte": "Tout ça, pour un tuyau mal accroché."
+  }
+ ]
+}

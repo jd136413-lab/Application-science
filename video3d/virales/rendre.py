@@ -10,6 +10,10 @@ a.add_argument("--t", default=""); a.add_argument("--images", default="", help="
 a.add_argument("--res", type=int, default=100); a.add_argument("--ech", type=int, default=24); a.add_argument("--sortie", default="/tmp/rendu")
 a.add_argument("--ancres", action="store_true"); a.add_argument("--fils", type=int, default=0)
 x = a.parse_args()
+j = os.path.join(os.path.dirname(os.path.abspath(__file__)), x.film + ".json")
+if x.res == 75 and x.ech == 20 and os.path.exists(j):                  # calcul final sur GitHub : le film peut fixer sa propre qualité
+    d = json.load(open(j))
+    x.res, x.ech = d.get("res", 75), d.get("ech", 20)
 s = base.scene(x.ech, x.res)
 if x.fils:
     s.render.threads_mode, s.render.threads = "FIXED", x.fils

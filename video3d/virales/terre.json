@@ -1,0 +1,113 @@
+{
+ "film": "terre",
+ "images": 1740,
+ "res": 70,
+ "ech": 12,
+ "plans": [
+  {
+   "scene": "saut",
+   "debut": 0,
+   "n": 110,
+   "duree": 3.667,
+   "poids": 1
+  },
+  {
+   "scene": "ocean",
+   "debut": 110,
+   "n": 122,
+   "duree": 4.067,
+   "poids": 1
+  },
+  {
+   "scene": "espagne",
+   "debut": 232,
+   "n": 87,
+   "duree": 2.9,
+   "poids": 1
+  },
+  {
+   "scene": "tourne",
+   "debut": 319,
+   "n": 137,
+   "duree": 4.567,
+   "poids": 1
+  },
+  {
+   "scene": "pole",
+   "debut": 456,
+   "n": 69,
+   "duree": 2.3,
+   "poids": 1
+  },
+  {
+   "scene": "air",
+   "debut": 525,
+   "n": 133,
+   "duree": 4.433,
+   "poids": 1
+  },
+  {
+   "scene": "vite",
+   "debut": 658,
+   "n": 148,
+   "duree": 4.933,
+   "poids": 1
+  },
+  {
+   "scene": "chaud",
+   "debut": 806,
+   "n": 104,
+   "duree": 3.467,
+   "poids": 1
+  },
+  {
+   "scene": "combi",
+   "debut": 910,
+   "n": 65,
+   "duree": 2.167,
+   "poids": 1
+  },
+  {
+   "scene": "centre",
+   "debut": 975,
+   "n": 135,
+   "duree": 4.5,
+   "poids": 1
+  },
+  {
+   "scene": "remonte",
+   "debut": 1110,
+   "n": 112,
+   "duree": 3.733,
+   "poids": 1
+  },
+  {
+   "scene": "glace",
+   "debut": 1222,
+   "n": 168,
+   "duree": 5.6,
+   "poids": 1
+  },
+  {
+   "scene": "jaillit",
+   "debut": 1390,
+   "n": 171,
+   "duree": 5.7,
+   "poids": 1
+  },
+  {
+   "scene": "balance",
+   "debut": 1561,
+   "n": 89,
+   "duree": 2.967,
+   "poids": 1
+  },
+  {
+   "scene": "fin",
+   "debut": 1650,
+   "n": 90,
+   "duree": 3.0,
+   "poids": 1
+  }
+ ]
+}
