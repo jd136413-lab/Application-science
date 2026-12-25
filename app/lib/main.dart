@@ -66,7 +66,8 @@ class AppNovaStem extends StatefulWidget {
 }
 
 class _AppNovaStemState extends State<AppNovaStem> {
-  late final Future<void> _demarrage = _demarrer();
+  late Future<void> _demarrage = _demarrer();
+  Future<void>? _telephone, _base; // déjà fait : « Réessayer » reprend où ça s'est arrêté
   AppLifecycleListener? _cycle;
 
   Future<void> _demarrer() async {
@@ -74,6 +75,20 @@ class _AppNovaStemState extends State<AppNovaStem> {
       throw 'Configuration manquante : les secrets SUPABASE_URL et SUPABASE_PUBLISHABLE_KEY '
           'ne sont pas arrivés jusqu’à la compilation.';
     }
+    await (_telephone ??= _lireTelephone().onError<Object>((e, s) {
+      _telephone = null;
+      Error.throwWithStackTrace(e, s);
+    }));
+    // Trop lente, la connexion continue : « Réessayer » l'attend de nouveau. En erreur, elle est refaite.
+    await (_base ??= initialiserSupabase().onError<Object>((e, s) {
+      _base = null;
+      Error.throwWithStackTrace(e, s);
+    })).timeout(const Duration(seconds: 15));
+    await _finirDemarrage();
+  }
+
+  /// Tout ce qui est gardé sur le téléphone.
+  Future<void> _lireTelephone() async {
     await etat.charger(); // mémoire du téléphone : domaines, favoris, thème, langue
     await heureSure.charger(); // l'heure d'internet : changer celle du téléphone ne fait rien gagner (25/12/2026)
     await journal.charger(); // journal de fidélité (série, jeux, tableau…), sur le téléphone seulement
@@ -86,7 +101,9 @@ class _AppNovaStemState extends State<AppNovaStem> {
     // Langue sans traduction de l'agent : modèle du téléphone préparé dès maintenant.
     if (!languesTraduitesParAgent.contains(etat.langue)) unawaited(preparerTraduction(etat.langue));
     await initializeDateFormatting(); // dates dans toutes les langues
-    await initialiserSupabase().timeout(const Duration(seconds: 15));
+  }
+
+  Future<void> _finirDemarrage() async {
     await detecterAppareilDeTest(); // robots de Google : pas de statistiques
     // Notifications : jamais bloquant (Firebase absent, pas de réseau…).
     journal.noter('ouverture');
@@ -230,7 +247,13 @@ class _AppNovaStemState extends State<AppNovaStem> {
           future: _demarrage,
           builder: (context, snap) {
             if (snap.connectionState != ConnectionState.done) return const _Demarrage();
-            if (snap.hasError) return _Probleme(message: snap.error.toString());
+            if (snap.hasError) {
+              return _Probleme(erreur: snap.error!, onReessayer: () {
+                setState(() {
+                  _demarrage = _demarrer()..ignore(); // l’erreur est montrée par l’écran
+                });
+              });
+            }
             // La clé reconstruit tous les écrans quand on change de langue.
             return KeyedSubtree(
               key: ValueKey(etat.langue),
@@ -274,10 +297,11 @@ class _Demarrage extends StatelessWidget {
       );
 }
 
-/// Affiché si le démarrage échoue : le message exact, pour pouvoir corriger.
+/// Affiché si le démarrage échoue : trop long (réseau), ou le message exact pour pouvoir corriger ; et de quoi réessayer.
 class _Probleme extends StatelessWidget {
-  final String message;
-  const _Probleme({required this.message});
+  final Object erreur;
+  final VoidCallback onReessayer;
+  const _Probleme({required this.erreur, required this.onReessayer});
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -288,11 +312,19 @@ class _Probleme extends StatelessWidget {
             child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
               const LogoNovaStem(taille: 40),
               const SizedBox(height: 24),
-              Text('Le démarrage a échoué',
+              Text(erreur is TimeoutException ? tr(texteErreur) : tr('Le démarrage a échoué'),
+                  textAlign: TextAlign.center,
                   style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: palette(context).texte)),
               const SizedBox(height: 10),
-              SelectableText(message,
+              SelectableText(erreur is TimeoutException ? tr(texteErreurDetail) : '$erreur',
                   textAlign: TextAlign.center, style: TextStyle(fontSize: 14, color: palette(context).texteDiscret)),
+              const SizedBox(height: 20),
+              FilledButton(
+                style: FilledButton.styleFrom(
+                    backgroundColor: palette(context).encre, foregroundColor: palette(context).surEncre, shape: const StadiumBorder()),
+                onPressed: onReessayer,
+                child: Text(tr(texteReessayer)),
+              ),
             ]),
           ),
         ),

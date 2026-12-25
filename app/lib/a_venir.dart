@@ -338,7 +338,7 @@ class EvenementsAVenir extends ChangeNotifier {
     } on PostgrestException {
       liste ??= []; // table pas encore créée (migration 009) : onglet vide
     } catch (_) {
-      horsLigne = liste != null;
+      horsLigne = true;
       liste ??= [];
     } finally {
       enCours = false;
@@ -1151,12 +1151,24 @@ class _VueAVenirState extends State<VueAVenir> {
                 decoration: BoxDecoration(color: p.pastille, borderRadius: BorderRadius.circular(14)),
                 child: Row(children: [choix(null, 'Tout'), choix('science', texteSciences), choix('tech', texteTechnologies)]),
               ),
-              if (evenementsAVenir.horsLigne)
+              if (evenementsAVenir.horsLigne && evenementsAVenir.liste!.isNotEmpty)
                 Padding(
                   padding: const EdgeInsets.only(top: 10),
                   child: Text(tr(texteErreur), style: police(policeTexte, taille: 13, couleur: p.texteDiscret)),
                 ),
-              if (prochains.isEmpty && arrives.isEmpty)
+              if (evenementsAVenir.horsLigne && evenementsAVenir.liste!.isEmpty)
+                // premier lancement sans réseau : on ne sait pas s'il y a des événements
+                Padding(
+                  padding: const EdgeInsets.only(top: 50),
+                  child: MessageCentre(
+                    icone: Icons.wifi_off_rounded,
+                    titre: tr(texteErreur),
+                    detail: tr(texteErreurDetail),
+                    bouton: tr(texteReessayer),
+                    action: evenementsAVenir.charger,
+                  ),
+                )
+              else if (prochains.isEmpty && arrives.isEmpty)
                 Padding(
                   padding: const EdgeInsets.only(top: 50),
                   child: MessageCentre(

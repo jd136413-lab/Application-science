@@ -646,6 +646,19 @@ class _TuileElements extends StatelessWidget {
   }
 }
 
+/// Taille d'un titre pour que son mot le plus long tienne sur une ligne : « Découvertes » rétrécit au lieu d'être coupé en deux
+/// (gros texte sur un petit téléphone).
+double tailleSansCoupure(String texte, TextStyle style, double largeur, TextScaler echelle, TextDirection sens) {
+  var plusLong = 0.0;
+  for (final mot in texte.split(RegExp(r'\s+'))) {
+    final t = TextPainter(text: TextSpan(text: mot, style: style), textScaler: echelle, textDirection: sens, maxLines: 1)..layout();
+    plusLong = math.max(plusLong, t.width);
+    t.dispose();
+  }
+  final taille = style.fontSize!;
+  return plusLong <= largeur || largeur <= 0 ? taille : taille * largeur / plusLong * .98;
+}
+
 /// Une catégorie de « Mes cartes » : tout au centre quand la tuile est haute, icône à côté du nom sur un petit téléphone.
 class _TuileCategorie extends StatelessWidget {
   final String nom, compte;
@@ -662,8 +675,23 @@ class _TuileCategorie extends StatelessWidget {
     final p = palette(context);
     Widget pastille(double t) => Container(
         width: t, height: t, alignment: Alignment.center, decoration: fond.copyWith(borderRadius: BorderRadius.circular(t * .3)), child: dessin(t));
-    Widget titre(double taille, TextAlign cote) => Text(nom,
-        maxLines: 2, overflow: TextOverflow.ellipsis, textAlign: cote, style: police(policeTexte, taille: taille, graisse: FontWeight.w800, couleur: p.texte, hauteur: 1.1));
+    // Refait quand la police arrive : la première fois, elle est téléchargée après l’affichage et ses lettres sont plus larges.
+    Widget titre(double taille, TextAlign cote) => LayoutBuilder(
+          builder: (context, c) => ListenableBuilder(
+            listenable: PaintingBinding.instance.systemFonts,
+            builder: (context, _) {
+              final style = DefaultTextStyle.of(context)
+                  .style
+                  .merge(police(policeTexte, taille: taille, graisse: FontWeight.w800, couleur: p.texte, hauteur: 1.1));
+              return Text(nom,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: cote,
+                  style: style.copyWith(
+                      fontSize: tailleSansCoupure(nom, style, c.maxWidth, MediaQuery.textScalerOf(context), Directionality.of(context))));
+            },
+          ),
+        );
     Widget nombres(double taille) =>
         Flexible(child: FittedBox(fit: BoxFit.scaleDown, child: Text(compte, style: police(policeTexte, taille: taille, couleur: p.texteDiscret))));
     Widget barre(double h) => ClipRRect(
@@ -1237,7 +1265,7 @@ class _EcranOuvertureCartesState extends State<EcranOuvertureCartes> {
       _chargement = GlobalKey();
     });
     try {
-      final o = await cartes.ouvrirPochette();
+      final o = await cartes.preparerPochette();
       if (mounted) setState(() => _o = o);
     } catch (_) {
       if (mounted) setState(() => _erreur = true);
@@ -1270,6 +1298,7 @@ class _EcranOuvertureCartesState extends State<EcranOuvertureCartes> {
                   cartes: o.cartes,
                   nouvelles: o.nouvelles,
                   onFermer: () => Navigator.of(context).maybePop(),
+                  onOuvert: () => setState(() => cartes.ouvrirPochette(o)), // le bouton « Pochette suivante » compte ce qui reste
                   onFiche: (c) => ouvrirFicheCarte(context, c),
                   boutons: [
                     if (reste > 0) boutonNuit(tr('Pochette suivante ({n})', n: reste), Icons.redeem_rounded, _ouvrir),
