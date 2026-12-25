@@ -1,0 +1,6 @@
+https://huggingface.co/mradermacher/translategemma-4b-it-GGUF/resolve/d37868f759d2f817a43d28dd80cf9f982ffa62fd/translategemma-4b-it.Q8_0.gguf
+9.03.443.256 I slot print_timing: id  2 | task 967 |        eval time =    4921.40 ms /    29 tokens (  175.76 ms per token,     5.69 tokens per second)
+9.03.443.256 I slot print_timing: id  2 | task 967 |       total time =    8681.27 ms /   127 tokens
+9.03.443.258 I slot print_timing: id  2 | task 967 |    graphs reused =        481
+9.03.443.258 I slot print_timing: id  2 | task 967 |   graph reallocs =          0    /     0        (same size) / (changed size)
+9.03.443.584 I slot      release: id  2 | task 967 | stop processing: n_tokens = 126, truncated = 0
