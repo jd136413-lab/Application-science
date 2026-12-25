@@ -67,10 +67,14 @@
   **24/12, 20h37** : Maxime dit oui pour la chaîne « Sonnet + Opus » (fait dans `CHAINE.md`). La consigne de l'agent payant n'est
   pas changée avant le test comparatif du 25/12, pour ne pas fausser la comparaison.
   **24/12 soir** : encore 3 fiches sur 4 sans revue.
+  **25/12 matin** : 2 fiches sur 2 sans revue ni date.
 - **nouveau (24/12 soir)** — **Erreur recopiée d'un article mal traduit** (Journal du Geek, Mach 5 : « utiliser un véhicule
   expérimental pour lancer une fusée-sonde », c'est l'inverse). Le relecteur ne compare la fiche qu'à cet article : il ne peut
   pas la voir. Corrigé en texte, 1er cas. Idée gratuite si cela revient : pour une fiche à une seule source généraliste,
   préférer le communiqué d'origine quand l'article en donne le lien.
+  **25/12 matin : 2e cas** (Live Science, pile comestible : « 96 % » dit chez l'animal alors que c'est un estomac simulé, et des
+  rats à la place des souris). Le communiqué et d'autres articles donnaient la bonne version. L'idée devient utile : à décider
+  après le test comparatif du 25/12 (la chaîne « Sonnet + Opus » demande déjà une 2e source pour les affirmations fortes).
 - **nouveau (24/12 matin)** — **Prépublication non signalée** (IA de Google : étude déposée sur arXiv, pas encore relue par
   d'autres scientifiques ; le blog lu par l'agent ne le disait pas clairement). Corrigé en texte. La proposition ci-dessus
   réglerait aussi ce cas.
@@ -368,7 +372,7 @@
   sécurité (3,50 $)**. Si l'arrêt se déclenche, il n'y a simplement pas de nouvelle fiche jusqu'au 1er janvier (rien n'est
   cassé). Coût par passage normal. À décider par Maxime : ne rien faire (recommandé : au pire un ou deux passages sans
   fiche), ou réduire les résumés À venir par passage jusqu'au 31.
-- **Budget du mois au-dessus de la cible** (24/12 soir : **2,75 $**, encore 14 passages, soit ≈ 3,6 $ : toujours un ou deux passages bloqués le 31/12 ; 23/12 soir : **2,64 $**, encore 16 passages, soit ≈ 3,6 $ à ≈ 0,06 $ par passage : seul le dernier passage du 31/12 serait sans doute bloqué ; 23/12 matin : **2,57 $**, encore 17 passages d'ici le 31/12, soit ≈ 3,6 $ à ≈ 0,06 $ par passage : l'arrêt de sécurité de 3,50 $ jouerait vers le 31/12 ; 22/12 soir : **2,51 $** pour 2,30 $ visés ; au rythme actuel (≈ 0,057 $ par passage), ≈ 3,5 $ le 31/12 : l’arrêt de sécurité de 3,50 $ pourrait bloquer le tout dernier passage du mois ; 06/12 soir : **0,66 $** pour un rythme visé de 0,42 $, soit ≈ 3,4 $ en fin de mois à ce rythme, juste sous l’arrêt de 3,50 $ ; 01/12 matin : nouveau mois, **0,06 $** après le premier passage de
+- **Budget du mois au-dessus de la cible** (25/12 matin : **2,79 $**, encore 13 passages, soit ≈ 3,5 $ : seul le dernier passage du 31/12 pourrait être bloqué ; 24/12 soir : **2,75 $**, encore 14 passages, soit ≈ 3,6 $ : toujours un ou deux passages bloqués le 31/12 ; 23/12 soir : **2,64 $**, encore 16 passages, soit ≈ 3,6 $ à ≈ 0,06 $ par passage : seul le dernier passage du 31/12 serait sans doute bloqué ; 23/12 matin : **2,57 $**, encore 17 passages d'ici le 31/12, soit ≈ 3,6 $ à ≈ 0,06 $ par passage : l'arrêt de sécurité de 3,50 $ jouerait vers le 31/12 ; 22/12 soir : **2,51 $** pour 2,30 $ visés ; au rythme actuel (≈ 0,057 $ par passage), ≈ 3,5 $ le 31/12 : l’arrêt de sécurité de 3,50 $ pourrait bloquer le tout dernier passage du mois ; 06/12 soir : **0,66 $** pour un rythme visé de 0,42 $, soit ≈ 3,4 $ en fin de mois à ce rythme, juste sous l’arrêt de 3,50 $ ; 01/12 matin : nouveau mois, **0,06 $** après le premier passage de
   décembre, cible toujours 2,30 $ ; la décision reste à prendre avant fin décembre ; bilan de novembre, 30/11 soir : **2,94 $** dépensés pour 2,30 $ visés, sous l'arrêt de 3,50 $ ; 30/11 matin : **2,89 $**, fin du mois ce soir, sous l'arrêt de 3,50 $ ; 29/11 soir : **2,85 $** pour 2,30 $ visés ; 29/11 matin : 2,81 $ ; les passages coûtent
   maintenant ≈ 0,05 $, donc ≈ 2,9 $ attendus le 30/11 au soir, sous l'arrêt de 3,50 $. Pour décembre, une cible de
   ≈ 3 $ correspondrait au rythme actuel). Historique : 2,57 $ dépensés le 26/11 pour 2,30 $ visés sur le mois

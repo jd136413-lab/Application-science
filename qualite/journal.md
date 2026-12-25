@@ -1,5 +1,43 @@
 # Journal qualité (un passage par section, le plus récent en haut)
 
+## 25/12/2026 · matin (8h20)
+
+- Run 51746493498 (succès, 16 min) · **2 fiches** au lieu de 4 (1 Sciences : étoile qui aspire l'atmosphère de sa planète
+  (ESA/Hubble ; Nature Astronomy) 2★ ; 1 Technologies : pile comestible en forme de nouille (Live Science ; université Fudan,
+  Science) 1★), 1 ignorée à raison (essai ACHIEVE de 2023), 2 doublons à raison (même pile ; moteur sans aimant : source
+  ajoutée), 0 erreur · 9 articles illisibles ou trop courts · À venir : aucune carte créée ni réécrite, 13 dates revérifiées par
+  l'agent (2 propositions écartées, déjà 8 nouvelles cartes en 7 jours) · coût **0,0466 $** (normal). Budget de décembre :
+  **2,79 $** pour 2,30 $ visés ; encore 13 passages, soit ≈ 3,5 $ : l'arrêt de sécurité (3,50 $) pourrait bloquer le dernier.
+  2 notifications. Images : **1 sur 2** (communiqué ESA/Hubble ; image non vue d'ici).
+- **Accès** : base et site toujours bloqués ; fiches lues dans une sauvegarde fraîche (workflow gratuit « Sauvegarde de la
+  base », run 51750970055) ; textes lus par l'agent dans le repo privé.
+- **Vérification sur les sources (priorité n° 1)** : 2 fiches sur 2 lues sur le texte de l'agent et **2 recoupées**. Les articles de
+  Science et de Nature Astronomy n'ont pas été lus eux-mêmes : la pile est vérifiée sur le communiqué et plusieurs comptes rendus
+  (dont un résumé de l'article d'Ars Technica), la planète sur le résumé de la prépublication et un article spécialisé. Cartes
+  À venir : contenu identique à la sauvegarde du 24/12 ; seule Vega-C, la prochaine, a été revérifiée : 28/12 à 10h44, heure de
+  Paris, 6 satellites, report dû à Ariane 6, confirmés (CNES). **21 corrections** écrites, **21 appliquées sur 21** (run 51751347869).
+- Corrections principales : **pile** : les 96 % viennent d'un estomac **simulé**, pas de l'animal ; l'essai de 30 jours porte sur des
+  **souris**, pas des rats (deux erreurs déjà dans l'article lu) ; elle n'alimente que des implants du tube digestif, ce qui n'était
+  pas dit ; vraies limites ajoutées (zinc proche du maximum sûr, paroi du tube digestif) ; type « annonce » changé en
+  « prototype ». **Planète** : la cause magnétique est déduite de simulations ; le phénomène a été vu en 2022 et 2023, pas en 2020 ;
+  vitesse et perte de matière ajoutées ; titre allégé.
+- Point non tranché : Live Science donne une pile de 5 **millimètres** ; trois autres articles disent 5 **centimètres**, valeur retenue.
+- Fiches (notées telles que publiées) : moyenne **6,75/10** (7 · 6,5), contre 5,88 hier soir ; moyenne glissante sur 6 passages :
+  **6,40** (Exactitude 1,96 · Clarté 1,05 · Questions 1,12 · Chiffres 0,59 · Limites 0,41 · Économie 0,86 ·
+  Titre 0,40). Meilleure : planète (7). Moins bonne : pile (6,5).
+- Défauts : **revue et date absentes** (2 fiches ; récurrent, décision de Maxime attendue) ; **limite creuse** (planète ; récurrent,
+  signalée au relecteur mais gardée) ; erreurs recopiées d'un article de presse (2e passage de suite, voir propositions).
+  Sujets récents tous les deux (17 et 24 décembre) : mieux qu'hier soir. Étoiles cohérentes.
+- **Équilibre** : 1 Sciences, 1 Technologies. Pas de fiche pour : implant cérébral NeuroXess (10 000 heures), implant qui rend le
+  contrôle de la vessie à des animaux (Cambridge), déchets plastiques changés en ingrédients (MIT), tous au plafond de leur famille.
+  En attente d'une page lisible : cousin des dinosaures (Science), groupe de galaxies « The Bazaar » (Webb).
+- Effet des corrections précédentes : bloc coupé annoncé comme absent 0 cas (+) ; étude de plusieurs mois non datée : aucun cas,
+  pas mesurable (=) ; « la source » 0 cas (+) ; nombre de pays 0 cas (+) ; commentaire de lecteur 0 cas (+) ; phrase « durée de
+  vie » 0 cas (+) ; date d'une autre étude 0 cas (+, mesure terminée).
+- Taille des consignes : inchangée (21 023 · 3 364 · 4 472 · 1 215 car.) ; croissance nette 0.
+- Fait : 21 corrections de texte ; **aucune correction du programme** : les défauts récurrents attendent une décision de Maxime, et
+  l'agent reste tel quel avant le test comparatif de ce soir ; propositions à jour.
+
 ## 24/12/2026 · soir (18h20)
 
 - Run 51633314650 (succès, 17 min) · **4 fiches** (3 Sciences : médicament contre le cancer de l'endomètre (Futura Sciences ; The

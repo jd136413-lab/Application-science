@@ -488,3 +488,15 @@ refusé à la tâche ce soir (voir propositions).
 | Commentaire de lecteur ; phrase « Ni durée de vie… » (23/12 soir) | — | 2e passage : 0 cas pour les deux (+) |
 | Date d'une autre étude ignorée (23/12 matin) | — | 3e passage : 0 cas (+) |
 | Référence de revue ScienceDaily (22/12 soir) | — | 4e passage : pas de fiche ScienceDaily ce soir (=, mesure terminée) |
+
+## 25/12/2026 · matin (suivi automatique)
+
+| Défaut visé | Correction | Effet mesuré |
+|---|---|---|
+| Erreurs et passages flous des 2 fiches (pile comestible : 96 % mesurés dans un estomac simulé et non chez l'animal, souris et non rats, implants du tube digestif seulement ; planète : cause déduite de simulations, phénomène vu en 2022 et 2023) | 21 corrections via `corrections_texte.json`, appliquées par `corriger-cartes` (run 51751347869) | appliqué (21/21, aucune introuvable) |
+| Aucune correction du programme ce matin (agent laissé tel quel avant le test comparatif du 25/12 au soir) | — | — |
+| Bloc coupé annoncé comme absent (24/12 soir) | — | 1er passage : 0 cas (+) |
+| Étude de l'année vieille de plusieurs mois (24/12 soir) | — | 1er passage : aucun cas, pas mesurable (=) |
+| Fiche qui parle de « la source » ; nombre de pays de l'équipe (24/12 matin) | — | 2e passage : 0 cas pour les deux (+) |
+| Commentaire de lecteur ; phrase « Ni durée de vie… » (23/12 soir) | — | 3e passage : 0 cas pour les deux (+) |
+| Date d'une autre étude ignorée (23/12 matin) | — | 4e passage : 0 cas (+, mesure terminée) |
