@@ -1,23 +1,27 @@
 #!/bin/bash
-# deposer.sh fichier nom branche : range un fichier sur une branche à part, où chaque langue écrit en même temps que les autres.
+# deposer.sh dossier branche mode : ajoute les traductions du dossier à celles d'une branche à part, où plusieurs machines écrivent
+# en même temps. La branche ne garde qu'une seule version (pas d'historique), pour ne pas grossir à chaque passage.
 set -e
-test -s "$1" || { echo "rien à déposer"; exit 0; }
-cp "$1" /tmp/fichier
+ici=$(cd "$(dirname "$0")" && pwd)
+ls "$1"/*.json > /dev/null 2>&1 || { echo "rien à déposer"; exit 0; }
 git config user.name "github-actions[bot]"
 git config user.email "github-actions[bot]@users.noreply.github.com"
-rm -rf /tmp/depot; git worktree prune
 for i in 1 2 3 4 5 6 7 8 9 10; do
-  if git fetch -q origin "$3"; then
-    git worktree add -q -f --detach /tmp/depot FETCH_HEAD
-  else
-    git worktree add -q -f --detach /tmp/depot HEAD
-    (cd /tmp/depot && git checkout -q --orphan "neuve$i" && git rm -rfq .)
+  rm -rf /tmp/depot; mkdir /tmp/depot; avant=""
+  if git fetch -q origin "+refs/heads/$2:refs/remotes/origin/$2" 2> /dev/null; then
+    avant=$(git rev-parse "refs/remotes/origin/$2")
+    git archive "$avant" | tar x -C /tmp/depot
   fi
-  cp /tmp/fichier "/tmp/depot/$2"
-  if (cd /tmp/depot && git add "$2" && { git diff --cached --quiet && echo "rien de neuf" || { git commit -qm "$2 [skip ci]" && git push -q origin "HEAD:refs/heads/$3"; }; }); then
-    exit 0
-  fi
-  git worktree remove -f /tmp/depot
-  sleep $((RANDOM % 10 + 2))
+  for f in "$1"/*.json; do
+    n=$(basename "$f")
+    if [ "$3" = fiches ]; then python3 "$ici/fusionner.py" "$f" "/tmp/depot/$n" fiches; else python3 "$ici/fusionner.py" "$f" "/tmp/depot/$n"; fi
+  done
+  export GIT_INDEX_FILE=/tmp/index; rm -f "$GIT_INDEX_FILE"
+  git --work-tree=/tmp/depot add -A .
+  arbre=$(git write-tree); unset GIT_INDEX_FILE
+  if [ -n "$avant" ] && [ "$arbre" = "$(git rev-parse "$avant^{tree}")" ]; then echo "rien de neuf"; exit 0; fi
+  neuf=$(git commit-tree "$arbre" -m "Traductions $(date -u +%F\ %H:%M) [skip ci]")
+  if git push -q --force-with-lease="refs/heads/$2:$avant" origin "$neuf:refs/heads/$2"; then exit 0; fi
+  sleep $((RANDOM % 15 + 2))
 done
 exit 1

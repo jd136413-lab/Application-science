@@ -1,17 +1,18 @@
 """Robot des langues (26/12/2026) : traduit à l'avance les fiches, les rendez-vous « À venir » et les questions des jeux dans
 les 18 langues autres que le français et l'anglais, avec un modèle libre (Apache 2.0) qui tourne sur une machine GitHub gratuite.
-Aucune clé, aucun appel payant. Lancé par .github/workflows/langues.yml, une machine par langue.
+Aucune clé, aucun appel payant. Lancé par .github/workflows/langues.yml.
+Chaque lot de textes est lu une seule fois par le modèle, puis traduit dans toutes les langues à la suite : 3 fois plus rapide.
 
-    python traduire.py fiches es fichier.json 60     # complète fichier.json pendant 60 minutes au plus
-    python traduire.py jeux es fichier.json 300      # pareil pour les questions des deux jeux
-    python traduire.py compter fiches es fichier.json   # affiche le nombre de textes à traduire
+    python traduire.py fiches es,hi dossier 60 0/4   # complète dossier/es.json et dossier/hi.json pendant 60 minutes au plus ;
+                                                     # « 0/4 » : cette machine est la première de quatre, qui se partagent les textes
+    python traduire.py jeux es,hi dossier 300 0/1    # pareil pour les questions des deux jeux
+    python traduire.py compter fiches es,hi dossier  # affiche le nombre de textes à traduire
 
 Le fichier : {"textes": {repère du texte français: traduction}, "rates": {repère: essais ratés}}. Le repère est le même que dans l'appli (cleTexte,
 app/lib/traductions_pretes.dart). On part de l'anglais écrit par l'agent, avec le français à côté pour lever les doutes. Une
 traduction douteuse (nombre changé, texte coupé, mauvaise écriture) est refaite, puis laissée de côté : l'appli la traduit alors
 elle-même sur le téléphone.
 """
-import concurrent.futures
 import hashlib
 import json
 import os
@@ -82,7 +83,7 @@ def textes_blocs(blocs):
 
 
 def groupe_fiche(x):
-    en = (x.get("traductions") or {}).get("en") or {}
+    en = x.get("en") or {}
     paires = [(x.get("title"), en.get("title"))]
     bf, bt = textes_blocs(x.get("blocs")), en.get("blocs") or []
     if bf and len(bf) == len(bt):
@@ -99,12 +100,17 @@ def groupe_fiche(x):
 def groupes(sorte):
     """Listes de paires (français, anglais) qui vont ensemble : une fiche, un rendez-vous, une question."""
     if sorte == "fiches":
-        evts = [e for e in lire("upcoming_events", "*") if e.get("statut") in (None, "prevu", "reporte")]
-        bruts = [list(((e.get("traductions") or {}).get("en") or {}).items()) for e in evts]
+        lu = os.environ.get("LECTURE", "")  # la base n'est lue qu'une fois par passage, puis gardée dans ce fichier
+        if lu and os.path.exists(lu):
+            return json.load(open(lu, encoding="utf-8"))
+        evts = [e for e in lire("upcoming_events", "title,statut,en:traductions->en") if e.get("statut") in (None, "prevu", "reporte")]
         # le titre d'abord : il dit de quoi parle le reste
-        bruts = [sorted(g, key=lambda p, t=e.get("title"): p[0] != t) for g, e in zip(bruts, evts)]
-        fiches = [groupe_fiche(x) for x in lire("advances", "title,summary,avant,decouverte,apres,mots,blocs,traductions")]
-        return fiches[:40] + bruts + fiches[40:]
+        bruts = [sorted((e.get("en") or {}).items(), key=lambda p, t=e.get("title"): p[0] != t) for e in evts]
+        fiches = [groupe_fiche(x) for x in lire("advances", "title,summary,avant,decouverte,apres,mots,blocs,en:traductions->en")]
+        r = fiches[:40] + bruts + fiches[40:]
+        if lu:
+            json.dump(r, open(lu, "w", encoding="utf-8"), ensure_ascii=False)
+        return r
     jeux = os.path.join(RACINE, "app/assets/jeux")
     r = []
     for q in json.load(open(f"{jeux}/juste_chiffre.json", encoding="utf-8"))["questions"]:
@@ -128,34 +134,34 @@ def ecrire(chemin, faits, rates):
     json.dump({"textes": dict(faits), "rates": dict(rates)}, open(chemin, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
 
-def a_faire(sorte, faits, rates):
-    """Les groupes, réduits aux textes qui manquent (les questions se traduisent par lots). Raté deux fois : laissé au téléphone."""
-    vus, res = set(faits) | {c for c, n in rates.items() if n >= 2}, []
+def a_faire(sorte, langues, part=(0, 1)):
+    """Lots de textes à traduire ensemble : [(paires, codes des langues où il en manque)]. [langues] : code → (faits, ratés).
+    Un texte raté deux fois est laissé au téléphone. Un lot : 24 textes et 3 000 lettres au plus, sinon le modèle se perd."""
+    faits = {l: set(f) | {c for c, n in r.items() if n >= 2} for l, (f, r) in langues.items()}
+    vus, lots = set(), []
     for g in groupes(sorte):
-        l = []
+        neufs = []
         for fr, en in g:
             fr, en = str(fr or "").strip(), str(en or "").strip()
-            if not fr or not en or cle_texte(fr) in vus:
+            c = cle_texte(fr)
+            if not fr or not en or c in vus or all(c in f for f in faits.values()):
                 continue
-            vus.add(cle_texte(fr))
-            l.append((fr, en))
-        if l:
-            res.append(l)
-    lots = []
-    for g in res:
-        if sorte == "jeux" and lots and len(lots[-1]) + len(g) <= 24:
-            lots[-1] += g
-        else:
-            # une très longue fiche en plusieurs fois, sinon le modèle se perd
-            for i in range(0, len(g), 24):
-                lots.append(list(g[i:i + 24]))
-    return lots
+            vus.add(c)
+            neufs.append((fr, en))
+        # chaque machine prend toujours les mêmes groupes
+        if not neufs or int(cle_texte(str(g[0][0]))[:6], 16) % part[1] != part[0]:
+            continue
+        for paire in ([neufs] if sorte == "jeux" else [[x] for x in neufs]):
+            plein = lots and (len(lots[-1]) + len(paire) > 24 or sum(len(e) for _, e in lots[-1] + paire) > 3000)
+            if not lots or plein or (sorte != "jeux" and paire[0] is neufs[0]):
+                lots.append([])
+            lots[-1] += paire
+    return [(lot, l) for lot in lots if (l := [c for c, f in faits.items() if any(cle_texte(fr) not in f for fr, _ in lot)])]
 
 
 # ------------------------------------------------------------------ le modèle
 
 PORT = 8099
-VOIES = int(os.environ.get("VOIES", "1"))  # lots traduits en même temps
 
 
 def appel(chemin, corps=None, attente=1500):
@@ -172,9 +178,9 @@ def pret():
 
 
 def demarrer(modele, llama):
-    if pret():  # déjà lancé pour la langue d'avant
+    if pret():  # déjà lancé
         return
-    subprocess.Popen([llama, "-m", modele, "-t", str(os.cpu_count() or 4), "-c", str(6144 * VOIES), "-np", str(VOIES), "--port", str(PORT), "--jinja", "--reasoning-budget", "0"],
+    subprocess.Popen([llama, "-m", modele, "-t", str(os.cpu_count() or 4), "-c", "8192", "-np", "1", "--swa-full", "--cache-ram", "0", "--port", str(PORT), "--jinja", "--reasoning-budget", "0", *os.environ.get("REGLAGES", "").split()],
                      stdout=open("srv.log", "w"), stderr=subprocess.STDOUT, start_new_session=True)
     for _ in range(600):
         if pret():
@@ -183,27 +189,34 @@ def demarrer(modele, llama):
     raise SystemExit("le modèle ne démarre pas")
 
 
-CONSIGNE = """You translate a popular-science app into {nom}. {propre}
-Below is a JSON array of texts that belong together (a news item: title, summary, key figures and what they measure, questions, answers, glossary; or quiz questions with their possible answers). "en" is the text to translate, "fr" is the French original, to understand it exactly.
+# La langue vient en dernier : tout ce qui précède n'est lu qu'une fois pour les 18 langues.
+CONSIGNE = """You translate a popular-science app. Below is a JSON array of texts that belong together (a news item: title, summary, key figures and what they measure, questions, answers, glossary; or quiz questions with their possible answers). "en" is the text to translate, "fr" is the French original, to understand it exactly.
 Rules:
-- Write as a native {nom} science journalist would: natural, simple, correct sentences, the usual scientific terms. Never word for word.
+- Write as a native science journalist of the target language would: natural, simple, correct sentences, the usual scientific terms. Never word for word.
 - Keep every fact, name, number and date. Never add, explain or drop anything. Keep acronyms and product names.
-- Write numbers, units and dates the {nom} way.
+- Write numbers, units and dates the way the target language does.
 - Titles and short labels stay short, without a final period if the English has none.
-Answer only with a JSON array of exactly {n} strings, the translations of the "en" texts in the same order.
 
-{textes}"""
+{textes}
+
+Answer only with a JSON array of exactly {n} strings, the translations of the {n} "en" texts, in the same order.
+Target language: {nom}. {propre}"""
+
+mesures = {"lus": 0, "lecture": 0.0, "ecrits": 0, "ecriture": 0.0}
 
 
 def traduire(lot, code, chaleur=0.0):
     nom, propre, _ = LANGUES[code]
     n = len(lot)
-    textes = json.dumps([{"en": en, "fr": fr} for fr, en in lot], ensure_ascii=False, indent=0)
+    textes = json.dumps([{"en": en, "fr": fr} for fr, en in lot], ensure_ascii=False)
     schema = {"type": "array", "items": {"type": "string"}, "minItems": n, "maxItems": n}
     j = appel("/v1/chat/completions", {
-        "temperature": chaleur, "max_tokens": 5000, "chat_template_kwargs": {"enable_thinking": False},
+        "temperature": chaleur, "max_tokens": 4000, "cache_prompt": True, "chat_template_kwargs": {"enable_thinking": False},
         "response_format": {"type": "json_schema", "json_schema": {"name": "t", "schema": schema}},
         "messages": [{"role": "user", "content": CONSIGNE.format(nom=nom, propre=propre, n=n, textes=textes)}]})
+    t = j.get("timings") or {}
+    for c, a, b in (("lus", "prompt_n", 1), ("lecture", "prompt_ms", 1000), ("ecrits", "predicted_n", 1), ("ecriture", "predicted_ms", 1000)):
+        mesures[c] += t.get(a, 0) / b
     try:
         r = json.loads(j["choices"][0]["message"]["content"])
     except ValueError:
@@ -262,25 +275,26 @@ def separateurs(fr, en, t, code):
 
 
 def main():
-    if sys.argv[1] == "compter":
-        _, _, sorte, code, chemin = sys.argv
-    else:
-        _, sorte, code, chemin, minutes = sys.argv
-    faits, rates = ouvrir(chemin)
-    lots = a_faire(sorte, faits, rates)
-    if sys.argv[1] == "compter":
-        print(sum(len(l) for l in lots))
+    compter = sys.argv[1] == "compter"
+    sorte, codes, dossier = sys.argv[2:5] if compter else sys.argv[1:4]
+    codes = codes.split(",")
+    langues = {c: ouvrir(f"{dossier}/{c}.json") for c in codes}
+    part = (0, 1) if compter else tuple(int(x) for x in sys.argv[5].split("/"))
+    lots = a_faire(sorte, langues, part)
+    if compter:
+        print(sum(len(lot) * len(l) for lot, l in lots))
         return
-    total = sum(len(l) for l in lots)
-    print(f"{code} : {len(faits)} textes déjà traduits, {total} à faire en {len(lots)} lots", flush=True)
+    print(f"{len(lots)} lots à faire sur cette machine", flush=True)
     if not lots:
         return
     demarrer(os.environ.get("MODELE", "m.gguf"), os.environ.get("LLAMA", "./llama/llama-server"))
-    fin, debut, neufs, refus = time.time() + float(minutes) * 60, time.time(), 0, []
+    debut = time.time()
+    fin, neufs, refus = debut + float(sys.argv[4]) * 60, 0, []
 
-    def garder(paires, traductions):
-        reste = []
-        for (fr, en), t in zip(paires, traductions or [""] * len(paires)):
+    def essayer(paires, code, chaleur):
+        """Traduit, garde ce qui passe les contrôles, rend le reste."""
+        faits, reste = langues[code][0], []
+        for (fr, en), t in zip(paires, traduire(paires, code, chaleur) or [""] * len(paires)):
             t = separateurs(fr, en, t, code)
             p = douteux(fr, en, t, code)
             if p:
@@ -289,35 +303,32 @@ def main():
                 faits[cle_texte(fr)] = t
         return reste
 
-    def un_lot(lot):
-        if time.time() > fin:
-            return None
-        try:
-            reste = garder(lot, traduire(lot, code))
-            if reste:
-                reste = garder([(f, e) for f, e, _, _ in reste], traduire([(f, e) for f, e, _, _ in reste], code, 0.4))
-            return lot, reste
-        except Exception as e:  # une réponse perdue ne fait pas perdre le reste
-            print("souci :", repr(e)[:200], flush=True)
-            return None
-
-    with concurrent.futures.ThreadPoolExecutor(VOIES) as voies:
-        for i, r in enumerate(voies.map(un_lot, lots)):
-            if r is None:
+    for i, (lot, codes_lot) in enumerate(lots):
+        for code in codes_lot:
+            if time.time() > fin:
+                break
+            faits, rates = langues[code]
+            manque = [x for x in lot if cle_texte(x[0]) not in faits and rates.get(cle_texte(x[0]), 0) < 2]
+            try:
+                reste = essayer(manque, code, 0.0)
+                if reste:
+                    reste = essayer([(f, e) for f, e, _, _ in reste], code, 0.4)
+            except Exception as e:  # une réponse perdue ne fait pas perdre le reste
+                print("souci :", code, repr(e)[:200], flush=True)
                 continue
-            neufs += len(r[0]) - len(r[1])
-            refus += r[1]
-            for fr, _, _, _ in r[1]:
+            neufs += len(manque) - len(reste)
+            refus += [(code, *r) for r in reste]
+            for fr, _, _, _ in reste:
                 rates[cle_texte(fr)] = rates.get(cle_texte(fr), 0) + 1
-            ecrire(chemin, faits, rates)
-            if i % 10 == 0:
-                print(f"lot {i + 1}/{len(lots)}, {neufs} textes, {round(time.time() - debut)} s", flush=True)
-    print(f"{code} : {neufs} textes de plus, {len(refus)} laissés au téléphone")
-    for fr, en, p, t in refus[:25]:
-        print("  -", p, "|", en[:80], "→", t[:80])
-    if sorte == "fiches":  # les textes qui n'existent plus partent du fichier
-        utiles = {cle_texte(str(f)) for g in groupes(sorte) for f, _ in g if f}
-        ecrire(chemin, {k: v for k, v in faits.items() if k in utiles}, {k: n for k, n in rates.items() if k in utiles})
+            ecrire(f"{dossier}/{code}.json", faits, rates)
+        m = mesures
+        print(f"lot {i + 1}/{len(lots)}, {neufs} textes, {round(time.time() - debut)} s ; lus {m['lus']} à {m['lus'] / (m['lecture'] or 1):.1f}/s, "
+              f"écrits {m['ecrits']} à {m['ecrits'] / (m['ecriture'] or 1):.1f}/s", flush=True)
+        if time.time() > fin:
+            break
+    print(f"{neufs} textes de plus, {len(refus)} à refaire ou laissés au téléphone")
+    for code, fr, en, p, t in refus[:40]:
+        print("  -", code, p, "|", en[:80], "→", t[:80])
 
 
 if __name__ == "__main__":

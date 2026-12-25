@@ -14,20 +14,29 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { nom: arm-q4-1, os: ubuntu-24.04-arm, voies: 1, f: gemma-4-26B-A4B-it-UD-IQ4_NL.gguf }
-          - { nom: arm-q4-2, os: ubuntu-24.04-arm, voies: 2, f: gemma-4-26B-A4B-it-UD-IQ4_NL.gguf }
-          - { nom: arm-q4-4, os: ubuntu-24.04-arm, voies: 4, f: gemma-4-26B-A4B-it-UD-IQ4_NL.gguf }
-          - { nom: x64-q4-2, os: ubuntu-latest, voies: 2, f: gemma-4-26B-A4B-it-UD-IQ4_NL.gguf }
-          - { nom: arm-q3-2, os: ubuntu-24.04-arm, voies: 2, f: gemma-4-26B-A4B-it-UD-IQ3_S.gguf }
+          - { nom: arm, os: ubuntu-24.04-arm, r: "" }
+          - { nom: arm-nommap, os: ubuntu-24.04-arm, r: "--no-mmap" }
+          - { nom: x64, os: ubuntu-latest, r: "" }
+          - { nom: x64-norepack, os: ubuntu-latest, r: "--no-repack" }
     steps:
       - uses: actions/checkout@v5
       - name: Moteur et modèle
-        env: { FICHIER: "${{ matrix.f }}" }
         run: bash agent/langues/installer.sh
       - name: Traduire
-        env: { VOIES: "${{ matrix.voies }}" }
+        env: { REGLAGES: "${{ matrix.r }}" }
         run: |
-          python3 agent/langues/traduire.py jeux tr l.json 8 2>&1 | tee v-${{ matrix.nom }}.txt || true
-          free -m; grep -iE "repack|error|fail" srv.log | tail -5 || true; tail -3 srv.log
-          mkdir -p /tmp/k; cp v-*.txt /tmp/k/; cp l.json /tmp/k/v-${{ matrix.nom }}.json || true
-          for f in /tmp/k/*; do bash agent/langues/deposer.sh $f $(basename $f) essai-langues; done
+          mkdir t; python3 agent/langues/traduire.py jeux tr,hi,ur,ko,ar,es t 6 0/1 2>&1 | tee v-${{ matrix.nom }}.txt || true
+          lscpu | grep -E "Model name|Flags" | grep -oE "Model name.*|avx512[a-z_]*|avx2|sve2?|i8mm" | tr '\n' ' ' >> v-${{ matrix.nom }}.txt
+          free -m >> v-${{ matrix.nom }}.txt; tail -5 srv.log
+          python3 -c "
+          import json,glob
+          json.dump({f[2:4]:json.load(open(f))['textes'] for f in glob.glob('t/*.json')},open('w-${{ matrix.nom }}.json','w'),ensure_ascii=False)"
+      - name: Déposer
+        run: |
+          mkdir /tmp/d && cp v-* w-* /tmp/d/
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin essai-langues && git checkout -q -f -B e FETCH_HEAD
+            cp /tmp/d/* . && git add v-* w-* && git commit -qm "Essai ${{ matrix.nom }} [skip ci]" && git push -q origin e:essai-langues && exit 0
+            sleep $((RANDOM % 8 + 2))
+          done

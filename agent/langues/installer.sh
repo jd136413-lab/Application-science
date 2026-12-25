@@ -4,7 +4,7 @@
 set -e
 VERSION=b13714
 FICHIER="${FICHIER:-gemma-4-26B-A4B-it-UD-IQ4_NL.gguf}"
-EMPREINTE="${EMPREINTE-}"
+EMPREINTE="${EMPREINTE-eeb867f279ea5a3d52a0dc15fe8ada677b3328a328530957f3f9a5da93cb10b8}"
 arch=$([ "$(uname -m)" = aarch64 ] && echo arm64 || echo x64)
 mkdir -p llama l
 curl -sfL --retry 5 -o l.bin "https://github.com/ggml-org/llama.cpp/releases/download/$VERSION/llama-$VERSION-bin-ubuntu-$arch.tar.gz"
