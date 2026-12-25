@@ -8,10 +8,9 @@
 
 import 'dart:math';
 
-import 'package:intl/intl.dart';
-
 import '../etat.dart';
 import '../langues.dart';
+import '../nombres.dart';
 import 'elements.dart';
 import 'raretes.dart';
 
@@ -97,27 +96,25 @@ const double totalTerresRares = 390000;
 String _nb(double v) {
   // deux chiffres significatifs : 3 300, 240 000, 1,5, 0,28
   final num arrondi = v >= 100 ? double.parse(v.toStringAsPrecision(2)).round() : double.parse(v.toStringAsPrecision(2));
-  return NumberFormat.decimalPattern(etat.langue).format(arrondi);
+  return nombreEcrit(arrondi, etat.langue, decimales: 9);
 }
 
 /// Quantité lisible : « ≈ 3 300 t », « ≈ 23 millions de t », « ≈ 1,5 milliard de t », « ≈ 500 kg », « ≈ 0,28 g ».
 String texteTonnes(double t) {
-  if (t >= 2e9) return '≈ ${trv('{v} milliards de t', {'v': _nb(t / 1e9)})}';
-  if (t >= 1e9) return '≈ ${trv('{v} milliard de t', {'v': _nb(t / 1e9)})}';
-  if (t >= 1e6) return '≈ ${trv('{v} millions de t', {'v': _nb(t / 1e6)})}';
-  if (t >= 1) return '≈ ${_nb(t)} t';
-  if (t >= 0.001) return '≈ ${_nb(t * 1000)} kg';
-  return '≈ ${_nb(t * 1e6)} g';
+  final langue = etat.langue;
+  final (n, mot) = grandEnMots(t, langue, ecrire: (x, _) => _nb(x));
+  if (mot.isNotEmpty) return '≈ ${trv('{n} t', {'n': '${collerMot(n, mot, langue)} ${liaison('t', langue)}'.trimRight()})}';
+  if (t >= 1) return '≈ ${trv('{n} t', {'n': _nb(t)})}';
+  if (t >= 0.001) return '≈ ${trv('{n} kg', {'n': _nb(t * 1000)})}';
+  return '≈ ${trv('{n} g', {'n': _nb(t * 1e6)})}';
 }
 
 /// Côté du cube : « 5,6 m », « 77 m », « 2,6 mm ».
 String texteCote(Production p) {
   final m = pow(p.tonnes / p.densite, 1 / 3).toDouble();
-  final f = NumberFormat.decimalPattern(etat.langue);
-  if (m >= 10) return '${f.format(m.round())} m';
-  if (m >= 1) return '${f.format(double.parse(m.toStringAsFixed(1)))} m';
-  if (m >= 0.01) return '${f.format(double.parse((m * 100).toStringAsPrecision(2)))} cm';
-  return '${f.format(double.parse((m * 1000).toStringAsPrecision(2)))} mm';
+  if (m >= 1) return trv('{n} m', {'n': nombreEcrit(m, etat.langue, decimales: m >= 10 ? 0 : 1)});
+  if (m >= 0.01) return trv('{n} cm', {'n': _nb(m * 100)});
+  return trv('{n} mm', {'n': _nb(m * 1000)});
 }
 
 /// Ce que la carte affiche : la valeur en gros, une phrase dessous, et si un cube peut être dessiné.

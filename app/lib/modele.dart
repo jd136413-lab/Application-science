@@ -1,7 +1,7 @@
 // Une avancée telle qu'elle est enregistrée dans la base Supabase (table advances).
 
-import 'package:intl/intl.dart';
 
+import 'dates.dart';
 import 'etat.dart';
 import 'langues.dart';
 
@@ -224,10 +224,10 @@ class MotAConnaitre {
 // Dates écrites dans la langue de l'app (format propre à chaque langue).
 
 /// « 18 oct. »
-String dateCourte(DateTime d) => DateFormat.MMMd(etat.langue).format(d);
+String dateCourte(DateTime d) => dateJourMois(d, court: true);
 
 /// « 18 octobre 2026 »
-String dateLongue(DateTime d) => DateFormat.yMMMMd(etat.langue).format(d);
+String dateLongue(DateTime d) => dateComplete(d);
 
 /// « Octobre » (et l'année si ce n'est pas l'année en cours) : en-têtes de mois.
 /// Titre de jour dans « Cette semaine » : (« Aujourd’hui » | « Hier » | « Mardi », « 21 octobre »).
@@ -236,15 +236,14 @@ String dateLongue(DateTime d) => DateFormat.yMMMMd(etat.langue).format(d);
   final maintenant = DateTime.now();
   final jour = DateTime(l.year, l.month, l.day);
   final ecart = DateTime(maintenant.year, maintenant.month, maintenant.day).difference(jour).inDays;
-  final date = DateFormat('d MMMM', etat.langue).format(l);
+  final date = dateJourMois(l);
   if (ecart <= 0) return (tr('Aujourd’hui'), date);
   if (ecart == 1) return (tr('Hier'), date);
-  final nom = DateFormat('EEEE', etat.langue).format(l);
+  final nom = jourSemaine(l);
   return (nom.isEmpty ? nom : nom[0].toUpperCase() + nom.substring(1), date);
 }
 
 String enTeteMois(DateTime d) {
-  final format = d.year == DateTime.now().year ? DateFormat('LLLL', etat.langue) : DateFormat('LLLL y', etat.langue);
-  final texte = format.format(d);
+  final texte = d.year == DateTime.now().year ? moisSeul(d) : moisAnnee(d);
   return texte.isEmpty ? texte : texte[0].toUpperCase() + texte.substring(1);
 }

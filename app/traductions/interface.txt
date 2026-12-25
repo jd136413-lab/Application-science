@@ -7155,8 +7155,8 @@ de Bis Ende {mois}
 it Entro fine {mois}
 nl Uiterlijk eind {mois}
 pl Do końca {mois}
-ru До конца: {mois}
-uk До кінця: {mois}
+ru До конца {mois}
+uk До кінця {mois}
 tr {mois} sonuna kadar
 ar قبل نهاية {mois}
 hi {mois} के अंत तक

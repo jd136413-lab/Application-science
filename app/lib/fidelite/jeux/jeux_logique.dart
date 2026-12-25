@@ -22,6 +22,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../nombres.dart';
 import '../heure_sure.dart';
 import '../journal.dart';
 
@@ -492,73 +493,24 @@ int pointsPour(QuestionChiffre q, double proposition) {
 
 // ------------------------------------------------------------------ écrire les nombres
 
-// Séparateur des milliers en français : espace insécable (l'espace fine U+202F n'existe pas
-// dans toutes les polices : elle s'affichait sans largeur).
-const _espaceFine = '\u00A0';
-
-/// Écrit un nombre « à la française » ou « à l'anglaise », avec au plus [decimales] décimales
+/// Un nombre écrit comme dans la langue, avec au plus [decimales] décimales
 /// (les zéros inutiles sont retirés) : 384 400 · 13,8 · 0,05 / 384,400 · 13.8.
-String ecrireNombre(double v, String langue, {int decimales = 0}) {
-  final fr = langue == 'fr';
-  final neg = v < 0;
-  v = v.abs();
-  var texte = v.toStringAsFixed(decimales.clamp(0, 9));
-  if (texte.contains('.')) texte = texte.replaceFirst(RegExp(r'\.?0+$'), '');
-  final parties = texte.split('.');
-  final entier = parties[0];
-  final b = StringBuffer();
-  for (var i = 0; i < entier.length; i++) {
-    if (i > 0 && (entier.length - i) % 3 == 0) b.write(fr ? _espaceFine : ',');
-    b.write(entier[i]);
-  }
-  if (parties.length > 1) b.write('${fr ? ',' : '.'}${parties[1]}');
-  return '${neg ? '-' : ''}$b';
-}
+String ecrireNombre(double v, String langue, {int decimales = 0}) => nombreEcrit(v, langue, decimales: decimales);
 
 /// Les grands nombres en mots : 1,2 million · 16 milliards · 37 000 milliards (fr) ;
-/// 1.2 million · 16 billion · 37 trillion (en). Renvoie (nombre, mot) ; mot vide sous le million.
+/// 1.2 million · 16 billion · 37 trillion (en) ; 120万 (ja). Renvoie (nombre, mot) ; mot vide sous le million.
 (String, String) ecrireGrand(double v, String langue, {int decimales = 0}) {
-  final fr = langue == 'fr';
   final a = v.abs();
-  String court(double x) => ecrireNombre(x, langue, decimales: x < 10 ? 2 : (x < 100 ? 1 : 0));
   if (a < 1e6) {
     return (ecrireNombre(v, langue, decimales: a < 1 ? math.max(math.max(decimales, 2), decimalesUtiles(a)) : decimales), '');
   }
-  if (a < 1e9) {
-    final x = v / 1e6;
-    return (court(x), fr ? (x.abs() >= 2 ? 'millions' : 'million') : 'million');
-  }
-  if (a < 1e12) {
-    final x = v / 1e9;
-    return (court(x), fr ? (x.abs() >= 2 ? 'milliards' : 'milliard') : 'billion');
-  }
-  if (fr) {
-    if (a < 1e15) return (ecrireNombre(v / 1e9, langue), 'milliards');
-    if (a < 1e18) {
-      final x = v / 1e15;
-      return (court(x), x.abs() >= 2 ? 'millions de milliards' : 'million de milliards');
-    }
-    final x = v / 1e18;
-    return (x.abs() < 1000 ? court(x) : ecrireNombre(x, langue), x.abs() >= 2 ? 'milliards de milliards' : 'milliard de milliards');
-  }
-  if (a < 1e15) return (court(v / 1e12), 'trillion');
-  if (a < 1e18) return (court(v / 1e15), 'quadrillion');
-  final x = v / 1e18;
-  return (x.abs() < 1000 ? court(x) : ecrireNombre(x, langue), 'quintillion');
+  return grandEnMots(v, langue);
 }
 
 /// Nombre complet avec son unité : « 384 400 km », « 1,2 million de km », « 71 % », « 16 billion transistors ».
 String ecrireAvecUnite(double v, String unite, String langue, {int decimales = 0}) {
   final (n, mot) = ecrireGrand(v, langue, decimales: decimales);
-  final fr = langue == 'fr';
-  if (unite.isEmpty) return mot.isEmpty ? n : '$n $mot';
-  if (unite == '%') return fr ? '$n\u00A0%' : (mot.isEmpty ? '$n%' : '$n $mot %');
-  if (mot.isEmpty) return '$n\u00A0$unite';
-  if (fr && RegExp(r'^[A-Za-zÀ-ÿ]').hasMatch(unite)) {
-    final voyelle = RegExp(r'^[aeiouyàâéèêëîïôöûüAEIOUYÉÈ]').hasMatch(unite);
-    return '$n $mot ${voyelle ? 'd’' : 'de '}$unite';
-  }
-  return '$n $mot $unite';
+  return avecUnite(n, mot, unite, langue);
 }
 
 // ------------------------------------------------------------------ les résultats (sur le téléphone)

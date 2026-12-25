@@ -1,12 +1,21 @@
 """Transforme traductions/interface.txt en lib/textes_traduits.dart.
 
-Vérifie au passage que chaque texte a bien ses 19 traductions et que les {n}
-sont conservés. Lancé par Claude (ou dans un Codespace) :
+Vérifie au passage que chaque texte a bien ses 19 traductions et que les {n}, {v}…
+sont conservés.
+
+Pluriels : les formes d'une traduction sont séparées par « || » (26/12/2026) :
+- 2 formes, « un || plusieurs » : la plupart des langues (es {n} carta || {n} cartas) ;
+- 3 formes, « 1 || 2 à 4 || 5 et plus » : pl, ru, uk (ru {n} карточка || {n} карточки || {n} карточек) ;
+- 4 formes, « 1 || 2 || 3 à 10 || 11 et plus » : ar (les deux premières peuvent s'écrire sans {n}).
+Sans « || », la même phrase sert pour tous les nombres. Le choix se fait dans lib/nombres.dart.
+ Lancé par Claude (ou dans un Codespace) :
     python3 app/traductions/generer.py
 """
+import re
 from pathlib import Path
 
 LANGUES = "en es pt de it nl pl ru uk tr ar hi bn ur zh ja ko id vi".split()
+FORMES = {"pl": 3, "ru": 3, "uk": 3, "ar": 4}  # nombre de formes du pluriel (2 ailleurs)
 ICI = Path(__file__).resolve().parent
 SOURCE = ICI / "interface.txt"
 CIBLE = ICI.parent / "lib" / "textes_traduits.dart"
@@ -22,10 +31,15 @@ def lire():
         manque = [c for c in LANGUES if c not in tr]
         if manque:
             raise SystemExit(f"« {cle} » : traductions manquantes {manque}")
-        if "{n}" in cle:
-            sans = [c for c, t in tr.items() if "{n}" not in t]
-            if sans:
-                raise SystemExit(f"« {cle} » : {{n}} oublié en {sans}")
+        voulues = set(re.findall(r"\{\w+\}", cle))
+        for c, t in tr.items():
+            formes = t.split(" || ")
+            if len(formes) not in (1, FORMES.get(c, 2)):
+                raise SystemExit(f"« {cle} » : {len(formes)} formes en {c}, il en faut {FORMES.get(c, 2)}")
+            for i, f in enumerate(formes):
+                manque = voulues ^ set(re.findall(r"\{\w+\}", f))
+                if manque and not (c == "ar" and len(formes) == 4 and i < 2 and len(manque) == 1):
+                    raise SystemExit(f"« {cle} » : {', '.join(sorted(manque))} oublié ou en trop en {c}")
     return blocs
 
 

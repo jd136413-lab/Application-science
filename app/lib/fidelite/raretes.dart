@@ -12,10 +12,10 @@
 //   Artificiel  fabriqués seulement en laboratoire (Z 95 à 118)      24
 
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
 import '../etat.dart';
 import '../langues.dart';
+import '../nombres.dart';
 import 'elements.dart';
 
 enum Rarete { commun, peuCommun, rare, tresRare, fugace, artificiel }
@@ -293,11 +293,11 @@ String texteQuantite(ElementChimique e) {
   if (r == Rarete.fugace || g == null || g <= 0) return tr('Presque rien');
   String nb(double v) {
     final deux = v >= 10 ? v.roundToDouble() : double.parse(v.toStringAsPrecision(2));
-    return NumberFormat.decimalPattern(etat.langue).format(deux);
+    return nombreEcrit(deux, etat.langue, decimales: 6);
   }
 
-  if (g >= 1000) return '${nb(g / 1000)} kg';
-  if (g >= 1) return '${nb(g)} g';
-  if (g >= 0.001) return '${nb(g * 1000)} mg';
-  return '${nb(g * 1e6)} µg';
+  if (g >= 1000) return trv('{n} kg', {'n': nb(g / 1000)});
+  if (g >= 1) return trv('{n} g', {'n': nb(g)});
+  if (g >= 0.001) return trv('{n} mg', {'n': nb(g * 1000)});
+  return trv('{n} µg', {'n': nb(g * 1e6)});
 }

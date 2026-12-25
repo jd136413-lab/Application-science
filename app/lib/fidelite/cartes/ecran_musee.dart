@@ -8,9 +8,9 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:intl/intl.dart' show DateFormat;
 
 import '../../etat.dart';
+import '../../dates.dart';
 import '../../langues.dart';
 import '../../reglages.dart';
 import '../../widgets.dart';
@@ -879,7 +879,7 @@ class _FeuilleCarte extends StatelessWidget {
               const SizedBox(height: 12),
               info(nomRarete(c.rarete), '+${gainMusee[c.rarete]} ${tr('par jour')}'),
               if (bonus) info(tr('Bonus de la salle'), '+20 %'),
-              if (depuis != null) info(tr('Exposée depuis le'), DateFormat('d MMMM', etat.langue).format(depuis)),
+              if (depuis != null) info(tr('Exposée depuis le'), dateJourMois(depuis)),
               info(tr('Poussière déjà rapportée'), nombre(x.rapporte.floor())),
             ]),
           ),

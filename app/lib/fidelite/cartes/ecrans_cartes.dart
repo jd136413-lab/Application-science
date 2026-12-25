@@ -1366,7 +1366,7 @@ class EcranProbabilites extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = palette(context);
-    final format = NumberFormat.percentPattern(_langue)
+    final format = NumberFormat.percentPattern(_langue == 'bn' ? 'en_IN' : _langue)
       ..minimumFractionDigits = 0
       ..maximumSignificantDigits = 2;
     return Scaffold(

@@ -1026,7 +1026,7 @@ class _Jeu extends StatelessWidget {
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(
-                  avec ? (s.serie == 1 ? tr('1 jour d’affilée') : '${s.serie} ${tr('jours d’affilée')}') : tr('Joue aujourd’hui pour lancer ta série'),
+                  avec ? (s.serie == 1 ? tr('1 jour d’affilée') : '${s.serie} ${tr('jours d’affilée', n: s.serie)}') : tr('Joue aujourd’hui pour lancer ta série'),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: _st(avec ? 19 : 14, st.texte, gras: true)),

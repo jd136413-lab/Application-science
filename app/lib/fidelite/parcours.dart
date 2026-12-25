@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../etat.dart';
+import '../dates.dart';
 import '../langues.dart';
 import '../navigation.dart';
 import '../reglages.dart';
@@ -111,7 +112,7 @@ class _EcranParcoursState extends State<EcranParcours> {
                     style: police(policeTitres, taille: 46, graisse: FontWeight.w800, couleur: s.serie > 0 ? encreOrange : p.texte, hauteur: 1)),
                 const SizedBox(width: 8),
                 Flexible(
-                  child: Text(s.serie == 1 ? tr('jour d’affilée') : tr('jours d’affilée'),
+                  child: Text(s.serie == 1 ? tr('jour d’affilée') : tr('jours d’affilée', n: s.serie),
                       style: police(policeTexte, taille: 15, graisse: FontWeight.w700, couleur: p.texte)),
                 ),
               ]),
@@ -184,7 +185,7 @@ class _EcranParcoursState extends State<EcranParcours> {
           })();
     final peutReculer = _mois.isAfter(premierMois);
     final peutAvancer = _mois.isBefore(DateTime(auj.year, auj.month));
-    final titre = DateFormat('LLLL y', etat.langue).format(_mois);
+    final titre = moisAnnee(_mois);
     final joursDuMois = DateTime(_mois.year, _mois.month + 1, 0).day;
     final decalage = (DateTime(_mois.year, _mois.month, 1).weekday - 1) % 7; // lundi en premier
     // Initiales des jours de la semaine dans la langue de l'appli (lundi 7/12/2026 → dimanche).

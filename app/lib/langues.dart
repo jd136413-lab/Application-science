@@ -9,6 +9,7 @@
 import 'package:flutter/widgets.dart';
 
 import 'etat.dart';
+import 'nombres.dart';
 import 'textes_traduits.dart';
 
 /// Code de langue → nom de la langue écrit dans cette langue.
@@ -45,11 +46,23 @@ String langueDuTelephone() {
 }
 
 /// Traduit un texte de l'interface (écrit en français dans le code).
-/// {n} est remplacé par [n]. Si une traduction manque : le texte français.
-String tr(String francais, {int? n}) {
-  final langue = etat.langue;
-  final texte = langue == 'fr' ? francais : (textesTraduits[langue]?[francais] ?? francais);
+/// {n} est remplacé par [n], et la bonne forme du pluriel est choisie. Si une traduction manque : le texte français.
+String tr(String francais, {int? n}) => trPour(etat.langue, francais, n: n);
+
+/// Comme tr, dans une langue donnée (notifications reçues appli fermée).
+String trPour(String langue, String francais, {int? n}) {
+  final texte = choisirForme(_traduction(francais, langue), n, langue);
   return n == null ? texte : texte.replaceAll('{n}', '$n');
+}
+
+/// Textes demandés sans traduction (vérifié par les tests : il ne doit y en avoir aucun).
+final Set<String> textesSansTraduction = {};
+
+String _traduction(String francais, String langue) {
+  if (langue == 'fr') return francais;
+  final t = textesTraduits[langue]?[francais];
+  if (t == null) textesSansTraduction.add(francais);
+  return t ?? francais;
 }
 
 /// « Épique ! » avec la ponctuation de la langue : espace avant le point en français seulement, « ¡…! » en espagnol.
@@ -61,8 +74,16 @@ String exclame(String texte) => switch (etat.langue) {
     };
 
 /// Comme tr, avec des valeurs nommées : trv('Du {debut} au {fin}', {'debut': …, 'fin': …}).
+/// Le pluriel suit la première valeur qui est un nombre.
 String trv(String francais, Map<String, String> valeurs) {
-  var t = tr(francais);
+  var t = _traduction(francais, etat.langue);
+  if (t.contains(' || ')) {
+    num? n;
+    for (final m in RegExp(r'\{(\w+)\}').allMatches(francais)) {
+      n ??= nombreLu(valeurs[m[1]] ?? '');
+    }
+    t = choisirForme(t, n, etat.langue);
+  }
   valeurs.forEach((k, v) => t = t.replaceAll('{$k}', v));
   return t;
 }

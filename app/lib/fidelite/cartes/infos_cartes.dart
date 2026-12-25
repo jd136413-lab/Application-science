@@ -12,16 +12,16 @@
 // Les infos famille, pays, lieu de naissance, taille, distance, population et prix viennent du robot gratuit des
 // cartes (étape « infos », .github/scripts/cartes_enrichir.py, branche cartes/enrichir).
 
-import 'package:intl/intl.dart';
 
 import '../../etat.dart';
 import '../../langues.dart';
+import '../../nombres.dart';
 import '../elements.dart';
 import '../raretes.dart' show texteAnneeDecouverte, rareteDe, Rarete;
 import 'collection.dart';
 
 String get _langue => etat.langue;
-String _nb(num n) => NumberFormat.decimalPattern(_langue).format(n);
+String _nb(num n) => nombreEcrit(n, _langue);
 String _an(int a) => a < 0 ? trv('{a} av. J.-C.', {'a': _nb(-a)}) : '$a';
 
 /// Une ligne de la fiche : titre, valeur ; [elements] = numéros atomiques à toucher (ligne « Fait de »).
@@ -178,37 +178,38 @@ String _ilYaTexte(String modele, int annee) {
 }
 
 /// Grand nombre lisible : 3 500 ; 2,1 millions ; 4 milliards.
-String grandNombre(num n) {
-  String un(double v) => NumberFormat.decimalPattern(_langue).format(v >= 100 ? v.roundToDouble() : double.parse(v.toStringAsPrecision(2)));
-  if (n >= 1e9) return trv('{n} milliards', {'n': un(n / 1e9)});
-  if (n >= 1e6) return trv('{n} millions', {'n': un(n / 1e6)});
-  return _nb(n.round());
+/// [suite] : ce que l'on compte, écrit juste après (« 2,1 millions de km »).
+String grandNombre(num n, {String suite = ''}) {
+  final (nombre, mot) = grandEnMots(n.toDouble(), _langue, ecrire: (x, _) => _deux(x));
+  if (mot.isEmpty) return _nb(n.round());
+  return '${collerMot(nombre, mot, _langue)}${suite.isEmpty ? '' : ' ${liaison(suite, _langue)}'.trimRight()}';
+}
+
+/// « {n} km » avec un nombre de n'importe quelle taille : 384 400 km ; 2,1 millions de km.
+String _compte(String modele, num n) {
+  final suite = modele.replaceFirst('{n}', '').trim();
+  return trv(modele, {'n': grandNombre(n, suite: suite)}).replaceAll('d’ ', 'd’');
 }
 
 String _taille(num km) {
   final String v;
-  if (km >= 1e6) {
-    v = trv('{n} millions de km de diamètre', {'n': _deux(km / 1e6)});
-  } else if (km >= 1) {
-    v = trv('{n} km de diamètre', {'n': _nb(km.round())});
+  if (km >= 1) {
+    v = _compte('{n} km de diamètre', km);
   } else {
     v = trv('{n} m de diamètre', {'n': _nb((km * 1000).round())});
   }
-  if (km >= 25000) return '$v (${trv('{n} fois la Terre', {'n': grandNombre(km / 12742)})})';
+  if (km >= 25000) return '$v (${_compte('{n} fois la Terre', km / 12742)})';
   return v;
 }
 
-String _deux(num v) => NumberFormat.decimalPattern(_langue).format(v >= 100 ? v.roundToDouble() : double.parse(v.toStringAsPrecision(2)));
+String _deux(num v) => nombreEcrit(v >= 100 ? v.roundToDouble() : double.parse(v.toStringAsPrecision(2)), _langue, decimales: 6);
 
 String _distance(num al) {
   if (al < 0.01) {
-    final km = al * 9.4607e12;
-    if (km >= 1e9) return trv('{n} milliards de km', {'n': _deux(km / 1e9)});
-    if (km >= 1e6) return trv('{n} millions de km', {'n': _deux(km / 1e6)});
-    return trv('{n} km', {'n': _nb(km.round())});
+    return _compte('{n} km', al * 9.4607e12);
   }
   if (al < 10) return trv('{n} années-lumière', {'n': _deux(al)});
-  return trv('{n} années-lumière', {'n': grandNombre(al)});
+  return _compte('{n} années-lumière', al);
 }
 
 /// Numéro officiel d'un astéroïde ou d'une planète naine, lu dans son nom : « (433) Éros » → 433.
@@ -390,7 +391,7 @@ List<InfoCarte> infosCarte(CarteCollection c) {
         if (atomes != null) InfoCarte(tr('Atomes par molécule'), _nb(atomes)),
         if (comp != null)
           InfoCarte(tr('Masse d’une molécule'),
-              trv('{n} g par mole', {'n': NumberFormat('#,##0.##', _langue).format(masseMolaire(comp))})),
+              trv('{n} g par mole', {'n': nombreEcrit(masseMolaire(comp), _langue, decimales: 2)})),
         if (t != null) InfoCarte(tr('Type'), t),
       ];
     default: // découvertes : les titres changent selon la sorte de découverte
@@ -489,11 +490,11 @@ List<String> aSavoir(CarteCollection c) {
       return (metierCarte(c), deux([y == null ? null : (y2 == null ? _an(y) : '${_an(y)} – ${_an(y2)}'), pays.isEmpty ? null : pays.first]));
     case 'ciel':
       final dia = d['dia'] as num?, dist = d['dist'] as num?;
-      return (t, deux([dia != null && dia >= 1 ? '${_deux(dia)} km' : null, dist != null && dist > 0 ? _distance(dist) : null, y == null ? null : _an(y)]));
+      return (t, deux([dia != null && dia >= 1 ? _compte('{n} km', dia) : null, dist != null && dist > 0 ? _distance(dist) : null, y == null ? null : _an(y)]));
     case 'matiere':
       final fo = d['fo'] as String?;
       final comp = fo == null ? null : composition(fo);
-      return (t, deux([fo == null ? null : formuleJolie(fo), comp == null ? null : '${NumberFormat('#,##0.##', _langue).format(masseMolaire(comp))} g/mol']));
+      return (t, deux([fo == null ? null : formuleJolie(fo), comp == null ? null : trv('{n} g/mol', {'n': nombreEcrit(masseMolaire(comp), _langue, decimales: 2)})]));
     default:
       return (t, deux([y == null ? null : _an(y), auteursCarte(c)]));
   }

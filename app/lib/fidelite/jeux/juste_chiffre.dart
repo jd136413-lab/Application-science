@@ -12,6 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../langues.dart';
+import '../../nombres.dart';
 import '../../reglages.dart';
 import '../../widgets.dart';
 import 'chrono.dart';
@@ -379,7 +380,7 @@ class _JeuChiffreState extends State<JeuChiffre> with SingleTickerProviderStateM
                 ),
                 Column(mainAxisSize: MainAxisSize.min, children: [
                   Text('$pts', style: police(policeTitres, taille: 28, graisse: FontWeight.w800, couleur: p.texte, hauteur: 1)),
-                  Text(tr('points'), style: police(policeTexte, taille: 11, couleur: p.texteDiscret)),
+                  Text(tr('points', n: partie.points), style: police(policeTexte, taille: 11, couleur: p.texteDiscret)),
                 ]),
               ]),
             ),
@@ -498,7 +499,7 @@ class _Reglette extends StatelessWidget {
 /// Bornes de la réglette, en court : « 1 000 », « 10 millions », « 100 000 milliards », « 1820 ».
 String ecrireGrandCourt(double v, String langue) {
   final (n, mot) = ecrireGrand(v, langue);
-  return mot.isEmpty ? n : '$n $mot';
+  return collerMot(n, mot, langue);
 }
 
 const _exposants = {'0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '-': '⁻'};

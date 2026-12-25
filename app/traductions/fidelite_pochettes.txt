@@ -812,69 +812,6 @@ ko 전 세계 연간 생산량
 id Diproduksi di dunia setiap tahun
 vi Sản lượng thế giới mỗi năm
 
-@ {v} milliards de t
-en {v} billion t
-es {v} mil millones de t
-pt {v} bilhões de t
-de {v} Milliarden t
-it {v} miliardi di t
-nl {v} miljard t
-pl {v} mld t
-ru {v} млрд т
-uk {v} млрд т
-tr {v} milyar t
-ar {v} مليار طن
-hi {v} अरब टन
-bn {v} বিলিয়ন টন
-ur {v} ارب ٹن
-zh {v} 十亿吨
-ja {v} 十億トン
-ko {v}십억 톤
-id {v} miliar t
-vi {v} tỷ tấn
-
-@ {v} milliard de t
-en {v} billion t
-es {v} mil millones de t
-pt {v} bilhão de t
-de {v} Milliarde t
-it {v} miliardo di t
-nl {v} miljard t
-pl {v} mld t
-ru {v} млрд т
-uk {v} млрд т
-tr {v} milyar t
-ar {v} مليار طن
-hi {v} अरब टन
-bn {v} বিলিয়ন টন
-ur {v} ارب ٹن
-zh {v} 十亿吨
-ja {v} 十億トン
-ko {v}십억 톤
-id {v} miliar t
-vi {v} tỷ tấn
-
-@ {v} millions de t
-en {v} million t
-es {v} millones de t
-pt {v} milhões de t
-de {v} Millionen t
-it {v} milioni di t
-nl {v} miljoen t
-pl {v} mln t
-ru {v} млн т
-uk {v} млн т
-tr {v} milyon t
-ar {v} مليون طن
-hi {v} मिलियन टन
-bn {v} মিলিয়ন টন
-ur {v} ملین ٹن
-zh {v} 百万吨
-ja {v} 百万トン
-ko {v}백만 톤
-id {v} juta t
-vi {v} triệu tấn
-
 @ Liquéfiée, une année de production tiendrait dans un cube de {c} de côté.
 en Liquefied, one year of production would fit in a cube {c} on each side.
 es Licuada, un año de producción cabría en un cubo de {c} de lado.

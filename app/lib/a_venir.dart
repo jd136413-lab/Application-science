@@ -23,6 +23,7 @@ import 'carte.dart' show ouvrirArticle;
 import 'detail.dart';
 import 'donnees.dart';
 import 'etat.dart';
+import 'dates.dart';
 import 'langues.dart';
 import 'modele.dart' show enTeteMois, SourceAvancee, traductionAgent, traductionsAgent, BlocFiche, lireBlocs;
 import 'notifications.dart';
@@ -257,38 +258,29 @@ DateTime jourLocal(Evenement e) {
 
 /// « 14 h 00 » en français, « 2:00 PM » en anglais… à l'heure du téléphone.
 String heureLocale(DateTime utc) {
-  final l = utc.toLocal();
-  if (etat.langue == 'fr') return '${l.hour} h ${l.minute.toString().padLeft(2, '0')}';
-  return DateFormat.jm(etat.langue).format(l);
+  return heureEcrite(utc.toLocal());
 }
-
-String _mois(DateTime d, {bool court = false}) => DateFormat(court ? 'MMM' : 'MMMM', etat.langue).format(d);
 
 String dateEvenement(Evenement e, {bool longue = false}) {
   final d = jourLocal(e);
-  if (e.precision == 'mois') return DateFormat('LLLL y', etat.langue).format(d);
-  if (e.precision == 'avant') {
-    final annee = d.year != DateTime.now().year ? ' ${d.year}' : '';
-    return trv('D’ici fin {mois}', {'mois': '${_mois(d)}$annee'});
-  }
+  if (e.precision == 'mois') return moisAnnee(d);
+  if (e.precision == 'avant') return dateAvantFin(d);
   if (e.fin != null && e.fin!.isAfter(e.date)) {
-    final f = DateTime(e.fin!.year, e.fin!.month, e.fin!.day);
-    final debut = d.month == f.month ? DateFormat('d', etat.langue).format(d) : DateFormat('d MMM', etat.langue).format(d);
-    return trv('Du {debut} au {fin}', {'debut': debut, 'fin': DateFormat(longue ? 'd MMMM' : 'd MMM', etat.langue).format(f)});
+    return dateIntervalle(d, DateTime(e.fin!.year, e.fin!.month, e.fin!.day), court: !longue);
   }
-  return DateFormat(longue ? 'EEEE d MMMM' : 'EEE d MMM', etat.langue).format(d);
+  return dateAvecJour(d, court: !longue);
 }
 
 String etiquetteJours(Evenement e) {
   if (e.precision != 'jour' && e.jours > 1) {
-    final m = _mois(jourLocal(e), court: true).toUpperCase();
+    final m = moisSeul(jourLocal(e), court: true).toUpperCase();
     return e.precision == 'avant' ? '≤ $m' : m;
   }
   final n = e.jours;
   if (e.enCours) return tr('EN COURS');
   if (n <= 0) return tr('AUJ.');
   if (n == 1) return tr('DEMAIN');
-  return 'J-$n';
+  return tr('J-{n}', n: n);
 }
 
 // ------------------------------------------------------------------ chargement
@@ -609,7 +601,7 @@ class VignetteJours extends StatelessWidget {
     final d = jourLocal(e);
     String grand, petit;
     if (e.precision != 'jour' && e.jours > 1) {
-      final m = _mois(d, court: true).replaceAll('.', '');
+      final m = moisSeul(d, court: true).replaceAll('.', '');
       if (e.precision == 'avant') {
         grand = '≤';
         petit = m;
@@ -628,7 +620,7 @@ class VignetteJours extends StatelessWidget {
       petit = '';
     } else {
       grand = '${e.jours}';
-      petit = tr('jours');
+      petit = tr('jours', n: e.jours);
     }
     final long = grand.length > 3;
     return Container(
@@ -868,7 +860,7 @@ List<Widget> ligneCarte(BuildContext context, Evenement e, {bool statutSeulement
     couleur = estSombre(context) ? const Color(0xFFFF8A8F) : _rougeTexte;
     gras = true;
   } else if (e.reporte) {
-    texte = _compose((_) => '${tr('Reporté')} · ${tr('prévu d’abord le')} ${DateFormat('d MMM', etat.langue).format(e.datePrecedente!)}');
+    texte = _compose((_) => '${tr('Reporté')} · ${tr('prévu d’abord le')} ${dateJourMois(e.datePrecedente!, court: true)}');
     couleur = estSombre(context) ? const Color(0xFFFFC56B) : _orangeTexte;
     gras = true;
   } else if (e.type == 'ciel') {
@@ -974,7 +966,7 @@ List<Widget> bandeauxEvenement(BuildContext context, Evenement e) {
         _orangeTexte,
         Icons.update_rounded,
         trv('Reporté au {date}', {'date': dateEvenement(e, longue: true)}),
-        _compose((t) => '${tr('prévu d’abord le')} ${DateFormat('d MMMM', etat.langue).format(e.datePrecedente!)}. ${raison(t)}'
+        _compose((t) => '${tr('prévu d’abord le')} ${dateJourMois(e.datePrecedente!)}. ${raison(t)}'
             '${etat.rappels.contains(e.id) ? tr('Ton rappel a été déplacé.') : ''}'.trim())));
   } else if (e.precision == 'avant') {
     l.add(_bandeau(context, _bleuFond, _bleuTexte, Icons.event_note_rounded, dateEvenement(e),
@@ -1008,7 +1000,7 @@ Widget? blocPratique(BuildContext context, Evenement e) {
       (
         'heure',
         _compose((_) => tr('Heure de chez toi')),
-        _compose((_) => '${DateFormat('EEEE d MMMM', etat.langue).format(e.instantExact!.toLocal())} · ${heureLocale(e.instantExact!)}')
+        _compose((_) => '${dateAvecJour(e.instantExact!.toLocal())} · ${heureLocale(e.instantExact!)}')
       ),
     if (e.fin != null && e.fin!.isAfter(e.date))
       (
@@ -1219,12 +1211,12 @@ class _EcranEvenementState extends State<EcranEvenement> {
     final p = palette(context);
     final f = e.fam;
     final reste = e.instant.difference(DateTime.now().toUtc());
-    Widget chiffre(String n, String u) => Padding(
+    Widget chiffre(int v, String u, {bool deux = true}) => Padding(
           padding: const EdgeInsets.only(right: 26),
           child: Column(children: [
-            Text(n, style: police(policeTitres, taille: 40, graisse: FontWeight.w800, couleur: f.icone, hauteur: 1)),
+            Text(deux ? '$v'.padLeft(2, '0') : '$v', style: police(policeTitres, taille: 40, graisse: FontWeight.w800, couleur: f.icone, hauteur: 1)),
             const SizedBox(height: 2),
-            Text(tr(u).toUpperCase(),
+            Text(tr(u, n: v).toUpperCase(),
                 style: police(policeTexte, taille: 11, graisse: FontWeight.w700, couleur: f.icone.withValues(alpha: 0.85))),
           ]),
         );
@@ -1246,9 +1238,9 @@ class _EcranEvenementState extends State<EcranEvenement> {
           style: police(policeTitres, taille: 32, graisse: FontWeight.w800, couleur: f.icone));
     } else {
       compteur = Row(children: [
-        chiffre('${reste.inDays}', 'Jours'),
-        chiffre((reste.inHours % 24).toString().padLeft(2, '0'), 'Heures'),
-        chiffre((reste.inMinutes % 60).toString().padLeft(2, '0'), 'Min'),
+        chiffre(reste.inDays, 'Jours', deux: false),
+        chiffre(reste.inHours % 24, 'Heures'),
+        chiffre(reste.inMinutes % 60, 'Min'),
       ]);
     }
     final heure = e.instantExact != null
@@ -1329,7 +1321,7 @@ class _EcranEvenementState extends State<EcranEvenement> {
                           Padding(
                             padding: const EdgeInsets.only(top: 6),
                             child: Text(
-                                '${tr('Date changée')} : ${tr('prévu d’abord le')} ${DateFormat('d MMMM', etat.langue).format(DateTime(e.datePrecedente!.year, e.datePrecedente!.month, e.datePrecedente!.day))}',
+                                '${tr('Date changée')} : ${tr('prévu d’abord le')} ${dateJourMois(DateTime(e.datePrecedente!.year, e.datePrecedente!.month, e.datePrecedente!.day))}',
                                 style: police(policeTexte, taille: 13, graisse: FontWeight.w700, couleur: f.icone)),
                           ),
                       ]),

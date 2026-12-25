@@ -29,6 +29,7 @@ import 'fidelite/parcours.dart' show ouvrirDepuisBandeau;
 import 'fidelite/widgets_accueil.dart' show widgetsAccueil;
 import 'etat.dart';
 import 'fils.dart';
+import 'dates.dart';
 import 'langues.dart';
 import 'memoire.dart';
 import 'modele.dart';
@@ -86,6 +87,7 @@ class _AppNovaStemState extends State<AppNovaStem> {
     // Langue sans traduction de l'agent : modèle du téléphone préparé dès maintenant.
     if (!languesTraduitesParAgent.contains(etat.langue)) unawaited(preparerTraduction(etat.langue));
     await initializeDateFormatting(); // dates dans toutes les langues
+    reglerDates();
     await initialiserSupabase().timeout(const Duration(seconds: 15));
     await detecterAppareilDeTest(); // robots de Google : pas de statistiques
     // Notifications : jamais bloquant (Firebase absent, pas de réseau…).
