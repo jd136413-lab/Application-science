@@ -1,0 +1,6 @@
+197 lots à faire sur cette machine
+lot 1/197, 72 textes, 384 s ; lus 1518.0 à 35.8/s, écrits 2102.0 à 6.2/s
+72 textes de plus, 0 à refaire ou laissés au téléphone
+Model name:                              AMD EPYC 9V45 96-Core Processor avx2 avx512f avx512dq avx512ifma avx512cd avx512bw avx512vl avx512_bf avx512vbmi avx512_vbmi avx512_vnni avx512_bitalg avx512_vpopcntdq avx512_vp                total        used        free      shared  buff/cache   available
+Mem:           15983        2547         229          26       13578       13435
+Swap:           3071         673        2398
