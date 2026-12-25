@@ -73,11 +73,12 @@
   **24/12 soir** : encore 3 fiches sur 4 sans revue.
   **25/12 matin** : 2 fiches sur 2 sans revue ni date.
   **25/12 soir** : 3 fiches sur 4 sans date, et une date fausse (souris de Stanford : mars 2026, pas décembre).
-- **nouveau (25/12 soir)** — **Carte À venir retirée à tort (4e cas)** : « Réseaux sociaux : la France veut les interdire aux moins
+- **FAIT (25/12, 23h) — nouveau** — **Carte À venir retirée à tort (4e cas)** : « Réseaux sociaux : la France veut les interdire aux moins
   de 15 ans » (3★, 1er avril 2027) prise pour un doublon de la carte du Royaume-Uni. **Cause corrigée** dans `a_venir.py`. La
   carte, elle, ne reviendra pas par le même article (Journal du Geek, refusé) ; un nouvel article pourra la recréer (débat
   à l'Assemblée en janvier 2027). **À décider par Maxime** (gratuit) : permettre au suivi qualité de remettre une carte retirée à
-  tort (une dizaine de lignes dans `corriger_cartes.py`, à partir de la sauvegarde du repo privé). Recommandé : oui.
+  tort (à partir de la sauvegarde du repo privé). **Maxime dit oui le 25/12 à 22h57** : fait dans `corriger_cartes.py` (entrée
+  `remettre`, voir PROTOCOLE.md), et la carte française est remise, avec la date d'examen à l'Assemblée.
 - **nouveau (25/12 soir)** — **ScienceDaily republie des études anciennes sous sa propre date** (souris de Stanford : parue le
   11/03/2026, affichée « December 24, 2026 »). Le texte lu s'arrête à 10 000 caractères, avant la référence de la revue. Idée gratuite :
   pour ScienceDaily, garder toujours la fin de la page (référence et DOI) en coupant plutôt le milieu.

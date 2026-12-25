@@ -46,6 +46,8 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
 
 ## Dernières nouvelles
 
+- 25/12, 23h : le suivi qualité peut **remettre une carte « À venir » retirée à tort** (oui de Maxime, gratuit ; mode d'emploi :
+  `qualite/PROTOCOLE.md`). La carte sur la loi française des réseaux sociaux est remise.
 - 24/12, 21h : la **chaîne « Sonnet + Opus » fait maintenant tout ce que fait l'agent** (demande de Maxime) : titres, vidéos, images vérifiées,
   onglet « À venir » (cartes, lancements, résumés, doublons, « C'est arrivé »), traductions, contrôle du dimanche, texte de la vidéo du samedi,
   propositions des lecteurs. Les programmes de l'agent tournent tels quels et posent leurs questions à la session Claude au lieu de l'API
