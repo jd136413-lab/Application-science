@@ -7924,7 +7924,7 @@
   "table": "upcoming_events",
   "remettre": "03b5b22d-bf55-4b5e-ba12-a1a4873e9b11",
   "raison": "Carte retirée à tort le 25/12 au soir comme doublon de l'interdiction britannique (oui de Maxime, 25/12)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-25",
@@ -7933,7 +7933,7 @@
   "avant": "Le texte doit être examiné à l'Assemblée nationale puis au Sénat.",
   "apres": "Le texte doit être examiné à l'Assemblée nationale à partir du 18 janvier 2027, puis au Sénat.",
   "raison": "Date d'examen connue (Lexis Veille, Localtis)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-25",
@@ -7942,7 +7942,7 @@
   "avant": "Le texte doit encore être adopté par les députés puis par les sénateurs, et il peut être modifié au cours de l’examen.",
   "apres": "Le texte n'est pas encore voté : les députés l'examinent à partir du 18 janvier 2027, puis ce sera le tour des sénateurs, et il peut changer. Une première version a été censurée en août 2026 par le Conseil constitutionnel.",
   "raison": "Date d'examen et première version censurée absentes (Lexis Veille, Vie publique)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-25",
@@ -7951,6 +7951,6 @@
   "avant": "Les plateformes qui ne respecteraient pas la règle s’exposeraient",
   "apres": "Selon le Journal du Geek, les plateformes qui ne respecteraient pas la règle s’exposeraient",
   "raison": "Montant de l'amende non retrouvé ailleurs : attribué à sa source",
-  "fait": false
+  "fait": true
  }
 ]
