@@ -508,7 +508,7 @@ class _EcranCollectionState extends State<EcranCollection> {
                             crossAxisCount: colonnes,
                             mainAxisSpacing: ecart,
                             crossAxisSpacing: ecart,
-                            mainAxisExtent: math.min(170, (g.maxHeight - ecart * (rangs - 1)) / rangs)),
+                            mainAxisExtent: math.max(40, math.min(170, (g.maxHeight - ecart * (rangs - 1)) / rangs))),
                         children: [for (final a in albums) _TuileAlbum(album: a), _TuileElements()],
                       ),
                     ),

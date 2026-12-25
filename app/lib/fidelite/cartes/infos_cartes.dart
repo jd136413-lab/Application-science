@@ -20,6 +20,7 @@ import '../elements.dart';
 import '../raretes.dart' show texteAnneeDecouverte, rareteDe, Rarete;
 import 'collection.dart';
 import 'noms_auteurs.dart';
+import 'pays_savants.dart';
 
 String get _langue => etat.langue;
 String _nb(num n) => nombreEcrit(n, _langue);
@@ -46,6 +47,10 @@ String? nomReference(CarteCollection c, Object? ref) {
   final fr = ref.length > (famille ? 2 : 1) ? ref[famille ? 2 : 1] as String? : null;
   final en = ref.length > (famille ? 3 : 2) ? ref[famille ? 3 : 2] as String? : null;
   final sc = famille ? ref[1] as String? : null;
+  if (!famille && en != null && _langue != 'fr' && _langue != 'en') {
+    final ici = paysDansLangue(en, _langue);
+    if (ici != null) return ici;
+  }
   final n = _langue == 'fr' ? (fr ?? sc ?? en) : (en ?? sc ?? fr);
   return (n == null || n.isEmpty) ? null : n[0].enMajuscules + n.substring(1);
 }

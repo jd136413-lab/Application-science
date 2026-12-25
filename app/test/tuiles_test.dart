@@ -19,7 +19,7 @@ Future<void> _polices() async {
   final f = File('${Platform.environment['FLUTTER_ROOT']}/bin/cache/artifacts/material_fonts/Roboto-Bold.ttf');
   if (!f.existsSync()) return;
   final octets = f.readAsBytesSync();
-  for (final nom in ['Figtree', 'BricolageGrotesque']) {
+  for (final nom in ['Figtree', 'BricolageGrotesque', 'BeVietnamPro', 'Onest', 'Vazirmatn', 'Mukta', 'HindSiliguri']) {
     for (final g in ['regular', '500', '600', '700', '800']) {
       await (FontLoader('${nom}_$g')..addFont(Future.value(ByteData.sublistView(octets)))).load();
     }

@@ -23,7 +23,7 @@ Future<void> _polices() async {
   final f = File('${Platform.environment['FLUTTER_ROOT']}/bin/cache/artifacts/material_fonts/Roboto-Bold.ttf');
   if (!f.existsSync()) return;
   final octets = f.readAsBytesSync();
-  for (final nom in ['Figtree', 'BricolageGrotesque']) {
+  for (final nom in ['Figtree', 'BricolageGrotesque', 'BeVietnamPro', 'Onest', 'Vazirmatn', 'Mukta', 'HindSiliguri']) {
     for (final g in ['regular', '500', '600', '700', '800']) {
       await (FontLoader('${nom}_$g')..addFont(Future.value(ByteData.sublistView(octets)))).load();
     }
@@ -131,6 +131,7 @@ void main() {
         expect(bas, lessThan(taille.height), reason: '$l $taille : la dernière catégorie est visible');
       }
     }
+    await t.pump(const Duration(seconds: 5)); // la lecture en ligne des noms dans la langue
   });
 
   testWidgets('Onglet « Jouer » : tout est visible sans glisser (barre du bas et pub déjà retirées de la hauteur)', (t) async {
@@ -165,6 +166,7 @@ void main() {
         expect(t.takeException(), isNull, reason: '${e.runtimeType} en $l');
       }
     }
+    await t.pump(const Duration(seconds: 5));
   });
 
   testWidgets('récolter, ouvrir un emplacement, poser et retirer une carte', (t) async {
