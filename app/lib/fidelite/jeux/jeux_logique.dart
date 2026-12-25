@@ -5,6 +5,8 @@
 //    choisie pour chaque personne (voir plus bas). On répond avec une réglette élargie (on peut viser bien plus petit
 //    ou bien plus grand que la réponse) ; des points sur 100 selon l'écart.
 //  - « Ce jour-là » : un quiz à 4 choix sur une date de l'histoire des sciences.
+// 30 secondes par question (Maxime, 25/12) : le temps part quand la question s'affiche et ne s'arrête plus, même si on
+// quitte l'écran ou l'appli ; à la fin, la question compte comme jouée (sans réponse : 0 point).
 // Une seule question par jour et par jeu (demande de Maxime du 20/12 : plus d'entraînement ni de bonus).
 // Chaque personne a son propre ordre, et n'avance que quand elle joue (Maxime, 23/12) : qui joue une fois par
 // semaine met 7 fois plus de temps à voir toutes les questions. Avant : la même question pour tous, selon la date.
@@ -12,6 +14,7 @@
 // Tout est sur le téléphone : questions dans app/assets/jeux/*.json, résultats dans
 // shared_preferences. Rien n'est envoyé, rien n'est payé.
 
+import 'dart:async';
 import 'dart:convert';
 import 'dart:math' as math;
 
@@ -19,6 +22,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../heure_sure.dart';
 import '../journal.dart';
 
 // ------------------------------------------------------------------ les questions
@@ -564,15 +568,19 @@ class PartieChiffre {
   final String id;
   final double proposition;
   final int points;
-  const PartieChiffre(this.id, this.proposition, this.points);
-  Map<String, dynamic> versJson() => {'id': id, 'prop': proposition, 'pts': points};
+
+  /// Le temps s'est écoulé avant toute réponse.
+  final bool sansReponse;
+  const PartieChiffre(this.id, this.proposition, this.points, {this.sansReponse = false});
+  Map<String, dynamic> versJson() => {'id': id, 'prop': proposition, 'pts': points, if (sansReponse) 'vide': true};
   static PartieChiffre? depuis(Object? j) {
     if (j is! Map) return null;
-    return PartieChiffre('${j['id']}', (j['prop'] as num?)?.toDouble() ?? 0, (j['pts'] as num?)?.toInt() ?? 0);
+    return PartieChiffre('${j['id']}', (j['prop'] as num?)?.toDouble() ?? 0, (j['pts'] as num?)?.toInt() ?? 0,
+        sansReponse: j['vide'] == true);
   }
 }
 
-/// Une réponse au quiz « Ce jour-là ».
+/// Une réponse au quiz « Ce jour-là » ([choix] vaut -1 quand le temps s'est écoulé avant la réponse).
 class ReponseQuiz {
   final String id;
   final int choix;
@@ -591,6 +599,23 @@ class StatsJeux {
   final double moyenne;
   final int justes; // quiz seulement
   const StatsJeux({this.joues = 0, this.meilleur = 0, this.serie = 0, this.moyenne = 0, this.justes = 0});
+}
+
+/// Le temps pour répondre à une question.
+const Duration tempsQuestion = Duration(seconds: 30);
+
+/// Une question affichée et pas encore jouée : le temps court.
+class QuestionOuverte {
+  final String id;
+  final DateTime debut;
+  final Duration temps;
+  const QuestionOuverte(this.id, this.debut, this.temps);
+  List<Object> versJson() => [id, debut.toUtc().toIso8601String(), temps.inSeconds];
+  static QuestionOuverte? depuis(Object? j) {
+    if (j is! List || j.length < 3) return null;
+    final d = DateTime.tryParse('${j[1]}');
+    return d == null ? null : QuestionOuverte('${j[0]}', d.toLocal(), Duration(seconds: (j[2] as num).toInt()));
+  }
 }
 
 class MemoireJeux extends ChangeNotifier {
@@ -613,8 +638,8 @@ class MemoireJeux extends ChangeNotifier {
   bool get charge => _charge;
   Future<void>? _enCours;
 
-  /// Horloge remplaçable dans les tests.
-  DateTime Function() maintenant = DateTime.now;
+  /// L'heure sûre (heure_sure.dart) : avancer celle du téléphone ne donne pas de question en plus. Remplaçable dans les tests.
+  DateTime Function() maintenant = heureSure.maintenant;
   String get aujourdhui => cleJour(maintenant());
 
   /// Charge les questions et les résultats, une seule fois (appelé par la rubrique et l'écran).
@@ -638,6 +663,10 @@ class MemoireJeux extends ChangeNotifier {
         }
         graine = (j['graine'] as num?)?.toInt() ?? 0;
         _oubliees = (j['oubliees'] as num?)?.toInt() ?? 0;
+        for (final e in (j['ouvertes'] as Map<String, dynamic>? ?? const {}).entries) {
+          final x = QuestionOuverte.depuis(e.value);
+          if (x != null) _ouvertes[e.key] = x;
+        }
       }
     } catch (_) {
       // Mémoire illisible : on repart de zéro plutôt que de bloquer.
@@ -647,6 +676,8 @@ class MemoireJeux extends ChangeNotifier {
       await _sauver(); // tout de suite : la question ne doit pas changer à la prochaine ouverture
     }
     _charge = true;
+    heureSure.addListener(notifyListeners); // la vraie date vient d'arriver d'internet
+    _verifierTemps(); // appli fermée pendant une question
     notifyListeners();
   }
 
@@ -672,8 +703,81 @@ class MemoireJeux extends ChangeNotifier {
             'quiz': {for (final e in quiz.entries) e.key: e.value.versJson()},
             'graine': graine,
             'oubliees': _oubliees,
+            if (_ouvertes.isNotEmpty) 'ouvertes': {for (final e in _ouvertes.entries) e.key: e.value.versJson()},
           }));
     } catch (_) {}
+  }
+
+  // ---------------------------------------------- 30 secondes par question
+
+  static const jeuChiffre = 'chiffre', jeuQuiz = 'quiz';
+  final Map<String, QuestionOuverte> _ouvertes = {};
+  Timer? _finTemps;
+
+  /// Le nombre choisi sur la réglette, pas encore validé : il compte si le temps s'écoule.
+  double? brouillon;
+
+  /// La question vient de s'afficher : le temps part (sauf s'il court déjà pour elle).
+  void ouvrirQuestion(String jeu, String id, {Duration temps = tempsQuestion}) {
+    if (_ouvertes[jeu]?.id == id) return _verifierTemps();
+    _ouvertes[jeu] = QuestionOuverte(id, maintenant(), temps);
+    if (jeu == jeuChiffre) brouillon = null;
+    _sauver();
+    _verifierTemps();
+  }
+
+  /// Temps restant et temps total de la question ouverte.
+  (Duration, Duration) tempsRestant(String jeu) {
+    final o = _ouvertes[jeu];
+    if (o == null) return (Duration.zero, tempsQuestion);
+    final reste = o.temps - maintenant().difference(o.debut);
+    return (reste.isNegative ? Duration.zero : (reste > o.temps ? o.temps : reste), o.temps);
+  }
+
+  /// Enregistre les questions dont le temps est écoulé, et se réveille à la fin de la prochaine.
+  void _verifierTemps() {
+    _finTemps?.cancel();
+    Duration? prochaine;
+    for (final jeu in [..._ouvertes.keys]) {
+      final (reste, _) = tempsRestant(jeu);
+      if (reste == Duration.zero) {
+        _tempsEcoule(jeu, _ouvertes.remove(jeu)!);
+      } else if (prochaine == null || reste < prochaine) {
+        prochaine = reste;
+      }
+    }
+    if (prochaine != null) _finTemps = Timer(prochaine, _verifierTemps);
+  }
+
+  void _tempsEcoule(String jeu, QuestionOuverte o) {
+    // appli fermée pendant la question : elle compte pour le jour où elle a été vue, la suivante attend
+    final fin = o.debut.add(o.temps), jour = cleJour(maintenant().difference(fin).inMinutes < 1 ? maintenant() : fin);
+    final auj = jour == aujourdhui;
+    if (jeu == jeuChiffre) {
+      final q = donnees?.chiffres.where((q) => q.id == o.id).firstOrNull, v = brouillon;
+      if (q != null) {
+        chiffre.putIfAbsent(jour, () => v == null ? PartieChiffre(o.id, 0, 0, sansReponse: true) : PartieChiffre(o.id, v, pointsPour(q, v)));
+      }
+      brouillon = null;
+      if (auj) journal.noter('jeu_chiffre', detail: '${chiffre[jour]?.points ?? 0}');
+    } else {
+      quiz.putIfAbsent(jour, () => ReponseQuiz(o.id, -1, false));
+      if (auj) journal.noter('quiz_jour', detail: 'temps');
+    }
+    notifyListeners();
+    _sauver();
+  }
+
+  void _fermerQuestion(String jeu) {
+    _ouvertes.remove(jeu);
+    if (_ouvertes.isEmpty) _finTemps?.cancel();
+  }
+
+  /// Pour les tests : plus aucun temps qui court.
+  @visibleForTesting
+  void arreterTemps() {
+    _ouvertes.clear();
+    _finTemps?.cancel();
   }
 
   // ---------------------------------------------- Juste Chiffre
@@ -705,10 +809,12 @@ class MemoireJeux extends ChangeNotifier {
 
   /// Joue la question du jour (une seule fois par jour). Renvoie les points.
   int jouerChiffre(QuestionChiffre q, double proposition) {
+    _verifierTemps(); // retour dans l'appli après la fin du temps
     final deja = partieDuJour;
     if (deja != null) return deja.points;
     final pts = pointsPour(q, proposition);
     chiffre[aujourdhui] = PartieChiffre(q.id, proposition, pts);
+    _fermerQuestion(jeuChiffre);
     journal.noter('jeu_chiffre', detail: '$pts');
     notifyListeners();
     _sauver();
@@ -752,10 +858,12 @@ class MemoireJeux extends ChangeNotifier {
 
   /// Répond au quiz du jour. Une seule réponse par jour.
   bool repondreQuiz(QuestionQuiz q, int choix, String langue) {
+    _verifierTemps();
     final deja = quiz[aujourdhui];
     if (deja != null) return deja.juste;
     final juste = choix == q.texte(langue).bonne;
     quiz[aujourdhui] = ReponseQuiz(q.id, choix, juste);
+    _fermerQuestion(jeuQuiz);
     journal.noter('quiz_jour', detail: juste ? 'juste' : 'faux');
     notifyListeners();
     _sauver();
@@ -786,6 +894,8 @@ class MemoireJeux extends ChangeNotifier {
   void vider() {
     chiffre.clear();
     quiz.clear();
+    arreterTemps();
+    heureSure.removeListener(notifyListeners);
     _enCours = null;
     graine = _oubliees = 0;
     donnees = null;

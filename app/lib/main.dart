@@ -19,6 +19,7 @@ import 'donnees.dart';
 import 'fidelite/cartes/demo_paquet.dart';
 import 'fidelite/cartes/demo_reflets.dart';
 import 'fidelite/habitude.dart';
+import 'fidelite/heure_sure.dart';
 import 'fidelite/jeux/ecran_jouer.dart';
 import 'fidelite/jeux/jeux_logique.dart';
 import 'fidelite/journal.dart';
@@ -74,6 +75,7 @@ class _AppNovaStemState extends State<AppNovaStem> {
           'ne sont pas arrivés jusqu’à la compilation.';
     }
     await etat.charger(); // mémoire du téléphone : domaines, favoris, thème, langue
+    await heureSure.charger(); // l'heure d'internet : changer celle du téléphone ne fait rien gagner (25/12/2026)
     await journal.charger(); // journal de fidélité (série, jeux, tableau…), sur le téléphone seulement
     await habitude.charger(); // série, tableau périodique (19/12/2026)
     await rendezVous.charger(); // heure du rendez-vous quotidien (19/12/2026)
@@ -97,7 +99,7 @@ class _AppNovaStemState extends State<AppNovaStem> {
     _cycle ??= AppLifecycleListener(onResume: () {
       unawaited(statsActivite());
       unawaited(statsFidelite());
-      alertePochettes.demarrer();
+      unawaited(heureSure.auRetour().then((_) => alertePochettes.demarrer()));
       unawaited(rendezVous.reprogrammer()); // rendez-vous : aujourd'hui sauté, 7 jours devant
       filsAvancees.rafraichirSiAncien();
       widgetsAccueil.planifier(); // widgets de l'écran d'accueil remis à jour au retour dans l'appli

@@ -303,11 +303,22 @@ Future<File?> _fichier() async {
   return File('${d.path}/cartes_collection.json');
 }
 
+/// La collection du téléphone. Si le fichier est abîmé, la copie d'avant ; en dernier recours, ce qui a pu être lu.
 Future<Collection> chargerCollection() async {
-  try {
-    final f = await _fichier();
-    if (f != null) return Collection.depuisTexte(await f.exists() ? await f.readAsString() : null);
-  } catch (_) {}
+  final f = await _fichier().then<File?>((f) => f, onError: (_) => null);
+  Collection? secours;
+  if (f != null) {
+    for (final x in [f, File('${f.path}.tmp'), File('${f.path}.avant')]) {
+      try {
+        if (!await x.exists()) continue;
+        var lisible = true;
+        final c = Collection.depuisTexte(await x.readAsString(), siAbime: () => lisible = false);
+        if (lisible) return c;
+        if (secours == null || c.cartes.length > secours.cartes.length) secours = c;
+      } catch (_) {}
+    }
+    if (secours != null) return secours;
+  }
   final p = await SharedPreferences.getInstance();
   return Collection.depuisTexte(p.getString(_cleCollection));
 }
@@ -319,6 +330,7 @@ Future<void> sauverCollection(Collection c) async {
     if (f != null) {
       final tmp = File('${f.path}.tmp');
       await tmp.writeAsString(texte, flush: true);
+      if (await f.exists()) await f.rename('${f.path}.avant'); // la version précédente reste en secours
       await tmp.rename(f.path); // écriture sûre : jamais de fichier à moitié écrit
       return;
     }

@@ -12,6 +12,7 @@ import 'package:flutter/services.dart';
 import '../../langues.dart';
 import '../../reglages.dart';
 import '../../widgets.dart';
+import 'chrono.dart';
 import 'jeux_commun.dart';
 import 'jeux_logique.dart';
 import 'tuiles.dart';
@@ -61,6 +62,16 @@ class _JeuQuizState extends State<JeuQuiz> {
   Timer? _montre;
 
   @override
+  void didUpdateWidget(JeuQuiz ancien) {
+    super.didUpdateWidget(ancien);
+    // temps écoulé : la bonne réponse se montre un instant, comme après un choix
+    if (ancien.reponse == null && widget.reponse != null && _montre == null) {
+      HapticFeedback.mediumImpact();
+      _montre = Timer(dureeReponse, _suite);
+    }
+  }
+
+  @override
   void dispose() {
     _montre?.cancel();
     super.dispose();
@@ -86,25 +97,31 @@ class _JeuQuizState extends State<JeuQuiz> {
       key: const ValueKey('question'),
       behavior: HitTestBehavior.opaque,
       onTap: r == null ? null : _suite,
-      child: QuestionEtTuiles(
-        question: insecables(t.question),
-        questionMax: 32,
-        accent: dateDansQuestion,
-        reponses: [for (final c in t.choix) insecables(c)],
-        lettres: true,
-        etat: (k) => r == null
-            ? EtatTuile.libre
-            : k == t.bonne
-                ? EtatTuile.juste
-                : (k == r.choix ? EtatTuile.faux : EtatTuile.eteint),
-        onTap: r != null
-            ? null
-            : (k) {
-                k == t.bonne ? HapticFeedback.lightImpact() : HapticFeedback.mediumImpact();
-                setState(() => _montre = Timer(dureeReponse, _suite));
-                widget.repondre(k);
-              },
-      ),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        SizedBox(height: Chrono.hauteur, child: r == null ? Chrono(jeu: MemoireJeux.jeuQuiz, question: widget.question.id) : null),
+        const SizedBox(height: 8),
+        Expanded(
+          child: QuestionEtTuiles(
+            question: insecables(t.question),
+            questionMax: 32,
+            accent: dateDansQuestion,
+            reponses: [for (final c in t.choix) insecables(c)],
+            lettres: true,
+            etat: (k) => r == null
+                ? EtatTuile.libre
+                : k == t.bonne
+                    ? EtatTuile.juste
+                    : (k == r.choix ? EtatTuile.faux : EtatTuile.eteint),
+            onTap: r != null
+                ? null
+                : (k) {
+                    k == t.bonne ? HapticFeedback.lightImpact() : HapticFeedback.mediumImpact();
+                    setState(() => _montre = Timer(dureeReponse, _suite));
+                    widget.repondre(k);
+                  },
+          ),
+        ),
+      ]),
     );
   }
 
@@ -114,7 +131,7 @@ class _JeuQuizState extends State<JeuQuiz> {
       key: const ValueKey('resultat'),
       builder: (context, c) => AjusteHauteur(
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
-          Verdict(juste: r.juste, texte: r.juste ? tr('Bonne réponse !') : tr('Pas cette fois… voici l’histoire.')),
+          Verdict(juste: r.juste, texte: r.juste ? tr('Bonne réponse !') : (r.choix < 0 ? tr('Temps écoulé ! Voici l’histoire.') : tr('Pas cette fois… voici l’histoire.'))),
           const SizedBox(height: 14),
           Text(insecables(t.question),
               textAlign: TextAlign.center,

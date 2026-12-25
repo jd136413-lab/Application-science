@@ -99,6 +99,7 @@ void main() {
           }
         }
         jeux.donnees = toutes;
+        jeux.arreterTemps();
       });
     }
   }
@@ -127,5 +128,6 @@ void main() {
         }
       }
     }
+    jeux.arreterTemps();
   });
 }

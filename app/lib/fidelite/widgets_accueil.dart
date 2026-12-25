@@ -387,7 +387,8 @@ class WidgetsAccueil extends ChangeNotifier {
       quizFait: jeux.reponseDuJour != null,
       quizJuste: jeux.reponseDuJour?.juste ?? false,
       numero: jeux.numeroDefi,
-      question: q?.texte(langue).question ?? '',
+      // la question ne s'affiche qu'une fois jouée : sinon on pourrait chercher la réponse avant les 30 secondes
+      question: jeux.partieDuJour == null ? '' : q?.texte(langue).question ?? '',
     );
   }
 

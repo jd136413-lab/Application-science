@@ -569,7 +569,7 @@ class _BandeauPochettes extends StatelessWidget {
   Widget build(BuildContext context) {
     final avant = cartes.avantProchaine;
     final sous = avant == null
-        ? tr('3 pochettes au maximum en attente : ouvre-les !')
+        ? tr('Ouvre-les pour que les suivantes puissent arriver.')
         : trv('La suivante dans {temps}', {'temps': dureeCourte(avant)});
     return Material(
       borderRadius: BorderRadius.circular(18),

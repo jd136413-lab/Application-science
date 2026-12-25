@@ -14,6 +14,7 @@ import 'package:flutter/services.dart';
 import '../../langues.dart';
 import '../../reglages.dart';
 import '../../widgets.dart';
+import 'chrono.dart';
 import 'jeux_commun.dart';
 import 'jeux_logique.dart';
 import 'regle_graduee.dart';
@@ -54,6 +55,7 @@ class _JeuChiffreState extends State<JeuChiffre> with SingleTickerProviderStateM
   late final AnimationController _revele =
       AnimationController(vsync: this, duration: const Duration(milliseconds: 1500));
   Timer? _repetition; // appui long sur − / +
+  bool _feuille = false; // « Écrire un nombre exact » est ouverte
 
   QuestionChiffre get q => widget.question;
   double get _proposition => _saisie ?? q.arrondir(q.valeurA(_t));
@@ -79,6 +81,17 @@ class _JeuChiffreState extends State<JeuChiffre> with SingleTickerProviderStateM
       _partie = widget.dejaJoue;
       _revele.value = _partie == null ? 0 : 1;
       if (_partie != null) _t = q.positionDe(_partie!.proposition);
+    } else if (_partie == null && widget.dejaJoue != null) {
+      // Temps écoulé : le nombre choisi est validé tout seul (ou rien, si la réglette n'a pas bougé).
+      _repetition?.cancel();
+      _partie = widget.dejaJoue;
+      if (!_partie!.sansReponse) _t = q.positionDe(_partie!.proposition);
+      HapticFeedback.mediumImpact();
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        if (_feuille) Navigator.of(context).pop();
+        _revele.forward(from: 0);
+      });
     }
   }
 
@@ -112,6 +125,7 @@ class _JeuChiffreState extends State<JeuChiffre> with SingleTickerProviderStateM
       _saisie = null;
       _touche = true;
     });
+    jeux.brouillon = _proposition;
   }
 
   Widget _boutonPas(BuildContext context, int sens) {
@@ -140,8 +154,12 @@ class _JeuChiffreState extends State<JeuChiffre> with SingleTickerProviderStateM
   }
 
   Future<void> _ecrire() async {
+    _feuille = true;
     final v = await _demanderNombre(context, q);
-    if (v == null || !mounted) return;
+    _feuille = false;
+    if (!mounted || _partie != null) return;
+    jeux.brouillon = v ?? (_touche ? _proposition : null);
+    if (v == null) return;
     setState(() {
       _saisie = v;
       _t = q.positionDe(v);
@@ -160,6 +178,8 @@ class _JeuChiffreState extends State<JeuChiffre> with SingleTickerProviderStateM
     return LayoutBuilder(builder: (context, c) {
       final petit = c.maxHeight < 460;
       return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Chrono(jeu: MemoireJeux.jeuChiffre, question: q.id),
+        const SizedBox(height: 8),
         Expanded(
           child: HautCentre(
             haut: Row(mainAxisSize: MainAxisSize.min, children: [
@@ -188,11 +208,14 @@ class _JeuChiffreState extends State<JeuChiffre> with SingleTickerProviderStateM
               actif: _touche,
               langue: langue,
               hauteur: petit ? 64 : 78,
-              onChange: (v) => setState(() {
-                _t = v;
-                _touche = true;
-                _saisie = null;
-              }),
+              onChange: (v) {
+                setState(() {
+                  _t = v;
+                  _touche = true;
+                  _saisie = null;
+                });
+                jeux.brouillon = _proposition;
+              },
             ),
           ]),
         ),
@@ -230,6 +253,7 @@ class _JeuChiffreState extends State<JeuChiffre> with SingleTickerProviderStateM
                   position: _t,
                   revele: Curves.easeInOutCubic.transform((_revele.value / 0.55).clamp(0.0, 1.0)),
                   couleur: couleurPoints(partie.points),
+                  sansReponse: partie.sansReponse,
                 ),
               ),
             ]),
@@ -321,7 +345,7 @@ class _JeuChiffreState extends State<JeuChiffre> with SingleTickerProviderStateM
     final p = palette(context);
     final c = couleurPoints(partie.points);
     final (sens, x) = ecartPour(q, partie.proposition);
-    final ecartTexte = switch (sens) {
+    final ecartTexte = partie.sansReponse ? tr('Temps écoulé !') : switch (sens) {
       'pile' => tr('Pile dans le mille !'),
       'plus' => tr('{n} % de trop', n: x.round()),
       'moins' => tr('{n} % de moins', n: x.round()),
@@ -362,7 +386,7 @@ class _JeuChiffreState extends State<JeuChiffre> with SingleTickerProviderStateM
             const SizedBox(width: 16),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(_bravo(partie.points, sens),
+                Text(partie.sansReponse ? tr('Trop tard !') : _bravo(partie.points, sens),
                     style: police(policeTitres, taille: 19, graisse: FontWeight.w800, couleur: p.texte, hauteur: 1.15)),
                 const SizedBox(height: 4),
                 Container(
@@ -379,7 +403,7 @@ class _JeuChiffreState extends State<JeuChiffre> with SingleTickerProviderStateM
           Row(children: [
             Expanded(child: _case(context, tr('Réponse'), q.ecrire(q.reponse, langue), vertJuste)),
             const SizedBox(width: 10),
-            Expanded(child: _case(context, tr('Toi'), q.ecrire(partie.proposition, langue, auMoins: 2), p.texte)),
+            Expanded(child: _case(context, tr('Toi'), partie.sansReponse ? '–' : q.ecrire(partie.proposition, langue, auMoins: 2), p.texte)),
           ]),
         ]);
       },
@@ -444,7 +468,8 @@ class _Reglette extends StatelessWidget {
   final double position;
   final double revele; // 0 à 1
   final Color couleur;
-  const _Reglette({required this.question, required this.position, required this.revele, required this.couleur});
+  final bool sansReponse;
+  const _Reglette({this.sansReponse = false, required this.question, required this.position, required this.revele, required this.couleur});
 
   static const double _marge = 16;
 
@@ -458,6 +483,7 @@ class _Reglette extends StatelessWidget {
           q: question,
           t: position,
           revele: revele,
+          sansReponse: sansReponse,
           couleurPoints: couleur,
           p: p,
           libelleVous: tr('Toi'),
@@ -500,6 +526,7 @@ class _PeintreReglette extends CustomPainter {
   final Palette p;
   final String libelleVous, libelleReponse;
   final TextStyle styleRepere;
+  final bool sansReponse; // temps écoulé : pas de repère « Toi »
   _PeintreReglette({
     required this.q,
     required this.t,
@@ -509,6 +536,7 @@ class _PeintreReglette extends CustomPainter {
     required this.libelleVous,
     required this.libelleReponse,
     required this.styleRepere,
+    required this.sansReponse,
   });
 
   static const double _yPiste = 34, _hPiste = 10;
@@ -566,9 +594,10 @@ class _PeintreReglette extends CustomPainter {
     // Révélation : bande entre la réponse donnée et la vraie valeur, deux repères.
     final a = revele;
     final xVous = x(t);
-    final xVraie = x(t + (q.positionDe(q.reponse) - t) * a);
+    final xVraie = x(sansReponse ? q.positionDe(q.reponse) : t + (q.positionDe(q.reponse) - t) * a);
     final c = couleurPoints;
     final gauche = math.min(xVous, xVraie), droite = math.max(xVous, xVraie);
+    if (!sansReponse) {
     canvas.drawRRect(
         RRect.fromRectAndRadius(Rect.fromLTRB(gauche - 5, _yPiste - _hPiste / 2, droite + 5, _yPiste + _hPiste / 2),
             const Radius.circular(5)),
@@ -577,6 +606,7 @@ class _PeintreReglette extends CustomPainter {
     canvas.drawCircle(Offset(xVous, _yPiste), 9, Paint()..color = p.carte);
     canvas.drawCircle(Offset(xVous, _yPiste), 7, Paint()..color = p.texte);
     _texte(canvas, libelleVous, styleRepere, Offset(xVous.clamp(m + 14, size.width - m - 14), 54), alignement: 0.5);
+    }
     // Réponse : rond vert plus grand, libellé au-dessus (apparaît avec le glissement).
     canvas.drawCircle(Offset(xVraie, _yPiste), 13, Paint()..color = p.carte);
     canvas.drawCircle(Offset(xVraie, _yPiste), 11, Paint()..color = vertJuste);
@@ -645,8 +675,13 @@ Future<double?> _demanderNombre(BuildContext context, QuestionChiffre q) {
         padding: EdgeInsets.fromLTRB(20, 0, 20, 16 + MediaQuery.of(context).viewInsets.bottom),
         child: SafeArea(
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Text(tr('Écrire un nombre exact'),
-                style: police(policeTitres, taille: 21, graisse: FontWeight.w800, couleur: p.texte)),
+            Row(children: [
+              Expanded(
+                child: Text(tr('Écrire un nombre exact'),
+                    style: police(policeTitres, taille: 21, graisse: FontWeight.w800, couleur: p.texte)),
+              ),
+              Chrono(jeu: MemoireJeux.jeuChiffre, question: q.id, encre: p.texte),
+            ]),
             const SizedBox(height: 14),
             TextField(
               controller: champ,
@@ -654,7 +689,12 @@ Future<double?> _demanderNombre(BuildContext context, QuestionChiffre q) {
               keyboardType: const TextInputType.numberWithOptions(decimal: true),
               // Le signe moins seulement si la réglette descend sous zéro (températures).
               inputFormatters: [FilteringTextInputFormatter.allow(RegExp(bas < 0 ? r'[0-9 ,.\-]' : r'[0-9 ,.]'))],
-              onChanged: (_) => maj(() {}),
+              onChanged: (_) {
+                maj(() {});
+                // si le temps s'écoule ici, le nombre écrit compte
+                final x = double.tryParse(champ.text.replaceAll(RegExp(r'[\s\u00A0\u202F]'), '').replaceAll(',', '.'));
+                if (x != null && x * mult >= bas && x * mult <= haut) jeux.brouillon = x * mult;
+              },
               style: police(policeTitres, taille: 26, graisse: FontWeight.w800, couleur: p.texte),
               decoration: InputDecoration(
                 hintText: '0',

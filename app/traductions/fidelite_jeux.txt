@@ -1135,3 +1135,87 @@ ja {x} 低い
 ko {x} 낮음
 id {x} terlalu rendah
 vi Thấp hơn {x}
+
+@ Temps écoulé !
+en Time’s up!
+es ¡Se acabó el tiempo!
+pt Tempo esgotado!
+de Zeit abgelaufen!
+it Tempo scaduto!
+nl De tijd is om!
+pl Czas minął!
+ru Время вышло!
+uk Час вийшов!
+tr Süre doldu!
+ar انتهى الوقت!
+hi समय समाप्त!
+bn সময় শেষ!
+ur وقت ختم!
+zh 时间到！
+ja 時間切れ！
+ko 시간 종료!
+id Waktu habis!
+vi Hết giờ!
+
+@ Trop tard !
+en Too late!
+es ¡Demasiado tarde!
+pt Tarde demais!
+de Zu spät!
+it Troppo tardi!
+nl Te laat!
+pl Za późno!
+ru Слишком поздно!
+uk Запізно!
+tr Çok geç!
+ar فات الأوان!
+hi बहुत देर हो गई!
+bn দেরি হয়ে গেছে!
+ur دیر ہو گئی!
+zh 太迟了！
+ja 間に合わなかった！
+ko 늦었어요!
+id Terlambat!
+vi Muộn rồi!
+
+@ Temps écoulé ! Voici l’histoire.
+en Time’s up! Here’s the story.
+es ¡Se acabó el tiempo! Esta es la historia.
+pt Tempo esgotado! Aqui está a história.
+de Zeit abgelaufen! Hier ist die Geschichte.
+it Tempo scaduto! Ecco la storia.
+nl De tijd is om! Dit is het verhaal.
+pl Czas minął! Oto cała historia.
+ru Время вышло! Вот эта история.
+uk Час вийшов! Ось ця історія.
+tr Süre doldu! İşte hikâyesi.
+ar انتهى الوقت! إليك القصة.
+hi समय समाप्त! यह रही कहानी।
+bn সময় শেষ! গল্পটা এই।
+ur وقت ختم! یہ رہی کہانی۔
+zh 时间到！故事是这样的。
+ja 時間切れ！こんなお話です。
+ko 시간 종료! 이런 이야기예요.
+id Waktu habis! Ini kisahnya.
+vi Hết giờ! Câu chuyện là thế này.
+
+@ Secondes restantes : {n}
+en Seconds left: {n}
+es Segundos restantes: {n}
+pt Segundos restantes: {n}
+de Verbleibende Sekunden: {n}
+it Secondi rimasti: {n}
+nl Resterende seconden: {n}
+pl Pozostało sekund: {n}
+ru Осталось секунд: {n}
+uk Залишилося секунд: {n}
+tr Kalan saniye: {n}
+ar الثواني المتبقية: {n}
+hi बचे हुए सेकंड: {n}
+bn বাকি সেকেন্ড: {n}
+ur باقی سیکنڈ: {n}
+zh 剩余秒数：{n}
+ja 残り秒数：{n}
+ko 남은 초: {n}
+id Detik tersisa: {n}
+vi Số giây còn lại: {n}

@@ -378,27 +378,6 @@ ko Google Play에서 NovaSTEM 받기
 id Unduh NovaSTEM di Google Play
 vi Tải NovaSTEM trên Google Play
 
-@ 3 pochettes au maximum en attente : ouvre-les !
-en 3 packs waiting at most: open them!
-es Máximo 3 sobres en espera: ¡ábrelos!
-pt No máximo 3 pacotes em espera: abra-os!
-de Höchstens 3 Päckchen warten: öffne sie!
-it Al massimo 3 bustine in attesa: aprile!
-nl Maximaal 3 pakjes wachten: open ze!
-pl Najwyżej 3 paczki czekają: otwórz je!
-ru Не больше 3 наборов в ожидании: открой их!
-uk Не більше 3 наборів в очікуванні: відкрий їх!
-tr En fazla 3 paket bekler: aç onları!
-ar 3 حزم كحد أقصى في الانتظار: افتحها!
-hi अधिकतम 3 पैक इंतज़ार में: खोलो!
-bn সর্বোচ্চ ৩টি প্যাক অপেক্ষায়: খুলে ফেলো!
-ur زیادہ سے زیادہ 3 پیک منتظر: کھولیں!
-zh 最多 3 包等待中：快打开！
-ja 待機できるのは最大3パック：開けよう！
-ko 최대 3팩까지 대기: 열어 보세요!
-id Maksimal 3 paket menunggu: buka!
-vi Tối đa 3 gói chờ: mở ngay!
-
 @ La suivante dans {temps}
 en Next one in {temps}
 es La siguiente en {temps}
