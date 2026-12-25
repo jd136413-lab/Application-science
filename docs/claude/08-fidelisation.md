@@ -809,3 +809,18 @@ ville, observatoire, parrain, auteur, espèce voisine), dans tous les robots. Av
 - Chaque publication repart des images d'avant le robot (`restaurer`) : une photo retirée en attendant d'être regardée peut revenir.
 - Bilan du 24/12 au matin : 57 796 savants avec portrait, 610 992 cartes avec image ; il reste environ 233 000 photos Wikimedia et 60 000
   photos GBIF à ouvrir.
+
+## 30 secondes par question et heure sûre (25/12/2026)
+
+- **30 secondes** (`tempsQuestion`, jeux_logique.dart) : le temps part quand la question s'affiche et court toujours, même si on quitte
+  l'écran ou l'appli. À la fin, la question compte comme jouée : Juste Chiffre valide le nombre choisi (rien choisi : 0 point,
+  `sansReponse`), Ce jour-là montre la bonne réponse (`choix` -1). La pochette bonus reste due. Lecteur d'écran allumé : 2 minutes.
+  La barre est dans `chrono.dart`. Le widget de l'écran d'accueil ne montre la question du Juste Chiffre qu'une fois jouée.
+- **Heure sûre** (`heure_sure.dart`) : heure d'internet (en-tête `Date` de Supabase, ou du site), puis temps écoulé depuis l'allumage du
+  téléphone (`uptime_telephone.dart`, horloge du système que le réglage de l'heure ne change pas). Sans internet, tout avance normalement ;
+  après un redémarrage sans internet, l'heure peut retarder, jamais avancer. Tout ce qui fait gagner quelque chose passe par
+  `cartes.maintenant`, `jeux.maintenant` et `journal.maintenant` : ne jamais y remettre `DateTime.now`.
+- Fuseau horaire : dates gardées en UTC, et une récompense du jour ne se redonne pas en revenant à la veille (`jourNouveau`).
+- Les notifications sont converties à l'heure du téléphone (`versTelephone`).
+- **Collection** : un seul enregistrement à la fois (`EtatCartes._sauver`), version précédente gardée dans `cartes_collection.json.avant`.
+- Tests : `test/heure_et_chrono_test.dart`.

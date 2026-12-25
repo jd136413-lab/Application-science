@@ -47,6 +47,9 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
   cron-job.org, Metricool (marque NovaSTEM, id 8527929 : TikTok, Instagram, Facebook, YouTube).
 
 ## Dernières nouvelles
+- 25/12 (23h30), **30 secondes par question** dans les deux jeux et **heure du téléphone sans effet** (pochettes, musée, questions,
+  série) ; l'enregistrement de la collection ne peut plus se mélanger (perte rare trouvée par la vérification). Codé, attend « compile »
+  avec les corrections de la vérification générale (branche `claude/project-thread-o4pp1q`). Détail : fin de 08-fidelisation.md.
 
 - 25/12, 22h57 : **Maxime choisit « Remplacer l'agent »** après le dernier test comparatif (agent 6,7/10 à la publication, Sonnet + Opus 8,4 du
   premier coup, agent corrigé 8,6 ; https://claude.ai/artifact/XyvvmSBxw6ud6sR2gmaKcG). La chaîne publie matin et soir, avec un choix de sujets
