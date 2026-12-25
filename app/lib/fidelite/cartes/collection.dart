@@ -292,8 +292,8 @@ class Collection {
   /// Met à jour les pochettes arrivées avec le temps (une toutes les 6 h, 3 au maximum en attente).
   void avancer(DateTime maintenant) {
     final dep = derniereArrivee;
-    if (dep == null) {
-      derniereArrivee = maintenant;
+    if (dep == null || dep.isAfter(maintenant)) {
+      derniereArrivee = maintenant; // dans le futur : gardée d'un téléphone dont l'heure était en avance
       return;
     }
     if (pochettesEnAttente >= pochettesMaxEnAttente) {
@@ -381,13 +381,14 @@ class Collection {
         'po': poussiere,
         'pa': pochettesEnAttente,
         'pb': pochettesBonus,
-        'da': derniereArrivee?.toIso8601String(),
+        'da': derniereArrivee?.toUtc().toIso8601String(),
         'ou': pochettesOuvertes,
         'mu': museeVersJson(musee),
         'ex': extra,
       });
 
-  static Collection depuisTexte(String? s) {
+  /// [siAbime] est appelé quand le texte est illisible.
+  static Collection depuisTexte(String? s, {void Function()? siAbime}) {
     final col = Collection();
     if (s == null || s.isEmpty) return col;
     try {
@@ -403,12 +404,12 @@ class Collection {
       col.pochettesEnAttente = (j['pa'] as num?)?.toInt() ?? 1;
       col.pochettesBonus = (j['pb'] as num?)?.toInt() ?? 0;
       final da = j['da'] as String?;
-      col.derniereArrivee = da == null ? null : DateTime.tryParse(da);
+      col.derniereArrivee = da == null ? null : DateTime.tryParse(da)?.toLocal();
       col.pochettesOuvertes = (j['ou'] as num?)?.toInt() ?? 0;
       col.musee = museeDepuisJson(j['mu']);
       if (j['ex'] is Map) col.extra.addAll(Map<String, Object?>.from(j['ex'] as Map));
     } catch (_) {
-      // fichier abîmé : on repart d'une collection vide plutôt que de planter
+      siAbime?.call(); // on garde ce qui a pu être lu plutôt que de planter
     }
     return col;
   }

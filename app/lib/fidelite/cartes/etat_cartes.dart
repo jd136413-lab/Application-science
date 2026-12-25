@@ -8,6 +8,7 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 
 import '../../etat.dart';
+import '../heure_sure.dart';
 import '../journal.dart';
 import '../serie.dart';
 import 'cartes_reseau.dart';
@@ -27,8 +28,8 @@ class EtatCartes extends ChangeNotifier {
   /// Jour (2026-12-21) où la pochette bonus du jeu du jour a été donnée.
   String _jourBonus = '';
 
-  /// Le banc d'essai remplace l'heure.
-  DateTime Function() maintenant = DateTime.now;
+  /// L'heure sûre : changer l'heure du téléphone ne fait rien gagner. Le banc d'essai la remplace.
+  DateTime Function() maintenant = heureSure.maintenant;
 
   Future<void> charger() => _chargement ??= _charger();
 
@@ -38,6 +39,7 @@ class EtatCartes extends ChangeNotifier {
     col.avancer(maintenant());
     col.museeAvancer(maintenant());
     _charge = true;
+    heureSure.addListener(_tic); // la vraie heure vient d'arriver d'internet
     _minuteur = Timer.periodic(const Duration(seconds: 30), (_) => _tic());
     notifyListeners();
     unawaited(_photosElements().then((_) => relireNoms()).then((_) => _revoirImages()));
@@ -114,7 +116,28 @@ class EtatCartes extends ChangeNotifier {
     notifyListeners(); // le compte à rebours bouge
   }
 
-  Future<void> _sauver() => sauverCollection(col);
+  bool _aSauver = false;
+  Future<void>? _sauvegarde;
+
+  /// Un seul enregistrement à la fois : deux en même temps mélangeraient leurs textes et la collection deviendrait illisible.
+  /// Ce qui change pendant l'écriture est enregistré juste après.
+  Future<void> _sauver() {
+    _aSauver = true;
+    return _sauvegarde ??= _ecrire();
+  }
+
+  Future<void> _ecrire() async {
+    await Future<void>.value(); // _sauvegarde est posé avant la suite ; les changements du même instant s'écrivent ensemble
+    try {
+      while (_aSauver) {
+        _aSauver = false;
+        await heureSure.garder();
+        await sauverCollection(col);
+      }
+    } finally {
+      _sauvegarde = null;
+    }
+  }
 
   int get poussiere => col.poussiere;
 
@@ -124,7 +147,7 @@ class EtatCartes extends ChangeNotifier {
   void bonusJeuDuJour() {
     if (!_charge) return;
     final jour = cleJour(maintenant());
-    if (_jourBonus == jour) return;
+    if (!jourNouveau(jour, _jourBonus)) return;
     _jourBonus = jour;
     col.extra['bonus'] = jour;
     col.bonus();
@@ -138,7 +161,7 @@ class EtatCartes extends ChangeNotifier {
     if (n == 0) return 0;
     await charger();
     final jour = cleJour(journal.maintenant());
-    if (col.extra['serie'] == jour) return 0;
+    if (!jourNouveau(jour, col.extra['serie'] as String? ?? '')) return 0;
     col.extra['serie'] = jour;
     col.bonus(n);
     await _sauver();
@@ -218,9 +241,19 @@ class EtatCartes extends ChangeNotifier {
 
   @override
   void dispose() {
+    heureSure.removeListener(_tic);
     _minuteur?.cancel();
     super.dispose();
   }
+}
+
+/// Une récompense « une fois par jour » est due : [jour] vient après le [dernier] jour récompensé. Passer d'un fuseau horaire
+/// à l'autre fait revenir la veille : rien de plus. Un dernier jour très en avance vient d'un téléphone mal réglé avant le
+/// 25/12/2026 : on l'oublie.
+bool jourNouveau(String jour, String dernier) {
+  if (dernier.isEmpty || jour.compareTo(dernier) > 0) return true;
+  final d = DateTime.tryParse(dernier), j = DateTime.tryParse(jour);
+  return d == null || j == null || d.difference(j).inDays > 2;
 }
 
 final cartes = EtatCartes();

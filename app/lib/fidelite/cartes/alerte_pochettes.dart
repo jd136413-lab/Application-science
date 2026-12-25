@@ -12,6 +12,7 @@ import '../../notifications.dart';
 import '../../pubs_commun.dart' show pubsAffichees;
 import '../../reglages.dart';
 import '../../widgets.dart';
+import '../heure_sure.dart';
 import 'collection.dart';
 import 'etat_cartes.dart';
 
@@ -69,7 +70,7 @@ class AlertePochettes {
     _suite = _suite.then((_) async {
       if (voulue != _prevue) return; // déjà dépassée
       await annuler(_idAlerte);
-      if (quand != null) await programmer(id: _idAlerte, quand: quand, titre: titre, texte: texte, payload: payloadPochettes);
+      if (quand != null) await programmer(id: _idAlerte, quand: heureSure.versTelephone(quand), titre: titre, texte: texte, payload: payloadPochettes);
     }).catchError((_) {});
   }
 }
