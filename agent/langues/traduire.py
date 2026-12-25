@@ -6,7 +6,7 @@ Aucune clé, aucun appel payant. Lancé par .github/workflows/langues.yml, une m
     python traduire.py jeux es fichier.json 300      # pareil pour les questions des deux jeux
     python traduire.py compter fiches es fichier.json   # affiche le nombre de textes à traduire
 
-Le fichier : {"textes": {repère du texte français: traduction}}. Le repère est le même que dans l'appli (cleTexte,
+Le fichier : {"textes": {repère du texte français: traduction}, "rates": {repère: essais ratés}}. Le repère est le même que dans l'appli (cleTexte,
 app/lib/traductions_pretes.dart). On part de l'anglais écrit par l'agent, avec le français à côté pour lever les doutes. Une
 traduction douteuse (nombre changé, texte coupé, mauvaise écriture) est refaite, puis laissée de côté : l'appli la traduit alors
 elle-même sur le téléphone.
@@ -116,9 +116,21 @@ def groupes(sorte):
     return r
 
 
-def a_faire(sorte, faits):
-    """Les groupes, réduits aux textes qui manquent (les petits groupes de questions se traduisent par 4)."""
-    vus, res = set(faits), []
+def ouvrir(chemin):
+    """(textes traduits, essais ratés par texte) d'un fichier de langue ; vides s'il n'existe pas encore."""
+    if not os.path.exists(chemin):
+        return {}, {}
+    d = json.load(open(chemin, encoding="utf-8"))
+    return d["textes"], d.get("rates") or {}
+
+
+def ecrire(chemin, faits, rates):
+    json.dump({"textes": dict(faits), "rates": dict(rates)}, open(chemin, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+
+
+def a_faire(sorte, faits, rates):
+    """Les groupes, réduits aux textes qui manquent (les questions se traduisent par lots). Raté deux fois : laissé au téléphone."""
+    vus, res = set(faits) | {c for c, n in rates.items() if n >= 2}, []
     for g in groupes(sorte):
         l = []
         for fr, en in g:
@@ -254,8 +266,8 @@ def main():
         _, _, sorte, code, chemin = sys.argv
     else:
         _, sorte, code, chemin, minutes = sys.argv
-    faits = json.load(open(chemin, encoding="utf-8"))["textes"] if os.path.exists(chemin) else {}
-    lots = a_faire(sorte, faits)
+    faits, rates = ouvrir(chemin)
+    lots = a_faire(sorte, faits, rates)
     if sys.argv[1] == "compter":
         print(sum(len(l) for l in lots))
         return
@@ -295,7 +307,9 @@ def main():
                 continue
             neufs += len(r[0]) - len(r[1])
             refus += r[1]
-            json.dump({"textes": dict(faits)}, open(chemin, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+            for fr, _, _, _ in r[1]:
+                rates[cle_texte(fr)] = rates.get(cle_texte(fr), 0) + 1
+            ecrire(chemin, faits, rates)
             if i % 10 == 0:
                 print(f"lot {i + 1}/{len(lots)}, {neufs} textes, {round(time.time() - debut)} s", flush=True)
     print(f"{code} : {neufs} textes de plus, {len(refus)} laissés au téléphone")
@@ -303,7 +317,7 @@ def main():
         print("  -", p, "|", en[:80], "→", t[:80])
     if sorte == "fiches":  # les textes qui n'existent plus partent du fichier
         utiles = {cle_texte(str(f)) for g in groupes(sorte) for f, _ in g if f}
-        json.dump({"textes": {k: v for k, v in faits.items() if k in utiles}}, open(chemin, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+        ecrire(chemin, {k: v for k, v in faits.items() if k in utiles}, {k: n for k, n in rates.items() if k in utiles})
 
 
 if __name__ == "__main__":
