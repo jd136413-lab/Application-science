@@ -7952,5 +7952,14 @@
   "apres": "Selon le Journal du Geek, les plateformes qui ne respecteraient pas la règle s’exposeraient",
   "raison": "Montant de l'amende non retrouvé ailleurs : attribué à sa source",
   "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "upcoming_events",
+  "id": "03b5b22d-bf55-4b5e-ba12-a1a4873e9b11",
+  "avant": "Les modalités concrètes de contrôle de l’âge ne sont pas encore fixées, et la loi s’effacerait devant une future règle européenne, au plus tard fin 2028.",
+  "apres": "Le texte n'est pas encore voté et peut changer : les députés l'examinent à partir du 18 janvier 2027. Une première version a été censurée par le Conseil constitutionnel pendant l'été. Le contrôle de l’âge reste à préciser, et la loi s’effacerait devant une future règle européenne, au plus tard fin 2028.",
+  "raison": "Limite « pas encore voté » retirée par le nettoyage à cause d'une date passée (août 2026) : remise sans cette date",
+  "fait": false
  }
 ]
