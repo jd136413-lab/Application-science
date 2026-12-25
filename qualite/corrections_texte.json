@@ -7522,5 +7522,401 @@
   },
   "raison": "Type « annonce » (produit présenté) donné à un prototype de laboratoire testé chez l'animal",
   "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "46ef60ee-2716-44fa-a9bf-cfa066ae7322",
+  "avant": "Neurosciences : des bactéries intestinales âgées freinent la mémoire des souris",
+  "apres": "Neurosciences : des bactéries de l'intestin affaiblissent la mémoire des souris âgées",
+  "raison": "Ce sont les souris qui sont âgées, pas les bactéries (Stanford Medicine)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "46ef60ee-2716-44fa-a9bf-cfa066ae7322",
+  "avant": "Chez la souris, certaines bactéries de l'intestin deviennent plus nombreuses avec l'âge et freinent la mémoire, par le nerf vague qui relie intestin et cerveau. Stimuler ce nerf chez de vieilles souris a rétabli leurs performances, selon des chercheurs de Stanford en décembre 2026.",
+  "apres": "Chez la souris, certaines bactéries de l'intestin deviennent plus nombreuses avec l'âge et affaiblissent la mémoire, en brouillant les signaux du nerf vague, qui relie l'intestin au cerveau. Stimuler ce nerf a rendu à de vieilles souris une mémoire de jeunes. L'étude, menée par l'université Stanford et l'institut Arc (États-Unis), est parue dans la revue Nature en mars 2026.",
+  "raison": "Date fausse : étude parue le 11 mars 2026 dans Nature, pas en décembre (Stanford Medicine, NIH, EurekAlert) ; institut Arc et revue absents",
+  "fait": false
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "46ef60ee-2716-44fa-a9bf-cfa066ae7322",
+  "avant": "Durée du traitement antibiotique",
+  "apres": "Durée du traitement antibiotique qui a rendu la mémoire aux jeunes souris",
+  "raison": "Chiffre sans contexte (Stanford Medicine)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "46ef60ee-2716-44fa-a9bf-cfa066ae7322",
+  "avant": "Avec l'âge, certaines bactéries intestinales deviennent plus nombreuses et déclenchent une inflammation. Cette inflammation gêne les signaux du nerf vague, qui relie intestin et cerveau, vers l'hippocampe, région essentielle aux souvenirs.",
+  "apres": "Avec l'âge, certaines bactéries se multiplient, surtout Parabacteroides goldsteinii. Des graisses liées à leur présence, les acides gras à chaîne moyenne, déclenchent alors une inflammation dans l'intestin. Cette inflammation affaiblit les signaux que le nerf vague envoie à l'hippocampe, une région du cerveau essentielle aux souvenirs.",
+  "raison": "Mécanisme rangé par erreur dans les limites : remis à sa place (Stanford Medicine)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "46ef60ee-2716-44fa-a9bf-cfa066ae7322",
+  "avant": "Des jeunes souris logées avec de vieilles ont acquis leurs bactéries et perdu en mémoire. Des souris élevées sans bactéries dès la naissance ne déclinent pas avec l'âge. Les antibiotiques ont rétabli la mémoire des jeunes souris porteuses de ces bactéries. Ces tests consistent à reconnaître des objets déjà vus et à sortir de labyrinthes.",
+  "apres": "Logées un mois avec de vieilles souris, de jeunes souris ont pris leurs bactéries et perdu en mémoire. Des antibiotiques la leur ont rendue. De vieilles souris élevées sans aucune bactérie, elles, n'ont pas décliné. La mémoire est testée avec des objets à reconnaître et des labyrinthes.",
+  "raison": "Durée d'un mois absente, phrases ambiguës (Stanford Medicine)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "46ef60ee-2716-44fa-a9bf-cfa066ae7322",
+  "avant": "La stimulation du nerf vague est déjà autorisée aux États-Unis contre la dépression et l'épilepsie. Son effet sur la mémoire liée à l'âge chez l'humain reste à établir, selon les chercheurs de Stanford.",
+  "apres": "Pas encore. La stimulation du nerf vague est déjà autorisée aux États-Unis contre la dépression et l'épilepsie, mais rien ne prouve qu'elle améliore la mémoire liée à l'âge. Chez les vieilles souris, des médicaments de la même famille que l'Ozempic ont stimulé ce nerf et corrigé les troubles de mémoire.",
+  "raison": "Réponse incomplète : médicaments testés (agonistes du GLP-1) absents (institut Arc, EurekAlert)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "46ef60ee-2716-44fa-a9bf-cfa066ae7322",
+  "avant": "Chez la souris, une bactérie appelée Parabacteroides goldsteinii augmente avec l'âge ; des graisses particulières, les acides gras à chaîne moyenne, déclenchent cette inflammation.",
+  "apres": "Tout a été observé chez la souris : on ne sait pas encore si le même mécanisme existe chez l'humain. Les antibiotiques ne sont pas une solution à long terme, selon les chercheurs.",
+  "raison": "Fausse limite (un mécanisme) ; la vraie limite, souris seulement, avait été retirée (institut Arc)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "7f6c2bbc-0690-4ef0-baa2-8d425b388170",
+  "avant": "L'entreprise suédoise AirForestry a mis au point un drone qui coupe des arbres depuis le ciel, puis les emporte par les airs.",
+  "apres": "L'entreprise suédoise AirForestry a mis au point un drone électrique géant qui coupe de jeunes arbres depuis le ciel, puis les emporte par les airs. Elle a annoncé en mai 2026 sa première récolte dans une vraie forêt, en Suède.",
+  "raison": "Date et résultat réel absents (TechRadar, Wood Central, Gadget Review)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "7f6c2bbc-0690-4ef0-baa2-8d425b388170",
+  "avant": "Envergure du drone, qui tient ses six bras moteurs",
+  "apres": "Envergure du drone, porté par six moteurs",
+  "raison": "Formulation incompréhensible (Futura Sciences, TechRadar)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "7f6c2bbc-0690-4ef0-baa2-8d425b388170",
+  "avant": "Masse du drone, en fibre de carbone",
+  "apres": "Masse du drone seul, sans son outil de coupe de 60 kg",
+  "raison": "Outil de 60 kg non compté (Futura Sciences, New Atlas)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "7f6c2bbc-0690-4ef0-baa2-8d425b388170",
+  "avant": "une trentaine d'arbres",
+  "apres": "environ 30 arbres",
+  "raison": "Valeur en toutes lettres dans l'encadré",
+  "fait": false
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "7f6c2bbc-0690-4ef0-baa2-8d425b388170",
+  "avant": "Coupes par heure annoncées par l'entreprise",
+  "apres": "Rythme annoncé par l'entreprise, par heure et par drone",
+  "raison": "Précision : par drone (TechRadar)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "7f6c2bbc-0690-4ef0-baa2-8d425b388170",
+  "avant": "Guidé par une cartographie forestière et une IA, le drone se place au-dessus de l'arbre. Son outil de découpe entoure la cime et élague les branches au ras du tronc. Une tronçonneuse sectionne ensuite la base, puis le drone soulève le tronc et le transporte. Il porte jusqu'à 200 kg, ce qui limite l'usage aux jeunes arbres d'une dizaine de mètres au maximum.",
+  "apres": "Guidé par une carte de la forêt et une IA, le drone se place au-dessus de l'arbre et fait descendre son outil au bout de câbles. L'outil entoure la cime, puis coupe les branches le long du tronc en descendant. Une tronçonneuse tranche la base, et le drone emporte le tronc. Il ne peut soulever que de jeunes arbres, d'une dizaine de mètres au plus.",
+  "raison": "Répétition des 200 kg ; câbles absents ; phrases simplifiées (Futura Sciences)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "7f6c2bbc-0690-4ef0-baa2-8d425b388170",
+  "avant": "Selon AirForestry, le procédé limiterait l'exposition des bûcherons aux risques, sans endommager les sols avec de lourds véhicules. Il accroîtrait aussi la croissance des peuplements forestiers de 8 %, d'après ses créateurs.",
+  "apres": "Aucun engin lourd ne roule en forêt : le sol n'est pas tassé et les bûcherons sont moins exposés aux accidents. Le drone sert à l'éclaircie, qui consiste à retirer quelques arbres pour laisser grandir les autres. Selon des données préliminaires de l'entreprise, la forêt pousserait ainsi 8 % de plus sur un cycle complet.",
+  "raison": "Éclaircie non expliquée ; les 8 % sont des données préliminaires (SCA, 27/05/2026)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "7f6c2bbc-0690-4ef0-baa2-8d425b388170",
+  "avant": "Le constructeur ne précise pas si la masse transportable tient compte du vent et du balancement de la charge.",
+  "apres": "La récolte entièrement autonome n'a été montrée que sur un terrain d'essai, pas dans une forêt exploitée. La durée de vol et la tenue au vent ne sont pas connues.",
+  "raison": "Limite principale absente (TechRadar, Gadget Review)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "7f6c2bbc-0690-4ef0-baa2-8d425b388170",
+  "avant": "Son autonomie n'est pas connue, et la rentabilité demande une centaine d'arbres coupés.",
+  "apres": "Pour être rentable, il faudrait couper 100 à 130 arbres par heure, selon l'entreprise : il faudrait donc plusieurs drones à la fois.",
+  "raison": "Faux : une centaine d'arbres PAR HEURE, pas une centaine d'arbres en tout (Futura Sciences, TechRadar)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "e31866b8-3636-4ff0-8fbb-8a2e42d817c1",
+  "avant": "Médecine : l'exercice réduit de 45 % le temps en fibrillation auriculaire",
+  "apres": "Médecine : l'exercice réduit de 45 % le temps passé avec un trouble du rythme cardiaque",
+  "raison": "Jargon dans le titre (fibrillation auriculaire, expliquée dès le chapô)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "e31866b8-3636-4ff0-8fbb-8a2e42d817c1",
+  "avant": "Un programme d'exercice encadré réduit nettement le temps passé en fibrillation auriculaire, un trouble fréquent du rythme cardiaque. C'est le résultat d'un essai clinique norvégien publié dans The BMJ. Le temps passé en fibrillation tombe de 7,1 % à 3,9 % : la baisse de 45 % est relative.",
+  "apres": "Un an d'exercice encadré réduit de 45 % le temps passé en fibrillation auriculaire, un trouble fréquent où le cœur bat de façon irrégulière et souvent trop vite. Ce trouble occupe 3,9 % du temps des patients qui s'entraînent, contre 7,1 % chez les autres. L'essai clinique, mené en Norvège, est paru dans la revue The BMJ le 2 décembre 2026.",
+  "raison": "Phrase « la baisse est relative » peu claire ; il s'agit de deux groupes comparés, pas d'une évolution ; date absente (BMJ Group)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "e31866b8-3636-4ff0-8fbb-8a2e42d817c1",
+  "avant": "Temps passé en fibrillation, groupe d'exercice",
+  "apres": "Part du temps passée en fibrillation, avec l'exercice",
+  "raison": "Clarté : pourcentage de quoi ? (BMJ Group)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "e31866b8-3636-4ff0-8fbb-8a2e42d817c1",
+  "avant": "Temps passé en fibrillation, soins habituels seuls",
+  "apres": "Part du temps passée en fibrillation, avec les soins habituels seuls",
+  "raison": "Clarté : pourcentage de quoi ? (BMJ Group)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "e31866b8-3636-4ff0-8fbb-8a2e42d817c1",
+  "avant": "Ces patients, d'âge moyen 64 ans et à 70 % d'hommes, avaient une fibrillation non permanente et n'avaient pas atteint les objectifs d'activité physique des trois mois précédents. Répartis au hasard, ils suivent pendant un an soit un programme d'exercice, soit les soins habituels.",
+  "apres": "Des patients peu actifs, de 64 ans en moyenne, dont 70 % d'hommes, ont été suivis pendant un an. Leur fibrillation n'était pas permanente. Un tirage au sort a décidé qui ajouterait le programme d'exercice à ses soins habituels.",
+  "raison": "Phrase trop longue, « non permanente » peu clair (BMJ Group)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "e31866b8-3636-4ff0-8fbb-8a2e42d817c1",
+  "avant": "Chaque participant porte un moniteur du rythme cardiaque qui détecte en continu les épisodes, dans les deux groupes. Le groupe d'exercice suit des séances encadrées et un entraînement guidé à distance, en plus des soins habituels. Le groupe témoin ne reçoit que les soins habituels.",
+  "apres": "Un appareil a enregistré le rythme du cœur en continu dans les deux groupes. Le programme commençait par des séances encadrées, puis les patients s'entraînaient surtout chez eux, suivis à distance.",
+  "raison": "Répétitions avec le paragraphe précédent ; déroulé du programme précisé (Epocrates, connectsci)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "e31866b8-3636-4ff0-8fbb-8a2e42d817c1",
+  "avant": "Les patients de l'exercice ont une meilleure endurance cardiaque et respiratoire et moins d'hospitalisations liées à la fibrillation. La qualité de vie s'est améliorée dans les deux groupes, sans différence significative.",
+  "apres": "Le groupe qui s'entraînait a eu moins d'hospitalisations liées à ce trouble : 37, contre 67 dans l'autre groupe. Son endurance s'est aussi améliorée. La qualité de vie a progressé dans les deux groupes, sans différence nette entre eux.",
+  "raison": "Chiffres des hospitalisations absents (Epocrates, d'après The BMJ)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "e31866b8-3636-4ff0-8fbb-8a2e42d817c1",
+  "avant": "Participants et chercheurs connaissaient les groupes : l'essai n'était pas en aveugle. Les résultats restent incertains pour d'autres populations de patients et d'autres systèmes de santé.",
+  "apres": "Patients et chercheurs savaient qui faisait de l'exercice, ce qui a pu influencer une partie des résultats. On ignore s'ils valent pour d'autres patients ou d'autres pays.",
+  "raison": "« En aveugle » non expliqué (BMJ Group)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "e31866b8-3636-4ff0-8fbb-8a2e42d817c1",
+  "avant": "Les effets indésirables ne sont pas précisés.",
+  "apres": "Les auteurs jugent l'exercice sûr pour ces patients. Les effets indésirables éventuels ne sont pas détaillés ici.",
+  "raison": "Phrase automatique incomplète : les auteurs parlent de sécurité (BMJ Group, News-Medical)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "e31866b8-3636-4ff0-8fbb-8a2e42d817c1",
+  "avant": "Aucune date ni aucun pays de disponibilité n'est annoncé.",
+  "apres": "L'essai a duré un an : on ne sait pas si le bénéfice se maintient ensuite.",
+  "raison": "Phrase automatique hors sujet : un programme d'exercice n'a pas de date de disponibilité",
+  "fait": false
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "f79c9046-bbe7-487b-8ea4-7e7317865575",
+  "avant": "Une équipe népalaise a réussi à faire tenir un modèle de synthèse vocale de 8 979 paramètres dans un QR code. Le gain de taille a un coût : la voix reste très imparfaite.",
+  "apres": "Ampixa Labs, une petite équipe népalaise, a fait tenir une voix de synthèse dans un seul QR code. Son modèle d'IA ne compte que 8 979 paramètres. L'exploit, dévoilé en décembre 2026, est surtout symbolique : la voix reste très imparfaite.",
+  "raison": "Nom de l'équipe et date absents (Tom's Hardware, Wccftech)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "f79c9046-bbe7-487b-8ea4-7e7317865575",
+  "avant": "Taille du QR code contenant le modèle",
+  "apres": "Taille du modèle de voix contenu dans le QR code",
+  "raison": "C'est le contenu qui pèse 2 795 octets (Tom's Hardware)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "f79c9046-bbe7-487b-8ea4-7e7317865575",
+  "avant": "Taux d'erreur de la voix d'un seul code",
+  "apres": "Mots mal compris par un logiciel qui écoute la voix du QR code",
+  "raison": "Taux d'erreur de quoi ? (Tom's Hardware)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "f79c9046-bbe7-487b-8ea4-7e7317865575",
+  "avant": "Taux d'erreur de la version de 203 Ko",
+  "apres": "Mots mal compris avec une version plus grosse, de 203 Ko",
+  "raison": "Taux d'erreur de quoi ? (Tom's Hardware)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "f79c9046-bbe7-487b-8ea4-7e7317865575",
+  "avant": "Le QR code contient une très longue adresse web, et le modèle est placé après le signe #. Chaque nombre est compressé de 16 bits à environ 2,5 bits, ce qui ramène la voix à 2,8 Ko. Le modèle calcule durée, hauteur et timbre des sons, et un programme audio produit la voix.",
+  "apres": "Le QR code contient une très longue adresse web, et le modèle est écrit à la fin de cette adresse. Pour gagner de la place, chaque nombre du modèle occupe environ 2,5 bits au lieu de 16. Le modèle calcule la durée, la hauteur et le timbre de chaque son, puis un programme audio en fait une voix.",
+  "raison": "Jargon et phrase ambiguë (Tom's Hardware)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "f79c9046-bbe7-487b-8ea4-7e7317865575",
+  "avant": "Un logiciel de reconnaissance vocale a transcrit 200 phrases anglaises lues par chaque voix, et l'écart entre les versions est net. Le même type de logiciel a aussi noté la naturalité sur 5. Le développeur juge lui-même le projet « pure gimmick ».",
+  "apres": "En partie. Un logiciel de reconnaissance vocale a écouté 200 phrases anglaises et s'est trompé sur environ un mot sur neuf. Un autre test automatique note son naturel 2,46 sur 5, contre 4,19 pour la version de 203 Ko. Le développeur parle lui-même d'un « pur gadget ».",
+  "raison": "Ne répondait pas à la question ; anglais non traduit (« pure gimmick ») (Tom's Hardware)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "f79c9046-bbe7-487b-8ea4-7e7317865575",
+  "avant": "Qu'est-ce qui est nouveau par rapport aux voix classiques ?",
+  "apres": "À quoi une voix aussi petite peut-elle servir ?",
+  "raison": "La question ne correspondait pas à la réponse",
+  "fait": false
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "f79c9046-bbe7-487b-8ea4-7e7317865575",
+  "avant": "La version plus grosse, d'environ 110 000 paramètres, obtient une note de naturalité de 4,19 sur 5, contre 2,46 pour la voix d'un seul code. L'objectif affiché est de faire parler de très petites puces, comme celle d'une Arduino Uno.",
+  "apres": "Le but est de faire parler de très petites puces, comme celle d'une carte Arduino Uno. Une version de 53 Ko, plus fiable, tourne déjà sur une puce à environ 3 dollars : lors d'un essai, il lui a fallu 2,3 secondes pour produire 2,1 secondes de voix.",
+  "raison": "Répétition des notes ; usage réel absent (Tom's Hardware)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "f79c9046-bbe7-487b-8ea4-7e7317865575",
+  "avant": "Le programme de synthèse se charge depuis la page d'Ampixa, donc le « zéro serveur » ne vaut que pour les codes.",
+  "apres": "Le QR code ne suffit pas : il faut charger une page web et un logiciel de 11,6 Mo qui transforme le texte écrit en sons à prononcer.",
+  "raison": "Jargon ; limite principale mal expliquée (Tom's Hardware, Let's Data Science)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "f79c9046-bbe7-487b-8ea4-7e7317865575",
+  "avant": "Les tests portent sur des phrases anglaises ; la voix la plus petite est jugée peu naturelle.",
+  "apres": "Un second QR code peut remplacer ce logiciel, mais les erreurs montent alors à 19,26 %.",
+  "raison": "Second code cité sans être expliqué (Tom's Hardware)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "f79c9046-bbe7-487b-8ea4-7e7317865575",
+  "avant": "Un ordinateur doit encore transformer le texte en sons, et le second code fait monter l'erreur à 19,26 %.",
+  "apres": "Les tests ont été faits par l'équipe elle-même, sur des phrases anglaises et avec des logiciels. Des humains n'ont donné que 1,52 sur 5 à une ancienne voix pourtant 30 fois plus grosse.",
+  "raison": "Vraie limite absente : tests internes et automatiques (Tom's Hardware)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-25",
+  "table": "upcoming_events",
+  "id": "32384063-3633-406b-b737-58411bac2bef",
+  "avant": "ASUS doit présenter au CES 2027, à Las Vegas, un PC portable Vivobook sans ventilateur, refroidi passivement comme le MacBook Air. Pour l'instant, seul un court teaser vidéo a été publié.",
+  "apres": "ASUS devrait présenter un PC portable Vivobook sans ventilateur au CES 2027, le grand salon de l'électronique de Las Vegas. Sa conférence en ligne a lieu le 5 janvier à 15 h sur place, soit le 6 janvier à minuit, heure de Paris. Pour l'instant, seule une courte vidéo a été publiée.",
+  "raison": "Heure de la conférence absente (iTWire, Clubic) ; CES non expliqué",
+  "fait": false
+ },
+ {
+  "date": "2026-12-25",
+  "table": "upcoming_events",
+  "id": "32384063-3633-406b-b737-58411bac2bef",
+  "avant": "Durée du clip de teasing publié",
+  "apres": "Durée de la vidéo publiée par ASUS",
+  "raison": "Anglicisme",
+  "fait": false
+ },
+ {
+  "date": "2026-12-25",
+  "table": "upcoming_events",
+  "id": "32384063-3633-406b-b737-58411bac2bef",
+  "avant": "Puissance maximale (TDP) du processeur du Vivobook Flip 14 sans ventilateur de 2017",
+  "apres": "Puissance du processeur d'un ancien Vivobook sans ventilateur, sorti en 2017",
+  "raison": "Jargon (TDP) (Clubic)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-25",
+  "table": "upcoming_events",
+  "id": "32384063-3633-406b-b737-58411bac2bef",
+  "avant": "Au lieu de ventilateurs et de caloducs (tubes qui transportent la chaleur), l'appareil utiliserait une plaque de dissipation passive pour évacuer la chaleur. Le processeur resterait à des températures raisonnables, sans aucun bruit.",
+  "apres": "Une plaque, sans aucune pièce qui tourne, évacuerait la chaleur du processeur : l'ordinateur ne ferait donc pas de bruit. Un site spécialisé parle d'une chambre à vapeur, une plaque creuse où un liquide répartit la chaleur.",
+  "raison": "Jargon (caloducs, dissipation passive) (Clubic, Trashbox)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-25",
+  "table": "upcoming_events",
+  "id": "32384063-3633-406b-b737-58411bac2bef",
+  "avant": "C'est la grande inconnue. Les pistes évoquées sont une puce ARM comme celle du Surface Laptop de Microsoft, les futures puces Intel Nova Lake ou des processeurs AMD Ryzen.",
+  "apres": "ASUS ne l'a pas dit. La presse évoque une puce économe de type ARM, comme dans les téléphones, une future puce d'Intel (Nova Lake) ou un processeur AMD Ryzen.",
+  "raison": "Rumeurs de la presse non attribuées, jargon (Clubic)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-25",
+  "table": "upcoming_events",
+  "id": "32384063-3633-406b-b737-58411bac2bef",
+  "avant": "Le processeur et le nom exact du modèle ne sont pas encore annoncés.",
+  "apres": "Le processeur et le nom du modèle ne sont pas confirmés ; un site spécialisé parle du Vivobook S14.",
+  "raison": "Nom évoqué ailleurs (Trashbox)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-25",
+  "table": "upcoming_events",
+  "id": "32384063-3633-406b-b737-58411bac2bef",
+  "avant": "Les détails sont attendus lors de la conférence d'ASUS au CES.",
+  "apres": "Le prix, l'autonomie et la date de vente ne sont pas connus.",
+  "raison": "« Limite » qui n'était qu'un rendez-vous (Clubic)",
+  "fait": false
  }
 ]
