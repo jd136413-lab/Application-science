@@ -18,7 +18,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../donnees.dart' show supabaseCle, supabaseUrl;
 import '../reglages.dart' show lienWeb;
-import 'uptime_vide.dart' if (dart.library.ffi) 'uptime_telephone.dart' as systeme;
+import 'uptime_vide.dart' if (dart.library.io) 'uptime_telephone.dart' as systeme;
 
 /// « Fri, 25 Dec 2026 22:11:00 GMT » (la date des réponses d'internet) ; null si elle est illisible.
 DateTime? lireDateHttp(String? s) {
