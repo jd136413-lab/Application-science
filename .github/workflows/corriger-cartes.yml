@@ -36,6 +36,7 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          SUIVI_TOKEN: ${{ secrets.SUIVI_TOKEN }}   # 25/12 : lire les sauvegardes pour remettre une carte retirée à tort
           REFAIRE: ${{ github.event.inputs.refaire || 'non' }}
         run: python corriger_cartes.py
       - name: Enregistrer les corrections faites

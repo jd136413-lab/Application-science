@@ -106,12 +106,69 @@ def _remplacer_blocs(blocs, avant, apres):
     return n
 
 
+# 25/12 (oui de Maxime) : remettre une carte À venir retirée à tort (4 cas depuis le 19/12). Entrée :
+#   {"table": "upcoming_events", "remettre": "<id>", "raison": "…", "fait": false}
+# La carte est relue dans la sauvegarde la plus récente qui la contient (repo privé), réinsérée telle quelle, et son adresse est retirée de la liste des refus.
+def carte_sauvegardee(id_: str) -> tuple[dict | None, str]:
+    """(carte, date de la sauvegarde), ou (None, raison)."""
+    import gzip
+    import subprocess
+    import tempfile
+    jeton = os.environ.get("SUIVI_TOKEN", "").strip()
+    if not jeton:
+        return None, "secret SUIVI_TOKEN absent"
+    depot = os.environ.get("SUIVI_DEPOT", "jd136413-lab/novastem-suivi")
+    with tempfile.TemporaryDirectory() as tmp:
+        if subprocess.run(["git", "clone", "--depth", "1", "-q", f"https://x-access-token:{jeton}@github.com/{depot}.git",
+                           tmp], capture_output=True).returncode != 0:
+            return None, "repo privé inaccessible"
+        dossier = os.path.join(tmp, "sauvegardes")
+        for jour in sorted(os.listdir(dossier), reverse=True):
+            f = os.path.join(dossier, jour, "upcoming_events.json.gz")
+            if os.path.exists(f):
+                for e in json.load(gzip.open(f, "rt", encoding="utf-8")):
+                    if e.get("id") == id_:
+                        return e, jour
+    return None, "absente de toutes les sauvegardes"
+
+
+def remettre_cartes(entrees: list) -> int:
+    from datetime import date
+    n = 0
+    for c in [c for c in entrees if not c.get("fait") and c.get("remettre")]:
+        e, info = carte_sauvegardee(c["remettre"])
+        if not e:
+            print(f"✖ carte {c['remettre'][:8]} non remise : {info}")
+            continue
+        if str(e.get("event_date") or "")[:10] < date.today().isoformat():
+            print(f"✖ carte non remise, date passée : {e.get('title', '')[:70]}")
+            continue
+        # déjà là, ou recréée entre-temps à partir du même article : jamais deux cartes pour le même événement
+        r = requests.get(URL, headers=ENTETES, timeout=30, params={"select": "id,source_url", "limit": "1000"})
+        r.raise_for_status()
+        if any(x["id"] == e["id"] or x["source_url"] == e["source_url"] for x in r.json()):
+            print(f"· carte déjà présente : {e.get('title', '')[:70]}")
+            c["fait"] = True
+            continue
+        p = requests.post(URL, headers=dict(ENTETES, Prefer="return=minimal"), timeout=30, json=e)
+        if p.status_code >= 300:
+            print(f"✖ carte non remise ({p.status_code}) {p.text[:150]}")
+            continue
+        d = requests.delete(URL.rsplit("/", 1)[0] + "/upcoming_refus", headers=dict(ENTETES, Prefer="return=minimal"),
+                            timeout=30, params={"source_url": f"eq.{e['source_url']}"})
+        print(f"✔ carte remise (sauvegarde du {info}) : {e.get('title', '')[:70]}"
+              + ("" if d.status_code < 300 else f" — refus non effacé ({d.status_code})"))
+        c["fait"] = True
+        n += 1
+    return n
+
+
 def corriger_textes() -> int:
     try:
         entrees = json.load(open(FICHIER_TEXTES, encoding="utf-8"))
     except FileNotFoundError:
         return 0
-    faites = 0
+    faites = remettre_cartes(entrees)      # d'abord, pour que les corrections de texte s'appliquent aussi à la carte remise
     # 02/12 : {"table": "upcoming_events", "vider_blocs": "<id>", "fait": false} → résumé trop mince retiré
     # (la carte revient à son texte court d'origine ; l'agent ne le réécrit que si la source s'est enrichie).
     url_av = os.environ["SUPABASE_URL"].rstrip("/") + "/rest/v1/upcoming_events"
