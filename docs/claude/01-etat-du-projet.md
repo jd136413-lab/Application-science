@@ -23,7 +23,9 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
 
 ## Ce qui tourne aujourd'hui
 
-- **Agent de collecte** : 2 passages par jour, **8 h 20 et 18 h 20 (Paris)**, déclenchés par **cron-job.org**
+- **Chaîne « Sonnet + Opus »** (depuis le 25/12, remplace l'agent) : tâche programmée Claude, **8 h 11 et 18 h 11 (Paris)**, sur
+  l'abonnement de Maxime, 0 $ d'API. 4 fiches au plus par passage, plus « À venir », images, vidéos, traductions. Mode d'emploi : `qualite/CHAINE.md`.
+- **Agent de collecte : EN PAUSE depuis le 25/12** (`agent.yml`, case `reprendre`), prêt à repartir jusqu'au 08/01/2027. Avant : 2 passages par jour, **8 h 20 et 18 h 20 (Paris)**, déclenchés par **cron-job.org**
   (tâche « Agent Novum », requête vers l'API GitHub). ≈ 4 fiches par passage, ≈ 0,05 $ par passage (Haiku 5.5).
   Le dimanche soir il fait aussi le « contrôle de la semaine », le samedi soir il lance la « vidéo de la semaine ».
 - **Contenu** : deux fils, **Sciences** et **Technologies**, + onglet **À venir** (lancements, éclipses, salons…),
@@ -31,7 +33,7 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
   Vocabulaire depuis le 20/12), Favoris, onglet Soumettre (mode administrateur), notifications Firebase, 20 langues.
 - **Résumé « à blocs »** (depuis le 25/11) : chapô, « En chiffres », questions-réponses, limites.
 - **Pubs AdMob** (scénario D, format B) et achat « Retirer les annonces » : code en place.
-- **Suivi qualité** : une tâche programmée Claude vérifie chaque passage sur ses sources et corrige les fiches
+- **Suivi qualité** : **en pause depuis le 25/12** (la chaîne vérifie ses fiches avant de publier). Avant : une tâche programmée Claude vérifie chaque passage sur ses sources et corrige les fiches
   (`qualite/PROTOCOLE.md`). Tâches arrêtées le 14/12 (projet Claude perdu), **recréées le 15/12** : voir
   `docs/TACHES_PROGRAMMEES.md`.
 - **Vidéos courtes** verticales (FR + EN) fabriquées par Claude dans GitHub Actions et **publiées via Metricool** : voir `04-videos.md`.
@@ -46,6 +48,10 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
 
 ## Dernières nouvelles
 
+- 25/12, 22h57 : **Maxime choisit « Remplacer l'agent »** après le dernier test comparatif (agent 6,7/10 à la publication, Sonnet + Opus 8,4 du
+  premier coup, agent corrigé 8,6 ; https://claude.ai/artifact/XyvvmSBxw6ud6sR2gmaKcG). La chaîne publie matin et soir, avec un choix de sujets
+  plus strict (filtre « vraie avancée », étoiles sévères). Agent payant et suivi qualité en pause. À faire avec lui : mesurer l'abonnement
+  le 03/01/2027 (fin des limites doublées), puis décider le 08/01 de garder ou de retirer l'agent. Retour en arrière : fin de `qualite/CHAINE.md`.
 - 25/12, 23h : le suivi qualité peut **remettre une carte « À venir » retirée à tort** (oui de Maxime, gratuit ; mode d'emploi :
   `qualite/PROTOCOLE.md`). La carte sur la loi française des réseaux sociaux est remise.
 - 24/12, 21h : la **chaîne « Sonnet + Opus » fait maintenant tout ce que fait l'agent** (demande de Maxime) : titres, vidéos, images vérifiées,

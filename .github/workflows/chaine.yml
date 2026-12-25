@@ -32,7 +32,7 @@ on:
         type: string
 
 permissions:
-  contents: read
+  contents: write   # enregistrer agent/bilan_sources.md une fois par jour
 
 concurrency:
   group: chaine
@@ -52,6 +52,12 @@ jobs:
       - run: pip install -r agent/requirements.txt
       - if: ${{ inputs.mode == 'video' }}
         run: pip install numpy pillow soundfile
+      # Bilan des sources commencé par l'agent (30 jours) : repris une fois, ensuite la copie du repo privé est utilisée.
+      - uses: actions/cache/restore@v4
+        with:
+          path: agent/stats_sources.json
+          key: stats-sources-v1-chaine
+          restore-keys: stats-sources-v1-
       - name: Chaîne
         working-directory: agent
         env:
@@ -66,3 +72,12 @@ jobs:
           SUIVI_TOKEN: ${{ secrets.SUIVI_TOKEN }}
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
         run: python chaine.py
+      - name: Enregistrer le bilan des sources (passage du matin)
+        if: ${{ inputs.mode == 'publier' && inputs.ecrire == 'oui' }}
+        run: |
+          if [ "$(TZ=Europe/Paris date +%H)" -ge 14 ] || git diff --quiet -- agent/bilan_sources.md; then echo "Rien à enregistrer."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add agent/bilan_sources.md
+          git commit -q -m "Bilan des sources [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
