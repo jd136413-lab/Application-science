@@ -1,0 +1,1 @@
+('Nextcloud-AI/madlad400-3b-mt-ct2-int8', None, 'aa32bbdeba7880eff2096ec044cb155a340a9400')
