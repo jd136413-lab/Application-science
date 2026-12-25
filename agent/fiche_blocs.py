@@ -185,7 +185,10 @@ def chiffres_clairs(lignes, al=None) -> list:
 # (« à vérifier avant publication »), et des « limites » qui n'en étaient pas (un avantage annoncé,
 # une étape déjà passée). Les unités anglo-saxonnes restaient non converties (« 180 miles par heure »).
 NOTE_REDACTEUR = re.compile(
-    r"(?:à|a) v[ée]rifier|avant (?:la )?publication|doit (?:encore )?être v[ée]rifi|contredi[st]|"
+    # 25/12 soir (suivi qualité) : « le même mécanisme doit encore être vérifié chez l'humain » est une vraie limite
+    # (bactéries intestinales : la seule limite de la fiche avait été retirée)
+    r"(?:(?:à|a) v[ée]rifier|doit (?:encore )?être v[ée]rifi\w*)\b(?! (?:chez|sur (?:des|l['’]|un|d['’])|par d['’]autres))|"
+    r"avant (?:la )?publication|contredi[st]|"
     r"(?:la|le|les) (?:source|statut)s? (?:de la source )?(?:indique|annonce|signale)n?t? d[ée]j[àa]|"
     r"statut de la source|ne correspond pas à un [ée]v[ée]nement|incoh[ée]ren", re.I)
 FAUSSE_LIMITE = re.compile(
@@ -320,8 +323,16 @@ def nettoyer(f, sources, fil, prof, importance, n_car):
         b["question"] = q
         blocs.append(b)                     # ordre choisi par le rédacteur
     if len(blocs) > n_max:
-        al.append(f"{len(blocs)} blocs : {n_max} au plus, retirés : {[b['cle'] for b in blocs[n_max:]]}")
+        trop = {b["cle"]: b.get("texte", "") for b in blocs[n_max:]}
+        al.append(f"{len(blocs)} blocs : {n_max} au plus, retirés : {list(trop)}")
         blocs = blocs[:n_max]
+        # 24/12 soir (suivi qualité) : un bloc retiré faute de place n'est pas une information absente (cancer de l'endomètre :
+        # « Aucune date… de disponibilité » alors que le bloc « disponible » venait d'être coupé), et les effets
+        # indésirables d'un traitement ne doivent pas disparaître avec leur bloc.
+        f["absents"] = [k for k in f.get("absents") or [] if k not in trop]
+        if trop.get("effets_indesirables"):
+            al.append("effets indésirables perdus avec leur bloc : garde-les en une phrase courte dans un bloc existant : "
+                      f"« {trop['effets_indesirables']} »")
     f["blocs"] = blocs
     f["en_chiffres"] = chiffres_clairs(f.get("en_chiffres"), al)
     if f.get("en_chiffres") and len(f["en_chiffres"]) < 2:
@@ -404,9 +415,20 @@ def etude_ancienne(texte_sources: str, annee: int | None = None) -> str:
     for a, m in DOI_ELSEVIER.findall(texte_sources or ""):
         if 0 < int(m) <= 12 and (auj.year - int(a)) * 12 + auj.month - int(m) > 4:
             return f"{a} (DOI de {m}/{a})"
+    # 24/12 soir (suivi qualité) : « publiée en octobre 2026 », lu fin décembre : au moins 2 mois avant, le lecteur doit le
+    # savoir (4 sujets sur 4 dataient d'avril à octobre ce soir-là)
+    for m in ETUDE_DU_MOIS.finditer(texte_sources or ""):
+        mois = _MOIS.get(m.group(1).lower()) or _MOIS_EN.index(m.group(1).lower()) + 1
+        if int(m.group(2)) == auj.year and auj.month - mois >= 2 and not AUTRE_ETUDE.search(
+                re.split(r"[.!?]\s", texte_sources[max(0, m.start() - 80):m.start()])[-1] + m.group(0)):
+            return f"{[k for k, v in _MOIS.items() if v == mois][0]} {auj.year}"
     return ""
 
 
+_MOIS_EN = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november",
+            "december"]
+ETUDE_DU_MOIS = re.compile(r"\b(?:publi(?:ée?s?|shed)|parue?s?)\W{1,3}(?:(?!\d{4})[\w'’&.-]+\W+){0,8}?(" + "|".join([*_MOIS, *_MOIS_EN]) +
+                           r")\s+(?:\d{1,2},\s*)?(20\d\d)\b", re.I)
 AUTRE_ETUDE = re.compile(r"\b(?:separate|previous(?:ly)?|earlier|prior|another|since|depuis|années|autre étude|"
                          r"précédente?s?|antérieure?s?)\b", re.I)
 REFERENCE_REVUE = re.compile(r",\s((?:19|20)\d\d);\s?\d+\s?\(")

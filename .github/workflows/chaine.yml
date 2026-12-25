@@ -8,7 +8,7 @@ on:
     inputs:
       mode:
         type: choice
-        options: [collecte, lire, controle, publier]
+        options: [collecte, lire, controle, publier, semaine, video, lecteurs]
         default: collecte
       urls:
         description: "mode lire : adresses https séparées par des espaces"
@@ -24,12 +24,15 @@ on:
         type: choice
         options: ["non", "oui"]
         default: "non"
+      avant:
+        description: "essai comparatif : lire la base comme elle était à cet instant (2026-12-25T08:00:00+01:00) ; rien n'est écrit"
+        type: string
       jeton:
         description: "repère libre pour retrouver le lancement"
         type: string
 
 permissions:
-  contents: read
+  contents: write   # enregistrer agent/bilan_sources.md une fois par jour
 
 concurrency:
   group: chaine
@@ -47,6 +50,14 @@ jobs:
           cache: pip
           cache-dependency-path: agent/requirements.txt
       - run: pip install -r agent/requirements.txt
+      - if: ${{ inputs.mode == 'video' }}
+        run: pip install numpy pillow soundfile
+      # Bilan des sources commencé par l'agent (30 jours) : repris une fois, ensuite la copie du repo privé est utilisée.
+      - uses: actions/cache/restore@v4
+        with:
+          path: agent/stats_sources.json
+          key: stats-sources-v1-chaine
+          restore-keys: stats-sources-v1-
       - name: Chaîne
         working-directory: agent
         env:
@@ -55,8 +66,18 @@ jobs:
           BRANCHE_TRAVAIL: ${{ inputs.branche }}
           FICHIER: ${{ inputs.fichier }}
           ECRIRE: ${{ inputs.ecrire }}
+          AVANT: ${{ inputs.avant }}
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
           SUIVI_TOKEN: ${{ secrets.SUIVI_TOKEN }}
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
         run: python chaine.py
+      - name: Enregistrer le bilan des sources (passage du matin)
+        if: ${{ inputs.mode == 'publier' && inputs.ecrire == 'oui' }}
+        run: |
+          if [ "$(TZ=Europe/Paris date +%H)" -ge 14 ] || git diff --quiet -- agent/bilan_sources.md; then echo "Rien à enregistrer."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add agent/bilan_sources.md
+          git commit -q -m "Bilan des sources [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done

@@ -12,6 +12,10 @@
   comme doublon du Velociraptor, indices « academy, national, natural » (PNAS, Muséum d'histoire naturelle, fondation
   nationale chinoise). **Fait** : 9 noms d'institutions ajoutés. Si un 6e cas arrive, changer de méthode plutôt que
   d'allonger la liste : ne compter que les indices présents aussi dans le **titre** de l'article (petite correction).
+  **25/12 soir : 6e cas** : la méduse « immortelle » (Futura Sciences, 1★) écartée comme doublon du drone bûcheron, indices
+  « certaines, lire, video » (habillage de Futura : « Lire la suite », « EN VIDÉO »). **Correction mineure à faire au prochain
+  passage** (plafond de 2 atteint ce soir) : changer de méthode dans `main.py`, exiger qu'au moins un indice commun soit aussi
+  dans le titre de l'un des deux articles.
 - **FAIT (18/12 matin) — nouveau** — **Fausse alerte « avance » pour une échéance repoussée** : Nebula-1 (Deep Blue
   Aerospace) et Hyperbola-3 (i-Space) sont passées de « d'ici fin 2026 » à « d'ici fin 2027 », et les téléphones qui
   les suivaient ont reçu « avancé ». Corrigé dans `a_venir.py` (le sens est maintenant calculé pour toutes les dates).
@@ -64,6 +68,30 @@
   suivi qualité les rajoute presque à chaque passage. **À décider par Maxime** (gratuit, consigne pas plus longue) : remplacer
   cette interdiction par « une seule phrase courte en fin de chapô : équipe, date et revue ; dire si l'étude n'est pas encore
   relue ». Recommandé : oui, environ une correction de moins par fiche.
+  **24/12, 20h37** : Maxime dit oui pour la chaîne « Sonnet + Opus » (fait dans `CHAINE.md`). La consigne de l'agent payant n'est
+  pas changée avant le test comparatif du 25/12, pour ne pas fausser la comparaison.
+  **24/12 soir** : encore 3 fiches sur 4 sans revue.
+  **25/12 matin** : 2 fiches sur 2 sans revue ni date.
+  **25/12 soir** : 3 fiches sur 4 sans date, et une date fausse (souris de Stanford : mars 2026, pas décembre).
+- **FAIT (25/12, 23h) — nouveau** — **Carte À venir retirée à tort (4e cas)** : « Réseaux sociaux : la France veut les interdire aux moins
+  de 15 ans » (3★, 1er avril 2027) prise pour un doublon de la carte du Royaume-Uni. **Cause corrigée** dans `a_venir.py`. La
+  carte, elle, ne reviendra pas par le même article (Journal du Geek, refusé) ; un nouvel article pourra la recréer (débat
+  à l'Assemblée en janvier 2027). **À décider par Maxime** (gratuit) : permettre au suivi qualité de remettre une carte retirée à
+  tort (à partir de la sauvegarde du repo privé). **Maxime dit oui le 25/12 à 22h57** : fait dans `corriger_cartes.py` (entrée
+  `remettre`, voir PROTOCOLE.md), et la carte française est remise, avec la date d'examen à l'Assemblée.
+- **nouveau (25/12 soir)** — **ScienceDaily republie des études anciennes sous sa propre date** (souris de Stanford : parue le
+  11/03/2026, affichée « December 24, 2026 »). Le texte lu s'arrête à 10 000 caractères, avant la référence de la revue. Idée gratuite :
+  pour ScienceDaily, garder toujours la fin de la page (référence et DOI) en coupant plutôt le milieu.
+- **nouveau (25/12 soir)** — **Phrase automatique « Aucune date ni aucun pays de disponibilité » hors sujet** (programme
+  d'exercice). Corrigée en texte, 1er cas. Idée gratuite si cela revient : ne pas l'ajouter quand le chapô parle d'exercice, de
+  régime ou d'opération.
+- **nouveau (24/12 soir)** — **Erreur recopiée d'un article mal traduit** (Journal du Geek, Mach 5 : « utiliser un véhicule
+  expérimental pour lancer une fusée-sonde », c'est l'inverse). Le relecteur ne compare la fiche qu'à cet article : il ne peut
+  pas la voir. Corrigé en texte, 1er cas. Idée gratuite si cela revient : pour une fiche à une seule source généraliste,
+  préférer le communiqué d'origine quand l'article en donne le lien.
+  **25/12 matin : 2e cas** (Live Science, pile comestible : « 96 % » dit chez l'animal alors que c'est un estomac simulé, et des
+  rats à la place des souris). Le communiqué et d'autres articles donnaient la bonne version. L'idée devient utile : à décider
+  après le test comparatif du 25/12 (la chaîne « Sonnet + Opus » demande déjà une 2e source pour les affirmations fortes).
 - **nouveau (24/12 matin)** — **Prépublication non signalée** (IA de Google : étude déposée sur arXiv, pas encore relue par
   d'autres scientifiques ; le blog lu par l'agent ne le disait pas clairement). Corrigé en texte. La proposition ci-dessus
   réglerait aussi ce cas.
@@ -274,6 +302,11 @@
   corrections appliquées ce matin). Plus rien à faire.
 
 - **nouveau (05/12 soir, mis à jour 09/12 soir : RÉCURRENT, alerte posée puis complétée)** — **Sujets anciens présentés comme des actualités** :
+  **24/12 soir : 4 fiches sur 4** (moteur japonais à Mach 5 : annonce du 16/04/2026, reprise par le Journal du Geek le 24/12 ;
+  endomètre : The Lancet et congrès ESMO d'octobre, repris par Futura ; prostate : European Urology du 21/10, repris par
+  Futura ; sursaut radio : Science du 8/10, repris par Wired). Pire passage à ce jour. Alerte étendue ce soir aux mois de
+  l'année en cours, mais elle ne voit que les médias qui datent l'étude (1 texte sur 113). **Décision de Maxime toujours
+  attendue : écarter ou dater.** Recommandé : dater, et écarter au-delà de 6 mois (gratuit).
   **18/12 soir : encore 1 fiche** (vitamine B3 contre le déficit en NAXD : Journal of Inherited Metabolic Disease,
   communiqué du 29/07/2026, republié par ScienceDaily le 17/12 ; datée par correction). 8 passages sur les 9 derniers.
   **Piste gratuite (nouveau)** : 5 des derniers cas viennent de ScienceDaily (ADN, bactérie, transistor, plastique,
@@ -356,7 +389,7 @@
   sécurité (3,50 $)**. Si l'arrêt se déclenche, il n'y a simplement pas de nouvelle fiche jusqu'au 1er janvier (rien n'est
   cassé). Coût par passage normal. À décider par Maxime : ne rien faire (recommandé : au pire un ou deux passages sans
   fiche), ou réduire les résumés À venir par passage jusqu'au 31.
-- **Budget du mois au-dessus de la cible** (23/12 soir : **2,64 $**, encore 16 passages, soit ≈ 3,6 $ à ≈ 0,06 $ par passage : seul le dernier passage du 31/12 serait sans doute bloqué ; 23/12 matin : **2,57 $**, encore 17 passages d'ici le 31/12, soit ≈ 3,6 $ à ≈ 0,06 $ par passage : l'arrêt de sécurité de 3,50 $ jouerait vers le 31/12 ; 22/12 soir : **2,51 $** pour 2,30 $ visés ; au rythme actuel (≈ 0,057 $ par passage), ≈ 3,5 $ le 31/12 : l’arrêt de sécurité de 3,50 $ pourrait bloquer le tout dernier passage du mois ; 06/12 soir : **0,66 $** pour un rythme visé de 0,42 $, soit ≈ 3,4 $ en fin de mois à ce rythme, juste sous l’arrêt de 3,50 $ ; 01/12 matin : nouveau mois, **0,06 $** après le premier passage de
+- **Budget du mois au-dessus de la cible** (25/12 soir : **2,86 $**, encore 12 passages, soit ≈ 3,6 $ : un ou deux passages bloqués possibles le 31/12 ; 25/12 matin : **2,79 $**, encore 13 passages, soit ≈ 3,5 $ : seul le dernier passage du 31/12 pourrait être bloqué ; 24/12 soir : **2,75 $**, encore 14 passages, soit ≈ 3,6 $ : toujours un ou deux passages bloqués le 31/12 ; 23/12 soir : **2,64 $**, encore 16 passages, soit ≈ 3,6 $ à ≈ 0,06 $ par passage : seul le dernier passage du 31/12 serait sans doute bloqué ; 23/12 matin : **2,57 $**, encore 17 passages d'ici le 31/12, soit ≈ 3,6 $ à ≈ 0,06 $ par passage : l'arrêt de sécurité de 3,50 $ jouerait vers le 31/12 ; 22/12 soir : **2,51 $** pour 2,30 $ visés ; au rythme actuel (≈ 0,057 $ par passage), ≈ 3,5 $ le 31/12 : l’arrêt de sécurité de 3,50 $ pourrait bloquer le tout dernier passage du mois ; 06/12 soir : **0,66 $** pour un rythme visé de 0,42 $, soit ≈ 3,4 $ en fin de mois à ce rythme, juste sous l’arrêt de 3,50 $ ; 01/12 matin : nouveau mois, **0,06 $** après le premier passage de
   décembre, cible toujours 2,30 $ ; la décision reste à prendre avant fin décembre ; bilan de novembre, 30/11 soir : **2,94 $** dépensés pour 2,30 $ visés, sous l'arrêt de 3,50 $ ; 30/11 matin : **2,89 $**, fin du mois ce soir, sous l'arrêt de 3,50 $ ; 29/11 soir : **2,85 $** pour 2,30 $ visés ; 29/11 matin : 2,81 $ ; les passages coûtent
   maintenant ≈ 0,05 $, donc ≈ 2,9 $ attendus le 30/11 au soir, sous l'arrêt de 3,50 $. Pour décembre, une cible de
   ≈ 3 $ correspondrait au rythme actuel). Historique : 2,57 $ dépensés le 26/11 pour 2,30 $ visés sur le mois

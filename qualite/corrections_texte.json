@@ -7017,5 +7017,949 @@
   "apres": "Seul le balsa a été testé, sur de petits échantillons de laboratoire : rien ne dit que d'autres bois donneraient le même résultat.",
   "raison": "Répétition de la question précédente (StudyFinds, Université de Linköping (EurekAlert, SciTechDaily))",
   "fait": true
+ },
+ {
+  "date": "2026-12-24",
+  "table": "advances",
+  "id": "ab76e656-b666-40e6-ae6d-134e5ab48f49",
+  "avant": "Cancer : un conjugué anticorps réduit de 32 % le risque de décès",
+  "apres": "Cancer de l'endomètre : un médicament ciblé réduit de 32 % le risque de décès",
+  "raison": "Titre : jargon « conjugué anticorps », cancer concerné non dit",
+  "fait": true
+ },
+ {
+  "date": "2026-12-24",
+  "table": "advances",
+  "id": "ab76e656-b666-40e6-ae6d-134e5ab48f49",
+  "avant": "Un nouveau médicament, le sacituzumab tirumotecan, réduit de 32 % le risque de décès d'un cancer de l'endomètre avancé, selon un essai de phase 3.",
+  "apres": "Le sacituzumab tirumotecan (sac-TMT) réduit de 32 % le risque de décès par rapport à une chimiothérapie, chez des femmes atteintes d'un cancer avancé de l'endomètre, la muqueuse de l'utérus. C'est le résultat d'un grand essai clinique de phase 3, publié en octobre 2026 dans The Lancet.",
+  "raison": "Comparaison, revue et date absentes (ASCO Post, 10/12/2026)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-24",
+  "table": "advances",
+  "id": "ab76e656-b666-40e6-ae6d-134e5ab48f49",
+  "avant": "Survie globale médiane sous sac-TMT",
+  "apres": "Avec le sac-TMT : la moitié des patientes ont vécu plus longtemps que cette durée",
+  "raison": "Jargon « survie globale médiane »",
+  "fait": true
+ },
+ {
+  "date": "2026-12-24",
+  "table": "advances",
+  "id": "ab76e656-b666-40e6-ae6d-134e5ab48f49",
+  "avant": "Survie globale médiane sous chimiothérapie",
+  "apres": "Avec une chimiothérapie : même mesure",
+  "raison": "Jargon « survie globale médiane »",
+  "fait": true
+ },
+ {
+  "date": "2026-12-24",
+  "table": "advances",
+  "id": "ab76e656-b666-40e6-ae6d-134e5ab48f49",
+  "avant": "L'essai a suivi 776 femmes dont la maladie est revenue après une chimiothérapie au platine et une immunothérapie, dans plus de 200 centres de 29 pays.",
+  "apres": "Sur des femmes dont le cancer a progressé ou est revenu après une chimiothérapie au platine et une immunothérapie, un traitement qui aide les défenses du corps à attaquer la tumeur. Elles ont été suivies dans plus de 200 centres de 29 pays.",
+  "raison": "Jargon ; nombre de patientes déjà donné dans l'encadré",
+  "fait": true
+ },
+ {
+  "date": "2026-12-24",
+  "table": "advances",
+  "id": "ab76e656-b666-40e6-ae6d-134e5ab48f49",
+  "avant": "386 patientes ont reçu le sac-TMT et 390 une chimiothérapie standard, tirées au sort. Le risque de progression ou de décès baisse de 41 % avec le nouveau traitement, et le risque de décès de 32 %.",
+  "apres": "Oui. Les patientes ont été tirées au sort : 386 ont reçu le sac-TMT et 390 une chimiothérapie. Le cancer est resté sous contrôle 7,2 mois contre 3,9 mois (valeurs médianes), et la tumeur a nettement rétréci chez 35 % des patientes contre 17 %.",
+  "raison": "Répétition des 32 % ; durées réelles ajoutées (ASCO Post, 10/12/2026)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-24",
+  "table": "advances",
+  "id": "ab76e656-b666-40e6-ae6d-134e5ab48f49",
+  "avant": "L'anticorps reconnaît la protéine Trop-2, présente dans plus de 90 % de ces cancers, puis libère une substance qui bloque la division cellulaire et provoque la mort de la tumeur. Selon la chercheuse Domenica Lorusso, cet effet se propage aux cellules voisines.",
+  "apres": "C'est un anticorps qui transporte une substance toxique. Il reconnaît la protéine Trop-2, présente dans plus de 90 % de ces cancers, entre dans la cellule et y libère la substance, qui la tue. L'effet s'étend aux cellules voisines, selon Domenica Lorusso, auteure de l'étude.",
+  "raison": "Principe du médicament non expliqué",
+  "fait": true
+ },
+ {
+  "date": "2026-12-24",
+  "table": "advances",
+  "id": "ab76e656-b666-40e6-ae6d-134e5ab48f49",
+  "avant": "Son efficacité dans d'autres tumeurs (sein, ovaire, pancréas, prostate) doit encore être validée par des études spécifiques.",
+  "apres": "Les effets indésirables sévères sont plus fréquents qu'avec la chimiothérapie (54 % contre 41 %), surtout l'anémie et les inflammations de la bouche.",
+  "raison": "Limite creuse ; effets indésirables sévères absents de la fiche (ASCO Post, 10/12/2026 ; OncoDaily)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-24",
+  "table": "advances",
+  "id": "ab76e656-b666-40e6-ae6d-134e5ab48f49",
+  "avant": "Aucune date ni aucun pays de disponibilité n'est annoncé.",
+  "apres": "Il n'est pas encore autorisé contre ce cancer aux États-Unis : l'agence du médicament (FDA) doit se prononcer d'ici le 15 juin 2027.",
+  "raison": "Phrase automatique fausse : date connue (CancerNetwork, 03/11/2026 ; Fierce Pharma)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-24",
+  "table": "advances",
+  "id": "00e4b16d-0f0f-480f-9a0d-d0f5cc25e5e1",
+  "avant": "Un sursaut radio rapide, éclair d'ondes radio venu de très loin, est le plus lointain connu selon les chercheurs. Il a été capté en 2024 par le radiotélescope MeerKAT, en Afrique du Sud.",
+  "apres": "C'est le sursaut radio rapide le plus lointain jamais observé : un éclair d'ondes radio de quelques millièmes de seconde. Capté en mars 2024 par le radiotélescope MeerKAT, en Afrique du Sud, il est décrit en octobre 2026 dans la revue Science par une équipe internationale menée par Manisha Caleb (université de Sydney).",
+  "raison": "Durée de l'éclair, revue, date et équipe absentes (Sky & Telescope, 08/10/2026 ; Universe Today)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-24",
+  "table": "advances",
+  "id": "00e4b16d-0f0f-480f-9a0d-d0f5cc25e5e1",
+  "avant": "500 millions de Soleils",
+  "apres": "Environ 1 an",
+  "raison": "« 500 millions de Soleils » : comparaison ambiguë, non retrouvée ailleurs ; environ un an de rayonnement du Soleil (Sky & Telescope ; 10^41 ergs dans l'étude)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-24",
+  "table": "advances",
+  "id": "00e4b16d-0f0f-480f-9a0d-d0f5cc25e5e1",
+  "avant": "Étoiles comme le Soleil, dont l'énergie égale celle du sursaut",
+  "apres": "Temps qu'il faudrait au Soleil pour rayonner autant d'énergie que cet éclair",
+  "raison": "Même correction",
+  "fait": true
+ },
+ {
+  "date": "2026-12-24",
+  "table": "advances",
+  "id": "00e4b16d-0f0f-480f-9a0d-d0f5cc25e5e1",
+  "avant": "Pourquoi la source lointaine surprend-elle les chercheurs ?",
+  "apres": "Pourquoi la galaxie d'origine surprend-elle les chercheurs ?",
+  "raison": "Question ambiguë : c'est la galaxie qui surprend",
+  "fait": true
+ },
+ {
+  "date": "2026-12-24",
+  "table": "advances",
+  "id": "00e4b16d-0f0f-480f-9a0d-d0f5cc25e5e1",
+  "avant": "Ils attendaient un monstre, ils ont trouvé une souris : une petite galaxie naine, où les étoiles se forment activement. Sa lumière nous parvient telle qu'elle était à l'époque du pic de formation d'étoiles.",
+  "apres": "Ils s'attendaient à une grande galaxie. Ils ont trouvé une galaxie naine, environ 1 000 fois moins massive que celles d'où viennent d'habitude ces sursauts, mais où naissent beaucoup d'étoiles. On la voit telle qu'elle était quand l'Univers avait environ 3 milliards d'années, contre 13,8 aujourd'hui.",
+  "raison": "Image « monstre / souris » obscure ; époque non chiffrée (Space in Africa, CGTN)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-24",
+  "table": "advances",
+  "id": "00e4b16d-0f0f-480f-9a0d-d0f5cc25e5e1",
+  "avant": "Comment a-t-on retrouvé la source du signal ?",
+  "apres": "Comment a-t-on trouvé cette galaxie ?",
+  "raison": "C'est la galaxie qui est trouvée, pas la source du signal",
+  "fait": true
+ },
+ {
+  "date": "2026-12-24",
+  "table": "advances",
+  "id": "00e4b16d-0f0f-480f-9a0d-d0f5cc25e5e1",
+  "avant": "Les télescopes au sol n'ont pas identifié la source. Les chercheurs ont alors utilisé les données du télescope spatial James-Webb, qui a permis de repérer cette galaxie.",
+  "apres": "À l'endroit du signal, les télescopes au sol ne voyaient rien. Le télescope spatial James-Webb y a repéré une galaxie très pâle, et l'analyse de sa lumière a donné sa distance.",
+  "raison": "Méthode de mesure de la distance absente (Sky & Telescope)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-24",
+  "table": "advances",
+  "id": "00e4b16d-0f0f-480f-9a0d-d0f5cc25e5e1",
+  "avant": "Deux théories sont les plus probables. La fusion de deux étoiles à neutrons est peu probable. Ces astres très denses restent après l'explosion d'une étoile. La galaxie est trop jeune pour que ce scénario ait eu le temps de se produire. Reste l'hypothèse des magnétars, des étoiles à neutrons au champ magnétique extrêmement fort. Ils se forment lorsque le cœur d'une étoile massive s'effondre après son explosion en supernova.",
+  "apres": "On ne le sait pas encore avec certitude. La piste préférée est celle des magnétars : des étoiles à neutrons au champ magnétique extrêmement fort, nées de l'explosion d'étoiles massives. L'autre piste, la fusion de deux étoiles à neutrons, est peu probable ici : elle demande en général très longtemps, et cette galaxie est jeune.",
+  "raison": "Paragraphe contradictoire (« les plus probables » puis « peu probable »)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-24",
+  "table": "advances",
+  "id": "00e4b16d-0f0f-480f-9a0d-d0f5cc25e5e1",
+  "avant": "Ce sursaut n'a pas de source confirmée : les magnétars restent une hypothèse.",
+  "apres": "Le lien avec cette galaxie est très probable, mais pas certain (97,5 % selon la version préliminaire de l'étude), et l'astre qui a émis le signal n'a pas été vu.",
+  "raison": "Limite qui répétait le paragraphe précédent (arXiv 2508.01648)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-24",
+  "table": "advances",
+  "id": "5459bb45-fff3-4385-a306-0b840915b1f9",
+  "avant": "Aéronautique : un statoréacteur à hydrogène tient Mach 5 au sol",
+  "apres": "Aéronautique : un moteur à hydrogène réussit un essai au sol à Mach 5",
+  "raison": "Jargon dans le titre ; « tient » ambigu",
+  "fait": true
+ },
+ {
+  "date": "2026-12-24",
+  "table": "advances",
+  "id": "5459bb45-fff3-4385-a306-0b840915b1f9",
+  "avant": "Le 16 avril 2026, la JAXA et trois universités japonaises ont testé au sol un statoréacteur à hydrogène réglé pour Mach 5. Aucun avion n’a décollé ; le programme vise un avion hypersonique vers 2040.",
+  "apres": "Un moteur à hydrogène pour avion très rapide a fonctionné au sol dans les conditions d'un vol à Mach 5, cinq fois la vitesse du son (environ 5 400 km/h). Rien n'a volé : l'essai, annoncé en avril 2026, a été mené par l'agence spatiale japonaise (JAXA) et trois universités, dont Waseda.",
+  "raison": "Le 16 avril est la date de l'annonce, pas de l'essai (université Waseda) ; Mach 5 et JAXA non expliqués",
+  "fait": true
+ },
+ {
+  "date": "2026-12-24",
+  "table": "advances",
+  "id": "5459bb45-fff3-4385-a306-0b840915b1f9",
+  "avant": "Longueur du dispositif testé au sol",
+  "apres": "Longueur du modèle testé",
+  "raison": "Mot vague",
+  "fait": true
+ },
+ {
+  "date": "2026-12-24",
+  "table": "advances",
+  "id": "5459bb45-fff3-4385-a306-0b840915b1f9",
+  "avant": "Altitude de croisière visée par le dispositif",
+  "apres": "Altitude de vol reproduite pendant l'essai, plus de deux fois celle d'un avion de ligne",
+  "raison": "25 km = altitude simulée pendant l'essai (Bluewin, Gadget Review)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-24",
+  "table": "advances",
+  "id": "5459bb45-fff3-4385-a306-0b840915b1f9",
+  "avant": "Mach 5 et altitude : à quoi comparer ce test ?",
+  "apres": "Que représente Mach 5 ?",
+  "raison": "Question maladroite",
+  "fait": true
+ },
+ {
+  "date": "2026-12-24",
+  "table": "advances",
+  "id": "5459bb45-fff3-4385-a306-0b840915b1f9",
+  "avant": "Mach 5 est six fois plus rapide qu’un avion de ligne conventionnel, et deux fois plus rapide que le Concorde, qui volait entre 10 et 20 km d’altitude.",
+  "apres": "C'est environ six fois la vitesse d'un avion de ligne et deux fois et demie celle du Concorde. À cette vitesse, l'air comprimé autour de l'appareil atteint environ 1 000 °C. Pendant l'essai, une protection légère a permis à l'électronique de fonctionner normalement.",
+  "raison": "Concorde : Mach 2, donc 2,5 fois et non 2 ; il volait à 18 km au plus et non 20 ; résultat principal (chaleur) absent (université Waseda)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-24",
+  "table": "advances",
+  "id": "5459bb45-fff3-4385-a306-0b840915b1f9",
+  "avant": "Il n’a pas de pièces mobiles. Il reçoit et mélange le carburant, ici de l’hydrogène, avec l’air comprimé, puis l’allume pour créer une poussée. À Mach 5, les ondes de choc frappent directement l’entrée d’air, donc moteur et cellule doivent être conçus ensemble.",
+  "apres": "Dans un statoréacteur, rien ne tourne : c'est la vitesse de l'appareil qui comprime l'air à l'entrée. L'hydrogène est mélangé à cet air puis brûlé, ce qui crée la poussée. Comme la forme de l'avion change l'air qui entre dans le moteur, les deux doivent être conçus ensemble.",
+  "raison": "Le principe (air comprimé par la vitesse) n'était pas expliqué",
+  "fait": true
+ },
+ {
+  "date": "2026-12-24",
+  "table": "advances",
+  "id": "5459bb45-fff3-4385-a306-0b840915b1f9",
+  "avant": "La prochaine étape est un véhicule expérimental qui lancera une fusée-sonde hypersonique pour voler à Mach 5. Ce programme en deux phases mènera ensuite à un avion-passagers. Un avion commercial conventionnel prend 10 ans à développer, selon le professeur Hideki Taguchi, de l’Université de Tokyo.",
+  "apres": "Prochaine étape : fixer l'appareil d'essai sur une fusée-sonde, une petite fusée de recherche, pour un vrai vol à Mach 5. Un avion de passagers, qui traverserait le Pacifique en deux heures environ, n'est pas espéré avant les années 2040.",
+  "raison": "FAUX : c'est la fusée-sonde qui lancera l'appareil, pas l'inverse (université Waseda, heise)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-24",
+  "table": "advances",
+  "id": "5459bb45-fff3-4385-a306-0b840915b1f9",
+  "avant": "Aucune date n’est donnée pour la fusée-sonde qui doit voler à Mach 5.",
+  "apres": "Le modèle testé est bien plus petit qu'un avion de passagers, et aucune date n'est donnée pour son premier vol.",
+  "raison": "Même erreur sur la fusée-sonde",
+  "fait": true
+ },
+ {
+  "date": "2026-12-24",
+  "table": "advances",
+  "id": "4dec1aab-d8b4-4a90-ba63-9863feb8f935",
+  "avant": "Cancer de la prostate : des protéines sanguines signalent un risque précoce",
+  "apres": "Cancer de la prostate : des indices dans le sang 15 ans avant le diagnostic",
+  "raison": "« Risque précoce » ambigu",
+  "fait": true
+ },
+ {
+  "date": "2026-12-24",
+  "table": "advances",
+  "id": "4dec1aab-d8b4-4a90-ba63-9863feb8f935",
+  "avant": "Une prise de sang pourrait révéler un risque de cancer de la prostate 15 ans avant le diagnostic, selon une étude de chercheurs d'Oxford.",
+  "apres": "Douze protéines du sang sont liées à des cancers de la prostate diagnostiqués plus de 15 ans après la prise de sang. Ce n'est pas un test de dépistage : l'étude de l'université d'Oxford, publiée en octobre 2026 dans European Urology, aide surtout à comprendre comment la maladie apparaît.",
+  "raison": "Chapô plus affirmatif que l'étude ; revue et date absentes (université d'Oxford)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-24",
+  "table": "advances",
+  "id": "4dec1aab-d8b4-4a90-ba63-9863feb8f935",
+  "avant": "Participants sans cancer, groupe de comparaison",
+  "apres": "Hommes tirés au sort dans la même étude, pour comparer",
+  "raison": "« Sans cancer » inexact : participants choisis au hasard (université d'Oxford)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-24",
+  "table": "advances",
+  "id": "4dec1aab-d8b4-4a90-ba63-9863feb8f935",
+  "avant": "Les prises de sang d'hommes ayant développé un cancer de la prostate ont été comparées à celles de participants restés sans cancer, issus de l'étude EPIC (European Prospective Investigation into Cancer and Nutrition).",
+  "apres": "Sur des participants d'EPIC, une grande étude européenne qui suit la santé de volontaires pendant des années. Leur sang a été prélevé bien avant tout diagnostic. Les chercheurs ont ensuite comparé les hommes qui ont eu un cancer de la prostate à des participants tirés au sort.",
+  "raison": "« Restés sans cancer » inexact ; sigle anglais inutile",
+  "fait": true
+ },
+ {
+  "date": "2026-12-24",
+  "table": "advances",
+  "id": "4dec1aab-d8b4-4a90-ba63-9863feb8f935",
+  "avant": "Plus de 6 000 protéines ont été mesurées dans chaque prise de sang. Douze sont associées à un diagnostic posé plus de 15 ans après le prélèvement. Sept sont associées aux cancers agressifs, ceux qui se propagent ou s'avèrent fatals, et sont présentes environ dix ans avant le diagnostic.",
+  "apres": "Ils ont mesuré plus de 6 000 protéines dans chaque échantillon, puis cherché celles qui étaient liées à un cancer apparu plus tard. Sept sont liées aux formes agressives, celles qui se propagent ou tuent ; pour certaines, le lien concerne des cancers diagnostiqués environ dix ans après.",
+  "raison": "Les dix ans ne valent que pour certaines des sept protéines (université d'Oxford)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-24",
+  "table": "advances",
+  "id": "4dec1aab-d8b4-4a90-ba63-9863feb8f935",
+  "avant": "Quels processus biologiques sont concernés ?",
+  "apres": "À quoi servent ces protéines dans le corps ?",
+  "raison": "Question en jargon",
+  "fait": true
+ },
+ {
+  "date": "2026-12-24",
+  "table": "advances",
+  "id": "4dec1aab-d8b4-4a90-ba63-9863feb8f935",
+  "avant": "Ces protéines touchent la réponse immunitaire, l'adhésion cellulaire et la formation de nouveaux vaisseaux sanguins (angiogenèse). La granzyme K, produite par des lymphocytes T et des cellules NK, retient particulièrement l'attention.",
+  "apres": "Elles jouent un rôle dans les défenses du corps, dans la façon dont les cellules s'accrochent entre elles et dans la formation de nouveaux vaisseaux sanguins. La plus étonnante est la granzyme K, fabriquée par des cellules de défense : on pensait que ce cancer réagissait peu au système immunitaire.",
+  "raison": "Jargon (adhésion cellulaire, angiogenèse, lymphocytes T, NK) ; intérêt de la granzyme K non dit",
+  "fait": true
+ },
+ {
+  "date": "2026-12-24",
+  "table": "advances",
+  "id": "4dec1aab-d8b4-4a90-ba63-9863feb8f935",
+  "avant": "On ignore encore si ces protéines serviront un jour au dépistage ; des études plus larges et diversifiées sont nécessaires.",
+  "apres": "La plupart des liens sont modestes, et tous n'ont pas été confirmés par d'autres études. Un lien ne veut pas dire qu'un cancer était déjà présent lors de la prise de sang.",
+  "raison": "Limite creuse (université d'Oxford)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "4af318bd-d5b0-4d31-b4a0-006caa802540",
+  "avant": "Une pile comestible en forme de nouille peut alimenter des implants médicaux chez le rat et le cochon. Avalée, elle se fixe à l'appareil et lui fournit de l'énergie pendant environ 24 heures.",
+  "apres": "Une pile comestible en forme de nouille a alimenté des implants du tube digestif chez le rat, la souris et le cochon. Avalée, elle s'accroche à l'appareil et lui fournit de l'énergie pendant environ 24 heures. L'étude, menée à l'université Fudan (Chine), est parue le 17 décembre 2026 dans la revue Science.",
+  "raison": "Implants du tube digestif seulement, non dit ; souris oubliées ; université, revue et date absentes (EurekAlert, Ars Technica)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "4af318bd-d5b0-4d31-b4a0-006caa802540",
+  "avant": "18 fois",
+  "apres": "jusqu'à 18 fois",
+  "raison": "Valeur maximale (« up to 18 times », Ars Technica, Fudan)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "4af318bd-d5b0-4d31-b4a0-006caa802540",
+  "avant": "Énergie quotidienne fournie, par rapport aux implants cliniques",
+  "apres": "Énergie fournie en une journée, par rapport aux besoins d'un stimulateur cardiaque ou d'un autre implant",
+  "raison": "Comparaison incomplète : 18 fois quoi ? (Ars Technica)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "4af318bd-d5b0-4d31-b4a0-006caa802540",
+  "avant": "Précision de ciblage des appareils digestifs, chez l'animal",
+  "apres": "Part des nouilles qui se sont bien accrochées à l'appareil, dans un estomac artificiel",
+  "raison": "Faux : les 96 % viennent d'un estomac simulé, pas de l'animal (résumé d'Ars Technica, Atlabyte, Karmactive) ; erreur déjà dans l'article lu",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "4af318bd-d5b0-4d31-b4a0-006caa802540",
+  "avant": "Durée de prise quotidienne sans dommage visible",
+  "apres": "Durée du plus long essai, chez la souris, sans dommage visible",
+  "raison": "Animal non précisé (Ars Technica)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "4af318bd-d5b0-4d31-b4a0-006caa802540",
+  "avant": "Aujourd'hui, la pile est logée dans l'implant, et elle grossit avec la durée de vie voulue. Ici, l'énergie n'est plus stockée dans l'implant : la pile est avalée régulièrement, comme un repas.",
+  "apres": "Aujourd'hui, la pile est logée dans l'implant : plus l'appareil doit durer, plus elle est grosse, et la changer demande souvent une opération. Ici, l'énergie n'est plus stockée dans l'implant : une pile neuve est avalée chaque jour.",
+  "raison": "Phrase obscure (« grossit avec la durée de vie voulue ») ; « régulièrement » = chaque jour",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "4af318bd-d5b0-4d31-b4a0-006caa802540",
+  "avant": "De petites nanoparticules magnétiques guident la pile vers l'implant pendant qu'elle traverse le tube digestif. Le zinc se transforme en ions et en électrons : les ions se dissolvent sans danger dans le sang, et les électrons fournissent l'énergie à l'appareil.",
+  "apres": "La nouille mesure environ 5 centimètres de long et 1 millimètre de large. De minuscules particules magnétiques l'accrochent à l'implant quand elle passe dans le tube digestif. Au contact des liquides digestifs, ses bandes de zinc et d'or produisent du courant. Chez le rat, elle a ainsi fait marcher un stimulateur placé dans l'œsophage, tout près du cœur. Une fois vide, elle se détache et se dégrade.",
+  "raison": "Jargon (ions, électrons) ; taille, rôle des liquides digestifs et exemple absents (Ars Technica, ifeng, Atlabyte : 5 cm)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "4af318bd-d5b0-4d31-b4a0-006caa802540",
+  "avant": "Des rats ont avalé une pile chaque jour pendant un mois, sans dommage visible aux tissus ni accumulation de matériaux.",
+  "apres": "Des souris ont avalé chaque jour une version réduite de la pile pendant un mois, sans dommage visible à l'intestin, au foie ni aux reins.",
+  "raison": "L'essai de 30 jours porte sur des souris, pas des rats (Ars Technica, ifeng, Atlabyte) ; erreur déjà dans l'article lu",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "4af318bd-d5b0-4d31-b4a0-006caa802540",
+  "avant": "Les essais portent sur des rats et des cochons ; la sécurité sur plusieurs années reste à valider chez l'animal.",
+  "apres": "Le plus long essai a duré 30 jours, alors qu'un implant doit fonctionner des années. On ignore si des accrochages répétés finiraient par blesser la paroi du tube digestif.",
+  "raison": "Limite trop vague (commentaire de Cheng et Tian dans Science, EurekAlert)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "4af318bd-d5b0-4d31-b4a0-006caa802540",
+  "avant": "Aucun essai chez l'humain n'est encore décrit : la pile ne peut pas être utilisée par des personnes en l'état.",
+  "apres": "Aucun essai n'a été fait chez l'humain. Avec une pile par jour, la quantité de zinc avalée approcherait le maximum jugé sûr.",
+  "raison": "Vraie limite absente : apport de zinc proche du maximum (Ars Technica, Atlabyte)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "23c34545-d7b1-40ef-8c9c-a1c41a3d241e",
+  "avant": "Astronomie : une étoile aspire l'atmosphère d'une planète vers elle",
+  "apres": "Astronomie : une étoile aspire l'atmosphère de sa planète",
+  "raison": "« Aspire vers elle » : répétition",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "23c34545-d7b1-40ef-8c9c-a1c41a3d241e",
+  "avant": "Hubble a observé une planète dont l'atmosphère s'échappe vers son étoile, guidée par le champ magnétique de celle-ci. Ce phénomène n'avait jamais été vu, selon les auteurs.",
+  "apres": "Le télescope spatial Hubble a vu le gaz d'une planète filer vers son étoile, au lieu de s'en éloigner. Le champ magnétique de l'étoile en serait la cause, un phénomène jamais observé jusqu'ici selon l'équipe. L'étude est parue le 24 décembre 2026 dans la revue Nature Astronomy.",
+  "raison": "Cause magnétique affirmée alors qu'elle est déduite de modèles ; revue et date absentes (ESA/Hubble, prépublication Research Square)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "23c34545-d7b1-40ef-8c9c-a1c41a3d241e",
+  "avant": "Durée d'une orbite de la planète DS Tucanae A b autour de son étoile",
+  "apres": "Durée d'un tour de la planète, nommée DS Tucanae A b, autour de son étoile",
+  "raison": "Formulation plus simple",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "23c34545-d7b1-40ef-8c9c-a1c41a3d241e",
+  "avant": "Distance entre la Terre et l'étoile DS Tuc A, jeune et semblable au Soleil",
+  "apres": "Distance entre la Terre et cette étoile, jeune et semblable au Soleil",
+  "raison": "Deux noms pour la même étoile",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "23c34545-d7b1-40ef-8c9c-a1c41a3d241e",
+  "avant": "Moins de 15 masses terrestres",
+  "apres": "Moins de 15 fois la Terre",
+  "raison": "Unité peu claire",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "23c34545-d7b1-40ef-8c9c-a1c41a3d241e",
+  "avant": "Masse de la planète DS Tucanae A b, de taille proche de Neptune",
+  "apres": "Masse de la planète, de taille proche de Neptune",
+  "raison": "Nom répété",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "23c34545-d7b1-40ef-8c9c-a1c41a3d241e",
+  "avant": "L'équipe de Leonardo dos Santos a observé la planète avec Hubble en 2020, dans l'ultraviolet, qui permet d'étudier la haute atmosphère. Elle a ensuite demandé d'autres observations pendant plusieurs années.",
+  "apres": "L'équipe de Leonardo dos Santos (Space Telescope Science Institute, États-Unis) a observé la planète en 2020, quand elle passait devant son étoile. Hubble capte les ultraviolets, qui révèlent l'hydrogène échappé de la haute atmosphère. Intriguée, l'équipe a demandé d'autres observations : le gaz filant vers l'étoile y apparaît en 2022, puis de nouveau en 2023.",
+  "raison": "Laissait croire que le phénomène a été vu en 2020 : il l'a été en 2022 et 2023 (prépublication, Cosmic Herald)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "23c34545-d7b1-40ef-8c9c-a1c41a3d241e",
+  "avant": "Les chercheurs s'attendaient à voir le gaz s'éloigner de l'étoile sous l'effet de ses vents. Ils ont au contraire observé de l'hydrogène filant vers l'étoile, à grande vitesse.",
+  "apres": "Une étoile souffle en permanence un vent de particules, qui devrait pousser le gaz loin d'elle. Hubble a vu l'inverse : de l'hydrogène fonce vers l'étoile, à une vitesse de 100 à 400 kilomètres par seconde. En tout, la planète perdrait plus de quatre fois la masse de la Terre par milliard d'années.",
+  "raison": "« Grande vitesse » sans chiffre, perte de matière absente, vent d'étoile non expliqué (ESA/Hubble)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "23c34545-d7b1-40ef-8c9c-a1c41a3d241e",
+  "avant": "Selon l'équipe, le gaz s'échappant de la planète est capté par les lignes du champ magnétique de l'étoile, qui le guident jusqu'à elle. Le champ de cette jeune étoile, très actif, est complexe.",
+  "apres": "Selon l'équipe, le gaz échappé de la planète est capté par le champ magnétique de l'étoile, qui le guide jusqu'à elle comme des rails. C'est ce qui colle le mieux aux observations, d'après des simulations : le vent et la lumière de l'étoile ne suffisent pas à les expliquer.",
+  "raison": "Dernière phrase creuse ; rôle des modèles non dit (ESA/Hubble, prépublication)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "23c34545-d7b1-40ef-8c9c-a1c41a3d241e",
+  "avant": "On ignore si la planète perdra entièrement son atmosphère, car le rythme de perte pourrait ralentir quand l'étoile vieillira.",
+  "apres": "L'explication par le champ magnétique repose sur des simulations, pas sur une mesure directe, et le phénomène n'a été vu que deux fois. On ignore aussi si la planète perdra toute son atmosphère : la fuite devrait ralentir quand l'étoile vieillira.",
+  "raison": "Vraie limite absente : explication par modèles, deux observations (prépublication, Cosmic Herald)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "4af318bd-d5b0-4d31-b4a0-006caa802540",
+  "champs": {
+   "type_etude": "prototype"
+  },
+  "raison": "Type « annonce » (produit présenté) donné à un prototype de laboratoire testé chez l'animal",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "46ef60ee-2716-44fa-a9bf-cfa066ae7322",
+  "avant": "Neurosciences : des bactéries intestinales âgées freinent la mémoire des souris",
+  "apres": "Neurosciences : des bactéries de l'intestin affaiblissent la mémoire des souris âgées",
+  "raison": "Ce sont les souris qui sont âgées, pas les bactéries (Stanford Medicine)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "46ef60ee-2716-44fa-a9bf-cfa066ae7322",
+  "avant": "Chez la souris, certaines bactéries de l'intestin deviennent plus nombreuses avec l'âge et freinent la mémoire, par le nerf vague qui relie intestin et cerveau. Stimuler ce nerf chez de vieilles souris a rétabli leurs performances, selon des chercheurs de Stanford en décembre 2026.",
+  "apres": "Chez la souris, certaines bactéries de l'intestin deviennent plus nombreuses avec l'âge et affaiblissent la mémoire, en brouillant les signaux du nerf vague, qui relie l'intestin au cerveau. Stimuler ce nerf a rendu à de vieilles souris une mémoire de jeunes. L'étude, menée par l'université Stanford et l'institut Arc (États-Unis), est parue dans la revue Nature en mars 2026.",
+  "raison": "Date fausse : étude parue le 11 mars 2026 dans Nature, pas en décembre (Stanford Medicine, NIH, EurekAlert) ; institut Arc et revue absents",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "46ef60ee-2716-44fa-a9bf-cfa066ae7322",
+  "avant": "Durée du traitement antibiotique",
+  "apres": "Durée du traitement antibiotique qui a rendu la mémoire aux jeunes souris",
+  "raison": "Chiffre sans contexte (Stanford Medicine)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "46ef60ee-2716-44fa-a9bf-cfa066ae7322",
+  "avant": "Avec l'âge, certaines bactéries intestinales deviennent plus nombreuses et déclenchent une inflammation. Cette inflammation gêne les signaux du nerf vague, qui relie intestin et cerveau, vers l'hippocampe, région essentielle aux souvenirs.",
+  "apres": "Avec l'âge, certaines bactéries se multiplient, surtout Parabacteroides goldsteinii. Des graisses liées à leur présence, les acides gras à chaîne moyenne, déclenchent alors une inflammation dans l'intestin. Cette inflammation affaiblit les signaux que le nerf vague envoie à l'hippocampe, une région du cerveau essentielle aux souvenirs.",
+  "raison": "Mécanisme rangé par erreur dans les limites : remis à sa place (Stanford Medicine)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "46ef60ee-2716-44fa-a9bf-cfa066ae7322",
+  "avant": "Des jeunes souris logées avec de vieilles ont acquis leurs bactéries et perdu en mémoire. Des souris élevées sans bactéries dès la naissance ne déclinent pas avec l'âge. Les antibiotiques ont rétabli la mémoire des jeunes souris porteuses de ces bactéries. Ces tests consistent à reconnaître des objets déjà vus et à sortir de labyrinthes.",
+  "apres": "Logées un mois avec de vieilles souris, de jeunes souris ont pris leurs bactéries et perdu en mémoire. Des antibiotiques la leur ont rendue. De vieilles souris élevées sans aucune bactérie, elles, n'ont pas décliné. La mémoire est testée avec des objets à reconnaître et des labyrinthes.",
+  "raison": "Durée d'un mois absente, phrases ambiguës (Stanford Medicine)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "46ef60ee-2716-44fa-a9bf-cfa066ae7322",
+  "avant": "La stimulation du nerf vague est déjà autorisée aux États-Unis contre la dépression et l'épilepsie. Son effet sur la mémoire liée à l'âge chez l'humain reste à établir, selon les chercheurs de Stanford.",
+  "apres": "Pas encore. La stimulation du nerf vague est déjà autorisée aux États-Unis contre la dépression et l'épilepsie, mais rien ne prouve qu'elle améliore la mémoire liée à l'âge. Chez les vieilles souris, des médicaments de la même famille que l'Ozempic ont stimulé ce nerf et corrigé les troubles de mémoire.",
+  "raison": "Réponse incomplète : médicaments testés (agonistes du GLP-1) absents (institut Arc, EurekAlert)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "46ef60ee-2716-44fa-a9bf-cfa066ae7322",
+  "avant": "Chez la souris, une bactérie appelée Parabacteroides goldsteinii augmente avec l'âge ; des graisses particulières, les acides gras à chaîne moyenne, déclenchent cette inflammation.",
+  "apres": "Tout a été observé chez la souris : on ne sait pas encore si le même mécanisme existe chez l'humain. Les antibiotiques ne sont pas une solution à long terme, selon les chercheurs.",
+  "raison": "Fausse limite (un mécanisme) ; la vraie limite, souris seulement, avait été retirée (institut Arc)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "7f6c2bbc-0690-4ef0-baa2-8d425b388170",
+  "avant": "L'entreprise suédoise AirForestry a mis au point un drone qui coupe des arbres depuis le ciel, puis les emporte par les airs.",
+  "apres": "L'entreprise suédoise AirForestry a mis au point un drone électrique géant qui coupe de jeunes arbres depuis le ciel, puis les emporte par les airs. Elle a annoncé en mai 2026 sa première récolte dans une vraie forêt, en Suède.",
+  "raison": "Date et résultat réel absents (TechRadar, Wood Central, Gadget Review)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "7f6c2bbc-0690-4ef0-baa2-8d425b388170",
+  "avant": "Envergure du drone, qui tient ses six bras moteurs",
+  "apres": "Envergure du drone, porté par six moteurs",
+  "raison": "Formulation incompréhensible (Futura Sciences, TechRadar)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "7f6c2bbc-0690-4ef0-baa2-8d425b388170",
+  "avant": "Masse du drone, en fibre de carbone",
+  "apres": "Masse du drone seul, sans son outil de coupe de 60 kg",
+  "raison": "Outil de 60 kg non compté (Futura Sciences, New Atlas)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "7f6c2bbc-0690-4ef0-baa2-8d425b388170",
+  "avant": "une trentaine d'arbres",
+  "apres": "environ 30 arbres",
+  "raison": "Valeur en toutes lettres dans l'encadré",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "7f6c2bbc-0690-4ef0-baa2-8d425b388170",
+  "avant": "Coupes par heure annoncées par l'entreprise",
+  "apres": "Rythme annoncé par l'entreprise, par heure et par drone",
+  "raison": "Précision : par drone (TechRadar)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "7f6c2bbc-0690-4ef0-baa2-8d425b388170",
+  "avant": "Guidé par une cartographie forestière et une IA, le drone se place au-dessus de l'arbre. Son outil de découpe entoure la cime et élague les branches au ras du tronc. Une tronçonneuse sectionne ensuite la base, puis le drone soulève le tronc et le transporte. Il porte jusqu'à 200 kg, ce qui limite l'usage aux jeunes arbres d'une dizaine de mètres au maximum.",
+  "apres": "Guidé par une carte de la forêt et une IA, le drone se place au-dessus de l'arbre et fait descendre son outil au bout de câbles. L'outil entoure la cime, puis coupe les branches le long du tronc en descendant. Une tronçonneuse tranche la base, et le drone emporte le tronc. Il ne peut soulever que de jeunes arbres, d'une dizaine de mètres au plus.",
+  "raison": "Répétition des 200 kg ; câbles absents ; phrases simplifiées (Futura Sciences)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "7f6c2bbc-0690-4ef0-baa2-8d425b388170",
+  "avant": "Selon AirForestry, le procédé limiterait l'exposition des bûcherons aux risques, sans endommager les sols avec de lourds véhicules. Il accroîtrait aussi la croissance des peuplements forestiers de 8 %, d'après ses créateurs.",
+  "apres": "Aucun engin lourd ne roule en forêt : le sol n'est pas tassé et les bûcherons sont moins exposés aux accidents. Le drone sert à l'éclaircie, qui consiste à retirer quelques arbres pour laisser grandir les autres. Selon des données préliminaires de l'entreprise, la forêt pousserait ainsi 8 % de plus sur un cycle complet.",
+  "raison": "Éclaircie non expliquée ; les 8 % sont des données préliminaires (SCA, 27/05/2026)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "7f6c2bbc-0690-4ef0-baa2-8d425b388170",
+  "avant": "Le constructeur ne précise pas si la masse transportable tient compte du vent et du balancement de la charge.",
+  "apres": "La récolte entièrement autonome n'a été montrée que sur un terrain d'essai, pas dans une forêt exploitée. La durée de vol et la tenue au vent ne sont pas connues.",
+  "raison": "Limite principale absente (TechRadar, Gadget Review)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "7f6c2bbc-0690-4ef0-baa2-8d425b388170",
+  "avant": "Son autonomie n'est pas connue, et la rentabilité demande une centaine d'arbres coupés.",
+  "apres": "Pour être rentable, il faudrait couper 100 à 130 arbres par heure, selon l'entreprise : il faudrait donc plusieurs drones à la fois.",
+  "raison": "Faux : une centaine d'arbres PAR HEURE, pas une centaine d'arbres en tout (Futura Sciences, TechRadar)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "e31866b8-3636-4ff0-8fbb-8a2e42d817c1",
+  "avant": "Médecine : l'exercice réduit de 45 % le temps en fibrillation auriculaire",
+  "apres": "Médecine : l'exercice réduit de 45 % le temps passé avec un trouble du rythme cardiaque",
+  "raison": "Jargon dans le titre (fibrillation auriculaire, expliquée dès le chapô)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "e31866b8-3636-4ff0-8fbb-8a2e42d817c1",
+  "avant": "Un programme d'exercice encadré réduit nettement le temps passé en fibrillation auriculaire, un trouble fréquent du rythme cardiaque. C'est le résultat d'un essai clinique norvégien publié dans The BMJ. Le temps passé en fibrillation tombe de 7,1 % à 3,9 % : la baisse de 45 % est relative.",
+  "apres": "Un an d'exercice encadré réduit de 45 % le temps passé en fibrillation auriculaire, un trouble fréquent où le cœur bat de façon irrégulière et souvent trop vite. Ce trouble occupe 3,9 % du temps des patients qui s'entraînent, contre 7,1 % chez les autres. L'essai clinique, mené en Norvège, est paru dans la revue The BMJ le 2 décembre 2026.",
+  "raison": "Phrase « la baisse est relative » peu claire ; il s'agit de deux groupes comparés, pas d'une évolution ; date absente (BMJ Group)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "e31866b8-3636-4ff0-8fbb-8a2e42d817c1",
+  "avant": "Temps passé en fibrillation, groupe d'exercice",
+  "apres": "Part du temps passée en fibrillation, avec l'exercice",
+  "raison": "Clarté : pourcentage de quoi ? (BMJ Group)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "e31866b8-3636-4ff0-8fbb-8a2e42d817c1",
+  "avant": "Temps passé en fibrillation, soins habituels seuls",
+  "apres": "Part du temps passée en fibrillation, avec les soins habituels seuls",
+  "raison": "Clarté : pourcentage de quoi ? (BMJ Group)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "e31866b8-3636-4ff0-8fbb-8a2e42d817c1",
+  "avant": "Ces patients, d'âge moyen 64 ans et à 70 % d'hommes, avaient une fibrillation non permanente et n'avaient pas atteint les objectifs d'activité physique des trois mois précédents. Répartis au hasard, ils suivent pendant un an soit un programme d'exercice, soit les soins habituels.",
+  "apres": "Des patients peu actifs, de 64 ans en moyenne, dont 70 % d'hommes, ont été suivis pendant un an. Leur fibrillation n'était pas permanente. Un tirage au sort a décidé qui ajouterait le programme d'exercice à ses soins habituels.",
+  "raison": "Phrase trop longue, « non permanente » peu clair (BMJ Group)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "e31866b8-3636-4ff0-8fbb-8a2e42d817c1",
+  "avant": "Chaque participant porte un moniteur du rythme cardiaque qui détecte en continu les épisodes, dans les deux groupes. Le groupe d'exercice suit des séances encadrées et un entraînement guidé à distance, en plus des soins habituels. Le groupe témoin ne reçoit que les soins habituels.",
+  "apres": "Un appareil a enregistré le rythme du cœur en continu dans les deux groupes. Le programme commençait par des séances encadrées, puis les patients s'entraînaient surtout chez eux, suivis à distance.",
+  "raison": "Répétitions avec le paragraphe précédent ; déroulé du programme précisé (Epocrates, connectsci)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "e31866b8-3636-4ff0-8fbb-8a2e42d817c1",
+  "avant": "Les patients de l'exercice ont une meilleure endurance cardiaque et respiratoire et moins d'hospitalisations liées à la fibrillation. La qualité de vie s'est améliorée dans les deux groupes, sans différence significative.",
+  "apres": "Le groupe qui s'entraînait a eu moins d'hospitalisations liées à ce trouble : 37, contre 67 dans l'autre groupe. Son endurance s'est aussi améliorée. La qualité de vie a progressé dans les deux groupes, sans différence nette entre eux.",
+  "raison": "Chiffres des hospitalisations absents (Epocrates, d'après The BMJ)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "e31866b8-3636-4ff0-8fbb-8a2e42d817c1",
+  "avant": "Participants et chercheurs connaissaient les groupes : l'essai n'était pas en aveugle. Les résultats restent incertains pour d'autres populations de patients et d'autres systèmes de santé.",
+  "apres": "Patients et chercheurs savaient qui faisait de l'exercice, ce qui a pu influencer une partie des résultats. On ignore s'ils valent pour d'autres patients ou d'autres pays.",
+  "raison": "« En aveugle » non expliqué (BMJ Group)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "e31866b8-3636-4ff0-8fbb-8a2e42d817c1",
+  "avant": "Les effets indésirables ne sont pas précisés.",
+  "apres": "Les auteurs jugent l'exercice sûr pour ces patients. Les effets indésirables éventuels ne sont pas détaillés ici.",
+  "raison": "Phrase automatique incomplète : les auteurs parlent de sécurité (BMJ Group, News-Medical)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "e31866b8-3636-4ff0-8fbb-8a2e42d817c1",
+  "avant": "Aucune date ni aucun pays de disponibilité n'est annoncé.",
+  "apres": "L'essai a duré un an : on ne sait pas si le bénéfice se maintient ensuite.",
+  "raison": "Phrase automatique hors sujet : un programme d'exercice n'a pas de date de disponibilité",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "f79c9046-bbe7-487b-8ea4-7e7317865575",
+  "avant": "Une équipe népalaise a réussi à faire tenir un modèle de synthèse vocale de 8 979 paramètres dans un QR code. Le gain de taille a un coût : la voix reste très imparfaite.",
+  "apres": "Ampixa Labs, une petite équipe népalaise, a fait tenir une voix de synthèse dans un seul QR code. Son modèle d'IA ne compte que 8 979 paramètres. L'exploit, dévoilé en décembre 2026, est surtout symbolique : la voix reste très imparfaite.",
+  "raison": "Nom de l'équipe et date absents (Tom's Hardware, Wccftech)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "f79c9046-bbe7-487b-8ea4-7e7317865575",
+  "avant": "Taille du QR code contenant le modèle",
+  "apres": "Taille du modèle de voix contenu dans le QR code",
+  "raison": "C'est le contenu qui pèse 2 795 octets (Tom's Hardware)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "f79c9046-bbe7-487b-8ea4-7e7317865575",
+  "avant": "Taux d'erreur de la voix d'un seul code",
+  "apres": "Mots mal compris par un logiciel qui écoute la voix du QR code",
+  "raison": "Taux d'erreur de quoi ? (Tom's Hardware)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "f79c9046-bbe7-487b-8ea4-7e7317865575",
+  "avant": "Taux d'erreur de la version de 203 Ko",
+  "apres": "Mots mal compris avec une version plus grosse, de 203 Ko",
+  "raison": "Taux d'erreur de quoi ? (Tom's Hardware)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "f79c9046-bbe7-487b-8ea4-7e7317865575",
+  "avant": "Le QR code contient une très longue adresse web, et le modèle est placé après le signe #. Chaque nombre est compressé de 16 bits à environ 2,5 bits, ce qui ramène la voix à 2,8 Ko. Le modèle calcule durée, hauteur et timbre des sons, et un programme audio produit la voix.",
+  "apres": "Le QR code contient une très longue adresse web, et le modèle est écrit à la fin de cette adresse. Pour gagner de la place, chaque nombre du modèle occupe environ 2,5 bits au lieu de 16. Le modèle calcule la durée, la hauteur et le timbre de chaque son, puis un programme audio en fait une voix.",
+  "raison": "Jargon et phrase ambiguë (Tom's Hardware)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "f79c9046-bbe7-487b-8ea4-7e7317865575",
+  "avant": "Un logiciel de reconnaissance vocale a transcrit 200 phrases anglaises lues par chaque voix, et l'écart entre les versions est net. Le même type de logiciel a aussi noté la naturalité sur 5. Le développeur juge lui-même le projet « pure gimmick ».",
+  "apres": "En partie. Un logiciel de reconnaissance vocale a écouté 200 phrases anglaises et s'est trompé sur environ un mot sur neuf. Un autre test automatique note son naturel 2,46 sur 5, contre 4,19 pour la version de 203 Ko. Le développeur parle lui-même d'un « pur gadget ».",
+  "raison": "Ne répondait pas à la question ; anglais non traduit (« pure gimmick ») (Tom's Hardware)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "f79c9046-bbe7-487b-8ea4-7e7317865575",
+  "avant": "Qu'est-ce qui est nouveau par rapport aux voix classiques ?",
+  "apres": "À quoi une voix aussi petite peut-elle servir ?",
+  "raison": "La question ne correspondait pas à la réponse",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "f79c9046-bbe7-487b-8ea4-7e7317865575",
+  "avant": "La version plus grosse, d'environ 110 000 paramètres, obtient une note de naturalité de 4,19 sur 5, contre 2,46 pour la voix d'un seul code. L'objectif affiché est de faire parler de très petites puces, comme celle d'une Arduino Uno.",
+  "apres": "Le but est de faire parler de très petites puces, comme celle d'une carte Arduino Uno. Une version de 53 Ko, plus fiable, tourne déjà sur une puce à environ 3 dollars : lors d'un essai, il lui a fallu 2,3 secondes pour produire 2,1 secondes de voix.",
+  "raison": "Répétition des notes ; usage réel absent (Tom's Hardware)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "f79c9046-bbe7-487b-8ea4-7e7317865575",
+  "avant": "Le programme de synthèse se charge depuis la page d'Ampixa, donc le « zéro serveur » ne vaut que pour les codes.",
+  "apres": "Le QR code ne suffit pas : il faut charger une page web et un logiciel de 11,6 Mo qui transforme le texte écrit en sons à prononcer.",
+  "raison": "Jargon ; limite principale mal expliquée (Tom's Hardware, Let's Data Science)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "f79c9046-bbe7-487b-8ea4-7e7317865575",
+  "avant": "Les tests portent sur des phrases anglaises ; la voix la plus petite est jugée peu naturelle.",
+  "apres": "Un second QR code peut remplacer ce logiciel, mais les erreurs montent alors à 19,26 %.",
+  "raison": "Second code cité sans être expliqué (Tom's Hardware)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "advances",
+  "id": "f79c9046-bbe7-487b-8ea4-7e7317865575",
+  "avant": "Un ordinateur doit encore transformer le texte en sons, et le second code fait monter l'erreur à 19,26 %.",
+  "apres": "Les tests ont été faits par l'équipe elle-même, sur des phrases anglaises et avec des logiciels. Des humains n'ont donné que 1,52 sur 5 à une ancienne voix pourtant 30 fois plus grosse.",
+  "raison": "Vraie limite absente : tests internes et automatiques (Tom's Hardware)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "upcoming_events",
+  "id": "32384063-3633-406b-b737-58411bac2bef",
+  "avant": "ASUS doit présenter au CES 2027, à Las Vegas, un PC portable Vivobook sans ventilateur, refroidi passivement comme le MacBook Air. Pour l'instant, seul un court teaser vidéo a été publié.",
+  "apres": "ASUS devrait présenter un PC portable Vivobook sans ventilateur au CES 2027, le grand salon de l'électronique de Las Vegas. Sa conférence en ligne a lieu le 5 janvier à 15 h sur place, soit le 6 janvier à minuit, heure de Paris. Pour l'instant, seule une courte vidéo a été publiée.",
+  "raison": "Heure de la conférence absente (iTWire, Clubic) ; CES non expliqué",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "upcoming_events",
+  "id": "32384063-3633-406b-b737-58411bac2bef",
+  "avant": "Durée du clip de teasing publié",
+  "apres": "Durée de la vidéo publiée par ASUS",
+  "raison": "Anglicisme",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "upcoming_events",
+  "id": "32384063-3633-406b-b737-58411bac2bef",
+  "avant": "Puissance maximale (TDP) du processeur du Vivobook Flip 14 sans ventilateur de 2017",
+  "apres": "Puissance du processeur d'un ancien Vivobook sans ventilateur, sorti en 2017",
+  "raison": "Jargon (TDP) (Clubic)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "upcoming_events",
+  "id": "32384063-3633-406b-b737-58411bac2bef",
+  "avant": "Au lieu de ventilateurs et de caloducs (tubes qui transportent la chaleur), l'appareil utiliserait une plaque de dissipation passive pour évacuer la chaleur. Le processeur resterait à des températures raisonnables, sans aucun bruit.",
+  "apres": "Une plaque, sans aucune pièce qui tourne, évacuerait la chaleur du processeur : l'ordinateur ne ferait donc pas de bruit. Un site spécialisé parle d'une chambre à vapeur, une plaque creuse où un liquide répartit la chaleur.",
+  "raison": "Jargon (caloducs, dissipation passive) (Clubic, Trashbox)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "upcoming_events",
+  "id": "32384063-3633-406b-b737-58411bac2bef",
+  "avant": "C'est la grande inconnue. Les pistes évoquées sont une puce ARM comme celle du Surface Laptop de Microsoft, les futures puces Intel Nova Lake ou des processeurs AMD Ryzen.",
+  "apres": "ASUS ne l'a pas dit. La presse évoque une puce économe de type ARM, comme dans les téléphones, une future puce d'Intel (Nova Lake) ou un processeur AMD Ryzen.",
+  "raison": "Rumeurs de la presse non attribuées, jargon (Clubic)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "upcoming_events",
+  "id": "32384063-3633-406b-b737-58411bac2bef",
+  "avant": "Le processeur et le nom exact du modèle ne sont pas encore annoncés.",
+  "apres": "Le processeur et le nom du modèle ne sont pas confirmés ; un site spécialisé parle du Vivobook S14.",
+  "raison": "Nom évoqué ailleurs (Trashbox)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "upcoming_events",
+  "id": "32384063-3633-406b-b737-58411bac2bef",
+  "avant": "Les détails sont attendus lors de la conférence d'ASUS au CES.",
+  "apres": "Le prix, l'autonomie et la date de vente ne sont pas connus.",
+  "raison": "« Limite » qui n'était qu'un rendez-vous (Clubic)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "upcoming_events",
+  "remettre": "03b5b22d-bf55-4b5e-ba12-a1a4873e9b11",
+  "raison": "Carte retirée à tort le 25/12 au soir comme doublon de l'interdiction britannique (oui de Maxime, 25/12)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "upcoming_events",
+  "id": "03b5b22d-bf55-4b5e-ba12-a1a4873e9b11",
+  "avant": "Le texte doit être examiné à l'Assemblée nationale puis au Sénat.",
+  "apres": "Le texte doit être examiné à l'Assemblée nationale à partir du 18 janvier 2027, puis au Sénat.",
+  "raison": "Date d'examen connue (Lexis Veille, Localtis)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "upcoming_events",
+  "id": "03b5b22d-bf55-4b5e-ba12-a1a4873e9b11",
+  "avant": "Le texte doit encore être adopté par les députés puis par les sénateurs, et il peut être modifié au cours de l’examen.",
+  "apres": "Le texte n'est pas encore voté : les députés l'examinent à partir du 18 janvier 2027, puis ce sera le tour des sénateurs, et il peut changer. Une première version a été censurée en août 2026 par le Conseil constitutionnel.",
+  "raison": "Date d'examen et première version censurée absentes (Lexis Veille, Vie publique)",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "upcoming_events",
+  "id": "03b5b22d-bf55-4b5e-ba12-a1a4873e9b11",
+  "avant": "Les plateformes qui ne respecteraient pas la règle s’exposeraient",
+  "apres": "Selon le Journal du Geek, les plateformes qui ne respecteraient pas la règle s’exposeraient",
+  "raison": "Montant de l'amende non retrouvé ailleurs : attribué à sa source",
+  "fait": true
+ },
+ {
+  "date": "2026-12-25",
+  "table": "upcoming_events",
+  "id": "03b5b22d-bf55-4b5e-ba12-a1a4873e9b11",
+  "avant": "Les modalités concrètes de contrôle de l’âge ne sont pas encore fixées, et la loi s’effacerait devant une future règle européenne, au plus tard fin 2028.",
+  "apres": "Le texte n'est pas encore voté et peut changer : les députés l'examinent à partir du 18 janvier 2027. Une première version a été censurée par le Conseil constitutionnel pendant l'été. Le contrôle de l’âge reste à préciser, et la loi s’effacerait devant une future règle européenne, au plus tard fin 2028.",
+  "raison": "Limite « pas encore voté » retirée par le nettoyage à cause d'une date passée (août 2026) : remise sans cette date",
+  "fait": true
  }
 ]

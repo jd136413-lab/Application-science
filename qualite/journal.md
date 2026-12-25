@@ -1,5 +1,115 @@
 # Journal qualité (un passage par section, le plus récent en haut)
 
+## 25/12/2026 · soir (18h20)
+
+- Run 51821002550 (succès, 19 min) · **4 fiches** (2 Sciences : bactéries de l'intestin et mémoire des souris (ScienceDaily ;
+  Stanford, Nature) 2★, exercice et fibrillation auriculaire (ScienceDaily ; The BMJ) 2★ ; 2 Technologies : drone bûcheron
+  (Futura Sciences ; AirForestry) 1★, voix de synthèse dans un QR code (Tom's Hardware ; Ampixa Labs) 1★), 2 ignorées à raison
+  (avion électrique chinois, conseils médicaux des IA), 1 **faux doublon** (méduse « immortelle » écartée à cause du drone), 0 erreur ·
+  À venir : 1 carte créée avec résumé (ASUS au CES), 1 carte **retirée à tort** (loi française sur les réseaux sociaux) · coût
+  **0,0673 $** (normal). Budget de décembre : **2,86 $** pour 2,30 $ visés ; encore 12 passages, soit ≈ 3,6 $ : un ou deux
+  passages pourraient être bloqués le 31/12. 4 notifications. Images : **1 sur 4** (image de la vidéo du drone ; non vue d'ici).
+- **Accès** : base et site toujours bloqués ; fiches lues dans une sauvegarde fraîche (workflow gratuit « Sauvegarde de la
+  base », run 51825091176) ; textes lus par l'agent dans le repo privé.
+- **Vérification sur les sources (priorité n° 1)** : 4 fiches sur 4 et la carte ASUS lues, **5 recoupées** avec d'autres sources. Les
+  articles de Nature et du BMJ n'ont pas été lus eux-mêmes (communiqués et comptes rendus). **44 corrections** écrites,
+  **44 appliquées sur 44** (run 51825592977).
+- Corrections principales : **souris** : étude parue le 11 mars 2026, pas « en décembre » ; la « limite » était un mécanisme, la
+  vraie (souris seulement) est remise ; titre éclairci. **Drone** : la rentabilité demande 100 à 130 arbres **par heure**, pas « une
+  centaine d'arbres coupés » ; récolte entièrement autonome montrée seulement sur un terrain d'essai ; les 8 % sont des données
+  préliminaires. **Exercice** : phrase automatique sur la « disponibilité » remplacée, hospitalisations chiffrées (37 contre 67),
+  parution le 2 décembre. **QR code** : deux réponses à côté de la question refaites, anglais traduit, logiciel de 11,6 Mo
+  nécessaire expliqué. **ASUS** : heure de la conférence ajoutée (6 janvier à minuit, heure de Paris).
+- Fiches (notées telles que publiées) : moyenne **6,63/10** (5,75 · 7 · 7 · 6,75), contre 6,75 ce matin ; moyenne glissante sur
+  6 passages : **6,38** (Exactitude 1,93 · Clarté 1,06 · Questions 1,12 · Chiffres 0,61 · Limites 0,41 · Économie 0,84 ·
+  Titre 0,40). Meilleures : drone et exercice (7). Moins bonne : souris (5,75). Carte ASUS : 7.
+- Défauts : **date ou revue absente ou fausse** (4 fiches ; récurrent, décision de Maxime attendue) ; **sujet ancien** (souris,
+  9 mois : ScienceDaily affiche sa propre date, et l'agent n'a lu que les 10 000 premiers caractères) ; **vraie limite supprimée
+  par le programme** (souris) ; phrase automatique hors sujet (exercice, 1er cas pour « disponibilité ») ; réponse à côté de la
+  question (QR code). Étoiles cohérentes.
+- **Équilibre** : 2 Sciences (santé), 2 Technologies (mobilité, IA). Au plafond de leur famille : implant NeuroXess, implant de
+  Cambridge pour la vessie, bois lumineux, plateau magnétique « kagome ». Page illisible : cannibalisme des Néandertaliens (403).
+- Effet des corrections précédentes : bloc coupé annoncé comme absent 0 cas (+) ; étude de plusieurs mois : **1 cas non vu**
+  (souris, mars 2026 : aucune date dans le texte lu) (−) ; « la source » 0 cas (+) ; nombre de pays 0 cas (+) ; commentaire de
+  lecteur 0 cas (+, mesure terminée) ; phrase « durée de vie » 0 cas (+, mesure terminée).
+- Taille des consignes : inchangée (21 023 · 3 364 · 4 472 · 1 215 car.) ; croissance nette 0.
+- Fait : corrections de texte ; **2 corrections mineures du programme** (vérification verte, fusion sans compilation) : deux
+  cartes À venir de pays différents ne sont plus un doublon ; une limite « à vérifier chez l'humain » n'est plus supprimée.
+  Elles touchent des outils communs à l'agent et à la chaîne « Sonnet + Opus » ; les fiches de l'agent du 25/12 étaient déjà écrites.
+
+## 25/12/2026 · matin (8h20)
+
+- Run 51746493498 (succès, 16 min) · **2 fiches** au lieu de 4 (1 Sciences : étoile qui aspire l'atmosphère de sa planète
+  (ESA/Hubble ; Nature Astronomy) 2★ ; 1 Technologies : pile comestible en forme de nouille (Live Science ; université Fudan,
+  Science) 1★), 1 ignorée à raison (essai ACHIEVE de 2023), 2 doublons à raison (même pile ; moteur sans aimant : source
+  ajoutée), 0 erreur · 9 articles illisibles ou trop courts · À venir : aucune carte créée ni réécrite, 13 dates revérifiées par
+  l'agent (2 propositions écartées, déjà 8 nouvelles cartes en 7 jours) · coût **0,0466 $** (normal). Budget de décembre :
+  **2,79 $** pour 2,30 $ visés ; encore 13 passages, soit ≈ 3,5 $ : l'arrêt de sécurité (3,50 $) pourrait bloquer le dernier.
+  2 notifications. Images : **1 sur 2** (communiqué ESA/Hubble ; image non vue d'ici).
+- **Accès** : base et site toujours bloqués ; fiches lues dans une sauvegarde fraîche (workflow gratuit « Sauvegarde de la
+  base », run 51750970055) ; textes lus par l'agent dans le repo privé.
+- **Vérification sur les sources (priorité n° 1)** : 2 fiches sur 2 lues sur le texte de l'agent et **2 recoupées**. Les articles de
+  Science et de Nature Astronomy n'ont pas été lus eux-mêmes : la pile est vérifiée sur le communiqué et plusieurs comptes rendus
+  (dont un résumé de l'article d'Ars Technica), la planète sur le résumé de la prépublication et un article spécialisé. Cartes
+  À venir : contenu identique à la sauvegarde du 24/12 ; seule Vega-C, la prochaine, a été revérifiée : 28/12 à 10h44, heure de
+  Paris, 6 satellites, report dû à Ariane 6, confirmés (CNES). **21 corrections** écrites, **21 appliquées sur 21** (run 51751347869).
+- Corrections principales : **pile** : les 96 % viennent d'un estomac **simulé**, pas de l'animal ; l'essai de 30 jours porte sur des
+  **souris**, pas des rats (deux erreurs déjà dans l'article lu) ; elle n'alimente que des implants du tube digestif, ce qui n'était
+  pas dit ; vraies limites ajoutées (zinc proche du maximum sûr, paroi du tube digestif) ; type « annonce » changé en
+  « prototype ». **Planète** : la cause magnétique est déduite de simulations ; le phénomène a été vu en 2022 et 2023, pas en 2020 ;
+  vitesse et perte de matière ajoutées ; titre allégé.
+- Point non tranché : Live Science donne une pile de 5 **millimètres** ; trois autres articles disent 5 **centimètres**, valeur retenue.
+- Fiches (notées telles que publiées) : moyenne **6,75/10** (7 · 6,5), contre 5,88 hier soir ; moyenne glissante sur 6 passages :
+  **6,40** (Exactitude 1,96 · Clarté 1,05 · Questions 1,12 · Chiffres 0,59 · Limites 0,41 · Économie 0,86 ·
+  Titre 0,40). Meilleure : planète (7). Moins bonne : pile (6,5).
+- Défauts : **revue et date absentes** (2 fiches ; récurrent, décision de Maxime attendue) ; **limite creuse** (planète ; récurrent,
+  signalée au relecteur mais gardée) ; erreurs recopiées d'un article de presse (2e passage de suite, voir propositions).
+  Sujets récents tous les deux (17 et 24 décembre) : mieux qu'hier soir. Étoiles cohérentes.
+- **Équilibre** : 1 Sciences, 1 Technologies. Pas de fiche pour : implant cérébral NeuroXess (10 000 heures), implant qui rend le
+  contrôle de la vessie à des animaux (Cambridge), déchets plastiques changés en ingrédients (MIT), tous au plafond de leur famille.
+  En attente d'une page lisible : cousin des dinosaures (Science), groupe de galaxies « The Bazaar » (Webb).
+- Effet des corrections précédentes : bloc coupé annoncé comme absent 0 cas (+) ; étude de plusieurs mois non datée : aucun cas,
+  pas mesurable (=) ; « la source » 0 cas (+) ; nombre de pays 0 cas (+) ; commentaire de lecteur 0 cas (+) ; phrase « durée de
+  vie » 0 cas (+) ; date d'une autre étude 0 cas (+, mesure terminée).
+- Taille des consignes : inchangée (21 023 · 3 364 · 4 472 · 1 215 car.) ; croissance nette 0.
+- Fait : 21 corrections de texte ; **aucune correction du programme** : les défauts récurrents attendent une décision de Maxime, et
+  l'agent reste tel quel avant le test comparatif de ce soir ; propositions à jour.
+
+## 24/12/2026 · soir (18h20)
+
+- Run 51633314650 (succès, 17 min) · **4 fiches** (3 Sciences : médicament contre le cancer de l'endomètre (Futura Sciences ; The
+  Lancet) 2★, sursaut radio le plus lointain (Wired ; Science) 2★, protéines du sang et cancer de la prostate (Futura
+  Sciences ; European Urology) 2★ ; 1 Technologies : moteur à hydrogène japonais à Mach 5 (Journal du Geek ; JAXA et
+  université Waseda) 1★), 5 ignorées (WhatsApp, médicament imprimé aux Pays-Bas, Cybercab, record de drone, vieux processeurs
+  AMD), 1 doublon à raison (recharge éclair BYD : source ajoutée), 0 erreur · illisibles : 0 · À venir : aucune carte créée ni
+  réécrite (3 propositions écartées) · coût **0,0597 $** (normal). Budget de décembre : **2,75 $** pour 2,30 $ visés ;
+  encore 14 passages : l'arrêt de sécurité (3,50 $) jouerait vers le 31/12 (voir propositions). 4 notifications.
+  Images : **0 sur 4** (sujets sans chose précise à montrer).
+- **Accès** : base et site toujours bloqués ; fiches et cartes lues dans une sauvegarde fraîche (workflow gratuit
+  « Sauvegarde de la base », run 51638700860) ; textes lus par l'agent dans le repo privé.
+- **Vérification sur les sources (priorité n° 1)** : 4 fiches sur 4 lues sur le texte de l'agent et **4 recoupées**. Les articles
+  du Lancet, de Science et d'European Urology n'ont pas été lus eux-mêmes : chiffres vérifiés sur les comptes rendus de congrès,
+  la version préliminaire (arXiv) et le communiqué d'Oxford. Cartes À venir : contenu identique à celui du matin
+  (comparaison des deux sauvegardes) ; seule Vega-C, la prochaine, a été revérifiée : 28/12 à 10h44, heure de Paris, confirmé
+  (Avionews, 23/12). **35 corrections** écrites, **35 appliquées sur 35** (run 51639203670).
+- Corrections principales : **Mach 5** : la prochaine étape était **à l'envers** (c'est la fusée-sonde qui lancera l'appareil, pas
+  l'inverse ; l'erreur était déjà dans l'article lu) ; le 16 avril est la date de l'annonce, pas de l'essai ; 2,5 fois le
+  Concorde et non 2 ; **endomètre** : « aucune date de disponibilité » **faux** (l'agence américaine doit se prononcer d'ici le
+  15/06/2027), effets indésirables sévères plus fréquents ajoutés (54 % contre 41 %) ; **sursaut radio** : « 500 millions de
+  Soleils » remplacé par environ un an de rayonnement du Soleil, paragraphe contradictoire refait ; **prostate** : chapô trop
+  affirmatif (ce n'est pas un test), groupe de comparaison tiré au sort et non « sans cancer », liens modestes.
+- Fiches (notées telles que publiées) : moyenne **5,88/10** (6,5 · 6,25 · 6 · 4,75), contre 6,38 ce matin ; moyenne glissante
+  sur 6 passages : **6,48** (Exactitude 2,03 · Clarté 1,06 · Questions 1,11 · Chiffres 0,60 · Limites 0,39 · Économie 0,86 ·
+  Titre 0,42), en baisse (6,68 ce matin). Meilleure : prostate (6,5). Moins bonne : Mach 5 (4,75).
+- Défauts : **sujets anciens, 4 sur 4** (annonce d'avril ; études d'octobre), reprises tardives de médias, une seule datée ;
+  **revue absente** (3 fiches ; récurrent) ; **limites creuses** (4 fiches ; récurrent) ; jargon (4 fiches). Étoiles cohérentes.
+- **Équilibre** : 3 Sciences, 1 Technologies. Pas de fiche pour : plus grand génome assemblé (gui), feuille artificielle,
+  « super microscope » chinois, vieux continent du Botswana. En attente d'une page lisible : deux réseaux de neurones reliés.
+- Effet des corrections précédentes : fiche qui parle de « la source » 0 cas (+) ; nombre de pays de l'équipe 0 cas (+) ;
+  commentaire de lecteur 0 cas (+) ; phrase « durée de vie » 0 cas (+) ; date d'une autre étude 0 cas (+).
+- Taille des consignes : inchangée (21 023 · 3 364 · 4 472 · 1 215 car.) ; croissance nette 0.
+- Fait : 35 corrections ; **2 corrections du programme** (`fiche_blocs.py`), vérification du code verte (run 51639619876, « 2 issues found »), fusion squash sur main ; propositions à jour.
+
 ## 24/12/2026 · matin (8h20)
 
 - Run 51534907620 (succès, 20 min) · **4 fiches** (2 Technologies : IA de Google et structure des molécules (Google Research ;
