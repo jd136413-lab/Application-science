@@ -20,6 +20,7 @@ ICI = Path(__file__).resolve().parent
 SOURCE = ICI / "interface.txt"
 CIBLE = ICI.parent / "lib" / "textes_traduits.dart"
 CIBLE_ELEMENTS = CIBLE.parent / "fidelite" / "elements_traduits.dart"
+CIBLE_UNITES = CIBLE.parent / "fidelite" / "jeux" / "unites_traduites.dart"
 
 
 def lire():
@@ -99,8 +100,37 @@ def ecrire_elements():
     CIBLE_ELEMENTS.write_text("\n".join(lignes) + "\n", encoding="utf-8")
 
 
+FORMES = {"pl": 3, "ru": 3, "uk": 3, "ar": 4}
+
+
+def ecrire_unites():
+    """Unités du Juste Chiffre : une ligne par unité, une colonne par langue (sans le français ni l'anglais)."""
+    codes = "es pt de it nl pl ru uk tr ar hi bn ur zh ja ko id vi".split()
+    par_langue = {c: [] for c in codes}
+    for n, ligne in enumerate((ICI / "jeux_unites.csv").read_text(encoding="utf-8").splitlines(), 1):
+        if not ligne.strip() or ligne.startswith("#"):
+            continue
+        fr, *mots = ligne.split()
+        if len(mots) != len(codes):
+            raise SystemExit(f"jeux_unites.csv ligne {n} : {len(mots)} langues, il en faut {len(codes)}")
+        for code, mot in zip(codes, mots):
+            formes = mot.count("||") + 1
+            if formes not in (1, FORMES.get(code, 2)):
+                raise SystemExit(f"jeux_unites.csv ligne {n} : {formes} formes en {code}")
+            if mot != "=":
+                par_langue[code].append((fr.replace("_", " "), mot.replace("||", " || ").replace("_", " ")))
+    lignes = ["// FICHIER GÉNÉRÉ par app/traductions/generer.py à partir de jeux_unites.csv : ne pas modifier à la main.", "",
+              "const Map<String, Map<String, String>> unitesJeux = {"]
+    for code in codes:
+        lignes.append(f"  '{code}': {{")
+        lignes += [f"    {dart(fr)}: {dart(mot)}," for fr, mot in par_langue[code]]
+        lignes.append("  },")
+    CIBLE_UNITES.write_text("\n".join(lignes + ["};"]) + "\n", encoding="utf-8")
+
+
 def main():
     ecrire_elements()
+    ecrire_unites()
     blocs = lire()
     lignes = [
         "// FICHIER GÉNÉRÉ par app/traductions/generer.py à partir de",

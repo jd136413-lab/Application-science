@@ -508,6 +508,7 @@ const _exposants = {'0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5'
 /// très petit, en puissance de 10 (« 10¹⁰ », « 3 × 10⁻⁷ ») pour tenir sur un petit écran.
 String ecrireBorne(QuestionChiffre q, double v, String langue, {bool court = false}) {
   if (q.annee) return '${v.round()}';
+  v *= q.facteur(langue);
   final a = v.abs();
   if (!court || a == 0 || (a >= 0.01 && a < 1e6)) {
     return a < 1e6 ? ecrireNombre(v, langue, decimales: q.decimalesPour(v)) : ecrireGrandCourt(v, langue);
@@ -649,17 +650,19 @@ class _PeintreReglette extends CustomPainter {
 Future<double?> _demanderNombre(BuildContext context, QuestionChiffre q) {
   final p = palette(context);
   final langue = langueJeux;
-  final fr = langue == 'fr';
-  final unite = q.texte(langue).unite;
+  final unite = q.unite(langue), facteur = q.facteur(langue);
   // Bornes de la réglette élargie : on peut écrire bien plus petit ou bien plus grand que la zone plausible.
   final bas = q.borneBasse, haut = q.borneHaute;
-  final multiplicateurs = <(double, String)>[
+  final mots = <(double, String)>[
     (1, '×1'),
-    if (haut >= 1e5 && bas < 1e6) (1e3, fr ? 'mille' : 'thousand'),
-    if (haut >= 1e7 && bas < 1e9) (1e6, fr ? 'millions' : 'million'),
-    if (haut >= 1e10 && bas < 1e12) (1e9, fr ? 'milliards' : 'billion'),
-    if (haut >= 1e13) (1e12, fr ? 'mille milliards' : 'trillion'),
+    for (final (m, nom) in multiplicateurs(langue))
+      if (haut * facteur >= m * (m == 1e3 ? 100 : 10) && bas * facteur < m * 1000) (m, nom),
   ];
+  double? lu(String texte, double mult) {
+    final n = nombreTape(texte, langue);
+    return n == null ? null : n * mult / facteur;
+  }
+
   final champ = TextEditingController();
   var mult = 1.0;
   return showModalBottomSheet<double>(
@@ -668,9 +671,7 @@ Future<double?> _demanderNombre(BuildContext context, QuestionChiffre q) {
     showDragHandle: true,
     backgroundColor: p.carte,
     builder: (context) => StatefulBuilder(builder: (context, maj) {
-      final brut = champ.text.replaceAll(RegExp(r'[\s\u00A0\u202F]'), '').replaceAll(',', '.');
-      final n = double.tryParse(brut);
-      final v = n == null ? null : n * mult;
+      final v = lu(champ.text, mult);
       final dedans = v != null && v >= bas && v <= haut;
       return Padding(
         padding: EdgeInsets.fromLTRB(20, 0, 20, 16 + MediaQuery.of(context).viewInsets.bottom),
@@ -689,12 +690,12 @@ Future<double?> _demanderNombre(BuildContext context, QuestionChiffre q) {
               autofocus: true,
               keyboardType: const TextInputType.numberWithOptions(decimal: true),
               // Le signe moins seulement si la réglette descend sous zéro (températures).
-              inputFormatters: [FilteringTextInputFormatter.allow(RegExp(bas < 0 ? r'[0-9 ,.\-]' : r'[0-9 ,.]'))],
+              inputFormatters: [FilteringTextInputFormatter.allow(RegExp(bas < 0 ? r'[\p{Nd} ,.٫٬\-−]' : r'[\p{Nd} ,.٫٬]', unicode: true))],
               onChanged: (_) {
                 maj(() {});
                 // si le temps s'écoule ici, le nombre écrit compte
-                final x = double.tryParse(champ.text.replaceAll(RegExp(r'[\s\u00A0\u202F]'), '').replaceAll(',', '.'));
-                if (x != null && x * mult >= bas && x * mult <= haut) jeux.brouillon = x * mult;
+                final x = lu(champ.text, mult);
+                if (x != null && x >= bas && x <= haut) jeux.brouillon = x;
               },
               style: police(policeTitres, taille: 26, graisse: FontWeight.w800, couleur: p.texte),
               decoration: InputDecoration(
@@ -706,10 +707,10 @@ Future<double?> _demanderNombre(BuildContext context, QuestionChiffre q) {
                 border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide.none),
               ),
             ),
-            if (multiplicateurs.length > 1) ...[
+            if (mots.length > 1) ...[
               const SizedBox(height: 10),
               Wrap(spacing: 8, runSpacing: 8, children: [
-                for (final (m, nom) in multiplicateurs)
+                for (final (m, nom) in mots)
                   ChoiceChip(
                     label: Text(nom),
                     selected: mult == m,

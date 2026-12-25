@@ -430,7 +430,7 @@ pt partidas de O Número Certo
 de Partien „Die richtige Zahl“
 it partite a Il Numero Giusto
 nl keer Het Juiste Getal
-pl gry w „Dokładną liczbę”
+pl gry w „Liczbę”
 ru игр в «Точное число»
 uk ігор у «Точне число»
 tr “Doğru Sayı” oyunu
@@ -441,7 +441,7 @@ ur ”درست عدد“ کے کھیل
 zh 局“猜数字”
 ja 「数字当て」のプレイ数
 ko ‘숫자 맞히기’ 플레이 수
-id kali main “Angka yang Tepat”
+id permainan angka
 vi lượt chơi “Con số chính xác”
 
 @ quiz « Ce jour-là »

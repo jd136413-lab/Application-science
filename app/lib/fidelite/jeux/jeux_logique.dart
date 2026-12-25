@@ -23,10 +23,39 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../nombres.dart';
+import '../../traductions_pretes.dart' show cleTexte;
 import '../heure_sure.dart';
 import '../journal.dart';
+import 'unites_traduites.dart';
 
 // ------------------------------------------------------------------ les questions
+
+/// Questions des deux jeux dans les langues autres que le français et l'anglais (26/12/2026) : un fichier par langue dans
+/// l'appli (assets/jeux/langues/, fabriqué par agent/langues/), lu seulement pour la langue choisie.
+class TraductionsJeux {
+  static String _langue = '';
+  static Map<String, String> _textes = const {};
+
+  static Future<void> charger(String langue, {Future<String> Function(String chemin)? lire}) async {
+    if (langue == _langue || langue == 'fr' || langue == 'en') return;
+    try {
+      final j = jsonDecode(await (lire ?? rootBundle.loadString)('assets/jeux/langues/$langue.json')) as Map<String, dynamic>;
+      _textes = {for (final e in (j['textes'] as Map<String, dynamic>).entries) e.key: '${e.value}'};
+      _langue = langue;
+    } catch (_) {} // pas de fichier : les questions restent en anglais
+  }
+
+  /// Tous les textes traduits, ou null s'il en manque un seul (une question ne se lit pas en deux langues).
+  static List<String>? tous(List<String> francais, String langue) {
+    if (langue != _langue) return null;
+    final l = [for (final t in francais) t.trim().isEmpty ? '' : _textes[cleTexte(t)]];
+    return l.contains(null) ? null : l.cast<String>();
+  }
+}
+
+/// « milliards d'années » : un grand nombre et ce que l'on compte. Ailleurs qu'en français et en anglais, le grand
+/// nombre s'écrit avec la valeur (« 138億 » en japonais pour 13,8 milliards).
+final RegExp _grandNombre = RegExp(r"^(milliards de milliards|millions de milliards|milliards|millions)(?: d[’']| de |$)");
 
 /// Textes d'une question du Juste Chiffre dans une langue.
 class TexteChiffre {
@@ -57,8 +86,33 @@ class QuestionChiffre {
     this.source,
   });
 
-  /// Textes en français si l'appli est en français, sinon en anglais.
-  TexteChiffre texte(String langue) => textes[langue == 'fr' ? 'fr' : 'en'] ?? textes.values.first;
+  /// Textes dans la langue de l'appli ; en anglais si la question n'y est pas encore traduite.
+  TexteChiffre texte(String langue) {
+    final fr = textes['fr'];
+    final t = fr == null || langue == 'fr' ? null : TraductionsJeux.tous([fr.question, fr.explication], langue);
+    if (t != null) return TexteChiffre(t[0], unite(langue), t[1]);
+    return textes[langue == 'fr' ? 'fr' : 'en'] ?? textes.values.first;
+  }
+
+  /// Par combien multiplier une valeur du fichier pour l'écrire (« 13,8 », en milliards d'années) dans [langue].
+  double facteur(String langue) => langue == 'fr' || langue == 'en'
+      ? 1
+      : switch (_grandNombre.firstMatch(_uniteFr)?[1]) {
+          'milliards de milliards' => 1e18,
+          'millions de milliards' => 1e15,
+          'milliards' => 1e9,
+          'millions' => 1e6,
+          _ => 1,
+        };
+
+  /// L'unité dans [langue], accordée avec la valeur [v] du fichier ; sans valeur, la forme de « plusieurs ».
+  String unite(String langue, [double? v]) {
+    if (langue == 'fr' || langue == 'en') return (textes[langue] ?? textes.values.first).unite;
+    var fr = _uniteFr.replaceFirst(_grandNombre, '');
+    if (fr == 'années') fr = 'ans';
+    final x = v == null ? null : v * facteur(langue);
+    return choisirForme(unitesJeux[langue]?[fr] ?? fr, x == null || x.abs() >= 1e6 ? null : x, langue);
+  }
 
   /// Lit une question ; null si elle est incomplète ou incohérente (elle est alors ignorée).
   static QuestionChiffre? lire(Object? brut) {
@@ -151,11 +205,13 @@ class QuestionChiffre {
   /// [v] écrit avec son unité (« 384 400 km », « 0,0034 km », « -273,15 °C ») ; une année sans
   /// séparateur des milliers (« 1969 », pas « 1 969 »).
   String ecrire(double v, String langue, {int auMoins = 0}) =>
-      annee ? '${v.round()}' : ecrireAvecUnite(v, texte(langue).unite, langue, decimales: decimalesPour(v, auMoins: auMoins));
+      annee
+          ? '${v.round()}'
+          : ecrireAvecUnite(v * facteur(langue), unite(langue, v), langue, decimales: decimalesPour(v * facteur(langue), auMoins: auMoins));
 
   /// [v] en grand, coupé en (nombre, mot) : (« 1,2 », « million ») ; une année entière.
   (String, String) ecrireEnGrand(double v, String langue, {int auMoins = 0}) =>
-      annee ? ('${v.round()}', '') : ecrireGrand(v, langue, decimales: decimalesPour(v, auMoins: auMoins));
+      annee ? ('${v.round()}', '') : ecrireGrand(v * facteur(langue), langue, decimales: decimalesPour(v * facteur(langue), auMoins: auMoins));
 }
 
 /// Décimales qu'il faut pour montrer 2 chiffres significatifs d'un nombre plus petit que 1 (0 sinon).
@@ -315,7 +371,13 @@ class QuestionQuiz {
   final int? mois, jour;
   const QuestionQuiz({required this.id, this.annee, this.famille = 'other', required this.textes, this.source, this.mois, this.jour});
 
-  TexteQuiz texte(String langue) => textes[langue == 'fr' ? 'fr' : 'en'] ?? textes.values.first;
+  /// Textes dans la langue de l'appli ; en anglais si la question n'y est pas encore traduite.
+  TexteQuiz texte(String langue) {
+    final fr = textes['fr'];
+    final t = fr == null || langue == 'fr' ? null : TraductionsJeux.tous([fr.question, fr.explication, ...fr.choix], langue);
+    if (t != null) return TexteQuiz(t[0], t.sublist(2), fr!.bonne, t[1]);
+    return textes[langue == 'fr' ? 'fr' : 'en'] ?? textes.values.first;
+  }
 
   static QuestionQuiz? lire(Object? brut, {String date = ''}) {
     try {
@@ -597,6 +659,12 @@ class MemoireJeux extends ChangeNotifier {
   /// Charge les questions et les résultats, une seule fois (appelé par la rubrique et l'écran).
   Future<void> assurerCharge({Future<String> Function(String chemin)? lire}) =>
       _enCours ??= _charger(lire);
+
+  /// Les questions dans [langue] ; à rappeler quand la langue change.
+  Future<void> changerLangue(String langue, {Future<String> Function(String chemin)? lire}) async {
+    await TraductionsJeux.charger(langue, lire: lire);
+    notifyListeners();
+  }
 
   Future<void> _charger(Future<String> Function(String chemin)? lire) async {
     donnees = await DonneesJeux.charger(lire: lire);

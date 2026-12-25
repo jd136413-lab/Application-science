@@ -1,10 +1,9 @@
 // Texte d'un article (titre ou résumé), dans la langue de l'app.
-// 1. Traduction faite par l'agent (anglais…) : affichée tout de suite.
-// 2. Sinon, traduction du téléphone (ML Kit) : le texte français s'affiche,
-//    puis est remplacé par sa traduction dès qu'elle est prête. Ces
-//    traductions sont gardées sur le téléphone d'une ouverture à l'autre, et
-//    les titres du fil sont traduits à l'avance (pretraduire), pour que ce
-//    remplacement soit rare.
+// 1. Traduction toute prête (anglais de l'agent, ou fichier du robot des langues, traductions_pretes.dart) :
+//    affichée tout de suite.
+// 2. Sinon, traduction du téléphone (ML Kit), faite à partir de l'anglais : le texte anglais s'affiche, puis est
+//    remplacé par sa traduction dès qu'elle est prête. Ces traductions sont gardées sur le téléphone d'une ouverture à
+//    l'autre, et les titres du fil sont traduits à l'avance (pretraduire), pour que ce remplacement soit rare.
 
 import 'dart:async';
 import 'dart:convert';
@@ -18,6 +17,7 @@ import 'langues.dart' show Majuscules;
 import 'memoire.dart' show cleTraductionsGardees;
 import 'modele.dart';
 import 'traducteur.dart';
+import 'traductions_pretes.dart';
 
 /// Un mot à repérer dans le texte (maquette 101 C, 18/11) : nouveau pour la personne (« + »)
 /// ou déjà dans son Vocabulaire (« ✓ »).
@@ -157,15 +157,16 @@ String? traductionImmediate(String texte, [String? langue]) {
   return traductionAgent(texte, l) ?? _traductionsPretes['$l|$texte'];
 }
 
-/// Texte dans la langue de l'app s'il est déjà traduit, sinon en français (partage…).
-String texteDansLaLangue(String texte) => traductionImmediate(texte) ?? texte;
+/// Texte dans la langue de l'app s'il est déjà traduit, sinon en anglais, sinon en français (partage…).
+String texteDansLaLangue(String texte) => traductionImmediate(texte) ?? traductionAgent(texte, 'en') ?? texte;
 
 Future<String> _traduireEtGarder(String texte, String langue) async {
   final cle = '$langue|$texte';
   final deja = _traductionsPretes[cle];
   if (deja != null) return deja;
-  final t = await traduireArticle(texte, langue);
-  if (t != texte) {
+  final anglais = traductionAgent(texte, 'en');
+  final t = await traduireArticle(texte, langue, anglais: anglais);
+  if (t != texte && t != anglais) {
     _traductionsPretes[cle] = t;
     _garderPlusTard();
   }
@@ -272,8 +273,13 @@ class _TexteArticleState extends State<TexteArticle> {
   /// Retouche du texte affiché, puis espaces insécables de la typographie française.
   String _net(String t) => insecables(widget.nettoyer == null ? t : widget.nettoyer!(t));
 
+  // Les traductions du jour viennent d'arriver : le texte se met à jour tout seul.
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => etat.langue == 'fr' || etat.langue == 'en'
+      ? _construire(context)
+      : ListenableBuilder(listenable: traductionsPretes, builder: (context, _) => _construire(context));
+
+  Widget _construire(BuildContext context) {
     Text texte(String t) {
       final propre = _net(t);
       if (widget.surligne.isNotEmpty) {
@@ -311,13 +317,20 @@ class _TexteArticleState extends State<TexteArticle> {
     }
     final deja = traductionImmediate(widget.texte);
     if (deja != null) return rendu(deja, francais: false); // déjà traduit : tout de suite, sans saut
-    if (!traductionArticlesPossible) return rendu(widget.texte, francais: true);
+    // Pas encore traduit : l'anglais en attendant (bien plus lu que le français hors de France), rangé de gauche à
+    // droite même quand l'appli est en arabe ou en ourdou.
+    final anglais = traductionAgent(widget.texte, 'en');
+    Widget attente() {
+      final w = rendu(anglais ?? widget.texte, francais: anglais == null);
+      return Directionality(textDirection: TextDirection.ltr, child: w);
+    }
+
+    if (!traductionArticlesPossible) return attente();
     _preparer();
     return FutureBuilder<String>(
       future: _traduction,
-      builder: (context, snap) => snap.data == null
-          ? rendu(widget.texte, francais: true)
-          : rendu(snap.data!, francais: snap.data == widget.texte),
+      builder: (context, snap) =>
+          snap.data == null || snap.data == widget.texte || snap.data == anglais ? attente() : rendu(snap.data!, francais: false),
     );
   }
 }

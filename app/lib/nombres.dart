@@ -70,6 +70,56 @@ String _court(double x, String langue) => nombreEcrit(x, langue, decimales: x.ab
   return ('', '');
 }
 
+/// Mots proposés pour écrire vite un grand nombre (mille, millions…), du plus petit au plus grand.
+List<(double, String)> multiplicateurs(String langue) {
+  final mille = switch (langue) {
+    'fr' => 'mille',
+    'en' => 'thousand',
+    'es' || 'pt' => 'mil',
+    'de' => 'Tausend',
+    'it' => 'mila',
+    'nl' => 'duizend',
+    'pl' => 'tys.',
+    'ru' => 'тыс.',
+    'uk' => 'тис.',
+    'tr' => 'bin',
+    'ar' => 'ألف',
+    'hi' => 'हज़ार',
+    'bn' => 'হাজার',
+    'ur' => 'ہزار',
+    'id' => 'ribu',
+    'vi' => 'nghìn',
+    _ => '',
+  };
+  return [
+    if (mille.isNotEmpty) (1e3, mille),
+    if (langue == 'fr') ...const [(1e6, 'millions'), (1e9, 'milliards'), (1e12, 'mille milliards')] else
+      for (final (seuil, mots) in (_grands[langue] ?? _grands['en']!).reversed)
+        if (seuil <= 1e12) (seuil, mots.split(' || ')[langue == 'ar' ? 0 : mots.split(' || ').length - 1]),
+  ];
+}
+
+/// Nombre tapé par la personne : « 1 234,5 », « 1.234,5 », « 1,234.5 », chiffres arabes, hindis ou bengalis compris.
+double? nombreTape(String texte, String langue) {
+  final b = StringBuffer();
+  for (final c in texte.runes) {
+    final debut = const [0x660, 0x6F0, 0x966, 0x9E6].where((d) => c >= d && c < d + 10).firstOrNull;
+    b.writeCharCode(debut != null ? 0x30 + c - debut : (c == 0x66B ? 0x2C : (c == 0x2212 ? 0x2D : c)));
+  }
+  var t = b.toString().replaceAll(RegExp(r'[\s\u00A0\u202F\u066C]'), '');
+  final point = t.lastIndexOf('.'), virgule = t.lastIndexOf(',');
+  if (point >= 0 && virgule >= 0) {
+    t = point > virgule ? t.replaceAll(',', '') : t.replaceAll('.', '').replaceAll(',', '.');
+  } else {
+    // un seul signe : des milliers si la langue l'emploie ainsi (« 1,234 » en anglais, « 1.234 » en allemand)
+    final milliers = nombreEcrit(1234567, langue).replaceAll(RegExp(r'\d'), '');
+    final s = milliers.startsWith('.') ? r'\.' : (milliers.startsWith(',') ? ',' : '');
+    if (s.isNotEmpty && RegExp('^-?[1-9]\\d{0,2}($s\\d{2,3})*$s\\d{3}\$').hasMatch(t)) t = t.replaceAll(RegExp(s), '');
+    t = t.replaceAll(',', '.');
+  }
+  return double.tryParse(t);
+}
+
 /// « 1,2 million », « 210万 » : le mot collé au nombre en chinois, en japonais et en coréen.
 String collerMot(String nombre, String mot, String langue) {
   if (mot.isEmpty) return nombre;

@@ -815,7 +815,7 @@ bn সুপার বিরল
 ur سپر نایاب
 zh 超稀有
 ja スーパーレア
-ko 매우 희귀
+ko 극희귀
 id Super langka
 vi Siêu hiếm
 

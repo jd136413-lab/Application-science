@@ -4,6 +4,7 @@
 import 'dates.dart';
 import 'etat.dart';
 import 'langues.dart';
+import 'traductions_pretes.dart';
 
 class Avancee {
   final String id;
@@ -116,9 +117,12 @@ const Set<String> languesTraduitesParAgent = {'en'};
 /// langue → texte français → traduction. Remplies à la lecture des fiches.
 final Map<String, Map<String, String>> traductionsAgent = {};
 
-/// Traduction faite par l'agent de ce texte français (titre, partie du résumé,
-/// mot à connaître…) dans la langue de l'app, ou null s'il n'y en a pas.
-String? traductionAgent(String francais, [String? langue]) => traductionsAgent[langue ?? etat.langue]?[francais];
+/// Traduction toute prête de ce texte français (titre, partie du résumé, mot à connaître…) dans la langue de l'app :
+/// celle de l'agent, ou celle préparée par le robot des langues. null s'il n'y en a pas.
+String? traductionAgent(String francais, [String? langue]) {
+  final l = langue ?? etat.langue;
+  return traductionsAgent[l]?[francais] ?? traductionsPretes.lire(francais, l);
+}
 
 void _retenirTraductions(Map<String, dynamic> j) {
   final t = j['traductions'];

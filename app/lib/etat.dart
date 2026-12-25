@@ -1,6 +1,7 @@
 // Mémoire locale de l'app, enregistrée sur le téléphone (aucun compte) :
 // premier lancement terminé, domaines choisis, favoris, thème.
 
+import 'dart:async';
 import 'dart:convert';
 import 'dart:math' show Random;
 
@@ -13,7 +14,7 @@ import 'modele.dart';
 import 'notifications.dart';
 import 'reglages.dart';
 import 'stats.dart';
-import 'traducteur.dart';
+import 'preparer_langue.dart';
 
 class EtatApp extends ChangeNotifier {
   SharedPreferences? _prefs;
@@ -371,7 +372,7 @@ class EtatApp extends ChangeNotifier {
     langueChoisie = code;
     _enregistrer();
     notifyListeners();
-    if (!languesTraduitesParAgent.contains(langue)) preparerTraduction(langue);
+    unawaited(preparerLangue(langue));
   }
 
   // ---- Notifications ----

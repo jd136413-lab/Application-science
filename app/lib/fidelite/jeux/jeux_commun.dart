@@ -9,8 +9,8 @@ import '../../nombres.dart';
 import '../../reglages.dart';
 import '../../widgets.dart';
 
-/// Langue des questions et des nombres : français si l'appli est en français, sinon anglais.
-String get langueJeux => etat.langue == 'fr' ? 'fr' : 'en';
+/// Langue des questions et des nombres. Une question pas encore traduite s'affiche en anglais.
+String get langueJeux => etat.langue;
 
 const Color bleuJeu = Color(0xFF3D7BFF); // Juste Chiffre (même bleu que les liens « Voir tout → »)
 const Color vertJuste = Color(0xFF12A37F);

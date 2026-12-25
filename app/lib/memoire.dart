@@ -30,7 +30,8 @@ const Duration dureeImages = Duration(days: 30);
 const Duration dureeFilComplet = Duration(days: 7);
 
 /// Traductions faites par le téléphone, gardées d'une ouverture à l'autre (texte_article.dart).
-const String cleTraductionsGardees = 'traductions_telephone_v1';
+/// v2 (26/12/2026) : faites à partir de l'anglais ; celles d'avant, à partir du français, étaient moins bonnes.
+const String cleTraductionsGardees = 'traductions_telephone_v2';
 
 // ----------------------------- Images -----------------------------
 
