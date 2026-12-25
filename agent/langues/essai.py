@@ -11,9 +11,9 @@ def get(u, h={}):
 
 
 cle, base = os.environ["SUPABASE_CLE"], os.environ["SUPABASE_URL"].rstrip("/")
-f = get(f"{base}/rest/v1/advances?select=title,traductions&order=created_at.desc&limit=2", {"apikey": cle, "Authorization": f"Bearer {cle}"})
+f = get(f"{base}/rest/v1/advances?select=title,traductions&order=created_at.desc&limit=20", {"apikey": cle, "Authorization": f"Bearer {cle}"})
 textes = []
-for x in f:
+for x in [x for x in f if (x["traductions"] or {}).get("en", {}).get("blocs")][:2]:
     t = x["traductions"]["en"]
     textes += [t["title"], *t["blocs"][:7]]
 q = json.load(open("app/assets/jeux/juste_chiffre.json", encoding="utf-8"))["questions"][:2]
@@ -52,5 +52,3 @@ for code in (sys.argv[4].split(",")):
     res[code + "_vitesse"] = [round(s), sum(b for _, b in l), round(sum(b for _, b in l) / s, 1)]
     json.dump(res, open(sortie, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 srv.kill()
-# relance
-# relance 2
