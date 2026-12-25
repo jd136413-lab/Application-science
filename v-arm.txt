@@ -1,0 +1,6 @@
+197 lots à faire sur cette machine
+lot 1/197, 72 textes, 404 s ; lus 1518.0 à 10.9/s, écrits 2097.0 à 7.9/s
+72 textes de plus, 0 à refaire ou laissés au téléphone
+Model name:                              Neoverse-V3 sve sve2 sve sve sve sve sve i8mm sve i8mm                total        used        free      shared  buff/cache   available
+Mem:           15941        9395         173          32        6661        6545
+Swap:           3071        1256        1815
