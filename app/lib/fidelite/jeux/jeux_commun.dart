@@ -164,8 +164,13 @@ class CarteExplication extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 6),
                 child: Row(mainAxisSize: MainAxisSize.min, children: [
-                  Text('${tr('Source')} · ${lien.host.replaceFirst('www.', '')}',
-                      style: police(policeTexte, taille: 13.5, graisse: FontWeight.w700, couleur: bleuJeu)),
+                  // adresse longue avec une grande écriture : raccourcie plutôt que de dépasser
+                  Flexible(
+                    child: Text('${tr('Source')} · ${lien.host.replaceFirst('www.', '')}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: police(policeTexte, taille: 13.5, graisse: FontWeight.w700, couleur: bleuJeu)),
+                  ),
                   const SizedBox(width: 4),
                   const Icon(Icons.open_in_new_rounded, size: 15, color: bleuJeu),
                 ]),
