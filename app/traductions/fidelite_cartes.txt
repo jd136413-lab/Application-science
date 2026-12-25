@@ -19,13 +19,13 @@ zh 发现
 ja 発見
 ko 발견
 id Penemuan
-vi Khám phá
+vi Phát minh
 
 @ Savants
 en Scientists
 es Científicos
 pt Cientistas
-de Wissenschaftler
+de Forschende
 it Scienziati
 nl Wetenschappers
 pl Naukowcy
@@ -43,18 +43,18 @@ id Ilmuwan
 vi Nhà khoa học
 
 @ Le vivant
-en Living world
+en Living things
 es Seres vivos
 pt Seres vivos
 de Lebewesen
-it Il vivente
+it Esseri viventi
 nl Levende wezens
-pl Świat żywy
-ru Живое
-uk Живе
+pl Istoty żywe
+ru Живая природа
+uk Жива природа
 tr Canlılar
 ar الكائنات الحية
-hi जीव जगत
+hi सजीव
 bn জীবজগৎ
 ur جاندار
 zh 生物
@@ -79,8 +79,8 @@ hi आकाश
 bn আকাশ
 ur آسمان
 zh 天空
-ja 空
-ko 하늘
+ja 宇宙
+ko 우주
 id Langit
 vi Bầu trời
 
@@ -126,30 +126,9 @@ ko 수집 카드
 id Kartu koleksi
 vi Thẻ sưu tập
 
-@ 1 000 000 de cartes : découvertes, savants, vivant, ciel, matière
-en 1,000,000 cards: discoveries, scientists, living world, sky, matter
-es 1 000 000 de cartas: descubrimientos, científicos, seres vivos, cielo, materia
-pt 1 000 000 de cartas: descobertas, cientistas, seres vivos, céu, matéria
-de 1.000.000 Karten: Entdeckungen, Wissenschaftler, Lebewesen, Himmel, Materie
-it 1.000.000 di carte: scoperte, scienziati, vivente, cielo, materia
-nl 1.000.000 kaarten: ontdekkingen, wetenschappers, leven, hemel, materie
-pl 1 000 000 kart: odkrycia, naukowcy, świat żywy, niebo, materia
-ru 1 000 000 карточек: открытия, учёные, живое, небо, вещество
-uk 1 000 000 карток: відкриття, науковці, живе, небо, речовина
-tr 1.000.000 kart: keşifler, bilim insanları, canlılar, gökyüzü, madde
-ar 1,000,000 بطاقة: اكتشافات، علماء، كائنات حية، سماء، مادة
-hi 10,00,000 कार्ड: खोजें, वैज्ञानिक, जीव, आकाश, पदार्थ
-bn ১০,০০,০০০ কার্ড: আবিষ্কার, বিজ্ঞানী, জীব, আকাশ, পদার্থ
-ur 10,00,000 کارڈ: دریافتیں، سائنسدان، جاندار، آسمان، مادہ
-zh 1,000,000 张卡：发现、科学家、生物、天空、物质
-ja 1,000,000枚のカード：発見、科学者、生き物、空、物質
-ko 카드 1,000,000장: 발견, 과학자, 생물, 하늘, 물질
-id 1.000.000 kartu: penemuan, ilmuwan, makhluk hidup, langit, materi
-vi 1.000.000 thẻ: khám phá, nhà khoa học, sinh vật, bầu trời, vật chất
-
 @ Prochaine pochette dans {temps}
 en Next pack in {temps}
-es Próximo sobre en {temps}
+es Próximo sobre dentro de {temps}
 pt Próximo pacote em {temps}
 de Nächstes Päckchen in {temps}
 it Prossima bustina tra {temps}
@@ -159,14 +138,14 @@ ru Следующий набор через {temps}
 uk Наступний набір через {temps}
 tr Sonraki paket {temps} sonra
 ar الحزمة التالية بعد {temps}
-hi अगला पैक {temps} में
+hi अगला पैक {temps} बाद
 bn পরের প্যাক {temps} পরে
-ur اگلا پیک {temps} میں
-zh 下一包：{temps} 后
-ja 次のパックまで {temps}
+ur اگلا پیک {temps} بعد
+zh 下一包：{temps}后
+ja 次のパックまで{temps}
 ko 다음 팩까지 {temps}
-id Paket berikutnya dalam {temps}
-vi Gói tiếp theo sau {temps}
+id Paket berikutnya {temps} lagi
+vi Gói tiếp theo sau {temps} nữa
 
 @ Collection
 en Collection
@@ -201,35 +180,14 @@ ru Искать в моей коллекции
 uk Шукати в моїй колекції
 tr Koleksiyonumda ara
 ar ابحث في مجموعتي
-hi मेरे संग्रह में खोजें
-bn আমার সংগ্রহে খুঁজুন
-ur میرے مجموعے میں تلاش کریں
+hi अपने संग्रह में खोजें
+bn নিজের সংগ্রহে খুঁজুন
+ur اپنے مجموعے میں تلاش کریں
 zh 在我的收藏中搜索
 ja コレクションを検索
 ko 내 컬렉션 검색
-id Cari di koleksiku
-vi Tìm trong bộ sưu tập
-
-@ cartes sur 1 000 000 · {n} légendaires
-en cards out of 1,000,000 · {n} legendary
-es cartas de 1 000 000 · {n} legendarias
-pt cartas de 1 000 000 · {n} lendárias
-de Karten von 1.000.000 · {n} legendäre
-it carte su 1.000.000 · {n} leggendarie
-nl kaarten van 1.000.000 · {n} legendarisch
-pl kart z 1 000 000 · {n} legendarnych
-ru карточек из 1 000 000 · {n} легендарных
-uk карток з 1 000 000 · {n} легендарних
-tr kart / 1.000.000 · {n} efsanevi
-ar بطاقة من 1,000,000 · {n} أسطورية
-hi कार्ड 10,00,000 में से · {n} पौराणिक
-bn কার্ড ১০,০০,০০০-এর মধ্যে · {n} কিংবদন্তি
-ur کارڈ 10,00,000 میں سے · {n} افسانوی
-zh 张 / 1,000,000 · {n} 张传说
-ja 枚 / 1,000,000 · レジェンド {n} 枚
-ko 장 / 1,000,000 · 전설 {n}장
-id kartu dari 1.000.000 · {n} legendaris
-vi thẻ / 1.000.000 · {n} huyền thoại
+id Cari di koleksi saya
+vi Tìm trong bộ sưu tập của tôi
 
 @ cartes sur 1 000 000
 en cards out of 1,000,000
@@ -241,79 +199,16 @@ nl kaarten van 1.000.000
 pl kart z 1 000 000
 ru карточек из 1 000 000
 uk карток з 1 000 000
-tr kart / 1.000.000
-ar بطاقة من 1,000,000
-hi कार्ड 10,00,000 में से
-bn কার্ড ১০,০০,০০০-এর মধ্যে
-ur کارڈ 10,00,000 میں سے
-zh 张 / 1,000,000
-ja 枚 / 1,000,000
-ko 장 / 1,000,000
+tr / 1.000.000 kart
+ar بطاقة من أصل 1,000,000
+hi / 10,00,000 कार्ड
+bn / 10,00,000 কার্ড
+ur / 10,00,000 کارڈ
+zh / 1,000,000 张
+ja / 1,000,000枚
+ko / 1,000,000장
 id kartu dari 1.000.000
-vi thẻ / 1.000.000
-
-@ Ma vitrine
-en My showcase
-es Mi vitrina
-pt Minha vitrine
-de Meine Vitrine
-it La mia vetrina
-nl Mijn vitrine
-pl Moja gablota
-ru Моя витрина
-uk Моя вітрина
-tr Vitrinim
-ar واجهتي
-hi मेरा शोकेस
-bn আমার শোকেস
-ur میرا شوکیس
-zh 我的展示柜
-ja マイショーケース
-ko 내 진열장
-id Etalaseku
-vi Tủ trưng bày
-
-@ Partager ma vitrine
-en Share my showcase
-es Compartir mi vitrina
-pt Compartilhar minha vitrine
-de Meine Vitrine teilen
-it Condividi la mia vetrina
-nl Mijn vitrine delen
-pl Udostępnij moją gablotę
-ru Поделиться витриной
-uk Поділитися вітриною
-tr Vitrinimi paylaş
-ar شارك واجهتي
-hi मेरा शोकेस साझा करें
-bn আমার শোকেস শেয়ার করুন
-ur میرا شوکیس شیئر کریں
-zh 分享我的展示柜
-ja ショーケースを共有
-ko 진열장 공유
-id Bagikan etalaseku
-vi Chia sẻ tủ trưng bày
-
-@ Albums
-en Albums
-es Álbumes
-pt Álbuns
-de Alben
-it Album
-nl Albums
-pl Albumy
-ru Альбомы
-uk Альбоми
-tr Albümler
-ar الألبومات
-hi एल्बम
-bn অ্যালবাম
-ur البم
-zh 相册
-ja アルバム
-ko 앨범
-id Album
-vi Album
+vi / 1.000.000 thẻ
 
 @ Plus une chose est lue sur Wikipédia, plus sa carte est rare. Photos et textes : Wikipédia, Wikimedia Commons, iNaturalist.
 en The more something is read on Wikipedia, the rarer its card. Photos and texts: Wikipedia, Wikimedia Commons, iNaturalist.
@@ -321,83 +216,41 @@ es Cuanto más se lee algo en Wikipedia, más rara es su carta. Fotos y textos: 
 pt Quanto mais algo é lido na Wikipédia, mais rara é sua carta. Fotos e textos: Wikipédia, Wikimedia Commons, iNaturalist.
 de Je öfter etwas auf Wikipedia gelesen wird, desto seltener ist seine Karte. Fotos und Texte: Wikipedia, Wikimedia Commons, iNaturalist.
 it Più una cosa è letta su Wikipedia, più la sua carta è rara. Foto e testi: Wikipedia, Wikimedia Commons, iNaturalist.
-nl Hoe vaker iets op Wikipedia wordt gelezen, hoe zeldzamer de kaart. Foto's en teksten: Wikipedia, Wikimedia Commons, iNaturalist.
-pl Im częściej coś czytają na Wikipedii, tym rzadsza karta. Zdjęcia i teksty: Wikipedia, Wikimedia Commons, iNaturalist.
-ru Чем больше что-то читают в Википедии, тем реже его карточка. Фото и тексты: Википедия, Wikimedia Commons, iNaturalist.
-uk Що більше щось читають у Вікіпедії, то рідкісніша картка. Фото й тексти: Вікіпедія, Wikimedia Commons, iNaturalist.
-tr Bir şey Vikipedi'de ne kadar çok okunursa kartı o kadar nadirdir. Fotoğraf ve metinler: Vikipedi, Wikimedia Commons, iNaturalist.
-ar كلما قُرئ الشيء أكثر على ويكيبيديا كانت بطاقته أندر. الصور والنصوص: ويكيبيديا، ويكيميديا كومنز، iNaturalist.
-hi विकिपीडिया पर जितना ज़्यादा पढ़ा जाए, कार्ड उतना दुर्लभ। फ़ोटो और पाठ: विकिपीडिया, विकिमीडिया कॉमन्स, iNaturalist.
-bn উইকিপিডিয়ায় যত বেশি পড়া হয়, কার্ড তত বিরল। ছবি ও লেখা: উইকিপিডিয়া, উইকিমিডিয়া কমন্স, iNaturalist.
-ur وکی پیڈیا پر جتنا زیادہ پڑھا جائے، کارڈ اتنا نایاب۔ تصاویر اور متن: وکی پیڈیا، وکی میڈیا کامنز، iNaturalist.
+nl Hoe vaker iets op Wikipedia wordt gelezen, hoe zeldzamer de kaart. Foto’s en teksten: Wikipedia, Wikimedia Commons, iNaturalist.
+pl Im częściej coś jest czytane w Wikipedii, tym rzadsza jest jego karta. Zdjęcia i teksty: Wikipedia, Wikimedia Commons, iNaturalist.
+ru Чем больше о чём-то читают в Википедии, тем реже его карточка. Фото и тексты: Википедия, Wikimedia Commons, iNaturalist.
+uk Що більше про щось читають у Вікіпедії, то рідкісніша його картка. Фото й тексти: Вікіпедія, Wikimedia Commons, iNaturalist.
+tr Bir şey Vikipedi’de ne kadar çok okunursa kartı o kadar nadirdir. Fotoğraf ve metinler: Vikipedi, Wikimedia Commons, iNaturalist.
+ar كلما زادت قراءة الموضوع على ويكيبيديا كانت بطاقته أندر. الصور والنصوص: ويكيبيديا، ويكيميديا كومنز، iNaturalist.
+hi विकिपीडिया पर कोई चीज़ जितनी ज़्यादा पढ़ी जाती है, उसका कार्ड उतना ही दुर्लभ होता है। फ़ोटो और पाठ: विकिपीडिया, विकिमीडिया कॉमन्स, iNaturalist।
+bn উইকিপিডিয়ায় কোনো কিছু যত বেশি পড়া হয়, তার কার্ড তত বিরল। ছবি ও লেখা: উইকিপিডিয়া, উইকিমিডিয়া কমন্স, iNaturalist।
+ur وکی پیڈیا پر کوئی چیز جتنی زیادہ پڑھی جائے، اس کا کارڈ اتنا ہی نایاب ہے۔ تصاویر اور متن: وکی پیڈیا، وکی میڈیا کامنز، iNaturalist۔
 zh 在维基百科上被阅读得越多，卡就越稀有。图片和文字：维基百科、维基共享资源、iNaturalist。
-ja ウィキペディアでよく読まれるものほどレア。写真と文：ウィキペディア、ウィキメディア・コモンズ、iNaturalist。
+ja ウィキペディアでよく読まれるものほど、カードはレアになります。写真と文：ウィキペディア、ウィキメディア・コモンズ、iNaturalist。
 ko 위키백과에서 많이 읽힐수록 카드가 희귀해요. 사진과 글: 위키백과, 위키미디어 공용, iNaturalist.
-id Makin sering dibaca di Wikipedia, makin langka kartunya. Foto dan teks: Wikipedia, Wikimedia Commons, iNaturalist.
+id Makin sering sesuatu dibaca di Wikipedia, makin langka kartunya. Foto dan teks: Wikipedia, Wikimedia Commons, iNaturalist.
 vi Càng được đọc nhiều trên Wikipedia, thẻ càng hiếm. Ảnh và văn bản: Wikipedia, Wikimedia Commons, iNaturalist.
-
-@ Ma collection NovaSTEM : {n} cartes sur 1 000 000
-en My NovaSTEM collection: {n} cards out of 1,000,000
-es Mi colección NovaSTEM: {n} cartas de 1 000 000
-pt Minha coleção NovaSTEM: {n} cartas de 1 000 000
-de Meine NovaSTEM-Sammlung: {n} Karten von 1.000.000
-it La mia collezione NovaSTEM: {n} carte su 1.000.000
-nl Mijn NovaSTEM-collectie: {n} kaarten van 1.000.000
-pl Moja kolekcja NovaSTEM: {n} kart z 1 000 000
-ru Моя коллекция NovaSTEM: {n} карточек из 1 000 000
-uk Моя колекція NovaSTEM: {n} карток з 1 000 000
-tr NovaSTEM koleksiyonum: 1.000.000 karttan {n}
-ar مجموعتي في NovaSTEM: {n} بطاقة من 1,000,000
-hi मेरा NovaSTEM संग्रह: 10,00,000 में से {n} कार्ड
-bn আমার NovaSTEM সংগ্রহ: ১০,০০,০০০-এর মধ্যে {n} কার্ড
-ur میرا NovaSTEM مجموعہ: 10,00,000 میں سے {n} کارڈ
-zh 我的 NovaSTEM 收藏：{n} / 1,000,000 张卡
-ja NovaSTEMのコレクション：1,000,000枚中 {n} 枚
-ko 내 NovaSTEM 컬렉션: 1,000,000장 중 {n}장
-id Koleksi NovaSTEM-ku: {n} kartu dari 1.000.000
-vi Bộ sưu tập NovaSTEM: {n} / 1.000.000 thẻ
-
-@ Télécharge NovaSTEM sur Google Play
-en Get NovaSTEM on Google Play
-es Descarga NovaSTEM en Google Play
-pt Baixe o NovaSTEM no Google Play
-de Lade NovaSTEM bei Google Play herunter
-it Scarica NovaSTEM su Google Play
-nl Download NovaSTEM via Google Play
-pl Pobierz NovaSTEM z Google Play
-ru Скачай NovaSTEM в Google Play
-uk Завантаж NovaSTEM у Google Play
-tr NovaSTEM'i Google Play'den indir
-ar حمّل NovaSTEM من Google Play
-hi Google Play से NovaSTEM डाउनलोड करें
-bn Google Play থেকে NovaSTEM নামাও
-ur Google Play سے NovaSTEM ڈاؤن لوڈ کریں
-zh 在 Google Play 下载 NovaSTEM
-ja Google PlayでNovaSTEMを入手
-ko Google Play에서 NovaSTEM 받기
-id Unduh NovaSTEM di Google Play
-vi Tải NovaSTEM trên Google Play
 
 @ La suivante dans {temps}
 en Next one in {temps}
-es La siguiente en {temps}
-pt A próxima em {temps}
+es El siguiente dentro de {temps}
+pt O próximo em {temps}
 de Das nächste in {temps}
 it La prossima tra {temps}
-nl De volgende over {temps}
+nl Het volgende over {temps}
 pl Następna za {temps}
 ru Следующий через {temps}
 uk Наступний через {temps}
 tr Sonraki {temps} sonra
 ar التالية بعد {temps}
-hi अगला {temps} में
+hi अगला {temps} बाद
 bn পরেরটি {temps} পরে
-ur اگلا {temps} میں
-zh 下一包：{temps} 后
-ja 次は {temps} 後
+ur اگلا {temps} بعد
+zh 下一包：{temps}后
+ja 次は{temps}後
 ko 다음은 {temps} 후
-id Berikutnya dalam {temps}
-vi Gói sau trong {temps}
+id Berikutnya {temps} lagi
+vi Gói sau: {temps} nữa
 
 @ Pas de pochette pour l’instant
 en No pack for now
@@ -415,7 +268,7 @@ hi अभी कोई पैक नहीं
 bn এখন কোনো প্যাক নেই
 ur ابھی کوئی پیک نہیں
 zh 暂时没有卡包
-ja 今はパックなし
+ja 今はパックがありません
 ko 지금은 팩이 없어요
 id Belum ada paket
 vi Chưa có gói nào
@@ -433,7 +286,7 @@ uk 118 елементів
 tr 118 element
 ar العناصر الـ118
 hi 118 तत्व
-bn ১১৮টি মৌল
+bn 118টি মৌল
 ur 118 عناصر
 zh 118 种元素
 ja 118の元素
@@ -454,7 +307,7 @@ uk Сортування: найрідкісніші
 tr Sırala: en nadir
 ar ترتيب: الأندر
 hi क्रम: सबसे दुर्लभ
-bn সাজাও: সবচেয়ে বিরল
+bn সাজান: সবচেয়ে বিরল
 ur ترتیب: سب سے نایاب
 zh 排序：最稀有
 ja 並べ替え：レア順
@@ -474,9 +327,9 @@ ru Сортировка: самые новые
 uk Сортування: найновіші
 tr Sırala: en yeni
 ar ترتيب: الأحدث
-hi क्रम: सबसे नया
-bn সাজাও: সবচেয়ে নতুন
-ur ترتیب: سب سے نیا
+hi क्रम: सबसे नए
+bn সাজান: সবচেয়ে নতুন
+ur ترتیب: سب سے نئے
 zh 排序：最新
 ja 並べ替え：新しい順
 ko 정렬: 최신 순
@@ -484,24 +337,24 @@ id Urutkan: terbaru
 vi Sắp xếp: mới nhất
 
 @ {n} cartes sur {t} · {tri}
-en {n} cards out of {t} · {tri}
-es {n} cartas de {t} · {tri}
-pt {n} cartas de {t} · {tri}
-de {n} Karten von {t} · {tri}
+en {n} of {t} cards · {tri}
+es {n} de {t} cartas · {tri}
+pt {n} de {t} cartas · {tri}
+de {n} von {t} Karten · {tri}
 it {n} carte su {t} · {tri}
-nl {n} kaarten van {t} · {tri}
-pl {n} kart z {t} · {tri}
-ru {n} карточек из {t} · {tri}
-uk {n} карток з {t} · {tri}
-tr {t} karttan {n} · {tri}
-ar {n} بطاقة من {t} · {tri}
+nl {n} van {t} kaarten · {tri}
+pl Karty: {n} z {t} · {tri}
+ru Карточки: {n} из {t} · {tri}
+uk Картки: {n} з {t} · {tri}
+tr {n} / {t} kart · {tri}
+ar البطاقات: {n} من {t} · {tri}
 hi {t} में से {n} कार्ड · {tri}
-bn {t}-এর মধ্যে {n} কার্ড · {tri}
+bn {t}টির মধ্যে {n}টি কার্ড · {tri}
 ur {t} میں سے {n} کارڈ · {tri}
 zh {n} / {t} 张 · {tri}
 ja {t}枚中 {n}枚 · {tri}
 ko {t}장 중 {n}장 · {tri}
-id {n} kartu dari {t} · {tri}
+id {n} dari {t} kartu · {tri}
 vi {n} / {t} thẻ · {tri}
 
 @ les plus récentes
@@ -516,9 +369,9 @@ ru самые новые
 uk найновіші
 tr en yeni
 ar الأحدث
-hi सबसे नया
+hi सबसे नए
 bn সবচেয়ে নতুন
-ur سب سے نیا
+ur سب سے نئے
 zh 最新
 ja 新しい順
 ko 최신 순
@@ -551,168 +404,42 @@ en No cards here yet. Open some packs!
 es Aún no hay cartas aquí. ¡Abre sobres!
 pt Ainda não há cartas aqui. Abra pacotes!
 de Noch keine Karten hier. Öffne Päckchen!
-it Ancora nessuna carta qui. Apri delle bustine!
+it Ancora nessuna carta qui. Apri qualche bustina!
 nl Hier nog geen kaarten. Open pakjes!
-pl Jeszcze tu nie ma kart. Otwieraj paczki!
+pl Nie ma tu jeszcze kart. Otwórz paczki!
 ru Здесь пока нет карточек. Открывай наборы!
 uk Тут поки немає карток. Відкривай набори!
 tr Burada henüz kart yok. Paket aç!
 ar لا بطاقات هنا بعد. افتح الحزم!
-hi यहाँ अभी कोई कार्ड नहीं। पैक खोलो!
-bn এখানে এখনো কার্ড নেই। প্যাক খোলো!
+hi यहाँ अभी कोई कार्ड नहीं है। पैक खोलें!
+bn এখানে এখনও কোনো কার্ড নেই। প্যাক খুলুন!
 ur یہاں ابھی کوئی کارڈ نہیں۔ پیک کھولیں!
 zh 这里还没有卡。去开卡包吧！
-ja まだカードがありません。パックを開けよう！
+ja まだカードがありません。パックを開けましょう！
 ko 아직 카드가 없어요. 팩을 열어 보세요!
 id Belum ada kartu di sini. Buka paket!
 vi Chưa có thẻ nào. Hãy mở gói!
 
-@ Lu sur Wikipédia
-en Read on Wikipedia
-es Leído en Wikipedia
-pt Lido na Wikipédia
-de Auf Wikipedia gelesen
-it Letto su Wikipedia
-nl Gelezen op Wikipedia
-pl Czytane na Wikipedii
-ru Прочитано в Википедии
-uk Прочитано у Вікіпедії
-tr Vikipedi'de okunma
-ar قُرئ على ويكيبيديا
-hi विकिपीडिया पर पढ़ा गया
-bn উইকিপিডিয়ায় পড়া হয়েছে
-ur وکی پیڈیا پر پڑھا گیا
-zh 维基百科阅读量
-ja ウィキペディアでの閲覧
-ko 위키백과 조회
-id Dibaca di Wikipedia
-vi Lượt đọc Wikipedia
-
-@ {n} fois par an
-en {n} times a year
-es {n} veces al año
-pt {n} vezes por ano
-de {n}-mal pro Jahr
-it {n} volte all'anno
-nl {n} keer per jaar
-pl {n} razy w roku
-ru {n} раз в год
-uk {n} разів на рік
-tr yılda {n} kez
-ar {n} مرة في السنة
-hi साल में {n} बार
-bn বছরে {n} বার
-ur سال میں {n} بار
-zh 每年 {n} 次
-ja 年に {n} 回
-ko 연간 {n}회
-id {n} kali setahun
-vi {n} lần mỗi năm
-
-@ Observé dans la nature
-en Seen in the wild
-es Observado en la naturaleza
-pt Observado na natureza
-de In der Natur beobachtet
-it Osservato in natura
-nl Waargenomen in de natuur
-pl Obserwowany w naturze
-ru Замечен в природе
-uk Помічений у природі
-tr Doğada gözlendi
-ar شوهد في الطبيعة
-hi प्रकृति में देखा गया
-bn প্রকৃতিতে দেখা গেছে
-ur فطرت میں دیکھا گیا
-zh 野外观察
-ja 野外での観察
-ko 야생 관찰
-id Diamati di alam
-vi Quan sát ngoài tự nhiên
-
-@ {n} fois (iNaturalist)
-en {n} times (iNaturalist)
-es {n} veces (iNaturalist)
-pt {n} vezes (iNaturalist)
-de {n}-mal (iNaturalist)
-it {n} volte (iNaturalist)
-nl {n} keer (iNaturalist)
-pl {n} razy (iNaturalist)
-ru {n} раз (iNaturalist)
-uk {n} разів (iNaturalist)
-tr {n} kez (iNaturalist)
-ar {n} مرة (iNaturalist)
-hi {n} बार (iNaturalist)
-bn {n} বার (iNaturalist)
-ur {n} بار (iNaturalist)
-zh {n} 次（iNaturalist）
-ja {n} 回（iNaturalist）
-ko {n}회 (iNaturalist)
-id {n} kali (iNaturalist)
-vi {n} lần (iNaturalist)
-
 @ Vie
-en Life
-es Vida
-pt Vida
-de Leben
-it Vita
-nl Leven
-pl Życie
+en Lifetime
+es Años de vida
+pt Anos de vida
+de Lebensdaten
+it Anni di vita
+nl Levensjaren
+pl Lata życia
 ru Годы жизни
 uk Роки життя
-tr Yaşam
-ar الحياة
-hi जीवन
+tr Yaşadığı yıllar
+ar سنوات الحياة
+hi जीवनकाल
 bn জীবনকাল
-ur زندگی
+ur زندگی کا عرصہ
 zh 生卒
 ja 生涯
 ko 생애
-id Hidup
-vi Cuộc đời
-
-@ née ou né en {a}
-en born in {a}
-es nacido/a en {a}
-pt nascido/a em {a}
-de geboren {a}
-it nato/a nel {a}
-nl geboren in {a}
-pl ur. w {a}
-ru родился(-ась) в {a}
-uk народився(-лася) у {a}
-tr {a} doğumlu
-ar وُلد في {a}
-hi {a} में जन्म
-bn জন্ম {a}
-ur {a} میں پیدائش
-zh 生于 {a}
-ja {a}年生まれ
-ko {a}년 출생
-id lahir {a}
-vi sinh năm {a}
-
-@ Décrit en
-en Described in
-es Descrito en
-pt Descrito em
-de Beschrieben
-it Descritto nel
-nl Beschreven in
-pl Opisany w
-ru Описан в
-uk Описаний у
-tr Tanımlandığı yıl
-ar وُصف في
-hi वर्णन वर्ष
-bn বর্ণনার বছর
-ur بیان کا سال
-zh 命名年份
-ja 記載年
-ko 기재 연도
-id Dideskripsikan
-vi Mô tả năm
+id Masa hidup
+vi Năm sống
 
 @ Type
 en Type
@@ -756,27 +483,6 @@ ko 직업
 id Profesi
 vi Nghề
 
-@ Décrit par
-en Described by
-es Descrito por
-pt Descrito por
-de Beschrieben von
-it Descritto da
-nl Beschreven door
-pl Opisany przez
-ru Описан
-uk Описав
-tr Tanımlayan
-ar وصفه
-hi वर्णनकर्ता
-bn বর্ণনাকারী
-ur بیان کنندہ
-zh 命名者
-ja 記載者
-ko 기재자
-id Dideskripsikan oleh
-vi Người mô tả
-
 @ Nom scientifique
 en Scientific name
 es Nombre científico
@@ -798,27 +504,6 @@ ko 학명
 id Nama ilmiah
 vi Tên khoa học
 
-@ Grandes Wikipédias
-en Major Wikipedias
-es Grandes Wikipedias
-pt Grandes Wikipédias
-de Große Wikipedias
-it Grandi Wikipedia
-nl Grote Wikipedia's
-pl Duże Wikipedie
-ru Крупные Википедии
-uk Великі Вікіпедії
-tr Büyük Vikipediler
-ar ويكيبيديات كبرى
-hi बड़े विकिपीडिया
-bn বড় উইকিপিডিয়া
-ur بڑے وکی پیڈیا
-zh 大型维基百科
-ja 主要ウィキペディア
-ko 주요 위키백과
-id Wikipedia besar
-vi Wikipedia lớn
-
 @ Une carte sur 1 000 000 de ma collection NovaSTEM
 en One of 1,000,000 cards in my NovaSTEM collection
 es Una carta de 1 000 000 de mi colección NovaSTEM
@@ -831,14 +516,14 @@ ru Одна из 1 000 000 карточек моей коллекции NovaSTEM
 uk Одна з 1 000 000 карток моєї колекції NovaSTEM
 tr NovaSTEM koleksiyonumdaki 1.000.000 karttan biri
 ar بطاقة من 1,000,000 في مجموعتي على NovaSTEM
-hi मेरे NovaSTEM संग्रह के 10,00,000 कार्डों में से एक
-bn আমার NovaSTEM সংগ্রহের ১০,০০,০০০ কার্ডের একটি
-ur میرے NovaSTEM مجموعے کے 10,00,000 کارڈز میں سے ایک
-zh 我的 NovaSTEM 收藏 1,000,000 张卡之一
+hi मेरे NovaSTEM संग्रह का एक कार्ड, 10,00,000 में से
+bn আমার NovaSTEM সংগ্রহের একটি কার্ড, 10,00,000টির মধ্যে
+ur میرے NovaSTEM مجموعے کا ایک کارڈ، 10,00,000 میں سے
+zh 我的 NovaSTEM 收藏，1,000,000 张卡中的一张
 ja NovaSTEMコレクション100万枚のうちの1枚
 ko 내 NovaSTEM 컬렉션 1,000,000장 중 한 장
-id Satu dari 1.000.000 kartu koleksi NovaSTEM-ku
-vi Một trong 1.000.000 thẻ của bộ sưu tập NovaSTEM
+id Satu dari 1.000.000 kartu koleksi NovaSTEM saya
+vi Một trong 1.000.000 thẻ của bộ sưu tập NovaSTEM của tôi
 
 @ Lire sur Wikipédia
 en Read on Wikipedia
@@ -850,7 +535,7 @@ nl Lees op Wikipedia
 pl Czytaj na Wikipedii
 ru Читать в Википедии
 uk Читати у Вікіпедії
-tr Vikipedi'de oku
+tr Vikipedi’de oku
 ar اقرأ على ويكيبيديا
 hi विकिपीडिया पर पढ़ें
 bn উইকিপিডিয়ায় পড়ুন
@@ -860,48 +545,6 @@ ja ウィキペディアで読む
 ko 위키백과에서 읽기
 id Baca di Wikipedia
 vi Đọc trên Wikipedia
-
-@ Retirer de ma vitrine
-en Remove from my showcase
-es Quitar de mi vitrina
-pt Tirar da minha vitrine
-de Aus meiner Vitrine nehmen
-it Togli dalla vetrina
-nl Uit mijn vitrine halen
-pl Usuń z gabloty
-ru Убрать из витрины
-uk Прибрати з вітрини
-tr Vitrinden çıkar
-ar أزل من واجهتي
-hi शोकेस से हटाएँ
-bn শোকেস থেকে সরাও
-ur شوکیس سے ہٹائیں
-zh 从展示柜移除
-ja ショーケースから外す
-ko 진열장에서 빼기
-id Hapus dari etalase
-vi Bỏ khỏi tủ trưng bày
-
-@ Mettre en vitrine
-en Add to my showcase
-es Poner en la vitrina
-pt Pôr na vitrine
-de In die Vitrine stellen
-it Metti in vetrina
-nl In de vitrine zetten
-pl Dodaj do gabloty
-ru Поставить в витрину
-uk Поставити у вітрину
-tr Vitrine koy
-ar ضع في الواجهة
-hi शोकेस में रखें
-bn শোকেসে রাখো
-ur شوکیس میں رکھیں
-zh 放入展示柜
-ja ショーケースに飾る
-ko 진열장에 놓기
-id Pajang di etalase
-vi Đưa vào tủ trưng bày
 
 @ Photo : {c}
 en Photo: {c}
@@ -936,9 +579,9 @@ ru {a} до н. э.
 uk {a} до н. е.
 tr MÖ {a}
 ar {a} ق.م
-hi {a} ई.पू.
+hi {a} ईसा पूर्व
 bn খ্রিস্টপূর্ব {a}
-ur {a} ق م
+ur {a} قبل مسیح
 zh 公元前 {a}
 ja 紀元前{a}年
 ko 기원전 {a}년
@@ -947,23 +590,23 @@ vi {a} TCN
 
 @ Pas de connexion : la pochette t’attend, réessaie dans un moment.
 en No connection: the pack will wait for you, try again in a moment.
-es Sin conexión: el sobre te espera, inténtalo en un momento.
-pt Sem conexão: o pacote espera você, tente daqui a pouco.
+es Sin conexión: el sobre te espera, inténtalo de nuevo en un momento.
+pt Sem conexão: o pacote espera por você, tente de novo daqui a pouco.
 de Keine Verbindung: das Päckchen wartet, versuch es gleich noch mal.
 it Nessuna connessione: la bustina ti aspetta, riprova tra poco.
 nl Geen verbinding: het pakje wacht op je, probeer het zo opnieuw.
 pl Brak połączenia: paczka poczeka, spróbuj za chwilę.
 ru Нет связи: набор подождёт, попробуй чуть позже.
-uk Немає зв'язку: набір зачекає, спробуй трохи згодом.
+uk Немає зв’язку: набір зачекає, спробуй трохи згодом.
 tr Bağlantı yok: paket seni bekliyor, birazdan tekrar dene.
 ar لا يوجد اتصال: الحزمة تنتظرك، حاول بعد قليل.
-hi कनेक्शन नहीं: पैक इंतज़ार करेगा, थोड़ी देर में फिर कोशिश करें।
-bn সংযোগ নেই: প্যাক অপেক্ষা করবে, একটু পরে আবার চেষ্টা করো।
-ur کنکشن نہیں: پیک انتظار کرے گا، تھوڑی دیر میں دوبارہ کوشش کریں۔
+hi इंटरनेट नहीं है: पैक इंतज़ार करेगा, थोड़ी देर में फिर कोशिश करें।
+bn সংযোগ নেই: প্যাকটি আপনার অপেক্ষায় থাকবে, একটু পরে আবার চেষ্টা করুন।
+ur انٹرنیٹ نہیں ہے: پیک انتظار کرے گا، تھوڑی دیر میں دوبارہ کوشش کریں۔
 zh 没有网络：卡包会等你，稍后再试。
-ja 接続なし：パックは待っています。少ししてから再試行してね。
-ko 연결 없음: 팩은 기다려요. 잠시 후 다시 시도하세요.
-id Tidak ada koneksi: paketnya menunggu, coba lagi sebentar.
+ja 接続がありません。パックは待っています。少ししてからもう一度お試しください。
+ko 연결이 안 돼요. 팩은 기다리고 있으니 잠시 후 다시 시도해 주세요.
+id Tidak ada koneksi: paketnya tetap menunggu, coba lagi sebentar lagi.
 vi Không có mạng: gói vẫn chờ bạn, thử lại sau nhé.
 
 @ 5 CARTES
@@ -979,7 +622,7 @@ uk 5 КАРТОК
 tr 5 KART
 ar 5 بطاقات
 hi 5 कार्ड
-bn ৫টি কার্ড
+bn 5টি কার্ড
 ur 5 کارڈ
 zh 5 张卡
 ja 5枚
@@ -992,20 +635,20 @@ en Only your own cards are searched: everything stays on your phone.
 es Solo se busca entre tus cartas: todo queda en tu teléfono.
 pt A busca é só entre suas cartas: tudo fica no seu celular.
 de Es wird nur in deinen Karten gesucht: alles bleibt auf deinem Handy.
-it Si cerca solo tra le tue carte: tutto resta sul telefono.
+it Si cerca solo tra le tue carte: tutto resta sul tuo telefono.
 nl Er wordt alleen in je eigen kaarten gezocht: alles blijft op je telefoon.
 pl Szukamy tylko wśród twoich kart: wszystko zostaje w telefonie.
 ru Поиск только среди твоих карточек: всё остаётся на телефоне.
 uk Пошук лише серед твоїх карток: усе залишається на телефоні.
 tr Sadece kendi kartlarında aranır: her şey telefonunda kalır.
 ar البحث في بطاقاتك فقط: كل شيء يبقى على هاتفك.
-hi खोज सिर्फ़ आपके कार्डों में होती है: सब कुछ फ़ोन पर ही रहता है।
-bn শুধু তোমার কার্ডেই খোঁজা হয়: সব কিছু ফোনেই থাকে।
-ur تلاش صرف آپ کے کارڈز میں: سب کچھ فون پر ہی رہتا ہے۔
+hi खोज सिर्फ़ आपके अपने कार्डों में होती है: सब कुछ आपके फ़ोन पर ही रहता है।
+bn শুধু আপনার নিজের কার্ডেই খোঁজা হয়: সবকিছু আপনার ফোনেই থাকে।
+ur تلاش صرف آپ کے اپنے کارڈز میں ہوتی ہے: سب کچھ آپ کے فون پر ہی رہتا ہے۔
 zh 只在你自己的卡中搜索：一切都留在手机上。
-ja 自分のカードだけを検索：すべてスマホの中に残ります。
+ja 自分のカードだけを検索します。データはすべてスマホの中に残ります。
 ko 내 카드에서만 검색해요: 모든 것이 휴대폰에 남아요.
-id Pencarian hanya di kartumu: semuanya tetap di ponselmu.
+id Pencarian hanya di kartu Anda: semuanya tetap di ponsel Anda.
 vi Chỉ tìm trong thẻ của bạn: mọi thứ ở lại trên điện thoại.
 
 @ Aucune carte trouvée.
@@ -1028,90 +671,6 @@ ja カードが見つかりません。
 ko 카드를 찾지 못했어요.
 id Kartu tidak ditemukan.
 vi Không tìm thấy thẻ.
-
-@ Pas de double à recycler
-en No duplicates to recycle
-es No hay repetidas para reciclar
-pt Nenhuma repetida para reciclar
-de Keine Doppelten zum Recyceln
-it Nessun doppione da riciclare
-nl Geen dubbele om te recyclen
-pl Brak duplikatów do przetworzenia
-ru Нет дублей для переработки
-uk Немає дублів для переробки
-tr Geri dönüştürülecek kopya yok
-ar لا مكررات لإعادة التدوير
-hi रीसायकल के लिए कोई डुप्लिकेट नहीं
-bn রিসাইকেল করার মতো ডুপ্লিকেট নেই
-ur ری سائیکل کے لیے کوئی ڈپلیکیٹ نہیں
-zh 没有可回收的重复卡
-ja リサイクルできるダブりはありません
-ko 재활용할 중복 카드가 없어요
-id Tidak ada duplikat untuk didaur ulang
-vi Không có thẻ trùng để tái chế
-
-@ Recycler {n} doubles (+{p} ✦)
-en Recycle {n} duplicates (+{p} ✦)
-es Reciclar {n} repetidas (+{p} ✦)
-pt Reciclar {n} repetidas (+{p} ✦)
-de {n} Doppelte recyceln (+{p} ✦)
-it Ricicla {n} doppioni (+{p} ✦)
-nl {n} dubbele recyclen (+{p} ✦)
-pl Przetwórz {n} duplikatów (+{p} ✦)
-ru Переработать дубли: {n} (+{p} ✦)
-uk Переробити дублі: {n} (+{p} ✦)
-tr {n} kopyayı dönüştür (+{p} ✦)
-ar أعد تدوير {n} مكررات (+{p} ✦)
-hi {n} डुप्लिकेट रीसायकल करें (+{p} ✦)
-bn {n}টি ডুপ্লিকেট রিসাইকেল (+{p} ✦)
-ur {n} ڈپلیکیٹ ری سائیکل کریں (+{p} ✦)
-zh 回收 {n} 张重复卡（+{p} ✦）
-ja ダブり {n} 枚をリサイクル（+{p} ✦）
-ko 중복 카드 {n}장 재활용 (+{p} ✦)
-id Daur ulang {n} duplikat (+{p} ✦)
-vi Tái chế {n} thẻ trùng (+{p} ✦)
-
-@ Fabriquer une carte
-en Craft a card
-es Fabricar una carta
-pt Fabricar uma carta
-de Eine Karte herstellen
-it Crea una carta
-nl Een kaart maken
-pl Stwórz kartę
-ru Создать карточку
-uk Створити картку
-tr Kart üret
-ar اصنع بطاقة
-hi कार्ड बनाएँ
-bn কার্ড বানাও
-ur کارڈ بنائیں
-zh 制作一张卡
-ja カードを作る
-ko 카드 만들기
-id Buat kartu
-vi Chế tạo thẻ
-
-@ Choisis une rareté et une catégorie : tu reçois une carte NOUVELLE au hasard, jamais un double.
-en Pick a rarity and a category: you get a random NEW card, never a duplicate.
-es Elige una rareza y una categoría: recibes una carta NUEVA al azar, nunca repetida.
-pt Escolha uma raridade e uma categoria: você recebe uma carta NOVA ao acaso, nunca repetida.
-de Wähle Seltenheit und Kategorie: du bekommst eine zufällige NEUE Karte, nie eine doppelte.
-it Scegli una rarità e una categoria: ricevi una carta NUOVA a caso, mai un doppione.
-nl Kies een zeldzaamheid en een categorie: je krijgt een willekeurige NIEUWE kaart, nooit een dubbele.
-pl Wybierz rzadkość i kategorię: dostaniesz losową NOWĄ kartę, nigdy duplikat.
-ru Выбери редкость и категорию: получишь случайную НОВУЮ карточку, никогда не дубль.
-uk Обери рідкість і категорію: отримаєш випадкову НОВУ картку, ніколи не дубль.
-tr Bir nadirlik ve kategori seç: rastgele YENİ bir kart alırsın, asla kopya değil.
-ar اختر ندرة وفئة: تحصل على بطاقة جديدة عشوائية، وليست مكررة أبدًا.
-hi दुर्लभता और श्रेणी चुनें: आपको एक नया कार्ड मिलेगा, कभी डुप्लिकेट नहीं।
-bn বিরলতা ও বিভাগ বেছে নাও: একটি নতুন কার্ড পাবে, কখনো ডুপ্লিকেট নয়।
-ur نایابی اور زمرہ چنیں: آپ کو نیا کارڈ ملے گا، کبھی ڈپلیکیٹ نہیں۔
-zh 选择稀有度和类别：随机得到一张新卡，绝不重复。
-ja レア度とカテゴリーを選ぶと、ランダムな新しいカードがもらえます（ダブりなし）。
-ko 희귀도와 카테고리를 고르면 새 카드를 무작위로 받아요. 중복은 없어요.
-id Pilih kelangkaan dan kategori: kamu dapat kartu BARU acak, tidak pernah duplikat.
-vi Chọn độ hiếm và danh mục: bạn nhận một thẻ MỚI ngẫu nhiên, không bao giờ trùng.
 
 @ Toutes les catégories
 en All categories
@@ -1142,8 +701,8 @@ de Dir fehlen {p} ✦
 it Ti mancano {p} ✦
 nl Je komt {p} ✦ tekort
 pl Brakuje ci {p} ✦
-ru Не хватает {p} ✦
-uk Бракує {p} ✦
+ru Тебе не хватает {p} ✦
+uk Тобі бракує {p} ✦
 tr {p} ✦ eksik
 ar ينقصك {p} ✦
 hi {p} ✦ और चाहिए
@@ -1152,28 +711,28 @@ ur {p} ✦ مزید چاہیے
 zh 还差 {p} ✦
 ja あと {p} ✦ 必要
 ko {p} ✦ 부족해요
-id Kurang {p} ✦
+id Masih kurang {p} ✦
 vi Còn thiếu {p} ✦
 
 @ Pas de connexion : réessaie dans un moment.
 en No connection: try again in a moment.
-es Sin conexión: inténtalo en un momento.
-pt Sem conexão: tente daqui a pouco.
+es Sin conexión: inténtalo de nuevo en un momento.
+pt Sem conexão: tente de novo daqui a pouco.
 de Keine Verbindung: versuch es gleich noch mal.
 it Nessuna connessione: riprova tra poco.
 nl Geen verbinding: probeer het zo opnieuw.
 pl Brak połączenia: spróbuj za chwilę.
 ru Нет связи: попробуй чуть позже.
-uk Немає зв'язку: спробуй трохи згодом.
+uk Немає зв’язку: спробуй трохи згодом.
 tr Bağlantı yok: birazdan tekrar dene.
 ar لا يوجد اتصال: حاول بعد قليل.
-hi कनेक्शन नहीं: थोड़ी देर में फिर कोशिश करें।
-bn সংযোগ নেই: একটু পরে আবার চেষ্টা করো।
-ur کنکشن نہیں: تھوڑی دیر میں دوبارہ کوشش کریں۔
+hi इंटरनेट नहीं है: थोड़ी देर में फिर कोशिश करें।
+bn সংযোগ নেই: একটু পরে আবার চেষ্টা করুন।
+ur انٹرنیٹ نہیں ہے: تھوڑی دیر میں دوبارہ کوشش کریں۔
 zh 没有网络：稍后再试。
-ja 接続なし：少ししてから再試行してね。
-ko 연결 없음: 잠시 후 다시 시도하세요.
-id Tidak ada koneksi: coba lagi sebentar.
+ja 接続がありません。少ししてからもう一度お試しください。
+ko 연결이 안 돼요. 잠시 후 다시 시도해 주세요.
+id Tidak ada koneksi: coba lagi sebentar lagi.
 vi Không có mạng: thử lại sau nhé.
 
 @ Commune
@@ -1195,7 +754,7 @@ zh 普通
 ja コモン
 ko 일반
 id Umum
-vi Phổ biến
+vi Thường
 
 @ Peu commune
 en Uncommon
@@ -1210,13 +769,13 @@ uk Незвичайна
 tr Az yaygın
 ar غير شائعة
 hi कम आम
-bn অসাধারণ
+bn কম সাধারণ
 ur کم عام
 zh 少见
 ja アンコモン
-ko 고급
-id Tak umum
-vi Ít phổ biến
+ko 흔하지 않음
+id Kurang umum
+vi Ít gặp
 
 @ Assez rare
 en Fairly rare
@@ -1229,13 +788,13 @@ pl Dość rzadka
 ru Довольно редкая
 uk Досить рідкісна
 tr Oldukça nadir
-ar نادرة نوعًا ما
+ar نادرة بعض الشيء
 hi काफ़ी दुर्लभ
 bn বেশ বিরল
 ur کافی نایاب
 zh 较稀有
 ja ややレア
-ko 드묾
+ko 조금 희귀
 id Agak langka
 vi Khá hiếm
 
@@ -1246,17 +805,17 @@ pt Super-rara
 de Superselten
 it Super rara
 nl Superzeldzaam
-pl Super rzadka
+pl Superrzadka
 ru Суперредкая
 uk Суперрідкісна
 tr Süper nadir
-ar نادرة جدًا جدًا
+ar نادرة للغاية
 hi सुपर दुर्लभ
 bn সুপার বিরল
 ur سپر نایاب
 zh 超稀有
 ja スーパーレア
-ko 슈퍼 레어
+ko 매우 희귀
 id Super langka
 vi Siêu hiếm
 
@@ -1272,9 +831,9 @@ ru Эпическая
 uk Епічна
 tr Destansı
 ar ملحمية
-hi महाकाव्य
-bn মহাকাব্যিক
-ur رزمیہ
+hi एपिक
+bn এপিক
+ur شاندار
 zh 史诗
 ja エピック
 ko 에픽
@@ -1283,12 +842,12 @@ vi Sử thi
 
 @ Ultra rare
 en Ultra rare
-es Ultra rara
+es Ultrarrara
 pt Ultrarrara
 de Ultraselten
 it Ultra rara
 nl Ultrazeldzaam
-pl Ultra rzadka
+pl Ultrarzadka
 ru Ультраредкая
 uk Ультрарідкісна
 tr Ultra nadir
@@ -1298,7 +857,7 @@ bn আল্ট্রা বিরল
 ur الٹرا نایاب
 zh 极稀有
 ja ウルトラレア
-ko 울트라 레어
+ko 초희귀
 id Ultra langka
 vi Cực hiếm
 
@@ -1313,7 +872,7 @@ pl Mityczna
 ru Мифическая
 uk Міфічна
 tr Mitik
-ar خرافية
+ar خيالية
 hi मिथकीय
 bn পৌরাণিক
 ur دیومالائی
@@ -1335,7 +894,7 @@ ru Легендарная
 uk Легендарна
 tr Efsanevi
 ar أسطورية
-hi पौराणिक
+hi लेजेंडरी
 bn কিংবদন্তি
 ur افسانوی
 zh 传说
@@ -1503,9 +1062,9 @@ ru Моллюски
 uk Молюски
 tr Yumuşakçalar
 ar الرخويات
-hi मोलस्क
+hi घोंघे-सीप वर्ग
 bn শামুক-ঝিনুক
-ur گھونگے
+ur نرم جسم جانور
 zh 软体动物
 ja 軟体動物
 ko 연체동물
@@ -1539,7 +1098,7 @@ es Hongos
 pt Fungos
 de Pilze
 it Funghi
-nl Paddenstoelen
+nl Schimmels
 pl Grzyby
 ru Грибы
 uk Гриби
@@ -1577,41 +1136,20 @@ ko 슈퍼노바
 id Supernova
 vi Siêu tân tinh
 
-@ 1 000 000 de cartes : découvertes, savants, vivant, ciel, matière et les 118 éléments
-en 1,000,000 cards: discoveries, scientists, living things, sky, matter and the 118 elements
-es 1.000.000 de cartas: descubrimientos, científicos, seres vivos, cielo, materia y los 118 elementos
-pt 1.000.000 de cartas: descobertas, cientistas, seres vivos, céu, matéria e os 118 elementos
-de 1.000.000 Karten: Entdeckungen, Forschende, Lebewesen, Himmel, Materie und die 118 Elemente
-it 1.000.000 di carte: scoperte, scienziati, esseri viventi, cielo, materia e i 118 elementi
-nl 1.000.000 kaarten: ontdekkingen, wetenschappers, het leven, de hemel, materie en de 118 elementen
-pl 1 000 000 kart: odkrycia, naukowcy, przyroda, niebo, materia i 118 pierwiastków
-ru 1 000 000 карт: открытия, учёные, живая природа, небо, вещество и 118 элементов
-uk 1 000 000 карток: відкриття, науковці, жива природа, небо, речовина і 118 елементів
-tr 1.000.000 kart: keşifler, bilim insanları, canlılar, gökyüzü, madde ve 118 element
-ar مليون بطاقة: اكتشافات، علماء، كائنات حية، سماء، مادة والعناصر الـ118
-hi 10,00,000 कार्ड: खोजें, वैज्ञानिक, जीव-जगत, आकाश, पदार्थ और 118 तत्व
-bn ১০,০০,০০০ কার্ড: আবিষ্কার, বিজ্ঞানী, জীবজগৎ, আকাশ, পদার্থ আর ১১৮টি মৌল
-ur 10 لاکھ کارڈ: دریافتیں، سائنس دان، جاندار، آسمان، مادہ اور 118 عناصر
-zh 100 万张卡牌：发现、科学家、生物、天空、物质和 118 种元素
-ja 100万枚のカード：発見、科学者、生き物、空、物質、そして118の元素
-ko 카드 100만 장: 발견, 과학자, 생물, 하늘, 물질 그리고 118개 원소
-id 1.000.000 kartu: penemuan, ilmuwan, makhluk hidup, langit, materi, dan 118 unsur
-vi 1.000.000 thẻ: khám phá, nhà khoa học, sinh vật, bầu trời, vật chất và 118 nguyên tố
-
 @ Chaque élément est une carte Supernova, la plus rare de toutes.
 en Each element is a Supernova card, the rarest of all.
 es Cada elemento es una carta Supernova, la más rara de todas.
 pt Cada elemento é uma carta Supernova, a mais rara de todas.
 de Jedes Element ist eine Supernova-Karte, die seltenste von allen.
 it Ogni elemento è una carta Supernova, la più rara di tutte.
-nl Elk element is een Supernovakaart, de zeldzaamste van allemaal.
+nl Elk element is een Supernova-kaart, de zeldzaamste van allemaal.
 pl Każdy pierwiastek to karta Supernowa, najrzadsza ze wszystkich.
-ru Каждый элемент — карта «Сверхновая», самая редкая из всех.
+ru Каждый элемент — карточка «Сверхновая», самая редкая из всех.
 uk Кожен елемент — картка «Наднова», найрідкісніша з усіх.
 tr Her element bir Süpernova kartıdır, hepsinin en nadiri.
 ar كل عنصر بطاقة سوبرنوفا، الأندر على الإطلاق.
-hi हर तत्व एक सुपरनोवा कार्ड है, सबसे दुर्लभ।
-bn প্রতিটি মৌল একটি সুপারনোভা কার্ড, সবচেয়ে দুর্লভ।
+hi हर तत्व एक सुपरनोवा कार्ड है, सबसे दुर्लभ कार्ड।
+bn প্রতিটি মৌল একটি সুপারনোভা কার্ড, সবচেয়ে বিরল।
 ur ہر عنصر ایک سپرنووا کارڈ ہے، سب سے نایاب۔
 zh 每种元素都是一张超新星卡，是最稀有的卡。
 ja 元素はどれもスーパーノヴァカード。いちばんレアなカードです。
@@ -1621,23 +1159,23 @@ vi Mỗi nguyên tố là một thẻ Siêu tân tinh, hiếm nhất trong tất
 
 @ Pas encore dans ta collection. Cet élément se gagne en carte Supernova, dans une pochette de cartes.
 en Not in your collection yet. You win this element as a Supernova card, in a card pack.
-es Aún no está en tu colección. Este elemento se gana como carta Supernova, en un sobre de cartas.
-pt Ainda não está na sua coleção. Este elemento é ganho como carta Supernova, em um pacote de cartas.
+es Aún no está en tu colección. Este elemento se consigue como carta Supernova, en un sobre de cartas.
+pt Ainda não está na sua coleção. Você ganha este elemento como carta Supernova, em um pacote de cartas.
 de Noch nicht in deiner Sammlung. Dieses Element bekommst du als Supernova-Karte in einem Kartenpäckchen.
-it Non è ancora nella tua collezione. Questo elemento si vince come carta Supernova, in una bustina di carte.
-nl Nog niet in je verzameling. Dit element win je als Supernovakaart, in een kaartenpakje.
+it Non è ancora nella tua collezione. Questo elemento si trova come carta Supernova, in una bustina di carte.
+nl Nog niet in je collectie. Dit element win je als Supernova-kaart, in een kaartpakje.
 pl Jeszcze nie ma go w twojej kolekcji. Ten pierwiastek zdobywa się jako kartę Supernowa w paczce kart.
-ru Пока нет в твоей коллекции. Этот элемент можно получить как карту «Сверхновая» в наборе карт.
+ru Пока нет в твоей коллекции. Этот элемент можно получить как карточку «Сверхновая» в наборе карточек.
 uk Ще немає у твоїй колекції. Цей елемент можна отримати як картку «Наднова» в наборі карток.
 tr Henüz koleksiyonunda yok. Bu element bir kart paketinde Süpernova kartı olarak kazanılır.
 ar ليس في مجموعتك بعد. تربح هذا العنصر كبطاقة سوبرنوفا، في حزمة بطاقات.
-hi अभी तुम्हारे संग्रह में नहीं है। यह तत्व कार्ड के पैकेट में सुपरनोवा कार्ड के रूप में मिलता है।
-bn এখনও তোমার সংগ্রহে নেই। এই মৌলটি কার্ডের প্যাকেটে সুপারনোভা কার্ড হিসেবে পাওয়া যায়।
-ur ابھی تمہارے مجموعے میں نہیں۔ یہ عنصر کارڈز کے پیکٹ میں سپرنووا کارڈ کے طور پر ملتا ہے۔
+hi अभी आपके संग्रह में नहीं है। यह तत्व कार्ड के पैक में सुपरनोवा कार्ड के रूप में मिलता है।
+bn এখনও আপনার সংগ্রহে নেই। এই মৌলটি কার্ডের প্যাকে সুপারনোভা কার্ড হিসেবে পাওয়া যায়।
+ur ابھی آپ کے مجموعے میں نہیں۔ یہ عنصر کارڈز کے پیک میں سپرنووا کارڈ کے طور پر ملتا ہے۔
 zh 还不在你的收藏里。这种元素以超新星卡的形式出现在卡包中。
 ja まだコレクションにありません。この元素は、カードパックの中のスーパーノヴァカードとして手に入ります。
 ko 아직 컬렉션에 없어요. 이 원소는 카드 팩에서 슈퍼노바 카드로 얻을 수 있어요.
-id Belum ada di koleksimu. Unsur ini didapat sebagai kartu Supernova, di dalam paket kartu.
+id Belum ada di koleksi Anda. Unsur ini didapat sebagai kartu Supernova, di dalam paket kartu.
 vi Chưa có trong bộ sưu tập của bạn. Nguyên tố này có được dưới dạng thẻ Siêu tân tinh, trong một gói thẻ.
 
 @ Connu depuis
@@ -1650,37 +1188,16 @@ nl Bekend sinds
 pl Znany od
 ru Известен с
 uk Відомий з
-tr Bilinme tarihi
+tr Bilindiği tarih
 ar معروف منذ
-hi कब से ज्ञात
-bn কবে থেকে পরিচিত
-ur کب سے معلوم
-zh 已知始于
+hi ज्ञात समय
+bn আবিষ্কারের সময়
+ur دریافت کا زمانہ
+zh 发现时间
 ja 発見された時代
 ko 알려진 시기
 id Dikenal sejak
 vi Được biết từ
-
-@ Dans 1 tonne de croûte terrestre
-en In 1 tonne of Earth's crust
-es En 1 tonelada de corteza terrestre
-pt Em 1 tonelada de crosta terrestre
-de In 1 Tonne Erdkruste
-it In 1 tonnellata di crosta terrestre
-nl In 1 ton aardkorst
-pl W 1 tonie skorupy ziemskiej
-ru В 1 тонне земной коры
-uk В 1 тонні земної кори
-tr 1 ton yer kabuğunda
-ar في طن واحد من القشرة الأرضية
-hi पृथ्वी की पपड़ी के 1 टन में
-bn ভূত্বকের ১ টনে
-ur زمین کی پرت کے 1 ٹن میں
-zh 每吨地壳中
-ja 地殻1トンあたり
-ko 지각 1톤 속에
-id Dalam 1 ton kerak bumi
-vi Trong 1 tấn vỏ Trái Đất
 
 @ Famille
 en Family
@@ -1702,66 +1219,3 @@ ja 分類
 ko 계열
 id Golongan
 vi Nhóm
-
-@ Les 118 éléments sont des cartes Supernova : une pochette sur 25 environ en contient une.
-en The 118 elements are Supernova cards: about one pack in 25 contains one.
-es Los 118 elementos son cartas Supernova: aproximadamente uno de cada 25 sobres contiene una.
-pt Os 118 elementos são cartas Supernova: cerca de um pacote em cada 25 contém uma.
-de Die 118 Elemente sind Supernova-Karten: Etwa jedes 25. Päckchen enthält eine.
-it I 118 elementi sono carte Supernova: circa una bustina su 25 ne contiene una.
-nl De 118 elementen zijn Supernovakaarten: ongeveer één op de 25 pakjes bevat er een.
-pl 118 pierwiastków to karty Supernowa: mniej więcej co 25. paczka zawiera jedną.
-ru 118 элементов — это карты «Сверхновая»: примерно в одном наборе из 25 есть такая.
-uk 118 елементів — це картки «Наднова»: приблизно в одному наборі з 25 є така.
-tr 118 element Süpernova kartıdır: yaklaşık 25 paketten birinde bir tane çıkar.
-ar العناصر الـ118 بطاقات سوبرنوفا: تحتوي حزمة واحدة تقريبًا من كل 25 على واحدة منها.
-hi 118 तत्व सुपरनोवा कार्ड हैं: लगभग हर 25 में से एक पैकेट में एक होता है।
-bn ১১৮টি মৌল সুপারনোভা কার্ড: প্রায় প্রতি ২৫টি প্যাকেটের একটিতে একটি থাকে।
-ur 118 عناصر سپرنووا کارڈ ہیں: تقریباً ہر 25 میں سے ایک پیکٹ میں ایک ہوتا ہے۔
-zh 118 种元素都是超新星卡：大约每 25 个卡包中有一张。
-ja 118の元素はスーパーノヴァカード。だいたい25パックに1枚入っています。
-ko 118개 원소는 슈퍼노바 카드예요. 대략 카드 팩 25개 중 1개에 들어 있어요.
-id 118 unsur adalah kartu Supernova: kira-kira satu dari 25 paket berisi satu kartu ini.
-vi 118 nguyên tố là thẻ Siêu tân tinh: khoảng 25 gói thì có một gói chứa một thẻ.
-
-@ Numéro atomique
-en Atomic number
-es Número atómico
-pt Número atómico
-de Ordnungszahl
-it Numero atomico
-nl Atoomnummer
-pl Liczba atomowa
-ru Атомный номер
-uk Атомний номер
-tr Atom numarası
-ar العدد الذري
-hi परमाणु क्रमांक
-bn পারমাণবিক সংখ্যা
-ur ایٹمی نمبر
-zh 原子序数
-ja 原子番号
-ko 원자 번호
-id Nomor atom
-vi Số hiệu nguyên tử
-
-@ encore {n} éléments
-en {n} elements to go
-es faltan {n} elementos
-pt faltam {n} elementos
-de noch {n} Elemente
-it ancora {n} elementi
-nl nog {n} elementen
-pl jeszcze {n} pierwiastków
-ru ещё {n} элементов
-uk ще {n} елементів
-tr {n} element kaldı
-ar باقٍ {n} عنصر
-hi {n} तत्व बाकी
-bn আর {n}টি মৌল বাকি
-ur {n} عناصر باقی
-zh 还差 {n} 种元素
-ja あと{n}元素
-ko {n}개 원소 남음
-id {n} unsur lagi
-vi còn {n} nguyên tố

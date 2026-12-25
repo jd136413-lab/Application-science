@@ -275,12 +275,12 @@ id Kawah
 vi Hố va chạm
 
 @ Gisement
-en Deposit
+en Mineral deposit
 es Yacimiento
 pt Jazida
 de Lagerstätte
 it Giacimento
-nl Vindplaats
+nl Ertsafzetting
 pl Złoże
 ru Месторождение
 uk Родовище
@@ -578,7 +578,7 @@ nl Verschijnsel
 pl Zjawisko
 ru Явление
 uk Явище
-tr Olay
+tr Olgu
 ar ظاهرة
 hi घटना
 bn ঘটনা
@@ -832,14 +832,14 @@ ru Спутник планеты
 uk Супутник планети
 tr Doğal uydu
 ar قمر
-hi चंद्रमा
-bn চাঁদ
+hi प्राकृतिक उपग्रह
+bn প্রাকৃতিক উপগ্রহ
 ur چاند
 zh 卫星
 ja 衛星
 ko 위성
-id Bulan
-vi Mặt trăng
+id Satelit alami
+vi Vệ tinh tự nhiên
 
 @ Anneau
 en Ring
@@ -1745,7 +1745,7 @@ id penemu
 vi nhà phát minh
 
 @ paléontologue
-en palaeontologist
+en paleontologist
 es paleontólogo
 pt paleontólogo
 de Paläontologe
@@ -2207,7 +2207,7 @@ id arsitek
 vi kiến trúc sư
 
 @ gynécologue
-en gynaecologist
+en gynecologist
 es ginecólogo
 pt ginecologista
 de Gynäkologe
@@ -2732,7 +2732,7 @@ id ahli ikan
 vi nhà ngư học
 
 @ pédiatre
-en paediatrician
+en pediatrician
 es pediatra
 pt pediatra
 de Kinderarzt
@@ -2850,7 +2850,7 @@ tr diş hekimi
 ar طبيب أسنان
 hi दंत चिकित्सक
 bn দন্তচিকিৎসক
-ur دندان ساز
+ur دانتوں کا ڈاکٹر
 zh 牙医
 ja 歯科医師
 ko 치과 의사
@@ -2949,7 +2949,7 @@ de Krankenpfleger
 it infermiere
 nl verpleegkundige
 pl pielęgniarz
-ru фельдшер
+ru медбрат
 uk медбрат
 tr hemşire
 ar ممرض
@@ -3129,4 +3129,3 @@ ja {n}番
 ko {n}번
 id No. {n}
 vi số {n}
-

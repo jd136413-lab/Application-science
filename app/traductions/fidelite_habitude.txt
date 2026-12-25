@@ -3,60 +3,18 @@
 # Même format que interface.txt. Les noms des éléments sont en français et en anglais
 # dans lib/fidelite/elements.dart (les autres langues affichent l’anglais).
 
-@ Nouvel élément : {nom}
-en New element: {nom}
-es Nuevo elemento: {nom}
-pt Novo elemento: {nom}
-de Neues Element: {nom}
-it Nuovo elemento: {nom}
-nl Nieuw element: {nom}
-pl Nowy pierwiastek: {nom}
-ru Новый элемент: {nom}
-uk Новий елемент: {nom}
-tr Yeni element: {nom}
-ar عنصر جديد: {nom}
-hi नया तत्व: {nom}
-bn নতুন মৌল: {nom}
-ur نیا عنصر: {nom}
-zh 新元素：{nom}
-ja 新しい元素：{nom}
-ko 새 원소: {nom}
-id Unsur baru: {nom}
-vi Nguyên tố mới: {nom}
-
-@ {n} éléments sur 118 dans ton tableau
-en {n} of 118 elements in your table
-es {n} de 118 elementos en tu tabla
-pt {n} de 118 elementos na sua tabela
-de {n} von 118 Elementen in deiner Tabelle
-it {n} elementi su 118 nella tua tavola
-nl {n} van de 118 elementen in je tabel
-pl {n} z 118 pierwiastków w twojej tablicy
-ru {n} из 118 элементов в твоей таблице
-uk {n} із 118 елементів у твоїй таблиці
-tr Tablonda 118 elementten {n} tanesi
-ar {n} من 118 عنصرًا في جدولك
-hi आपकी तालिका में 118 में से {n} तत्व
-bn তোমার সারণিতে 118টির মধ্যে {n}টি মৌল
-ur آپ کی جدول میں 118 میں سے {n} عناصر
-zh 你的周期表：{n}/118 个元素
-ja 表の元素 {n}/118
-ko 표의 원소 {n}/118
-id {n} dari 118 unsur di tabelmu
-vi {n}/118 nguyên tố trong bảng của bạn
-
 @ {n} jours d’affilée !
-en {n} days in a row!
-es ¡{n} días seguidos!
-pt {n} dias seguidos!
-de {n} Tage am Stück!
-it {n} giorni di fila!
-nl {n} dagen op rij!
-pl {n} dni z rzędu!
-ru {n} дней подряд!
-uk {n} днів поспіль!
+en {n} day in a row! || {n} days in a row!
+es ¡{n} día seguido! || ¡{n} días seguidos!
+pt {n} dia seguido! || {n} dias seguidos!
+de {n} Tag am Stück! || {n} Tage am Stück!
+it {n} giorno di fila! || {n} giorni di fila!
+nl {n} dag op rij! || {n} dagen op rij!
+pl {n} dzień z rzędu! || {n} dni z rzędu! || {n} dni z rzędu!
+ru {n} день подряд! || {n} дня подряд! || {n} дней подряд!
+uk {n} день поспіль! || {n} дні поспіль! || {n} днів поспіль!
 tr Üst üste {n} gün!
-ar {n} أيام متتالية!
+ar يوم واحد! || يومان متتاليان! || {n} أيام متتالية! || {n} يومًا متتاليًا!
 hi लगातार {n} दिन!
 bn টানা {n} দিন!
 ur لگاتار {n} دن!
@@ -79,33 +37,33 @@ uk Нова пишається твоєю допитливістю.
 tr Nova merakınla gurur duyuyor.
 ar نوفا فخورة بفضولك.
 hi नोवा को आपकी जिज्ञासा पर गर्व है।
-bn নোভা তোমার কৌতূহলে গর্বিত।
+bn আপনার কৌতূহলে নোভা গর্বিত।
 ur نووا کو آپ کے تجسس پر فخر ہے۔
 zh Nova 为你的好奇心感到骄傲。
-ja Novaはあなたの好奇心を誇りに思っています。
+ja ノヴァはあなたの好奇心を誇りに思っています。
 ko Nova는 당신의 호기심이 자랑스러워요.
-id Nova bangga dengan rasa ingin tahumu.
+id Nova bangga dengan rasa ingin tahu Anda.
 vi Nova tự hào về sự tò mò của bạn.
 
 @ Série : {n} jours. Ouvrir Mon parcours
-en Streak: {n} days. Open My journey
-es Racha: {n} días. Abrir Mi recorrido
-pt Sequência: {n} dias. Abrir Meu percurso
-de Serie: {n} Tage. Mein Weg öffnen
-it Serie: {n} giorni. Apri Il mio percorso
-nl Reeks: {n} dagen. Mijn traject openen
-pl Seria: {n} dni. Otwórz Moją drogę
-ru Серия: {n} дней. Открыть «Мой путь»
-uk Серія: {n} днів. Відкрити «Мій шлях»
+en Streak: {n} day. Open My journey || Streak: {n} days. Open My journey
+es Racha: {n} día. Abrir Mi recorrido || Racha: {n} días. Abrir Mi recorrido
+pt Sequência: {n} dia. Abrir Meu percurso || Sequência: {n} dias. Abrir Meu percurso
+de Serie: {n} Tag. Mein Weg öffnen || Serie: {n} Tage. Mein Weg öffnen
+it Serie: {n} giorno. Apri Il mio percorso || Serie: {n} giorni. Apri Il mio percorso
+nl Reeks: {n} dag. Mijn reis openen || Reeks: {n} dagen. Mijn reis openen
+pl Seria: {n} dzień. Otwórz Moją drogę || Seria: {n} dni. Otwórz Moją drogę || Seria: {n} dni. Otwórz Moją drogę
+ru Серия: {n} день. Открыть «Мой путь» || Серия: {n} дня. Открыть «Мой путь» || Серия: {n} дней. Открыть «Мой путь»
+uk Серія: {n} день. Відкрити «Мій шлях» || Серія: {n} дні. Відкрити «Мій шлях» || Серія: {n} днів. Відкрити «Мій шлях»
 tr Seri: {n} gün. Yolculuğum’u aç
-ar السلسلة: {n} أيام. افتح مساري
-hi लगातार: {n} दिन। मेरी यात्रा खोलें
-bn ধারা: {n} দিন। আমার যাত্রা খুলুন
+ar السلسلة: يوم واحد. افتح مساري || السلسلة: يومان. افتح مساري || السلسلة: {n} أيام. افتح مساري || السلسلة: {n} يومًا. افتح مساري
+hi सिलसिला: {n} दिन। मेरा सफ़र खोलें
+bn ধারা: {n} দিন। আমার পথচলা খুলুন
 ur سلسلہ: {n} دن۔ میرا سفر کھولیں
 zh 连续：{n} 天。打开我的历程
-ja 連続：{n}日。マイジャーニーを開く
+ja 連続：{n}日。「私のあゆみ」を開く
 ko 연속: {n}일. 나의 여정 열기
-id Rangkaian: {n} hari. Buka Perjalananku
+id Rangkaian: {n} hari. Buka Perjalanan saya
 vi Chuỗi: {n} ngày. Mở Hành trình của tôi
 
 @ Mon parcours
@@ -114,19 +72,19 @@ es Mi recorrido
 pt Meu percurso
 de Mein Weg
 it Il mio percorso
-nl Mijn traject
+nl Mijn reis
 pl Moja droga
 ru Мой путь
 uk Мій шлях
 tr Yolculuğum
 ar مساري
-hi मेरी यात्रा
-bn আমার যাত্রা
+hi मेरा सफ़र
+bn আমার পথচলা
 ur میرا سفر
-zh 我的历程
-ja マイジャーニー
-ko 나의 여정
-id Perjalananku
+zh 我的足迹
+ja 私のあゆみ
+ko 나의 기록
+id Perjalanan saya
 vi Hành trình của tôi
 
 @ Tout reste sur ton téléphone. Rien n’est envoyé.
@@ -142,13 +100,13 @@ uk Усе залишається на твоєму телефоні. Нічог�
 tr Her şey telefonunda kalır. Hiçbir şey gönderilmez.
 ar يبقى كل شيء على هاتفك. لا يُرسل أي شيء.
 hi सब कुछ आपके फ़ोन पर रहता है। कुछ भी भेजा नहीं जाता।
-bn সবকিছু তোমার ফোনেই থাকে। কিছুই পাঠানো হয় না।
-ur سب کچھ آپ کے فون پر رہتا ہے۔ کچھ نہیں بھیجا جاتا۔
+bn সবকিছু আপনার ফোনেই থাকে। কিছুই পাঠানো হয় না।
+ur سب کچھ آپ کے فون پر رہتا ہے۔ کچھ بھی باہر نہیں بھیجا جاتا۔
 zh 所有数据都留在你的手机上，不会发送任何内容。
-ja すべてスマホの中に残り、何も送信されません。
+ja データはすべてスマホの中に残ります。何も送信されません。
 ko 모든 것이 휴대폰에만 남고 아무것도 전송되지 않아요.
-id Semua tetap di ponselmu. Tidak ada yang dikirim.
-vi Mọi thứ ở lại trên điện thoại của bạn. Không gì được gửi đi.
+id Semua tetap di ponsel Anda. Tidak ada yang dikirim.
+vi Mọi thứ đều nằm trên điện thoại của bạn. Không có gì được gửi đi.
 
 @ Aujourd’hui compte déjà. À demain !
 en Today already counts. See you tomorrow!
@@ -160,10 +118,10 @@ nl Vandaag telt al. Tot morgen!
 pl Dzisiaj już się liczy. Do jutra!
 ru Сегодня уже засчитано. До завтра!
 uk Сьогодні вже зараховано. До завтра!
-tr Bugün sayıldı bile. Yarın görüşürüz!
-ar يوم اليوم محسوب بالفعل. إلى الغد!
+tr Bugün şimdiden sayıldı. Yarın görüşürüz!
+ar اليوم محسوب بالفعل. إلى الغد!
 hi आज गिना जा चुका है। कल मिलते हैं!
-bn আজকের দিন গোনা হয়ে গেছে। কাল দেখা হবে!
+bn আজকের দিনটি গোনা হয়ে গেছে। কাল দেখা হবে!
 ur آج کا دن شمار ہو چکا۔ کل ملتے ہیں!
 zh 今天已经算数了。明天见！
 ja 今日はもうカウントされました。また明日！
@@ -173,42 +131,42 @@ vi Hôm nay đã được tính. Hẹn mai gặp!
 
 @ Une fiche lue ou un jeu joué suffit pour compter aujourd’hui.
 en One article read or one game played is enough for today to count.
-es Basta con leer una ficha o jugar un juego para que hoy cuente.
-pt Basta ler uma ficha ou jogar um jogo para hoje contar.
-de Ein gelesener Beitrag oder ein gespieltes Spiel reicht, damit heute zählt.
-it Basta leggere una scheda o fare un gioco perché oggi conti.
+es Basta con leer un artículo o jugar una partida para que hoy cuente.
+pt Basta ler um artigo ou jogar uma vez para o dia de hoje contar.
+de Ein gelesener Artikel oder ein gespieltes Spiel genügt, damit der heutige Tag zählt.
+it Basta leggere un articolo o fare una partita perché oggi conti.
 nl Eén gelezen artikel of één gespeeld spel is genoeg om vandaag mee te tellen.
-pl Wystarczy przeczytać jeden wpis albo zagrać w grę, by dzisiaj się liczył.
-ru Достаточно прочитать одну карточку или сыграть в игру, чтобы сегодня засчиталось.
-uk Досить прочитати одну картку або зіграти в гру, щоб сьогодні зарахувалося.
+pl Wystarczy przeczytać jeden artykuł albo zagrać raz, by dzisiejszy dzień się liczył.
+ru Достаточно прочитать одну статью или сыграть один раз, чтобы сегодняшний день засчитался.
+uk Досить прочитати одну статтю або зіграти один раз, щоб сьогоднішній день зарахувався.
 tr Bugünün sayılması için bir yazı okumak ya da bir oyun oynamak yeter.
-ar تكفي قراءة بطاقة واحدة أو لعب لعبة ليُحتسب اليوم.
-hi आज गिनने के लिए एक लेख पढ़ना या एक खेल खेलना काफ़ी है।
-bn আজকের দিন গোনার জন্য একটি লেখা পড়া বা একটি খেলা খেলাই যথেষ্ট।
-ur آج شمار ہونے کے لیے ایک تحریر پڑھنا یا ایک کھیل کھیلنا کافی ہے۔
+ar تكفي قراءة مقال واحد أو لعب جولة واحدة ليُحتسب اليوم.
+hi एक लेख पढ़ें या एक खेल खेलें, आज का दिन गिन लिया जाएगा।
+bn একটি লেখা পড়লে বা একটি খেলা খেললেই আজকের দিন গোনা হবে।
+ur ایک مضمون پڑھیں یا ایک کھیل کھیلیں، آج کا دن شمار ہو جائے گا۔
 zh 读一篇或玩一局游戏，今天就算数。
-ja 1本読むか、ゲームを1回すれば今日がカウントされます。
+ja 記事を1本読むか、ゲームを1回すれば、今日の分になります。
 ko 글 하나를 읽거나 게임 하나만 해도 오늘이 기록돼요.
 id Cukup baca satu artikel atau main satu gim agar hari ini terhitung.
 vi Chỉ cần đọc một bài hoặc chơi một trò là hôm nay được tính.
 
 @ Une fiche lue ou un jeu joué suffit pour commencer une série.
 en One article read or one game played is enough to start a streak.
-es Basta con leer una ficha o jugar un juego para empezar una racha.
-pt Basta ler uma ficha ou jogar um jogo para começar uma sequência.
-de Ein gelesener Beitrag oder ein gespieltes Spiel reicht für den Start einer Serie.
-it Basta leggere una scheda o fare un gioco per iniziare una serie.
+es Basta con leer un artículo o jugar una partida para empezar una racha.
+pt Basta ler um artigo ou jogar uma vez para começar uma sequência.
+de Ein gelesener Artikel oder ein gespieltes Spiel genügt, um eine Serie zu starten.
+it Basta leggere un articolo o fare una partita per iniziare una serie.
 nl Eén gelezen artikel of één gespeeld spel is genoeg om een reeks te beginnen.
-pl Wystarczy przeczytać jeden wpis albo zagrać w grę, by zacząć serię.
-ru Достаточно прочитать одну карточку или сыграть в игру, чтобы начать серию.
-uk Досить прочитати одну картку або зіграти в гру, щоб почати серію.
+pl Wystarczy przeczytać jeden artykuł albo zagrać raz, by zacząć serię.
+ru Достаточно прочитать одну статью или сыграть один раз, чтобы начать серию.
+uk Досить прочитати одну статтю або зіграти один раз, щоб почати серію.
 tr Seri başlatmak için bir yazı okumak ya da bir oyun oynamak yeter.
-ar تكفي قراءة بطاقة واحدة أو لعب لعبة لبدء سلسلة.
-hi सिलसिला शुरू करने के लिए एक लेख पढ़ना या एक खेल खेलना काफ़ी है।
+ar تكفي قراءة مقال واحد أو لعب جولة واحدة لبدء سلسلة.
+hi सिलसिला शुरू करने के लिए एक लेख पढ़ें या एक खेल खेलें।
 bn ধারা শুরু করতে একটি লেখা পড়া বা একটি খেলা খেলাই যথেষ্ট।
-ur سلسلہ شروع کرنے کے لیے ایک تحریر پڑھنا یا ایک کھیل کھیلنا کافی ہے۔
+ur سلسلہ شروع کرنے کے لیے ایک مضمون پڑھنا یا ایک کھیل کھیلنا کافی ہے۔
 zh 读一篇或玩一局游戏，就能开始连续记录。
-ja 1本読むか、ゲームを1回すれば連続記録が始まります。
+ja 記事を1本読むか、ゲームを1回すれば、連続記録が始まります。
 ko 글 하나를 읽거나 게임 하나만 해도 연속 기록이 시작돼요.
 id Cukup baca satu artikel atau main satu gim untuk memulai rangkaian.
 vi Chỉ cần đọc một bài hoặc chơi một trò để bắt đầu chuỗi.
@@ -242,10 +200,10 @@ de Tage am Stück
 it giorni di fila
 nl dagen op rij
 pl dni z rzędu
-ru дней подряд
-uk днів поспіль
+ru день подряд || дня подряд || дней подряд
+uk день поспіль || дні поспіль || днів поспіль
 tr gün üst üste
-ar أيام متتالية
+ar يوم || يومان متتاليان || أيام متتالية || يومًا متتاليًا
 hi दिन लगातार
 bn দিন টানা
 ur دن لگاتار
@@ -256,17 +214,17 @@ id hari berturut-turut
 vi ngày liên tiếp
 
 @ Record : {n} jours
-en Best: {n} days
-es Récord: {n} días
-pt Recorde: {n} dias
-de Rekord: {n} Tage
-it Record: {n} giorni
-nl Record: {n} dagen
-pl Rekord: {n} dni
-ru Рекорд: {n} дней
-uk Рекорд: {n} днів
+en Best: {n} day || Best: {n} days
+es Récord: {n} día || Récord: {n} días
+pt Recorde: {n} dia || Recorde: {n} dias
+de Rekord: {n} Tag || Rekord: {n} Tage
+it Record: {n} giorno || Record: {n} giorni
+nl Record: {n} dag || Record: {n} dagen
+pl Rekord: {n} dzień || Rekord: {n} dni || Rekord: {n} dni
+ru Рекорд: {n} день || Рекорд: {n} дня || Рекорд: {n} дней
+uk Рекорд: {n} день || Рекорд: {n} дні || Рекорд: {n} днів
 tr Rekor: {n} gün
-ar الرقم القياسي: {n} أيام
+ar الرقم القياسي: يوم واحد || الرقم القياسي: يومان || الرقم القياسي: {n} أيام || الرقم القياسي: {n} يومًا
 hi रिकॉर्ड: {n} दिन
 bn রেকর্ড: {n} দিন
 ur ریکارڈ: {n} دن
@@ -282,12 +240,12 @@ es Próxima meta: {n} días
 pt Próxima meta: {n} dias
 de Nächstes Etappenziel: {n} Tage
 it Prossimo traguardo: {n} giorni
-nl Volgende mijlpaal: {n} dagen
+nl Volgende mijlpaal: {n} dag || Volgende mijlpaal: {n} dagen
 pl Następny próg: {n} dni
-ru Следующий рубеж: {n} дней
-uk Наступний рубіж: {n} днів
+ru Следующий рубеж: {n} день || Следующий рубеж: {n} дня || Следующий рубеж: {n} дней
+uk Наступний рубіж: {n} день || Наступний рубіж: {n} дні || Наступний рубіж: {n} днів
 tr Sonraki hedef: {n} gün
-ar المرحلة التالية: {n} أيام
+ar المحطة التالية: يوم واحد || المحطة التالية: يومان || المحطة التالية: {n} أيام || المحطة التالية: {n} يومًا
 hi अगला पड़ाव: {n} दिन
 bn পরের ধাপ: {n} দিন
 ur اگلا سنگِ میل: {n} دن
@@ -308,49 +266,49 @@ pl Jokery: {n} z {max}
 ru Джокеры: {n} из {max}
 uk Джокери: {n} з {max}
 tr Jokerler: {n}/{max}
-ar البطاقات الحامية: {n} من {max}
-hi जोकर: {max} में से {n}
-bn জোকার: {max}টির মধ্যে {n}
-ur جوکر: {max} میں سے {n}
+ar دروع الحماية: {n} من {max}
+hi ढाल: {max} में से {n}
+bn ঢাল: {max}টির মধ্যে {n}টি
+ur ڈھال: {max} میں سے {n}
 zh 护盾：{n}/{max}
-ja ジョーカー：{n}/{max}
+ja お守り：{n}/{max}
 ko 보호막: {n}/{max}
-id Joker: {n} dari {max}
-vi Thẻ bảo vệ: {n}/{max}
+id Pelindung: {n} dari {max}
+vi Lá chắn: {n}/{max}
 
 @ Un joker par semaine complète. Il protège ta série tout seul si tu manques un jour.
 en One shield per full week. It protects your streak automatically if you miss a day.
-es Un comodín por cada semana completa. Protege tu racha solo si te saltas un día.
-pt Um curinga por semana completa. Ele protege sua sequência sozinho se você perder um dia.
+es Un comodín por cada semana completa. Protege tu racha automáticamente si te saltas un día.
+pt Um curinga por semana completa. Ele protege sua sequência automaticamente se você perder um dia.
 de Ein Joker pro vollständiger Woche. Er schützt deine Serie automatisch, wenn du einen Tag verpasst.
-it Un jolly per ogni settimana completa. Protegge la tua serie da solo se salti un giorno.
+it Un jolly per ogni settimana completa. Protegge da solo la tua serie se salti un giorno.
 nl Eén joker per volledige week. Hij beschermt je reeks vanzelf als je een dag mist.
 pl Jeden joker za każdy pełny tydzień. Sam chroni twoją serię, gdy opuścisz dzień.
 ru Один джокер за каждую полную неделю. Он сам защитит серию, если пропустишь день.
 uk Один джокер за кожен повний тиждень. Він сам захистить серію, якщо пропустиш день.
 tr Her tam hafta için bir joker. Bir günü kaçırırsan serini kendiliğinden korur.
-ar بطاقة حامية عن كل أسبوع كامل. تحمي سلسلتك تلقائيًا إن فاتك يوم.
-hi हर पूरे हफ़्ते पर एक जोकर। एक दिन छूटने पर यह अपने आप आपकी लय बचाता है।
-bn প্রতি পূর্ণ সপ্তাহে একটি জোকার। একদিন বাদ পড়লে এটি নিজে থেকেই তোমার ধারা রক্ষা করে।
-ur ہر مکمل ہفتے پر ایک جوکر۔ ایک دن چھوٹ جائے تو یہ خود آپ کا سلسلہ بچاتا ہے۔
+ar درع حماية عن كل أسبوع كامل. يحمي سلسلتك تلقائيًا إن فاتك يوم.
+hi हर पूरे हफ़्ते पर एक ढाल। कोई दिन छूट जाए तो यह अपने आप आपका सिलसिला बचा लेती है।
+bn প্রতি পূর্ণ সপ্তাহে একটি ঢাল। একদিন বাদ পড়লে এটি নিজে থেকেই আপনার ধারা রক্ষা করে।
+ur ہر مکمل ہفتے پر ایک ڈھال۔ ایک دن چھوٹ جائے تو یہ خود ہی آپ کا سلسلہ بچا لیتی ہے۔
 zh 每完整一周得一个护盾。错过一天时，它会自动保护你的连续记录。
-ja 1週間続けるごとにジョーカー1枚。1日休んでも自動で連続記録を守ります。
+ja 1週間続けるごとにお守りが1つもらえます。1日休んでも、自動で連続記録を守ります。
 ko 한 주를 채울 때마다 보호막 1개. 하루를 놓치면 자동으로 연속 기록을 지켜 줘요.
-id Satu joker untuk tiap minggu penuh. Joker otomatis melindungi rangkaianmu jika kamu terlewat sehari.
-vi Mỗi tuần trọn vẹn được một thẻ bảo vệ. Thẻ tự động giữ chuỗi nếu bạn lỡ một ngày.
+id Satu pelindung untuk tiap minggu penuh. Pelindung ini otomatis menjaga rangkaian Anda jika ada satu hari yang terlewat.
+vi Mỗi tuần trọn vẹn được một lá chắn. Lá chắn tự động giữ chuỗi nếu bạn lỡ một ngày.
 
 @ {n} jours actifs ce mois-ci
-en {n} active days this month
-es {n} días activos este mes
-pt {n} dias ativos este mês
-de {n} aktive Tage in diesem Monat
-it {n} giorni attivi questo mese
-nl {n} actieve dagen deze maand
-pl {n} aktywnych dni w tym miesiącu
-ru {n} активных дней в этом месяце
-uk {n} активних днів цього місяця
+en {n} active day this month || {n} active days this month
+es {n} día activo este mes || {n} días activos este mes
+pt {n} dia ativo este mês || {n} dias ativos este mês
+de {n} aktiver Tag in diesem Monat || {n} aktive Tage in diesem Monat
+it {n} giorno attivo questo mese || {n} giorni attivi questo mese
+nl {n} actieve dag deze maand || {n} actieve dagen deze maand
+pl {n} aktywny dzień w tym miesiącu || {n} aktywne dni w tym miesiącu || {n} aktywnych dni w tym miesiącu
+ru {n} активный день в этом месяце || {n} активных дня в этом месяце || {n} активных дней в этом месяце
+uk {n} активний день цього місяця || {n} активні дні цього місяця || {n} активних днів цього місяця
 tr Bu ay {n} aktif gün
-ar {n} أيام نشطة هذا الشهر
+ar يوم نشط واحد هذا الشهر || يومان نشطان هذا الشهر || {n} أيام نشطة هذا الشهر || {n} يومًا نشطًا هذا الشهر
 hi इस महीने {n} सक्रिय दिन
 bn এ মাসে {n} সক্রিয় দিন
 ur اس مہینے {n} فعال دن
@@ -388,19 +346,19 @@ pt curinga usado
 de Joker eingesetzt
 it jolly usato
 nl joker gebruikt
-pl użyty joker
+pl joker użyty
 ru джокер использован
 uk джокер використано
 tr joker kullanıldı
-ar بطاقة حامية مستخدمة
-hi जोकर इस्तेमाल हुआ
-bn জোকার ব্যবহৃত
-ur جوکر استعمال ہوا
+ar استُخدم درع الحماية
+hi ढाल इस्तेमाल हुई
+bn ঢাল ব্যবহার হয়েছে
+ur ڈھال استعمال ہوئی
 zh 已用护盾
-ja ジョーカー使用
+ja お守りを使用
 ko 보호막 사용
-id joker dipakai
-vi đã dùng thẻ bảo vệ
+id pelindung dipakai
+vi đã dùng lá chắn
 
 @ Paliers
 en Milestones
@@ -413,36 +371,15 @@ pl Progi
 ru Рубежи
 uk Рубежі
 tr Hedefler
-ar المراحل
+ar المحطات
 hi पड़ाव
-bn ধাপসমূহ
+bn মাইলফলক
 ur سنگِ میل
 zh 里程碑
 ja 節目
 ko 목표
 id Pencapaian
 vi Các mốc
-
-@ Atteints au moins une fois (meilleure série).
-en Reached at least once (best streak).
-es Alcanzadas al menos una vez (mejor racha).
-pt Alcançadas pelo menos uma vez (melhor sequência).
-de Mindestens einmal erreicht (beste Serie).
-it Raggiunti almeno una volta (serie migliore).
-nl Minstens één keer bereikt (beste reeks).
-pl Osiągnięte co najmniej raz (najlepsza seria).
-ru Достигнуты хотя бы раз (лучшая серия).
-uk Досягнуті хоча б раз (найкраща серія).
-tr En az bir kez ulaşıldı (en iyi seri).
-ar تم بلوغها مرة واحدة على الأقل (أفضل سلسلة).
-hi कम से कम एक बार पहुंचे (सबसे अच्छा सिलसिला)।
-bn অন্তত একবার পৌঁছেছ (সেরা ধারা)।
-ur کم از کم ایک بار پہنچے (بہترین سلسلہ)۔
-zh 至少达成过一次（最佳连续记录）。
-ja 一度でも達成（最高記録）。
-ko 한 번 이상 달성 (최고 기록).
-id Tercapai setidaknya sekali (rangkaian terbaik).
-vi Đã đạt ít nhất một lần (chuỗi tốt nhất).
 
 @ {n} j
 en {n} d
@@ -456,51 +393,30 @@ ru {n} д
 uk {n} д
 tr {n} g
 ar {n} ي
-hi {n} दि
-bn {n} দি
-ur {n} د
+hi {n} दिन
+bn {n} দিন
+ur {n} دن
 zh {n} 天
 ja {n}日
 ko {n}일
-id {n} h
-vi {n} ng
-
-@ Tableau périodique des découvertes
-en Periodic table of discoveries
-es Tabla periódica de los descubrimientos
-pt Tabela periódica das descobertas
-de Periodensystem der Entdeckungen
-it Tavola periodica delle scoperte
-nl Periodiek systeem van ontdekkingen
-pl Układ okresowy odkryć
-ru Периодическая таблица открытий
-uk Періодична таблиця відкриттів
-tr Keşiflerin periyodik tablosu
-ar الجدول الدوري للاكتشافات
-hi खोजों की आवर्त सारणी
-bn আবিষ্কারের পর্যায় সারণি
-ur دریافتوں کی دوری جدول
-zh 发现周期表
-ja 発見の周期表
-ko 발견의 주기율표
-id Tabel periodik penemuan
-vi Bảng tuần hoàn khám phá
+id {n} hr
+vi {n} ngày
 
 @ fiches lues
 en articles read
-es fichas leídas
-pt fichas lidas
-de gelesene Beiträge
-it schede lette
-nl gelezen artikels
-pl przeczytane wpisy
-ru прочитанных карточек
-uk прочитаних карток
+es artículos leídos
+pt artigos lidos
+de gelesene Artikel
+it articoli letti
+nl gelezen artikelen
+pl przeczytane artykuły
+ru прочитано статей
+uk прочитано статей
 tr okunan yazı
-ar بطاقات مقروءة
+ar مقالات مقروءة
 hi पढ़े गए लेख
 bn পড়া লেখা
-ur پڑھی گئی تحریریں
+ur پڑھے گئے مضامین
 zh 已读文章
 ja 読んだ記事
 ko 읽은 글
@@ -508,45 +424,45 @@ id artikel dibaca
 vi bài đã đọc
 
 @ Juste Chiffre joués
-en Guess the Number games played
-es Partidas de Número Justo
-pt Partidas de Número Certo
-de Gespielte Zahlenschätzungen
-it Partite a Numero Giusto
-nl Gespeelde Juiste Getal
-pl Rozegrane „Trafna liczba”
-ru Сыграно в «Точное число»
-uk Зіграно в «Точне число»
-tr Oynanan Doğru Sayı
+en Guess the Number games
+es partidas de La Cifra Exacta
+pt partidas de O Número Certo
+de Partien „Die richtige Zahl“
+it partite a Il Numero Giusto
+nl keer Het Juiste Getal
+pl gry w „Dokładną liczbę”
+ru игр в «Точное число»
+uk ігор у «Точне число»
+tr “Doğru Sayı” oyunu
 ar جولات «الرقم الصحيح»
-hi खेले गए “सही अंक”
-bn খেলা “সঠিক সংখ্যা”
-ur کھیلے گئے “صحیح عدد”
-zh 已玩“猜数字”
-ja 「ぴったり数字」プレイ数
-ko “정확한 숫자” 플레이
-id Tebak Angka dimainkan
-vi Lượt chơi Đoán số
+hi “सही संख्या” के खेल
+bn “সঠিক সংখ্যা” খেলা
+ur ”درست عدد“ کے کھیل
+zh 局“猜数字”
+ja 「数字当て」のプレイ数
+ko ‘숫자 맞히기’ 플레이 수
+id kali main “Angka yang Tepat”
+vi lượt chơi “Con số chính xác”
 
 @ quiz « Ce jour-là »
 en “On this day” quizzes
 es cuestionarios «Un día como hoy»
 pt quizzes “Neste dia”
-de Quiz „An diesem Tag“
+de „An diesem Tag“-Quiz
 it quiz «Accadde oggi»
-nl “Op deze dag”-quizzen
+nl ‘Op deze dag’-quizzen
 pl quizy „Tego dnia”
 ru викторин «В этот день»
 uk вікторин «Цього дня»
 tr “Bugün tarihte” testi
 ar اختبارات «في مثل هذا اليوم»
-hi “इस दिन” क्विज़
+hi “आज के दिन” के क्विज़
 bn “এই দিনে” কুইজ
-ur “اس دن” کوئز
-zh “历史上的今天”测验
+ur ”آج کے دن“ کوئز
+zh 次“历史上的今天”问答
 ja 「今日は何の日」クイズ
-ko “오늘의 역사” 퀴즈
-id kuis “Hari ini dulu”
+ko ‘오늘의 역사’ 퀴즈
+id kuis “Hari ini dalam sejarah”
 vi câu đố “Ngày này năm xưa”
 
 @ Jours actifs au total : {n}
@@ -569,48 +485,6 @@ ja アクティブ日数の合計：{n}
 ko 총 활동한 날: {n}
 id Total hari aktif: {n}
 vi Tổng số ngày hoạt động: {n}
-
-@ Prochain : {nom}
-en Next: {nom}
-es Siguiente: {nom}
-pt Próximo: {nom}
-de Als Nächstes: {nom}
-it Prossimo: {nom}
-nl Volgende: {nom}
-pl Następny: {nom}
-ru Следующий: {nom}
-uk Наступний: {nom}
-tr Sıradaki: {nom}
-ar التالي: {nom}
-hi अगला: {nom}
-bn পরেরটি: {nom}
-ur اگلا: {nom}
-zh 下一个：{nom}
-ja 次：{nom}
-ko 다음: {nom}
-id Berikutnya: {nom}
-vi Tiếp theo: {nom}
-
-@ Tableau périodique
-en Periodic table
-es Tabla periódica
-pt Tabela periódica
-de Periodensystem
-it Tavola periodica
-nl Periodiek systeem
-pl Układ okresowy
-ru Периодическая таблица
-uk Періодична таблиця
-tr Periyodik tablo
-ar الجدول الدوري
-hi आवर्त सारणी
-bn পর্যায় সারণি
-ur دوری جدول
-zh 周期表
-ja 周期表
-ko 주기율표
-id Tabel periodik
-vi Bảng tuần hoàn
 
 @ Tableau complet !
 en Table complete!
@@ -645,7 +519,7 @@ ru Щелочные металлы
 uk Лужні метали
 tr Alkali metaller
 ar الفلزات القلوية
-hi क्षार धातुएं
+hi क्षार धातुएँ
 bn ক্ষার ধাতু
 ur القلی دھاتیں
 zh 碱金属
@@ -662,17 +536,17 @@ de Erdalkalimetalle
 it Alcalino-terrosi
 nl Aardalkalimetalen
 pl Berylowce
-ru Щёлочноземельные
-uk Лужноземельні
+ru Щёлочноземельные металлы
+uk Лужноземельні метали
 tr Toprak alkali
 ar الفلزات القلوية الترابية
-hi क्षारीय मृदा धातुएं
+hi क्षारीय मृदा धातुएँ
 bn মৃৎক্ষার ধাতু
-ur الکلائن ارتھ
+ur قلوی ارضی دھاتیں
 zh 碱土金属
 ja アルカリ土類金属
 ko 알칼리 토금속
-id Alkali tanah
+id Logam alkali tanah
 vi Kim loại kiềm thổ
 
 @ Métaux de transition
@@ -687,7 +561,7 @@ ru Переходные металлы
 uk Перехідні метали
 tr Geçiş metalleri
 ar الفلزات الانتقالية
-hi संक्रमण धातुएं
+hi संक्रमण धातुएँ
 bn অবস্থান্তর ধাতু
 ur عبوری دھاتیں
 zh 过渡金属
@@ -708,14 +582,14 @@ ru Постпереходные металлы
 uk Постперехідні метали
 tr Geçiş sonrası metaller
 ar فلزات ما بعد الانتقالية
-hi उत्तर-संक्रमण धातुएं
+hi उत्तर-संक्रमण धातुएँ
 bn উত্তর-অবস্থান্তর ধাতু
 ur بعد از عبوری دھاتیں
 zh 后过渡金属
 ja 典型金属
 ko 전이후 금속
 id Logam pascatransisi
-vi Kim loại yếu
+vi Kim loại sau chuyển tiếp
 
 @ Métalloïdes
 en Metalloids
@@ -729,7 +603,7 @@ ru Металлоиды
 uk Металоїди
 tr Yarı metaller
 ar أشباه الفلزات
-hi उपधातुएं
+hi उपधातुएँ
 bn উপধাতু
 ur نیم دھاتیں
 zh 类金属
@@ -750,7 +624,7 @@ ru Неметаллы
 uk Неметали
 tr Ametaller
 ar اللافلزات
-hi अधातुएं
+hi अधातुएँ
 bn অধাতু
 ur غیر دھاتیں
 zh 非金属
@@ -820,7 +694,7 @@ zh 镧系元素
 ja ランタノイド
 ko 란타넘족
 id Lantanida
-vi Họ Lantan
+vi Nhóm Lantan
 
 @ Actinides
 en Actinides
@@ -841,7 +715,7 @@ zh 锕系元素
 ja アクチノイド
 ko 악티늄족
 id Aktinida
-vi Họ Actini
+vi Nhóm Actini
 
 @ Superlourds
 en Superheavy
@@ -865,17 +739,17 @@ id Superberat
 vi Siêu nặng
 
 @ découvertes partagées
-en discoveries shared
+en shared discoveries
 es descubrimientos compartidos
 pt descobertas compartilhadas
 de geteilte Entdeckungen
 it scoperte condivise
 nl gedeelde ontdekkingen
 pl udostępnione odkrycia
-ru открытий отправлено
-uk відкриттів надіслано
+ru отправлено открытий
+uk надіслано відкриттів
 tr paylaşılan keşif
-ar اكتشافات تمت مشاركتها
+ar اكتشافات شاركتها
 hi साझा की गई खोजें
 bn শেয়ার করা আবিষ্কার
 ur شیئر کی گئی دریافتیں
@@ -883,4 +757,4 @@ zh 分享的发现
 ja シェアした発見
 ko 공유한 발견
 id penemuan dibagikan
-vi khám phá đã chia sẻ
+vi phát minh đã chia sẻ

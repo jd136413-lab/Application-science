@@ -17,7 +17,7 @@ ar لعبة اليوم
 hi आज का खेल
 bn আজকের খেলা
 ur آج کا کھیل
-zh 每日游戏
+zh 今日游戏
 ja 今日のゲーム
 ko 오늘의 게임
 id Permainan hari ini
@@ -65,27 +65,6 @@ ko 오늘의 역사
 id Hari ini dalam sejarah
 vi Ngày này năm xưa
 
-@ Ce jour-là en science
-en On this day in science
-es Un día como hoy en la ciencia
-pt Neste dia na ciência
-de An diesem Tag in der Wissenschaft
-it Accadde oggi nella scienza
-nl Op deze dag in de wetenschap
-pl Tego dnia w nauce
-ru В этот день в науке
-uk Цього дня в науці
-tr Bilimde bugün
-ar في مثل هذا اليوم في العلم
-hi विज्ञान में आज के दिन
-bn বিজ্ঞানে এই দিনে
-ur سائنس میں آج کے دن
-zh 科学史上的今天
-ja 科学史の今日
-ko 과학사 속 오늘
-id Hari ini dalam sejarah sains
-vi Ngày này trong lịch sử khoa học
-
 @ À jouer
 en Play
 es Jugar
@@ -103,7 +82,7 @@ bn খেলুন
 ur کھیلیں
 zh 去玩
 ja 遊ぶ
-ko 플레이
+ko 플레이하기
 id Main
 vi Chơi
 
@@ -120,7 +99,7 @@ uk Готово
 tr Bitti
 ar تم
 hi हो गया
-bn হয়েছে
+bn হয়ে গেছে
 ur ہو گیا
 zh 已完成
 ja 完了
@@ -171,7 +150,7 @@ id Jawaban benar!
 vi Chính xác!
 
 @ Pas cette fois… voici l’histoire.
-en Not this time… here's the story.
+en Not this time… here’s the story.
 es Esta vez no… esta es la historia.
 pt Desta vez não… eis a história.
 de Diesmal nicht … hier die Geschichte.
@@ -182,11 +161,11 @@ ru Не в этот раз… вот как всё было.
 uk Не цього разу… ось як усе було.
 tr Bu sefer olmadı… işte hikâyesi.
 ar ليس هذه المرة… إليك القصة.
-hi इस बार नहीं… कहानी यह रही।
-bn এবার হলো না… গল্পটা এই।
-ur اس بار نہیں… کہانی یہ ہے۔
+hi इस बार नहीं… यह रही पूरी कहानी।
+bn এবার হলো না… আসল গল্পটা এই।
+ur اس بار نہیں… اصل کہانی یہ ہے۔
 zh 这次没答对……来看看故事吧。
-ja 今回は残念…こんなお話です。
+ja 今回は残念。こんなお話です。
 ko 이번엔 아쉬워요… 이야기를 들어 보세요.
 id Belum kali ini… ini ceritanya.
 vi Lần này chưa đúng… câu chuyện là thế này.
@@ -199,8 +178,8 @@ de Richtige Antworten
 it Risposte giuste
 nl Goede antwoorden
 pl Dobre odpowiedzi
-ru Верных ответов
-uk Правильних відповідей
+ru Верные ответы
+uk Правильні відповіді
 tr Doğru cevaplar
 ar إجابات صحيحة
 hi सही जवाब
@@ -213,22 +192,22 @@ id Jawaban benar
 vi Câu trả lời đúng
 
 @ il y a {n} ans
-en {n} years ago
-es hace {n} años
-pt há {n} anos
-de vor {n} Jahren
-it {n} anni fa
+en {n} year ago || {n} years ago
+es hace {n} año || hace {n} años
+pt há {n} ano || há {n} anos
+de vor {n} Jahr || vor {n} Jahren
+it {n} anno fa || {n} anni fa
 nl {n} jaar geleden
-pl {n} lat temu
-ru {n} лет назад
-uk {n} років тому
+pl {n} rok temu || {n} lata temu || {n} lat temu
+ru {n} год назад || {n} года назад || {n} лет назад
+uk {n} рік тому || {n} роки тому || {n} років тому
 tr {n} yıl önce
-ar منذ {n} سنة
+ar منذ سنة || منذ سنتين || منذ {n} سنوات || منذ {n} سنة
 hi {n} साल पहले
 bn {n} বছর আগে
 ur {n} سال پہلے
 zh {n} 年前
-ja {n} 年前
+ja {n}年前
 ko {n}년 전
 id {n} tahun lalu
 vi {n} năm trước
@@ -260,19 +239,19 @@ es Escribir un número exacto
 pt Escrever um número exato
 de Genaue Zahl eingeben
 it Scrivi un numero esatto
-nl Een exact getal typen
+nl Een precies getal typen
 pl Wpisz dokładną liczbę
 ru Ввести точное число
 uk Ввести точне число
 tr Tam bir sayı yaz
 ar اكتب رقمًا دقيقًا
 hi सटीक संख्या लिखें
-bn সঠিক সংখ্যা লিখুন
-ur درست عدد لکھیں
+bn নির্দিষ্ট সংখ্যা লিখুন
+ur عین عدد لکھیں
 zh 输入准确数字
 ja 正確な数を入力
 ko 정확한 숫자 입력
-id Ketik angka persis
+id Ketik angka yang tepat
 vi Nhập số chính xác
 
 @ Entre {min} et {max}
@@ -291,7 +270,7 @@ hi {min} और {max} के बीच
 bn {min} থেকে {max}-এর মধ্যে
 ur {min} اور {max} کے درمیان
 zh 在 {min} 到 {max} 之间
-ja {min}〜{max} の間
+ja {min}〜{max}の間
 ko {min}~{max} 사이
 id Antara {min} dan {max}
 vi Từ {min} đến {max}
@@ -306,15 +285,15 @@ nl Uitdaging nr. {n}
 pl Wyzwanie nr {n}
 ru Задание № {n}
 uk Завдання № {n}
-tr Görev {n}
+tr {n}. görev
 ar التحدي رقم {n}
-hi चुनौती #{n}
-bn চ্যালেঞ্জ #{n}
+hi चुनौती {n}
+bn চ্যালেঞ্জ {n}
 ur چیلنج نمبر {n}
 zh 第 {n} 题
-ja 第 {n} 問
-ko 도전 #{n}
-id Tantangan #{n}
+ja 第{n}問
+ko 도전 {n}
+id Tantangan {n}
 vi Thử thách số {n}
 
 @ Et toi, tu dirais combien ?
@@ -331,11 +310,11 @@ tr Peki sen kaç derdin?
 ar وأنت، كم تقدّر؟
 hi आप क्या अंदाज़ा लगाएँगे?
 bn আপনি কত বলবেন?
-ur آپ کا اندازہ کیا ہے؟
+ur آپ کے خیال میں کتنا؟
 zh 你会猜多少？
-ja あなたならいくつと答える？
-ko 당신이라면 얼마라고 할까요?
-id Kalau kamu, berapa tebakanmu?
+ja あなたなら、いくつだと思いますか？
+ko 얼마일 것 같아요?
+id Menurut Anda, berapa?
 vi Còn bạn, bạn đoán bao nhiêu?
 
 @ Excellent !
@@ -377,7 +356,7 @@ ur ناقابلِ یقین!
 zh 难以置信！
 ja 信じられない！
 ko 믿을 수 없어요!
-id Luar biasa sekali!
+id Tak bisa dipercaya!
 vi Không thể tin nổi!
 
 @ Très bien !
@@ -404,7 +383,7 @@ vi Rất tốt!
 @ Pas mal !
 en Not bad!
 es ¡Nada mal!
-pt Nada mau!
+pt Nada mal!
 de Nicht schlecht!
 it Niente male!
 nl Niet slecht!
@@ -412,7 +391,7 @@ pl Nieźle!
 ru Неплохо!
 uk Непогано!
 tr Fena değil!
-ar ليس سيئًا!
+ar لا بأس!
 hi बुरा नहीं!
 bn মন্দ নয়!
 ur برا نہیں!
@@ -434,7 +413,7 @@ ru Непростой вопрос!
 uk Непросте питання!
 tr Bu kolay değildi!
 ar لم يكن هذا سهلًا!
-hi यह आसान नहीं था!
+hi यह सवाल आसान नहीं था!
 bn এটা সহজ ছিল না!
 ur یہ آسان نہیں تھا!
 zh 这题可不简单！
@@ -444,7 +423,7 @@ id Yang ini tidak mudah!
 vi Câu này không dễ!
 
 @ Pile dans le mille !
-en Bang on!
+en Spot on!
 es ¡En el blanco!
 pt Na mosca!
 de Volltreffer!
@@ -455,9 +434,9 @@ ru В яблочко!
 uk Влучно!
 tr Tam isabet!
 ar إصابة دقيقة!
-hi बिल्कुल सही!
-bn একদম ঠিক!
-ur بالکل درست!
+hi एकदम सटीक!
+bn একেবারে নিখুঁত!
+ur بالکل ٹھیک نشانے پر!
 zh 正中靶心！
 ja ぴったり！
 ko 정확히 맞혔어요!
@@ -508,66 +487,45 @@ vi thấp hơn {n}%
 
 @ {x} fois trop grand
 en {x}× too high
-es {x} veces demasiado
+es {x} veces más de la cuenta
 pt {x} vezes a mais
 de {x}-mal zu hoch
-it {x} volte troppo
+it {x} volte troppo grande
 nl {x} keer te hoog
-pl {x} razy za dużo
-ru в {x} раза больше
-uk у {x} раза більше
+pl {x} razy za duża
+ru в {x} раз больше || в {x} раза больше || в {x} раз больше
+uk у {x} раз більше || у {x} рази більше || у {x} разів більше
 tr {x} kat fazla
-ar أكبر بـ{x} مرات
+ar أكبر بـ {x} مرات || أكبر بـ {x} مرات || أكبر بـ {x} مرات || أكبر بـ {x} مرة
 hi {x} गुना ज़्यादा
 bn {x} গুণ বেশি
 ur {x} گنا زیادہ
 zh 大了 {x} 倍
-ja {x} 倍大きい
+ja {x}倍大きい
 ko {x}배 많음
-id {x}× terlalu tinggi
+id {x} kali terlalu besar
 vi lớn gấp {x} lần
 
 @ {x} fois trop petit
 en {x}× too low
-es {x} veces demasiado poco
+es {x} veces menos de la cuenta
 pt {x} vezes a menos
 de {x}-mal zu niedrig
-it {x} volte troppo poco
+it {x} volte troppo piccolo
 nl {x} keer te laag
-pl {x} razy za mało
-ru в {x} раза меньше
-uk у {x} раза менше
+pl {x} razy za mała
+ru в {x} раз меньше || в {x} раза меньше || в {x} раз меньше
+uk у {x} раз менше || у {x} рази менше || у {x} разів менше
 tr {x} kat eksik
-ar أصغر بـ{x} مرات
+ar أصغر بـ {x} مرات || أصغر بـ {x} مرات || أصغر بـ {x} مرات || أصغر بـ {x} مرة
 hi {x} गुना कम
 bn {x} গুণ কম
 ur {x} گنا کم
 zh 小了 {x} 倍
-ja {x} 分の 1
+ja {x}分の1
 ko {x}배 적음
-id {x}× terlalu rendah
+id {x} kali terlalu kecil
 vi nhỏ hơn {x} lần
-
-@ Une seule réponse : prends ton temps !
-en Only one answer: take your time!
-es Solo una respuesta: ¡tómate tu tiempo!
-pt Só uma resposta: sem pressa!
-de Nur eine Antwort: Lass dir Zeit!
-it Una sola risposta: prenditi il tuo tempo!
-nl Maar één antwoord: neem je tijd!
-pl Tylko jedna odpowiedź: nie spiesz się!
-ru Ответ только один: не торопитесь!
-uk Відповідь лише одна: не поспішай!
-tr Tek cevap hakkın var: acele etme!
-ar إجابة واحدة فقط: خذ وقتك!
-hi सिर्फ़ एक जवाब: आराम से सोचें!
-bn উত্তর একটাই: সময় নিন!
-ur صرف ایک جواب: آرام سے سوچیں!
-zh 只有一次机会：慢慢来！
-ja 答えは一度だけ。ゆっくり考えて！
-ko 답은 한 번뿐이에요. 천천히 생각하세요!
-id Hanya satu jawaban: santai saja!
-vi Chỉ một lần trả lời: cứ từ từ!
 
 @ Jours joués
 en Days played
@@ -613,38 +571,38 @@ vi Ngày liên tiếp
 
 @ Le savais-tu ?
 en Did you know?
-es ¿Sabías que…?
+es ¿Lo sabías?
 pt Você sabia?
 de Schon gewusst?
 it Lo sapevi?
 nl Wist je dat?
-pl Czy wiesz, że…?
-ru А ты знал(а)?
-uk А ти знав(ла)?
+pl Czy wiesz, że…
+ru А ты знаешь?
+uk А ти знаєш?
 tr Biliyor muydun?
 ar هل تعلم؟
 hi क्या आप जानते हैं?
 bn আপনি কি জানেন?
 ur کیا آپ جانتے ہیں؟
 zh 你知道吗？
-ja 知ってた？
+ja 知っていましたか？
 ko 알고 계셨나요?
-id Tahukah kamu?
+id Tahukah Anda?
 vi Bạn có biết?
 
 @ Meilleur
 en Best
-es Mejor
-pt Melhor
-de Bestwert
-it Migliore
-nl Beste
-pl Najlepszy
-ru Лучший
-uk Найкращий
+es Mejor resultado
+pt Melhor resultado
+de Bestes Ergebnis
+it Miglior punteggio
+nl Beste score
+pl Najlepszy wynik
+ru Лучший результат
+uk Найкращий результат
 tr En iyi
 ar الأفضل
-hi सर्वश्रेष्ठ
+hi सबसे अच्छा
 bn সেরা
 ur بہترین اسکور
 zh 最高
@@ -653,32 +611,11 @@ ko 최고
 id Terbaik
 vi Cao nhất
 
-@ Mes scores
-en My scores
-es Mis puntuaciones
-pt Minhas pontuações
-de Meine Punkte
-it I miei punteggi
-nl Mijn scores
-pl Moje wyniki
-ru Мои результаты
-uk Мої результати
-tr Puanlarım
-ar نتائجي
-hi मेरे स्कोर
-bn আমার স্কোর
-ur میرے اسکور
-zh 我的成绩
-ja マイスコア
-ko 내 점수
-id Skor saya
-vi Điểm của tôi
-
 @ Moyenne
 en Average
 es Media
 pt Média
-de Schnitt
+de Durchschnitt
 it Media
 nl Gemiddeld
 pl Średnia
@@ -722,7 +659,7 @@ es Medio
 pt Médio
 de Mittel
 it Medio
-nl Gemiddeld niveau
+nl Gemiddeld
 pl Średnie
 ru Средне
 uk Середньо
@@ -735,7 +672,7 @@ zh 中等
 ja ふつう
 ko 보통
 id Sedang
-vi Trung bình khá
+vi Vừa
 
 @ Difficile
 en Hard
@@ -760,7 +697,7 @@ vi Khó
 
 @ Nouveau défi dans {temps}
 en New challenge in {temps}
-es Nuevo reto en {temps}
+es Nuevo reto dentro de {temps}
 pt Novo desafio em {temps}
 de Neue Aufgabe in {temps}
 it Nuova sfida tra {temps}
@@ -770,18 +707,18 @@ ru Новое задание через {temps}
 uk Нове завдання через {temps}
 tr Yeni görev {temps} sonra
 ar تحدٍّ جديد بعد {temps}
-hi नई चुनौती {temps} में
+hi {temps} बाद नई चुनौती
 bn নতুন চ্যালেঞ্জ {temps} পরে
-ur نیا چیلنج {temps} میں
-zh 新题目将在 {temps} 后出现
-ja 次の問題まで {temps}
+ur {temps} بعد نیا چیلنج
+zh 新题目将在{temps}后出现
+ja 次の問題まで{temps}
 ko 새 도전까지 {temps}
-id Tantangan baru dalam {temps}
+id Tantangan baru {temps} lagi
 vi Thử thách mới sau {temps}
 
 @ Nouvelle question dans {temps}
 en New question in {temps}
-es Nueva pregunta en {temps}
+es Nueva pregunta dentro de {temps}
 pt Nova pergunta em {temps}
 de Neue Frage in {temps}
 it Nuova domanda tra {temps}
@@ -791,13 +728,13 @@ ru Новый вопрос через {temps}
 uk Нове питання через {temps}
 tr Yeni soru {temps} sonra
 ar سؤال جديد بعد {temps}
-hi नया सवाल {temps} में
+hi {temps} बाद नया सवाल
 bn নতুন প্রশ্ন {temps} পরে
-ur نیا سوال {temps} میں
-zh 新问题将在 {temps} 后出现
-ja 次の問題まで {temps}
+ur {temps} بعد نیا سوال
+zh 新问题将在{temps}后出现
+ja 次の問題まで{temps}
 ko 새 문제까지 {temps}
-id Pertanyaan baru dalam {temps}
+id Pertanyaan baru {temps} lagi
 vi Câu hỏi mới sau {temps}
 
 @ NovaSTEM · Le Juste Chiffre n° {n}
@@ -816,7 +753,7 @@ hi NovaSTEM · सही संख्या #{n}
 bn NovaSTEM · সঠিক সংখ্যা #{n}
 ur NovaSTEM · درست عدد نمبر {n}
 zh NovaSTEM · 猜数字 第 {n} 题
-ja NovaSTEM · 数字当て 第 {n} 問
+ja NovaSTEM · 数字当て 第{n}問
 ko NovaSTEM · 숫자 맞히기 #{n}
 id NovaSTEM · Angka yang Tepat #{n}
 vi NovaSTEM · Con số chính xác số {n}
@@ -833,9 +770,9 @@ ru Поделиться результатом
 uk Поділитися результатом
 tr Sonucumu paylaş
 ar شارك نتيجتي
-hi मेरा नतीजा शेयर करें
-bn আমার ফল শেয়ার করুন
-ur میرا نتیجہ شیئر کریں
+hi अपना नतीजा शेयर करें
+bn নিজের ফল শেয়ার করুন
+ur اپنا نتیجہ شیئر کریں
 zh 分享我的成绩
 ja 結果をシェア
 ko 내 결과 공유
@@ -846,12 +783,12 @@ vi Chia sẻ kết quả
 en No challenge today. Come back tomorrow!
 es Hoy no hay reto. ¡Vuelve mañana!
 pt Sem desafio hoje. Volte amanhã!
-de Heute keine Aufgabe. Komm morgen wieder!
+de Heute gibt es keine Aufgabe. Komm morgen wieder!
 it Nessuna sfida oggi. Torna domani!
 nl Vandaag geen uitdaging. Kom morgen terug!
-pl Dziś brak wyzwania. Wróć jutro!
-ru Сегодня заданий нет. Возвращайтесь завтра!
-uk Сьогодні завдань немає. Повертайтеся завтра!
+pl Dziś nie ma wyzwania. Wróć jutro!
+ru Сегодня заданий нет. Возвращайся завтра!
+uk Сьогодні завдань немає. Повертайся завтра!
 tr Bugün görev yok. Yarın tekrar gel!
 ar لا يوجد تحدٍّ اليوم. عُد غدًا!
 hi आज कोई चुनौती नहीं। कल फिर आइए!
@@ -902,12 +839,12 @@ ur آپ
 zh 你
 ja あなた
 ko 나
-id Kamu
+id Anda
 vi Bạn
 
 @ Valider
-en Submit
-es Validar
+en Confirm
+es Confirmar
 pt Confirmar
 de Bestätigen
 it Conferma
@@ -933,9 +870,9 @@ pt Sua estimativa
 de Deine Schätzung
 it La tua stima
 nl Jouw schatting
-pl Twoja ocena
-ru Твоя оценка
-uk Твоя оцінка
+pl Twoja propozycja
+ru Твой вариант
+uk Твій варіант
 tr Tahminin
 ar تقديرك
 hi आपका अनुमान
@@ -944,21 +881,21 @@ ur آپ کا اندازہ
 zh 你的估计
 ja あなたの予想
 ko 내 추정값
-id Tebakanmu
+id Tebakan Anda
 vi Ước lượng của bạn
 
 @ points
-en points
-es puntos
-pt pontos
-de Punkte
-it punti
-nl punten
+en point || points
+es punto || puntos
+pt ponto || pontos
+de Punkt || Punkte
+it punto || punti
+nl punt || punten
 pl pkt
-ru очков
-uk балів
+ru очко || очка || очков
+uk бал || бали || балів
 tr puan
-ar نقطة
+ar نقطة || نقطتان || نقاط || نقطة
 hi अंक
 bn পয়েন্ট
 ur پوائنٹس
@@ -968,33 +905,12 @@ ko 점
 id poin
 vi điểm
 
-@ {n} av. J.-C.
-en {n} BC
-es {n} a. C.
-pt {n} a.C.
-de {n} v. Chr.
-it {n} a.C.
-nl {n} v.Chr.
-pl {n} p.n.e.
-ru {n} до н. э.
-uk {n} до н. е.
-tr MÖ {n}
-ar {n} ق.م
-hi {n} ई.पू.
-bn খ্রিস্টপূর্ব {n}
-ur {n} قبل مسیح
-zh 公元前{n}年
-ja 紀元前{n}年
-ko 기원전 {n}년
-id {n} SM
-vi {n} TCN
-
 @ Un peu moins
 en A little less
 es Un poco menos
 pt Um pouco menos
 de Etwas weniger
-it Un po' meno
+it Un po’ meno
 nl Iets minder
 pl Trochę mniej
 ru Чуть меньше
@@ -1015,7 +931,7 @@ en A little more
 es Un poco más
 pt Um pouco mais
 de Etwas mehr
-it Un po' di più
+it Un po’ di più
 nl Iets meer
 pl Trochę więcej
 ru Чуть больше
@@ -1031,77 +947,56 @@ ko 조금 늘리기
 id Sedikit lebih besar
 vi Thêm một chút
 
-@ Fais glisser la réglette : elle accélère vers les bouts pour viser bien plus petit ou bien plus grand.
-en Slide the ruler: it speeds up towards the ends so you can aim much smaller or much bigger.
-es Desliza la regla: acelera hacia los extremos para apuntar mucho más pequeño o mucho más grande.
-pt Desliza a régua: acelera nas pontas para apontar muito mais pequeno ou muito maior.
-de Schiebe den Regler: Zu den Enden hin wird er schneller, so kannst du viel kleiner oder viel größer schätzen.
-it Fai scorrere il cursore: accelera verso le estremità per puntare molto più in basso o molto più in alto.
-nl Schuif de liniaal: naar de uiteinden gaat hij sneller, zodat je veel kleiner of veel groter kunt gokken.
-pl Przesuń suwak: przy końcach przyspiesza, by celować w dużo mniejsze lub dużo większe wartości.
-ru Двигай шкалу: к краям она ускоряется, чтобы можно было назвать гораздо меньшее или большее число.
-uk Рухай шкалу: до країв вона пришвидшується, щоб можна було назвати набагато менше або більше число.
-tr Cetveli kaydır: uçlara doğru hızlanır, böylece çok daha küçük ya da çok daha büyük tahmin edebilirsin.
-ar حرّك المسطرة: تتسارع نحو الطرفين لتختار قيمة أصغر بكثير أو أكبر بكثير.
-hi स्केल खिसकाएँ: किनारों की ओर यह तेज़ हो जाता है, ताकि आप बहुत छोटा या बहुत बड़ा अनुमान लगा सकें।
-bn স্কেলটি সরান: প্রান্তের দিকে এটি দ্রুত চলে, যাতে অনেক ছোট বা অনেক বড় মান বেছে নিতে পারেন।
-ur پیمانہ کھسکائیں: کناروں کی طرف یہ تیز ہو جاتا ہے تاکہ آپ بہت چھوٹا یا بہت بڑا اندازہ لگا سکیں۔
-zh 拖动标尺：越靠近两端移动越快，可以猜得小很多或大很多。
-ja スライダーを動かしてください。端に近づくほど速く動き、ずっと小さい値や大きい値も選べます。
-ko 눈금자를 움직이세요. 양 끝으로 갈수록 빨라져 훨씬 작거나 훨씬 큰 값도 고를 수 있어요.
-id Geser penggaris: makin ke ujung makin cepat, jadi Anda bisa menebak jauh lebih kecil atau jauh lebih besar.
-vi Kéo thước: càng ra hai đầu càng nhanh, để bạn có thể đoán nhỏ hơn hoặc lớn hơn rất nhiều.
-
 @ {n} ans trop tard
-en {n} years too late
-es {n} años demasiado tarde
-pt {n} anos tarde demais
-de {n} Jahre zu spät
-it {n} anni troppo tardi
+en {n} year too late || {n} years too late
+es {n} año demasiado tarde || {n} años demasiado tarde
+pt {n} ano tarde demais || {n} anos tarde demais
+de {n} Jahr zu spät || {n} Jahre zu spät
+it {n} anno troppo tardi || {n} anni troppo tardi
 nl {n} jaar te laat
-pl {n} lat za późno
-ru на {n} лет позже
-uk на {n} років пізніше
+pl {n} rok za późno || {n} lata za późno || {n} lat za późno
+ru на {n} год позже || на {n} года позже || на {n} лет позже
+uk на {n} рік пізніше || на {n} роки пізніше || на {n} років пізніше
 tr {n} yıl geç
-ar متأخر {n} سنة
-hi {n} साल देर से
-bn {n} বছর দেরিতে
-ur {n} سال بعد
+ar بعد التاريخ بسنة || بعد التاريخ بسنتين || بعد التاريخ بـ {n} سنوات || بعد التاريخ بـ {n} سنة
+hi {n} साल ज़्यादा
+bn {n} বছর বেশি
+ur {n} سال زیادہ
 zh 晚了 {n} 年
-ja {n} 年遅い
+ja {n}年遅い
 ko {n}년 늦음
 id {n} tahun terlambat
 vi Muộn {n} năm
 
 @ {n} ans trop tôt
-en {n} years too early
-es {n} años demasiado pronto
-pt {n} anos cedo demais
-de {n} Jahre zu früh
-it {n} anni troppo presto
+en {n} year too early || {n} years too early
+es {n} año demasiado pronto || {n} años demasiado pronto
+pt {n} ano cedo demais || {n} anos cedo demais
+de {n} Jahr zu früh || {n} Jahre zu früh
+it {n} anno troppo presto || {n} anni troppo presto
 nl {n} jaar te vroeg
-pl {n} lat za wcześnie
-ru на {n} лет раньше
-uk на {n} років раніше
+pl {n} rok za wcześnie || {n} lata za wcześnie || {n} lat za wcześnie
+ru на {n} год раньше || на {n} года раньше || на {n} лет раньше
+uk на {n} рік раніше || на {n} роки раніше || на {n} років раніше
 tr {n} yıl erken
-ar مبكر {n} سنة
-hi {n} साल पहले
-bn {n} বছর আগে
-ur {n} سال پہلے
+ar قبل التاريخ بسنة || قبل التاريخ بسنتين || قبل التاريخ بـ {n} سنوات || قبل التاريخ بـ {n} سنة
+hi {n} साल कम
+bn {n} বছর কম
+ur {n} سال کم
 zh 早了 {n} 年
-ja {n} 年早い
+ja {n}年早い
 ko {n}년 이름
 id {n} tahun terlalu awal
 vi Sớm {n} năm
 
 @ {x} au-dessus
 en {x} too high
-es {x} por encima
-pt {x} acima
+es {x} de más
+pt {x} a mais
 de {x} zu hoch
-it {x} sopra
+it {x} in più
 nl {x} te hoog
-pl {x} za wysoko
+pl o {x} za dużo
 ru на {x} выше
 uk на {x} вище
 tr {x} fazla
@@ -1110,19 +1005,19 @@ hi {x} ज़्यादा
 bn {x} বেশি
 ur {x} زیادہ
 zh 高了 {x}
-ja {x} 高い
+ja {x}高い
 ko {x} 높음
 id {x} terlalu tinggi
 vi Cao hơn {x}
 
 @ {x} en dessous
 en {x} too low
-es {x} por debajo
-pt {x} abaixo
+es {x} de menos
+pt {x} a menos
 de {x} zu niedrig
-it {x} sotto
+it {x} in meno
 nl {x} te laag
-pl {x} za nisko
+pl o {x} za mało
 ru на {x} ниже
 uk на {x} нижче
 tr {x} eksik
@@ -1131,7 +1026,7 @@ hi {x} कम
 bn {x} কম
 ur {x} کم
 zh 低了 {x}
-ja {x} 低い
+ja {x}低い
 ko {x} 낮음
 id {x} terlalu rendah
 vi Thấp hơn {x}
