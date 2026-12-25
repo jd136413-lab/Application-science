@@ -5,7 +5,7 @@ test -s "$1" || { echo "rien à déposer"; exit 0; }
 cp "$1" /tmp/fichier
 git config user.name "github-actions[bot]"
 git config user.email "github-actions[bot]@users.noreply.github.com"
-rm -rf /tmp/depot
+rm -rf /tmp/depot; git worktree prune
 for i in 1 2 3 4 5 6 7 8 9 10; do
   if git fetch -q origin "$3"; then
     git worktree add -q -f --detach /tmp/depot FETCH_HEAD

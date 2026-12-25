@@ -872,8 +872,8 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
         ..._textes(),
         PositionedDirectional(start: 4, top: 0, child: IconButton(tooltip: tr('Fermer'), icon: const Icon(Icons.close_rounded, color: Colors.white), onPressed: widget.onFermer)),
         if (!_bilanFini)
-          Positioned(
-            left: 48,
+          PositionedDirectional(
+            start: 48,
             top: 0,
             child: ValueListenableBuilder(
               valueListenable: Sons.instance.actif,
@@ -1362,7 +1362,7 @@ class _Scene extends CustomPainter {
   void _mosaique(Canvas canvas, {double depart = 0}) {
     final t = e._taillePochette;
     e._avalanche!.peindre(canvas, depart > 0 ? e._avalanche!.fin : e._age, e._centrePochette + Offset(0, t.height * (ligneDechirure - .5)), e._decor!.dos,
-        Offset(e._ecran.width - 46, 27), (c, r, k, a) => _lueur(c, r, k, a), e._vols.poussiere,
+        Offset(const {'ar', 'ur'}.contains(etat.langue) ? 46 : e._ecran.width - 46, 27), (c, r, k, a) => _lueur(c, r, k, a), e._vols.poussiere,
         depart: depart);
   }
 

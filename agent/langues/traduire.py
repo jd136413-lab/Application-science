@@ -11,7 +11,7 @@ app/lib/traductions_pretes.dart). On part de l'anglais écrit par l'agent, avec 
 traduction douteuse (nombre changé, texte coupé, mauvaise écriture) est refaite, puis laissée de côté : l'appli la traduit alors
 elle-même sur le téléphone.
 """
-import glob
+import concurrent.futures
 import hashlib
 import json
 import os
@@ -22,7 +22,7 @@ import time
 import urllib.request
 
 LANGUES = {  # nom, consigne propre à la langue, écriture attendue
-    "es": ("Spanish", "Neutral Spanish understood in Spain and Latin America; address the reader as tú.", ""),
+    "es": ("Spanish", "Neutral Spanish understood in Spain and Latin America; address the reader as tú. Numbers like 12.400 and 1,3.", ""),
     "pt": ("Brazilian Portuguese", "Address the reader as você.", ""),
     "de": ("German", "Address the reader as du.", ""),
     "it": ("Italian", "Address the reader as tu.", ""),
@@ -32,9 +32,9 @@ LANGUES = {  # nom, consigne propre à la langue, écriture attendue
     "uk": ("Ukrainian", "Address the reader as ти. Never use Russian words.", r"[а-яіїєґ]"),
     "tr": ("Turkish", "Address the reader as sen.", ""),
     "ar": ("Modern Standard Arabic", "Always write digits as 0-9.", r"[\u0600-\u06ff]"),
-    "hi": ("Hindi", "Use everyday Hindi in Devanagari, address the reader as आप, always write digits as 0-9.", r"[\u0900-\u097f]"),
-    "bn": ("Bengali", "Address the reader as আপনি, always write digits as 0-9.", r"[\u0980-\u09ff]"),
-    "ur": ("Urdu", "Use the Urdu script, address the reader as آپ, always write digits as 0-9.", r"[\u0600-\u06ff]"),
+    "hi": ("Hindi", "Use everyday Hindi in Devanagari, address the reader as आप, always write digits as 0-9. Mice and rats are both चूहे.", r"[\u0900-\u097f]"),
+    "bn": ("Bengali", "Address the reader as আপনি, always write digits as 0-9. Mice and rats are both ইঁদুর. Write the title of a journal or a university in Bengali letters.", r"[\u0980-\u09ff]"),
+    "ur": ("Urdu", "Use the Urdu script, address the reader as آپ, always write digits as 0-9. Mice and rats are both چوہے.", r"[\u0600-\u06ff]"),
     "zh": ("Simplified Chinese", "Use full-width Chinese punctuation.", r"[\u4e00-\u9fff]"),
     "ja": ("Japanese", "Use the polite です・ます style, but short noun phrases for titles and key figures.", r"[\u3040-\u30ff\u4e00-\u9fff]"),
     "ko": ("Korean", "Use the polite 해요 style, but short noun phrases for titles and key figures.", r"[\uac00-\ud7af]"),
@@ -143,6 +143,7 @@ def a_faire(sorte, faits):
 # ------------------------------------------------------------------ le modèle
 
 PORT = 8099
+VOIES = int(os.environ.get("VOIES", "1"))  # lots traduits en même temps
 
 
 def appel(chemin, corps=None, attente=1500):
@@ -151,15 +152,21 @@ def appel(chemin, corps=None, attente=1500):
     return json.load(urllib.request.urlopen(r, timeout=attente))
 
 
+def pret():
+    try:
+        return appel("/health", attente=5).get("status") == "ok"
+    except Exception:
+        return False
+
+
 def demarrer(modele, llama):
-    subprocess.Popen([llama, "-m", modele, "-t", str(os.cpu_count() or 4), "-c", "8192", "-np", "1", "--port", str(PORT), "--jinja", "--reasoning-budget", "0"],
-                     stdout=open("srv.log", "w"), stderr=subprocess.STDOUT)
+    if pret():  # déjà lancé pour la langue d'avant
+        return
+    subprocess.Popen([llama, "-m", modele, "-t", str(os.cpu_count() or 4), "-c", str(6144 * VOIES), "-np", str(VOIES), "--port", str(PORT), "--jinja", "--reasoning-budget", "0"],
+                     stdout=open("srv.log", "w"), stderr=subprocess.STDOUT, start_new_session=True)
     for _ in range(600):
-        try:
-            if appel("/health", attente=5).get("status") == "ok":
-                return
-        except Exception:
-            pass
+        if pret():
+            return
         time.sleep(1)
     raise SystemExit("le modèle ne démarre pas")
 
@@ -221,14 +228,25 @@ def douteux(fr, en, t, code):
             return f"longueur ({r:.2f})"
     grands = {n for n in nombres(en) if len(n) >= 2}  # les petits nombres s'écrivent parfois en lettres
     eux = set(nombres(t))
-    if code not in ("zh", "ja", "ko", "hi", "bn", "ur") and grands - eux - set(nombres(fr)):
+    if code in ("zh", "ja", "ko", "hi", "bn", "ur"):
+        # 万, लाख… changent l'écriture des grands nombres : on ne garde que ceux qui doivent rester tels quels (jours, années, %)
+        grands = set(re.findall(r"(?<![\d.,])\d{2,4}(?![\d]|[.,]\d|[ -](?:thousand|million|billion|trillion))", en))
+    if grands - eux:
         return f"nombres {sorted(grands - eux)}"
-    # 万, लाख… changent les grands nombres : seules les années et les dates doivent rester
-    if {n for n in grands if len(n) == 4 and n[:2] in ("18", "19", "20")} - eux:
-        return "année absente"
     if re.search(r"(.{12,}?)\1{2,}", t):
         return "répétition"
     return None
+
+
+def separateurs(fr, en, t, code):
+    """« 384,400 » et « 1.3 » laissés à l'anglaise : écrits à la manière de la langue (l'appli fait pareil partout)."""
+    milliers = {"es": ".", "pt": ".", "de": ".", "it": ".", "nl": ".", "tr": ".", "id": ".", "vi": ".", "pl": "\u00a0", "ru": "\u00a0", "uk": "\u00a0"}.get(code)
+    if milliers is None:
+        return t
+    for n in sorted(set(re.findall(r"(?<![\w.,-])\d{1,3}(?:,\d{3})+(?:\.\d+)?(?![\d.,]*\d)|(?<![\w.,-])\d+\.\d+(?![\d.,]*\d)", en)), key=len, reverse=True):
+        if "," in n or n not in fr:  # « 5.6 » écrit pareil en français : une version, pas un nombre
+            t = re.sub(rf"(?<![\d.,]){re.escape(n)}(?![\d]|[.,]\d)", n.replace(".", "#").replace(",", milliers).replace("#", ","), t)
+    return t
 
 
 def main():
@@ -251,6 +269,7 @@ def main():
     def garder(paires, traductions):
         reste = []
         for (fr, en), t in zip(paires, traductions or [""] * len(paires)):
+            t = separateurs(fr, en, t, code)
             p = douteux(fr, en, t, code)
             if p:
                 reste.append((fr, en, p, t))
@@ -258,21 +277,27 @@ def main():
                 faits[cle_texte(fr)] = t
         return reste
 
-    for i, lot in enumerate(lots):
+    def un_lot(lot):
         if time.time() > fin:
-            break
+            return None
         try:
             reste = garder(lot, traduire(lot, code))
             if reste:
                 reste = garder([(f, e) for f, e, _, _ in reste], traduire([(f, e) for f, e, _, _ in reste], code, 0.4))
+            return lot, reste
         except Exception as e:  # une réponse perdue ne fait pas perdre le reste
             print("souci :", repr(e)[:200], flush=True)
-            continue
-        neufs += len(lot) - len(reste)
-        refus += reste
-        json.dump({"textes": faits}, open(chemin, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-        if i % 10 == 0:
-            print(f"lot {i + 1}/{len(lots)}, {neufs} textes, {round(time.time() - debut)} s", flush=True)
+            return None
+
+    with concurrent.futures.ThreadPoolExecutor(VOIES) as voies:
+        for i, r in enumerate(voies.map(un_lot, lots)):
+            if r is None:
+                continue
+            neufs += len(r[0]) - len(r[1])
+            refus += r[1]
+            json.dump({"textes": dict(faits)}, open(chemin, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+            if i % 10 == 0:
+                print(f"lot {i + 1}/{len(lots)}, {neufs} textes, {round(time.time() - debut)} s", flush=True)
     print(f"{code} : {neufs} textes de plus, {len(refus)} laissés au téléphone")
     for fr, en, p, t in refus[:25]:
         print("  -", p, "|", en[:80], "→", t[:80])
