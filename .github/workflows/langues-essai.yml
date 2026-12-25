@@ -8,47 +8,65 @@ permissions:
   contents: write
 jobs:
   essai:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { nom: 4b-q4, cherche: "translategemma-4b", quant: "Q4_K_M", voies: 4, langues: "es,uk,ar,hi,ur,ja,vi,tr" }
-          - { nom: 4b-q8, cherche: "translategemma-4b", quant: "Q8_0", voies: 4, langues: "es,uk,ar,hi,ur,ja" }
-          - { nom: 12b-q4, cherche: "translategemma-12b", quant: "Q4_K_M", voies: 4, langues: "es,uk,ar,hi,ur,ja" }
+          - { nom: g26-arm, os: ubuntu-24.04-arm, cherche: "gemma-4-26B-A4B-it", quant: "(UD-)?Q3_K_M|UD-IQ3_S|Q3_K_S", langues: "hi,ur,tr,bn,vi,ko,es,ar" }
+          - { nom: g26-x64, os: ubuntu-latest, cherche: "gemma-4-26B-A4B-it", quant: "UD-Q4_K_S|Q4_K_S|UD-IQ4", langues: "hi,ur,tr,bn,ko" }
+          - { nom: g12-arm, os: ubuntu-24.04-arm, cherche: "gemma-4-12b-it", quant: "Q4_K_M", langues: "hi,ur,tr,bn,ko" }
+          - { nom: madlad3, os: ubuntu-latest, cherche: "madlad400 3b", quant: "", langues: "hi,ur,tr,bn,vi,ko,es,ar,ru,ja,zh" }
+          - { nom: madlad10, os: ubuntu-latest, cherche: "madlad400 10b", quant: "", langues: "hi,ur,tr,bn,ko" }
     steps:
       - uses: actions/checkout@v5
-      - name: Moteur et modèle
+      - name: Moteur
+        if: ${{ !startsWith(matrix.nom, 'madlad') }}
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           gh api "repos/ggml-org/llama.cpp/releases?per_page=60" --jq '.[].assets[].browser_download_url' > /tmp/a.txt
-          url=$(grep -E 'ubuntu.*x64' /tmp/a.txt | grep -viE 'vulkan|sycl|rocm|cuda|openvino|hip|kleidi' | head -1 || true)
+          arch=$([ "$(uname -m)" = aarch64 ] && echo arm64 || echo x64)
+          url=$(grep -E "ubuntu.*$arch" /tmp/a.txt | grep -viE 'vulkan|sycl|rocm|cuda|openvino|hip|kleidi' | head -1 || true)
           test -n "$url" || { tail -20 /tmp/a.txt; exit 1; }
           echo "$url"; curl -sL -o l.bin "$url"; mkdir -p l; (tar xf l.bin -C l || unzip -q l.bin -d l)
-          mkdir -p llama; cp -a $(dirname $(find l -name llama-server | head -1))/. llama/
+          mkdir -p llama; cp -a $(dirname $(find l -name llama-server | head -1))/. llama/; rm -rf l l.bin
+      - name: Modèle
+        run: |
+          free -g; df -h .
           python3 - <<'PY'
-          import json, urllib.request, re
+          import json, urllib.request, urllib.parse, re, subprocess, sys
           g = lambda u: json.load(urllib.request.urlopen(u, timeout=60))
+          ct2 = "${{ matrix.nom }}".startswith("madlad")
           choix = None
-          for m in g("https://huggingface.co/api/models?search=${{ matrix.cherche }}&limit=100&sort=downloads"):
-              if "gguf" not in m["id"].lower() or m.get("gated"): continue
-              d = g(f"https://huggingface.co/api/models/{m['id']}")
+          l = g("https://huggingface.co/api/models?search=" + urllib.parse.quote("""${{ matrix.cherche }}""") + "&limit=100&sort=downloads")
+          for m in l:
+              i = m["id"].lower()
+              if m.get("gated") or (not ct2 and "gguf" not in i) or (ct2 and "ct2" not in i): continue
+              if re.search("uncensor|ablit|heretic|distill|claude|opus|finetune", i): continue
+              d = g(f"https://huggingface.co/api/models/{m['id']}?blobs=true")
               if d.get("gated"): continue
+              if ct2:
+                  choix = (m["id"], None, d["sha"]); break
               for s in d["siblings"]:
                   n = s["rfilename"]
-                  if n.endswith(".gguf") and re.search(r"${{ matrix.quant }}", n, re.I) and "mmproj" not in n and "of-0" not in n:
-                      choix = (m["id"], n, d["sha"]); break
+                  if n.endswith(".gguf") and re.search(r"${{ matrix.quant }}", n) and "mmproj" not in n and "of-0" not in n and s.get("size", 0) < 15.2e9:
+                      choix = (m["id"], n, d["sha"], s.get("size")); break
               if choix: break
-          print(choix)
-          open("url.txt", "w").write(f"https://huggingface.co/{choix[0]}/resolve/{choix[2]}/{choix[1]}")
+          print(choix, [m["id"] for m in l][:40])
+          open("url.txt", "w").write(str(choix))
+          if ct2:
+              subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "ctranslate2", "sentencepiece", "huggingface_hub"])
+              subprocess.check_call([sys.executable, "-c", f"import huggingface_hub as h;h.snapshot_download({choix[0]!r},revision={choix[2]!r},local_dir='m')"])
+          else:
+              subprocess.check_call(["curl", "-sfL", "-o", "m", f"https://huggingface.co/{choix[0]}/resolve/{choix[2]}/{choix[1]}"])
           PY
-          curl -sL -o m.gguf "$(cat url.txt)"; ls -la m.gguf
+          ls -laR m | head -20
       - name: Traduire
         env: { SUPABASE_URL: "${{ secrets.SUPABASE_URL }}", SUPABASE_CLE: "${{ secrets.SUPABASE_PUBLISHABLE_KEY }}" }
         run: |
-          timeout 2700 python3 agent/langues/essai.py m.gguf r-${{ matrix.nom }}.json ${{ matrix.voies }} ${{ matrix.langues }} || tail -30 srv.log
-          cat url.txt > r-${{ matrix.nom }}.txt; echo >> r-${{ matrix.nom }}.txt; tail -5 srv.log >> r-${{ matrix.nom }}.txt
+          timeout 2400 python3 agent/langues/essai.py m r-${{ matrix.nom }}.json ${{ matrix.langues }} 2>&1 | tail -20 > sortie.txt || true
+          { cat url.txt; echo; cat sortie.txt; tail -5 srv.log; } > r-${{ matrix.nom }}.txt || true; cat r-${{ matrix.nom }}.txt
       - name: Déposer
         run: |
           mkdir /tmp/d && cp r-* /tmp/d/
