@@ -52,6 +52,8 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
   premier coup, agent corrigé 8,6 ; https://claude.ai/artifact/XyvvmSBxw6ud6sR2gmaKcG). La chaîne publie matin et soir, avec un choix de sujets
   plus strict (filtre « vraie avancée », étoiles sévères). Agent payant et suivi qualité en pause. À faire avec lui : mesurer l'abonnement
   le 03/01/2027 (fin des limites doublées), puis décider le 08/01 de garder ou de retirer l'agent. Retour en arrière : fin de `qualite/CHAINE.md`.
+- 25/12, 23h : le suivi qualité peut **remettre une carte « À venir » retirée à tort** (oui de Maxime, gratuit ; mode d'emploi :
+  `qualite/PROTOCOLE.md`). La carte sur la loi française des réseaux sociaux est remise.
 - 24/12, 21h : la **chaîne « Sonnet + Opus » fait maintenant tout ce que fait l'agent** (demande de Maxime) : titres, vidéos, images vérifiées,
   onglet « À venir » (cartes, lancements, résumés, doublons, « C'est arrivé »), traductions, contrôle du dimanche, texte de la vidéo du samedi,
   propositions des lecteurs. Les programmes de l'agent tournent tels quels et posent leurs questions à la session Claude au lieu de l'API

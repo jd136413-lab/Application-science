@@ -67,6 +67,11 @@ vérifiées. Pas de plafond sur le nombre de corrections de texte (le plafond de
 - 02/12 : cartes À venir à source trop pauvre (moins de 250 caractères de vraie description) : pas de résumé à blocs,
   nouvel essai tous les 3 jours. Un résumé déjà trop mince peut être retiré : entrée `{"table": "upcoming_events",
   "vider_blocs": "<id>", "fait": false}` dans `corrections_texte.json`.
+- 25/12 : carte À venir **retirée à tort** : la remettre soi-même, sans redemander. Entrée `{"table": "upcoming_events",
+  "remettre": "<id>", "raison": "…", "fait": false}` dans `corrections_texte.json` (même workflow gratuit). La carte est
+  reprise dans la sauvegarde la plus récente qui la contient (repo privé, `sauvegardes/`) et son adresse sort des refus. À
+  chaque passage : lire les lignes « 🧹 À venir » du journal et vérifier que chaque retrait était justifié. Dans le doute, ne pas
+  remettre (Maxime ne veut aucun doublon). Les textes à jour se corrigent dans le même envoi, après cette entrée.
 - 27/11 : la diversité des domaines prime : NE PAS laisser un 2★ dépasser le plafond de sa famille (sujet clos).
 - 27/11 et 06/12 : corrections de TEXTE autorisées en autonomie (fiches et cartes déjà publiées, erreur de fond ou
   de formulation) : méthode au point 1 ter. Les noter dans corrections.md.

@@ -46,7 +46,7 @@ Commits de Claude : messages clairs en français ; `[skip ci]` sur tout ce qui n
 | `site.yml` « Publier le site » | push touchant `site/**`, `app/web_extra/**`, `app/web_site/**` ou le code de l'appli (la page « Jouer » est l'appli compilée pour le web) ; relancé par les robots des cartes | gratuit |
 | `images-cartes.yml` « Images des cartes » | branche `images/…` poussée (avec « essai » dans le nom : rien n'est publié) : images, molécules, ciel, infos Wikidata, puis publie `cartes-tout.tar` dans la Release « cartes » et relance le site ; les morceaux séparés partent lentement (limite GitHub de 1 000 demandes par heure) | gratuit |
 | `cartes.yml` « Fabriquer les cartes » | branche `cartes/…` : refait TOUT le million (efface les images ajoutées, à relancer ensuite) | gratuit |
-| `corriger-cartes.yml` | push de `qualite/corrections_texte.json` ou `qualite/fusions.json` : applique les corrections de texte et les fusions de doublons dans la base (aucun appel à Claude) | gratuit |
+| `corriger-cartes.yml` | push de `qualite/corrections_texte.json` ou `qualite/fusions.json` : applique les corrections de texte et les fusions de doublons dans la base, remet les cartes À venir retirées à tort (aucun appel à Claude) | gratuit |
 | `verifier.yml` « Vérifier le code » | push sur une branche `verif/**` | gratuit |
 | `propositions-notif.yml` | toutes les heures : prévient le téléphone administrateur d'une proposition de lecteur | gratuit |
 | `sauvegarde.yml` | dimanche 3 h 17 : sauvegarde de la base vers le repo privé | gratuit |

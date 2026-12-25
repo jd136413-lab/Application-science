@@ -512,3 +512,4 @@ refusé à la tâche ce soir (voir propositions).
 | Étude de l'année vieille de plusieurs mois (24/12 soir) | — | 2e passage : 1 cas non vu (souris : aucune date d'étude dans le texte lu) (−) |
 | Fiche qui parle de « la source » ; nombre de pays de l'équipe (24/12 matin) | — | 3e passage : 0 cas pour les deux (+) |
 | Commentaire de lecteur ; phrase « Ni durée de vie… » (23/12 soir) | — | 4e passage : 0 cas pour les deux (+, mesure terminée) |
+| Carte française sur les réseaux sociaux absente depuis son retrait à tort | `corriger_cartes.py` (`remettre_cartes`, oui de Maxime le 25/12) : carte reprise dans la sauvegarde du 24/12, refus effacé, date d'examen ajoutée. Aucune ligne de consigne. | appliqué (carte revue dans la base à 23h03, à côté de celle du Royaume-Uni) |
