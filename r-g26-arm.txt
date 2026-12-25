@@ -1,0 +1,6 @@
+('unsloth/gemma-4-26B-A4B-it-GGUF', 'gemma-4-26B-A4B-it-UD-IQ3_S.gguf', 'c099eb48e663fd284577b04978a94ffccb261841', 11289671136)
+14.55.830.165 I slot print_timing: id  0 | task 4396 |       total time =   26533.05 ms /   327 tokens
+14.55.830.167 I slot print_timing: id  0 | task 4396 |    graphs reused =       4422
+14.55.830.167 I slot print_timing: id  0 | task 4396 |   graph reallocs =          0    /     0        (same size) / (changed size)
+14.55.830.209 I slot      release: id  0 | task 4396 | stop processing: n_tokens = 327, truncated = 0
+14.55.868.572 I srv    operator(): operator(): cleaning up before exit...
