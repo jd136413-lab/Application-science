@@ -22,7 +22,7 @@ jobs:
       - name: Moteur et modèle
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          url=$(gh api repos/ggml-org/llama.cpp/releases/latest --jq '.assets[].browser_download_url' | grep -E 'bin-ubuntu-x64\.(tar\.gz|zip)$' | head -1)
+          url=$(gh api repos/ggml-org/llama.cpp/releases/latest --jq '.assets[].browser_download_url' | tee /tmp/a.txt | grep -E 'ubuntu.*x64' | grep -viE 'vulkan|sycl|rocm|cuda|openvino|hip|kleidi' | head -1); cat /tmp/a.txt
           echo "$url"; curl -sL -o l.bin "$url"; mkdir -p l; (tar xf l.bin -C l || unzip -q l.bin -d l)
           mkdir -p llama; cp -a $(dirname $(find l -name llama-server | head -1))/. llama/
           python3 - <<'PY'

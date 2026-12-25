@@ -52,3 +52,4 @@ for code in (sys.argv[4].split(",")):
     res[code + "_vitesse"] = [round(s), sum(b for _, b in l), round(sum(b for _, b in l) / s, 1)]
     json.dump(res, open(sortie, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 srv.kill()
+# relance
