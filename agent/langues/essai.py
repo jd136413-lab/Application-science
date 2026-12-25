@@ -53,3 +53,4 @@ for code in (sys.argv[4].split(",")):
     json.dump(res, open(sortie, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 srv.kill()
 # relance
+# relance 2
