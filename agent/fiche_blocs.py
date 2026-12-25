@@ -185,7 +185,10 @@ def chiffres_clairs(lignes, al=None) -> list:
 # (« à vérifier avant publication »), et des « limites » qui n'en étaient pas (un avantage annoncé,
 # une étape déjà passée). Les unités anglo-saxonnes restaient non converties (« 180 miles par heure »).
 NOTE_REDACTEUR = re.compile(
-    r"(?:à|a) v[ée]rifier|avant (?:la )?publication|doit (?:encore )?être v[ée]rifi|contredi[st]|"
+    # 25/12 soir (suivi qualité) : « le même mécanisme doit encore être vérifié chez l'humain » est une vraie limite
+    # (bactéries intestinales : la seule limite de la fiche avait été retirée)
+    r"(?:(?:à|a) v[ée]rifier|doit (?:encore )?être v[ée]rifi\w*)\b(?! (?:chez|sur (?:des|l['’]|un|d['’])|par d['’]autres))|"
+    r"avant (?:la )?publication|contredi[st]|"
     r"(?:la|le|les) (?:source|statut)s? (?:de la source )?(?:indique|annonce|signale)n?t? d[ée]j[àa]|"
     r"statut de la source|ne correspond pas à un [ée]v[ée]nement|incoh[ée]ren", re.I)
 FAUSSE_LIMITE = re.compile(

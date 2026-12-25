@@ -1004,6 +1004,16 @@ def _ecrire_empreinte(e: str) -> None:
         pass
 
 
+PAYS = re.compile(r"\b(France|Royaume-Uni|États-Unis|Allemagne|Espagne|Italie|Suisse|Belgique|Suède|Norvège|Turquie|Chine|"
+                  r"Japon|Inde|Corée du Sud|Australie|Nouvelle-Zélande|Canada|Brésil|Union européenne)\b")
+
+
+def pays_differents(lieux: list[str]) -> bool:
+    """Vrai si chaque lieu nomme un pays et qu'aucun pays n'est commun à deux cartes. Dans le doute (pays absent) : faux."""
+    noms = [set(PAYS.findall(l)) for l in lieux]
+    return all(noms) and all(not (a & b) for i, a in enumerate(noms) for b in noms[i + 1:])
+
+
 def verifier_doublons(db, client, futurs: list[dict], log) -> float:
     """Relit tout l'onglet, retire doublons et cartes incohérentes. Renvoie le coût ($). Jamais bloquant."""
     cartes = [e for e in futurs if e.get("id") and not e.get("advance_id")]
@@ -1036,6 +1046,11 @@ def verifier_doublons(db, client, futurs: list[dict], log) -> float:
             # différents (fusée allemande et Epsilon S japonaise retirées comme « doublon »).
             if all(str(cartes[n].get("source_url", "")).startswith(LL2) for n in nums) \
                     and len({cartes[n].get("source_url") for n in nums}) == len(nums):
+                continue
+            # 25/12 soir (suivi qualité) : deux pays différents = deux événements (loi française sur les réseaux sociaux
+            # retirée comme « doublon » de l'interdiction britannique)
+            if pays_differents([str(cartes[n].get("lieu") or "") for n in nums]):
+                log(f"  · À venir : faux doublon ignoré, pays différents ({' / '.join(cartes[n].get('title', '')[:40] for n in nums)})")
                 continue
             garder = g.get("garder") if g.get("garder") in nums else nums[0]
             # Une carte du calendrier (choisi à la main) est toujours celle qu'on garde.
