@@ -361,7 +361,7 @@ final evenementsAVenir = EvenementsAVenir();
 
 int idRappel(Evenement e) => idRappelEvenement(e.id);
 
-String _heureTexte(String hhmm) => '${tr('vers')} ${hhmm.replaceFirst(':', ' h ').replaceAll(' h 00', ' h')}';
+String _heureTexte(String hhmm) => '${tr('vers')} ${heureDuTexte(hhmm)}';
 
 /// Quand le téléphone se manifeste lui-même (maquette 72, choix de Maxime) :
 /// - « dans le ciel » : le soir même à 21 h 30 (ou une heure avant l'heure connue, ex. éclipse) ;
@@ -457,7 +457,7 @@ Future<void> basculerRappel(BuildContext context, Evenement e) async {
         ? heureLocale(e.instantExact!)
         : e.heure != null
             ? _heureTexte(e.heure!)
-            : '${tr('vers')} 21 h 30';
+            : '${tr('vers')} ${heureDuTexte('21:30')}';
     afficherMessage(context, '${tr('Rappel prévu')} · ${dateEvenement(e)} $h', icone: Icons.notifications_active_outlined);
   } else {
     afficherMessage(context, tr('On te prévient dès que l’article est publié.'),
@@ -672,10 +672,10 @@ class LigneEvenement extends StatelessWidget {
             const SizedBox(width: 12),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('${iconeEvenement(e)} ${tr(nomsTypes[e.type] ?? 'Événement')} · ${dateEvenement(e)}',
+                surUneLigne(Text('${iconeEvenement(e)} ${tr(nomsTypes[e.type] ?? 'Événement')} · ${dateEvenement(e)}',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: police(policeTexte, taille: 11.5, graisse: FontWeight.w800, couleur: encre)),
+                    style: police(policeTexte, taille: 11.5, graisse: FontWeight.w800, couleur: encre))),
                 const SizedBox(height: 3),
                 TexteArticle(e.titre,
                     nettoyer: titreCourt,
@@ -771,15 +771,15 @@ class CarteCompteARebours extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.all(13),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text('${tr(nomsTypes[e.type] ?? 'Événement')} · ${dateEvenement(e)}'.enMajuscules,
+              surUneLigne(Text('${tr(nomsTypes[e.type] ?? 'Événement')} · ${dateEvenement(e)}'.enMajuscules,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: police(policeTexte, taille: 10.5, graisse: FontWeight.w800, couleur: f.icone.withValues(alpha: 0.9))),
+                  style: police(policeTexte, taille: 10.5, graisse: FontWeight.w800, couleur: f.icone.withValues(alpha: 0.9)))),
               const SizedBox(height: 4),
-              Text(grand,
+              surUneLigne(Text(grand,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: police(policeTitres, taille: 24, graisse: FontWeight.w800, couleur: f.icone, hauteur: 1.05)),
+                  style: police(policeTitres, taille: 24, graisse: FontWeight.w800, couleur: f.icone, hauteur: 1.05))),
               const SizedBox(height: 4),
               Expanded(
                 child: TexteArticle(e.titre,
@@ -890,7 +890,7 @@ List<Widget> ligneCarte(BuildContext context, Evenement e, {bool statutSeulement
   return [
     const SizedBox(height: 3),
     TexteArticle(texte!,
-        maxLines: 1,
+        maxLines: 2,
         style: police(policeTexte, taille: 12, graisse: gras ? FontWeight.w800 : FontWeight.w500, couleur: couleur)),
   ];
 }
@@ -1259,7 +1259,7 @@ class _EcranEvenementState extends State<EcranEvenement> {
         ? ', ${heureLocale(e.instantExact!)} (${tr('heure de chez toi')})'
         : e.heure == null
             ? ''
-            : ', ${tr('vers')} ${e.heure!.replaceFirst(':', ' h ').replaceAll(' h 00', ' h')} (${tr('heure de Paris')})';
+            : ', ${tr('vers')} ${heureDuTexte(e.heure!)} (${tr('heure de Paris')})';
     final dateTexte = e.precision != 'jour' ? dateEvenement(e) : dateEvenement(e, longue: true);
     Widget bloc(String titre, String? texte) => (texte ?? '').isEmpty
         ? const SizedBox.shrink()
@@ -1313,10 +1313,10 @@ class _EcranEvenementState extends State<EcranEvenement> {
                           icon: Icon(Icons.arrow_back_rounded, color: f.icone),
                           onPressed: () => Navigator.of(context).pop()),
                       Expanded(
-                        child: Text('${tr(nomsTypes[e.type] ?? 'Événement')} · ${tr(f.nom)}'.enMajuscules,
+                        child: surUneLigne(Text('${tr(nomsTypes[e.type] ?? 'Événement')} · ${tr(f.nom)}'.enMajuscules,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: police(policeTexte, taille: 12, graisse: FontWeight.w800, couleur: f.icone)),
+                            style: police(policeTexte, taille: 12, graisse: FontWeight.w800, couleur: f.icone)), mini: .62),
                       ),
                     ]),
                     Padding(

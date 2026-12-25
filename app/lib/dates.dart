@@ -7,7 +7,25 @@ import 'etat.dart';
 import 'langues.dart';
 
 /// À appeler après initializeDateFormatting : chiffres 0-9 partout, comme dans le reste de l'appli.
-void reglerDates() => DateFormat.useNativeDigitsByDefaultFor('bn', false);
+void reglerDates() {
+  for (final l in const ['ar', 'bn', 'hi', 'ur']) {
+    DateFormat.useNativeDigitsByDefaultFor(l, false);
+  }
+}
+
+/// « lundi » à « dimanche » en une lettre ou deux : L M M J V S D, 一 二 三…, T2 T3… CN.
+List<String> initialesSemaine() {
+  final n = DateFormat.E(etat.langue).dateSymbols.STANDALONENARROWWEEKDAYS; // dimanche d'abord
+  return [...n.skip(1), n.first];
+}
+
+/// Une heure donnée par une source (« 18:30 »), écrite dans la langue ; en français, « 18 h » quand elle est ronde.
+String heureDuTexte(String hhmm) {
+  final m = RegExp(r'^(\d{1,2}):(\d{2})').firstMatch(hhmm);
+  if (m == null) return hhmm;
+  final t = heureEcrite(DateTime(2026, 1, 1, int.parse(m[1]!), int.parse(m[2]!)));
+  return etat.langue == 'fr' ? t.replaceAll(' h 00', ' h') : t;
+}
 
 String _ecrire(DateFormat f, DateTime d) => f.format(d).replaceAll('\u202F', '\u00A0').replaceAll('ʼ', '’');
 
@@ -53,7 +71,8 @@ String dateIntervalle(DateTime debut, DateTime fin, {bool court = false}) {
 /// « D’ici fin décembre » (avec l'année si ce n'est pas celle en cours).
 String dateAvantFin(DateTime d) {
   final langue = etat.langue;
-  final annee = d.year != DateTime.now().year;
+  // « D'ici fin janvier » se comprend sans l'année quand c'est pour bientôt
+  final annee = d.year != DateTime.now().year && d.difference(DateTime.now()).inDays > 300;
   final asie = const {'zh', 'ja', 'ko', 'vi'}.contains(langue);
   final deAnnee = langue == 'es' || langue == 'pt' ? ' de' : '';
   // « до конца марта » : le mois comme dans « 25 марта » (en russe, en ukrainien et en polonais, il change de fin)

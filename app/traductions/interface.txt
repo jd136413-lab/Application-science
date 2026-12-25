@@ -398,7 +398,7 @@ pl Filtry
 ru Фильтры
 uk Фільтри
 tr Filtreler
-ar عوامل التصفية
+ar التصفية
 hi फ़िल्टर
 bn ফিল্টার
 ur فلٹر
@@ -416,13 +416,13 @@ de Diese Woche ansehen
 it Vedi questa settimana
 nl Bekijk deze week
 pl Zobacz ten tydzień
-ru Смотреть за неделю
-uk Переглянути тиждень
+ru Смотреть эту неделю
+uk Переглянути цей тиждень
 tr Bu haftayı gör
-ar التصفية
+ar عرض هذا الأسبوع
 hi इस सप्ताह देखें
 bn এই সপ্তাহ দেখুন
-ur اس ہفتے کی دیکھیں
+ur اس ہفتے کی خبریں دیکھیں
 zh 查看本周
 ja 今週を見る
 ko 이번 주 보기
@@ -432,18 +432,18 @@ vi Xem tuần này
 @ Qu’est-ce qui te passionne ?
 en What are you passionate about?
 es ¿Qué te apasiona?
-pt O que o apaixona?
+pt Qual é a sua paixão?
 de Wofür begeisterst du dich?
 it Che cosa ti appassiona?
-nl Waar ben je gek op?
+nl Waar word jij enthousiast van?
 pl Co cię pasjonuje?
-ru Смотреть эту неделю
-uk Переглянути цей тиждень
+ru Что тебя увлекает?
+uk Що тебе захоплює?
 tr Neye tutkunsun?
-ar ما الذي يشغفك؟
+ar ما الذي يثير شغفك؟
 hi आपको किसमें रुचि है?
 bn আপনার আগ্রহ কিসে?
-ur اس ہفتے کی خبریں دیکھیں
+ur آپ کو کس چیز کا شوق ہے؟
 zh 你对什么感兴趣？
 ja 興味のある分野は？
 ko 어떤 분야에 관심 있나요?
@@ -453,30 +453,30 @@ vi Bạn đam mê điều gì?
 @ Choisis tes domaines. Tu pourras les changer à tout moment.
 en Pick your topics. You can change them at any time.
 es Elige tus temas. Podrás cambiarlos en cualquier momento.
-pt Qual é a sua paixão?
+pt Escolha seus temas. Você pode mudá-los quando quiser.
 de Wähle deine Themen. Du kannst sie jederzeit ändern.
-it Scegli i tuoi ambiti. Potrai cambiarli in qualsiasi momento.
-nl Waar word jij enthousiast van?
+it Scegli i tuoi argomenti. Potrai cambiarli in qualsiasi momento.
+nl Kies je onderwerpen. Je kunt ze altijd wijzigen.
 pl Wybierz dziedziny. Możesz je zmienić w każdej chwili.
 ru Выбери темы. Их можно изменить в любой момент.
 uk Обери теми. Їх можна змінити будь-коли.
 tr Alanlarını seç. İstediğin zaman değiştirebilirsin.
-ar ما الذي يثير شغفك؟
+ar اختر مجالاتك. يمكنك تغييرها في أي وقت.
 hi अपने विषय चुनें। आप इन्हें कभी भी बदल सकते हैं।
 bn আপনার বিষয়গুলো বেছে নিন। যেকোনো সময় বদলাতে পারবেন।
 ur اپنے موضوعات منتخب کریں۔ آپ انہیں کسی بھی وقت بدل سکتے ہیں۔
-zh 选择你的领域，随时可以更改。
+zh 选择你感兴趣的领域，随时可以更改。
 ja 分野を選んでください。いつでも変更できます。
 ko 관심 분야를 고르세요. 언제든 바꿀 수 있어요.
-id Pilih bidang Anda. Anda bisa mengubahnya kapan saja.
+id Pilih topik Anda. Anda bisa mengubahnya kapan saja.
 vi Chọn lĩnh vực của bạn. Bạn có thể thay đổi bất cứ lúc nào.
 
 @ Actualités
 en News
 es Noticias
-pt Escolha seus temas. Você pode mudá-los quando quiser.
+pt Notícias
 de Neuigkeiten
-it Scegli i tuoi argomenti. Potrai cambiarli in qualsiasi momento.
+it Notizie
 nl Nieuws
 pl Aktualności
 ru Новости
@@ -486,14 +486,14 @@ ar الأخبار
 hi समाचार
 bn খবর
 ur خبریں
-zh 选择你感兴趣的领域，随时可以更改。
+zh 资讯
 ja ニュース
 ko 소식
-id Pilih topik Anda. Anda bisa mengubahnya kapan saja.
+id Berita
 vi Tin tức
 
 @ Favoris
-en Saved
+en Favorites
 es Favoritos
 pt Favoritos
 de Favoriten
@@ -507,14 +507,14 @@ ar المفضلة
 hi पसंदीदा
 bn প্রিয়
 ur پسندیدہ
-zh 资讯
+zh 收藏
 ja お気に入り
 ko 즐겨찾기
 id Favorit
 vi Yêu thích
 
 @ Réglages
-en Favorites
+en Settings
 es Ajustes
 pt Configurações
 de Einstellungen
@@ -535,51 +535,51 @@ id Pengaturan
 vi Cài đặt
 
 @ Les avancées viennent de sources scientifiques et technologiques reconnues. Elles sont sélectionnées et résumées par une intelligence artificielle ; l’article source fait foi.
-en The advances come from recognised scientific and technology sources. They are selected and summarised by artificial intelligence; the source article prevails.
-es Los avances proceden de fuentes científicas y tecnológicas reconocidas. Una inteligencia artificial los selecciona y resume; prevalece el artículo original.
-pt Os avanços vêm de fontes científicas e tecnológicas reconhecidas. São selecionados e resumidos por uma inteligência artificial; prevalece o artigo original.
-de Die Fortschritte stammen aus anerkannten Wissenschafts- und Technikquellen. Sie werden von einer künstlichen Intelligenz ausgewählt und zusammengefasst; maßgeblich ist der Originalartikel.
-it I progressi provengono da fonti scientifiche e tecnologiche riconosciute. Sono selezionati e riassunti da un’intelligenza artificiale; fa fede l’articolo originale.
-nl De doorbraken komen uit erkende wetenschappelijke en technologische bronnen. Ze worden geselecteerd en samengevat door kunstmatige intelligentie; het bronartikel is leidend.
-pl Informacje pochodzą z uznanych źródeł naukowych i technologicznych. Są wybierane i streszczane przez sztuczną inteligencję; decyduje artykuł źródłowy.
-ru Материалы берутся из признанных научных и технологических источников. Их отбирает и пересказывает искусственный интеллект; главным остаётся исходная статья.
-uk Матеріали беруться з визнаних наукових і технологічних джерел. Їх відбирає й підсумовує штучний інтелект; головною є першоджерельна стаття.
-tr Gelişmeler tanınmış bilim ve teknoloji kaynaklarından gelir. Yapay zekâ tarafından seçilir ve özetlenir; esas olan kaynak makaledir.
-ar تأتي التطورات من مصادر علمية وتقنية معروفة. يختارها الذكاء الاصطناعي ويلخصها، والمرجع هو المقال الأصلي.
-hi प्रगति की जानकारी मान्यता प्राप्त वैज्ञानिक और तकनीकी स्रोतों से आती है। इन्हें कृत्रिम बुद्धिमत्ता चुनती और सारांशित करती है; मूल लेख ही मान्य है।
-bn অগ্রগতিগুলো স্বীকৃত বৈজ্ঞানিক ও প্রযুক্তি সূত্র থেকে আসে। কৃত্রিম বুদ্ধিমত্তা এগুলো বাছাই ও সারাংশ করে; মূল নিবন্ধই প্রামাণ্য।
-ur پیش رفت تسلیم شدہ سائنسی اور تکنیکی ذرائع سے آتی ہے۔ انہیں مصنوعی ذہانت منتخب کرتی اور خلاصہ بناتی ہے؛ اصل مضمون ہی مستند ہے۔
-zh 内容来自公认的科学与科技来源，由人工智能筛选并生成摘要，以原文为准。
-ja 掲載する成果は信頼できる科学・技術の情報源から集め、人工知能が選んで要約しています。元の記事が優先されます。
-ko 소식은 공신력 있는 과학·기술 출처에서 가져오며, 인공지능이 선별하고 요약합니다. 원문 기사가 우선합니다.
-id Kemajuan berasal dari sumber sains dan teknologi tepercaya. Dipilih dan diringkas oleh kecerdasan buatan; artikel sumber yang berlaku.
-vi Các tiến bộ được lấy từ những nguồn khoa học và công nghệ uy tín, được trí tuệ nhân tạo chọn lọc và tóm tắt; bài viết gốc là căn cứ.
-
-@ NovaSTEM 1.0 · sans compte, tes choix restent sur ce téléphone
 en The advances come from recognized scientific and technology sources. They are selected and summarized by artificial intelligence; the source article prevails.
-es NovaSTEM 1.0 · sin cuenta, tus preferencias se quedan en este teléfono
+es Los avances proceden de fuentes científicas y tecnológicas reconocidas. Una inteligencia artificial los selecciona y resume; prevalece el artículo original.
 pt Os avanços vêm de fontes científicas e tecnológicas reconhecidas. São selecionados e resumidos por inteligência artificial; prevalece o artigo original.
 de Die Neuigkeiten stammen aus anerkannten Wissenschafts- und Technikquellen. Sie werden von einer künstlichen Intelligenz ausgewählt und zusammengefasst; maßgeblich ist der Originalartikel.
 it Le novità provengono da fonti scientifiche e tecnologiche riconosciute. Sono selezionate e riassunte da un’intelligenza artificiale; fa fede l’articolo originale.
 nl Het nieuws komt uit erkende wetenschappelijke en technologische bronnen. Het wordt geselecteerd en samengevat door kunstmatige intelligentie; het bronartikel is leidend.
 pl Odkrycia pochodzą z uznanych źródeł naukowych i technologicznych. Wybiera je i streszcza sztuczna inteligencja; decyduje artykuł źródłowy.
-ru NovaSTEM 1.0 · без аккаунта, твои настройки хранятся на этом телефоне
-uk NovaSTEM 1.0 · без облікового запису, твої налаштування зберігаються на цьому телефоні
-tr NovaSTEM 1.0 · hesap yok, tercihlerin bu telefonda kalır
+ru Материалы берутся из признанных научных и технологических источников. Их отбирает и пересказывает искусственный интеллект; главным остаётся исходная статья.
+uk Матеріали беруться з визнаних наукових і технологічних джерел. Їх відбирає й підсумовує штучний інтелект; головною є першоджерельна стаття.
+tr Gelişmeler tanınmış bilim ve teknoloji kaynaklarından gelir. Yapay zekâ tarafından seçilir ve özetlenir; esas olan kaynak makaledir.
 ar تأتي الإنجازات من مصادر علمية وتقنية معروفة. يختارها الذكاء الاصطناعي ويلخّصها، والمرجع هو المقال الأصلي.
 hi ये खोजें मान्यता प्राप्त वैज्ञानिक और तकनीकी स्रोतों से आती हैं। इन्हें कृत्रिम बुद्धिमत्ता चुनती है और इनका सारांश बनाती है; मूल लेख ही मान्य है।
 bn আবিষ্কারের খবরগুলো স্বীকৃত বৈজ্ঞানিক ও প্রযুক্তি উৎস থেকে আসে। কৃত্রিম বুদ্ধিমত্তা এগুলো বাছাই করে ও সারাংশ লেখে; মূল নিবন্ধই প্রামাণ্য।
 ur یہ دریافتیں تسلیم شدہ سائنسی اور تکنیکی ماخذوں سے آتی ہیں۔ مصنوعی ذہانت انہیں منتخب کرتی اور ان کا خلاصہ بناتی ہے؛ اصل مضمون ہی مستند ہے۔
 zh 内容来自公认的科学与科技来源，由人工智能筛选并撰写摘要，以原文为准。
 ja ニュースは信頼できる科学・技術の情報源から集め、人工知能が選んで要約しています。元の記事が優先されます。
-ko NovaSTEM 1.0 · 계정 없음, 선택한 설정은 이 휴대폰에만 저장돼요
+ko 소식은 공신력 있는 과학·기술 출처에서 가져오며, 인공지능이 선별하고 요약합니다. 원문 기사가 우선합니다.
 id Penemuan berasal dari sumber sains dan teknologi tepercaya. Semuanya dipilih dan diringkas oleh kecerdasan buatan; artikel sumber yang berlaku.
 vi Tin được lấy từ những nguồn khoa học và công nghệ uy tín, được trí tuệ nhân tạo chọn lọc và tóm tắt; bài viết gốc là căn cứ.
+
+@ NovaSTEM 1.0 · sans compte, tes choix restent sur ce téléphone
+en NovaSTEM 1.0 · no account, your choices stay on this phone
+es NovaSTEM 1.0 · sin cuenta, tus preferencias se quedan en este teléfono
+pt NovaSTEM 1.0 · sem conta, suas escolhas ficam neste celular
+de NovaSTEM 1.0 · ohne Konto, deine Auswahl bleibt auf diesem Telefon
+it NovaSTEM 1.0 · nessun account, le tue scelte restano su questo telefono
+nl NovaSTEM 1.0 · geen account, je keuzes blijven op deze telefoon
+pl NovaSTEM 1.0 · bez konta, twoje wybory zostają na tym telefonie
+ru NovaSTEM 1.0 · без аккаунта, твои настройки хранятся на этом телефоне
+uk NovaSTEM 1.0 · без облікового запису, твої налаштування зберігаються на цьому телефоні
+tr NovaSTEM 1.0 · hesap yok, tercihlerin bu telefonda kalır
+ar NovaSTEM 1.0 · بلا حساب، تبقى اختياراتك على هذا الهاتف
+hi NovaSTEM 1.0 · कोई खाता नहीं, आपकी पसंद इसी फ़ोन पर रहती है
+bn NovaSTEM 1.0 · কোনো অ্যাকাউন্ট নেই, আপনার পছন্দ এই ফোনেই থাকে
+ur NovaSTEM 1.0 · کوئی اکاؤنٹ نہیں، آپ کی ترجیحات اسی فون پر رہتی ہیں
+zh NovaSTEM 1.0 · 无需账号，你的选择只保存在本机
+ja NovaSTEM 1.0 · アカウント不要、設定はこの端末にのみ保存されます
+ko NovaSTEM 1.0 · 계정 없음, 선택한 설정은 이 휴대폰에만 저장돼요
+id NovaSTEM 1.0 · tanpa akun, pilihan Anda tetap di ponsel ini
+vi NovaSTEM 1.0 · không cần tài khoản, lựa chọn của bạn chỉ lưu trên điện thoại này
 
 @ Espace
 en Space
 es Espacio
-pt NovaSTEM 1.0 · sem conta, suas escolhas ficam neste celular
+pt Espaço
 de Weltraum
 it Spazio
 nl Ruimte
@@ -605,13 +605,13 @@ de Umwelt & Klima
 it Ambiente e clima
 nl Milieu & klimaat
 pl Środowisko i klimat
-ru Экология и климат
+ru Природа и климат
 uk Довкілля та клімат
 tr Çevre ve iklim
 ar البيئة والمناخ
 hi पर्यावरण और जलवायु
 bn পরিবেশ ও জলবায়ু
-ur ماحول اور موسم
+ur ماحول اور آب و ہوا
 zh 环境与气候
 ja 環境・気候
 ko 환경·기후
@@ -626,13 +626,13 @@ de Gesundheit & Medizin
 it Salute e medicina
 nl Gezondheid & geneeskunde
 pl Zdrowie i medycyna
-ru Природа и климат
+ru Здоровье и медицина
 uk Здоров’я та медицина
 tr Sağlık ve tıp
 ar الصحة والطب
 hi स्वास्थ्य और चिकित्सा
 bn স্বাস্থ্য ও চিকিৎসা
-ur ماحول اور آب و ہوا
+ur صحت اور طب
 zh 健康与医学
 ja 健康・医学
 ko 건강·의학
@@ -672,8 +672,8 @@ ru Физика и химия
 uk Фізика та хімія
 tr Fizik ve kimya
 ar الفيزياء والكيمياء
-hi भौतिकी और रसायन
-bn পদার্থ ও রসায়ন
+hi भौतिकी और रसायन विज्ञान
+bn পদার্থবিদ্যা ও রসায়ন
 ur طبیعیات اور کیمیا
 zh 物理与化学
 ja 物理・化学
@@ -682,33 +682,33 @@ id Fisika & kimia
 vi Vật lý & hóa học
 
 @ Vivant
-en Life sciences
+en Living world
 es Seres vivos
 pt Seres vivos
 de Lebewesen
 it Mondo vivente
-nl Het leven
+nl Levende natuur
 pl Świat żywy
 ru Живая природа
 uk Жива природа
 tr Canlılar
 ar الكائنات الحية
-hi भौतिकी और रसायन विज्ञान
-bn পদার্থবিদ্যা ও রসায়ন
+hi जीव जगत
+bn জীবজগৎ
 ur جاندار
-zh 生命科学
+zh 生物世界
 ja 生命
 ko 생명
 id Makhluk hidup
 vi Sự sống
 
 @ Terre & histoire
-en Living world
+en Earth & history
 es Tierra e historia
 pt Terra e história
 de Erde & Geschichte
 it Terra e storia
-nl Levende natuur
+nl Aarde & geschiedenis
 pl Ziemia i historia
 ru Земля и история
 uk Земля та історія
@@ -717,7 +717,7 @@ ar الأرض والتاريخ
 hi पृथ्वी और इतिहास
 bn পৃথিবী ও ইতিহাস
 ur زمین اور تاریخ
-zh 生物世界
+zh 地球与历史
 ja 地球・歴史
 ko 지구·역사
 id Bumi & sejarah
@@ -751,14 +751,14 @@ pt Informática e chips
 de Computer & Chips
 it Informatica e chip
 nl Computers & chips
-pl Komputery i układy
+pl Komputery i czipy
 ru Компьютеры и чипы
 uk Комп’ютери та чипи
 tr Bilgisayarlar ve çipler
 ar الحواسيب والرقائق
 hi कंप्यूटर और चिप
 bn কম্পিউটার ও চিপ
-ur کمپیوٹر اور چپس
+ur کمپیوٹر اور مائیکروچپ
 zh 电脑与芯片
 ja コンピューター・半導体
 ko 컴퓨터·반도체
@@ -772,14 +772,14 @@ pt IA e software
 de KI & Software
 it IA e software
 nl AI & software
-pl Komputery i czipy
+pl AI i oprogramowanie
 ru ИИ и программы
 uk ШІ та програми
 tr YZ ve yazılım
 ar الذكاء الاصطناعي والبرمجيات
 hi एआई और सॉफ़्टवेयर
 bn এআই ও সফটওয়্যার
-ur کمپیوٹر اور مائیکروچپ
+ur اے آئی اور سافٹ ویئر
 zh 人工智能与软件
 ja AI・ソフトウェア
 ko AI·소프트웨어
@@ -831,7 +831,7 @@ vi Năng lượng & nhà ở
 @ Jeux vidéo & consoles
 en Video games & consoles
 es Videojuegos y consolas
-pt Videojogos e consolas
+pt Videogames e consoles
 de Videospiele & Konsolen
 it Videogiochi e console
 nl Games & consoles
@@ -839,7 +839,7 @@ pl Gry wideo i konsole
 ru Видеоигры и консоли
 uk Відеоігри та консолі
 tr Video oyunları ve konsollar
-ar ألعاب الفيديو والمنصات
+ar ألعاب الفيديو وأجهزتها
 hi वीडियो गेम और कंसोल
 bn ভিডিও গেম ও কনসোল
 ur ویڈیو گیمز اور کنسولز
@@ -852,7 +852,7 @@ vi Trò chơi điện tử & máy chơi game
 @ Tout
 en All
 es Todo
-pt Videogames e consoles
+pt Tudo
 de Alle
 it Tutto
 nl Alles
@@ -860,7 +860,7 @@ pl Wszystko
 ru Все
 uk Усе
 tr Tümü
-ar ألعاب الفيديو وأجهزتها
+ar الكل
 hi सभी
 bn সব
 ur سب
@@ -5120,7 +5120,7 @@ tr Bu ay alanlara göre
 ar هذا الشهر حسب المجال
 hi इस महीने विषय के अनुसार
 bn এই মাসে বিষয় অনুযায়ী
-ur اس مہینے موضوع کے لحاظ سے
+ur اس مہینے، موضوع وار
 zh 本月各领域
 ja 今月の分野別
 ko 이번 달 분야별
@@ -5304,7 +5304,7 @@ it Da scoprire
 nl Om te ontdekken
 pl Do odkrycia
 ru Стоит узнать
-uk Варто дізнатися
+uk Варто знати
 tr Keşfedilecekler
 ar للاكتشاف
 hi नई चीज़ें जानें
@@ -5465,24 +5465,24 @@ vi Nhấn “Theo dõi” trên trang lĩnh vực để thấy nó ở đây.
 
 @ Tout marquer lu
 en Mark all as read
-es Marcar todo como leído
-pt Marcar tudo como lido
-de Alle als gelesen markieren
-it Segna tutto come letto
-nl Alles als gelezen markeren
-pl Oznacz wszystko jako przeczytane
-ru Отметить всё прочитанным
-uk Позначити все прочитаним
-tr Tümünü okundu olarak işaretle
+es Marcar como leído
+pt Marcar como lido
+de Alle gelesen
+it Segna come letto
+nl Alles gelezen
+pl Oznacz jako przeczytane
+ru Всё прочитано
+uk Усе прочитано
+tr Tümünü okundu say
 ar تحديد الكل كمقروء
-hi सबको पढ़ा हुआ चिह्नित करें
-bn সব পড়া হয়েছে হিসেবে চিহ্নিত করুন
-ur سب کو پڑھا ہوا نشان زد کریں
+hi सब पढ़ लिया
+bn সব পড়া হয়েছে
+ur سب پڑھ لیا
 zh 全部标为已读
 ja すべて既読にする
 ko 모두 읽음으로 표시
-id Tandai semua sudah dibaca
-vi Đánh dấu tất cả đã đọc
+id Tandai dibaca
+vi Đánh dấu đã đọc
 
 @ Toute l’année
 en The whole year
@@ -7148,12 +7148,12 @@ id Keputusan
 vi Quyết định
 
 @ D’ici fin {mois}
-en By the end of {mois}
-es Antes de finales de {mois}
+en By late {mois}
+es Antes de fin de {mois}
 pt Até o fim de {mois}
 de Bis Ende {mois}
 it Entro fine {mois}
-nl Uiterlijk eind {mois}
+nl Vóór eind {mois}
 pl Do końca {mois}
 ru До конца {mois}
 uk До кінця {mois}
@@ -7165,7 +7165,7 @@ ur {mois} کے آخر تک
 zh {mois}底之前
 ja {mois}末までに
 ko {mois} 말까지
-id Paling lambat akhir {mois}
+id Sebelum akhir {mois}
 vi Trước cuối {mois}
 
 @ EN COURS

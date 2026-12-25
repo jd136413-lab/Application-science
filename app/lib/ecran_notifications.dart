@@ -312,11 +312,11 @@ class _EcranNotificationsState extends State<EcranNotifications> {
                       ),
                     const SizedBox(width: 6),
                     Expanded(
-                      child: Text(
+                      child: surUneLigne(Text(
                           tr(niveauxNotif[m]),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: police(policeTexte, taille: 12, graisse: FontWeight.w700, couleur: p.texteDiscret)),
+                          style: police(policeTexte, taille: 12, graisse: FontWeight.w700, couleur: p.texteDiscret))),
                     ),
                   ]),
                 ),

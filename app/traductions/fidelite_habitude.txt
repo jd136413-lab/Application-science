@@ -446,7 +446,7 @@ vi lượt chơi “Con số chính xác”
 
 @ quiz « Ce jour-là »
 en “On this day” quizzes
-es cuestionarios «Un día como hoy»
+es preguntas «Un día como hoy»
 pt quizzes “Neste dia”
 de „An diesem Tag“-Quiz
 it quiz «Accadde oggi»

@@ -38,6 +38,16 @@ TextStyle police(String nom, {double? taille, FontWeight? graisse, Color? couleu
 TextStyle policeFixe(String nom, {double? taille, FontWeight? graisse, Color? couleur, double? hauteur}) =>
     GoogleFonts.getFont(nom, fontSize: taille, fontWeight: graisse, color: couleur, height: hauteur);
 
+/// Un titre d'une ligne trop long dans une langue (allemand, russe…) rétrécit, jusqu'à [mini] fois sa taille, au lieu
+/// d'être coupé par « … ». À donner à un Text avec maxLines: 1 et overflow: ellipsis.
+Widget surUneLigne(Widget texte, {double mini = .72, AlignmentGeometry alignement = AlignmentDirectional.centerStart}) => LayoutBuilder(
+      builder: (context, c) => FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: alignement,
+        child: ConstrainedBox(constraints: BoxConstraints(maxWidth: c.maxWidth / mini), child: texte),
+      ),
+    );
+
 /// Logo NovaSTEM : la case du tableau périodique « No 102 » + « va » + « STEM » en exposant.
 /// Avec [anime], le logo se compose la première fois qu'il apparaît (une fois par
 /// lancement) : les « No » rose et bleu arrivent des deux côtés, la case se trace,

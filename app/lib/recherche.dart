@@ -167,8 +167,12 @@ class _EcranRechercheMagState extends State<EcranRechercheMag> {
                   onSubmitted: (_) => _retenir(),
                   style: police(policeTexte, taille: 16, couleur: p.texte),
                   decoration: InputDecoration(
-                    hintText: tr('Rechercher une avancée'),
-                    hintStyle: police(policeTexte, taille: 16, couleur: p.texteDiscret),
+                    // rétrécit au lieu d'être coupé quand la phrase est longue (allemand, polonais…)
+                    hint: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: AlignmentDirectional.centerStart,
+                      child: Text(tr('Rechercher une avancée'), style: police(policeTexte, taille: 16, couleur: p.texteDiscret)),
+                    ),
                     prefixIcon: Icon(Icons.search_rounded, color: p.texte),
                     suffixIcon: _texte.isEmpty
                         ? null

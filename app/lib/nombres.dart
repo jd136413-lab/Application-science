@@ -146,3 +146,37 @@ String choisirForme(String texte, num? n, String langue) {
 /// Mots énumérés : « a, b » ; la virgule de l'arabe et de l'ourdou (،) ou le « 、 » du chinois et du japonais.
 String enumeration(Iterable<String> mots, String langue) =>
     mots.join(switch (langue) { 'ar' || 'ur' => '، ', 'zh' || 'ja' => '、', _ => ', ' });
+
+/// « +40 », « −10 % » : dans une écriture de droite à gauche, le signe passerait de l'autre côté du nombre.
+String avecSigne(String signe, String nombre, String langue) =>
+    langue == 'ar' || langue == 'ur' ? '\u200E$signe$nombre\u200E' : '$signe$nombre';
+
+/// « 3 h 05 », « 12 min », à la manière de chaque langue (« 3 Std. 05 Min. », « 3時間5分 »).
+String dureeEcrite(int heures, int minutes, String langue) {
+  final (h, m) = switch (langue) {
+    'en' => ('h', 'min'),
+    'de' => ('Std.', 'Min.'),
+    'nl' => ('u', 'min'),
+    'pl' => ('godz.', 'min'),
+    'ru' => ('ч', 'мин'),
+    'uk' => ('год', 'хв'),
+    'tr' => ('sa.', 'dk.'),
+    'ar' => ('س', 'د'),
+    'hi' => ('घंटे', 'मिनट'),
+    'bn' => ('ঘণ্টা', 'মিনিট'),
+    'ur' => ('گھنٹے', 'منٹ'),
+    'zh' => ('小时', '分钟'),
+    'ja' => ('時間', '分'),
+    'ko' => ('시간', '분'),
+    'id' => ('jam', 'mnt'),
+    'vi' => ('giờ', 'phút'),
+    _ => ('h', 'min'),
+  };
+  if (langue == 'zh' || langue == 'ja' || langue == 'ko') {
+    final entre = langue == 'ko' ? ' ' : '';
+    return heures == 0 ? '$minutes$m' : (minutes == 0 ? '$heures$h' : '$heures$h$entre$minutes$m');
+  }
+  if (heures == 0) return '$minutes\u00A0$m';
+  if (langue == 'fr') return '$heures\u00A0h\u00A0${minutes.toString().padLeft(2, '0')}';
+  return minutes == 0 ? '$heures\u00A0$h' : '$heures\u00A0$h $minutes\u00A0$m';
+}

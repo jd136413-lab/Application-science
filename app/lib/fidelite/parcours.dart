@@ -3,12 +3,12 @@
 // Rien n'est envoyé : tout vient du journal du téléphone.
 
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
 import '../etat.dart';
 import '../dates.dart';
 import '../langues.dart';
 import '../navigation.dart';
+import '../nombres.dart';
 import '../reglages.dart';
 import '../widgets.dart';
 import 'ecran_tableau.dart';
@@ -189,7 +189,7 @@ class _EcranParcoursState extends State<EcranParcours> {
     final joursDuMois = DateTime(_mois.year, _mois.month + 1, 0).day;
     final decalage = (DateTime(_mois.year, _mois.month, 1).weekday - 1) % 7; // lundi en premier
     // Initiales des jours de la semaine dans la langue de l'appli (lundi 7/12/2026 → dimanche).
-    final initiales = [for (var i = 0; i < 7; i++) DateFormat.E(etat.langue).format(DateTime(2026, 12, 7 + i))];
+    final initiales = initialesSemaine();
     final actifsMois = s.joursActifs.where((k) => k.startsWith('${_mois.year}-${_mois.month.toString().padLeft(2, '0')}')).length;
     final encreOrange = sombre ? const Color(0xFFFFB27A) : const Color(0xFFB85000);
 
@@ -217,7 +217,7 @@ class _EcranParcoursState extends State<EcranParcours> {
         Row(children: [
           for (final j in initiales)
             Expanded(
-              child: Text(j.isEmpty ? '' : j.substring(0, 1).enMajuscules,
+              child: Text(j.enMajuscules,
                   textAlign: TextAlign.center,
                   style: police(policeTexte, taille: 11.5, graisse: FontWeight.w700, couleur: p.texteDiscret)),
             ),
@@ -343,7 +343,7 @@ class _EcranParcoursState extends State<EcranParcours> {
       child: Row(mainAxisSize: MainAxisSize.min, children: [
         Icon(Icons.redeem_rounded, size: 14, color: encre),
         const SizedBox(width: 3),
-        Text('+$n', style: police(policeTexte, taille: 12.5, graisse: FontWeight.w800, couleur: encre)),
+        Text(avecSigne('+', '$n', etat.langue), style: police(policeTexte, taille: 12.5, graisse: FontWeight.w800, couleur: encre)),
       ]),
     );
   }

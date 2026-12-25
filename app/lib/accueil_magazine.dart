@@ -338,13 +338,16 @@ class _EcranMagazineState extends State<EcranMagazine> {
       if (ordre.isEmpty)
         Text(tr('Pas encore d’avancée ce mois-ci.'), style: police(policeTexte, taille: 14, couleur: p.texteDiscret))
       else
-        GridView.count(
-          crossAxisCount: 2,
+        GridView(
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 2,
+            mainAxisSpacing: 8,
+            crossAxisSpacing: 8,
+            // assez haut pour un nom de domaine sur deux lignes (russe, allemand…) au-dessus du nombre
+            mainAxisExtent: 24 + MediaQuery.textScalerOf(context).scale(46),
+          ),
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
-          mainAxisSpacing: 8,
-          crossAxisSpacing: 8,
-          childAspectRatio: 2.5,
           children: [
             for (final f in ordre)
               _TuileDomaine(
@@ -644,7 +647,7 @@ class _CarteUne extends StatelessWidget {
             style: police(policeTitres, taille: 23, graisse: FontWeight.w800, couleur: Colors.white, hauteur: 1.12)),
         const SizedBox(height: 10),
         Row(children: [
-          Flexible(child: _etoilesClaires(a.importance)),
+          _etoilesClaires(a.importance),
           Flexible(
             child: Text(' · ${a.source}${n > 0 ? ' ${n == 1 ? tr('+ 1 autre') : tr('+ {n} autres', n: n)}' : ''}',
                 maxLines: 1,
@@ -926,11 +929,11 @@ class _LigneSuivi extends StatelessWidget {
                 TuileFamille(famille: f, taille: 18),
                 const SizedBox(width: 6),
                 Expanded(
-                  child: Text(tr(f.nom),
+                  child: surUneLigne(Text(tr(f.nom),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: police(policeTexte,
-                          taille: 12, graisse: FontWeight.w700, couleur: estSombre(context) ? f.encreSombre : f.encreClaire)),
+                          taille: 12, graisse: FontWeight.w700, couleur: estSombre(context) ? f.encreSombre : f.encreClaire))),
                 ),
               ]),
               const SizedBox(height: 4),
@@ -976,8 +979,10 @@ class _TuileDomaine extends StatelessWidget {
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: police(policeTexte, taille: 13, graisse: FontWeight.w800, couleur: f.icone, hauteur: 1.1)),
-                Text(nombre == 0 ? tr('Rien ce mois-ci') : nombre == 1 ? tr('1 avancée') : tr('{n} avancées', n: nombre),
-                    style: police(policeTexte, taille: 12, graisse: FontWeight.w700, couleur: f.icone.withValues(alpha: 0.85))),
+                surUneLigne(Text(nombre == 0 ? tr('Rien ce mois-ci') : nombre == 1 ? tr('1 avancée') : tr('{n} avancées', n: nombre),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: police(policeTexte, taille: 12, graisse: FontWeight.w700, couleur: f.icone.withValues(alpha: 0.85), hauteur: 1.2))),
               ]),
             ),
             Icon(f.symbole, color: f.icone.withValues(alpha: 0.5), size: 22),
@@ -1015,10 +1020,10 @@ class _PageListe extends StatelessWidget {
                   icon: Icon(Icons.arrow_back_rounded, color: p.texte),
                   onPressed: () => Navigator.of(context).pop()),
               Expanded(
-                child: Text(titre,
+                child: surUneLigne(Text(titre,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: police(policeTitres, taille: 22, graisse: FontWeight.w800, couleur: p.texte)),
+                    style: police(policeTitres, taille: 22, graisse: FontWeight.w800, couleur: p.texte))),
               ),
               if (droite != null) droite!,
             ]),
@@ -1289,10 +1294,10 @@ class _EcranDomaineMagState extends State<EcranDomaineMag> {
                             icon: Icon(Icons.arrow_back_rounded, color: f.icone),
                             onPressed: () => Navigator.of(context).pop()),
                         Expanded(
-                          child: Text(tr(f.nom),
+                          child: surUneLigne(Text(tr(f.nom),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: police(policeTitres, taille: 26, graisse: FontWeight.w800, couleur: f.icone)),
+                              style: police(policeTitres, taille: 26, graisse: FontWeight.w800, couleur: f.icone)), mini: .6),
                         ),
                         TextButton.icon(
                           style: TextButton.styleFrom(

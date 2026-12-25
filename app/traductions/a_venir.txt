@@ -22,24 +22,24 @@ id Misi antariksa
 vi Sứ mệnh không gian
 
 @ Sortie d’un produit
-en Product release
-es Lanzamiento de producto
-pt Lançamento de produto
+en New product
+es Nuevo producto
+pt Novo produto
 de Produktstart
-it Uscita di un prodotto
-nl Productlancering
+it Nuovo prodotto
+nl Nieuw product
 pl Premiera produktu
-ru Выход новинки
-uk Вихід новинки
-tr Ürün çıkışı
-ar إطلاق منتج
+ru Новинка
+uk Новинка
+tr Yeni ürün
+ar منتج جديد
 hi नया उत्पाद
 bn নতুন পণ্য
 ur نئی پروڈکٹ
 zh 产品上市
 ja 製品の発売
 ko 제품 출시
-id Rilis produk
+id Produk baru
 vi Ra mắt sản phẩm
 
 @ Présentation officielle

@@ -17,6 +17,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../etat.dart';
 import '../../langues.dart';
+import '../../nombres.dart';
 import '../../notifications.dart' show notificationsPossibles;
 import '../../pubs.dart';
 import '../../reglages.dart';
@@ -239,8 +240,7 @@ class PastilleRareteCarte extends StatelessWidget {
 
 /// « 3 h 05 », « 12 min ».
 String dureeCourte(Duration d) {
-  final h = d.inHours, m = d.inMinutes % 60;
-  return h > 0 ? '$h h ${m.toString().padLeft(2, '0')}' : '$m min';
+  return dureeEcrite(d.inHours, d.inMinutes % 60, _langue);
 }
 
 // ------------------------------------------------------------------ dans l'onglet Jouer

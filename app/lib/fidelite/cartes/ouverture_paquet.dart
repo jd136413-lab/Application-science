@@ -26,6 +26,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../etat.dart';
 import '../../langues.dart';
+import '../../nombres.dart';
 import '../../reglages.dart';
 import '../../widgets.dart';
 import 'avalanche.dart';
@@ -69,7 +70,7 @@ class _Acteur {
   bool partie = false; // rangée en bas
   bool vue = false; // son effet a été joué
   late final TextPainter badgeDouble = TextPainter(
-      text: TextSpan(text: '+${poussiereDoubleCarte[r]} ', style: police(policeTexte, taille: 23, graisse: FontWeight.w800, couleur: Colors.white, hauteur: 1), children: [
+      text: TextSpan(text: '${avecSigne('+', '${poussiereDoubleCarte[r]}', etat.langue)} ', style: police(policeTexte, taille: 23, graisse: FontWeight.w800, couleur: Colors.white, hauteur: 1), children: [
         TextSpan(text: String.fromCharCode(Icons.auto_awesome_rounded.codePoint), style: TextStyle(fontFamily: Icons.auto_awesome_rounded.fontFamily)),
       ]),
       textDirection: TextDirection.ltr)
@@ -995,7 +996,7 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
             padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
             decoration: BoxDecoration(color: const Color(0xFF6A2FD0), borderRadius: BorderRadius.circular(30)),
             child: Row(mainAxisSize: MainAxisSize.min, textDirection: TextDirection.ltr, children: [
-              Text('+$n', style: police(policeTexte, taille: 14, graisse: FontWeight.w800, couleur: Colors.white)),
+              Text(avecSigne('+', '$n', etat.langue), style: police(policeTexte, taille: 14, graisse: FontWeight.w800, couleur: Colors.white)),
               const SizedBox(width: 4),
               const Icon(Icons.auto_awesome_rounded, size: 14, color: Colors.white),
             ]),

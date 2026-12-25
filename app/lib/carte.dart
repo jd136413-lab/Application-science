@@ -80,9 +80,10 @@ class CarteAvancee extends StatelessWidget {
                 TuileFamille(famille: f),
                 const SizedBox(width: 10),
                 Expanded(
-                  child: Text(tr(f.nom),
+                  child: surUneLigne(Text(tr(f.nom),
+                      maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: police(policeTexte, taille: 13, graisse: FontWeight.w700, couleur: lue ? p.texteDiscret : encre)),
+                      style: police(policeTexte, taille: 13, graisse: FontWeight.w700, couleur: lue ? p.texteDiscret : encre))),
                 ),
                 if (nouvelle)
                   Container(
@@ -112,9 +113,10 @@ class CarteAvancee extends StatelessWidget {
                 Etoiles(note: avancee.importance),
                 const SizedBox(width: 8),
                 Expanded(
-                  child: Text('· ${avancee.source}',
+                  child: surUneLigne(Text('· ${avancee.source}',
+                      maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: police(policeTexte, taille: 13, couleur: p.texteDiscret)),
+                      style: police(policeTexte, taille: 13, couleur: p.texteDiscret))),
                 ),
               ]),
             ],

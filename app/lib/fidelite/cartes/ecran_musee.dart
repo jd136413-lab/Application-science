@@ -12,6 +12,7 @@ import 'package:flutter/services.dart';
 import '../../etat.dart';
 import '../../dates.dart';
 import '../../langues.dart';
+import '../../nombres.dart';
 import '../../reglages.dart';
 import '../../widgets.dart';
 import '../ecran_tableau.dart' show nombre;
@@ -49,6 +50,8 @@ int recolterMusee() {
   if (n > 0) HapticFeedback.mediumImpact();
   return n;
 }
+
+String _plus(int n) => avecSigne('+', nombre(n), etat.langue);
 
 // ------------------------------------------------------------------ « Mes cartes | Mon musée »
 
@@ -251,7 +254,7 @@ class _Gagne extends StatelessWidget {
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           const Icon(Icons.auto_awesome_rounded, color: Colors.white, size: 26),
           const SizedBox(width: 8),
-          Text('+${nombre(n)}', style: police(policeTitres, taille: 30, graisse: FontWeight.w800, couleur: Colors.white)),
+          Text(_plus(n), style: police(policeTitres, taille: 30, graisse: FontWeight.w800, couleur: Colors.white)),
         ]),
       );
 }
@@ -421,7 +424,7 @@ class _Salle extends StatelessWidget {
               child: FittedBox(
                 fit: BoxFit.scaleDown,
                 child: Row(mainAxisSize: MainAxisSize.min, children: [
-                  Text('+${gainMusee[c.rarete]}', style: police(policeTexte, taille: 14, graisse: FontWeight.w800, couleur: const Color(0xFF3A2600))),
+                  Text(_plus(gainMusee[c.rarete]), style: police(policeTexte, taille: 14, graisse: FontWeight.w800, couleur: const Color(0xFF3A2600))),
                   const SizedBox(width: 3),
                   const Icon(Icons.auto_awesome_rounded, size: 13, color: Color(0xFF6A2FD0)),
                   if (l >= 110) ...[
@@ -517,7 +520,7 @@ class _Caisse extends StatelessWidget {
             fit: BoxFit.scaleDown,
             child: Text.rich(
               TextSpan(children: [
-                TextSpan(text: '+${nombre(col.museeParJour.round())} ', style: police(policeTitres, taille: court ? 19 : 23, graisse: FontWeight.w800, couleur: p.texte)),
+                TextSpan(text: '${_plus(col.museeParJour.round())} ', style: police(policeTitres, taille: court ? 19 : 23, graisse: FontWeight.w800, couleur: p.texte)),
                 TextSpan(text: tr('par jour'), style: police(policeTexte, taille: 14, graisse: FontWeight.w700, couleur: p.texte)),
                 TextSpan(text: '   ·   ', style: police(policeTexte, taille: 14, couleur: p.texteDiscret)),
                 TextSpan(
@@ -616,11 +619,11 @@ class LigneMusee extends StatelessWidget {
                     const SizedBox(width: 12),
                     Expanded(
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Text(tr('Mon musée'), maxLines: 1, overflow: TextOverflow.ellipsis, style: police(policeTitres, taille: serre ? 15 : 17, graisse: FontWeight.w800, couleur: p.texte)),
+                        surUneLigne(Text(tr('Mon musée'), maxLines: 1, overflow: TextOverflow.ellipsis, style: police(policeTitres, taille: serre ? 15 : 17, graisse: FontWeight.w800, couleur: p.texte)), mini: .55),
                         Text(
                             vide
                                 ? tr('Expose tes cartes : elles rapportent de la poussière')
-                                : '+${nombre(col.museeParJour.round())} ${tr('par jour')}',
+                                : '${_plus(col.museeParJour.round())} ${tr('par jour')}',
                             maxLines: vide && !serre ? 2 : 1,
                             overflow: TextOverflow.ellipsis,
                             style: police(policeTexte, taille: serre ? 12 : 13, couleur: p.texteDiscret, hauteur: 1.3)),
@@ -774,7 +777,7 @@ class _FeuilleChoixState extends State<_FeuilleChoix> {
                         child: Column(children: [
                           SizedBox(width: l, height: l * 1.36, child: VisuelCarte(carte: x, largeur: l, marge: false, vignette: true)),
                           const SizedBox(height: 4),
-                          SizedBox(height: 22, child: FittedBox(fit: BoxFit.scaleDown, child: Poussiere('+${gainMusee[x.rarete]}', taille: 15))),
+                          SizedBox(height: 22, child: FittedBox(fit: BoxFit.scaleDown, child: Poussiere(_plus(gainMusee[x.rarete]), taille: 15))),
                         ]),
                       ),
                     );
@@ -829,7 +832,7 @@ class _FeuilleAchat extends StatelessWidget {
                   ligne(tr('Tu as'), nombre(col.poussiere), 17),
                   if (libre != null) ...[
                     Divider(height: 1, color: p.bordure),
-                    ligne(tr('Avec ta meilleure carte libre'), '+${gainMusee[libre.carte.rarete]} ${tr('par jour')}', 15),
+                    ligne(tr('Avec ta meilleure carte libre'), '${_plus(gainMusee[libre.carte.rarete])} ${tr('par jour')}', 15),
                   ],
                 ]),
               ),
@@ -877,7 +880,7 @@ class _FeuilleCarte extends StatelessWidget {
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(c.nom(etat.langue), style: police(policeTitres, taille: 21, graisse: FontWeight.w800, couleur: p.texte, hauteur: 1.15)),
               const SizedBox(height: 12),
-              info(nomRarete(c.rarete), '+${gainMusee[c.rarete]} ${tr('par jour')}'),
+              info(nomRarete(c.rarete), '${_plus(gainMusee[c.rarete])} ${tr('par jour')}'),
               if (bonus) info(tr('Bonus de la salle'), '+20 %'),
               if (depuis != null) info(tr('Exposée depuis le'), dateJourMois(depuis)),
               info(tr('Poussière déjà rapportée'), nombre(x.rapporte.floor())),
@@ -952,7 +955,7 @@ class _FeuilleGains extends StatelessWidget {
                   ),
                   SizedBox(
                       width: 46,
-                      child: Text('+${gainMusee[r]}',
+                      child: Text(_plus(gainMusee[r]),
                           textAlign: TextAlign.end, style: police(policeTexte, taille: 16, graisse: FontWeight.w800, couleur: p.texte))),
                 ]),
               ),

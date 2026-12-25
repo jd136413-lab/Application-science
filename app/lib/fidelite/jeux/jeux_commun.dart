@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../etat.dart';
 import '../../langues.dart';
+import '../../nombres.dart';
 import '../../reglages.dart';
 import '../../widgets.dart';
 
@@ -243,5 +244,5 @@ String avantDemain(DateTime maintenant) {
   final minuit = DateTime(maintenant.year, maintenant.month, maintenant.day + 1);
   final m = minuit.difference(maintenant).inMinutes.clamp(1, 24 * 60);
   final h = m ~/ 60, mn = m % 60;
-  return h == 0 ? '$mn min' : '$h h ${mn.toString().padLeft(2, '0')}';
+  return dureeEcrite(h, mn, etat.langue);
 }
