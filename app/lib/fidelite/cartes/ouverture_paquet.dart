@@ -118,9 +118,12 @@ class OuverturePaquet extends StatefulWidget {
   /// Au bilan, toucher la grande carte ouvre sa fiche.
   final void Function(CarteCollection)? onFiche;
 
+  /// La pochette vient d'être ouverte (une seule fois) : avant, fermer l'écran ne perd rien.
+  final VoidCallback? onOuvert;
+
   /// L'écran d'attente déjà affiché pendant le tirage : il continue ici sans repartir de zéro.
   final GlobalKey? chargement;
-  const OuverturePaquet({super.key, this.chargement, required this.cartes, required this.nouvelles, required this.boutons, required this.onFermer, this.suivantes = const [], this.album, this.lot, this.onFiche});
+  const OuverturePaquet({super.key, this.chargement, required this.cartes, required this.nouvelles, required this.boutons, required this.onFermer, this.suivantes = const [], this.album, this.lot, this.onFiche, this.onOuvert});
 
   @override
   State<OuverturePaquet> createState() => _OuverturePaquetState();
@@ -571,7 +574,15 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
     _finDechirure = 0;
   }
 
+  bool _ouverte = false;
+  void _signalerOuverte() {
+    if (_ouverte) return;
+    _ouverte = true;
+    widget.onOuvert?.call();
+  }
+
   void _ouvrir() {
+    _signalerOuverte();
     HapticFeedback.heavyImpact();
     Sons.instance.jouer('ouvre');
     _doigt = null;
@@ -623,6 +634,7 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
   }
 
   void _versPile() {
+    _signalerOuverte();
     if (_avalanche != null && _phase == _Phase.prepare) {
       // animations réduites : la mosaïque directement, déjà retournée
       _age = _avalanche!.fin - (_calme ? 1.2 : 0);

@@ -9222,3 +9222,45 @@ ja AI による文章
 ko AI 작성
 id teks oleh AI
 vi văn bản do AI
+
+@ Le démarrage a échoué
+en The app couldn’t start
+es La app no se ha podido iniciar
+pt Não foi possível iniciar o app
+de Die App konnte nicht gestartet werden
+it Non è stato possibile avviare l’app
+nl De app kon niet starten
+pl Nie udało się uruchomić aplikacji
+ru Не удалось запустить приложение
+uk Не вдалося запустити застосунок
+tr Uygulama başlatılamadı
+ar تعذّر تشغيل التطبيق
+hi ऐप शुरू नहीं हो सका
+bn অ্যাপটি চালু করা যায়নি
+ur ایپ شروع نہیں ہو سکی
+zh 应用启动失败
+ja アプリを起動できませんでした
+ko 앱을 시작하지 못했어요
+id Aplikasi gagal dibuka
+vi Không thể khởi động ứng dụng
+
+@ Erreur d’affichage
+en Display error
+es Error de visualización
+pt Erro de exibição
+de Anzeigefehler
+it Errore di visualizzazione
+nl Weergavefout
+pl Błąd wyświetlania
+ru Ошибка отображения
+uk Помилка відображення
+tr Görüntüleme hatası
+ar خطأ في العرض
+hi दिखाने में त्रुटि
+bn দেখানোয় ত্রুটি
+ur دکھانے میں خرابی
+zh 显示错误
+ja 表示エラー
+ko 표시 오류
+id Kesalahan tampilan
+vi Lỗi hiển thị

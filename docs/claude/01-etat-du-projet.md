@@ -47,6 +47,9 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
   cron-job.org, Metricool (marque NovaSTEM, id 8527929 : TikTok, Instagram, Facebook, YouTube).
 
 ## Dernières nouvelles
+- 25/12 (minuit), **les 8 problèmes de la vérification de la 1.0.99 sont corrigés** (« corrige tout » de Maxime), branche
+  `claude/project-thread-o4pp1q`, attend « compile ». Les raretés relues (`.github/cartes/legendaires.txt`) seront en ligne à la
+  prochaine publication des cartes (vers le 27/12). Détail : fin de 08-fidelisation.md.
 - 25/12 (23h30), **30 secondes par question** dans les deux jeux et **heure du téléphone sans effet** (pochettes, musée, questions,
   série) ; l'enregistrement de la collection ne peut plus se mélanger (perte rare trouvée par la vérification). Codé, attend « compile »
   avec les corrections de la vérification générale (branche `claude/project-thread-o4pp1q`). Détail : fin de 08-fidelisation.md.

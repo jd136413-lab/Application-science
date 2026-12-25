@@ -1,0 +1,61 @@
+# Cartes trop bien placées (25/12/2026, vérification de la 1.0.99, « corrige tout » de Maxime).
+# La rareté vient du nombre de lectures sur Wikipédia : des personnes célèbres pour tout autre chose que la science
+# (romancières, vedettes de télévision, hommes d'affaires, scandales…) se retrouvaient au niveau d'Einstein. Elles restent
+# dans la collection, mais descendent à « Rare » ; les cartes les plus lues juste en dessous prennent leur place
+# (cartes_rangs.py). Pour remettre une carte à sa place : effacer sa ligne avant la publication.
+#   Q… | nom | pourquoi
+# Savants
+Q121304449 | Freida McFadden | romancière
+Q183492 | Margaret Atwood | romancière
+Q35610 | Arthur Conan Doyle | romancier
+Q835 | Mikhaïl Boulgakov | romancier
+Q6276882 | Jordan Peterson | essayiste, polémiste
+Q769236 | Augusto Cury | livres de développement personnel
+Q312005 | Christopher McCandless | aventurier d'un film
+Q485365 | Bear Grylls | animateur de télévision
+Q45864 | John McAfee | connu pour ses affaires judiciaires
+Q39978 | Nostradamus | astrologue
+Q430672 | John Jacob Astor IV | homme d'affaires, passager du Titanic
+Q1440023 | Jim Ratcliffe | homme d'affaires
+Q932101 | Piero Ferrari | homme d'affaires
+Q793872 | Aziz Yıldırım | dirigeant de football
+Q151820 | Louis-Ferdinand Céline | romancier
+Q76727 | Ernst Jünger | écrivain
+Q6530 | Stanisław Lem | romancier
+Q1500 | José Rizal | écrivain, héros national
+Q168041 | Zbigniew Brzezinski | politologue
+Q20895340 | Younan Nowzaradan | médecin de télévision
+Q60543 | Kim Dotcom | homme d'affaires
+Q6378231 | Katsuya Takasu | chirurgien de télévision
+Q7499234 | Shiva Ayyadurai | dit à tort avoir inventé le courriel
+Q368337 | Jon Krakauer | écrivain
+Q5072726 | Chao Chien-ming | affaire politique
+Q326449 | Abraham Hannibal | général
+Q29938420 | Jacobo Grinberg Zylberbaum | parapsychologie
+Q84412 | Wilhelm Reich | théories non scientifiques
+Q4275776 | Paolo Macchiarini | condamné pour ses opérations
+Q314675 | Leslie Richard Groves | général
+Q183074 | Juana Inés de la Cruz | poétesse
+Q57112 | Oswald Spengler | essayiste
+Q38873 | Lou Andreas-Salomé | femme de lettres
+Q76448707 | Lex Fridman | animateur de podcast
+Q23712954 | Peter Attia | podcast de santé
+Q26250970 | Andrew Huberman | podcast de santé
+Q356960 | Mori Ōgai | romancier
+Q151403 | Thomas Carlyle | essayiste et historien
+Q5387722 | Eric Weinstein | podcast
+Q110229571 | Ali Hazelwood | romancière
+Q364264 | John Polidori | romancier
+Q5232929 | Michel Trudeau | connu pour sa famille
+Q138076 | Yuri Milner | homme d'affaires
+Q105061791 | Alok Kanojia | vidéos en ligne
+Q3501709 | Stéphane Delajoux | affaire de presse
+Q5351790 | Christian Jessen | animateur de télévision
+Q2626233 | Sergueï Kurginyan | homme politique
+Q924255 | Kenneth Pinyan | fait divers
+Q97772075 | Stella Immanuel | désinformation médicale
+Q6399717 | Al-Nadr ibn al-Harith | personnage religieux
+# Découvertes
+Q178995 | Cookie (Internet) | lectures faussées : le mot est en lien sur des millions de pages
+# Noms français (même fichier, un champ=valeur à la place du « pourquoi »)
+Q179204 | Ptérosaure | fr=Ptérosaure

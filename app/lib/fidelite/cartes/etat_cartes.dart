@@ -169,25 +169,41 @@ class EtatCartes extends ChangeNotifier {
     return n;
   }
 
-  /// Ouvre une pochette : tire 5 cartes (téléchargement d'un petit morceau par carte), les range.
-  /// Lance une erreur s'il n'y a pas internet : la pochette reste alors à ouvrir.
-  Future<Ouverture> ouvrirPochette() async {
+  /// Les cartes de la prochaine pochette, tirées d'avance. Gardées tant que la pochette n'est pas déchirée : fermer l'écran
+  /// pendant le chargement ne perd rien, et on retrouve la même pochette en revenant (26/12/2026).
+  Future<List<CarteCollection>>? _tirage;
+
+  /// Les essais remplacent le tirage.
+  late Future<List<CarteCollection>> Function() tirage = _tirer;
+
+  /// Prépare une pochette : tire ses 5 cartes (téléchargement d'un petit morceau par carte), sans rien ranger ni la compter.
+  /// Lance une erreur s'il n'y a pas internet.
+  Future<Ouverture> preparerPochette() async {
     if (col.pochettesAOuvrir <= 0) throw StateError('aucune pochette');
-    // une carte Supernova (un élément) de temps en temps ; si internet coupe, le compteur n'avance pas
-    final avant = col.extra['sm'];
-    final mega = col.megaDansPochette(_hasard.nextDouble());
-    final List<CarteCollection> tirees;
+    final t = _tirage ??= tirage();
     try {
-      tirees = await tirerPochette(_hasard, element: mega ? col.choisirElement(_hasard.nextDouble(), poidsElements) : null);
+      return col.prevoir(await t);
     } catch (_) {
-      col.extra['sm'] = avant;
+      if (identical(_tirage, t)) _tirage = null;
       rethrow;
     }
+  }
+
+  Future<List<CarteCollection>> _tirer() async {
+    // une carte Supernova (un élément) de temps en temps
+    final mega = col.megaDansPochette(_hasard.nextDouble());
+    final tirees = await tirerPochette(_hasard, element: mega ? col.choisirElement(_hasard.nextDouble(), poidsElements) : null);
     await traduireCartes(tirees, etat.langue); // noms dans la langue choisie (sans bloquer s'il n'y a pas de réseau)
-    final o = col.ranger(tirees, maintenant());
-    await _sauver();
+    return tirees;
+  }
+
+  /// La pochette préparée vient d'être déchirée : elle est comptée et ses cartes sont rangées.
+  void ouvrirPochette(Ouverture o) {
+    if (_tirage == null || col.pochettesAOuvrir <= 0) return; // déjà rangée
+    _tirage = null;
+    col.ranger(o.cartes, maintenant());
+    _sauver();
     notifyListeners();
-    return o;
   }
 
   // ------------------------------------------------------------------ Mon musée
@@ -210,13 +226,14 @@ class EtatCartes extends ChangeNotifier {
   bool museeRemplir() => _museeChange(() => col.museeRemplir(maintenant()));
 
   /// Achète un lot de cartes d'une catégorie avec la poussière. null s'il en manque ; lance une erreur sans internet
-  /// (rien n'est payé). Les noms des 5 plus belles, ouvertes une à une, sont lus tout de suite, les autres ensuite.
-  Future<Ouverture?> acheterLot(Lot lot, String album) async {
+  /// (rien n'est payé). [encoreLa] : l'écran est toujours ouvert ; sinon rien n'est payé non plus. Les noms des 5 plus belles, ouvertes une à une, sont lus tout de suite, les autres ensuite.
+  Future<Ouverture?> acheterLot(Lot lot, String album, {bool Function()? encoreLa}) async {
     if (!col.peutAcheter(lot)) return null;
     final tirees = await tirerLot(_hasard, raretesLot(lot, _hasard), album, eviter: col.cartes.keys.toSet());
     tirees.sort((a, b) => a.rarete.compareTo(b.rarete));
     final debut = tirees.length - cartesParPochette;
     await traduireCartes(tirees.sublist(debut), etat.langue);
+    if (encoreLa != null && !encoreLa()) return null;
     final o = col.acheterLot(lot, tirees, maintenant());
     if (o == null) return null;
     await _sauver();

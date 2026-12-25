@@ -320,20 +320,24 @@ class Collection {
 
   /// Met des cartes tirées dans la collection ; un double devient tout de suite de la poussière. La plus rare est mise en dernier.
   Ouverture ajouter(List<CarteCollection> tirees, DateTime maintenant) {
-    final ordre = [...tirees]..sort((a, b) => a.rarete.compareTo(b.rarete));
-    final nouvelles = <bool>[];
+    final o = prevoir(tirees);
     final quand = maintenant.toIso8601String().substring(0, 16);
-    var rendue = 0;
-    for (final c in ordre) {
-      final nouvelle = !cartes.containsKey(c.id);
-      nouvelles.add(nouvelle);
-      if (nouvelle) {
-        cartes[c.id] = Possedee(c, quand);
-      } else {
-        rendue += poussiereDoubleCarte[c.rarete];
-      }
+    for (final (i, c) in o.cartes.indexed) {
+      if (o.nouvelles[i]) cartes[c.id] = Possedee(c, quand);
     }
-    poussiere += rendue;
+    poussiere += o.poussiere;
+    return o;
+  }
+
+  /// Ce que [ajouter] donnera pour ces cartes, sans rien ranger : la plus rare en dernier, et lesquelles sont nouvelles.
+  Ouverture prevoir(List<CarteCollection> tirees) {
+    final ordre = [...tirees]..sort((a, b) => a.rarete.compareTo(b.rarete));
+    final vues = <String>{};
+    final nouvelles = [for (final c in ordre) vues.add(c.id) && !cartes.containsKey(c.id)];
+    var rendue = 0;
+    for (final (i, c) in ordre.indexed) {
+      if (!nouvelles[i]) rendue += poussiereDoubleCarte[c.rarete];
+    }
     return Ouverture(ordre, nouvelles, rendue);
   }
 

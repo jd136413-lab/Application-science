@@ -94,7 +94,9 @@ class _VisuelCarteState extends State<VisuelCarte> {
       padding: EdgeInsets.all(cadre),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(rayon - cadre),
-        child: _Affiche(onPret: widget.onPret, carte: carte, largeur: L - 2 * cadre, hauteur: h - 2 * cadre, vignette: vignette, grande: grande, echelle: L, parBalise: () => setState(() => _parBalise = true)),
+        // une carte est une image : ses textes suivent sa largeur, pas la taille de texte du téléphone (les dates étaient coupées)
+        child: MediaQuery.withNoTextScaling(
+            child: _Affiche(onPret: widget.onPret, carte: carte, largeur: L - 2 * cadre, hauteur: h - 2 * cadre, vignette: vignette, grande: grande, echelle: L, parBalise: () => setState(() => _parBalise = true))),
       ),
     );
     final avecReflets = reflets && r >= rareteReflets

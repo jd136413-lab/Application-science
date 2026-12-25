@@ -18,6 +18,8 @@ from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cartes_enrichir as ce
 from cartes_enrichir import UA, get, journal, lire_qids, morceaux, q_de, qlever
+from cartes_rangs import nom, refaire_morceaux
+from cartes_robot import MORCEAU
 from cartes_images import COMBIEN, COMMONS, GRAPHIQUE, MONTRE, ecrire, fichier, lire, par_lots, photos_du_ciel
 
 ESSAI = os.environ.get('ESSAI') == '1'
@@ -735,6 +737,10 @@ def etape_publier(entree, sortie, publie):
     journal(f'images de savants à voir : {len(a_voir)}, pas encore vues : {manque}')
     index = json.load(open(f'{entree}/index.json', encoding='utf-8'))
     index['version'] = time.strftime('%Y-%m-%d-%H%M')
+    if not ESSAI:                                                # 25/12/2026 : raretés relues à la main (legendaires.txt)
+        tout, descendues, montees = refaire_morceaux(tout, index, MORCEAU)
+        journal(f'raretés : {len(descendues)} cartes descendues :', ', '.join(map(nom, descendues)))
+        journal(f'raretés : {len(montees)} cartes montées d’un cran :', ', '.join(f'{nom(c)} ({r + 1})' for c, r in montees))
     for ch, _, cs in tout:
         with gzip.open(f'{publie}/{os.path.basename(ch)}', 'wt', encoding='utf-8') as f: json.dump(cs, f, ensure_ascii=False, separators=(',', ':'))
     ecrire(f'{publie}/index.json', index)

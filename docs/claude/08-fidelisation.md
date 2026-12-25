@@ -824,3 +824,17 @@ ville, observatoire, parrain, auteur, espèce voisine), dans tous les robots. Av
 - Les notifications sont converties à l'heure du téléphone (`versTelephone`).
 - **Collection** : un seul enregistrement à la fois (`EtatCartes._sauver`), version précédente gardée dans `cartes_collection.json.avant`.
 - Tests : `test/heure_et_chrono_test.dart`.
+
+## Corrections de la vérification de la 1.0.99 (25/12/2026)
+
+- **Pochettes** : `EtatCartes.preparerPochette()` tire les cartes et les garde, sans rien compter ; `ouvrirPochette()` compte et range au
+  moment où la pochette est déchirée (`onOuvert`). Fermer pendant « Tes cartes arrivent… » ne perd et ne donne donc rien. Un lot n'est
+  pas payé si l'écran est quitté avant l'arrivée des cartes (`encoreLa`).
+- **Démarrage raté** : écran avec « Réessayer » (`_Probleme`, main.dart). **À venir** sans réseau la première fois : « Pas de connexion ».
+- **Gros texte** : `tailleSansCoupure` rétrécit un titre plutôt que de couper un mot ; le texte dessiné sur une carte ne suit plus le
+  réglage de taille du téléphone (la fiche dessous, si).
+- **Raretés relues** : la rareté vient des lectures Wikipédia, donc des romancières ou des vedettes étaient Légendaires. La liste
+  `.github/cartes/legendaires.txt` (51 cartes) les descend à « Rare », et `cartes_rangs.py` fait monter les suivantes pour garder les mêmes
+  quantités. Appliqué à chaque publication (cartes_voir.py et cartes_verifier.py). Une carte déjà gagnée garde sa rareté.
+- Savants légendaires encore sans photo (Leibniz, Heidegger…) : leur photo ne sera mise que si le robot des images la prouve.
+- Tests : `test/corrections_1_0_99_test.dart`.
