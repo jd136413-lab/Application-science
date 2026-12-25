@@ -91,6 +91,7 @@ fiches et cartes finales (image, vidéo, traduction comprises), `resultats/rappo
    reste une question. Vérifier que `rapport.txt` commence par « PUBLICATION » et que les écritures refusées sont à 0. S'il dit autre chose ou
    si le lancement échoue, NE PAS relancer à l'aveugle (les notifications partiraient deux fois) : lire d'abord le rapport, et prévenir Maxime.
    Une erreur découverte après la publication se corrige avec `qualite/corrections_texte.json` (workflow gratuit `corriger-cartes`).
+   Le même fichier remet une carte « À venir » retirée à tort (`{"table": "upcoming_events", "remettre": "<id>", "raison": "…", "fait": false}`).
 8. Écrire les fiches françaises, lisibles, dans `/mnt/project-files/essai-chaine/AAAA-MM-JJ.md` (titre, ★, texte,
    sources, image, vidéo, recoupements, alertes restantes ; puis les cartes « À venir » ajoutées ou changées) pour que Maxime
    puisse les relire (ajouter `-matin` ou `-soir` au nom).
@@ -143,3 +144,10 @@ fiches et cartes finales (image, vidéo, traduction comprises), `resultats/rappo
 - **Pour revenir à l'agent** : `default: true` sous `reprendre` dans `agent.yml`, tâche « Suivi qualité » réactivée, tâche « Chaîne » en pause.
 - Le 03/01/2027 (fin des limites doublées de l'abonnement) : mesurer la consommation avec Maxime ; si c'est trop, un seul passage par jour.
 - Le bilan des sources (`agent/bilan_sources.md`) est enregistré par `chaine.yml` au passage du matin.
+
+## Une seule fois : passage du 26/12/2026 au matin (section à ignorer ensuite)
+
+Reprendre deux sujets déjà écrits et vérifiés pendant l'essai, dans `chaine/travail.json` de la branche `claude/project-thread-c97ird` du repo
+privé : la fiche « Moelle épinière : un implant vide la vessie de rats blessés » (compte dans les 4 fiches) et la carte Chang'e 7. Faire relire leurs
+articles avec `mode=lire` (Cambridge, Houston Methodist, CGTN), remplacer `n` et `complements` par les nouveaux numéros `L…`, ajouter `source_nom`,
+`source_date` et `avancee`. La carte doit dire que le lancement, prévu en 2026, a été reporté à 2027.
