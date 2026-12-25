@@ -1,5 +1,42 @@
 # Journal qualité (un passage par section, le plus récent en haut)
 
+## 25/12/2026 · soir (18h20)
+
+- Run 51821002550 (succès, 19 min) · **4 fiches** (2 Sciences : bactéries de l'intestin et mémoire des souris (ScienceDaily ;
+  Stanford, Nature) 2★, exercice et fibrillation auriculaire (ScienceDaily ; The BMJ) 2★ ; 2 Technologies : drone bûcheron
+  (Futura Sciences ; AirForestry) 1★, voix de synthèse dans un QR code (Tom's Hardware ; Ampixa Labs) 1★), 2 ignorées à raison
+  (avion électrique chinois, conseils médicaux des IA), 1 **faux doublon** (méduse « immortelle » écartée à cause du drone), 0 erreur ·
+  À venir : 1 carte créée avec résumé (ASUS au CES), 1 carte **retirée à tort** (loi française sur les réseaux sociaux) · coût
+  **0,0673 $** (normal). Budget de décembre : **2,86 $** pour 2,30 $ visés ; encore 12 passages, soit ≈ 3,6 $ : un ou deux
+  passages pourraient être bloqués le 31/12. 4 notifications. Images : **1 sur 4** (image de la vidéo du drone ; non vue d'ici).
+- **Accès** : base et site toujours bloqués ; fiches lues dans une sauvegarde fraîche (workflow gratuit « Sauvegarde de la
+  base », run 51825091176) ; textes lus par l'agent dans le repo privé.
+- **Vérification sur les sources (priorité n° 1)** : 4 fiches sur 4 et la carte ASUS lues, **5 recoupées** avec d'autres sources. Les
+  articles de Nature et du BMJ n'ont pas été lus eux-mêmes (communiqués et comptes rendus). **44 corrections** écrites,
+  **44 appliquées sur 44** (run 51825592977).
+- Corrections principales : **souris** : étude parue le 11 mars 2026, pas « en décembre » ; la « limite » était un mécanisme, la
+  vraie (souris seulement) est remise ; titre éclairci. **Drone** : la rentabilité demande 100 à 130 arbres **par heure**, pas « une
+  centaine d'arbres coupés » ; récolte entièrement autonome montrée seulement sur un terrain d'essai ; les 8 % sont des données
+  préliminaires. **Exercice** : phrase automatique sur la « disponibilité » remplacée, hospitalisations chiffrées (37 contre 67),
+  parution le 2 décembre. **QR code** : deux réponses à côté de la question refaites, anglais traduit, logiciel de 11,6 Mo
+  nécessaire expliqué. **ASUS** : heure de la conférence ajoutée (6 janvier à minuit, heure de Paris).
+- Fiches (notées telles que publiées) : moyenne **6,63/10** (5,75 · 7 · 7 · 6,75), contre 6,75 ce matin ; moyenne glissante sur
+  6 passages : **6,38** (Exactitude 1,93 · Clarté 1,06 · Questions 1,12 · Chiffres 0,61 · Limites 0,41 · Économie 0,84 ·
+  Titre 0,40). Meilleures : drone et exercice (7). Moins bonne : souris (5,75). Carte ASUS : 7.
+- Défauts : **date ou revue absente ou fausse** (4 fiches ; récurrent, décision de Maxime attendue) ; **sujet ancien** (souris,
+  9 mois : ScienceDaily affiche sa propre date, et l'agent n'a lu que les 10 000 premiers caractères) ; **vraie limite supprimée
+  par le programme** (souris) ; phrase automatique hors sujet (exercice, 1er cas pour « disponibilité ») ; réponse à côté de la
+  question (QR code). Étoiles cohérentes.
+- **Équilibre** : 2 Sciences (santé), 2 Technologies (mobilité, IA). Au plafond de leur famille : implant NeuroXess, implant de
+  Cambridge pour la vessie, bois lumineux, plateau magnétique « kagome ». Page illisible : cannibalisme des Néandertaliens (403).
+- Effet des corrections précédentes : bloc coupé annoncé comme absent 0 cas (+) ; étude de plusieurs mois : **1 cas non vu**
+  (souris, mars 2026 : aucune date dans le texte lu) (−) ; « la source » 0 cas (+) ; nombre de pays 0 cas (+) ; commentaire de
+  lecteur 0 cas (+, mesure terminée) ; phrase « durée de vie » 0 cas (+, mesure terminée).
+- Taille des consignes : inchangée (21 023 · 3 364 · 4 472 · 1 215 car.) ; croissance nette 0.
+- Fait : corrections de texte ; **2 corrections mineures du programme** (vérification verte, fusion sans compilation) : deux
+  cartes À venir de pays différents ne sont plus un doublon ; une limite « à vérifier chez l'humain » n'est plus supprimée.
+  Elles touchent des outils communs à l'agent et à la chaîne « Sonnet + Opus » ; les fiches de l'agent du 25/12 étaient déjà écrites.
+
 ## 25/12/2026 · matin (8h20)
 
 - Run 51746493498 (succès, 16 min) · **2 fiches** au lieu de 4 (1 Sciences : étoile qui aspire l'atmosphère de sa planète

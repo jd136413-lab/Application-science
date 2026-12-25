@@ -500,3 +500,15 @@ refusé à la tâche ce soir (voir propositions).
 | Fiche qui parle de « la source » ; nombre de pays de l'équipe (24/12 matin) | — | 2e passage : 0 cas pour les deux (+) |
 | Commentaire de lecteur ; phrase « Ni durée de vie… » (23/12 soir) | — | 3e passage : 0 cas pour les deux (+) |
 | Date d'une autre étude ignorée (23/12 matin) | — | 4e passage : 0 cas (+, mesure terminée) |
+
+## 25/12/2026 · soir (suivi automatique)
+
+| Défaut visé | Correction | Effet mesuré |
+|---|---|---|
+| Erreurs et passages flous des 4 fiches et de la carte ASUS (souris : étude de mars 2026 et non de décembre, fausse limite ; drone : 100 à 130 arbres par heure et non une centaine en tout ; exercice : phrase automatique hors sujet ; QR code : réponses à côté de la question) | 44 corrections via `corrections_texte.json`, appliquées par `corriger-cartes` (run 51825592977) | appliqué (44/44) |
+| Carte À venir retirée à tort (loi française sur les réseaux sociaux, 3★, prise pour un doublon de l'interdiction britannique ; 4e cas depuis le 19/12) | `a_venir.py` (`pays_differents`) : des cartes dont les lieux nomment des pays différents ne sont jamais un doublon. Aucune ligne de consigne. Branche verif/, vérification verte, fusion squash. | à mesurer sur les 4 prochains passages |
+| Vraie limite supprimée (« … doit encore être vérifié chez l'humain » pris pour une note destinée à l'équipe) | `fiche_blocs.py` (`NOTE_REDACTEUR`) : « à vérifier » ou « doit être vérifié » suivi de « chez », « sur des… », « par d'autres » n'est plus retiré. Aucune ligne de consigne. Même branche. | à mesurer sur les 4 prochains passages |
+| Bloc coupé annoncé comme absent (24/12 soir) | — | 2e passage : 0 cas (+) |
+| Étude de l'année vieille de plusieurs mois (24/12 soir) | — | 2e passage : 1 cas non vu (souris : aucune date d'étude dans le texte lu) (−) |
+| Fiche qui parle de « la source » ; nombre de pays de l'équipe (24/12 matin) | — | 3e passage : 0 cas pour les deux (+) |
+| Commentaire de lecteur ; phrase « Ni durée de vie… » (23/12 soir) | — | 4e passage : 0 cas pour les deux (+, mesure terminée) |
