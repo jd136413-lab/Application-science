@@ -281,7 +281,17 @@ def preparer(depot: Depot, candidats: dict, f: dict) -> tuple[dict, dict, list[s
     ligne = m.preparer_ligne(fil, {k: f.get(k) for k in ("title", "theme", "importance", "type_etude")}, art)
     if not m.appliquer_blocs(ligne, {"fiche": finale, "alertes_finales": [], "problemes": [], "profil": prof}):
         raise ValueError("fiche vide après contrôles")
-    return art, ligne, alertes + m.controle_qualite(ligne, art)
+    return art, ligne, alertes + alertes_choix(f) + m.controle_qualite(ligne, art)
+
+
+def alertes_choix(f: dict) -> list[str]:
+    """25/12 : la chaîne gardait des sujets que l'agent écarte (test d'IA, mise à jour) et donnait trop d'étoiles."""
+    alertes = []
+    if not une_ligne(f.get("avancee")):
+        alertes.append("« avancee » manque : dire en une phrase ce que l'on sait ou peut faire de nouveau, sinon changer de sujet")
+    if int(f.get("importance") or 1) >= 3 and not une_ligne(f.get("etoiles_raison")):
+        alertes.append("3 étoiles ou plus sans « etoiles_raison » : quelques fiches par semaine seulement")
+    return alertes
 
 
 def a_traduire(ligne: dict) -> dict:

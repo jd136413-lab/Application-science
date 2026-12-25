@@ -1,4 +1,7 @@
-# Agent de collecte.
+# Agent de collecte (payant). EN PAUSE depuis le 25/12/2026 : Maxime l'a remplacé par la chaîne « Sonnet + Opus »
+# (qualite/CHAINE.md). cron-job.org peut continuer d'appuyer : sans la case « reprendre », rien ne tourne, rien n'est payé.
+#  - POUR LE RELANCER UNE FOIS : Run workflow, cocher « Relancer l'agent payant ».
+#  - POUR LE REMETTRE EN SERVICE : mettre `default: true` sous `reprendre`, et arrêter la tâche « Chaîne Sonnet + Opus ».
 #  - AUTOMATIQUE : déclenché 2 fois par jour (8 h 20 et 18 h 20, heure de Paris)
 #    par le site cron-job.org (tâche « Agent Novum » ; nom interne, peut rester), qui « appuie » sur
 #    Run workflow avec un jeton GitHub limité à ce repo (permission Actions).
@@ -16,6 +19,10 @@ name: Agent de collecte
 on:
   workflow_dispatch:
     inputs:
+      reprendre:
+        description: "Relancer l'agent payant (il est en pause depuis le 25/12/2026)"
+        type: boolean
+        default: false
       fil:
         description: "Sources à lire (Claude décide ensuite du fil de chaque article : Sciences, Technologies ou les deux)"
         type: choice
@@ -47,6 +54,7 @@ concurrency:
 
 jobs:
   collecte:
+    if: ${{ inputs.reprendre }}
     runs-on: ubuntu-latest
     timeout-minutes: 45   # 160 sources à lire + attente du traitement par lot (15 min max)
     steps:
