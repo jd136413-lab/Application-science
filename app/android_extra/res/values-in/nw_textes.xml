@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textes des widgets dans la liste « Widgets » du téléphone et dans les aperçus (voir values/nw_textes.xml). -->
+<resources>
+    <string name="nw_nom_une">Utama</string>
+    <string name="nw_nom_jeu">Permainan hari ini</string>
+    <string name="nw_nom_avenir">Segera</string>
+    <string name="nw_desc_une">Penemuan terpenting hari ini, lengkap dengan gambar dan bintang.</string>
+    <string name="nw_desc_jeu">Angka yang Tepat dan Hari ini dalam sejarah: belum dimainkan atau selesai, dan rangkaian Anda.</string>
+    <string name="nw_desc_avenir">Hitung mundur ke acara sains dan teknologi berikutnya.</string>
+    <string name="nw_ex_titre">Arus tanpa kehilangan pada suhu hampir 0 °C</string>
+    <string name="nw_ex_famille">Fisika &amp; kimia</string>
+    <string name="nw_ex_source">Nature</string>
+    <string name="nw_ex_une_2">Eksoplanet baru di zona layak huni</string>
+    <string name="nw_ex_une_3">Baterai yang terisi dalam 5 menit</string>
+    <string name="nw_ex_chiffre">Angka yang Tepat</string>
+    <string name="nw_ex_quiz">Hari ini dalam sejarah</string>
+    <string name="nw_ex_a_jouer">Belum dimainkan</string>
+    <string name="nw_ex_fait">Selesai ✓</string>
+    <string name="nw_ex_question">Berapa km jarak ke Bulan?</string>
+    <string name="nw_ex_compte">3 hr</string>
+    <string name="nw_ex_evenement">Uji terbang Starship</string>
+    <string name="nw_ex_date">Min, 22 Des</string>
+    <string name="nw_vide">Buka NovaSTEM sekali untuk mengisi widget ini.</string>
+</resources>

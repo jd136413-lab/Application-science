@@ -34,8 +34,15 @@ class TraductionsPretes extends ChangeNotifier {
   /// Des traductions sont là pour cette langue.
   bool pour(String langue) => langue == _langue && _textes.isNotEmpty;
 
-  String? lire(String francais, String langue) =>
-      pour(langue) && francais.trim().isNotEmpty ? _textes[cleTexte(francais)] : null;
+  String? lire(String francais, String langue) {
+    if (!pour(langue) || francais.trim().isEmpty) return null;
+    final t = _textes[cleTexte(francais)];
+    final i = t == null ? francais.indexOf(' : ') : -1;
+    if (i < 1) return t;
+    // « mot : définition » du vocabulaire : les deux morceaux sont traduits à part
+    final mot = _textes[cleTexte(francais.substring(0, i))], definition = _textes[cleTexte(francais.substring(i + 3))];
+    return mot == null || definition == null ? null : '$mot${const {'zh', 'ja'}.contains(langue) ? '：' : ': '}$definition';
+  }
 
   Future<File?> _fichier(String nom) async {
     if (kIsWeb) return null; // le navigateur garde lui-même le fichier

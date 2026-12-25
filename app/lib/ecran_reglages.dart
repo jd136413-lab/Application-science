@@ -322,8 +322,8 @@ class EcranLangue extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
               child: Text(
                   traductionArticlesPossible
-                      ? tr('Les articles sont traduits directement sur ton téléphone. La première fois, la langue est téléchargée (environ 30 Mo), puis tout fonctionne sans réseau.')
-                      : tr('Sur la version web, les articles restent en français.'),
+                      ? tr('Les articles arrivent déjà traduits. S’il en manque un, ton téléphone le traduit lui-même ; la première fois, il télécharge pour cela la langue (environ 30 Mo).')
+                      : tr('Les articles arrivent déjà traduits. S’il en manque un, il s’affiche en anglais.'),
                   style: police(policeTexte, taille: 14, couleur: p.texteDiscret, hauteur: 1.45)),
             ),
             ligne(null, tr('Automatique (langue du téléphone)'), detail: languesDisponibles[langueDuTelephone()]),

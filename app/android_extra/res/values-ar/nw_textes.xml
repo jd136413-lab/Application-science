@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textes des widgets dans la liste « Widgets » du téléphone et dans les aperçus (voir values/nw_textes.xml). -->
+<resources>
+    <string name="nw_nom_une">الأبرز</string>
+    <string name="nw_nom_jeu">لعبة اليوم</string>
+    <string name="nw_nom_avenir">قريبًا</string>
+    <string name="nw_desc_une">أهم اكتشاف في اليوم، مع صورته ونجومه.</string>
+    <string name="nw_desc_jeu">الرقم الصحيح وفي مثل هذا اليوم: للعب أو مكتملة، مع سلسلتك.</string>
+    <string name="nw_desc_avenir">عدّ تنازلي لأقرب أحداث العلوم والتكنولوجيا.</string>
+    <string name="nw_ex_titre">تيار بلا فقد عند نحو 0 °م</string>
+    <string name="nw_ex_famille">الفيزياء والكيمياء</string>
+    <string name="nw_ex_source">Nature</string>
+    <string name="nw_ex_une_2">كوكب خارجي جديد في النطاق الصالح للسكن</string>
+    <string name="nw_ex_une_3">بطارية تُشحن في 5 دقائق</string>
+    <string name="nw_ex_chiffre">الرقم الصحيح</string>
+    <string name="nw_ex_quiz">في مثل هذا اليوم</string>
+    <string name="nw_ex_a_jouer">للعب</string>
+    <string name="nw_ex_fait">تمّ ✓</string>
+    <string name="nw_ex_question">كم يبعد القمر، بالكيلومتر؟</string>
+    <string name="nw_ex_compte">3 أيام</string>
+    <string name="nw_ex_evenement">رحلة تجريبية لـ Starship</string>
+    <string name="nw_ex_date">الأحد 22 ديسمبر</string>
+    <string name="nw_vide">افتح NovaSTEM مرة واحدة لملء هذه الأداة.</string>
+</resources>

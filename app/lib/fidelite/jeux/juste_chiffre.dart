@@ -334,11 +334,16 @@ class _JeuChiffreState extends State<JeuChiffre> with SingleTickerProviderStateM
         ),
       ),
     );
-    return Row(children: [
-      _boutonPas(context, -1),
-      Expanded(child: nombre),
-      _boutonPas(context, 1),
-    ]);
+    // « − » à gauche et « + » à droite dans toutes les langues, comme la règle juste en dessous
+    final sens = Directionality.of(context);
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: Row(children: [
+        _boutonPas(context, -1),
+        Expanded(child: Directionality(textDirection: sens, child: nombre)),
+        _boutonPas(context, 1),
+      ]),
+    );
   }
 
   /// Après la réponse : les points (qui défilent), l'écart et la vraie valeur.

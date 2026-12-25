@@ -580,14 +580,20 @@ String iconeEvenement(Evenement e) {
 
 /// Titre de la liste : sans le thème du début (« Ciel : la pluie… » → « La pluie… »),
 /// le type et l'icône le disent déjà (maquette 83 C). Le détail garde le titre complet.
-String titreCourt(String titre) {
-  final i = titre.indexOf(' : ');
-  if (i <= 0 || titre.substring(0, i).split(' ').length > 3) return titre;
-  final reste = titre.substring(i + 3).trim();
-  if (reste.isEmpty) return titre;
+///
+/// Dans une autre langue ([francais] : le titre d'origine), c'est le français qui dit s'il faut couper : « Himmel: »,
+/// « 天空：», « السماء: »… se retirent quand « Ciel : » se retire.
+String titreCourt(String titre, [String? francais]) {
+  final fr = francais ?? titre;
+  final i = fr.indexOf(' : ');
+  if (i <= 0 || fr.substring(0, i).split(' ').length > 3) return titre;
   // « Corée du Sud : premier vol de SA fusée » : sans le début, on ne sait plus de qui on parle.
-  if (RegExp(r'\b(sa|son|ses|leur|leurs)\b', caseSensitive: false).hasMatch(reste.split(' ').take(8).join(' '))) return titre;
-  return reste[0].enMajuscules + reste.substring(1);
+  final suite = fr.substring(i + 3).trim().split(' ').take(8).join(' ');
+  if (RegExp(r'\b(sa|son|ses|leur|leurs)\b', caseSensitive: false).hasMatch(suite)) return titre;
+  final deux = RegExp(r' ?[:：]\s*').firstMatch(titre);
+  if (deux == null || deux.start == 0 || deux.start > 40) return titre;
+  final reste = titre.substring(deux.end).trim();
+  return reste.isEmpty ? titre : reste[0].enMajuscules + reste.substring(1);
 }
 
 /// Vignette « compte à rebours » : gros chiffre + « jours » (maquette 83 C).
@@ -678,7 +684,7 @@ class LigneEvenement extends StatelessWidget {
                     style: police(policeTexte, taille: 11.5, graisse: FontWeight.w800, couleur: encre))),
                 const SizedBox(height: 3),
                 TexteArticle(e.titre,
-                    nettoyer: titreCourt,
+                    nettoyer: (t) => titreCourt(t, e.titre),
                     style: police(policeTitres, taille: 15.5, graisse: FontWeight.w700, couleur: p.texte, hauteur: 1.2)
                         .copyWith(decoration: e.annule ? TextDecoration.lineThrough : null)),
                 // Annulé, reporté ou visibilité dans le ciel : l'information la plus utile d'abord.

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textes des widgets dans la liste « Widgets » du téléphone et dans les aperçus (voir values/nw_textes.xml). -->
+<resources>
+    <string name="nw_nom_une">Topmeldung</string>
+    <string name="nw_nom_jeu">Das Spiel des Tages</string>
+    <string name="nw_nom_avenir">Demnächst</string>
+    <string name="nw_desc_une">Die wichtigste Entdeckung des Tages, mit Bild und Sternen.</string>
+    <string name="nw_desc_jeu">Die richtige Zahl und An diesem Tag: offen oder gespielt, dazu deine Serie.</string>
+    <string name="nw_desc_avenir">Countdown bis zu den nächsten Ereignissen aus Wissenschaft und Technik.</string>
+    <string name="nw_ex_titre">Strom ohne Verluste bei fast 0 °C</string>
+    <string name="nw_ex_famille">Physik &amp; Chemie</string>
+    <string name="nw_ex_source">Nature</string>
+    <string name="nw_ex_une_2">Ein neuer Exoplanet in der habitablen Zone</string>
+    <string name="nw_ex_une_3">Ein Akku, der in 5 Minuten lädt</string>
+    <string name="nw_ex_chiffre">Die richtige Zahl</string>
+    <string name="nw_ex_quiz">An diesem Tag</string>
+    <string name="nw_ex_a_jouer">Offen</string>
+    <string name="nw_ex_fait">Erledigt ✓</string>
+    <string name="nw_ex_question">Wie weit ist der Mond entfernt, in km?</string>
+    <string name="nw_ex_compte">3 T.</string>
+    <string name="nw_ex_evenement">Testflug des Starship</string>
+    <string name="nw_ex_date">So., 22. Dez.</string>
+    <string name="nw_vide">Öffne NovaSTEM einmal, um dieses Widget zu füllen.</string>
+</resources>

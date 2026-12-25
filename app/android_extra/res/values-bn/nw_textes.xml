@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textes des widgets dans la liste « Widgets » du téléphone et dans les aperçus (voir values/nw_textes.xml). -->
+<resources>
+    <string name="nw_nom_une">প্রধান খবর</string>
+    <string name="nw_nom_jeu">আজকের খেলা</string>
+    <string name="nw_nom_avenir">আসন্ন</string>
+    <string name="nw_desc_une">দিনের সবচেয়ে গুরুত্বপূর্ণ আবিষ্কার, ছবি ও তারাসহ।</string>
+    <string name="nw_desc_jeu">সঠিক সংখ্যা ও এই দিনে: খেলা বাকি বা শেষ, আর আপনার ধারা।</string>
+    <string name="nw_desc_avenir">বিজ্ঞান ও প্রযুক্তির আসন্ন ঘটনার ক্ষণগণনা।</string>
+    <string name="nw_ex_titre">প্রায় 0 °C-এ অপচয়হীন বিদ্যুৎ</string>
+    <string name="nw_ex_famille">পদার্থবিদ্যা ও রসায়ন</string>
+    <string name="nw_ex_source">Nature</string>
+    <string name="nw_ex_une_2">বাসযোগ্য অঞ্চলে নতুন একটি বহির্গ্রহ</string>
+    <string name="nw_ex_une_3">5 মিনিটে চার্জ হওয়া ব্যাটারি</string>
+    <string name="nw_ex_chiffre">সঠিক সংখ্যা</string>
+    <string name="nw_ex_quiz">এই দিনে</string>
+    <string name="nw_ex_a_jouer">খেলা বাকি</string>
+    <string name="nw_ex_fait">শেষ ✓</string>
+    <string name="nw_ex_question">চাঁদ কত কিমি দূরে?</string>
+    <string name="nw_ex_compte">3 দিন</string>
+    <string name="nw_ex_evenement">Starship-এর পরীক্ষামূলক উড্ডয়ন</string>
+    <string name="nw_ex_date">রবি, 22 ডিসে</string>
+    <string name="nw_vide">এই উইজেট ভরতে NovaSTEM একবার খুলুন।</string>
+</resources>

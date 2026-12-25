@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textes des widgets dans la liste « Widgets » du téléphone et dans les aperçus (voir values/nw_textes.xml). -->
+<resources>
+    <string name="nw_nom_une">Uitgelicht</string>
+    <string name="nw_nom_jeu">Het spel van de dag</string>
+    <string name="nw_nom_avenir">Binnenkort</string>
+    <string name="nw_desc_une">De belangrijkste ontdekking van de dag, met foto en sterren.</string>
+    <string name="nw_desc_jeu">Het Juiste Getal en Op deze dag: nog te spelen of klaar, en je reeks.</string>
+    <string name="nw_desc_avenir">Aftellen naar de volgende evenementen in wetenschap en techniek.</string>
+    <string name="nw_ex_titre">Stroom zonder verlies bij bijna 0 °C</string>
+    <string name="nw_ex_famille">Natuur- &amp; scheikunde</string>
+    <string name="nw_ex_source">Nature</string>
+    <string name="nw_ex_une_2">Een nieuwe exoplaneet in de leefbare zone</string>
+    <string name="nw_ex_une_3">Een batterij die in 5 minuten oplaadt</string>
+    <string name="nw_ex_chiffre">Het Juiste Getal</string>
+    <string name="nw_ex_quiz">Op deze dag</string>
+    <string name="nw_ex_a_jouer">Te spelen</string>
+    <string name="nw_ex_fait">Klaar ✓</string>
+    <string name="nw_ex_question">Hoe ver weg is de maan, in km?</string>
+    <string name="nw_ex_compte">3 d</string>
+    <string name="nw_ex_evenement">Testvlucht van Starship</string>
+    <string name="nw_ex_date">zo 22 dec</string>
+    <string name="nw_vide">Open NovaSTEM één keer om deze widget te vullen.</string>
+</resources>

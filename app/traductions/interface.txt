@@ -1038,47 +1038,47 @@ ko 자동 (휴대폰 언어)
 id Otomatis (bahasa ponsel)
 vi Tự động (ngôn ngữ điện thoại)
 
-@ Les articles sont traduits directement sur ton téléphone. La première fois, la langue est téléchargée (environ 30 Mo), puis tout fonctionne sans réseau.
-en Articles are translated right on your phone. The first time, the language is downloaded (about 30 MB); after that, it works offline.
-es Los artículos se traducen directamente en tu teléfono. La primera vez se descarga el idioma (unos 30 MB) y después funciona sin conexión.
-pt Os artigos são traduzidos diretamente no seu celular. Da primeira vez, o idioma é transferido (cerca de 30 MB) e depois funciona sem rede.
-de Artikel werden direkt auf deinem Telefon übersetzt. Beim ersten Mal wird die Sprache heruntergeladen (ca. 30 MB), danach funktioniert alles offline.
-it Gli articoli vengono tradotti direttamente sul telefono. La prima volta la lingua viene scaricata (circa 30 MB), poi tutto funziona offline.
-nl Artikelen worden direct op je telefoon vertaald. De eerste keer wordt de taal gedownload (ongeveer 30 MB), daarna werkt alles offline.
-pl Artykuły są tłumaczone bezpośrednio na telefonie. Za pierwszym razem język jest pobierany (ok. 30 MB), potem wszystko działa offline.
-ru Статьи переводятся прямо на телефоне. В первый раз язык загружается (около 30 МБ), затем всё работает без сети.
-uk Статті перекладаються просто на телефоні. Першого разу мова завантажується (близько 30 МБ), далі все працює без мережі.
-tr Makaleler doğrudan telefonunuzda çevrilir. İlk seferde dil indirilir (yaklaşık 30 MB), sonra her şey çevrimdışı çalışır.
-ar تُترجم المقالات مباشرة على هاتفك. في المرة الأولى تُنزَّل اللغة (نحو 30 ميغابايت)، ثم يعمل كل شيء دون اتصال.
-hi लेखों का अनुवाद सीधे आपके फ़ोन पर होता है। पहली बार भाषा डाउनलोड होती है (लगभग 30 MB), फिर सब कुछ बिना इंटरनेट के चलता है।
-bn নিবন্ধগুলো সরাসরি আপনার ফোনেই অনুবাদ হয়। প্রথমবার ভাষাটি ডাউনলোড হয় (প্রায় ৩০ MB), তারপর ইন্টারনেট ছাড়াই চলে।
-ur مضامین کا ترجمہ براہِ راست آپ کے فون پر ہوتا ہے۔ پہلی بار زبان ڈاؤن لوڈ ہوتی ہے (تقریباً 30 MB)، پھر سب کچھ انٹرنیٹ کے بغیر چلتا ہے۔
-zh 文章直接在手机上翻译。首次使用时会下载语言包（约 30 MB），之后无需联网。
-ja 記事は端末上で直接翻訳されます。初回のみ言語データ（約30 MB）をダウンロードし、その後はオフラインで使えます。
-ko 기사는 휴대폰에서 바로 번역돼요. 처음 한 번 언어 데이터(약 30MB)를 내려받으면 이후에는 인터넷 없이도 작동해요.
-id Artikel diterjemahkan langsung di ponsel Anda. Pertama kali, bahasa diunduh (sekitar 30 MB), setelah itu semuanya berjalan tanpa internet.
-vi Bài viết được dịch ngay trên điện thoại. Lần đầu, ngôn ngữ sẽ được tải về (khoảng 30 MB), sau đó mọi thứ hoạt động không cần mạng.
+@ Les articles arrivent déjà traduits. S’il en manque un, ton téléphone le traduit lui-même ; la première fois, il télécharge pour cela la langue (environ 30 Mo).
+en Articles arrive already translated. If one is missing, your phone translates it itself; the first time, it downloads the language for this (about 30 MB).
+es Los artículos llegan ya traducidos. Si falta alguno, tu teléfono lo traduce solo; la primera vez, descarga el idioma para ello (unos 30 MB).
+pt Os artigos já chegam traduzidos. Se faltar algum, seu celular mesmo o traduz; na primeira vez, ele baixa o idioma para isso (cerca de 30 MB).
+de Die Artikel kommen schon übersetzt an. Fehlt einer, übersetzt ihn dein Telefon selbst; beim ersten Mal lädt es dafür die Sprache herunter (etwa 30 MB).
+it Gli articoli arrivano già tradotti. Se ne manca uno, lo traduce il tuo telefono; la prima volta scarica per questo la lingua (circa 30 MB).
+nl De artikelen komen al vertaald binnen. Ontbreekt er een, dan vertaalt je telefoon het zelf; de eerste keer downloadt hij daarvoor de taal (ongeveer 30 MB).
+pl Artykuły przychodzą już przetłumaczone. Jeśli któregoś brakuje, telefon przetłumaczy go sam; za pierwszym razem pobierze do tego język (około 30 MB).
+ru Статьи приходят уже переведёнными. Если какой-то не хватает, телефон переведёт её сам; в первый раз он скачает для этого язык (около 30 МБ).
+uk Статті надходять уже перекладеними. Якщо якоїсь бракує, телефон перекладе її сам; першого разу він завантажить для цього мову (близько 30 МБ).
+tr Makaleler çevrilmiş olarak gelir. Eksik olan varsa telefonun kendisi çevirir; ilk seferde bunun için dili indirir (yaklaşık 30 MB).
+ar تصلك المقالات مترجمة مسبقًا. وإذا نقص أحدها، يترجمه هاتفك بنفسه؛ وفي المرة الأولى ينزّل اللغة لذلك (نحو 30 ميغابايت).
+hi लेख पहले से अनुवादित आते हैं। अगर कोई छूट जाए, तो आपका फ़ोन उसका अनुवाद ख़ुद करता है; पहली बार वह इसके लिए भाषा डाउनलोड करता है (लगभग 30 MB)।
+bn নিবন্ধগুলো অনূদিত অবস্থাতেই আসে। কোনোটি বাদ পড়লে আপনার ফোন নিজেই অনুবাদ করে; প্রথমবার এর জন্য ভাষাটি ডাউনলোড করে (প্রায় 30 MB)।
+ur مضامین پہلے سے ترجمہ شدہ آتے ہیں۔ اگر کوئی رہ جائے تو آپ کا فون خود اس کا ترجمہ کرتا ہے؛ پہلی بار وہ اس کے لیے زبان ڈاؤن لوڈ کرتا ہے (تقریباً 30 MB)۔
+zh 文章送达时已经翻译好。如果有缺漏，手机会自行翻译；首次使用时会为此下载语言包（约 30 MB）。
+ja 記事は翻訳済みで届きます。まだのものがあれば、端末が自動で翻訳します。初回のみ、そのための言語データ（約30 MB）をダウンロードします。
+ko 기사는 이미 번역된 상태로 도착해요. 빠진 기사가 있으면 휴대폰이 직접 번역하고, 처음 한 번은 언어를 다운로드해요(약 30MB).
+id Artikel datang sudah diterjemahkan. Jika ada yang belum, ponsel Anda menerjemahkannya sendiri; pertama kali, ponsel mengunduh bahasanya dulu (sekitar 30 MB).
+vi Các bài viết đến tay bạn đã được dịch sẵn. Nếu thiếu bài nào, điện thoại sẽ tự dịch; lần đầu, máy tải ngôn ngữ về để làm việc đó (khoảng 30 MB).
 
-@ Sur la version web, les articles restent en français.
-en On the web version, articles that have not been translated yet stay in French.
-es En la versión web, los artículos se muestran en francés.
-pt Na versão web, os artigos ficam em francês.
-de In der Webversion bleiben die Artikel auf Französisch.
-it Nella versione web gli articoli restano in francese.
-nl In de webversie blijven artikelen in het Frans.
-pl W wersji internetowej artykuły pozostają po francusku.
-ru В веб-версии статьи остаются на французском.
-uk У веб-версії статті залишаються французькою.
-tr Web sürümünde makaleler Fransızca kalır.
-ar في نسخة الويب، تبقى المقالات بالفرنسية.
-hi वेब संस्करण में लेख फ़्रेंच में ही रहते हैं।
-bn ওয়েব সংস্করণে নিবন্ধগুলো ফরাসিতেই থাকে।
-ur ویب ورژن میں مضامین فرانسیسی میں ہی رہتے ہیں۔
-zh 网页版中文章保持法语。
-ja ウェブ版では記事はフランス語のままです。
-ko 웹 버전에서는 기사가 프랑스어로 표시돼요.
-id Di versi web, artikel tetap dalam bahasa Prancis.
-vi Trên phiên bản web, bài viết vẫn bằng tiếng Pháp.
+@ Les articles arrivent déjà traduits. S’il en manque un, il s’affiche en anglais.
+en Articles arrive already translated. If one is missing, it’s shown in English.
+es Los artículos llegan ya traducidos. Si falta alguno, se muestra en inglés.
+pt Os artigos já chegam traduzidos. Se faltar algum, ele aparece em inglês.
+de Die Artikel kommen schon übersetzt an. Fehlt einer, wird er auf Englisch angezeigt.
+it Gli articoli arrivano già tradotti. Se ne manca uno, viene mostrato in inglese.
+nl De artikelen komen al vertaald binnen. Ontbreekt er een, dan wordt het in het Engels getoond.
+pl Artykuły przychodzą już przetłumaczone. Jeśli któregoś brakuje, wyświetla się po angielsku.
+ru Статьи приходят уже переведёнными. Если какой-то не хватает, она показывается на английском.
+uk Статті надходять уже перекладеними. Якщо якоїсь бракує, вона показується англійською.
+tr Makaleler çevrilmiş olarak gelir. Eksik olan varsa İngilizce gösterilir.
+ar تصلك المقالات مترجمة مسبقًا. وإذا نقص أحدها، يظهر بالإنجليزية.
+hi लेख पहले से अनुवादित आते हैं। अगर कोई छूट जाए, तो वह अंग्रेज़ी में दिखता है।
+bn নিবন্ধগুলো অনূদিত অবস্থাতেই আসে। কোনোটি বাদ পড়লে সেটি ইংরেজিতে দেখানো হয়।
+ur مضامین پہلے سے ترجمہ شدہ آتے ہیں۔ اگر کوئی رہ جائے تو وہ انگریزی میں دکھائی دیتا ہے۔
+zh 文章送达时已经翻译好。如果有缺漏，则以英文显示。
+ja 記事は翻訳済みで届きます。まだのものは英語で表示されます。
+ko 기사는 이미 번역된 상태로 도착해요. 빠진 기사는 영어로 표시돼요.
+id Artikel datang sudah diterjemahkan. Jika ada yang belum, artikel ditampilkan dalam bahasa Inggris.
+vi Các bài viết đến tay bạn đã được dịch sẵn. Nếu thiếu bài nào, bài đó hiện bằng tiếng Anh.
 
 @ Centres d’intérêt
 en Interests
