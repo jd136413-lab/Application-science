@@ -1,0 +1,58 @@
+# Essai gratuit (25/12/2026) : modèles libres de traduction sur une machine GitHub. Rien n'est publié dans l'appli.
+name: Essai des langues
+on:
+  push:
+    branches: ["claude/project-thread-1lbrkz"]
+    paths: ["agent/langues/essai*"]
+permissions:
+  contents: write
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { nom: 4b-q4, cherche: "translategemma-4b", quant: "Q4_K_M", voies: 4, langues: "es,uk,ar,hi,ur,ja,vi,tr" }
+          - { nom: 4b-q8, cherche: "translategemma-4b", quant: "Q8_0", voies: 4, langues: "es,uk,ar,hi,ur,ja" }
+          - { nom: 12b-q4, cherche: "translategemma-12b", quant: "Q4_K_M", voies: 4, langues: "es,uk,ar,hi,ur,ja" }
+    steps:
+      - uses: actions/checkout@v5
+      - name: Moteur et modèle
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          url=$(gh api repos/ggml-org/llama.cpp/releases/latest --jq '.assets[].browser_download_url' | grep -E 'bin-ubuntu-x64\.(tar\.gz|zip)$' | head -1)
+          echo "$url"; curl -sL -o l.bin "$url"; mkdir -p l; (tar xf l.bin -C l || unzip -q l.bin -d l)
+          mkdir -p llama; cp -a $(dirname $(find l -name llama-server | head -1))/. llama/
+          python3 - <<'PY'
+          import json, urllib.request, re
+          g = lambda u: json.load(urllib.request.urlopen(u, timeout=60))
+          choix = None
+          for m in g("https://huggingface.co/api/models?search=${{ matrix.cherche }}&limit=100&sort=downloads"):
+              if "gguf" not in m["id"].lower() or m.get("gated"): continue
+              d = g(f"https://huggingface.co/api/models/{m['id']}")
+              if d.get("gated"): continue
+              for s in d["siblings"]:
+                  n = s["rfilename"]
+                  if n.endswith(".gguf") and re.search(r"${{ matrix.quant }}", n, re.I) and "mmproj" not in n and "of-0" not in n:
+                      choix = (m["id"], n, d["sha"]); break
+              if choix: break
+          print(choix)
+          open("url.txt", "w").write(f"https://huggingface.co/{choix[0]}/resolve/{choix[2]}/{choix[1]}")
+          PY
+          curl -sL -o m.gguf "$(cat url.txt)"; ls -la m.gguf
+      - name: Traduire
+        env: { SUPABASE_URL: "${{ secrets.SUPABASE_URL }}", SUPABASE_CLE: "${{ secrets.SUPABASE_PUBLISHABLE_KEY }}" }
+        run: |
+          timeout 2700 python3 agent/langues/essai.py m.gguf r-${{ matrix.nom }}.json ${{ matrix.voies }} ${{ matrix.langues }} || tail -30 srv.log
+          cat url.txt > r-${{ matrix.nom }}.txt; echo >> r-${{ matrix.nom }}.txt; tail -5 srv.log >> r-${{ matrix.nom }}.txt
+      - name: Déposer
+        run: |
+          mkdir /tmp/d && cp r-* /tmp/d/
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin essai-langues && git checkout -q -f -B e FETCH_HEAD || { git checkout -q --orphan e; git rm -rfq .; }
+            cp /tmp/d/r-* . && git add r-* && git commit -qm "Essai ${{ matrix.nom }} [skip ci]" && git push -q origin e:essai-langues && exit 0
+            sleep $((RANDOM % 8 + 2))
+          done
