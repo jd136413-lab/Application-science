@@ -917,7 +917,7 @@ class _EcranFicheCarteState extends State<EcranFicheCarte> with SingleTickerProv
     final c = widget.carte;
     final change = await rafraichirCarte(c);
     if (change) c.d['lq'] = <Object?>[]; // de nouvelles choses à traduire (pays, famille…)
-    if (!c.connaitLangue(_langue)) await traduireCartes([c], _langue);
+    await traduireCartes([c], _langue);
     if (cartes.col.cartes.containsKey(c.id)) cartes.retenir();
     if (mounted) setState(() {});
   }
@@ -978,7 +978,7 @@ class _EcranFicheCarteState extends State<EcranFicheCarte> with SingleTickerProv
         Text(c.nom(_langue), textAlign: TextAlign.center, style: police(policeTitres, taille: 24, graisse: FontWeight.w800, couleur: p.texte)),
         if (description != null && description.isNotEmpty) ...[
           const SizedBox(height: 4),
-          Text(description, textAlign: TextAlign.center, style: police(policeTexte, taille: 13.5, couleur: p.texteDiscret, hauteur: 1.3)),
+          Text(description[0].enMajuscules + description.substring(1), textAlign: TextAlign.center, style: police(policeTexte, taille: 13.5, couleur: p.texteDiscret, hauteur: 1.3)),
         ],
         if (!aMoi) ...[
           const SizedBox(height: 14),

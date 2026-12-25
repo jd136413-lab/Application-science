@@ -240,10 +240,10 @@ String dateLongue(DateTime d) => dateComplete(d);
   if (ecart <= 0) return (tr('Aujourd’hui'), date);
   if (ecart == 1) return (tr('Hier'), date);
   final nom = jourSemaine(l);
-  return (nom.isEmpty ? nom : nom[0].toUpperCase() + nom.substring(1), date);
+  return (nom.isEmpty ? nom : nom[0].enMajuscules + nom.substring(1), date);
 }
 
 String enTeteMois(DateTime d) {
   final texte = d.year == DateTime.now().year ? moisSeul(d) : moisAnnee(d);
-  return texte.isEmpty ? texte : texte[0].toUpperCase() + texte.substring(1);
+  return texte.isEmpty ? texte : texte[0].enMajuscules + texte.substring(1);
 }

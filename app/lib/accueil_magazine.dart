@@ -415,7 +415,7 @@ class _EcranMagazineState extends State<EcranMagazine> {
       // qui répétait le top et « Nouveau pour vous ».
       if (manquees.isNotEmpty) ...[
         const SizedBox(height: 8),
-        Text(tr('Tu les as manquées').toUpperCase(),
+        Text(tr('Tu les as manquées').enMajuscules,
             style: police(policeTexte, taille: 12, graisse: FontWeight.w800, couleur: p.texteDiscret)),
         const SizedBox(height: 4),
         for (final a in manquees)
@@ -634,9 +634,9 @@ class _CarteUne extends StatelessWidget {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
           decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.22), borderRadius: BorderRadius.circular(10)),
-          child: Text(libelle.toUpperCase(),
+          child: Text(libelle.enMajuscules,
               style: police(policeTexte, taille: 11, graisse: FontWeight.w800, couleur: Colors.white)
-                  .copyWith(letterSpacing: 1.2)),
+                  .copyWith(letterSpacing: espaceLettres(1.2))),
         ),
         const SizedBox(height: 10),
         TexteArticle(a.titre,
@@ -1432,9 +1432,9 @@ class EcranAnneeMag extends StatelessWidget {
                                     style: police(policeTexte, taille: 12.5, couleur: p.texteDiscret)),
                               ]),
                               const SizedBox(height: 10),
-                              Text(tr('L’avancée du mois').toUpperCase(),
+                              Text(tr('L’avancée du mois').enMajuscules,
                                   style: police(policeTexte, taille: 11.5, graisse: FontWeight.w800, couleur: p.texteDiscret)
-                                      .copyWith(letterSpacing: 0.8)),
+                                      .copyWith(letterSpacing: espaceLettres(0.8))),
                               const SizedBox(height: 4),
                               InkWell(
                                 onTap: () => ouvrirAvancee(context, duMois, meilleure),

@@ -87,3 +87,12 @@ String trv(String francais, Map<String, String> valeurs) {
   valeurs.forEach((k, v) => t = t.replaceAll('{$k}', v));
   return t;
 }
+
+extension Majuscules on String {
+  /// Tout en majuscules, avec les règles du turc (i → İ, ı → I) quand l'appli est en turc.
+  String get enMajuscules => (etat.langue == 'tr' ? replaceAll('i', 'İ') : this).toUpperCase();
+}
+
+/// Espace entre les lettres des petits titres : aucun pour les écritures dont les lettres se touchent (arabe, ourdou,
+/// hindi, bengali), sinon les mots se cassent en morceaux.
+double espaceLettres(double espace) => const {'ar', 'ur', 'hi', 'bn'}.contains(etat.langue) ? 0 : espace;

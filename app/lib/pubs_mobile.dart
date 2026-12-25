@@ -339,9 +339,9 @@ void demarrerPubsPourEssai() {
 /// Petite mention « Publicité » au-dessus de chaque pub (bien la distinguer du contenu).
 Widget _mention(BuildContext context) => Padding(
       padding: const EdgeInsets.only(bottom: 4),
-      child: Text(tr('Publicité').toUpperCase(),
+      child: Text(tr('Publicité').enMajuscules,
           style: police(policeTexte, taille: 10.5, graisse: FontWeight.w800, couleur: palette(context).texteDiscret)
-              .copyWith(letterSpacing: 0.8)),
+              .copyWith(letterSpacing: espaceLettres(0.8))),
     );
 
 /// Un emplacement d'annonce. [gabarit] : carte invisible qui donne sa taille exacte à

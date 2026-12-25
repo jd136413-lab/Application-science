@@ -299,8 +299,8 @@ class SurTitreTableau extends StatelessWidget {
   const SurTitreTableau(this.texte, {super.key});
 
   @override
-  Widget build(BuildContext context) => Text(texte.toUpperCase(),
-      style: police(policeTexte, taille: 11.5, graisse: FontWeight.w800, couleur: palette(context).texteDiscret).copyWith(letterSpacing: 1.1));
+  Widget build(BuildContext context) => Text(texte.enMajuscules,
+      style: police(policeTexte, taille: 11.5, graisse: FontWeight.w800, couleur: palette(context).texteDiscret).copyWith(letterSpacing: espaceLettres(1.1)));
 }
 
 class _CarteCouleur extends StatelessWidget {

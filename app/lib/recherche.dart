@@ -252,7 +252,7 @@ class _EcranRechercheMagState extends State<EcranRechercheMag> {
     final prochain = evenementsAVenir.prochains();
     Widget titre(String t) => Padding(
           padding: const EdgeInsets.only(top: 14, bottom: 6),
-          child: Text(t.toUpperCase(),
+          child: Text(t.enMajuscules,
               style: police(policeTexte, taille: 12, graisse: FontWeight.w800, couleur: p.texteDiscret)),
         );
     return ListView(padding: const EdgeInsets.fromLTRB(16, 0, 16, 28), children: [
@@ -346,7 +346,7 @@ class _TitrePartie extends StatelessWidget {
       padding: const EdgeInsets.only(top: 12, bottom: 8),
       child: Row(children: [
         Expanded(
-          child: Text('${titre.toUpperCase()} · $nombre',
+          child: Text('${titre.enMajuscules} · $nombre',
               style: police(policeTexte, taille: 12, graisse: FontWeight.w800, couleur: p.texteDiscret)),
         ),
         if (onToutVoir != null)

@@ -30,7 +30,7 @@ class EcranReglages extends StatelessWidget {
 
     Widget titreSection(String t) => Padding(
           padding: const EdgeInsets.fromLTRB(4, 22, 4, 8),
-          child: Text(tr(t).toUpperCase(),
+          child: Text(tr(t).enMajuscules,
               style: police(policeTexte, taille: 12, graisse: FontWeight.w700, couleur: p.texteDiscret)),
         );
 

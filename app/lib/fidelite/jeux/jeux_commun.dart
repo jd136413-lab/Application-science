@@ -57,9 +57,9 @@ class SurTitre extends StatelessWidget {
   const SurTitre(this.texte, {super.key, this.couleur});
 
   @override
-  Widget build(BuildContext context) => Text(texte.toUpperCase(),
+  Widget build(BuildContext context) => Text(texte.enMajuscules,
       style: police(policeTexte, taille: 11.5, graisse: FontWeight.w800, couleur: couleur ?? palette(context).texteDiscret)
-          .copyWith(letterSpacing: 1.1));
+          .copyWith(letterSpacing: espaceLettres(1.1)));
 }
 
 /// Famille de la question (petite tuile de couleur + nom).

@@ -426,7 +426,7 @@ class _EcranNotificationsState extends State<EcranNotifications> {
                       for (final fil in fils) ...[
                         Padding(
                           padding: const EdgeInsets.fromLTRB(0, 16, 0, 2),
-                          child: Text(tr(fil == 'tech' ? texteTechnologies : texteSciences).toUpperCase(),
+                          child: Text(tr(fil == 'tech' ? texteTechnologies : texteSciences).enMajuscules,
                               style: police(policeTexte,
                                   taille: 12, graisse: FontWeight.w800, couleur: p.texteDiscret)),
                         ),

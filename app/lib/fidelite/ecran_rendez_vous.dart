@@ -216,7 +216,7 @@ class _EcranRendezVousState extends State<EcranRendezVous> {
                 option(_choix, tr('Autre heure'), tr('Choisis l’heure qui te va'), Icons.schedule_rounded,
                     onTap: _autreHeure),
                 const SizedBox(height: 8),
-                Text(tr('Ce que tu recevras').toUpperCase(),
+                Text(tr('Ce que tu recevras').enMajuscules,
                     style: police(policeTexte, taille: 12, graisse: FontWeight.w800, couleur: p.texteDiscret)),
                 const SizedBox(height: 8),
                 apercu,

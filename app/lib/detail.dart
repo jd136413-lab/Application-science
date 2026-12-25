@@ -357,7 +357,7 @@ class _TitreEtResumeState extends State<_TitreEtResume> {
 
   Widget _intertitre(String t, Palette p) => Padding(
         padding: const EdgeInsets.only(bottom: 4),
-        child: Text(tr(t).toUpperCase(),
+        child: Text(tr(t).enMajuscules,
             style: police(policeTexte, taille: 12, graisse: FontWeight.w800, couleur: p.texteDiscret)),
       );
 
@@ -483,7 +483,7 @@ class _TitreEtResumeState extends State<_TitreEtResume> {
             Padding(
               padding: const EdgeInsets.only(bottom: 14),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(tr(titre).toUpperCase(),
+                Text(tr(titre).enMajuscules,
                     style: police(policeTexte, taille: 12, graisse: FontWeight.w800, couleur: p.texteDiscret)),
                 const SizedBox(height: 4),
                 TexteArticle(texte,
@@ -506,7 +506,7 @@ class _TitreEtResumeState extends State<_TitreEtResume> {
               border: Border.all(color: p.bordure, width: 1.5),
             ),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(tr(texteMotsAConnaitre).toUpperCase(),
+              Text(tr(texteMotsAConnaitre).enMajuscules,
                   style: police(policeTexte, taille: 12, graisse: FontWeight.w800, couleur: p.texteDiscret)),
               for (final m in a.mots.where((m) => !_connusAvant.contains(m.mot.toLowerCase()))) ...[
                 const SizedBox(height: 8),
@@ -559,7 +559,7 @@ class _TuileSource extends StatelessWidget {
         height: taille,
         alignment: Alignment.center,
         decoration: BoxDecoration(color: fond, borderRadius: BorderRadius.circular(taille / 3)),
-        child: Text(nom.isEmpty ? '?' : nom.characters.first.toUpperCase(),
+        child: Text(nom.isEmpty ? '?' : nom.characters.first.enMajuscules,
             style: police(policeTitres, taille: taille * 0.45, graisse: FontWeight.w800, couleur: const Color(0xFF17161F))),
       );
 }

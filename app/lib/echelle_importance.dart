@@ -44,7 +44,7 @@ String _phraseNiveau(int n) {
   for (final (k, d) in niveauxImportance) {
     if (k == n) {
       final t = tr(d);
-      return t.isEmpty ? t : t[0].toUpperCase() + t.substring(1);
+      return t.isEmpty ? t : t[0].enMajuscules + t.substring(1);
     }
   }
   return '';

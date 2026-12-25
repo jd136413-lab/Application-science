@@ -91,7 +91,7 @@ class CarteAvancee extends StatelessWidget {
                     decoration: BoxDecoration(color: logoEncreRose, borderRadius: BorderRadius.circular(8)),
                     child: Text(tr('NOUVEAU'),
                         style: police(policeTexte, taille: 10.5, graisse: FontWeight.w800, couleur: Colors.white)
-                            .copyWith(letterSpacing: 0.5)),
+                            .copyWith(letterSpacing: espaceLettres(0.5))),
                   )
                 else if (lue)
                   Padding(

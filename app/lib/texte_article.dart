@@ -14,6 +14,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'etat.dart';
+import 'langues.dart' show Majuscules;
 import 'memoire.dart' show cleTraductionsGardees;
 import 'modele.dart';
 import 'traducteur.dart';
@@ -333,7 +334,7 @@ String sansEtApres(String t) {
   final m = _debutEtApres.firstMatch(t);
   if (m == null || m.end >= t.length) return t;
   final reste = t.substring(m.end);
-  return reste[0].toUpperCase() + reste.substring(1);
+  return reste[0].enMajuscules + reste.substring(1);
 }
 
 

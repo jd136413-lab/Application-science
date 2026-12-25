@@ -208,7 +208,7 @@ class _EcranWidgetsState extends State<EcranWidgets> {
 
   Widget _titre(Palette p, String t) => Padding(
         padding: const EdgeInsets.fromLTRB(4, 22, 4, 8),
-        child: Text(tr(t).toUpperCase(), style: police(policeTexte, taille: 12, graisse: FontWeight.w700, couleur: p.texteDiscret)),
+        child: Text(tr(t).enMajuscules, style: police(policeTexte, taille: 12, graisse: FontWeight.w700, couleur: p.texteDiscret)),
       );
 
   Widget _choixWidget(Palette p) => Container(
@@ -793,10 +793,10 @@ class _Entete extends StatelessWidget {
           ),
           const SizedBox(width: 7),
           Expanded(
-            child: Text(titre.toUpperCase(),
+            child: Text(titre.enMajuscules,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: _st(10.5, couleur, gras: true).copyWith(letterSpacing: 0.84)),
+                style: _st(10.5, couleur, gras: true).copyWith(letterSpacing: espaceLettres(0.84))),
           ),
           if (serie > 0 && st != null)
             Container(
@@ -901,8 +901,8 @@ class _Une extends StatelessWidget {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             SizedBox(
               height: 14,
-              child: Text(tr('Aussi à la une').toUpperCase(),
-                  style: _st(10.5, st.discret, gras: true, hauteur: 1.1).copyWith(letterSpacing: 0.84)),
+              child: Text(tr('Aussi à la une').enMajuscules,
+                  style: _st(10.5, st.discret, gras: true, hauteur: 1.1).copyWith(letterSpacing: espaceLettres(0.84))),
             ),
             for (final a in fiches.skip(1).take(autres))
               Container(

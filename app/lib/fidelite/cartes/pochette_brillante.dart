@@ -188,7 +188,7 @@ class PochetteBrillante {
       if (RegExp(r'[\u0590-\u09FF]').hasMatch(t)) espace = 0;
       final sens = const {'ar', 'ur'}.contains(etat.langue) ? TextDirection.rtl : TextDirection.ltr;
       TextPainter p(TextStyle s) => TextPainter(text: TextSpan(text: t, style: s), textDirection: sens)..layout();
-      TextStyle taillee(double k) => police(policeTitres, taille: taille * k, graisse: g, hauteur: 1).copyWith(letterSpacing: espace * k);
+      TextStyle taillee(double k) => police(policeTitres, taille: taille * k, graisse: g, hauteur: 1).copyWith(letterSpacing: espaceLettres(espace * k));
       final style = taillee(math.min(1, L * .80 / p(taillee(1)).width));
       final ombre = p(style.copyWith(foreground: Paint()
         ..color = halo
@@ -269,8 +269,8 @@ class PochetteBrillante {
       p.paint(c, q - Offset(p.width / 2, p.height / 2));
     }
     texte('NovaSTEM', H * .125, L * .165, FontWeight.w800, couleurs: const [Colors.white, Color(0xFFBFE6FF)]);
-    texte(tr('Cartes à collectionner').toUpperCase(), H * .222, L * .046, FontWeight.w700, espace: 3);
-    texte(nombre == cartesParPochette ? tr('5 CARTES') : trv('{n} cartes', {'n': '$nombre'}).toUpperCase(), H * .815, L * .098, FontWeight.w800, espace: 4, couleurs: or);
+    texte(tr('Cartes à collectionner').enMajuscules, H * .222, L * .046, FontWeight.w700, espace: 3);
+    texte(nombre == cartesParPochette ? tr('5 CARTES') : trv('{n} cartes', {'n': '$nombre'}).enMajuscules, H * .815, L * .098, FontWeight.w800, espace: 4, couleurs: or);
   }
 
   static void _etoile(Canvas c, Offset o, double r, Color k) {

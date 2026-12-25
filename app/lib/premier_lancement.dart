@@ -85,9 +85,9 @@ class _EcranDomainesState extends State<EcranDomaines> {
             Expanded(
               child: SingleChildScrollView(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                  groupe(tr(texteSciences).toUpperCase(), famillesSciences),
+                  groupe(tr(texteSciences).enMajuscules, famillesSciences),
                   const SizedBox(height: 18),
-                  groupe(tr(texteTechnologies).toUpperCase(), famillesTech),
+                  groupe(tr(texteTechnologies).enMajuscules, famillesTech),
                 ]),
               ),
             ),

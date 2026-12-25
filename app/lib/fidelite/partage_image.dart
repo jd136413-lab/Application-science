@@ -475,7 +475,7 @@ class CarteImagePartage extends StatelessWidget {
         const SizedBox(width: 10),
         Expanded(
           child: Text(
-            tr(f.nom).toUpperCase(),
+            tr(f.nom).enMajuscules,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: police(
@@ -483,7 +483,7 @@ class CarteImagePartage extends StatelessWidget {
               taille: vertical ? 13 : 11.5,
               graisse: FontWeight.w800,
               couleur: encre,
-            ).copyWith(letterSpacing: 1.1),
+            ).copyWith(letterSpacing: espaceLettres(1.1)),
           ),
         ),
       ],

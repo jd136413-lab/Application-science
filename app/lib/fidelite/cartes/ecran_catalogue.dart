@@ -253,7 +253,7 @@ class _Case extends StatefulWidget {
 
 class _CaseState extends State<_Case> {
   CarteCollection? _carte;
-  Timer? _attente;
+  Timer? _attente, _nom;
   bool _erreur = false;
 
   @override
@@ -261,17 +261,29 @@ class _CaseState extends State<_Case> {
     super.initState();
     final s = widget.segment;
     _poser(cartesEnMemoire(s.album, s.rarete, s.morceau));
+    _lireNom();
     if (_carte == null) _attente = Timer(const Duration(milliseconds: 220), _lire);
   }
 
   @override
   void dispose() {
     _attente?.cancel();
+    _nom?.cancel();
     super.dispose();
   }
 
   void _poser(List<CarteCollection>? l) {
     if (l != null && widget.rang < l.length) _carte = l[widget.rang];
+  }
+
+  /// Le nom de la carte dans la langue de l'appli, quand on s'arrête dessus.
+  void _lireNom() {
+    final c = _carte;
+    if (c == null || etat.langue == 'fr' || c.connaitLangue(etat.langue)) return;
+    _nom?.cancel();
+    _nom = Timer(const Duration(milliseconds: 300), () => lireNomVisible(c, etat.langue).then((_) {
+          if (mounted) setState(() {});
+        }));
   }
 
   Future<void> _lire() async {
@@ -280,6 +292,7 @@ class _CaseState extends State<_Case> {
     try {
       final l = await cartesDuMorceau(s.album, s.rarete, s.morceau);
       if (mounted) setState(() => _poser(l));
+      _lireNom();
     } catch (_) {
       if (mounted) setState(() => _erreur = true);
     }

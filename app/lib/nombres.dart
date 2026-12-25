@@ -142,3 +142,7 @@ String choisirForme(String texte, num? n, String langue) {
   final formes = texte.split(' || ');
   return formes[n == null ? formes.length - 1 : formePluriel(n, langue, formes.length)];
 }
+
+/// Mots énumérés : « a, b » ; la virgule de l'arabe et de l'ourdou (،) ou le « 、 » du chinois et du japonais.
+String enumeration(Iterable<String> mots, String langue) =>
+    mots.join(switch (langue) { 'ar' || 'ur' => '، ', 'zh' || 'ja' => '、', _ => ', ' });

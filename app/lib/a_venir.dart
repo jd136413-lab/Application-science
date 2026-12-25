@@ -273,7 +273,7 @@ String dateEvenement(Evenement e, {bool longue = false}) {
 
 String etiquetteJours(Evenement e) {
   if (e.precision != 'jour' && e.jours > 1) {
-    final m = moisSeul(jourLocal(e), court: true).toUpperCase();
+    final m = moisSeul(jourLocal(e), court: true).enMajuscules;
     return e.precision == 'avant' ? '≤ $m' : m;
   }
   final n = e.jours;
@@ -587,7 +587,7 @@ String titreCourt(String titre) {
   if (reste.isEmpty) return titre;
   // « Corée du Sud : premier vol de SA fusée » : sans le début, on ne sait plus de qui on parle.
   if (RegExp(r'\b(sa|son|ses|leur|leurs)\b', caseSensitive: false).hasMatch(reste.split(' ').take(8).join(' '))) return titre;
-  return reste[0].toUpperCase() + reste.substring(1);
+  return reste[0].enMajuscules + reste.substring(1);
 }
 
 /// Vignette « compte à rebours » : gros chiffre + « jours » (maquette 83 C).
@@ -728,7 +728,7 @@ class CarteArrivee extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
               decoration: BoxDecoration(color: couleurBadge, borderRadius: BorderRadius.circular(8)),
-              child: Text('$badge · ${dateEvenement(e)}'.toUpperCase(),
+              child: Text('$badge · ${dateEvenement(e)}'.enMajuscules,
                   style: police(policeTexte, taille: 10.5, graisse: FontWeight.w800, couleur: Colors.white)),
             ),
             const SizedBox(height: 8),
@@ -771,7 +771,7 @@ class CarteCompteARebours extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.all(13),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text('${tr(nomsTypes[e.type] ?? 'Événement')} · ${dateEvenement(e)}'.toUpperCase(),
+              Text('${tr(nomsTypes[e.type] ?? 'Événement')} · ${dateEvenement(e)}'.enMajuscules,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: police(policeTexte, taille: 10.5, graisse: FontWeight.w800, couleur: f.icone.withValues(alpha: 0.9))),
@@ -1015,7 +1015,7 @@ Widget? blocPratique(BuildContext context, Evenement e) {
     padding: const EdgeInsets.fromLTRB(14, 10, 14, 4),
     decoration: BoxDecoration(color: p.carte, borderRadius: BorderRadius.circular(18)),
     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text(tr('En pratique').toUpperCase(),
+      Text(tr('En pratique').enMajuscules,
           style: police(policeTexte, taille: 12, graisse: FontWeight.w800, couleur: p.texteDiscret)),
       for (var i = 0; i < lignes.length; i++)
         Container(
@@ -1100,9 +1100,9 @@ class _VueAVenirState extends State<VueAVenir> {
           ..sort((a, b) => b.date.compareTo(a.date));
         Widget section(String t) => Padding(
               padding: const EdgeInsets.only(top: 10, bottom: 8),
-              child: Text(tr(t).toUpperCase(),
+              child: Text(tr(t).enMajuscules,
                   style: police(policeTexte, taille: 12, graisse: FontWeight.w800, couleur: p.texteDiscret)
-                      .copyWith(letterSpacing: 0.8)),
+                      .copyWith(letterSpacing: espaceLettres(0.8))),
             );
         // Plus loin qu'un mois : un en-tête par mois (« Janvier », « Août 2027 »…).
         final plusTard = <String, List<Evenement>>{};
@@ -1228,7 +1228,7 @@ class _EcranEvenementState extends State<EcranEvenement> {
           child: Column(children: [
             Text(deux ? '$v'.padLeft(2, '0') : '$v', style: police(policeTitres, taille: 40, graisse: FontWeight.w800, couleur: f.icone, hauteur: 1)),
             const SizedBox(height: 2),
-            Text(tr(u, n: v).toUpperCase(),
+            Text(tr(u, n: v).enMajuscules,
                 style: police(policeTexte, taille: 11, graisse: FontWeight.w700, couleur: f.icone.withValues(alpha: 0.85))),
           ]),
         );
@@ -1266,7 +1266,7 @@ class _EcranEvenementState extends State<EcranEvenement> {
         : Padding(
             padding: const EdgeInsets.only(bottom: 14),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(tr(titre).toUpperCase(),
+              Text(tr(titre).enMajuscules,
                   style: police(policeTexte, taille: 12, graisse: FontWeight.w800, couleur: p.texteDiscret)),
               const SizedBox(height: 4),
               TexteArticle(texte!, style: police(policeTexte, taille: 16, couleur: p.texte, hauteur: 1.55)),
@@ -1313,7 +1313,7 @@ class _EcranEvenementState extends State<EcranEvenement> {
                           icon: Icon(Icons.arrow_back_rounded, color: f.icone),
                           onPressed: () => Navigator.of(context).pop()),
                       Expanded(
-                        child: Text('${tr(nomsTypes[e.type] ?? 'Événement')} · ${tr(f.nom)}'.toUpperCase(),
+                        child: Text('${tr(nomsTypes[e.type] ?? 'Événement')} · ${tr(f.nom)}'.enMajuscules,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: police(policeTexte, taille: 12, graisse: FontWeight.w800, couleur: f.icone)),
@@ -1327,7 +1327,7 @@ class _EcranEvenementState extends State<EcranEvenement> {
                         const SizedBox(height: 16),
                         compteur,
                         const SizedBox(height: 12),
-                        Text('${dateTexte[0].toUpperCase()}${dateTexte.substring(1)}$heure · ${tr('date donnée par la source')}',
+                        Text('${dateTexte[0].enMajuscules}${dateTexte.substring(1)}$heure · ${tr('date donnée par la source')}',
                             style: police(policeTexte, taille: 13.5, couleur: f.icone.withValues(alpha: 0.92), hauteur: 1.4)),
                         if (e.datePrecedente != null && !e.reporte)
                           Padding(
@@ -1475,7 +1475,7 @@ class _EcranEvenementState extends State<EcranEvenement> {
   }
 }
 
-String _majuscule(String t) => t.isEmpty ? t : t[0].toUpperCase() + t.substring(1);
+String _majuscule(String t) => t.isEmpty ? t : t[0].enMajuscules + t.substring(1);
 
 
 /// Résumé à blocs d'une carte À venir (25/11, maquette 112) : même rendu que les fiches
@@ -1484,7 +1484,7 @@ List<Widget> resumeBlocsEvenement(BuildContext context, List<BlocFiche> blocs, C
   final p = palette(context);
   Widget intertitre(String t) => Padding(
         padding: const EdgeInsets.only(bottom: 4),
-        child: Text(tr(t).toUpperCase(),
+        child: Text(tr(t).enMajuscules,
             style: police(policeTexte, taille: 12, graisse: FontWeight.w800, couleur: p.texteDiscret)),
       );
   final res = <Widget>[];

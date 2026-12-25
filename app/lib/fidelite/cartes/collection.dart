@@ -17,6 +17,8 @@ import 'dart:math' as math;
 
 import 'package:crypto/crypto.dart' show md5;
 
+import '../../langues.dart' show trPour;
+import '../elements_traduits.dart';
 import 'musee.dart';
 
 /// Les 10 raretés, de Commune (0) à Légendaire (9). Nombre de cartes sur 1 000 000 (= chance de tirage).
@@ -95,17 +97,28 @@ class CarteCollection {
   /// lu en ligne (traduireCartes). À défaut le nom scientifique ; l'anglais ne sert que s'il n'y a rien d'autre
   /// (nom propre d'une personne, d'une étoile, d'un satellite).
   String nom(String langue) {
+    if (_element(nomsElements, langue) case final e?) return _majuscule(e, langue);
     final lu = (d['ln'] as Map?)?[langue] as String?;
     final fr = d['fr'] as String?, en = d['en'] as String?, sc = d['sc'] as String?;
     final choix = switch (langue) { 'fr' => [fr, lu, sc, en], 'en' => [lu, en, sc, fr], _ => [lu, sc, en, fr] };
     final n = choix.where((x) => x != null && x.isNotEmpty).firstOrNull;
-    return n == null ? id : (n == sc ? n : apostrophes(_majuscule(n)));
+    return n == null ? id : (n == sc ? n : apostrophes(_majuscule(n, langue)));
   }
 
   String? get nomScientifique => d['sc'] as String?;
 
+  /// Élément chimique : son nom ou son usage dans la langue, relus dans l'appli ; null pour les autres cartes.
+  String? _element(Map<String, List<String>> textes, String langue) {
+    final n = z;
+    return n == null || n < 1 || n > 118 ? null : textes[langue]?[n - 1];
+  }
+
   /// Description dans la langue, jamais dans une autre : null si on ne l'a pas.
   String? description(String langue) {
+    if (_element(usagesElements, langue) case final e?) return e;
+    // « astéroïde », « composé chimique »… : la moitié des cartes a une description toute simple, traduite dans l'appli
+    final simple = langue == 'fr' ? null : descriptionSimple(d['d'] as String?, langue);
+    if (simple != null) return simple;
     final lue = (d['ld'] as Map?)?[langue] as String?;
     final t = switch (langue) { 'fr' => d['d'] as String? ?? lue, 'en' => lue ?? d['de'] as String?, _ => lue };
     return t == null ? null : apostrophes(t);
@@ -121,8 +134,12 @@ class CarteCollection {
   bool connaitLangue(String langue) => (d['lq'] as List?)?.contains(langue) == true;
   void marquerLangue(String langue) => d['lq'] = [...?(d['lq'] as List?), langue];
 
+  /// Les textes que personne n'a écrits dans cette langue ont-ils déjà été traduits par le téléphone ?
+  bool texteTraduit(String langue) => (d['lt'] as List?)?.contains(langue) == true;
+  void marquerTexte(String langue) => d['lt'] = [...?(d['lt'] as List?), langue];
+
   /// Oublie ce qui a été lu en ligne (noms, descriptions, résumés), pour le relire.
-  void oublierLangues() => d.removeWhere((k, _) => const {'ln', 'ld', 'lq'}.contains(k) || k.startsWith('r_') || k.startsWith('w_'));
+  void oublierLangues() => d.removeWhere((k, _) => const {'ln', 'ld', 'lq', 'lt'}.contains(k) || k.startsWith('r_') || k.startsWith('w_'));
 
   /// Découverte ou substance gagnée quand elle n'avait encore qu'un nom anglais (avant le 22/12/2026).
   bool get nomAnglais {
@@ -149,7 +166,7 @@ class CarteCollection {
     final l = d['li'] as List?;
     if (l == null || l.length < 4 || (d['img'] as String? ?? '').isNotEmpty || (_imageLiee ?? '').isEmpty) return null;
     final nom = (langue == 'fr' ? (l[2] ?? l[3]) : (l[3] ?? l[2])) as String?;
-    return nom == null ? null : (l[0] as String, _majuscule(nom));
+    return nom == null ? null : (l[0] as String, _majuscule(nom, langue));
   }
 
   /// Adresse de l'image (Commons en 960 px de large, ou photo iNaturalist), ou null.
@@ -215,7 +232,53 @@ String adresseCommons(String fichier, int largeur) {
   return 'https://upload.wikimedia.org/wikipedia/commons/thumb/${h[0]}/${h.substring(0, 2)}/$n/$fin';
 }
 
-String _majuscule(String s) => s.isEmpty ? s : s[0].toUpperCase() + s.substring(1);
+/// Descriptions les plus fréquentes des cartes (comptées sur le million) → texte de l'appli déjà traduit.
+const Map<String, String> _descriptionsSimples = {
+  'astéroïde': 'Astéroïde',
+  'astéroïde de la ceinture principale d’astéroïdes': 'Astéroïde entre Mars et Jupiter',
+  'astéroïde de la ceinture principale': 'Astéroïde entre Mars et Jupiter',
+  'astéroïde de la ceinture d’astéroïdes principale': 'Astéroïde entre Mars et Jupiter',
+  'astéroïde de la ceinture de Kuiper': 'Petit monde glacé au-delà de Neptune',
+  'objet transneptunien': 'Petit monde glacé au-delà de Neptune',
+  'transneptunien': 'Petit monde glacé au-delà de Neptune',
+  'cubewano': 'Petit monde glacé au-delà de Neptune',
+  'petit corps glacé au-delà de Neptune': 'Petit monde glacé au-delà de Neptune',
+  'astéroïde troyen de Jupiter': 'Astéroïde troyen de Jupiter',
+  'troyen de Jupiter': 'Astéroïde troyen de Jupiter',
+  'galaxie': 'Galaxie',
+  'étoile': 'Étoile',
+  'comète': 'Comète',
+  'comète du système solaire': 'Comète',
+  'météorite': 'Météorite',
+  'exoplanète': 'Planète d’une autre étoile',
+  'planète extrasolaire': 'Planète d’une autre étoile',
+  'constellation': 'Constellation',
+  'amas d’étoiles': 'Amas d’étoiles',
+  'amas stellaire': 'Amas d’étoiles',
+  'amas de galaxies': 'Amas de galaxies',
+  'groupe de galaxies': 'Amas de galaxies',
+  'satellite artificiel': 'Satellite artificiel',
+  'satellite artificiel soviétique': 'Satellite artificiel soviétique',
+  'satellite artificiel russe': 'Satellite artificiel russe',
+  'satellite de télécommunications': 'Satellite de télécommunications',
+  'composé chimique': 'Composé chimique',
+  'minéral': 'Minéral',
+  'médicament': 'Médicament',
+  'pierre précieuse': 'Pierre précieuse',
+  'protéine': 'Protéine',
+  'chercheur': 'chercheur',
+  'chercheuse': 'chercheur',
+  'théorème mathématique': 'Théorème',
+};
+
+/// Une description toute simple dans la langue, null si elle n'est pas de celles-là.
+String? descriptionSimple(String? francais, String langue) {
+  if (francais == null) return null;
+  final cle = _descriptionsSimples[apostrophes(francais)] ?? _descriptionsSimples[apostrophes(francais).toLowerCase()];
+  return cle == null ? null : trPour(langue, cle);
+}
+
+String _majuscule(String s, String langue) => s.isEmpty ? s : (langue == 'tr' && s[0] == 'i' ? 'İ' : s[0].toUpperCase()) + s.substring(1);
 
 /// Une carte gagnée, et quand elle est arrivée.
 class Possedee {

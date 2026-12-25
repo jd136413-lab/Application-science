@@ -205,7 +205,7 @@ class _EcranParcoursState extends State<EcranParcours> {
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(children: [
           Expanded(
-            child: Text(titre[0].toUpperCase() + titre.substring(1),
+            child: Text(titre[0].enMajuscules + titre.substring(1),
                 style: police(policeTitres, taille: 18, graisse: FontWeight.w800, couleur: p.texte)),
           ),
           fleche(Icons.chevron_left_rounded, peutReculer, -1),
@@ -217,7 +217,7 @@ class _EcranParcoursState extends State<EcranParcours> {
         Row(children: [
           for (final j in initiales)
             Expanded(
-              child: Text(j.isEmpty ? '' : j.substring(0, 1).toUpperCase(),
+              child: Text(j.isEmpty ? '' : j.substring(0, 1).enMajuscules,
                   textAlign: TextAlign.center,
                   style: police(policeTexte, taille: 11.5, graisse: FontWeight.w700, couleur: p.texteDiscret)),
             ),

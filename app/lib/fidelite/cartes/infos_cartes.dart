@@ -19,6 +19,7 @@ import '../../nombres.dart';
 import '../elements.dart';
 import '../raretes.dart' show texteAnneeDecouverte, rareteDe, Rarete;
 import 'collection.dart';
+import 'noms_auteurs.dart';
 
 String get _langue => etat.langue;
 String _nb(num n) => nombreEcrit(n, _langue);
@@ -46,7 +47,7 @@ String? nomReference(CarteCollection c, Object? ref) {
   final en = ref.length > (famille ? 3 : 2) ? ref[famille ? 3 : 2] as String? : null;
   final sc = famille ? ref[1] as String? : null;
   final n = _langue == 'fr' ? (fr ?? sc ?? en) : (en ?? sc ?? fr);
-  return (n == null || n.isEmpty) ? null : n[0].toUpperCase() + n.substring(1);
+  return (n == null || n.isEmpty) ? null : n[0].enMajuscules + n.substring(1);
 }
 
 /// Identifiants Wikidata des références d'une carte (pour lire leurs noms dans la langue).
@@ -249,7 +250,7 @@ SorteDecouverte _sorteAncienne(String? type) {
 
 // ------------------------------------------------------------------ types et métiers dans la langue de l'appli
 
-String _maj(String s) => s.isEmpty ? s : s[0].toUpperCase() + s.substring(1);
+String _maj(String s) => s.isEmpty ? s : s[0].enMajuscules + s.substring(1);
 
 /// Type d'une carte (« Théorème », « Exoplanète »…) dans la langue de l'appli.
 String? typeCarte(CarteCollection c) {
@@ -264,9 +265,9 @@ String? metierCarte(CarteCollection c) {
   if (p == null || p.isEmpty) return null;
   if (_langue == 'fr') return _maj(p);
   final femme = c.d['sx'] == 'f';
-  return _maj([
+  return _maj(enumeration([
     for (final m in p.split(' et ')) accordMetier(tr(metierMasculin(m)), _langue, femme: femme),
-  ].join(', '));
+  ], _langue));
 }
 
 /// « chercheuse » → « chercheur » : les traductions sont rangées au masculin.
@@ -302,7 +303,15 @@ String accordMetier(String m, String langue, {required bool femme}) {
       }).join(' ');
     case 'ar':
       final mots = m.split(' ');
-      return ['${mots.first}ة', ...mots.skip(1)].join(' ');
+      // l'adjectif s'accorde aussi : « طبيبة بيطرية »
+      const adjectifs = {'معماري', 'نفسي', 'بيطري'};
+      return ['${mots.first}ة', for (final x in mots.skip(1)) adjectifs.contains(x) ? '$xة' : x].join(' ');
+    case 'ru':
+      return m == 'медбрат' ? 'медсестра' : m;
+    case 'uk':
+      return m == 'медбрат' ? 'медсестра' : m;
+    case 'pl':
+      return m == 'pielęgniarz' ? 'pielęgniarka' : m;
     default:
       return m;
   }
@@ -312,7 +321,8 @@ String accordMetier(String m, String langue, {required bool femme}) {
 String? auteursCarte(CarteCollection c) {
   final p = c.d['p'] as String?;
   if (p == null || p.isEmpty) return null;
-  return _langue == 'fr' ? _maj(p) : _maj(p.replaceAll(' et ', ', '));
+  if (_langue == 'fr') return _maj(p);
+  return _maj(enumeration([for (final n in p.split(' et ')) nomsInternationaux[apostrophes(n)] ?? n], _langue));
 }
 
 // ------------------------------------------------------------------ les lignes de chaque catégorie
@@ -342,7 +352,7 @@ List<InfoCarte> infosCarte(CarteCollection c) {
       final popA = (d['popa'] as num?)?.toInt();
       return [
         if (c.nomScientifique != null) InfoCarte(tr('Nom scientifique'), c.nomScientifique!),
-        if (nomReference(c, d['fam']) != null) InfoCarte(tr('Famille'), nomReference(c, d['fam'])!),
+        if (nomReference(c, d['fam']) != null) InfoCarte(_langue == 'fr' ? 'Famille' : tr('Famille biologique'), nomReference(c, d['fam'])!),
         if (grandsGroupes[c.groupe] != null) InfoCarte(tr('Grand groupe'), tr(grandsGroupes[c.groupe]!)),
         if (pop != null && pop > 0)
           InfoCarte(tr('Combien sur Terre'),
@@ -365,7 +375,7 @@ List<InfoCarte> infosCarte(CarteCollection c) {
         if (y != null)
           InfoCarte(tr('Il y a combien de temps'),
               _ilYaTexte(d['sx'] == null ? 'naissance il y a {n} ans' : (fem ? 'née il y a {n} ans' : 'né il y a {n} ans'), y)),
-        if (pays.isNotEmpty) InfoCarte(tr('Pays'), pays.take(2).join(', ')),
+        if (pays.isNotEmpty) InfoCarte(tr('Pays'), enumeration(pays.take(2), _langue)),
         if (lieu != null) InfoCarte(d['sx'] == null ? tr('Lieu de naissance') : (fem ? tr('Née à') : tr('Né à')), lieu),
       ];
     case 'ciel':

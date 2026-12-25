@@ -8,6 +8,7 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 
 import '../../etat.dart';
+import '../../traducteur.dart' show traductionArticlesPossible;
 import '../heure_sure.dart';
 import '../journal.dart';
 import '../serie.dart';
@@ -42,6 +43,12 @@ class EtatCartes extends ChangeNotifier {
     heureSure.addListener(_tic); // la vraie heure vient d'arriver d'internet
     _minuteur = Timer.periodic(const Duration(seconds: 30), (_) => _tic());
     notifyListeners();
+    var langue = etat.langue;
+    etat.addListener(() {
+      if (etat.langue == langue) return;
+      langue = etat.langue; // langue changée : les noms des cartes suivent tout de suite
+      unawaited(relireNoms().catchError((Object _) {}));
+    });
     unawaited(_photosElements().then((_) => relireNoms()).then((_) => _revoirImages()));
   }
 
@@ -50,11 +57,13 @@ class EtatCartes extends ChangeNotifier {
   /// même rareté. Ensuite, seules les cartes pas encore lues dans la langue choisie le sont.
   Future<void> relireNoms() async {
     final langue = etat.langue;
-    if (col.extra['noms'] != 2) {
+    final lus = col.extra['noms'];
+    if (lus != 3) {
       for (final p in col.cartes.values) {
-        if (p.carte.id.startsWith('inat:')) p.carte.oublierLangues();
+        // 26/12/2026 : le portugais et le chinois étaient lus dans la variante d'un autre pays
+        if (lus != 2 && p.carte.id.startsWith('inat:') || p.carte.connaitLangue('pt') || p.carte.connaitLangue('zh')) p.carte.oublierLangues();
       }
-      col.extra['noms'] = 2;
+      col.extra['noms'] = 3;
     }
     final aCorriger = [for (final p in col.cartes.values) if (p.carte.nomAnglais) p.carte];
     for (final c in aCorriger) {
@@ -66,7 +75,7 @@ class EtatCartes extends ChangeNotifier {
         if (!col.cartes.containsKey(autre.id)) col.remplacer(c, autre);
       } catch (_) {} // pas de réseau : au prochain démarrage
     }
-    final aLire = [for (final p in col.cartes.values) if (!p.carte.connaitLangue(langue)) p.carte];
+    final aLire = [for (final p in col.cartes.values) if (!p.carte.connaitLangue(langue) || (traductionArticlesPossible && langue != 'fr' && langue != 'en' && !p.carte.texteTraduit(langue))) p.carte];
     if (aCorriger.isEmpty && aLire.isEmpty) return;
     await traduireCartes(aLire, langue);
     await _sauver();

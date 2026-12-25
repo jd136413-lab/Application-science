@@ -36,7 +36,7 @@ var maintenant = DateTime(2026, 12, 23, 9);
 void _preparer({int ouverts = 6, int posees = 5, int poussiere = 400}) {
   maintenant = DateTime(2026, 12, 23, 9);
   final c = Collection()..poussiere = poussiere;
-  c.extra['noms'] = 2;
+  c.extra['noms'] = 3;
   for (var i = 0; i < 16; i++) {
     final x = CarteCollection({'q': 'c$i', 'fr': 'Une carte au nom assez long $i', 'n': i}, i < 4 ? 'vivant' : albums[i % 5], 9 - i % 10);
     for (final l in languesDisponibles.keys) {
