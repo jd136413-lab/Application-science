@@ -1,0 +1,5 @@
+197 lots à faire sur cette machine
+le modèle ne démarre pas
+Model name:                              Neoverse-N2 sve sve2 sve sve sve sve sve i8mm sve i8mm                total        used        free      shared  buff/cache   available
+Mem:           15941         870         626          47       14748       15071
+Swap:           3071           0        3071
