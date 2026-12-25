@@ -19,6 +19,7 @@ FORMES = {"pl": 3, "ru": 3, "uk": 3, "ar": 4}  # nombre de formes du pluriel (2 
 ICI = Path(__file__).resolve().parent
 SOURCE = ICI / "interface.txt"
 CIBLE = ICI.parent / "lib" / "textes_traduits.dart"
+CIBLE_ELEMENTS = CIBLE.parent / "fidelite" / "elements_traduits.dart"
 
 
 def lire():
@@ -65,7 +66,41 @@ def dart(s: str) -> str:
     return "'" + s.replace("\\", "\\\\").replace("'", "\\'").replace("$", "\\$") + "'"
 
 
+def lire_elements(nom, separateur):
+    """Une ligne par langue (« es:… ») avec les 118 éléments dans l'ordre du tableau périodique."""
+    parLangue = {}
+    for ligne in (ICI / nom).read_text(encoding="utf-8").splitlines():
+        code, _, suite = ligne.partition(":")
+        mots = [m.strip() for m in suite.split(separateur)]
+        if len(mots) != 118 or not all(mots):
+            raise SystemExit(f"{nom} : {len(mots)} éléments en {code}, il en faut 118")
+        parLangue[code] = mots
+    manque = [c for c in LANGUES if c != "en" and c not in parLangue]
+    if manque:
+        raise SystemExit(f"{nom} : langues manquantes {manque}")
+    return parLangue
+
+
+def ecrire_elements():
+    lignes = [
+        "// FICHIER GÉNÉRÉ par app/traductions/generer.py à partir de elements_noms.csv et",
+        "// elements_usages.csv : ne pas modifier à la main.",
+    ]
+    for variable, fichier, separateur in (
+        ("nomsElements", "elements_noms.csv", ","),
+        ("usagesElements", "elements_usages.csv", "|"),
+    ):
+        lignes += ["", f"const Map<String, List<String>> {variable} = {{"]
+        for code, mots in lire_elements(fichier, separateur).items():
+            lignes.append(f"  '{code}': [")
+            lignes += [f"    {dart(m)}," for m in mots]
+            lignes.append("  ],")
+        lignes.append("};")
+    CIBLE_ELEMENTS.write_text("\n".join(lignes) + "\n", encoding="utf-8")
+
+
 def main():
+    ecrire_elements()
     blocs = lire()
     lignes = [
         "// FICHIER GÉNÉRÉ par app/traductions/generer.py à partir de",

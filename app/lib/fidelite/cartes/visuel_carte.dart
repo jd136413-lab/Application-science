@@ -197,9 +197,9 @@ class EcranPhoto extends StatelessWidget {
                 ),
               ),
             ),
-            Positioned(
+            PositionedDirectional(
               top: 4,
-              right: 8,
+              end: 8,
               child: IconButton(
                   tooltip: tr('Fermer'), icon: const Icon(Icons.close_rounded, color: Colors.white, size: 28), onPressed: () => Navigator.of(context).pop()),
             ),

@@ -151,8 +151,8 @@ class EcranDetail extends StatelessWidget {
                       ImageGardee(url: avancee.image!),
                       if (estImageVideo(avancee.image)) BoutonLecture(video: avancee.video, taille: 60),
                       if ((avancee.creditImage ?? '').isNotEmpty)
-                        Positioned(
-                          right: 10,
+                        PositionedDirectional(
+                          end: 10,
                           bottom: 10,
                           child: Container(
                             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
@@ -161,14 +161,14 @@ class EcranDetail extends StatelessWidget {
                                 style: police(policeTexte, taille: 11, graisse: FontWeight.w600, couleur: Colors.white)),
                           ),
                         ),
-                      Positioned(
+                      PositionedDirectional(
                         top: 12,
-                        left: 12,
+                        start: 12,
                         child: boutonRond(Icons.arrow_back_rounded, tr('Retour'), () => Navigator.of(context).pop()),
                       ),
-                      Positioned(
+                      PositionedDirectional(
                           top: 12,
-                          right: 12,
+                          end: 12,
                           child: Row(mainAxisSize: MainAxisSize.min, children: [partager(), const SizedBox(width: 8), favori()])),
                     ]),
                   )
@@ -627,8 +627,8 @@ class _BlocSourcesState extends State<BlocSources> {
           height: 34,
           child: Stack(children: [
             for (var i = 0; i < noms.take(4).length; i++)
-              Positioned(
-                left: 20.0 * i,
+              PositionedDirectional(
+                start: 20.0 * i,
                 child: Container(
                   padding: const EdgeInsets.all(2),
                   decoration: BoxDecoration(color: p.carte, borderRadius: BorderRadius.circular(12)),
@@ -664,7 +664,7 @@ class _BlocSourcesState extends State<BlocSources> {
                 ),
                 if (principale)
                   Container(
-                    margin: const EdgeInsets.only(left: 6),
+                    margin: const EdgeInsetsDirectional.only(start: 6),
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                     decoration: BoxDecoration(
                         color: sombre ? const Color(0xFF233A66) : const Color(0xFFE3EDFF),
@@ -798,13 +798,13 @@ Widget encadreDeborde({required Color fond, required Widget child, double g = 14
 /// « En chiffres » : le trait de couleur est dans la marge, à [g] à gauche du texte.
 Widget traitDeborde({required Color couleur, required Widget child, double g = 12}) =>
     Stack(clipBehavior: Clip.none, children: [
-      Positioned(left: -g, top: 2, bottom: 2, width: 3, child: ColoredBox(color: couleur)),
+      PositionedDirectional(start: -g, top: 2, bottom: 2, width: 3, child: ColoredBox(color: couleur)),
       child,
     ]);
 
 /// Puce dans la marge : le texte de la ligne reste au bord commun.
 Widget puceDeborde({required Widget puce, required Widget child, double g = 12}) =>
-    Stack(clipBehavior: Clip.none, children: [Positioned(left: -g, top: 1, child: puce), child]);
+    Stack(clipBehavior: Clip.none, children: [PositionedDirectional(start: -g, top: 1, child: puce), child]);
 
 
 /// 25/11 (Maxime : « que les explications des chiffres soient toujours alignées ») : une seule largeur

@@ -1134,7 +1134,7 @@ class _PuceElement extends StatelessWidget {
         onTap: () => toucherElement(context, e),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-          child: Text('${e.symbole} · ${e.nom.toLowerCase()}',
+          child: Text('${e.symbole} · ${e.nomDansPhrase}',
               style: police(policeTexte, taille: 12, graisse: FontWeight.w800, couleur: a ? Colors.white : palette(context).texte)),
         ),
       ),
@@ -1321,8 +1321,8 @@ class _EcranOuvertureCartesState extends State<EcranOuvertureCartes> {
                           ))
                         : ChargementCartes(key: _chargement),
                   ),
-                  Positioned(
-                      left: 4, top: 0, child: IconButton(tooltip: tr('Fermer'), icon: const Icon(Icons.close_rounded, color: Colors.white), onPressed: () => Navigator.of(context).maybePop())),
+                  PositionedDirectional(
+                      start: 4, top: 0, child: IconButton(tooltip: tr('Fermer'), icon: const Icon(Icons.close_rounded, color: Colors.white), onPressed: () => Navigator.of(context).maybePop())),
                 ]),
         ),
       ),

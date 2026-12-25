@@ -140,7 +140,7 @@ class _EcranCatalogueState extends State<EcranCatalogue> {
           child: PastillesRarete(valeur: _rarete, max: _album == null ? rareteMega : 9, onChange: (r) => _changer(() => _rarete = r)),
         ),
       Padding(
-        padding: const EdgeInsets.fromLTRB(16, 4, 4, 4),
+        padding: const EdgeInsetsDirectional.fromSTEB(16, 4, 4, 4),
         child: Row(children: [
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -212,8 +212,8 @@ class _EcranCatalogueState extends State<EcranCatalogue> {
         child: possedee == null
             ? Stack(children: [
                 Opacity(opacity: .5, child: visuel),
-                Positioned(
-                  right: largeur * .05 + 5,
+                PositionedDirectional(
+                  end: largeur * .05 + 5,
                   top: largeur * .05 + 5,
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
@@ -224,8 +224,8 @@ class _EcranCatalogueState extends State<EcranCatalogue> {
               ])
             : Stack(children: [
                 visuel,
-                const Positioned(
-                  right: 2,
+                const PositionedDirectional(
+                  end: 2,
                   top: 2,
                   child: DecoratedBox(
                     decoration: BoxDecoration(color: Colors.white, shape: BoxShape.circle),

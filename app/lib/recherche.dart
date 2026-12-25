@@ -156,7 +156,7 @@ class _EcranRechercheMagState extends State<EcranRechercheMag> {
       body: SafeArea(
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 12, 8, 6),
+            padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 8, 6),
             child: Row(children: [
               Expanded(
                 child: TextField(

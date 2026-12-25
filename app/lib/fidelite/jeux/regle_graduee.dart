@@ -88,7 +88,10 @@ class _RegleGradueeState extends State<RegleGraduee> with SingleTickerProviderSt
       decreasedValue: dit(widget.position - .02),
       onIncrease: () => widget.onChange((widget.position + .02).clamp(0.0, 1.0)),
       onDecrease: () => widget.onChange((widget.position - .02).clamp(0.0, 1.0)),
-      child: Column(mainAxisSize: MainAxisSize.min, children: [
+      // une règle se lit de gauche à droite dans toutes les langues, même en arabe
+      child: Directionality(
+        textDirection: TextDirection.ltr,
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
         LayoutBuilder(builder: (context, c) {
           final longueur = c.maxWidth * _longueur;
           return GestureDetector(
@@ -150,6 +153,7 @@ class _RegleGradueeState extends State<RegleGraduee> with SingleTickerProviderSt
           borne(q.borneHaute),
         ]),
       ]),
+      ),
     );
   }
 }

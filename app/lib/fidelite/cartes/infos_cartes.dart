@@ -387,7 +387,7 @@ List<InfoCarte> infosCarte(CarteCollection c) {
       return [
         if (fo != null) InfoCarte(tr('Formule'), formuleJolie(fo)),
         if (comp != null)
-          InfoCarte(tr('Fait de'), [for (final z in comp.keys) _langue == 'de' ? elements[z - 1].nom : elements[z - 1].nom.toLowerCase()].join(' + '), elements: comp.keys.toList()),
+          InfoCarte(tr('Fait de'), [for (final z in comp.keys) elements[z - 1].nomDansPhrase].join(' + '), elements: comp.keys.toList()),
         if (atomes != null) InfoCarte(tr('Atomes par molécule'), _nb(atomes)),
         if (comp != null)
           InfoCarte(tr('Masse d’une molécule'),

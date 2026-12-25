@@ -270,9 +270,9 @@ class _Bulle extends StatelessWidget {
           ]),
         ]),
       ),
-      Positioned(
+      PositionedDirectional(
         top: -6,
-        left: 26,
+        start: 26,
         child: Transform.rotate(angle: 0.785398, child: Container(width: 13, height: 13, color: fond)),
       ),
     ]);

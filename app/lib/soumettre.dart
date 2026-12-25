@@ -189,7 +189,7 @@ class _EcranSoumettreState extends State<EcranSoumettre> {
         const SizedBox(height: 8),
         if (!soumettrePublic)
           Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: Pastille('🔒 Visible seulement sur ton téléphone', const Color(0xFF8B5CF6)),
           ),
         const SizedBox(height: 12),
@@ -316,7 +316,7 @@ class _ReglesState extends State<_Regles> {
         borderRadius: BorderRadius.circular(18),
         onTap: () => setState(() => _ouvert = !_ouvert),
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
+          padding: const EdgeInsetsDirectional.fromSTEB(14, 12, 12, 12),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
               Expanded(
@@ -588,7 +588,7 @@ class _Liens {
         ),
       if (c.length < max)
         Align(
-          alignment: Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           child: TextButton.icon(
             onPressed: ajouter,
             icon: const Icon(Icons.add_rounded, size: 20),
@@ -757,7 +757,7 @@ class _EcranProposerSujetState extends State<EcranProposerSujet> {
         child: Container(
           constraints: const BoxConstraints(minHeight: 44),
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-          alignment: Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           child: Text(t.$2,
               style: police(policeTexte,
                   taille: 13, graisse: FontWeight.w700, couleur: choisi ? Colors.white : p.texte, hauteur: 1.2)),
@@ -1112,7 +1112,7 @@ class _EcranProposerResumeState extends State<EcranProposerResume> {
               couleur: _orange),
         if (_chiffres.length < 3)
           Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: TextButton.icon(
               onPressed: () => setState(_ajouterChiffre),
               icon: const Icon(Icons.add_rounded, size: 18),

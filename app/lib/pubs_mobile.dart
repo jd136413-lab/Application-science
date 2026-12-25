@@ -473,7 +473,7 @@ class _EmplacementState extends State<_Emplacement> {
           final avecMention = widget.format != FormatPub.evenement;
           final contenu = Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
             if (avecMention)
-              Padding(padding: const EdgeInsets.fromLTRB(12, 0, 0, 0), child: _mention(context)),
+              Padding(padding: const EdgeInsetsDirectional.fromSTEB(12, 0, 0, 0), child: _mention(context)),
             Center(child: annonce),
           ]);
           final gabarit = widget.gabarit;

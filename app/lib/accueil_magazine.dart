@@ -513,14 +513,14 @@ class _EnTete extends StatelessWidget {
     }
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 16, 8, 10),
+      padding: const EdgeInsetsDirectional.fromSTEB(20, 16, 8, 10),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
           const LogoNovaStem(taille: 30, anime: true),
           const Spacer(),
           if (miseAJour)
             Padding(
-              padding: const EdgeInsets.only(right: 6),
+              padding: const EdgeInsetsDirectional.only(end: 6),
               child: SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: p.texteDiscret)),
             ),
           // Pastille de série (flamme + nombre) → « Mon parcours » ; cachée si la série est à 0 (19/12).
@@ -530,7 +530,7 @@ class _EnTete extends StatelessWidget {
               final s = habitude.serie;
               if (s.serie == 0) return const SizedBox.shrink();
               return Padding(
-                padding: const EdgeInsets.only(right: 2),
+                padding: const EdgeInsetsDirectional.only(end: 2),
                 child: PastilleSerie(serie: s, onTap: () => ouvrirParcours(context)),
               );
             },
@@ -551,7 +551,7 @@ class _EnTete extends StatelessWidget {
         // 3e onglet « À venir » (maquette 70). Pas de pastille (choix de Maxime du 02/11 :
         // on ne savait pas quelle carte était « nouvelle »).
         Padding(
-          padding: const EdgeInsets.only(right: 12),
+          padding: const EdgeInsetsDirectional.only(end: 12),
           child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             for (final (code, texte) in [('science', texteSciences), ('tech', texteTechnologies), ('avenir', 'À venir')])
               Flexible(child: FittedBox(fit: BoxFit.scaleDown, child: onglet(code, texte))),
@@ -866,15 +866,15 @@ class _CarteTopUne extends StatelessWidget {
                   ),
                 ),
               ),
-              Positioned(
-                left: 14,
+              PositionedDirectional(
+                start: 14,
                 top: 8,
                 child: Text('1',
                     style: police(policeTitres, taille: 38, graisse: FontWeight.w800, couleur: Colors.white, hauteur: 1)),
               ),
-              Positioned(
-                left: 14,
-                right: 14,
+              PositionedDirectional(
+                start: 14,
+                end: 14,
                 bottom: 12,
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
                   Text(tr(f.nom),
@@ -968,7 +968,7 @@ class _TuileDomaine extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(12, 10, 10, 10),
+          padding: const EdgeInsetsDirectional.fromSTEB(12, 10, 10, 10),
           child: Row(children: [
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
@@ -1008,7 +1008,7 @@ class _PageListe extends StatelessWidget {
       body: SafeArea(
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(4, 8, 12, 4),
+            padding: const EdgeInsetsDirectional.fromSTEB(4, 8, 12, 4),
             child: Row(children: [
               IconButton(
                   tooltip: tr('Retour'),
@@ -1191,7 +1191,7 @@ class _EcranTopMagState extends State<EcranTopMag> {
             final actif = code == _famille;
             final f = code == null ? null : familleDe(code);
             return Padding(
-              padding: const EdgeInsets.only(right: 7),
+              padding: const EdgeInsetsDirectional.only(end: 7),
               child: GestureDetector(
                 onTap: () => setState(() => _famille = code),
                 child: Container(
@@ -1281,7 +1281,7 @@ class _EcranDomaineMagState extends State<EcranDomaineMag> {
                 child: SafeArea(
                   bottom: false,
                   child: Padding(
-                    padding: const EdgeInsets.fromLTRB(4, 8, 16, 16),
+                    padding: const EdgeInsetsDirectional.fromSTEB(4, 8, 16, 16),
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Row(children: [
                         IconButton(
@@ -1314,7 +1314,7 @@ class _EcranDomaineMagState extends State<EcranDomaineMag> {
                         ),
                       ]),
                       Padding(
-                        padding: const EdgeInsets.fromLTRB(12, 0, 0, 10),
+                        padding: const EdgeInsetsDirectional.fromSTEB(12, 0, 0, 10),
                         child: Row(children: [
                           Expanded(
                             child: Text(
@@ -1335,7 +1335,7 @@ class _EcranDomaineMagState extends State<EcranDomaineMag> {
                         ]),
                       ),
                       Padding(
-                        padding: const EdgeInsets.only(left: 12),
+                        padding: const EdgeInsetsDirectional.only(start: 12),
                         child: _Segments<int>(
                           surCouleur: true,
                           options: [(7, tr('Semaine')), (31, tr('Mois')), (366, tr('Année'))],
@@ -1396,7 +1396,7 @@ class EcranAnneeMag extends StatelessWidget {
             body: SafeArea(
               child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(4, 8, 12, 4),
+                  padding: const EdgeInsetsDirectional.fromSTEB(4, 8, 12, 4),
                   child: Row(children: [
                     IconButton(
                         tooltip: tr('Retour'),
@@ -1528,7 +1528,7 @@ void ouvrirPersonnalisation(BuildContext context) {
                         ReorderableDragStartListener(
                           index: i,
                           child: Padding(
-                            padding: const EdgeInsets.only(right: 12),
+                            padding: const EdgeInsetsDirectional.only(end: 12),
                             child: Icon(Icons.drag_handle_rounded, color: p.texteDiscret),
                           ),
                         ),

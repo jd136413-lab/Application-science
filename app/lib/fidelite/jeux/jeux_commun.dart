@@ -157,7 +157,7 @@ class CarteExplication extends StatelessWidget {
         if (lien != null && lien.hasScheme) ...[
           const SizedBox(height: 6),
           Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: InkWell(
               borderRadius: BorderRadius.circular(8),
               onTap: () => launchUrl(lien, mode: LaunchMode.externalApplication),

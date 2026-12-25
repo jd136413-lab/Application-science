@@ -145,7 +145,7 @@ class _Puce extends StatelessWidget {
           customBorder: const StadiumBorder(),
           onTap: onTap,
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(6, 6, 14, 6),
+            padding: const EdgeInsetsDirectional.fromSTEB(6, 6, 14, 6),
             child: Row(mainAxisSize: MainAxisSize.min, children: [
               Container(
                 width: 32,

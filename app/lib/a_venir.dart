@@ -665,7 +665,7 @@ class LigneEvenement extends StatelessWidget {
         borderRadius: BorderRadius.circular(18),
         onTap: () => ouvrirEvenement(context, e),
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(12, 12, 4, 12),
+          padding: const EdgeInsetsDirectional.fromSTEB(12, 12, 4, 12),
           // Maquette 83 C : compte à rebours, icône + type + date, titre court, pourquoi ça compte.
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             VignetteJours(e),
@@ -1224,7 +1224,7 @@ class _EcranEvenementState extends State<EcranEvenement> {
     final f = e.fam;
     final reste = e.instant.difference(DateTime.now().toUtc());
     Widget chiffre(int v, String u, {bool deux = true}) => Padding(
-          padding: const EdgeInsets.only(right: 26),
+          padding: const EdgeInsetsDirectional.only(end: 26),
           child: Column(children: [
             Text(deux ? '$v'.padLeft(2, '0') : '$v', style: police(policeTitres, taille: 40, graisse: FontWeight.w800, couleur: f.icone, hauteur: 1)),
             const SizedBox(height: 2),
@@ -1305,7 +1305,7 @@ class _EcranEvenementState extends State<EcranEvenement> {
               child: SafeArea(
                 bottom: false,
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(4, 8, 18, 22),
+                  padding: const EdgeInsetsDirectional.fromSTEB(4, 8, 18, 22),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Row(children: [
                       IconButton(
@@ -1320,7 +1320,7 @@ class _EcranEvenementState extends State<EcranEvenement> {
                       ),
                     ]),
                     Padding(
-                      padding: const EdgeInsets.only(left: 14),
+                      padding: const EdgeInsetsDirectional.only(start: 14),
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         TexteArticle(e.titre,
                             style: police(policeTitres, taille: 24, graisse: FontWeight.w800, couleur: f.icone, hauteur: 1.12)),

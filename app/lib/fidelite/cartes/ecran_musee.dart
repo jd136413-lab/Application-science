@@ -606,7 +606,7 @@ class LigneMusee extends StatelessWidget {
               child: InkWell(
                 onTap: () => ouvrirCollection(context, musee: true),
                 child: Padding(
-                  padding: serre ? const EdgeInsets.fromLTRB(12, 6, 8, 6) : const EdgeInsets.fromLTRB(16, 10, 11, 10),
+                  padding: serre ? const EdgeInsetsDirectional.fromSTEB(12, 6, 8, 6) : const EdgeInsetsDirectional.fromSTEB(16, 10, 11, 10),
                   child: Row(children: [
                     Container(
                         width: serre ? 36 : 44,
@@ -630,7 +630,7 @@ class LigneMusee extends StatelessWidget {
                     if (col.musee.reserve >= 1)
                       ConstrainedBox(constraints: const BoxConstraints(maxWidth: 160), child: BoutonRecolter(onTap: recolterMusee, hauteur: serre ? 38 : 44))
                     else
-                      Padding(padding: const EdgeInsets.only(right: 6), child: Icon(Icons.chevron_right_rounded, color: p.texteDiscret)),
+                      Padding(padding: const EdgeInsetsDirectional.only(end: 6), child: Icon(Icons.chevron_right_rounded, color: p.texteDiscret)),
                   ]),
                 ),
               ),

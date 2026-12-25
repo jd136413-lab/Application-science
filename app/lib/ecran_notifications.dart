@@ -162,7 +162,7 @@ class _EcranNotificationsState extends State<EcranNotifications> {
           child: Text(t, style: police(policeTexte, taille: 13, couleur: p.texteDiscret, hauteur: 1.45)),
         );
 
-    Widget bloc(List<Widget> enfants, {EdgeInsets padding = const EdgeInsets.all(16)}) => Container(
+    Widget bloc(List<Widget> enfants, {EdgeInsetsGeometry padding = const EdgeInsets.all(16)}) => Container(
           margin: const EdgeInsets.only(bottom: 14),
           padding: padding,
           decoration: BoxDecoration(color: p.carte, borderRadius: BorderRadius.circular(18)),
@@ -291,7 +291,7 @@ class _EcranNotificationsState extends State<EcranNotifications> {
               ]),
               if (active)
                 Padding(
-                  padding: const EdgeInsets.only(left: 38),
+                  padding: const EdgeInsetsDirectional.only(start: 38),
                   child: Row(children: [
                     for (var k = 1; k <= 5; k++)
                       Semantics(
@@ -359,7 +359,7 @@ class _EcranNotificationsState extends State<EcranNotifications> {
                     Switch(
                         value: etat.alertePochettes, activeTrackColor: p.encre, onChanged: (_) => basculerAlertePochettes(context)),
                   ]),
-                ], padding: const EdgeInsets.fromLTRB(16, 12, 10, 12)),
+                ], padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 10, 12)),
                 // Les avancées : interrupteur, puis ses réglages
                 bloc([
                   Row(children: [
@@ -381,7 +381,7 @@ class _EcranNotificationsState extends State<EcranNotifications> {
                     const SizedBox(width: 8),
                     Switch(value: etat.notifActives, activeTrackColor: p.encre, onChanged: _basculerActives),
                   ]),
-                ], padding: const EdgeInsets.fromLTRB(16, 12, 10, 12)),
+                ], padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 10, 12)),
                 if (_refusee) aide(tr('Autorise les notifications de NovaSTEM dans les réglages du téléphone.')),
 
                 if (etat.notifActives) ...[
@@ -436,7 +436,7 @@ class _EcranNotificationsState extends State<EcranNotifications> {
                         ],
                       ],
                     ],
-                  ], padding: const EdgeInsets.fromLTRB(16, 4, 12, 8)),
+                  ], padding: const EdgeInsetsDirectional.fromSTEB(16, 4, 12, 8)),
 
                   if (toutCoupe) aide(tr('Aucune famille gardée : tu ne recevras aucune notification.')),
                 ],

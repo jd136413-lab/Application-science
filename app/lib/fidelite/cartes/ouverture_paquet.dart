@@ -869,7 +869,7 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
           ),
         ),
         ..._textes(),
-        Positioned(left: 4, top: 0, child: IconButton(tooltip: tr('Fermer'), icon: const Icon(Icons.close_rounded, color: Colors.white), onPressed: widget.onFermer)),
+        PositionedDirectional(start: 4, top: 0, child: IconButton(tooltip: tr('Fermer'), icon: const Icon(Icons.close_rounded, color: Colors.white), onPressed: widget.onFermer)),
         if (!_bilanFini)
           Positioned(
             left: 48,
@@ -988,8 +988,8 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
       ),
       if (_phase == _Phase.avalanche) ..._comptes(ligne),
       if (_poussiereRendue case final n when n > 0)
-        Positioned(
-          right: 14,
+        PositionedDirectional(
+          end: 14,
           top: _phase == _Phase.pile ? 40 : 12,
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
@@ -1015,7 +1015,7 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
               builder: (_, v, e) => Opacity(opacity: v, child: e), child: Center(child: contenu)),
         ),
       if (_phase == _Phase.pile)
-        Positioned(right: 18, top: 15, child: Text('${_i + 1} / ${widget.cartes.length}', textDirection: TextDirection.ltr, style: police(policeTexte, taille: 14, graisse: FontWeight.w800, couleur: Colors.white70))),
+        PositionedDirectional(end: 18, top: 15, child: Text('${_i + 1} / ${widget.cartes.length}', textDirection: TextDirection.ltr, style: police(policeTexte, taille: 14, graisse: FontWeight.w800, couleur: Colors.white70))),
       if (_phase == _Phase.bilan) ...[
         Positioned(
           left: 56,

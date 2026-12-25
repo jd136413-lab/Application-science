@@ -326,7 +326,7 @@ class _CarteRendezVousState extends State<CarteRendezVous> {
 
     return Container(
       margin: const EdgeInsets.only(bottom: 14),
-      padding: const EdgeInsets.fromLTRB(14, 12, 4, 14),
+      padding: const EdgeInsetsDirectional.fromSTEB(14, 12, 4, 14),
       decoration: BoxDecoration(color: p.carte, borderRadius: BorderRadius.circular(20)),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         const Padding(padding: EdgeInsets.only(top: 2), child: Nova(taille: 40)),

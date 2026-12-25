@@ -1,10 +1,11 @@
 // Les 118 éléments du tableau périodique des découvertes (maquette 129, 19/12/2026).
 // Données fixes : numéro atomique, symbole, nom (français, anglais), à quoi il sert (une phrase courte).
-// Les autres langues affichent le nom anglais. La place dans le tableau (ligne, colonne) est calculée.
+// Les autres langues : elements_traduits.dart (fabriqué par app/traductions/generer.py). La place dans le tableau (ligne, colonne) est calculée.
 
 import 'package:flutter/material.dart';
 
 import '../etat.dart';
+import 'elements_traduits.dart';
 
 /// Famille chimique (couleur de la case).
 enum Categorie {
@@ -59,8 +60,15 @@ class ElementChimique {
   final String symbole, nomFr, nomEn, usageFr, usageEn;
   const ElementChimique(this.z, this.symbole, this.nomFr, this.nomEn, this.usageFr, this.usageEn);
 
-  String get nom => etat.langue == 'fr' ? nomFr : nomEn;
-  String get usage => etat.langue == 'fr' ? usageFr : usageEn;
+  String get nom => etat.langue == 'fr' ? nomFr : nomsElements[etat.langue]?[z - 1] ?? nomEn;
+  String get usage => etat.langue == 'fr' ? usageFr : usagesElements[etat.langue]?[z - 1] ?? usageEn;
+
+  /// Nom écrit au milieu d'une phrase : sans majuscule, sauf en allemand.
+  String get nomDansPhrase => etat.langue == 'de'
+      ? nom
+      : etat.langue == 'tr'
+          ? nom.replaceAll('İ', 'i').toLowerCase()
+          : nom.toLowerCase();
 
   Categorie get categorie => categorieDe(z);
   Color get couleur => couleursCategories[categorie]!;

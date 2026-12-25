@@ -12,6 +12,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../etat.dart';
 import '../../langues.dart';
+import '../../nombres.dart';
 import '../../reglages.dart';
 import '../../widgets.dart';
 import 'collection.dart' show cartesParPochette;
@@ -212,8 +213,8 @@ class PochetteBrillante {
       for (final o in pts) {
         _etoile(c, o, 14, const Color(0xFFFFE08A));
       }
-      texte('1 000 000', H * .56, L * .15, FontWeight.w800, couleurs: or);
-      texte('de cartes à découvrir', H * .66, L * .066, FontWeight.w700);
+      texte(nombreEcrit(1000000, etat.langue), H * .56, L * .15, FontWeight.w800, couleurs: or);
+      texte(tr('de cartes à découvrir'), H * .66, L * .066, FontWeight.w700);
       return;
     }
     // orbites : la moitié arrière, la lettre, la moitié avant, puis les catégories dessus

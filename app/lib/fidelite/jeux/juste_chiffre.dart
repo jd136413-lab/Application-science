@@ -450,7 +450,7 @@ class DifficulteChiffre extends StatelessWidget {
     return Row(mainAxisSize: MainAxisSize.min, children: [
       for (var i = 1; i <= 3; i++)
         Container(
-          margin: const EdgeInsets.only(left: 3),
+          margin: const EdgeInsetsDirectional.only(start: 3),
           width: 7,
           height: 7,
           decoration: BoxDecoration(color: Colors.white.withValues(alpha: i <= niveau ? 1 : .35), shape: BoxShape.circle),

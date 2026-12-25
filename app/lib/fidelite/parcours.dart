@@ -153,7 +153,7 @@ class _EcranParcoursState extends State<EcranParcours> {
           child: Row(children: [
             for (var i = 0; i < jokersMax; i++)
               Padding(
-                padding: const EdgeInsets.only(right: 2),
+                padding: const EdgeInsetsDirectional.only(end: 2),
                 child: Icon(i < s.jokers ? Icons.shield_rounded : Icons.shield_outlined,
                     size: 22, color: i < s.jokers ? bleuJoker : bleuJoker.withValues(alpha: 0.4)),
               ),

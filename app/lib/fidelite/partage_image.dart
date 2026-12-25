@@ -553,7 +553,7 @@ class CarteImagePartage extends StatelessWidget {
           child: Align(
             alignment: AlignmentDirectional.centerEnd,
             child: Container(
-              padding: EdgeInsets.fromLTRB(6, vertical ? 8 : 6, 10, vertical ? 8 : 6),
+              padding: EdgeInsetsDirectional.fromSTEB(6, vertical ? 8 : 6, 10, vertical ? 8 : 6),
               decoration: BoxDecoration(
                 color: encre.withValues(alpha: 0.12),
                 borderRadius: BorderRadius.circular(10),
