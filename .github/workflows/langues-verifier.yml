@@ -1,6 +1,6 @@
 # Relecture des traductions (26/12/2026) : un petit modèle libre compare le sens de chaque traduction à celui de son texte, et
 # retire celles qui ne sont pas à leur place. Gratuit, sans clé Claude. Voir agent/langues/verifier.py.
-# Lancé par « Robot des langues » après chaque traduction ; à la main (« Run workflow ») pour relire tout de suite. Réglages revus le 26/12.
+# Lancé par « Robot des langues » après chaque traduction ; à la main (« Run workflow ») pour relire tout de suite. Réglages revus le 26/12 (dernier passage avant la mise dans l’appli).
 name: Relire les traductions
 
 on:
