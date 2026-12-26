@@ -43,6 +43,7 @@ LANGUES = {  # nom, consigne propre à la langue, écriture attendue
     "vi": ("Vietnamese", "Address the reader as bạn.", ""),
 }
 CHIFFRES = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹०१२३४५६७८९০১২৩৪৫৬৭৮৯", "0123456789" * 4)
+CONTROLES = 2  # à augmenter quand on change les contrôles (douteux)
 RACINE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 
@@ -127,11 +128,12 @@ def ouvrir(chemin):
     if not os.path.exists(chemin):
         return {}, {}
     d = json.load(open(chemin, encoding="utf-8"))
-    return d["textes"], d.get("rates") or {}
+    # contrôles changés : les textes ratés avec les anciens méritent un nouvel essai
+    return d["textes"], (d.get("rates") or {}) if d.get("controles") == CONTROLES else {}
 
 
 def ecrire(chemin, faits, rates):
-    json.dump({"textes": dict(faits), "rates": dict(rates)}, open(chemin, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    json.dump({"controles": CONTROLES, "textes": dict(faits), "rates": dict(rates)}, open(chemin, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
 
 def a_faire(sorte, langues, part=(0, 1)):
@@ -244,7 +246,7 @@ def douteux(fr, en, t, code):
         return "lettres étrangères"
     if code not in ("zh", "ja") and re.search(r"[\u3040-\u30ff\u4e00-\u9fff]", t) and not re.search(r"[\u3040-\u30ff\u4e00-\u9fff]", fr + en):
         return "lettres étrangères"
-    if code in ("ru", "uk", "ar", "hi", "bn", "ur") and re.search(ecriture.replace("[", "[a-z]{3,}[", 1), t, re.I) and not re.search(r"[a-z]{3,}[а-яё]", en, re.I):
+    if code in ("ru", "uk", "ar", "hi", "bn", "ur") and re.search(r"[a-z]{3,}[а-яёіїєґ\u0620-\u064a\u0671-\u06d3\u0904-\u0939\u0985-\u09b9]", t, re.I):
         return "deux écritures dans un mot"
     if lettres > 40 and t.strip().lower() == en.lower():
         return "pas traduit"
@@ -253,13 +255,16 @@ def douteux(fr, en, t, code):
         r, (bas, haut) = len(t) / len(en), (0.2, 1.0) if code in ("zh", "ja", "ko") else (0.55, 1.9)
         if not bas <= r <= haut:
             return f"longueur ({r:.2f})"
-    grands = {n for n in nombres(en) if len(n) >= 2}  # les petits nombres s'écrivent parfois en lettres
-    eux = set(nombres(t))
-    if code in ("zh", "ja", "ko", "hi", "bn", "ur"):
-        # 万, लाख… changent l'écriture des grands nombres : on ne garde que ceux qui doivent rester tels quels (jours, années, %)
-        grands = set(re.findall(r"(?<![\d.,])\d{2,4}(?![\d]|[.,]\d|[ -](?:thousand|million|billion|trillion))", en))
-    if grands - eux:
-        return f"nombres {sorted(grands - eux)}"
+    # Les nombres qui doivent se retrouver : jours, années, mesures. Pas les milliards (« 13.8 billion » = « 13 800 millones »,
+    # 138 億), ni les décennies (« 1950s » = « lata 50. »), ni les petits nombres, parfois écrits en lettres.
+    exacts = code not in ("zh", "ja", "ko", "hi", "bn", "ur")
+    en2 = re.sub(r"\d[\d.,]*(?: (?:to|or|and) \d[\d.,]*)?[ -](?:thousand|million|billion|trillion)|\b\d{3}0s", " ", en)
+    if not exacts:  # 万, लाख… : les grands nombres changent d'écriture
+        en2 = re.sub(r"\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d{5,}", " ", en2)
+    sans0 = lambda n: n.rstrip("0")  # « 8.90 » = « 8,9 »
+    perdus = {n for n in nombres(en2) if len(n) >= 2} - set(nombres(t))
+    if {sans0(n) for n in perdus} - {sans0(n) for n in nombres(t)}:
+        return f"nombres {sorted(perdus)}"
     if re.search(r"(.{12,}?)\1{2,}", t):
         return "répétition"
     return None
