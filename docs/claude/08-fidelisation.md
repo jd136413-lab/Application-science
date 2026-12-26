@@ -838,3 +838,11 @@ ville, observatoire, parrain, auteur, espèce voisine), dans tous les robots. Av
   quantités. Appliqué à chaque publication (cartes_voir.py et cartes_verifier.py). Une carte déjà gagnée garde sa rareté.
 - Savants légendaires encore sans photo (Leibniz, Heidegger…) : leur photo ne sera mise que si le robot des images la prouve.
 - Tests : `test/corrections_1_0_99_test.dart`.
+
+## Photos des cartes : suite (26/12/2026)
+
+- Règle ajoutée : une photo **nouvelle** d'un savant doit porter son nom, en plus de la fiche Commons (un événement Land Rover de 2013 avait été
+  trouvé pour Maurice Wilks, mort en 1963).
+- 199 000 des 267 561 photos Wikimedia ouvertes environ ; le reste et GBIF dans le passage 51962551207. Ensuite : `voir-images/bilan`, relire,
+  `voir-images/publier`.
+- Un commit `[skip ci]` ne lance pas le robot : après avoir poussé la branche, lancer `voir-images.yml` à la main (`dispatches -f ref=voir-images/…`).
