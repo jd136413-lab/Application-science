@@ -10,9 +10,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import traduire as t
 
 if os.path.basename(os.path.dirname(sys.argv[1])) == "verifies":
-    listes = [set(json.load(open(f))) if os.path.exists(f) else set() for f in sys.argv[1:4]]
+    listes = [set(json.load(open(f))) if os.path.exists(f) else set() for f in (sys.argv[1], sys.argv[3])]
     os.makedirs(os.path.dirname(sys.argv[3]), exist_ok=True)
-    json.dump(sorted((listes[2] - (listes[1] - listes[0])) | listes[0]), open(sys.argv[3], "w"), separators=(",", ":"))
+    json.dump(sorted(listes[0] | listes[1]), open(sys.argv[3], "w"), separators=(",", ":"))
     raise SystemExit
 
 neuf, avant, depose = (t.ouvrir(f) for f in sys.argv[1:4])

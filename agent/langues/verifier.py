@@ -3,7 +3,9 @@ leur texte (le traducteur en met parfois une à la place d'une autre). Un petit 
 texte une « empreinte de sens », la même dans toutes les langues : une traduction doit ressembler à son texte anglais, et plus
 qu'aux textes voisins. Quand une traduction est rangée au mauvais endroit, toute sa question ou toute sa fiche est refaite.
 
-Les textes déjà contrôlés sont notés dans dossier/verifies/<xx>.json : ils ne sont lus qu'une fois. deposer.sh range le résultat."""
+Les textes déjà contrôlés sont notés dans dossier/verifies/<xx>.json : ils ne sont lus qu'une fois. Ceux qui sont refusés y sont notés
+aussi : si le traducteur, qui repart de zéro, redonne exactement la même traduction, c'est qu'elle est bonne (les mots seuls, comme
+« stéthoscope », trompent parfois le petit modèle). deposer.sh range le résultat."""
 import hashlib
 import json
 import os
@@ -14,8 +16,8 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import traduire as t
 
-MARGE = 0.04  # un texte voisin qui ressemble plus que ça à la traduction : elle n'est pas à sa place
-PEU = 0.45  # ressemblance trop faible avec son propre texte (textes de plus de 30 lettres)
+# Réglé le 26/12 sur 34 430 traductions : une traduction déplacée ressemble toujours plus à un texte voisin qu'au sien.
+PEU = 0.5  # ressemblance trop faible avec son propre texte (textes de plus de 30 lettres)
 
 
 def empreinte(cle, traduction):
@@ -25,7 +27,7 @@ def empreinte(cle, traduction):
 
 def deplacee(sien, voisin, anglais):
     """[sien] : ressemblance avec son texte ; [voisin] : la plus forte avec un texte voisin."""
-    return voisin - sien > MARGE or (len(anglais) > 30 and sien < PEU)
+    return voisin > sien or (len(anglais) > 30 and sien < PEU)
 
 
 def doublons(groupe, faits):
@@ -96,16 +98,14 @@ def main():
                     faux.append((i, e, faits[c]))
             faux += [(i, "deux fois la même traduction", groupes[i][0][1]) for i in paquet if doublons(groupes[i], faits)]
             vus |= {empreinte(c, faits[c]) for _, _, _, c in textes}
-        retires = {t.cle_texte(f) for i in {x[0] for x in faux} for f, _ in groupes[i]} & set(faits)
+        # les contrôles de traduire.py, pour les textes traduits avant qu'ils soient plus sévères
+        refuses = {c for g in groupes for f, e in g if (c := t.cle_texte(f)) in faits and t.douteux(f, e, faits[c], code)}
+        retires = ({t.cle_texte(f) for i in {x[0] for x in faux} for f, _ in groupes[i]} | refuses) & set(faits)
         for c in retires:
-            vus.discard(empreinte(c, faits[c]))
             del faits[c]
-        for _, e, _ in faux:  # deux fois refusé : laissé au téléphone, pour ne pas le refaire sans fin
-            for f in {f for g in groupes for f, e2 in g if e2 == e}:
-                rates[t.cle_texte(f)] = rates.get(t.cle_texte(f), 0) + 1
         t.ecrire(f"{dossier}/{code}.json", faits, rates)
         json.dump(sorted(vus), open(chemin, "w"), separators=(",", ":"))
-        print(f"{code} : {len(a_voir)} groupes relus, {len(faux)} traductions pas à leur place, {len(retires)} textes à refaire", flush=True)
+        print(f"{code} : {len(a_voir)} groupes relus, {len(faux)} traductions pas à leur place, {len(refuses)} refusées par les contrôles, {len(retires)} textes à refaire", flush=True)
         for _, e, x in faux[:6]:
             print("   -", e[:80], "→", x[:80])
 

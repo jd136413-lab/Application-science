@@ -103,3 +103,13 @@ jobs:
             bash agent/langues/deposer.sh t avant "$BRANCHE" "$MODE"
             ! grep -q "^0 lots" sortie.txt || break
           done
+
+  # Relit ce qui vient d'être traduit (et tout ce qui ne l'a jamais été) : une traduction rangée à la place d'une autre est
+  # retirée, puis refaite au passage suivant.
+  verifier:
+    needs: [compter, traduire]
+    if: ${{ always() && needs.traduire.result != 'skipped' && !cancelled() }}
+    uses: ./.github/workflows/langues-verifier.yml
+    with:
+      mode: ${{ inputs.mode || 'fiches' }}
+    secrets: inherit

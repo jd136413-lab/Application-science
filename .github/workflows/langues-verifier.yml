@@ -1,0 +1,52 @@
+# Relecture des traductions (26/12/2026) : un petit modèle libre compare le sens de chaque traduction à celui de son texte, et
+# retire celles qui ne sont pas à leur place. Gratuit, sans clé Claude. Voir agent/langues/verifier.py.
+# Lancé par « Robot des langues » après chaque traduction ; à la main pour relire tout de suite.
+name: Relire les traductions
+
+on:
+  workflow_call:
+    inputs:
+      mode: { type: string, default: fiches }
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [fiches, jeux]
+        default: fiches
+  push:
+    branches: ["claude/project-thread-1lbrkz"]
+    paths: [".github/workflows/langues-verifier.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  relire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: ${{ fromJSON(inputs.mode && format('["{0}"]', inputs.mode) || '["jeux","fiches"]') }}
+        langues: ["es,pt,de", "it,nl,pl", "ru,uk,tr", "ar,hi,bn", "ur,zh,ja", "ko,id,vi"]
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_CLE: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+      LECTURE: lu.json
+      BRANCHE: ${{ matrix.mode == 'jeux' && 'traductions-jeux' || 'traductions' }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Moteur et modèle
+        run: |
+          pip install -q numpy
+          bash agent/langues/installer.sh sens
+      - name: Relire et ranger
+        run: |
+          mkdir t; git fetch -q origin "$BRANCHE" && git archive FETCH_HEAD | tar x -C t
+          mkdir n n/verifies avant avant/verifies
+          for l in $(echo "${{ matrix.langues }}" | tr , ' '); do
+            [ ! -f "t/$l.json" ] || cp "t/$l.json" n/; [ ! -f "t/verifies/$l.json" ] || cp "t/verifies/$l.json" n/verifies/
+          done
+          cp -r n/. avant/
+          python3 agent/langues/verifier.py "${{ matrix.mode }}" "${{ matrix.langues }}" n 100
+          bash agent/langues/deposer.sh n avant "$BRANCHE" "${{ matrix.mode }}"

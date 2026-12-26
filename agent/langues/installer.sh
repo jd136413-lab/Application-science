@@ -11,6 +11,11 @@ curl -sfL --retry 5 -o l.bin "https://github.com/ggml-org/llama.cpp/releases/dow
 tar xf l.bin -C l
 cp -a "$(dirname "$(find l -name llama-server | head -1)")"/. llama/
 rm -rf l l.bin
+if [ "$1" = sens ]; then  # le petit modèle de verifier.py (bge-m3, licence MIT)
+  curl -sfL --retry 5 --retry-all-errors -o sens.gguf "https://huggingface.co/gpustack/bge-m3-GGUF/resolve/2d48f1737679ad900d5c26c5aad5410e9c70fdca/bge-m3-Q8_0.gguf"
+  echo "950f4a8e5e19477a6d3c26d2f162233c20002c601f75e4b002e3239997821167  sens.gguf" | sha256sum -c -
+  exit 0
+fi
 curl -sfL --retry 5 --retry-all-errors -o m.gguf "https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF/resolve/c099eb48e663fd284577b04978a94ffccb261841/$FICHIER"
 if [ -n "$EMPREINTE" ]; then echo "$EMPREINTE  m.gguf" | sha256sum -c -; else sha256sum m.gguf; fi
 free -g
