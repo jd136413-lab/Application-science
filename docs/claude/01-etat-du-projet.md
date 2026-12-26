@@ -47,6 +47,9 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
   cron-job.org, Metricool (marque NovaSTEM, id 8527929 : TikTok, Instagram, Facebook, YouTube).
 
 ## Dernières nouvelles
+- 26/12 (1h18), « une fois que tout est terminé tu peux tout compiler » : **une seule version** réunit les 20 langues (branche
+  `claude/project-thread-1lbrkz`, `09-langues.md`), les 30 secondes par question, l'heure protégée et les corrections de la 1.0.99. Compilée quand les
+  questions des jeux sont traduites et relues.
 - 25/12 (minuit), **les 8 problèmes de la vérification de la 1.0.99 sont corrigés** (« corrige tout » de Maxime), branche
   `claude/project-thread-o4pp1q`, attend « compile ». Les raretés relues (`.github/cartes/legendaires.txt`) seront en ligne à la
   prochaine publication des cartes (vers le 27/12). Détail : fin de 08-fidelisation.md.

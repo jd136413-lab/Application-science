@@ -129,3 +129,4 @@ après chaque changement important.**
 - 25/12/2026 (23h30) — Maxime demande 30 secondes par question dans les jeux et qu'on ne puisse plus gagner en changeant l'heure du téléphone. Codé et testé, attend « compile ». [skip ci]
 - 25/12/2026 (minuit) — « Corrige tout » de Maxime : les 8 problèmes trouvés dans la 1.0.99 sont corrigés et testés (collection, pochettes, démarrage, À venir sans réseau, gros texte, cartes légendaires relues). Attend « compile ». [skip ci]
 - 26/12/2026 (0h30) — Ouverture des pochettes : la dernière place de la rangée du bas n'a plus d'étoile ni de cadre jaune (demande de Maxime). Attend « compile » avec le reste. [skip ci]
+- 26/12/2026 (1h18) — Maxime demande « un énorme effort » pour les 20 langues (textes relus, écrans et cartes alignés, fiches et questions des jeux traduites à l'avance par un robot gratuit), puis dit de tout compiler une fois terminé. [skip ci]
