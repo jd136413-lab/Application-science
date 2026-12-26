@@ -104,6 +104,50 @@ void main() {
     }
   }
 
+  // Les questions traduites à l'avance : les plus longues de chaque langue (NOMBRE=60 pour en voir plus, LANGUES=de,ru).
+  final choisies = Platform.environment['LANGUES']?.split(',') ?? languesDisponibles.keys.where((l) => l != 'fr' && l != 'en').toList();
+  for (final langue in choisies) {
+    testWidgets('les questions les plus longues tiennent à l’écran ($langue)', (t) async {
+      t.view.physicalSize = const Size(360, 580);
+      t.view.devicePixelRatio = 1;
+      addTearDown(t.view.reset);
+      etat.langueChoisie = langue;
+      await t.runAsync(() => TraductionsJeux.charger(langue, lire: (c) => File(c).readAsString()));
+      jeux.maintenant = () => DateTime(2027, 5, 1, 10);
+      final toutes = jeux.donnees!, n = int.parse(Platform.environment['NOMBRE'] ?? '6');
+      int mot(String x) => x.split(' ').fold(0, (m, w) => w.length > m ? w.length : m);
+      final quiz = [...toutes.quiz], chiffres = [...toutes.chiffres]
+        ..sort((a, b) => b.texte(langue).question.length + b.texte(langue).explication.length - a.texte(langue).question.length - a.texte(langue).explication.length);
+      final cas = <QuestionQuiz>{
+        ...(quiz..sort((a, b) => b.texte(langue).question.length - a.texte(langue).question.length)).take(n),
+        ...(quiz..sort((a, b) => b.texte(langue).choix.join().length - a.texte(langue).choix.join().length)).take(n),
+        ...(quiz..sort((a, b) => mot(b.texte(langue).choix.join(' ')) - mot(a.texte(langue).choix.join(' ')))).take(n),
+        ...(quiz..sort((a, b) => b.texte(langue).explication.length - a.texte(langue).explication.length)).take(n),
+      }.toList();
+      for (var i = 0; i < cas.length; i++) {
+        final q = cas[i], c = i < n ? chiffres[i] : null;
+        jeux.donnees = DonneesJeux([if (c != null) c], {'x': [q]});
+        for (final resultat in [false, true]) {
+          jeux.chiffre.clear();
+          jeux.quiz.clear();
+          if (resultat) {
+            jeux.quiz[jeux.aujourdhui] = ReponseQuiz(q.id, (q.texte(langue).bonne + 1) % 4, false);
+            if (c != null) jeux.chiffre[jeux.aujourdhui] = PartieChiffre(c.id, c.reponse, 100);
+          }
+          await _montrer(t, const EcranJeux(onglet: 1));
+          await t.pump(const Duration(seconds: 1));
+          _rienDeCoupe(t, '${q.id} $langue');
+          if (c == null) continue;
+          await _montrer(t, const EcranJeux());
+          await t.pump(const Duration(seconds: 2));
+          _rienDeCoupe(t, '${c.id} $langue');
+        }
+      }
+      jeux.donnees = toutes;
+      jeux.arreterTemps();
+    });
+  }
+
   testWidgets('les 20 langues et la grande écriture du téléphone', (t) async {
     t.view.physicalSize = const Size(360, 580);
     t.view.devicePixelRatio = 1;
