@@ -48,6 +48,8 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
 
 ## Dernières nouvelles
 
+- 26/12, 8h26 : **première vraie publication de la chaîne « Sonnet + Opus » réussie** : 3 fiches, 1 carte « À venir » (Chang'e 7), 0 écriture refusée,
+  traductions et notifications parties. L'agent payant est bien resté en pause à 8h20 (0 $).
 - 25/12, 22h57 : **Maxime choisit « Remplacer l'agent »** après le dernier test comparatif (agent 6,7/10 à la publication, Sonnet + Opus 8,4 du
   premier coup, agent corrigé 8,6 ; https://claude.ai/artifact/XyvvmSBxw6ud6sR2gmaKcG). La chaîne publie matin et soir, avec un choix de sujets
   plus strict (filtre « vraie avancée », étoiles sévères). Agent payant et suivi qualité en pause. À faire avec lui : mesurer l'abonnement
