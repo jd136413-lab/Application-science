@@ -43,7 +43,7 @@ LANGUES = {  # nom, consigne propre à la langue, écriture attendue
     "vi": ("Vietnamese", "Address the reader as bạn.", ""),
 }
 CHIFFRES = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹०१२३४५६७८९০১২৩৪৫৬৭৮৯", "0123456789" * 4)
-CONTROLES = 2  # à augmenter quand on change les contrôles (douteux)
+CONTROLES = 3  # à augmenter quand on change les contrôles (douteux)
 RACINE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 
@@ -232,7 +232,9 @@ def traduire(lot, code, chaleur=0.0):
 
 def nombres(t):
     """Suites de chiffres, sans séparateurs : « 384,400 » et « 384 400 » sont pareils."""
-    t = re.sub(r"(?<=\d)[ \u00a0\u202f.,٬٫](?=\d)", "", t.translate(CHIFFRES))
+    # un espace ne sépare que des milliers : « 384 400 », mais pas « 1968 8,90 m »
+    t = re.sub(r"(?<![\d.,])\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?!\d)", lambda m: re.sub(r"\s", "", m[0]), t.translate(CHIFFRES))
+    t = re.sub(r"(?<=\d)[.,٬٫](?=\d)", "", t)
     return re.findall(r"\d+", t)
 
 
@@ -258,9 +260,12 @@ def douteux(fr, en, t, code):
         if not bas <= r <= haut:
             return f"longueur ({r:.2f})"
     # Les nombres qui doivent se retrouver : jours, années, mesures. Pas les milliards (« 13.8 billion » = « 13 800 millones »,
-    # 138 億), ni les décennies (« 1950s » = « lata 50. »), ni les petits nombres, parfois écrits en lettres.
+    # 138 億), ni les décennies (« 1950s » = « lata 50. »), ni les siècles (« siglo XX »), ni « 3.5 hours » (3 h 30), ni les
+    # petits nombres, parfois écrits en lettres (« شهر واحد », un mois).
     exacts = code not in ("zh", "ja", "ko", "hi", "bn", "ur")
-    en2 = re.sub(r"\d[\d.,]*(?: (?:to|or|and) \d[\d.,]*)?[ -](?:thousand|million|billion|trillion)|\b\d{3}0s", " ", en)
+    en2 = re.sub(r"\d[\d.,]*(?: (?:to|or|and) \d[\d.,]*)?[ -](?:thousand|million|billion|trillion)|\b\d{3}0s|\d+(?:st|nd|rd|th)(?: and \d+(?:st|nd|rd|th))?[ -]centur|\d+\.5[ -]hours", " ", en)
+    if code == "ar":
+        en2 = re.sub(r"(?<![\d.,])[12](?![\d.,]*\d)", " ", en2)
     if not exacts:  # 万, लाख… : les grands nombres changent d'écriture
         en2 = re.sub(r"\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d{5,}", " ", en2)
     if len(en) <= 30 and exacts and set(nombres(en2)) - set(nombres(t)):  # réponse courte d'un quiz : chaque chiffre compte
