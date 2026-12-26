@@ -29,7 +29,10 @@ possible, tout le reste aussi bien présenté qu'en français, cartes à collect
   retirée avec toute sa question ou toute sa fiche, puis refaite. Raison : le 26/12, avec l'ancienne consigne (une simple liste),
   2 % des textes avaient reçu la traduction du voisin. Depuis, les réponses sont numérotées.
 - Questions des deux jeux : `app/assets/jeux/langues/<langue>.json`, dans l'appli (sans réseau). Pour de nouvelles questions : lancer le
-  robot à la main en mode `jeux`, relire, copier depuis la branche `traductions-jeux`.
+  robot à la main en mode `jeux`, relire, puis `python3 agent/langues/vers_appli.py <copie de la branche traductions-jeux>`.
+- **Corrections à la main** : `agent/langues/corrections.json` (`texte français ou anglais → langue → traduction`), appliquées par
+  `vers_appli.py` par-dessus le robot. Le robot se trompe surtout sur les mots rares seuls (animaux, pièces de bateau, maladies, noms de
+  personnes) : le 26/12, les réponses courtes ont été comparées aux noms de Wikidata, 819 corrections sur 402 textes.
 - Modèles essayés le 25/12 et refusés : TranslateGemma 4B (hindi, ourdou, turc mauvais) et 12B (lent, erreurs de sens), MADLAD-400 3B
   (invente), Gemma 4 12B (bon, mais moins bien et plus lent que le 26B).
 
