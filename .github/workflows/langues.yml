@@ -67,7 +67,7 @@ jobs:
         run: |
           mkdir -p t && git fetch -q origin "$BRANCHE" && git archive FETCH_HEAD | tar x -C t || true
           n=$(python3 agent/langues/traduire.py compter "$MODE" "$LANGUES" t)
-          m=4; [ "$n" -ge 400 ] || m=1; [ "$n" -lt 6000 ] || m=${MACHINES}; [ "$n" -gt 0 ] || m=0
+          m=4; [ "$n" -ge 400 ] || m=1; [ "$n" -lt 1500 ] || m=${MACHINES}; [ "$n" -gt 0 ] || m=0
           echo "$n textes, $m machines"
           python3 -c "import json;print('machines='+json.dumps([f'{i}/$m' for i in range($m)]))" >> "$GITHUB_OUTPUT"
           test -f lu.json || echo '[]' > lu.json

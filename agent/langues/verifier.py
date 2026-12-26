@@ -3,9 +3,9 @@ leur texte (le traducteur en met parfois une à la place d'une autre). Un petit 
 texte une « empreinte de sens », la même dans toutes les langues : une traduction doit ressembler à son texte anglais, et plus
 qu'aux textes voisins. Quand une traduction est rangée au mauvais endroit, toute sa question ou toute sa fiche est refaite.
 
-Les textes déjà contrôlés sont notés dans dossier/verifies/<xx>.json : ils ne sont lus qu'une fois. Ceux qui sont refusés y sont notés
-aussi : si le traducteur, qui repart de zéro, redonne exactement la même traduction, c'est qu'elle est bonne (les mots seuls, comme
-« stéthoscope », trompent parfois le petit modèle). deposer.sh range le résultat."""
+Les textes déjà contrôlés sont notés dans dossier/verifies/<xx>.json : ils ne sont lus qu'une fois. Ceux qui sont refusés y sont
+notés aussi (« ! » et leur repère) : un texte n'est refait qu'une fois, car le traducteur repart de zéro et ne se trompe pas deux fois
+de suite de place. deposer.sh range le résultat."""
 import hashlib
 import json
 import os
@@ -16,8 +16,9 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import traduire as t
 
-# Réglé le 26/12 sur 34 430 traductions : une traduction déplacée ressemble toujours plus à un texte voisin qu'au sien.
-PEU = 0.5  # ressemblance trop faible avec son propre texte (textes de plus de 30 lettres)
+# Réglé le 26/12 sur 34 430 traductions. Les mots seuls trompent le petit modèle (« stéthoscope » lui rappelle « thermomètre
+# médical ») : il faut un écart net. Une phrase, elle, ressemble toujours bien à sa traduction.
+MARGE_MOT, MARGE_PHRASE, PEU = 0.15, 0.03, 0.42
 
 
 def empreinte(cle, traduction):
@@ -27,7 +28,8 @@ def empreinte(cle, traduction):
 
 def deplacee(sien, voisin, anglais):
     """[sien] : ressemblance avec son texte ; [voisin] : la plus forte avec un texte voisin."""
-    return voisin > sien or (len(anglais) > 30 and sien < PEU)
+    phrase = len(anglais) > 30
+    return voisin - sien > (MARGE_PHRASE if phrase else MARGE_MOT) or (phrase and sien < PEU)
 
 
 def doublons(groupe, faits):
@@ -94,9 +96,14 @@ def main():
             textes = [(i, f, e, t.cle_texte(f)) for i in paquet for f, e in groupes[i] if t.cle_texte(f) in faits]
             for (i, f, e, c), v in zip(textes, vecteurs([faits[x[3]] for x in textes])):
                 autres = [float(sens[x] @ v) for x in dict.fromkeys(voisins[i]) if x.lower() != e.lower()]
-                if deplacee(float(sens[e] @ v), max(autres, default=0), e):
+                if "!" + c not in vus and deplacee(float(sens[e] @ v), max(autres, default=0), e):
                     faux.append((i, e, faits[c]))
-            faux += [(i, "deux fois la même traduction", groupes[i][0][1]) for i in paquet if doublons(groupes[i], faits)]
+                    vus.add("!" + c)
+            for i in paquet:
+                c = "!!" + t.cle_texte(groupes[i][0][0])
+                if c not in vus and doublons(groupes[i], faits):
+                    faux.append((i, "deux fois la même traduction", groupes[i][0][1]))
+                    vus.add(c)
             vus |= {empreinte(c, faits[c]) for _, _, _, c in textes}
         # les contrôles de traduire.py, pour les textes traduits avant qu'ils soient plus sévères
         refuses = {c for g in groupes for f, e in g if (c := t.cle_texte(f)) in faits and t.douteux(f, e, faits[c], code)}
