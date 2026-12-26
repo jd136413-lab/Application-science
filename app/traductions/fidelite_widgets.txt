@@ -98,8 +98,8 @@ ru Авто
 uk Авто
 tr Otomatik
 ar تلقائي
-hi स्वतः
-bn স্বয়ং
+hi अपने-आप
+bn স্বয়ংক্রিয়
 ur خودکار
 zh 自动
 ja 自動
@@ -108,7 +108,7 @@ id Otomatis
 vi Tự động
 
 @ Couleur
-en Colour
+en Color
 es Color
 pt Cor
 de Farbe
@@ -150,34 +150,34 @@ id Latar ungu NovaSTEM
 vi Nền tím NovaSTEM
 
 @ Fond de la couleur du domaine de la fiche
-en Background in the colour of the story’s field
-es Fondo del color del área de la ficha
-pt Fundo na cor da área da ficha
-de Hintergrund in der Farbe des Fachgebiets
-it Sfondo del colore dell’ambito della scheda
-nl Achtergrond in de kleur van het vakgebied
+en Background in the color of the article’s topic
+es Fondo del color del tema del artículo
+pt Fundo na cor do tema do artigo
+de Hintergrund in der Farbe des Themas
+it Sfondo del colore dell’argomento dell’articolo
+nl Achtergrond in de kleur van het onderwerp
 pl Tło w kolorze dziedziny artykułu
-ru Фон цвета области статьи
-uk Тло кольору галузі статті
+ru Фон цвета темы статьи
+uk Тло кольору теми статті
 tr Haberin alanının renginde arka plan
-ar خلفية بلون مجال البطاقة
-hi कहानी के क्षेत्र के रंग की पृष्ठभूमि
+ar خلفية بلون مجال المقال
+hi ख़बर के विषय के रंग की पृष्ठभूमि
 bn খবরের বিষয়ের রঙে পটভূমি
-ur خبر کے شعبے کے رنگ کا پس منظر
-zh 背景为该篇所属领域的颜色
+ur خبر کے موضوع کے رنگ کا پس منظر
+zh 背景使用文章所属领域的颜色
 ja 記事の分野の色の背景
-ko 기사 분야 색상의 배경
-id Latar sesuai warna bidang berita
+ko 소식의 분야 색상으로 된 배경
+id Latar sesuai warna topik artikel
 vi Nền theo màu lĩnh vực của bài
 
 @ Suit le mode clair ou sombre du téléphone
 en Follows the phone’s light or dark mode
 es Sigue el modo claro u oscuro del teléfono
-pt Segue o modo claro ou escuro do telefone
+pt Segue o modo claro ou escuro do celular
 de Folgt dem hellen oder dunklen Modus des Telefons
 it Segue la modalità chiara o scura del telefono
 nl Volgt de lichte of donkere modus van de telefoon
-pl Tak jak tryb jasny lub ciemny telefonu
+pl Zgodnie z trybem jasnym lub ciemnym telefonu
 ru Как светлая или тёмная тема телефона
 uk Як світла чи темна тема телефона
 tr Telefonun açık veya koyu modunu izler
@@ -187,7 +187,7 @@ bn ফোনের লাইট বা ডার্ক মোড অনুসা
 ur فون کے لائٹ یا ڈارک موڈ کے مطابق
 zh 跟随手机的浅色或深色模式
 ja スマホのライト／ダークモードに合わせます
-ko 휴대폰의 라이트 또는 다크 모드를 따릅니다
+ko 휴대폰의 라이트 또는 다크 모드를 따라요
 id Mengikuti mode terang atau gelap ponsel
 vi Theo chế độ sáng hoặc tối của điện thoại
 
@@ -203,14 +203,14 @@ ru Непрозрачность фона
 uk Непрозорість тла
 tr Arka plan opaklığı
 ar عتامة الخلفية
-hi पृष्ठभूमि की अपारदर्शिता
-bn পটভূমির অস্বচ্ছতা
-ur پس منظر کی دھندلاہٹ
+hi पृष्ठभूमि कितनी गहरी हो
+bn পটভূমি কতটা গাঢ়
+ur پس منظر کتنا گہرا ہو
 zh 背景不透明度
 ja 背景の不透明度
 ko 배경 불투명도
-id Opasitas latar
-vi Độ mờ đục của nền
+id Kepekatan latar
+vi Độ đậm của nền
 
 @ Fond presque transparent : le texte dépend du fond d’écran
 en Almost see-through background: readability depends on your wallpaper
@@ -224,19 +224,19 @@ ru Почти прозрачный фон: читаемость зависит �
 uk Майже прозоре тло: читабельність залежить від шпалер
 tr Neredeyse saydam arka plan: okunabilirlik duvar kağıdına bağlı
 ar خلفية شبه شفافة: وضوح النص يعتمد على خلفية الشاشة
-hi लगभग पारदर्शी पृष्ठभूमि: पढ़ना वॉलपेपर पर निर्भर है
+hi पृष्ठभूमि लगभग पारदर्शी है: लिखा हुआ कितना साफ़ दिखेगा, यह वॉलपेपर पर निर्भर है
 bn প্রায় স্বচ্ছ পটভূমি: পড়া যাবে কি না তা ওয়ালপেপারের ওপর নির্ভর করে
-ur تقریباً شفاف پس منظر: پڑھنا وال پیپر پر منحصر ہے
+ur پس منظر تقریباً شفاف ہے: لکھا ہوا کتنا صاف نظر آئے گا، یہ وال پیپر پر منحصر ہے
 zh 背景几乎透明：文字是否清楚取决于壁纸
 ja 背景がほぼ透明：読みやすさは壁紙しだいです
-ko 배경이 거의 투명합니다: 가독성은 배경화면에 따라 달라집니다
-id Latar hampir transparan: keterbacaan tergantung wallpaper
+ko 배경이 거의 투명해요: 글자가 잘 보이는지는 배경화면에 따라 달라요
+id Latar hampir transparan: mudah tidaknya teks dibaca tergantung wallpaper
 vi Nền gần như trong suốt: độ dễ đọc tùy hình nền
 
 @ Plus de réglages
 en More settings
 es Más ajustes
-pt Mais ajustes
+pt Mais configurações
 de Weitere Einstellungen
 it Altre impostazioni
 nl Meer instellingen
@@ -245,7 +245,7 @@ ru Другие настройки
 uk Інші налаштування
 tr Diğer ayarlar
 ar إعدادات أخرى
-hi और सेटिंग
+hi और सेटिंग्स
 bn আরও সেটিংস
 ur مزید ترتیبات
 zh 更多设置
@@ -288,11 +288,11 @@ uk Оновлюється щоразу, коли ти відкриваєш NovaS
 tr NovaSTEM’i her açtığında, sonra yaklaşık 3 saatte bir güncellenir; ek veri veya pil harcamaz.
 ar يُحدَّث عند كل فتح لتطبيق NovaSTEM، ثم كل 3 ساعات تقريبًا، دون استهلاك إضافي للبيانات أو البطارية.
 hi हर बार NovaSTEM खोलने पर, फिर लगभग हर 3 घंटे में अपडेट होता है, बिना अतिरिक्त डेटा या बैटरी के।
-bn প্রতিবার NovaSTEM খুললে, তারপর প্রায় ৩ ঘণ্টা পরপর হালনাগাদ হয়, বাড়তি ডেটা বা ব্যাটারি ছাড়াই।
+bn প্রতিবার NovaSTEM খুললে, তারপর প্রায় 3 ঘণ্টা পরপর হালনাগাদ হয়, বাড়তি ডেটা বা ব্যাটারি ছাড়াই।
 ur ہر بار NovaSTEM کھولنے پر، پھر تقریباً ہر 3 گھنٹے بعد اپ ڈیٹ ہوتا ہے، بغیر اضافی ڈیٹا یا بیٹری کے۔
 zh 每次打开 NovaSTEM 时更新，之后约每 3 小时更新一次，不额外耗流量或电量。
-ja NovaSTEM を開くたびに、その後は約3時間ごとに更新。通信量や電池を余分に使いません。
-ko NovaSTEM을 열 때마다, 그 후 약 3시간마다 업데이트되며 데이터나 배터리를 더 쓰지 않습니다.
+ja NovaSTEMを開くたびに、その後は約3時間ごとに更新されます。通信量や電池を余分に使いません。
+ko NovaSTEM을 열 때마다, 그 뒤로는 약 3시간마다 업데이트돼요. 데이터나 배터리를 더 쓰지 않아요.
 id Diperbarui setiap kali NovaSTEM dibuka, lalu sekitar tiap 3 jam, tanpa data atau baterai tambahan.
 vi Cập nhật mỗi lần bạn mở NovaSTEM, sau đó khoảng 3 giờ một lần, không tốn thêm dữ liệu hay pin.
 
@@ -360,39 +360,39 @@ id Besar
 vi Lớn
 
 @ Fil
-en Feed
+en Section
 es Sección
 pt Seção
 de Rubrik
 it Sezione
 nl Rubriek
-pl Dział
+pl Sekcja
 ru Раздел
 uk Розділ
 tr Bölüm
 ar القسم
-hi खंड
+hi अनुभाग
 bn বিভাগ
 ur حصہ
 zh 栏目
-ja 分類
-ko 구분
-id Kanal
+ja セクション
+ko 섹션
+id Bagian
 vi Mục
 
 @ {n} étoiles et plus
-en {n} stars and up
-es {n} estrellas o más
-pt {n} estrelas ou mais
-de Ab {n} Sternen
-it {n} stelle o più
-nl {n} sterren of meer
-pl {n} gwiazdki i więcej
-ru От {n} звёзд
-uk Від {n} зірок
+en {n} star and up || {n} stars and up
+es {n} estrella o más || {n} estrellas o más
+pt {n} estrela ou mais || {n} estrelas ou mais
+de Ab {n} Stern || Ab {n} Sternen
+it {n} stella o più || {n} stelle o più
+nl {n} ster of meer || {n} sterren of meer
+pl Od {n} gwiazdki || Od {n} gwiazdek || Od {n} gwiazdek
+ru От {n} звезды || От {n} звёзд || От {n} звёзд
+uk Від {n} зірки || Від {n} зірок || Від {n} зірок
 tr {n} yıldız ve üzeri
-ar {n} نجوم فأكثر
-hi {n} सितारे और ऊपर
+ar نجمة واحدة فأكثر || نجمتان فأكثر || {n} نجوم فأكثر || {n} نجمة فأكثر
+hi {n} तारे और ऊपर
 bn {n} তারা বা তার বেশি
 ur {n} ستارے اور زیادہ
 zh {n} 星及以上
@@ -402,23 +402,23 @@ id {n} bintang ke atas
 vi Từ {n} sao trở lên
 
 @ Avec plus d’étoiles, le widget montre moins de fiches, mais les plus marquantes
-en More stars means fewer stories, but only the most striking ones
-es Con más estrellas, el widget muestra menos fichas, pero las más destacadas
-pt Com mais estrelas, o widget mostra menos fichas, mas as mais marcantes
-de Mit mehr Sternen zeigt das Widget weniger, aber die wichtigsten Meldungen
-it Con più stelle, il widget mostra meno schede, ma le più notevoli
+en With more stars, the widget shows fewer articles, but the most striking ones
+es Con más estrellas, el widget muestra menos artículos, pero los más destacados
+pt Com mais estrelas, o widget mostra menos artigos, mas os mais marcantes
+de Mit mehr Sternen zeigt das Widget weniger, aber dafür die wichtigsten Neuigkeiten
+it Con più stelle, il widget mostra meno articoli, ma i più importanti
 nl Met meer sterren toont de widget minder, maar de opvallendste berichten
 pl Więcej gwiazdek to mniej artykułów, ale najważniejsze
 ru Чем больше звёзд, тем меньше статей, но самые яркие
 uk Що більше зірок, то менше статей, але найяскравіші
 tr Daha çok yıldız, daha az ama en çarpıcı haberler demek
-ar نجوم أكثر تعني بطاقات أقل، لكنها الأبرز
-hi ज़्यादा सितारे यानी कम, पर सबसे खास खबरें
+ar كلما زادت النجوم قلّت المقالات، لكنها الأبرز
+hi ज़्यादा तारे यानी कम ख़बरें, पर सबसे ख़ास
 bn বেশি তারা মানে কম খবর, তবে সবচেয়ে উল্লেখযোগ্যগুলো
 ur زیادہ ستارے یعنی کم مگر سب سے نمایاں خبریں
 zh 星级越高，显示的内容越少，但都是最重要的
 ja 星を増やすと記事は減りますが、より注目のものだけになります
-ko 별이 많을수록 기사는 줄지만 가장 눈에 띄는 것만 보여요
+ko 별이 많을수록 소식은 줄지만 가장 눈에 띄는 것만 보여요
 id Makin banyak bintang, makin sedikit berita, tapi yang paling penting
 vi Càng nhiều sao, ít bài hơn nhưng là những bài nổi bật nhất
 
@@ -444,32 +444,32 @@ id Permainan yang ditampilkan
 vi Trò chơi hiển thị
 
 @ La fiche
-en The story
-es La ficha
-pt A ficha
-de Die Meldung
-it La scheda
-nl Het bericht
+en The article
+es El artículo
+pt O artigo
+de Den Artikel
+it L’articolo
+nl Het artikel
 pl Artykuł
 ru Статью
 uk Статтю
 tr Haberi
-ar البطاقة
+ar المقال
 hi खबर
 bn খবরটি
 ur خبر
 zh 该篇内容
 ja 記事
-ko 기사
-id Beritanya
+ko 소식
+id Artikelnya
 vi Bài viết
 
 @ L’accueil
-en Home page
+en The home page
 es El inicio
-pt O início
+pt A página inicial
 de Die Startseite
-it La home
+it La pagina iniziale
 nl De startpagina
 pl Stronę główną
 ru Главную
@@ -507,45 +507,45 @@ id Permainannya
 vi Trò chơi
 
 @ Aucun choisi : les domaines de ton accueil
-en None selected: the fields from your home page
-es Ninguno elegido: las áreas de tu inicio
-pt Nenhuma escolhida: as áreas do seu início
-de Keiner gewählt: die Bereiche deiner Startseite
-it Nessuno scelto: gli ambiti della tua home
-nl Niets gekozen: de vakgebieden van je startpagina
+en None selected: the topics from your home page
+es Ninguno elegido: los temas de tu página de inicio
+pt Nenhum escolhido: os temas da sua página inicial
+de Keine Auswahl: die Themen deiner Startseite
+it Nessuno scelto: gli argomenti della tua pagina iniziale
+nl Niets gekozen: de onderwerpen van je startpagina
 pl Nic nie wybrano: dziedziny ze strony głównej
-ru Ничего не выбрано: области с твоей главной
-uk Нічого не вибрано: галузі з твоєї головної
+ru Ничего не выбрано: темы с твоей главной страницы
+uk Нічого не вибрано: теми з твоєї головної сторінки
 tr Seçim yok: ana sayfandaki alanlar
 ar لا شيء محدد: مجالات صفحتك الرئيسية
-hi कुछ नहीं चुना: आपके होम पेज के क्षेत्र
-bn কিছু বাছাই নয়: তোমার হোম পেজের বিষয়গুলো
-ur کچھ منتخب نہیں: آپ کے ہوم پیج کے شعبے
+hi कुछ नहीं चुना: आपके होम पेज के विषय
+bn কিছু বাছাই করা হয়নি: আপনার হোম পেজের বিষয়গুলো
+ur کچھ منتخب نہیں: آپ کے ہوم پیج کے موضوعات
 zh 未选择：使用首页的领域
 ja 未選択：ホームの分野を使います
 ko 선택 안 함: 홈의 분야를 사용해요
-id Tidak ada yang dipilih: bidang di berandamu
-vi Không chọn: dùng lĩnh vực ở trang chủ
+id Tidak ada yang dipilih: topik di beranda Anda
+vi Chưa chọn: dùng các lĩnh vực ở trang chủ
 
 @ Domaines
-en Fields
-es Áreas
-pt Áreas
-de Bereiche
-it Ambiti
-nl Vakgebieden
+en Topics
+es Temas
+pt Temas
+de Themen
+it Argomenti
+nl Onderwerpen
 pl Dziedziny
-ru Области
-uk Галузі
+ru Темы
+uk Теми
 tr Alanlar
 ar المجالات
-hi क्षेत्र
+hi विषय
 bn বিষয়
-ur شعبے
+ur موضوعات
 zh 领域
 ja 分野
 ko 분야
-id Bidang
+id Topik
 vi Lĩnh vực
 
 @ Coins
@@ -615,9 +615,9 @@ vi Nhẹ
 en Rounded
 es Redondeadas
 pt Arredondados
-de Rund
+de Abgerundet
 it Arrotondati
-nl Rond
+nl Afgerond
 pl Zaokrąglone
 ru Скруглённые
 uk Заокруглені
@@ -647,7 +647,7 @@ ar مستديرة جدًا
 hi बहुत गोल
 bn খুব গোল
 ur بہت گول
-zh 大圆角
+zh 特大圆角
 ja とても丸
 ko 아주 둥글게
 id Sangat bulat
@@ -749,14 +749,14 @@ ru Звёзды
 uk Зірки
 tr Yıldızlar
 ar النجوم
-hi सितारे
+hi तारे
 bn তারা
 ur ستارے
 zh 星级
 ja 星
-ko 별점
+ko 별
 id Bintang
-vi Số sao
+vi Sao
 
 @ Série (flamme et nombre de jours)
 en Streak (flame and number of days)
@@ -776,7 +776,7 @@ ur سلسلہ (شعلہ اور دنوں کی تعداد)
 zh 连续天数（火焰和天数）
 ja 連続記録（炎と日数）
 ko 연속 기록(불꽃과 일수)
-id Rentetan (api dan jumlah hari)
+id Rangkaian (api dan jumlah hari)
 vi Chuỗi ngày (ngọn lửa và số ngày)
 
 @ Toucher le widget ouvre
@@ -791,9 +791,9 @@ ru Нажатие на виджет открывает
 uk Дотик до віджета відкриває
 tr Widget’a dokununca açılan
 ar لمس الأداة يفتح
-hi विजेट छूने पर खुलता है
-bn উইজেট ছুঁলে খোলে
-ur ویجیٹ چھونے پر کھلتا ہے
+hi विजेट छूने पर यह खुलता है
+bn উইজেট ছুঁলে যা খুলবে
+ur ویجیٹ چھونے پر یہ کھلتا ہے
 zh 点按小组件时打开
 ja ウィジェットをタップして開く画面
 ko 위젯을 누르면 열리는 화면
@@ -813,7 +813,7 @@ uk Утримуй палець на порожньому місці головн
 tr Ana ekranda boş bir yere uzun bas.
 ar اضغط مطولًا على مكان فارغ في الشاشة الرئيسية.
 hi होम स्क्रीन पर किसी खाली जगह को देर तक दबाएँ।
-bn হোম স্ক্রিনের ফাঁকা জায়গায় চেপে ধরে রাখো।
+bn হোম স্ক্রিনের ফাঁকা জায়গায় আঙুল চেপে ধরে রাখুন।
 ur ہوم اسکرین پر کسی خالی جگہ کو دیر تک دبائیں۔
 zh 长按主屏幕上的空白处。
 ja ホーム画面の何もない所を長押しします。
@@ -830,14 +830,14 @@ it Tocca «Widget», poi cerca NovaSTEM.
 nl Tik op ‘Widgets’ en zoek NovaSTEM.
 pl Dotknij „Widżety”, a potem znajdź NovaSTEM.
 ru Нажми «Виджеты» и найди NovaSTEM.
-uk Торкнись «Віджети» й знайди NovaSTEM.
+uk Торкнися «Віджети» і знайди NovaSTEM.
 tr “Widget’lar”a dokun, ardından NovaSTEM’i bul.
 ar المس «الأدوات» ثم ابحث عن NovaSTEM.
 hi “विजेट” पर टैप करें, फिर NovaSTEM खोजें।
-bn “উইজেট”-এ ট্যাপ করো, তারপর NovaSTEM খোঁজো।
-ur “ویجیٹس” پر ٹیپ کریں، پھر NovaSTEM تلاش کریں۔
+bn “উইজেট”-এ ট্যাপ করুন, তারপর NovaSTEM খুঁজুন।
+ur ”ویجیٹس“ پر ٹیپ کریں، پھر NovaSTEM تلاش کریں۔
 zh 点按“小组件”，然后找到 NovaSTEM。
-ja 「ウィジェット」をタップし、NovaSTEM を探します。
+ja 「ウィジェット」をタップし、NovaSTEMを探します。
 ko ‘위젯’을 누른 뒤 NovaSTEM을 찾으세요.
 id Ketuk “Widget”, lalu cari NovaSTEM.
 vi Chạm “Tiện ích”, rồi tìm NovaSTEM.
@@ -853,55 +853,55 @@ pl Przeciągnij „{nom}” w dowolne miejsce. Aby powiększyć: przytrzymaj i p
 ru Перетащи «{nom}» куда хочешь. Чтобы увеличить: удерживай и потяни за края.
 uk Перетягни «{nom}» куди хочеш. Щоб збільшити: утримуй і потягни за краї.
 tr “{nom}” öğesini istediğin yere sürükle. Büyütmek için: uzun bas, sonra kenarları çek.
-ar اسحب «{nom}» إلى المكان الذي تريده. لتكبيرها: اضغط مطولًا ثم اسحب الحواف.
+ar اسحب «{nom}» إلى المكان الذي تريده. لتكبير الأداة: اضغط مطولًا ثم اسحب الحواف.
 hi “{nom}” को जहाँ चाहें खींचें। बड़ा करने के लिए: देर तक दबाएँ, फिर किनारे खींचें।
-bn “{nom}” যেখানে খুশি টেনে আনো। বড় করতে: চেপে ধরে কিনারা টানো।
-ur “{nom}” کو جہاں چاہیں گھسیٹیں۔ بڑا کرنے کے لیے: دیر تک دبائیں، پھر کنارے کھینچیں۔
+bn “{nom}” যেখানে খুশি টেনে আনুন। বড় করতে: চেপে ধরে কিনারা টানুন।
+ur ”{nom}“ کو جہاں چاہیں گھسیٹیں۔ بڑا کرنے کے لیے: دیر تک دبائیں، پھر کنارے کھینچیں۔
 zh 把“{nom}”拖到任意位置。要放大：长按后拖动边缘。
-ja 「{nom}」を好きな場所にドラッグします。大きくするには：長押しして端を引っぱります。
-ko ‘{nom}’을(를) 원하는 곳으로 끌어다 놓으세요. 크기 조절: 길게 누른 뒤 가장자리를 당기세요.
+ja 「{nom}」を好きな場所にドラッグします。大きくするには、長押しして端を引っぱります。
+ko ‘{nom}’ 위젯을 원하는 곳으로 끌어다 놓으세요. 크기 조절: 길게 누른 뒤 가장자리를 당기세요.
 id Seret “{nom}” ke mana saja. Untuk memperbesar: tekan lama, lalu tarik tepinya.
 vi Kéo “{nom}” tới chỗ bạn muốn. Để phóng to: nhấn giữ rồi kéo các cạnh.
 
 @ Tes réglages s’appliquent tout seuls au widget posé.
 en Your settings apply to the widget automatically.
 es Tus ajustes se aplican solos al widget.
-pt Seus ajustes são aplicados sozinhos ao widget.
+pt Suas configurações são aplicadas automaticamente ao widget.
 de Deine Einstellungen gelten automatisch für das Widget.
 it Le tue impostazioni si applicano da sole al widget.
 nl Je instellingen gelden automatisch voor de widget.
-pl Twoje ustawienia zastosują się do widżetu same.
+pl Twoje ustawienia same zastosują się do widżetu.
 ru Твои настройки применятся к виджету сами.
 uk Твої налаштування застосуються до віджета самі.
 tr Ayarların widget’a kendiliğinden uygulanır.
 ar تُطبَّق إعداداتك على الأداة تلقائيًا.
-hi आपकी सेटिंग विजेट पर अपने-आप लागू हो जाती हैं।
-bn তোমার সেটিংস উইজেটে নিজে থেকেই লাগবে।
+hi आपकी सेटिंग्स विजेट पर अपने-आप लागू हो जाती हैं।
+bn আপনার সেটিংস উইজেটে নিজে থেকেই কার্যকর হবে।
 ur آپ کی ترتیبات ویجیٹ پر خود بخود لاگو ہو جاتی ہیں۔
 zh 你的设置会自动应用到小组件。
 ja 設定はウィジェットに自動で反映されます。
 ko 설정은 위젯에 자동으로 적용돼요.
-id Pengaturanmu otomatis berlaku di widget.
+id Pengaturan Anda otomatis berlaku di widget.
 vi Cài đặt của bạn tự áp dụng cho tiện ích.
 
 @ Aucune fiche avec ces réglages
-en No stories with these settings
-es Ninguna ficha con estos ajustes
-pt Nenhuma ficha com esses ajustes
-de Keine Meldungen mit diesen Einstellungen
-it Nessuna scheda con queste impostazioni
+en No articles with these settings
+es Ningún artículo con estos ajustes
+pt Nenhum artigo com essas configurações
+de Keine Neuigkeiten mit diesen Einstellungen
+it Nessun articolo con queste impostazioni
 nl Geen berichten met deze instellingen
 pl Brak artykułów przy tych ustawieniach
 ru Нет статей с такими настройками
 uk Немає статей із такими налаштуваннями
 tr Bu ayarlarla haber yok
-ar لا توجد بطاقات بهذه الإعدادات
-hi इन सेटिंग के साथ कोई खबर नहीं
+ar لا توجد مقالات بهذه الإعدادات
+hi इन सेटिंग्स के साथ कोई ख़बर नहीं
 bn এই সেটিংসে কোনো খবর নেই
 ur ان ترتیبات کے ساتھ کوئی خبر نہیں
-zh 按这些设置没有内容
+zh 没有符合这些设置的内容
 ja この設定に合う記事はありません
-ko 이 설정에 맞는 기사가 없어요
+ko 이 설정에 맞는 소식이 없어요
 id Tidak ada berita dengan pengaturan ini
 vi Không có bài nào với cài đặt này
 
@@ -918,10 +918,10 @@ uk Відкрий NovaSTEM один раз, щоб заповнити відже
 tr Bu widget’ı doldurmak için NovaSTEM’i bir kez aç.
 ar افتح NovaSTEM مرة واحدة لملء هذه الأداة.
 hi इस विजेट को भरने के लिए एक बार NovaSTEM खोलें।
-bn এই উইজেট ভরাতে একবার NovaSTEM খোলো।
+bn এই উইজেট ভরাতে একবার NovaSTEM খুলুন।
 ur اس ویجیٹ کو بھرنے کے لیے ایک بار NovaSTEM کھولیں۔
 zh 打开一次 NovaSTEM 即可填充此小组件。
-ja このウィジェットを表示するには NovaSTEM を一度開いてください。
+ja このウィジェットを表示するには、NovaSTEMを一度開いてください。
 ko 이 위젯을 채우려면 NovaSTEM을 한 번 여세요.
 id Buka NovaSTEM sekali untuk mengisi widget ini.
 vi Mở NovaSTEM một lần để hiển thị tiện ích này.
@@ -930,16 +930,16 @@ vi Mở NovaSTEM một lần để hiển thị tiện ích này.
 en 1 day in a row
 es 1 día seguido
 pt 1 dia seguido
-de 1 Tag in Folge
+de 1 Tag am Stück
 it 1 giorno di fila
 nl 1 dag op rij
 pl 1 dzień z rzędu
 ru 1 день подряд
 uk 1 день поспіль
 tr Üst üste 1 gün
-ar يوم واحد متتالٍ
+ar يوم واحد
 hi लगातार 1 दिन
-bn টানা ১ দিন
+bn টানা 1 দিন
 ur لگاتار 1 دن
 zh 连续 1 天
 ja 1日連続
@@ -954,15 +954,15 @@ pt Destaque, O jogo do dia
 de Topmeldung, Das Spiel des Tages
 it In primo piano, Il gioco del giorno
 nl Uitgelicht, Het spel van de dag
-pl Na pierwszej stronie, Gra dnia
+pl Temat dnia, Gra dnia
 ru Главное, Игра дня
 uk Головне, Гра дня
 tr Manşet, Günün oyunu
 ar الأبرز، لعبة اليوم
-hi मुख्य खबर, आज का खेल
+hi मुख्य ख़बर, आज का खेल
 bn প্রধান খবর, আজকের খেলা
 ur اہم خبر، آج کا کھیل
-zh 头条、每日游戏
+zh 头条、今日游戏
 ja トップニュース、今日のゲーム
 ko 헤드라인, 오늘의 게임
 id Utama, Permainan hari ini
@@ -994,15 +994,15 @@ vi Trò chơi
 en Also top stories
 es También destacado
 pt Também em destaque
-de Ebenfalls wichtig
+de Weitere Topmeldungen
 it Anche in primo piano
 nl Ook uitgelicht
-pl Również na pierwszej stronie
+pl Inne ważne tematy
 ru Также главное
 uk Також головне
 tr Diğer manşetler
 ar أيضًا من الأبرز
-hi और मुख्य खबरें
+hi और मुख्य ख़बरें
 bn আরও প্রধান খবর
 ur مزید اہم خبریں
 zh 其他头条
@@ -1023,20 +1023,20 @@ ru Сыграй сегодня, чтобы начать серию
 uk Зіграй сьогодні, щоб почати серію
 tr Serini başlatmak için bugün oyna
 ar العب اليوم لتبدأ سلسلتك
-hi अपनी लय शुरू करने के लिए आज खेलें
-bn তোমার ধারা শুরু করতে আজ খেলো
+hi अपना सिलसिला शुरू करने के लिए आज खेलें
+bn আপনার ধারা শুরু করতে আজ খেলুন
 ur اپنا سلسلہ شروع کرنے کے لیے آج کھیلیں
 zh 今天玩一局，开启你的连续纪录
 ja 今日遊んで連続記録をスタート
-ko 오늘 플레이하고 연속 기록을 시작하세요
-id Main hari ini untuk memulai rentetanmu
+ko 오늘 플레이하고 연속 기록을 시작해 보세요
+id Main hari ini untuk memulai rangkaian Anda
 vi Chơi hôm nay để bắt đầu chuỗi ngày
 
 @ Sur Android 12 et plus : le même arrondi que tes autres widgets
 en On Android 12 and later: the same rounding as your other widgets
 es En Android 12 y posteriores: el mismo redondeo que tus otros widgets
 pt No Android 12 ou superior: o mesmo arredondamento dos seus outros widgets
-de Ab Android 12: dieselbe Rundung wie deine anderen Widgets
+de Ab Android 12: gleiche Rundung wie bei deinen anderen Widgets
 it Da Android 12 in poi: lo stesso arrotondamento degli altri widget
 nl Vanaf Android 12: dezelfde afronding als je andere widgets
 pl Od Androida 12: takie samo zaokrąglenie jak pozostałe widżety
@@ -1045,10 +1045,10 @@ uk На Android 12 і новіших: таке саме заокруглення
 tr Android 12 ve sonrasında: diğer widget’larınla aynı yuvarlaklık
 ar في أندرويد 12 وما بعده: نفس استدارة أدواتك الأخرى
 hi Android 12 और उसके बाद: आपके दूसरे विजेट जैसी ही गोलाई
-bn Android 12 ও পরের সংস্করণে: তোমার অন্য উইজেটের মতোই গোল কোণ
+bn Android 12 ও তার পরের সংস্করণে: আপনার অন্য উইজেটের মতোই গোল কোণ
 ur Android 12 اور اس کے بعد: آپ کے دوسرے ویجیٹس جیسی گولائی
 zh Android 12 及以上：与你的其他小组件圆角一致
 ja Android 12以降：ほかのウィジェットと同じ角の丸み
 ko Android 12 이상: 다른 위젯과 같은 모서리 둥글기
-id Di Android 12 ke atas: kelengkungan sama dengan widget lainmu
-vi Từ Android 12: bo góc giống các widget khác của bạn
+id Di Android 12 ke atas: sudutnya sama dengan widget Anda yang lain
+vi Từ Android 12: bo góc giống các tiện ích khác của bạn

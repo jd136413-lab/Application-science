@@ -197,9 +197,9 @@ class EcranPhoto extends StatelessWidget {
                 ),
               ),
             ),
-            Positioned(
+            PositionedDirectional(
               top: 4,
-              right: 8,
+              end: 8,
               child: IconButton(
                   tooltip: tr('Fermer'), icon: const Icon(Icons.close_rounded, color: Colors.white, size: 28), onPressed: () => Navigator.of(context).pop()),
             ),
@@ -492,8 +492,8 @@ class _AfficheState extends State<_Affiche> {
           bottom: e * (widget.grande ? .06 : .05),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
             if (widget.grande) ...[
-              Text(nomRarete(c.rarete).toUpperCase(),
-                  style: police(policeTexte, taille: e * .046, graisse: FontWeight.w800, couleur: Color.lerp(cr, Colors.white, .42)).copyWith(letterSpacing: .8)),
+              Text(nomRarete(c.rarete).enMajuscules,
+                  style: police(policeTexte, taille: e * .046, graisse: FontWeight.w800, couleur: Color.lerp(cr, Colors.white, .42)).copyWith(letterSpacing: espaceLettres(.8))),
               SizedBox(height: e * .012),
             ],
             Text(c.nom(_langue),
@@ -508,17 +508,18 @@ class _AfficheState extends State<_Affiche> {
             if (widget.grande) ...[
               if (sous != null) ...[
                 SizedBox(height: e * .018),
-                Text(sous,
+                _surUneLigne(e, Text(sous,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: police(policeTexte, taille: e * .056, graisse: FontWeight.w600, couleur: Colors.white.withValues(alpha: .78))),
+                    style: police(policeTexte, taille: e * .056, graisse: FontWeight.w600, couleur: Colors.white.withValues(alpha: .78)))),
               ],
               if (infos.isNotEmpty) ...[
                 SizedBox(height: e * .036),
-                Row(children: [
+                _surUneLigne(e * 2, Row(mainAxisSize: MainAxisSize.min, children: [
                   for (final (k, t) in infos.indexed) ...[
                     if (k > 0) SizedBox(width: e * .025),
-                    Flexible(
+                    ConstrainedBox(
+                      constraints: BoxConstraints(maxWidth: e * .82),
                       child: Container(
                         padding: EdgeInsets.symmetric(horizontal: e * .038, vertical: e * .017),
                         decoration: BoxDecoration(color: Colors.white.withValues(alpha: .17), borderRadius: BorderRadius.circular(99)),
@@ -529,7 +530,7 @@ class _AfficheState extends State<_Affiche> {
                       ),
                     ),
                   ],
-                ]),
+                ])),
               ],
             ],
           ]),
@@ -537,6 +538,14 @@ class _AfficheState extends State<_Affiche> {
       ]),
     );
   }
+
+  /// Une ligne trop longue (« 2,5 millions d’années-lumière », le russe, l'allemand) rétrécit jusqu'aux deux tiers de sa
+  /// taille ; elle n'est coupée qu'au-delà. [e] : largeur de la carte (le double pour les pastilles, déjà limitées une à une).
+  static Widget _surUneLigne(double e, Widget ligne) => FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: AlignmentDirectional.centerStart,
+        child: ConstrainedBox(constraints: BoxConstraints(maxWidth: e * .87 / .66), child: ligne),
+      );
 
   /// Taille du nom : un mot très long (« Méthylphénidate ») rétrécit un peu au lieu d'être coupé en deux.
   double _tailleNom(String nom, double e) {

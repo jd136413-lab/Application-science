@@ -1,0 +1,211 @@
+# Unités et comptes à rebours courts (26/12/2026). Les grands nombres (million, 万, लाख…) sont dans lib/nombres.dart.
+
+@ {n} t
+en {n} t
+es {n} t
+pt {n} t
+de {n} t
+it {n} t
+nl {n} ton
+pl {n} t
+ru {n} т
+uk {n} т
+tr {n} ton
+ar {n} طن
+hi {n} टन
+bn {n} টন
+ur {n} ٹن
+zh {n}吨
+ja {n}トン
+ko {n}톤
+id {n} ton
+vi {n} tấn
+
+@ {n} kg
+en {n} kg
+es {n} kg
+pt {n} kg
+de {n} kg
+it {n} kg
+nl {n} kg
+pl {n} kg
+ru {n} кг
+uk {n} кг
+tr {n} kg
+ar {n} كغ
+hi {n} किग्रा
+bn {n} কেজি
+ur {n} کلوگرام
+zh {n} 千克
+ja {n} kg
+ko {n} kg
+id {n} kg
+vi {n} kg
+
+@ {n} g
+en {n} g
+es {n} g
+pt {n} g
+de {n} g
+it {n} g
+nl {n} g
+pl {n} g
+ru {n} г
+uk {n} г
+tr {n} g
+ar {n} غ
+hi {n} ग्राम
+bn {n} গ্রাম
+ur {n} گرام
+zh {n} 克
+ja {n} g
+ko {n} g
+id {n} g
+vi {n} g
+
+@ {n} mg
+en {n} mg
+es {n} mg
+pt {n} mg
+de {n} mg
+it {n} mg
+nl {n} mg
+pl {n} mg
+ru {n} мг
+uk {n} мг
+tr {n} mg
+ar {n} مغ
+hi {n} मिग्रा
+bn {n} মিগ্রা
+ur {n} ملی گرام
+zh {n} 毫克
+ja {n} mg
+ko {n} mg
+id {n} mg
+vi {n} mg
+
+@ {n} µg
+en {n} µg
+es {n} µg
+pt {n} µg
+de {n} µg
+it {n} µg
+nl {n} µg
+pl {n} µg
+ru {n} мкг
+uk {n} мкг
+tr {n} µg
+ar {n} ميكروغرام
+hi {n} माइक्रोग्राम
+bn {n} মাইক্রোগ্রাম
+ur {n} مائیکروگرام
+zh {n} 微克
+ja {n} µg
+ko {n} µg
+id {n} µg
+vi {n} µg
+
+@ {n} m
+en {n} m
+es {n} m
+pt {n} m
+de {n} m
+it {n} m
+nl {n} m
+pl {n} m
+ru {n} м
+uk {n} м
+tr {n} m
+ar {n} م
+hi {n} मी
+bn {n} মি
+ur {n} میٹر
+zh {n} 米
+ja {n} m
+ko {n} m
+id {n} m
+vi {n} m
+
+@ {n} cm
+en {n} cm
+es {n} cm
+pt {n} cm
+de {n} cm
+it {n} cm
+nl {n} cm
+pl {n} cm
+ru {n} см
+uk {n} см
+tr {n} cm
+ar {n} سم
+hi {n} सेमी
+bn {n} সেমি
+ur {n} سینٹی میٹر
+zh {n} 厘米
+ja {n} cm
+ko {n} cm
+id {n} cm
+vi {n} cm
+
+@ {n} mm
+en {n} mm
+es {n} mm
+pt {n} mm
+de {n} mm
+it {n} mm
+nl {n} mm
+pl {n} mm
+ru {n} мм
+uk {n} мм
+tr {n} mm
+ar {n} مم
+hi {n} मिमी
+bn {n} মিমি
+ur {n} ملی میٹر
+zh {n} 毫米
+ja {n} mm
+ko {n} mm
+id {n} mm
+vi {n} mm
+
+@ {n} g/mol
+en {n} g/mol
+es {n} g/mol
+pt {n} g/mol
+de {n} g/mol
+it {n} g/mol
+nl {n} g/mol
+pl {n} g/mol
+ru {n} г/моль
+uk {n} г/моль
+tr {n} g/mol
+ar {n} غ/مول
+hi {n} ग्राम/मोल
+bn {n} গ্রাম/মোল
+ur {n} گرام/مول
+zh {n} 克/摩尔
+ja {n} g/mol
+ko {n} g/mol
+id {n} g/mol
+vi {n} g/mol
+
+@ J-{n}
+en {n}d
+es {n} d
+pt {n} d
+de {n} T.
+it {n} gg
+nl {n} d
+pl {n} dni
+ru {n} дн.
+uk {n} дн.
+tr {n} gün
+ar يوم واحد || يومان || {n} أيام || {n} يومًا
+hi {n} दिन
+bn {n} দিন
+ur {n} دن
+zh {n}天
+ja {n}日後
+ko D-{n}
+id H-{n}
+vi {n} ngày

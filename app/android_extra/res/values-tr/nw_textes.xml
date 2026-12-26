@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textes des widgets dans la liste « Widgets » du téléphone et dans les aperçus (voir values/nw_textes.xml). -->
+<resources>
+    <string name="nw_nom_une">Manşet</string>
+    <string name="nw_nom_jeu">Günün oyunu</string>
+    <string name="nw_nom_avenir">Yakında</string>
+    <string name="nw_desc_une">Günün en önemli keşfi, resmi ve yıldızlarıyla.</string>
+    <string name="nw_desc_jeu">Doğru Sayı ve Bugün tarihte: oynanacak ya da tamam, bir de serin.</string>
+    <string name="nw_desc_avenir">Bilim ve teknolojideki yaklaşan etkinliklere geri sayım.</string>
+    <string name="nw_ex_titre">Neredeyse 0 °C’de kayıpsız akım</string>
+    <string name="nw_ex_famille">Fizik ve kimya</string>
+    <string name="nw_ex_source">Nature</string>
+    <string name="nw_ex_une_2">Yaşanabilir bölgede yeni bir ötegezegen</string>
+    <string name="nw_ex_une_3">5 dakikada dolan bir pil</string>
+    <string name="nw_ex_chiffre">Doğru Sayı</string>
+    <string name="nw_ex_quiz">Bugün tarihte</string>
+    <string name="nw_ex_a_jouer">Oynanacak</string>
+    <string name="nw_ex_fait">Tamam ✓</string>
+    <string name="nw_ex_question">Ay kaç km uzakta?</string>
+    <string name="nw_ex_compte">3 gün</string>
+    <string name="nw_ex_evenement">Starship test uçuşu</string>
+    <string name="nw_ex_date">22 Ara Paz</string>
+    <string name="nw_vide">Bu widget’ı doldurmak için NovaSTEM’i bir kez aç.</string>
+</resources>

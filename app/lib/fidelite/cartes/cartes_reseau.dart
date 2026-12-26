@@ -4,6 +4,7 @@
 //  • le résumé « En bref » est lu sur Wikipédia dans la langue de la personne, à l'ouverture de la fiche.
 // La collection elle-même est gardée sur le téléphone (fichier), sans compte.
 
+import 'dart:async';
 import 'dart:collection' show ListBase;
 import 'dart:convert';
 import 'dart:io' show File;
@@ -124,6 +125,29 @@ List<CarteCollection>? cartesEnMemoire(String album, int rarete, int k) {
   return _VueMorceau(m, album, rarete, k, _index?.version ?? '');
 }
 
+/// Noms et descriptions lus en ligne pour les cartes que l'on regarde sans les avoir (« Toutes les cartes »).
+final Map<Object?, Map<String, Object?>> _languesVues = {};
+final Map<CarteCollection, Completer<void>> _aLire = {};
+Timer? _lecture;
+
+/// Lit le nom d'une carte affichée dans « Toutes les cartes ». Les cartes visibles sont demandées ensemble.
+Future<void> lireNomVisible(CarteCollection c, String langue) {
+  if (langue == 'fr' || c.connaitLangue(langue) || c.z != null) return Future.value();
+  final fini = _aLire[c] ??= Completer<void>();
+  _lecture ??= Timer(const Duration(milliseconds: 250), () async {
+    _lecture = null;
+    final lot = Map.of(_aLire);
+    _aLire.clear();
+    await traduireCartes(lot.keys, langue, textes: false);
+    if (_languesVues.length > 2000) _languesVues.clear();
+    for (final MapEntry(key: c, value: fini) in lot.entries) {
+      _languesVues[c.d['q']] = {for (final e in c.d.entries) if (_cleLocale(e.key) && e.key != 'mk' && e.key != 'mv') e.key: e.value};
+      fini.complete();
+    }
+  });
+  return fini.future;
+}
+
 /// Vue d'un morceau : fabrique chaque carte seulement quand on la demande.
 class _VueMorceau extends ListBase<CarteCollection> {
   final List<Map<String, Object?>> m;
@@ -135,7 +159,7 @@ class _VueMorceau extends ListBase<CarteCollection> {
   @override
   set length(int n) => throw UnsupportedError('liste en lecture seule');
   @override
-  CarteCollection operator [](int i) => CarteCollection({...m[i], 'mk': k, 'mv': version}, album, rarete);
+  CarteCollection operator [](int i) => CarteCollection({...m[i], ...?_languesVues[m[i]['q']], 'mk': k, 'mv': version}, album, rarete);
   @override
   void operator []=(int i, CarteCollection c) => throw UnsupportedError('liste en lecture seule');
 }
@@ -192,7 +216,7 @@ Future<List<CarteCollection>> tirerLot(math.Random hasard, List<int> raretes, St
 }
 
 /// Données propres au téléphone, jamais remplacées par celles du robot (noms lus dans la langue, résumés…).
-bool _cleLocale(String k) => const {'ln', 'ld', 'lq', 'lx', 'mk', 'mv'}.contains(k) || k.startsWith('w_') || k.startsWith('r_');
+bool _cleLocale(String k) => const {'ln', 'ld', 'lq', 'lt', 'lx', 'mk', 'mv'}.contains(k) || k.startsWith('w_') || k.startsWith('r_');
 
 /// Cherche une carte dans une rareté : dans le morceau [k] s'il est connu, sinon par dichotomie sur le numéro (les
 /// morceaux sont rangés par numéro), puis dans les deux morceaux voisins (les numéros bougent un peu d'une version à l'autre).
@@ -344,7 +368,8 @@ Future<void> sauverCollection(Collection c) async {
 /// Va chercher le nom et la description des cartes dans la langue de la personne (gratuit, sans compte) :
 /// Wikidata pour les cartes « Q… » (50 par requête), iNaturalist pour les espèces (30 par requête).
 /// Gardés avec chaque carte : ensuite, les albums affichent les noms dans la langue sans rien retélécharger.
-Future<void> traduireCartes(Iterable<CarteCollection> cartes, String langue) async {
+/// [textes] : traduit aussi sur le téléphone ce que personne n'a écrit dans la langue.
+Future<void> traduireCartes(Iterable<CarteCollection> cartes, String langue, {bool textes = true}) async {
   final aFaire = cartes.where((c) => !c.connaitLangue(langue)).toList();
   final wd = [for (final c in aFaire) if (c.wikidataId != null) c];
   final inat = [for (final c in aFaire) if (c.id.startsWith('inat:')) c];
@@ -353,7 +378,7 @@ Future<void> traduireCartes(Iterable<CarteCollection> cartes, String langue) asy
       final lot = wd.sublist(i, math.min(i + 50, wd.length));
       final r = await http.get(
           Uri.parse('https://www.wikidata.org/w/api.php?action=wbgetentities&props=labels|descriptions|sitelinks'
-              '&languages=$langue&sitefilter=${langue}wiki&format=json&origin=*&ids=${lot.map((c) => c.wikidataId).join('|')}'),
+              '&languages=${languesWikidata(langue).join('|')}&sitefilter=${langue}wiki&format=json&origin=*&ids=${lot.map((c) => c.wikidataId).join('|')}'),
           headers: enteteImages).timeout(const Duration(seconds: 10));
       final ent = (jsonDecode(utf8.decode(r.bodyBytes)) as Map<String, Object?>)['entities'] as Map? ?? const {};
       for (final c in lot) {
@@ -363,14 +388,13 @@ Future<void> traduireCartes(Iterable<CarteCollection> cartes, String langue) asy
         final titre = ((e['sitelinks'] as Map?)?['${langue}wiki'] as Map?)?['title'] as String?;
         if (titre != null) c.d['w_$langue'] = titre;
         c.retenirLangue(langue,
-            nom: ((e['labels'] as Map?)?[langue] as Map?)?['value'] as String? ?? '',
-            description: ((e['descriptions'] as Map?)?[langue] as Map?)?['value'] as String? ?? '');
+            nom: _dansLaLangue(e['labels'], langue) ?? '', description: _dansLaLangue(e['descriptions'], langue) ?? '');
       }
     }
     for (var i = 0; i < inat.length; i += 30) {
       final lot = inat.sublist(i, math.min(i + 30, inat.length));
       final r = await http.get(
-          Uri.parse('https://api.inaturalist.org/v1/taxa/${lot.map((c) => c.id.substring(5)).join(',')}?locale=$langue&all_names=true'),
+          Uri.parse('https://api.inaturalist.org/v1/taxa/${lot.map((c) => c.id.substring(5)).join(',')}?locale=${_localeEspeces(langue)}&all_names=true'),
           headers: enteteImages).timeout(const Duration(seconds: 10));
       final res = (jsonDecode(utf8.decode(r.bodyBytes)) as Map<String, Object?>)['results'] as List? ?? const [];
       final parId = {for (final t in res) 'inat:${(t as Map)['id']}': t};
@@ -388,11 +412,32 @@ Future<void> traduireCartes(Iterable<CarteCollection> cartes, String langue) asy
       }
     }
     await _traduireReferences(aFaire, langue);
-    if (langue != 'fr' && langue != 'en') await _traduireTextes(aFaire, langue);
   } catch (_) {
     // pas de réseau : on réessaiera à la prochaine ouverture
   }
+  // Une pochette n'attend pas le traducteur du téléphone (son dictionnaire se télécharge peut-être) : passé ce délai,
+  // les textes arrivent un peu après.
+  if (textes) await _traduireTextes(cartes, langue).timeout(const Duration(seconds: 4), onTimeout: () {});
 }
+
+/// Codes à demander à Wikidata, du meilleur au remplaçant : portugais du Brésil, chinois simplifié (« zh » seul est
+/// parfois écrit en chinois traditionnel). « mul » : le nom commun à toutes les langues, rangé à part par Wikidata
+/// (surtout les noms de personnes) ; en lettres latines, donc pas demandé pour le russe, l'arabe…
+List<String> languesWikidata(String langue) => [
+      ...switch (langue) { 'pt' => const ['pt-br', 'pt'], 'zh' => const ['zh-hans', 'zh-cn', 'zh'], _ => [langue] },
+      if (const {'fr', 'en', 'es', 'pt', 'de', 'it', 'nl', 'pl', 'tr', 'id', 'vi'}.contains(langue)) 'mul',
+    ];
+
+String? _dansLaLangue(Object? textes, String langue) {
+  if (textes is! Map) return null;
+  for (final l in languesWikidata(langue)) {
+    final v = (textes[l] as Map?)?['value'] as String?;
+    if (v != null && v.isNotEmpty) return v;
+  }
+  return null;
+}
+
+String _localeEspeces(String langue) => switch (langue) { 'pt' => 'pt-BR', 'zh' => 'zh-CN', _ => langue };
 
 /// Nom courant d'une espèce dans [langue] (réponse d'iNaturalist), ou null. Quand il n'existe pas dans la langue,
 /// iNaturalist donne le nom anglais : on ne le prend pas.
@@ -400,11 +445,12 @@ String? nomEspece(Map espece, String langue, {Iterable<String?> anglais = const 
   final prefere = (espece['preferred_common_name'] as String?)?.trim();
   final noms = [for (final n in espece['names'] as List? ?? const []) if (n is Map && n['locale'] is String && n['is_valid'] != false) n];
   if (noms.isNotEmpty) {
-    final miens = [
-      for (final n in noms)
-        if (n['locale'] == langue || (n['locale'] as String).startsWith('$langue-')) (n['name'] as String? ?? '').trim()
-    ].where((n) => n.isNotEmpty).toList();
-    return miens.where((n) => n.toLowerCase() == prefere?.toLowerCase()).firstOrNull ?? miens.firstOrNull;
+    List<String> dans(bool Function(String) locale) =>
+        [for (final n in noms) if (locale(n['locale'] as String)) (n['name'] as String? ?? '').trim()].where((n) => n.isNotEmpty).toList();
+    final exacts = dans((l) => l == _localeEspeces(langue));
+    final miens = [...exacts, ...dans((l) => l == langue), ...dans((l) => l.startsWith('$langue-'))];
+    // le nom préféré d'iNaturalist, sauf s'il vient d'un pays voisin (Portugal, Taïwan) alors qu'on a le bon
+    return (exacts.isEmpty ? miens : exacts).where((n) => n.toLowerCase() == prefere?.toLowerCase()).firstOrNull ?? miens.firstOrNull;
   }
   if (prefere == null || prefere.isEmpty) return null;
   final refuses = {for (final a in [espece['english_common_name'] as String?, ...anglais]) a?.trim().toLowerCase()};
@@ -414,16 +460,23 @@ String? nomEspece(Map espece, String langue, {Iterable<String?> anglais = const 
 /// Un texte écrit en anglais ? (trois petits mots anglais courants au moins)
 bool sembleAnglais(String t) => RegExp(r'\b(?:the|of|and|is|was|with|which)\b', caseSensitive: false).allMatches(t).length >= 3;
 
-/// Ce que Wikidata n'a pas dans la langue (nom d'une découverte ou d'une substance, description) : traduit du français
-/// sur le téléphone. Sur le site, ce n'est pas possible : la carte garde son nom et montre son type.
-Future<void> _traduireTextes(List<CarteCollection> cartes, String langue) async {
-  if (!traductionArticlesPossible) return;
-  for (final c in cartes) {
+/// Ce que Wikidata n'a pas dans la langue (nom d'une découverte ou d'une substance, description) : traduit sur le
+/// téléphone, de l'anglais si la carte l'a, sinon du français. Sur le site, ce n'est pas possible : la carte garde son nom et montre son type.
+Future<void> _traduireTextes(Iterable<CarteCollection> cartes, String langue) async {
+  if (!traductionArticlesPossible || langue == 'fr' || langue == 'en') return;
+  for (final c in cartes.where((c) => c.connaitLangue(langue) && !c.texteTraduit(langue)).toList()) {
     final fr = c.d['fr'] as String?, d = c.d['d'] as String?;
-    String? nom, description;
-    if (fr != null && const {'decouvertes', 'matiere'}.contains(c.album) && (c.d['ln'] as Map?)?[langue] == null) nom = await traduireArticle(fr, langue);
-    if (d != null && c.description(langue) == null) description = await traduireArticle(d, langue);
-    c.retenirLangue(langue, nom: nom == fr ? null : nom, description: description == d ? null : description);
+    final sansNom = fr != null && const {'decouvertes', 'matiere'}.contains(c.album) && (c.d['ln'] as Map?)?[langue] == null;
+    final sansDescription = d != null && c.description(langue) == null;
+    if (sansNom || sansDescription) {
+      final nom = sansNom ? await traduireArticle(fr, langue, anglais: c.d['en'] as String?) : null;
+      final description = sansDescription ? await traduireArticle(d, langue, anglais: c.d['de'] as String?) : null;
+      if ((sansNom && nom == fr) && (!sansDescription || description == d) || (sansDescription && description == d && !sansNom)) {
+        continue; // traducteur pas encore prêt : à la prochaine ouverture
+      }
+      c.retenirLangue(langue, nom: nom == fr ? null : nom, description: description == d ? null : description);
+    }
+    c.marquerTexte(langue);
   }
 }
 
@@ -435,13 +488,13 @@ Future<void> _traduireReferences(List<CarteCollection> cartes, String langue) as
   final noms = <String, String>{};
   for (var i = 0; i < ids.length; i += 50) {
     final r = await http.get(
-        Uri.parse('https://www.wikidata.org/w/api.php?action=wbgetentities&props=labels&languages=$langue'
+        Uri.parse('https://www.wikidata.org/w/api.php?action=wbgetentities&props=labels&languages=${languesWikidata(langue).join('|')}'
             '&format=json&origin=*&ids=${ids.sublist(i, math.min(i + 50, ids.length)).join('|')}'),
         headers: enteteImages).timeout(const Duration(seconds: 10));
     final ent = (jsonDecode(utf8.decode(r.bodyBytes)) as Map<String, Object?>)['entities'] as Map? ?? const {};
     ent.forEach((q, e) {
-      final v = (((e as Map)['labels'] as Map?)?[langue] as Map?)?['value'] as String?;
-      if (v != null && v.isNotEmpty) noms[q as String] = v;
+      final v = _dansLaLangue((e as Map)['labels'], langue);
+      if (v != null) noms[q as String] = v;
     });
   }
   for (final c in cartes) {
@@ -492,7 +545,7 @@ Future<String?> _extrait(String lang, String titre, {int max = 1200}) async {
   try {
     final r = await http.get(
         Uri.parse('https://$lang.wikipedia.org/w/api.php?action=query&prop=extracts&exintro=1&explaintext=1&redirects=1'
-            '&format=json&formatversion=2&origin=*&titles=${Uri.encodeComponent(titre)}'),
+            '${lang == 'zh' ? '&variant=zh-cn' : ''}&format=json&formatversion=2&origin=*&titles=${Uri.encodeComponent(titre)}'),
         headers: enteteImages).timeout(const Duration(seconds: 10));
     if (r.statusCode == 200) {
       final pages = ((jsonDecode(utf8.decode(r.bodyBytes)) as Map<String, Object?>)['query'] as Map?)?['pages'] as List?;
@@ -501,7 +554,7 @@ Future<String?> _extrait(String lang, String titre, {int max = 1200}) async {
     }
   } catch (_) {}
   final r = await http.get(Uri.parse('https://$lang.wikipedia.org/api/rest_v1/page/summary/${Uri.encodeComponent(titre.replaceAll(' ', '_'))}'),
-      headers: enteteImages).timeout(const Duration(seconds: 10));
+      headers: {...enteteImages, if (lang == 'zh') 'Accept-Language': 'zh-cn'}).timeout(const Duration(seconds: 10));
   if (r.statusCode != 200) return null;
   final ex = (jsonDecode(utf8.decode(r.bodyBytes)) as Map<String, Object?>)['extract'] as String?;
   return (ex == null || ex.trim().isEmpty) ? null : ex.trim();
@@ -521,7 +574,7 @@ String couperResume(String texte, {int max = 1200}) {
 /// Adresse de l'article Wikipédia de la carte dans la langue (« Lire sur Wikipédia ») ; null s'il n'existe pas.
 String? lienWikipedia(CarteCollection c, String langue) {
   final t = c.d['w_$langue'] as String?;
-  if (t != null) return 'https://$langue.wikipedia.org/wiki/${Uri.encodeComponent(t.replaceAll(' ', '_'))}';
+  if (t != null) return 'https://$langue.wikipedia.org/${langue == 'zh' ? 'zh-cn' : 'wiki'}/${Uri.encodeComponent(t.replaceAll(' ', '_'))}';
   if (langue == 'fr' && c.titreWikipediaFr != null) return 'https://fr.wikipedia.org/wiki/${Uri.encodeComponent(c.titreWikipediaFr!.replaceAll(' ', '_'))}';
   if (langue == 'en' && c.titreWikipediaEn != null) return 'https://en.wikipedia.org/wiki/${Uri.encodeComponent(c.titreWikipediaEn!.replaceAll(' ', '_'))}';
   return null;

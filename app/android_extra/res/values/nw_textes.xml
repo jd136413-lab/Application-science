@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Textes des widgets dans la liste « Widgets » du téléphone et dans les aperçus (anglais par défaut,
-     français dans values-fr). Les textes affichés une fois le widget posé viennent de l'appli (20 langues). -->
+<!-- Textes des widgets dans la liste « Widgets » du téléphone et dans les aperçus (anglais ici,
+     les autres langues dans values-xx). Les textes affichés une fois le widget posé viennent de l'appli (20 langues). -->
 <resources>
     <string name="nw_nom_une">Top story</string>
     <string name="nw_nom_jeu">Daily game</string>

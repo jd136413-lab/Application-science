@@ -338,13 +338,16 @@ class _EcranMagazineState extends State<EcranMagazine> {
       if (ordre.isEmpty)
         Text(tr('Pas encore d’avancée ce mois-ci.'), style: police(policeTexte, taille: 14, couleur: p.texteDiscret))
       else
-        GridView.count(
-          crossAxisCount: 2,
+        GridView(
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 2,
+            mainAxisSpacing: 8,
+            crossAxisSpacing: 8,
+            // assez haut pour un nom de domaine sur deux lignes (russe, allemand…) au-dessus du nombre
+            mainAxisExtent: 24 + MediaQuery.textScalerOf(context).scale(46),
+          ),
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
-          mainAxisSpacing: 8,
-          crossAxisSpacing: 8,
-          childAspectRatio: 2.5,
           children: [
             for (final f in ordre)
               _TuileDomaine(
@@ -415,7 +418,7 @@ class _EcranMagazineState extends State<EcranMagazine> {
       // qui répétait le top et « Nouveau pour vous ».
       if (manquees.isNotEmpty) ...[
         const SizedBox(height: 8),
-        Text(tr('Tu les as manquées').toUpperCase(),
+        Text(tr('Tu les as manquées').enMajuscules,
             style: police(policeTexte, taille: 12, graisse: FontWeight.w800, couleur: p.texteDiscret)),
         const SizedBox(height: 4),
         for (final a in manquees)
@@ -513,14 +516,14 @@ class _EnTete extends StatelessWidget {
     }
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 16, 8, 10),
+      padding: const EdgeInsetsDirectional.fromSTEB(20, 16, 8, 10),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
           const LogoNovaStem(taille: 30, anime: true),
           const Spacer(),
           if (miseAJour)
             Padding(
-              padding: const EdgeInsets.only(right: 6),
+              padding: const EdgeInsetsDirectional.only(end: 6),
               child: SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: p.texteDiscret)),
             ),
           // Pastille de série (flamme + nombre) → « Mon parcours » ; cachée si la série est à 0 (19/12).
@@ -530,7 +533,7 @@ class _EnTete extends StatelessWidget {
               final s = habitude.serie;
               if (s.serie == 0) return const SizedBox.shrink();
               return Padding(
-                padding: const EdgeInsets.only(right: 2),
+                padding: const EdgeInsetsDirectional.only(end: 2),
                 child: PastilleSerie(serie: s, onTap: () => ouvrirParcours(context)),
               );
             },
@@ -551,7 +554,7 @@ class _EnTete extends StatelessWidget {
         // 3e onglet « À venir » (maquette 70). Pas de pastille (choix de Maxime du 02/11 :
         // on ne savait pas quelle carte était « nouvelle »).
         Padding(
-          padding: const EdgeInsets.only(right: 12),
+          padding: const EdgeInsetsDirectional.only(end: 12),
           child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             for (final (code, texte) in [('science', texteSciences), ('tech', texteTechnologies), ('avenir', 'À venir')])
               Flexible(child: FittedBox(fit: BoxFit.scaleDown, child: onglet(code, texte))),
@@ -634,9 +637,9 @@ class _CarteUne extends StatelessWidget {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
           decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.22), borderRadius: BorderRadius.circular(10)),
-          child: Text(libelle.toUpperCase(),
+          child: Text(libelle.enMajuscules,
               style: police(policeTexte, taille: 11, graisse: FontWeight.w800, couleur: Colors.white)
-                  .copyWith(letterSpacing: 1.2)),
+                  .copyWith(letterSpacing: espaceLettres(1.2))),
         ),
         const SizedBox(height: 10),
         TexteArticle(a.titre,
@@ -644,7 +647,7 @@ class _CarteUne extends StatelessWidget {
             style: police(policeTitres, taille: 23, graisse: FontWeight.w800, couleur: Colors.white, hauteur: 1.12)),
         const SizedBox(height: 10),
         Row(children: [
-          Flexible(child: _etoilesClaires(a.importance)),
+          _etoilesClaires(a.importance),
           Flexible(
             child: Text(' · ${a.source}${n > 0 ? ' ${n == 1 ? tr('+ 1 autre') : tr('+ {n} autres', n: n)}' : ''}',
                 maxLines: 1,
@@ -866,15 +869,15 @@ class _CarteTopUne extends StatelessWidget {
                   ),
                 ),
               ),
-              Positioned(
-                left: 14,
+              PositionedDirectional(
+                start: 14,
                 top: 8,
                 child: Text('1',
                     style: police(policeTitres, taille: 38, graisse: FontWeight.w800, couleur: Colors.white, hauteur: 1)),
               ),
-              Positioned(
-                left: 14,
-                right: 14,
+              PositionedDirectional(
+                start: 14,
+                end: 14,
                 bottom: 12,
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
                   Text(tr(f.nom),
@@ -926,11 +929,11 @@ class _LigneSuivi extends StatelessWidget {
                 TuileFamille(famille: f, taille: 18),
                 const SizedBox(width: 6),
                 Expanded(
-                  child: Text(tr(f.nom),
+                  child: surUneLigne(Text(tr(f.nom),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: police(policeTexte,
-                          taille: 12, graisse: FontWeight.w700, couleur: estSombre(context) ? f.encreSombre : f.encreClaire)),
+                          taille: 12, graisse: FontWeight.w700, couleur: estSombre(context) ? f.encreSombre : f.encreClaire))),
                 ),
               ]),
               const SizedBox(height: 4),
@@ -968,7 +971,7 @@ class _TuileDomaine extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(12, 10, 10, 10),
+          padding: const EdgeInsetsDirectional.fromSTEB(12, 10, 10, 10),
           child: Row(children: [
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
@@ -976,8 +979,10 @@ class _TuileDomaine extends StatelessWidget {
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: police(policeTexte, taille: 13, graisse: FontWeight.w800, couleur: f.icone, hauteur: 1.1)),
-                Text(nombre == 0 ? tr('Rien ce mois-ci') : nombre == 1 ? tr('1 avancée') : tr('{n} avancées', n: nombre),
-                    style: police(policeTexte, taille: 12, graisse: FontWeight.w700, couleur: f.icone.withValues(alpha: 0.85))),
+                surUneLigne(Text(nombre == 0 ? tr('Rien ce mois-ci') : nombre == 1 ? tr('1 avancée') : tr('{n} avancées', n: nombre),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: police(policeTexte, taille: 12, graisse: FontWeight.w700, couleur: f.icone.withValues(alpha: 0.85), hauteur: 1.2))),
               ]),
             ),
             Icon(f.symbole, color: f.icone.withValues(alpha: 0.5), size: 22),
@@ -1008,17 +1013,17 @@ class _PageListe extends StatelessWidget {
       body: SafeArea(
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(4, 8, 12, 4),
+            padding: const EdgeInsetsDirectional.fromSTEB(4, 8, 12, 4),
             child: Row(children: [
               IconButton(
                   tooltip: tr('Retour'),
                   icon: Icon(Icons.arrow_back_rounded, color: p.texte),
                   onPressed: () => Navigator.of(context).pop()),
               Expanded(
-                child: Text(titre,
+                child: surUneLigne(Text(titre,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: police(policeTitres, taille: 22, graisse: FontWeight.w800, couleur: p.texte)),
+                    style: police(policeTitres, taille: 22, graisse: FontWeight.w800, couleur: p.texte))),
               ),
               if (droite != null) droite!,
             ]),
@@ -1191,7 +1196,7 @@ class _EcranTopMagState extends State<EcranTopMag> {
             final actif = code == _famille;
             final f = code == null ? null : familleDe(code);
             return Padding(
-              padding: const EdgeInsets.only(right: 7),
+              padding: const EdgeInsetsDirectional.only(end: 7),
               child: GestureDetector(
                 onTap: () => setState(() => _famille = code),
                 child: Container(
@@ -1281,7 +1286,7 @@ class _EcranDomaineMagState extends State<EcranDomaineMag> {
                 child: SafeArea(
                   bottom: false,
                   child: Padding(
-                    padding: const EdgeInsets.fromLTRB(4, 8, 16, 16),
+                    padding: const EdgeInsetsDirectional.fromSTEB(4, 8, 16, 16),
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Row(children: [
                         IconButton(
@@ -1289,10 +1294,10 @@ class _EcranDomaineMagState extends State<EcranDomaineMag> {
                             icon: Icon(Icons.arrow_back_rounded, color: f.icone),
                             onPressed: () => Navigator.of(context).pop()),
                         Expanded(
-                          child: Text(tr(f.nom),
+                          child: surUneLigne(Text(tr(f.nom),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: police(policeTitres, taille: 26, graisse: FontWeight.w800, couleur: f.icone)),
+                              style: police(policeTitres, taille: 26, graisse: FontWeight.w800, couleur: f.icone)), mini: .6),
                         ),
                         TextButton.icon(
                           style: TextButton.styleFrom(
@@ -1314,7 +1319,7 @@ class _EcranDomaineMagState extends State<EcranDomaineMag> {
                         ),
                       ]),
                       Padding(
-                        padding: const EdgeInsets.fromLTRB(12, 0, 0, 10),
+                        padding: const EdgeInsetsDirectional.fromSTEB(12, 0, 0, 10),
                         child: Row(children: [
                           Expanded(
                             child: Text(
@@ -1335,7 +1340,7 @@ class _EcranDomaineMagState extends State<EcranDomaineMag> {
                         ]),
                       ),
                       Padding(
-                        padding: const EdgeInsets.only(left: 12),
+                        padding: const EdgeInsetsDirectional.only(start: 12),
                         child: _Segments<int>(
                           surCouleur: true,
                           options: [(7, tr('Semaine')), (31, tr('Mois')), (366, tr('Année'))],
@@ -1396,7 +1401,7 @@ class EcranAnneeMag extends StatelessWidget {
             body: SafeArea(
               child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(4, 8, 12, 4),
+                  padding: const EdgeInsetsDirectional.fromSTEB(4, 8, 12, 4),
                   child: Row(children: [
                     IconButton(
                         tooltip: tr('Retour'),
@@ -1432,9 +1437,9 @@ class EcranAnneeMag extends StatelessWidget {
                                     style: police(policeTexte, taille: 12.5, couleur: p.texteDiscret)),
                               ]),
                               const SizedBox(height: 10),
-                              Text(tr('L’avancée du mois').toUpperCase(),
+                              Text(tr('L’avancée du mois').enMajuscules,
                                   style: police(policeTexte, taille: 11.5, graisse: FontWeight.w800, couleur: p.texteDiscret)
-                                      .copyWith(letterSpacing: 0.8)),
+                                      .copyWith(letterSpacing: espaceLettres(0.8))),
                               const SizedBox(height: 4),
                               InkWell(
                                 onTap: () => ouvrirAvancee(context, duMois, meilleure),
@@ -1528,7 +1533,7 @@ void ouvrirPersonnalisation(BuildContext context) {
                         ReorderableDragStartListener(
                           index: i,
                           child: Padding(
-                            padding: const EdgeInsets.only(right: 12),
+                            padding: const EdgeInsetsDirectional.only(end: 12),
                             child: Icon(Icons.drag_handle_rounded, color: p.texteDiscret),
                           ),
                         ),

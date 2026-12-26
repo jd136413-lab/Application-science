@@ -22,7 +22,8 @@ Ce fichier est la porte d'entrée pour Claude. Si la conversation est perdue, Ma
 5. `docs/claude/05-strategie-et-monetisation.md` — stratégie 2027, pubs, décisions d'argent.
 6. `docs/claude/06-taches-programmees.md` — les tâches programmées Claude (texte complet à recréer).
 7. `docs/claude/07-historique.md` — grandes étapes depuis le 18/10/2026.
-8. Détails : `docs/JOURNAL.md` (journal jusqu'au 09/11), `qualite/journal.md` (chaque passage depuis le 25/11),
+8. `docs/claude/09-langues.md` — les 20 langues : textes, fiches traduites à l'avance, vérification.
+9. Détails : `docs/JOURNAL.md` (journal jusqu'au 09/11), `qualite/journal.md` (chaque passage depuis le 25/11),
    `qualite/propositions.md` (idées et décisions en attente), `video3d/CONSIGNES.md` et `video3d/APPRENTISSAGES.md`,
    les README de `agent/`, `app/`, `database/`.
 

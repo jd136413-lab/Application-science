@@ -9,6 +9,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../etat.dart';
 import '../../langues.dart';
 import '../../reglages.dart';
 import '../../widgets.dart';
@@ -28,8 +29,23 @@ String ilYA(QuestionQuiz q, DateTime jour) {
   return n > 0 ? tr('il y a {n} ans', n: n) : '';
 }
 
-/// La date écrite dans une question (« 5 septembre 1977 », « 25 mai de l’an 240 av. J.-C. », « 5 September 1977 »).
-final RegExp dateDansQuestion = RegExp(
+/// La date écrite dans une question, dans toutes les langues : « 5 de septiembre de 1977 », « 1977年9月5日 »…
+RegExp get dateDansQuestion => switch (etat.langue) {
+      'fr' || 'en' => _dateFrEn,
+      'zh' || 'ja' => _dateChiffres,
+      'ko' => _dateCoreen,
+      'vi' => _dateVietnamien,
+      _ => _dateMots,
+    };
+final RegExp _dateChiffres = RegExp(r'(?:公元前|紀元前|前)?\d+年\d+月\d+日'),
+    _dateCoreen = RegExp(r'(?:기\u2060?원\u2060?전 )?\d+\u2060?년 \d+\u2060?월 \d+\u2060?일'),
+    _dateVietnamien = RegExp(r'\d+ tháng \d+ năm \d+(?: TCN)?'),
+    _dateMots = RegExp(
+        r'\d{1,2}\.?[ \u00A0](?:de[ \u00A0])?\p{L}[\p{L}\p{M}]+,?[ \u00A0](?:de[ \u00A0]|سنة[ \u00A0]|عام[ \u00A0])?\d{2,4}',
+        unicode: true);
+
+/// « 5 septembre 1977 », « 25 mai de l’an 240 av. J.-C. », « 5 September 1977 ».
+final RegExp _dateFrEn = RegExp(
     r'\d+(?:er)?[ \u00A0](?:janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre'
     r'|January|February|March|April|May|June|July|August|September|October|November|December)'
     r'(?:[ \u00A0]de l’an)?[ \u00A0]\d+(?:[ \u00A0](?:av\.[ \u00A0]J\.-C\.|BC))?');

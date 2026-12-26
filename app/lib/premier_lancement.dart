@@ -85,9 +85,9 @@ class _EcranDomainesState extends State<EcranDomaines> {
             Expanded(
               child: SingleChildScrollView(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                  groupe(tr(texteSciences).toUpperCase(), famillesSciences),
+                  groupe(tr(texteSciences).enMajuscules, famillesSciences),
                   const SizedBox(height: 18),
-                  groupe(tr(texteTechnologies).toUpperCase(), famillesTech),
+                  groupe(tr(texteTechnologies).enMajuscules, famillesTech),
                 ]),
               ),
             ),
@@ -145,7 +145,7 @@ class _Puce extends StatelessWidget {
           customBorder: const StadiumBorder(),
           onTap: onTap,
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(6, 6, 14, 6),
+            padding: const EdgeInsetsDirectional.fromSTEB(6, 6, 14, 6),
             child: Row(mainAxisSize: MainAxisSize.min, children: [
               Container(
                 width: 32,

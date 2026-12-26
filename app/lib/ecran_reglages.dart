@@ -30,7 +30,7 @@ class EcranReglages extends StatelessWidget {
 
     Widget titreSection(String t) => Padding(
           padding: const EdgeInsets.fromLTRB(4, 22, 4, 8),
-          child: Text(tr(t).toUpperCase(),
+          child: Text(tr(t).enMajuscules,
               style: police(policeTexte, taille: 12, graisse: FontWeight.w700, couleur: p.texteDiscret)),
         );
 
@@ -49,7 +49,7 @@ class EcranReglages extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(16, 28, 16, 28),
           children: [
             Padding(
-              padding: const EdgeInsets.only(left: 4),
+              padding: const EdgeInsetsDirectional.only(start: 4),
               child: Text(tr(texteOngletReglages),
                   style: police(policeTitres, taille: 34, graisse: FontWeight.w800, couleur: p.texte)),
             ),
@@ -156,7 +156,7 @@ class EcranReglages extends StatelessWidget {
                     Row(children: [
                       for (final code in etat.domaines.take(6))
                         Padding(
-                          padding: const EdgeInsets.only(right: 4),
+                          padding: const EdgeInsetsDirectional.only(end: 4),
                           child: Container(
                             width: 14,
                             height: 14,
@@ -322,8 +322,8 @@ class EcranLangue extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
               child: Text(
                   traductionArticlesPossible
-                      ? tr('Les articles sont traduits directement sur ton téléphone. La première fois, la langue est téléchargée (environ 30 Mo), puis tout fonctionne sans réseau.')
-                      : tr('Sur la version web, les articles restent en français.'),
+                      ? tr('Les articles arrivent déjà traduits. S’il en manque un, ton téléphone le traduit lui-même ; la première fois, il télécharge pour cela la langue (environ 30 Mo).')
+                      : tr('Les articles arrivent déjà traduits. S’il en manque un, il s’affiche en anglais.'),
                   style: police(policeTexte, taille: 14, couleur: p.texteDiscret, hauteur: 1.45)),
             ),
             ligne(null, tr('Automatique (langue du téléphone)'), detail: languesDisponibles[langueDuTelephone()]),
@@ -548,7 +548,7 @@ class _BlocAnnoncesState extends State<_BlocAnnonces> {
           // après un achat d'essai. Pour racheter, rembourser d'abord la commande dans la Play Console.
           if (etat.statsExclues) {
             enfants.add(Align(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: TextButton(
                 onPressed: etat.annulerAchatTest,
                 child: Text('Annuler l’achat (test)',
@@ -569,7 +569,7 @@ class _BlocAnnoncesState extends State<_BlocAnnonces> {
             onTap: achatsDisponibles ? _acheter : null,
           ));
           enfants.add(Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: TextButton(
               onPressed: _restaurer,
               child: Text(tr('Restaurer mes achats'),
@@ -626,7 +626,7 @@ class _BlocStockageState extends State<_BlocStockage> {
       color: p.carte,
       borderRadius: BorderRadius.circular(18),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 12, 8, 12),
+        padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 8, 12),
         child: Row(children: [
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -791,7 +791,7 @@ class _BlocAdmin extends StatelessWidget {
     final p = palette(context);
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Padding(
-        padding: const EdgeInsets.only(left: 4, bottom: 8),
+        padding: const EdgeInsetsDirectional.only(start: 4, bottom: 8),
         child: Text('ADMINISTRATION',
             style: police(policeTexte, taille: 12, graisse: FontWeight.w800, couleur: const Color(0xFF8B5CF6))),
       ),
@@ -821,7 +821,7 @@ class _BlocAdmin extends StatelessWidget {
         ]),
       ),
       Padding(
-        padding: const EdgeInsets.only(left: 4, top: 6),
+        padding: const EdgeInsetsDirectional.only(start: 4, top: 6),
         child: Text('Appui long sur le numéro de version pour quitter ce mode.',
             style: police(policeTexte, taille: 12, couleur: p.texteDiscret)),
       ),

@@ -6,7 +6,7 @@ es Común
 pt Comum
 de Häufig
 it Comune
-nl Algemeen
+nl Gewoon
 pl Pospolity
 ru Обычный
 uk Звичайний
@@ -16,7 +16,7 @@ hi आम
 bn সাধারণ
 ur عام
 zh 常见
-ja よくある
+ja コモン
 ko 흔함
 id Umum
 vi Phổ biến
@@ -24,8 +24,8 @@ vi Phổ biến
 @ Peu commun
 en Uncommon
 es Poco común
-pt Pouco comum
-de Selten
+pt Incomum
+de Ungewöhnlich
 it Non comune
 nl Ongewoon
 pl Niepospolity
@@ -34,19 +34,19 @@ uk Незвичайний
 tr Az yaygın
 ar غير شائع
 hi कम आम
-bn অল্প সাধারণ
+bn কম সাধারণ
 ur کم عام
 zh 少见
-ja 少しめずらしい
-ko 드묾
-id Tidak umum
+ja アンコモン
+ko 흔하지 않음
+id Kurang umum
 vi Ít gặp
 
 @ Rare
 en Rare
 es Raro
 pt Raro
-de Rar
+de Selten
 it Raro
 nl Zeldzaam
 pl Rzadki
@@ -55,7 +55,7 @@ uk Рідкісний
 tr Nadir
 ar نادر
 hi दुर्लभ
-bn দুর্লভ
+bn বিরল
 ur نایاب
 zh 稀有
 ja レア
@@ -67,7 +67,7 @@ vi Hiếm
 en Very rare
 es Muy raro
 pt Muito raro
-de Sehr rar
+de Sehr selten
 it Molto raro
 nl Zeer zeldzaam
 pl Bardzo rzadki
@@ -76,10 +76,10 @@ uk Дуже рідкісний
 tr Çok nadir
 ar نادر جدًا
 hi बहुत दुर्लभ
-bn খুব দুর্লভ
+bn খুব বিরল
 ur بہت نایاب
-zh 极稀有
-ja 超レア
+zh 非常稀有
+ja とてもレア
 ko 매우 희귀
 id Sangat langka
 vi Rất hiếm
@@ -127,7 +127,7 @@ id Buatan
 vi Nhân tạo
 
 @ Fer, oxygène, silicium : plus de 100 g dans 1 tonne de roche
-en Iron, oxygen, silicon: more than 100 g in 1 tonne of rock
+en Iron, oxygen, silicon: more than 100 g in 1 metric ton of rock
 es Hierro, oxígeno, silicio: más de 100 g en 1 tonelada de roca
 pt Ferro, oxigênio, silício: mais de 100 g em 1 tonelada de rocha
 de Eisen, Sauerstoff, Silicium: mehr als 100 g in 1 Tonne Gestein
@@ -136,10 +136,10 @@ nl IJzer, zuurstof, silicium: meer dan 100 g in 1 ton gesteente
 pl Żelazo, tlen, krzem: ponad 100 g w 1 tonie skały
 ru Железо, кислород, кремний: больше 100 г в 1 тонне породы
 uk Залізо, кисень, кремній: понад 100 г в 1 тонні породи
-tr Demir, oksijen, silisyum: 1 ton kayada 100 g'dan fazla
+tr Demir, oksijen, silisyum: 1 ton kayada 100 g’dan fazla
 ar الحديد والأكسجين والسيليكون: أكثر من 100 غ في طن واحد من الصخر
 hi लोहा, ऑक्सीजन, सिलिकॉन: 1 टन चट्टान में 100 ग्राम से ज़्यादा
-bn লোহা, অক্সিজেন, সিলিকন: ১ টন শিলায় ১০০ গ্রামের বেশি
+bn লোহা, অক্সিজেন, সিলিকন: 1 টন শিলায় 100 গ্রামের বেশি
 ur لوہا، آکسیجن، سلیکان: 1 ٹن چٹان میں 100 گرام سے زیادہ
 zh 铁、氧、硅：每吨岩石中超过 100 克
 ja 鉄・酸素・ケイ素：岩石1トンに100 g以上
@@ -148,7 +148,7 @@ id Besi, oksigen, silikon: lebih dari 100 g dalam 1 ton batuan
 vi Sắt, oxy, silic: hơn 100 g trong 1 tấn đá
 
 @ Cuivre, plomb, lithium : 10 à 100 g par tonne
-en Copper, lead, lithium: 10 to 100 g per tonne
+en Copper, lead, lithium: 10 to 100 g per metric ton
 es Cobre, plomo, litio: de 10 a 100 g por tonelada
 pt Cobre, chumbo, lítio: 10 a 100 g por tonelada
 de Kupfer, Blei, Lithium: 10 bis 100 g pro Tonne
@@ -160,7 +160,7 @@ uk Мідь, свинець, літій: від 10 до 100 г на тонну
 tr Bakır, kurşun, lityum: ton başına 10 ila 100 g
 ar النحاس والرصاص والليثيوم: من 10 إلى 100 غ لكل طن
 hi तांबा, सीसा, लिथियम: प्रति टन 10 से 100 ग्राम
-bn তামা, সীসা, লিথিয়াম: প্রতি টনে ১০ থেকে ১০০ গ্রাম
+bn তামা, সীসা, লিথিয়াম: প্রতি টনে 10 থেকে 100 গ্রাম
 ur تانبا، سیسہ، لیتھیم: فی ٹن 10 سے 100 گرام
 zh 铜、铅、锂：每吨 10 到 100 克
 ja 銅・鉛・リチウム：1トンあたり10〜100 g
@@ -169,7 +169,7 @@ id Tembaga, timbal, litium: 10 sampai 100 g per ton
 vi Đồng, chì, liti: 10 đến 100 g mỗi tấn
 
 @ Étain, uranium, tungstène : 1 à 10 g par tonne
-en Tin, uranium, tungsten: 1 to 10 g per tonne
+en Tin, uranium, tungsten: 1 to 10 g per metric ton
 es Estaño, uranio, wolframio: de 1 a 10 g por tonelada
 pt Estanho, urânio, tungstênio: 1 a 10 g por tonelada
 de Zinn, Uran, Wolfram: 1 bis 10 g pro Tonne
@@ -181,7 +181,7 @@ uk Олово, уран, вольфрам: від 1 до 10 г на тонну
 tr Kalay, uranyum, tungsten: ton başına 1 ila 10 g
 ar القصدير واليورانيوم والتنغستن: من 1 إلى 10 غ لكل طن
 hi टिन, यूरेनियम, टंगस्टन: प्रति टन 1 से 10 ग्राम
-bn টিন, ইউরেনিয়াম, টাংস্টেন: প্রতি টনে ১ থেকে ১০ গ্রাম
+bn টিন, ইউরেনিয়াম, টাংস্টেন: প্রতি টনে 1 থেকে 10 গ্রাম
 ur ٹن، یورینیم، ٹنگسٹن: فی ٹن 1 سے 10 گرام
 zh 锡、铀、钨：每吨 1 到 10 克
 ja スズ・ウラン・タングステン：1トンあたり1〜10 g
@@ -190,7 +190,7 @@ id Timah, uranium, tungsten: 1 sampai 10 g per ton
 vi Thiếc, urani, vonfram: 1 đến 10 g mỗi tấn
 
 @ Or, argent, platine : moins de 1 g par tonne
-en Gold, silver, platinum: less than 1 g per tonne
+en Gold, silver, platinum: less than 1 g per metric ton
 es Oro, plata, platino: menos de 1 g por tonelada
 pt Ouro, prata, platina: menos de 1 g por tonelada
 de Gold, Silber, Platin: weniger als 1 g pro Tonne
@@ -199,10 +199,10 @@ nl Goud, zilver, platina: minder dan 1 g per ton
 pl Złoto, srebro, platyna: mniej niż 1 g na tonę
 ru Золото, серебро, платина: меньше 1 г на тонну
 uk Золото, срібло, платина: менше 1 г на тонну
-tr Altın, gümüş, platin: ton başına 1 g'dan az
+tr Altın, gümüş, platin: ton başına 1 g’dan az
 ar الذهب والفضة والبلاتين: أقل من 1 غ لكل طن
-hi सोना, चांदी, प्लैटिनम: प्रति टन 1 ग्राम से कम
-bn সোনা, রুপা, প্লাটিনাম: প্রতি টনে ১ গ্রামের কম
+hi सोना, चाँदी, प्लैटिनम: प्रति टन 1 ग्राम से कम
+bn সোনা, রুপা, প্লাটিনাম: প্রতি টনে 1 গ্রামের কম
 ur سونا، چاندی، پلاٹینم: فی ٹن 1 گرام سے کم
 zh 金、银、铂：每吨不到 1 克
 ja 金・銀・白金：1トンあたり1 g未満
@@ -228,7 +228,7 @@ ur ریڈیم، پولونیم: تابکار، یہ غائب ہو جاتے ہی�
 zh 镭、钋：具有放射性，会逐渐消失
 ja ラジウム・ポロニウム：放射性で、消えていく
 ko 라듐, 폴로늄: 방사성이라 사라져요
-id Radium, polonium: radioaktif, mereka menghilang
+id Radium, polonium: radioaktif, lama-lama menghilang
 vi Radi, poloni: phóng xạ, chúng biến mất dần
 
 @ Faits en laboratoire, quelques atomes à la fois
@@ -312,7 +312,7 @@ ur یہ چٹانوں میں بکھرا ہوتا ہے: دنیا کے چند ذخ�
 zh 它分散在岩石中：全世界只有少数矿床能开采。
 ja 岩石の中に散らばっていて、世界でも限られた鉱床からしか採れません。
 ko 암석 속에 흩어져 있어 세계의 몇몇 광상에서만 캐요.
-id Ia tersebar di bebatuan: hanya ditambang dari beberapa endapan di dunia.
+id Tersebar di bebatuan: hanya ditambang dari beberapa endapan di dunia.
 vi Nó phân tán trong đá: chỉ được khai thác ở vài mỏ trên thế giới.
 
 @ Moins d’un gramme par tonne de roche : il faut traiter des montagnes de minerai pour en obtenir un peu.
@@ -354,7 +354,7 @@ ur یہ تابکار ہے: اس کے ایٹم آہستہ آہستہ دوسرے �
 zh 它有放射性：原子会慢慢变成其他元素，只剩下微量。
 ja 放射性で、原子が少しずつ別の元素に変わります。残るのはごくわずかです。
 ko 방사성이라 원자가 조금씩 다른 원소로 바뀌어요. 흔적만 남아요.
-id Ia radioaktif: atomnya perlahan berubah menjadi unsur lain. Hanya tersisa jejaknya.
+id Bersifat radioaktif: atomnya perlahan berubah menjadi unsur lain. Hanya tersisa jejaknya.
 vi Nó có tính phóng xạ: các nguyên tử dần biến thành nguyên tố khác. Chỉ còn lại dấu vết.
 
 @ Il n’existe pas dans la nature. Les scientifiques le fabriquent en laboratoire, souvent quelques atomes qui disparaissent en un instant.
@@ -367,7 +367,7 @@ nl Het bestaat niet in de natuur. Wetenschappers maken het in het lab, vaak maar
 pl Nie występuje w przyrodzie. Naukowcy wytwarzają go w laboratorium, często kilka atomów, które znikają w mgnieniu oka.
 ru Его нет в природе. Учёные получают его в лаборатории, часто всего несколько атомов, которые тут же распадаются.
 uk Його немає в природі. Науковці отримують його в лабораторії, часто лише кілька атомів, що миттєво зникають.
-tr Doğada bulunmaz. Bilim insanları onu laboratuvarda üretir; çoğu zaman bir anda yok olan birkaç atom.
+tr Doğada bulunmaz. Bilim insanları onu laboratuvarda üretir: çoğu zaman bir anda yok olan birkaç atom.
 ar لا يوجد في الطبيعة. يصنعه العلماء في المختبر، وغالبًا بضع ذرات تختفي في لحظة.
 hi यह प्रकृति में नहीं मिलता। वैज्ञानिक इसे प्रयोगशाला में बनाते हैं, अक्सर कुछ ही परमाणु जो पल भर में गायब हो जाते हैं।
 bn এটি প্রকৃতিতে নেই। বিজ্ঞানীরা গবেষণাগারে তৈরি করেন, প্রায়ই কয়েকটি পরমাণু যা মুহূর্তে মিলিয়ে যায়।
@@ -375,7 +375,7 @@ ur یہ قدرت میں موجود نہیں۔ سائنس دان اسے لیبا�
 zh 自然界中不存在。科学家在实验室制造它，往往只有几个原子，转眼就消失。
 ja 自然界には存在しません。科学者が実験室で作りますが、多くは一瞬で消える数個の原子です。
 ko 자연에는 없어요. 과학자들이 실험실에서 만들지만, 대개 순식간에 사라지는 원자 몇 개뿐이에요.
-id Ia tidak ada di alam. Ilmuwan membuatnya di laboratorium, sering hanya beberapa atom yang lenyap seketika.
+id Tidak ada di alam. Ilmuwan membuatnya di laboratorium, sering kali hanya beberapa atom yang lenyap seketika.
 vi Nó không có trong tự nhiên. Các nhà khoa học tạo ra nó trong phòng thí nghiệm, thường chỉ vài nguyên tử biến mất trong chớp mắt.
 
 @ Antiquité
@@ -464,111 +464,6 @@ ko 독서가
 id Pembaca
 vi Người đọc
 
-@ Fiches lues
-en Articles read
-es Fichas leídas
-pt Fichas lidas
-de Gelesene Beiträge
-it Schede lette
-nl Gelezen artikels
-pl Przeczytane wpisy
-ru Прочитанные карточки
-uk Прочитані картки
-tr Okunan yazılar
-ar البطاقات المقروءة
-hi पढ़े गए लेख
-bn পড়া লেখা
-ur پڑھی گئی تحریریں
-zh 已读文章
-ja 読んだ記事
-ko 읽은 글
-id Artikel yang dibaca
-vi Bài đã đọc
-
-@ Grandes découvertes
-en Great discoveries
-es Grandes descubrimientos
-pt Grandes descobertas
-de Große Entdeckungen
-it Grandi scoperte
-nl Grote ontdekkingen
-pl Wielkie odkrycia
-ru Великие открытия
-uk Великі відкриття
-tr Büyük keşifler
-ar اكتشافات كبرى
-hi बड़ी खोजें
-bn বড় আবিষ্কার
-ur بڑی دریافتیں
-zh 重大发现
-ja 大発見
-ko 위대한 발견
-id Penemuan besar
-vi Khám phá lớn
-
-@ Fiches de 4 étoiles ou plus lues
-en Articles read with 4 stars or more
-es Fichas de 4 estrellas o más leídas
-pt Fichas de 4 estrelas ou mais lidas
-de Gelesene Beiträge mit 4 Sternen oder mehr
-it Schede da 4 stelle o più lette
-nl Gelezen artikels met 4 sterren of meer
-pl Przeczytane wpisy z 4 gwiazdkami lub więcej
-ru Прочитанные карточки на 4 звезды и выше
-uk Прочитані картки на 4 зірки й більше
-tr Okunan 4 yıldız ve üstü yazılar
-ar بطاقات مقروءة من 4 نجوم أو أكثر
-hi 4 या अधिक सितारों वाले पढ़े गए लेख
-bn ৪ বা তার বেশি তারার পড়া লেখা
-ur 4 یا زیادہ ستاروں والی پڑھی گئی تحریریں
-zh 已读的 4 星及以上文章
-ja 読んだ星4つ以上の記事
-ko 읽은 별 4개 이상 글
-id Artikel bintang 4 ke atas yang dibaca
-vi Bài từ 4 sao trở lên đã đọc
-
-@ Fidèle
-en Loyal
-es Fiel
-pt Fiel
-de Treu
-it Fedele
-nl Trouw
-pl Wierny
-ru Верность
-uk Вірність
-tr Sadık
-ar الوفاء
-hi वफ़ादार
-bn বিশ্বস্ত
-ur وفادار
-zh 忠实
-ja 常連
-ko 단골
-id Setia
-vi Trung thành
-
-@ Jours de visite
-en Days visited
-es Días de visita
-pt Dias de visita
-de Besuchstage
-it Giorni di visita
-nl Bezoekdagen
-pl Dni odwiedzin
-ru Дни посещений
-uk Дні відвідин
-tr Ziyaret günleri
-ar أيام الزيارة
-hi आने के दिन
-bn আসার দিন
-ur آنے کے دن
-zh 来访天数
-ja 来た日数
-ko 방문한 날
-id Hari kunjungan
-vi Số ngày ghé thăm
-
 @ Série
 en Streak
 es Racha
@@ -589,69 +484,6 @@ ja 連続記録
 ko 연속
 id Beruntun
 vi Chuỗi ngày
-
-@ Jours d’affilée (record)
-en Days in a row (record)
-es Días seguidos (récord)
-pt Dias seguidos (recorde)
-de Tage in Folge (Rekord)
-it Giorni di fila (record)
-nl Dagen op rij (record)
-pl Dni z rzędu (rekord)
-ru Дней подряд (рекорд)
-uk Днів поспіль (рекорд)
-tr Art arda gün (rekor)
-ar أيام متتالية (الرقم القياسي)
-hi लगातार दिन (रिकॉर्ड)
-bn টানা দিন (রেকর্ড)
-ur لگاتار دن (ریکارڈ)
-zh 连续天数（纪录）
-ja 連続日数（記録）
-ko 연속 일수(최고 기록)
-id Hari berturut-turut (rekor)
-vi Số ngày liên tiếp (kỷ lục)
-
-@ Semaines complètes
-en Full weeks
-es Semanas completas
-pt Semanas completas
-de Volle Wochen
-it Settimane complete
-nl Volle weken
-pl Pełne tygodnie
-ru Полные недели
-uk Повні тижні
-tr Tam haftalar
-ar أسابيع كاملة
-hi पूरे सप्ताह
-bn পূর্ণ সপ্তাহ
-ur مکمل ہفتے
-zh 完整的周
-ja 皆勤ウィーク
-ko 꽉 찬 주
-id Minggu penuh
-vi Tuần trọn vẹn
-
-@ Semaines avec 5 jours de visite
-en Weeks with 5 days visited
-es Semanas con 5 días de visita
-pt Semanas com 5 dias de visita
-de Wochen mit 5 Besuchstagen
-it Settimane con 5 giorni di visita
-nl Weken met 5 bezoekdagen
-pl Tygodnie z 5 dniami odwiedzin
-ru Недели с 5 днями посещений
-uk Тижні з 5 днями відвідин
-tr 5 gün ziyaret edilen haftalar
-ar أسابيع فيها 5 أيام زيارة
-hi 5 दिन आने वाले सप्ताह
-bn ৫ দিন আসা সপ্তাহ
-ur 5 دن آنے والے ہفتے
-zh 来访 5 天的周数
-ja 5日来た週
-ko 5일 방문한 주
-id Minggu dengan 5 hari kunjungan
-vi Tuần có 5 ngày ghé thăm
 
 @ Juste Chiffre
 en Guess the Number
@@ -674,48 +506,6 @@ ko 숫자 맞히기
 id Angka yang Tepat
 vi Con số chính xác
 
-@ Viser juste
-en Sharp aim
-es Buena puntería
-pt Boa pontaria
-de Gut gezielt
-it Mira giusta
-nl Goed gemikt
-pl Celne oko
-ru Меткость
-uk Влучність
-tr İsabet
-ar تصويب دقيق
-hi सटीक निशाना
-bn নিখুঁত লক্ষ্য
-ur درست نشانہ
-zh 精准
-ja ねらい上手
-ko 명중
-id Bidikan jitu
-vi Ngắm chuẩn
-
-@ Parties à 80 points ou plus
-en Games with 80 points or more
-es Partidas de 80 puntos o más
-pt Partidas com 80 pontos ou mais
-de Runden mit 80 Punkten oder mehr
-it Partite da 80 punti o più
-nl Potjes met 80 punten of meer
-pl Gry z 80 punktami lub więcej
-ru Игры на 80 очков и больше
-uk Ігри на 80 очок і більше
-tr 80 puan ve üstü oyunlar
-ar جولات بـ 80 نقطة أو أكثر
-hi 80 या अधिक अंकों वाले खेल
-bn ৮০ বা তার বেশি পয়েন্টের গেম
-ur 80 یا زیادہ پوائنٹس والے کھیل
-zh 80 分及以上的局数
-ja 80点以上のゲーム
-ko 80점 이상인 판
-id Permainan dengan 80 poin atau lebih
-vi Lượt chơi từ 80 điểm trở lên
-
 @ Pile dans le mille
 en Bullseye
 es En el blanco
@@ -737,364 +527,7 @@ ko 정중앙
 id Tepat sasaran
 vi Trúng hồng tâm
 
-@ Parties à 99 points ou plus
-en Games with 99 points or more
-es Partidas de 99 puntos o más
-pt Partidas com 99 pontos ou mais
-de Runden mit 99 Punkten oder mehr
-it Partite da 99 punti o più
-nl Potjes met 99 punten of meer
-pl Gry z 99 punktami lub więcej
-ru Игры на 99 очков и больше
-uk Ігри на 99 очок і більше
-tr 99 puan ve üstü oyunlar
-ar جولات بـ 99 نقطة أو أكثر
-hi 99 या अधिक अंकों वाले खेल
-bn ৯৯ বা তার বেশি পয়েন্টের গেম
-ur 99 یا زیادہ پوائنٹس والے کھیل
-zh 99 分及以上的局数
-ja 99点以上のゲーム
-ko 99점 이상인 판
-id Permainan dengan 99 poin atau lebih
-vi Lượt chơi từ 99 điểm trở lên
-
-@ Historien
-en Historian
-es Historiador
-pt Historiador
-de Historiker
-it Storico
-nl Historicus
-pl Historyk
-ru Историк
-uk Історик
-tr Tarihçi
-ar المؤرخ
-hi इतिहासकार
-bn ইতিহাসবিদ
-ur مؤرخ
-zh 历史学家
-ja 歴史家
-ko 역사가
-id Sejarawan
-vi Sử gia
-
-@ Bonnes réponses à Ce jour-là
-en Right answers in On this day
-es Respuestas correctas en Un día como hoy
-pt Respostas certas em Neste dia
-de Richtige Antworten bei An diesem Tag
-it Risposte giuste ad Accadde oggi
-nl Goede antwoorden bij Op deze dag
-pl Dobre odpowiedzi w Tego dnia
-ru Правильные ответы в «В этот день»
-uk Правильні відповіді в «Цього дня»
-tr Bilimde bugün doğru cevapları
-ar الإجابات الصحيحة في «في مثل هذا اليوم»
-hi आज के दिन में सही जवाब
-bn এই দিনে-তে সঠিক উত্তর
-ur آج کے دن میں درست جوابات
-zh “科学史上的今天”答对次数
-ja 「科学史の今日」の正解数
-ko ‘과학사 속 오늘’ 정답 수
-id Jawaban benar di Hari ini
-vi Câu trả lời đúng ở Ngày này
-
-@ Partageur
-en Sharer
-es Compartidor
-pt Compartilhador
-de Teiler
-it Condivisore
-nl Deler
-pl Udostępniający
-ru Делюсь знаниями
-uk Ділюся знаннями
-tr Paylaşımcı
-ar المشارك
-hi साझा करने वाला
-bn শেয়ারকারী
-ur شیئر کرنے والا
-zh 分享达人
-ja シェア好き
-ko 공유왕
-id Pembagi
-vi Người chia sẻ
-
-@ Découvertes partagées
-en Discoveries shared
-es Descubrimientos compartidos
-pt Descobertas compartilhadas
-de Geteilte Entdeckungen
-it Scoperte condivise
-nl Gedeelde ontdekkingen
-pl Udostępnione odkrycia
-ru Отправлено открытий
-uk Поширені відкриття
-tr Paylaşılan keşifler
-ar الاكتشافات المُشارَكة
-hi साझा की गई खोजें
-bn শেয়ার করা আবিষ্কার
-ur شیئر کی گئی دریافتیں
-zh 已分享的发现
-ja シェアした発見
-ko 공유한 발견
-id Penemuan yang dibagikan
-vi Khám phá đã chia sẻ
-
-@ Collectionneur
-en Collector
-es Coleccionista
-pt Colecionador
-de Sammler
-it Collezionista
-nl Verzamelaar
-pl Kolekcjoner
-ru Коллекционер
-uk Колекціонер
-tr Koleksiyoncu
-ar جامع التحف
-hi संग्रहकर्ता
-bn সংগ্রাহক
-ur جمع کرنے والا
-zh 收藏家
-ja コレクター
-ko 수집가
-id Kolektor
-vi Nhà sưu tầm
-
-@ Éléments dans ton tableau
-en Elements in your table
-es Elementos en tu tabla
-pt Elementos na sua tabela
-de Elemente in deinem Periodensystem
-it Elementi nella tua tavola
-nl Elementen in je tabel
-pl Pierwiastki w twojej tablicy
-ru Элементы в твоей таблице
-uk Елементи у твоїй таблиці
-tr Tablondaki elementler
-ar العناصر في جدولك
-hi आपकी तालिका में तत्व
-bn তোমার সারণিতে মৌল
-ur آپ کے جدول میں عناصر
-zh 你周期表中的元素
-ja あなたの周期表の元素
-ko 내 주기율표의 원소
-id Unsur di tabelmu
-vi Nguyên tố trong bảng của bạn
-
-@ Familles complètes
-en Complete families
-es Familias completas
-pt Famílias completas
-de Volle Familien
-it Famiglie complete
-nl Volledige families
-pl Pełne rodziny
-ru Полные семейства
-uk Повні родини
-tr Tamamlanan aileler
-ar عائلات مكتملة
-hi पूरे परिवार
-bn সম্পূর্ণ পরিবার
-ur مکمل خاندان
-zh 集齐的族
-ja そろったグループ
-ko 완성한 족
-id Keluarga lengkap
-vi Họ hoàn chỉnh
-
-@ Familles chimiques complètes
-en Chemical families completed
-es Familias químicas completas
-pt Famílias químicas completas
-de Vollständige chemische Familien
-it Famiglie chimiche complete
-nl Voltooide chemische families
-pl Ukończone rodziny chemiczne
-ru Собранные химические семейства
-uk Зібрані хімічні родини
-tr Tamamlanan kimyasal aileler
-ar العائلات الكيميائية المكتملة
-hi पूरे किए गए रासायनिक परिवार
-bn সম্পূর্ণ রাসায়নিক পরিবার
-ur مکمل کیمیائی خاندان
-zh 集齐的化学族
-ja そろえた化学グループ
-ko 완성한 화학 족
-id Keluarga kimia yang lengkap
-vi Họ hóa học đã hoàn thành
-
 # Défis de la semaine
-
-@ Lis {n} fiches
-en Read {n} articles
-es Lee {n} fichas
-pt Leia {n} fichas
-de Lies {n} Beiträge
-it Leggi {n} schede
-nl Lees {n} artikels
-pl Przeczytaj {n} wpisów
-ru Прочитай {n} карточек
-uk Прочитай {n} карток
-tr {n} yazı oku
-ar اقرأ {n} بطاقات
-hi {n} लेख पढ़ें
-bn {n}টি লেখা পড়ো
-ur {n} تحریریں پڑھیں
-zh 阅读 {n} 篇文章
-ja 記事を{n}本読む
-ko 글 {n}개 읽기
-id Baca {n} artikel
-vi Đọc {n} bài
-
-@ Lis {n} fiches de 4 étoiles ou plus
-en Read {n} articles with 4 stars or more
-es Lee {n} fichas de 4 estrellas o más
-pt Leia {n} fichas de 4 estrelas ou mais
-de Lies {n} Beiträge mit 4 Sternen oder mehr
-it Leggi {n} schede da 4 stelle o più
-nl Lees {n} artikels met 4 sterren of meer
-pl Przeczytaj {n} wpisy z 4 gwiazdkami lub więcej
-ru Прочитай {n} карточки на 4 звезды и выше
-uk Прочитай {n} картки на 4 зірки й більше
-tr 4 yıldız ve üstü {n} yazı oku
-ar اقرأ {n} بطاقات من 4 نجوم أو أكثر
-hi 4 या अधिक सितारों वाले {n} लेख पढ़ें
-bn ৪ বা তার বেশি তারার {n}টি লেখা পড়ো
-ur 4 یا زیادہ ستاروں والی {n} تحریریں پڑھیں
-zh 阅读 {n} 篇 4 星及以上的文章
-ja 星4つ以上の記事を{n}本読む
-ko 별 4개 이상 글 {n}개 읽기
-id Baca {n} artikel bintang 4 ke atas
-vi Đọc {n} bài từ 4 sao trở lên
-
-@ Joue {n} fois au Juste Chiffre
-en Play Guess the Number {n} times
-es Juega {n} veces a la Cifra Exacta
-pt Jogue {n} vezes o Número Certo
-de Spiele {n}-mal Die richtige Zahl
-it Gioca {n} volte al Numero Giusto
-nl Speel {n} keer Het Juiste Getal
-pl Zagraj {n} razy w Dokładną liczbę
-ru Сыграй {n} раза в «Точное число»
-uk Зіграй {n} рази в «Точне число»
-tr Doğru Sayı'yı {n} kez oyna
-ar العب «الرقم الصحيح» {n} مرات
-hi सही संख्या {n} बार खेलें
-bn সঠিক সংখ্যা {n} বার খেলো
-ur درست عدد {n} بار کھیلیں
-zh 玩 {n} 次猜数字
-ja 数字当てを{n}回遊ぶ
-ko 숫자 맞히기 {n}번 하기
-id Main Angka yang Tepat {n} kali
-vi Chơi Con số chính xác {n} lần
-
-@ Fais {n} points ou plus au Juste Chiffre
-en Score {n} points or more in Guess the Number
-es Consigue {n} puntos o más en la Cifra Exacta
-pt Faça {n} pontos ou mais no Número Certo
-de Hol {n} Punkte oder mehr bei Die richtige Zahl
-it Fai {n} punti o più al Numero Giusto
-nl Haal {n} punten of meer bij Het Juiste Getal
-pl Zdobądź {n} punktów lub więcej w Dokładnej liczbie
-ru Набери {n} очков или больше в «Точном числе»
-uk Набери {n} очок або більше в «Точному числі»
-tr Doğru Sayı'da {n} puan veya daha fazla yap
-ar احصل على {n} نقطة أو أكثر في «الرقم الصحيح»
-hi सही संख्या में {n} या अधिक अंक लाएँ
-bn সঠিক সংখ্যায় {n} বা তার বেশি পয়েন্ট পাও
-ur درست عدد میں {n} یا زیادہ پوائنٹس لیں
-zh 在猜数字中拿到 {n} 分或以上
-ja 数字当てで{n}点以上をとる
-ko 숫자 맞히기에서 {n}점 이상 받기
-id Raih {n} poin atau lebih di Angka yang Tepat
-vi Đạt {n} điểm trở lên ở Con số chính xác
-
-@ Réponds juste {n} fois à Ce jour-là
-en Answer On this day correctly {n} times
-es Acierta {n} veces en Un día como hoy
-pt Acerte {n} vezes em Neste dia
-de Beantworte An diesem Tag {n}-mal richtig
-it Rispondi giusto {n} volte ad Accadde oggi
-nl Beantwoord Op deze dag {n} keer goed
-pl Odpowiedz dobrze {n} razy w Tego dnia
-ru Ответь правильно {n} раза в «В этот день»
-uk Дай правильну відповідь {n} рази в «Цього дня»
-tr Bilimde bugün'de {n} kez doğru cevap ver
-ar أجب بشكل صحيح {n} مرات في «في مثل هذا اليوم»
-hi आज के दिन में {n} बार सही जवाब दें
-bn এই দিনে-তে {n} বার সঠিক উত্তর দাও
-ur آج کے دن میں {n} بار درست جواب دیں
-zh 在“科学史上的今天”答对 {n} 次
-ja 「科学史の今日」で{n}回正解する
-ko ‘과학사 속 오늘’에서 {n}번 맞히기
-id Jawab benar {n} kali di Hari ini
-vi Trả lời đúng {n} lần ở Ngày này
-
-@ Joue {n} jours à Mots en vrac
-en Play Word Jumble on {n} days
-es Juega {n} días a Palabras sueltas
-pt Jogue Palavras soltas em {n} dias
-de Spiele an {n} Tagen Wortsalat
-it Gioca {n} giorni a Parole in libertà
-nl Speel {n} dagen Woordenmix
-pl Zagraj w Słowny miks przez {n} dni
-ru Играй в «Слова вразброс» {n} дня
-uk Грай у «Слова врозсип» {n} дні
-tr {n} gün Karışık kelimeler oyna
-ar العب «كلمات مبعثرة» {n} أيام
-hi {n} दिन शब्दों का मेला खेलें
-bn {n} দিন এলোমেলো শব্দ খেলো
-ur {n} دن بکھرے الفاظ کھیلیں
-zh 玩 {n} 天词语大乱斗
-ja ことばパズルを{n}日遊ぶ
-ko 낱말 퍼즐을 {n}일 하기
-id Main Kata acak selama {n} hari
-vi Chơi Từ ngữ xáo trộn {n} ngày
-
-@ Viens {n} jours cette semaine
-en Visit on {n} days this week
-es Ven {n} días esta semana
-pt Venha {n} dias nesta semana
-de Komm diese Woche an {n} Tagen vorbei
-it Vieni {n} giorni questa settimana
-nl Kom deze week {n} dagen langs
-pl Zajrzyj w tym tygodniu przez {n} dni
-ru Заходи {n} дня на этой неделе
-uk Заходь {n} дні цього тижня
-tr Bu hafta {n} gün uğra
-ar تعالَ {n} أيام هذا الأسبوع
-hi इस सप्ताह {n} दिन आएँ
-bn এই সপ্তাহে {n} দিন এসো
-ur اس ہفتے {n} دن آئیں
-zh 本周来访 {n} 天
-ja 今週{n}日来る
-ko 이번 주 {n}일 방문하기
-id Datang {n} hari minggu ini
-vi Ghé thăm {n} ngày trong tuần này
-
-@ Partage une découverte
-en Share a discovery
-es Comparte un descubrimiento
-pt Compartilhe uma descoberta
-de Teile eine Entdeckung
-it Condividi una scoperta
-nl Deel een ontdekking
-pl Udostępnij odkrycie
-ru Поделись открытием
-uk Поділися відкриттям
-tr Bir keşif paylaş
-ar شارك اكتشافًا
-hi एक खोज साझा करें
-bn একটি আবিষ্কার শেয়ার করো
-ur ایک دریافت شیئر کریں
-zh 分享一个发现
-ja 発見をひとつシェアする
-ko 발견 하나 공유하기
-id Bagikan satu penemuan
-vi Chia sẻ một khám phá
 
 # Pochettes
 
@@ -1105,145 +538,19 @@ pt Pacote
 de Päckchen
 it Bustina
 nl Pakje
-pl Saszetka
-ru Пакетик
-uk Пакетик
+pl Paczka
+ru Набор
+uk Набір
 tr Paket
-ar ظرف
-hi पैकेट
-bn প্যাকেট
-ur پیکٹ
+ar حزمة
+hi पैक
+bn প্যাক
+ur پیک
 zh 卡包
 ja パック
 ko 카드팩
 id Paket
 vi Gói thẻ
-
-@ Pochette rare
-en Rare pack
-es Sobre raro
-pt Pacote raro
-de Seltenes Päckchen
-it Bustina rara
-nl Zeldzaam pakje
-pl Rzadka saszetka
-ru Редкий пакетик
-uk Рідкісний пакетик
-tr Nadir paket
-ar ظرف نادر
-hi दुर्लभ पैकेट
-bn দুর্লভ প্যাকেট
-ur نایاب پیکٹ
-zh 稀有卡包
-ja レアパック
-ko 희귀 카드팩
-id Paket langka
-vi Gói thẻ hiếm
-
-@ Pochette Laboratoire
-en Lab pack
-es Sobre Laboratorio
-pt Pacote Laboratório
-de Labor-Päckchen
-it Bustina Laboratorio
-nl Labpakje
-pl Saszetka Laboratorium
-ru Пакетик «Лаборатория»
-uk Пакетик «Лабораторія»
-tr Laboratuvar paketi
-ar ظرف المختبر
-hi प्रयोगशाला पैकेट
-bn গবেষণাগার প্যাকেট
-ur لیبارٹری پیکٹ
-zh 实验室卡包
-ja ラボパック
-ko 실험실 카드팩
-id Paket Laboratorium
-vi Gói thẻ Phòng thí nghiệm
-
-@ Pochette de la semaine
-en Pack of the week
-es Sobre de la semana
-pt Pacote da semana
-de Päckchen der Woche
-it Bustina della settimana
-nl Pakje van de week
-pl Saszetka tygodnia
-ru Пакетик недели
-uk Пакетик тижня
-tr Haftanın paketi
-ar ظرف الأسبوع
-hi सप्ताह का पैकेट
-bn সপ্তাহের প্যাকেট
-ur ہفتے کا پیکٹ
-zh 本周卡包
-ja 今週のパック
-ko 이번 주 카드팩
-id Paket minggu ini
-vi Gói thẻ của tuần
-
-@ Pochette de bienvenue
-en Welcome pack
-es Sobre de bienvenida
-pt Pacote de boas-vindas
-de Willkommenspäckchen
-it Bustina di benvenuto
-nl Welkomstpakje
-pl Saszetka powitalna
-ru Приветственный пакетик
-uk Вітальний пакетик
-tr Hoş geldin paketi
-ar ظرف الترحيب
-hi स्वागत पैकेट
-bn স্বাগত প্যাকেট
-ur خوش آمدید پیکٹ
-zh 欢迎卡包
-ja ウェルカムパック
-ko 환영 카드팩
-id Paket sambutan
-vi Gói thẻ chào mừng
-
-@ Les 3 défis de la semaine réussis
-en All 3 weekly challenges done
-es Los 3 retos de la semana superados
-pt Os 3 desafios da semana concluídos
-de Alle 3 Wochenaufgaben geschafft
-it Le 3 sfide della settimana riuscite
-nl Alle 3 weekuitdagingen gehaald
-pl Wszystkie 3 wyzwania tygodnia zaliczone
-ru Все 3 задания недели выполнены
-uk Усі 3 завдання тижня виконано
-tr Haftanın 3 görevi tamam
-ar تم إنجاز تحديات الأسبوع الثلاثة
-hi सप्ताह की तीनों चुनौतियाँ पूरी
-bn সপ্তাহের ৩টি চ্যালেঞ্জই সম্পূর্ণ
-ur ہفتے کے تینوں چیلنج مکمل
-zh 本周 3 个挑战全部完成
-ja 今週の3つのチャレンジを達成
-ko 이번 주 도전 3개 모두 성공
-id 3 tantangan minggu ini selesai
-vi Hoàn thành cả 3 thử thách của tuần
-
-@ Défi « {d} » · palier {n}
-en Challenge “{d}” · tier {n}
-es Reto «{d}» · nivel {n}
-pt Desafio “{d}” · nível {n}
-de Aufgabe „{d}“ · Stufe {n}
-it Sfida «{d}» · livello {n}
-nl Uitdaging ‘{d}’ · niveau {n}
-pl Wyzwanie „{d}” · poziom {n}
-ru Задание «{d}» · ступень {n}
-uk Завдання «{d}» · щабель {n}
-tr “{d}” görevi · kademe {n}
-ar تحدي «{d}» · المستوى {n}
-hi चुनौती “{d}” · पड़ाव {n}
-bn চ্যালেঞ্জ “{d}” · ধাপ {n}
-ur چیلنج “{d}” · مرحلہ {n}
-zh 挑战“{d}” · 第 {n} 阶段
-ja チャレンジ「{d}」· 段階{n}
-ko 도전 ‘{d}’ · {n}단계
-id Tantangan “{d}” · tingkat {n}
-vi Thử thách “{d}” · mốc {n}
 
 @ Pochette suivante ({n})
 en Next pack ({n})
@@ -1252,14 +559,14 @@ pt Próximo pacote ({n})
 de Nächstes Päckchen ({n})
 it Bustina successiva ({n})
 nl Volgend pakje ({n})
-pl Następna saszetka ({n})
-ru Следующий пакетик ({n})
-uk Наступний пакетик ({n})
+pl Następna paczka ({n})
+ru Следующий набор ({n})
+uk Наступний набір ({n})
 tr Sonraki paket ({n})
-ar الظرف التالي ({n})
-hi अगला पैकेट ({n})
-bn পরের প্যাকেট ({n})
-ur اگلا پیکٹ ({n})
+ar الحزمة التالية ({n})
+hi अगला पैक ({n})
+bn পরের প্যাক ({n})
+ur اگلا پیک ({n})
 zh 下一个卡包（{n}）
 ja 次のパック（{n}）
 ko 다음 카드팩 ({n})
@@ -1272,104 +579,20 @@ es Ver mi colección
 pt Ver minha coleção
 de Meine Sammlung ansehen
 it Vedi la mia collezione
-nl Mijn verzameling bekijken
+nl Mijn collectie bekijken
 pl Zobacz moją kolekcję
-ru Моя коллекция
-uk Моя колекція
+ru Смотреть мою коллекцию
+uk Переглянути мою колекцію
 tr Koleksiyonumu gör
 ar عرض مجموعتي
-hi मेरा संग्रह देखें
-bn আমার সংগ্রহ দেখো
-ur میرا مجموعہ دیکھیں
+hi अपना संग्रह देखें
+bn নিজের সংগ্রহ দেখুন
+ur اپنا مجموعہ دیکھیں
 zh 查看我的收藏
 ja コレクションを見る
 ko 내 컬렉션 보기
-id Lihat koleksiku
-vi Xem bộ sưu tập
-
-@ 3 cartes t’attendent
-en 3 cards are waiting for you
-es 3 cartas te esperan
-pt 3 cartas esperam por você
-de 3 Karten warten auf dich
-it 3 carte ti aspettano
-nl 3 kaarten wachten op je
-pl Czekają na ciebie 3 karty
-ru Тебя ждут 3 карты
-uk На тебе чекають 3 картки
-tr Seni 3 kart bekliyor
-ar 3 بطاقات بانتظارك
-hi 3 कार्ड आपका इंतज़ार कर रहे हैं
-bn ৩টি কার্ড তোমার অপেক্ষায়
-ur 3 کارڈ آپ کا انتظار کر رہے ہیں
-zh 3 张卡牌等着你
-ja 3枚のカードが待っています
-ko 카드 3장이 기다려요
-id 3 kartu menunggumu
-vi 3 lá thẻ đang chờ bạn
-
-@ Dedans : un élément artificiel que tu n’as pas encore.
-en Inside: an artificial element you don’t have yet.
-es Dentro: un elemento artificial que aún no tienes.
-pt Dentro: um elemento artificial que você ainda não tem.
-de Darin: ein künstliches Element, das du noch nicht hast.
-it Dentro: un elemento artificiale che non hai ancora.
-nl Erin: een kunstmatig element dat je nog niet hebt.
-pl W środku: sztuczny pierwiastek, którego jeszcze nie masz.
-ru Внутри: искусственный элемент, которого у тебя ещё нет.
-uk Усередині: штучний елемент, якого в тебе ще немає.
-tr İçinde: henüz sahip olmadığın yapay bir element.
-ar في الداخل: عنصر اصطناعي لا تملكه بعد.
-hi अंदर: एक कृत्रिम तत्व जो अभी आपके पास नहीं है।
-bn ভেতরে: একটি কৃত্রিম মৌল যা এখনো তোমার নেই।
-ur اندر: ایک مصنوعی عنصر جو ابھی آپ کے پاس نہیں۔
-zh 里面有：一个你还没有的人造元素。
-ja 中身：まだ持っていない人工元素がひとつ。
-ko 안에는: 아직 없는 인공 원소 하나.
-id Isinya: satu unsur buatan yang belum kamu punya.
-vi Bên trong: một nguyên tố nhân tạo bạn chưa có.
-
-@ Dedans : au moins un élément très rare.
-en Inside: at least one very rare element.
-es Dentro: al menos un elemento muy raro.
-pt Dentro: pelo menos um elemento muito raro.
-de Darin: mindestens ein sehr rares Element.
-it Dentro: almeno un elemento molto raro.
-nl Erin: minstens één zeer zeldzaam element.
-pl W środku: co najmniej jeden bardzo rzadki pierwiastek.
-ru Внутри: хотя бы один очень редкий элемент.
-uk Усередині: щонайменше один дуже рідкісний елемент.
-tr İçinde: en az bir çok nadir element.
-ar في الداخل: عنصر نادر جدًا على الأقل.
-hi अंदर: कम से कम एक बहुत दुर्लभ तत्व।
-bn ভেতরে: অন্তত একটি খুব দুর্লভ মৌল।
-ur اندر: کم از کم ایک بہت نایاب عنصر۔
-zh 里面有：至少一个极稀有元素。
-ja 中身：超レアな元素が少なくともひとつ。
-ko 안에는: 매우 희귀한 원소 최소 하나.
-id Isinya: setidaknya satu unsur sangat langka.
-vi Bên trong: ít nhất một nguyên tố rất hiếm.
-
-@ Les éléments qui te manquent sortent plus souvent.
-en Elements you’re missing come up more often.
-es Los elementos que te faltan salen más a menudo.
-pt Os elementos que faltam saem com mais frequência.
-de Elemente, die dir fehlen, kommen öfter.
-it Gli elementi che ti mancano escono più spesso.
-nl Elementen die je mist komen vaker voor.
-pl Brakujące pierwiastki wypadają częściej.
-ru Недостающие элементы выпадают чаще.
-uk Елементи, яких бракує, випадають частіше.
-tr Eksik elementlerin daha sık çıkar.
-ar العناصر التي تنقصك تظهر أكثر.
-hi जो तत्व आपके पास नहीं हैं, वे ज़्यादा बार निकलते हैं।
-bn যে মৌলগুলো তোমার নেই, সেগুলো বেশি আসে।
-ur جو عناصر آپ کے پاس نہیں، وہ زیادہ نکلتے ہیں۔
-zh 你缺少的元素更容易抽到。
-ja 持っていない元素ほど出やすくなります。
-ko 없는 원소가 더 자주 나와요.
-id Unsur yang belum kamu punya lebih sering keluar.
-vi Nguyên tố bạn còn thiếu ra thường hơn.
+id Lihat koleksi saya
+vi Xem bộ sưu tập của tôi
 
 @ Ouvrir
 en Open
@@ -1384,7 +607,7 @@ uk Відкрити
 tr Aç
 ar افتح
 hi खोलें
-bn খোলো
+bn খুলুন
 ur کھولیں
 zh 打开
 ja 開ける
@@ -1392,695 +615,23 @@ ko 열기
 id Buka
 vi Mở
 
-@ DOUBLE · +{n}
-en DUPLICATE · +{n}
-es REPETIDA · +{n}
-pt REPETIDA · +{n}
-de DOPPELT · +{n}
-it DOPPIONE · +{n}
-nl DUBBEL · +{n}
-pl DUBEL · +{n}
-ru ДУБЛЬ · +{n}
-uk ДУБЛЬ · +{n}
-tr TEKRAR · +{n}
-ar مكررة · +{n}
-hi दोहरा · +{n}
-bn ডুপ্লিকেট · +{n}
-ur دہرا · +{n}
-zh 重复 · +{n}
-ja ダブり · +{n}
-ko 중복 · +{n}
-id DOBEL · +{n}
-vi TRÙNG · +{n}
-
-@ Un élément artificiel !
-en An artificial element!
-es ¡Un elemento artificial!
-pt Um elemento artificial!
-de Ein künstliches Element!
-it Un elemento artificiale!
-nl Een kunstmatig element!
-pl Sztuczny pierwiastek!
-ru Искусственный элемент!
-uk Штучний елемент!
-tr Yapay bir element!
-ar عنصر اصطناعي!
-hi एक कृत्रिम तत्व!
-bn একটি কৃত্রিম মৌল!
-ur ایک مصنوعی عنصر!
-zh 一个人造元素！
-ja 人工元素だ！
-ko 인공 원소다!
-id Satu unsur buatan!
-vi Một nguyên tố nhân tạo!
-
-@ Un élément fugace !
-en A fleeting element!
-es ¡Un elemento fugaz!
-pt Um elemento fugaz!
-de Ein flüchtiges Element!
-it Un elemento fugace!
-nl Een vluchtig element!
-pl Ulotny pierwiastek!
-ru Мимолётный элемент!
-uk Швидкоплинний елемент!
-tr Geçici bir element!
-ar عنصر زائل!
-hi एक क्षणभंगुर तत्व!
-bn একটি ক্ষণস্থায়ী মৌল!
-ur ایک عارضی عنصر!
-zh 一个转瞬即逝的元素！
-ja はかない元素だ！
-ko 덧없는 원소다!
-id Satu unsur sekejap!
-vi Một nguyên tố thoáng qua!
-
-@ Un élément très rare !
-en A very rare element!
-es ¡Un elemento muy raro!
-pt Um elemento muito raro!
-de Ein sehr rares Element!
-it Un elemento molto raro!
-nl Een zeer zeldzaam element!
-pl Bardzo rzadki pierwiastek!
-ru Очень редкий элемент!
-uk Дуже рідкісний елемент!
-tr Çok nadir bir element!
-ar عنصر نادر جدًا!
-hi एक बहुत दुर्लभ तत्व!
-bn একটি খুব দুর্লভ মৌল!
-ur ایک بہت نایاب عنصر!
-zh 一个极稀有元素！
-ja 超レアな元素だ！
-ko 매우 희귀한 원소다!
-id Satu unsur sangat langka!
-vi Một nguyên tố rất hiếm!
-
-@ Un nouvel élément !
-en A new element!
-es ¡Un elemento nuevo!
-pt Um elemento novo!
-de Ein neues Element!
-it Un nuovo elemento!
-nl Een nieuw element!
-pl Nowy pierwiastek!
-ru Новый элемент!
-uk Новий елемент!
-tr Yeni bir element!
-ar عنصر جديد!
-hi एक नया तत्व!
-bn একটি নতুন মৌল!
-ur ایک نیا عنصر!
-zh 一个新元素！
-ja 新しい元素！
-ko 새 원소!
-id Satu unsur baru!
-vi Một nguyên tố mới!
-
-@ {n} nouveaux éléments !
-en {n} new elements!
-es ¡{n} elementos nuevos!
-pt {n} elementos novos!
-de {n} neue Elemente!
-it {n} nuovi elementi!
-nl {n} nieuwe elementen!
-pl Nowe pierwiastki: {n}!
-ru Новых элементов: {n}!
-uk Нових елементів: {n}!
-tr {n} yeni element!
-ar {n} عناصر جديدة!
-hi {n} नए तत्व!
-bn {n}টি নতুন মৌল!
-ur {n} نئے عناصر!
-zh {n} 个新元素！
-ja 新しい元素が{n}つ！
-ko 새 원소 {n}개!
-id {n} unsur baru!
-vi {n} nguyên tố mới!
-
-@ Les doubles deviennent de la poussière d’étoile, pour fabriquer les éléments qui te manquent.
-en Duplicates turn into stardust, to make the elements you’re missing.
-es Las repetidas se convierten en polvo de estrellas para fabricar los elementos que te faltan.
-pt As repetidas viram poeira estelar, para fabricar os elementos que faltam.
-de Doppelte werden zu Sternenstaub, um fehlende Elemente herzustellen.
-it I doppioni diventano polvere di stelle, per fabbricare gli elementi che ti mancano.
-nl Dubbele worden sterrenstof, om elementen te maken die je mist.
-pl Duble zamieniają się w gwiezdny pył, z którego zrobisz brakujące pierwiastki.
-ru Дубли превращаются в звёздную пыль, из которой можно создать недостающие элементы.
-uk Дублі перетворюються на зоряний пил, з якого можна створити відсутні елементи.
-tr Tekrarlar yıldız tozuna dönüşür; onunla eksik elementleri üretirsin.
-ar تتحول المكررات إلى غبار النجوم لصنع العناصر التي تنقصك.
-hi दोहरे कार्ड तारों की धूल बन जाते हैं, जिससे आप कमी वाले तत्व बना सकते हैं।
-bn ডুপ্লিকেট কার্ড তারার ধুলো হয়ে যায়, তা দিয়ে না-থাকা মৌল বানাতে পারো।
-ur دہرے کارڈ ستاروں کی دھول بن جاتے ہیں، جس سے آپ کم عناصر بنا سکتے ہیں۔
-zh 重复的卡会变成星尘，用来制造你缺少的元素。
-ja ダブったカードは星くずになり、足りない元素を作れます。
-ko 중복 카드는 별가루가 되어, 없는 원소를 만들 수 있어요.
-id Kartu dobel menjadi debu bintang untuk membuat unsur yang belum kamu punya.
-vi Thẻ trùng biến thành bụi sao để tạo ra nguyên tố bạn còn thiếu.
-
 # Défis (écran)
-
-@ Défis
-en Challenges
-es Retos
-pt Desafios
-de Aufgaben
-it Sfide
-nl Uitdagingen
-pl Wyzwania
-ru Задания
-uk Завдання
-tr Görevler
-ar التحديات
-hi चुनौतियाँ
-bn চ্যালেঞ্জ
-ur چیلنج
-zh 挑战
-ja チャレンジ
-ko 도전
-id Tantangan
-vi Thử thách
-
-@ Grands défis
-en Big challenges
-es Grandes retos
-pt Grandes desafios
-de Große Aufgaben
-it Grandi sfide
-nl Grote uitdagingen
-pl Wielkie wyzwania
-ru Большие задания
-uk Великі завдання
-tr Büyük görevler
-ar التحديات الكبرى
-hi बड़ी चुनौतियाँ
-bn বড় চ্যালেঞ্জ
-ur بڑے چیلنج
-zh 大挑战
-ja ビッグチャレンジ
-ko 큰 도전
-id Tantangan besar
-vi Thử thách lớn
-
-@ Les 3 défis de la semaine
-en This week’s 3 challenges
-es Los 3 retos de la semana
-pt Os 3 desafios da semana
-de Die 3 Aufgaben der Woche
-it Le 3 sfide della settimana
-nl De 3 uitdagingen van de week
-pl 3 wyzwania tygodnia
-ru 3 задания недели
-uk 3 завдання тижня
-tr Haftanın 3 görevi
-ar تحديات الأسبوع الثلاثة
-hi सप्ताह की 3 चुनौतियाँ
-bn সপ্তাহের ৩টি চ্যালেঞ্জ
-ur ہفتے کے 3 چیلنج
-zh 本周的 3 个挑战
-ja 今週の3つのチャレンジ
-ko 이번 주 도전 3개
-id 3 tantangan minggu ini
-vi 3 thử thách của tuần
-
-@ Les {n} grands défis
-en The {n} big challenges
-es Los {n} grandes retos
-pt Os {n} grandes desafios
-de Die {n} großen Aufgaben
-it Le {n} grandi sfide
-nl De {n} grote uitdagingen
-pl {n} wielkich wyzwań
-ru {n} больших заданий
-uk {n} великих завдань
-tr {n} büyük görev
-ar التحديات الكبرى الـ {n}
-hi {n} बड़ी चुनौतियाँ
-bn {n}টি বড় চ্যালেঞ্জ
-ur {n} بڑے چیلنج
-zh {n} 个大挑战
-ja {n}のビッグチャレンジ
-ko 큰 도전 {n}개
-id {n} tantangan besar
-vi {n} thử thách lớn
-
-@ {n} au mieux
-en best: {n}
-es mejor: {n}
-pt melhor: {n}
-de bestens {n}
-it massimo {n}
-nl beste: {n}
-pl najlepiej {n}
-ru лучший: {n}
-uk найкраще: {n}
-tr en iyi: {n}
-ar الأفضل: {n}
-hi सबसे अच्छा: {n}
-bn সেরা: {n}
-ur بہترین: {n}
-zh 最佳 {n}
-ja 最高 {n}
-ko 최고 {n}
-id terbaik: {n}
-vi tốt nhất: {n}
-
-@ Les 3 réussis : pochette gagnée !
-en All 3 done: pack earned!
-es Los 3 superados: ¡sobre ganado!
-pt Os 3 concluídos: pacote ganho!
-de Alle 3 geschafft: Päckchen gewonnen!
-it Tutte e 3 riuscite: bustina vinta!
-nl Alle 3 gehaald: pakje gewonnen!
-pl Wszystkie 3 zaliczone: saszetka zdobyta!
-ru Все 3 выполнены: пакетик получен!
-uk Усі 3 виконано: пакетик отримано!
-tr 3'ü de tamam: paket kazanıldı!
-ar أنجزت الثلاثة: ربحت ظرفًا!
-hi तीनों पूरी: पैकेट मिल गया!
-bn ৩টিই সম্পূর্ণ: প্যাকেট পেলে!
-ur تینوں مکمل: پیکٹ مل گیا!
-zh 3 个全部完成：获得卡包！
-ja 3つ達成：パック獲得！
-ko 3개 모두 성공: 카드팩 획득!
-id Ketiganya selesai: paket didapat!
-vi Xong cả 3: nhận được gói thẻ!
-
-@ Les 3 réussis : une pochette en plus
-en All 3 done: one extra pack
-es Los 3 superados: un sobre extra
-pt Os 3 concluídos: um pacote extra
-de Alle 3 geschafft: ein Päckchen extra
-it Tutte e 3 riuscite: una bustina in più
-nl Alle 3 gehaald: een extra pakje
-pl Wszystkie 3 zaliczone: dodatkowa saszetka
-ru Все 3 выполнены: ещё один пакетик
-uk Усі 3 виконано: ще один пакетик
-tr 3'ü de tamam: bir paket daha
-ar أنجز الثلاثة: ظرف إضافي
-hi तीनों पूरी करें: एक पैकेट और
-bn ৩টিই সম্পূর্ণ: একটি বাড়তি প্যাকেট
-ur تینوں مکمل: ایک اضافی پیکٹ
-zh 3 个全部完成：额外一个卡包
-ja 3つ達成：パックがもうひとつ
-ko 3개 모두 성공: 카드팩 하나 더
-id Ketiganya selesai: satu paket tambahan
-vi Xong cả 3: thêm một gói thẻ
-
-@ Chaque lundi : une pochette pour tout le monde et 3 nouveaux défis, choisis selon ce que tu fais.
-en Every Monday: a pack for everyone and 3 new challenges, picked from what you do.
-es Cada lunes: un sobre para todos y 3 retos nuevos, elegidos según lo que haces.
-pt Toda segunda-feira: um pacote para todos e 3 novos desafios, escolhidos conforme o que você faz.
-de Jeden Montag: ein Päckchen für alle und 3 neue Aufgaben, passend zu dem, was du tust.
-it Ogni lunedì: una bustina per tutti e 3 nuove sfide, scelte in base a ciò che fai.
-nl Elke maandag: een pakje voor iedereen en 3 nieuwe uitdagingen, gekozen op basis van wat je doet.
-pl W każdy poniedziałek: saszetka dla każdego i 3 nowe wyzwania dobrane do tego, co robisz.
-ru Каждый понедельник: пакетик для всех и 3 новых задания, подобранных под тебя.
-uk Щопонеділка: пакетик для всіх і 3 нові завдання, підібрані під тебе.
-tr Her pazartesi: herkese bir paket ve yaptıklarına göre seçilen 3 yeni görev.
-ar كل يوم اثنين: ظرف للجميع و3 تحديات جديدة مختارة حسب ما تفعله.
-hi हर सोमवार: सबके लिए एक पैकेट और आपकी आदतों के हिसाब से 3 नई चुनौतियाँ।
-bn প্রতি সোমবার: সবার জন্য একটি প্যাকেট আর তুমি যা করো সেই অনুযায়ী ৩টি নতুন চ্যালেঞ্জ।
-ur ہر پیر: سب کے لیے ایک پیکٹ اور آپ کی سرگرمی کے مطابق 3 نئے چیلنج۔
-zh 每周一：人人都有一个卡包，外加根据你的习惯挑选的 3 个新挑战。
-ja 毎週月曜：全員にパックがひとつ、さらにあなたに合わせた新しいチャレンジが3つ。
-ko 매주 월요일: 모두에게 카드팩 하나, 그리고 내 활동에 맞춘 새 도전 3개.
-id Setiap Senin: satu paket untuk semua dan 3 tantangan baru, dipilih sesuai kegiatanmu.
-vi Mỗi thứ Hai: ai cũng có một gói thẻ và 3 thử thách mới, chọn theo những gì bạn làm.
-
-@ Chaque palier atteint donne une pochette. Les derniers donnent des pochettes rares ou Laboratoire.
-en Each tier reached gives a pack. The last ones give rare or Lab packs.
-es Cada nivel alcanzado da un sobre. Los últimos dan sobres raros o Laboratorio.
-pt Cada nível alcançado dá um pacote. Os últimos dão pacotes raros ou Laboratório.
-de Jede erreichte Stufe gibt ein Päckchen. Die letzten geben seltene oder Labor-Päckchen.
-it Ogni livello raggiunto dà una bustina. Gli ultimi danno bustine rare o Laboratorio.
-nl Elk bereikt niveau geeft een pakje. De laatste geven zeldzame of labpakjes.
-pl Każdy osiągnięty poziom daje saszetkę. Ostatnie dają saszetki rzadkie lub Laboratorium.
-ru Каждая ступень даёт пакетик. Последние дают редкие пакетики или «Лабораторию».
-uk Кожен щабель дає пакетик. Останні дають рідкісні пакетики або «Лабораторію».
-tr Ulaşılan her kademe bir paket verir. Sonuncular nadir ya da Laboratuvar paketi verir.
-ar كل مستوى تبلغه يمنحك ظرفًا. والأخيرة تمنح ظروفًا نادرة أو ظروف المختبر.
-hi हर पड़ाव पर एक पैकेट मिलता है। आख़िरी पड़ावों पर दुर्लभ या प्रयोगशाला पैकेट।
-bn প্রতিটি ধাপে একটি প্যাকেট। শেষ ধাপগুলোতে দুর্লভ বা গবেষণাগার প্যাকেট।
-ur ہر مرحلے پر ایک پیکٹ ملتا ہے۔ آخری مراحل پر نایاب یا لیبارٹری پیکٹ۔
-zh 每达到一个阶段就得一个卡包。最后几个阶段给稀有或实验室卡包。
-ja 段階に達するごとにパックがひとつ。最後のほうはレアパックやラボパック。
-ko 단계마다 카드팩 하나. 마지막 단계에선 희귀 또는 실험실 카드팩.
-id Setiap tingkat yang dicapai memberi satu paket. Tingkat terakhir memberi paket langka atau Laboratorium.
-vi Mỗi mốc đạt được cho một gói thẻ. Các mốc cuối cho gói hiếm hoặc Phòng thí nghiệm.
-
-@ jusqu’à dimanche
-en until Sunday
-es hasta el domingo
-pt até domingo
-de bis Sonntag
-it fino a domenica
-nl tot zondag
-pl do niedzieli
-ru до воскресенья
-uk до неділі
-tr pazara kadar
-ar حتى الأحد
-hi रविवार तक
-bn রবিবার পর্যন্ত
-ur اتوار تک
-zh 截至周日
-ja 日曜まで
-ko 일요일까지
-id sampai Minggu
-vi đến Chủ nhật
-
-@ Elle t’attend : ouvre-la avant lundi.
-en It’s waiting for you: open it before Monday.
-es Te espera: ábrelo antes del lunes.
-pt Está esperando por você: abra antes de segunda.
-de Es wartet auf dich: öffne es vor Montag.
-it Ti aspetta: aprila prima di lunedì.
-nl Het wacht op je: open het voor maandag.
-pl Czeka na ciebie: otwórz ją przed poniedziałkiem.
-ru Он ждёт тебя: открой до понедельника.
-uk Він чекає на тебе: відкрий до понеділка.
-tr Seni bekliyor: pazartesiden önce aç.
-ar إنه بانتظارك: افتحه قبل الاثنين.
-hi यह आपका इंतज़ार कर रहा है: सोमवार से पहले खोलें।
-bn এটি তোমার অপেক্ষায়: সোমবারের আগে খোলো।
-ur یہ آپ کا انتظار کر رہا ہے: پیر سے پہلے کھولیں۔
-zh 它在等你：周一前打开吧。
-ja あなたを待っています。月曜までに開けよう。
-ko 기다리고 있어요. 월요일 전에 열어 보세요.
-id Ia menunggumu: buka sebelum Senin.
-vi Nó đang chờ bạn: hãy mở trước thứ Hai.
-
-@ Ouverte. La prochaine arrive lundi.
-en Opened. The next one arrives Monday.
-es Abierto. El próximo llega el lunes.
-pt Aberto. O próximo chega na segunda.
-de Geöffnet. Das nächste kommt am Montag.
-it Aperta. La prossima arriva lunedì.
-nl Geopend. Het volgende komt maandag.
-pl Otwarta. Następna w poniedziałek.
-ru Открыт. Следующий придёт в понедельник.
-uk Відкрито. Наступний прийде в понеділок.
-tr Açıldı. Sonraki pazartesi geliyor.
-ar فُتح. التالي يصل يوم الاثنين.
-hi खुल गया। अगला सोमवार को आएगा।
-bn খোলা হয়েছে। পরেরটি সোমবার আসবে।
-ur کھل گیا۔ اگلا پیر کو آئے گا۔
-zh 已打开。下一个周一到。
-ja 開封済み。次は月曜に届きます。
-ko 열었어요. 다음 팩은 월요일에 와요.
-id Sudah dibuka. Berikutnya datang Senin.
-vi Đã mở. Gói tiếp theo đến vào thứ Hai.
-
-@ Prochaine pochette lundi
-en Next pack on Monday
-es Próximo sobre el lunes
-pt Próximo pacote na segunda
-de Nächstes Päckchen am Montag
-it Prossima bustina lunedì
-nl Volgend pakje maandag
-pl Następna saszetka w poniedziałek
-ru Следующий пакетик в понедельник
-uk Наступний пакетик у понеділок
-tr Sonraki paket pazartesi
-ar الظرف التالي يوم الاثنين
-hi अगला पैकेट सोमवार को
-bn পরের প্যাকেট সোমবার
-ur اگلا پیکٹ پیر کو
-zh 下个卡包周一到
-ja 次のパックは月曜
-ko 다음 카드팩은 월요일
-id Paket berikutnya hari Senin
-vi Gói tiếp theo vào thứ Hai
-
-@ Défis de la semaine · {f}/{n}
-en Weekly challenges · {f}/{n}
-es Retos de la semana · {f}/{n}
-pt Desafios da semana · {f}/{n}
-de Wochenaufgaben · {f}/{n}
-it Sfide della settimana · {f}/{n}
-nl Weekuitdagingen · {f}/{n}
-pl Wyzwania tygodnia · {f}/{n}
-ru Задания недели · {f}/{n}
-uk Завдання тижня · {f}/{n}
-tr Haftanın görevleri · {f}/{n}
-ar تحديات الأسبوع · {f}/{n}
-hi सप्ताह की चुनौतियाँ · {f}/{n}
-bn সপ্তাহের চ্যালেঞ্জ · {f}/{n}
-ur ہفتے کے چیلنج · {f}/{n}
-zh 本周挑战 · {f}/{n}
-ja 今週のチャレンジ · {f}/{n}
-ko 이번 주 도전 · {f}/{n}
-id Tantangan minggu ini · {f}/{n}
-vi Thử thách của tuần · {f}/{n}
-
-@ +1 pochette
-en +1 pack
-es +1 sobre
-pt +1 pacote
-de +1 Päckchen
-it +1 bustina
-nl +1 pakje
-pl +1 saszetka
-ru +1 пакетик
-uk +1 пакетик
-tr +1 paket
-ar +1 ظرف
-hi +1 पैकेट
-bn +১ প্যাকেট
-ur +1 پیکٹ
-zh +1 卡包
-ja パック +1
-ko 카드팩 +1
-id +1 paket
-vi +1 gói thẻ
-
-@ +{n} pochettes
-en +{n} packs
-es +{n} sobres
-pt +{n} pacotes
-de +{n} Päckchen
-it +{n} bustine
-nl +{n} pakjes
-pl +{n} saszetki
-ru +{n} пакетика
-uk +{n} пакетики
-tr +{n} paket
-ar +{n} ظروف
-hi +{n} पैकेट
-bn +{n} প্যাকেট
-ur +{n} پیکٹ
-zh +{n} 卡包
-ja パック +{n}
-ko 카드팩 +{n}
-id +{n} paket
-vi +{n} gói thẻ
-
-@ Défi de la semaine réussi
-en Weekly challenge done
-es Reto de la semana superado
-pt Desafio da semana concluído
-de Wochenaufgabe geschafft
-it Sfida della settimana riuscita
-nl Weekuitdaging gehaald
-pl Wyzwanie tygodnia zaliczone
-ru Задание недели выполнено
-uk Завдання тижня виконано
-tr Haftanın görevi tamam
-ar أنجزت تحدي الأسبوع
-hi सप्ताह की चुनौती पूरी
-bn সপ্তাহের চ্যালেঞ্জ সম্পূর্ণ
-ur ہفتے کا چیلنج مکمل
-zh 完成本周挑战
-ja 今週のチャレンジ達成
-ko 이번 주 도전 성공
-id Tantangan minggu ini selesai
-vi Hoàn thành thử thách của tuần
-
-@ {n} défis de la semaine réussis
-en {n} weekly challenges done
-es {n} retos de la semana superados
-pt {n} desafios da semana concluídos
-de {n} Wochenaufgaben geschafft
-it {n} sfide della settimana riuscite
-nl {n} weekuitdagingen gehaald
-pl Zaliczone wyzwania tygodnia: {n}
-ru Выполнено заданий недели: {n}
-uk Виконано завдань тижня: {n}
-tr Haftanın {n} görevi tamam
-ar أنجزت {n} من تحديات الأسبوع
-hi सप्ताह की {n} चुनौतियाँ पूरी
-bn সপ্তাহের {n}টি চ্যালেঞ্জ সম্পূর্ণ
-ur ہفتے کے {n} چیلنج مکمل
-zh 完成 {n} 个本周挑战
-ja 今週のチャレンジを{n}つ達成
-ko 이번 주 도전 {n}개 성공
-id {n} tantangan minggu ini selesai
-vi Hoàn thành {n} thử thách của tuần
-
-@ Nouveau palier
-en New tier
-es Nuevo nivel
-pt Novo nível
-de Neue Stufe
-it Nuovo livello
-nl Nieuw niveau
-pl Nowy poziom
-ru Новая ступень
-uk Новий щабель
-tr Yeni kademe
-ar مستوى جديد
-hi नया पड़ाव
-bn নতুন ধাপ
-ur نیا مرحلہ
-zh 新阶段
-ja 新しい段階
-ko 새 단계
-id Tingkat baru
-vi Mốc mới
-
-@ Pile dans le mille (99 points) : une pochette rare à gagner.
-en Bullseye (99 points): win a rare pack.
-es En el blanco (99 puntos): gana un sobre raro.
-pt Na mosca (99 pontos): ganhe um pacote raro.
-de Volltreffer (99 Punkte): ein seltenes Päckchen zu gewinnen.
-it Centro perfetto (99 punti): vinci una bustina rara.
-nl Roos geraakt (99 punten): win een zeldzaam pakje.
-pl W dziesiątkę (99 punktów): do zdobycia rzadka saszetka.
-ru В яблочко (99 очков): выиграй редкий пакетик.
-uk Точно в ціль (99 очок): виграй рідкісний пакетик.
-tr Tam on ikiden (99 puan): nadir bir paket kazan.
-ar في الصميم (99 نقطة): اربح ظرفًا نادرًا.
-hi एकदम निशाने पर (99 अंक): एक दुर्लभ पैकेट जीतें।
-bn একদম নিশানায় (৯৯ পয়েন্ট): একটি দুর্লভ প্যাকেট জেতো।
-ur عین نشانے پر (99 پوائنٹس): ایک نایاب پیکٹ جیتیں۔
-zh 正中靶心（99 分）：赢一个稀有卡包。
-ja ど真ん中（99点）でレアパックがもらえます。
-ko 정중앙(99점): 희귀 카드팩을 받아요.
-id Tepat sasaran (99 poin): menangkan paket langka.
-vi Trúng hồng tâm (99 điểm): nhận một gói thẻ hiếm.
-
-@ +{n} poussières d’étoile
-en +{n} stardust
-es +{n} de polvo de estrellas
-pt +{n} de poeira estelar
-de +{n} Sternenstaub
-it +{n} di polvere di stelle
-nl +{n} sterrenstof
-pl +{n} gwiezdnego pyłu
-ru +{n} звёздной пыли
-uk +{n} зоряного пилу
-tr +{n} yıldız tozu
-ar +{n} من غبار النجوم
-hi +{n} तारों की धूल
-bn +{n} তারার ধুলো
-ur +{n} ستاروں کی دھول
-zh +{n} 星尘
-ja 星くず +{n}
-ko 별가루 +{n}
-id +{n} debu bintang
-vi +{n} bụi sao
-
-@ {n} nouvelles pochettes !
-en {n} new packs!
-es ¡{n} sobres nuevos!
-pt {n} pacotes novos!
-de {n} neue Päckchen!
-it {n} nuove bustine!
-nl {n} nieuwe pakjes!
-pl Nowe saszetki: {n}!
-ru Новых пакетиков: {n}!
-uk Нових пакетиків: {n}!
-tr {n} yeni paket!
-ar {n} ظروف جديدة!
-hi {n} नए पैकेट!
-bn {n}টি নতুন প্যাকেট!
-ur {n} نئے پیکٹ!
-zh {n} 个新卡包！
-ja 新しいパックが{n}つ！
-ko 새 카드팩 {n}개!
-id {n} paket baru!
-vi {n} gói thẻ mới!
-
-@ Pochette Laboratoire !
-en Lab pack!
-es ¡Sobre Laboratorio!
-pt Pacote Laboratório!
-de Labor-Päckchen!
-it Bustina Laboratorio!
-nl Labpakje!
-pl Saszetka Laboratorium!
-ru Пакетик «Лаборатория»!
-uk Пакетик «Лабораторія»!
-tr Laboratuvar paketi!
-ar ظرف المختبر!
-hi प्रयोगशाला पैकेट!
-bn গবেষণাগার প্যাকেট!
-ur لیبارٹری پیکٹ!
-zh 实验室卡包！
-ja ラボパック！
-ko 실험실 카드팩!
-id Paket Laboratorium!
-vi Gói thẻ Phòng thí nghiệm!
-
-@ Pochette rare !
-en Rare pack!
-es ¡Sobre raro!
-pt Pacote raro!
-de Seltenes Päckchen!
-it Bustina rara!
-nl Zeldzaam pakje!
-pl Rzadka saszetka!
-ru Редкий пакетик!
-uk Рідкісний пакетик!
-tr Nadir paket!
-ar ظرف نادر!
-hi दुर्लभ पैकेट!
-bn দুর্লভ প্যাকেট!
-ur نایاب پیکٹ!
-zh 稀有卡包！
-ja レアパック！
-ko 희귀 카드팩!
-id Paket langka!
-vi Gói thẻ hiếm!
-
-@ Nouvelle pochette !
-en New pack!
-es ¡Sobre nuevo!
-pt Pacote novo!
-de Neues Päckchen!
-it Nuova bustina!
-nl Nieuw pakje!
-pl Nowa saszetka!
-ru Новый пакетик!
-uk Новий пакетик!
-tr Yeni paket!
-ar ظرف جديد!
-hi नया पैकेट!
-bn নতুন প্যাকেট!
-ur نیا پیکٹ!
-zh 新卡包！
-ja 新しいパック！
-ko 새 카드팩!
-id Paket baru!
-vi Gói thẻ mới!
 
 @ 1 pochette à ouvrir
 en 1 pack to open
 es 1 sobre por abrir
 pt 1 pacote para abrir
-de 1 Päckchen zu öffnen
+de 1 Päckchen zum Öffnen
 it 1 bustina da aprire
 nl 1 pakje om te openen
 pl 1 paczka do otwarcia
-ru 1 набор ждёт
-uk 1 набір чекає
+ru 1 набор ждёт тебя
+uk 1 набір чекає на тебе
 tr Açılacak 1 paket
-ar حزمة واحدة للفتح
-hi खोलने को 1 पैक
-bn খোলার জন্য ১টি প্যাক
-ur کھولنے کو 1 پیک
+ar حزمة واحدة جاهزة للفتح
+hi 1 पैक खोलना बाकी है
+bn 1টি প্যাক খোলা বাকি
+ur 1 پیک کھولنا باقی ہے
 zh 1 个卡包待打开
 ja 開けるパックが1つ
 ko 열 카드팩 1개
@@ -2088,258 +639,48 @@ id 1 paket untuk dibuka
 vi 1 gói thẻ chờ mở
 
 @ {n} pochettes à ouvrir
-en {n} packs to open
-es {n} sobres por abrir
-pt {n} pacotes para abrir
-de {n} Päckchen zu öffnen
-it {n} bustine da aprire
-nl {n} pakjes om te openen
-pl Paczki do otwarcia: {n}
-ru Наборов ждёт: {n}
-uk Наборів чекає: {n}
+en {n} pack to open || {n} packs to open
+es {n} sobre por abrir || {n} sobres por abrir
+pt {n} pacote para abrir || {n} pacotes para abrir
+de {n} Päckchen zum Öffnen
+it {n} bustina da aprire || {n} bustine da aprire
+nl {n} pakje om te openen || {n} pakjes om te openen
+pl {n} paczka do otwarcia || {n} paczki do otwarcia || {n} paczek do otwarcia
+ru {n} набор ждёт тебя || {n} набора ждут тебя || {n} наборов ждут тебя
+uk {n} набір чекає на тебе || {n} набори чекають на тебе || {n} наборів чекають на тебе
 tr Açılacak {n} paket
-ar الحزم للفتح: {n}
-hi खोलने को {n} पैक
-bn খোলার জন্য {n}টি প্যাক
-ur کھولنے کو {n} پیک
+ar حزمة واحدة جاهزة للفتح || حزمتان جاهزتان للفتح || {n} حزم جاهزة للفتح || {n} حزمة جاهزة للفتح
+hi {n} पैक खोलने बाकी हैं
+bn {n}টি প্যাক খোলা বাকি
+ur {n} پیک کھولنے باقی ہیں
 zh {n} 个卡包待打开
 ja 開けるパックが{n}つ
 ko 열 카드팩 {n}개
 id {n} paket untuk dibuka
 vi {n} gói thẻ chờ mở
 
-@ à ouvrir dans l’appli
-en open them in the app
-es ábrelos en la app
-pt abra no app
-de in der App öffnen
-it da aprire nell’app
-nl open ze in de app
-pl otwórz w aplikacji
-ru открой в приложении
-uk відкрий у застосунку
-tr uygulamada aç
-ar افتحها في التطبيق
-hi ऐप में खोलें
-bn অ্যাপে খোলো
-ur ایپ میں کھولیں
-zh 在应用中打开
-ja アプリで開けよう
-ko 앱에서 열어 보세요
-id buka di aplikasi
-vi mở trong ứng dụng
-
-@ encore {n} poussières
-en {n} stardust to go
-es faltan {n} de polvo
-pt faltam {n} de poeira
-de noch {n} Sternenstaub
-it ancora {n} di polvere
-nl nog {n} sterrenstof
-pl jeszcze {n} pyłu
-ru ещё {n} пыли
-uk ще {n} пилу
-tr {n} toz daha
-ar باقٍ {n} من الغبار
-hi {n} धूल और
-bn আরও {n} ধুলো
-ur مزید {n} دھول
-zh 还差 {n} 星尘
-ja あと星くず{n}
-ko 별가루 {n} 더
-id kurang {n} debu
-vi còn {n} bụi sao
-
 # Écran du tableau
-
-@ Poussière d’étoile
-en Stardust
-es Polvo de estrellas
-pt Poeira estelar
-de Sternenstaub
-it Polvere di stelle
-nl Sterrenstof
-pl Gwiezdny pył
-ru Звёздная пыль
-uk Зоряний пил
-tr Yıldız tozu
-ar غبار النجوم
-hi तारों की धूल
-bn তারার ধুলো
-ur ستاروں کی دھول
-zh 星尘
-ja 星くず
-ko 별가루
-id Debu bintang
-vi Bụi sao
-
-@ Les défis peuvent t’en faire gagner avant.
-en Challenges can earn you one sooner.
-es Los retos pueden darte uno antes.
-pt Os desafios podem te dar um antes.
-de Aufgaben können dir früher eins bringen.
-it Le sfide possono fartene vincere una prima.
-nl Uitdagingen kunnen je er eerder een opleveren.
-pl Wyzwania mogą dać ci ją wcześniej.
-ru Задания могут принести его раньше.
-uk Завдання можуть принести його раніше.
-tr Görevler sana daha önce paket kazandırabilir.
-ar قد تمنحك التحديات ظرفًا قبل ذلك.
-hi चुनौतियों से यह पहले भी मिल सकता है।
-bn চ্যালেঞ্জ করে আগেই পেতে পারো।
-ur چیلنج سے یہ پہلے بھی مل سکتا ہے۔
-zh 完成挑战可以更早拿到。
-ja チャレンジで早くもらえることも。
-ko 도전으로 더 일찍 받을 수 있어요.
-id Tantangan bisa memberimu lebih cepat.
-vi Thử thách có thể giúp bạn nhận sớm hơn.
 
 @ Zoome pour voir les noms · touche une case
 en Zoom in to see names · tap a square
 es Haz zoom para ver los nombres · toca una casilla
-pt Amplie para ver os nomes · toque numa casa
-de Zoome für die Namen · tippe auf ein Feld
+pt Amplie para ver os nomes · toque em uma casa
+de Zoome für die Namen · Tippe auf ein Feld
 it Ingrandisci per vedere i nomi · tocca una casella
-nl Zoom in voor de namen · tik op een vakje
+nl Zoom in voor de namen · Tik op een vakje
 pl Przybliż, by zobaczyć nazwy · dotknij pola
 ru Приблизь, чтобы увидеть названия · нажми на клетку
 uk Наблизь, щоб побачити назви · торкнися клітинки
 tr İsimler için yakınlaştır · bir kareye dokun
 ar كبّر لرؤية الأسماء · المس خانة
 hi नाम देखने के लिए ज़ूम करें · किसी खाने को छुएँ
-bn নাম দেখতে জুম করো · একটি ঘর ছোঁও
+bn নাম দেখতে জুম করুন · একটি ঘর ছুঁয়ে দেখুন
 ur نام دیکھنے کے لیے زوم کریں · کسی خانے کو چھوئیں
 zh 放大可看名称 · 点一个格子
-ja 拡大で名前を表示 · マスをタップ
+ja 拡大すると名前が見えます · マスをタップ
 ko 확대하면 이름이 보여요 · 칸을 누르세요
 id Perbesar untuk melihat nama · ketuk kotak
 vi Phóng to để xem tên · chạm vào một ô
-
-@ Par rareté
-en By rarity
-es Por rareza
-pt Por raridade
-de Nach Seltenheit
-it Per rarità
-nl Per zeldzaamheid
-pl Według rzadkości
-ru По редкости
-uk За рідкістю
-tr Nadirliğe göre
-ar حسب الندرة
-hi दुर्लभता के अनुसार
-bn দুর্লভতা অনুযায়ী
-ur نایابی کے لحاظ سے
-zh 按稀有度
-ja レア度別
-ko 희귀도별
-id Menurut kelangkaan
-vi Theo độ hiếm
-
-@ Chaque lundi, une pochette t’attend. Les défis t’en font gagner d’autres.
-en Every Monday, a pack is waiting for you. Challenges earn you more.
-es Cada lunes te espera un sobre. Los retos te dan más.
-pt Toda segunda, um pacote espera por você. Os desafios dão mais.
-de Jeden Montag wartet ein Päckchen auf dich. Aufgaben bringen dir weitere.
-it Ogni lunedì ti aspetta una bustina. Le sfide te ne fanno vincere altre.
-nl Elke maandag wacht er een pakje op je. Uitdagingen leveren er meer op.
-pl W każdy poniedziałek czeka na ciebie saszetka. Wyzwania dają kolejne.
-ru Каждый понедельник тебя ждёт пакетик. Задания приносят ещё.
-uk Щопонеділка на тебе чекає пакетик. Завдання приносять ще.
-tr Her pazartesi seni bir paket bekler. Görevler daha fazlasını kazandırır.
-ar كل اثنين ينتظرك ظرف. والتحديات تمنحك المزيد.
-hi हर सोमवार एक पैकेट आपका इंतज़ार करता है। चुनौतियों से और मिलते हैं।
-bn প্রতি সোমবার একটি প্যাকেট তোমার অপেক্ষায়। চ্যালেঞ্জে আরও পাবে।
-ur ہر پیر ایک پیکٹ آپ کا منتظر ہوتا ہے۔ چیلنج سے مزید ملتے ہیں۔
-zh 每周一都有一个卡包等你。完成挑战还能拿更多。
-ja 毎週月曜、パックが届きます。チャレンジでさらにもらえます。
-ko 매주 월요일 카드팩이 기다려요. 도전으로 더 받을 수 있어요.
-id Setiap Senin, satu paket menunggumu. Tantangan memberi lebih banyak.
-vi Mỗi thứ Hai có một gói thẻ chờ bạn. Thử thách giúp bạn nhận thêm.
-
-@ Une pochette = 3 cartes. Les éléments qui te manquent sortent plus souvent.
-en One pack = 3 cards. Elements you’re missing come up more often.
-es Un sobre = 3 cartas. Los elementos que te faltan salen más a menudo.
-pt Um pacote = 3 cartas. Os elementos que faltam saem com mais frequência.
-de Ein Päckchen = 3 Karten. Fehlende Elemente kommen öfter.
-it Una bustina = 3 carte. Gli elementi che ti mancano escono più spesso.
-nl Eén pakje = 3 kaarten. Elementen die je mist komen vaker voor.
-pl Saszetka = 3 karty. Brakujące pierwiastki wypadają częściej.
-ru Пакетик = 3 карты. Недостающие элементы выпадают чаще.
-uk Пакетик = 3 картки. Відсутні елементи випадають частіше.
-tr Bir paket = 3 kart. Eksik elementlerin daha sık çıkar.
-ar الظرف = 3 بطاقات. العناصر التي تنقصك تظهر أكثر.
-hi एक पैकेट = 3 कार्ड। जो तत्व नहीं हैं, वे ज़्यादा बार निकलते हैं।
-bn একটি প্যাকেট = ৩টি কার্ড। না-থাকা মৌলগুলো বেশি আসে।
-ur ایک پیکٹ = 3 کارڈ۔ جو عناصر نہیں ہیں وہ زیادہ نکلتے ہیں۔
-zh 一个卡包 = 3 张卡。你缺少的元素更容易抽到。
-ja パック1つ＝カード3枚。持っていない元素ほど出やすい。
-ko 카드팩 1개 = 카드 3장. 없는 원소가 더 자주 나와요.
-id Satu paket = 3 kartu. Unsur yang belum kamu punya lebih sering keluar.
-vi Một gói = 3 thẻ. Nguyên tố bạn còn thiếu ra thường hơn.
-
-@ Les doubles deviennent de la poussière d’étoile pour fabriquer un élément qui manque.
-en Duplicates turn into stardust to make a missing element.
-es Las repetidas se convierten en polvo de estrellas para fabricar un elemento que falta.
-pt As repetidas viram poeira estelar para fabricar um elemento que falta.
-de Doppelte werden zu Sternenstaub, um ein fehlendes Element herzustellen.
-it I doppioni diventano polvere di stelle per fabbricare un elemento mancante.
-nl Dubbele worden sterrenstof om een ontbrekend element te maken.
-pl Duble zamieniają się w gwiezdny pył, z którego zrobisz brakujący pierwiastek.
-ru Дубли превращаются в звёздную пыль, чтобы создать недостающий элемент.
-uk Дублі стають зоряним пилом, щоб створити відсутній елемент.
-tr Tekrarlar yıldız tozuna dönüşür; onunla eksik bir elementi üretirsin.
-ar تتحول المكررات إلى غبار النجوم لصنع عنصر ناقص.
-hi दोहरे कार्ड तारों की धूल बनते हैं, जिससे कमी वाला तत्व बना सकते हैं।
-bn ডুপ্লিকেট কার্ড তারার ধুলো হয়, তা দিয়ে না-থাকা মৌল বানাও।
-ur دہرے کارڈ ستاروں کی دھول بنتے ہیں، جس سے کم عنصر بنا سکتے ہیں۔
-zh 重复的卡会变成星尘，用来制造缺少的元素。
-ja ダブりは星くずになり、足りない元素を作れます。
-ko 중복 카드는 별가루가 되어 없는 원소를 만들 수 있어요.
-id Kartu dobel menjadi debu bintang untuk membuat unsur yang kurang.
-vi Thẻ trùng thành bụi sao để tạo nguyên tố còn thiếu.
-
-@ Les raretés : la vraie abondance sur Terre
-en Rarities: how abundant they really are on Earth
-es Las rarezas: la abundancia real en la Tierra
-pt As raridades: a abundância real na Terra
-de Seltenheiten: wie häufig sie auf der Erde wirklich sind
-it Le rarità: la vera abbondanza sulla Terra
-nl Zeldzaamheid: hoe vaak ze echt op aarde voorkomen
-pl Rzadkości: prawdziwa obfitość na Ziemi
-ru Редкость: сколько их на самом деле на Земле
-uk Рідкісність: скільки їх насправді на Землі
-tr Nadirlikler: Dünya'daki gerçek bolluk
-ar الندرة: الوفرة الحقيقية على الأرض
-hi दुर्लभता: पृथ्वी पर असली मात्रा
-bn দুর্লভতা: পৃথিবীতে আসল প্রাচুর্য
-ur نایابی: زمین پر اصل مقدار
-zh 稀有度：在地球上的真实丰度
-ja レア度：地球上での本当の量
-ko 희귀도: 지구에 실제로 얼마나 있을까
-id Kelangkaan: kelimpahan nyata di Bumi
-vi Độ hiếm: mức dồi dào thật trên Trái Đất
-
-@ {n} éléments
-en {n} elements
-es {n} elementos
-pt {n} elementos
-de {n} Elemente
-it {n} elementi
-nl {n} elementen
-pl pierwiastki: {n}
-ru элементов: {n}
-uk елементів: {n}
-tr {n} element
-ar {n} عنصرًا
-hi {n} तत्व
-bn {n}টি মৌল
-ur {n} عناصر
-zh {n} 个元素
-ja {n}個の元素
-ko 원소 {n}개
-id {n} unsur
-vi {n} nguyên tố
 
 @ pas encore
 en not yet
@@ -2362,29 +703,8 @@ ko 아직
 id belum
 vi chưa có
 
-@ Possédé × {n}
-en Owned × {n}
-es Tienes × {n}
-pt Possui × {n}
-de Besitz × {n}
-it Posseduto × {n}
-nl In bezit × {n}
-pl Masz × {n}
-ru Есть × {n}
-uk Є × {n}
-tr Sahip × {n}
-ar لديك × {n}
-hi आपके पास × {n}
-bn আছে × {n}
-ur آپ کے پاس × {n}
-zh 拥有 × {n}
-ja 所持 × {n}
-ko 보유 × {n}
-id Dimiliki × {n}
-vi Đang có × {n}
-
 @ Dans 1 tonne de roche
-en In 1 tonne of rock
+en In 1 metric ton of rock
 es En 1 tonelada de roca
 pt Em 1 tonelada de rocha
 de In 1 Tonne Gestein
@@ -2396,9 +716,9 @@ uk В 1 тонні породи
 tr 1 ton kayada
 ar في طن واحد من الصخر
 hi 1 टन चट्टान में
-bn ১ টন শিলায়
+bn 1 টন শিলায়
 ur 1 ٹن چٹان میں
-zh 每吨岩石中
+zh 在 1 吨岩石中
 ja 岩石1トンあたり
 ko 암석 1톤 속
 id Dalam 1 ton batuan
@@ -2411,12 +731,12 @@ pt Descoberto
 de Entdeckt
 it Scoperto
 nl Ontdekt
-pl Odkryty
-ru Открыт
-uk Відкрито
+pl Odkrycie
+ru Открытие
+uk Відкриття
 tr Keşif
-ar اكتُشف
-hi खोजा गया
+ar الاكتشاف
+hi खोज
 bn আবিষ্কার
 ur دریافت
 zh 发现于
@@ -2446,27 +766,6 @@ ko 어디에 쓰일까
 id Kegunaannya
 vi Dùng để làm gì
 
-@ Pourquoi si commun ?
-en Why so common?
-es ¿Por qué tan común?
-pt Por que tão comum?
-de Warum so häufig?
-it Perché così comune?
-nl Waarom zo algemeen?
-pl Dlaczego taki pospolity?
-ru Почему так часто встречается?
-uk Чому такий поширений?
-tr Neden bu kadar yaygın?
-ar لماذا هو شائع إلى هذا الحد؟
-hi इतना आम क्यों?
-bn এত সাধারণ কেন?
-ur اتنا عام کیوں؟
-zh 为什么这么常见？
-ja なぜこんなに多い？
-ko 왜 이렇게 흔할까?
-id Mengapa begitu umum?
-vi Vì sao phổ biến vậy?
-
 @ Pourquoi si rare ?
 en Why so rare?
 es ¿Por qué tan raro?
@@ -2475,12 +774,12 @@ de Warum so selten?
 it Perché così raro?
 nl Waarom zo zeldzaam?
 pl Dlaczego taki rzadki?
-ru Почему так редко?
+ru Почему такой редкий?
 uk Чому такий рідкісний?
 tr Neden bu kadar nadir?
 ar لماذا هو نادر إلى هذا الحد؟
 hi इतना दुर्लभ क्यों?
-bn এত দুর্লভ কেন?
+bn এত বিরল কেন?
 ur اتنا نایاب کیوں؟
 zh 为什么这么稀有？
 ja なぜこんなにレア？
@@ -2488,519 +787,36 @@ ko 왜 이렇게 희귀할까?
 id Mengapa begitu langka?
 vi Vì sao hiếm vậy?
 
-@ Dans ta collection depuis le {date}
-en In your collection since {date}
-es En tu colección desde el {date}
-pt Na sua coleção desde {date}
-de In deiner Sammlung seit {date}
-it Nella tua collezione dal {date}
-nl In je verzameling sinds {date}
-pl W twojej kolekcji od {date}
-ru В твоей коллекции с {date}
-uk У твоїй колекції з {date}
-tr {date} tarihinden beri koleksiyonunda
-ar في مجموعتك منذ {date}
-hi {date} से आपके संग्रह में
-bn {date} থেকে তোমার সংগ্রহে
-ur {date} سے آپ کے مجموعے میں
-zh 自 {date} 起在你的收藏中
-ja {date}からコレクションに
-ko {date}부터 내 컬렉션에
-id Di koleksimu sejak {date}
-vi Trong bộ sưu tập từ {date}
-
-@ Pas encore dans ta collection. Tu peux l’avoir dans une pochette, ou le fabriquer avec ta poussière d’étoile.
-en Not in your collection yet. You can get it from a pack, or make it with your stardust.
-es Aún no está en tu colección. Puede salirte en un sobre, o puedes fabricarlo con tu polvo de estrellas.
-pt Ainda não está na sua coleção. Pode vir num pacote, ou você pode fabricá-lo com sua poeira estelar.
-de Noch nicht in deiner Sammlung. Du kannst es in einem Päckchen finden oder mit Sternenstaub herstellen.
-it Non ancora nella tua collezione. Puoi trovarlo in una bustina o fabbricarlo con la tua polvere di stelle.
-nl Nog niet in je verzameling. Je kunt het in een pakje krijgen of maken met je sterrenstof.
-pl Jeszcze nie ma go w twojej kolekcji. Może wypaść z saszetki albo zrobisz go z gwiezdnego pyłu.
-ru Его пока нет в твоей коллекции. Он может выпасть из пакетика, или создай его из звёздной пыли.
-uk Його ще немає в колекції. Він може випасти з пакетика, або створи його із зоряного пилу.
-tr Henüz koleksiyonunda yok. Bir paketten çıkabilir ya da yıldız tozunla üretebilirsin.
-ar ليس في مجموعتك بعد. قد يظهر في ظرف، أو يمكنك صنعه بغبار النجوم.
-hi अभी आपके संग्रह में नहीं है। यह किसी पैकेट में मिल सकता है, या तारों की धूल से बना सकते हैं।
-bn এখনো তোমার সংগ্রহে নেই। প্যাকেটে পেতে পারো, বা তারার ধুলো দিয়ে বানাতে পারো।
-ur ابھی آپ کے مجموعے میں نہیں۔ یہ کسی پیکٹ میں مل سکتا ہے، یا ستاروں کی دھول سے بنا سکتے ہیں۔
-zh 还不在你的收藏里。可以从卡包中抽到，也可以用星尘制造。
-ja まだコレクションにありません。パックで出るか、星くずで作れます。
-ko 아직 컬렉션에 없어요. 카드팩에서 나오거나 별가루로 만들 수 있어요.
-id Belum ada di koleksimu. Bisa didapat dari paket, atau dibuat dengan debu bintang.
-vi Chưa có trong bộ sưu tập. Bạn có thể nhận từ gói thẻ hoặc tạo bằng bụi sao.
-
-@ Ta poussière
-en Your stardust
-es Tu polvo
-pt Sua poeira
-de Dein Sternenstaub
-it La tua polvere
-nl Jouw sterrenstof
-pl Twój pył
-ru Твоя пыль
-uk Твій пил
-tr Tozun
-ar غبارك
-hi आपकी धूल
-bn তোমার ধুলো
-ur آپ کی دھول
-zh 你的星尘
-ja あなたの星くず
-ko 내 별가루
-id Debumu
-vi Bụi sao của bạn
-
-@ Fabriquer · {n} poussières
-en Make · {n} stardust
-es Fabricar · {n} de polvo
-pt Fabricar · {n} de poeira
-de Herstellen · {n} Sternenstaub
-it Fabbrica · {n} di polvere
-nl Maken · {n} sterrenstof
-pl Zrób · {n} pyłu
-ru Создать · {n} пыли
-uk Створити · {n} пилу
-tr Üret · {n} toz
-ar اصنع · {n} من الغبار
-hi बनाएँ · {n} धूल
-bn বানাও · {n} ধুলো
-ur بنائیں · {n} دھول
-zh 制造 · {n} 星尘
-ja 作る · 星くず{n}
-ko 만들기 · 별가루 {n}
-id Buat · {n} debu
-vi Tạo · {n} bụi sao
-
-@ Encore {n} poussières pour le fabriquer
-en {n} more stardust to make it
-es Faltan {n} de polvo para fabricarlo
-pt Faltam {n} de poeira para fabricá-lo
-de Noch {n} Sternenstaub, um es herzustellen
-it Ancora {n} di polvere per fabbricarlo
-nl Nog {n} sterrenstof om het te maken
-pl Jeszcze {n} pyłu, by go zrobić
-ru Ещё {n} пыли, чтобы его создать
-uk Ще {n} пилу, щоб його створити
-tr Üretmek için {n} toz daha
-ar باقٍ {n} من الغبار لصنعه
-hi बनाने के लिए {n} धूल और
-bn বানাতে আরও {n} ধুলো লাগবে
-ur بنانے کے لیے مزید {n} دھول
-zh 还差 {n} 星尘就能制造
-ja 作るにはあと星くず{n}
-ko 만들려면 별가루 {n} 더 필요해요
-id Kurang {n} debu untuk membuatnya
-vi Còn {n} bụi sao nữa để tạo
-
-@ Les éléments artificiels sortent surtout des pochettes Laboratoire, gagnées aux derniers paliers des grands défis.
-en Artificial elements mostly come from Lab packs, earned at the last tiers of the big challenges.
-es Los elementos artificiales salen sobre todo de los sobres Laboratorio, que se ganan en los últimos niveles de los grandes retos.
-pt Os elementos artificiais saem sobretudo dos pacotes Laboratório, ganhos nos últimos níveis dos grandes desafios.
-de Künstliche Elemente kommen vor allem aus Labor-Päckchen, die es auf den letzten Stufen der großen Aufgaben gibt.
-it Gli elementi artificiali escono soprattutto dalle bustine Laboratorio, vinte agli ultimi livelli delle grandi sfide.
-nl Kunstmatige elementen komen vooral uit labpakjes, te winnen op de laatste niveaus van de grote uitdagingen.
-pl Sztuczne pierwiastki wypadają głównie z saszetek Laboratorium, zdobywanych na ostatnich poziomach wielkich wyzwań.
-ru Искусственные элементы выпадают в основном из пакетиков «Лаборатория», которые дают на последних ступенях больших заданий.
-uk Штучні елементи випадають переважно з пакетиків «Лабораторія», які дають на останніх щаблях великих завдань.
-tr Yapay elementler çoğunlukla büyük görevlerin son kademelerinde kazanılan Laboratuvar paketlerinden çıkar.
-ar تأتي العناصر الاصطناعية غالبًا من ظروف المختبر التي تُربح في آخر مستويات التحديات الكبرى.
-hi कृत्रिम तत्व ज़्यादातर प्रयोगशाला पैकेट से मिलते हैं, जो बड़ी चुनौतियों के आख़िरी पड़ावों पर मिलते हैं।
-bn কৃত্রিম মৌল বেশিরভাগ আসে গবেষণাগার প্যাকেট থেকে, যা বড় চ্যালেঞ্জের শেষ ধাপে পাওয়া যায়।
-ur مصنوعی عناصر زیادہ تر لیبارٹری پیکٹ سے ملتے ہیں، جو بڑے چیلنجوں کے آخری مراحل پر ملتے ہیں۔
-zh 人造元素主要来自实验室卡包，在大挑战的最后几个阶段获得。
-ja 人工元素は主にラボパックから出ます。ラボパックはビッグチャレンジの最後の段階でもらえます。
-ko 인공 원소는 주로 실험실 카드팩에서 나와요. 큰 도전의 마지막 단계에서 받을 수 있어요.
-id Unsur buatan kebanyakan keluar dari paket Laboratorium, yang didapat di tingkat terakhir tantangan besar.
-vi Nguyên tố nhân tạo chủ yếu đến từ gói Phòng thí nghiệm, nhận ở các mốc cuối của thử thách lớn.
-
-@ Trait sous les cases vides : leur rareté
-en Line under empty squares: their rarity
-es Raya bajo las casillas vacías: su rareza
-pt Traço sob as casas vazias: a raridade delas
-de Strich unter leeren Feldern: ihre Seltenheit
-it Linea sotto le caselle vuote: la loro rarità
-nl Streep onder lege vakjes: hun zeldzaamheid
-pl Kreska pod pustymi polami: ich rzadkość
-ru Черта под пустыми клетками: их редкость
-uk Риска під порожніми клітинками: їхня рідкісність
-tr Boş karelerin altındaki çizgi: nadirlikleri
-ar الخط تحت الخانات الفارغة: ندرتها
-hi खाली खानों के नीचे की रेखा: उनकी दुर्लभता
-bn খালি ঘরের নিচের দাগ: তাদের দুর্লভতা
-ur خالی خانوں کے نیچے لکیر: ان کی نایابی
-zh 空格下方的线条：表示稀有度
-ja 空きマスの下の線：レア度
-ko 빈칸 아래 선: 희귀도
-id Garis di bawah kotak kosong: kelangkaannya
-vi Vạch dưới ô trống: độ hiếm của chúng
-
 # Version 4 (20/12 soir) : progression linéaire, 3 grands défis de plus
-
-@ Une pochette = 3 cartes, parfois avec un nouvel élément. Au plus tard toutes les {n} pochettes, il y en a un.
-en One pack = 3 cards, sometimes with a new element. There is one at least every {n} packs.
-es Un sobre = 3 cartas, a veces con un elemento nuevo. Como mucho cada {n} sobres, hay uno.
-pt Um pacote = 3 cartas, às vezes com um elemento novo. No máximo a cada {n} pacotes, vem um.
-de Ein Päckchen = 3 Karten, manchmal mit einem neuen Element. Spätestens alle {n} Päckchen ist eins dabei.
-it Una bustina = 3 carte, a volte con un nuovo elemento. Al massimo ogni {n} bustine, ce n’è uno.
-nl Eén pakje = 3 kaarten, soms met een nieuw element. Uiterlijk om de {n} pakjes zit er een in.
-pl Saszetka = 3 karty, czasem z nowym pierwiastkiem. Najpóźniej co {n} saszetek trafia się jeden.
-ru Пакетик = 3 карты, иногда с новым элементом. Не реже чем раз в {n} пакетиков он точно будет.
-uk Пакетик = 3 картки, іноді з новим елементом. Щонайменше раз на {n} пакетиків він точно буде.
-tr Bir paket = 3 kart, bazen yeni bir elementle. En geç her {n} pakette bir tane çıkar.
-ar الظرف = 3 بطاقات، وأحيانًا فيه عنصر جديد. يأتي واحد على الأقل كل {n} ظروف.
-hi एक पैकेट = 3 कार्ड, कभी-कभी एक नए तत्व के साथ। हर {n} पैकेट में कम से कम एक ज़रूर मिलता है।
-bn একটি প্যাকেট = ৩টি কার্ড, কখনো একটি নতুন মৌলসহ। অন্তত প্রতি {n}টি প্যাকেটে একটি আসবেই।
-ur ایک پیکٹ = 3 کارڈ، کبھی ایک نئے عنصر کے ساتھ۔ زیادہ سے زیادہ ہر {n} پیکٹ میں ایک ضرور ملتا ہے۔
-zh 一个卡包 = 3 张卡，有时含一个新元素。最多每 {n} 个卡包必出一个。
-ja パック1つ＝カード3枚、ときどき新しい元素入り。遅くとも{n}パックに1回は必ず出ます。
-ko 카드팩 1개 = 카드 3장, 가끔 새 원소가 들어 있어요. 늦어도 {n}팩마다 하나는 꼭 나와요.
-id Satu paket = 3 kartu, kadang berisi unsur baru. Paling lambat setiap {n} paket, pasti ada satu.
-vi Một gói = 3 thẻ, đôi khi có nguyên tố mới. Chậm nhất cứ {n} gói sẽ có một.
-
-@ Une chance sur deux d’un nouvel élément très rare ou fugace.
-en A one-in-two chance of a new very rare or fleeting element.
-es Una posibilidad entre dos de un elemento nuevo muy raro o fugaz.
-pt Uma chance em duas de um elemento novo muito raro ou fugaz.
-de Zu 50 % ein neues sehr rares oder flüchtiges Element.
-it Una probabilità su due di un nuovo elemento molto raro o fugace.
-nl Een kans van één op twee op een nieuw zeer zeldzaam of vluchtig element.
-pl Szansa jeden na dwa na nowy bardzo rzadki lub ulotny pierwiastek.
-ru Один шанс из двух получить новый очень редкий или мимолётный элемент.
-uk Один шанс із двох отримати новий дуже рідкісний або швидкоплинний елемент.
-tr İkide bir ihtimalle yeni, çok nadir ya da geçici bir element.
-ar فرصة من اثنتين لعنصر جديد نادر جدًا أو زائل.
-hi दो में से एक मौका: नया बहुत दुर्लभ या क्षणभंगुर तत्व।
-bn দুইয়ে একবার সুযোগ: নতুন খুব দুর্লভ বা ক্ষণস্থায়ী মৌল।
-ur دو میں سے ایک موقع: نیا بہت نایاب یا عارضی عنصر۔
-zh 有一半机会获得一个新的极稀有或转瞬即逝的元素。
-ja 2回に1回、新しい超レアかはかない元素が出ます。
-ko 두 번에 한 번, 새 매우 희귀 또는 덧없는 원소가 나와요.
-id Peluang satu banding dua untuk unsur baru sangat langka atau sekejap.
-vi Một nửa cơ hội nhận nguyên tố mới rất hiếm hoặc thoáng qua.
-
-@ Dedans : 3 nouveaux éléments pour commencer.
-en Inside: 3 new elements to get you started.
-es Dentro: 3 elementos nuevos para empezar.
-pt Dentro: 3 elementos novos para começar.
-de Darin: 3 neue Elemente für den Anfang.
-it Dentro: 3 nuovi elementi per iniziare.
-nl Erin: 3 nieuwe elementen om te beginnen.
-pl W środku: 3 nowe pierwiastki na start.
-ru Внутри: 3 новых элемента для начала.
-uk Усередині: 3 нові елементи для початку.
-tr İçinde: başlangıç için 3 yeni element.
-ar في الداخل: 3 عناصر جديدة للبداية.
-hi अंदर: शुरुआत के लिए 3 नए तत्व।
-bn ভেতরে: শুরু করতে ৩টি নতুন মৌল।
-ur اندر: شروعات کے لیے 3 نئے عناصر۔
-zh 里面有：3 个新元素，助你开局。
-ja 中身：最初の3つの新しい元素。
-ko 안에는: 시작을 위한 새 원소 3개.
-id Isinya: 3 unsur baru untuk memulai.
-vi Bên trong: 3 nguyên tố mới để bắt đầu.
-
-@ Un nouvel élément est garanti dans celle-ci !
-en A new element is guaranteed in this one!
-es ¡Este trae un elemento nuevo seguro!
-pt Este traz um elemento novo garantido!
-de In diesem ist ein neues Element garantiert!
-it In questa c’è sicuramente un nuovo elemento!
-nl In dit pakje zit gegarandeerd een nieuw element!
-pl W tej na pewno jest nowy pierwiastek!
-ru В этом пакетике точно есть новый элемент!
-uk У цьому пакетику точно є новий елемент!
-tr Bu pakette yeni bir element garanti!
-ar هذا الظرف فيه عنصر جديد مضمون!
-hi इसमें एक नया तत्व पक्का है!
-bn এটিতে একটি নতুন মৌল নিশ্চিত!
-ur اس میں ایک نیا عنصر پکا ہے!
-zh 这个卡包必出一个新元素！
-ja このパックには新しい元素が必ず入っています！
-ko 이 카드팩에는 새 원소가 꼭 들어 있어요!
-id Paket ini pasti berisi unsur baru!
-vi Gói này chắc chắn có nguyên tố mới!
-
-@ Chance d’un nouvel élément : {n} %
-en Chance of a new element: {n}%
-es Probabilidad de un elemento nuevo: {n} %
-pt Chance de um elemento novo: {n}%
-de Chance auf ein neues Element: {n} %
-it Probabilità di un nuovo elemento: {n}%
-nl Kans op een nieuw element: {n}%
-pl Szansa na nowy pierwiastek: {n}%
-ru Шанс нового элемента: {n} %
-uk Шанс нового елемента: {n} %
-tr Yeni element şansı: %{n}
-ar فرصة عنصر جديد: {n}٪
-hi नए तत्व का मौका: {n}%
-bn নতুন মৌলের সম্ভাবনা: {n}%
-ur نئے عنصر کا موقع: {n}%
-zh 出新元素的机会：{n}%
-ja 新しい元素の確率：{n}%
-ko 새 원소 확률: {n}%
-id Peluang unsur baru: {n}%
-vi Cơ hội có nguyên tố mới: {n}%
-
-@ Garanti au plus tard dans {n} pochettes
-en Guaranteed within {n} packs at most
-es Seguro como mucho en {n} sobres
-pt Garantido em no máximo {n} pacotes
-de Spätestens in {n} Päckchen garantiert
-it Garantito al massimo entro {n} bustine
-nl Uiterlijk binnen {n} pakjes gegarandeerd
-pl Gwarantowany najpóźniej za {n} saszetek
-ru Гарантирован не позже чем через {n} пакетиков
-uk Гарантований не пізніше ніж за {n} пакетиків
-tr En geç {n} paket içinde garanti
-ar مضمون خلال {n} ظروف على الأكثر
-hi ज़्यादा से ज़्यादा {n} पैकेट में पक्का
-bn সর্বোচ্চ {n}টি প্যাকেটের মধ্যে নিশ্চিত
-ur زیادہ سے زیادہ {n} پیکٹ میں پکا
-zh 最多 {n} 个卡包内必出
-ja 遅くとも{n}パック以内に必ず
-ko 늦어도 {n}팩 안에 보장
-id Dijamin paling lambat dalam {n} paket
-vi Chắc chắn trong tối đa {n} gói
-
-@ Semaines réussies
-en Winning weeks
-es Semanas logradas
-pt Semanas vencidas
-de Gelungene Wochen
-it Settimane riuscite
-nl Geslaagde weken
-pl Udane tygodnie
-ru Удачные недели
-uk Вдалі тижні
-tr Başarılı haftalar
-ar أسابيع ناجحة
-hi सफल सप्ताह
-bn সফল সপ্তাহ
-ur کامیاب ہفتے
-zh 圆满的周
-ja 達成ウィーク
-ko 성공한 주
-id Minggu sukses
-vi Tuần thành công
-
-@ Semaines avec les 3 défis réussis
-en Weeks with all 3 challenges done
-es Semanas con los 3 retos superados
-pt Semanas com os 3 desafios concluídos
-de Wochen mit allen 3 Aufgaben geschafft
-it Settimane con le 3 sfide riuscite
-nl Weken met alle 3 uitdagingen gehaald
-pl Tygodnie z 3 zaliczonymi wyzwaniami
-ru Недели со всеми 3 выполненными заданиями
-uk Тижні з усіма 3 виконаними завданнями
-tr 3 görevin de tamamlandığı haftalar
-ar أسابيع أُنجزت فيها التحديات الثلاثة
-hi तीनों चुनौतियाँ पूरी वाले सप्ताह
-bn ৩টি চ্যালেঞ্জই সম্পূর্ণ এমন সপ্তাহ
-ur تینوں چیلنج مکمل والے ہفتے
-zh 3 个挑战全部完成的周数
-ja 3つのチャレンジを達成した週
-ko 도전 3개를 모두 성공한 주
-id Minggu dengan 3 tantangan selesai
-vi Tuần hoàn thành cả 3 thử thách
-
-@ Ouvreur
-en Opener
-es Abridor
-pt Abridor
-de Öffner
-it Apritore
-nl Opener
-pl Otwieracz
-ru Открыватель
-uk Відкривач
-tr Açıcı
-ar الفاتح
-hi खोलने वाला
-bn খোলার ওস্তাদ
-ur کھولنے والا
-zh 开包达人
-ja 開封名人
-ko 개봉왕
-id Pembuka
-vi Người mở gói
-
-@ Pochettes ouvertes
-en Packs opened
-es Sobres abiertos
-pt Pacotes abertos
-de Geöffnete Päckchen
-it Bustine aperte
-nl Geopende pakjes
-pl Otwarte saszetki
-ru Открыто пакетиков
-uk Відкрито пакетиків
-tr Açılan paketler
-ar الظروف المفتوحة
-hi खोले गए पैकेट
-bn খোলা প্যাকেট
-ur کھولے گئے پیکٹ
-zh 已打开的卡包
-ja 開けたパック
-ko 연 카드팩
-id Paket dibuka
-vi Gói đã mở
-
-@ Artisan
-en Maker
-es Artesano
-pt Artesão
-de Handwerker
-it Artigiano
-nl Ambachtsman
-pl Rzemieślnik
-ru Мастер
-uk Майстер
-tr Zanaatkâr
-ar الحِرفي
-hi कारीगर
-bn কারিগর
-ur کاریگر
-zh 工匠
-ja 職人
-ko 장인
-id Perajin
-vi Thợ chế tác
-
-@ Éléments fabriqués
-en Elements made
-es Elementos fabricados
-pt Elementos fabricados
-de Hergestellte Elemente
-it Elementi fabbricati
-nl Gemaakte elementen
-pl Zrobione pierwiastki
-ru Создано элементов
-uk Створено елементів
-tr Üretilen elementler
-ar العناصر المصنوعة
-hi बनाए गए तत्व
-bn বানানো মৌল
-ur بنائے گئے عناصر
-zh 已制造的元素
-ja 作った元素
-ko 만든 원소
-id Unsur yang dibuat
-vi Nguyên tố đã tạo
 
 # ---- Production mondiale (carte d'un élément, maquette 146 F, 20/12/2026) ----
 
 @ Produit dans le monde chaque année
 en Produced worldwide each year
-es Producido en el mundo cada año
-pt Produzido no mundo a cada ano
-de Weltweit pro Jahr produziert
-it Prodotto nel mondo ogni anno
-nl Wereldwijd geproduceerd per jaar
-pl Produkcja na świecie co roku
-ru Производится в мире за год
-uk Виробляється у світі щороку
-tr Dünyada her yıl üretilen
-ar يُنتَج في العالم كل عام
-hi दुनिया में हर साल उत्पादन
-bn বিশ্বে প্রতি বছর উৎপাদন
-ur دنیا میں ہر سال پیداوار
+es Producción mundial cada año
+pt Produção mundial a cada ano
+de Weltweite Jahresproduktion
+it Produzione mondiale annua
+nl Wereldproductie per jaar
+pl Światowa produkcja roczna
+ru Мировое производство за год
+uk Світове виробництво за рік
+tr Dünyada her yıl üretilen miktar
+ar الإنتاج العالمي كل عام
+hi दुनिया भर में हर साल का उत्पादन
+bn সারা বিশ্বে প্রতি বছরের উৎপাদন
+ur دنیا بھر میں ہر سال کی پیداوار
 zh 全世界每年产量
 ja 世界の年間生産量
 ko 전 세계 연간 생산량
 id Diproduksi di dunia setiap tahun
 vi Sản lượng thế giới mỗi năm
 
-@ Découvert : {a}
-en Discovered: {a}
-es Descubierto: {a}
-pt Descoberto: {a}
-de Entdeckt: {a}
-it Scoperto: {a}
-nl Ontdekt: {a}
-pl Odkryty: {a}
-ru Открыт: {a}
-uk Відкрито: {a}
-tr Keşif: {a}
-ar اكتُشف: {a}
-hi खोज: {a}
-bn আবিষ্কার: {a}
-ur دریافت: {a}
-zh 发现：{a}
-ja 発見：{a}
-ko 발견: {a}
-id Ditemukan: {a}
-vi Phát hiện: {a}
-
-@ {v} milliards de t
-en {v} billion t
-es {v} mil millones de t
-pt {v} bilhões de t
-de {v} Milliarden t
-it {v} miliardi di t
-nl {v} miljard t
-pl {v} mld t
-ru {v} млрд т
-uk {v} млрд т
-tr {v} milyar t
-ar {v} مليار طن
-hi {v} अरब टन
-bn {v} বিলিয়ন টন
-ur {v} ارب ٹن
-zh {v} 十亿吨
-ja {v} 十億トン
-ko {v}십억 톤
-id {v} miliar t
-vi {v} tỷ tấn
-
-@ {v} milliard de t
-en {v} billion t
-es {v} mil millones de t
-pt {v} bilhão de t
-de {v} Milliarde t
-it {v} miliardo di t
-nl {v} miljard t
-pl {v} mld t
-ru {v} млрд т
-uk {v} млрд т
-tr {v} milyar t
-ar {v} مليار طن
-hi {v} अरब टन
-bn {v} বিলিয়ন টন
-ur {v} ارب ٹن
-zh {v} 十亿吨
-ja {v} 十億トン
-ko {v}십억 톤
-id {v} miliar t
-vi {v} tỷ tấn
-
-@ {v} millions de t
-en {v} million t
-es {v} millones de t
-pt {v} milhões de t
-de {v} Millionen t
-it {v} milioni di t
-nl {v} miljoen t
-pl {v} mln t
-ru {v} млн т
-uk {v} млн т
-tr {v} milyon t
-ar {v} مليون طن
-hi {v} मिलियन टन
-bn {v} মিলিয়ন টন
-ur {v} ملین ٹن
-zh {v} 百万吨
-ja {v} 百万トン
-ko {v}백만 톤
-id {v} juta t
-vi {v} triệu tấn
-
 @ Liquéfiée, une année de production tiendrait dans un cube de {c} de côté.
 en Liquefied, one year of production would fit in a cube {c} on each side.
 es Licuada, un año de producción cabría en un cubo de {c} de lado.
-pt Liquefeita, um ano de produção caberia num cubo de {c} de lado.
-de Verflüssigt passte die Produktion eines Jahres in einen Würfel mit {c} Kantenlänge.
+pt Liquefeita, um ano de produção caberia em um cubo de {c} de lado.
+de Verflüssigt würde die Produktion eines Jahres in einen Würfel mit {c} Kantenlänge passen.
 it Liquefatta, un anno di produzione starebbe in un cubo di {c} di lato.
 nl Vloeibaar gemaakt zou een jaar productie passen in een kubus van {c} per zijde.
 pl Po skropleniu roczna produkcja zmieściłaby się w sześcianie o boku {c}.
@@ -3012,7 +828,7 @@ hi द्रव बनाने पर एक साल का उत्पा�
 bn তরল করলে এক বছরের উৎপাদন {c} বাহুর একটি ঘনকে এঁটে যেত।
 ur مائع بنانے پر ایک سال کی پیداوار {c} ضلع والے مکعب میں سما جائے گی۔
 zh 液化后，一年的产量可以装进边长 {c} 的立方体。
-ja 液体にすると、1年分の生産量は一辺 {c} の立方体に収まります。
+ja 液体にすると、1年分の生産量は一辺{c}の立方体に収まります。
 ko 액체로 만들면 1년 생산량이 한 변이 {c}인 정육면체에 들어가요.
 id Jika dicairkan, produksi setahun muat dalam kubus bersisi {c}.
 vi Khi hóa lỏng, sản lượng một năm vừa một khối lập phương cạnh {c}.
@@ -3020,7 +836,7 @@ vi Khi hóa lỏng, sản lượng một năm vừa một khối lập phương 
 @ Une année de production tient dans un cube de {c} de côté.
 en One year of production fits in a cube {c} on each side.
 es Un año de producción cabe en un cubo de {c} de lado.
-pt Um ano de produção cabe num cubo de {c} de lado.
+pt Um ano de produção cabe em um cubo de {c} de lado.
 de Die Produktion eines Jahres passt in einen Würfel mit {c} Kantenlänge.
 it Un anno di produzione sta in un cubo di {c} di lato.
 nl Een jaar productie past in een kubus van {c} per zijde.
@@ -3033,51 +849,51 @@ hi एक साल का उत्पादन {c} भुजा वाले �
 bn এক বছরের উৎপাদন {c} বাহুর একটি ঘনকে এঁটে যায়।
 ur ایک سال کی پیداوار {c} ضلع والے مکعب میں سما جاتی ہے۔
 zh 一年的产量可以装进边长 {c} 的立方体。
-ja 1年分の生産量は一辺 {c} の立方体に収まります。
+ja 1年分の生産量は一辺{c}の立方体に収まります。
 ko 1년 생산량이 한 변이 {c}인 정육면체에 들어가요.
 id Produksi setahun muat dalam kubus bersisi {c}.
 vi Sản lượng một năm vừa một khối lập phương cạnh {c}.
 
 @ Chiffre du minerai extrait.
-en Figure for the ore mined.
-es Cifra del mineral extraído.
-pt Valor do minério extraído.
-de Zahl für das abgebaute Erz.
-it Dato del minerale estratto.
-nl Cijfer voor het gewonnen erts.
-pl Dane dla wydobytej rudy.
-ru Данные по добытой руде.
-uk Дані щодо видобутої руди.
-tr Çıkarılan cevher rakamı.
-ar الرقم للخام المستخرج.
-hi निकाले गए अयस्क का आँकड़ा।
-bn উত্তোলিত আকরিকের হিসাব।
-ur نکالی گئی کچ دھات کا عدد۔
+en Figure for mined ore.
+es La cifra es la del mineral extraído.
+pt O número é o do minério extraído.
+de Die Zahl gilt für das abgebaute Erz.
+it La cifra riguarda il minerale estratto.
+nl Het cijfer gaat over het gewonnen erts.
+pl Liczba dotyczy wydobytej rudy.
+ru Число относится к добытой руде.
+uk Число стосується видобутої руди.
+tr Rakam, çıkarılan cevher içindir.
+ar الرقم خاص بالخام المستخرج.
+hi यह आँकड़ा निकाले गए अयस्क का है।
+bn সংখ্যাটি উত্তোলিত আকরিকের।
+ur یہ عدد نکالی گئی کچ دھات کا ہے۔
 zh 此为开采矿石的数量。
 ja 採掘された鉱石の量です。
 ko 채굴한 광석 기준이에요.
-id Angka untuk bijih yang ditambang.
+id Angka ini untuk bijih yang ditambang.
 vi Số liệu quặng khai thác.
 
 @ Chiffre du graphite naturel (sans le charbon).
 en Figure for natural graphite (not coal).
-es Cifra del grafito natural (sin el carbón).
-pt Valor da grafite natural (sem o carvão).
-de Zahl für Naturgraphit (ohne Kohle).
-it Dato della grafite naturale (senza il carbone).
-nl Cijfer voor natuurlijk grafiet (zonder steenkool).
-pl Dane dla grafitu naturalnego (bez węgla kamiennego).
-ru Данные по природному графиту (без угля).
-uk Дані щодо природного графіту (без вугілля).
-tr Doğal grafit rakamı (kömür hariç).
-ar الرقم للغرافيت الطبيعي (من دون الفحم).
-hi प्राकृतिक ग्रेफाइट का आँकड़ा (कोयले के बिना)।
-bn প্রাকৃতিক গ্রাফাইটের হিসাব (কয়লা বাদে)।
-ur قدرتی گریفائٹ کا عدد (کوئلے کے بغیر)۔
+es La cifra es la del grafito natural (sin el carbón).
+pt O número é o do grafite natural (sem o carvão).
+de Die Zahl gilt für Naturgraphit (ohne Kohle).
+it La cifra riguarda la grafite naturale (senza il carbone).
+nl Het cijfer gaat over natuurlijk grafiet (zonder steenkool).
+pl Liczba dotyczy grafitu naturalnego (bez węgla kamiennego).
+ru Число относится к природному графиту (без угля).
+uk Число стосується природного графіту (без вугілля).
+tr Rakam, doğal grafit içindir (kömür hariç).
+ar الرقم خاص بالغرافيت الطبيعي (من دون الفحم).
+hi यह आँकड़ा प्राकृतिक ग्रेफाइट का है (कोयले के बिना)।
+bn সংখ্যাটি প্রাকৃতিক গ্রাফাইটের (কয়লা বাদে)।
+ur یہ عدد قدرتی گریفائٹ کا ہے (کوئلے کے بغیر)۔
 zh 此为天然石墨的数量（不含煤）。
 ja 天然黒鉛の量です（石炭は除く）。
 ko 천연 흑연 기준이에요(석탄 제외).
-id Angka untuk grafit alam (tanpa batu bara).
+id Angka ini untuk grafit alam (tanpa batu bara).
 vi Số liệu than chì tự nhiên (không tính than đá).
 
 @ C’est le total des terres rares : on les extrait ensemble, dans les mêmes minerais.
@@ -3186,9 +1002,9 @@ id Hanya dibuat di reaktor nuklir atau laboratorium.
 vi Chỉ được tạo trong lò phản ứng hạt nhân hoặc phòng thí nghiệm.
 
 @ Il se désintègre trop vite pour qu’on en produise.
-en It decays too fast for anyone to produce it.
+en It decays too fast to be produced.
 es Se desintegra demasiado rápido para producirlo.
-pt Desintegra-se depressa demais para ser produzido.
+pt Ele se desintegra rápido demais para ser produzido.
 de Es zerfällt zu schnell, um es herzustellen.
 it Si disintegra troppo in fretta per poterlo produrre.
 nl Het vervalt te snel om het te produceren.
@@ -3209,7 +1025,7 @@ vi Nó phân rã quá nhanh nên không sản xuất được.
 @ On n’en récupère que de petites quantités, en même temps que d’autres produits.
 en Only small amounts are recovered, alongside other products.
 es Solo se recuperan pequeñas cantidades, junto con otros productos.
-pt Só se recuperam pequenas quantidades, junto com outros produtos.
+pt Só são obtidas pequenas quantidades, junto com outros produtos.
 de Nur kleine Mengen werden gewonnen, zusammen mit anderen Produkten.
 it Se ne recuperano solo piccole quantità, insieme ad altri prodotti.
 nl Er worden alleen kleine hoeveelheden gewonnen, samen met andere producten.
@@ -3243,7 +1059,7 @@ hi तुलना के लिए, सोना: {v} प्रति वर्
 bn তুলনার জন্য, সোনা: বছরে {v}
 ur موازنے کے لیے، سونا: {v} سالانہ
 zh 作为对比，黄金：每年 {v}
-ja 比べると、金は年に {v}
+ja 比べると、金は1年に{v}
 ko 비교하면, 금: 연간 {v}
 id Sebagai perbandingan, emas: {v} per tahun
 vi Để so sánh, vàng: {v} mỗi năm
@@ -3264,7 +1080,7 @@ hi तुलना के लिए, लोहा: {v} प्रति वर्
 bn তুলনার জন্য, লোহা: বছরে {v}
 ur موازنے کے لیے، لوہا: {v} سالانہ
 zh 作为对比，铁：每年 {v}
-ja 比べると、鉄は年に {v}
+ja 比べると、鉄は1年に{v}
 ko 비교하면, 철: 연간 {v}
 id Sebagai perbandingan, besi: {v} per tahun
 vi Để so sánh, sắt: {v} mỗi năm

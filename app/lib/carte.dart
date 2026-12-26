@@ -80,22 +80,23 @@ class CarteAvancee extends StatelessWidget {
                 TuileFamille(famille: f),
                 const SizedBox(width: 10),
                 Expanded(
-                  child: Text(tr(f.nom),
+                  child: surUneLigne(Text(tr(f.nom),
+                      maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: police(policeTexte, taille: 13, graisse: FontWeight.w700, couleur: lue ? p.texteDiscret : encre)),
+                      style: police(policeTexte, taille: 13, graisse: FontWeight.w700, couleur: lue ? p.texteDiscret : encre))),
                 ),
                 if (nouvelle)
                   Container(
-                    margin: const EdgeInsets.only(right: 8),
+                    margin: const EdgeInsetsDirectional.only(end: 8),
                     padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
                     decoration: BoxDecoration(color: logoEncreRose, borderRadius: BorderRadius.circular(8)),
                     child: Text(tr('NOUVEAU'),
                         style: police(policeTexte, taille: 10.5, graisse: FontWeight.w800, couleur: Colors.white)
-                            .copyWith(letterSpacing: 0.5)),
+                            .copyWith(letterSpacing: espaceLettres(0.5))),
                   )
                 else if (lue)
                   Padding(
-                    padding: const EdgeInsets.only(right: 8),
+                    padding: const EdgeInsetsDirectional.only(end: 8),
                     child: Text('✓ ${tr('Lu')}',
                         style: police(policeTexte, taille: 12, graisse: FontWeight.w700, couleur: p.texteDiscret)),
                   ),
@@ -112,9 +113,10 @@ class CarteAvancee extends StatelessWidget {
                 Etoiles(note: avancee.importance),
                 const SizedBox(width: 8),
                 Expanded(
-                  child: Text('· ${avancee.source}',
+                  child: surUneLigne(Text('· ${avancee.source}',
+                      maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: police(policeTexte, taille: 13, couleur: p.texteDiscret)),
+                      style: police(policeTexte, taille: 13, couleur: p.texteDiscret))),
                 ),
               ]),
             ],
@@ -143,8 +145,8 @@ class _Photo extends StatelessWidget {
           ImageGardee(url: url),
           if (estImageVideo(url)) BoutonLecture(video: video),
           if (credit != null && credit!.isNotEmpty)
-            Positioned(
-              right: 8,
+            PositionedDirectional(
+              end: 8,
               bottom: 8,
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
@@ -179,7 +181,7 @@ class _CarteBalayableState extends State<CarteBalayable> {
   Widget build(BuildContext context) {
     final p = palette(context);
     final avancee = widget.avancee;
-    Widget fond(Alignment cote, Color couleur, IconData icone, String texte, Color encre) => LayoutBuilder(
+    Widget fond(AlignmentDirectional cote, Color couleur, IconData icone, String texte, Color encre) => LayoutBuilder(
           builder: (_, cs) {
             const espace = 8.0;
             final largeur = (cs.maxWidth * _progres - espace).clamp(0.0, cs.maxWidth);
@@ -218,11 +220,11 @@ class _CarteBalayableState extends State<CarteBalayable> {
       onUpdate: (d) {
         if ((d.progress - _progres).abs() > 0.004 || d.progress == 0) setState(() => _progres = d.progress);
       },
-      background: fond(Alignment.centerLeft, couleurEtoiles,
+      background: fond(AlignmentDirectional.centerStart, couleurEtoiles,
           favori ? Icons.bookmark_remove_rounded : Icons.bookmark_add_rounded,
           tr(favori ? 'Retirer des favoris' : 'Ajouter aux favoris'), const Color(0xFF2B2000)),
       secondaryBackground:
-          fond(Alignment.centerRight, p.pastille, Icons.visibility_off_rounded, tr('Masquer'), p.texte),
+          fond(AlignmentDirectional.centerEnd, p.pastille, Icons.visibility_off_rounded, tr('Masquer'), p.texte),
       dismissThresholds: const {DismissDirection.startToEnd: 0.3, DismissDirection.endToStart: 0.4},
       confirmDismiss: (sens) async {
         if (sens == DismissDirection.startToEnd) {
@@ -356,7 +358,7 @@ class _SqueletteCarteState extends State<SqueletteCarte> with SingleTickerProvid
   Widget build(BuildContext context) {
     final p = palette(context);
     Widget barre(double largeur, double hauteur) => FractionallySizedBox(
-          alignment: Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           widthFactor: largeur,
           child: Container(
               height: hauteur,

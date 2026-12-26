@@ -44,7 +44,7 @@ String _phraseNiveau(int n) {
   for (final (k, d) in niveauxImportance) {
     if (k == n) {
       final t = tr(d);
-      return t.isEmpty ? t : t[0].toUpperCase() + t.substring(1);
+      return t.isEmpty ? t : t[0].enMajuscules + t.substring(1);
     }
   }
   return '';
@@ -270,9 +270,9 @@ class _Bulle extends StatelessWidget {
           ]),
         ]),
       ),
-      Positioned(
+      PositionedDirectional(
         top: -6,
-        left: 26,
+        start: 26,
         child: Transform.rotate(angle: 0.785398, child: Container(width: 13, height: 13, color: fond)),
       ),
     ]);

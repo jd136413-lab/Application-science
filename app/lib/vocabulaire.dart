@@ -213,7 +213,7 @@ class _EcranVocabulaireState extends State<EcranVocabulaire> {
     Widget etiquette(String t, Color couleur) => Row(mainAxisAlignment: MainAxisAlignment.center, children: [
           Container(width: 10, height: 10, decoration: BoxDecoration(color: f.couleur, shape: BoxShape.circle)),
           const SizedBox(width: 6),
-          Text(tr(t).toUpperCase(),
+          Text(tr(t).enMajuscules,
               style: police(policeTexte, taille: 12, graisse: FontWeight.w800, couleur: couleur.withValues(alpha: 0.75))),
         ]);
 

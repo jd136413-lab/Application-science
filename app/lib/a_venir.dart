@@ -23,6 +23,7 @@ import 'carte.dart' show ouvrirArticle;
 import 'detail.dart';
 import 'donnees.dart';
 import 'etat.dart';
+import 'dates.dart';
 import 'langues.dart';
 import 'modele.dart' show enTeteMois, SourceAvancee, traductionAgent, traductionsAgent, BlocFiche, lireBlocs;
 import 'notifications.dart';
@@ -257,38 +258,29 @@ DateTime jourLocal(Evenement e) {
 
 /// « 14 h 00 » en français, « 2:00 PM » en anglais… à l'heure du téléphone.
 String heureLocale(DateTime utc) {
-  final l = utc.toLocal();
-  if (etat.langue == 'fr') return '${l.hour} h ${l.minute.toString().padLeft(2, '0')}';
-  return DateFormat.jm(etat.langue).format(l);
+  return heureEcrite(utc.toLocal());
 }
-
-String _mois(DateTime d, {bool court = false}) => DateFormat(court ? 'MMM' : 'MMMM', etat.langue).format(d);
 
 String dateEvenement(Evenement e, {bool longue = false}) {
   final d = jourLocal(e);
-  if (e.precision == 'mois') return DateFormat('LLLL y', etat.langue).format(d);
-  if (e.precision == 'avant') {
-    final annee = d.year != DateTime.now().year ? ' ${d.year}' : '';
-    return trv('D’ici fin {mois}', {'mois': '${_mois(d)}$annee'});
-  }
+  if (e.precision == 'mois') return moisAnnee(d);
+  if (e.precision == 'avant') return dateAvantFin(d);
   if (e.fin != null && e.fin!.isAfter(e.date)) {
-    final f = DateTime(e.fin!.year, e.fin!.month, e.fin!.day);
-    final debut = d.month == f.month ? DateFormat('d', etat.langue).format(d) : DateFormat('d MMM', etat.langue).format(d);
-    return trv('Du {debut} au {fin}', {'debut': debut, 'fin': DateFormat(longue ? 'd MMMM' : 'd MMM', etat.langue).format(f)});
+    return dateIntervalle(d, DateTime(e.fin!.year, e.fin!.month, e.fin!.day), court: !longue);
   }
-  return DateFormat(longue ? 'EEEE d MMMM' : 'EEE d MMM', etat.langue).format(d);
+  return dateAvecJour(d, court: !longue);
 }
 
 String etiquetteJours(Evenement e) {
   if (e.precision != 'jour' && e.jours > 1) {
-    final m = _mois(jourLocal(e), court: true).toUpperCase();
+    final m = moisSeul(jourLocal(e), court: true).enMajuscules;
     return e.precision == 'avant' ? '≤ $m' : m;
   }
   final n = e.jours;
   if (e.enCours) return tr('EN COURS');
   if (n <= 0) return tr('AUJ.');
   if (n == 1) return tr('DEMAIN');
-  return 'J-$n';
+  return tr('J-{n}', n: n);
 }
 
 // ------------------------------------------------------------------ chargement
@@ -369,7 +361,7 @@ final evenementsAVenir = EvenementsAVenir();
 
 int idRappel(Evenement e) => idRappelEvenement(e.id);
 
-String _heureTexte(String hhmm) => '${tr('vers')} ${hhmm.replaceFirst(':', ' h ').replaceAll(' h 00', ' h')}';
+String _heureTexte(String hhmm) => '${tr('vers')} ${heureDuTexte(hhmm)}';
 
 /// Quand le téléphone se manifeste lui-même (maquette 72, choix de Maxime) :
 /// - « dans le ciel » : le soir même à 21 h 30 (ou une heure avant l'heure connue, ex. éclipse) ;
@@ -465,7 +457,7 @@ Future<void> basculerRappel(BuildContext context, Evenement e) async {
         ? heureLocale(e.instantExact!)
         : e.heure != null
             ? _heureTexte(e.heure!)
-            : '${tr('vers')} 21 h 30';
+            : '${tr('vers')} ${heureDuTexte('21:30')}';
     afficherMessage(context, '${tr('Rappel prévu')} · ${dateEvenement(e)} $h', icone: Icons.notifications_active_outlined);
   } else {
     afficherMessage(context, tr('On te prévient dès que l’article est publié.'),
@@ -588,14 +580,20 @@ String iconeEvenement(Evenement e) {
 
 /// Titre de la liste : sans le thème du début (« Ciel : la pluie… » → « La pluie… »),
 /// le type et l'icône le disent déjà (maquette 83 C). Le détail garde le titre complet.
-String titreCourt(String titre) {
-  final i = titre.indexOf(' : ');
-  if (i <= 0 || titre.substring(0, i).split(' ').length > 3) return titre;
-  final reste = titre.substring(i + 3).trim();
-  if (reste.isEmpty) return titre;
+///
+/// Dans une autre langue ([francais] : le titre d'origine), c'est le français qui dit s'il faut couper : « Himmel: »,
+/// « 天空：», « السماء: »… se retirent quand « Ciel : » se retire.
+String titreCourt(String titre, [String? francais]) {
+  final fr = francais ?? titre;
+  final i = fr.indexOf(' : ');
+  if (i <= 0 || fr.substring(0, i).split(' ').length > 3) return titre;
   // « Corée du Sud : premier vol de SA fusée » : sans le début, on ne sait plus de qui on parle.
-  if (RegExp(r'\b(sa|son|ses|leur|leurs)\b', caseSensitive: false).hasMatch(reste.split(' ').take(8).join(' '))) return titre;
-  return reste[0].toUpperCase() + reste.substring(1);
+  final suite = fr.substring(i + 3).trim().split(' ').take(8).join(' ');
+  if (RegExp(r'\b(sa|son|ses|leur|leurs)\b', caseSensitive: false).hasMatch(suite)) return titre;
+  final deux = RegExp(r' ?[:：]\s*').firstMatch(titre);
+  if (deux == null || deux.start == 0 || deux.start > 40) return titre;
+  final reste = titre.substring(deux.end).trim();
+  return reste.isEmpty ? titre : reste[0].enMajuscules + reste.substring(1);
 }
 
 /// Vignette « compte à rebours » : gros chiffre + « jours » (maquette 83 C).
@@ -609,7 +607,7 @@ class VignetteJours extends StatelessWidget {
     final d = jourLocal(e);
     String grand, petit;
     if (e.precision != 'jour' && e.jours > 1) {
-      final m = _mois(d, court: true).replaceAll('.', '');
+      final m = moisSeul(d, court: true).replaceAll('.', '');
       if (e.precision == 'avant') {
         grand = '≤';
         petit = m;
@@ -628,7 +626,7 @@ class VignetteJours extends StatelessWidget {
       petit = '';
     } else {
       grand = '${e.jours}';
-      petit = tr('jours');
+      petit = tr('jours', n: e.jours);
     }
     final long = grand.length > 3;
     return Container(
@@ -673,20 +671,20 @@ class LigneEvenement extends StatelessWidget {
         borderRadius: BorderRadius.circular(18),
         onTap: () => ouvrirEvenement(context, e),
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(12, 12, 4, 12),
+          padding: const EdgeInsetsDirectional.fromSTEB(12, 12, 4, 12),
           // Maquette 83 C : compte à rebours, icône + type + date, titre court, pourquoi ça compte.
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             VignetteJours(e),
             const SizedBox(width: 12),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('${iconeEvenement(e)} ${tr(nomsTypes[e.type] ?? 'Événement')} · ${dateEvenement(e)}',
+                surUneLigne(Text('${iconeEvenement(e)} ${tr(nomsTypes[e.type] ?? 'Événement')} · ${dateEvenement(e)}',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: police(policeTexte, taille: 11.5, graisse: FontWeight.w800, couleur: encre)),
+                    style: police(policeTexte, taille: 11.5, graisse: FontWeight.w800, couleur: encre))),
                 const SizedBox(height: 3),
                 TexteArticle(e.titre,
-                    nettoyer: titreCourt,
+                    nettoyer: (t) => titreCourt(t, e.titre),
                     style: police(policeTitres, taille: 15.5, graisse: FontWeight.w700, couleur: p.texte, hauteur: 1.2)
                         .copyWith(decoration: e.annule ? TextDecoration.lineThrough : null)),
                 // Annulé, reporté ou visibilité dans le ciel : l'information la plus utile d'abord.
@@ -736,7 +734,7 @@ class CarteArrivee extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
               decoration: BoxDecoration(color: couleurBadge, borderRadius: BorderRadius.circular(8)),
-              child: Text('$badge · ${dateEvenement(e)}'.toUpperCase(),
+              child: Text('$badge · ${dateEvenement(e)}'.enMajuscules,
                   style: police(policeTexte, taille: 10.5, graisse: FontWeight.w800, couleur: Colors.white)),
             ),
             const SizedBox(height: 8),
@@ -779,15 +777,15 @@ class CarteCompteARebours extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.all(13),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text('${tr(nomsTypes[e.type] ?? 'Événement')} · ${dateEvenement(e)}'.toUpperCase(),
+              surUneLigne(Text('${tr(nomsTypes[e.type] ?? 'Événement')} · ${dateEvenement(e)}'.enMajuscules,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: police(policeTexte, taille: 10.5, graisse: FontWeight.w800, couleur: f.icone.withValues(alpha: 0.9))),
+                  style: police(policeTexte, taille: 10.5, graisse: FontWeight.w800, couleur: f.icone.withValues(alpha: 0.9)))),
               const SizedBox(height: 4),
-              Text(grand,
+              surUneLigne(Text(grand,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: police(policeTitres, taille: 24, graisse: FontWeight.w800, couleur: f.icone, hauteur: 1.05)),
+                  style: police(policeTitres, taille: 24, graisse: FontWeight.w800, couleur: f.icone, hauteur: 1.05))),
               const SizedBox(height: 4),
               Expanded(
                 child: TexteArticle(e.titre,
@@ -868,7 +866,7 @@ List<Widget> ligneCarte(BuildContext context, Evenement e, {bool statutSeulement
     couleur = estSombre(context) ? const Color(0xFFFF8A8F) : _rougeTexte;
     gras = true;
   } else if (e.reporte) {
-    texte = _compose((_) => '${tr('Reporté')} · ${tr('prévu d’abord le')} ${DateFormat('d MMM', etat.langue).format(e.datePrecedente!)}');
+    texte = _compose((_) => '${tr('Reporté')} · ${tr('prévu d’abord le')} ${dateJourMois(e.datePrecedente!, court: true)}');
     couleur = estSombre(context) ? const Color(0xFFFFC56B) : _orangeTexte;
     gras = true;
   } else if (e.type == 'ciel') {
@@ -898,7 +896,7 @@ List<Widget> ligneCarte(BuildContext context, Evenement e, {bool statutSeulement
   return [
     const SizedBox(height: 3),
     TexteArticle(texte!,
-        maxLines: 1,
+        maxLines: 2,
         style: police(policeTexte, taille: 12, graisse: gras ? FontWeight.w800 : FontWeight.w500, couleur: couleur)),
   ];
 }
@@ -974,7 +972,7 @@ List<Widget> bandeauxEvenement(BuildContext context, Evenement e) {
         _orangeTexte,
         Icons.update_rounded,
         trv('Reporté au {date}', {'date': dateEvenement(e, longue: true)}),
-        _compose((t) => '${tr('prévu d’abord le')} ${DateFormat('d MMMM', etat.langue).format(e.datePrecedente!)}. ${raison(t)}'
+        _compose((t) => '${tr('prévu d’abord le')} ${dateJourMois(e.datePrecedente!)}. ${raison(t)}'
             '${etat.rappels.contains(e.id) ? tr('Ton rappel a été déplacé.') : ''}'.trim())));
   } else if (e.precision == 'avant') {
     l.add(_bandeau(context, _bleuFond, _bleuTexte, Icons.event_note_rounded, dateEvenement(e),
@@ -1008,7 +1006,7 @@ Widget? blocPratique(BuildContext context, Evenement e) {
       (
         'heure',
         _compose((_) => tr('Heure de chez toi')),
-        _compose((_) => '${DateFormat('EEEE d MMMM', etat.langue).format(e.instantExact!.toLocal())} · ${heureLocale(e.instantExact!)}')
+        _compose((_) => '${dateAvecJour(e.instantExact!.toLocal())} · ${heureLocale(e.instantExact!)}')
       ),
     if (e.fin != null && e.fin!.isAfter(e.date))
       (
@@ -1023,7 +1021,7 @@ Widget? blocPratique(BuildContext context, Evenement e) {
     padding: const EdgeInsets.fromLTRB(14, 10, 14, 4),
     decoration: BoxDecoration(color: p.carte, borderRadius: BorderRadius.circular(18)),
     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text(tr('En pratique').toUpperCase(),
+      Text(tr('En pratique').enMajuscules,
           style: police(policeTexte, taille: 12, graisse: FontWeight.w800, couleur: p.texteDiscret)),
       for (var i = 0; i < lignes.length; i++)
         Container(
@@ -1108,9 +1106,9 @@ class _VueAVenirState extends State<VueAVenir> {
           ..sort((a, b) => b.date.compareTo(a.date));
         Widget section(String t) => Padding(
               padding: const EdgeInsets.only(top: 10, bottom: 8),
-              child: Text(tr(t).toUpperCase(),
+              child: Text(tr(t).enMajuscules,
                   style: police(policeTexte, taille: 12, graisse: FontWeight.w800, couleur: p.texteDiscret)
-                      .copyWith(letterSpacing: 0.8)),
+                      .copyWith(letterSpacing: espaceLettres(0.8))),
             );
         // Plus loin qu'un mois : un en-tête par mois (« Janvier », « Août 2027 »…).
         final plusTard = <String, List<Evenement>>{};
@@ -1231,12 +1229,12 @@ class _EcranEvenementState extends State<EcranEvenement> {
     final p = palette(context);
     final f = e.fam;
     final reste = e.instant.difference(DateTime.now().toUtc());
-    Widget chiffre(String n, String u) => Padding(
-          padding: const EdgeInsets.only(right: 26),
+    Widget chiffre(int v, String u, {bool deux = true}) => Padding(
+          padding: const EdgeInsetsDirectional.only(end: 26),
           child: Column(children: [
-            Text(n, style: police(policeTitres, taille: 40, graisse: FontWeight.w800, couleur: f.icone, hauteur: 1)),
+            Text(deux ? '$v'.padLeft(2, '0') : '$v', style: police(policeTitres, taille: 40, graisse: FontWeight.w800, couleur: f.icone, hauteur: 1)),
             const SizedBox(height: 2),
-            Text(tr(u).toUpperCase(),
+            Text(tr(u, n: v).enMajuscules,
                 style: police(policeTexte, taille: 11, graisse: FontWeight.w700, couleur: f.icone.withValues(alpha: 0.85))),
           ]),
         );
@@ -1258,23 +1256,23 @@ class _EcranEvenementState extends State<EcranEvenement> {
           style: police(policeTitres, taille: 32, graisse: FontWeight.w800, couleur: f.icone));
     } else {
       compteur = Row(children: [
-        chiffre('${reste.inDays}', 'Jours'),
-        chiffre((reste.inHours % 24).toString().padLeft(2, '0'), 'Heures'),
-        chiffre((reste.inMinutes % 60).toString().padLeft(2, '0'), 'Min'),
+        chiffre(reste.inDays, 'Jours', deux: false),
+        chiffre(reste.inHours % 24, 'Heures'),
+        chiffre(reste.inMinutes % 60, 'Min'),
       ]);
     }
     final heure = e.instantExact != null
         ? ', ${heureLocale(e.instantExact!)} (${tr('heure de chez toi')})'
         : e.heure == null
             ? ''
-            : ', ${tr('vers')} ${e.heure!.replaceFirst(':', ' h ').replaceAll(' h 00', ' h')} (${tr('heure de Paris')})';
+            : ', ${tr('vers')} ${heureDuTexte(e.heure!)} (${tr('heure de Paris')})';
     final dateTexte = e.precision != 'jour' ? dateEvenement(e) : dateEvenement(e, longue: true);
     Widget bloc(String titre, String? texte) => (texte ?? '').isEmpty
         ? const SizedBox.shrink()
         : Padding(
             padding: const EdgeInsets.only(bottom: 14),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(tr(titre).toUpperCase(),
+              Text(tr(titre).enMajuscules,
                   style: police(policeTexte, taille: 12, graisse: FontWeight.w800, couleur: p.texteDiscret)),
               const SizedBox(height: 4),
               TexteArticle(texte!, style: police(policeTexte, taille: 16, couleur: p.texte, hauteur: 1.55)),
@@ -1313,7 +1311,7 @@ class _EcranEvenementState extends State<EcranEvenement> {
               child: SafeArea(
                 bottom: false,
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(4, 8, 18, 22),
+                  padding: const EdgeInsetsDirectional.fromSTEB(4, 8, 18, 22),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Row(children: [
                       IconButton(
@@ -1321,27 +1319,27 @@ class _EcranEvenementState extends State<EcranEvenement> {
                           icon: Icon(Icons.arrow_back_rounded, color: f.icone),
                           onPressed: () => Navigator.of(context).pop()),
                       Expanded(
-                        child: Text('${tr(nomsTypes[e.type] ?? 'Événement')} · ${tr(f.nom)}'.toUpperCase(),
+                        child: surUneLigne(Text('${tr(nomsTypes[e.type] ?? 'Événement')} · ${tr(f.nom)}'.enMajuscules,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: police(policeTexte, taille: 12, graisse: FontWeight.w800, couleur: f.icone)),
+                            style: police(policeTexte, taille: 12, graisse: FontWeight.w800, couleur: f.icone)), mini: .62),
                       ),
                     ]),
                     Padding(
-                      padding: const EdgeInsets.only(left: 14),
+                      padding: const EdgeInsetsDirectional.only(start: 14),
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         TexteArticle(e.titre,
                             style: police(policeTitres, taille: 24, graisse: FontWeight.w800, couleur: f.icone, hauteur: 1.12)),
                         const SizedBox(height: 16),
                         compteur,
                         const SizedBox(height: 12),
-                        Text('${dateTexte[0].toUpperCase()}${dateTexte.substring(1)}$heure · ${tr('date donnée par la source')}',
+                        Text('${dateTexte[0].enMajuscules}${dateTexte.substring(1)}$heure · ${tr('date donnée par la source')}',
                             style: police(policeTexte, taille: 13.5, couleur: f.icone.withValues(alpha: 0.92), hauteur: 1.4)),
                         if (e.datePrecedente != null && !e.reporte)
                           Padding(
                             padding: const EdgeInsets.only(top: 6),
                             child: Text(
-                                '${tr('Date changée')} : ${tr('prévu d’abord le')} ${DateFormat('d MMMM', etat.langue).format(DateTime(e.datePrecedente!.year, e.datePrecedente!.month, e.datePrecedente!.day))}',
+                                '${tr('Date changée')} : ${tr('prévu d’abord le')} ${dateJourMois(DateTime(e.datePrecedente!.year, e.datePrecedente!.month, e.datePrecedente!.day))}',
                                 style: police(policeTexte, taille: 13, graisse: FontWeight.w700, couleur: f.icone)),
                           ),
                       ]),
@@ -1483,7 +1481,7 @@ class _EcranEvenementState extends State<EcranEvenement> {
   }
 }
 
-String _majuscule(String t) => t.isEmpty ? t : t[0].toUpperCase() + t.substring(1);
+String _majuscule(String t) => t.isEmpty ? t : t[0].enMajuscules + t.substring(1);
 
 
 /// Résumé à blocs d'une carte À venir (25/11, maquette 112) : même rendu que les fiches
@@ -1492,7 +1490,7 @@ List<Widget> resumeBlocsEvenement(BuildContext context, List<BlocFiche> blocs, C
   final p = palette(context);
   Widget intertitre(String t) => Padding(
         padding: const EdgeInsets.only(bottom: 4),
-        child: Text(tr(t).toUpperCase(),
+        child: Text(tr(t).enMajuscules,
             style: police(policeTexte, taille: 12, graisse: FontWeight.w800, couleur: p.texteDiscret)),
       );
   final res = <Widget>[];

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textes des widgets dans la liste « Widgets » du téléphone et dans les aperçus (voir values/nw_textes.xml). -->
+<resources>
+    <string name="nw_nom_une">Главное</string>
+    <string name="nw_nom_jeu">Игра дня</string>
+    <string name="nw_nom_avenir">Скоро</string>
+    <string name="nw_desc_une">Главное открытие дня с изображением и звёздами.</string>
+    <string name="nw_desc_jeu">Точное число и В этот день: ещё не сыграно или готово, и твоя серия.</string>
+    <string name="nw_desc_avenir">Обратный отсчёт до ближайших событий науки и техники.</string>
+    <string name="nw_ex_titre">Ток без потерь почти при 0 °C</string>
+    <string name="nw_ex_famille">Физика и химия</string>
+    <string name="nw_ex_source">Nature</string>
+    <string name="nw_ex_une_2">Новая экзопланета в обитаемой зоне</string>
+    <string name="nw_ex_une_3">Батарея, которая заряжается за 5 минут</string>
+    <string name="nw_ex_chiffre">Точное число</string>
+    <string name="nw_ex_quiz">В этот день</string>
+    <string name="nw_ex_a_jouer">Сыграть</string>
+    <string name="nw_ex_fait">Готово ✓</string>
+    <string name="nw_ex_question">Какое расстояние до Луны, в км?</string>
+    <string name="nw_ex_compte">3 дн.</string>
+    <string name="nw_ex_evenement">Испытательный полёт Starship</string>
+    <string name="nw_ex_date">вс, 22 дек.</string>
+    <string name="nw_vide">Открой NovaSTEM один раз, чтобы заполнить этот виджет.</string>
+</resources>

@@ -5,11 +5,12 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../etat.dart';
 import '../../langues.dart';
+import '../../nombres.dart';
 import '../../reglages.dart';
 import '../../widgets.dart';
 
-/// Langue des questions et des nombres : français si l'appli est en français, sinon anglais.
-String get langueJeux => etat.langue == 'fr' ? 'fr' : 'en';
+/// Langue des questions et des nombres. Une question pas encore traduite s'affiche en anglais.
+String get langueJeux => etat.langue;
 
 const Color bleuJeu = Color(0xFF3D7BFF); // Juste Chiffre (même bleu que les liens « Voir tout → »)
 const Color vertJuste = Color(0xFF12A37F);
@@ -57,9 +58,9 @@ class SurTitre extends StatelessWidget {
   const SurTitre(this.texte, {super.key, this.couleur});
 
   @override
-  Widget build(BuildContext context) => Text(texte.toUpperCase(),
+  Widget build(BuildContext context) => Text(texte.enMajuscules,
       style: police(policeTexte, taille: 11.5, graisse: FontWeight.w800, couleur: couleur ?? palette(context).texteDiscret)
-          .copyWith(letterSpacing: 1.1));
+          .copyWith(letterSpacing: espaceLettres(1.1)));
 }
 
 /// Famille de la question (petite tuile de couleur + nom).
@@ -157,7 +158,7 @@ class CarteExplication extends StatelessWidget {
         if (lien != null && lien.hasScheme) ...[
           const SizedBox(height: 6),
           Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: InkWell(
               borderRadius: BorderRadius.circular(8),
               onTap: () => launchUrl(lien, mode: LaunchMode.externalApplication),
@@ -243,5 +244,5 @@ String avantDemain(DateTime maintenant) {
   final minuit = DateTime(maintenant.year, maintenant.month, maintenant.day + 1);
   final m = minuit.difference(maintenant).inMinutes.clamp(1, 24 * 60);
   final h = m ~/ 60, mn = m % 60;
-  return h == 0 ? '$mn min' : '$h h ${mn.toString().padLeft(2, '0')}';
+  return dureeEcrite(h, mn, etat.langue);
 }

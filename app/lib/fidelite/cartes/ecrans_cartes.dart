@@ -17,6 +17,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../etat.dart';
 import '../../langues.dart';
+import '../../nombres.dart';
 import '../../notifications.dart' show notificationsPossibles;
 import '../../pubs.dart';
 import '../../reglages.dart';
@@ -239,8 +240,7 @@ class PastilleRareteCarte extends StatelessWidget {
 
 /// « 3 h 05 », « 12 min ».
 String dureeCourte(Duration d) {
-  final h = d.inHours, m = d.inMinutes % 60;
-  return h > 0 ? '$h h ${m.toString().padLeft(2, '0')}' : '$m min';
+  return dureeEcrite(d.inHours, d.inMinutes % 60, _langue);
 }
 
 // ------------------------------------------------------------------ dans l'onglet Jouer
@@ -508,7 +508,7 @@ class _EcranCollectionState extends State<EcranCollection> {
                             crossAxisCount: colonnes,
                             mainAxisSpacing: ecart,
                             crossAxisSpacing: ecart,
-                            mainAxisExtent: math.min(170, (g.maxHeight - ecart * (rangs - 1)) / rangs)),
+                            mainAxisExtent: math.max(40, math.min(170, (g.maxHeight - ecart * (rangs - 1)) / rangs))),
                         children: [for (final a in albums) _TuileAlbum(album: a), _TuileElements()],
                       ),
                     ),
@@ -917,7 +917,7 @@ class _EcranFicheCarteState extends State<EcranFicheCarte> with SingleTickerProv
     final c = widget.carte;
     final change = await rafraichirCarte(c);
     if (change) c.d['lq'] = <Object?>[]; // de nouvelles choses à traduire (pays, famille…)
-    if (!c.connaitLangue(_langue)) await traduireCartes([c], _langue);
+    await traduireCartes([c], _langue);
     if (cartes.col.cartes.containsKey(c.id)) cartes.retenir();
     if (mounted) setState(() {});
   }
@@ -978,7 +978,7 @@ class _EcranFicheCarteState extends State<EcranFicheCarte> with SingleTickerProv
         Text(c.nom(_langue), textAlign: TextAlign.center, style: police(policeTitres, taille: 24, graisse: FontWeight.w800, couleur: p.texte)),
         if (description != null && description.isNotEmpty) ...[
           const SizedBox(height: 4),
-          Text(description, textAlign: TextAlign.center, style: police(policeTexte, taille: 13.5, couleur: p.texteDiscret, hauteur: 1.3)),
+          Text(description[0].enMajuscules + description.substring(1), textAlign: TextAlign.center, style: police(policeTexte, taille: 13.5, couleur: p.texteDiscret, hauteur: 1.3)),
         ],
         if (!aMoi) ...[
           const SizedBox(height: 14),
@@ -1134,7 +1134,7 @@ class _PuceElement extends StatelessWidget {
         onTap: () => toucherElement(context, e),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-          child: Text('${e.symbole} · ${e.nom.toLowerCase()}',
+          child: Text('${e.symbole} · ${e.nomDansPhrase}',
               style: police(policeTexte, taille: 12, graisse: FontWeight.w800, couleur: a ? Colors.white : palette(context).texte)),
         ),
       ),
@@ -1321,8 +1321,8 @@ class _EcranOuvertureCartesState extends State<EcranOuvertureCartes> {
                           ))
                         : ChargementCartes(key: _chargement),
                   ),
-                  Positioned(
-                      left: 4, top: 0, child: IconButton(tooltip: tr('Fermer'), icon: const Icon(Icons.close_rounded, color: Colors.white), onPressed: () => Navigator.of(context).maybePop())),
+                  PositionedDirectional(
+                      start: 4, top: 0, child: IconButton(tooltip: tr('Fermer'), icon: const Icon(Icons.close_rounded, color: Colors.white), onPressed: () => Navigator.of(context).maybePop())),
                 ]),
         ),
       ),
@@ -1395,7 +1395,7 @@ class EcranProbabilites extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = palette(context);
-    final format = NumberFormat.percentPattern(_langue)
+    final format = NumberFormat.percentPattern(_langue == 'bn' ? 'en_IN' : _langue)
       ..minimumFractionDigits = 0
       ..maximumSignificantDigits = 2;
     return Scaffold(

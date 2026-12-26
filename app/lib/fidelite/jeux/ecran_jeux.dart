@@ -4,10 +4,10 @@
 // à la fin, un bouton mène au jeu qui reste à faire.
 
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../etat.dart';
+import '../../dates.dart';
 import '../../langues.dart';
 import '../../reglages.dart';
 import '../../widgets.dart';
@@ -88,7 +88,7 @@ class _EcranJeuxState extends State<EcranJeux> {
               question: q,
               dejaJoue: partie?.id == q.id ? partie : null,
               jouer: (v) => jeux.jouerChiffre(q, v),
-              surTitre: DateFormat('d MMMM', etat.langue).format(maintenant),
+              surTitre: dateJourMois(maintenant),
               stats: () {
                 final s = jeux.statsChiffre;
                 return [

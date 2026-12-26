@@ -26,6 +26,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../etat.dart';
 import '../../langues.dart';
+import '../../nombres.dart';
 import '../../reglages.dart';
 import '../../widgets.dart';
 import 'avalanche.dart';
@@ -68,7 +69,7 @@ class _Acteur {
   bool partie = false; // rangée en bas
   bool vue = false; // son effet a été joué
   late final TextPainter badgeDouble = TextPainter(
-      text: TextSpan(text: '+${poussiereDoubleCarte[r]} ', style: police(policeTexte, taille: 23, graisse: FontWeight.w800, couleur: Colors.white, hauteur: 1), children: [
+      text: TextSpan(text: '${avecSigne('+', '${poussiereDoubleCarte[r]}', etat.langue)} ', style: police(policeTexte, taille: 23, graisse: FontWeight.w800, couleur: Colors.white, hauteur: 1), children: [
         TextSpan(text: String.fromCharCode(Icons.auto_awesome_rounded.codePoint), style: TextStyle(fontFamily: Icons.auto_awesome_rounded.fontFamily)),
       ]),
       textDirection: TextDirection.ltr)
@@ -868,10 +869,10 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
           ),
         ),
         ..._textes(),
-        Positioned(left: 4, top: 0, child: IconButton(tooltip: tr('Fermer'), icon: const Icon(Icons.close_rounded, color: Colors.white), onPressed: widget.onFermer)),
+        PositionedDirectional(start: 4, top: 0, child: IconButton(tooltip: tr('Fermer'), icon: const Icon(Icons.close_rounded, color: Colors.white), onPressed: widget.onFermer)),
         if (!_bilanFini)
-          Positioned(
-            left: 48,
+          PositionedDirectional(
+            start: 48,
             top: 0,
             child: ValueListenableBuilder(
               valueListenable: Sons.instance.actif,
@@ -987,14 +988,14 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
       ),
       if (_phase == _Phase.avalanche) ..._comptes(ligne),
       if (_poussiereRendue case final n when n > 0)
-        Positioned(
-          right: 14,
+        PositionedDirectional(
+          end: 14,
           top: _phase == _Phase.pile ? 40 : 12,
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
             decoration: BoxDecoration(color: const Color(0xFF6A2FD0), borderRadius: BorderRadius.circular(30)),
             child: Row(mainAxisSize: MainAxisSize.min, textDirection: TextDirection.ltr, children: [
-              Text('+$n', style: police(policeTexte, taille: 14, graisse: FontWeight.w800, couleur: Colors.white)),
+              Text(avecSigne('+', '$n', etat.langue), style: police(policeTexte, taille: 14, graisse: FontWeight.w800, couleur: Colors.white)),
               const SizedBox(width: 4),
               const Icon(Icons.auto_awesome_rounded, size: 14, color: Colors.white),
             ]),
@@ -1014,7 +1015,7 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
               builder: (_, v, e) => Opacity(opacity: v, child: e), child: Center(child: contenu)),
         ),
       if (_phase == _Phase.pile)
-        Positioned(right: 18, top: 15, child: Text('${_i + 1} / ${widget.cartes.length}', textDirection: TextDirection.ltr, style: police(policeTexte, taille: 14, graisse: FontWeight.w800, couleur: Colors.white70))),
+        PositionedDirectional(end: 18, top: 15, child: Text('${_i + 1} / ${widget.cartes.length}', textDirection: TextDirection.ltr, style: police(policeTexte, taille: 14, graisse: FontWeight.w800, couleur: Colors.white70))),
       if (_phase == _Phase.bilan) ...[
         Positioned(
           left: 56,
@@ -1360,7 +1361,7 @@ class _Scene extends CustomPainter {
   void _mosaique(Canvas canvas, {double depart = 0}) {
     final t = e._taillePochette;
     e._avalanche!.peindre(canvas, depart > 0 ? e._avalanche!.fin : e._age, e._centrePochette + Offset(0, t.height * (ligneDechirure - .5)), e._decor!.dos,
-        Offset(e._ecran.width - 46, 27), (c, r, k, a) => _lueur(c, r, k, a), e._vols.poussiere,
+        Offset(const {'ar', 'ur'}.contains(etat.langue) ? 46 : e._ecran.width - 46, 27), (c, r, k, a) => _lueur(c, r, k, a), e._vols.poussiere,
         depart: depart);
   }
 

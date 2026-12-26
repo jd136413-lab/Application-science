@@ -29,16 +29,16 @@ import 'fidelite/parcours.dart' show ouvrirDepuisBandeau;
 import 'fidelite/widgets_accueil.dart' show widgetsAccueil;
 import 'etat.dart';
 import 'fils.dart';
+import 'dates.dart';
 import 'langues.dart';
 import 'memoire.dart';
-import 'modele.dart';
 import 'navigation.dart';
 import 'notifications.dart';
 import 'presentation.dart';
 import 'reglages.dart';
 import 'stats.dart';
 import 'texte_article.dart';
-import 'traducteur.dart';
+import 'preparer_langue.dart';
 import 'widgets.dart';
 import 'pubs.dart' show prechargerPubs;
 
@@ -51,7 +51,7 @@ void main() {
         color: const Color(0xFFF2F1F6),
         child: Padding(
           padding: const EdgeInsets.all(24),
-          child: Text('Erreur d’affichage :\n${details.exceptionAsString()}',
+          child: Text('${tr('Erreur d’affichage')}\n${details.exceptionAsString()}',
               style: const TextStyle(color: Color(0xFF17161F), fontSize: 14)),
         ),
       );
@@ -98,9 +98,9 @@ class _AppNovaStemState extends State<AppNovaStem> {
     // Pubs préparées dès maintenant (consentement, AdMob, préchargement), en parallèle du reste.
     if (etat.premierLancementFait) prechargerPubs();
     await chargerTraductionsGardees(); // traductions déjà faites par le téléphone
-    // Langue sans traduction de l'agent : modèle du téléphone préparé dès maintenant.
-    if (!languesTraduitesParAgent.contains(etat.langue)) unawaited(preparerTraduction(etat.langue));
+    unawaited(preparerLangue(etat.langue)); // traductions du jour des fiches, questions des jeux
     await initializeDateFormatting(); // dates dans toutes les langues
+    reglerDates();
   }
 
   Future<void> _finirDemarrage() async {
@@ -118,6 +118,7 @@ class _AppNovaStemState extends State<AppNovaStem> {
       unawaited(statsFidelite());
       unawaited(heureSure.auRetour().then((_) => alertePochettes.demarrer()));
       unawaited(rendezVous.reprogrammer()); // rendez-vous : aujourd'hui sauté, 7 jours devant
+      unawaited(preparerLangue(etat.langue));
       filsAvancees.rafraichirSiAncien();
       widgetsAccueil.planifier(); // widgets de l'écran d'accueil remis à jour au retour dans l'appli
     });

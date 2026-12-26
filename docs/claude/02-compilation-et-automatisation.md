@@ -41,6 +41,7 @@ Commits de Claude : messages clairs en français ; `[skip ci]` sur tout ce qui n
 | Workflow | Déclenchement | Coût |
 |---|---|---|
 | `chaine.yml` « Chaîne Claude » | la tâche programmée Claude « Chaîne Sonnet + Opus », 8 h 11 et 18 h 11 (Paris) ; voir `qualite/CHAINE.md` | gratuit |
+| `langues.yml` « Robot des langues » | après « Chaîne Claude », et à 8 h 10 et 18 h 10 UTC : traduit les nouvelles fiches dans 18 langues avec un modèle libre, branche `traductions` ; voir `09-langues.md` | gratuit |
 | `agent.yml` « Agent de collecte » | **en pause depuis le 25/12/2026** (case `reprendre` décochée : rien ne tourne) ; avant : cron-job.org à 8 h 20 et 18 h 20 (Paris) ; + contrôle de la semaine le dimanche soir ; + lance la vidéo de la semaine le samedi soir | ≈ 0,05 $ / passage |
 | `app.yml` « Compiler l'app » | push sur `main` touchant `app/**` (ou à la main ; case « Google Play ») | gratuit |
 | `site.yml` « Publier le site » | push touchant `site/**`, `app/web_extra/**`, `app/web_site/**` ou le code de l'appli (la page « Jouer » est l'appli compilée pour le web) ; relancé par les robots des cartes | gratuit |

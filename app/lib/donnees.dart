@@ -102,8 +102,8 @@ Future<List<Avancee>> mettreAJourFil(String fil, {bool complet = false}) async {
 /// anciennes fiches) : pour les fiches gardées qui n'ont pas encore la langue
 /// de l'app, on va chercher seulement leurs traductions (requête légère).
 Future<void> _completerTraductions(List<Map<String, dynamic>> lignes) async {
-  final langue = etat.langue;
-  if (!languesTraduitesParAgent.contains(langue)) return;
+  if (etat.langue == 'fr') return;
+  const langue = 'en'; // la seule langue de la base : les autres langues partent d'elle (traductions_pretes.dart)
   final sans = [
     for (final l in lignes)
       if (!((l['traductions'] is Map) && (l['traductions'] as Map).containsKey(langue))) l['id'],
@@ -143,10 +143,7 @@ Future<List<Avancee>> rechercherEnLigne(String texte) async {
   final m = '*${mots.first}*';
   // 11/12 : on cherche aussi dans la traduction faite par l'agent (langue de l'app), sinon une
   // recherche en anglais, en espagnol… ne trouvait rien dans la base (colonnes en français).
-  final l = etat.langue;
-  final traduites = l != 'fr' && languesTraduitesParAgent.contains(l)
-      ? ',traductions->$l->>title.ilike.$m,traductions->$l->>summary.ilike.$m'
-      : '';
+  final traduites = etat.langue != 'fr' ? ',traductions->en->>title.ilike.$m,traductions->en->>summary.ilike.$m' : '';
   final lignes = await Supabase.instance.client
       .from('advances')
       .select()

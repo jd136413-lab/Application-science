@@ -31,10 +31,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/data/latest_all.dart' as tz_donnees;
 import 'package:timezone/timezone.dart' as tz;
 
-import 'langues.dart' show languesDisponibles;
+import 'langues.dart' show languesDisponibles, trPour;
 import 'navigation.dart';
 import 'reglages.dart';
-import 'textes_traduits.dart';
 
 /// Vrai si la compilation a reçu la configuration Firebase (secret GitHub).
 const bool notificationsPossibles = bool.fromEnvironment('NOTIFICATIONS');
@@ -190,11 +189,7 @@ String _langue(SharedPreferences prefs) {
   return 'en';
 }
 
-String _tr(String francais, String langue, {int? n}) {
-  final t = langue == 'fr' ? francais : (textesTraduits[langue]?[francais] ?? francais);
-  return n == null ? t : t.replaceAll('{n}', '$n');
-}
-
+String _tr(String francais, String langue, {int? n}) => trPour(langue, francais, n: n);
 
 /// Traduit un texte français si le modèle de langue est déjà sur le téléphone
 /// (jamais de téléchargement ici). Sinon : le texte français.

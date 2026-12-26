@@ -7,7 +7,9 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../etat.dart';
 import '../../langues.dart';
+import '../../nombres.dart';
 import '../../pubs.dart';
 import '../../reglages.dart';
 import '../../widgets.dart';
@@ -203,7 +205,7 @@ class _EcranLotsState extends State<EcranLots> {
                 FittedBox(fit: BoxFit.scaleDown, child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
                   decoration: BoxDecoration(color: const Color(0xFF12805F), borderRadius: BorderRadius.circular(20)),
-                  child: Text('−${lot.remise} %', style: police(policeTexte, taille: 11.5, graisse: FontWeight.w800, couleur: Colors.white)),
+                  child: Text(avecSigne('−', pourcentEcrit('${lot.remise}', etat.langue), etat.langue), style: police(policeTexte, taille: 11.5, graisse: FontWeight.w800, couleur: Colors.white)),
                 )),
               ],
             ])),
@@ -475,7 +477,7 @@ class EcranLot extends StatelessWidget {
                           carte: liste[i],
                           largeur: l,
                           vignette: true,
-                          badge: nouvelles[i] ? null : '+${poussiereDoubleCarte[liste[i].rarete]} ✦',
+                          badge: nouvelles[i] ? null : '${avecSigne('+', '${poussiereDoubleCarte[liste[i].rarete]}', etat.langue)} ✦',
                           couleurBadge: const Color(0xFF6A2FD0))),
                 ),
               ),

@@ -47,13 +47,21 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
   cron-job.org, Metricool (marque NovaSTEM, id 8527929 : TikTok, Instagram, Facebook, YouTube).
 
 ## Dernières nouvelles
+- 26/12 (13h50), **compilé : 20 langues + corrections de la 1.0.99 + 30 secondes + heure protégée** réunis sur `main`. Plus rien n'attend
+  « compile ». Liste des corrections : https://claude.ai/artifact/6nJouqFK1C41AZkJsHQTdm. Les fiches anciennes continuent d'être
+  traduites par le robot (`langues.yml`), sans nouvelle compilation à faire.
+- 26/12 (1h18), « une fois que tout est terminé tu peux tout compiler » : **une seule version** réunit les 20 langues (branche
+  `claude/project-thread-1lbrkz`, `09-langues.md`), les 30 secondes par question, l'heure protégée et les corrections de la 1.0.99. Compilée quand les
+  questions des jeux sont traduites et relues.
 - 25/12 (minuit), **les 8 problèmes de la vérification de la 1.0.99 sont corrigés** (« corrige tout » de Maxime), branche
-  `claude/project-thread-o4pp1q`, attend « compile ». Les raretés relues (`.github/cartes/legendaires.txt`) seront en ligne à la
+  `claude/project-thread-o4pp1q`, compilés le 26/12. Les raretés relues (`.github/cartes/legendaires.txt`) seront en ligne à la
   prochaine publication des cartes (vers le 27/12). Détail : fin de 08-fidelisation.md.
 - 25/12 (23h30), **30 secondes par question** dans les deux jeux et **heure du téléphone sans effet** (pochettes, musée, questions,
-  série) ; l'enregistrement de la collection ne peut plus se mélanger (perte rare trouvée par la vérification). Codé, attend « compile »
+  série) ; l'enregistrement de la collection ne peut plus se mélanger (perte rare trouvée par la vérification). Compilé le 26/12 (1.0.100)
   avec les corrections de la vérification générale (branche `claude/project-thread-o4pp1q`). Détail : fin de 08-fidelisation.md.
 
+- 26/12, 8h26 : **première vraie publication de la chaîne « Sonnet + Opus » réussie** : 3 fiches, 1 carte « À venir » (Chang'e 7), 0 écriture refusée,
+  traductions et notifications parties. L'agent payant est bien resté en pause à 8h20 (0 $).
 - 25/12, 22h57 : **Maxime choisit « Remplacer l'agent »** après le dernier test comparatif (agent 6,7/10 à la publication, Sonnet + Opus 8,4 du
   premier coup, agent corrigé 8,6 ; https://claude.ai/artifact/XyvvmSBxw6ud6sR2gmaKcG). La chaîne publie matin et soir, avec un choix de sujets
   plus strict (filtre « vraie avancée », étoiles sévères). Agent payant et suivi qualité en pause. À faire avec lui : mesurer l'abonnement

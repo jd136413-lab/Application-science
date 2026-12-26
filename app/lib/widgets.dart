@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import 'etat.dart';
 import 'langues.dart';
 import 'memoire.dart';
 import 'reglages.dart';
@@ -14,8 +15,38 @@ bool estSombre(BuildContext context) => Theme.of(context).brightness == Brightne
 
 Palette palette(BuildContext context) => estSombre(context) ? paletteSombre : paletteClaire;
 
-TextStyle police(String nom, {double? taille, FontWeight? graisse, Color? couleur, double? hauteur}) =>
+/// Écritures choisies pour les langues dont Figtree ou Bricolage Grotesque n'ont pas toutes les lettres (26/12/2026) :
+/// (texte, titres). Sans cela, le téléphone remplace les lettres une par une et le mot mélange deux écritures.
+/// Chinois, japonais et coréen : l'écriture du téléphone, dans la bonne variante grâce à la langue de l'appli.
+const Map<String, (String, String)> _policesParLangue = {
+  'vi': ('Be Vietnam Pro', policeTitres),
+  'ru': ('Onest', 'Onest'),
+  'uk': ('Onest', 'Onest'),
+  'ar': ('Vazirmatn', 'Vazirmatn'),
+  'ur': ('Vazirmatn', 'Vazirmatn'),
+  'hi': ('Mukta', 'Mukta'),
+  'bn': ('Hind Siliguri', 'Hind Siliguri'),
+};
+
+TextStyle police(String nom, {double? taille, FontWeight? graisse, Color? couleur, double? hauteur}) {
+  final choix = _policesParLangue[etat.langue];
+  final police = choix == null ? nom : (nom == policeTexte ? choix.$1 : (nom == policeTitres ? choix.$2 : nom));
+  return policeFixe(police, taille: taille, graisse: graisse, couleur: couleur, hauteur: hauteur);
+}
+
+/// L'écriture demandée, la même dans toutes les langues (le logo).
+TextStyle policeFixe(String nom, {double? taille, FontWeight? graisse, Color? couleur, double? hauteur}) =>
     GoogleFonts.getFont(nom, fontSize: taille, fontWeight: graisse, color: couleur, height: hauteur);
+
+/// Un titre d'une ligne trop long dans une langue (allemand, russe…) rétrécit, jusqu'à [mini] fois sa taille, au lieu
+/// d'être coupé par « … ». À donner à un Text avec maxLines: 1 et overflow: ellipsis.
+Widget surUneLigne(Widget texte, {double mini = .72, AlignmentGeometry alignement = AlignmentDirectional.centerStart}) => LayoutBuilder(
+      builder: (context, c) => FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: alignement,
+        child: ConstrainedBox(constraints: BoxConstraints(maxWidth: c.maxWidth / mini), child: texte),
+      ),
+    );
 
 /// Logo NovaSTEM : la case du tableau périodique « No 102 » + « va » + « STEM » en exposant.
 /// Avec [anime], le logo se compose la première fois qu'il apparaît (une fois par
@@ -73,13 +104,15 @@ class _LogoNovaStemState extends State<LogoNovaStem> with SingleTickerProviderSt
     final sombre = estSombre(context);
     final bord = taille * 0.068;
     final padBas = taille * 0.11;
-    final style = police(policeLogo, taille: taille, graisse: FontWeight.w700, couleur: p.texte, hauteur: 1.0);
+    final style = policeFixe(policeLogo, taille: taille, graisse: FontWeight.w700, couleur: p.texte, hauteur: 1.0);
     Paint encre(Color c, double opacite) => Paint()
       ..color = c.withValues(alpha: opacite)
       ..blendMode = sombre ? BlendMode.screen : BlendMode.multiply;
     return Semantics(
       label: nomApp,
-      child: ExcludeSemantics(
+      // le logo se lit toujours de gauche à droite, même en arabe
+      child: ExcludeSemantics(child: Directionality(
+        textDirection: TextDirection.ltr,
         child: AnimatedBuilder(
           animation: _t,
           builder: (context, _) {
@@ -116,7 +149,7 @@ class _LogoNovaStemState extends State<LogoNovaStem> with SingleTickerProviderSt
                         child: Opacity(
                           opacity: fin,
                           child: Text(logoNumero,
-                              style: police(policeTexte,
+                              style: policeFixe(policeTexte,
                                   taille: taille * 0.23, graisse: FontWeight.w700, couleur: p.texte, hauteur: 1.0)),
                         ),
                       ),
@@ -137,7 +170,7 @@ class _LogoNovaStemState extends State<LogoNovaStem> with SingleTickerProviderSt
                           Padding(
                             padding: EdgeInsets.only(left: taille * 0.04, top: taille * 0.04),
                             child: Text(logoExposant,
-                                style: police(policeTexte,
+                                style: policeFixe(policeTexte,
                                         taille: taille * 0.36, graisse: FontWeight.w700, couleur: p.texte, hauteur: 1.0)
                                     .copyWith(letterSpacing: taille * 0.36 * 0.08)),
                           ),
@@ -150,7 +183,7 @@ class _LogoNovaStemState extends State<LogoNovaStem> with SingleTickerProviderSt
             );
           },
         ),
-      ),
+      )),
     );
   }
 }
@@ -168,7 +201,7 @@ class Etoiles extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = palette(context);
     return Semantics(
-      label: '${tr('Importance {n} sur 5', n: note)} : ${tr(motsImportance[note])}',
+      label: '${tr('Importance {n} sur 5', n: note)}, ${tr(motsImportance[note])}',
       child: ExcludeSemantics(
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           for (var i = 1; i <= 5; i++)

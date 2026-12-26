@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textes des widgets dans la liste « Widgets » du téléphone et dans les aperçus (voir values/nw_textes.xml). -->
+<resources>
+    <string name="nw_nom_une">In primo piano</string>
+    <string name="nw_nom_jeu">Il gioco del giorno</string>
+    <string name="nw_nom_avenir">In arrivo</string>
+    <string name="nw_desc_une">La scoperta più importante del giorno, con immagine e stelle.</string>
+    <string name="nw_desc_jeu">Il Numero Giusto e Accadde oggi: da giocare o fatti, e la tua serie.</string>
+    <string name="nw_desc_avenir">Conto alla rovescia per i prossimi eventi di scienza e tecnologia.</string>
+    <string name="nw_ex_titre">Una corrente senza perdite a quasi 0 °C</string>
+    <string name="nw_ex_famille">Fisica e chimica</string>
+    <string name="nw_ex_source">Nature</string>
+    <string name="nw_ex_une_2">Un nuovo esopianeta nella zona abitabile</string>
+    <string name="nw_ex_une_3">Una batteria che si ricarica in 5 minuti</string>
+    <string name="nw_ex_chiffre">Il Numero Giusto</string>
+    <string name="nw_ex_quiz">Accadde oggi</string>
+    <string name="nw_ex_a_jouer">Da giocare</string>
+    <string name="nw_ex_fait">Fatto ✓</string>
+    <string name="nw_ex_question">Quanto dista la Luna, in km?</string>
+    <string name="nw_ex_compte">3 g</string>
+    <string name="nw_ex_evenement">Volo di prova di Starship</string>
+    <string name="nw_ex_date">dom 22 dic</string>
+    <string name="nw_vide">Apri NovaSTEM una volta per riempire questo widget.</string>
+</resources>

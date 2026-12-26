@@ -12,7 +12,7 @@ tr Yakın tür: {n}
 ar نوع قريب: {n}
 hi नज़दीकी प्रजाति: {n}
 bn কাছের প্রজাতি: {n}
-ur قریبی نوع: {n}
+ur قریبی انواع: {n}
 zh 近缘物种：{n}
 ja 近い種：{n}
 ko 가까운 종: {n}
@@ -20,25 +20,25 @@ id Spesies kerabat: {n}
 vi Loài gần: {n}
 
 @ Son nom vient de : {n}
-en Named after: {n}
+en Name comes from: {n}
 es Su nombre viene de: {n}
-pt Seu nome vem de: {n}
-de Benannt nach: {n}
+pt O nome vem de: {n}
+de Name stammt von: {n}
 it Il nome viene da: {n}
-nl Vernoemd naar: {n}
+nl Naam komt van: {n}
 pl Nazwa pochodzi od: {n}
-ru Название в честь: {n}
-uk Назва на честь: {n}
-tr Adını buradan alır: {n}
-ar سُمّي نسبةً إلى: {n}
-hi इसके नाम पर रखा गया: {n}
-bn যার নামে নাম: {n}
+ru Происхождение названия: {n}
+uk Походження назви: {n}
+tr Adının kaynağı: {n}
+ar أصل الاسم: {n}
+hi नाम की उत्पत्ति: {n}
+bn নামের উৎস: {n}
 ur نام کی نسبت: {n}
 zh 名字来自：{n}
 ja 名前の由来：{n}
 ko 이름의 유래: {n}
 id Namanya berasal dari: {n}
-vi Đặt tên theo: {n}
+vi Nguồn gốc tên gọi: {n}
 
 @ Son auteur : {n}
 en Its author: {n}
@@ -188,8 +188,8 @@ id Kategori: {n}
 vi Danh mục: {n}
 
 @ Dessin de l’appli : aucune photo libre trouvée pour cette carte.
-en Drawn by the app: no free photo found for this card.
-es Dibujo de la aplicación: no se encontró ninguna foto libre para esta carta.
+en Drawn by the app: no free-to-use photo found for this card.
+es Dibujo de la app: no se encontró ninguna foto libre para esta carta.
 pt Desenho do app: nenhuma foto livre encontrada para esta carta.
 de Zeichnung der App: Für diese Karte wurde kein freies Foto gefunden.
 it Disegno dell’app: nessuna foto libera trovata per questa carta.
@@ -198,12 +198,12 @@ pl Rysunek aplikacji: nie znaleziono wolnego zdjęcia dla tej karty.
 ru Рисунок приложения: свободного фото для этой карточки не найдено.
 uk Малюнок застосунку: вільного фото для цієї картки не знайдено.
 tr Uygulamanın çizimi: bu kart için özgür lisanslı fotoğraf bulunamadı.
-ar رسم من التطبيق: لم يُعثر على صورة حرة لهذه البطاقة.
-hi ऐप का चित्र: इस कार्ड के लिए कोई मुक्त फ़ोटो नहीं मिली।
-bn অ্যাপের আঁকা ছবি: এই কার্ডের জন্য কোনো মুক্ত ছবি পাওয়া যায়নি।
-ur ایپ کی ڈرائنگ: اس کارڈ کے لیے کوئی آزاد تصویر نہیں ملی۔
+ar رسم من التطبيق: لم نجد صورة مجانية لهذه البطاقة.
+hi ऐप का बनाया चित्र: इस कार्ड के लिए कोई मुफ़्त फ़ोटो नहीं मिली।
+bn অ্যাপের আঁকা ছবি: এই কার্ডের জন্য কোনো ফ্রি ছবি পাওয়া যায়নি।
+ur ایپ کی بنائی ہوئی ڈرائنگ: اس کارڈ کے لیے کوئی مفت تصویر نہیں ملی۔
 zh 应用绘制：没有找到这张卡片的免费照片。
-ja アプリの描画：このカードに使える自由な写真は見つかりませんでした。
-ko 앱이 그린 그림: 이 카드에 쓸 자유 사진을 찾지 못했습니다.
+ja アプリが描いたイラストです。このカードに使えるフリー写真は見つかりませんでした。
+ko 앱이 그린 그림이에요. 이 카드에 쓸 수 있는 무료 사진을 찾지 못했어요.
 id Gambar buatan aplikasi: tidak ada foto bebas untuk kartu ini.
-vi Hình vẽ của ứng dụng: không tìm thấy ảnh tự do cho thẻ này.
+vi Hình do ứng dụng vẽ: không tìm thấy ảnh miễn phí cho thẻ này.

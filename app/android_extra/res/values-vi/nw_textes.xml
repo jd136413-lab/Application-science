@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textes des widgets dans la liste « Widgets » du téléphone et dans les aperçus (voir values/nw_textes.xml). -->
+<resources>
+    <string name="nw_nom_une">Tiêu điểm</string>
+    <string name="nw_nom_jeu">Trò chơi hôm nay</string>
+    <string name="nw_nom_avenir">Sắp tới</string>
+    <string name="nw_desc_une">Khám phá quan trọng nhất trong ngày, kèm hình ảnh và số sao.</string>
+    <string name="nw_desc_jeu">Con số chính xác và Ngày này năm xưa: chưa chơi hay đã xong, cùng chuỗi ngày của bạn.</string>
+    <string name="nw_desc_avenir">Đếm ngược đến các sự kiện khoa học và công nghệ sắp tới.</string>
+    <string name="nw_ex_titre">Dòng điện không hao hụt ở gần 0 °C</string>
+    <string name="nw_ex_famille">Vật lý &amp; hóa học</string>
+    <string name="nw_ex_source">Nature</string>
+    <string name="nw_ex_une_2">Một ngoại hành tinh mới trong vùng ở được</string>
+    <string name="nw_ex_une_3">Pin sạc đầy trong 5 phút</string>
+    <string name="nw_ex_chiffre">Con số chính xác</string>
+    <string name="nw_ex_quiz">Ngày này năm xưa</string>
+    <string name="nw_ex_a_jouer">Chưa chơi</string>
+    <string name="nw_ex_fait">Xong ✓</string>
+    <string name="nw_ex_question">Mặt Trăng cách ta bao nhiêu km?</string>
+    <string name="nw_ex_compte">3 ngày</string>
+    <string name="nw_ex_evenement">Chuyến bay thử Starship</string>
+    <string name="nw_ex_date">CN, 22 thg 12</string>
+    <string name="nw_vide">Mở NovaSTEM một lần để tiện ích này có nội dung.</string>
+</resources>

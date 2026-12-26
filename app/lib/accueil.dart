@@ -247,7 +247,7 @@ class _EcranAccueilState extends State<EcranAccueil> {
             children: [
               for (var i = 0; i < periodes.length; i++)
                 Padding(
-                  padding: const EdgeInsets.only(right: 6),
+                  padding: const EdgeInsetsDirectional.only(end: 6),
                   child: _Pastille(
                     texte: tr(periodes[i].$1),
                     compteur: periodes[i].$2 == 0 ? _nombreNouveautes() : 0,
