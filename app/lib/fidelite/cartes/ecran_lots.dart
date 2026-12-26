@@ -7,7 +7,9 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../etat.dart';
 import '../../langues.dart';
+import '../../nombres.dart';
 import '../../pubs.dart';
 import '../../reglages.dart';
 import '../../widgets.dart';
@@ -47,14 +49,17 @@ class _EcranLotsState extends State<EcranLots> {
     setState(() => _enCours = true);
     HapticFeedback.mediumImpact();
     Ouverture? o;
+    var erreur = false;
     try {
-      o = await cartes.acheterLot(lots[_lot], _album);
-    } catch (_) {}
+      o = await cartes.acheterLot(lots[_lot], _album, encoreLa: () => mounted); // écran quitté pendant le chargement : rien n'est payé
+    } catch (_) {
+      erreur = true;
+    }
     if (!mounted) return;
     setState(() => _enCours = false);
-    if (o == null) {
+    if (erreur) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr('Pas de connexion : réessaie dans un moment.'))));
-    } else {
+    } else if (o != null) {
       Navigator.of(context).push(MaterialPageRoute(builder: (_) => EcranOuvertureLot(o!, _album), fullscreenDialog: true));
     }
   }
@@ -200,7 +205,7 @@ class _EcranLotsState extends State<EcranLots> {
                 FittedBox(fit: BoxFit.scaleDown, child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
                   decoration: BoxDecoration(color: const Color(0xFF12805F), borderRadius: BorderRadius.circular(20)),
-                  child: Text('−${lot.remise} %', style: police(policeTexte, taille: 11.5, graisse: FontWeight.w800, couleur: Colors.white)),
+                  child: Text(avecSigne('−', pourcentEcrit('${lot.remise}', etat.langue), etat.langue), style: police(policeTexte, taille: 11.5, graisse: FontWeight.w800, couleur: Colors.white)),
                 )),
               ],
             ])),
@@ -371,15 +376,24 @@ class _Sachet extends CustomPainter {
 // ------------------------------------------------------------------ l'ouverture
 
 /// Les 5 plus belles cartes dans l'animation des pochettes, puis tout le lot.
-class EcranOuvertureLot extends StatelessWidget {
+class EcranOuvertureLot extends StatefulWidget {
   final Ouverture lot;
   final String album;
   const EcranOuvertureLot(this.lot, this.album, {super.key});
 
   @override
+  State<EcranOuvertureLot> createState() => _EcranOuvertureLotState();
+}
+
+class _EcranOuvertureLotState extends State<EcranOuvertureLot> {
+  bool _ouverte = false;
+
+  @override
   Widget build(BuildContext context) {
+    final EcranOuvertureLot(:lot, :album) = widget;
     final debut = math.max(0, lot.cartes.length - cartesParPochette);
-    void suite() => debut == 0
+    // fermé avant d'avoir ouvert un petit lot : ses cartes, déjà payées, sont montrées quand même
+    void suite() => debut == 0 && _ouverte
         ? Navigator.of(context).pop()
         : Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => EcranLot(lot, album)));
     return AnnotatedRegion<SystemUiOverlayStyle>(
@@ -393,6 +407,7 @@ class EcranOuvertureLot extends StatelessWidget {
             album: album,
             lot: lot,
             onFermer: suite,
+            onOuvert: () => _ouverte = true,
             onFiche: (c) => ouvrirFicheCarte(context, c),
             boutons: [
               boutonNuit(debut == 0 ? tr('Fermer') : trv('Voir les {n} cartes', {'n': '${lot.cartes.length}'}), Icons.grid_view_rounded, suite),
@@ -462,7 +477,7 @@ class EcranLot extends StatelessWidget {
                           carte: liste[i],
                           largeur: l,
                           vignette: true,
-                          badge: nouvelles[i] ? null : '+${poussiereDoubleCarte[liste[i].rarete]} ✦',
+                          badge: nouvelles[i] ? null : '${avecSigne('+', '${poussiereDoubleCarte[liste[i].rarete]}', etat.langue)} ✦',
                           couleurBadge: const Color(0xFF6A2FD0))),
                 ),
               ),

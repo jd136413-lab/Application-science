@@ -1,0 +1,232 @@
+# Onglet « À venir » : sortes d'événements (18/11/2026), restées en français dans toutes les langues jusqu'au 26/12/2026.
+
+@ Mission spatiale
+en Space mission
+es Misión espacial
+pt Missão espacial
+de Raumfahrtmission
+it Missione spaziale
+nl Ruimtemissie
+pl Misja kosmiczna
+ru Космическая миссия
+uk Космічна місія
+tr Uzay görevi
+ar مهمة فضائية
+hi अंतरिक्ष मिशन
+bn মহাকাশ অভিযান
+ur خلائی مشن
+zh 太空任务
+ja 宇宙ミッション
+ko 우주 임무
+id Misi antariksa
+vi Sứ mệnh không gian
+
+@ Sortie d’un produit
+en New product
+es Nuevo producto
+pt Novo produto
+de Produktstart
+it Nuovo prodotto
+nl Nieuw product
+pl Premiera produktu
+ru Новинка
+uk Новинка
+tr Yeni ürün
+ar منتج جديد
+hi नया उत्पाद
+bn নতুন পণ্য
+ur نئی پروڈکٹ
+zh 产品上市
+ja 製品の発売
+ko 제품 출시
+id Produk baru
+vi Ra mắt sản phẩm
+
+@ Présentation officielle
+en Official unveiling
+es Presentación oficial
+pt Apresentação oficial
+de Offizielle Vorstellung
+it Presentazione ufficiale
+nl Officiële presentatie
+pl Oficjalna prezentacja
+ru Официальная презентация
+uk Офіційна презентація
+tr Resmî tanıtım
+ar عرض رسمي
+hi आधिकारिक प्रस्तुति
+bn আনুষ্ঠানিক উন্মোচন
+ur باضابطہ رونمائی
+zh 官方发布会
+ja 公式発表会
+ko 공식 발표회
+id Peluncuran resmi
+vi Giới thiệu chính thức
+
+@ Salon ou conférence
+en Trade show or conference
+es Feria o conferencia
+pt Feira ou conferência
+de Messe oder Konferenz
+it Fiera o conferenza
+nl Beurs of conferentie
+pl Targi lub konferencja
+ru Выставка или конференция
+uk Виставка або конференція
+tr Fuar veya konferans
+ar معرض أو مؤتمر
+hi प्रदर्शनी या सम्मेलन
+bn মেলা বা সম্মেলন
+ur نمائش یا کانفرنس
+zh 展会或会议
+ja 展示会・会議
+ko 전시회 또는 학회
+id Pameran atau konferensi
+vi Triển lãm hoặc hội nghị
+
+@ Résultats d’une étude
+en Study results
+es Resultados de un estudio
+pt Resultados de um estudo
+de Studienergebnisse
+it Risultati di uno studio
+nl Onderzoeksresultaten
+pl Wyniki badania
+ru Результаты исследования
+uk Результати дослідження
+tr Araştırma sonuçları
+ar نتائج دراسة
+hi अध्ययन के नतीजे
+bn গবেষণার ফলাফল
+ur تحقیق کے نتائج
+zh 研究结果
+ja 研究結果
+ko 연구 결과
+id Hasil penelitian
+vi Kết quả nghiên cứu
+
+@ Décision officielle
+en Official decision
+es Decisión oficial
+pt Decisão oficial
+de Offizielle Entscheidung
+it Decisione ufficiale
+nl Officieel besluit
+pl Oficjalna decyzja
+ru Официальное решение
+uk Офіційне рішення
+tr Resmî karar
+ar قرار رسمي
+hi आधिकारिक फ़ैसला
+bn সরকারি সিদ্ধান্ত
+ur سرکاری فیصلہ
+zh 官方决定
+ja 公式決定
+ko 공식 결정
+id Keputusan resmi
+vi Quyết định chính thức
+
+@ Remise de prix
+en Award ceremony
+es Entrega de premios
+pt Entrega de prêmios
+de Preisverleihung
+it Cerimonia di premiazione
+nl Prijsuitreiking
+pl Wręczenie nagród
+ru Вручение премии
+uk Вручення премії
+tr Ödül töreni
+ar حفل توزيع جوائز
+hi पुरस्कार समारोह
+bn পুরস্কার প্রদান
+ur تقریبِ انعامات
+zh 颁奖典礼
+ja 授賞式
+ko 시상식
+id Penyerahan penghargaan
+vi Lễ trao giải
+
+@ Premier essai
+en First test
+es Primera prueba
+pt Primeiro teste
+de Erster Test
+it Primo test
+nl Eerste test
+pl Pierwszy test
+ru Первое испытание
+uk Перше випробування
+tr İlk deneme
+ar أول تجربة
+hi पहला परीक्षण
+bn প্রথম পরীক্ষা
+ur پہلا تجربہ
+zh 首次测试
+ja 初試験
+ko 첫 시험
+id Uji coba pertama
+vi Thử nghiệm đầu tiên
+
+@ D’où
+en Launch site
+es Desde
+pt De onde
+de Startort
+it Da dove
+nl Vanaf
+pl Skąd
+ru Откуда
+uk Звідки
+tr Nereden
+ar من أين
+hi कहाँ से
+bn কোথা থেকে
+ur کہاں سے
+zh 发射地点
+ja 打ち上げ場所
+ko 발사 장소
+id Dari mana
+vi Từ đâu
+
+@ Où
+en Where
+es Dónde
+pt Onde
+de Wo
+it Dove
+nl Waar
+pl Gdzie
+ru Где
+uk Де
+tr Nerede
+ar أين
+hi कहाँ
+bn কোথায়
+ur کہاں
+zh 地点
+ja 場所
+ko 장소
+id Di mana
+vi Ở đâu
+
+@ de cartes à découvrir
+en cards to discover
+es de cartas por descubrir
+pt de cartas para descobrir
+de Karten zu entdecken
+it di carte da scoprire
+nl kaarten om te ontdekken
+pl kart do odkrycia
+ru карточек ждут тебя
+uk карток чекають на тебе
+tr kart keşfedilmeyi bekliyor
+ar بطاقة لاكتشافها
+hi कार्ड खोजने के लिए
+bn কার্ড আবিষ্কারের অপেক্ষায়
+ur کارڈ دریافت کرنے کے لیے
+zh 张卡片等你发现
+ja 枚のカードを見つけよう
+ko 장의 카드를 만나 보세요
+id kartu untuk ditemukan
+vi thẻ đang chờ khám phá

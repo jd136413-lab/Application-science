@@ -10,18 +10,18 @@ de Diese Entdeckung teilen
 it Condividi questa scoperta
 nl Deze ontdekking delen
 pl Udostępnij to odkrycie
-ru Поделиться открытием
-uk Поділитися відкриттям
+ru Поделиться этим открытием
+uk Поділитися цим відкриттям
 tr Bu keşfi paylaş
 ar شارك هذا الاكتشاف
-hi यह खोज साझा करें
+hi यह खोज शेयर करें
 bn এই আবিষ্কারটি শেয়ার করুন
 ur یہ دریافت شیئر کریں
 zh 分享这项发现
 ja この発見をシェア
 ko 이 발견 공유하기
 id Bagikan penemuan ini
-vi Chia sẻ khám phá này
+vi Chia sẻ phát minh này
 
 @ Image
 en Image
@@ -66,25 +66,25 @@ id Disarankan
 vi Nên dùng
 
 @ Une belle carte à envoyer sur WhatsApp, Instagram, Snapchat…
-en A nice card to send on WhatsApp, Instagram, Snapchat…
-es Una tarjeta bonita para enviar por WhatsApp, Instagram, Snapchat…
-pt Um cartão bonito para enviar no WhatsApp, Instagram, Snapchat…
-de Eine schöne Karte für WhatsApp, Instagram, Snapchat…
-it Una bella card da inviare su WhatsApp, Instagram, Snapchat…
-nl Een mooie kaart om te sturen via WhatsApp, Instagram, Snapchat…
-pl Ładna karta do wysłania na WhatsAppie, Instagramie, Snapchacie…
-ru Красивая карточка для WhatsApp, Instagram, Snapchat…
-uk Гарна картка для WhatsApp, Instagram, Snapchat…
-tr WhatsApp, Instagram, Snapchat… için güzel bir kart
-ar بطاقة جميلة لإرسالها على واتساب وإنستغرام وسناب شات…
-hi WhatsApp, Instagram, Snapchat… पर भेजने के लिए सुंदर कार्ड
-bn WhatsApp, Instagram, Snapchat…-এ পাঠানোর জন্য সুন্দর কার্ড
-ur WhatsApp، Instagram، Snapchat… پر بھیجنے کے لیے خوبصورت کارڈ
-zh 一张漂亮的卡片，可发到微信、WhatsApp、Instagram…
-ja WhatsApp、Instagram、Snapchat… に送れるきれいなカード
-ko WhatsApp, Instagram, Snapchat…에 보낼 예쁜 카드
-id Kartu cantik untuk dikirim lewat WhatsApp, Instagram, Snapchat…
-vi Một tấm thiệp đẹp để gửi qua WhatsApp, Instagram, Snapchat…
+en A nice picture to send on WhatsApp, Instagram, Snapchat…
+es Una imagen bonita para enviar por WhatsApp, Instagram, Snapchat…
+pt Uma imagem bonita para enviar no WhatsApp, Instagram, Snapchat…
+de Ein schönes Bild für WhatsApp, Instagram, Snapchat …
+it Una bella immagine da inviare su WhatsApp, Instagram, Snapchat…
+nl Een mooie afbeelding voor WhatsApp, Instagram, Snapchat…
+pl Ładny obrazek na WhatsAppa, Instagram, Snapchata…
+ru Красивая картинка для WhatsApp, Instagram, Snapchat…
+uk Гарне зображення для WhatsApp, Instagram, Snapchat…
+tr WhatsApp, Instagram, Snapchat… için güzel bir görsel
+ar صورة جميلة لإرسالها على واتساب وإنستغرام وسناب شات…
+hi WhatsApp, Instagram, Snapchat… पर भेजने के लिए सुंदर तस्वीर
+bn WhatsApp, Instagram, Snapchat…-এ পাঠানোর জন্য সুন্দর ছবি
+ur WhatsApp، Instagram، Snapchat… پر بھیجنے کے لیے خوبصورت تصویر
+zh 一张漂亮的图片，可发到微信、WhatsApp、Instagram…
+ja WhatsApp、Instagram、Snapchat…に送れるきれいな画像
+ko WhatsApp, Instagram, Snapchat…에 보낼 예쁜 이미지
+id Gambar cantik untuk dikirim lewat WhatsApp, Instagram, Snapchat…
+vi Một hình ảnh đẹp để gửi qua WhatsApp, Instagram, Snapchat…
 
 @ Lien
 en Link
@@ -109,24 +109,24 @@ vi Liên kết
 
 @ Le lien vers la fiche, à coller où tu veux.
 en The link to the article, to paste wherever you like.
-es El enlace a la ficha, para pegarlo donde quieras.
-pt O link para a ficha, para colar onde quiseres.
-de Der Link zum Beitrag, zum Einfügen, wo du willst.
-it Il link alla scheda, da incollare dove vuoi.
+es El enlace al artículo, para pegarlo donde quieras.
+pt O link do artigo, para colar onde você quiser.
+de Der Link zum Artikel, zum Einfügen, wo du willst.
+it Il link all’articolo, da incollare dove vuoi.
 nl De link naar het artikel, om te plakken waar je wilt.
 pl Link do artykułu, do wklejenia, gdzie chcesz.
-ru Ссылка на карточку — вставь, куда хочешь.
-uk Посилання на картку — встав, куди хочеш.
+ru Ссылка на статью — вставь куда хочешь.
+uk Посилання на статтю — встав куди хочеш.
 tr Habere giden bağlantı, istediğin yere yapıştır.
-ar رابط البطاقة، لتلصقه أينما تريد.
+ar رابط المقال، لتلصقه أينما تريد.
 hi लेख का लिंक, जहाँ चाहें चिपकाएँ।
 bn নিবন্ধের লিংক, যেখানে খুশি পেস্ট করুন।
 ur مضمون کا لنک، جہاں چاہیں پیسٹ کریں۔
 zh 这篇文章的链接，想贴哪儿就贴哪儿。
 ja 記事へのリンク。好きな場所に貼り付けられます。
 ko 기사 링크, 원하는 곳에 붙여 넣으세요.
-id Tautan ke artikel, tempel di mana saja.
-vi Liên kết tới bài, dán ở đâu tùy bạn.
+id Tautan ke artikel, bisa ditempel di mana saja.
+vi Liên kết đến bài viết, dán ở đâu tùy bạn.
 
 @ Partager en image
 en Share as an image
@@ -140,7 +140,7 @@ ru Поделиться картинкой
 uk Поділитися зображенням
 tr Görsel olarak paylaş
 ar المشاركة كصورة
-hi तस्वीर के रूप में साझा करें
+hi तस्वीर के रूप में शेयर करें
 bn ছবি হিসেবে শেয়ার করুন
 ur تصویر کے طور پر شیئر کریں
 zh 以图片分享
@@ -157,8 +157,8 @@ de Quadrat
 it Quadrato
 nl Vierkant
 pl Kwadrat
-ru Квадрат
-uk Квадрат
+ru Квадратный
+uk Квадратний
 tr Kare
 ar مربّع
 hi वर्गाकार
@@ -178,8 +178,8 @@ de Hochformat
 it Verticale
 nl Staand
 pl Pionowy
-ru Вертикально
-uk Вертикально
+ru Вертикальный
+uk Вертикальний
 tr Dikey
 ar عمودي
 hi खड़ा
@@ -194,7 +194,7 @@ vi Dọc
 @ L’image est créée sur ton téléphone, dans la langue de l’appli.
 en The image is created on your phone, in the app’s language.
 es La imagen se crea en tu teléfono, en el idioma de la app.
-pt A imagem é criada no seu celular, no idioma da app.
+pt A imagem é criada no seu celular, no idioma do app.
 de Das Bild wird auf deinem Handy erstellt, in der Sprache der App.
 it L’immagine viene creata sul tuo telefono, nella lingua dell’app.
 nl De afbeelding wordt op je telefoon gemaakt, in de taal van de app.
@@ -208,9 +208,9 @@ bn ছবিটি আপনার ফোনেই, অ্যাপের ভা
 ur تصویر آپ کے فون پر، ایپ کی زبان میں بنتی ہے۔
 zh 图片在你的手机上生成，使用应用的语言。
 ja 画像はスマホの中で、アプリの言語で作られます。
-ko 이미지는 휴대폰에서 앱 언어로 만들어집니다.
-id Gambar dibuat di ponselmu, dalam bahasa aplikasi.
-vi Hình được tạo ngay trên điện thoại, bằng ngôn ngữ của ứng dụng.
+ko 이미지는 휴대폰에서 앱 언어로 만들어져요.
+id Gambar dibuat di ponsel Anda, dalam bahasa aplikasi.
+vi Hình được tạo ngay trên điện thoại của bạn, bằng ngôn ngữ của ứng dụng.
 
 @ Partager l’image
 en Share the image
@@ -224,7 +224,7 @@ ru Поделиться картинкой
 uk Поділитися зображенням
 tr Görseli paylaş
 ar شارك الصورة
-hi तस्वीर साझा करें
+hi तस्वीर शेयर करें
 bn ছবি শেয়ার করুন
 ur تصویر شیئر کریں
 zh 分享图片
@@ -236,7 +236,7 @@ vi Chia sẻ hình
 @ Télécharger l’image
 en Download the image
 es Descargar la imagen
-pt Descarregar a imagem
+pt Baixar a imagem
 de Bild herunterladen
 it Scarica l’immagine
 nl Afbeelding downloaden
@@ -312,7 +312,7 @@ hi Google Play पर उपलब्ध
 bn Google Play-তে পাওয়া যাচ্ছে
 ur Google Play پر دستیاب
 zh 在 Google Play 下载
-ja Google Play で手に入れよう
+ja Google Playで入手
 ko Google Play에서 받기
 id Tersedia di Google Play
 vi Có trên Google Play
@@ -404,7 +404,7 @@ vi Buổi sáng
 @ Avec le petit-déjeuner
 en With breakfast
 es Con el desayuno
-pt Ao pequeno-almoço
+pt No café da manhã
 de Zum Frühstück
 it A colazione
 nl Bij het ontbijt
@@ -488,7 +488,7 @@ vi Buổi tối
 @ En rentrant le soir
 en When you get home
 es Al volver a casa
-pt Ao chegar a casa
+pt Ao chegar em casa
 de Wenn du nach Hause kommst
 it Quando torni a casa
 nl Als je thuiskomt
@@ -530,7 +530,7 @@ vi Giờ khác
 @ Choisis l’heure qui te va
 en Pick the time that suits you
 es Elige la hora que te venga bien
-pt Escolhe a hora que te dá jeito
+pt Escolha a hora que for melhor para você
 de Wähle die Uhrzeit, die dir passt
 it Scegli l’ora che preferisci
 nl Kies het tijdstip dat jou past
@@ -551,7 +551,7 @@ vi Chọn giờ hợp với bạn
 @ Ce que tu recevras
 en What you’ll get
 es Lo que recibirás
-pt O que vais receber
+pt O que você vai receber
 de Das bekommst du
 it Cosa riceverai
 nl Wat je krijgt
@@ -635,7 +635,7 @@ vi Không nhắc. Bạn có thể chọn sau trong Cài đặt → Thông báo.
 @ C’est noté : rendez-vous chaque jour à {heure}.
 en Got it: see you every day at {heure}.
 es Anotado: nos vemos cada día a las {heure}.
-pt Combinado: até amanhã às {heure}, todos os dias.
+pt Combinado: todos os dias às {heure}.
 de Notiert: bis jeden Tag um {heure}.
 it Fatto: appuntamento ogni giorno alle {heure}.
 nl Genoteerd: elke dag om {heure}.
@@ -665,11 +665,11 @@ ru Уведомления заблокированы: разреши их в н�
 uk Сповіщення заблоковано: дозволь їх у налаштуваннях телефона.
 tr Bildirimler engelli: telefon ayarlarından izin ver.
 ar الإشعارات محظورة: اسمح بها من إعدادات الهاتف.
-hi सूचनाएँ बंद हैं: फ़ोन की सेटिंग्स में इन्हें चालू करें।
+hi सूचनाएँ बंद हैं: फ़ोन की सेटिंग्स में इनकी अनुमति दें।
 bn বিজ্ঞপ্তি বন্ধ আছে: ফোনের সেটিংসে চালু করুন।
 ur اطلاعات بند ہیں: فون کی ترتیبات میں اجازت دیں۔
 zh 通知已被关闭：请在手机设置中允许。
-ja 通知がオフです。スマホの設定で許可してください。
+ja 通知がオフになっています。スマホの設定で許可してください。
 ko 알림이 꺼져 있어요: 휴대폰 설정에서 허용해 주세요.
 id Notifikasi diblokir: izinkan di pengaturan ponsel.
 vi Thông báo đang bị chặn: hãy cho phép trong cài đặt điện thoại.
@@ -692,29 +692,29 @@ ur آپ کا سائنس کا وقت
 zh 你的科学时间
 ja あなたの科学タイム
 ko 나의 과학 시간
-id Waktu sainsmu
+id Waktu sains Anda
 vi Giờ khoa học của bạn
 
 @ Deux minutes pour savoir ce qui a vraiment avancé.
-en Two minutes to find out what really moved forward.
+en Two minutes to find out what has really moved forward.
 es Dos minutos para saber qué ha avanzado de verdad.
-pt Dois minutos para saber o que avançou mesmo.
+pt Dois minutos para saber o que realmente avançou.
 de Zwei Minuten, um zu wissen, was wirklich vorangeht.
-it Due minuti per sapere cosa è davvero avanzato.
-nl Twee minuten om te weten wat er echt vooruitging.
-pl Dwie minuty, by wiedzieć, co naprawdę się zmieniło.
+it Due minuti per sapere che cosa è avanzato davvero.
+nl Twee minuten om te weten wat er echt vooruit is gegaan.
+pl Dwie minuty, by dowiedzieć się, co naprawdę poszło naprzód.
 ru Две минуты, чтобы узнать, что действительно продвинулось.
 uk Дві хвилини, щоб дізнатися, що справді просунулося.
 tr Gerçekten neyin ilerlediğini öğrenmek için iki dakika.
 ar دقيقتان لتعرف ما الذي تقدّم فعلًا.
-hi दो मिनट में जानिए असल में क्या आगे बढ़ा।
+hi दो मिनट में जानें कि असल में क्या आगे बढ़ा।
 bn দুই মিনিটে জানুন আসলে কী এগোল।
 ur دو منٹ میں جانیں کہ واقعی کیا آگے بڑھا۔
 zh 两分钟，看看真正有了哪些进展。
 ja 2分で、本当に進んだことがわかります。
-ko 2분이면 정말 무엇이 발전했는지 알 수 있어요.
+ko 2분이면 무엇이 정말 발전했는지 알 수 있어요.
 id Dua menit untuk tahu apa yang benar-benar maju.
-vi Hai phút để biết điều gì thật sự tiến bộ.
+vi Hai phút để biết điều gì thật sự đã tiến bộ.
 
 @ C’est l’heure de ta dose de science
 en Time for your dose of science
@@ -734,29 +734,29 @@ ur سائنس کی خوراک کا وقت
 zh 来点科学的时间到了
 ja 科学のひとときの時間です
 ko 과학 한 스푼의 시간이에요
-id Saatnya dosis sainsmu
+id Saatnya dosis sains Anda
 vi Đến giờ liều khoa học của bạn
 
 @ Les avancées les plus importantes du jour t’attendent.
-en Today’s most important breakthroughs are waiting for you.
+en Today’s most important advances are waiting for you.
 es Los avances más importantes del día te esperan.
-pt Os avanços mais importantes do dia esperam por ti.
-de Die wichtigsten Fortschritte des Tages warten auf dich.
-it I progressi più importanti del giorno ti aspettano.
-nl De belangrijkste doorbraken van vandaag wachten op je.
-pl Czekają na ciebie najważniejsze postępy dnia.
-ru Тебя ждут самые важные достижения дня.
-uk На тебе чекають найважливіші досягнення дня.
+pt Os avanços mais importantes do dia esperam por você.
+de Die wichtigsten Neuigkeiten des Tages warten auf dich.
+it Le scoperte più importanti del giorno ti aspettano.
+nl Het belangrijkste nieuws van vandaag wacht op je.
+pl Czekają na ciebie najważniejsze odkrycia dnia.
+ru Тебя ждут самые важные открытия дня.
+uk На тебе чекають найважливіші відкриття дня.
 tr Günün en önemli gelişmeleri seni bekliyor.
-ar أهم تقدّمات اليوم في انتظارك.
-hi आज की सबसे अहम प्रगति आपका इंतज़ार कर रही है।
-bn আজকের সবচেয়ে গুরুত্বপূর্ণ অগ্রগতি আপনার অপেক্ষায়।
-ur آج کی سب سے اہم پیش رفت آپ کی منتظر ہے۔
+ar أهم إنجازات اليوم في انتظارك.
+hi आज की सबसे अहम खोजें आपका इंतज़ार कर रही हैं।
+bn আজকের সবচেয়ে গুরুত্বপূর্ণ আবিষ্কারগুলো আপনার অপেক্ষায়।
+ur آج کی سب سے اہم دریافتیں آپ کی منتظر ہیں۔
 zh 今天最重要的进展正等着你。
-ja 今日いちばん大事な進歩が待っています。
-ko 오늘 가장 중요한 발전들이 기다리고 있어요.
-id Kemajuan terpenting hari ini menunggumu.
-vi Những tiến bộ quan trọng nhất hôm nay đang chờ bạn.
+ja 今日いちばん大事なニュースが待っています。
+ko 오늘 가장 중요한 소식이 기다리고 있어요.
+id Penemuan terpenting hari ini menunggu Anda.
+vi Những tin quan trọng nhất hôm nay đang chờ bạn.
 
 @ Quoi de neuf dans la science ?
 en What’s new in science?
@@ -774,7 +774,7 @@ hi विज्ञान में नया क्या है?
 bn বিজ্ঞানে নতুন কী?
 ur سائنس میں نیا کیا ہے؟
 zh 科学界有什么新鲜事？
-ja 科学の世界で何が新しい？
+ja 科学の世界の新しい話題は？
 ko 과학계엔 무슨 새 소식이 있을까요?
 id Apa yang baru di dunia sains?
 vi Khoa học có gì mới?
@@ -801,37 +801,37 @@ id Semenit sains?
 vi Một phút khoa học nhé?
 
 @ Une notification par jour pour les découvertes du jour. Jamais si tu es déjà passé ce jour-là.
-en One notification a day for the day's discoveries. Never if you've already stopped by that day.
-es Una notificación al día con los descubrimientos del día. Nunca si ya has pasado ese día.
-pt Uma notificação por dia com as descobertas do dia. Nunca se já passaste por cá nesse dia.
+en One notification a day for the day’s discoveries. Never if you’ve already stopped by that day.
+es Una notificación al día con los descubrimientos del día. Ninguna si ya has abierto la app ese día.
+pt Uma notificação por dia com as descobertas do dia. Nunca se você já tiver aberto o app nesse dia.
 de Eine Benachrichtigung pro Tag für die Entdeckungen des Tages. Nie, wenn du an dem Tag schon vorbeigeschaut hast.
-it Una notifica al giorno per le scoperte del giorno. Mai se sei già passato quel giorno.
+it Una notifica al giorno per le scoperte del giorno. Mai se hai già aperto l’app quel giorno.
 nl Eén melding per dag voor de ontdekkingen van de dag. Nooit als je die dag al bent langsgekomen.
-pl Jedno powiadomienie dziennie o odkryciach dnia. Nigdy, jeśli już zajrzałeś tego dnia.
-ru Одно уведомление в день об открытиях дня. Никогда, если ты уже заходил в этот день.
-uk Одне сповіщення на день про відкриття дня. Ніколи, якщо ти вже заходив цього дня.
-tr Günün keşifleri için günde bir bildirim. O gün zaten uğradıysan asla.
-ar إشعار واحد يوميًا لاكتشافات اليوم. لا شيء إن كنت قد زرت التطبيق في ذلك اليوم.
-hi दिन की खोजों के लिए रोज़ एक सूचना। अगर आप उस दिन पहले ही आ चुके हैं तो कभी नहीं।
-bn দিনের আবিষ্কারের জন্য দিনে একটি বিজ্ঞপ্তি। সেদিন আগেই এসে থাকলে কখনো নয়।
-ur دن کی دریافتوں کے لیے روزانہ ایک اطلاع۔ اگر آپ اس دن پہلے ہی آ چکے ہیں تو کبھی نہیں۔
+pl Jedno powiadomienie dziennie o odkryciach dnia. Żadnego, jeśli aplikacja była już otwarta tego dnia.
+ru Одно уведомление в день об открытиях дня. Не придёт, если в этот день приложение уже открывалось.
+uk Одне сповіщення на день про відкриття дня. Не надійде, якщо того дня застосунок уже відкривали.
+tr Günün keşifleri için günde bir bildirim. O gün uygulamayı açtıysan hiç gelmez.
+ar إشعار واحد يوميًا باكتشافات اليوم. ولن يصلك إن كنت قد فتحت التطبيق في ذلك اليوم.
+hi दिन की खोजों के लिए रोज़ एक सूचना। अगर आप उस दिन ऐप खोल चुके हैं, तो कोई सूचना नहीं।
+bn দিনের আবিষ্কারের জন্য দিনে একটি বিজ্ঞপ্তি। সেদিন আগেই অ্যাপ খুলে থাকলে একটিও নয়।
+ur دن کی دریافتوں کے لیے روزانہ ایک اطلاع۔ اگر آپ اس دن ایپ کھول چکے ہیں تو کوئی اطلاع نہیں۔
 zh 每天一条通知，带来当天的发现。如果你当天已经来过，就不会打扰。
 ja その日の発見をお知らせする通知を1日1回。その日にもう訪れていれば届きません。
 ko 하루 한 번, 오늘의 발견을 알려 드려요. 그날 이미 들렀다면 보내지 않아요.
-id Satu notifikasi sehari untuk penemuan hari ini. Tidak pernah jika kamu sudah mampir hari itu.
-vi Mỗi ngày một thông báo về các khám phá trong ngày. Không bao giờ nếu bạn đã ghé hôm đó.
+id Satu notifikasi sehari untuk penemuan hari ini. Tidak dikirim jika Anda sudah membuka aplikasi hari itu.
+vi Mỗi ngày một thông báo về các khám phá trong ngày. Sẽ không gửi nếu hôm đó bạn đã mở ứng dụng.
 
 @ À quelle heure veux-tu ton rendez-vous science ?
 en What time would you like your science moment?
 es ¿A qué hora quieres tu cita con la ciencia?
 pt A que horas você quer seu encontro com a ciência?
-de Um wie viel Uhr möchtest du deine Wissenschaftsverabredung?
+de Um wie viel Uhr möchtest du deinen Wissenschaftsmoment?
 it A che ora vuoi il tuo appuntamento con la scienza?
 nl Hoe laat wil je je wetenschapsmoment?
 pl O której godzinie chcesz swoją chwilę z nauką?
 ru Во сколько тебе удобно встречаться с наукой?
 uk О котрій тобі зручно зустрічатися з наукою?
-tr Bilim randevun saat kaçta olsun?
+tr Bilim buluşman saat kaçta olsun?
 ar في أي ساعة تريد موعدك مع العلوم؟
 hi आप विज्ञान का समय कितने बजे चाहते हैं?
 bn আপনার বিজ্ঞানের সময় কখন চান?
@@ -839,14 +839,14 @@ ur آپ اپنا سائنس کا وقت کس وقت چاہتے ہیں؟
 zh 你想在几点和科学见面？
 ja 科学の時間は何時がいいですか？
 ko 몇 시에 과학 시간을 가질까요?
-id Jam berapa kamu ingin janji sainsmu?
+id Jam berapa Anda ingin waktu sains Anda?
 vi Bạn muốn hẹn với khoa học lúc mấy giờ?
 
 @ À la une aujourd’hui
-en Today's top story
+en Today’s top story
 es Lo más destacado de hoy
 pt O destaque de hoje
-de Heute im Fokus
+de Das Wichtigste heute
 it In primo piano oggi
 nl Vandaag uitgelicht
 pl Najważniejsze dziś
@@ -854,17 +854,17 @@ ru Главное сегодня
 uk Головне сьогодні
 tr Bugünün öne çıkanı
 ar أبرز خبر اليوم
-hi आज की मुख्य खोज
+hi आज की मुख्य ख़बर
 bn আজকের প্রধান খবর
 ur آج کی نمایاں خبر
 zh 今日头条
 ja 今日のトップ
-ko 오늘의 톱
+ko 오늘의 주요 소식
 id Sorotan hari ini
 vi Nổi bật hôm nay
 
 @ Les découvertes du jour sont prêtes, triées par importance.
-en Today's discoveries are ready, sorted by importance.
+en Today’s discoveries are ready, sorted by importance.
 es Los descubrimientos del día están listos, ordenados por importancia.
 pt As descobertas do dia estão prontas, ordenadas por importância.
 de Die Entdeckungen des Tages sind bereit, nach Wichtigkeit sortiert.
@@ -881,11 +881,11 @@ ur آج کی دریافتیں تیار ہیں، اہمیت کے لحاظ سے ت
 zh 今天的发现已准备好，按重要性排列。
 ja 今日の発見が届きました。重要な順に並んでいます。
 ko 오늘의 발견이 준비됐어요. 중요한 순서대로 정리했어요.
-id Penemuan hari ini sudah siap, diurutkan menurut kepentingan.
+id Penemuan hari ini sudah siap, diurutkan menurut tingkat kepentingan.
 vi Các khám phá hôm nay đã sẵn sàng, sắp xếp theo mức độ quan trọng.
 
 @ Le jeu du jour t’attend
-en Today's game is waiting for you
+en Today’s game is waiting for you
 es El juego del día te espera
 pt O jogo do dia está esperando você
 de Das Spiel des Tages wartet auf dich
@@ -902,32 +902,32 @@ ur آج کا کھیل آپ کا منتظر ہے
 zh 今日游戏在等你
 ja 今日のゲームが待っています
 ko 오늘의 게임이 기다리고 있어요
-id Permainan hari ini menunggumu
+id Permainan hari ini menunggu Anda
 vi Trò chơi hôm nay đang chờ bạn
 
 @ Une question, une seule chance : sauras-tu viser juste ?
 en One question, one chance: can you hit the mark?
 es Una pregunta, una sola oportunidad: ¿darás en el blanco?
-pt Uma pergunta, uma só tentativa: vais acertar em cheio?
+pt Uma pergunta, uma só tentativa: você vai acertar em cheio?
 de Eine Frage, ein Versuch: Triffst du ins Schwarze?
 it Una domanda, una sola possibilità: farai centro?
-nl Eén vraag, één kans: zit je er precies op?
+nl Eén vraag, één kans: raak jij de roos?
 pl Jedno pytanie, jedna szansa: trafisz w dziesiątkę?
 ru Один вопрос, одна попытка: попадёшь в точку?
 uk Одне питання, одна спроба: влучиш у ціль?
 tr Tek soru, tek şans: tam isabet edebilecek misin?
 ar سؤال واحد وفرصة واحدة: هل ستصيب الهدف؟
-hi एक सवाल, एक मौका: क्या आप सही निशाना लगाएँगे?
-bn একটি প্রশ্ন, একটিই সুযোগ: ঠিক লক্ষ্যে লাগাতে পারবেন?
+hi एक सवाल, एक ही मौका: क्या आपका निशाना सही लगेगा?
+bn একটি প্রশ্ন, একটিই সুযোগ: ঠিক উত্তরটি ধরতে পারবেন?
 ur ایک سوال، ایک موقع: کیا آپ ٹھیک نشانہ لگا پائیں گے؟
 zh 一道题，一次机会：你能猜中吗？
-ja 1問、チャンスは1回。ぴたりと当てられる？
+ja 1問、チャンスは1回。ぴたりと当てられますか？
 ko 한 문제, 한 번의 기회: 정확히 맞힐 수 있을까요?
-id Satu pertanyaan, satu kesempatan: bisakah kamu tepat sasaran?
+id Satu pertanyaan, satu kesempatan: bisakah Anda menebak dengan tepat?
 vi Một câu hỏi, một cơ hội: bạn có đoán trúng không?
 
 @ Les découvertes du jour, expliquées simplement.
-en Today's discoveries, explained simply.
+en Today’s discoveries, explained simply.
 es Los descubrimientos del día, explicados con sencillez.
 pt As descobertas do dia, explicadas de forma simples.
 de Die Entdeckungen des Tages, einfach erklärt.

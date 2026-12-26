@@ -12,16 +12,18 @@
 // Les infos famille, pays, lieu de naissance, taille, distance, population et prix viennent du robot gratuit des
 // cartes (étape « infos », .github/scripts/cartes_enrichir.py, branche cartes/enrichir).
 
-import 'package:intl/intl.dart';
 
 import '../../etat.dart';
 import '../../langues.dart';
+import '../../nombres.dart';
 import '../elements.dart';
 import '../raretes.dart' show texteAnneeDecouverte, rareteDe, Rarete;
 import 'collection.dart';
+import 'noms_auteurs.dart';
+import 'pays_savants.dart';
 
 String get _langue => etat.langue;
-String _nb(num n) => NumberFormat.decimalPattern(_langue).format(n);
+String _nb(num n) => nombreEcrit(n, _langue);
 String _an(int a) => a < 0 ? trv('{a} av. J.-C.', {'a': _nb(-a)}) : '$a';
 
 /// Une ligne de la fiche : titre, valeur ; [elements] = numéros atomiques à toucher (ligne « Fait de »).
@@ -45,8 +47,12 @@ String? nomReference(CarteCollection c, Object? ref) {
   final fr = ref.length > (famille ? 2 : 1) ? ref[famille ? 2 : 1] as String? : null;
   final en = ref.length > (famille ? 3 : 2) ? ref[famille ? 3 : 2] as String? : null;
   final sc = famille ? ref[1] as String? : null;
+  if (!famille && en != null && _langue != 'fr' && _langue != 'en') {
+    final ici = paysDansLangue(en, _langue);
+    if (ici != null) return ici;
+  }
   final n = _langue == 'fr' ? (fr ?? sc ?? en) : (en ?? sc ?? fr);
-  return (n == null || n.isEmpty) ? null : n[0].toUpperCase() + n.substring(1);
+  return (n == null || n.isEmpty) ? null : n[0].enMajuscules + n.substring(1);
 }
 
 /// Identifiants Wikidata des références d'une carte (pour lire leurs noms dans la langue).
@@ -178,37 +184,38 @@ String _ilYaTexte(String modele, int annee) {
 }
 
 /// Grand nombre lisible : 3 500 ; 2,1 millions ; 4 milliards.
-String grandNombre(num n) {
-  String un(double v) => NumberFormat.decimalPattern(_langue).format(v >= 100 ? v.roundToDouble() : double.parse(v.toStringAsPrecision(2)));
-  if (n >= 1e9) return trv('{n} milliards', {'n': un(n / 1e9)});
-  if (n >= 1e6) return trv('{n} millions', {'n': un(n / 1e6)});
-  return _nb(n.round());
+/// [suite] : ce que l'on compte, écrit juste après (« 2,1 millions de km »).
+String grandNombre(num n, {String suite = ''}) {
+  final (nombre, mot) = grandEnMots(n.toDouble(), _langue, ecrire: (x, _) => _deux(x));
+  if (mot.isEmpty) return _nb(n.round());
+  return '${collerMot(nombre, mot, _langue)}${suite.isEmpty ? '' : ' ${liaison(suite, _langue)}'.trimRight()}';
+}
+
+/// « {n} km » avec un nombre de n'importe quelle taille : 384 400 km ; 2,1 millions de km.
+String _compte(String modele, num n) {
+  final suite = modele.replaceFirst('{n}', '').trim();
+  return trv(modele, {'n': grandNombre(n, suite: suite)}).replaceAll('d’ ', 'd’');
 }
 
 String _taille(num km) {
   final String v;
-  if (km >= 1e6) {
-    v = trv('{n} millions de km de diamètre', {'n': _deux(km / 1e6)});
-  } else if (km >= 1) {
-    v = trv('{n} km de diamètre', {'n': _nb(km.round())});
+  if (km >= 1) {
+    v = _compte('{n} km de diamètre', km);
   } else {
     v = trv('{n} m de diamètre', {'n': _nb((km * 1000).round())});
   }
-  if (km >= 25000) return '$v (${trv('{n} fois la Terre', {'n': grandNombre(km / 12742)})})';
+  if (km >= 25000) return '$v (${_compte('{n} fois la Terre', km / 12742)})';
   return v;
 }
 
-String _deux(num v) => NumberFormat.decimalPattern(_langue).format(v >= 100 ? v.roundToDouble() : double.parse(v.toStringAsPrecision(2)));
+String _deux(num v) => nombreEcrit(v >= 100 ? v.roundToDouble() : double.parse(v.toStringAsPrecision(2)), _langue, decimales: 6);
 
 String _distance(num al) {
   if (al < 0.01) {
-    final km = al * 9.4607e12;
-    if (km >= 1e9) return trv('{n} milliards de km', {'n': _deux(km / 1e9)});
-    if (km >= 1e6) return trv('{n} millions de km', {'n': _deux(km / 1e6)});
-    return trv('{n} km', {'n': _nb(km.round())});
+    return _compte('{n} km', al * 9.4607e12);
   }
   if (al < 10) return trv('{n} années-lumière', {'n': _deux(al)});
-  return trv('{n} années-lumière', {'n': grandNombre(al)});
+  return _compte('{n} années-lumière', al);
 }
 
 /// Numéro officiel d'un astéroïde ou d'une planète naine, lu dans son nom : « (433) Éros » → 433.
@@ -248,7 +255,7 @@ SorteDecouverte _sorteAncienne(String? type) {
 
 // ------------------------------------------------------------------ types et métiers dans la langue de l'appli
 
-String _maj(String s) => s.isEmpty ? s : s[0].toUpperCase() + s.substring(1);
+String _maj(String s) => s.isEmpty ? s : s[0].enMajuscules + s.substring(1);
 
 /// Type d'une carte (« Théorème », « Exoplanète »…) dans la langue de l'appli.
 String? typeCarte(CarteCollection c) {
@@ -263,9 +270,9 @@ String? metierCarte(CarteCollection c) {
   if (p == null || p.isEmpty) return null;
   if (_langue == 'fr') return _maj(p);
   final femme = c.d['sx'] == 'f';
-  return _maj([
+  return _maj(enumeration([
     for (final m in p.split(' et ')) accordMetier(tr(metierMasculin(m)), _langue, femme: femme),
-  ].join(', '));
+  ], _langue));
 }
 
 /// « chercheuse » → « chercheur » : les traductions sont rangées au masculin.
@@ -301,7 +308,15 @@ String accordMetier(String m, String langue, {required bool femme}) {
       }).join(' ');
     case 'ar':
       final mots = m.split(' ');
-      return ['${mots.first}ة', ...mots.skip(1)].join(' ');
+      // l'adjectif s'accorde aussi : « طبيبة بيطرية »
+      const adjectifs = {'معماري', 'نفسي', 'بيطري'};
+      return ['${mots.first}ة', for (final x in mots.skip(1)) adjectifs.contains(x) ? '$xة' : x].join(' ');
+    case 'ru':
+      return m == 'медбрат' ? 'медсестра' : m;
+    case 'uk':
+      return m == 'медбрат' ? 'медсестра' : m;
+    case 'pl':
+      return m == 'pielęgniarz' ? 'pielęgniarka' : m;
     default:
       return m;
   }
@@ -311,7 +326,8 @@ String accordMetier(String m, String langue, {required bool femme}) {
 String? auteursCarte(CarteCollection c) {
   final p = c.d['p'] as String?;
   if (p == null || p.isEmpty) return null;
-  return _langue == 'fr' ? _maj(p) : _maj(p.replaceAll(' et ', ', '));
+  if (_langue == 'fr') return _maj(p);
+  return _maj(enumeration([for (final n in p.split(' et ')) nomsInternationaux[apostrophes(n)] ?? n], _langue));
 }
 
 // ------------------------------------------------------------------ les lignes de chaque catégorie
@@ -341,7 +357,7 @@ List<InfoCarte> infosCarte(CarteCollection c) {
       final popA = (d['popa'] as num?)?.toInt();
       return [
         if (c.nomScientifique != null) InfoCarte(tr('Nom scientifique'), c.nomScientifique!),
-        if (nomReference(c, d['fam']) != null) InfoCarte(tr('Famille'), nomReference(c, d['fam'])!),
+        if (nomReference(c, d['fam']) != null) InfoCarte(_langue == 'fr' ? 'Famille' : tr('Famille biologique'), nomReference(c, d['fam'])!),
         if (grandsGroupes[c.groupe] != null) InfoCarte(tr('Grand groupe'), tr(grandsGroupes[c.groupe]!)),
         if (pop != null && pop > 0)
           InfoCarte(tr('Combien sur Terre'),
@@ -364,7 +380,7 @@ List<InfoCarte> infosCarte(CarteCollection c) {
         if (y != null)
           InfoCarte(tr('Il y a combien de temps'),
               _ilYaTexte(d['sx'] == null ? 'naissance il y a {n} ans' : (fem ? 'née il y a {n} ans' : 'né il y a {n} ans'), y)),
-        if (pays.isNotEmpty) InfoCarte(tr('Pays'), pays.take(2).join(', ')),
+        if (pays.isNotEmpty) InfoCarte(tr('Pays'), enumeration(pays.take(2), _langue)),
         if (lieu != null) InfoCarte(d['sx'] == null ? tr('Lieu de naissance') : (fem ? tr('Née à') : tr('Né à')), lieu),
       ];
     case 'ciel':
@@ -386,11 +402,11 @@ List<InfoCarte> infosCarte(CarteCollection c) {
       return [
         if (fo != null) InfoCarte(tr('Formule'), formuleJolie(fo)),
         if (comp != null)
-          InfoCarte(tr('Fait de'), [for (final z in comp.keys) _langue == 'de' ? elements[z - 1].nom : elements[z - 1].nom.toLowerCase()].join(' + '), elements: comp.keys.toList()),
+          InfoCarte(tr('Fait de'), [for (final z in comp.keys) elements[z - 1].nomDansPhrase].join(' + '), elements: comp.keys.toList()),
         if (atomes != null) InfoCarte(tr('Atomes par molécule'), _nb(atomes)),
         if (comp != null)
           InfoCarte(tr('Masse d’une molécule'),
-              trv('{n} g par mole', {'n': NumberFormat('#,##0.##', _langue).format(masseMolaire(comp))})),
+              trv('{n} g par mole', {'n': nombreEcrit(masseMolaire(comp), _langue, decimales: 2)})),
         if (t != null) InfoCarte(tr('Type'), t),
       ];
     default: // découvertes : les titres changent selon la sorte de découverte
@@ -489,11 +505,11 @@ List<String> aSavoir(CarteCollection c) {
       return (metierCarte(c), deux([y == null ? null : (y2 == null ? _an(y) : '${_an(y)} – ${_an(y2)}'), pays.isEmpty ? null : pays.first]));
     case 'ciel':
       final dia = d['dia'] as num?, dist = d['dist'] as num?;
-      return (t, deux([dia != null && dia >= 1 ? '${_deux(dia)} km' : null, dist != null && dist > 0 ? _distance(dist) : null, y == null ? null : _an(y)]));
+      return (t, deux([dia != null && dia >= 1 ? _compte('{n} km', dia) : null, dist != null && dist > 0 ? _distance(dist) : null, y == null ? null : _an(y)]));
     case 'matiere':
       final fo = d['fo'] as String?;
       final comp = fo == null ? null : composition(fo);
-      return (t, deux([fo == null ? null : formuleJolie(fo), comp == null ? null : '${NumberFormat('#,##0.##', _langue).format(masseMolaire(comp))} g/mol']));
+      return (t, deux([fo == null ? null : formuleJolie(fo), comp == null ? null : trv('{n} g/mol', {'n': nombreEcrit(masseMolaire(comp), _langue, decimales: 2)})]));
     default:
       return (t, deux([y == null ? null : _an(y), auteursCarte(c)]));
   }

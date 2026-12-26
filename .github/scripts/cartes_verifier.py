@@ -14,6 +14,7 @@ import collections, glob, gzip, json, math, os, re, sys, time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from cartes_robot import MORCEAU, RARETES, celebrite, commons, journal, lire_qrank, nettoyer
+from cartes_rangs import reranger
 from cartes_chimie import nom_chimie, nom_mineral
 from cartes_regles import *
 from cartes_traduire import description_francaise, nom_francais
@@ -538,6 +539,8 @@ def etape_publier(entree, sortie, publie):
     for rang, c in enumerate(tous):
         while rang >= bornes[k][1] and k < 9: k += 1
         c['r'] = bornes[k][0]
+    descendues, montees = reranger([(a, c) for a, l in albums.items() for c in l])      # raretés relues à la main (legendaires.txt)
+    journal(f'raretés relues : {len(descendues)} descendues, {len(montees)} montées d’un cran')
     ancien = json.load(open(f'{entree}/index.json', encoding='utf-8'))
     index = {**ancien, 'version': time.strftime('%Y-%m-%d-%H%M'), 'total': n_tous, 'raretes': RARETES, 'albums': {a: v for a, v in ancien['albums'].items() if a == 'elements'}}
     lignes = [f'Cartes NovaSTEM, vérifiées le {index["version"]} : {n_tous} cartes.\n', '| Album | Cartes | Vraie image | Image liée ou molécule | Retirées | Raretés, de Commune à Légendaire |', '|---|---|---|---|---|---|']

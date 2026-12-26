@@ -3,11 +3,12 @@
 // Rien n'est envoyé : tout vient du journal du téléphone.
 
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
 import '../etat.dart';
+import '../dates.dart';
 import '../langues.dart';
 import '../navigation.dart';
+import '../nombres.dart';
 import '../reglages.dart';
 import '../widgets.dart';
 import 'ecran_tableau.dart';
@@ -111,7 +112,7 @@ class _EcranParcoursState extends State<EcranParcours> {
                     style: police(policeTitres, taille: 46, graisse: FontWeight.w800, couleur: s.serie > 0 ? encreOrange : p.texte, hauteur: 1)),
                 const SizedBox(width: 8),
                 Flexible(
-                  child: Text(s.serie == 1 ? tr('jour d’affilée') : tr('jours d’affilée'),
+                  child: Text(s.serie == 1 ? tr('jour d’affilée') : tr('jours d’affilée', n: s.serie),
                       style: police(policeTexte, taille: 15, graisse: FontWeight.w700, couleur: p.texte)),
                 ),
               ]),
@@ -152,7 +153,7 @@ class _EcranParcoursState extends State<EcranParcours> {
           child: Row(children: [
             for (var i = 0; i < jokersMax; i++)
               Padding(
-                padding: const EdgeInsets.only(right: 2),
+                padding: const EdgeInsetsDirectional.only(end: 2),
                 child: Icon(i < s.jokers ? Icons.shield_rounded : Icons.shield_outlined,
                     size: 22, color: i < s.jokers ? bleuJoker : bleuJoker.withValues(alpha: 0.4)),
               ),
@@ -184,11 +185,11 @@ class _EcranParcoursState extends State<EcranParcours> {
           })();
     final peutReculer = _mois.isAfter(premierMois);
     final peutAvancer = _mois.isBefore(DateTime(auj.year, auj.month));
-    final titre = DateFormat('LLLL y', etat.langue).format(_mois);
+    final titre = moisAnnee(_mois);
     final joursDuMois = DateTime(_mois.year, _mois.month + 1, 0).day;
     final decalage = (DateTime(_mois.year, _mois.month, 1).weekday - 1) % 7; // lundi en premier
     // Initiales des jours de la semaine dans la langue de l'appli (lundi 7/12/2026 → dimanche).
-    final initiales = [for (var i = 0; i < 7; i++) DateFormat.E(etat.langue).format(DateTime(2026, 12, 7 + i))];
+    final initiales = initialesSemaine();
     final actifsMois = s.joursActifs.where((k) => k.startsWith('${_mois.year}-${_mois.month.toString().padLeft(2, '0')}')).length;
     final encreOrange = sombre ? const Color(0xFFFFB27A) : const Color(0xFFB85000);
 
@@ -204,7 +205,7 @@ class _EcranParcoursState extends State<EcranParcours> {
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(children: [
           Expanded(
-            child: Text(titre[0].toUpperCase() + titre.substring(1),
+            child: Text(titre[0].enMajuscules + titre.substring(1),
                 style: police(policeTitres, taille: 18, graisse: FontWeight.w800, couleur: p.texte)),
           ),
           fleche(Icons.chevron_left_rounded, peutReculer, -1),
@@ -216,7 +217,7 @@ class _EcranParcoursState extends State<EcranParcours> {
         Row(children: [
           for (final j in initiales)
             Expanded(
-              child: Text(j.isEmpty ? '' : j.substring(0, 1).toUpperCase(),
+              child: Text(j.enMajuscules,
                   textAlign: TextAlign.center,
                   style: police(policeTexte, taille: 11.5, graisse: FontWeight.w700, couleur: p.texteDiscret)),
             ),
@@ -342,7 +343,7 @@ class _EcranParcoursState extends State<EcranParcours> {
       child: Row(mainAxisSize: MainAxisSize.min, children: [
         Icon(Icons.redeem_rounded, size: 14, color: encre),
         const SizedBox(width: 3),
-        Text('+$n', style: police(policeTexte, taille: 12.5, graisse: FontWeight.w800, couleur: encre)),
+        Text(avecSigne('+', '$n', etat.langue), style: police(policeTexte, taille: 12.5, graisse: FontWeight.w800, couleur: encre)),
       ]),
     );
   }

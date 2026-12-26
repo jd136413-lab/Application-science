@@ -148,7 +148,7 @@ class PastilleSerie extends StatelessWidget {
             customBorder: const StadiumBorder(),
             onTap: onTap,
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(8, 5, 10, 5),
+              padding: const EdgeInsetsDirectional.fromSTEB(8, 5, 10, 5),
               child: Row(mainAxisSize: MainAxisSize.min, children: [
                 Icon(Icons.local_fire_department_rounded,
                     size: 17, color: actif ? orangeSerie : orangeSerie.withValues(alpha: 0.55)),

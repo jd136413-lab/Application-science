@@ -47,6 +47,18 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
   cron-job.org, Metricool (marque NovaSTEM, id 8527929 : TikTok, Instagram, Facebook, YouTube).
 
 ## Dernières nouvelles
+- 26/12 (13h50), **compilé : 20 langues + corrections de la 1.0.99 + 30 secondes + heure protégée** réunis sur `main`. Plus rien n'attend
+  « compile ». Liste des corrections : https://claude.ai/artifact/6nJouqFK1C41AZkJsHQTdm. Les fiches anciennes continuent d'être
+  traduites par le robot (`langues.yml`), sans nouvelle compilation à faire.
+- 26/12 (1h18), « une fois que tout est terminé tu peux tout compiler » : **une seule version** réunit les 20 langues (branche
+  `claude/project-thread-1lbrkz`, `09-langues.md`), les 30 secondes par question, l'heure protégée et les corrections de la 1.0.99. Compilée quand les
+  questions des jeux sont traduites et relues.
+- 25/12 (minuit), **les 8 problèmes de la vérification de la 1.0.99 sont corrigés** (« corrige tout » de Maxime), branche
+  `claude/project-thread-o4pp1q`, attend « compile ». Les raretés relues (`.github/cartes/legendaires.txt`) seront en ligne à la
+  prochaine publication des cartes (vers le 27/12). Détail : fin de 08-fidelisation.md.
+- 25/12 (23h30), **30 secondes par question** dans les deux jeux et **heure du téléphone sans effet** (pochettes, musée, questions,
+  série) ; l'enregistrement de la collection ne peut plus se mélanger (perte rare trouvée par la vérification). Codé, attend « compile »
+  avec les corrections de la vérification générale (branche `claude/project-thread-o4pp1q`). Détail : fin de 08-fidelisation.md.
 
 - 26/12, 8h26 : **première vraie publication de la chaîne « Sonnet + Opus » réussie** : 3 fiches, 1 carte « À venir » (Chang'e 7), 0 écriture refusée,
   traductions et notifications parties. L'agent payant est bien resté en pause à 8h20 (0 $).
@@ -62,10 +74,10 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
   payante (`agent/relais.py`). En plus : 2e source pour les affirmations fortes, et phrase « équipe, revue, date ». **Toujours en essai, rien
   n'est publié.** Dernier test comparatif le 25/12 au soir, puis Maxime décide de remplacer l'agent ou non (étapes : fin de `qualite/CHAINE.md`).
 - 24/12, 10h20 : l'alerte « Tes pochettes sont prêtes » sonnait trop tôt (recalculée au retour dans l'appli, pas à l'ouverture depuis zéro).
-  Corrigé, et elle annonce le vrai nombre (3 + pochettes de la série). « Compile » du 24/12 à 10h29 (1.0.98 attendue), avec le nettoyage des cartes déjà gagnées.
+  Corrigé, et elle annonce le vrai nombre (3 + pochettes de la série). « Compile » du 24/12 à 10h29 (1.0.99), avec le nettoyage des cartes déjà gagnées.
 - 23/12, 22h30 : **robot qui vérifie l'image de chaque carte** (règle absolue de Maxime : la vraie image du sujet, sinon aucune). Premier
   passage fait sur le million (fiches des photos), publication lancée ; deuxième passage (ouvrir les photos une par une) en arrière-plan
-  pendant plusieurs jours, puis nouvelle publication. Côté appli (« compile » du 24/12 à 10h29, 1.0.98) : les cartes déjà
+  pendant plusieurs jours, puis nouvelle publication. Côté appli (« compile » du 24/12 à 10h29, 1.0.99) : les cartes déjà
   gagnées perdent elles aussi leurs mauvaises images (avant, une photo retirée par le robot restait sur la carte gagnée). Détail : fin de `08-fidelisation.md`.
 - 23/12 soir : **chaîne « Sonnet + Opus » construite** pour remplacer l'agent payant (collecte, contrôles et publication gratuits : `chaine.yml` ; consignes :
   `qualite/CHAINE.md`). **En essai, rien n'est publié** ; l'agent payant continue. Pas encore repris : vidéos, photos vérifiées, résumés et traductions des

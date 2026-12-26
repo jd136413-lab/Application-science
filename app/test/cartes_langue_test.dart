@@ -71,4 +71,27 @@ void main() {
     c.oublierLangues();
     expect(c.d.keys.toSet(), {'q', 'sc', 'fr'});
   });
+
+  test('un élément prend le nom et l’usage relus dans l’appli, pas ceux lus en ligne', () {
+    final or = CarteCollection({'q': 'el:79', 'z': 79, 'fr': 'Or', 'en': 'Gold', 'd': 'Ne rouille jamais', 'ln': {'es': 'oro (metal)'}}, albumElements, rareteMega);
+    expect([or.nom('fr'), or.nom('en'), or.nom('es'), or.nom('de'), or.nom('zh')], ['Or', 'Gold', 'Oro', 'Gold', '金']);
+    expect(or.description('de'), 'Rostet nie');
+  });
+
+  test('une description toute simple est traduite dans l’appli', () {
+    final c = carte({'d': "astéroïde de la ceinture principale d'astéroïdes", 'de': 'asteroid'}, 'ciel');
+    expect(c.description('es'), 'Asteroide entre Marte y Júpiter');
+    expect(c.description('fr'), 'astéroïde de la ceinture principale d’astéroïdes');
+  });
+
+  test('portugais du Brésil et chinois simplifié d’abord', () {
+    expect(languesWikidata('pt'), ['pt-br', 'pt', 'mul']);
+    expect(languesWikidata('zh').first, 'zh-hans');
+    expect(languesWikidata('ru'), ['ru']);
+    final e = {
+      'preferred_common_name': '赤狐',
+      'names': [for (final n in [['zh-TW', '紅狐'], ['zh-CN', '赤狐']]) {'locale': n[0], 'name': n[1], 'is_valid': true}],
+    };
+    expect(nomEspece(e, 'zh'), '赤狐');
+  });
 }

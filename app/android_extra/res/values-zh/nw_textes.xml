@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textes des widgets dans la liste « Widgets » du téléphone et dans les aperçus (voir values/nw_textes.xml). -->
+<resources>
+    <string name="nw_nom_une">头条</string>
+    <string name="nw_nom_jeu">今日游戏</string>
+    <string name="nw_nom_avenir">即将到来</string>
+    <string name="nw_desc_une">当天最重要的发现，配有图片和星级。</string>
+    <string name="nw_desc_jeu">猜数字和历史上的今天：待玩或已完成，以及你的连续天数。</string>
+    <string name="nw_desc_avenir">科学与科技近期大事倒计时。</string>
+    <string name="nw_ex_titre">接近 0 °C 的无损电流</string>
+    <string name="nw_ex_famille">物理与化学</string>
+    <string name="nw_ex_source">Nature</string>
+    <string name="nw_ex_une_2">宜居带内的新系外行星</string>
+    <string name="nw_ex_une_3">5 分钟充满的电池</string>
+    <string name="nw_ex_chiffre">猜数字</string>
+    <string name="nw_ex_quiz">历史上的今天</string>
+    <string name="nw_ex_a_jouer">待玩</string>
+    <string name="nw_ex_fait">完成 ✓</string>
+    <string name="nw_ex_question">月球有多远（公里）？</string>
+    <string name="nw_ex_compte">3 天</string>
+    <string name="nw_ex_evenement">星舰试飞</string>
+    <string name="nw_ex_date">12月22日周日</string>
+    <string name="nw_vide">打开一次 NovaSTEM，即可显示此小组件的内容。</string>
+</resources>

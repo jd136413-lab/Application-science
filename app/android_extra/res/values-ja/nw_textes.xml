@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textes des widgets dans la liste « Widgets » du téléphone et dans les aperçus (voir values/nw_textes.xml). -->
+<resources>
+    <string name="nw_nom_une">トップニュース</string>
+    <string name="nw_nom_jeu">今日のゲーム</string>
+    <string name="nw_nom_avenir">近日予定</string>
+    <string name="nw_desc_une">今日いちばん重要な発見を、画像と星の数で。</string>
+    <string name="nw_desc_jeu">数字当てと今日は何の日：まだか、クリア済みか。連続記録も。</string>
+    <string name="nw_desc_avenir">科学と技術の次の予定までカウントダウン。</string>
+    <string name="nw_ex_titre">ほぼ0 °Cで損失ゼロの電流</string>
+    <string name="nw_ex_famille">物理・化学</string>
+    <string name="nw_ex_source">Nature</string>
+    <string name="nw_ex_une_2">ハビタブルゾーンに新しい系外惑星</string>
+    <string name="nw_ex_une_3">5分で充電できる電池</string>
+    <string name="nw_ex_chiffre">数字当て</string>
+    <string name="nw_ex_quiz">今日は何の日</string>
+    <string name="nw_ex_a_jouer">まだ</string>
+    <string name="nw_ex_fait">クリア ✓</string>
+    <string name="nw_ex_question">月までの距離は何km？</string>
+    <string name="nw_ex_compte">3日</string>
+    <string name="nw_ex_evenement">スターシップ試験飛行</string>
+    <string name="nw_ex_date">12月22日(日)</string>
+    <string name="nw_vide">NovaSTEMを一度開くと、このウィジェットに内容が表示されます。</string>
+</resources>

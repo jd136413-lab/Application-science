@@ -8,10 +8,10 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:intl/intl.dart';
 
 import '../etat.dart';
 import '../langues.dart';
+import '../nombres.dart';
 import '../pubs.dart' show BandeauPub;
 import '../reglages.dart';
 import '../widgets.dart';
@@ -48,7 +48,7 @@ Color _encreTeinte(BuildContext context, Color c) =>
     estSombre(context) ? Color.lerp(c, Colors.white, 0.45)! : Color.lerp(c, Colors.black, 0.3)!;
 
 /// « 1 240 » : nombre écrit dans la langue de l'appli.
-String nombre(int n) => NumberFormat.decimalPattern(etat.langue).format(n);
+String nombre(int n) => nombreEcrit(n, etat.langue);
 
 /// Barre d'avancement arrondie (dégradé bleu → rose de Nova, ou une couleur).
 class BarreProgres extends StatelessWidget {
@@ -299,8 +299,8 @@ class SurTitreTableau extends StatelessWidget {
   const SurTitreTableau(this.texte, {super.key});
 
   @override
-  Widget build(BuildContext context) => Text(texte.toUpperCase(),
-      style: police(policeTexte, taille: 11.5, graisse: FontWeight.w800, couleur: palette(context).texteDiscret).copyWith(letterSpacing: 1.1));
+  Widget build(BuildContext context) => Text(texte.enMajuscules,
+      style: police(policeTexte, taille: 11.5, graisse: FontWeight.w800, couleur: palette(context).texteDiscret).copyWith(letterSpacing: espaceLettres(1.1)));
 }
 
 class _CarteCouleur extends StatelessWidget {

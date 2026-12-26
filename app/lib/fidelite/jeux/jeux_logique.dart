@@ -5,6 +5,8 @@
 //    choisie pour chaque personne (voir plus bas). On répond avec une réglette élargie (on peut viser bien plus petit
 //    ou bien plus grand que la réponse) ; des points sur 100 selon l'écart.
 //  - « Ce jour-là » : un quiz à 4 choix sur une date de l'histoire des sciences.
+// 30 secondes par question (Maxime, 25/12) : le temps part quand la question s'affiche et ne s'arrête plus, même si on
+// quitte l'écran ou l'appli ; à la fin, la question compte comme jouée (sans réponse : 0 point).
 // Une seule question par jour et par jeu (demande de Maxime du 20/12 : plus d'entraînement ni de bonus).
 // Chaque personne a son propre ordre, et n'avance que quand elle joue (Maxime, 23/12) : qui joue une fois par
 // semaine met 7 fois plus de temps à voir toutes les questions. Avant : la même question pour tous, selon la date.
@@ -12,6 +14,7 @@
 // Tout est sur le téléphone : questions dans app/assets/jeux/*.json, résultats dans
 // shared_preferences. Rien n'est envoyé, rien n'est payé.
 
+import 'dart:async';
 import 'dart:convert';
 import 'dart:math' as math;
 
@@ -19,9 +22,44 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../nombres.dart';
+import '../../traductions_pretes.dart' show cleTexte;
+import '../heure_sure.dart';
 import '../journal.dart';
+import 'unites_traduites.dart';
 
 // ------------------------------------------------------------------ les questions
+
+/// Questions des deux jeux dans les langues autres que le français et l'anglais (26/12/2026) : un fichier par langue dans
+/// l'appli (assets/jeux/langues/, fabriqué par agent/langues/), lu seulement pour la langue choisie.
+class TraductionsJeux {
+  static String _langue = '';
+  static Map<String, String> _textes = const {};
+
+  static Future<void> charger(String langue, {Future<String> Function(String chemin)? lire}) async {
+    if (langue == _langue || langue == 'fr' || langue == 'en') return;
+    try {
+      final j = jsonDecode(await (lire ?? rootBundle.loadString)('assets/jeux/langues/$langue.json')) as Map<String, dynamic>;
+      _textes = {for (final e in (j['textes'] as Map<String, dynamic>).entries) e.key: langue == 'ko' ? motsEntiers('${e.value}') : '${e.value}'};
+      _langue = langue;
+    } catch (_) {} // pas de fichier : les questions restent en anglais
+  }
+
+  /// Tous les textes traduits, ou null s'il en manque un seul (une question ne se lit pas en deux langues).
+  static List<String>? tous(List<String> francais, String langue) {
+    if (langue != _langue) return null;
+    final l = [for (final t in francais) t.trim().isEmpty ? '' : _textes[cleTexte(t)]];
+    return l.contains(null) ? null : l.cast<String>();
+  }
+}
+
+/// L'anglais en attendant la traduction : dans une page en arabe ou en ourdou, une marque invisible garde le « ? » et le
+/// point à la fin de la phrase.
+String _enAttendant(String anglais, String langue) => langue == 'ar' || langue == 'ur' ? '$anglais\u200E' : anglais;
+
+/// « milliards d'années » : un grand nombre et ce que l'on compte. Ailleurs qu'en français et en anglais, le grand
+/// nombre s'écrit avec la valeur (« 138億 » en japonais pour 13,8 milliards).
+final RegExp _grandNombre = RegExp(r"^(milliards de milliards|millions de milliards|milliards|millions)(?: d[’']| de |$)");
 
 /// Textes d'une question du Juste Chiffre dans une langue.
 class TexteChiffre {
@@ -52,8 +90,35 @@ class QuestionChiffre {
     this.source,
   });
 
-  /// Textes en français si l'appli est en français, sinon en anglais.
-  TexteChiffre texte(String langue) => textes[langue == 'fr' ? 'fr' : 'en'] ?? textes.values.first;
+  /// Textes dans la langue de l'appli ; en anglais si la question n'y est pas encore traduite.
+  TexteChiffre texte(String langue) {
+    final fr = textes['fr'];
+    final t = fr == null || langue == 'fr' ? null : TraductionsJeux.tous([fr.question, fr.explication], langue);
+    if (t != null) return TexteChiffre(t[0], unite(langue), t[1]);
+    final x = textes[langue == 'fr' ? 'fr' : 'en'] ?? textes.values.first;
+    if (langue == 'fr' || langue == 'en') return x;
+    return TexteChiffre(_enAttendant(x.question, langue), unite(langue), _enAttendant(x.explication, langue));
+  }
+
+  /// Par combien multiplier une valeur du fichier pour l'écrire (« 13,8 », en milliards d'années) dans [langue].
+  double facteur(String langue) => langue == 'fr' || langue == 'en'
+      ? 1
+      : switch (_grandNombre.firstMatch(_uniteFr)?[1]) {
+          'milliards de milliards' => 1e18,
+          'millions de milliards' => 1e15,
+          'milliards' => 1e9,
+          'millions' => 1e6,
+          _ => 1,
+        };
+
+  /// L'unité dans [langue], accordée avec la valeur [v] du fichier ; sans valeur, la forme de « plusieurs ».
+  String unite(String langue, [double? v]) {
+    if (langue == 'fr' || langue == 'en') return (textes[langue] ?? textes.values.first).unite;
+    var fr = _uniteFr.replaceFirst(_grandNombre, '');
+    if (fr == 'années') fr = 'ans';
+    final x = v == null ? null : v * facteur(langue);
+    return choisirForme(unitesJeux[langue]?[fr] ?? fr, x == null || x.abs() >= 1e6 ? null : x, langue);
+  }
 
   /// Lit une question ; null si elle est incomplète ou incohérente (elle est alors ignorée).
   static QuestionChiffre? lire(Object? brut) {
@@ -146,11 +211,13 @@ class QuestionChiffre {
   /// [v] écrit avec son unité (« 384 400 km », « 0,0034 km », « -273,15 °C ») ; une année sans
   /// séparateur des milliers (« 1969 », pas « 1 969 »).
   String ecrire(double v, String langue, {int auMoins = 0}) =>
-      annee ? '${v.round()}' : ecrireAvecUnite(v, texte(langue).unite, langue, decimales: decimalesPour(v, auMoins: auMoins));
+      annee
+          ? '${v.round()}'
+          : ecrireAvecUnite(v * facteur(langue), unite(langue, v), langue, decimales: decimalesPour(v * facteur(langue), auMoins: auMoins));
 
   /// [v] en grand, coupé en (nombre, mot) : (« 1,2 », « million ») ; une année entière.
   (String, String) ecrireEnGrand(double v, String langue, {int auMoins = 0}) =>
-      annee ? ('${v.round()}', '') : ecrireGrand(v, langue, decimales: decimalesPour(v, auMoins: auMoins));
+      annee ? ('${v.round()}', '') : ecrireGrand(v * facteur(langue), langue, decimales: decimalesPour(v * facteur(langue), auMoins: auMoins));
 }
 
 /// Décimales qu'il faut pour montrer 2 chiffres significatifs d'un nombre plus petit que 1 (0 sinon).
@@ -310,7 +377,15 @@ class QuestionQuiz {
   final int? mois, jour;
   const QuestionQuiz({required this.id, this.annee, this.famille = 'other', required this.textes, this.source, this.mois, this.jour});
 
-  TexteQuiz texte(String langue) => textes[langue == 'fr' ? 'fr' : 'en'] ?? textes.values.first;
+  /// Textes dans la langue de l'appli ; en anglais si la question n'y est pas encore traduite.
+  TexteQuiz texte(String langue) {
+    final fr = textes['fr'];
+    final t = fr == null || langue == 'fr' ? null : TraductionsJeux.tous([fr.question, fr.explication, ...fr.choix], langue);
+    if (t != null) return TexteQuiz(t[0], t.sublist(2), fr!.bonne, t[1]);
+    final x = textes[langue == 'fr' ? 'fr' : 'en'] ?? textes.values.first;
+    if (langue != 'ar' && langue != 'ur') return x;
+    return TexteQuiz(_enAttendant(x.question, langue), [for (final c in x.choix) _enAttendant(c, langue)], x.bonne, _enAttendant(x.explication, langue));
+  }
 
   static QuestionQuiz? lire(Object? brut, {String date = ''}) {
     try {
@@ -488,73 +563,24 @@ int pointsPour(QuestionChiffre q, double proposition) {
 
 // ------------------------------------------------------------------ écrire les nombres
 
-// Séparateur des milliers en français : espace insécable (l'espace fine U+202F n'existe pas
-// dans toutes les polices : elle s'affichait sans largeur).
-const _espaceFine = '\u00A0';
-
-/// Écrit un nombre « à la française » ou « à l'anglaise », avec au plus [decimales] décimales
+/// Un nombre écrit comme dans la langue, avec au plus [decimales] décimales
 /// (les zéros inutiles sont retirés) : 384 400 · 13,8 · 0,05 / 384,400 · 13.8.
-String ecrireNombre(double v, String langue, {int decimales = 0}) {
-  final fr = langue == 'fr';
-  final neg = v < 0;
-  v = v.abs();
-  var texte = v.toStringAsFixed(decimales.clamp(0, 9));
-  if (texte.contains('.')) texte = texte.replaceFirst(RegExp(r'\.?0+$'), '');
-  final parties = texte.split('.');
-  final entier = parties[0];
-  final b = StringBuffer();
-  for (var i = 0; i < entier.length; i++) {
-    if (i > 0 && (entier.length - i) % 3 == 0) b.write(fr ? _espaceFine : ',');
-    b.write(entier[i]);
-  }
-  if (parties.length > 1) b.write('${fr ? ',' : '.'}${parties[1]}');
-  return '${neg ? '-' : ''}$b';
-}
+String ecrireNombre(double v, String langue, {int decimales = 0}) => nombreEcrit(v, langue, decimales: decimales);
 
 /// Les grands nombres en mots : 1,2 million · 16 milliards · 37 000 milliards (fr) ;
-/// 1.2 million · 16 billion · 37 trillion (en). Renvoie (nombre, mot) ; mot vide sous le million.
+/// 1.2 million · 16 billion · 37 trillion (en) ; 120万 (ja). Renvoie (nombre, mot) ; mot vide sous le million.
 (String, String) ecrireGrand(double v, String langue, {int decimales = 0}) {
-  final fr = langue == 'fr';
   final a = v.abs();
-  String court(double x) => ecrireNombre(x, langue, decimales: x < 10 ? 2 : (x < 100 ? 1 : 0));
   if (a < 1e6) {
     return (ecrireNombre(v, langue, decimales: a < 1 ? math.max(math.max(decimales, 2), decimalesUtiles(a)) : decimales), '');
   }
-  if (a < 1e9) {
-    final x = v / 1e6;
-    return (court(x), fr ? (x.abs() >= 2 ? 'millions' : 'million') : 'million');
-  }
-  if (a < 1e12) {
-    final x = v / 1e9;
-    return (court(x), fr ? (x.abs() >= 2 ? 'milliards' : 'milliard') : 'billion');
-  }
-  if (fr) {
-    if (a < 1e15) return (ecrireNombre(v / 1e9, langue), 'milliards');
-    if (a < 1e18) {
-      final x = v / 1e15;
-      return (court(x), x.abs() >= 2 ? 'millions de milliards' : 'million de milliards');
-    }
-    final x = v / 1e18;
-    return (x.abs() < 1000 ? court(x) : ecrireNombre(x, langue), x.abs() >= 2 ? 'milliards de milliards' : 'milliard de milliards');
-  }
-  if (a < 1e15) return (court(v / 1e12), 'trillion');
-  if (a < 1e18) return (court(v / 1e15), 'quadrillion');
-  final x = v / 1e18;
-  return (x.abs() < 1000 ? court(x) : ecrireNombre(x, langue), 'quintillion');
+  return grandEnMots(v, langue);
 }
 
 /// Nombre complet avec son unité : « 384 400 km », « 1,2 million de km », « 71 % », « 16 billion transistors ».
 String ecrireAvecUnite(double v, String unite, String langue, {int decimales = 0}) {
   final (n, mot) = ecrireGrand(v, langue, decimales: decimales);
-  final fr = langue == 'fr';
-  if (unite.isEmpty) return mot.isEmpty ? n : '$n $mot';
-  if (unite == '%') return fr ? '$n\u00A0%' : (mot.isEmpty ? '$n%' : '$n $mot %');
-  if (mot.isEmpty) return '$n\u00A0$unite';
-  if (fr && RegExp(r'^[A-Za-zÀ-ÿ]').hasMatch(unite)) {
-    final voyelle = RegExp(r'^[aeiouyàâéèêëîïôöûüAEIOUYÉÈ]').hasMatch(unite);
-    return '$n $mot ${voyelle ? 'd’' : 'de '}$unite';
-  }
-  return '$n $mot $unite';
+  return avecUnite(n, mot, unite, langue);
 }
 
 // ------------------------------------------------------------------ les résultats (sur le téléphone)
@@ -564,15 +590,19 @@ class PartieChiffre {
   final String id;
   final double proposition;
   final int points;
-  const PartieChiffre(this.id, this.proposition, this.points);
-  Map<String, dynamic> versJson() => {'id': id, 'prop': proposition, 'pts': points};
+
+  /// Le temps s'est écoulé avant toute réponse.
+  final bool sansReponse;
+  const PartieChiffre(this.id, this.proposition, this.points, {this.sansReponse = false});
+  Map<String, dynamic> versJson() => {'id': id, 'prop': proposition, 'pts': points, if (sansReponse) 'vide': true};
   static PartieChiffre? depuis(Object? j) {
     if (j is! Map) return null;
-    return PartieChiffre('${j['id']}', (j['prop'] as num?)?.toDouble() ?? 0, (j['pts'] as num?)?.toInt() ?? 0);
+    return PartieChiffre('${j['id']}', (j['prop'] as num?)?.toDouble() ?? 0, (j['pts'] as num?)?.toInt() ?? 0,
+        sansReponse: j['vide'] == true);
   }
 }
 
-/// Une réponse au quiz « Ce jour-là ».
+/// Une réponse au quiz « Ce jour-là » ([choix] vaut -1 quand le temps s'est écoulé avant la réponse).
 class ReponseQuiz {
   final String id;
   final int choix;
@@ -591,6 +621,23 @@ class StatsJeux {
   final double moyenne;
   final int justes; // quiz seulement
   const StatsJeux({this.joues = 0, this.meilleur = 0, this.serie = 0, this.moyenne = 0, this.justes = 0});
+}
+
+/// Le temps pour répondre à une question.
+const Duration tempsQuestion = Duration(seconds: 30);
+
+/// Une question affichée et pas encore jouée : le temps court.
+class QuestionOuverte {
+  final String id;
+  final DateTime debut;
+  final Duration temps;
+  const QuestionOuverte(this.id, this.debut, this.temps);
+  List<Object> versJson() => [id, debut.toUtc().toIso8601String(), temps.inSeconds];
+  static QuestionOuverte? depuis(Object? j) {
+    if (j is! List || j.length < 3) return null;
+    final d = DateTime.tryParse('${j[1]}');
+    return d == null ? null : QuestionOuverte('${j[0]}', d.toLocal(), Duration(seconds: (j[2] as num).toInt()));
+  }
 }
 
 class MemoireJeux extends ChangeNotifier {
@@ -613,13 +660,19 @@ class MemoireJeux extends ChangeNotifier {
   bool get charge => _charge;
   Future<void>? _enCours;
 
-  /// Horloge remplaçable dans les tests.
-  DateTime Function() maintenant = DateTime.now;
+  /// L'heure sûre (heure_sure.dart) : avancer celle du téléphone ne donne pas de question en plus. Remplaçable dans les tests.
+  DateTime Function() maintenant = heureSure.maintenant;
   String get aujourdhui => cleJour(maintenant());
 
   /// Charge les questions et les résultats, une seule fois (appelé par la rubrique et l'écran).
   Future<void> assurerCharge({Future<String> Function(String chemin)? lire}) =>
       _enCours ??= _charger(lire);
+
+  /// Les questions dans [langue] ; à rappeler quand la langue change.
+  Future<void> changerLangue(String langue, {Future<String> Function(String chemin)? lire}) async {
+    await TraductionsJeux.charger(langue, lire: lire);
+    notifyListeners();
+  }
 
   Future<void> _charger(Future<String> Function(String chemin)? lire) async {
     donnees = await DonneesJeux.charger(lire: lire);
@@ -638,6 +691,10 @@ class MemoireJeux extends ChangeNotifier {
         }
         graine = (j['graine'] as num?)?.toInt() ?? 0;
         _oubliees = (j['oubliees'] as num?)?.toInt() ?? 0;
+        for (final e in (j['ouvertes'] as Map<String, dynamic>? ?? const {}).entries) {
+          final x = QuestionOuverte.depuis(e.value);
+          if (x != null) _ouvertes[e.key] = x;
+        }
       }
     } catch (_) {
       // Mémoire illisible : on repart de zéro plutôt que de bloquer.
@@ -647,6 +704,8 @@ class MemoireJeux extends ChangeNotifier {
       await _sauver(); // tout de suite : la question ne doit pas changer à la prochaine ouverture
     }
     _charge = true;
+    heureSure.addListener(notifyListeners); // la vraie date vient d'arriver d'internet
+    _verifierTemps(); // appli fermée pendant une question
     notifyListeners();
   }
 
@@ -672,8 +731,81 @@ class MemoireJeux extends ChangeNotifier {
             'quiz': {for (final e in quiz.entries) e.key: e.value.versJson()},
             'graine': graine,
             'oubliees': _oubliees,
+            if (_ouvertes.isNotEmpty) 'ouvertes': {for (final e in _ouvertes.entries) e.key: e.value.versJson()},
           }));
     } catch (_) {}
+  }
+
+  // ---------------------------------------------- 30 secondes par question
+
+  static const jeuChiffre = 'chiffre', jeuQuiz = 'quiz';
+  final Map<String, QuestionOuverte> _ouvertes = {};
+  Timer? _finTemps;
+
+  /// Le nombre choisi sur la réglette, pas encore validé : il compte si le temps s'écoule.
+  double? brouillon;
+
+  /// La question vient de s'afficher : le temps part (sauf s'il court déjà pour elle).
+  void ouvrirQuestion(String jeu, String id, {Duration temps = tempsQuestion}) {
+    if (_ouvertes[jeu]?.id == id) return _verifierTemps();
+    _ouvertes[jeu] = QuestionOuverte(id, maintenant(), temps);
+    if (jeu == jeuChiffre) brouillon = null;
+    _sauver();
+    _verifierTemps();
+  }
+
+  /// Temps restant et temps total de la question ouverte.
+  (Duration, Duration) tempsRestant(String jeu) {
+    final o = _ouvertes[jeu];
+    if (o == null) return (Duration.zero, tempsQuestion);
+    final reste = o.temps - maintenant().difference(o.debut);
+    return (reste.isNegative ? Duration.zero : (reste > o.temps ? o.temps : reste), o.temps);
+  }
+
+  /// Enregistre les questions dont le temps est écoulé, et se réveille à la fin de la prochaine.
+  void _verifierTemps() {
+    _finTemps?.cancel();
+    Duration? prochaine;
+    for (final jeu in [..._ouvertes.keys]) {
+      final (reste, _) = tempsRestant(jeu);
+      if (reste == Duration.zero) {
+        _tempsEcoule(jeu, _ouvertes.remove(jeu)!);
+      } else if (prochaine == null || reste < prochaine) {
+        prochaine = reste;
+      }
+    }
+    if (prochaine != null) _finTemps = Timer(prochaine, _verifierTemps);
+  }
+
+  void _tempsEcoule(String jeu, QuestionOuverte o) {
+    // appli fermée pendant la question : elle compte pour le jour où elle a été vue, la suivante attend
+    final fin = o.debut.add(o.temps), jour = cleJour(maintenant().difference(fin).inMinutes < 1 ? maintenant() : fin);
+    final auj = jour == aujourdhui;
+    if (jeu == jeuChiffre) {
+      final q = donnees?.chiffres.where((q) => q.id == o.id).firstOrNull, v = brouillon;
+      if (q != null) {
+        chiffre.putIfAbsent(jour, () => v == null ? PartieChiffre(o.id, 0, 0, sansReponse: true) : PartieChiffre(o.id, v, pointsPour(q, v)));
+      }
+      brouillon = null;
+      if (auj) journal.noter('jeu_chiffre', detail: '${chiffre[jour]?.points ?? 0}');
+    } else {
+      quiz.putIfAbsent(jour, () => ReponseQuiz(o.id, -1, false));
+      if (auj) journal.noter('quiz_jour', detail: 'temps');
+    }
+    notifyListeners();
+    _sauver();
+  }
+
+  void _fermerQuestion(String jeu) {
+    _ouvertes.remove(jeu);
+    if (_ouvertes.isEmpty) _finTemps?.cancel();
+  }
+
+  /// Pour les tests : plus aucun temps qui court.
+  @visibleForTesting
+  void arreterTemps() {
+    _ouvertes.clear();
+    _finTemps?.cancel();
   }
 
   // ---------------------------------------------- Juste Chiffre
@@ -705,10 +837,12 @@ class MemoireJeux extends ChangeNotifier {
 
   /// Joue la question du jour (une seule fois par jour). Renvoie les points.
   int jouerChiffre(QuestionChiffre q, double proposition) {
+    _verifierTemps(); // retour dans l'appli après la fin du temps
     final deja = partieDuJour;
     if (deja != null) return deja.points;
     final pts = pointsPour(q, proposition);
     chiffre[aujourdhui] = PartieChiffre(q.id, proposition, pts);
+    _fermerQuestion(jeuChiffre);
     journal.noter('jeu_chiffre', detail: '$pts');
     notifyListeners();
     _sauver();
@@ -752,10 +886,12 @@ class MemoireJeux extends ChangeNotifier {
 
   /// Répond au quiz du jour. Une seule réponse par jour.
   bool repondreQuiz(QuestionQuiz q, int choix, String langue) {
+    _verifierTemps();
     final deja = quiz[aujourdhui];
     if (deja != null) return deja.juste;
     final juste = choix == q.texte(langue).bonne;
     quiz[aujourdhui] = ReponseQuiz(q.id, choix, juste);
+    _fermerQuestion(jeuQuiz);
     journal.noter('quiz_jour', detail: juste ? 'juste' : 'faux');
     notifyListeners();
     _sauver();
@@ -786,6 +922,8 @@ class MemoireJeux extends ChangeNotifier {
   void vider() {
     chiffre.clear();
     quiz.clear();
+    arreterTemps();
+    heureSure.removeListener(notifyListeners);
     _enCours = null;
     graine = _oubliees = 0;
     donnees = null;

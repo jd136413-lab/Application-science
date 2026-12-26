@@ -115,7 +115,7 @@ class _EcranRechercheMagState extends State<EcranRechercheMag> {
       final textes = [a.titre, a.resume, a.avant, a.decouverte, a.apres, a.source, tr(familleDe(a.famille).nom)];
       // Titre ET résumé dans la langue de l'app (11/12 : un Anglais tapait « black hole » et ne
       // trouvait que les fiches dont le titre traduit contenait les mots).
-      for (final t in [a.titre, a.resume]) {
+      for (final t in [a.titre, a.resume, if (etat.langue != 'fr') ...textesBlocs(a.blocs)]) {
         final traduit = traductionImmediate(t);
         if (traduit != null) textes.add(traduit);
       }
@@ -156,7 +156,7 @@ class _EcranRechercheMagState extends State<EcranRechercheMag> {
       body: SafeArea(
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 12, 8, 6),
+            padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 8, 6),
             child: Row(children: [
               Expanded(
                 child: TextField(
@@ -167,8 +167,12 @@ class _EcranRechercheMagState extends State<EcranRechercheMag> {
                   onSubmitted: (_) => _retenir(),
                   style: police(policeTexte, taille: 16, couleur: p.texte),
                   decoration: InputDecoration(
-                    hintText: tr('Rechercher une avancée'),
-                    hintStyle: police(policeTexte, taille: 16, couleur: p.texteDiscret),
+                    // rétrécit au lieu d'être coupé quand la phrase est longue (allemand, polonais…)
+                    hint: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: AlignmentDirectional.centerStart,
+                      child: Text(tr('Rechercher une avancée'), style: police(policeTexte, taille: 16, couleur: p.texteDiscret)),
+                    ),
                     prefixIcon: Icon(Icons.search_rounded, color: p.texte),
                     suffixIcon: _texte.isEmpty
                         ? null
@@ -252,7 +256,7 @@ class _EcranRechercheMagState extends State<EcranRechercheMag> {
     final prochain = evenementsAVenir.prochains();
     Widget titre(String t) => Padding(
           padding: const EdgeInsets.only(top: 14, bottom: 6),
-          child: Text(t.toUpperCase(),
+          child: Text(t.enMajuscules,
               style: police(policeTexte, taille: 12, graisse: FontWeight.w800, couleur: p.texteDiscret)),
         );
     return ListView(padding: const EdgeInsets.fromLTRB(16, 0, 16, 28), children: [
@@ -346,7 +350,7 @@ class _TitrePartie extends StatelessWidget {
       padding: const EdgeInsets.only(top: 12, bottom: 8),
       child: Row(children: [
         Expanded(
-          child: Text('${titre.toUpperCase()} · $nombre',
+          child: Text('${titre.enMajuscules} · $nombre',
               style: police(policeTexte, taille: 12, graisse: FontWeight.w800, couleur: p.texteDiscret)),
         ),
         if (onToutVoir != null)

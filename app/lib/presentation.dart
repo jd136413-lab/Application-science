@@ -58,8 +58,10 @@ class EcranPresentation extends StatelessWidget {
             const SizedBox(width: 8),
             SizedBox(
               width: 92,
-              child: Text(tr(motsImportance[note]),
-                  style: police(policeTexte, taille: 14, graisse: FontWeight.w700, couleur: Colors.white)),
+              child: surUneLigne(Text(tr(motsImportance[note]),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: police(policeTexte, taille: 14, graisse: FontWeight.w700, couleur: Colors.white))),
             ),
             Expanded(
               child: Text(tr(detail), style: police(policeTexte, taille: 12.5, couleur: _gris, hauteur: 1.3)),
@@ -86,12 +88,14 @@ class EcranPresentation extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         const SizedBox(height: 16),
-                        Text(tr('Le monde avance.'),
-                            style: police(policeTitres,
-                                taille: 42, graisse: FontWeight.w800, couleur: Colors.white, hauteur: 1.02)),
-                        Text(tr('Suis-le.'),
-                            style: police(policeTitres,
-                                taille: 42, graisse: FontWeight.w800, couleur: couleurEtoiles, hauteur: 1.02)),
+                        for (final (phrase, couleur) in [('Le monde avance.', Colors.white), ('Suis-le.', couleurEtoiles)])
+                          surUneLigne(
+                              Text(tr(phrase),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: police(policeTitres,
+                                      taille: 42, graisse: FontWeight.w800, couleur: couleur, hauteur: 1.1)),
+                              mini: .6),
                         const SizedBox(height: 16),
                         Text(
                             tr('Les vraies découvertes scientifiques et technologiques, expliquées simplement et notées selon leur importance.'),

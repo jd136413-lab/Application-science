@@ -23,7 +23,7 @@ vi Đọc tiếp
 en From Wikipedia
 es Según Wikipedia
 pt Segundo a Wikipédia
-de Nach Wikipedia
+de Laut Wikipedia
 it Da Wikipedia
 nl Volgens Wikipedia
 pl Na podstawie Wikipedii
@@ -33,9 +33,9 @@ tr Vikipedi’den
 ar عن ويكيبيديا
 hi विकिपीडिया से
 bn উইকিপিডিয়া থেকে
-ur ویکیپیڈیا سے
+ur وکی پیڈیا سے
 zh 来自维基百科
 ja ウィキペディアより
-ko 위키백과에서
+ko 위키백과 참고
 id Dari Wikipedia
 vi Theo Wikipedia

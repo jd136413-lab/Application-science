@@ -31,6 +31,7 @@ import '../detail.dart';
 import '../donnees.dart';
 import '../etat.dart';
 import '../fils.dart';
+import '../dates.dart';
 import '../langues.dart';
 import '../memoire.dart' show cacheImages, enteteImages;
 import '../modele.dart';
@@ -387,7 +388,8 @@ class WidgetsAccueil extends ChangeNotifier {
       quizFait: jeux.reponseDuJour != null,
       quizJuste: jeux.reponseDuJour?.juste ?? false,
       numero: jeux.numeroDefi,
-      question: q?.texte(langue).question ?? '',
+      // la question ne s'affiche qu'une fois jouée : sinon on pourrait chercher la réponse avant les 30 secondes
+      question: jeux.partieDuJour == null ? '' : q?.texte(langue).question ?? '',
     );
   }
 
@@ -406,13 +408,13 @@ class WidgetsAccueil extends ChangeNotifier {
         'chiffre_sous': tr('Estime un nombre de la science'),
         'quiz_sous': tr('Une question d’histoire des sciences'),
         'aussi': tr('Aussi à la une'),
-        'record': tr('Record : {n} jours'),
+        'record': tr('Record : {n} jours', n: serie().record),
         'lancer': tr('Joue aujourd’hui pour lancer ta série'),
         'vide': tr('Ouvre NovaSTEM une fois pour remplir ce widget.'),
         'aucune': tr('Aucune fiche avec ces réglages'),
-        'jours': '{n} ${tr('jours d’affilée')}',
+        'jours': '{n} ${tr('jours d’affilée', n: serie().serie)}',
         'jour1': tr('1 jour d’affilée'),
-        'points': tr('{n} points'),
+        'points': tr('{n} points', n: etatJeux().points),
         'defi': tr('Défi n° {n}'),
       };
 
@@ -429,7 +431,7 @@ class WidgetsAccueil extends ChangeNotifier {
       'version': 1,
       'jour': cleJour(maintenant),
       'heure': DateFormat.Hm(langue).format(maintenant),
-      'date': DateFormat.MMMd(langue).format(maintenant),
+      'date': dateJourMois(maintenant, court: true),
       'reglages': {for (final t in typesWidgets) t: reglages[t]!.versJson()},
       'textes': textes(),
       'une': [for (final f in une) f.versJson()],

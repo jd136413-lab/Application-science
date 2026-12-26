@@ -17,6 +17,8 @@ import 'dart:math' as math;
 
 import 'package:crypto/crypto.dart' show md5;
 
+import '../../langues.dart' show trPour;
+import '../elements_traduits.dart';
 import 'musee.dart';
 
 /// Les 10 raretés, de Commune (0) à Légendaire (9). Nombre de cartes sur 1 000 000 (= chance de tirage).
@@ -95,17 +97,28 @@ class CarteCollection {
   /// lu en ligne (traduireCartes). À défaut le nom scientifique ; l'anglais ne sert que s'il n'y a rien d'autre
   /// (nom propre d'une personne, d'une étoile, d'un satellite).
   String nom(String langue) {
+    if (_element(nomsElements, langue) case final e?) return _majuscule(e, langue);
     final lu = (d['ln'] as Map?)?[langue] as String?;
     final fr = d['fr'] as String?, en = d['en'] as String?, sc = d['sc'] as String?;
     final choix = switch (langue) { 'fr' => [fr, lu, sc, en], 'en' => [lu, en, sc, fr], _ => [lu, sc, en, fr] };
     final n = choix.where((x) => x != null && x.isNotEmpty).firstOrNull;
-    return n == null ? id : (n == sc ? n : apostrophes(_majuscule(n)));
+    return n == null ? id : (n == sc ? n : apostrophes(_majuscule(n, langue)));
   }
 
   String? get nomScientifique => d['sc'] as String?;
 
+  /// Élément chimique : son nom ou son usage dans la langue, relus dans l'appli ; null pour les autres cartes.
+  String? _element(Map<String, List<String>> textes, String langue) {
+    final n = z;
+    return n == null || n < 1 || n > 118 ? null : textes[langue]?[n - 1];
+  }
+
   /// Description dans la langue, jamais dans une autre : null si on ne l'a pas.
   String? description(String langue) {
+    if (_element(usagesElements, langue) case final e?) return e;
+    // « astéroïde », « composé chimique »… : la moitié des cartes a une description toute simple, traduite dans l'appli
+    final simple = langue == 'fr' ? null : descriptionSimple(d['d'] as String?, langue);
+    if (simple != null) return simple;
     final lue = (d['ld'] as Map?)?[langue] as String?;
     final t = switch (langue) { 'fr' => d['d'] as String? ?? lue, 'en' => lue ?? d['de'] as String?, _ => lue };
     return t == null ? null : apostrophes(t);
@@ -121,8 +134,12 @@ class CarteCollection {
   bool connaitLangue(String langue) => (d['lq'] as List?)?.contains(langue) == true;
   void marquerLangue(String langue) => d['lq'] = [...?(d['lq'] as List?), langue];
 
+  /// Les textes que personne n'a écrits dans cette langue ont-ils déjà été traduits par le téléphone ?
+  bool texteTraduit(String langue) => (d['lt'] as List?)?.contains(langue) == true;
+  void marquerTexte(String langue) => d['lt'] = [...?(d['lt'] as List?), langue];
+
   /// Oublie ce qui a été lu en ligne (noms, descriptions, résumés), pour le relire.
-  void oublierLangues() => d.removeWhere((k, _) => const {'ln', 'ld', 'lq'}.contains(k) || k.startsWith('r_') || k.startsWith('w_'));
+  void oublierLangues() => d.removeWhere((k, _) => const {'ln', 'ld', 'lq', 'lt'}.contains(k) || k.startsWith('r_') || k.startsWith('w_'));
 
   /// Découverte ou substance gagnée quand elle n'avait encore qu'un nom anglais (avant le 22/12/2026).
   bool get nomAnglais {
@@ -149,7 +166,7 @@ class CarteCollection {
     final l = d['li'] as List?;
     if (l == null || l.length < 4 || (d['img'] as String? ?? '').isNotEmpty || (_imageLiee ?? '').isEmpty) return null;
     final nom = (langue == 'fr' ? (l[2] ?? l[3]) : (l[3] ?? l[2])) as String?;
-    return nom == null ? null : (l[0] as String, _majuscule(nom));
+    return nom == null ? null : (l[0] as String, _majuscule(nom, langue));
   }
 
   /// Adresse de l'image (Commons en 960 px de large, ou photo iNaturalist), ou null.
@@ -215,7 +232,53 @@ String adresseCommons(String fichier, int largeur) {
   return 'https://upload.wikimedia.org/wikipedia/commons/thumb/${h[0]}/${h.substring(0, 2)}/$n/$fin';
 }
 
-String _majuscule(String s) => s.isEmpty ? s : s[0].toUpperCase() + s.substring(1);
+/// Descriptions les plus fréquentes des cartes (comptées sur le million) → texte de l'appli déjà traduit.
+const Map<String, String> _descriptionsSimples = {
+  'astéroïde': 'Astéroïde',
+  'astéroïde de la ceinture principale d’astéroïdes': 'Astéroïde entre Mars et Jupiter',
+  'astéroïde de la ceinture principale': 'Astéroïde entre Mars et Jupiter',
+  'astéroïde de la ceinture d’astéroïdes principale': 'Astéroïde entre Mars et Jupiter',
+  'astéroïde de la ceinture de Kuiper': 'Petit monde glacé au-delà de Neptune',
+  'objet transneptunien': 'Petit monde glacé au-delà de Neptune',
+  'transneptunien': 'Petit monde glacé au-delà de Neptune',
+  'cubewano': 'Petit monde glacé au-delà de Neptune',
+  'petit corps glacé au-delà de Neptune': 'Petit monde glacé au-delà de Neptune',
+  'astéroïde troyen de Jupiter': 'Astéroïde troyen de Jupiter',
+  'troyen de Jupiter': 'Astéroïde troyen de Jupiter',
+  'galaxie': 'Galaxie',
+  'étoile': 'Étoile',
+  'comète': 'Comète',
+  'comète du système solaire': 'Comète',
+  'météorite': 'Météorite',
+  'exoplanète': 'Planète d’une autre étoile',
+  'planète extrasolaire': 'Planète d’une autre étoile',
+  'constellation': 'Constellation',
+  'amas d’étoiles': 'Amas d’étoiles',
+  'amas stellaire': 'Amas d’étoiles',
+  'amas de galaxies': 'Amas de galaxies',
+  'groupe de galaxies': 'Amas de galaxies',
+  'satellite artificiel': 'Satellite artificiel',
+  'satellite artificiel soviétique': 'Satellite artificiel soviétique',
+  'satellite artificiel russe': 'Satellite artificiel russe',
+  'satellite de télécommunications': 'Satellite de télécommunications',
+  'composé chimique': 'Composé chimique',
+  'minéral': 'Minéral',
+  'médicament': 'Médicament',
+  'pierre précieuse': 'Pierre précieuse',
+  'protéine': 'Protéine',
+  'chercheur': 'chercheur',
+  'chercheuse': 'chercheur',
+  'théorème mathématique': 'Théorème',
+};
+
+/// Une description toute simple dans la langue, null si elle n'est pas de celles-là.
+String? descriptionSimple(String? francais, String langue) {
+  if (francais == null) return null;
+  final cle = _descriptionsSimples[apostrophes(francais)] ?? _descriptionsSimples[apostrophes(francais).toLowerCase()];
+  return cle == null ? null : trPour(langue, cle);
+}
+
+String _majuscule(String s, String langue) => s.isEmpty ? s : (langue == 'tr' && s[0] == 'i' ? 'İ' : s[0].toUpperCase()) + s.substring(1);
 
 /// Une carte gagnée, et quand elle est arrivée.
 class Possedee {
@@ -292,8 +355,8 @@ class Collection {
   /// Met à jour les pochettes arrivées avec le temps (une toutes les 6 h, 3 au maximum en attente).
   void avancer(DateTime maintenant) {
     final dep = derniereArrivee;
-    if (dep == null) {
-      derniereArrivee = maintenant;
+    if (dep == null || dep.isAfter(maintenant)) {
+      derniereArrivee = maintenant; // dans le futur : gardée d'un téléphone dont l'heure était en avance
       return;
     }
     if (pochettesEnAttente >= pochettesMaxEnAttente) {
@@ -320,20 +383,24 @@ class Collection {
 
   /// Met des cartes tirées dans la collection ; un double devient tout de suite de la poussière. La plus rare est mise en dernier.
   Ouverture ajouter(List<CarteCollection> tirees, DateTime maintenant) {
-    final ordre = [...tirees]..sort((a, b) => a.rarete.compareTo(b.rarete));
-    final nouvelles = <bool>[];
+    final o = prevoir(tirees);
     final quand = maintenant.toIso8601String().substring(0, 16);
-    var rendue = 0;
-    for (final c in ordre) {
-      final nouvelle = !cartes.containsKey(c.id);
-      nouvelles.add(nouvelle);
-      if (nouvelle) {
-        cartes[c.id] = Possedee(c, quand);
-      } else {
-        rendue += poussiereDoubleCarte[c.rarete];
-      }
+    for (final (i, c) in o.cartes.indexed) {
+      if (o.nouvelles[i]) cartes[c.id] = Possedee(c, quand);
     }
-    poussiere += rendue;
+    poussiere += o.poussiere;
+    return o;
+  }
+
+  /// Ce que [ajouter] donnera pour ces cartes, sans rien ranger : la plus rare en dernier, et lesquelles sont nouvelles.
+  Ouverture prevoir(List<CarteCollection> tirees) {
+    final ordre = [...tirees]..sort((a, b) => a.rarete.compareTo(b.rarete));
+    final vues = <String>{};
+    final nouvelles = [for (final c in ordre) vues.add(c.id) && !cartes.containsKey(c.id)];
+    var rendue = 0;
+    for (final (i, c) in ordre.indexed) {
+      if (!nouvelles[i]) rendue += poussiereDoubleCarte[c.rarete];
+    }
     return Ouverture(ordre, nouvelles, rendue);
   }
 
@@ -381,13 +448,14 @@ class Collection {
         'po': poussiere,
         'pa': pochettesEnAttente,
         'pb': pochettesBonus,
-        'da': derniereArrivee?.toIso8601String(),
+        'da': derniereArrivee?.toUtc().toIso8601String(),
         'ou': pochettesOuvertes,
         'mu': museeVersJson(musee),
         'ex': extra,
       });
 
-  static Collection depuisTexte(String? s) {
+  /// [siAbime] est appelé quand le texte est illisible.
+  static Collection depuisTexte(String? s, {void Function()? siAbime}) {
     final col = Collection();
     if (s == null || s.isEmpty) return col;
     try {
@@ -403,12 +471,12 @@ class Collection {
       col.pochettesEnAttente = (j['pa'] as num?)?.toInt() ?? 1;
       col.pochettesBonus = (j['pb'] as num?)?.toInt() ?? 0;
       final da = j['da'] as String?;
-      col.derniereArrivee = da == null ? null : DateTime.tryParse(da);
+      col.derniereArrivee = da == null ? null : DateTime.tryParse(da)?.toLocal();
       col.pochettesOuvertes = (j['ou'] as num?)?.toInt() ?? 0;
       col.musee = museeDepuisJson(j['mu']);
       if (j['ex'] is Map) col.extra.addAll(Map<String, Object?>.from(j['ex'] as Map));
     } catch (_) {
-      // fichier abîmé : on repart d'une collection vide plutôt que de planter
+      siAbime?.call(); // on garde ce qui a pu être lu plutôt que de planter
     }
     return col;
   }

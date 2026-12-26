@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textes des widgets dans la liste « Widgets » du téléphone et dans les aperçus (voir values/nw_textes.xml). -->
+<resources>
+    <string name="nw_nom_une">Головне</string>
+    <string name="nw_nom_jeu">Гра дня</string>
+    <string name="nw_nom_avenir">Незабаром</string>
+    <string name="nw_desc_une">Головне відкриття дня із зображенням і зірками.</string>
+    <string name="nw_desc_jeu">Точне число і Цього дня: ще не зіграно чи готово, і твоя серія.</string>
+    <string name="nw_desc_avenir">Зворотний відлік до найближчих подій науки й техніки.</string>
+    <string name="nw_ex_titre">Струм без втрат майже за 0 °C</string>
+    <string name="nw_ex_famille">Фізика та хімія</string>
+    <string name="nw_ex_source">Nature</string>
+    <string name="nw_ex_une_2">Нова екзопланета в зоні, придатній для життя</string>
+    <string name="nw_ex_une_3">Батарея, що заряджається за 5 хвилин</string>
+    <string name="nw_ex_chiffre">Точне число</string>
+    <string name="nw_ex_quiz">Цього дня</string>
+    <string name="nw_ex_a_jouer">Зіграти</string>
+    <string name="nw_ex_fait">Готово ✓</string>
+    <string name="nw_ex_question">Яка відстань до Місяця, у км?</string>
+    <string name="nw_ex_compte">3 дн.</string>
+    <string name="nw_ex_evenement">Випробувальний політ Starship</string>
+    <string name="nw_ex_date">нд, 22 груд.</string>
+    <string name="nw_vide">Відкрий NovaSTEM один раз, щоб заповнити цей віджет.</string>
+</resources>

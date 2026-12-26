@@ -94,8 +94,8 @@ class BulleDomaine extends StatelessWidget {
               ),
             ),
             if (n > 0)
-              Positioned(
-                right: -2,
+              PositionedDirectional(
+                end: -2,
                 top: -2,
                 child: Container(
                   constraints: const BoxConstraints(minWidth: 20),
@@ -112,12 +112,14 @@ class BulleDomaine extends StatelessWidget {
               ),
           ]),
           const SizedBox(height: 5),
-          Text(tr(f.nom),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              textAlign: TextAlign.center,
-              style: police(policeTexte,
-                  taille: 11.5, graisse: n > 0 ? FontWeight.w800 : FontWeight.w500, couleur: n > 0 ? p.texte : p.texteDiscret)),
+          surUneLigne(
+              Text(tr(f.nom),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.center,
+                  style: police(policeTexte,
+                      taille: 11.5, graisse: n > 0 ? FontWeight.w800 : FontWeight.w500, couleur: n > 0 ? p.texte : p.texteDiscret)),
+              alignement: Alignment.center),
         ]),
       ),
     );
@@ -197,7 +199,11 @@ class _EcranStoriesState extends State<EcranStories> {
       backgroundColor: Colors.black,
       body: GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onTapUp: (d) => d.localPosition.dx < MediaQuery.of(context).size.width / 3 ? _precedente() : _suivante(),
+        onTapUp: (d) {
+          final largeur = MediaQuery.of(context).size.width;
+          final x = Directionality.of(context) == TextDirection.rtl ? largeur - d.localPosition.dx : d.localPosition.dx;
+          x < largeur / 3 ? _precedente() : _suivante();
+        },
         child: Stack(fit: StackFit.expand, children: [
           ...[
             if (image != null)

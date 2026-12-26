@@ -204,7 +204,7 @@ class _BandeauState extends State<_Bandeau> with SingleTickerProviderStateMixin 
                     widget.onTap();
                   },
                   child: Padding(
-                    padding: const EdgeInsets.fromLTRB(12, 10, 14, 10),
+                    padding: const EdgeInsetsDirectional.fromSTEB(12, 10, 14, 10),
                     child: Row(children: [
                       widget.image,
                       const SizedBox(width: 12),

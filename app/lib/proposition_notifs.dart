@@ -166,7 +166,7 @@ class CarteNotifs extends StatelessWidget {
     final (a, b) = heuresArrivee(context);
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.fromLTRB(16, 14, 8, 16),
+      padding: const EdgeInsetsDirectional.fromSTEB(16, 14, 8, 16),
       decoration: BoxDecoration(color: p.encre, borderRadius: BorderRadius.circular(20)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(children: [
@@ -186,14 +186,14 @@ class CarteNotifs extends StatelessWidget {
           ),
         ]),
         Padding(
-          padding: const EdgeInsets.only(right: 8),
+          padding: const EdgeInsetsDirectional.only(end: 8),
           child: Text(
               tr('Sois prévenu des avancées de tes domaines, vers {a} et {b}.').replaceAll('{a}', a).replaceAll('{b}', b),
               style: police(policeTexte, taille: 14, couleur: p.surEncre.withValues(alpha: 0.85), hauteur: 1.45)),
         ),
         const SizedBox(height: 12),
         Padding(
-          padding: const EdgeInsets.only(right: 8),
+          padding: const EdgeInsetsDirectional.only(end: 8),
           child: Row(children: [
             Expanded(
               child: FilledButton(

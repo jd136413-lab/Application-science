@@ -17,6 +17,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../etat.dart';
 import '../../langues.dart';
+import '../../nombres.dart';
 import '../../notifications.dart' show notificationsPossibles;
 import '../../pubs.dart';
 import '../../reglages.dart';
@@ -239,8 +240,7 @@ class PastilleRareteCarte extends StatelessWidget {
 
 /// « 3 h 05 », « 12 min ».
 String dureeCourte(Duration d) {
-  final h = d.inHours, m = d.inMinutes % 60;
-  return h > 0 ? '$h h ${m.toString().padLeft(2, '0')}' : '$m min';
+  return dureeEcrite(d.inHours, d.inMinutes % 60, _langue);
 }
 
 // ------------------------------------------------------------------ dans l'onglet Jouer
@@ -508,7 +508,7 @@ class _EcranCollectionState extends State<EcranCollection> {
                             crossAxisCount: colonnes,
                             mainAxisSpacing: ecart,
                             crossAxisSpacing: ecart,
-                            mainAxisExtent: math.min(170, (g.maxHeight - ecart * (rangs - 1)) / rangs)),
+                            mainAxisExtent: math.max(40, math.min(170, (g.maxHeight - ecart * (rangs - 1)) / rangs))),
                         children: [for (final a in albums) _TuileAlbum(album: a), _TuileElements()],
                       ),
                     ),
@@ -569,7 +569,7 @@ class _BandeauPochettes extends StatelessWidget {
   Widget build(BuildContext context) {
     final avant = cartes.avantProchaine;
     final sous = avant == null
-        ? tr('3 pochettes au maximum en attente : ouvre-les !')
+        ? tr('Ouvre-les pour que les suivantes puissent arriver.')
         : trv('La suivante dans {temps}', {'temps': dureeCourte(avant)});
     return Material(
       borderRadius: BorderRadius.circular(18),
@@ -646,6 +646,19 @@ class _TuileElements extends StatelessWidget {
   }
 }
 
+/// Taille d'un titre pour que son mot le plus long tienne sur une ligne : « Découvertes » rétrécit au lieu d'être coupé en deux
+/// (gros texte sur un petit téléphone).
+double tailleSansCoupure(String texte, TextStyle style, double largeur, TextScaler echelle, TextDirection sens) {
+  var plusLong = 0.0;
+  for (final mot in texte.split(RegExp(r'\s+'))) {
+    final t = TextPainter(text: TextSpan(text: mot, style: style), textScaler: echelle, textDirection: sens, maxLines: 1)..layout();
+    plusLong = math.max(plusLong, t.width);
+    t.dispose();
+  }
+  final taille = style.fontSize!;
+  return plusLong <= largeur || largeur <= 0 ? taille : taille * largeur / plusLong * .98;
+}
+
 /// Une catégorie de « Mes cartes » : tout au centre quand la tuile est haute, icône à côté du nom sur un petit téléphone.
 class _TuileCategorie extends StatelessWidget {
   final String nom, compte;
@@ -662,8 +675,23 @@ class _TuileCategorie extends StatelessWidget {
     final p = palette(context);
     Widget pastille(double t) => Container(
         width: t, height: t, alignment: Alignment.center, decoration: fond.copyWith(borderRadius: BorderRadius.circular(t * .3)), child: dessin(t));
-    Widget titre(double taille, TextAlign cote) => Text(nom,
-        maxLines: 2, overflow: TextOverflow.ellipsis, textAlign: cote, style: police(policeTexte, taille: taille, graisse: FontWeight.w800, couleur: p.texte, hauteur: 1.1));
+    // Refait quand la police arrive : la première fois, elle est téléchargée après l’affichage et ses lettres sont plus larges.
+    Widget titre(double taille, TextAlign cote) => LayoutBuilder(
+          builder: (context, c) => ListenableBuilder(
+            listenable: PaintingBinding.instance.systemFonts,
+            builder: (context, _) {
+              final style = DefaultTextStyle.of(context)
+                  .style
+                  .merge(police(policeTexte, taille: taille, graisse: FontWeight.w800, couleur: p.texte, hauteur: 1.1));
+              return Text(nom,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: cote,
+                  style: style.copyWith(
+                      fontSize: tailleSansCoupure(nom, style, c.maxWidth, MediaQuery.textScalerOf(context), Directionality.of(context))));
+            },
+          ),
+        );
     Widget nombres(double taille) =>
         Flexible(child: FittedBox(fit: BoxFit.scaleDown, child: Text(compte, style: police(policeTexte, taille: taille, couleur: p.texteDiscret))));
     Widget barre(double h) => ClipRRect(
@@ -889,7 +917,7 @@ class _EcranFicheCarteState extends State<EcranFicheCarte> with SingleTickerProv
     final c = widget.carte;
     final change = await rafraichirCarte(c);
     if (change) c.d['lq'] = <Object?>[]; // de nouvelles choses à traduire (pays, famille…)
-    if (!c.connaitLangue(_langue)) await traduireCartes([c], _langue);
+    await traduireCartes([c], _langue);
     if (cartes.col.cartes.containsKey(c.id)) cartes.retenir();
     if (mounted) setState(() {});
   }
@@ -950,7 +978,7 @@ class _EcranFicheCarteState extends State<EcranFicheCarte> with SingleTickerProv
         Text(c.nom(_langue), textAlign: TextAlign.center, style: police(policeTitres, taille: 24, graisse: FontWeight.w800, couleur: p.texte)),
         if (description != null && description.isNotEmpty) ...[
           const SizedBox(height: 4),
-          Text(description, textAlign: TextAlign.center, style: police(policeTexte, taille: 13.5, couleur: p.texteDiscret, hauteur: 1.3)),
+          Text(description[0].enMajuscules + description.substring(1), textAlign: TextAlign.center, style: police(policeTexte, taille: 13.5, couleur: p.texteDiscret, hauteur: 1.3)),
         ],
         if (!aMoi) ...[
           const SizedBox(height: 14),
@@ -1106,7 +1134,7 @@ class _PuceElement extends StatelessWidget {
         onTap: () => toucherElement(context, e),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-          child: Text('${e.symbole} · ${e.nom.toLowerCase()}',
+          child: Text('${e.symbole} · ${e.nomDansPhrase}',
               style: police(policeTexte, taille: 12, graisse: FontWeight.w800, couleur: a ? Colors.white : palette(context).texte)),
         ),
       ),
@@ -1237,7 +1265,7 @@ class _EcranOuvertureCartesState extends State<EcranOuvertureCartes> {
       _chargement = GlobalKey();
     });
     try {
-      final o = await cartes.ouvrirPochette();
+      final o = await cartes.preparerPochette();
       if (mounted) setState(() => _o = o);
     } catch (_) {
       if (mounted) setState(() => _erreur = true);
@@ -1270,6 +1298,7 @@ class _EcranOuvertureCartesState extends State<EcranOuvertureCartes> {
                   cartes: o.cartes,
                   nouvelles: o.nouvelles,
                   onFermer: () => Navigator.of(context).maybePop(),
+                  onOuvert: () => setState(() => cartes.ouvrirPochette(o)), // le bouton « Pochette suivante » compte ce qui reste
                   onFiche: (c) => ouvrirFicheCarte(context, c),
                   boutons: [
                     if (reste > 0) boutonNuit(tr('Pochette suivante ({n})', n: reste), Icons.redeem_rounded, _ouvrir),
@@ -1292,8 +1321,8 @@ class _EcranOuvertureCartesState extends State<EcranOuvertureCartes> {
                           ))
                         : ChargementCartes(key: _chargement),
                   ),
-                  Positioned(
-                      left: 4, top: 0, child: IconButton(tooltip: tr('Fermer'), icon: const Icon(Icons.close_rounded, color: Colors.white), onPressed: () => Navigator.of(context).maybePop())),
+                  PositionedDirectional(
+                      start: 4, top: 0, child: IconButton(tooltip: tr('Fermer'), icon: const Icon(Icons.close_rounded, color: Colors.white), onPressed: () => Navigator.of(context).maybePop())),
                 ]),
         ),
       ),
@@ -1366,7 +1395,7 @@ class EcranProbabilites extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = palette(context);
-    final format = NumberFormat.percentPattern(_langue)
+    final format = NumberFormat.percentPattern(_langue == 'bn' ? 'en_IN' : _langue)
       ..minimumFractionDigits = 0
       ..maximumSignificantDigits = 2;
     return Scaffold(

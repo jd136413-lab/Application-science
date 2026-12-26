@@ -26,6 +26,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../etat.dart';
 import '../../langues.dart';
+import '../../nombres.dart';
 import '../../reglages.dart';
 import '../../widgets.dart';
 import 'avalanche.dart';
@@ -40,7 +41,6 @@ import 'sons.dart';
 import 'visuel_carte.dart';
 
 const _nuit = Color(0xFF070816);
-const _or = Color(0xFFE0A800);
 
 /// À partir de cette rareté (Épique), la carte se fait attendre : une lueur bat doucement derrière elle.
 const int rareteAttendue = 6;
@@ -69,7 +69,7 @@ class _Acteur {
   bool partie = false; // rangée en bas
   bool vue = false; // son effet a été joué
   late final TextPainter badgeDouble = TextPainter(
-      text: TextSpan(text: '+${poussiereDoubleCarte[r]} ', style: police(policeTexte, taille: 23, graisse: FontWeight.w800, couleur: Colors.white, hauteur: 1), children: [
+      text: TextSpan(text: '${avecSigne('+', '${poussiereDoubleCarte[r]}', etat.langue)} ', style: police(policeTexte, taille: 23, graisse: FontWeight.w800, couleur: Colors.white, hauteur: 1), children: [
         TextSpan(text: String.fromCharCode(Icons.auto_awesome_rounded.codePoint), style: TextStyle(fontFamily: Icons.auto_awesome_rounded.fontFamily)),
       ]),
       textDirection: TextDirection.ltr)
@@ -118,9 +118,12 @@ class OuverturePaquet extends StatefulWidget {
   /// Au bilan, toucher la grande carte ouvre sa fiche.
   final void Function(CarteCollection)? onFiche;
 
+  /// La pochette vient d'être ouverte (une seule fois) : avant, fermer l'écran ne perd rien.
+  final VoidCallback? onOuvert;
+
   /// L'écran d'attente déjà affiché pendant le tirage : il continue ici sans repartir de zéro.
   final GlobalKey? chargement;
-  const OuverturePaquet({super.key, this.chargement, required this.cartes, required this.nouvelles, required this.boutons, required this.onFermer, this.suivantes = const [], this.album, this.lot, this.onFiche});
+  const OuverturePaquet({super.key, this.chargement, required this.cartes, required this.nouvelles, required this.boutons, required this.onFermer, this.suivantes = const [], this.album, this.lot, this.onFiche, this.onOuvert});
 
   @override
   State<OuverturePaquet> createState() => _OuverturePaquetState();
@@ -571,7 +574,15 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
     _finDechirure = 0;
   }
 
+  bool _ouverte = false;
+  void _signalerOuverte() {
+    if (_ouverte) return;
+    _ouverte = true;
+    widget.onOuvert?.call();
+  }
+
   void _ouvrir() {
+    _signalerOuverte();
     HapticFeedback.heavyImpact();
     Sons.instance.jouer('ouvre');
     _doigt = null;
@@ -623,6 +634,7 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
   }
 
   void _versPile() {
+    _signalerOuverte();
     if (_avalanche != null && _phase == _Phase.prepare) {
       // animations réduites : la mosaïque directement, déjà retournée
       _age = _avalanche!.fin - (_calme ? 1.2 : 0);
@@ -857,10 +869,10 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
           ),
         ),
         ..._textes(),
-        Positioned(left: 4, top: 0, child: IconButton(tooltip: tr('Fermer'), icon: const Icon(Icons.close_rounded, color: Colors.white), onPressed: widget.onFermer)),
+        PositionedDirectional(start: 4, top: 0, child: IconButton(tooltip: tr('Fermer'), icon: const Icon(Icons.close_rounded, color: Colors.white), onPressed: widget.onFermer)),
         if (!_bilanFini)
-          Positioned(
-            left: 48,
+          PositionedDirectional(
+            start: 48,
             top: 0,
             child: ValueListenableBuilder(
               valueListenable: Sons.instance.actif,
@@ -976,14 +988,14 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
       ),
       if (_phase == _Phase.avalanche) ..._comptes(ligne),
       if (_poussiereRendue case final n when n > 0)
-        Positioned(
-          right: 14,
+        PositionedDirectional(
+          end: 14,
           top: _phase == _Phase.pile ? 40 : 12,
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
             decoration: BoxDecoration(color: const Color(0xFF6A2FD0), borderRadius: BorderRadius.circular(30)),
             child: Row(mainAxisSize: MainAxisSize.min, textDirection: TextDirection.ltr, children: [
-              Text('+$n', style: police(policeTexte, taille: 14, graisse: FontWeight.w800, couleur: Colors.white)),
+              Text(avecSigne('+', '$n', etat.langue), style: police(policeTexte, taille: 14, graisse: FontWeight.w800, couleur: Colors.white)),
               const SizedBox(width: 4),
               const Icon(Icons.auto_awesome_rounded, size: 14, color: Colors.white),
             ]),
@@ -1003,7 +1015,7 @@ class _OuverturePaquetState extends State<OuverturePaquet> with SingleTickerProv
               builder: (_, v, e) => Opacity(opacity: v, child: e), child: Center(child: contenu)),
         ),
       if (_phase == _Phase.pile)
-        Positioned(right: 18, top: 15, child: Text('${_i + 1} / ${widget.cartes.length}', textDirection: TextDirection.ltr, style: police(policeTexte, taille: 14, graisse: FontWeight.w800, couleur: Colors.white70))),
+        PositionedDirectional(end: 18, top: 15, child: Text('${_i + 1} / ${widget.cartes.length}', textDirection: TextDirection.ltr, style: police(policeTexte, taille: 14, graisse: FontWeight.w800, couleur: Colors.white70))),
       if (_phase == _Phase.bilan) ...[
         Positioned(
           left: 56,
@@ -1349,7 +1361,7 @@ class _Scene extends CustomPainter {
   void _mosaique(Canvas canvas, {double depart = 0}) {
     final t = e._taillePochette;
     e._avalanche!.peindre(canvas, depart > 0 ? e._avalanche!.fin : e._age, e._centrePochette + Offset(0, t.height * (ligneDechirure - .5)), e._decor!.dos,
-        Offset(e._ecran.width - 46, 27), (c, r, k, a) => _lueur(c, r, k, a), e._vols.poussiere,
+        Offset(const {'ar', 'ur'}.contains(etat.langue) ? 46 : e._ecran.width - 46, 27), (c, r, k, a) => _lueur(c, r, k, a), e._vols.poussiere,
         depart: depart);
   }
 
@@ -1394,14 +1406,9 @@ class _Scene extends CustomPainter {
   void _pile(Canvas canvas) {
     // les places vides, en bas
     for (var k = 0; k < e._acteurs.length; k++) {
-      final r = RRect.fromRectAndRadius(e._case(k), const Radius.circular(6)), fin = k == e._acteurs.length - 1, ici = k == e._i;
+      final r = RRect.fromRectAndRadius(e._case(k), const Radius.circular(6)), ici = k == e._i;
       canvas.drawRRect(r, Paint()..color = Colors.white.withValues(alpha: ici ? .14 : .05));
-      canvas.drawRRect(r, Paint()..style = PaintingStyle.stroke..strokeWidth = 1.4..color = fin ? _or : Colors.white.withValues(alpha: ici ? .7 : .22));
-      if (fin) {
-        final o = r.center;
-        canvas.drawPath(
-            Path()..addPolygon([for (var i = 0; i < 10; i++) o + Offset(math.sin(i * math.pi / 5), -math.cos(i * math.pi / 5)) * (i.isEven ? 8.5 : 3.7)], true), Paint()..color = _or);
-      }
+      canvas.drawRRect(r, Paint()..style = PaintingStyle.stroke..strokeWidth = 1.4..color = Colors.white.withValues(alpha: ici ? .7 : .22));
     }
     for (var k = e._acteurs.length - 1; k > e._i; k--) {
       _carte(canvas, e._acteurs[k]);

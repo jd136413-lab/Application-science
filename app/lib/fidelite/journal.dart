@@ -21,6 +21,7 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../modele.dart';
+import 'heure_sure.dart';
 
 /// Jour local au format 2026-12-18 (clé du journal).
 String cleJour(DateTime d) =>
@@ -43,8 +44,8 @@ class JournalFidelite extends ChangeNotifier {
   bool _charge = false;
   bool get charge => _charge;
 
-  /// Horloge remplaçable dans les tests.
-  DateTime Function() maintenant = DateTime.now;
+  /// L'heure sûre (heure_sure.dart), remplaçable dans les tests.
+  DateTime Function() maintenant = heureSure.maintenant;
 
   Future<void> charger() async {
     try {

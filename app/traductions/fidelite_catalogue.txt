@@ -21,27 +21,6 @@ ko 모든 카드
 id Semua kartu
 vi Tất cả thẻ
 
-@ Toutes les raretés
-en All rarities
-es Todas las rarezas
-pt Todas as raridades
-de Alle Seltenheiten
-it Tutte le rarità
-nl Alle zeldzaamheden
-pl Wszystkie rzadkości
-ru Любая редкость
-uk Будь-яка рідкість
-tr Tüm nadirlikler
-ar كل درجات الندرة
-hi सभी दुर्लभताएँ
-bn সব বিরলতা
-ur تمام نایابیاں
-zh 全部稀有度
-ja すべてのレア度
-ko 모든 희귀도
-id Semua kelangkaan
-vi Mọi độ hiếm
-
 @ Rares d’abord
 en Rarest first
 es Raras primero
@@ -96,13 +75,13 @@ ru Только мои карточки
 uk Лише мої картки
 tr Yalnızca kartlarımı göster
 ar عرض بطاقاتي فقط
-hi सिर्फ़ मेरे कार्ड देखें
-bn শুধু আমার কার্ড দেখো
+hi सिर्फ़ मेरे कार्ड दिखाएँ
+bn শুধু আমার কার্ড দেখুন
 ur صرف میرے کارڈ دیکھیں
 zh 只看我的卡片
 ja 自分のカードだけ表示
 ko 내 카드만 보기
-id Lihat hanya kartuku
+id Lihat kartu saya saja
 vi Chỉ xem thẻ của tôi
 
 @ Voir toutes les cartes
@@ -117,8 +96,8 @@ ru Показать все карточки
 uk Показати всі картки
 tr Tüm kartları göster
 ar عرض كل البطاقات
-hi सभी कार्ड देखें
-bn সব কার্ড দেখো
+hi सभी कार्ड दिखाएँ
+bn সব কার্ড দেখুন
 ur تمام کارڈ دیکھیں
 zh 查看全部卡片
 ja すべてのカードを表示
@@ -138,32 +117,32 @@ ru Карточек: {n} · у тебя {m}
 uk Карток: {n} · у тебе {m}
 tr {n} kart · sende {m}
 ar البطاقات: {n} · لديك {m}
-hi {n} कार्ड · तुम्हारे पास {m}
-bn {n}টি কার্ড · তোমার আছে {m}টি
-ur {n} کارڈ · تمہارے پاس {m}
+hi {n} कार्ड · आपके पास {m}
+bn {n}টি কার্ড · আপনার আছে {m}টি
+ur {n} کارڈ · آپ کے پاس {m}
 zh {n} 张卡片 · 你有 {m} 张
-ja {n} 枚 · 所持 {m} 枚
+ja {n}枚 · 所持 {m}枚
 ko 카드 {n}장 · 보유 {m}장
-id {n} kartu · kamu punya {m}
+id {n} kartu · Anda punya {m}
 vi {n} thẻ · bạn có {m}
 
 @ Pas encore dans ta collection : elle peut sortir d’une pochette.
-en Not in your collection yet: it can come out of a pack.
+en Not in your collection yet: you may find it in a pack.
 es Aún no está en tu colección: puede salir en un sobre.
 pt Ainda não está na sua coleção: pode sair em um pacote.
 de Noch nicht in deiner Sammlung: Sie kann in einem Päckchen stecken.
 it Non è ancora nella tua collezione: può uscire da una bustina.
-nl Nog niet in je verzameling: hij kan uit een pakje komen.
-pl Jeszcze nie w twojej kolekcji: może trafić się w paczce.
-ru Пока не в твоей коллекции: может выпасть из набора.
-uk Ще не у твоїй колекції: може випасти з набору.
+nl Nog niet in je collectie: hij kan in een pakje zitten.
+pl Nie ma jej jeszcze w twojej kolekcji: może trafić się w paczce.
+ru Пока нет в твоей коллекции: может выпасть из набора.
+uk Ще немає у твоїй колекції: може випасти з набору.
 tr Henüz koleksiyonunda değil: bir paketten çıkabilir.
 ar ليست في مجموعتك بعد: قد تظهر في إحدى الحزم.
-hi अभी तुम्हारे संग्रह में नहीं: यह किसी पैक से निकल सकता है।
-bn এখনও তোমার সংগ্রহে নেই: কোনো প্যাক থেকে বেরোতে পারে।
-ur ابھی تمہارے مجموعے میں نہیں: یہ کسی پیک سے نکل سکتا ہے۔
+hi अभी आपके संग्रह में नहीं है: यह किसी पैक से निकल सकता है।
+bn এখনও আপনার সংগ্রহে নেই: কোনো প্যাক থেকে বেরোতে পারে।
+ur ابھی آپ کے مجموعے میں نہیں: یہ کسی پیک سے نکل سکتا ہے۔
 zh 还不在你的收藏里：可能从卡包中开出。
 ja まだコレクションにありません。パックから出るかもしれません。
 ko 아직 컬렉션에 없어요. 팩에서 나올 수 있어요.
-id Belum ada di koleksimu: bisa muncul dari paket.
+id Belum ada di koleksi Anda: bisa muncul dari sebuah paket.
 vi Chưa có trong bộ sưu tập: có thể xuất hiện trong gói thẻ.

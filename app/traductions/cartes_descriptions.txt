@@ -1,0 +1,211 @@
+# Textes des cartes à collectionner ajoutés le 26/12/2026 : descriptions les plus fréquentes, types rares.
+
+@ Astéroïde troyen de Jupiter
+en Jupiter trojan asteroid
+es Asteroide troyano de Júpiter
+pt Asteroide troiano de Júpiter
+de Jupiter-Trojaner (Asteroid)
+it Asteroide troiano di Giove
+nl Trojaanse planetoïde van Jupiter
+pl Planetoida trojańska Jowisza
+ru Троянский астероид Юпитера
+uk Троянський астероїд Юпітера
+tr Jüpiter’in Truva asteroidi
+ar كويكب طروادي للمشتري
+hi बृहस्पति का ट्रोजन क्षुद्रग्रह
+bn বৃহস্পতির ট্রোজান গ্রহাণু
+ur مشتری کا ٹروجن سیارچہ
+zh 木星特洛伊小行星
+ja 木星のトロヤ群小惑星
+ko 목성의 트로이 소행성
+id Asteroid troya Jupiter
+vi Tiểu hành tinh Troia của Sao Mộc
+
+@ Astéroïde entre Mars et Jupiter
+en Asteroid between Mars and Jupiter
+es Asteroide entre Marte y Júpiter
+pt Asteroide entre Marte e Júpiter
+de Asteroid zwischen Mars und Jupiter
+it Asteroide tra Marte e Giove
+nl Planetoïde tussen Mars en Jupiter
+pl Planetoida między Marsem a Jowiszem
+ru Астероид между Марсом и Юпитером
+uk Астероїд між Марсом і Юпітером
+tr Mars ile Jüpiter arasındaki asteroit
+ar كويكب بين المريخ والمشتري
+hi मंगल और बृहस्पति के बीच का क्षुद्रग्रह
+bn মঙ্গল ও বৃহস্পতির মাঝের গ্রহাণু
+ur مریخ اور مشتری کے درمیان سیارچہ
+zh 火星与木星之间的小行星
+ja 火星と木星の間の小惑星
+ko 화성과 목성 사이의 소행성
+id Asteroid di antara Mars dan Jupiter
+vi Tiểu hành tinh giữa Sao Hỏa và Sao Mộc
+
+@ Petit monde glacé au-delà de Neptune
+en Small icy world beyond Neptune
+es Pequeño mundo helado más allá de Neptuno
+pt Pequeno mundo gelado além de Netuno
+de Kleine Eiswelt jenseits des Neptuns
+it Piccolo mondo ghiacciato oltre Nettuno
+nl Kleine ijswereld voorbij Neptunus
+pl Mały lodowy świat za Neptunem
+ru Маленький ледяной мир за Нептуном
+uk Маленький крижаний світ за Нептуном
+tr Neptün’ün ötesinde küçük, buzlu bir dünya
+ar عالم جليدي صغير وراء نبتون
+hi नेप्च्यून के पार एक छोटी बर्फ़ीली दुनिया
+bn নেপচুনের ওপারের ছোট বরফময় জগৎ
+ur نیپچون سے آگے ایک چھوٹی برفیلی دنیا
+zh 海王星外的小型冰冻天体
+ja 海王星の外側にある小さな氷の天体
+ko 해왕성 너머의 작은 얼음 천체
+id Dunia es kecil di luar orbit Neptunus
+vi Thế giới băng nhỏ phía ngoài Sao Hải Vương
+
+@ Planète d’une autre étoile
+en Planet around another star
+es Planeta de otra estrella
+pt Planeta de outra estrela
+de Planet eines anderen Sterns
+it Pianeta di un’altra stella
+nl Planeet bij een andere ster
+pl Planeta krążąca wokół innej gwiazdy
+ru Планета у другой звезды
+uk Планета біля іншої зорі
+tr Başka bir yıldızın gezegeni
+ar كوكب يدور حول نجم آخر
+hi किसी दूसरे तारे का ग्रह
+bn অন্য এক তারার গ্রহ
+ur کسی دوسرے ستارے کا سیارہ
+zh 围绕其他恒星运行的行星
+ja 太陽以外の星を回る惑星
+ko 다른 별을 도는 행성
+id Planet di bintang lain
+vi Hành tinh quay quanh ngôi sao khác
+
+@ Satellite artificiel soviétique
+en Soviet satellite
+es Satélite artificial soviético
+pt Satélite artificial soviético
+de Sowjetischer Satellit
+it Satellite artificiale sovietico
+nl Sovjet-satelliet
+pl Radziecki sztuczny satelita
+ru Советский искусственный спутник
+uk Радянський штучний супутник
+tr Sovyet yapay uydusu
+ar قمر صناعي سوفيتي
+hi सोवियत कृत्रिम उपग्रह
+bn সোভিয়েত কৃত্রিম উপগ্রহ
+ur سوویت مصنوعی سیارہ
+zh 苏联人造卫星
+ja ソ連の人工衛星
+ko 소련의 인공위성
+id Satelit buatan Soviet
+vi Vệ tinh nhân tạo của Liên Xô
+
+@ Satellite artificiel russe
+en Russian satellite
+es Satélite artificial ruso
+pt Satélite artificial russo
+de Russischer Satellit
+it Satellite artificiale russo
+nl Russische satelliet
+pl Rosyjski sztuczny satelita
+ru Российский искусственный спутник
+uk Російський штучний супутник
+tr Rus yapay uydusu
+ar قمر صناعي روسي
+hi रूसी कृत्रिम उपग्रह
+bn রুশ কৃত্রিম উপগ্রহ
+ur روسی مصنوعی سیارہ
+zh 俄罗斯人造卫星
+ja ロシアの人工衛星
+ko 러시아의 인공위성
+id Satelit buatan Rusia
+vi Vệ tinh nhân tạo của Nga
+
+@ Satellite de télécommunications
+en Communications satellite
+es Satélite de telecomunicaciones
+pt Satélite de telecomunicações
+de Kommunikationssatellit
+it Satellite per telecomunicazioni
+nl Communicatiesatelliet
+pl Satelita telekomunikacyjny
+ru Спутник связи
+uk Супутник зв’язку
+tr İletişim uydusu
+ar قمر صناعي للاتصالات
+hi संचार उपग्रह
+bn যোগাযোগ উপগ্রহ
+ur مواصلاتی سیارہ
+zh 通信卫星
+ja 通信衛星
+ko 통신 위성
+id Satelit komunikasi
+vi Vệ tinh viễn thông
+
+@ Période préhistorique
+en Prehistoric period
+es Periodo prehistórico
+pt Período pré-histórico
+de Vorgeschichtliche Epoche
+it Periodo preistorico
+nl Prehistorische periode
+pl Okres prehistoryczny
+ru Доисторический период
+uk Доісторичний період
+tr Tarih öncesi dönem
+ar حقبة ما قبل التاريخ
+hi प्रागैतिहासिक काल
+bn প্রাগৈতিহাসিক যুগ
+ur قبل از تاریخ کا دور
+zh 史前时期
+ja 先史時代の区分
+ko 선사 시대 시기
+id Zaman prasejarah
+vi Thời kỳ tiền sử
+
+@ Période géologique
+en Geological period
+es Periodo geológico
+pt Período geológico
+de Erdzeitalter
+it Periodo geologico
+nl Geologische periode
+pl Okres geologiczny
+ru Геологический период
+uk Геологічний період
+tr Jeolojik dönem
+ar حقبة جيولوجية
+hi भूवैज्ञानिक काल
+bn ভূতাত্ত্বিক যুগ
+ur ارضیاتی دور
+zh 地质时期
+ja 地質時代
+ko 지질 시대
+id Zaman geologi
+vi Kỷ địa chất
+
+@ Famille biologique
+en Family
+es Familia
+pt Família
+de Familie
+it Famiglia
+nl Familie
+pl Rodzina
+ru Семейство
+uk Родина
+tr Familya
+ar الفصيلة
+hi कुल
+bn গোত্র
+ur خاندان
+zh 科
+ja 科
+ko 과
+id Famili
+vi Họ

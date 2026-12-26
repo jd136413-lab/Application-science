@@ -801,7 +801,7 @@ ville, observatoire, parrain, auteur, espèce voisine), dans tous les robots. Av
   contourner. Pour republier : pousser la branche de travail sur `voir-images/publier` (sans `[skip ci]`).
 - Les anciens robots d'images de `main` (`images-cartes.yml`, `verifier-cartes.yml`) remettent des images liées tant que cette branche
   n'est pas fusionnée : ne pas les relancer avant.
-- Appli (1.0.98) : une image liée n'est plus jamais montrée, sauf sur les cartes d'éléments choisies par Maxime ; une photo
+- Appli (1.0.99) : une image liée n'est plus jamais montrée, sauf sur les cartes d'éléments choisies par Maxime ; une photo
   retirée par le robot disparaît aussi des cartes déjà gagnées (`poserDonnees`), à l'ouverture de la fiche ou 25 cartes par démarrage.
 - 24/12, règle durcie après relecture (homonymes, orchidée « Moore », machine « Church ») : un portrait n'est montré que s'il est choisi sur
   la fiche Wikidata du savant, si la fiche du fichier ne montre que lui, ou si le fichier porte son nom complet **et rien d'autre**
@@ -809,3 +809,32 @@ ville, observatoire, parrain, auteur, espèce voisine), dans tous les robots. Av
 - Chaque publication repart des images d'avant le robot (`restaurer`) : une photo retirée en attendant d'être regardée peut revenir.
 - Bilan du 24/12 au matin : 57 796 savants avec portrait, 610 992 cartes avec image ; il reste environ 233 000 photos Wikimedia et 60 000
   photos GBIF à ouvrir.
+
+## 30 secondes par question et heure sûre (25/12/2026)
+
+- **30 secondes** (`tempsQuestion`, jeux_logique.dart) : le temps part quand la question s'affiche et court toujours, même si on quitte
+  l'écran ou l'appli. À la fin, la question compte comme jouée : Juste Chiffre valide le nombre choisi (rien choisi : 0 point,
+  `sansReponse`), Ce jour-là montre la bonne réponse (`choix` -1). La pochette bonus reste due. Lecteur d'écran allumé : 2 minutes.
+  La barre est dans `chrono.dart`. Le widget de l'écran d'accueil ne montre la question du Juste Chiffre qu'une fois jouée.
+- **Heure sûre** (`heure_sure.dart`) : heure d'internet (en-tête `Date` de Supabase, ou du site), puis temps écoulé depuis l'allumage du
+  téléphone (`uptime_telephone.dart`, horloge du système que le réglage de l'heure ne change pas). Sans internet, tout avance normalement ;
+  après un redémarrage sans internet, l'heure peut retarder, jamais avancer. Tout ce qui fait gagner quelque chose passe par
+  `cartes.maintenant`, `jeux.maintenant` et `journal.maintenant` : ne jamais y remettre `DateTime.now`.
+- Fuseau horaire : dates gardées en UTC, et une récompense du jour ne se redonne pas en revenant à la veille (`jourNouveau`).
+- Les notifications sont converties à l'heure du téléphone (`versTelephone`).
+- **Collection** : un seul enregistrement à la fois (`EtatCartes._sauver`), version précédente gardée dans `cartes_collection.json.avant`.
+- Tests : `test/heure_et_chrono_test.dart`.
+
+## Corrections de la vérification de la 1.0.99 (25/12/2026)
+
+- **Pochettes** : `EtatCartes.preparerPochette()` tire les cartes et les garde, sans rien compter ; `ouvrirPochette()` compte et range au
+  moment où la pochette est déchirée (`onOuvert`). Fermer pendant « Tes cartes arrivent… » ne perd et ne donne donc rien. Un lot n'est
+  pas payé si l'écran est quitté avant l'arrivée des cartes (`encoreLa`).
+- **Démarrage raté** : écran avec « Réessayer » (`_Probleme`, main.dart). **À venir** sans réseau la première fois : « Pas de connexion ».
+- **Gros texte** : `tailleSansCoupure` rétrécit un titre plutôt que de couper un mot ; le texte dessiné sur une carte ne suit plus le
+  réglage de taille du téléphone (la fiche dessous, si).
+- **Raretés relues** : la rareté vient des lectures Wikipédia, donc des romancières ou des vedettes étaient Légendaires. La liste
+  `.github/cartes/legendaires.txt` (51 cartes) les descend à « Rare », et `cartes_rangs.py` fait monter les suivantes pour garder les mêmes
+  quantités. Appliqué à chaque publication (cartes_voir.py et cartes_verifier.py). Une carte déjà gagnée garde sa rareté.
+- Savants légendaires encore sans photo (Leibniz, Heidegger…) : leur photo ne sera mise que si le robot des images la prouve.
+- Tests : `test/corrections_1_0_99_test.dart`.

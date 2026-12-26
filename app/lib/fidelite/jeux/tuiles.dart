@@ -665,7 +665,7 @@ class ReponsesDonnees extends StatelessWidget {
       ]);
 
   Widget _ligne(String texte, bool juste) => Container(
-        padding: const EdgeInsets.fromLTRB(12, 11, 14, 11),
+        padding: const EdgeInsetsDirectional.fromSTEB(12, 11, 14, 11),
         decoration: BoxDecoration(color: juste ? vertFort : rougeFort, borderRadius: BorderRadius.circular(18)),
         child: Row(children: [
           Icon(juste ? Icons.check_circle_rounded : Icons.cancel_rounded, color: Colors.white, size: 22),

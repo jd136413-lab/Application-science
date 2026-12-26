@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textes des widgets dans la liste « Widgets » du téléphone et dans les aperçus (voir values/nw_textes.xml). -->
+<resources>
+    <string name="nw_nom_une">Temat dnia</string>
+    <string name="nw_nom_jeu">Gra dnia</string>
+    <string name="nw_nom_avenir">Wkrótce</string>
+    <string name="nw_desc_une">Najważniejsze odkrycie dnia, ze zdjęciem i gwiazdkami.</string>
+    <string name="nw_desc_jeu">Dokładna liczba i Tego dnia: do zagrania lub gotowe, a także twoja seria.</string>
+    <string name="nw_desc_avenir">Odliczanie do najbliższych wydarzeń ze świata nauki i techniki.</string>
+    <string name="nw_ex_titre">Prąd bez strat w temperaturze prawie 0 °C</string>
+    <string name="nw_ex_famille">Fizyka i chemia</string>
+    <string name="nw_ex_source">Nature</string>
+    <string name="nw_ex_une_2">Nowa egzoplaneta w strefie zamieszkiwalnej</string>
+    <string name="nw_ex_une_3">Bateria, która ładuje się w 5 minut</string>
+    <string name="nw_ex_chiffre">Dokładna liczba</string>
+    <string name="nw_ex_quiz">Tego dnia</string>
+    <string name="nw_ex_a_jouer">Do zagrania</string>
+    <string name="nw_ex_fait">Gotowe ✓</string>
+    <string name="nw_ex_question">Jak daleko jest Księżyc, w km?</string>
+    <string name="nw_ex_compte">3 dni</string>
+    <string name="nw_ex_evenement">Lot testowy Starshipa</string>
+    <string name="nw_ex_date">niedz., 22 gru</string>
+    <string name="nw_vide">Otwórz raz NovaSTEM, aby wypełnić ten widżet.</string>
+</resources>

@@ -12,6 +12,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../etat.dart';
 import '../../langues.dart';
+import '../../nombres.dart';
 import '../../reglages.dart';
 import '../../widgets.dart';
 import 'collection.dart' show cartesParPochette;
@@ -187,7 +188,7 @@ class PochetteBrillante {
       if (RegExp(r'[\u0590-\u09FF]').hasMatch(t)) espace = 0;
       final sens = const {'ar', 'ur'}.contains(etat.langue) ? TextDirection.rtl : TextDirection.ltr;
       TextPainter p(TextStyle s) => TextPainter(text: TextSpan(text: t, style: s), textDirection: sens)..layout();
-      TextStyle taillee(double k) => police(policeTitres, taille: taille * k, graisse: g, hauteur: 1).copyWith(letterSpacing: espace * k);
+      TextStyle taillee(double k) => police(policeTitres, taille: taille * k, graisse: g, hauteur: 1).copyWith(letterSpacing: espaceLettres(espace * k));
       final style = taillee(math.min(1, L * .80 / p(taillee(1)).width));
       final ombre = p(style.copyWith(foreground: Paint()
         ..color = halo
@@ -212,8 +213,8 @@ class PochetteBrillante {
       for (final o in pts) {
         _etoile(c, o, 14, const Color(0xFFFFE08A));
       }
-      texte('1 000 000', H * .56, L * .15, FontWeight.w800, couleurs: or);
-      texte('de cartes à découvrir', H * .66, L * .066, FontWeight.w700);
+      texte(nombreEcrit(1000000, etat.langue), H * .56, L * .15, FontWeight.w800, couleurs: or);
+      texte(tr('de cartes à découvrir'), H * .66, L * .066, FontWeight.w700);
       return;
     }
     // orbites : la moitié arrière, la lettre, la moitié avant, puis les catégories dessus
@@ -268,8 +269,8 @@ class PochetteBrillante {
       p.paint(c, q - Offset(p.width / 2, p.height / 2));
     }
     texte('NovaSTEM', H * .125, L * .165, FontWeight.w800, couleurs: const [Colors.white, Color(0xFFBFE6FF)]);
-    texte(tr('Cartes à collectionner').toUpperCase(), H * .222, L * .046, FontWeight.w700, espace: 3);
-    texte(nombre == cartesParPochette ? tr('5 CARTES') : trv('{n} cartes', {'n': '$nombre'}).toUpperCase(), H * .815, L * .098, FontWeight.w800, espace: 4, couleurs: or);
+    texte(tr('Cartes à collectionner').enMajuscules, H * .222, L * .046, FontWeight.w700, espace: 3);
+    texte(nombre == cartesParPochette ? tr('5 CARTES') : trv('{n} cartes', {'n': '$nombre'}).enMajuscules, H * .815, L * .098, FontWeight.w800, espace: 4, couleurs: or);
   }
 
   static void _etoile(Canvas c, Offset o, double r, Color k) {

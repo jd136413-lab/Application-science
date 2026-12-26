@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textes des widgets dans la liste « Widgets » du téléphone et dans les aperçus (voir values/nw_textes.xml). -->
+<resources>
+    <string name="nw_nom_une">헤드라인</string>
+    <string name="nw_nom_jeu">오늘의 게임</string>
+    <string name="nw_nom_avenir">예정</string>
+    <string name="nw_desc_une">오늘 가장 중요한 발견을 사진과 별점으로 보여 줘요.</string>
+    <string name="nw_desc_jeu">숫자 맞히기, 오늘의 역사: 아직인지 끝났는지, 그리고 연속 기록.</string>
+    <string name="nw_desc_avenir">다가오는 과학·기술 행사까지 카운트다운.</string>
+    <string name="nw_ex_titre">0 °C에 가까운 온도에서 손실 없는 전류</string>
+    <string name="nw_ex_famille">물리·화학</string>
+    <string name="nw_ex_source">Nature</string>
+    <string name="nw_ex_une_2">생명체 거주 가능 영역의 새 외계행성</string>
+    <string name="nw_ex_une_3">5분 만에 충전되는 배터리</string>
+    <string name="nw_ex_chiffre">숫자 맞히기</string>
+    <string name="nw_ex_quiz">오늘의 역사</string>
+    <string name="nw_ex_a_jouer">아직</string>
+    <string name="nw_ex_fait">완료 ✓</string>
+    <string name="nw_ex_question">달까지 거리는 몇 km일까요?</string>
+    <string name="nw_ex_compte">3일</string>
+    <string name="nw_ex_evenement">스타십 시험 비행</string>
+    <string name="nw_ex_date">12월 22일 (일)</string>
+    <string name="nw_vide">NovaSTEM을 한 번 열면 이 위젯이 채워져요.</string>
+</resources>

@@ -3,7 +3,7 @@
 @ Retourne la carte
 en Flip the card
 es Dale la vuelta a la carta
-pt Vira a carta
+pt Vire a carta
 de Dreh die Karte um
 it Gira la carta
 nl Draai de kaart om
@@ -12,11 +12,11 @@ ru Переверни карточку
 uk Переверни картку
 tr Kartı çevir
 ar اقلب البطاقة
-hi कार्ड पलटो
-bn কার্ডটি উল্টাও
-ur کارڈ پلٹو
+hi कार्ड पलटें
+bn কার্ডটি উল্টান
+ur کارڈ پلٹیں
 zh 翻开卡片
-ja カードをめくろう
+ja カードをめくってください
 ko 카드를 뒤집어 보세요
 id Balik kartunya
 vi Lật thẻ
@@ -33,9 +33,9 @@ ru Эта — особенная…
 uk Ця — особлива…
 tr Bu kart özel…
 ar هذه مميّزة…
-hi यह वाला खास है…
-bn এটি বিশেষ…
-ur یہ والا خاص ہے…
+hi यह कार्ड ख़ास है…
+bn এই কার্ডটি বিশেষ…
+ur یہ کارڈ خاص ہے…
 zh 这一张很特别……
 ja これは特別な1枚…
 ko 이 카드는 특별해요…
@@ -66,28 +66,28 @@ vi Lật tất cả
 @ Touche pour continuer
 en Tap to continue
 es Toca para continuar
-pt Toca para continuar
-de Tippe, um fortzufahren
+pt Toque para continuar
+de Tippe, um weiterzumachen
 it Tocca per continuare
 nl Tik om door te gaan
 pl Dotknij, aby kontynuować
 ru Нажми, чтобы продолжить
-uk Торкнись, щоб продовжити
+uk Торкнися, щоб продовжити
 tr Devam etmek için dokun
 ar المس للمتابعة
-hi आगे बढ़ने के लिए छुओ
-bn চালিয়ে যেতে স্পর্শ করো
-ur جاری رکھنے کے لیے چھوؤ
+hi आगे बढ़ने के लिए छुएँ
+bn চালিয়ে যেতে স্পর্শ করুন
+ur جاری رکھنے کے لیے چھوئیں
 zh 轻触继续
 ja タップして続ける
-ko 탭하여 계속하기
+ko 눌러서 계속하기
 id Ketuk untuk melanjutkan
 vi Chạm để tiếp tục
 
 @ Ta pochette
 en Your pack
 es Tu sobre
-pt O teu pacote
+pt Seu pacote
 de Dein Päckchen
 it La tua bustina
 nl Jouw pakje
@@ -96,19 +96,19 @@ ru Твой набор
 uk Твій набір
 tr Paketin
 ar حزمتك
-hi तुम्हारा पैक
-bn তোমার প্যাক
-ur تمہارا پیک
+hi आपका पैक
+bn আপনার প্যাক
+ur آپ کا پیک
 zh 你的卡包
-ja きみのパック
+ja あなたのパック
 ko 내 카드팩
-id Paketmu
+id Paket Anda
 vi Gói thẻ của bạn
 
 @ Tes cartes arrivent…
 en Your cards are on their way…
 es Tus cartas están llegando…
-pt As tuas cartas estão a chegar…
+pt Suas cartas estão chegando…
 de Deine Karten sind unterwegs …
 it Le tue carte stanno arrivando…
 nl Je kaarten komen eraan…
@@ -117,32 +117,32 @@ ru Твои карточки уже в пути…
 uk Твої картки вже в дорозі…
 tr Kartların yolda…
 ar بطاقاتك في الطريق…
-hi तुम्हारे कार्ड आ रहे हैं…
-bn তোমার কার্ড আসছে…
-ur تمہارے کارڈ آ رہے ہیں…
+hi आपके कार्ड आ रहे हैं…
+bn আপনার কার্ড আসছে…
+ur آپ کے کارڈ آ رہے ہیں…
 zh 你的卡片马上就到……
-ja カードを準備中…
+ja カードを準備しています…
 ko 카드가 오고 있어요…
-id Kartumu sedang datang…
+id Kartu Anda sedang datang…
 vi Thẻ của bạn đang đến…
 
 @ Touche la grande carte pour lire sa fiche.
 en Tap the big card to read about it.
-es Toca la carta grande para leer su ficha.
-pt Toca na carta grande para ler a sua ficha.
+es Toca la carta grande para leer más.
+pt Toque na carta grande para ler mais.
 de Tippe auf die große Karte, um mehr zu lesen.
-it Tocca la carta grande per leggere la sua scheda.
+it Tocca la carta grande per leggerne la storia.
 nl Tik op de grote kaart om erover te lezen.
 pl Dotknij dużej karty, aby o niej przeczytać.
 ru Нажми на большую карточку, чтобы прочитать о ней.
-uk Торкнись великої картки, щоб прочитати про неї.
+uk Торкнися великої картки, щоб прочитати про неї.
 tr Bilgisini okumak için büyük karta dokun.
-ar المس البطاقة الكبيرة لقراءة معلوماتها.
-hi जानकारी पढ़ने के लिए बड़े कार्ड को छुओ।
-bn তথ্য পড়তে বড় কার্ডটি স্পর্শ করো।
-ur معلومات پڑھنے کے لیے بڑے کارڈ کو چھوؤ۔
+ar المس البطاقة الكبيرة لتقرأ عنها.
+hi जानकारी पढ़ने के लिए बड़े कार्ड को छुएँ।
+bn তথ্য পড়তে বড় কার্ডটি স্পর্শ করুন।
+ur معلومات پڑھنے کے لیے بڑے کارڈ کو چھوئیں۔
 zh 轻触大卡片，查看它的介绍。
-ja 大きいカードをタップすると説明が読めるよ。
-ko 큰 카드를 탭하면 설명을 읽을 수 있어요.
+ja 大きいカードをタップすると説明が読めます。
+ko 큰 카드를 누르면 설명을 읽을 수 있어요.
 id Ketuk kartu besar untuk membaca infonya.
 vi Chạm vào thẻ lớn để đọc thông tin.
