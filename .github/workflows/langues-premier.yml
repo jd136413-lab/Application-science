@@ -1,4 +1,4 @@
-# Premier remplissage (26/12/2026), 3e passage (réponses numérotées) : toutes les fiches et toutes les questions des jeux, dans 18 langues. À retirer ensuite.
+# Premier remplissage (26/12/2026), 4e passage (le reste, avec relecture automatique) : toutes les fiches et toutes les questions des jeux, dans 18 langues. À retirer ensuite.
 name: Premier remplissage des langues
 on:
   push:
