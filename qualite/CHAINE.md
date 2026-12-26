@@ -112,7 +112,7 @@ fiches et cartes finales (image, vidéo, traduction comprises), `resultats/rappo
 - Suivre `equilibre.txt` comme l'agent : environ 4 fiches sur 10 en Technologies ; pas de sujet d'une famille au plafond, sauf
   ★★★ ou plus ; priorité à l'article qui raconte qu'un événement attendu a eu lieu.
 - Choisir **4 sujets au plus**, sans doublon avec `publies.txt` ni entre eux, et vérifier que l'étude ou l'annonce date de
-  moins de 10 jours.
+  moins de 10 jours : c'est la date de l'ÉTUDE qui compte, pas celle de l'article (26/12 : un fossile publié 17 jours plus tôt est passé).
 - État « bloqué » ou « extrait » : prendre un autre article lisible du même sujet, sinon trouver le communiqué officiel avec
   WebSearch et le faire lire en entier (`mode=lire`, `inputs[urls]`), ce qui crée `textes/L1.txt`, etc. Ne jamais se
   contenter d'un extrait ou d'un résumé de page : pas de texte complet, pas de sujet (le mettre dans `attente` s'il est fort).
@@ -144,10 +144,3 @@ fiches et cartes finales (image, vidéo, traduction comprises), `resultats/rappo
 - **Pour revenir à l'agent** : `default: true` sous `reprendre` dans `agent.yml`, tâche « Suivi qualité » réactivée, tâche « Chaîne » en pause.
 - Le 03/01/2027 (fin des limites doublées de l'abonnement) : mesurer la consommation avec Maxime ; si c'est trop, un seul passage par jour.
 - Le bilan des sources (`agent/bilan_sources.md`) est enregistré par `chaine.yml` au passage du matin.
-
-## Une seule fois : passage du 26/12/2026 au matin (section à ignorer ensuite)
-
-Reprendre deux sujets déjà écrits et vérifiés pendant l'essai, dans `chaine/travail.json` de la branche `claude/project-thread-c97ird` du repo
-privé : la fiche « Moelle épinière : un implant vide la vessie de rats blessés » (compte dans les 4 fiches) et la carte Chang'e 7. Faire relire leurs
-articles avec `mode=lire` (Cambridge, Houston Methodist, CGTN), remplacer `n` et `complements` par les nouveaux numéros `L…`, ajouter `source_nom`,
-`source_date` et `avancee`. La carte doit dire que le lancement, prévu en 2026, a été reporté à 2027.
