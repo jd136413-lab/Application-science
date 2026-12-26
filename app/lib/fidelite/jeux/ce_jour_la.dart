@@ -38,7 +38,7 @@ RegExp get dateDansQuestion => switch (etat.langue) {
       _ => _dateMots,
     };
 final RegExp _dateChiffres = RegExp(r'(?:公元前|紀元前|前)?\d+年\d+月\d+日'),
-    _dateCoreen = RegExp(r'(?:기원전 )?\d+년 \d+월 \d+일'),
+    _dateCoreen = RegExp(r'(?:기\u2060?원\u2060?전 )?\d+\u2060?년 \d+\u2060?월 \d+\u2060?일'),
     _dateVietnamien = RegExp(r'\d+ tháng \d+ năm \d+(?: TCN)?'),
     _dateMots = RegExp(
         r'\d{1,2}\.?[ \u00A0](?:de[ \u00A0])?\p{L}[\p{L}\p{M}]+,?[ \u00A0](?:de[ \u00A0]|سنة[ \u00A0]|عام[ \u00A0])?\d{2,4}',

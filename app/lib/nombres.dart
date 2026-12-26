@@ -230,3 +230,8 @@ String dureeEcrite(int heures, int minutes, String langue) {
   if (langue == 'fr') return '$heures\u00A0h\u00A0${minutes.toString().padLeft(2, '0')}';
   return minutes == 0 ? '$heures\u00A0$h' : '$heures\u00A0$h $minutes\u00A0$m';
 }
+
+/// Coréen : sans cela, un mot est coupé n'importe où en fin de ligne (« 떨쳤습 / 니다 »). Un caractère invisible entre les
+/// lettres d'un mot l'oblige à passer en entier à la ligne suivante, comme dans les livres coréens.
+String motsEntiers(String coreen) => coreen.replaceAll(_dansUnMotCoreen, '\u2060');
+final RegExp _dansUnMotCoreen = RegExp(r'(?<=[\uac00-\ud7a3])(?=[^\s\u2060])|(?<=[^\s\u2060])(?=[\uac00-\ud7a3])');

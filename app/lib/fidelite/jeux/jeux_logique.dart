@@ -40,7 +40,7 @@ class TraductionsJeux {
     if (langue == _langue || langue == 'fr' || langue == 'en') return;
     try {
       final j = jsonDecode(await (lire ?? rootBundle.loadString)('assets/jeux/langues/$langue.json')) as Map<String, dynamic>;
-      _textes = {for (final e in (j['textes'] as Map<String, dynamic>).entries) e.key: '${e.value}'};
+      _textes = {for (final e in (j['textes'] as Map<String, dynamic>).entries) e.key: langue == 'ko' ? motsEntiers('${e.value}') : '${e.value}'};
       _langue = langue;
     } catch (_) {} // pas de fichier : les questions restent en anglais
   }
@@ -52,6 +52,10 @@ class TraductionsJeux {
     return l.contains(null) ? null : l.cast<String>();
   }
 }
+
+/// L'anglais en attendant la traduction : dans une page en arabe ou en ourdou, une marque invisible garde le « ? » et le
+/// point à la fin de la phrase.
+String _enAttendant(String anglais, String langue) => langue == 'ar' || langue == 'ur' ? '$anglais\u200E' : anglais;
 
 /// « milliards d'années » : un grand nombre et ce que l'on compte. Ailleurs qu'en français et en anglais, le grand
 /// nombre s'écrit avec la valeur (« 138億 » en japonais pour 13,8 milliards).
@@ -91,7 +95,9 @@ class QuestionChiffre {
     final fr = textes['fr'];
     final t = fr == null || langue == 'fr' ? null : TraductionsJeux.tous([fr.question, fr.explication], langue);
     if (t != null) return TexteChiffre(t[0], unite(langue), t[1]);
-    return textes[langue == 'fr' ? 'fr' : 'en'] ?? textes.values.first;
+    final x = textes[langue == 'fr' ? 'fr' : 'en'] ?? textes.values.first;
+    if (langue == 'fr' || langue == 'en') return x;
+    return TexteChiffre(_enAttendant(x.question, langue), unite(langue), _enAttendant(x.explication, langue));
   }
 
   /// Par combien multiplier une valeur du fichier pour l'écrire (« 13,8 », en milliards d'années) dans [langue].
@@ -376,7 +382,9 @@ class QuestionQuiz {
     final fr = textes['fr'];
     final t = fr == null || langue == 'fr' ? null : TraductionsJeux.tous([fr.question, fr.explication, ...fr.choix], langue);
     if (t != null) return TexteQuiz(t[0], t.sublist(2), fr!.bonne, t[1]);
-    return textes[langue == 'fr' ? 'fr' : 'en'] ?? textes.values.first;
+    final x = textes[langue == 'fr' ? 'fr' : 'en'] ?? textes.values.first;
+    if (langue != 'ar' && langue != 'ur') return x;
+    return TexteQuiz(_enAttendant(x.question, langue), [for (final c in x.choix) _enAttendant(c, langue)], x.bonne, _enAttendant(x.explication, langue));
   }
 
   static QuestionQuiz? lire(Object? brut, {String date = ''}) {

@@ -16,6 +16,7 @@ import 'etat.dart';
 import 'langues.dart' show Majuscules;
 import 'memoire.dart' show cleTraductionsGardees;
 import 'modele.dart';
+import 'nombres.dart' show motsEntiers;
 import 'traducteur.dart';
 import 'traductions_pretes.dart';
 
@@ -214,7 +215,7 @@ class _TexteArticleState extends State<TexteArticle> {
     final formes = <(String, MotMarque)>[];
     for (final m in widget.marques) {
       final f = francais ? m.mot : (m.traduction ?? traductionImmediate(m.mot));
-      if (f != null && f.trim().length >= 2) formes.add((f.trim(), m));
+      if (f != null && f.trim().length >= 2) formes.add((etat.langue == 'ko' ? motsEntiers(f.trim()) : f.trim(), m));
     }
     if (formes.isEmpty) return Text(t, style: widget.style, textAlign: widget.textAlign, maxLines: widget.maxLines);
     formes.sort((a, b) => b.$1.length.compareTo(a.$1.length));
@@ -271,7 +272,11 @@ class _TexteArticleState extends State<TexteArticle> {
   }
 
   /// Retouche du texte affiché, puis espaces insécables de la typographie française.
-  String _net(String t) => insecables(widget.nettoyer == null ? t : widget.nettoyer!(t));
+  String _net(String t) {
+    final propre = insecables(widget.nettoyer == null ? t : widget.nettoyer!(t));
+    // pendant une recherche, le texte reste tel quel pour retrouver les mots cherchés
+    return etat.langue == 'ko' && widget.surligne.isEmpty ? motsEntiers(propre) : propre;
+  }
 
   // Les traductions du jour viennent d'arriver : le texte se met à jour tout seul.
   @override

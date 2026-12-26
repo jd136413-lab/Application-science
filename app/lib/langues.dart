@@ -62,8 +62,11 @@ String _traduction(String francais, String langue) {
   if (langue == 'fr') return francais;
   final t = textesTraduits[langue]?[francais];
   if (t == null) textesSansTraduction.add(francais);
+  if (t != null && langue == 'ko') return _coreen[francais] ??= motsEntiers(t);
   return t ?? francais;
 }
+
+final Map<String, String> _coreen = {};
 
 /// « Épique ! » avec la ponctuation de la langue : espace avant le point en français seulement, « ¡…! » en espagnol.
 String exclame(String texte) => switch (etat.langue) {
