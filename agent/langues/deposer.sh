@@ -16,6 +16,9 @@ for i in 1 2 3 4 5 6 7 8 9 10; do
     n=$(basename "$f")
     python3 "$ici/fusionner.py" "$f" "$2/$n" "/tmp/depot/$n" "$4"
   done
+  for f in "$1"/verifies/*.json; do  # la liste des textes déjà contrôlés par verifier.py
+    [ ! -f "$f" ] || python3 "$ici/fusionner.py" "$f" "$2/verifies/$(basename "$f")" "/tmp/depot/verifies/$(basename "$f")" "$4"
+  done
   export GIT_INDEX_FILE=/tmp/index; rm -f "$GIT_INDEX_FILE"
   git --work-tree=/tmp/depot add -A .
   arbre=$(git write-tree); unset GIT_INDEX_FILE
