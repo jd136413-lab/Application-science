@@ -24,6 +24,10 @@ possible, tout le reste aussi bien présenté qu'en français, cartes à collect
 - Résultat : branche **`traductions`**, un fichier par langue. L'appli le télécharge au démarrage (`lib/traductions_pretes.dart`).
   Ordre dans l'appli : fichier préparé → traduction du téléphone (ML Kit, depuis l'anglais) → anglais en attendant.
 - Contrôles du robot : écriture, longueur, nombres et dates, répétitions. Une traduction douteuse est refaite, puis laissée au téléphone.
+- **Relecture automatique** (`langues-verifier.yml`, `agent/langues/verifier.py`) après chaque traduction : un petit modèle libre
+  (bge-m3) compare le sens de chaque traduction à celui de son texte et des textes voisins. Celle qui n'est pas à sa place est
+  retirée avec toute sa question ou toute sa fiche, puis refaite. Raison : le 26/12, avec l'ancienne consigne (une simple liste),
+  2 % des textes avaient reçu la traduction du voisin. Depuis, les réponses sont numérotées.
 - Questions des deux jeux : `app/assets/jeux/langues/<langue>.json`, dans l'appli (sans réseau). Pour de nouvelles questions : lancer le
   robot à la main en mode `jeux`, relire, copier depuis la branche `traductions-jeux`.
 - Modèles essayés le 25/12 et refusés : TranslateGemma 4B (hindi, ourdou, turc mauvais) et 12B (lent, erreurs de sens), MADLAD-400 3B
