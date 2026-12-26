@@ -41,7 +41,6 @@ import 'sons.dart';
 import 'visuel_carte.dart';
 
 const _nuit = Color(0xFF070816);
-const _or = Color(0xFFE0A800);
 
 /// À partir de cette rareté (Épique), la carte se fait attendre : une lueur bat doucement derrière elle.
 const int rareteAttendue = 6;
@@ -1407,14 +1406,9 @@ class _Scene extends CustomPainter {
   void _pile(Canvas canvas) {
     // les places vides, en bas
     for (var k = 0; k < e._acteurs.length; k++) {
-      final r = RRect.fromRectAndRadius(e._case(k), const Radius.circular(6)), fin = k == e._acteurs.length - 1, ici = k == e._i;
+      final r = RRect.fromRectAndRadius(e._case(k), const Radius.circular(6)), ici = k == e._i;
       canvas.drawRRect(r, Paint()..color = Colors.white.withValues(alpha: ici ? .14 : .05));
-      canvas.drawRRect(r, Paint()..style = PaintingStyle.stroke..strokeWidth = 1.4..color = fin ? _or : Colors.white.withValues(alpha: ici ? .7 : .22));
-      if (fin) {
-        final o = r.center;
-        canvas.drawPath(
-            Path()..addPolygon([for (var i = 0; i < 10; i++) o + Offset(math.sin(i * math.pi / 5), -math.cos(i * math.pi / 5)) * (i.isEven ? 8.5 : 3.7)], true), Paint()..color = _or);
-      }
+      canvas.drawRRect(r, Paint()..style = PaintingStyle.stroke..strokeWidth = 1.4..color = Colors.white.withValues(alpha: ici ? .7 : .22));
     }
     for (var k = e._acteurs.length - 1; k > e._i; k--) {
       _carte(canvas, e._acteurs[k]);
