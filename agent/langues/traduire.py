@@ -244,6 +244,8 @@ def douteux(fr, en, t, code):
         return "lettres étrangères"
     if code not in ("zh", "ja") and re.search(r"[\u3040-\u30ff\u4e00-\u9fff]", t) and not re.search(r"[\u3040-\u30ff\u4e00-\u9fff]", fr + en):
         return "lettres étrangères"
+    if code in ("ru", "uk", "ar", "hi", "bn", "ur") and re.search(ecriture.replace("[", "[a-z]{3,}[", 1), t, re.I) and not re.search(r"[a-z]{3,}[а-яё]", en, re.I):
+        return "deux écritures dans un mot"
     if lettres > 40 and t.strip().lower() == en.lower():
         return "pas traduit"
     if lettres > 60:

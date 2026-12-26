@@ -1,0 +1,103 @@
+# Robot des langues (26/12/2026) : traduit à l'avance les nouvelles fiches et les rendez-vous « À venir » dans 18 langues, avec
+# un modèle libre sur une machine GitHub. Gratuit, sans clé Claude. Résultat : un fichier par langue sur la branche
+# « traductions », que l'appli télécharge (app/lib/traductions_pretes.dart). Voir agent/langues/traduire.py.
+# Se lance après chaque publication (« Chaîne Claude »), et deux fois par jour par sécurité. S'arrête aussitôt s'il n'y a rien
+# de neuf. À la main : mode « jeux » pour les questions des deux jeux (résultat sur la branche « traductions-jeux », à relire
+# puis à copier dans app/assets/jeux/langues/).
+name: Robot des langues
+run-name: "Langues ${{ inputs.mode || 'fiches' }} ${{ inputs.langues }}"
+
+on:
+  workflow_run:
+    workflows: ["Chaîne Claude"]
+    types: [completed]
+  schedule:
+    - cron: "10 8,18 * * *"
+  workflow_call:
+    inputs:
+      mode: { type: string, default: fiches }
+      langues: { type: string, default: "" }
+      minutes: { type: string, default: "300" }
+      machines: { type: string, default: "8" }
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [fiches, jeux]
+        default: fiches
+      langues:
+        description: "codes séparés par des virgules (vide : toutes)"
+        type: string
+      minutes:
+        description: "temps maximal par langue"
+        type: string
+        default: "300"
+      machines:
+        description: "nombre de machines quand il y a beaucoup de textes"
+        type: string
+        default: "8"
+
+concurrency:
+  group: robot-langues-${{ inputs.mode || 'fiches' }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+env:
+  MODE: ${{ inputs.mode || 'fiches' }}
+  BRANCHE: ${{ inputs.mode == 'jeux' && 'traductions-jeux' || 'traductions' }}
+  SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+  SUPABASE_CLE: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+
+  LECTURE: lu.json
+  LANGUES: ${{ inputs.langues || 'es,pt,de,it,nl,pl,ru,uk,tr,ar,hi,bn,ur,zh,ja,ko,id,vi' }}
+
+jobs:
+  compter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      machines: ${{ steps.c.outputs.machines }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: c
+        name: Combien de textes, combien de machines
+        env: { MACHINES: "${{ inputs.machines || '8' }}" }
+        run: |
+          mkdir -p t && git fetch -q origin "$BRANCHE" && git archive FETCH_HEAD | tar x -C t || true
+          n=$(python3 agent/langues/traduire.py compter "$MODE" "$LANGUES" t)
+          m=4; [ "$n" -ge 400 ] || m=1; [ "$n" -lt 6000 ] || m=${MACHINES}; [ "$n" -gt 0 ] || m=0
+          echo "$n textes, $m machines"
+          python3 -c "import json;print('machines='+json.dumps([f'{i}/$m' for i in range($m)]))" >> "$GITHUB_OUTPUT"
+          test -f lu.json || echo '[]' > lu.json
+      - uses: actions/upload-artifact@v4
+        with: { name: "lu-${{ inputs.mode || 'fiches' }}", path: lu.json, retention-days: 1 }
+
+  traduire:
+    needs: compter
+    if: ${{ needs.compter.outputs.machines != '[]' }}
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.compter.outputs.machines) }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with: { name: "lu-${{ inputs.mode || 'fiches' }}" }
+      - name: Moteur et modèle
+        run: bash agent/langues/installer.sh
+      - name: Traduire, et ranger le travail toutes les 30 minutes
+        env:
+          MINUTES: ${{ inputs.minutes || '300' }}
+          PART: ${{ matrix.part }}
+        run: |
+          mkdir -p t && git fetch -q origin "$BRANCHE" && git archive FETCH_HEAD | tar x -C t || true
+          fin=$(( $(date +%s) + MINUTES * 60 ))
+          while reste=$(( (fin - $(date +%s)) / 60 )); [ $reste -gt 0 ]; do
+            python3 agent/langues/traduire.py "$MODE" "$LANGUES" t $(( reste < 30 ? reste : 30 )) "$PART" | tee sortie.txt
+            bash agent/langues/deposer.sh t "$BRANCHE" "$MODE"
+            ! grep -q "^0 lots" sortie.txt || break
+          done

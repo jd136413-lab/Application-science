@@ -1,0 +1,17 @@
+# Premier remplissage (26/12/2026) : toutes les fiches et toutes les questions des jeux, dans 18 langues. À retirer ensuite.
+name: Premier remplissage des langues
+on:
+  push:
+    branches: ["claude/project-thread-1lbrkz"]
+    paths: [".github/workflows/langues-premier.yml"]
+permissions:
+  contents: write
+jobs:
+  fiches:
+    uses: ./.github/workflows/langues.yml
+    with: { mode: fiches, machines: "4" }
+    secrets: inherit
+  jeux:
+    uses: ./.github/workflows/langues.yml
+    with: { mode: jeux, machines: "12" }   # 16 en tout : la chaîne et la compilation gardent 4 machines
+    secrets: inherit
