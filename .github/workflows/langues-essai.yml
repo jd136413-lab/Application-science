@@ -1,0 +1,38 @@
+# Essai gratuit (26/12/2026) : repérer les traductions rangées sous le mauvais texte. Rien n'est publié.
+name: Essai des langues
+on:
+  push:
+    branches: ["claude/project-thread-1lbrkz"]
+    paths: [".github/workflows/langues-essai.yml"]
+permissions:
+  contents: write
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - name: Moteur et modèle
+        run: |
+          pip install -q numpy
+          mkdir -p llama l; curl -sfL -o l.bin https://github.com/ggml-org/llama.cpp/releases/download/b13714/llama-b13714-bin-ubuntu-x64.tar.gz
+          tar xf l.bin -C l; cp -a "$(dirname "$(find l -name llama-server | head -1)")"/. llama/
+          python3 - <<'PY'
+          import json, urllib.request, subprocess
+          g = lambda u: json.load(urllib.request.urlopen(u, timeout=60))
+          for m in g("https://huggingface.co/api/models?search=bge-m3&filter=gguf&limit=50&sort=downloads"):
+              if m.get("gated") or "rerank" in m["id"].lower(): continue
+              d = g(f"https://huggingface.co/api/models/{m['id']}?blobs=true")
+              f = [s for s in d["siblings"] if s["rfilename"].lower().endswith("q8_0.gguf")]
+              if f:
+                  u = f"https://huggingface.co/{m['id']}/resolve/{d['sha']}/{f[0]['rfilename']}"
+                  print(u, f[0].get("size"), d.get("cardData", {}).get("license")); subprocess.check_call(["curl", "-sfL", "-o", "b.gguf", u]); break
+          PY
+          sha256sum b.gguf
+      - run: |
+          mkdir t t2; git fetch -q origin traductions-jeux && git archive FETCH_HEAD | tar x -C t
+          python3 agent/langues/mesurer.py jeux es,de,ru,ja,zh,hi,ur,ar,tr,ko,bn,pl t 45 m-jeux.json 2>&1 | tail -30 || tail -20 srv2.log
+      - run: |
+          mkdir /tmp/d; cp m-*.json /tmp/d/
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git fetch -q origin essai-langues && git checkout -q -f -B e FETCH_HEAD; cp /tmp/d/* .; git add m-*; git commit -qm "Essai mesure [skip ci]"; git push -q origin e:essai-langues
