@@ -94,10 +94,12 @@ jobs:
           MINUTES: ${{ inputs.minutes || '300' }}
           PART: ${{ matrix.part }}
         run: |
-          mkdir -p t && git fetch -q origin "$BRANCHE" && git archive FETCH_HEAD | tar x -C t || true
           fin=$(( $(date +%s) + MINUTES * 60 ))
           while reste=$(( (fin - $(date +%s)) / 60 )); [ $reste -gt 0 ]; do
+            rm -rf t avant; mkdir t
+            git fetch -q origin "$BRANCHE" && git archive FETCH_HEAD | tar x -C t || true
+            cp -r t avant
             python3 agent/langues/traduire.py "$MODE" "$LANGUES" t $(( reste < 30 ? reste : 30 )) "$PART" | tee sortie.txt
-            bash agent/langues/deposer.sh t "$BRANCHE" "$MODE"
+            bash agent/langues/deposer.sh t avant "$BRANCHE" "$MODE"
             ! grep -q "^0 lots" sortie.txt || break
           done

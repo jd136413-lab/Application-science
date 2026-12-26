@@ -192,7 +192,7 @@ def demarrer(modele, llama):
 
 
 # La langue vient en dernier : tout ce qui précède n'est lu qu'une fois pour les 18 langues.
-CONSIGNE = """You translate a popular-science app. Below is a JSON array of texts that belong together (a news item: title, summary, key figures and what they measure, questions, answers, glossary; or quiz questions with their possible answers). "en" is the text to translate, "fr" is the French original, to understand it exactly.
+CONSIGNE = """You translate a popular-science app. Below is a numbered JSON array of texts that belong together (a news item: title, summary, key figures and what they measure, questions, answers, glossary; or quiz questions with their possible answers). "en" is the text to translate, "fr" is the French original, to understand it exactly.
 Rules:
 - Write as a native science journalist of the target language would: natural, simple, correct sentences, the usual scientific terms. Never word for word.
 - Keep every fact, name, number and date. Never add, explain or drop anything. Keep acronyms and product names.
@@ -201,7 +201,7 @@ Rules:
 
 {textes}
 
-Answer only with a JSON array of exactly {n} strings, the translations of the {n} "en" texts, in the same order.
+Answer only with a JSON object with the keys "1" to "{n}": under each number, the translation of the "en" text that has this number, and nothing else. Never move a text to another number. Never answer a question: translate it.
 Target language: {nom}. {propre}"""
 
 mesures = {"lus": 0, "lecture": 0.0, "ecrits": 0, "ecriture": 0.0}
@@ -210,8 +210,10 @@ mesures = {"lus": 0, "lecture": 0.0, "ecrits": 0, "ecriture": 0.0}
 def traduire(lot, code, chaleur=0.0):
     nom, propre, _ = LANGUES[code]
     n = len(lot)
-    textes = json.dumps([{"en": en, "fr": fr} for fr, en in lot], ensure_ascii=False)
-    schema = {"type": "array", "items": {"type": "string"}, "minItems": n, "maxItems": n}
+    textes = json.dumps([{"n": i + 1, "en": en, "fr": fr} for i, (fr, en) in enumerate(lot)], ensure_ascii=False)
+    # Chaque traduction porte le numéro de son texte : dans une simple liste, le modèle sautait parfois un texte et décalait la suite.
+    numeros = [str(i + 1) for i in range(n)]
+    schema = {"type": "object", "properties": {i: {"type": "string"} for i in numeros}, "required": numeros, "additionalProperties": False}
     j = appel("/v1/chat/completions", {
         "temperature": chaleur, "max_tokens": 4000, "cache_prompt": True, "chat_template_kwargs": {"enable_thinking": False},
         "response_format": {"type": "json_schema", "json_schema": {"name": "t", "schema": schema}},
@@ -223,7 +225,7 @@ def traduire(lot, code, chaleur=0.0):
         r = json.loads(j["choices"][0]["message"]["content"])
     except ValueError:
         return None
-    return [str(t).translate(CHIFFRES).strip() for t in r] if isinstance(r, list) and len(r) == n else None
+    return [str(r[i]).translate(CHIFFRES).strip() for i in numeros] if isinstance(r, dict) and all(i in r for i in numeros) else None
 
 
 # ------------------------------------------------------------------ les contrôles
@@ -261,6 +263,8 @@ def douteux(fr, en, t, code):
     en2 = re.sub(r"\d[\d.,]*(?: (?:to|or|and) \d[\d.,]*)?[ -](?:thousand|million|billion|trillion)|\b\d{3}0s", " ", en)
     if not exacts:  # 万, लाख… : les grands nombres changent d'écriture
         en2 = re.sub(r"\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d{5,}", " ", en2)
+    if len(en) <= 30 and exacts and set(nombres(en2)) - set(nombres(t)):  # réponse courte d'un quiz : chaque chiffre compte
+        return "chiffre absent"
     sans0 = lambda n: n.rstrip("0")  # « 8.90 » = « 8,9 »
     perdus = {n for n in nombres(en2) if len(n) >= 2} - set(nombres(t))
     if {sans0(n) for n in perdus} - {sans0(n) for n in nombres(t)}:
@@ -301,9 +305,11 @@ def main():
     def essayer(paires, code, chaleur):
         """Traduit, garde ce qui passe les contrôles, rend le reste."""
         faits, reste = langues[code][0], []
-        for (fr, en), t in zip(paires, traduire(paires, code, chaleur) or [""] * len(paires)):
-            t = separateurs(fr, en, t, code)
-            p = douteux(fr, en, t, code)
+        neuves = [separateurs(fr, en, t, code) for (fr, en), t in zip(paires, traduire(paires, code, chaleur) or [""] * len(paires))]
+        for (fr, en), t in zip(paires, neuves):
+            # deux textes différents, une seule traduction : l'un des deux a pris la place de l'autre
+            jumeau = any(t2.lower() == t.lower() and e2.lower() != en.lower() for (_, e2), t2 in zip(paires, neuves))
+            p = douteux(fr, en, t, code) or (jumeau and "même traduction qu'un autre texte") or None
             if p:
                 reste.append((fr, en, p, t))
             else:
