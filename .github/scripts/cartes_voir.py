@@ -583,7 +583,8 @@ def identite_sure(f, p, noms, actuelle):
     """Sûr que c'est elle ? Choisie sur sa fiche Wikidata, ou la fiche du fichier ne montre qu'elle, ou le fichier porte son nom et rien
     d'autre. Un nom de famille dans un nom de fichier ne prouve rien (l'orchidée « Moore51 », la machine « Church »)."""
     if 'f' in p: return actuelle or 'n' in p or 'N' in p or 'm' in p or not set('agx') & set(p)
-    if 'm' in p and (actuelle or 'a' not in p): return True
+    # 26/12/2026 : une photo nouvelle doit aussi porter son nom (un événement Land Rover de 2013 pour Maurice Wilks, mort en 1963)
+    if 'm' in p and (actuelle or ('a' not in p and ('n' in p or 'N' in p))): return True
     return 'N' in p and nom_seul(f, noms)
 
 
