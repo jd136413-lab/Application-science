@@ -32,7 +32,7 @@ possible, tout le reste aussi bien présenté qu'en français, cartes à collect
   robot à la main en mode `jeux`, relire, puis `python3 agent/langues/vers_appli.py <copie de la branche traductions-jeux>`.
 - **Corrections à la main** : `agent/langues/corrections.json` (`texte français ou anglais → langue → traduction`), appliquées par
   `vers_appli.py` par-dessus le robot. Le robot se trompe surtout sur les mots rares seuls (animaux, pièces de bateau, maladies, noms de
-  personnes) : le 26/12, les réponses courtes ont été comparées aux noms de Wikidata, 819 corrections sur 402 textes.
+  personnes) : le 26/12, les réponses courtes ont été comparées aux noms de Wikidata, 818 corrections sur 402 textes.
 - Modèles essayés le 25/12 et refusés : TranslateGemma 4B (hindi, ourdou, turc mauvais) et 12B (lent, erreurs de sens), MADLAD-400 3B
   (invente), Gemma 4 12B (bon, mais moins bien et plus lent que le 26B).
 

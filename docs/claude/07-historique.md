@@ -131,3 +131,4 @@ après chaque changement important.**
 - 26/12/2026 (0h30) — Ouverture des pochettes : la dernière place de la rangée du bas n'a plus d'étoile ni de cadre jaune (demande de Maxime). Attend « compile » avec le reste. [skip ci]
 - 26/12/2026 (1h18) — Maxime demande « un énorme effort » pour les 20 langues (textes relus, écrans et cartes alignés, fiches et questions des jeux traduites à l'avance par un robot gratuit), puis dit de tout compiler une fois terminé. [skip ci]
 - 26/12/2026 (8h26) — Première vraie publication de la chaîne « Sonnet + Opus » : 3 fiches et 1 carte « À venir », sans erreur d'écriture. [skip ci]
+- 26/12/2026 (13h50) — Les 20 langues, les corrections de la 1.0.99, les 30 secondes et l'heure protégée sont fusionnés et compilés en une seule version (accord de Maxime à 1h18). Questions des jeux traduites dans 18 langues, 818 réponses corrigées à la main. [skip ci]

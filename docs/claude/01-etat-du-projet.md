@@ -47,6 +47,9 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
   cron-job.org, Metricool (marque NovaSTEM, id 8527929 : TikTok, Instagram, Facebook, YouTube).
 
 ## Dernières nouvelles
+- 26/12 (13h50), **compilé : 20 langues + corrections de la 1.0.99 + 30 secondes + heure protégée** réunis sur `main`. Plus rien n'attend
+  « compile ». Liste des corrections : https://claude.ai/artifact/6nJouqFK1C41AZkJsHQTdm. Les fiches anciennes continuent d'être
+  traduites par le robot (`langues.yml`), sans nouvelle compilation à faire.
 - 26/12 (1h18), « une fois que tout est terminé tu peux tout compiler » : **une seule version** réunit les 20 langues (branche
   `claude/project-thread-1lbrkz`, `09-langues.md`), les 30 secondes par question, l'heure protégée et les corrections de la 1.0.99. Compilée quand les
   questions des jeux sont traduites et relues.
