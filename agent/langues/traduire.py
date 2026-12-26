@@ -42,6 +42,8 @@ LANGUES = {  # nom, consigne propre à la langue, écriture attendue
     "id": ("Indonesian", "Address the reader as Anda.", ""),
     "vi": ("Vietnamese", "Address the reader as bạn.", ""),
 }
+ECRITURES = {"cyrillique": r"[а-яёіїєґ]", "arabe": r"[\u0620-\u064a\u0671-\u06d3]", "hindi": r"[\u0904-\u0939]", "bengali": r"[\u0985-\u09b9]",
+             "chinois": r"[\u4e00-\u9fff]", "japonais": r"[\u3040-\u30fa\u30fc-\u30ff]", "coréen": r"[\uac00-\ud7af]", "thaï": r"[\u0e00-\u0e7f]"}
 CHIFFRES = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹०१२३४५६७८९০১২৩৪৫৬৭৮৯", "0123456789" * 4)
 CONTROLES = 3  # à augmenter quand on change les contrôles (douteux)
 RACINE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -246,10 +248,12 @@ def douteux(fr, en, t, code):
     lettres = len(re.findall(r"[^\W\d_]", en))
     if ecriture and lettres > 25 and len(re.findall(ecriture, t, re.I)) < 0.35 * len(re.findall(r"[^\W\d_]", t)):
         return "mauvaise écriture"
-    if code != "ru" and code != "uk" and re.search(r"[а-яё]", t, re.I) and not re.search(r"[а-яё]", en, re.I):
-        return "lettres étrangères"
-    if code not in ("zh", "ja") and re.search(r"[\u3040-\u30ff\u4e00-\u9fff]", t) and not re.search(r"[\u3040-\u30ff\u4e00-\u9fff]", fr + en):
-        return "lettres étrangères"
+    # le modèle glisse parfois un mot d'une autre langue : « 何を 발견しましたか »
+    siennes = {"ru": "cyrillique", "uk": "cyrillique", "ar": "arabe", "ur": "arabe", "hi": "hindi", "bn": "bengali", "ko": "coréen chinois",
+               "ja": "japonais chinois", "zh": "chinois"}.get(code, "")
+    for nom, lettres_nom in ECRITURES.items():
+        if nom not in siennes and re.search(lettres_nom, t, re.I) and not re.search(lettres_nom, fr + en, re.I):
+            return "lettres étrangères"
     if code in ("ru", "uk", "ar", "hi", "bn", "ur") and re.search(r"[a-z]{3,}[а-яёіїєґ\u0620-\u064a\u0671-\u06d3\u0904-\u0939\u0985-\u09b9]", t, re.I):
         return "deux écritures dans un mot"
     if lettres > 40 and t.strip().lower() == en.lower():

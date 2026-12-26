@@ -1,0 +1,18 @@
+# Temporaire (26/12/2026) : noms de référence pour relire les réponses courtes des jeux. Gratuit.
+name: Termes de référence
+on:
+  push:
+    branches: ["claude/project-thread-1lbrkz"]
+    paths: [".github/workflows/langues-termes.yml"]
+permissions:
+  contents: write
+jobs:
+  termes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          python3 agent/langues/termes.py; cp termes.json /tmp/
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git fetch -q origin essai-langues && git checkout -q -f -B e FETCH_HEAD; cp /tmp/termes.json .; git add termes.json; git commit -qm "Termes [skip ci]"; git push -q origin e:essai-langues
