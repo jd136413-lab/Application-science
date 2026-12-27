@@ -62,8 +62,8 @@ les **envoie à Maxime** pour vérification, et ne les **programme dans Metricoo
   déposés sur la branche **`rendus-video`** (`video3d/<projet>/<nom>/`). ≈ 15-25 min par vidéo 2D/2,5D.
 - 3D Blender (ancienne méthode, tardigrade) : brouillon ≈ 1 h 15, finale 4-6 h seulement après accord de Maxime.
 - Musique libre Kevin MacLeod (CC BY 4.0), crédit dans la description.
-- Autre chaîne, plus ancienne : **« Vidéo de la semaine »** (`video.yml`, `agent/video_semaine.py`), lancée
-  automatiquement le samedi soir par l'agent ; avancées déjà faites dans `agent/videos_faites.json`.
+- Autre chaîne, plus ancienne : **« Vidéo de la semaine »** (`video.yml`, `agent/video_semaine.py`),
+  **arrêtée le 27/12/2026** (décision de Maxime : ne plus en fabriquer ni en proposer) ; avancées déjà faites dans `agent/videos_faites.json`.
 
 ## Vidéos existantes (projets dans `video3d/projets/`)
 
