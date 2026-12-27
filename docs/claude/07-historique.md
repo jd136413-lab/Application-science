@@ -133,3 +133,4 @@ après chaque changement important.**
 - 26/12/2026 (8h26) — Première vraie publication de la chaîne « Sonnet + Opus » : 3 fiches et 1 carte « À venir », sans erreur d'écriture. [skip ci]
 - 26/12/2026 (13h50) — Les 20 langues, les corrections de la 1.0.99, les 30 secondes et l'heure protégée sont fusionnés et compilés en une seule version (accord de Maxime à 1h18). Questions des jeux traduites dans 18 langues, 818 réponses corrigées à la main. [skip ci]
 - 27/12/2026 — Maxime arrête la « vidéo de la semaine » du samedi : étape retirée de la chaîne et de l'agent en pause, `video.yml` désactivé. [skip ci]
+- 27/12/2026 (18h) — Pubs : plus de demande pour les téléphones-robots, demandes au bon moment, bandeaux affichés même en retard. Attend « compile ». [skip ci]

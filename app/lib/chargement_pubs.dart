@@ -1,6 +1,6 @@
 // Écran de chargement du démarrage (planche 84, validée par Maxime le 08/11/2026) :
 // le logo se compose puis « respire », avec une petite barre qui glisse, le temps
-// que les pubs des 2 accueils (Sciences et Technologies) se préchargent.
+// que la pub de l'accueil se précharge.
 // Seulement si des pubs sont prévues sur ce téléphone ; 6 secondes au plus.
 
 import 'package:flutter/material.dart';

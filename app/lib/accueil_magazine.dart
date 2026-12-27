@@ -1042,6 +1042,7 @@ class _PageListe extends StatelessWidget {
                         return PubListe(
                             carte: CarteAvancee(avancee: liste[indexAvancee(i)], onTap: () {}, sansImage: true, maxLignesTitre: 2));
                       }
+                      pubListeApproche(i, liste.length);
                       final k = indexAvancee(i);
                       return Padding(
                         padding: const EdgeInsets.only(bottom: 10),
@@ -1363,6 +1364,7 @@ class _EcranDomaineMagState extends State<EcranDomaineMag> {
                             return PubListe(
                                 carte: CarteAvancee(avancee: l[indexAvancee(i)], onTap: () {}, sansImage: true, maxLignesTitre: 2));
                           }
+                          pubListeApproche(i, l.length);
                           final k = indexAvancee(i);
                           return Padding(
                             padding: const EdgeInsets.only(bottom: 10),
