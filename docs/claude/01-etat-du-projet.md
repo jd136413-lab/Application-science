@@ -47,9 +47,9 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
   cron-job.org, Metricool (marque NovaSTEM, id 8527929 : TikTok, Instagram, Facebook, YouTube).
 
 ## Dernières nouvelles
-- 26/12 (15h40), **troisième mise en ligne des photos des cartes** : 607 270 cartes avec image, 56 624 savants avec portrait, et les 51 cartes
-  légendaires descendues à « Rare » (`legendaires.txt`). Le robot termine les dernières photos (passage 51962551207), dernière mise en ligne
-  prévue le 27/12 au soir.
+- 27/12 (17h33), **photos des cartes : quatrième mise en ligne** : toutes les photos Wikimedia et iNaturalist ont été ouvertes ; 606 577 cartes avec
+  image, 56 710 savants avec portrait, 51 cartes légendaires descendues à « Rare » (depuis le 26/12). Il reste environ 28 000 photos de plantes et
+  d'animaux du serveur GBIF, très lent (passage 52138044305), puis une petite mise en ligne finale.
 - 26/12 (13h50), **compilé : 20 langues + corrections de la 1.0.99 + 30 secondes + heure protégée** réunis sur `main`. Plus rien n'attend
   « compile ». Liste des corrections : https://claude.ai/artifact/6nJouqFK1C41AZkJsHQTdm. Les fiches anciennes continuent d'être
   traduites par le robot (`langues.yml`), sans nouvelle compilation à faire.
