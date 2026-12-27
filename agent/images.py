@@ -121,7 +121,8 @@ def candidats_commons(recherche: str, n: int = 6) -> list[dict]:
         if not grande or not grande.startswith("https://upload.wikimedia.org/"):
             continue
         desc = _sans_html((meta.get("ImageDescription") or {}).get("value", ""))[:300]
-        res.append({"url": grande.split("?")[0], "petite": grande.split("?")[0].replace("/1280px-", "/400px-"),
+        # Wikimedia bride les vignettes hors tailles standard (250, 330, 500, 960, 1280…) : 500, jamais 400
+        res.append({"url": grande.split("?")[0], "petite": grande.split("?")[0].replace("/1280px-", "/500px-"),
                     "licence": licence, "auteur": auteur, "titre": p.get("title", ""), "description": desc})
         if len(res) >= n:
             break
@@ -170,6 +171,7 @@ def photo_libre(client, modele_id: str, fiche: dict, conso: dict, log=print) -> 
         if img:
             blocs += [{"type": "text", "text": f"Photo {len(gardes)} — fichier « {c['titre']} » : {c['description'][:150]}"}, img]
             gardes.append(c)
+    log(f"  · photos Commons : {len(cands)} trouvée(s), {len(gardes)} téléchargée(s) sur {len(cands[:6])}")
     if not gardes:
         return None
     rep = _json_appel(client, modele_id, CONSIGNE_CHOIX,
