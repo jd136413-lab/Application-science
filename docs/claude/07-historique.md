@@ -134,3 +134,4 @@ après chaque changement important.**
 - 26/12/2026 (13h50) — Les 20 langues, les corrections de la 1.0.99, les 30 secondes et l'heure protégée sont fusionnés et compilés en une seule version (accord de Maxime à 1h18). Questions des jeux traduites dans 18 langues, 818 réponses corrigées à la main. [skip ci]
 - 27/12/2026 — Maxime arrête la « vidéo de la semaine » du samedi : étape retirée de la chaîne et de l'agent en pause, `video.yml` désactivé. [skip ci]
 - 27/12/2026 (18h) — Pubs : plus de demande pour les téléphones-robots, demandes au bon moment, bandeaux affichés même en retard. « Compile » à 18h15 : version 1.0.101 en test interne. [skip ci]
+- 27/12/2026 (19h30) — Images des fiches : aucune depuis le passage à la chaîne, car le code demandait des vignettes de 400 px, une taille bridée par Wikimedia. Passage à 500 px (taille standard) et compteur de photos téléchargées dans le rapport ; à confirmer sur les prochains passages. [skip ci]
