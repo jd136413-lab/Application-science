@@ -27,7 +27,7 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
   l'abonnement de Maxime, 0 $ d'API. 4 fiches au plus par passage, plus « À venir », images, vidéos, traductions. Mode d'emploi : `qualite/CHAINE.md`.
 - **Agent de collecte : EN PAUSE depuis le 25/12** (`agent.yml`, case `reprendre`), prêt à repartir jusqu'au 08/01/2027. Avant : 2 passages par jour, **8 h 20 et 18 h 20 (Paris)**, déclenchés par **cron-job.org**
   (tâche « Agent Novum », requête vers l'API GitHub). ≈ 4 fiches par passage, ≈ 0,05 $ par passage (Haiku 5.5).
-  Le dimanche soir il fait aussi le « contrôle de la semaine », le samedi soir il lance la « vidéo de la semaine ».
+  Le dimanche soir il fait aussi le « contrôle de la semaine ».
 - **Contenu** : deux fils, **Sciences** et **Technologies**, + onglet **À venir** (lancements, éclipses, salons…),
   onglet Jouer (Le Juste Chiffre, Ce jour-là, collection de cartes, musée ; il remplace l'onglet
   Vocabulaire depuis le 20/12), Favoris, onglet Soumettre (mode administrateur), notifications Firebase, 20 langues.
@@ -47,6 +47,8 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
   cron-job.org, Metricool (marque NovaSTEM, id 8527929 : TikTok, Instagram, Facebook, YouTube).
 
 ## Dernières nouvelles
+- 27/12 (17h45), **plus de « vidéo de la semaine »** (décision de Maxime) : la chaîne n'en fabrique plus le samedi, `video.yml` est désactivé et
+  l'agent en pause ne peut plus la lancer. Celle du 26/12 (Starship) n'est pas publiée. Les vidéos courtes déjà programmées ne changent pas.
 - 26/12 (13h50), **compilé : 20 langues + corrections de la 1.0.99 + 30 secondes + heure protégée** réunis sur `main`. Plus rien n'attend
   « compile ». Liste des corrections : https://claude.ai/artifact/6nJouqFK1C41AZkJsHQTdm. Les fiches anciennes continuent d'être
   traduites par le robot (`langues.yml`), sans nouvelle compilation à faire.
