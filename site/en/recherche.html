@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Search · NovaSTEM</title>
+<meta name="description" content="Search for a discovery in NovaSTEM.">
+<meta property="og:title" content="Search · NovaSTEM">
+<meta property="og:description" content="Search for a discovery in NovaSTEM.">
+<meta property="og:image" content="https://jd136413-lab.github.io/Application-science/assets/partage-en.jpg">
+<link rel="alternate" hreflang="fr" href="https://jd136413-lab.github.io/Application-science/recherche.html">
+<link rel="alternate" hreflang="en" href="https://jd136413-lab.github.io/Application-science/en/recherche.html">
+<link rel="alternate" hreflang="x-default" href="https://jd136413-lab.github.io/Application-science/en/recherche.html">
+<meta name="theme-color" content="#F2F1F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F0F14" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/icone.png">
+<link rel="apple-touch-icon" href="../assets/icone.png">
+<link rel="preload" href="../assets/polices/bric.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/polices/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/nova.css?v=8dc8c373">
+<!-- Sécurité : le navigateur n'exécute que les scripts du site et ne contacte que Supabase -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; font-src 'self'; connect-src 'self' __SUPABASE_URL__; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- Adresse et clé PUBLIQUE de Supabase (lecture seule), remplacées à la publication par site.yml -->
+<meta name="nova-conf" data-url="__SUPABASE_URL__" data-cle="__SUPABASE_KEY__">
+</head>
+<body>
+<a class="cache" href="#contenu">Skip to content</a>
+<header id="entete"></header>
+<main id="contenu" class="conteneur page" style="gap:24px">
+<h1 class="h1-page" style="font-size:40px">Search</h1>
+<form class="champ-recherche" id="form" role="search" action="recherche.html">
+<label><span id="loupe"></span><input type="search" name="q" id="q" placeholder="A word, a topic: fusion, Mars, Alzheimer…" autocomplete="off" aria-label="Search"></label>
+<button type="submit" class="btn plein grand">Search</button></form>
+<div class="onglets" id="onglets" role="tablist" aria-label="Results"></div>
+<div class="deux-col"><div class="principal" id="res" style="gap:14px"></div>
+<aside class="cote" id="idees"></aside></div>
+</main>
+<footer id="pied"></footer>
+<script src="../assets/nova.js?v=8dc8c373"></script>
+<script src="../assets/recherche.js?v=8dc8c373"></script>
+</body>
+</html>

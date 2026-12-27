@@ -1,6 +1,7 @@
 /* Toutes les avancées, avec période, tri et filtres (maquette S2). L'état est dans l'adresse et sur l'appareil. */
 "use strict";
 (async function (N) {
+  const L = N.L;
   const $ = (id) => document.getElementById(id);
   const P = new URLSearchParams(location.search);
   const etat = {
@@ -31,16 +32,16 @@
     const dansPeriode = toutes.filter((a) => N.joursDepuis(a.published_at) <= JOURS[etat.periode]);
     const nb = (f) => dansPeriode.filter((a) => a.family === f).length;
     const doms = N.FILS[etat.fil].map((f) => `<label><input type="checkbox" data-dom="${f}" ${etat.exclus.includes(f) ? "" : "checked"}>${N.tuile(f, 24)}<span>${N.esc(N.fam(f).nom)}</span><span class="nb">${nb(f)}</span></label>`).join("");
-    const notes = ["Toutes les notes", "★★ Notable et plus", "★★★ Important et plus", "★★★★ Majeur et plus"]
+    const notes = (N.EN ? ["All ratings", "★★ Notable and up", "★★★ Important and up", "★★★★ Major and up"] : ["Toutes les notes", "★★ Notable et plus", "★★★ Important et plus", "★★★★ Majeur et plus"])
       .map((t, k) => `<label><input type="radio" name="note" value="${k + 1}" ${etat.note === k + 1 ? "checked" : ""}>${t}</label>`).join("");
-    const pr = [["v", "Essai ou étude chez l’humain, en vente", "#0B6B53"], ["j", "Animal, cellules, labo, prototype", "#7A4B00"], ["b", "Observation, données, annonce", "#1F4FB8"]]
+    const pr = [["v", L("Essai ou étude chez l’humain, en vente", "Clinical trial, human study, on sale"), "#0B6B53"], ["j", L("Animal, cellules, labo, prototype", "Animals, cells, lab, prototype"), "#7A4B00"], ["b", L("Observation, données, annonce", "Observation, data, announcement"), "#1F4FB8"]]
       .map(([k, t, c]) => `<label><input type="checkbox" data-preuve="${k}" ${etat.preuves.includes(k) ? "checked" : ""}><span style="width:12px;height:12px;border-radius:4px;background:${c};flex-shrink:0"></span><span style="line-height:1.3">${t}</span></label>`).join("");
-    $("filtres").innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="font-size:20px;display:flex;gap:8px;align-items:center">${N.ico("filter", 20)}Filtres</h2>
-      <button type="button" id="effacer" style="border:0;background:none;font:700 14px var(--texte-f);color:var(--discret);cursor:pointer;text-decoration:underline">Tout effacer</button></div>
-      <fieldset><legend>Domaines</legend><label style="font-weight:700"><input type="checkbox" id="tous" ${etat.exclus.length ? "" : "checked"}>Tous les domaines</label>${doms}</fieldset>
-      <fieldset><legend>Note minimale</legend><a href="methode.html" style="font-size:13.5px;color:var(--discret);margin:-2px 0 6px">Ce que veulent dire les étoiles</a>${notes}</fieldset>
-      <fieldset style="border:0;padding:0"><legend>Solidité des preuves</legend>${pr}</fieldset>
-      <p style="margin:0;font-size:13.5px;line-height:1.45;color:var(--discret)">Vos filtres sont gardés sur cet appareil.</p>`;
+    $("filtres").innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="font-size:20px;display:flex;gap:8px;align-items:center">${N.ico("filter", 20)}${L("Filtres", "Filters")}</h2>
+      <button type="button" id="effacer" style="border:0;background:none;font:700 14px var(--texte-f);color:var(--discret);cursor:pointer;text-decoration:underline">${L("Tout effacer", "Clear all")}</button></div>
+      <fieldset><legend>${L("Domaines", "Topics")}</legend><label style="font-weight:700"><input type="checkbox" id="tous" ${etat.exclus.length ? "" : "checked"}>${L("Tous les domaines", "All topics")}</label>${doms}</fieldset>
+      <fieldset><legend>${L("Note minimale", "Minimum rating")}</legend><a href="methode.html" style="font-size:13.5px;color:var(--discret);margin:-2px 0 6px">${L("Ce que veulent dire les étoiles", "What the stars mean")}</a>${notes}</fieldset>
+      <fieldset style="border:0;padding:0"><legend>${L("Solidité des preuves", "Strength of evidence")}</legend>${pr}</fieldset>
+      <p style="margin:0;font-size:13.5px;line-height:1.45;color:var(--discret)">${L("Vos filtres sont gardés sur cet appareil.", "Your filters are saved on this device.")}</p>`;
     $("filtres").querySelectorAll("[data-dom]").forEach((c) => c.addEventListener("change", () => {
       etat.exclus = c.checked ? etat.exclus.filter((x) => x !== c.dataset.dom) : [...etat.exclus, c.dataset.dom]; maj();
     }));
@@ -58,10 +59,10 @@
       a.importance >= etat.note && etat.preuves.includes(niveau(a)));
     if (etat.tri === "important") l.sort((x, y) => y.importance - x.importance || y.published_at.localeCompare(x.published_at));
     const total = l.length;
-    $("nb-res").innerHTML = `<strong>${total} avancée${total > 1 ? "s" : ""}</strong> <span style="color:var(--discret)">${total ? "correspondent à tes filtres" : ""}</span>`;
+    $("nb-res").innerHTML = `<strong>${total} ${L(`avancée${N.s(total)}`, total === 1 ? "story" : "stories")}</strong> <span style="color:var(--discret)">${total ? L(total > 1 ? "correspondent à tes filtres" : "correspond à tes filtres", total > 1 ? "match your filters" : "matches your filters") : ""}</span>`;
     if (!total) {
-      $("liste").innerHTML = `<div class="vide">${N.ico("calendar", 22)}<span>${etat.periode === "jour" ? "Rien de nouveau depuis hier avec ces filtres. " : "Aucune avancée avec ces filtres. "}
-        <a href="#" id="elargir">${etat.periode === "jour" ? "Voir cette semaine" : "Élargir à toute l’année"}</a></span></div>`;
+      $("liste").innerHTML = `<div class="vide">${N.ico("calendar", 22)}<span>${etat.periode === "jour" ? L("Rien de nouveau depuis hier avec ces filtres. ", "Nothing new since yesterday with these filters. ") : L("Aucune avancée avec ces filtres. ", "No stories match these filters. ")}
+        <a href="#" id="elargir">${etat.periode === "jour" ? L("Voir cette semaine", "See this week") : L("Élargir à toute l’année", "Search the whole year")}</a></span></div>`;
       $("elargir").addEventListener("click", (ev) => { ev.preventDefault(); etat.periode = etat.periode === "jour" ? "semaine" : "annee"; JOURS[etat.periode] > couvert ? charger() : maj(); });
       $("plus").style.display = "none";
       return;
@@ -70,22 +71,22 @@
     let html = "", cle = "";
     for (const a of l) {
       if (etat.tri === "recent") {
-        const k = etat.periode === "annee" ? new Date(a.published_at).toLocaleDateString("fr-FR", { month: "long", year: "numeric", timeZone: "UTC" }) : N.jourTitre(a.published_at);
+        const k = etat.periode === "annee" ? new Date(a.published_at).toLocaleDateString(N.LOC, { month: "long", year: "numeric", timeZone: "UTC" }) : N.jourTitre(a.published_at);
         if (k !== cle) { cle = k; html += `<h2 class="jour">${k.charAt(0).toUpperCase() + k.slice(1)}</h2>`; }
       }
       html += N.rangee(a);
     }
     $("liste").innerHTML = html;
     $("plus").style.display = total > etat.montrer ? "" : "none";
-    $("plus").innerHTML = `Voir ${Math.min(30, total - etat.montrer)} avancées de plus ${N.ico("chevdown", 18)}`;
+    $("plus").innerHTML = `${L("Voir", "Show")} ${Math.min(30, total - etat.montrer)} ${L("avancées de plus", "more stories")} ${N.ico("chevdown", 18)}`;
   }
 
   function maj() {
     garder();
-    const nom = etat.fil === "tech" ? "Technologies" : "Sciences";
+    const nom = etat.fil === "tech" ? L("Technologies", "Tech") : L("Sciences", "Science");
     $("titre-fil").textContent = nom; $("ariane-fil").textContent = nom; document.title = nom + " · NovaSTEM";
-    $("desc-fil").textContent = etat.fil === "tech" ? "Appareils, puces, IA, transports, espace, énergie, jeux vidéo et industrie : les nouveautés expliquées et notées."
-      : "Espace, santé, climat, physique, vivant, Terre : toutes les avancées résumées et notées.";
+    $("desc-fil").textContent = etat.fil === "tech" ? L("Appareils, puces, IA, transports, espace, énergie, jeux vidéo et industrie : les nouveautés expliquées et notées.", "Devices, chips, AI, transport, space, energy, video games and industry: what’s new, explained and rated.")
+      : L("Espace, santé, climat, physique, vivant, Terre : toutes les avancées résumées et notées.", "Space, health, climate, physics, living things, Earth: every advance, summarised and rated.");
     document.querySelectorAll("#choix-fil button").forEach((b) => b.setAttribute("aria-selected", b.dataset.fil === etat.fil));
     document.querySelectorAll("#choix-periode button").forEach((b) => b.setAttribute("aria-selected", b.dataset.p === etat.periode));
     document.querySelectorAll("#choix-tri button").forEach((b) => b.setAttribute("aria-selected", b.dataset.t === etat.tri));
@@ -116,7 +117,7 @@
   // Sur téléphone, les filtres se replient derrière un bouton
   const btn = $("btn-filtres");
   if (matchMedia("(max-width: 900px)").matches) {
-    btn.style.display = ""; btn.innerHTML = `${N.ico("filter", 18)}Filtres`;
+    btn.style.display = ""; btn.innerHTML = `${N.ico("filter", 18)}${L("Filtres", "Filters")}`;
     $("filtres").setAttribute("hidden-mobile", "");
     btn.addEventListener("click", () => { const o = $("filtres").toggleAttribute("hidden-mobile"); btn.setAttribute("aria-expanded", !o); });
   }

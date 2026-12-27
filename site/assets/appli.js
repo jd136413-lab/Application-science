@@ -10,7 +10,7 @@
   const propre = (x, n) => (x || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, n);
   const reseau = propre(q.get("s") || q.get("utm_source"), 30) || "direct";
   const video = propre(q.get("v") || q.get("utm_campaign"), 60);
-  const anglais = q.get("l") === "en" || (q.get("l") !== "fr" && !/^fr/i.test(navigator.language || ""));
+  const anglais = N.EN;   // ?l=en ou langue du navigateur (nova.js)
   N.monter("");
 
   const FR = {

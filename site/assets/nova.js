@@ -12,13 +12,68 @@ window.NOVA = window.NOVA || {};
   const CONF = window.NOVA_CONF = m ? { url: m.dataset.url, cle: m.dataset.cle } : {};
   N.configOk = CONF.url && CONF.url.indexOf("__") !== 0;
 
+  // ------------------------------------------------------------------ langue (28/12/2026)
+  // Le site existe en français (à la racine) et en anglais (dossier en/, même code, textes en double ici).
+  // La page de l'appli (app.html) est unique : elle choisit sa langue avec ?l= ou celle du navigateur.
+  const Q = new URLSearchParams(location.search);
+  const dansEn = document.documentElement.lang === "en";
+  const pageAppli = /\/app\.html$/.test(location.pathname);
+  const EN = N.EN = dansEn || (pageAppli && (Q.get("l") === "en" || (Q.get("l") !== "fr" && !/^fr/i.test(navigator.language || ""))));
+  const L = N.L = (fr, en) => (EN ? en : fr);
+  const LOC = N.LOC = EN ? "en-GB" : "fr-FR";
+  const RACINE = dansEn ? "../" : "";                                   // pages communes aux deux langues
+  N.page = (u) => (EN && !dansEn ? "en/" : "") + u;                     // page du site dans la langue en cours
+  N.appli = (s) => `${RACINE}app.html?s=${s}${EN ? "&l=en" : ""}`;
+  N.contact = RACINE + "contact.html";
+  N.s = (n, fr, en) => (n > 1 ? (EN ? en || "s" : fr || "s") : "");     // pluriel
+  if (EN) for (const [k, nom] of Object.entries({
+    space: "Space", environment: "Environment & climate", health: "Health & medicine", physics: "Physics & chemistry", life: "Living world",
+    earth: "Earth & history", mobile: "Devices & gadgets", computing: "Computing & chips", ai_software: "AI & software", mobility: "Transport",
+    aerospace: "Space, aviation & defence", energy_home: "Energy & home", gaming: "Video games & consoles", tech_other: "Industry & manufacturing",
+  })) N.FAM[k].nom = nom;
+
+  // Les fiches ont leur version anglaise dans la colonne « traductions » (écrite avec la fiche, jamais traduite ici).
+  const COL_EN = ",en_title:traductions->en->>title,en_summary:traductions->en->>summary,en_chapo:traductions->en->blocs->>0";
+  function fiche(a) {
+    const t = a.traductions && a.traductions.en;
+    if (a.en_title || (t && t.title)) a.title = a.en_title || t.title;
+    // Le chapô (premier bloc) est le vrai début du résumé, comme dans la version française
+    const chapo = a.en_chapo || (t && Array.isArray(t.blocs) && t.blocs[0]);
+    if (chapo || a.en_summary || (t && t.summary)) a.summary = chapo || a.en_summary || t.summary;
+    if (a.image_credit) a.image_credit = a.image_credit.replace("Image de la vidéo", "Image from the video").replace(/^(Photo|Image) :/, "$1:");
+    if (!t) return a;
+    for (const k of ["avant", "decouverte", "apres"]) if (t[k]) a[k] = t[k];
+    if (Array.isArray(t.mots) && t.mots.length === (a.mots || []).length) a.mots = t.mots;
+    // Résumé à blocs : la traduction est la liste des textes, dans l'ordre (comme textesBlocs dans l'appli)
+    const b = Array.isArray(a.blocs) ? a.blocs : [], x = Array.isArray(t.blocs) ? t.blocs : [];
+    const cases = [];
+    for (const c of b) {
+      if (c.question) cases.push([c, "question"]);
+      if (c.texte) cases.push([c, "texte"]);
+      for (const i of c.items || []) { if (i.valeur) cases.push([i, "valeur"]); if (i.sens) cases.push([i, "sens"]); }
+      (c.puces || []).forEach((_, k) => cases.push([c.puces, k]));
+    }
+    if (cases.length === x.length) cases.forEach(([o, k], i) => (o[k] = x[i]));
+    return a;
+  }
+  function rendezVous(e) {
+    const t = (e.traductions && e.traductions.en) || {}, tr = (v) => (typeof v === "string" && t[v]) || v;
+    for (const k of ["title", "prevu", "pourquoi", "lieu", "lien_direct_nom"]) e[k] = tr(e[k]);
+    if (e.lien_direct_nom) e.lien_direct_nom = e.lien_direct_nom.replace(/^(En direct|Direct)\s*:\s*/i, "Live: ");
+    if (Array.isArray(e.pratique)) e.pratique = e.pratique.map((p) => ({ ...p, t: tr(p.t), v: tr(p.v) }));
+    return e;
+  }
+
   // ------------------------------------------------------------------ données
   N.api = async function (table, params) {
     if (!N.configOk) throw new Error("config");
+    const fiches = EN && table === "advances", dates = EN && table === "upcoming_events";
+    if (params.select && params.select !== "*") params = { ...params, select: params.select + (fiches ? COL_EN : dates ? ",traductions" : "") };
     const q = new URLSearchParams(params).toString();
     const r = await fetch(`${CONF.url}/rest/v1/${table}?${q}`, { headers: { apikey: CONF.cle, Authorization: "Bearer " + CONF.cle } });
     if (!r.ok) throw new Error("HTTP " + r.status);
-    return r.json();
+    const lignes = await r.json();
+    return fiches ? lignes.map(fiche) : dates ? lignes.map(rendezVous) : lignes;
   };
   // La base renvoie au plus 1000 lignes par demande : on enchaîne les pages si besoin.
   N.apiTout = async function (table, params, max = 5000) {
@@ -33,7 +88,22 @@ window.NOVA = window.NOVA || {};
   N.COLS = "id,title,summary,family,feed,importance,published_at,source_name,image_url,image_credit,type_etude";
   N.FILS = { science: ["space", "environment", "health", "physics", "life", "earth"],
              tech: ["mobile", "computing", "ai_software", "mobility", "aerospace", "energy_home", "gaming", "tech_other"] };
-  N.DESC = {
+  N.DESC = EN ? {
+    space: "Astronomy, probes, telescopes and the night sky: what we are discovering beyond Earth.",
+    environment: "Climate, oceans, biodiversity and pollution: the state of the planet, and the solutions.",
+    health: "Medicine, diseases, treatments and the brain: what is changing for our health.",
+    physics: "Physics, chemistry, materials, quantum science and mathematics.",
+    life: "Biology, genetics, animals and plants: how living things work.",
+    earth: "Geology, volcanoes, fossils and archaeology: the story of Earth and of humans.",
+    mobile: "Smartphones, computers, connected objects and everyday devices.",
+    computing: "Chips, processors, quantum computers and computing.",
+    ai_software: "Artificial intelligence, software and online services.",
+    mobility: "Cars, trains, bikes and the transport of tomorrow.",
+    aerospace: "Rockets, satellites, aircraft and defence.",
+    energy_home: "Energy, batteries, solar, home and appliances.",
+    gaming: "Video games, consoles and virtual reality.",
+    tech_other: "Robots, factories, manufacturing and industry.",
+  } : {
     space: "Astronomie, sondes, télescopes et phénomènes du ciel : ce que l’on découvre au-delà de la Terre.",
     environment: "Climat, océans, biodiversité et pollution : l’état de la planète et les solutions.",
     health: "Médecine, maladies, traitements et cerveau : ce qui change pour notre santé.",
@@ -49,19 +119,37 @@ window.NOVA = window.NOVA || {};
     gaming: "Jeux vidéo, consoles et réalité virtuelle.",
     tech_other: "Robots, usines, fabrication et industrie.",
   };
-  N.MOTS = ["", "Intéressant", "Notable", "Important", "Majeur", "Rupture"];
-  N.TYPES = {
+  N.MOTS = EN ? ["", "Interesting", "Notable", "Important", "Major", "Breakthrough"] : ["", "Intéressant", "Notable", "Important", "Majeur", "Rupture"];
+  N.TYPES = EN ? {
+    essai_clinique: ["Clinical trial", "v"], humain: ["Human study", "v"], animal: ["Animal study", "j"],
+    cellules: ["Cell study", "j"], laboratoire: ["Lab experiment", "j"], simulation: ["Simulation", "b"],
+    observation: ["Observation", "b"], terrain: ["Fieldwork / dig", "b"], donnees: ["Data analysis", "b"],
+    en_vente: ["On sale", "v"], annonce: ["Announced", "b"], demonstration: ["Demonstration", "j"], prototype: ["Prototype", "j"],
+  } : {
     essai_clinique: ["Essai clinique", "v"], humain: ["Étude chez l’humain", "v"], animal: ["Étude chez l’animal", "j"],
     cellules: ["Étude sur des cellules", "j"], laboratoire: ["Expérience en labo", "j"], simulation: ["Simulation", "b"],
     observation: ["Observation", "b"], terrain: ["Fouilles / terrain", "b"], donnees: ["Analyse de données", "b"],
     en_vente: ["En vente", "v"], annonce: ["Annoncé", "b"], demonstration: ["Démonstration", "j"], prototype: ["Prototype", "j"],
   };
-  N.EVT = {
+  N.EVT = EN ? {
+    lancement: ["Launch", "rocket"], ciel: ["Sky", "moon"], salon: ["Trade show", "users"], decision: ["Decision", "shield"],
+    sortie: ["Release", "phone"], presentation: ["Unveiling", "sparkles"], prix: ["Awards", "star"],
+    mise_en_service: ["Going live", "bolt"], essai: ["Test", "flask"], arrivee: ["Arrival", "globe"],
+  } : {
     lancement: ["Lancement", "rocket"], ciel: ["Ciel", "moon"], salon: ["Salon", "users"], decision: ["Décision", "shield"],
     sortie: ["Sortie", "phone"], presentation: ["Présentation", "sparkles"], prix: ["Prix", "star"],
     mise_en_service: ["Mise en service", "bolt"], essai: ["Essai", "flask"], arrivee: ["Arrivée", "globe"],
   };
-  N.LIBELLES = {
+  N.LIBELLES = EN ? {
+    ce_qu_ils_ont_fait: ["What did they do?", "What is it?"], comment_ca_marche: ["How does it work?", "How does it work?"],
+    comment_le_sait_on: ["How do we know?", "How do we know?"], sur_qui: ["Who was it tested on?", "What was it tested on?"],
+    par_rapport_a_quoi: ["Compared with what?", "What is new?"], pourquoi_surprenant: ["Why is it surprising?", "Why is it surprising?"],
+    explication: ["What explains it?", "What explains it?"], effets_indesirables: ["What are the side effects?", "What are the risks?"],
+    cause_ou_lien: ["Cause, or just a link?", "Cause, or just a link?"], disponible: ["Available when and where?", "Price and availability"],
+    qui_doute: ["Who checked it, who has doubts?", "Who checked it, who has doubts?"], avant_le_produit: ["What is missing before it can be used?", "What is missing before it becomes a product?"],
+    a_quoi_ca_sert: ["What could it be used for?", "What could it be used for?"], limites: ["What we don’t know yet", "What we don’t know yet"],
+    autre: ["", ""],
+  } : {
     ce_qu_ils_ont_fait: ["Qu’ont-ils fait ?", "Qu’est-ce que c’est ?"], comment_ca_marche: ["Comment ça marche ?", "Comment ça marche ?"],
     comment_le_sait_on: ["Comment le sait-on ?", "Comment le sait-on ?"], sur_qui: ["Sur qui, sur combien ?", "Testé sur quoi ?"],
     par_rapport_a_quoi: ["Par rapport à quoi ?", "Qu’est-ce qui est nouveau ?"], pourquoi_surprenant: ["Pourquoi est-ce surprenant ?", "Pourquoi est-ce surprenant ?"],
@@ -101,13 +189,13 @@ window.NOVA = window.NOVA || {};
     n = Math.max(1, Math.min(5, n || 1));
     let s = "";
     for (let k = 0; k < 5; k++) s += `<span class="${k < n ? "on" : "off"}">★</span>`;
-    return `<span class="etoiles" style="font-size:${t}px" role="img" aria-label="${n} étoile${n > 1 ? "s" : ""} sur 5 : ${N.MOTS[n]}">${s}${mot ? `<span class="note-mot">${N.MOTS[n]}</span>` : ""}</span>`;
+    return `<span class="etoiles" style="font-size:${t}px" role="img" aria-label="${L(`${n} étoile${n > 1 ? "s" : ""} sur 5 : `, `${n} out of 5 stars: `)}${N.MOTS[n]}">${s}${mot ? `<span class="note-mot">${N.MOTS[n]}</span>` : ""}</span>`;
   };
   N.badge = (code) => { const b = N.TYPES[code]; return b ? `<span class="badge ${b[1]}">${N.esc(b[0])}</span>` : ""; };
   const D = (s) => new Date(s);
-  N.dateCourte = (s) => D(s).toLocaleDateString("fr-FR", { day: "numeric", month: "short", timeZone: "Europe/Paris" });
-  N.dateLongue = (s) => D(s).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" });
-  N.jourTitre = (s) => { const t = D(s).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/Paris" }); return t.charAt(0).toUpperCase() + t.slice(1); };
+  N.dateCourte = (s) => D(s).toLocaleDateString(LOC, { day: "numeric", month: "short", timeZone: "Europe/Paris" });
+  N.dateLongue = (s) => D(s).toLocaleDateString(LOC, { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" });
+  N.jourTitre = (s) => { const t = D(s).toLocaleDateString(LOC, { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/Paris" }); return t.charAt(0).toUpperCase() + t.slice(1); };
   N.joursDepuis = (s) => (Date.now() - D(s).getTime()) / 864e5;
   // Première phrase du résumé (le résumé complet contient aussi les chiffres et la suite).
   N.resumeCourt = (a, max = 170) => {
@@ -129,13 +217,13 @@ window.NOVA = window.NOVA || {};
     try { localStorage.setItem(CLEF_FAV, JSON.stringify(f.slice(0, 300))); } catch (e) {}
     return f.includes(id);
   };
-  N.boutonFavori = (id) => { const on = N.estFavori(id); return `<button type="button" class="favori" data-fav="${N.esc(id)}" aria-pressed="${on}" aria-label="${on ? "Retirer des favoris" : "Ajouter aux favoris"}">${N.ico("bookmark", 18)}</button>`; };
+  N.boutonFavori = (id) => { const on = N.estFavori(id); return `<button type="button" class="favori" data-fav="${N.esc(id)}" aria-pressed="${on}" aria-label="${on ? L("Retirer des favoris", "Remove from saved") : L("Ajouter aux favoris", "Save")}">${N.ico("bookmark", 18)}</button>`; };
   document.addEventListener("click", (ev) => {
     const b = ev.target.closest("[data-fav]");
     if (!b) return;
     ev.preventDefault();
     const on = N.basculeFavori(b.dataset.fav);
-    document.querySelectorAll(`[data-fav="${CSS.escape(b.dataset.fav)}"]`).forEach((x) => { x.setAttribute("aria-pressed", on); x.setAttribute("aria-label", on ? "Retirer des favoris" : "Ajouter aux favoris"); });
+    document.querySelectorAll(`[data-fav="${CSS.escape(b.dataset.fav)}"]`).forEach((x) => { x.setAttribute("aria-pressed", on); x.setAttribute("aria-label", on ? L("Retirer des favoris", "Remove from saved") : L("Ajouter aux favoris", "Save")); });
   });
 
   // ------------------------------------------------------------------ cartes
@@ -157,34 +245,47 @@ window.NOVA = window.NOVA || {};
       <div class="meta"><span style="font-size:13px;font-weight:800;color:${N.encre(a.family)}">${N.esc(f.nom)}</span>${N.badge(a.type_etude)}</div>
       <h3><a href="${N.lienFiche(a)}">${t}</a></h3><p>${r}</p>${N.meta(a)}</div>${vig}${N.boutonFavori(a.id)}</article>`;
   };
-  N.qr = (t = 100) => `<svg class="qr" width="${t}" height="${t}" viewBox="-2 -2 ${N.QR.n + 4} ${N.QR.n + 4}" role="img" aria-label="QR code vers l’appli NovaSTEM" shape-rendering="crispEdges"><path d="${N.QR.p}" fill="#17161F"/></svg>`;
-  N.badgePlay = (clair, href = "app.html?s=site") => `<a class="badge-play${clair ? " clair" : ""}" href="${href}" aria-label="Disponible sur Google Play">
+  N.qr = (t = 100) => `<svg class="qr" width="${t}" height="${t}" viewBox="-2 -2 ${N.QR.n + 4} ${N.QR.n + 4}" role="img" aria-label="${L("QR code vers l’appli NovaSTEM", "QR code to the NovaSTEM app")}" shape-rendering="crispEdges"><path d="${N.QR.p}" fill="#17161F"/></svg>`;
+  N.badgePlay = (clair, href = N.appli("site")) => `<a class="badge-play${clair ? " clair" : ""}" href="${href}" aria-label="${L("Disponible sur Google Play", "Get it on Google Play")}">
     <svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="true"><path d="M1.5 1.2 14 14 1.5 26.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4z" fill="#00D7FE"/><path d="M18.3 9.7 14 14l-12.5-12.8c.4-.3 1-.4 1.7 0z" fill="#00F076"/><path d="M18.3 18.3 3.2 26.8c-.7.4-1.3.3-1.7 0L14 14z" fill="#FF3A44"/><path d="M23.6 12.7c1 .6 1 2 0 2.6l-5.3 3L14 14l4.3-4.3z" fill="#FFD400"/></svg>
-    <span><small>Disponible sur</small><strong>Google Play</strong></span></a>`;
+    <span><small>${L("Disponible sur", "Get it on")}</small><strong>Google Play</strong></span></a>`;
   N.secTitre = (titre, sous, lien, href) => `<div class="sec-titre"><div><h2>${titre}</h2>${sous ? `<p>${sous}</p>` : ""}</div>${lien ? `<a class="lien-fleche" href="${href}">${lien}${N.ico("arrow", 17)}</a>` : ""}</div>`;
-  N.erreur = (el, msg) => { el.innerHTML = `<div class="vide">${N.ico("info", 22)}<span>${msg || "Impossible de charger les avancées pour le moment. Vérifie ta connexion et recharge la page."}</span></div>`; };
+  N.erreur = (el, msg) => { el.innerHTML = `<div class="vide">${N.ico("info", 22)}<span>${msg || L("Impossible de charger les avancées pour le moment. Vérifie ta connexion et recharge la page.", "The stories can’t be loaded right now. Check your connection and reload the page.")}</span></div>`; };
 
   // ------------------------------------------------------------------ en-tête et pied de page
-  const LOGO = `<a class="logo" href="./" aria-label="NovaSTEM, accueil"><span class="case"><span class="num">102</span><span class="no">No</span></span>va<span class="stem">STEM</span></a>`;
-  const NAV = [["Accueil", "./", "accueil"], ["Sciences", "avancees.html?fil=science", "science"], ["Technologies", "avancees.html?fil=tech", "tech"],
-               ["À venir", "a-venir.html", "avenir"], ["Jouer", "jouer.html", "jouer"], ["Comment on note", "methode.html", "methode"]];
+  const LOGO = `<a class="logo" href="${N.page("./")}" aria-label="${L("NovaSTEM, accueil", "NovaSTEM, home")}"><span class="case"><span class="num">102</span><span class="no">No</span></span>va<span class="stem">STEM</span></a>`;
+  const NAV = [[L("Accueil", "Home"), "./", "accueil"], [L("Sciences", "Science"), "avancees.html?fil=science", "science"], [L("Technologies", "Tech"), "avancees.html?fil=tech", "tech"],
+               [L("À venir", "Coming up"), "a-venir.html", "avenir"], [L("Jouer", "Play"), "jouer.html", "jouer"], [L("Comment on note", "How we rate"), "methode.html", "methode"]]
+    .map(([n, u, k]) => [n, N.page(u), k]);
+  // Même page dans l'autre langue ; le choix est gardé sur l'appareil (voir langue.js)
+  const autreLangue = () => {
+    const f = location.pathname.split("/").pop() || "";
+    if (pageAppli) { const p = new URLSearchParams(location.search); p.set("l", EN ? "fr" : "en"); return "app.html?" + p; }
+    return (dansEn ? "../" : "en/") + f + location.search;
+  };
+  const LANGUE = `<a class="btn-rond langue" data-langue="${EN ? "fr" : "en"}" href="${N.esc(autreLangue())}" hreflang="${EN ? "fr" : "en"}" lang="${EN ? "fr" : "en"}" aria-label="${EN ? "Lire le site en français" : "Read this site in English"}" title="${EN ? "Français" : "English"}">${EN ? "FR" : "EN"}</a>`;
+  document.addEventListener("click", (ev) => {
+    const b = ev.target.closest("[data-langue]"); if (!b) return;
+    try { localStorage.setItem("nova_langue", b.dataset.langue); } catch (e) {}
+    b.href = autreLangue();   // l'adresse peut avoir changé depuis (filtres, tri)
+  });
   N.monter = function (actif) {
     const h = document.getElementById("entete");
     if (h) {
       const liens = NAV.map(([n, u, k]) => `<a href="${u}"${k === actif ? ' aria-current="page"' : ""}>${n}</a>`).join("");
-      const doms = [...N.FILS.science, ...N.FILS.tech].map((f) => `<a href="domaine.html?d=${f}">${N.tuile(f, 28, 14)}${N.esc(N.fam(f).nom)}</a>`).join("");
+      const doms = [...N.FILS.science, ...N.FILS.tech].map((f) => `<a href="${N.page("domaine.html")}?d=${f}">${N.tuile(f, 28, 14)}${N.esc(N.fam(f).nom)}</a>`).join("");
       h.className = "entete";
-      h.innerHTML = `<div class="conteneur">${LOGO}<nav class="nav" aria-label="Menu principal">${liens}</nav>
-        <div class="droite"><form class="recherche-mini" action="recherche.html" role="search">${N.ico("search", 18)}<label class="cache" for="q-entete">Rechercher</label><input id="q-entete" name="q" placeholder="Rechercher une découverte"></form>
-        <a class="btn-rond loupe" href="recherche.html" aria-label="Rechercher">${N.ico("search", 20)}</a>
-        <a class="btn-rond fav-entete" href="favoris.html" aria-label="Mes favoris" title="Mes favoris"${actif === "favoris" ? ' aria-current="page"' : ""}>${N.ico("bookmark", 19)}</a>
-        <a class="btn plein btn-appli" href="app.html?s=site">${N.ico("phone", 17)}L’appli gratuite</a>
-        <button type="button" class="btn-rond plein menu" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-mobile">${N.ico("menu", 20)}</button></div></div>
-        <div class="menu-mobile" id="menu-mobile" role="dialog" aria-label="Menu"><div class="haut">${LOGO}<button type="button" class="btn-rond fermer" style="display:inline-flex;background:#2A2A35;color:#F2F1F6" aria-label="Fermer le menu">${N.ico("close", 20)}</button></div>
-        <form class="champ" action="recherche.html" role="search">${N.ico("search", 19)}<label class="cache" for="q-menu">Rechercher</label><input id="q-menu" name="q" placeholder="Rechercher une découverte"></form>
-        <nav aria-label="Menu">${[...NAV, ["Mes favoris", "favoris.html"]].map(([n, u]) => `<a href="${u}">${n}${N.ico("chevron", 20, "#A9A8B6")}</a>`).join("")}</nav>
-        <span class="titre-mini">Domaines</span><div class="doms">${doms}</div>
-        <a class="btn grand" style="margin-top:auto;background:#F2F1F6;color:#0F0F14;border:0" href="app.html?s=site">${N.ico("phone", 18)}Installer l’appli gratuite</a></div>`;
+      h.innerHTML = `<div class="conteneur">${LOGO}<nav class="nav" aria-label="${L("Menu principal", "Main menu")}">${liens}</nav>
+        <div class="droite"><form class="recherche-mini" action="${N.page("recherche.html")}" role="search">${N.ico("search", 18)}<label class="cache" for="q-entete">${L("Rechercher", "Search")}</label><input id="q-entete" name="q" placeholder="${L("Rechercher une découverte", "Search discoveries")}"></form>
+        <a class="btn-rond loupe" href="${N.page("recherche.html")}" aria-label="${L("Rechercher", "Search")}">${N.ico("search", 20)}</a>
+        <a class="btn-rond fav-entete" href="${N.page("favoris.html")}" aria-label="${L("Mes favoris", "Saved")}" title="${L("Mes favoris", "Saved")}"${actif === "favoris" ? ' aria-current="page"' : ""}>${N.ico("bookmark", 19)}</a>${LANGUE}
+        <a class="btn plein btn-appli" href="${N.appli("site")}">${N.ico("phone", 17)}${L("L’appli gratuite", "Free app")}</a>
+        <button type="button" class="btn-rond plein menu" aria-label="${L("Ouvrir le menu", "Open menu")}" aria-expanded="false" aria-controls="menu-mobile">${N.ico("menu", 20)}</button></div></div>
+        <div class="menu-mobile" id="menu-mobile" role="dialog" aria-label="Menu"><div class="haut">${LOGO}<button type="button" class="btn-rond fermer" style="display:inline-flex;background:#2A2A35;color:#F2F1F6" aria-label="${L("Fermer le menu", "Close menu")}">${N.ico("close", 20)}</button></div>
+        <form class="champ" action="${N.page("recherche.html")}" role="search">${N.ico("search", 19)}<label class="cache" for="q-menu">${L("Rechercher", "Search")}</label><input id="q-menu" name="q" placeholder="${L("Rechercher une découverte", "Search discoveries")}"></form>
+        <nav aria-label="Menu">${[...NAV, [L("Mes favoris", "Saved"), N.page("favoris.html")]].map(([n, u]) => `<a href="${u}">${n}${N.ico("chevron", 20, "#A9A8B6")}</a>`).join("")}</nav>
+        <span class="titre-mini">${L("Domaines", "Topics")}</span><div class="doms">${doms}</div>
+        <a class="btn grand" style="margin-top:auto;background:#F2F1F6;color:#0F0F14;border:0" href="${N.appli("site")}">${N.ico("phone", 18)}${L("Installer l’appli gratuite", "Get the free app")}</a></div>`;
       const menu = h.querySelector("#menu-mobile"), ouvrir = h.querySelector(".menu");
       ouvrir.addEventListener("click", () => { menu.classList.add("ouvert"); ouvrir.setAttribute("aria-expanded", "true"); document.body.style.overflow = "hidden"; menu.querySelector(".fermer").focus(); });
       menu.querySelector(".fermer").addEventListener("click", () => { menu.classList.remove("ouvert"); ouvrir.setAttribute("aria-expanded", "false"); document.body.style.overflow = ""; ouvrir.focus(); });
@@ -193,11 +294,11 @@ window.NOVA = window.NOVA || {};
     if (p) {
       const col = (t, l) => `<div class="col"><b>${t}</b>${l.map(([n, u]) => `<a href="${u}">${n}</a>`).join("")}</div>`;
       p.className = "pied";
-      p.innerHTML = `<div class="conteneur"><div class="haut"><div style="display:flex;flex-direction:column;gap:14px">${LOGO}<p>Les avancées scientifiques et technologiques du moment, résumées en français, notées de 1 à 5 étoiles et toujours reliées à leur source.</p></div>
-        <div class="cols">${col("Explorer", [["Sciences", "avancees.html?fil=science"], ["Technologies", "avancees.html?fil=tech"], ["À venir", "a-venir.html"], ["Jouer", "jouer.html"], ["Rechercher", "recherche.html"], ["Mes favoris", "favoris.html"]])}
-        ${col("NovaSTEM", [["Comment on choisit et on note", "methode.html"], ["L’appli Android", "app.html?s=site"], ["Nous écrire", "contact.html"]])}
-        ${col("Infos", [["Confidentialité", "confidentialite.html"], ["Privacy (English)", "privacy.html"]])}</div></div>
-        <div class="bas"><span>Résumés générés par une IA à partir des sources indiquées · l’article source fait foi.</span><span>© 2026 NovaSTEM · Jupiter Dynamics</span></div></div>`;
+      p.innerHTML = `<div class="conteneur"><div class="haut"><div style="display:flex;flex-direction:column;gap:14px">${LOGO}<p>${L("Les avancées scientifiques et technologiques du moment, résumées en français, notées de 1 à 5 étoiles et toujours reliées à leur source.", "Today’s science and tech breakthroughs, clearly summarised, rated from 1 to 5 stars and always linked to their source.")}</p></div>
+        <div class="cols">${col(L("Explorer", "Explore"), [...NAV.slice(1, 5), [L("Rechercher", "Search"), N.page("recherche.html")], [L("Mes favoris", "Saved"), N.page("favoris.html")]])}
+        ${col("NovaSTEM", [[L("Comment on choisit et on note", "How we choose and rate"), N.page("methode.html")], [L("L’appli Android", "The Android app"), N.appli("site")], [L("Nous écrire", "Contact us"), N.contact]])}
+        ${col(L("Infos", "Legal"), [[L("Confidentialité", "Politique de confidentialité (français)"), RACINE + "confidentialite.html"], ["Privacy (English)", RACINE + "privacy.html"]])}</div></div>
+        <div class="bas"><span>${L("Résumés générés par une IA à partir des sources indiquées · l’article source fait foi.", "Summaries written by AI from the sources listed · the source article always prevails.")}</span><span>© 2026 NovaSTEM · Jupiter Dynamics</span></div></div>`;
     }
   };
 })(window.NOVA);

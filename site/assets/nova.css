@@ -322,6 +322,8 @@ details.faq p { margin: 10px 0 0; font-size: 16px; line-height: 1.6; color: var(
 .evt dl.pratique { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 14.5px; }
 @media (max-width: 600px) { .evt dl.pratique { grid-template-columns: 1fr; gap: 0; } .evt dl.pratique dd { margin-bottom: 8px !important; } }
 .entete .fav-entete { display: inline-flex; }
+.entete .langue { display: inline-flex; font: 800 13.5px var(--texte-f); text-decoration: none; }
+@media (max-width: 420px) { .entete .droite { gap: 6px; } .entete .conteneur { gap: 12px; } .entete .droite .btn-rond { width: 40px; height: 40px; } }
 .entete .fav-entete[aria-current] { background: var(--texte); color: var(--fond); }
 
 /* Page « Jouer » : l'écran de l'appli prend toute la hauteur sous le menu */
