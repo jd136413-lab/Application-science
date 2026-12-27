@@ -135,4 +135,4 @@ après chaque changement important.**
 - 27/12/2026 — Maxime arrête la « vidéo de la semaine » du samedi : étape retirée de la chaîne et de l'agent en pause, `video.yml` désactivé. [skip ci]
 - 27/12/2026 (18h) — Pubs : plus de demande pour les téléphones-robots, demandes au bon moment, bandeaux affichés même en retard. « Compile » à 18h15 : version 1.0.101 en test interne. [skip ci]
 - 27/12/2026 (19h30) — Images des fiches : aucune depuis le passage à la chaîne, car le code demandait des vignettes de 400 px, une taille bridée par Wikimedia. Passage à 500 px (taille standard) et compteur de photos téléchargées dans le rapport ; à confirmer sur les prochains passages. [skip ci]
-- 28/12/2026 (1h) — Lancement Product Hunt préparé pour le 6 janvier 2027 : site en anglais, 6 images, vidéo de 45 s, textes. Rien de publié avant l'accord de Maxime. [skip ci]
+- 28/12/2026 (1h) — Lancement Product Hunt préparé pour le 6 janvier 2027 : site en anglais, 6 images, vidéo de 45 s, textes. Accord de Maxime à 0h52 : site anglais en ligne (PR 10), date réservée sur Product Hunt. [skip ci]

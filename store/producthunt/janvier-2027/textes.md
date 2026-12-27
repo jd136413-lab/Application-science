@@ -1,6 +1,6 @@
 # Product Hunt : textes du lancement (préparés le 28/12/2026)
 
-Jour choisi par Maxime : mercredi 6 janvier 2027, 9 h 01 à Paris. Rien n'est réservé ni publié sans son accord.
+Jour choisi par Maxime : mercredi 6 janvier 2027, 9 h 01 à Paris. Date réservée le 28/12 avec son accord.
 
 **Tagline** (56 caractères sur 60) : Science news rated 1 to 5 stars, explained in 30 seconds
 
