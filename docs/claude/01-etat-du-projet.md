@@ -49,7 +49,8 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
 ## Dernières nouvelles
 - 27/12 (18h), **pubs corrigées dans l'appli** (« oui, corrige » de Maxime) : aucune pub sur les téléphones-robots de Google, une annonce demandée
   seulement quand sa place approche (avant : 8 à chaque ouverture), place des bandeaux toujours gardée pour qu'une annonce en retard s'affiche.
-  Compte AdMob vérifié avec lui : appli « Prêt », app-ads.txt validé, aucun problème de règles. Branche `claude/project-thread-n6wnyz`, attend « compile ».
+  Compte AdMob vérifié avec lui : appli « Prêt », app-ads.txt validé, aucun problème de règles. **Compilé en 1.0.101, en test
+  interne Google Play** (18h28) ; à passer en production par Maxime.
 - 27/12 (17h45), **plus de « vidéo de la semaine »** (décision de Maxime) : la chaîne n'en fabrique plus le samedi, `video.yml` est désactivé et
   l'agent en pause ne peut plus la lancer. Celle du 26/12 (Starship) n'est pas publiée. Les vidéos courtes déjà programmées ne changent pas.
 - 26/12 (13h50), **compilé : 20 langues + corrections de la 1.0.99 + 30 secondes + heure protégée** réunis sur `main`. Plus rien n'attend
