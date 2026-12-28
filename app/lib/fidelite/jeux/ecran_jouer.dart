@@ -121,7 +121,7 @@ class _EcranJouerState extends State<EcranJouer> {
             return c.maxHeight >= 430 ? page : SingleChildScrollView(child: SizedBox(height: 460, child: page));
           }),
         ),
-        const BandeauPub(jeux: true, place: true),
+        const BandeauPub(jeux: true),
       ]);
 
   Widget _page(BuildContext context, bool serre) {

@@ -1,5 +1,5 @@
-# Vidéo de la semaine (09/11/2026)
-#  - AUTOMATIQUE : lancée le samedi soir par le passage de l'agent de 18 h 20 (heure de Paris).
+# Vidéo de la semaine (09/11/2026). ARRÊTÉE le 27/12/2026 (décision de Maxime) : plus rien ne la lance, workflow désactivé sur GitHub.
+#  - POUR LA REMETTRE : Actions → « Vidéo de la semaine » → « Enable workflow ».
 #  - À LA MAIN : onglet « Actions » → « Vidéo de la semaine » → « Run workflow ».
 # Résultat : en bas de la page de l'exécution, « Artifacts » → video-de-la-semaine
 # (la vidéo + la description à coller en publiant). Gardé 30 jours.

@@ -193,7 +193,7 @@ class _CoquilleState extends State<Coquille> {
         ),
       ),
     ),
-      // Écran de chargement le temps de précharger les pubs des 2 accueils (planche 84).
+      // Écran de chargement le temps de précharger la pub de l’accueil (planche 84).
       ValueListenableBuilder<bool>(
         valueListenable: ecranChargementPubs,
         builder: (context, charge, _) => IgnorePointer(

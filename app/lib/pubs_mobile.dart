@@ -4,10 +4,14 @@
 //   - un bloc sur l'accueil, après « Nouveau pour vous » (BlocPub(accueil: true)) ;
 //   - une annonce toutes les 8 avancées dans les listes, jamais en 1re position (BlocPub()) ;
 //   - un petit bandeau en bas d'une avancée ouverte (BandeauPub()) ;
-//   - partie « Jouer » (21/12/2026, demande de Maxime, même style) : un bandeau fixe en bas de l'onglet Jouer (23/12, sa
-//     place est gardée : BandeauPub(jeux: true, place: true)) et de chaque écran de cartes et de jeu (BandeauPub(jeux: true)) ;
+//   - partie « Jouer » (21/12/2026, demande de Maxime, même style) : un bandeau fixe en bas de l'onglet Jouer
+//     et de chaque écran de cartes et de jeu (BandeauPub(jeux: true)) ;
 //     22/12 : le même bandeau en bas de « Toutes les cartes » et des catégories, une petite annonce au bas du tableau
 //     des éléments, de « Mes raretés » et de « Doubles et fabrication », et après la 8e carte d'une recherche.
+// 27/12/2026 (rapport AdMob de Maxime : beaucoup de demandes, presque aucune pub vue) :
+//   - aucune pub sur les téléphones-robots de Google ;
+//   - une annonce n'est demandée que lorsque sa place approche (avant : 8 à chaque ouverture) ;
+//   - la place des bandeaux est toujours gardée : une annonce en retard s'affiche sans rien faire bouger.
 // Jamais : « À la une », notifications, favoris, réglages, présentation ; ni pendant une question d'un jeu ou
 // l'ouverture d'une pochette (AdMob déconseille les bannières sur un écran où l'on joue : clics par erreur).
 //
@@ -25,6 +29,7 @@ import 'etat.dart';
 import 'langues.dart';
 import 'pubs_commun.dart';
 import 'reglages.dart';
+import 'stats.dart' show appareilDeTest, detecterAppareilDeTest;
 import 'widgets.dart';
 
 // Emplacements de TEST de Google : utilisés sur le téléphone de Maxime
@@ -47,6 +52,10 @@ void prechargerPubs() {
 Future<void> _preparer() async {
   if (!pubsConfigurees || !etat.pubsVoulues) return;
   try {
+    // 0) Téléphone-robot de Google (test automatique de chaque version envoyée) : aucune pub. Le téléphone de
+    // Maxime (« hors statistiques ») garde ses pubs de test, même si l'appli ne vient pas du Play Store.
+    await detecterAppareilDeTest();
+    if (appareilDeTest && !etat.statsExclues) return;
     // 1) Consentement RGPD (formulaire de Google, seulement si nécessaire).
     final fini = Completer<void>();
     ConsentInformation.instance.requestConsentInfoUpdate(
@@ -66,17 +75,17 @@ Future<void> _preparer() async {
       RequestConfiguration(maxAdContentRating: MaxAdContentRating.pg),
     );
     pubsPretes.value = true;
-    // 3) Préchargement : les annonces sont prêtes AVANT d'arriver à l'écran.
-    _reserve.remplir();
+    // 3) Préchargement de la seule annonce visible dès l'ouverture : celle de l'accueil.
+    _reserve.prevoir(FormatPub.accueil);
     etat.addListener(() => etat.pubsVoulues ? _reserve.remplir() : _reserve.vider());
   } catch (_) {
     // Pas de pub plutôt qu'une app qui plante.
   }
 }
 
-/// Les pubs des 2 accueils sont prêtes (ou Google n'en a pas : plus rien en cours).
-bool _accueilsPrets() =>
-    _reserve.nbPretes(FormatPub.accueil) + _reserve.prises(FormatPub.accueil) >= 2 ||
+/// La pub de l'accueil est prête (ou Google n'en a pas : plus rien en cours).
+bool _accueilPret() =>
+    _reserve.nbPretes(FormatPub.accueil) + _reserve.prises(FormatPub.accueil) >= 1 ||
     (pubsPretes.value && !_reserve.chargeEncore(FormatPub.accueil));
 
 /// Appelé une fois l'accueil affiché (après la présentation du premier lancement).
@@ -88,16 +97,16 @@ Future<void> demarrerPubs() async {
   if (!pubsConfigurees || !etat.pubsVoulues) return;
   prechargerPubs();
   // Déjà prêtes (préchargées pendant le démarrage) : pas d'écran de chargement du tout.
-  if (pubsPretes.value && _accueilsPrets()) return;
+  if (pubsPretes.value && _accueilPret()) return;
   // 11/12 (étude « nouvel utilisateur ») : pas d'attente pendant les 24 premières heures. La
   // première impression compte le plus ; les pubs arrivent quand elles sont prêtes.
   final debut = etat.premierLancementLe;
   if (debut != null && DateTime.now().difference(debut) < const Duration(hours: 24)) return;
-  // Sinon, écran de chargement jusqu'à ce que les pubs des 2 accueils soient prêtes, 4 s au plus.
+  // Sinon, écran de chargement jusqu'à ce que la pub de l'accueil soit prête, 4 s au plus.
   ecranChargementPubs.value = true;
   Timer(const Duration(seconds: 4), _finChargement); // 4 s au plus (choix de Maxime, 10/11)
   void verifier() {
-    if (_accueilsPrets()) {
+    if (_accueilPret()) {
       _reserve.change.removeListener(verifier);
       _finChargement();
     }
@@ -122,7 +131,11 @@ void _finChargement() => ecranChargementPubs.value = false;
 // Règle d'affichage d'un emplacement :
 //   - s'il y a une annonce prête au moment où l'emplacement est construit, il la prend ;
 //   - sinon il reste vide (0 pixel) et n'en prend une que lorsqu'il est SOUS le bas
-//     de l'écran (jamais visible au moment où elle arrive, aucun saut du contenu lu).
+//     de l'écran (jamais visible au moment où elle arrive, aucun saut du contenu lu) ;
+//   - un bandeau (fiche, événement, « Jouer ») garde sa place : l'annonce s'y pose dès qu'elle arrive.
+//
+// Demandes à Google (27/12/2026) : autant d'annonces que d'emplacements construits qui attendent (Flutter construit une
+// case de liste juste avant qu'elle n'arrive à l'écran), plus une d'avance quand une place approche (prevoir).
 // ---------------------------------------------------------------------------
 
 enum FormatPub {
@@ -143,29 +156,50 @@ enum FormatPub {
 
   bool get estBandeau => this == bandeau || this == jeuxBandeau;
 
-  /// Chargés seulement une fois l'onglet Jouer (ou un de ses écrans) ouvert : pas d'annonce demandée pour rien.
+  /// Demandés seulement une fois l'onglet Jouer ouvert (l'onglet est construit dès le démarrage, mais caché).
   bool get attendJeux => this == jeuxBandeau;
 }
 
 /// L'onglet Jouer a-t-il été ouvert depuis le démarrage ?
 bool _jeuxOuverts = false;
 
-/// Appelé quand on ouvre l'onglet Jouer (coquille.dart) : prépare les bandeaux des jeux et des fiches.
+/// Appelé quand on ouvre l'onglet Jouer (coquille.dart) : son bandeau peut demander son annonce.
 void preparerPubsJeux() {
   if (_jeuxOuverts) return;
   _jeuxOuverts = true;
   _reserve.remplir();
 }
 
+/// Liste de [n] avancées, case [i] construite : si une annonce est prévue 3 cases plus bas, on la demande maintenant.
+void pubListeApproche(int i, int n) {
+  if (i + 3 < nbAvecPubs(n) && estPub(i + 3)) Future.microtask(() => _reserve.prevoir(FormatPub.liste));
+}
+
 class _Reserve {
-  /// Nombre d'annonces gardées prêtes pour chaque format.
-  static const Map<FormatPub, int> cible = {
-    FormatPub.accueil: 2, // une par accueil (Sciences et Technologies)
-    FormatPub.liste: 2,
-    FormatPub.evenement: 2,
-    FormatPub.bandeau: 2,
-    FormatPub.jeuxBandeau: 2,
-  };
+  /// Emplacements construits qui n'ont pas encore d'annonce.
+  final Map<FormatPub, int> _attentes = {for (final f in FormatPub.values) f: 0};
+
+  /// Formats dont une place approche : une annonce d'avance.
+  final Set<FormatPub> _prevus = {};
+
+  /// Nombre d'annonces utiles maintenant.
+  int _besoin(FormatPub f) {
+    if (f.attendJeux && !_jeuxOuverts) return 0;
+    final n = _attentes[f]!;
+    return n == 0 && _prevus.contains(f) ? 1 : n;
+  }
+
+  void prevoir(FormatPub f) {
+    _prevus.add(f);
+    remplir();
+  }
+
+  void attendre(FormatPub f) {
+    _attentes[f] = _attentes[f]! + 1;
+    Future.microtask(remplir);
+  }
+
+  void nePlusAttendre(FormatPub f) => _attentes[f] = _attentes[f]! - 1;
 
   /// Une annonce préchargée trop ancienne n'est plus servie (Google conseille moins d'une heure).
   static const Duration duree = Duration(minutes: 50);
@@ -228,9 +262,9 @@ class _Reserve {
   void remplir() {
     if (!pubsAffichees) return;
     for (final f in FormatPub.values) {
-      if (f.attendJeux && !_jeuxOuverts) continue;
+      _jeterAnciennes(f);
       if (_relances[f]?.isActive ?? false) continue;
-      while (_pretes[f]!.length + _enCours[f]! < cible[f]!) {
+      while (_pretes[f]!.length + _enCours[f]! < _besoin(f)) {
         _enCours[f] = _enCours[f]! + 1;
         unawaited(_charger(f));
       }
@@ -262,14 +296,15 @@ class _Reserve {
             return;
           }
           repondu = true;
-          _enCours[f] = _enCours[f]! - 1;
           _echecs[f] = 0;
+          final banniere = ad as BannerAd;
+          await _mesurer(banniere);
+          _enCours[f] = _enCours[f]! - 1; // après la mesure : sinon une 2e annonce serait demandée entre-temps
           if (!pubsAffichees) {
+            oublier(banniere);
             ad.dispose();
             return;
           }
-          final banniere = ad as BannerAd;
-          await _mesurer(banniere);
           _pretes[f]!.add((banniere, DateTime.now()));
           change.value++;
         },
@@ -278,6 +313,7 @@ class _Reserve {
           repondu = true;
           ad.dispose();
           _enCours[f] = _enCours[f]! - 1;
+          _prevus.remove(f); // nouvel essai seulement si un emplacement attend vraiment
           change.value++;
           // Pas d'annonce disponible (fréquent au début) : on réessaie plus tard,
           // de plus en plus espacé (1 min, 2 min, 4 min… 15 min au plus).
@@ -303,17 +339,24 @@ class _Reserve {
     }
   }
 
-  /// Une annonce prête, ou null. La réserve se remplit aussitôt derrière.
-  BannerAd? prendre(FormatPub f) {
+  void _jeterAnciennes(FormatPub f) {
     final l = _pretes[f]!;
     final maintenant = DateTime.now();
     while (l.isNotEmpty && maintenant.difference(l.first.$2) > duree) {
-      l.removeAt(0).$1.dispose();
+      final ad = l.removeAt(0).$1;
+      oublier(ad);
+      ad.dispose();
     }
-    final ad = l.isEmpty ? null : l.removeAt(0).$1;
-    if (ad != null) _prises[f] = _prises[f]! + 1;
-    Future.microtask(remplir);
-    return ad;
+  }
+
+  /// Une annonce prête, ou null.
+  BannerAd? prendre(FormatPub f) {
+    _jeterAnciennes(f);
+    final l = _pretes[f]!;
+    if (l.isEmpty) return null;
+    _prises[f] = _prises[f]! + 1;
+    _prevus.remove(f);
+    return l.removeAt(0).$1;
   }
 
   void vider() {
@@ -336,6 +379,10 @@ void demarrerPubsPourEssai() {
   _reserve.remplir();
 }
 
+/// Pour les essais : la vraie préparation (robots, consentement, AdMob).
+@visibleForTesting
+Future<void> preparerPubsPourEssai() => _preparer();
+
 /// Petite mention « Publicité » au-dessus de chaque pub (bien la distinguer du contenu).
 Widget _mention(BuildContext context) => Padding(
       padding: const EdgeInsets.only(bottom: 4),
@@ -351,10 +398,7 @@ class _Emplacement extends StatefulWidget {
   final Widget? gabarit;
   final EdgeInsets marge;
   final double arrondi;
-
-  /// Place gardée même sans annonce : elle peut arriver à tout moment sans que rien ne bouge à l'écran.
-  final bool place;
-  const _Emplacement({required this.format, this.gabarit, this.marge = EdgeInsets.zero, this.arrondi = 20, this.place = false});
+  const _Emplacement({required this.format, this.gabarit, this.marge = EdgeInsets.zero, this.arrondi = 20});
 
   @override
   State<_Emplacement> createState() => _EmplacementState();
@@ -364,13 +408,18 @@ class _EmplacementState extends State<_Emplacement> {
   BannerAd? _pub;
   ScrollPosition? _defilement;
   bool _premiere = true;
+
+  /// Compté parmi les emplacements qui attendent une annonce.
+  bool _attend = false;
+
+  /// Bandeaux : place gardée même sans annonce (elle peut arriver à tout moment sans que rien ne bouge à l'écran).
   double _hauteurPlace = 60;
 
   @override
   void initState() {
     super.initState();
     _reserve.change.addListener(_essayer);
-    if (widget.place) {
+    if (widget.format.estBandeau) {
       _reserve._taille(widget.format).then((t) {
         if (mounted && t != null) setState(() => _hauteurPlace = t.height.toDouble());
       }, onError: (_) {});
@@ -386,20 +435,19 @@ class _EmplacementState extends State<_Emplacement> {
       _defilement = pos;
       _defilement?.addListener(_essayer);
     }
-    if (_premiere) {
-      _premiere = false;
-      _prendre(); // construit pour la 1re fois : une annonce déjà prête est bienvenue
-    } else if (_cache) {
-      _prendre();
+    if (!_premiere) return;
+    _premiere = false;
+    _prendre(); // construit pour la 1re fois : une annonce déjà prête est bienvenue
+    if (_pub == null) {
+      _attend = true;
+      _reserve.attendre(widget.format);
     }
   }
 
-  /// Partie « Jouer », écran caché (autre onglet, ou jeu ouvert par-dessus) : personne ne voit l'annonce arriver.
-  bool get _cache {
-    if (widget.format != FormatPub.jeuxBandeau) return false;
-    if (!Visibility.of(context)) return true;
-    final route = ModalRoute.of(context);
-    return route != null && route.isActive && !route.isCurrent; // isActive : pas un écran qu'on est en train de fermer
+  void _nePlusAttendre() {
+    if (!_attend) return;
+    _attend = false;
+    _reserve.nePlusAttendre(widget.format);
   }
 
   bool _assezLarge() => true; // bannières adaptatives : toujours à la largeur de l'écran
@@ -409,6 +457,7 @@ class _EmplacementState extends State<_Emplacement> {
     final ad = _reserve.prendre(widget.format);
     if (ad == null) return;
     _pub = ad;
+    _nePlusAttendre();
     _reserve.change.removeListener(_essayer);
     _defilement?.removeListener(_essayer);
     _defilement = null;
@@ -418,11 +467,10 @@ class _EmplacementState extends State<_Emplacement> {
   /// Plus tard : seulement si l'emplacement est sous le bas de l'écran (invisible).
   void _essayer() {
     if (_pub != null || !mounted) return;
-    if (_cache || widget.place) {
-      _prendre();
+    if (widget.format.estBandeau) {
+      _prendre(); // sa place est gardée : rien ne bouge
       return;
     }
-    if (widget.format.estBandeau) return;
     // Pendant l'écran de chargement, rien n'est visible derrière : on peut prendre l'annonce
     // tout de suite, elle sera déjà en place quand l'accueil apparaît (bug vu le 08/11).
     if (ecranChargementPubs.value || (widget.format == FormatPub.accueil && _accueilRecent)) {
@@ -437,6 +485,7 @@ class _EmplacementState extends State<_Emplacement> {
 
   @override
   void dispose() {
+    _nePlusAttendre();
     _reserve.change.removeListener(_essayer);
     _defilement?.removeListener(_essayer);
     final pub = _pub;
@@ -459,7 +508,7 @@ class _EmplacementState extends State<_Emplacement> {
         listenable: Listenable.merge([pubsPretes, etat, _reserve.renouvelees]),
         builder: (context, _) {
           final pub = _pub;
-          if (pubsAffichees && pub == null && widget.place) return SizedBox(width: double.infinity, height: _hauteurPlace);
+          if (pubsAffichees && pub == null && widget.format.estBandeau) return SizedBox(width: double.infinity, height: _hauteurPlace);
           if (!pubsAffichees || pub == null) return const SizedBox.shrink();
           final t = _reserve.taille(pub);
           final annonce = SizedBox(width: t.width.toDouble(), height: t.height.toDouble(), child: AdWidget(ad: pub));
@@ -547,16 +596,33 @@ class PubEvenement extends StatelessWidget {
       _Emplacement(format: FormatPub.evenement, gabarit: carte, marge: const EdgeInsets.only(bottom: 9), arrondi: 18);
 }
 
-/// Petit bandeau en bas d'une avancée ouverte (préchargé, largeur de l'écran).
-class BandeauPub extends StatelessWidget {
-  final bool jeux;
-
-  /// Onglet Jouer, toujours ouvert : la place est gardée en attendant l'annonce.
-  final bool place;
-  const BandeauPub({super.key, this.jeux = false, this.place = false});
+/// Repère invisible placé un peu avant une annonce d'« À venir » : quand il approche de l'écran, on la demande.
+class ApprochePubEvenement extends StatefulWidget {
+  const ApprochePubEvenement({super.key});
 
   @override
-  Widget build(BuildContext context) => _Emplacement(format: jeux ? FormatPub.jeuxBandeau : FormatPub.bandeau, place: place);
+  State<ApprochePubEvenement> createState() => _ApprochePubEvenementState();
+}
+
+class _ApprochePubEvenementState extends State<ApprochePubEvenement> {
+  @override
+  void initState() {
+    super.initState();
+    Future.microtask(() => _reserve.prevoir(FormatPub.evenement));
+  }
+
+  @override
+  Widget build(BuildContext context) => const SizedBox.shrink();
+}
+
+/// Petit bandeau fixe en bas d'une avancée ou d'un événement ouvert, ou d'un écran de « Jouer » (largeur de l'écran).
+/// Sa place est gardée en attendant l'annonce.
+class BandeauPub extends StatelessWidget {
+  final bool jeux;
+  const BandeauPub({super.key, this.jeux = false});
+
+  @override
+  Widget build(BuildContext context) => _Emplacement(format: jeux ? FormatPub.jeuxBandeau : FormatPub.bandeau);
 }
 
 // ---------------------------------------------------------------------------

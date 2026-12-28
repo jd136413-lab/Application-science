@@ -47,9 +47,13 @@ button { font: inherit; }
 .btn.grand { height: 52px; padding: 0 24px; border-radius: 26px; font-size: 16px; }
 .btn-rond { width: 44px; height: 44px; border-radius: 22px; border: 0; background: var(--fond); color: var(--texte); display: none; align-items: center; justify-content: center; cursor: pointer; }
 .btn-rond.plein { background: var(--texte); color: var(--fond); }
+@media (max-width: 1340px) { .recherche-mini { width: 200px; } }
 @media (max-width: 1100px) { .recherche-mini { display: none; } .btn-rond.loupe { display: inline-flex; } }
 @media (max-width: 900px) {
-  .nav, .entete .btn-appli { display: none; }
+  .nav, .entete .btn-appli:not(.android) { display: none; }
+  /* Sur un téléphone Android, le bouton de l'appli reste visible ; recherche et favoris sont dans le menu */
+  .entete .btn-appli.android { padding: 0 14px; }
+  .entete .droite:has(.btn-appli.android) .loupe, .entete .droite:has(.btn-appli.android) .fav-entete { display: none; }
   .btn-rond.menu { display: inline-flex; }
 }
 .menu-mobile { display: none; }
@@ -158,6 +162,11 @@ main.page { padding-top: 28px; padding-bottom: 96px; display: flex; flex-directi
 @media (max-width: 700px) { .bandeau-appli { padding: 32px 22px 0; border-radius: 24px; } .bandeau-appli h2 { font-size: 30px; } .bandeau-appli .gauche { padding-bottom: 28px; } }
 .surtitre { font-size: 13.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--rose); }
 .badge-play { display: inline-flex; align-items: center; gap: 12px; height: 58px; padding: 0 20px 0 16px; border-radius: 12px; background: #000; color: #fff; text-decoration: none; border: 1px solid #55535F; }
+.accueil-appli { background: #17161F; color: #F2F1F6; border-radius: 24px; padding: 22px 28px; display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+.accueil-appli .txt { flex: 1 1 380px; min-width: 0; } .accueil-appli h2 { font-size: 25px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
+.accueil-appli p { margin: 6px 0 0; font-size: 15.5px; line-height: 1.45; color: #C9C8D4; }
+.accueil-appli .scan { display: flex; gap: 12px; align-items: center; font-size: 14px; line-height: 1.4; color: #C9C8D4; }
+@media (max-width: 900px) { .accueil-appli { padding: 20px; gap: 16px; } .accueil-appli .scan { display: none; } .accueil-appli .txt { flex-basis: 100%; } .accueil-appli .badge-play { width: 100%; justify-content: center; } }
 .badge-play.clair { background: #fff; color: #17161F; }
 .badge-play small { display: block; font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
 .badge-play strong { display: block; font-size: 21px; font-weight: 700; line-height: 1.1; }
@@ -322,6 +331,8 @@ details.faq p { margin: 10px 0 0; font-size: 16px; line-height: 1.6; color: var(
 .evt dl.pratique { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 14.5px; }
 @media (max-width: 600px) { .evt dl.pratique { grid-template-columns: 1fr; gap: 0; } .evt dl.pratique dd { margin-bottom: 8px !important; } }
 .entete .fav-entete { display: inline-flex; }
+.entete .langue { display: inline-flex; font: 800 13.5px var(--texte-f); text-decoration: none; }
+@media (max-width: 420px) { .entete .droite { gap: 6px; } .entete .conteneur { gap: 12px; } .entete .droite .btn-rond { width: 40px; height: 40px; } }
 .entete .fav-entete[aria-current] { background: var(--texte); color: var(--fond); }
 
 /* Page « Jouer » : l'écran de l'appli prend toute la hauteur sous le menu */
@@ -333,6 +344,6 @@ body.page-jouer #pied { display: none; }
 /* Six liens dans le menu (« Jouer » ajouté le 21/12/2026) : le menu du téléphone prend le relais plus tôt */
 .nav a { white-space: nowrap; }
 @media (max-width: 1120px) {
-  .nav, .entete .btn-appli { display: none; }
+  .nav, .entete .btn-appli:not(.android) { display: none; }
   .btn-rond.menu { display: inline-flex; }
 }

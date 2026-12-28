@@ -366,7 +366,13 @@ class EtatApp extends ChangeNotifier {
 
   // ---- Langue ----
   /// Langue utilisée par l'app : le choix des Réglages, sinon celle du téléphone.
-  String get langue => langueChoisie ?? langueDuTelephone();
+  String get langue => langueChoisie ?? _langueDuSite ?? langueDuTelephone();
+
+  /// Page « Jouer » du site : la langue de la page autour (?l=en), quand elle n'est pas celle du navigateur (28/12/2026).
+  static final String? _langueDuSite = () {
+    final l = surSite ? Uri.base.queryParameters['l'] : null;
+    return languesDisponibles.containsKey(l) ? l : null;
+  }();
 
   void changerLangue(String? code) {
     langueChoisie = code;

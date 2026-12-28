@@ -57,7 +57,7 @@ app/  (Flutter) → APK de test, version web, Google Play
 | Envoyer une version sur Google Play | envoie un fichier déjà compilé | gratuit |
 | Soumissions | traite les propositions des lecteurs (onglet Soumettre) | quelques centimes |
 | Contrôle de la semaine | vérifie que les grands sujets de la semaine sont dans l'app | quelques centimes |
-| Vidéo de la semaine | fabrique la vidéo verticale de la semaine | quelques centimes |
+| Vidéo de la semaine | arrêtée le 27/12/2026 (fabriquait la vidéo verticale de la semaine) | quelques centimes |
 | Traduire les fiches | rattrape les traductions manquantes | quelques centimes |
 | Réécrire les titres | relit et corrige des titres | quelques centimes |
 | Tester les vidéos officielles | teste les chaînes YouTube officielles | gratuit |

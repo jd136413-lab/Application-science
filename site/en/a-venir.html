@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Coming up: launches, eclipses, decisions · NovaSTEM</title>
+<meta name="description" content="The dates that matter for science and tech: rocket launches, eclipses, votes, trade shows.">
+<meta property="og:title" content="Coming up: launches, eclipses, decisions · NovaSTEM">
+<meta property="og:description" content="The dates that matter for science and tech: rocket launches, eclipses, votes, trade shows.">
+<meta property="og:image" content="https://jd136413-lab.github.io/Application-science/assets/partage-en.jpg">
+<link rel="alternate" hreflang="fr" href="https://jd136413-lab.github.io/Application-science/a-venir.html">
+<link rel="alternate" hreflang="en" href="https://jd136413-lab.github.io/Application-science/en/a-venir.html">
+<link rel="alternate" hreflang="x-default" href="https://jd136413-lab.github.io/Application-science/en/a-venir.html">
+<meta name="theme-color" content="#F2F1F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F0F14" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/icone.png">
+<link rel="apple-touch-icon" href="../assets/icone.png">
+<link rel="preload" href="../assets/polices/bric.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/polices/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/nova.css?v=5c950db4">
+<!-- Sécurité : le navigateur n'exécute que les scripts du site et ne contacte que Supabase -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; font-src 'self'; connect-src 'self' __SUPABASE_URL__; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- Adresse et clé PUBLIQUE de Supabase (lecture seule), remplacées à la publication par site.yml -->
+<meta name="nova-conf" data-url="__SUPABASE_URL__" data-cle="__SUPABASE_KEY__">
+</head>
+<body>
+<a class="cache" href="#contenu">Skip to content</a>
+<header id="entete"></header>
+<main id="contenu" class="conteneur page" style="gap:24px">
+<div><h1 class="h1-page">Coming up</h1>
+<p class="chapo-page">Rocket launches, eclipses, votes, trade shows: the dates that matter for science and tech, kept up to date when they move.</p></div>
+<div style="display:flex;flex-direction:column;gap:12px"><div class="puces" id="types" aria-label="Type of event"></div>
+<div class="seg" id="choix-fil" role="tablist" aria-label="Feed" style="align-self:flex-start"><button type="button" role="tab" data-fil="">All</button><button type="button" role="tab" data-fil="science">Science</button><button type="button" role="tab" data-fil="tech">Tech</button></div></div>
+<div class="deux-col">
+<div class="principal" id="liste" style="gap:16px"><div class="squelette" style="height:180px"></div><div class="squelette" style="height:180px"></div></div>
+<aside class="cote" id="cote"></aside>
+</div>
+</main>
+<footer id="pied"></footer>
+<script src="../assets/nova.js?v=5c950db4"></script>
+<script src="../assets/avenir.js?v=5c950db4"></script>
+</body>
+</html>

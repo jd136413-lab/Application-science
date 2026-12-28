@@ -25,14 +25,22 @@ class PubEvenement extends StatelessWidget {
   Widget build(BuildContext context) => const SizedBox.shrink();
 }
 
+class ApprochePubEvenement extends StatelessWidget {
+  const ApprochePubEvenement({super.key});
+  @override
+  Widget build(BuildContext context) => const SizedBox.shrink();
+}
+
 class BandeauPub extends StatelessWidget {
-  final bool jeux, place;
-  const BandeauPub({super.key, this.jeux = false, this.place = false});
+  final bool jeux;
+  const BandeauPub({super.key, this.jeux = false});
   @override
   Widget build(BuildContext context) => const SizedBox.shrink();
 }
 
 void preparerPubsJeux() {}
+
+void pubListeApproche(int i, int n) {}
 
 final ValueNotifier<String?> prixSansPub = ValueNotifier(null);
 bool get achatsDisponibles => false;

@@ -95,11 +95,9 @@ fiches et cartes finales (image, vidéo, traduction comprises), `resultats/rappo
 8. Écrire les fiches françaises, lisibles, dans `/mnt/project-files/essai-chaine/AAAA-MM-JJ.md` (titre, ★, texte,
    sources, image, vidéo, recoupements, alertes restantes ; puis les cartes « À venir » ajoutées ou changées) pour que Maxime
    puisse les relire (ajouter `-matin` ou `-soir` au nom).
-9. **Une fois par semaine**, à la fin du passage du soir (même relais, mêmes `branche` et `fichier`) :
-   - **dimanche** : `mode=semaine` (grands sujets ratés). Répondre, relancer, noter les sujets ratés dans le journal ;
-   - **samedi** : `mode=video` (choix de l'avancée et texte de la vidéo). Répondre, relancer, puis lire `resultats/video.json`.
-     Lancer ensuite `video.yml` avec `inputs[avancee]`, `inputs[texte]` (le JSON du champ `texte`) et
-     `inputs[enregistrer]=true` ; avec `texte`, cette vidéo n'appelle plus l'API payante.
+9. **Le dimanche**, à la fin du passage du soir (même relais, mêmes `branche` et `fichier`) : `mode=semaine` (grands sujets ratés).
+   Répondre, relancer, noter les sujets ratés dans le journal.
+   **Plus de vidéo de la semaine le samedi** (Maxime, 27/12) : ne lancer ni `mode=video` ni `video.yml`.
    **Propositions des lecteurs** : comme avant, seulement quand Maxime le demande (il est prévenu sur son téléphone). `mode=lecteurs`, répondre,
    puis `inputs[ecrire]=oui`. Gratuit, à la place du workflow payant « Soumissions ».
 10. Ajouter une ligne à `chaine/journal.md` sur ta branche privée (date, nombre de fiches, alertes restantes).
@@ -135,7 +133,7 @@ fiches et cartes finales (image, vidéo, traduction comprises), `resultats/rappo
 | Traduction anglaise des fiches et des cartes, rattrapage des anciennes | Opus + relais |
 | « À venir » : calendrier, lancements (nouvelles dates, « lancé » ou « échec »), cartes, reports, infos pratiques, résumés, doublons, « C'est arrivé » | `publier` + relais |
 | Source ajoutée à une fiche déjà publiée, notifications, bilan des sources, copie privée pour le suivi | `publier` |
-| Contrôle du dimanche, vidéo du samedi, propositions des lecteurs | modes `semaine`, `video`, `lecteurs` |
+| Contrôle du dimanche, propositions des lecteurs (vidéo du samedi arrêtée le 27/12) | modes `semaine`, `lecteurs` |
 
 ## Bascule du 25/12/2026 et retour en arrière
 

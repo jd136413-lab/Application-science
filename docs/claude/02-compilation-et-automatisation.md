@@ -42,7 +42,7 @@ Commits de Claude : messages clairs en français ; `[skip ci]` sur tout ce qui n
 |---|---|---|
 | `chaine.yml` « Chaîne Claude » | la tâche programmée Claude « Chaîne Sonnet + Opus », 8 h 11 et 18 h 11 (Paris) ; voir `qualite/CHAINE.md` | gratuit |
 | `langues.yml` « Robot des langues » | après « Chaîne Claude », et à 8 h 10 et 18 h 10 UTC : traduit les nouvelles fiches dans 18 langues avec un modèle libre, branche `traductions` ; voir `09-langues.md` | gratuit |
-| `agent.yml` « Agent de collecte » | **en pause depuis le 25/12/2026** (case `reprendre` décochée : rien ne tourne) ; avant : cron-job.org à 8 h 20 et 18 h 20 (Paris) ; + contrôle de la semaine le dimanche soir ; + lance la vidéo de la semaine le samedi soir | ≈ 0,05 $ / passage |
+| `agent.yml` « Agent de collecte » | **en pause depuis le 25/12/2026** (case `reprendre` décochée : rien ne tourne) ; avant : cron-job.org à 8 h 20 et 18 h 20 (Paris) ; + contrôle de la semaine le dimanche soir | ≈ 0,05 $ / passage |
 | `app.yml` « Compiler l'app » | push sur `main` touchant `app/**` (ou à la main ; case « Google Play ») | gratuit |
 | `site.yml` « Publier le site » | push touchant `site/**`, `app/web_extra/**`, `app/web_site/**` ou le code de l'appli (la page « Jouer » est l'appli compilée pour le web) ; relancé par les robots des cartes | gratuit |
 | `images-cartes.yml` « Images des cartes » | branche `images/…` poussée (avec « essai » dans le nom : rien n'est publié) : images, molécules, ciel, infos Wikidata, puis publie `cartes-tout.tar` dans la Release « cartes » et relance le site ; les morceaux séparés partent lentement (limite GitHub de 1 000 demandes par heure) | gratuit |
@@ -51,10 +51,11 @@ Commits de Claude : messages clairs en français ; `[skip ci]` sur tout ce qui n
 | `verifier.yml` « Vérifier le code » | push sur une branche `verif/**` | gratuit |
 | `propositions-notif.yml` | toutes les heures : prévient le téléphone administrateur d'une proposition de lecteur | gratuit |
 | `sauvegarde.yml` | dimanche 3 h 17 : sauvegarde de la base vers le repo privé | gratuit |
-| `decouvrir-sources.yml`, `titres.yml`, `video.yml` | aussi lancés par un push de branche `sources/…`, `titres/…`, `video/…` (essais de Claude) | selon |
+| `decouvrir-sources.yml`, `titres.yml` | aussi lancés par un push de branche `sources/…`, `titres/…` (essais de Claude) | selon |
+| `video.yml` « Vidéo de la semaine » | **arrêtée le 27/12/2026** (décision de Maxime), workflow désactivé sur GitHub | — |
 
 **À la main** (Actions → nom → « Run workflow ») : Envoyer une version sur Google Play (`envoyer-play.yml`),
-Soumissions, Contrôle de la semaine, Vidéo de la semaine (`video.yml`), Vidéo 3D et 2D (`video3d.yml`),
+Soumissions, Contrôle de la semaine, Vidéo 3D et 2D (`video3d.yml`),
 Banc d'essai des voix FR (`banc-voix.yml`), Traduire les fiches, Réécrire les titres, Revérifier les vidéos,
 Tester les vidéos officielles / les images / des sources, Découvrir des sources, Télécharger des images,
 Essai des modèles, Essai des résumés, Nettoyer les branches, **Repartir à zéro** (⚠️ supprime toutes les fiches,

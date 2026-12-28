@@ -33,6 +33,13 @@ double rayonCarte(double largeur) => largeur * .10;
 /// Sur le site, certaines photos peuvent être montrées par le navigateur mais pas lues : impossible d'en faire une image fixe.
 bool photoIllisible(CarteCollection c) => kIsWeb && ((c.image ?? '').contains('api.gbif.org') || (c.image ?? '').contains('Special:FilePath'));
 
+/// Télécharge la petite photo d'une carte avant de la montrer (mur de cartes du site).
+Future<void> prechargerVignette(CarteCollection c, BuildContext context) async {
+  final v = c.vignette;
+  if (v == null || photoIllisible(c)) return;
+  await precacheImage(CachedNetworkImageProvider(v, cacheManager: cacheImages, headers: kIsWeb ? null : enteteImages), context, onError: (e, s) {});
+}
+
 /// Une carte : [largeur] sans la marge de 5 autour. [inclinaison] et [temps] : donnés par CarteVivante (la grande carte) ;
 /// sinon les reflets suivent la lumière commune.
 class VisuelCarte extends StatefulWidget {

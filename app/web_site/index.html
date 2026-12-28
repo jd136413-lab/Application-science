@@ -20,7 +20,8 @@
 </style>
 </head>
 <body>
-<div id="attente" role="status"><img src="../assets/icone.png" alt=""><div>Les jeux et les cartes arrivent…<small>La première fois, cela prend quelques secondes.</small></div></div>
+<div id="attente" role="status"><img src="../assets/icone.png" alt=""><div id="attente-texte">Les jeux et les cartes arrivent…<small>La première fois, cela prend quelques secondes.</small></div></div>
+<script>if ((new URLSearchParams(location.search).get("l") || navigator.language || "fr").slice(0, 2).toLowerCase() !== "fr") document.getElementById("attente-texte").innerHTML = "The games and cards are on their way…<small>The first time, it takes a few seconds.</small>";</script>
 <script>addEventListener("flutter-first-frame", () => document.getElementById("attente").remove());</script>
 <script src="flutter_bootstrap.js" async></script>
 </body>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>All stories · NovaSTEM</title>
+<meta name="description" content="Every science and tech advance, by period, topic and importance.">
+<meta property="og:title" content="All stories · NovaSTEM">
+<meta property="og:description" content="Every science and tech advance, by period, topic and importance.">
+<meta property="og:image" content="https://jd136413-lab.github.io/Application-science/assets/partage-en.jpg">
+<link rel="alternate" hreflang="fr" href="https://jd136413-lab.github.io/Application-science/avancees.html">
+<link rel="alternate" hreflang="en" href="https://jd136413-lab.github.io/Application-science/en/avancees.html">
+<link rel="alternate" hreflang="x-default" href="https://jd136413-lab.github.io/Application-science/en/avancees.html">
+<meta name="theme-color" content="#F2F1F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F0F14" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/icone.png">
+<link rel="apple-touch-icon" href="../assets/icone.png">
+<link rel="preload" href="../assets/polices/bric.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/polices/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/nova.css?v=5c950db4">
+<!-- Sécurité : le navigateur n'exécute que les scripts du site et ne contacte que Supabase -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; font-src 'self'; connect-src 'self' __SUPABASE_URL__; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- Adresse et clé PUBLIQUE de Supabase (lecture seule), remplacées à la publication par site.yml -->
+<meta name="nova-conf" data-url="__SUPABASE_URL__" data-cle="__SUPABASE_KEY__">
+</head>
+<body>
+<a class="cache" href="#contenu">Skip to content</a>
+<header id="entete"></header>
+<main id="contenu" class="conteneur page" style="gap:24px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap">
+<div><nav class="ariane" aria-label="Breadcrumb"><a href="./">Home</a> › <span id="ariane-fil">Science</span></nav>
+<h1 class="h1-page" id="titre-fil" style="margin-top:8px">Science</h1>
+<p class="chapo-page" id="desc-fil"></p></div>
+<div class="seg" id="choix-fil" role="tablist" aria-label="Feed"><button type="button" role="tab" data-fil="science">Science</button><button type="button" role="tab" data-fil="tech">Tech</button></div></div>
+<div class="barre-outils">
+<div class="seg" id="choix-periode" role="tablist" aria-label="Period"><button type="button" role="tab" data-p="jour">Today</button><button type="button" role="tab" data-p="semaine">This week</button><button type="button" role="tab" data-p="mois">This month</button><button type="button" role="tab" data-p="annee">This year</button></div>
+<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span style="font-size:14.5px;color:var(--discret);font-weight:600">Sort:</span>
+<div class="seg" id="choix-tri" role="tablist" aria-label="Sort"><button type="button" role="tab" data-t="recent">Newest</button><button type="button" role="tab" data-t="important">Most important</button></div>
+<button type="button" class="btn" id="btn-filtres" aria-controls="filtres" aria-expanded="false" style="display:none"></button></div></div>
+<div class="deux-col">
+<aside class="carte cote filtres" id="filtres" aria-label="Filters"></aside>
+<div class="principal"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><p style="margin:0;font-size:15.5px" id="nb-res" aria-live="polite"></p></div>
+<div id="liste" style="display:flex;flex-direction:column;gap:14px"><div class="squelette" style="height:140px"></div><div class="squelette" style="height:140px"></div><div class="squelette" style="height:140px"></div></div>
+<button type="button" class="btn grand" id="plus" style="align-self:center;margin-top:12px;display:none"></button></div></div>
+</main>
+<footer id="pied"></footer>
+<script src="../assets/nova.js?v=5c950db4"></script>
+<script src="../assets/avancees.js?v=5c950db4"></script>
+</body>
+</html>

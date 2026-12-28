@@ -40,6 +40,8 @@ Reddit/Hacker News, viser d'autres pays en anglais.
   avant : bandeau de 60 px entre « Ta
   collection » et « Ta partie du jour », le même dans la Collection sous les pochettes ; fixe en bas des 3 jeux, questions comprises (demande de Maxime du 22/12, 23h10 ; 18 px d'écart avec les réponses) ; bandeau
   fixe en bas des autres écrans de cartes. Jamais pendant l'ouverture d'une pochette.
+- **Demandes à Google** (27/12) : une annonce d'accueil au démarrage, les autres seulement quand leur place approche ; aucune sur les robots de
+  Google ; tous les bandeaux gardent leur place. Pour juger les pubs, regarder le rapport AdMob **par pays** : « région inconnue » = sans doute des robots.
 - Achat unique **« Retirer les annonces »** (~3,99 €) ; « membres fondateurs » (testeurs d'avant les pubs) sans pub.
 - Écran de chargement des pubs au démarrage (6 s au plus).
 
