@@ -7961,5 +7961,286 @@
   "apres": "Le texte n'est pas encore voté et peut changer : les députés l'examinent à partir du 18 janvier 2027. Une première version a été censurée par le Conseil constitutionnel pendant l'été. Le contrôle de l’âge reste à préciser, et la loi s’effacerait devant une future règle européenne, au plus tard fin 2028.",
   "raison": "Limite « pas encore voté » retirée par le nettoyage à cause d'une date passée (août 2026) : remise sans cette date",
   "fait": true
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "f3e9bfd7-f57b-48ec-8714-fd4438f937b5",
+  "champs": {
+   "event_date": "2027-06-20",
+   "precision": "avant"
+  },
+  "raison": "Vérification de toutes les dates (demande de Maxime, 28/12) : ouverture annoncée au printemps 2027, pas fin décembre",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "aa0479a0-fe0b-480e-ab28-4491fb2e9a4a",
+  "champs": {
+   "event_date": "2027-12-31",
+   "precision": "avant"
+  },
+  "raison": "Vérification de toutes les dates (demande de Maxime, 28/12) : démarrage « en 2027 » sans mois (Electrek, BYD), pas au 1er janvier",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "5081444e-6580-43e8-9435-81f1ace1e0db",
+  "champs": {
+   "event_date": "2027-06-16",
+   "event_end": "2027-06-19",
+   "precision": "jour",
+   "pratique": [
+    {
+     "k": "info",
+     "t": "Pour le public",
+     "v": "Le dernier jour est en général ouvert au grand public"
+    }
+   ]
+  },
+  "raison": "Vérification de toutes les dates (demande de Maxime, 28/12) : VivaTech du 16 au 19 juin 2027 (office de tourisme de Paris, French Tech)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "5081444e-6580-43e8-9435-81f1ace1e0db",
+  "avant": "Les dates exactes du salon ne sont pas encore annoncées.",
+  "apres": "Les annonces des entreprises ne seront connues que pendant le salon.",
+  "raison": "Vérification de toutes les dates (demande de Maxime, 28/12) : les dates sont connues",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "32384063-3633-406b-b737-58411bac2bef",
+  "champs": {
+   "event_date": "2027-01-06",
+   "event_utc": "2027-01-05T23:00:00+00:00",
+   "event_time": "00:00",
+   "precision": "jour"
+  },
+  "raison": "Vérification de toutes les dates (demande de Maxime, 28/12) : présentation ASUS le 5 janvier à 15 h à Las Vegas, soit minuit à Paris",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "188bcab0-8ce9-4832-b5f0-01f7bd72295c",
+  "champs": {
+   "event_date": "2027-01-19",
+   "event_utc": "2027-01-19T19:35:00+00:00",
+   "event_time": "20:35",
+   "precision": "jour"
+  },
+  "raison": "Vérification de toutes les dates (demande de Maxime, 28/12) : décollage visé à 14 h 35 en Floride (SpacePolicyOnline, Wikipédia)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "188bcab0-8ce9-4832-b5f0-01f7bd72295c",
+  "avant": "La NASA vise le 19 janvier 2027, mais cette date n'est pas encore inscrite à son calendrier officiel et peut glisser.",
+  "apres": "La NASA vise le 19 janvier 2027 au plus tôt : la date peut encore glisser.",
+  "raison": "Vérification de toutes les dates (demande de Maxime, 28/12) : date et heure confirmées",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "08af978b-b348-4ce4-94c5-da5e16cde931",
+  "champs": {
+   "event_date": "2027-01-06",
+   "event_end": "2027-01-09",
+   "precision": "jour"
+  },
+  "raison": "Vérification de toutes les dates (demande de Maxime, 28/12) : CES du 6 au 9 janvier : jours connus",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "08af978b-b348-4ce4-94c5-da5e16cde931",
+  "avant": "Samsung n'a pas commenté ces informations et n'a pas encore présenté officiellement le robot.",
+  "apres": "Samsung n'a pas confirmé ces informations. Le robot pourrait aussi apparaître avant le salon, lors de sa présentation du 4 janvier au soir à Las Vegas.",
+  "raison": "Vérification de toutes les dates (demande de Maxime, 28/12) : présentation « The First Look » la veille du salon",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "3a1247d6-8057-4564-affa-6f9c6d7b4e16",
+  "champs": {
+   "event_date": "2027-01-31",
+   "precision": "mois"
+  },
+  "raison": "Vérification de toutes les dates (demande de Maxime, 28/12) : « en janvier » rangé à la fin du mois, sinon la carte disparaît le 2 janvier",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "4fd3b604-d9e6-46b8-a9ce-c915e9e4ddc5",
+  "champs": {
+   "event_date": "2027-01-31",
+   "precision": "mois"
+  },
+  "raison": "Vérification de toutes les dates (demande de Maxime, 28/12) : « en janvier » rangé à la fin du mois, sinon la carte disparaît le 2 janvier",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "be5d0ab0-383b-4043-8733-4c97b950e270",
+  "champs": {
+   "event_date": "2027-01-31",
+   "precision": "mois"
+  },
+  "raison": "Vérification de toutes les dates (demande de Maxime, 28/12) : « en janvier » rangé à la fin du mois, sinon la carte disparaît le 2 janvier",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "88105076-5954-4b67-8798-cd14d124841a",
+  "champs": {
+   "event_date": "2027-10-31",
+   "precision": "mois"
+  },
+  "raison": "Vérification de toutes les dates (demande de Maxime, 28/12) : « en octobre » rangé à la fin du mois",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "07d9cf6c-c1dc-4db9-a2f5-5d3b6cce847d",
+  "champs": {
+   "event_date": "2027-12-20",
+   "precision": "avant"
+  },
+  "raison": "Vérification de toutes les dates (demande de Maxime, 28/12) : sortie « à l'automne 2027 », pas en octobre",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "d003ac5d-f91f-4553-a5f1-9b0a58b995a5",
+  "champs": {
+   "event_date": "2028-06-30",
+   "precision": "avant"
+  },
+  "raison": "Vérification de toutes les dates (demande de Maxime, 28/12) : « deuxième trimestre 2028 », pas avril",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "c8dd5480-3dfa-4ff5-b1f8-5d1634e1be72",
+  "champs": {
+   "statut": "prevu",
+   "statut_raison": null,
+   "previous_date": null,
+   "event_utc": null,
+   "event_time": null
+  },
+  "raison": "Vérification de toutes les dates (demande de Maxime, 28/12) : GTA 6 est sorti le 19 novembre comme prévu : « Reporté » venait du fuseau horaire",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "af6d8229-e05d-4ac8-a28e-125f6b7b6d16",
+  "champs": {
+   "event_date": "2027-03-31",
+   "precision": "avant"
+  },
+  "raison": "Vérification de toutes les dates (demande de Maxime, 28/12) : chargement prévu au premier trimestre 2027 (Rosatom, 28/12)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "af6d8229-e05d-4ac8-a28e-125f6b7b6d16",
+  "avant": "Énergie : Turquie, premier réacteur nucléaire, chargement du combustible espéré en décembre",
+  "apres": "Énergie : la Turquie charge le combustible de son premier réacteur nucléaire",
+  "raison": "Vérification de toutes les dates (demande de Maxime, 28/12) : chargement prévu au premier trimestre 2027 (Rosatom, 28/12)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "af6d8229-e05d-4ac8-a28e-125f6b7b6d16",
+  "avant": "La centrale d'Akkuyu, construite par Rosatom, passe des tests à chaud, où les équipements sont testés sans combustible nucléaire. Si ces tests réussissent, le combustible réel sera chargé dans le réacteur, puis la Turquie espère recevoir son premier courant nucléaire en janvier-février.",
+  "apres": "La centrale d'Akkuyu, construite par Rosatom, a commencé le 28 décembre 2026 les opérations avec le combustible nucléaire. Il doit être chargé dans le réacteur au premier trimestre 2027, puis la Turquie espère recevoir son premier courant nucléaire fin mars ou début avril.",
+  "raison": "Vérification de toutes les dates (demande de Maxime, 28/12) : chargement prévu au premier trimestre 2027 (Rosatom, 28/12)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "af6d8229-e05d-4ac8-a28e-125f6b7b6d16",
+  "avant": "La centrale turque d’Akkuyu, construite par Rosatom, passe ses tests à chaud avant le chargement du combustible nucléaire réel, que Rosatom espère pour décembre. Si ces tests réussissent, Rosatom espère que la Turquie recevra son premier courant nucléaire en janvier-février.",
+  "apres": "La centrale turque d’Akkuyu, construite par Rosatom, a commencé le 28 décembre 2026 les opérations avec le combustible nucléaire. Il doit être placé dans le réacteur au premier trimestre 2027. Rosatom prévoit le premier courant fin mars ou début avril.",
+  "raison": "Vérification de toutes les dates (demande de Maxime, 28/12) : chargement prévu au premier trimestre 2027 (Rosatom, 28/12)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "af6d8229-e05d-4ac8-a28e-125f6b7b6d16",
+  "avant": "Le chargement du combustible en décembre reste un espoir de Rosatom : il dépend de la réussite des tests à chaud.",
+  "apres": "Le calendrier annoncé par Rosatom a déjà glissé et peut encore changer.",
+  "raison": "Vérification de toutes les dates (demande de Maxime, 28/12) : chargement prévu au premier trimestre 2027 (Rosatom, 28/12)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "af6d8229-e05d-4ac8-a28e-125f6b7b6d16",
+  "champs": {
+   "pratique": []
+  },
+  "raison": "Vérification de toutes les dates (demande de Maxime, 28/12) : chargement prévu au premier trimestre 2027 (Rosatom, 28/12)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "e390d989-5792-4d91-ad5e-9e9930f597dc",
+  "champs": {
+   "event_date": "2027-01-31",
+   "precision": "avant"
+  },
+  "raison": "Vérification de toutes les dates (demande de Maxime, 28/12) : le Congrès a voté le 17 décembre (405 voix contre 7), il ne manque que la décision du président",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "e390d989-5792-4d91-ad5e-9e9930f597dc",
+  "avant": "Le Sénat américain a adopté une interdiction renforcée des voitures et technologies automobiles venant de Chine. La Chambre des représentants doit encore voter le texte amendé, puis le président Donald Trump peut le signer ou y opposer son veto.",
+  "apres": "Le Congrès américain a adopté une interdiction renforcée des voitures et technologies automobiles venant de Chine. Le président Donald Trump doit maintenant signer le texte ou y opposer son veto.",
+  "raison": "Vérification de toutes les dates (demande de Maxime, 28/12) : le Congrès a voté le 17 décembre (405 voix contre 7), il ne manque que la décision du président",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "e390d989-5792-4d91-ad5e-9e9930f597dc",
+  "avant": "Le Sénat américain a adopté une interdiction renforcée des véhicules et technologies automobiles venant de Chine. La Chambre des représentants doit encore voter le texte amendé, puis le président Donald Trump pourra le signer ou y opposer son veto.",
+  "apres": "Le Congrès américain a adopté en décembre 2026 une interdiction renforcée des véhicules et technologies automobiles venant de Chine. Le président Donald Trump doit maintenant signer le texte ou y opposer son veto.",
+  "raison": "Vérification de toutes les dates (demande de Maxime, 28/12) : le Congrès a voté le 17 décembre (405 voix contre 7), il ne manque que la décision du président",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "e390d989-5792-4d91-ad5e-9e9930f597dc",
+  "avant": "La loi n'est pas encore adoptée : la Chambre des représentants devait revoter le texte modifié le 17 décembre 2026, puis le président doit le signer.",
+  "apres": "Aucune date de signature n'est annoncée. Le président a dix jours, sans compter les dimanches, à partir du moment où il reçoit le texte.",
+  "raison": "Vérification de toutes les dates (demande de Maxime, 28/12) : le Congrès a voté le 17 décembre (405 voix contre 7), il ne manque que la décision du président",
+  "fait": false
  }
 ]

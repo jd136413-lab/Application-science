@@ -27,6 +27,12 @@ les réponses déjà données, ajouter les nouvelles, pousser, relancer le même
 (3 à 5 tours : une réponse peut entraîner une autre question). Appliquer chaque consigne à la lettre : dans le doute, pas de
 vidéo, pas d'image, pas de carte. **Ne jamais répondre au hasard pour finir plus vite.**
 
+**Dates d'« À venir » (Maxime, 28/12 : « vérifier absolument les dates », plus de « Reporté » à tort).** À chaque passage, jusqu'à 6 cartes
+reviennent avec la question « Tu vérifies la DATE » (`recherche_web`) : d'abord les événements passés sans nouvelles, puis les plus proches, puis
+celles pas vérifiées depuis 3 semaines. Un article qui annonce un report pose la même question. Toujours chercher ET ouvrir les pages, donner 2 sites
+différents : sans eux, le programme refuse le changement et la carte ne bouge pas. Dans le doute, `inconnu`. Un décalage de fuseau horaire ou
+d'heure n'est jamais un report.
+
 Rien n'est écrit pendant ces tours : `resultats/ecritures.json` liste ce qui serait écrit, `resultats/ajouts.json` montre les
 fiches et cartes finales (image, vidéo, traduction comprises), `resultats/rapport.txt` donne le journal.
 

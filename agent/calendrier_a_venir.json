@@ -532,24 +532,20 @@
       "type": "salon",
       "family": "ai_software",
       "feed": "tech",
-      "event_date": "2027-06-01",
-      "precision": "mois",
+      "event_date": "2027-06-16",
+      "precision": "jour",
       "importance": 2,
       "source_url": "https://vivatech.com/",
       "source_name": "VivaTech",
       "lieu": "Paris Expo Porte de Versailles, à Paris",
       "pratique": [
         {
-          "k": "duree",
-          "t": "Durée",
-          "v": "4 jours (dates exactes pas encore annoncées)"
-        },
-        {
           "k": "info",
           "t": "Pour le public",
           "v": "Le dernier jour est en général ouvert au grand public"
         }
-      ]
+      ],
+      "event_end": "2027-06-19"
     },
     {
       "title": "Ciel : la grande éclipse totale de Soleil du siècle",
@@ -676,7 +672,7 @@
       "type": "prix",
       "family": "physics",
       "feed": "science",
-      "event_date": "2027-10-01",
+      "event_date": "2027-10-31",
       "precision": "mois",
       "importance": 3,
       "source_url": "https://www.nobelprize.org/prizes/about/prize-announcement-dates/",
