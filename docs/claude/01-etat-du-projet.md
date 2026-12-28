@@ -50,7 +50,7 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
 - 28/12 (1h), **lancement Product Hunt** préparé pour le **mercredi 6 janvier 2027 à 9 h 01** (jour choisi par Maxime) : site en anglais
   (`site/en/`, même code, bouton FR / EN, choix automatique selon la langue du navigateur), 6 images et textes en anglais
   (`store/producthunt/janvier-2027/`), vidéo refaite dans la nuit (36 s à 60 images/s, ouverture SpaceX en 3D, `video3d/projets/product-hunt/`). Accord de Maxime à 0h52 : **site anglais en ligne et date
-  réservée** (déplaçable). Reste à lui : la vidéo sur YouTube. Condition : la 1.0.101 en production sur Google Play avant le 6 janvier (examen de Google : jusqu'à 7 jours, parfois plus).
+  réservée** (déplaçable). Vidéo ajoutée. Maxime dit le 28/12 que la dernière version est en production (à vérifier le 4 janvier). Reste à lui : coller les nouveaux textes de `store/fiche-google-play.md` dans la Play Console.
 - 27/12 (18h), **pubs corrigées dans l'appli** (« oui, corrige » de Maxime) : aucune pub sur les téléphones-robots de Google, une annonce demandée
   seulement quand sa place approche (avant : 8 à chaque ouverture), place des bandeaux toujours gardée pour qu'une annonce en retard s'affiche.
   Compte AdMob vérifié avec lui : appli « Prêt », app-ads.txt validé, aucun problème de règles. **Compilé en 1.0.101, en test

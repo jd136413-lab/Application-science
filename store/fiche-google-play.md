@@ -25,10 +25,10 @@ NovaSTEM
 **Description courte** (80 caractères max)
 
 ```
-Sciences et tech : les vraies avancées du jour, expliquées en une minute.
+Sciences et tech : les vraies avancées du jour en 30 secondes, jeux et cartes.
 ```
 
-**Description complète** (4 000 caractères max) — **mise à jour du 10/11/2026 (publication)**
+**Description complète** (4 000 caractères max) — **mise à jour du 28/12/2026 (jeux, cartes, 180 sources)**
 
 ```
 Chaque jour, des chercheurs et des ingénieurs font des découvertes, parfois immenses. Elles sont éparpillées dans des centaines de revues, de laboratoires et de sites spécialisés. NovaSTEM les rassemble pour vous, les explique simplement et vous dit lesquelles comptent vraiment.
@@ -36,7 +36,7 @@ Chaque jour, des chercheurs et des ingénieurs font des découvertes, parfois im
 Deux fils : sciences et technologies
 • Sciences : espace, santé, climat, physique, vivant, Terre et histoire…
 • Technologies : smartphones, puces, intelligence artificielle, transports, énergie, jeux vidéo…
-Plus de 150 sources du monde entier sont lues chaque jour. Les nouvelles avancées arrivent le matin et le soir.
+Plus de 180 sources du monde entier sont lues chaque jour. Les nouvelles avancées arrivent le matin et le soir.
 
 À venir : ne ratez plus les grands rendez-vous
 Un calendrier des événements scientifiques et technologiques des prochains jours et des prochaines semaines : lancements de fusées et de missions spatiales, sorties de nouveaux produits, grands sommets et conférences…
@@ -49,11 +49,17 @@ Un calendrier des événements scientifiques et technologiques des prochains jou
 Une note pour aller à l'essentiel
 Chaque avancée reçoit de 1 à 5 étoiles selon sa nouveauté, son impact et la solidité des preuves : Intéressant, Notable, Important, Majeur, Rupture. Triez par importance pour voir d'abord ce qui compte.
 
-Comprendre en une minute
+Comprendre en 30 secondes
 • Un titre clair et un résumé en trois temps : ce qu'on savait avant, la découverte, et ce que ça change
 • Le type d'étude (chez l'humain, chez l'animal, simulation, prototype…) pour savoir ce que vaut le résultat
 • Les mots difficiles expliqués, à réviser dans l'onglet Vocabulaire
 • Les sources, avec un lien vers l'article d'origine, et une vidéo sur le sujet quand il en existe une
+
+Jouer et collectionner
+• Deux petits jeux par jour : estimez un chiffre surprenant, puis retrouvez ce qui s'est passé ce jour-là en science
+• Des pochettes de cartes gratuites, à ouvrir tout au long de la journée
+• Un million de cartes, toutes réelles : animaux, molécules, étoiles, scientifiques et les 118 éléments
+• Vous ne voulez que l'actualité ? Les jeux et les cartes restent dans leur onglet
 
 Simple à suivre
 • À la une, Nouveau pour vous et Le top de la semaine dès l'accueil
@@ -76,7 +82,7 @@ Les avancées sont sélectionnées, résumées et notées automatiquement par un
 
 ---
 
-## English (à ajouter seulement à la publication)
+## English
 
 **App name** (30 max)
 
@@ -87,10 +93,10 @@ NovaSTEM
 **Short description** (80 max)
 
 ```
-Science & tech: today’s real breakthroughs, explained in a minute.
+Real science & tech news in 30 seconds, rated 1 to 5 stars. Plus games & cards.
 ```
 
-**Full description** (4,000 max) — **updated 10/11/2026 (launch)**
+**Full description** (4,000 max) — **updated 28/12/2026 (games, cards, 180 sources)**
 
 ```
 Every day, researchers and engineers make discoveries, some of them huge. They are scattered across hundreds of journals, labs and specialist sites. NovaSTEM gathers them for you, explains them simply and tells you which ones really matter.
@@ -98,7 +104,7 @@ Every day, researchers and engineers make discoveries, some of them huge. They a
 Two feeds: science and tech
 • Science: space, health, climate, physics, life, Earth and history…
 • Tech: smartphones, chips, artificial intelligence, transport, energy, video games…
-More than 150 sources from around the world are read every day. New breakthroughs arrive in the morning and in the evening.
+More than 180 sources from around the world are read every day. New breakthroughs arrive in the morning and in the evening.
 
 Coming up: never miss a big moment again
 A calendar of the science and tech events of the coming days and weeks: rocket launches and space missions, new product releases, major summits and conferences…
@@ -111,11 +117,17 @@ A calendar of the science and tech events of the coming days and weeks: rocket l
 A rating to get to the point
 Each breakthrough gets 1 to 5 stars based on how new it is, its impact and the strength of the evidence: Interesting, Notable, Important, Major, Breakthrough. Sort by importance to see what matters first.
 
-Understand it in a minute
+Understand it in 30 seconds
 • A clear title and a three-part summary: what we knew before, the discovery, and what it changes
 • The type of study (in humans, in animals, simulation, prototype…) so you know what the result is worth
 • Tricky words explained, to review in the Words tab
 • The sources, with a link to the original article, and a video on the topic when one exists
+
+Play and collect
+• Two quick games a day: guess a surprising number, then find what happened on this day in science
+• Free card packs to open throughout the day
+• A million cards, all real: animals, molecules, stars, scientists and the 118 elements
+• Only here for the news? Games and cards stay in their own tab
 
 Easy to follow
 • Top story, New for you and Top of the week right on the home screen
