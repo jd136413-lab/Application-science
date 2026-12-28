@@ -47,6 +47,9 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
   cron-job.org, Metricool (marque NovaSTEM, id 8527929 : TikTok, Instagram, Facebook, YouTube).
 
 ## Dernières nouvelles
+- 28/12 (18h04), **photos des cartes : cinquième mise en ligne** : 606 120 cartes avec image, 56 710 savants avec portrait. Toutes les photos sont
+  ouvertes, sauf 24 515 plantes et animaux dont le site GBIF répond très mal (erreurs 504) ; espèce certifiée, mais image pas vue.
+  **Décision en attente** (carte du 28/12, 18h03) : les cacher (conseillé), les laisser, ou relancer le robot chaque nuit.
 - 28/12 (1h), **lancement Product Hunt** préparé pour le **mercredi 6 janvier 2027 à 9 h 01** (jour choisi par Maxime) : site en anglais
   (`site/en/`, même code, bouton FR / EN, choix automatique selon la langue du navigateur), 6 images et textes en anglais
   (`store/producthunt/janvier-2027/`), vidéo refaite dans la nuit (36 s à 60 images/s, ouverture SpaceX en 3D, `video3d/projets/product-hunt/`). Accord de Maxime à 0h52 : **site anglais en ligne et date
@@ -57,9 +60,6 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
   interne Google Play** (18h28) ; à passer en production par Maxime.
 - 27/12 (17h45), **plus de « vidéo de la semaine »** (décision de Maxime) : la chaîne n'en fabrique plus le samedi, `video.yml` est désactivé et
   l'agent en pause ne peut plus la lancer. Celle du 26/12 (Starship) n'est pas publiée. Les vidéos courtes déjà programmées ne changent pas.
-- 27/12 (17h33), **photos des cartes : quatrième mise en ligne** : toutes les photos Wikimedia et iNaturalist ont été ouvertes ; 606 577 cartes avec
-  image, 56 710 savants avec portrait, 51 cartes légendaires descendues à « Rare » (depuis le 26/12). Il reste environ 28 000 photos de plantes et
-  d'animaux du serveur GBIF, très lent (passage 52138044305), puis une petite mise en ligne finale.
 - 26/12 (13h50), **compilé : 20 langues + corrections de la 1.0.99 + 30 secondes + heure protégée** réunis sur `main`. Plus rien n'attend
   « compile ». Liste des corrections : https://claude.ai/artifact/6nJouqFK1C41AZkJsHQTdm. Les fiches anciennes continuent d'être
   traduites par le robot (`langues.yml`), sans nouvelle compilation à faire.
