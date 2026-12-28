@@ -3,6 +3,7 @@
 import 'package:flutter/material.dart';
 
 import 'a_venir.dart';
+import 'favoris.dart';
 import 'langues.dart';
 import 'navigation.dart';
 import 'onglets.dart';
@@ -41,7 +42,7 @@ class _EcranEvenementsState extends State<EcranEvenements> {
 
   @override
   Widget build(BuildContext context) => Column(children: [
-        const EnTeteNova(),
+        const EnTeteNova(actions: [BoutonFavoris(evenements: true)]),
         OngletsHaut(
           onglets: const [('avenir', 'À venir', Icons.upcoming_rounded), ('passe', 'Passé', Icons.history_rounded)],
           actif: _moment,

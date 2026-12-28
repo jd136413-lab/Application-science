@@ -501,11 +501,7 @@ class _EnTete extends StatelessWidget {
     // maintenant en bas du fil et dans les Réglages.
     return Column(children: [
       EnTeteNova(miseAJour: miseAJour, actions: [
-        IconButton(
-          tooltip: tr(texteOngletFavoris),
-          icon: Icon(Icons.bookmark_border_rounded, color: p.texte),
-          onPressed: () => _pousser(context, const EcranFavoris()),
-        ),
+        const BoutonFavoris(),
         IconButton(
           tooltip: tr('Rechercher'),
           icon: Icon(Icons.search_rounded, color: p.texte),

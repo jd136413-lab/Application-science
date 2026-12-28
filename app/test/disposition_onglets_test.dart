@@ -191,6 +191,73 @@ void main() {
     await _fin(t);
   });
 
+  testWidgets('un événement se garde depuis sa page, et se retrouve dans Favoris', (t) async {
+    await _montrer(t);
+    await t.tap(_bas('Événements'));
+    await _attendre(t);
+    final e = t.widget<LigneEvenement>(find.byType(LigneEvenement).first).e;
+    await t.tap(find.byType(LigneEvenement).first);
+    await _attendre(t);
+    await t.tap(find.byTooltip('Ajouter aux favoris'));
+    await _attendre(t);
+    expect(etat.estEvenementFavori(e.id), isTrue);
+    await _image(t, 'fr_7_page');
+    await t.tap(find.byTooltip('Retour'));
+    await _attendre(t);
+    // Un événement passé, par un appui long sur sa carte.
+    await t.tap(_haut('Passé'));
+    await _attendre(t);
+    final f = t.widget<CartePassee>(find.byType(CartePassee).first).e;
+    await t.longPress(find.byType(CartePassee).first);
+    await _attendre(t);
+    expect(etat.estEvenementFavori(f.id), isTrue);
+    await t.pump(const Duration(seconds: 6));
+    await t.tap(find.byType(CartePassee).first);
+    await _attendre(t);
+    await _image(t, 'fr_8_page_passee');
+    await t.tap(find.byTooltip('Retour'));
+    await _attendre(t);
+    await t.tap(find.byTooltip('Favoris'));
+    await _attendre(t);
+    expect(find.text('2 événements gardés sur ce téléphone'), findsOneWidget);
+    expect(find.descendant(of: find.byType(EcranFavoris), matching: find.byType(LigneEvenement)), findsOneWidget);
+    expect(find.descendant(of: find.byType(EcranFavoris), matching: find.byType(CartePassee)), findsOneWidget);
+    await _image(t, 'fr_9_favoris');
+    await t.tap(find.byType(BackButton));
+    await _attendre(t);
+    etat.basculerEvenementFavori(e.id, e.brut);
+    etat.basculerEvenementFavori(f.id, f.brut);
+    expect(etat.evenementsFavoris, isEmpty);
+    await _fin(t);
+  });
+
+  test('un événement gardé suit sa nouvelle date, puis passe dans « Passé »', () {
+    String jour(int n) => aujourdhuiParis().add(Duration(days: n)).toIso8601String().substring(0, 10);
+    final ligne = {'id': 'x1', 'title': 'Essai', 'type': 'lancement', 'family': 'space', 'feed': 'science', 'event_date': jour(3), 'statut': 'prevu'};
+    etat.basculerEvenementFavori('x1', ligne);
+    expect(evenementsGardes().aVenir.single.jours, 3);
+    etat.mettreAJourEvenementsFavoris([{...ligne, 'event_date': jour(8)}, {...ligne, 'id': 'autre'}]);
+    expect(evenementsGardes().aVenir.single.jours, 8);
+    etat.mettreAJourEvenementsFavoris([{...ligne, 'event_date': jour(-2)}]);
+    expect(evenementsGardes().aVenir, isEmpty);
+    expect(evenementsGardes().passes.single.id, 'x1');
+    etat.basculerEvenementFavori('x1', ligne);
+    expect(etat.evenementsFavoris, isEmpty);
+  });
+
+  testWidgets('les événements gardés sont relus à l’ouverture suivante', (t) async {
+    final e = evenementsPasses.liste!.first;
+    final avant = EtatApp();
+    await avant.charger();
+    avant.basculerEvenementFavori(e.id, e.brut);
+    final apres = EtatApp();
+    await apres.charger();
+    final relu = Evenement.depuisJson(apres.evenementsFavoris.single);
+    expect((relu.id, relu.bilan?.titre), (e.id, e.bilan?.titre));
+    avant.basculerEvenementFavori(e.id, e.brut);
+    await t.pump(const Duration(seconds: 5));
+  });
+
   testWidgets('« Tout voir » de la rubrique À venir mène aux Événements, avec le même filtre', (t) async {
     await _montrer(t);
     filDemande = 'tech';
@@ -222,6 +289,20 @@ void main() {
         await t.tap(_bas(tr(texteOngletEvenements)));
         await _attendre(t);
         if (['de', 'ar', 'fr', 'nl'].contains(langue)) await _image(t, '${nom}_e');
+        final gardes = [evenementsAVenir.prochains().first, evenementsPasses.visibles().first];
+        for (final e in gardes) {
+          etat.basculerEvenementFavori(e.id, e.brut);
+        }
+        await t.tap(find.byTooltip(tr(texteOngletFavoris)));
+        await _attendre(t);
+        expect(find.byType(EcranFavoris), findsOneWidget);
+        if (['de', 'ar', 'fr', 'nl'].contains(langue)) await _image(t, '${nom}_f');
+        for (final e in gardes) {
+          etat.basculerEvenementFavori(e.id, e.brut);
+        }
+        await _attendre(t); // l'écran vide tient aussi
+        await t.tap(find.byType(BackButton));
+        await _attendre(t);
       }
       await _fin(t);
     });

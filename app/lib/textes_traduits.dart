@@ -1114,6 +1114,9 @@ const Map<String, Map<String, String>> textesTraduits = {
     'Rien de passé pour l’instant': 'Nothing here yet',
     'Chaque rendez-vous d’« À venir » arrive ici une fois passé, avec ce qui s’est vraiment produit.': 'Every event from “Coming up” lands here once it’s over, with what really happened.',
     'Et maintenant ?': 'What’s next?',
+    '1 événement gardé sur ce téléphone': '1 event saved on this phone',
+    '{n} événements gardés sur ce téléphone': '{n} events saved on this phone',
+    'Touche le marque-page sur un événement pour le retrouver ici, même sans réseau.': 'Tap the bookmark on an event to find it here, even offline.',
   },
   'es': {
     'Sciences': 'Ciencia',
@@ -2227,6 +2230,9 @@ const Map<String, Map<String, String>> textesTraduits = {
     'Rien de passé pour l’instant': 'Nada por ahora',
     'Chaque rendez-vous d’« À venir » arrive ici une fois passé, avec ce qui s’est vraiment produit.': 'Cada cita de «Próximamente» llega aquí cuando ya ha pasado, con lo que ocurrió de verdad.',
     'Et maintenant ?': '¿Y ahora qué?',
+    '1 événement gardé sur ce téléphone': '1 evento guardado en este teléfono',
+    '{n} événements gardés sur ce téléphone': '{n} eventos guardados en este teléfono',
+    'Touche le marque-page sur un événement pour le retrouver ici, même sans réseau.': 'Toca el marcador de un evento para encontrarlo aquí, incluso sin conexión.',
   },
   'pt': {
     'Sciences': 'Ciência',
@@ -3340,6 +3346,9 @@ const Map<String, Map<String, String>> textesTraduits = {
     'Rien de passé pour l’instant': 'Nada por enquanto',
     'Chaque rendez-vous d’« À venir » arrive ici une fois passé, avec ce qui s’est vraiment produit.': 'Cada evento de “Em breve” chega aqui depois de passar, com o que realmente aconteceu.',
     'Et maintenant ?': 'E agora?',
+    '1 événement gardé sur ce téléphone': '1 evento salvo neste celular',
+    '{n} événements gardés sur ce téléphone': '{n} eventos salvos neste celular',
+    'Touche le marque-page sur un événement pour le retrouver ici, même sans réseau.': 'Toque no marcador de um evento para encontrá-lo aqui, mesmo sem internet.',
   },
   'de': {
     'Sciences': 'Wissenschaft',
@@ -4453,6 +4462,9 @@ const Map<String, Map<String, String>> textesTraduits = {
     'Rien de passé pour l’instant': 'Noch nichts vorbei',
     'Chaque rendez-vous d’« À venir » arrive ici une fois passé, avec ce qui s’est vraiment produit.': 'Jeder Termin aus „Demnächst“ landet hier, sobald er vorbei ist, mit dem, was wirklich passiert ist.',
     'Et maintenant ?': 'Wie geht es weiter?',
+    '1 événement gardé sur ce téléphone': '1 Ereignis auf diesem Telefon gespeichert',
+    '{n} événements gardés sur ce téléphone': '{n} Ereignisse auf diesem Telefon gespeichert',
+    'Touche le marque-page sur un événement pour le retrouver ici, même sans réseau.': 'Tippe bei einem Ereignis auf das Lesezeichen, um es hier wiederzufinden, auch offline.',
   },
   'it': {
     'Sciences': 'Scienza',
@@ -5566,6 +5578,9 @@ const Map<String, Map<String, String>> textesTraduits = {
     'Rien de passé pour l’instant': 'Ancora niente qui',
     'Chaque rendez-vous d’« À venir » arrive ici une fois passé, avec ce qui s’est vraiment produit.': 'Ogni appuntamento di «In arrivo» finisce qui una volta passato, con quello che è successo davvero.',
     'Et maintenant ?': 'E adesso?',
+    '1 événement gardé sur ce téléphone': '1 evento salvato su questo telefono',
+    '{n} événements gardés sur ce téléphone': '{n} eventi salvati su questo telefono',
+    'Touche le marque-page sur un événement pour le retrouver ici, même sans réseau.': 'Tocca il segnalibro di un evento per ritrovarlo qui, anche senza connessione.',
   },
   'nl': {
     'Sciences': 'Wetenschap',
@@ -6679,6 +6694,9 @@ const Map<String, Map<String, String>> textesTraduits = {
     'Rien de passé pour l’instant': 'Nog niets voorbij',
     'Chaque rendez-vous d’« À venir » arrive ici une fois passé, avec ce qui s’est vraiment produit.': 'Elke afspraak uit ‘Binnenkort’ komt hier zodra die voorbij is, met wat er echt is gebeurd.',
     'Et maintenant ?': 'En nu?',
+    '1 événement gardé sur ce téléphone': '1 evenement bewaard op deze telefoon',
+    '{n} événements gardés sur ce téléphone': '{n} evenementen bewaard op deze telefoon',
+    'Touche le marque-page sur un événement pour le retrouver ici, même sans réseau.': 'Tik op de bladwijzer bij een evenement om het hier terug te vinden, ook offline.',
   },
   'pl': {
     'Sciences': 'Nauka',
@@ -7792,6 +7810,9 @@ const Map<String, Map<String, String>> textesTraduits = {
     'Rien de passé pour l’instant': 'Na razie nic',
     'Chaque rendez-vous d’« À venir » arrive ici une fois passé, avec ce qui s’est vraiment produit.': 'Każde wydarzenie z „Wkrótce” trafia tu, gdy minie, razem z tym, co naprawdę się wydarzyło.',
     'Et maintenant ?': 'Co dalej?',
+    '1 événement gardé sur ce téléphone': 'Zapisano na tym telefonie: 1',
+    '{n} événements gardés sur ce téléphone': 'Zapisano na tym telefonie: {n}',
+    'Touche le marque-page sur un événement pour le retrouver ici, même sans réseau.': 'Dotknij zakładki przy wydarzeniu, aby znaleźć je tutaj, nawet bez internetu.',
   },
   'ru': {
     'Sciences': 'Наука',
@@ -8905,6 +8926,9 @@ const Map<String, Map<String, String>> textesTraduits = {
     'Rien de passé pour l’instant': 'Пока ничего нет',
     'Chaque rendez-vous d’« À venir » arrive ici une fois passé, avec ce qui s’est vraiment produit.': 'Каждое событие из раздела «Скоро» попадает сюда, когда проходит, с рассказом о том, что произошло на самом деле.',
     'Et maintenant ?': 'Что дальше?',
+    '1 événement gardé sur ce téléphone': 'Сохранено на этом телефоне: 1',
+    '{n} événements gardés sur ce téléphone': 'Сохранено на этом телефоне: {n}',
+    'Touche le marque-page sur un événement pour le retrouver ici, même sans réseau.': 'Нажми на закладку у события, чтобы найти его здесь даже без интернета.',
   },
   'uk': {
     'Sciences': 'Наука',
@@ -10018,6 +10042,9 @@ const Map<String, Map<String, String>> textesTraduits = {
     'Rien de passé pour l’instant': 'Поки що нічого немає',
     'Chaque rendez-vous d’« À venir » arrive ici une fois passé, avec ce qui s’est vraiment produit.': 'Кожна подія з розділу «Незабаром» потрапляє сюди, коли минає, з розповіддю про те, що сталося насправді.',
     'Et maintenant ?': 'Що далі?',
+    '1 événement gardé sur ce téléphone': 'Збережено на цьому телефоні: 1',
+    '{n} événements gardés sur ce téléphone': 'Збережено на цьому телефоні: {n}',
+    'Touche le marque-page sur un événement pour le retrouver ici, même sans réseau.': 'Торкнися закладки біля події, щоб знайти її тут навіть без інтернету.',
   },
   'tr': {
     'Sciences': 'Bilim',
@@ -11131,6 +11158,9 @@ const Map<String, Map<String, String>> textesTraduits = {
     'Rien de passé pour l’instant': 'Şimdilik bir şey yok',
     'Chaque rendez-vous d’« À venir » arrive ici une fois passé, avec ce qui s’est vraiment produit.': '“Yakında” bölümündeki her etkinlik, bittiğinde gerçekte ne olduğuyla birlikte buraya gelir.',
     'Et maintenant ?': 'Şimdi ne olacak?',
+    '1 événement gardé sur ce téléphone': 'Bu telefonda kayıtlı: 1',
+    '{n} événements gardés sur ce téléphone': 'Bu telefonda kayıtlı: {n}',
+    'Touche le marque-page sur un événement pour le retrouver ici, même sans réseau.': 'Bir etkinliğin yer imine dokun, internet olmasa bile onu burada bul.',
   },
   'ar': {
     'Sciences': 'العلوم',
@@ -12244,6 +12274,9 @@ const Map<String, Map<String, String>> textesTraduits = {
     'Rien de passé pour l’instant': 'لا شيء هنا بعد',
     'Chaque rendez-vous d’« À venir » arrive ici une fois passé, avec ce qui s’est vraiment produit.': 'كل موعد من «قريبًا» يصل إلى هنا بعد انتهائه، مع ما حدث فعلًا.',
     'Et maintenant ?': 'ماذا بعد؟',
+    '1 événement gardé sur ce téléphone': 'محفوظ على هذا الهاتف: 1',
+    '{n} événements gardés sur ce téléphone': 'محفوظ على هذا الهاتف: {n}',
+    'Touche le marque-page sur un événement pour le retrouver ici, même sans réseau.': 'المس الإشارة المرجعية في أي حدث لتجده هنا، حتى دون اتصال.',
   },
   'hi': {
     'Sciences': 'विज्ञान',
@@ -13357,6 +13390,9 @@ const Map<String, Map<String, String>> textesTraduits = {
     'Rien de passé pour l’instant': 'अभी यहाँ कुछ नहीं है',
     'Chaque rendez-vous d’« À venir » arrive ici une fois passé, avec ce qui s’est vraiment produit.': '“आगामी” की हर घटना हो जाने के बाद यहाँ आती है, और बताती है कि असल में क्या हुआ।',
     'Et maintenant ?': 'अब आगे क्या?',
+    '1 événement gardé sur ce téléphone': 'इस फ़ोन पर सहेजी गई घटनाएँ: 1',
+    '{n} événements gardés sur ce téléphone': 'इस फ़ोन पर सहेजी गई घटनाएँ: {n}',
+    'Touche le marque-page sur un événement pour le retrouver ici, même sans réseau.': 'किसी घटना के बुकमार्क पर टैप करें और उसे यहाँ पाएँ, बिना इंटरनेट के भी।',
   },
   'bn': {
     'Sciences': 'বিজ্ঞান',
@@ -14470,6 +14506,9 @@ const Map<String, Map<String, String>> textesTraduits = {
     'Rien de passé pour l’instant': 'এখনও এখানে কিছু নেই',
     'Chaque rendez-vous d’« À venir » arrive ici une fois passé, avec ce qui s’est vraiment produit.': '“আসন্ন”-এর প্রতিটি ঘটনা শেষ হলে এখানে আসে, আসলে কী ঘটেছে তা সহ।',
     'Et maintenant ?': 'এরপর কী?',
+    '1 événement gardé sur ce téléphone': 'এই ফোনে সংরক্ষিত: ১',
+    '{n} événements gardés sur ce téléphone': 'এই ফোনে সংরক্ষিত: {n}',
+    'Touche le marque-page sur un événement pour le retrouver ici, même sans réseau.': 'কোনো ঘটনার বুকমার্কে ট্যাপ করলে তা এখানে পাবে, ইন্টারনেট ছাড়াও।',
   },
   'ur': {
     'Sciences': 'سائنس',
@@ -15583,6 +15622,9 @@ const Map<String, Map<String, String>> textesTraduits = {
     'Rien de passé pour l’instant': 'ابھی یہاں کچھ نہیں',
     'Chaque rendez-vous d’« À venir » arrive ici une fois passé, avec ce qui s’est vraiment produit.': '”آنے والا“ کا ہر واقعہ ہو جانے کے بعد یہاں آتا ہے، اس کے ساتھ کہ اصل میں کیا ہوا۔',
     'Et maintenant ?': 'اب آگے کیا؟',
+    '1 événement gardé sur ce téléphone': 'اس فون پر محفوظ: 1',
+    '{n} événements gardés sur ce téléphone': 'اس فون پر محفوظ: {n}',
+    'Touche le marque-page sur un événement pour le retrouver ici, même sans réseau.': 'کسی واقعے کے بُک مارک پر ٹیپ کریں تاکہ وہ یہاں ملے، انٹرنیٹ کے بغیر بھی۔',
   },
   'zh': {
     'Sciences': '科学',
@@ -16696,6 +16738,9 @@ const Map<String, Map<String, String>> textesTraduits = {
     'Rien de passé pour l’instant': '暂无内容',
     'Chaque rendez-vous d’« À venir » arrive ici une fois passé, avec ce qui s’est vraiment produit.': '“即将到来”中的每个事件结束后都会来到这里，并说明实际发生了什么。',
     'Et maintenant ?': '接下来呢？',
+    '1 événement gardé sur ce téléphone': '本机已收藏 1 条',
+    '{n} événements gardés sur ce téléphone': '本机已收藏 {n} 条',
+    'Touche le marque-page sur un événement pour le retrouver ici, même sans réseau.': '点按大事上的书签，即可在这里找到它，离线也能看。',
   },
   'ja': {
     'Sciences': '科学',
@@ -17809,6 +17854,9 @@ const Map<String, Map<String, String>> textesTraduits = {
     'Rien de passé pour l’instant': 'まだ何もありません',
     'Chaque rendez-vous d’« À venir » arrive ici une fois passé, avec ce qui s’est vraiment produit.': '「近日予定」の出来事は、終わるとここに移り、実際に何が起きたかを伝えます。',
     'Et maintenant ?': 'これからどうなる？',
+    '1 événement gardé sur ce téléphone': 'この端末に保存済み：1 件',
+    '{n} événements gardés sur ce téléphone': 'この端末に保存済み：{n} 件',
+    'Touche le marque-page sur un événement pour le retrouver ici, même sans réseau.': 'イベントのしおりをタップすると、オフラインでもここで見られます。',
   },
   'ko': {
     'Sciences': '과학',
@@ -18922,6 +18970,9 @@ const Map<String, Map<String, String>> textesTraduits = {
     'Rien de passé pour l’instant': '아직 아무것도 없어요',
     'Chaque rendez-vous d’« À venir » arrive ici une fois passé, avec ce qui s’est vraiment produit.': '‘예정’의 모든 일정은 끝나면 실제로 무슨 일이 있었는지와 함께 여기로 와요.',
     'Et maintenant ?': '이제 어떻게 될까요?',
+    '1 événement gardé sur ce téléphone': '이 휴대폰에 저장됨: 1개',
+    '{n} événements gardés sur ce téléphone': '이 휴대폰에 저장됨: {n}개',
+    'Touche le marque-page sur un événement pour le retrouver ici, même sans réseau.': '이벤트의 책갈피를 누르면 인터넷 없이도 여기서 다시 볼 수 있어요.',
   },
   'id': {
     'Sciences': 'Sains',
@@ -20035,6 +20086,9 @@ const Map<String, Map<String, String>> textesTraduits = {
     'Rien de passé pour l’instant': 'Belum ada apa-apa',
     'Chaque rendez-vous d’« À venir » arrive ici une fois passé, avec ce qui s’est vraiment produit.': 'Setiap acara di “Segera” masuk ke sini setelah berlalu, lengkap dengan apa yang sebenarnya terjadi.',
     'Et maintenant ?': 'Lalu, apa selanjutnya?',
+    '1 événement gardé sur ce téléphone': '1 peristiwa tersimpan di ponsel ini',
+    '{n} événements gardés sur ce téléphone': '{n} peristiwa tersimpan di ponsel ini',
+    'Touche le marque-page sur un événement pour le retrouver ici, même sans réseau.': 'Ketuk penanda pada suatu peristiwa untuk menemukannya di sini, bahkan tanpa internet.',
   },
   'vi': {
     'Sciences': 'Khoa học',
@@ -21148,5 +21202,8 @@ const Map<String, Map<String, String>> textesTraduits = {
     'Rien de passé pour l’instant': 'Chưa có gì ở đây',
     'Chaque rendez-vous d’« À venir » arrive ici une fois passé, avec ce qui s’est vraiment produit.': 'Mỗi sự kiện trong “Sắp tới” sẽ chuyển đến đây khi đã qua, kèm điều thực sự đã xảy ra.',
     'Et maintenant ?': 'Tiếp theo là gì?',
+    '1 événement gardé sur ce téléphone': 'Đã lưu trên điện thoại này: 1',
+    '{n} événements gardés sur ce téléphone': 'Đã lưu trên điện thoại này: {n}',
+    'Touche le marque-page sur un événement pour le retrouver ici, même sans réseau.': 'Chạm vào dấu trang của một sự kiện để xem lại tại đây, kể cả khi không có mạng.',
   },
 };
