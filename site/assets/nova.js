@@ -23,7 +23,24 @@ window.NOVA = window.NOVA || {};
   const LOC = N.LOC = EN ? "en-GB" : "fr-FR";
   const RACINE = dansEn ? "../" : "";                                   // pages communes aux deux langues
   N.page = (u) => (EN && !dansEn ? "en/" : "") + u;                     // page du site dans la langue en cours
-  N.appli = (s) => `${RACINE}app.html?s=${s}${EN ? "&l=en" : ""}`;
+  // Visiteur venu de Product Hunt (?ref=producthunt, ajouté par leur site) : l'origine est gardée le temps de la visite,
+  // pour l'accueillir avec le bouton Google Play et compter ses installations dans la Play Console.
+  N.ORIGINE = (() => {
+    const vu = /producthunt/i.test(Q.get("ref") || Q.get("s") || Q.get("utm_source") || "") || /^https:\/\/([a-z]+\.)?producthunt\.com\//i.test(document.referrer);
+    try { if (vu) sessionStorage.setItem("nova_origine", "producthunt"); return sessionStorage.getItem("nova_origine") || ""; } catch (e) { return vu ? "producthunt" : ""; }
+  })();
+  const UA = navigator.userAgent || "";
+  N.ANDROID = /Android/i.test(UA);
+  N.IOS = /iPhone|iPad|iPod/i.test(UA) || (/Macintosh/i.test(UA) && navigator.maxTouchPoints > 1);
+  N.appli = (s) => `${RACINE}app.html?s=${N.ORIGINE || s}${EN ? "&l=en" : ""}`;
+  // Lien Google Play avec l'origine (lue par la Play Console, aucune donnée personnelle). Sur Android, ouvre directement l'appli Google Play.
+  N.lienPlay = (reseau, video, web) => {
+    const type = ["site", "fiche", "domaine", "agenda"].includes(reseau) ? "site" : reseau === "producthunt" ? "lancement" : "video";
+    const ref = encodeURIComponent("utm_source=" + reseau + "&utm_medium=" + type + (video ? "&utm_campaign=" + video : ""));
+    const adresse = "https://play.google.com/store/apps/details?id=fr.novum.novum&referrer=" + ref;
+    return !N.ANDROID || web ? adresse : "intent://details?id=fr.novum.novum&referrer=" + ref +
+      "#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=" + encodeURIComponent(adresse) + ";end";
+  };
   N.contact = RACINE + "contact.html";
   N.s = (n, fr, en) => (n > 1 ? (EN ? en || "s" : fr || "s") : "");     // pluriel
   if (EN) for (const [k, nom] of Object.entries({
@@ -279,7 +296,7 @@ window.NOVA = window.NOVA || {};
         <div class="droite"><form class="recherche-mini" action="${N.page("recherche.html")}" role="search">${N.ico("search", 18)}<label class="cache" for="q-entete">${L("Rechercher", "Search")}</label><input id="q-entete" name="q" placeholder="${L("Rechercher une découverte", "Search discoveries")}"></form>
         <a class="btn-rond loupe" href="${N.page("recherche.html")}" aria-label="${L("Rechercher", "Search")}">${N.ico("search", 20)}</a>
         <a class="btn-rond fav-entete" href="${N.page("favoris.html")}" aria-label="${L("Mes favoris", "Saved")}" title="${L("Mes favoris", "Saved")}"${actif === "favoris" ? ' aria-current="page"' : ""}>${N.ico("bookmark", 19)}</a>${LANGUE}
-        <a class="btn plein btn-appli" href="${N.appli("site")}">${N.ico("phone", 17)}${L("L’appli gratuite", "Free app")}</a>
+        <a class="btn plein btn-appli${N.ANDROID && !pageAppli ? " android" : ""}" href="${N.ANDROID ? N.lienPlay(N.ORIGINE || "site") : N.appli("site")}">${N.ico("phone", 17)}${L("L’appli gratuite", "Free app")}</a>
         <button type="button" class="btn-rond plein menu" aria-label="${L("Ouvrir le menu", "Open menu")}" aria-expanded="false" aria-controls="menu-mobile">${N.ico("menu", 20)}</button></div></div>
         <div class="menu-mobile" id="menu-mobile" role="dialog" aria-label="Menu"><div class="haut">${LOGO}<button type="button" class="btn-rond fermer" style="display:inline-flex;background:#2A2A35;color:#F2F1F6" aria-label="${L("Fermer le menu", "Close menu")}">${N.ico("close", 20)}</button></div>
         <form class="champ" action="${N.page("recherche.html")}" role="search">${N.ico("search", 19)}<label class="cache" for="q-menu">${L("Rechercher", "Search")}</label><input id="q-menu" name="q" placeholder="${L("Rechercher une découverte", "Search discoveries")}"></form>
