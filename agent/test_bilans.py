@@ -119,4 +119,11 @@ b = bl.controler(reponse(vega), {}, auj)[0]
 assert cc.nettoyer([b], "x")[0] == [b]
 blocs = [json.loads(json.dumps(b))]
 assert cc._remplacer_blocs(blocs, "Décollage", "Départ") == 1 and blocs[0]["morceaux"][0]["items"][0]["t"] == "Départ"
+
+# les nombres précédés d'un mot à majuscule sont bien vérifiés ; les noms collés (UX2, Shenzhou-23) ne sont pas des nombres
+assert bl.nombres("Les 22 pays") == ["22"] and bl.nombres("Les 43,2 milliards") == ["43.2"] and bl.nombres("UX2, Shenzhou-23") == []
+assert bl.nombres("0,815 et 3,228 kilometers, 216 800 yuans, 92,934") == ["0.815", "3228", "216800", "92934"]
+faux = json.loads(json.dumps(reponse(vega)))
+faux["morceaux"] = [{"forme": "texte", "d": "Les 4321 satellites volent."}]
+assert not bl.controler(faux, {}, auj)[0].get("morceaux")
 print("Onglet « Passé » : tout est bon.")

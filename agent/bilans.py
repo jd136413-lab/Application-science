@@ -13,6 +13,7 @@ Seulement avec la chaîne (recherche web sans coût), comme la vérification des
 import json
 import os
 import re
+import unicodedata
 from datetime import date, datetime, timedelta, timezone
 
 import requests
@@ -141,9 +142,19 @@ def _nombre(x) -> float | None:
     return float(x) if isinstance(x, (int, float)) and not isinstance(x, bool) else None
 
 
+def nombres(t) -> list[str]:
+    """Comme fiche_blocs.nombres, sans sa règle « Mot 12 = nom de modèle » : elle avalait « Les 22 pays » ou « Les 43,2 milliards »,
+    qui échappaient donc à la vérification. Seuls les noms collés (UX2, Shenzhou-23) sont ignorés."""
+    t = unicodedata.normalize("NFKC", str(t or "").replace("²", "").replace("³", ""))
+    t = re.sub(r"\b[^\W\d_][\w]*-?\d+[^\W\d_]*\b", " ", t)
+    t = re.sub(r"(?<=\d) (?=\d{3}\b)", "", t)
+    t = re.sub(r"(?<![\d.,])(?!0,)(\d{1,3}(?:,\d{3})+)\b", lambda m: m.group(1).replace(",", ""), t)
+    return [n.replace(",", ".") for n in re.findall(r"\d+(?:[.,]\d+)?", t)]
+
+
 def _valeur(v: str) -> float | None:
     """« 2,7 millions » → 2700000 ; None pour une durée (« 6 min 24 s ») ou un texte à plusieurs nombres."""
-    lus = fb.nombres(v)
+    lus = nombres(v)
     if len(lus) != 1:
         return None
     mots = {"mille": 1e3, "millier": 1e3, "million": 1e6, "milliard": 1e9}
@@ -246,7 +257,7 @@ def _morceau(m: dict, al: list[str]) -> dict | None:
         r.update(n=n, min=a, max=z)
     if f in ("barres", "parts", "courbe"):      # ce qui est écrit et ce qui est dessiné doivent dire la même chose
         rapports = [x["n"] / v for x in items if x["n"] and (v := _valeur(x.get("v", "")))]
-        if rapports and (max(rapports) > 1.05 * min(rapports) or (f == "parts" and not 0.95 < rapports[0] < 1.05)):
+        if rapports and (max(rapports) > 1.05 * min(rapports) or (r.get("unite") == "%" and not 0.95 < rapports[0] < 1.05)):
             al.append(f"{nom} : les valeurs écrites (v) et dessinées (n) ne vont pas ensemble")
             return None
     trop = [(k, x[k]) for x in items for k, l in (("t", 70), ("v", 90 if f == "fiche" else 48), ("d", 150)) if len(x.get(k, "")) > l]
@@ -265,11 +276,11 @@ def controler(r: dict, e: dict, aujourd_hui: date) -> tuple[dict | None, list[st
         graves.append("moins de 2 sites différents dans les preuves")
     base = " ".join(f"{p.get('fait', '')} {p.get('citation', '')}" for p in preuves) + f" {r.get('date', '')} {r.get('fin', '')} "
     base += " ".join(str(e.get(k) or "") for k in ("title", "prevu", "lieu", "event_date"))
-    connus = {float(n) for n in fb.nombres(base.replace("-", " "))} | set(range(11))
+    connus = {float(n) for n in nombres(base.replace("-", " "))} | set(range(11))
 
     def inconnus(ts) -> list[str]:
-        # espaces insécables et fines : fb.nombres les lit déjà comme des séparateurs de milliers
-        return sorted({n for t in ts for n in fb.nombres(t) if float(n) not in connus})
+        # espaces insécables et fines : nombres() les lit déjà comme des séparateurs de milliers
+        return sorted({n for t in ts for n in nombres(t) if float(n) not in connus})
 
     titre, resume = propre(r.get("titre")).rstrip("."), propre(r.get("resume"))
     if not titre or not resume:
@@ -299,7 +310,8 @@ def controler(r: dict, e: dict, aujourd_hui: date) -> tuple[dict | None, list[st
         if x is None:
             continue
         # le total calculé d'un partage, ou l'échelle d'une jauge, n'est pas affiché comme un fait
-        sans = inconnus(textes_morceau(x) + ([str(i["n"]) for i in x["items"]] if x["forme"] == "parts" else []))
+        total = {sum(i["n"] for i in x["items"])} if x["forme"] == "parts" else set()     # « le vote des 27 pays »
+        sans = [n for n in inconnus(textes_morceau(x) + ([str(i["n"]) for i in x["items"]] if total else [])) if float(n) not in total]
         if sans:
             al.append(f"{x['forme']} « {x.get('titre', '')} » retiré, nombres sans preuve : {sans}")
             continue

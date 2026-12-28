@@ -28,10 +28,20 @@ les réponses déjà données, ajouter les nouvelles, pousser, relancer le même
 vidéo, pas d'image, pas de carte. **Ne jamais répondre au hasard pour finir plus vite.**
 
 **Dates d'« À venir » (Maxime, 28/12 : « vérifier absolument les dates », plus de « Reporté » à tort).** À chaque passage, jusqu'à 6 cartes
-reviennent avec la question « Tu vérifies la DATE » (`recherche_web`) : d'abord les événements passés sans nouvelles, puis les plus proches, puis
-celles pas vérifiées depuis 3 semaines. Un article qui annonce un report pose la même question. Toujours chercher ET ouvrir les pages, donner 2 sites
+reviennent avec la question « Tu vérifies la DATE » (`recherche_web`) : les plus proches d'abord, puis celles pas vérifiées depuis 3 semaines (les
+événements passés sont maintenant traités par l'onglet « Passé », ci-dessous). Un article qui annonce un report pose la même question. Toujours chercher ET ouvrir les pages, donner 2 sites
 différents : sans eux, le programme refuse le changement et la carte ne bouge pas. Dans le doute, `inconnu`. Un décalage de fuseau horaire ou
 d'heure n'est jamais un report.
+
+**Onglet « Passé » (Maxime, 28/12 : « il faut que ça s'adapte à absolument tous les cas »).** À chaque passage, jusqu'à 4 événements passés
+reviennent avec la question « Tu écris l'onglet « Passé » » puis une relecture (`recherche_web` les deux fois). Chercher ce qui s'est VRAIMENT
+produit, dans des pages parues après l'événement, et OUVRIR ces pages : au moins 3 preuves (phrase copiée et adresse) sur 2 sites. Tout nombre
+affiché doit être dans une preuve, sinon le programme retire le morceau. Il n'y a pas de modèle par type d'événement : choisir, parmi les 17 formes de
+la consigne, celles qui montrent le mieux CET événement (1 à 4 morceaux, une page courte vaut mieux qu'une page remplie). Date fausse ou événement
+repoussé : `change_de_date`. Même événement qu'une autre carte : `meme_que`. Rien de sûr : `inconnu`, le programme redemande deux jours plus tard.
+Chiffres qui diffèrent d'un site à l'autre : ne pas les donner, ou dire de qui ils viennent (vu le 28/12 : COP31, ventes de GTA 6, prix du jeu indépendant).
+Une page déjà publiée se remplace avec `corrections_texte.json` : `{"table": "upcoming_events", "id": "<id complet>", "bilan": {…même format…}, "raison": "…", "fait": false}`,
+ou `"bilan": {"masque": true}` pour cacher un doublon (mêmes contrôles que la chaîne).
 
 Rien n'est écrit pendant ces tours : `resultats/ecritures.json` liste ce qui serait écrit, `resultats/ajouts.json` montre les
 fiches et cartes finales (image, vidéo, traduction comprises), `resultats/rapport.txt` donne le journal.
@@ -137,7 +147,7 @@ fiches et cartes finales (image, vidéo, traduction comprises), `resultats/rappo
 | Contrôles du programme (citations, unités, répétitions, vieux sujets), crédits d'image | `controle` et `publier` |
 | Test du passant sur les titres, vidéo de l'article, vidéos de 36 chaînes officielles, image du communiqué, de la vidéo ou photo libre vérifiée | `publier` + relais |
 | Traduction anglaise des fiches et des cartes, rattrapage des anciennes | Opus + relais |
-| « À venir » : calendrier, lancements (nouvelles dates, « lancé » ou « échec »), cartes, reports, infos pratiques, résumés, doublons, « C'est arrivé » | `publier` + relais |
+| « À venir » : calendrier, lancements (nouvelles dates, « lancé » ou « échec »), cartes, reports, infos pratiques, résumés, doublons, onglet « Passé » | `publier` + relais |
 | Source ajoutée à une fiche déjà publiée, notifications, bilan des sources, copie privée pour le suivi | `publier` |
 | Contrôle du dimanche, propositions des lecteurs (vidéo du samedi arrêtée le 27/12) | modes `semaine`, `lecteurs` |
 
