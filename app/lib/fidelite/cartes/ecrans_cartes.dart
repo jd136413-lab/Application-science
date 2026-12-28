@@ -9,6 +9,7 @@
 
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart' show NumberFormat;
@@ -35,6 +36,7 @@ import 'ecran_musee.dart';
 import 'en_bref.dart';
 import 'etat_cartes.dart';
 import 'infos_cartes.dart';
+import 'mur_cartes.dart';
 import 'ouverture_paquet.dart';
 import 'visuel_carte.dart';
 
@@ -267,13 +269,13 @@ class _CarteCollectionJouerState extends State<CarteCollectionJouer> {
 
   /// Le fond : ses plus belles cartes en rangées penchées (des dos de cartes tant qu'elle en a peu). Refait
   /// seulement quand une carte arrive, pas à chaque minute du compte à rebours.
-  Widget _fond(Collection c) {
-    if (_mur != null && _murPour == c.total) return _mur!;
+  Widget _fond(Collection c, double echelle) {
+    if (!kIsWeb && _mur != null && _murPour == c.total) return _mur!;
     _murPour = c.total;
     const l = 92.0, colonnes = 6, lignes = 4;
     // parmi les 40 plus rares, d'abord celles qui ont une image (ou les éléments, dessinés en grand)
     final rares = [for (final x in c.plusRares(40)) x.carte];
-    bool imagee(CarteCollection k) => k.image != null || k.z != null || k.molecule != null;
+    bool imagee(CarteCollection k) => k.image != null && !photoIllisible(k) || k.z != null || k.molecule != null;
     final belles = [...rares.where(imagee), ...rares.where((k) => !imagee(k))].take(18).toList();
     final cases = belles.length >= 18 ? 18 : math.max(12, belles.length);
     return _mur = ExcludeSemantics(
@@ -283,13 +285,15 @@ class _CarteCollectionJouerState extends State<CarteCollectionJouer> {
           maxHeight: double.infinity,
           child: Transform.rotate(
             angle: -.16,
-            child: Row(mainAxisSize: MainAxisSize.min, children: [
+            child: kIsWeb
+                ? MurCartes(cartes: belles, colonnes: colonnes, lignes: lignes, cases: cases, largeur: l, echelle: echelle, langue: etat.langue)
+                : Row(mainAxisSize: MainAxisSize.min, children: [
               for (var x = 0; x < colonnes; x++)
                 Transform.translate(
                   offset: Offset(0, x.isOdd ? -l * .6 : 0),
                   child: Column(mainAxisSize: MainAxisSize.min, children: [
                     for (var y = 0; y < lignes; y++)
-                      if ((x * 7 + y * 5) % cases case final k when k < belles.length)
+                      if (caseDuMur(x, y, cases) case final k when k < belles.length)
                         VisuelCarte(carte: belles[k], largeur: l, vignette: true)
                       else
                         const DosCarte(largeur: l),
@@ -328,8 +332,10 @@ class _CarteCollectionJouerState extends State<CarteCollectionJouer> {
               if (cartes.charge)
                 // tablette : le mur de cartes est agrandi pour couvrir toute la carte
                 LayoutBuilder(
-                    builder: (context, t) =>
-                        Transform.scale(scale: math.max(1.0, math.max(t.maxWidth / 430, t.maxHeight / 330)), child: _fond(c))),
+                    builder: (context, t) {
+                      final e = math.max(1.0, math.max(t.maxWidth / 430, t.maxHeight / 330));
+                      return Transform.scale(scale: e, child: _fond(c, e * MediaQuery.devicePixelRatioOf(context)));
+                    }),
               const DecoratedBox(
                 decoration: BoxDecoration(
                     gradient: LinearGradient(

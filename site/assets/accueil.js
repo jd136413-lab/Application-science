@@ -12,16 +12,14 @@ const lire = (k) => { try { return localStorage.getItem(k); } catch (e) { return
       if (!sessionStorage.getItem("nova_play_ouvert")) { sessionStorage.setItem("nova_play_ouvert", "1"); location.href = N.lienPlay("producthunt", "", true); }
     } catch (e) {}
   }
-  // Accueil des visiteurs de Product Hunt : l'appli d'abord (bouton Google Play, QR code sur ordinateur)
-  if (N.ORIGINE === "producthunt") {
-    $("contenu").insertAdjacentHTML("afterbegin", `<section class="accueil-ph" aria-label="Product Hunt">
-      <div class="txt"><h2>${L("Bienvenue, Product Hunt 👋", "Welcome, Product Hunt 👋")}</h2><p>${N.IOS
-        ? L("L’appli est sur Android. Sur iPhone, tout se lit ici : touche Partager, puis « Sur l’écran d’accueil ».", "The app is on Android. On iPhone, read everything right here: tap Share, then “Add to Home Screen”.")
-        : L("Installe l’appli gratuite pour les notifications, les jeux du jour et les cartes. Sans compte.", "Get the free Android app for notifications, daily games and collectible cards. No account.")}</p></div>
-      ${N.IOS ? "" : N.badgePlay(true, N.lienPlay("producthunt")) + `<div class="scan">${N.qr(104)}<span>${L("Sur ordinateur ?<br>Scanne avec ton<br>téléphone Android", "On a computer?<br>Scan with your<br>Android phone")}</span></div>`}</section>`);
-    const a = document.querySelector(".accueil-ph .badge-play");
-    if (a && !N.ANDROID) { a.target = "_blank"; a.rel = "noopener"; }
-  }
+  // Bandeau de l'appli, pour tous les visiteurs (28/12/2026) : bouton Google Play, QR code sur ordinateur
+  $("contenu").insertAdjacentHTML("afterbegin", `<section class="accueil-appli" aria-label="${L("L’appli NovaSTEM", "The NovaSTEM app")}">
+    <div class="txt"><h2>${N.IOS ? L("NovaSTEM sur ton iPhone", "NovaSTEM on your iPhone") : L("NovaSTEM dans ta poche, gratuitement", "Get NovaSTEM free on your phone")}</h2><p>${N.IOS
+      ? L("L’appli est sur Android. Sur iPhone, tout se lit ici : touche Partager, puis « Sur l’écran d’accueil ».", "The app is on Android. On iPhone, read everything right here: tap Share, then “Add to Home Screen”.")
+      : L("L’appli Android, avec les notifications, les jeux du jour et les cartes à collectionner. Sans compte.", "The Android app, with notifications, daily games and collectible cards. No account.")}</p></div>
+    ${N.IOS ? "" : N.badgePlay(true, N.lienPlay(N.ORIGINE || "site")) + `<div class="scan">${N.qr(104)}<span>${L("Sur ordinateur ?<br>Scanne avec ton<br>téléphone Android", "On a computer?<br>Scan with your<br>Android phone")}</span></div>`}</section>`);
+  const lienAppli = document.querySelector(".accueil-appli .badge-play");
+  if (lienAppli && !N.ANDROID) { lienAppli.target = "_blank"; lienAppli.rel = "noopener"; }
   let fil = N.param("fil") === "tech" ? "tech" : (lire("nova_fil") === "tech" ? "tech" : "science");
 
   $("date-jour").textContent = new Date().toLocaleDateString(N.LOC, { weekday: "long", day: "numeric", month: "long", year: "numeric" }).replace(/^./, (c) => c.toUpperCase());
