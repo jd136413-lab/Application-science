@@ -5,13 +5,20 @@ const lire = (k) => { try { return localStorage.getItem(k); } catch (e) { return
   const L = N.L;
   N.monter("accueil");
   const $ = (id) => document.getElementById(id);
+  // Sur Android, un visiteur de Product Hunt arrive directement sur la fiche Google Play, une seule fois par
+  // visite : « retour » le ramène à Product Hunt, et s'il revient sur le site, il le voit normalement, avec le bandeau.
+  if (N.ORIGINE === "producthunt" && N.ANDROID) {
+    try {
+      if (!sessionStorage.getItem("nova_play_ouvert")) { sessionStorage.setItem("nova_play_ouvert", "1"); location.href = N.lienPlay("producthunt", "", true); }
+    } catch (e) {}
+  }
   // Accueil des visiteurs de Product Hunt : l'appli d'abord (bouton Google Play, QR code sur ordinateur)
   if (N.ORIGINE === "producthunt") {
     $("contenu").insertAdjacentHTML("afterbegin", `<section class="accueil-ph" aria-label="Product Hunt">
       <div class="txt"><h2>${L("Bienvenue, Product Hunt 👋", "Welcome, Product Hunt 👋")}</h2><p>${N.IOS
         ? L("L’appli est sur Android. Sur iPhone, tout se lit ici : touche Partager, puis « Sur l’écran d’accueil ».", "The app is on Android. On iPhone, read everything right here: tap Share, then “Add to Home Screen”.")
         : L("Installe l’appli gratuite pour les notifications, les jeux du jour et les cartes. Sans compte.", "Get the free Android app for notifications, daily games and collectible cards. No account.")}</p></div>
-      ${N.IOS ? "" : N.badgePlay(true, N.lienPlay("producthunt")) + `<div class="scan">${N.qr(92)}<span>${L("Sur ordinateur ?<br>Scanne avec ton<br>téléphone Android", "On a computer?<br>Scan with your<br>Android phone")}</span></div>`}</section>`);
+      ${N.IOS ? "" : N.badgePlay(true, N.lienPlay("producthunt")) + `<div class="scan">${N.qr(104)}<span>${L("Sur ordinateur ?<br>Scanne avec ton<br>téléphone Android", "On a computer?<br>Scan with your<br>Android phone")}</span></div>`}</section>`);
     const a = document.querySelector(".accueil-ph .badge-play");
     if (a && !N.ANDROID) { a.target = "_blank"; a.rel = "noopener"; }
   }
