@@ -10,7 +10,6 @@ import 'dart:convert';
 import 'dart:io' show File;
 import 'dart:math' as math;
 
-import 'package:archive/archive.dart' show GZipDecoder;
 import 'package:flutter/foundation.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:http/http.dart' as http;
@@ -23,6 +22,7 @@ import '../../traducteur.dart';
 import '../elements.dart';
 import '../raretes.dart' show rareteDe;
 import 'collection.dart';
+import 'degonfler.dart';
 import 'infos_cartes.dart' show referencesDe;
 import 'photos_elements.dart';
 
@@ -97,7 +97,7 @@ Future<List<Map<String, Object?>>> _morceau(String album, int rarete, int k) asy
 final Map<String, Future<List<Map<String, Object?>>>> _enRoute = {};
 
 Future<List<Map<String, Object?>>> _lireMorceau(String nom) async {
-  final brut = GZipDecoder().decodeBytes(await _telecharger(nom, version: (await indexCartes()).version));
+  final brut = await degonfler(await _telecharger(nom, version: (await indexCartes()).version));
   final liste = [for (final o in jsonDecode(utf8.decode(brut)) as List) Map<String, Object?>.from(o as Map)];
   if (_morceaux.length > 30) _morceaux.remove(_morceaux.keys.first);
   return _morceaux[nom] = liste;

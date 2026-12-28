@@ -26,7 +26,7 @@ window.NOVA = window.NOVA || {};
   const RACINE = dansEn ? "../" : "";                                   // pages communes aux deux langues
   N.page = (u) => (EN && !dansEn ? "en/" : "") + u;                     // page du site dans la langue en cours
   // Visiteur venu de Product Hunt (?ref=producthunt, ajouté par leur site) : l'origine est gardée le temps de la visite,
-  // pour l'accueillir avec le bouton Google Play et compter ses installations dans la Play Console.
+  // pour compter ses installations dans la Play Console.
   N.ORIGINE = (() => {
     const vu = /producthunt/i.test(Q.get("ref") || Q.get("s") || Q.get("utm_source") || "") || /^https:\/\/([a-z]+\.)?producthunt\.com\//i.test(document.referrer);
     try { if (vu) sessionStorage.setItem("nova_origine", "producthunt"); return sessionStorage.getItem("nova_origine") || ""; } catch (e) { return vu ? "producthunt" : ""; }

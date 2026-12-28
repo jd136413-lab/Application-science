@@ -93,6 +93,8 @@ class EtatCartes extends ChangeNotifier {
       final aVoir = avecImage.where((c) => c.d['mv'] != version).take(parDemarrage).toList();
       var change = false;
       for (final c in aVoir) {
+        // site : un morceau de cartes à la fois, sans bloquer la page (le téléphone, lui, va assez vite)
+        if (kIsWeb) await Future<void>.delayed(const Duration(milliseconds: 400));
         change = await rafraichirCarte(c) || change;
       }
       if (!change) return;
