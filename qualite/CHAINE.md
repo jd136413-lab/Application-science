@@ -33,13 +33,21 @@ reviennent avec la question « Tu vérifies la DATE » (`recherche_web`) : les p
 différents : sans eux, le programme refuse le changement et la carte ne bouge pas. Dans le doute, `inconnu`. Un décalage de fuseau horaire ou
 d'heure n'est jamais un report.
 
-**Onglet « Passé » (Maxime, 28/12 : « il faut que ça s'adapte à absolument tous les cas »).** À chaque passage, jusqu'à 4 événements passés
-reviennent avec la question « Tu écris l'onglet « Passé » » puis une relecture (`recherche_web` les deux fois). Chercher ce qui s'est VRAIMENT
-produit, dans des pages parues après l'événement, et OUVRIR ces pages : au moins 3 preuves (phrase copiée et adresse) sur 2 sites. Tout nombre
-affiché doit être dans une preuve, sinon le programme retire le morceau. Il n'y a pas de modèle par type d'événement : choisir, parmi les 17 formes de
-la consigne, celles qui montrent le mieux CET événement (1 à 4 morceaux, une page courte vaut mieux qu'une page remplie). Date fausse ou événement
-repoussé : `change_de_date`. Même événement qu'une autre carte : `meme_que`. Rien de sûr : `inconnu`, le programme redemande deux jours plus tard.
-Chiffres qui diffèrent d'un site à l'autre : ne pas les donner, ou dire de qui ils viennent (vu le 28/12 : COP31, ventes de GTA 6, prix du jeu indépendant).
+**Onglet « Passé » (Maxime, 28/12 : « à chaque fin d'événement », « toutes les infos », « peu d'abonnement », « grande qualité »).** À la première
+publication qui suit la fin d'un événement (jusqu'à 4 par passage, le plus récent d'abord ; souvent 0 ou 1), la question « Tu écris l'onglet « Passé » »
+arrive. Une seule recherche par événement, puis une relecture courte :
+1. **Un seul sous-agent Sonnet** (outil Agent, `model: "sonnet"`) répond à TOUTES les questions `recherche_web` du passage (« Passé » et dates), pour
+   que les pages web ne remplissent pas la session Opus. Lui donner : le chemin de `relais/questions.json`, celui de `chaine/reponses.json` à compléter,
+   `qualite/exemples_passe.json` (deux pages approuvées, avec leurs preuves : même niveau de détail attendu) et ce paragraphe. Il cherche ce qui s'est VRAIMENT
+   produit dans des pages parues après l'événement, les OUVRE, copie les phrases qui prouvent chaque fait (2 sites au moins), puis choisit parmi les 17 formes
+   celles qui montrent le mieux CET événement : pas de modèle par type, 1 à 4 morceaux. Date fausse ou événement repoussé : `change_de_date`. Même
+   événement qu'une autre carte : `meme_que`. Rien de sûr : `inconnu` (le programme redemande deux jours plus tard).
+2. Il teste avant de rendre : `python3 agent/bilans.py <questions.json> <reponses.json>` (mêmes contrôles que la publication, gratuit) et corrige jusqu'à
+   ✔ partout. Il ne rend à la session principale qu'une ligne par événement, avec ses doutes.
+3. **Relecture par Opus** : la question « Tu es le relecteur » arrive au tour suivant. Juger la page contre ses preuves, SANS refaire la recherche ; ouvrir une page
+   seulement pour un fait important qui paraît douteux. Ne renvoyer que les champs changés (`corrections`), ou `accord` à false si l'essentiel n'est pas prouvé.
+Chiffres qui diffèrent d'un site à l'autre : dire de qui ils viennent, ou ne pas les donner (vu le 28/12 : COP31, ventes de GTA 6, prix du jeu indépendant).
+Noter dans `chaine/journal.md` le nombre de pages « Passé » écrites et ce qu'a consommé le sous-agent (affiché à la fin de l'outil Agent), pour suivre le coût.
 Une page déjà publiée se remplace avec `corrections_texte.json` : `{"table": "upcoming_events", "id": "<id complet>", "bilan": {…même format…}, "raison": "…", "fait": false}`,
 ou `"bilan": {"masque": true}` pour cacher un doublon (mêmes contrôles que la chaîne).
 

@@ -47,6 +47,9 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
   cron-job.org, Metricool (marque NovaSTEM, id 8527929 : TikTok, Instagram, Facebook, YouTube).
 
 ## Dernières nouvelles
+- 28/12 (23h30), demande de Maxime : **à chaque fin d'événement, le résumé s'écrit tout seul dans « Passé »**, complet mais avec peu d'abonnement. Une seule
+  recherche par événement (sous-agent Sonnet, page testée avant d'être rendue), relecture Opus sur les preuves sans refaire la recherche. Coût réel à mesurer
+  sur les premiers passages (journal de la chaîne).
 - 28/12 (nuit), **onglet « Passé » codé** (pages approuvées par Maxime à 22h50, avec la consigne « ça doit s'adapter à absolument tous les cas ») : 4e onglet de
   l'accueil, grandes cartes, puis une page par événement assemblée à partir de 17 formes (déroulé, vote, palmarès, comparaison, carte des lieux…) et de 77 dessins
   (`app/lib/passe/`). Textes écrits par la chaîne, 4 par passage, avec preuves (`agent/bilans.py`) ; les 28 événements déjà passés sont remplis, 5 doublons cachés.
