@@ -8242,5 +8242,3303 @@
   "apres": "Aucune date de signature n'est annoncée. Le président a dix jours, sans compter les dimanches, à partir du moment où il reçoit le texte.",
   "raison": "Vérification de toutes les dates (demande de Maxime, 28/12) : le Congrès a voté le 17 décembre (405 voix contre 7), il ne manque que la décision du président",
   "fait": true
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "335b9aa8-b9f0-4030-aa0d-09155ec8cfeb",
+  "champs": {
+   "event_date": "2027-12-31",
+   "precision": "avant",
+   "event_utc": null,
+   "event_time": null,
+   "statut": "prevu"
+  },
+  "raison": "Onglet « Passé » (demande de Maxime, 28/12) : la fusée n'a pas volé en novembre, premier vol repoussé à 2027 sans mois (Wikipédia, China in Space)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "43d9cbcb-96e7-4781-ae78-928ee471dd62",
+  "champs": {
+   "event_date": "2026-12-19",
+   "previous_date": null,
+   "event_utc": null,
+   "event_time": null,
+   "statut": "prevu",
+   "statut_raison": null
+  },
+  "raison": "Onglet « Passé » (demande de Maxime, 28/12) : le break a été présenté le 19 décembre, pas le 27 novembre (CnEVPost, Interesting Engineering)",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "36da2479-9508-4140-bbc4-6691cfc68918",
+  "bilan": {
+   "masque": true
+  },
+  "raison": "Onglet « Passé » (demande de Maxime, 28/12) : doublon caché, même sommet que la carte COP31 du 9 novembre",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "c8c4eecb-3acd-4e66-a612-0378bba7661f",
+  "bilan": {
+   "masque": true
+  },
+  "raison": "Onglet « Passé » (demande de Maxime, 28/12) : doublon caché, même sommet que la carte COP31 du 9 novembre",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "c88573e6-fccb-4ec3-939e-b42674d3d8e9",
+  "bilan": {
+   "masque": true
+  },
+  "raison": "Onglet « Passé » (demande de Maxime, 28/12) : doublon caché, même vol que la carte Starship du 13 novembre",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "ba30a827-056f-479e-82fa-0e3ee7127337",
+  "bilan": {
+   "masque": true
+  },
+  "raison": "Onglet « Passé » (demande de Maxime, 28/12) : doublon caché, même vol que la carte de l'astronaute pakistanais du 25 novembre",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "8fed7948-fb22-4def-8006-2a0675aa1b0c",
+  "bilan": {
+   "masque": true
+  },
+  "raison": "Onglet « Passé » (demande de Maxime, 28/12) : doublon caché, lancement repoussé à janvier 2027, déjà annoncé par une autre carte",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "3866539f-9d2f-49a3-bdd8-f3fd02f5b1ce",
+  "bilan": {
+   "verdict": "en_partie",
+   "meme_que": -1,
+   "revoir": "",
+   "preuves": [
+    {
+     "fait": "Au moins 32 pays ont rejeté le texte principal",
+     "citation": "rejected by at least 32 countries",
+     "nom": "Carbon Brief",
+     "url": "https://www.carbonbrief.org/cop31-key-outcomes-agreed-at-the-un-climate-talks-in-antalya-"
+    },
+    {
+     "fait": "La fin est arrivée près de 50 heures après l'horaire prévu",
+     "citation": "nearly 50 hours after the summit’s scheduled end",
+     "nom": "Carbon Brief",
+     "url": "https://www.carbonbrief.org/cop31-key-outcomes-agreed-at-the-un-climate-talks-in-antalya-"
+    },
+    {
+     "fait": "C'est la plus longue COP de l'histoire",
+     "citation": "This makes COP31 the longest in history",
+     "nom": "Carbon Brief",
+     "url": "https://www.carbonbrief.org/cop31-key-outcomes-agreed-at-the-un-climate-talks-in-antalya-"
+    },
+    {
+     "fait": "L'Union européenne reproche au texte de ne pas parler des énergies fossiles",
+     "citation": "does not even mention fossil fuels, which is the key driver of climate change",
+     "nom": "Carbon Brief",
+     "url": "https://www.carbonbrief.org/cop31-key-outcomes-agreed-at-the-un-climate-talks-in-antalya-"
+    },
+    {
+     "fait": "Pas d'avancée sur le triplement de l'argent pour l'adaptation",
+     "citation": "There was no progress on “tripling adaptation finance”",
+     "nom": "Carbon Brief",
+     "url": "https://www.carbonbrief.org/cop31-key-outcomes-agreed-at-the-un-climate-talks-in-antalya-"
+    },
+    {
+     "fait": "Le désaccord sur les énergies fossiles a bloqué le pacte d'Antalya",
+     "citation": "disagreements over fossil fuels prevented consensus on the proposed Antalya Pact",
+     "nom": "Hürriyet Daily News",
+     "url": "https://www.hurriyetdailynews.com/cop31-reaches-agreement-on-36-issues-despite-final-pact-deadlock-229779"
+    },
+    {
+     "fait": "COP32 du 8 au 19 novembre 2027 à Addis-Abeba",
+     "citation": "COP32, scheduled for Nov. 8–19, 2027, in Ethiopia's capital, Addis Ababa",
+     "nom": "Hürriyet Daily News",
+     "url": "https://www.hurriyetdailynews.com/cop31-reaches-agreement-on-36-issues-despite-final-pact-deadlock-229779"
+    },
+    {
+     "fait": "La conférence s'est tenue du 9 au 22 novembre 2026 ; 92 934 inscrits sur place",
+     "citation": "In total, 92,934 people were registered for on-site attendance",
+     "nom": "Earth Negotiations Bulletin",
+     "url": "https://enb.iisd.org/antalya-un-climate-change-conference-cop31-summary"
+    }
+   ],
+   "titre": "La COP31 finit sans grand accord sur le climat",
+   "resume": "Les pays ont adopté des règles utiles, mais le texte principal a échoué sur les énergies fossiles.",
+   "etiquette": "Accord partiel",
+   "ton": "moyen",
+   "date": "2026-11-09",
+   "fin": "2026-11-22",
+   "precision": "jour",
+   "lieu": "Antalya, Turquie",
+   "dessin": "globe",
+   "suite": "La COP32 aura lieu du 8 au 19 novembre 2027 à Addis-Abeba, en Éthiopie.",
+   "morceaux": [
+    {
+     "forme": "colonnes",
+     "titre": "Ce que les pays ont décidé",
+     "items": [
+      {
+       "t": "Adopté",
+       "l": [
+        "Des règles pour les marchés du carbone.",
+        "Un programme de travail sur l’argent du climat.",
+        "Une méthode par étapes pour aider les travailleurs à changer de métier."
+       ],
+       "ton": "bon"
+      },
+      {
+       "t": "Bloqué",
+       "l": [
+        "Le « pacte d’Antalya », le grand texte commun.",
+        "Une mention claire des énergies fossiles.",
+        "Plus d’argent pour s’adapter au climat."
+       ],
+       "ton": "mauvais"
+      }
+     ]
+    },
+    {
+     "forme": "texte",
+     "titre": "Pourquoi ça a bloqué",
+     "d": "L’Union européenne refusait un texte muet sur les énergies fossiles, première cause du réchauffement. Au moins 32 pays ont rejeté la version finale."
+    },
+    {
+     "forme": "chiffres",
+     "titre": "",
+     "items": [
+      {
+       "t": "de retard sur l’horaire prévu, la plus longue COP de l’histoire",
+       "v": "près de 50 heures"
+      },
+      {
+       "t": "personnes inscrites sur place",
+       "v": "92 934"
+      }
+     ]
+    }
+   ]
+  },
+  "raison": "Onglet « Passé » (demande de Maxime, 28/12) : résumé de ce qui s'est passé, vérifié sur le web",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "126ebccb-435b-4c90-b3e6-63321ace8786",
+  "bilan": {
+   "verdict": "a_eu_lieu",
+   "meme_que": -1,
+   "revoir": "",
+   "preuves": [
+    {
+     "fait": "Vente générale le 10 décembre",
+     "citation": "went on general sale on December 10",
+     "nom": "VR.org",
+     "url": "https://vr.org/articles/google-intelligent-eyewear-on-sale-reviews-which-pairs-ship-now-2026"
+    },
+    {
+     "fait": "Warby Parker à partir de 395 dollars",
+     "citation": "sont en vente depuis ce jeudi aux États-Unis, à partir de 395 dollars",
+     "nom": "Clubic",
+     "url": "https://www.clubic.com/actualite-643900-lunettes-connectees-google-gemini-en-vente-etats-unis.html"
+    },
+    {
+     "fait": "Gentle Monster de 449 à 489 dollars",
+     "citation": "Prices run $449 to $489",
+     "nom": "VR.org",
+     "url": "https://vr.org/articles/google-intelligent-eyewear-on-sale-reviews-which-pairs-ship-now-2026"
+    },
+    {
+     "fait": "Autonomie annoncée jusqu'à 9 heures",
+     "citation": "Google rates the glasses at up to nine hours",
+     "nom": "VR.org",
+     "url": "https://vr.org/articles/google-intelligent-eyewear-on-sale-reviews-which-pairs-ship-now-2026"
+    },
+    {
+     "fait": "Pas d'écran, appareil photo de 12 mégapixels",
+     "citation": "[résumé de la page] No display 12MP camera",
+     "nom": "VR.org",
+     "url": "https://vr.org/articles/google-intelligent-eyewear-on-sale-reviews-which-pairs-ship-now-2026"
+    },
+    {
+     "fait": "Qualité des photos en baisse quand la lumière manque ; vidéos tremblées",
+     "citation": "drops significantly in low light",
+     "nom": "VR.org",
+     "url": "https://vr.org/articles/google-intelligent-eyewear-on-sale-reviews-which-pairs-ship-now-2026"
+    },
+    {
+     "fait": "Traduction dans les deux sens début 2027",
+     "citation": "will roll out in early 2027",
+     "nom": "VR.org",
+     "url": "https://vr.org/articles/google-intelligent-eyewear-on-sale-reviews-which-pairs-ship-now-2026"
+    },
+    {
+     "fait": "Date de sortie en France inconnue",
+     "citation": "la date de leur sortie en France est encore inconnue",
+     "nom": "Clubic",
+     "url": "https://www.clubic.com/actualite-643900-lunettes-connectees-google-gemini-en-vente-etats-unis.html"
+    },
+    {
+     "fait": "Traduction dans plus de 70 langues",
+     "citation": "dans plus de 70 langues",
+     "nom": "Clubic",
+     "url": "https://www.clubic.com/actualite-643900-lunettes-connectees-google-gemini-en-vente-etats-unis.html"
+    },
+    {
+     "fait": "La collection Gentle Monster est aussi vendue en Corée du Sud",
+     "citation": "la collection de Gentle Monster est vendue aux États-Unis et en Corée du Sud",
+     "nom": "Clubic",
+     "url": "https://www.clubic.com/actualite-643900-lunettes-connectees-google-gemini-en-vente-etats-unis.html"
+    }
+   ],
+   "titre": "Les lunettes connectées de Google sont en vente aux États-Unis",
+   "resume": "Précommandées en novembre, elles sont arrivées en magasin le 10 décembre. Aucune date n’est connue pour la France.",
+   "etiquette": "En vente",
+   "ton": "bon",
+   "date": "2026-12-10",
+   "fin": "",
+   "precision": "jour",
+   "lieu": "États-Unis",
+   "dessin": "lunettes",
+   "suite": "La traduction d’une conversation dans les deux sens est promise pour début 2027.",
+   "morceaux": [
+    {
+     "forme": "fiche",
+     "titre": "En pratique",
+     "items": [
+      {
+       "t": "Warby Parker",
+       "v": "à partir de 395 $"
+      },
+      {
+       "t": "Gentle Monster",
+       "v": "449 à 489 $"
+      },
+      {
+       "t": "Autonomie",
+       "v": "jusqu’à 9 heures selon Google"
+      },
+      {
+       "t": "Écran dans les verres",
+       "v": "Non"
+      },
+      {
+       "t": "Aussi vendues en",
+       "v": "Corée du Sud (Gentle Monster)"
+      }
+     ]
+    },
+    {
+     "forme": "colonnes",
+     "titre": "Ce qu’en disent les premiers essais",
+     "items": [
+      {
+       "t": "Elles savent",
+       "l": [
+        "Traduire ce qu’on entend, dans plus de 70 langues.",
+        "Guider à l’oreille avec Google Maps.",
+        "Répondre sur ce que vous regardez."
+       ],
+       "ton": "bon"
+      },
+      {
+       "t": "Elles peinent",
+       "l": [
+        "Photos nettement moins bonnes quand il fait sombre.",
+        "Vidéos tremblées en mouvement.",
+        "Son jugé trop faible par un testeur."
+       ],
+       "ton": "moyen"
+      }
+     ]
+    }
+   ]
+  },
+  "raison": "Onglet « Passé » (demande de Maxime, 28/12) : résumé de ce qui s'est passé, vérifié sur le web",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "c94d80d9-e6c2-47f4-811e-e39482fcc55b",
+  "bilan": {
+   "verdict": "en_partie",
+   "meme_que": -1,
+   "revoir": "",
+   "preuves": [
+    {
+     "fait": "Décollage le 13 novembre 2026 à 16 h 47, heure du Texas",
+     "citation": "Flight 15 lifted off from Starbase on November 13, 2026, at approximately 4:47 p.m. Central Standard Time",
+     "nom": "New Space Economy",
+     "url": "https://newspaceeconomy.ca/2026/11/14/starship-flight-15-historic-spacecraft-catch-successful-satellite-deployment-and-a-lost-booster/"
+    },
+    {
+     "fait": "26 satellites Starlink libérés",
+     "citation": "All 26 Starlink V3 satellites were released",
+     "nom": "New Space Economy",
+     "url": "https://newspaceeconomy.ca/2026/11/14/starship-flight-15-historic-spacecraft-catch-successful-satellite-deployment-and-a-lost-booster/"
+    },
+    {
+     "fait": "Le premier étage a renoncé à revenir à la tour et a été perdu au large",
+     "citation": "Booster 22 aborted its tower approach and was lost offshore",
+     "nom": "New Space Economy",
+     "url": "https://newspaceeconomy.ca/2026/11/14/starship-flight-15-historic-spacecraft-catch-successful-satellite-deployment-and-a-lost-booster/"
+    },
+    {
+     "fait": "La mission a duré environ 22 heures et demie",
+     "citation": "approximately 22.5 hours",
+     "nom": "New Space Economy",
+     "url": "https://newspaceeconomy.ca/2026/11/14/starship-flight-15-historic-spacecraft-catch-successful-satellite-deployment-and-a-lost-booster/"
+    },
+    {
+     "fait": "Le système de destruction l'a détruit environ 6 minutes et demie après le décollage",
+     "citation": "Its flight termination system destroyed it a few feet above the water about 6.5 minutes after liftoff",
+     "nom": "Nature World News",
+     "url": "https://www.natureworldnews.com/articles/73881/20261117/half-double-catch-worked-starship-flight-15-brings-ship-home-from-orbit-for-the-first-time.htm"
+    },
+    {
+     "fait": "Bras refermés autour du vaisseau le 14 novembre à 15 h 20, heure du Texas",
+     "citation": "the launch tower's mechanical arms closed around Ship 42 at Pad 2 at Starbase, Texas, at 3:20 p.m. CST",
+     "nom": "Nature World News",
+     "url": "https://www.natureworldnews.com/articles/73881/20261117/half-double-catch-worked-starship-flight-15-brings-ship-home-from-orbit-for-the-first-time.htm"
+    },
+    {
+     "fait": "Au vol suivant, 21 et 22 décembre, les deux étages rattrapés",
+     "citation": "SpaceX caught it at the same tower on Tuesday",
+     "nom": "SpaceQ",
+     "url": "https://spaceq.ca/starship-flight-16-first-v3-booster-catch/"
+    }
+   ],
+   "titre": "Le vaisseau Starship est rattrapé par sa tour pour la première fois",
+   "resume": "Le premier étage, lui, a été détruit juste au-dessus de la mer : il n’a pas pu revenir vers la tour.",
+   "etiquette": "Réussi en partie",
+   "ton": "moyen",
+   "date": "2026-11-13",
+   "fin": "2026-11-14",
+   "precision": "jour",
+   "lieu": "Starbase, Texas",
+   "dessin": "tour",
+   "suite": "Au vol suivant, les 21 et 22 décembre, les deux étages ont été rattrapés.",
+   "morceaux": [
+    {
+     "forme": "etapes",
+     "titre": "Le film du vol",
+     "items": [
+      {
+       "t": "Décollage",
+       "d": "Vendredi 13 novembre, 16 h 47 au Texas.",
+       "e": "fait"
+      },
+      {
+       "t": "Premier étage perdu",
+       "d": "Il s’écarte, puis se détruit au-dessus de l’eau après 6 minutes et demie de vol.",
+       "e": "rate"
+      },
+      {
+       "t": "En orbite",
+       "d": "Les 26 satellites Starlink sont tous largués.",
+       "e": "fait"
+      },
+      {
+       "t": "Retour du vaisseau",
+       "d": "Les bras de la tour l’attrapent le lendemain à 15 h 20.",
+       "e": "fait"
+      }
+     ]
+    },
+    {
+     "forme": "mots",
+     "titre": "",
+     "items": [
+      {
+       "t": "Rattraper",
+       "d": "La fusée revient se poser entre deux grands bras fixés à la tour de lancement, au lieu d’atterrir au sol."
+      }
+     ]
+    }
+   ]
+  },
+  "raison": "Onglet « Passé » (demande de Maxime, 28/12) : résumé de ce qui s'est passé, vérifié sur le web",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "12f6c06c-7a77-4516-ba1c-3707195197fd",
+  "bilan": {
+   "verdict": "pas_encore",
+   "meme_que": -1,
+   "revoir": "2027-02-20",
+   "preuves": [
+    {
+     "fait": "Aucune explosion observée en novembre 2026",
+     "citation": "a novembre 2026 nessuna nova è stata osservata",
+     "nom": "Focus",
+     "url": "https://focus.it/scienza/spazio/mistero-nova-ritardo-perche-t-coronae-borealis-non-e-ancora-esplosa-e-quando-potremo-vederla"
+    },
+    {
+     "fait": "Toutes les dates proposées sont passées, dont le 27 mars 2025, le 10 novembre 2025 et le 25 juin 2026",
+     "citation": "Tra queste c'erano il 27 marzo 2025, il 10 novembre 2025 e il 25 giugno 2026",
+     "nom": "Focus",
+     "url": "https://focus.it/scienza/spazio/mistero-nova-ritardo-perche-t-coronae-borealis-non-e-ancora-esplosa-e-quando-potremo-vederla"
+    },
+    {
+     "fait": "Nouvelle estimation vers le 5 mars 2027",
+     "citation": "indica come data più probabile intorno al 5 marzo 2027",
+     "nom": "Focus",
+     "url": "https://focus.it/scienza/spazio/mistero-nova-ritardo-perche-t-coronae-borealis-non-e-ancora-esplosa-e-quando-potremo-vederla"
+    },
+    {
+     "fait": "Première explosion observée en 1866",
+     "citation": "The system was first observed in outburst in 1866 by John Birmingham",
+     "nom": "Wikipédia (anglais)",
+     "url": "https://en.wikipedia.org/wiki/T_Coronae_Borealis"
+    },
+    {
+     "fait": "Estimation autour du 8 février 2027",
+     "citation": "February 8, 2027 ± 8 days (made in October 2024)",
+     "nom": "Wikipédia (anglais)",
+     "url": "https://en.wikipedia.org/wiki/T_Coronae_Borealis"
+    },
+    {
+     "fait": "Magnitude entre 2 pendant l'explosion et 10,8 au repos",
+     "citation": "Its apparent magnitude varies between 2.0 in outburst and 10.8 in quiescence",
+     "nom": "Wikipédia (anglais)",
+     "url": "https://en.wikipedia.org/wiki/T_Coronae_Borealis"
+    },
+    {
+     "fait": "Dernière explosion en 1946",
+     "citation": "Historical observations reveal that the last nova eruption reached Earth in 1946",
+     "nom": "Space.com",
+     "url": "https://www.space.com/stargazing/why-hasnt-the-blaze-star-exploded-yet-astronomers-weigh-in-on-what-to-expect"
+    },
+    {
+     "fait": "Surprise si elle attend 2030",
+     "citation": "I will be a little surprised if it gets to 2030",
+     "nom": "Space.com",
+     "url": "https://www.space.com/stargazing/why-hasnt-the-blaze-star-exploded-yet-astronomers-weigh-in-on-what-to-expect"
+    }
+   ],
+   "titre": "L’étoile T Coronae Borealis n’a pas encore explosé",
+   "resume": "Toutes les dates proposées jusqu’ici sont passées sans rien. Sa dernière explosion vue de la Terre date de 1946.",
+   "etiquette": "Pas encore",
+   "ton": "neutre",
+   "date": "2026-11-15",
+   "fin": "",
+   "precision": "mois",
+   "lieu": "Constellation de la Couronne boréale",
+   "dessin": "etoile",
+   "suite": "De nouveaux calculs visent février ou mars 2027, sans garantie. Une astronome de la NASA serait surprise d’attendre jusqu’en 2030.",
+   "morceaux": [
+    {
+     "forme": "etapes",
+     "titre": "Une étoile qui se fait attendre",
+     "items": [
+      {
+       "t": "1866",
+       "d": "Première explosion observée.",
+       "e": "fait"
+      },
+      {
+       "t": "1946",
+       "d": "La dernière à ce jour.",
+       "e": "fait"
+      },
+      {
+       "t": "27 mars 2025, 10 novembre 2025, 25 juin 2026",
+       "d": "Trois dates proposées, trois rendez-vous manqués.",
+       "e": "rate"
+      },
+      {
+       "t": "Aujourd’hui",
+       "d": "On attend toujours.",
+       "e": "ici"
+      },
+      {
+       "t": "Autour du 8 février ou du 5 mars 2027 ?",
+       "d": "Deux estimations parmi d’autres.",
+       "e": "attente"
+      }
+     ]
+    },
+    {
+     "forme": "colonnes",
+     "titre": "Comment la voir",
+     "items": [
+      {
+       "t": "Maintenant",
+       "d": "Trop faible pour l’œil : il faut un télescope ou de bonnes jumelles.",
+       "ton": "neutre"
+      },
+      {
+       "t": "Le jour J",
+       "d": "Visible à l’œil nu, comme les étoiles les plus brillantes du ciel.",
+       "ton": "bon"
+      }
+     ]
+    }
+   ]
+  },
+  "raison": "Onglet « Passé » (demande de Maxime, 28/12) : résumé de ce qui s'est passé, vérifié sur le web",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "1660c6fb-34da-4054-847a-d30899ca23b6",
+  "bilan": {
+   "verdict": "a_eu_lieu",
+   "meme_que": -1,
+   "revoir": "",
+   "preuves": [
+    {
+     "fait": "Maximum dans la nuit du 17 au 18 novembre",
+     "citation": "The annual meteor shower peaked overnight on Nov. 17-18",
+     "nom": "Space.com",
+     "url": "https://www.space.com/stargazing/meteor-showers/leonid-meteor-shower-thrills-stargazers-worldwide-with-colorful-sky-show-photos-video"
+    },
+    {
+     "fait": "Un météore a laissé une traînée bleue, dans le Maine",
+     "citation": "left behind a vibrant blue trail",
+     "nom": "Space.com",
+     "url": "https://www.space.com/stargazing/meteor-showers/leonid-meteor-shower-thrills-stargazers-worldwide-with-colorful-sky-show-photos-video"
+    },
+    {
+     "fait": "La boule de feu de Hiratsuka, au Japon, est passée du vert à l'orange le 19 novembre",
+     "citation": "changed from green to orange",
+     "nom": "Space.com",
+     "url": "https://www.space.com/stargazing/meteor-showers/leonid-meteor-shower-thrills-stargazers-worldwide-with-colorful-sky-show-photos-video"
+    },
+    {
+     "fait": "Un observateur de Saitama, au Japon, a relevé 92 météores",
+     "citation": "[résumé de la page] central Saitama Prefecture, Japan 92 meteors",
+     "nom": "Space.com",
+     "url": "https://www.space.com/stargazing/meteor-showers/leonid-meteor-shower-thrills-stargazers-worldwide-with-colorful-sky-show-photos-video"
+    },
+    {
+     "fait": "Vitesse jusqu'à 71 kilomètres par seconde",
+     "citation": "speeds of up to 44 miles (71 kilometers) per second",
+     "nom": "Space.com",
+     "url": "https://www.space.com/stargazing/meteor-showers/leonid-meteor-shower-thrills-stargazers-worldwide-with-colorful-sky-show-photos-video"
+    },
+    {
+     "fait": "Environ 15 météores par heure attendus au maximum",
+     "citation": "the IMO expects up to about 15 meteors an hour at the peak",
+     "nom": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2026/11/17/leonid-meteor-shower-2026-when-and-where-to-see-it-from-where-you-live"
+    },
+    {
+     "fait": "Dernières tempêtes en 1999, 2001 et 2002",
+     "citation": "The most recent storms came in 1999, 2001 and 2002",
+     "nom": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2026/11/17/leonid-meteor-shower-2026-when-and-where-to-see-it-from-where-you-live"
+    },
+    {
+     "fait": "Les Quadrantides culminent début janvier 2027",
+     "citation": "will peak in early January 2027",
+     "nom": "The News International",
+     "url": "https://www.thenews.com.pk/latest/1427657-geminid-meteor-shower-2026-illuminates-skies-worldwide-see-breathtaking-photos"
+    }
+   ],
+   "titre": "Les Léonides ont coloré le ciel, du Maine au Japon",
+   "resume": "Des photographes ont filmé une traînée bleue et une boule de feu passée du vert à l’orange.",
+   "etiquette": "C’est passé",
+   "ton": "neutre",
+   "date": "2026-11-17",
+   "fin": "2026-11-18",
+   "precision": "jour",
+   "lieu": "",
+   "dessin": "meteores",
+   "suite": "Les Léonides reviennent chaque année en novembre. Le prochain rendez-vous est celui des Quadrantides, début janvier.",
+   "morceaux": [
+    {
+     "forme": "lieux",
+     "titre": "Où elles ont été photographiées",
+     "items": [
+      {
+       "t": "Maine, États-Unis",
+       "d": "Une étoile filante à la traînée bleue, au-dessus d’un phare."
+      },
+      {
+       "t": "Hiratsuka, Japon",
+       "d": "Une boule de feu qui passe du vert à l’orange, le 19 novembre."
+      },
+      {
+       "t": "Saitama, Japon",
+       "d": "Un seul observateur y a relevé 92 météores."
+      }
+     ]
+    },
+    {
+     "forme": "chiffres",
+     "titre": "",
+     "items": [
+      {
+       "t": "vitesse des poussières quand elles touchent l’air",
+       "v": "71 km/s"
+      },
+      {
+       "t": "étoiles filantes par heure attendues au maximum",
+       "v": "15"
+      }
+     ]
+    },
+    {
+     "forme": "texte",
+     "titre": "Une pluie parfois spectaculaire",
+     "d": "En 1999, 2001 et 2002, les Léonides avaient tourné à la tempête d’étoiles filantes. Rien de tel cette année."
+    }
+   ]
+  },
+  "raison": "Onglet « Passé » (demande de Maxime, 28/12) : résumé de ce qui s'est passé, vérifié sur le web",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "c8dd5480-3dfa-4ff5-b1f8-5d1634e1be72",
+  "bilan": {
+   "verdict": "a_eu_lieu",
+   "meme_que": -1,
+   "revoir": "",
+   "preuves": [
+    {
+     "fait": "Sortie le 19 novembre 2026",
+     "citation": "Rockstar Games released Grand Theft Auto VI on November 19, 2026",
+     "nom": "Latin Times",
+     "url": "https://www.latintimes.com/gta-vi-sales-record-metacritic-score-launch-601613"
+    },
+    {
+     "fait": "Note de 99 sur 100 sur Metacritic pour la version PS5",
+     "citation": "The PS5 version debuted with a 99 on Metacritic",
+     "nom": "Latin Times",
+     "url": "https://www.latintimes.com/gta-vi-sales-record-metacritic-score-launch-601613"
+    },
+    {
+     "fait": "Les notes des joueurs sont plus partagées",
+     "citation": "Player scores on Metacritic have been more divided than the critical consensus",
+     "nom": "Latin Times",
+     "url": "https://www.latintimes.com/gta-vi-sales-record-metacritic-score-launch-601613"
+    },
+    {
+     "fait": "Environ 75 % des copies sur PS5, 25 % sur Xbox",
+     "citation": "PS5 accounting for roughly 75 percent of copies against Xbox's 25 percent",
+     "nom": "Latin Times",
+     "url": "https://www.latintimes.com/gta-vi-sales-record-metacritic-score-launch-601613"
+    },
+    {
+     "fait": "Ventes du premier jour : 3,79 milliards de dollars selon l'éditeur",
+     "citation": "day-one retail sales of GTA VI crossed a record-breaking $3.79 billion",
+     "nom": "Game Developer",
+     "url": "https://www.gamedeveloper.com/business/grand-theft-auto-vi-is-officially-the-biggest-video-game-launch-ever"
+    },
+    {
+     "fait": "GTA V avait fait environ 815 millions de dollars le premier jour, en 2013",
+     "citation": "sold an estimated $815 million",
+     "nom": "Game Developer",
+     "url": "https://www.gamedeveloper.com/business/grand-theft-auto-vi-is-officially-the-biggest-video-game-launch-ever"
+    },
+    {
+     "fait": "Version PC évoquée par des rumeurs pour 2027",
+     "citation": "rumored release of a PC version",
+     "nom": "Game Developer",
+     "url": "https://www.gamedeveloper.com/business/grand-theft-auto-vi-is-officially-the-biggest-video-game-launch-ever"
+    },
+    {
+     "fait": "Élu jeu de l'année, huit prix aux Game Awards",
+     "citation": "won eight out of nine categories it was nominated in",
+     "nom": "Dot Esports",
+     "url": "https://dotesports.com/general/news/the-game-awards-2026-winners"
+    }
+   ],
+   "titre": "GTA VI est sorti et signe le plus gros lancement du jeu vidéo",
+   "resume": "La presse lui a donné 99 sur 100 à sa sortie. Les avis des joueurs sont plus partagés.",
+   "etiquette": "Sorti",
+   "ton": "bon",
+   "date": "2026-11-19",
+   "fin": "",
+   "precision": "jour",
+   "lieu": "Monde entier",
+   "dessin": "manette",
+   "suite": "Une version PC est évoquée pour 2027 par des rumeurs, mais rien n’est annoncé.",
+   "morceaux": [
+    {
+     "forme": "jauge",
+     "titre": "La note de la presse",
+     "v": "99 sur 100",
+     "n": 99,
+     "min": 0,
+     "max": 100,
+     "d": "Moyenne calculée par le site Metacritic pour la version PS5, à la sortie."
+    },
+    {
+     "forme": "barres",
+     "titre": "Ventes du premier jour, en dollars",
+     "items": [
+      {
+       "t": "GTA VI (2026)",
+       "v": "3,79 milliards $",
+       "n": 3790,
+       "fort": true
+      },
+      {
+       "t": "GTA V (2013)",
+       "v": "815 millions $",
+       "n": 815
+      }
+     ],
+     "d": "GTA VI : chiffre donné par l’éditeur. D’autres estimations sont plus basses."
+    },
+    {
+     "forme": "parts",
+     "titre": "Sur quelle console ?",
+     "items": [
+      {
+       "t": "PlayStation 5",
+       "v": "75 %",
+       "n": 75
+      },
+      {
+       "t": "Xbox Series X et S",
+       "v": "25 %",
+       "n": 25
+      }
+     ],
+     "unite": "%",
+     "d": "Part des copies vendues, estimation."
+    }
+   ]
+  },
+  "raison": "Onglet « Passé » (demande de Maxime, 28/12) : résumé de ce qui s'est passé, vérifié sur le web",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "8b5028cb-3bbc-44bf-8869-9f4ed026243f",
+  "bilan": {
+   "verdict": "en_partie",
+   "meme_que": -1,
+   "revoir": "",
+   "preuves": [
+    {
+     "fait": "128 pays réunis à Genève",
+     "citation": "The 128 countries at a United Nations conference in the Swiss city of Geneva have agreed to",
+     "nom": "Al Jazeera",
+     "url": "https://aljazeera.com/news/2026/11/21/nations-agree-to-draft-rules-for-killer-robots-at-arms-control-summit"
+    },
+    {
+     "fait": "Les États-Unis, la Russie et Israël s'opposaient à des règles obligatoires",
+     "citation": "Key arms-producing nations, including the United States, Russia and Israel, opposed the push",
+     "nom": "Al Jazeera",
+     "url": "https://aljazeera.com/news/2026/11/21/nations-agree-to-draft-rules-for-killer-robots-at-arms-control-summit"
+    },
+    {
+     "fait": "Pas de règles obligatoires adoptées rapidement",
+     "citation": "fail to agree on swift adoption of legally binding rules",
+     "nom": "Al Jazeera",
+     "url": "https://aljazeera.com/news/2026/11/21/nations-agree-to-draft-rules-for-killer-robots-at-arms-control-summit"
+    },
+    {
+     "fait": "Citation de Nicole van Rooijen, directrice de Stop Killer Robots : retarder un texte obligatoire met en danger les civils et l'humanité",
+     "citation": "Delaying the creation of a legally binding instrument puts civilians and humanity at risk",
+     "nom": "Al Jazeera",
+     "url": "https://aljazeera.com/news/2026/11/21/nations-agree-to-draft-rules-for-killer-robots-at-arms-control-summit"
+    },
+    {
+     "fait": "Accord affaibli adopté après une nuit entière de négociations",
+     "citation": "Negotiators in Geneva adopted a watered-down deal after all-night wrangling",
+     "nom": "South China Morning Post",
+     "url": "https://scmp.com/news/world/europe/article/3375318/un-talks-pledge-draft-killer-robot-rules-2028-after-russian-pushback"
+    },
+    {
+     "fait": "Environ 100 pays soutenaient des règles obligatoires",
+     "citation": "Around 100 countries backed this position",
+     "nom": "South China Morning Post",
+     "url": "https://scmp.com/news/world/europe/article/3375318/un-talks-pledge-draft-killer-robot-rules-2028-after-russian-pushback"
+    },
+    {
+     "fait": "Les discussions continuent jusqu'en 2028 ; accord annoncé le samedi 21 novembre à 4 h 30",
+     "citation": "agreed to keep talking until 2028",
+     "nom": "The Next Web",
+     "url": "https://thenextweb.com/news/un-killer-robots-talks-delayed-2028-geneva"
+    }
+   ],
+   "titre": "Robots tueurs : 128 pays vont préparer des règles, sans interdiction",
+   "resume": "Après une nuit de discussions, le texte adopté à Genève ne promet pas de règles obligatoires.",
+   "etiquette": "Accord minimal",
+   "ton": "moyen",
+   "date": "2026-11-21",
+   "fin": "",
+   "precision": "jour",
+   "lieu": "Genève, Suisse",
+   "dessin": "robot",
+   "suite": "Un groupe d’experts doit rendre son travail en 2028.",
+   "morceaux": [
+    {
+     "forme": "colonnes",
+     "titre": "Ce que dit le texte",
+     "items": [
+      {
+       "t": "Obtenu",
+       "l": [
+        "Les pays vont travailler ensemble à des règles.",
+        "Une échéance : 2028."
+       ],
+       "ton": "bon"
+      },
+      {
+       "t": "Pas obtenu",
+       "l": [
+        "Le mot « négociation ».",
+        "Des règles obligatoires pour tous.",
+        "Une interdiction."
+       ],
+       "ton": "mauvais"
+      }
+     ]
+    },
+    {
+     "forme": "fiche",
+     "titre": "Qui voulait quoi ?",
+     "items": [
+      {
+       "t": "Pour des règles obligatoires",
+       "v": "Environ 100 pays"
+      },
+      {
+       "t": "Contre",
+       "v": "États-Unis, Russie et Israël, entre autres"
+      }
+     ]
+    },
+    {
+     "forme": "citation",
+     "titre": "",
+     "d": "Retarder la création d’un texte obligatoire met en danger les civils et l’humanité.",
+     "v": "Nicole van Rooijen, directrice de la coalition Stop Killer Robots"
+    },
+    {
+     "forme": "mots",
+     "titre": "",
+     "items": [
+      {
+       "t": "Robot tueur",
+       "d": "Arme qui choisit sa cible et tire sans qu’un humain appuie sur le bouton."
+      }
+     ]
+    }
+   ]
+  },
+  "raison": "Onglet « Passé » (demande de Maxime, 28/12) : résumé de ce qui s'est passé, vérifié sur le web",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "17cad314-738c-4d6e-a3ad-cab4eebe3ab2",
+  "bilan": {
+   "verdict": "a_eu_lieu",
+   "meme_que": -1,
+   "revoir": "",
+   "preuves": [
+    {
+     "fait": "Entrée en orbite le 21 novembre 2026",
+     "citation": "On 21 November 2026, the BepiColombo spacecraft successfully entered a stable orbit around Mercury",
+     "nom": "DLR",
+     "url": "https://www.dlr.de/en/latest/news/2026/bepicolombo-arrives-at-mercury-next-the-two-orbiters-separate"
+    },
+    {
+     "fait": "Lancement le 20 octobre 2018",
+     "citation": "Following its launch on 20 October 2018, BepiColombo",
+     "nom": "DLR",
+     "url": "https://www.dlr.de/en/latest/news/2026/bepicolombo-arrives-at-mercury-next-the-two-orbiters-separate"
+    },
+    {
+     "fait": "Dix milliards de kilomètres et neuf survols de planètes",
+     "citation": "covering approximately ten billion kilometres and nine flybys to optimise its trajectory",
+     "nom": "DLR",
+     "url": "https://www.dlr.de/en/latest/news/2026/bepicolombo-arrives-at-mercury-next-the-two-orbiters-separate"
+    },
+    {
+     "fait": "Orbite de travail entre 480 et 1 500 km",
+     "citation": "at an altitude ranging from 480 to 1500 kilometres",
+     "nom": "DLR",
+     "url": "https://www.dlr.de/en/latest/news/2026/bepicolombo-arrives-at-mercury-next-the-two-orbiters-separate"
+    },
+    {
+     "fait": "Début de la science en avril 2027",
+     "citation": "Science operations of both spacecraft are due to begin in April 2027",
+     "nom": "DLR",
+     "url": "https://www.dlr.de/en/latest/news/2026/bepicolombo-arrives-at-mercury-next-the-two-orbiters-separate"
+    },
+    {
+     "fait": "Troisième mission à étudier Mercure après Mariner 10 et MESSENGER (2011 à 2015)",
+     "citation": "BepiColombo is only the third mission",
+     "nom": "DLR",
+     "url": "https://www.dlr.de/en/latest/news/2026/bepicolombo-arrives-at-mercury-next-the-two-orbiters-separate"
+    },
+    {
+     "fait": "Un problème de logiciel a perturbé l'arrivée",
+     "citation": "a software glitch affected the spacecraft's arrival to Mercury",
+     "nom": "CNN / KEYT",
+     "url": "https://keyt.com/news/national-world/cnn-other/2026/12/10/bepicolombo-orbiters-successfully-separate-and-share-first-image-after-bumpy-arrival-around-mercury/"
+    },
+    {
+     "fait": "Point le plus haut environ 10 000 km au-dessus de ce qui était prévu",
+     "citation": "At its highest point, BepiColombo was about 10,000 kilometers (6,200 miles) higher than expected over Mercury",
+     "nom": "CNN / KEYT",
+     "url": "https://keyt.com/news/national-world/cnn-other/2026/12/10/bepicolombo-orbiters-successfully-separate-and-share-first-image-after-bumpy-arrival-around-mercury/"
+    },
+    {
+     "fait": "Séparation réussie le mercredi 9 décembre",
+     "citation": "Wednesday's successful separation",
+     "nom": "CNN / KEYT",
+     "url": "https://keyt.com/news/national-world/cnn-other/2026/12/10/bepicolombo-orbiters-successfully-separate-and-share-first-image-after-bumpy-arrival-around-mercury/"
+    }
+   ],
+   "titre": "BepiColombo tourne enfin autour de Mercure",
+   "resume": "Un bug l’a placée environ 10 000 km plus haut que prévu, mais ses deux sondes se sont bien séparées en décembre.",
+   "etiquette": "Réussi",
+   "ton": "bon",
+   "date": "2026-11-21",
+   "fin": "",
+   "precision": "jour",
+   "lieu": "Mercure",
+   "dessin": "satellite",
+   "suite": "Les mesures scientifiques doivent commencer en avril 2027.",
+   "morceaux": [
+    {
+     "forme": "etapes",
+     "titre": "Huit ans de voyage",
+     "items": [
+      {
+       "t": "20 octobre 2018 : départ",
+       "d": "La sonde est européenne et japonaise.",
+       "e": "fait"
+      },
+      {
+       "t": "9 survols de planètes",
+       "d": "Ils ont servi à ajuster sa route.",
+       "e": "fait"
+      },
+      {
+       "t": "21 novembre 2026 : arrivée",
+       "d": "Mercure la capture.",
+       "e": "fait"
+      },
+      {
+       "t": "9 décembre 2026 : séparation",
+       "d": "MPO et Mio volent chacune de leur côté.",
+       "e": "ici"
+      },
+      {
+       "t": "Avril 2027 : la science commence",
+       "d": "MPO travaillera entre 480 et 1 500 km du sol.",
+       "e": "attente"
+      }
+     ]
+    },
+    {
+     "forme": "chiffres",
+     "titre": "",
+     "items": [
+      {
+       "t": "parcourus depuis la Terre",
+       "v": "10 milliards de km"
+      }
+     ]
+    }
+   ]
+  },
+  "raison": "Onglet « Passé » (demande de Maxime, 28/12) : résumé de ce qui s'est passé, vérifié sur le web",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "336932ea-130d-40f9-abb3-21796517fa4d",
+  "bilan": {
+   "verdict": "a_eu_lieu",
+   "meme_que": -1,
+   "revoir": "",
+   "preuves": [
+    {
+     "fait": "Décollage de Kourou le 24 novembre 2026",
+     "citation": "a décollé du Centre spatial guyanais à Kourou, ce 24 novembre 2026",
+     "nom": "Cité de l'espace",
+     "url": "https://www.cite-espace.com/actualites-spatiales/ariane-6-reussit-son-10e-vol-et-place-sur-orbite-36-satellites-amazon-leo/"
+    },
+    {
+     "fait": "Un report de 24 heures lié au sol",
+     "citation": "Après un léger report technique de 24 heures lié aux équipements au sol",
+     "nom": "Cité de l'espace",
+     "url": "https://www.cite-espace.com/actualites-spatiales/ariane-6-reussit-son-10e-vol-et-place-sur-orbite-36-satellites-amazon-leo/"
+    },
+    {
+     "fait": "36 satellites de plus de 450 kg",
+     "citation": "Les 36 satellites transportés, pesant chacun plus de 450 kilogrammes",
+     "nom": "Cité de l'espace",
+     "url": "https://www.cite-espace.com/actualites-spatiales/ariane-6-reussit-son-10e-vol-et-place-sur-orbite-36-satellites-amazon-leo/"
+    },
+    {
+     "fait": "Orbite à environ 465 km",
+     "citation": "sur une orbite circulaire à environ 465 kilomètres d'altitude",
+     "nom": "Cité de l'espace",
+     "url": "https://www.cite-espace.com/actualites-spatiales/ariane-6-reussit-son-10e-vol-et-place-sur-orbite-36-satellites-amazon-leo/"
+    },
+    {
+     "fait": "Dixième vol d'Ariane 6 depuis juillet 2024",
+     "citation": "le dixième vol d'Ariane 6 depuis son vol inaugural de juillet 2024",
+     "nom": "Cité de l'espace",
+     "url": "https://www.cite-espace.com/actualites-spatiales/ariane-6-reussit-son-10e-vol-et-place-sur-orbite-36-satellites-amazon-leo/"
+    },
+    {
+     "fait": "136 satellites Amazon lancés par Ariane 6",
+     "citation": "portant à 136 le nombre de satellites Amazon acheminés par Ariane 6",
+     "nom": "Cité de l'espace",
+     "url": "https://www.cite-espace.com/actualites-spatiales/ariane-6-reussit-son-10e-vol-et-place-sur-orbite-36-satellites-amazon-leo/"
+    },
+    {
+     "fait": "3 200 satellites à placer d'ici mi-2029",
+     "citation": "3200 unités doivent être placées sur orbite d'ici mi-2029",
+     "nom": "Cité de l'espace",
+     "url": "https://www.cite-espace.com/actualites-spatiales/ariane-6-reussit-son-10e-vol-et-place-sur-orbite-36-satellites-amazon-leo/"
+    },
+    {
+     "fait": "Arianespace lance 36 satellites d'Amazon après l'échec de la fusée Vulcan",
+     "citation": "Arianespace launches 36 Amazon satellites after Vulcan failure",
+     "nom": "GCN",
+     "url": "https://gcn.com/arianespace-launches-amazon-satellites-after-vulcan/23537/"
+    }
+   ],
+   "titre": "Ariane 6 a mis en orbite 36 satellites Internet d’Amazon",
+   "resume": "C’était le dixième vol de la fusée européenne, un jour plus tard que prévu à cause d’un souci au sol.",
+   "etiquette": "Réussi",
+   "ton": "bon",
+   "date": "2026-11-24",
+   "fin": "",
+   "precision": "jour",
+   "lieu": "Kourou, Guyane",
+   "dessin": "fusee",
+   "suite": "Amazon doit avoir placé environ 3 200 satellites en orbite d’ici mi-2029.",
+   "morceaux": [
+    {
+     "forme": "chiffres",
+     "titre": "",
+     "items": [
+      {
+       "t": "satellites largués, de plus de 450 kg chacun",
+       "v": "36"
+      },
+      {
+       "t": "satellites Amazon déjà lancés par Ariane 6",
+       "v": "136"
+      },
+      {
+       "t": "altitude de l’orbite",
+       "v": "465 km"
+      }
+     ]
+    },
+    {
+     "forme": "texte",
+     "titre": "À quoi ça sert ?",
+     "d": "Amazon construit un réseau pour donner Internet depuis l’espace, comme Starlink de SpaceX."
+    }
+   ]
+  },
+  "raison": "Onglet « Passé » (demande de Maxime, 28/12) : résumé de ce qui s'est passé, vérifié sur le web",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "8a02cbc1-bca8-4dd4-bd7c-fa6ddd60f60d",
+  "bilan": {
+   "verdict": "a_eu_lieu",
+   "meme_que": -1,
+   "revoir": "",
+   "preuves": [
+    {
+     "fait": "Décollage le 25 novembre 2026 à 8 h 18, heure de Pékin",
+     "citation": "on 25 November 2026, at 00:18:52 UTC (08:18:52 CST, local time at the launch site)",
+     "nom": "Wikipédia (anglais)",
+     "url": "https://en.wikipedia.org/wiki/Shenzhou_24"
+    },
+    {
+     "fait": "Avec Wu Yi, qui vole pour la première fois",
+     "citation": "He is joined by first-time taikonaut Wu Yi and Pakistani astronaut Muhammad Zeeshan Ali",
+     "nom": "Wikipédia (anglais)",
+     "url": "https://en.wikipedia.org/wiki/Shenzhou_24"
+    },
+    {
+     "fait": "Amarrage à 3 h 56 en temps universel, soit 11 h 56 à Pékin",
+     "citation": "docked with the forward port of the Tianhe core module of Tiangong at 03:56 UTC",
+     "nom": "Wikipédia (anglais)",
+     "url": "https://en.wikipedia.org/wiki/Shenzhou_24"
+    },
+    {
+     "fait": "Premier astronaute pakistanais",
+     "citation": "la présence du premier astronaute pakistanais, Muhammad Zeeshan Ali",
+     "nom": "Cité de l'espace",
+     "url": "https://www.cite-espace.com/actualites-spatiales/retour-reussi-pour-shenzhou-23/"
+    },
+    {
+     "fait": "4 jours et 21 heures dans l'espace",
+     "citation": "a lui passé 4 jours et 21 heures dans l’espace",
+     "nom": "Cité de l'espace",
+     "url": "https://www.cite-espace.com/actualites-spatiales/retour-reussi-pour-shenzhou-23/"
+    },
+    {
+     "fait": "Retour le 30 novembre en Mongolie-Intérieure",
+     "citation": "s’est posé le 30 novembre en Mongolie-Intérieure",
+     "nom": "Cité de l'espace",
+     "url": "https://www.cite-espace.com/actualites-spatiales/retour-reussi-pour-shenzhou-23/"
+    },
+    {
+     "fait": "Premier vol commun de la Chine avec un astronaute étranger",
+     "citation": "marking China's first joint spaceflight with foreign astronaut",
+     "nom": "People's Daily",
+     "url": "https://en.people.cn/n3/2026/1130/c90000-20524382.html"
+    },
+    {
+     "fait": "Il a décollé avec deux Chinois",
+     "citation": "launched on Tuesday (EST) on Shenzhou-24 with two Chinese taikonauts",
+     "nom": "SpacePolicyOnline",
+     "url": "https://spacepolicyonline.com/?p=92199"
+    }
+   ],
+   "titre": "Un Pakistanais dans l’espace, une première",
+   "resume": "Muhammad Zeeshan Ali est aussi le premier étranger à entrer dans la station chinoise Tiangong.",
+   "etiquette": "Réussi",
+   "ton": "bon",
+   "date": "2026-11-25",
+   "fin": "2026-11-30",
+   "precision": "jour",
+   "lieu": "Jiuquan, Chine",
+   "dessin": "astronaute",
+   "suite": "",
+   "morceaux": [
+    {
+     "forme": "etapes",
+     "titre": "Son voyage",
+     "items": [
+      {
+       "t": "25 novembre, 8 h 18 à Pékin",
+       "d": "Décollage avec deux astronautes chinois.",
+       "e": "fait"
+      },
+      {
+       "t": "Le même jour, 11 h 56",
+       "d": "Le vaisseau s’accroche à la station.",
+       "e": "fait"
+      },
+      {
+       "t": "30 novembre",
+       "d": "Il se pose en Mongolie-Intérieure, dans le nord de la Chine.",
+       "e": "fait"
+      }
+     ]
+    },
+    {
+     "forme": "chiffres",
+     "titre": "",
+     "items": [
+      {
+       "t": "passés dans l’espace",
+       "v": "4 jours et 21 heures"
+      }
+     ]
+    },
+    {
+     "forme": "mots",
+     "titre": "",
+     "items": [
+      {
+       "t": "Tiangong",
+       "d": "La station spatiale chinoise, dont le nom veut dire « palais céleste »."
+      }
+     ]
+    }
+   ]
+  },
+  "raison": "Onglet « Passé » (demande de Maxime, 28/12) : résumé de ce qui s'est passé, vérifié sur le web",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "43d9cbcb-96e7-4781-ae78-928ee471dd62",
+  "bilan": {
+   "verdict": "a_eu_lieu",
+   "meme_que": -1,
+   "revoir": "",
+   "preuves": [
+    {
+     "fait": "Présenté au Nio Day à Wuhan, le 19 décembre",
+     "citation": "at Nio Day 2026 in Wuhan, Hubei province, on Saturday",
+     "nom": "CnEVPost",
+     "url": "https://cnevpost.com/2026/12/19/nio-launches-all-new-et5t/"
+    },
+    {
+     "fait": "278 800 yuans, soit 41 600 dollars, batterie comprise",
+     "citation": "starts at 278,800 yuan ($41,600) including the battery",
+     "nom": "CnEVPost",
+     "url": "https://cnevpost.com/2026/12/19/nio-launches-all-new-et5t/"
+    },
+    {
+     "fait": "805 km selon le cycle chinois",
+     "citation": "offers a CLTC range of 805 km (500 miles)",
+     "nom": "CnEVPost",
+     "url": "https://cnevpost.com/2026/12/19/nio-launches-all-new-et5t/"
+    },
+    {
+     "fait": "Changement de batterie en 3 minutes",
+     "citation": "supporting 5C ultra-fast charging and 3-minute battery swaps",
+     "nom": "CnEVPost",
+     "url": "https://cnevpost.com/2026/12/19/nio-launches-all-new-et5t/"
+    },
+    {
+     "fait": "Coffre de 766 litres",
+     "citation": "Together with its 766-liter rear trunk",
+     "nom": "CnEVPost",
+     "url": "https://cnevpost.com/2026/12/19/nio-launches-all-new-et5t/"
+    },
+    {
+     "fait": "Distance entre les roues allongée de 162 mm, soit 16 cm",
+     "citation": "its wheelbase growing by 162 mm to 3,050 mm",
+     "nom": "CnEVPost",
+     "url": "https://cnevpost.com/2026/12/19/nio-launches-all-new-et5t/"
+    },
+    {
+     "fait": "Livraisons début avril 2027",
+     "citation": "Deliveries are scheduled to begin in early April",
+     "nom": "Interesting Engineering",
+     "url": "https://interestingengineering.com/transportation/nio-launches-500-mile-electric-tourer"
+    },
+    {
+     "fait": "170 800 yuans sans la batterie, louée à part",
+     "citation": "or 170,800 yuan ($25,470) under NIO's Battery as a Service",
+     "nom": "Interesting Engineering",
+     "url": "https://interestingengineering.com/transportation/nio-launches-500-mile-electric-tourer"
+    },
+    {
+     "fait": "Batterie de 102 kWh",
+     "citation": "comes equipped with a 102-kWh battery",
+     "nom": "Interesting Engineering",
+     "url": "https://interestingengineering.com/transportation/nio-launches-500-mile-electric-tourer"
+    }
+   ],
+   "titre": "Nio a dévoilé un break électrique annoncé à 805 km d’autonomie",
+   "resume": "Présenté en Chine le 19 décembre, il coûte 278 800 yuans avec sa batterie, soit environ 41 600 dollars.",
+   "etiquette": "Dévoilé",
+   "ton": "bon",
+   "date": "2026-12-19",
+   "fin": "",
+   "precision": "jour",
+   "lieu": "Wuhan, Chine",
+   "dessin": "voiture",
+   "suite": "Les livraisons doivent commencer début avril 2027 en Chine.",
+   "morceaux": [
+    {
+     "forme": "fiche",
+     "titre": "La carte d’identité",
+     "items": [
+      {
+       "t": "Autonomie",
+       "v": "jusqu’à 805 km (norme chinoise)"
+      },
+      {
+       "t": "Batterie",
+       "v": "102 kWh"
+      },
+      {
+       "t": "Coffre",
+       "v": "766 litres"
+      },
+      {
+       "t": "Taille",
+       "v": "16 cm de plus entre les roues"
+      }
+     ]
+    },
+    {
+     "forme": "barres",
+     "titre": "Deux façons de l’acheter, en yuans",
+     "items": [
+      {
+       "t": "Avec la batterie",
+       "v": "278 800 yuans",
+       "n": 278800,
+       "fort": true
+      },
+      {
+       "t": "Sans la batterie, louée à part",
+       "v": "170 800 yuans",
+       "n": 170800
+      }
+     ]
+    },
+    {
+     "forme": "texte",
+     "titre": "La batterie s’échange",
+     "d": "Dans les stations de Nio, une batterie vide est remplacée par une pleine en 3 minutes. La norme chinoise est plus généreuse que l’européenne : l’autonomie réelle sera plus courte."
+    }
+   ]
+  },
+  "raison": "Onglet « Passé » (demande de Maxime, 28/12) : résumé de ce qui s'est passé, vérifié sur le web",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "56a136af-8d78-433c-9be1-0953bfb73c05",
+  "bilan": {
+   "verdict": "a_eu_lieu",
+   "meme_que": -1,
+   "revoir": "",
+   "preuves": [
+    {
+     "fait": "Arrivée en novembre 2026 après un peu plus de deux ans",
+     "citation": "After a journey of just over two years, ESA's Hera spacecraft reached its destination in November 2026",
+     "nom": "DLR",
+     "url": "https://www.dlr.de/en/latest/news/2026/asteroid-defence-hera-spacecraft-reaches-its-destination"
+    },
+    {
+     "fait": "Un cratère net sur Dimorphos, laissé par le choc volontaire de 2022",
+     "citation": "They show a distinct crater on Dimorphos, left by the deliberate impact",
+     "nom": "DLR",
+     "url": "https://www.dlr.de/en/latest/news/2026/asteroid-defence-hera-spacecraft-reaches-its-destination"
+    },
+    {
+     "fait": "Un côté de Dimorphos semble aplati",
+     "citation": "The impact appears to have flattened one side of Dimorphos",
+     "nom": "DLR",
+     "url": "https://www.dlr.de/en/latest/news/2026/asteroid-defence-hera-spacecraft-reaches-its-destination"
+    },
+    {
+     "fait": "Dimorphos mesure 150 mètres, Didymos 730 mètres",
+     "citation": "The companion moon Dimorphos, about 150 metres across, orbits the 730-metre main body Didymos",
+     "nom": "DLR",
+     "url": "https://www.dlr.de/en/latest/news/2026/asteroid-defence-hera-spacecraft-reaches-its-destination"
+    },
+    {
+     "fait": "Étude pendant six mois",
+     "citation": "Hera will now study both asteroids in detail for six months",
+     "nom": "DLR",
+     "url": "https://www.dlr.de/en/latest/news/2026/asteroid-defence-hera-spacecraft-reaches-its-destination"
+    },
+    {
+     "fait": "Mini-sondes de la taille d'une boîte à chaussures",
+     "citation": "Juventas and Milani are each the size of a shoebox",
+     "nom": "DLR",
+     "url": "https://www.dlr.de/en/latest/news/2026/asteroid-defence-hera-spacecraft-reaches-its-destination"
+    },
+    {
+     "fait": "Entre 25 et 30 km des astéroïdes, publié le 11 novembre",
+     "citation": "Positioned just 30-25 km away from the binary Didymos system",
+     "nom": "ESA",
+     "url": "https://www.esa.int/articles/hera-spacecraft-in-rectangular-orbit-around-target-asteroids"
+    },
+    {
+     "fait": "Le choc a raccourci le tour de l'astéroïde de 33 minutes",
+     "citation": "slowing the asteroid's orbit by around 33 minutes",
+     "nom": "ESA",
+     "url": "https://www.esa.int/articles/hera-spacecraft-in-rectangular-orbit-around-target-asteroids"
+    },
+    {
+     "fait": "Largage des mini-sondes en janvier 2027",
+     "citation": "[résumé de la page] The release of the two CubeSats 2 weeks (January 2027)",
+     "nom": "Wikipédia (anglais)",
+     "url": "https://en.wikipedia.org/wiki/Hera_(space_mission)"
+    },
+    {
+     "fait": "Départ le 7 octobre 2024",
+     "citation": "Launch date: 7 October 2024, 14:52:11 UTC",
+     "nom": "Wikipédia (anglais)",
+     "url": "https://en.wikipedia.org/wiki/Hera_(space_mission)"
+    }
+   ],
+   "titre": "La sonde Hera a rejoint l’astéroïde percuté par la NASA",
+   "resume": "Ses premières images montrent un cratère bien net sur Dimorphos, laissé par le choc volontaire de 2022.",
+   "etiquette": "Réussi",
+   "ton": "bon",
+   "date": "2026-11-11",
+   "fin": "",
+   "precision": "mois",
+   "lieu": "Astéroïdes Didymos et Dimorphos",
+   "dessin": "satellite",
+   "suite": "Deux mini-sondes grandes comme des boîtes à chaussures doivent être larguées en janvier 2027.",
+   "morceaux": [
+    {
+     "forme": "barres",
+     "titre": "Deux astéroïdes, l’un autour de l’autre",
+     "items": [
+      {
+       "t": "Didymos, le grand",
+       "v": "730 mètres",
+       "n": 730
+      },
+      {
+       "t": "Dimorphos, celui qui a été percuté",
+       "v": "150 mètres",
+       "n": 150,
+       "fort": true
+      }
+     ]
+    },
+    {
+     "forme": "liste",
+     "titre": "Ce que le choc a changé",
+     "items": [
+      {
+       "t": "Un cratère bien visible",
+       "e": "oui"
+      },
+      {
+       "t": "Un côté qui semble aplati",
+       "e": "oui"
+      },
+      {
+       "t": "Un tour plus court de 33 minutes",
+       "d": "C’est le temps que Dimorphos gagne à chaque tour de Didymos.",
+       "e": "oui"
+      }
+     ]
+    },
+    {
+     "forme": "etapes",
+     "titre": "La mission",
+     "items": [
+      {
+       "t": "7 octobre 2024",
+       "d": "Départ de la Terre.",
+       "e": "fait"
+      },
+      {
+       "t": "Novembre 2026",
+       "d": "Arrivée, à environ 30 km des deux astéroïdes.",
+       "e": "ici"
+      },
+      {
+       "t": "Janvier 2027",
+       "d": "Largage des deux mini-sondes.",
+       "e": "attente"
+      }
+     ]
+    }
+   ]
+  },
+  "raison": "Onglet « Passé » (demande de Maxime, 28/12) : résumé de ce qui s'est passé, vérifié sur le web",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "6d3c3326-03c4-43a6-8704-b2f5c364e2d6",
+  "bilan": {
+   "verdict": "a_eu_lieu",
+   "meme_que": -1,
+   "revoir": "",
+   "preuves": [
+    {
+     "fait": "Atterrissage le 30 novembre en Mongolie-Intérieure",
+     "citation": "s’est posé le 30 novembre en Mongolie-Intérieure",
+     "nom": "Cité de l'espace",
+     "url": "https://www.cite-espace.com/actualites-spatiales/retour-reussi-pour-shenzhou-23/"
+    },
+    {
+     "fait": "Zhang Zhiyuan et Lai Ka-ying reviennent avec Muhammad Zeeshan Ali",
+     "citation": "ramenant Zhang Zhiyuan et Lai Ka-ying ainsi que le premier Pakistanais dans l’espace Muhammad Zeeshan Ali",
+     "nom": "Cité de l'espace",
+     "url": "https://www.cite-espace.com/actualites-spatiales/retour-reussi-pour-shenzhou-23/"
+    },
+    {
+     "fait": "189 jours et 6 heures en orbite",
+     "citation": "reviennent après 189 jours et 6 heures sur orbite",
+     "nom": "Cité de l'espace",
+     "url": "https://www.cite-espace.com/actualites-spatiales/retour-reussi-pour-shenzhou-23/"
+    },
+    {
+     "fait": "4 jours et 21 heures pour Muhammad Zeeshan Ali",
+     "citation": "a lui passé 4 jours et 21 heures dans l’espace",
+     "nom": "Cité de l'espace",
+     "url": "https://www.cite-espace.com/actualites-spatiales/retour-reussi-pour-shenzhou-23/"
+    },
+    {
+     "fait": "Zhu Yangzhu sera le premier Chinois à voler un an",
+     "citation": "deviendra alors le premier Chinois qui aura accompli un vol spatial d’une traite d’un an",
+     "nom": "Cité de l'espace",
+     "url": "https://www.cite-espace.com/actualites-spatiales/retour-reussi-pour-shenzhou-23/"
+    },
+    {
+     "fait": "Le commandant reste à bord",
+     "citation": "stayed aboard and will complete China’s first year-long mission",
+     "nom": "SpacePolicyOnline",
+     "url": "https://spacepolicyonline.com/?p=92199"
+    },
+    {
+     "fait": "Atterrissage à 5 h 21 à Pékin",
+     "citation": "set down at the Dongfeng landing site in Inner Mongolia at 4:21 pm EST",
+     "nom": "SpacePolicyOnline",
+     "url": "https://spacepolicyonline.com/?p=92199"
+    }
+   ],
+   "titre": "L’équipage de Shenzhou-23 est rentré sur Terre",
+   "resume": "Deux astronautes chinois reviennent après 189 jours en orbite. Leur commandant, lui, reste là-haut pour tenir un an.",
+   "etiquette": "Réussi",
+   "ton": "bon",
+   "date": "2026-11-30",
+   "fin": "",
+   "precision": "jour",
+   "lieu": "Mongolie-Intérieure, Chine",
+   "dessin": "capsule",
+   "suite": "Zhu Yangzhu doit devenir le premier Chinois à passer un an d’affilée dans l’espace.",
+   "morceaux": [
+    {
+     "forme": "personnes",
+     "titre": "Qui rentre, qui reste ?",
+     "items": [
+      {
+       "t": "Zhang Zhiyuan",
+       "d": "Rentré après 189 jours et 6 heures en orbite."
+      },
+      {
+       "t": "Lai Ka-ying",
+       "d": "Même vol, même durée."
+      },
+      {
+       "t": "Muhammad Zeeshan Ali",
+       "d": "Premier astronaute pakistanais, rentré après 4 jours et 21 heures."
+      },
+      {
+       "t": "Zhu Yangzhu",
+       "d": "Le commandant reste à bord de la station."
+      }
+     ]
+    }
+   ]
+  },
+  "raison": "Onglet « Passé » (demande de Maxime, 28/12) : résumé de ce qui s'est passé, vérifié sur le web",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "97ffc558-1fcc-41ba-9c3f-080520117f55",
+  "bilan": {
+   "verdict": "a_eu_lieu",
+   "meme_que": -1,
+   "revoir": "",
+   "preuves": [
+    {
+     "fait": "Publication le 2 décembre 2026",
+     "citation": "released Gaia DR4 on December 2, 2026",
+     "nom": "New Space Economy",
+     "url": "https://newspaceeconomy.ca/2026/12/02/esa-gaia-dr4-release-2-8-billion-sources/"
+    },
+    {
+     "fait": "66 mois d'observations",
+     "citation": "bringing 66 months of observations into a catalog",
+     "nom": "New Space Economy",
+     "url": "https://newspaceeconomy.ca/2026/12/02/esa-gaia-dr4-release-2-8-billion-sources/"
+    },
+    {
+     "fait": "23 trous noirs dormants de plus",
+     "citation": "23 additional dormant stellar-mass black holes in the release",
+     "nom": "New Space Economy",
+     "url": "https://newspaceeconomy.ca/2026/12/02/esa-gaia-dr4-release-2-8-billion-sources/"
+    },
+    {
+     "fait": "Plusieurs milliers de planètes possibles, pas encore confirmées",
+     "citation": "several thousand possible exoplanets; those candidates remain distinct from confirmed planets",
+     "nom": "New Space Economy",
+     "url": "https://newspaceeconomy.ca/2026/12/02/esa-gaia-dr4-release-2-8-billion-sources/"
+    },
+    {
+     "fait": "Plus de 400 téraoctets de données",
+     "citation": "more than 400 terabytes of data",
+     "nom": "New Space Economy",
+     "url": "https://newspaceeconomy.ca/2026/12/02/esa-gaia-dr4-release-2-8-billion-sources/"
+    },
+    {
+     "fait": "Dernières observations le 15 janvier 2025",
+     "citation": "completed its final observations on January 15, 2025",
+     "nom": "New Space Economy",
+     "url": "https://newspaceeconomy.ca/2026/12/02/esa-gaia-dr4-release-2-8-billion-sources/"
+    },
+    {
+     "fait": "2,8 milliards d'étoiles et d'autres objets",
+     "citation": "1.5 trillion observations of 2.8 billion stars and other objects",
+     "nom": "Sci.News",
+     "url": "https://www.sci.news/astronomy/gaias-data-release-4-15240.html"
+    },
+    {
+     "fait": "La version finale couvrira 10,5 ans, pas avant fin 2030",
+     "citation": "not expected before the end of 2030",
+     "nom": "Sci.News",
+     "url": "https://www.sci.news/astronomy/gaias-data-release-4-15240.html"
+    }
+   ],
+   "titre": "Gaia a livré sa carte la plus complète du ciel",
+   "resume": "Le télescope européen y décrit 2,8 milliards d’étoiles et d’autres objets, dont 23 trous noirs jamais repérés.",
+   "etiquette": "Publié",
+   "ton": "bon",
+   "date": "2026-12-02",
+   "fin": "",
+   "precision": "jour",
+   "lieu": "",
+   "dessin": "telescope",
+   "suite": "La version finale, avec les dix ans et demi d’observations, n’est pas attendue avant fin 2030.",
+   "morceaux": [
+    {
+     "forme": "chiffres",
+     "titre": "Ce que contient la carte",
+     "items": [
+      {
+       "t": "étoiles et autres objets",
+       "v": "2,8 milliards"
+      },
+      {
+       "t": "trous noirs « dormants » découverts",
+       "v": "23"
+      },
+      {
+       "t": "d’observations rassemblées",
+       "v": "66 mois"
+      }
+     ]
+    },
+    {
+     "forme": "liste",
+     "titre": "Sûr, ou presque ?",
+     "items": [
+      {
+       "t": "23 trous noirs",
+       "d": "Repérés parce qu’ils font bouger une étoile voisine.",
+       "e": "oui"
+      },
+      {
+       "t": "Des milliers de planètes possibles",
+       "d": "Il faut encore les confirmer une par une.",
+       "e": "attente"
+      }
+     ]
+    },
+    {
+     "forme": "mots",
+     "titre": "",
+     "items": [
+      {
+       "t": "Trou noir dormant",
+       "d": "Il n’avale rien en ce moment, donc il ne brille pas : il est très difficile à voir."
+      }
+     ]
+    }
+   ]
+  },
+  "raison": "Onglet « Passé » (demande de Maxime, 28/12) : résumé de ce qui s'est passé, vérifié sur le web",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "a364385c-9a6a-4570-840d-7578ff9756be",
+  "bilan": {
+   "verdict": "a_eu_lieu",
+   "meme_que": -1,
+   "revoir": "",
+   "preuves": [
+    {
+     "fait": "Lancement en Chine le mercredi 2 décembre",
+     "citation": "officially launched the Shark plug-in hybrid electric vehicle (PHEV) pickup in China on Wednesday",
+     "nom": "CnEVPost",
+     "url": "https://cnevpost.com/2026/12/02/byd-fang-cheng-bao-brings-shark-pickup-home-to-china/"
+    },
+    {
+     "fait": "216 800 yuans",
+     "citation": "The Shark pickup starts at 216,800 yuan ($32,320) in China",
+     "nom": "CnEVPost",
+     "url": "https://cnevpost.com/2026/12/02/byd-fang-cheng-bao-brings-shark-pickup-home-to-china/"
+    },
+    {
+     "fait": "125 km en électrique",
+     "citation": "an NEDC battery range of 125 kilometers (78 miles)",
+     "nom": "CnEVPost",
+     "url": "https://cnevpost.com/2026/12/02/byd-fang-cheng-bao-brings-shark-pickup-home-to-china/"
+    },
+    {
+     "fait": "900 km au total",
+     "citation": "a combined range of 900 kilometers on a full tank and full charge",
+     "nom": "CnEVPost",
+     "url": "https://cnevpost.com/2026/12/02/byd-fang-cheng-bao-brings-shark-pickup-home-to-china/"
+    },
+    {
+     "fait": "0 à 100 km/h en 5,7 secondes",
+     "citation": "accelerate from 0 to 100 km/h in 5.7 seconds",
+     "nom": "CnEVPost",
+     "url": "https://cnevpost.com/2026/12/02/byd-fang-cheng-bao-brings-shark-pickup-home-to-china/"
+    },
+    {
+     "fait": "Tracte 2,5 tonnes",
+     "citation": "2.5-ton towing capacity",
+     "nom": "CnEVPost",
+     "url": "https://cnevpost.com/2026/12/02/byd-fang-cheng-bao-brings-shark-pickup-home-to-china/"
+    },
+    {
+     "fait": "38 367 vendus à l'étranger en dix mois",
+     "citation": "recorded cumulative overseas sales of 38,367 units in the first 10 months of this year",
+     "nom": "CnEVPost",
+     "url": "https://cnevpost.com/2026/12/02/byd-fang-cheng-bao-brings-shark-pickup-home-to-china/"
+    },
+    {
+     "fait": "D'abord lancé au Mexique en mai 2024, vendu dans plus de 10 pays dont l'Australie et le Brésil",
+     "citation": "more than 10 international markets including Australia and Brazil",
+     "nom": "CnEVPost",
+     "url": "https://cnevpost.com/2026/12/02/byd-fang-cheng-bao-brings-shark-pickup-home-to-china/"
+    },
+    {
+     "fait": "Une seule version, environ 32 500 dollars",
+     "citation": "pricing its single configuration at RMB 216,800, or approximately $32,500",
+     "nom": "TechNode",
+     "url": "https://technode.com/2026/12/03/byd-brings-shark-pickup-to-china-at-about-32500/"
+    }
+   ],
+   "titre": "Le pick-up hybride Shark de BYD est enfin vendu en Chine",
+   "resume": "Lancé au Mexique en 2024, il arrive dans son pays d’origine à 216 800 yuans, environ 32 500 dollars.",
+   "etiquette": "En vente",
+   "ton": "bon",
+   "date": "2026-12-02",
+   "fin": "",
+   "precision": "jour",
+   "lieu": "Chine",
+   "dessin": "voiture",
+   "suite": "",
+   "morceaux": [
+    {
+     "forme": "barres",
+     "titre": "Jusqu’où roule-t-il ?",
+     "items": [
+      {
+       "t": "Batterie seule",
+       "v": "125 km",
+       "n": 125
+      },
+      {
+       "t": "Batterie et essence",
+       "v": "900 km",
+       "n": 900,
+       "fort": true
+      }
+     ],
+     "d": "Selon la norme utilisée par BYD, plus généreuse que l’usage réel."
+    },
+    {
+     "forme": "fiche",
+     "titre": "En bref",
+     "items": [
+      {
+       "t": "De 0 à 100 km/h",
+       "v": "5,7 secondes"
+      },
+      {
+       "t": "Peut tracter",
+       "v": "2,5 tonnes"
+      },
+      {
+       "t": "Versions",
+       "v": "Une seule en Chine"
+      },
+      {
+       "t": "Déjà vendu en",
+       "v": "Australie, Brésil, Mexique…"
+      },
+      {
+       "t": "Ventes hors de Chine",
+       "v": "38 367 en dix mois"
+      }
+     ]
+    }
+   ]
+  },
+  "raison": "Onglet « Passé » (demande de Maxime, 28/12) : résumé de ce qui s'est passé, vérifié sur le web",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "b956e54f-a8aa-4234-9386-cabf95d5ef3d",
+  "bilan": {
+   "verdict": "a_eu_lieu",
+   "meme_que": -1,
+   "revoir": "",
+   "preuves": [
+    {
+     "fait": "Le délai a pris fin le 2 décembre 2026",
+     "citation": "expired on 2 December 2026, closing the last compliance window for generative AI systems already on the EU market",
+     "nom": "Nemko Digital",
+     "url": "https://digital.nemko.com/news/eu-ai-act-article-502-marking-deadline-hits-legacy-ai-systems"
+    },
+    {
+     "fait": "Texte, image, son et vidéo",
+     "citation": "providers of AI systems generating synthetic audio, image, video or text content, general-purpose AI systems included",
+     "nom": "Nemko Digital",
+     "url": "https://digital.nemko.com/news/eu-ai-act-article-502-marking-deadline-hits-legacy-ai-systems"
+    },
+    {
+     "fait": "Marque lisible par une machine",
+     "citation": "must ensure their outputs are marked in a machine-readable format",
+     "nom": "Nemko Digital",
+     "url": "https://digital.nemko.com/news/eu-ai-act-article-502-marking-deadline-hits-legacy-ai-systems"
+    },
+    {
+     "fait": "Exception pour l'aide à la correction",
+     "citation": "does not apply where a system performs an assistive function for standard editing",
+     "nom": "Nemko Digital",
+     "url": "https://digital.nemko.com/news/eu-ai-act-article-502-marking-deadline-hits-legacy-ai-systems"
+    },
+    {
+     "fait": "Jusqu'à 15 millions d'euros ou 3 % du chiffre d'affaires mondial",
+     "citation": "fines of up to €15 million or 3% of total worldwide annual turnover, whichever is higher",
+     "nom": "Nemko Digital",
+     "url": "https://digital.nemko.com/news/eu-ai-act-article-502-marking-deadline-hits-legacy-ai-systems"
+    },
+    {
+     "fait": "Haut risque à partir du 2 décembre 2027",
+     "citation": "Annex III systems from 2 December 2027, Annex I systems from 2 August 2028",
+     "nom": "Nemko Digital",
+     "url": "https://digital.nemko.com/news/eu-ai-act-article-502-marking-deadline-hits-legacy-ai-systems"
+    },
+    {
+     "fait": "Les nouveaux services devaient le faire depuis le 2 août 2026 ; le marquage du texte reste techniquement difficile",
+     "citation": "[résumé de la page] text marking is technically unsettled",
+     "nom": "Cloud Security Alliance",
+     "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-eu-ai-act-article50-watermarking-deadline/"
+    }
+   ],
+   "titre": "En Europe, les IA doivent signer ce qu’elles créent",
+   "resume": "Le délai accordé aux services déjà en ligne a pris fin. La marque est lisible par une machine, pas forcément par vous.",
+   "etiquette": "En vigueur",
+   "ton": "bon",
+   "date": "2026-12-02",
+   "fin": "",
+   "precision": "jour",
+   "lieu": "Union européenne",
+   "dessin": "ia",
+   "suite": "Les règles sur les IA à haut risque commenceront à s’appliquer le 2 décembre 2027.",
+   "morceaux": [
+    {
+     "forme": "liste",
+     "titre": "Ce qui doit être marqué",
+     "items": [
+      {
+       "t": "Les images et les vidéos",
+       "e": "oui"
+      },
+      {
+       "t": "Les voix et les sons",
+       "e": "oui"
+      },
+      {
+       "t": "Les textes",
+       "d": "La technique est encore fragile pour l’écrit.",
+       "e": "oui"
+      },
+      {
+       "t": "Une simple aide à la correction",
+       "d": "La règle ne s’applique pas.",
+       "e": "non"
+      }
+     ]
+    },
+    {
+     "forme": "etapes",
+     "titre": "Le calendrier",
+     "items": [
+      {
+       "t": "2 août 2026",
+       "d": "Obligatoire pour les nouveaux services.",
+       "e": "fait"
+      },
+      {
+       "t": "2 décembre 2026",
+       "d": "Obligatoire aussi pour ceux qui existaient déjà.",
+       "e": "ici"
+      },
+      {
+       "t": "2 décembre 2027",
+       "d": "Premières règles sur les IA à haut risque.",
+       "e": "attente"
+      }
+     ]
+    },
+    {
+     "forme": "chiffres",
+     "titre": "L’amende possible",
+     "items": [
+      {
+       "t": "ou 3 % des ventes mondiales de l’entreprise, si c’est plus",
+       "v": "15 millions €"
+      }
+     ]
+    }
+   ]
+  },
+  "raison": "Onglet « Passé » (demande de Maxime, 28/12) : résumé de ce qui s'est passé, vérifié sur le web",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "5a08b7fc-6324-46d4-a9f3-6ac1b6d2d562",
+  "bilan": {
+   "verdict": "a_eu_lieu",
+   "meme_que": -1,
+   "revoir": "",
+   "preuves": [
+    {
+     "fait": "Passage le 3 décembre 2026 à 3 228 km, soit 21 h 14 à Paris",
+     "citation": "[résumé de la page] 3,228 kilometers above Earth December 3, 2026",
+     "nom": "New Space Economy",
+     "url": "https://newspaceeconomy.ca/2026/12/04/europa-clipper-completes-earth-gravity-assist-december-2026/"
+    },
+    {
+     "fait": "Départ le 14 octobre 2024, passage près de Mars le 1er mars 2025 à 884 km",
+     "citation": "[résumé de la page] launched on October 14, 2024, and passed Mars on March 1, 2025, 884 kilometers above the surface",
+     "nom": "New Space Economy",
+     "url": "https://newspaceeconomy.ca/2026/12/04/europa-clipper-completes-earth-gravity-assist-december-2026/"
+    },
+    {
+     "fait": "Images de la Terre prises le 3 décembre",
+     "citation": "NASA's Europa Clipper captured images of Earth as the spacecraft flew past on Dec. 3",
+     "nom": "NASA",
+     "url": "https://nasa.gov/missions/europa-clipper/nasas-europa-clipper-snaps-earth-images-on-way-to-jupiters-icy-moon"
+    },
+    {
+     "fait": "Le passage sert à ajuster la route et à accélérer",
+     "citation": "adjust its trajectory and increase speed",
+     "nom": "NASA",
+     "url": "https://nasa.gov/missions/europa-clipper/nasas-europa-clipper-snaps-earth-images-on-way-to-jupiters-icy-moon"
+    },
+    {
+     "fait": "Arrivée autour de Jupiter en avril 2030",
+     "citation": "after entering orbit around the giant planet in April 2030",
+     "nom": "NASA",
+     "url": "https://nasa.gov/missions/europa-clipper/nasas-europa-clipper-snaps-earth-images-on-way-to-jupiters-icy-moon"
+    },
+    {
+     "fait": "Des dizaines de survols d'Europe",
+     "citation": "dozens of flybys of Jupiter's moon Europa",
+     "nom": "NASA",
+     "url": "https://nasa.gov/missions/europa-clipper/nasas-europa-clipper-snaps-earth-images-on-way-to-jupiters-icy-moon"
+    }
+   ],
+   "titre": "Europa Clipper a frôlé la Terre pour filer vers Jupiter",
+   "resume": "La sonde de la NASA est passée à 3 228 km de nous et en a profité pour photographier la planète.",
+   "etiquette": "Réussi",
+   "ton": "bon",
+   "date": "2026-12-03",
+   "fin": "",
+   "precision": "jour",
+   "lieu": "Au-dessus de la Terre",
+   "dessin": "satellite",
+   "suite": "Elle arrivera autour de Jupiter en avril 2030, puis survolera sa lune Europe des dizaines de fois.",
+   "morceaux": [
+    {
+     "forme": "etapes",
+     "titre": "Un long détour",
+     "items": [
+      {
+       "t": "14 octobre 2024",
+       "d": "Départ de la Terre.",
+       "e": "fait"
+      },
+      {
+       "t": "1er mars 2025",
+       "d": "Passage à 884 km de Mars.",
+       "e": "fait"
+      },
+      {
+       "t": "3 décembre 2026",
+       "d": "Passage près de la Terre.",
+       "e": "ici"
+      },
+      {
+       "t": "Avril 2030",
+       "d": "Arrivée autour de Jupiter.",
+       "e": "attente"
+      }
+     ]
+    },
+    {
+     "forme": "texte",
+     "titre": "Pourquoi repasser chez nous ?",
+     "d": "En frôlant la Terre, la sonde a utilisé son attraction pour changer de route et gagner de la vitesse, presque sans carburant."
+    }
+   ]
+  },
+  "raison": "Onglet « Passé » (demande de Maxime, 28/12) : résumé de ce qui s'est passé, vérifié sur le web",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "0d880944-012c-4e9e-b294-b00aa2d7248d",
+  "bilan": {
+   "verdict": "a_eu_lieu",
+   "meme_que": -1,
+   "revoir": "",
+   "preuves": [
+    {
+     "fait": "298 milliards de yuans d'accords, environ 44 milliards de dollars",
+     "citation": "cooperation agreements worth 298 billion yuan (about 44.42 billion U.S. dollars) signed during the weeklong event",
+     "nom": "People's Daily",
+     "url": "https://en.people.cn/n3/2026/1214/c90000-20528857.html"
+    },
+    {
+     "fait": "Du 7 au 13 décembre",
+     "citation": "ran from Dec. 7 to 13 in the coastal city of Zhuhai",
+     "nom": "People's Daily",
+     "url": "https://en.people.cn/n3/2026/1214/c90000-20528857.html"
+    },
+    {
+     "fait": "1 146 entreprises de 50 pays et régions",
+     "citation": "A total of 1,146 enterprises from 50 countries and regions participated in the seven-day event",
+     "nom": "People's Daily",
+     "url": "https://en.people.cn/n3/2026/1214/c90000-20528857.html"
+    },
+    {
+     "fait": "554 000 visites",
+     "citation": "drew 554,000 visits to its main exhibition area",
+     "nom": "People's Daily",
+     "url": "https://en.people.cn/n3/2026/1214/c90000-20528857.html"
+    },
+    {
+     "fait": "Plus de 250 avions et une dizaine de navires",
+     "citation": "more than 250 aircraft, around 10 ships",
+     "nom": "People's Daily",
+     "url": "https://en.people.cn/n3/2026/1214/c90000-20528857.html"
+    },
+    {
+     "fait": "L'UX2 aurait atteint 400 km/h, selon un média d'État",
+     "citation": "had reached a maximum speed of 400 km/h",
+     "nom": "The Aviationist",
+     "url": "https://theaviationist.com/2026/12/08/china-unveils-ux2-unmanned-compound-helicopter/"
+    },
+    {
+     "fait": "Vitesse pas vérifiée par une source indépendante",
+     "citation": "the claimed speed has not been independently verified",
+     "nom": "The Aviationist",
+     "url": "https://theaviationist.com/2026/12/08/china-unveils-ux2-unmanned-compound-helicopter/"
+    },
+    {
+     "fait": "Premières apparitions à Zhuhai",
+     "citation": "concluded on Sunday in Zhuhai",
+     "nom": "Bastille Post",
+     "url": "https://www.bastillepost.com/global/article/6452228-airshow-china-closes-with-record-scale-debuts-of-key-equipment"
+    }
+   ],
+   "titre": "Le salon de Zhuhai se termine sur 298 milliards de yuans d’accords",
+   "resume": "Côté nouveautés, la Chine a montré l’UX2, un hélicoptère sans pilote annoncé à 400 km/h.",
+   "etiquette": "Terminé",
+   "ton": "neutre",
+   "date": "2026-12-07",
+   "fin": "2026-12-13",
+   "precision": "jour",
+   "lieu": "Zhuhai, Chine",
+   "dessin": "helicoptere",
+   "suite": "",
+   "morceaux": [
+    {
+     "forme": "chiffres",
+     "titre": "Le salon en chiffres",
+     "items": [
+      {
+       "t": "d’accords signés, environ 44 milliards de dollars",
+       "v": "298 milliards de yuans"
+      },
+      {
+       "t": "visites",
+       "v": "554 000"
+      },
+      {
+       "t": "entreprises",
+       "v": "1 146"
+      },
+      {
+       "t": "avions et hélicoptères, au moins",
+       "v": "250"
+      }
+     ]
+    },
+    {
+     "forme": "alerte",
+     "titre": "À prendre avec prudence",
+     "d": "La vitesse de l’UX2 vient d’un média d’État chinois. Personne d’indépendant ne l’a vérifiée.",
+     "ton": "moyen"
+    }
+   ]
+  },
+  "raison": "Onglet « Passé » (demande de Maxime, 28/12) : résumé de ce qui s'est passé, vérifié sur le web",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "7034e0e5-e81f-439e-8eef-d1db4d11432a",
+  "bilan": {
+   "verdict": "en_partie",
+   "meme_que": -1,
+   "revoir": "",
+   "preuves": [
+    {
+     "fait": "Du 8 au 10 décembre 2026",
+     "citation": "took place from 8 to 10 December 2026 in Abu Dhabi",
+     "nom": "Earth Negotiations Bulletin",
+     "url": "https://enb.iisd.org/2026-un-water-conference-summary"
+    },
+    {
+     "fait": "Un compte rendu, pas un texte négocié",
+     "citation": "the Conference produced a summary of proceedings, not a negotiated text",
+     "nom": "Earth Negotiations Bulletin",
+     "url": "https://enb.iisd.org/2026-un-water-conference-summary"
+    },
+    {
+     "fait": "61 pays soutiennent la déclaration d'Abu Dhabi",
+     "citation": "61 countries endorsed the Abu Dhabi Declaration on Water for Shared Prosperity",
+     "nom": "Earth Negotiations Bulletin",
+     "url": "https://enb.iisd.org/2026-un-water-conference-summary"
+    },
+    {
+     "fait": "43,2 milliards de dollars réunis par les Émirats",
+     "citation": "The UAE secured USD 43.2 billion in water financing",
+     "nom": "Earth Negotiations Bulletin",
+     "url": "https://enb.iisd.org/2026-un-water-conference-summary"
+    },
+    {
+     "fait": "Il manque plus de 130 milliards de dollars par an",
+     "citation": "the annual financing gap exceeds USD 130 billion",
+     "nom": "Earth Negotiations Bulletin",
+     "url": "https://enb.iisd.org/2026-un-water-conference-summary"
+    },
+    {
+     "fait": "Près de 12 000 participants",
+     "citation": "Almost 12,000 people took part in the conference",
+     "nom": "Earth Negotiations Bulletin",
+     "url": "https://enb.iisd.org/2026-un-water-conference-summary"
+    },
+    {
+     "fait": "Aucun texte négocié",
+     "citation": "the states did not negotiate any text to be adopted in the plenary",
+     "nom": "Renewable Matter",
+     "url": "https://www.renewablematter.eu/en/water-un-conference-ends-without-final-declaration-but-not-failure"
+    },
+    {
+     "fait": "Prochaine conférence du 4 au 6 mai 2028",
+     "citation": "will be held in Dushanbe, Tajikistan, from 4 to 6 May 2028",
+     "nom": "Renewable Matter",
+     "url": "https://www.renewablematter.eu/en/water-un-conference-ends-without-final-declaration-but-not-failure"
+    },
+    {
+     "fait": "2,1 milliards de personnes sans eau potable sûre",
+     "citation": "2.1 billion people lack access to safely managed drinking water",
+     "nom": "The National",
+     "url": "https://thenationalnews.com/news/uae/2026/12/11/eighty-world-leaders-back-abu-dhabi-declaration-to-secure-global-water-access"
+    },
+    {
+     "fait": "Déclaration sans obligation",
+     "citation": "no legal or financial obligations",
+     "nom": "The National",
+     "url": "https://thenationalnews.com/news/uae/2026/12/11/eighty-world-leaders-back-abu-dhabi-declaration-to-secure-global-water-access"
+    }
+   ],
+   "titre": "Conférence sur l’eau : des milliards promis, mais pas d’accord commun",
+   "resume": "Les États n’ont négocié aucun texte à signer ensemble. Une déclaration sans obligation a été soutenue par 61 pays.",
+   "etiquette": "Promesses",
+   "ton": "moyen",
+   "date": "2026-12-08",
+   "fin": "2026-12-10",
+   "precision": "jour",
+   "lieu": "Abu Dhabi, Émirats arabes unis",
+   "dessin": "goutte",
+   "suite": "La prochaine conférence aura lieu du 4 au 6 mai 2028 à Douchanbé, au Tadjikistan.",
+   "morceaux": [
+    {
+     "forme": "chiffres",
+     "titre": "Le problème",
+     "items": [
+      {
+       "t": "de personnes n’ont pas d’eau potable sûre",
+       "v": "2,1 milliards"
+      }
+     ]
+    },
+    {
+     "forme": "barres",
+     "titre": "L’argent, en dollars",
+     "items": [
+      {
+       "t": "Annoncé par les Émirats arabes unis",
+       "v": "43,2 milliards $",
+       "n": 43.2,
+       "fort": true
+      },
+      {
+       "t": "Ce qui manque chaque année dans le monde",
+       "v": "130 milliards $",
+       "n": 130
+      }
+     ],
+     "d": "Les 43,2 milliards sont une somme totale, pas un montant par an."
+    },
+    {
+     "forme": "liste",
+     "titre": "Ce qui en sort",
+     "items": [
+      {
+       "t": "Une déclaration soutenue par 61 pays",
+       "d": "Elle n’oblige à rien.",
+       "e": "info"
+      },
+      {
+       "t": "Un texte négocié par tous",
+       "d": "Ce sera l’enjeu de la prochaine conférence.",
+       "e": "non"
+      }
+     ]
+    }
+   ]
+  },
+  "raison": "Onglet « Passé » (demande de Maxime, 28/12) : résumé de ce qui s'est passé, vérifié sur le web",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "06055e6d-78bc-4611-a610-03c0dbca95ac",
+  "bilan": {
+   "verdict": "a_eu_lieu",
+   "meme_que": -1,
+   "revoir": "",
+   "preuves": [
+    {
+     "fait": "Huit prix sur neuf nominations",
+     "citation": "won eight out of nine categories it was nominated in",
+     "nom": "Dot Esports",
+     "url": "https://dotesports.com/general/news/the-game-awards-2026-winners"
+    },
+    {
+     "fait": "Cérémonie jeudi 10 décembre à Los Angeles",
+     "citation": "on Thursday night in Los Angeles",
+     "nom": "Dot Esports",
+     "url": "https://dotesports.com/general/news/the-game-awards-2026-winners"
+    },
+    {
+     "fait": "Mina the Hollower, meilleur jeu indépendant",
+     "citation": "Best Indie Game: Mina the Hollower",
+     "nom": "GamesBeat",
+     "url": "https://gamesbeat.com/here-are-all-of-the-winners-at-the-game-awards-2026/"
+    },
+    {
+     "fait": "Liste des gagnants : Zelda Ocarina of Time pour la direction artistique, Big Walk pour le multijoueur, The Witcher IV pour le plus attendu",
+     "citation": "Another year of The Game Awards has passed, which means a lot of trophies were awarded to winners",
+     "nom": "Game Informer",
+     "url": "https://gameinformer.com/the-game-awards-2026/2026/12/09/every-winner-at-the-game-awards-2026"
+    },
+    {
+     "fait": "Nommés : 007 First Light, Control Resonant, Phantom Blade Zero, Resident Evil Requiem, Zelda",
+     "citation": "Complete list of winners as GTA 6 wins Game of the Year and 7 more awards",
+     "nom": "VGC",
+     "url": "https://www.videogameschronicle.com/news/the-game-awards-2026-complete-list-of-winners/"
+    }
+   ],
+   "titre": "GTA VI rafle huit prix aux Game Awards, dont jeu de l’année",
+   "resume": "Il était nommé dans neuf catégories. Mina the Hollower est élu meilleur jeu indépendant.",
+   "etiquette": "Prix remis",
+   "ton": "neutre",
+   "date": "2026-12-10",
+   "fin": "",
+   "precision": "jour",
+   "lieu": "Los Angeles, États-Unis",
+   "dessin": "coupe",
+   "suite": "The Witcher 4, élu jeu le plus attendu, n’est pas encore sorti.",
+   "morceaux": [
+    {
+     "forme": "fiche",
+     "titre": "Le palmarès",
+     "items": [
+      {
+       "t": "Jeu de l’année",
+       "v": "GTA VI"
+      },
+      {
+       "t": "Jeu indépendant",
+       "v": "Mina the Hollower"
+      },
+      {
+       "t": "Direction artistique",
+       "v": "Zelda: Ocarina of Time"
+      },
+      {
+       "t": "Multijoueur",
+       "v": "Big Walk"
+      },
+      {
+       "t": "Actrice",
+       "v": "Manni L. Perez (Lucia, GTA VI)"
+      },
+      {
+       "t": "Jeu le plus attendu",
+       "v": "The Witcher 4"
+      }
+     ]
+    },
+    {
+     "forme": "texte",
+     "titre": "Ses rivaux pour le grand prix",
+     "d": "007 First Light, Control Resonant, Phantom Blade Zero, Resident Evil Requiem et Zelda: Ocarina of Time."
+    }
+   ]
+  },
+  "raison": "Onglet « Passé » (demande de Maxime, 28/12) : résumé de ce qui s'est passé, vérifié sur le web",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "c14da475-b1a1-4830-ab72-615f8db875af",
+  "bilan": {
+   "verdict": "a_eu_lieu",
+   "meme_que": -1,
+   "revoir": "",
+   "preuves": [
+    {
+     "fait": "Boule de feu filmée le 14 décembre 2026 à 0 h 12, heure locale",
+     "citation": "at 04:12 UTC on December 14, 2026",
+     "nom": "The Watchers",
+     "url": "https://watchers.news/2026/12/15/geminid-fireball-puerto-rico/"
+    },
+    {
+     "fait": "Filmée par Frankie Lucena à Cabo Rojo, Porto Rico",
+     "citation": "Astrophotographer Frankie Lucena filmed a bright Geminid fireball from Cabo Rojo, Puerto Rico",
+     "nom": "The Watchers",
+     "url": "https://watchers.news/2026/12/15/geminid-fireball-puerto-rico/"
+    },
+    {
+     "fait": "Son météore le plus brillant en plus de 20 ans",
+     "citation": "brightest recording in more than 20 years",
+     "nom": "The Watchers",
+     "url": "https://watchers.news/2026/12/15/geminid-fireball-puerto-rico/"
+    },
+    {
+     "fait": "150 par heure prévues dans un ciel parfait",
+     "citation": "The IMO predicted a maximum zenithal hourly rate (ZHR) of 150",
+     "nom": "The Watchers",
+     "url": "https://watchers.news/2026/12/15/geminid-fireball-puerto-rico/"
+    },
+    {
+     "fait": "Nuit du 13 au 14 décembre",
+     "citation": "dazzled the skies overnight on December 13-14",
+     "nom": "The News International",
+     "url": "https://www.thenews.com.pk/latest/1427657-geminid-meteor-shower-2026-illuminates-skies-worldwide-see-breathtaking-photos"
+    },
+    {
+     "fait": "Photos au large de la Norvège",
+     "citation": "off the coast of Norway",
+     "nom": "The News International",
+     "url": "https://www.thenews.com.pk/latest/1427657-geminid-meteor-shower-2026-illuminates-skies-worldwide-see-breathtaking-photos"
+    },
+    {
+     "fait": "Photos en Chine",
+     "citation": "captured meteors above China",
+     "nom": "The News International",
+     "url": "https://www.thenews.com.pk/latest/1427657-geminid-meteor-shower-2026-illuminates-skies-worldwide-see-breathtaking-photos"
+    },
+    {
+     "fait": "Poussières de l'astéroïde Phaéton",
+     "citation": "tiny particles released by asteroid 3200 Phaethon",
+     "nom": "The News International",
+     "url": "https://www.thenews.com.pk/latest/1427657-geminid-meteor-shower-2026-illuminates-skies-worldwide-see-breathtaking-photos"
+    },
+    {
+     "fait": "Quadrantides début janvier 2027",
+     "citation": "will peak in early January 2027",
+     "nom": "The News International",
+     "url": "https://www.thenews.com.pk/latest/1427657-geminid-meteor-shower-2026-illuminates-skies-worldwide-see-breathtaking-photos"
+    }
+   ],
+   "titre": "Les Géminides ont illuminé la nuit, jusqu’à une boule de feu",
+   "resume": "À Porto Rico, un photographe a filmé son météore le plus brillant en plus de 20 ans.",
+   "etiquette": "C’est passé",
+   "ton": "neutre",
+   "date": "2026-12-13",
+   "fin": "2026-12-14",
+   "precision": "jour",
+   "lieu": "",
+   "dessin": "meteores",
+   "suite": "Les Quadrantides, autre pluie d’étoiles filantes, arrivent début janvier 2027.",
+   "morceaux": [
+    {
+     "forme": "lieux",
+     "titre": "Où elles ont été vues",
+     "items": [
+      {
+       "t": "Porto Rico",
+       "d": "Une boule de feu, le 14 décembre à 0 h 12."
+      },
+      {
+       "t": "Au large de la Norvège",
+       "d": "Des étoiles filantes photographiées en mer."
+      },
+      {
+       "t": "Chine",
+       "d": "Plusieurs photographes les ont saisies."
+      }
+     ]
+    },
+    {
+     "forme": "chiffres",
+     "titre": "Combien par heure ?",
+     "items": [
+      {
+       "t": "au maximum, prévues dans un ciel parfait",
+       "v": "150"
+      }
+     ],
+     "d": "Le comptage final n’est pas encore connu."
+    },
+    {
+     "forme": "mots",
+     "titre": "",
+     "items": [
+      {
+       "t": "Géminides",
+       "d": "Des poussières lâchées par l’astéroïde Phaéton, qui brûlent en entrant dans l’air."
+      }
+     ]
+    }
+   ]
+  },
+  "raison": "Onglet « Passé » (demande de Maxime, 28/12) : résumé de ce qui s'est passé, vérifié sur le web",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "3f14a778-a10f-407c-a755-d1389bc6af86",
+  "bilan": {
+   "verdict": "en_partie",
+   "meme_que": -1,
+   "revoir": "",
+   "preuves": [
+    {
+     "fait": "260 millions d'euros réaffectés",
+     "citation": "With €260 million ($280 million) reallocated from Gateway and related programs",
+     "nom": "SpacePolicyOnline",
+     "url": "https://spacepolicyonline.com/news/esa-makes-historic-decision-for-future-spaceflight/"
+    },
+    {
+     "fait": "100 millions pour préparer le transport d'astronautes, 100 millions pour les activités robotiques sur la Lune, 60 millions pour les modules d'Orion",
+     "citation": "[résumé de la page] About €100 million for crew transportation preparatory studies and technology",
+     "nom": "SpacePolicyOnline",
+     "url": "https://spacepolicyonline.com/news/esa-makes-historic-decision-for-future-spaceflight/"
+    },
+    {
+     "fait": "Prochaine réunion en 2028 en Italie",
+     "citation": "The next regular Ministerial Meeting will be in Italy in 2028 where further decisions will be made",
+     "nom": "SpacePolicyOnline",
+     "url": "https://spacepolicyonline.com/news/esa-makes-historic-decision-for-future-spaceflight/"
+    },
+    {
+     "fait": "Accord unanime le 15 décembre à Rome ; décision en novembre 2028 à Matera",
+     "citation": "[résumé de la page] Ministers met in Rome on December 15 and unanimously adopted a resolution",
+     "nom": "Brussels Signal",
+     "url": "https://brusselssignal.eu/2026/12/europe-agrees-e260-million-to-kickstart-independent-human-spaceflight-programme/"
+    },
+    {
+     "fait": "Premier vol habité européen visé pour 2036 au plus tard ; coût de 9 à 10 milliards d'euros",
+     "citation": "[résumé de la page] first crewed European flight by 2036",
+     "nom": "Brussels Signal",
+     "url": "https://brusselssignal.eu/2026/12/europe-agrees-e260-million-to-kickstart-independent-human-spaceflight-programme/"
+    }
+   ],
+   "titre": "L’Europe fait un premier pas vers son propre vaisseau habité",
+   "resume": "Les ministres financent les études, pas encore la construction. Le vrai choix est reporté à 2028.",
+   "etiquette": "Premier oui",
+   "ton": "moyen",
+   "date": "2026-12-15",
+   "fin": "",
+   "precision": "jour",
+   "lieu": "Rome, Italie",
+   "dessin": "capsule",
+   "suite": "Les ministres décideront en novembre 2028, à Matera, en Italie, s’ils lancent la construction.",
+   "morceaux": [
+    {
+     "forme": "parts",
+     "titre": "260 millions d’euros déjà prévus, dépensés autrement",
+     "items": [
+      {
+       "t": "Transport d’astronautes",
+       "v": "100 millions €",
+       "n": 100,
+       "ton": "bon"
+      },
+      {
+       "t": "Robots pour la Lune",
+       "v": "100 millions €",
+       "n": 100
+      },
+      {
+       "t": "Modules du vaisseau américain Orion",
+       "v": "60 millions €",
+       "n": 60
+      }
+     ],
+     "unite": "millions €"
+    },
+    {
+     "forme": "etapes",
+     "titre": "Le chemin est encore long",
+     "items": [
+      {
+       "t": "Décembre 2026",
+       "d": "Les études sont lancées.",
+       "e": "ici"
+      },
+      {
+       "t": "Novembre 2028",
+       "d": "Construire ou non : les ministres tranchent.",
+       "e": "attente"
+      },
+      {
+       "t": "2036 au plus tard",
+       "d": "Premier vol européen avec équipage, si tout va bien.",
+       "e": "attente"
+      }
+     ]
+    },
+    {
+     "forme": "texte",
+     "titre": "Pourquoi tant attendre ?",
+     "d": "Le programme complet coûterait de 9 à 10 milliards d’euros. Aujourd’hui, l’Europe dépend des fusées des autres pour envoyer ses astronautes."
+    }
+   ]
+  },
+  "raison": "Onglet « Passé » (demande de Maxime, 28/12) : résumé de ce qui s'est passé, vérifié sur le web",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "796915c9-8380-4a8d-ad80-54bc2a0b70ff",
+  "bilan": {
+   "verdict": "a_eu_lieu",
+   "meme_que": -1,
+   "revoir": "2027-01-31",
+   "preuves": [
+    {
+     "fait": "22 pays pour, 1 abstention ; la position de 4 pays n'est pas connue",
+     "citation": "[résumé de la page] 22 member states four states beyond those 22 votes and the abstention",
+     "nom": "GoodCarBadCar",
+     "url": "https://www.goodcarbadcar.net/tesla-assisted-driving-eu-vote-december-2026/"
+    },
+    {
+     "fait": "Aucun pays contre",
+     "citation": "No country voted against it on Tuesday",
+     "nom": "investingLive",
+     "url": "https://investinglive.com/stocks/tesla-wins-eu-vote-on-assisted-driving-after-three-concessions-final-nod-due-in-january/"
+    },
+    {
+     "fait": "Décision formelle en janvier 2027",
+     "citation": "plans to adopt a formal decision in January",
+     "nom": "investingLive",
+     "url": "https://investinglive.com/stocks/tesla-wins-eu-vote-on-assisted-driving-after-three-concessions-final-nod-due-in-january/"
+    },
+    {
+     "fait": "Les 15 autres pays comprennent la France",
+     "citation": "The remaining 15 include Germany, France, Spain and Poland",
+     "nom": "investingLive",
+     "url": "https://investinglive.com/stocks/tesla-wins-eu-vote-on-assisted-driving-after-three-concessions-final-nod-due-in-january/"
+    },
+    {
+     "fait": "12 pays l'autorisaient déjà",
+     "citation": "The 12 countries that already recognized the Dutch approval were on borrowed time",
+     "nom": "Electrek",
+     "url": "https://electrek.co/2026/12/15/tesla-assisted-driving-fsd-eu-approval-vote/"
+    },
+    {
+     "fait": "Changement de nom",
+     "citation": "Tesla had to rename the system",
+     "nom": "Electrek",
+     "url": "https://electrek.co/2026/12/15/tesla-assisted-driving-fsd-eu-approval-vote/"
+    },
+    {
+     "fait": "Marge de vitesse de 10 % au lieu de 50 %",
+     "citation": "cut its speed margin from 50% to 10% over the limit",
+     "nom": "Electrek",
+     "url": "https://electrek.co/2026/12/15/tesla-assisted-driving-fsd-eu-approval-vote/"
+    },
+    {
+     "fait": "Mains sur le volant au-delà de 130 km/h",
+     "citation": "hands on the wheel above 130 km/h (81 mph)",
+     "nom": "Electrek",
+     "url": "https://electrek.co/2026/12/15/tesla-assisted-driving-fsd-eu-approval-vote/"
+    }
+   ],
+   "titre": "L’Europe dit oui à la conduite assistée de Tesla",
+   "resume": "22 pays ont voté pour, aucun contre. La Commission européenne doit encore signer, en janvier.",
+   "etiquette": "Adopté",
+   "ton": "bon",
+   "date": "2026-12-15",
+   "fin": "",
+   "precision": "jour",
+   "lieu": "Bruxelles, Belgique",
+   "dessin": "vote",
+   "suite": "Douze pays l’autorisaient déjà. Les quinze autres, dont la France, attendent la décision officielle prévue en janvier 2027.",
+   "morceaux": [
+    {
+     "forme": "parts",
+     "titre": "Le vote des 27 pays",
+     "items": [
+      {
+       "t": "Pour",
+       "v": "22",
+       "n": 22,
+       "ton": "bon"
+      },
+      {
+       "t": "Contre",
+       "v": "0",
+       "n": 0,
+       "ton": "mauvais"
+      },
+      {
+       "t": "Abstention",
+       "v": "1",
+       "n": 1,
+       "ton": "moyen"
+      },
+      {
+       "t": "Position non connue",
+       "v": "4",
+       "n": 4
+      }
+     ],
+     "unite": "pays"
+    },
+    {
+     "forme": "liste",
+     "titre": "Ce que Tesla a dû accepter",
+     "items": [
+      {
+       "t": "Changer de nom",
+       "d": "Le système ne s’appelle plus « Full Self-Driving » en Europe.",
+       "e": "oui"
+      },
+      {
+       "t": "Rouler moins vite",
+       "d": "10 % au-dessus de la limite au maximum, au lieu de 50 %.",
+       "e": "oui"
+      },
+      {
+       "t": "Les mains sur le volant",
+       "d": "Obligatoire au-delà de 130 km/h.",
+       "e": "oui"
+      }
+     ]
+    },
+    {
+     "forme": "alerte",
+     "titre": "",
+     "d": "Ce n’est pas une voiture autonome : le conducteur reste responsable et doit surveiller la route.",
+     "ton": "moyen"
+    }
+   ]
+  },
+  "raison": "Onglet « Passé » (demande de Maxime, 28/12) : résumé de ce qui s'est passé, vérifié sur le web",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "7da18a21-c69e-4bab-a570-c63e7d781f33",
+  "bilan": {
+   "verdict": "a_eu_lieu",
+   "meme_que": -1,
+   "revoir": "",
+   "preuves": [
+    {
+     "fait": "Vendue en France depuis le 21 décembre 2026, sans remboursement",
+     "citation": "Au 21 décembre 2026, il est commercialisé sans prise en charge par l'Assurance maladie",
+     "nom": "Vidal",
+     "url": "https://www.vidal.fr/actualites/38738-diabete-obesite-surpoids-avec-comorbidite-foundayo-nouvel-analogue-du-glp-1-en-comprime.html"
+    },
+    {
+     "fait": "Adultes avec un IMC de 30 ou plus, ou de 27 ou plus avec une maladie liée au poids",
+     "citation": "≥ 30 kg/m2 (obésité) ; ≥ 27 kg/m2 et < 30 kg/m2 (surpoids)",
+     "nom": "Vidal",
+     "url": "https://www.vidal.fr/actualites/38738-diabete-obesite-surpoids-avec-comorbidite-foundayo-nouvel-analogue-du-glp-1-en-comprime.html"
+    },
+    {
+     "fait": "Aussi contre le diabète de type 2",
+     "citation": "indiqué dans le traitement du diabète de type 2",
+     "nom": "Vidal",
+     "url": "https://www.vidal.fr/actualites/38738-diabete-obesite-surpoids-avec-comorbidite-foundayo-nouvel-analogue-du-glp-1-en-comprime.html"
+    },
+    {
+     "fait": "Un comprimé par jour, avec ou sans repas",
+     "citation": "en prise unique quotidienne (1 prise par jour)",
+     "nom": "Vidal",
+     "url": "https://www.vidal.fr/actualites/38738-diabete-obesite-surpoids-avec-comorbidite-foundayo-nouvel-analogue-du-glp-1-en-comprime.html"
+    },
+    {
+     "fait": "Sur ordonnance",
+     "citation": "il sera disponible sur ordonnance dans les pharmacies françaises dès le lundi 21 décembre",
+     "nom": "Presse-citron",
+     "url": "https://www.presse-citron.net/nouvelle-pilule-anti-obesite-arrive-france-lundi-21-decembre-rival-wegovy-va-il-detroner/"
+    },
+    {
+     "fait": "Environ 150 euros par mois pour les premières doses",
+     "citation": "Lilly annonce environ 5 euros par jour, soit près de 150 euros par mois",
+     "nom": "Presse-citron",
+     "url": "https://www.presse-citron.net/nouvelle-pilule-anti-obesite-arrive-france-lundi-21-decembre-rival-wegovy-va-il-detroner/"
+    },
+    {
+     "fait": "11,2 % du poids perdu en 72 semaines, contre 2,1 % avec un faux médicament",
+     "citation": "les participants sous dose maximale ont perdu en moyenne 11,2 % de leur poids",
+     "nom": "Presse-citron",
+     "url": "https://www.presse-citron.net/nouvelle-pilule-anti-obesite-arrive-france-lundi-21-decembre-rival-wegovy-va-il-detroner/"
+    },
+    {
+     "fait": "Commercialisé le 21 décembre",
+     "citation": "Il sera commercialisé en France sous le nom Foundayo dès le 21 décembre",
+     "nom": "Le Quotidien du pharmacien",
+     "url": "https://www.lequotidiendupharmacien.fr/exercice-pro/foundayo-le-traitement-de-lilly-arrive-en-france-des-le-21-decembre-sans-remboursement"
+    }
+   ],
+   "titre": "La pilule anti-obésité Foundayo est en pharmacie",
+   "resume": "Elle est vendue sur ordonnance et n’est pas remboursée : environ 150 € par mois au début du traitement.",
+   "etiquette": "Disponible",
+   "ton": "bon",
+   "date": "2026-12-21",
+   "fin": "",
+   "precision": "jour",
+   "lieu": "France",
+   "dessin": "pilule",
+   "suite": "",
+   "morceaux": [
+    {
+     "forme": "fiche",
+     "titre": "En pratique",
+     "items": [
+      {
+       "t": "Ordonnance",
+       "v": "Obligatoire"
+      },
+      {
+       "t": "Remboursement",
+       "v": "Aucun"
+      },
+      {
+       "t": "Prix",
+       "v": "Environ 150 € par mois pour les premières doses"
+      },
+      {
+       "t": "Prise",
+       "v": "1 comprimé par jour, avec ou sans repas"
+      }
+     ]
+    },
+    {
+     "forme": "barres",
+     "titre": "Poids perdu en 72 semaines",
+     "items": [
+      {
+       "t": "Foundayo, dose la plus forte",
+       "v": "11,2 %",
+       "n": 11.2,
+       "fort": true
+      },
+      {
+       "t": "Faux médicament",
+       "v": "2,1 %",
+       "n": 2.1
+      }
+     ],
+     "d": "Moyennes d’un grand essai mené par le laboratoire."
+    },
+    {
+     "forme": "liste",
+     "titre": "Pour qui ?",
+     "items": [
+      {
+       "t": "Adultes en situation d’obésité",
+       "d": "IMC de 30 ou plus.",
+       "e": "oui"
+      },
+      {
+       "t": "Adultes en surpoids",
+       "d": "IMC de 27 ou plus, avec une maladie liée au poids.",
+       "e": "oui"
+      },
+      {
+       "t": "Certains adultes diabétiques",
+       "d": "Diabète de type 2.",
+       "e": "oui"
+      }
+     ]
+    },
+    {
+     "forme": "mots",
+     "titre": "",
+     "items": [
+      {
+       "t": "IMC",
+       "d": "Indice de masse corporelle : le poids divisé par la taille au carré."
+      }
+     ]
+    }
+   ]
+  },
+  "raison": "Onglet « Passé » (demande de Maxime, 28/12) : résumé de ce qui s'est passé, vérifié sur le web",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "d3c7ae1e-69be-412f-bb9a-f33b1c73a059",
+  "bilan": {
+   "verdict": "a_eu_lieu",
+   "meme_que": -1,
+   "revoir": "",
+   "preuves": [
+    {
+     "fait": "Décollage le 21 décembre à 15 h 13, heure du Texas",
+     "citation": "Booster 23 lifted off at 4:13 p.m. ET with all 33 of its Raptor engines firing",
+     "nom": "SpaceQ",
+     "url": "https://spaceq.ca/starship-flight-16-first-v3-booster-catch/"
+    },
+    {
+     "fait": "Premier étage rattrapé 6 minutes et demie après le décollage",
+     "citation": "about six and a half minutes after Starship Flight 16 lifted off from Starbase, Texas",
+     "nom": "SpaceQ",
+     "url": "https://spaceq.ca/starship-flight-16-first-v3-booster-catch/"
+    },
+    {
+     "fait": "Vaisseau rattrapé le lendemain, le 22 décembre",
+     "citation": "SpaceX caught it at the same tower on Tuesday",
+     "nom": "SpaceQ",
+     "url": "https://spaceq.ca/starship-flight-16-first-v3-booster-catch/"
+    },
+    {
+     "fait": "Au vol 15, vaisseau rattrapé mais premier étage perdu",
+     "citation": "On Flight 15 in November, SpaceX caught its first ship but lost the booster",
+     "nom": "SpaceQ",
+     "url": "https://spaceq.ca/starship-flight-16-first-v3-booster-catch/"
+    },
+    {
+     "fait": "Premier lancement de Floride début 2027",
+     "citation": "The first Florida launch is tentatively scheduled for early 2027",
+     "nom": "SpaceQ",
+     "url": "https://spaceq.ca/starship-flight-16-first-v3-booster-catch/"
+    },
+    {
+     "fait": "24 satellites Starlink",
+     "citation": "deployed 24 next-generation Starlink satellites",
+     "nom": "MiGFlug",
+     "url": "https://migflug.com/afterburner/starship-flight-16-ship-43-booster-23-double-catch-full-recovery-december-2026/"
+    },
+    {
+     "fait": "Après environ 22 heures et demie",
+     "citation": "after about 22.5 hours",
+     "nom": "MiGFlug",
+     "url": "https://migflug.com/afterburner/starship-flight-16-ship-43-booster-23-double-catch-full-recovery-december-2026/"
+    },
+    {
+     "fait": "Aller sur la Lune demandera de refaire le plein en orbite",
+     "citation": "will depend on refuelling Starship in orbit",
+     "nom": "MiGFlug",
+     "url": "https://migflug.com/afterburner/starship-flight-16-ship-43-booster-23-double-catch-full-recovery-december-2026/"
+    }
+   ],
+   "titre": "Starship est revenue entière sur Terre",
+   "resume": "Le premier étage puis le vaisseau ont été rattrapés par les bras de la tour. Une première en un seul vol.",
+   "etiquette": "Réussi",
+   "ton": "bon",
+   "date": "2026-12-21",
+   "fin": "2026-12-22",
+   "precision": "jour",
+   "lieu": "Starbase, Texas",
+   "dessin": "tour",
+   "suite": "SpaceX prépare la réutilisation du premier étage. Un premier décollage depuis la Floride est envisagé début 2027.",
+   "morceaux": [
+    {
+     "forme": "liste",
+     "titre": "Les objectifs du vol",
+     "items": [
+      {
+       "t": "Rattraper le premier étage",
+       "d": "6 minutes et demie après le décollage.",
+       "e": "oui"
+      },
+      {
+       "t": "Déposer 24 satellites Starlink",
+       "e": "oui"
+      },
+      {
+       "t": "Rattraper le vaisseau",
+       "d": "22 heures et demie après le décollage.",
+       "e": "oui"
+      }
+     ]
+    },
+    {
+     "forme": "colonnes",
+     "titre": "En un mois, tout a changé",
+     "items": [
+      {
+       "t": "Vol de novembre",
+       "d": "Le vaisseau avait été rattrapé, mais le premier étage était perdu.",
+       "ton": "moyen"
+      },
+      {
+       "t": "Vol de décembre",
+       "d": "Les deux sont revenus à la même tour.",
+       "ton": "bon"
+      }
+     ]
+    },
+    {
+     "forme": "liste",
+     "titre": "Ce qui reste à prouver",
+     "items": [
+      {
+       "t": "Faire revoler les deux étages",
+       "e": "attente"
+      },
+      {
+       "t": "Refaire le plein en orbite",
+       "d": "Indispensable pour aller vers la Lune.",
+       "e": "attente"
+      }
+     ]
+    }
+   ]
+  },
+  "raison": "Onglet « Passé » (demande de Maxime, 28/12) : résumé de ce qui s'est passé, vérifié sur le web",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "520b1442-501d-46a6-8909-c709027ee28a",
+  "bilan": {
+   "verdict": "a_eu_lieu",
+   "meme_que": -1,
+   "revoir": "",
+   "preuves": [
+    {
+     "fait": "Présenté le 22 décembre dans une émission en ligne",
+     "citation": "In a Nintendo Direct livestream today, December 22",
+     "nom": "GamesBeat",
+     "url": "https://gamesbeat.com/nintendo-reveals-legend-of-zelda-movie-trailer-and-announces-new-cast-members-in-direct-livestream/"
+    },
+    {
+     "fait": "Link joué par Benjamin Evan Ainsworth",
+     "citation": "Benjamin Evan Ainsworth wielding what appears to be the Master Sword as Link",
+     "nom": "GamesBeat",
+     "url": "https://gamesbeat.com/nintendo-reveals-legend-of-zelda-movie-trailer-and-announces-new-cast-members-in-direct-livestream/"
+    },
+    {
+     "fait": "Zelda jouée par Bo Bragason",
+     "citation": "Zelda, played by Bo Bragason",
+     "nom": "GamesBeat",
+     "url": "https://gamesbeat.com/nintendo-reveals-legend-of-zelda-movie-trailer-and-announces-new-cast-members-in-direct-livestream/"
+    },
+    {
+     "fait": "Ganondorf joué par Uli Latukefu",
+     "citation": "Uli Latukefu will star as Ganondorf",
+     "nom": "GamesBeat",
+     "url": "https://gamesbeat.com/nintendo-reveals-legend-of-zelda-movie-trailer-and-announces-new-cast-members-in-direct-livestream/"
+    },
+    {
+     "fait": "Impa jouée par Dichen Lachman",
+     "citation": "the film will feature actress Dichen Lachman in the role of Impa",
+     "nom": "GamesBeat",
+     "url": "https://gamesbeat.com/nintendo-reveals-legend-of-zelda-movie-trailer-and-announces-new-cast-members-in-direct-livestream/"
+    },
+    {
+     "fait": "Terry joué par Simon Helberg",
+     "citation": "Simon Helberg would play the role of Beedle in the film",
+     "nom": "GamesBeat",
+     "url": "https://gamesbeat.com/nintendo-reveals-legend-of-zelda-movie-trailer-and-announces-new-cast-members-in-direct-livestream/"
+    },
+    {
+     "fait": "Sortie en France le 28 avril 2027, deux jours avant les États-Unis (30 avril)",
+     "citation": "sortira le mercredi 28 avril 2027 dans les cinémas français, soit deux jours avant les États-Unis",
+     "nom": "JustGeek",
+     "url": "https://www.justgeek.fr/the-legend-of-zelda-film-bande-annonce-163180/"
+    },
+    {
+     "fait": "Réalisé par Wes Ball",
+     "citation": "Réalisé par Wes Ball, le film sortira dans les salles françaises le 28 avril 2027",
+     "nom": "JustGeek",
+     "url": "https://www.justgeek.fr/the-legend-of-zelda-film-bande-annonce-163180/"
+    }
+   ],
+   "titre": "Nintendo a montré les premières images du film Zelda",
+   "resume": "La bande-annonce révèle les paysages d’Hyrule et l’acteur qui jouera Ganondorf, le grand méchant.",
+   "etiquette": "C’est fait",
+   "ton": "bon",
+   "date": "2026-12-22",
+   "fin": "",
+   "precision": "jour",
+   "lieu": "En ligne",
+   "dessin": "ecran",
+   "suite": "Le film sort en France le 28 avril 2027, deux jours avant les États-Unis.",
+   "morceaux": [
+    {
+     "forme": "personnes",
+     "titre": "Qui joue qui ?",
+     "items": [
+      {
+       "t": "Benjamin Evan Ainsworth",
+       "d": "Link, le héros"
+      },
+      {
+       "t": "Bo Bragason",
+       "d": "La princesse Zelda"
+      },
+      {
+       "t": "Uli Latukefu",
+       "d": "Ganondorf, le grand méchant"
+      },
+      {
+       "t": "Dichen Lachman",
+       "d": "Impa, la protectrice de Zelda"
+      }
+     ]
+    },
+    {
+     "forme": "fiche",
+     "titre": "Le film",
+     "items": [
+      {
+       "t": "Réalisateur",
+       "v": "Wes Ball"
+      },
+      {
+       "t": "En France",
+       "v": "28 avril 2027"
+      },
+      {
+       "t": "Aux États-Unis",
+       "v": "30 avril 2027"
+      }
+     ]
+    }
+   ]
+  },
+  "raison": "Onglet « Passé » (demande de Maxime, 28/12) : résumé de ce qui s'est passé, vérifié sur le web",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "4f26633c-07ae-4ffa-8c45-3a587a4e38c8",
+  "bilan": {
+   "verdict": "a_eu_lieu",
+   "meme_que": -1,
+   "revoir": "",
+   "preuves": [
+    {
+     "fait": "Décollage le 23 décembre 2026 à 18 h 16, heure locale",
+     "citation": "launched from Rocket Lab Launch Complex 1 in New Zealand at 6:16 p.m. NZDT on December 23, 2026",
+     "nom": "GlobeNewswire (Rocket Lab)",
+     "url": "https://globenewswire.com/news-release/2026/12/23/3426569/0/en/mission-success-rocket-lab-delivers-loxsat-launch-and-spacecraft-mission-for-eta-space-nasa.html"
+    },
+    {
+     "fait": "Orbite à 450 km",
+     "citation": "to deliver the mission to a 450km low Earth orbit",
+     "nom": "GlobeNewswire (Rocket Lab)",
+     "url": "https://globenewswire.com/news-release/2026/12/23/3426569/0/en/mission-success-rocket-lab-delivers-loxsat-launch-and-spacecraft-mission-for-eta-space-nasa.html"
+    },
+    {
+     "fait": "Neuf mois d'essais",
+     "citation": "before Eta Space’s nine-month LOXSAT campaign begins",
+     "nom": "GlobeNewswire (Rocket Lab)",
+     "url": "https://globenewswire.com/news-release/2026/12/23/3426569/0/en/mission-success-rocket-lab-delivers-loxsat-launch-and-spacecraft-mission-for-eta-space-nasa.html"
+    },
+    {
+     "fait": "Une expérience pour prouver comment faire le plein dans l'espace",
+     "citation": "an orbital experiment to prove technologies for refueling vehicles in space",
+     "nom": "GlobeNewswire (Rocket Lab)",
+     "url": "https://globenewswire.com/news-release/2026/12/23/3426569/0/en/mission-success-rocket-lab-delivers-loxsat-launch-and-spacecraft-mission-for-eta-space-nasa.html"
+    },
+    {
+     "fait": "Garder longtemps un liquide très froid en orbite basse",
+     "citation": "aims to demonstrate long-term cryogenic storage in Low-Earth Orbit (LEO)",
+     "nom": "Via Satellite",
+     "url": "https://www.satellitetoday.com/launch/2026/12/23/rocket-lab-launches-loxsat-mission-for-nasa/"
+    }
+   ],
+   "titre": "Le satellite qui veut garder l’oxygène au froid est en orbite",
+   "resume": "La fusée Electron a réussi son lancement. Le vrai test, lui, va durer neuf mois.",
+   "etiquette": "Lancement réussi",
+   "ton": "bon",
+   "date": "2026-12-23",
+   "fin": "",
+   "precision": "jour",
+   "lieu": "Nouvelle-Zélande",
+   "dessin": "satellite",
+   "suite": "Après des vérifications, les neuf mois d’essais pourront commencer.",
+   "morceaux": [
+    {
+     "forme": "etapes",
+     "titre": "Où en est la mission ?",
+     "items": [
+      {
+       "t": "23 décembre, 18 h 16 sur place",
+       "d": "Décollage de Nouvelle-Zélande.",
+       "e": "fait"
+      },
+      {
+       "t": "À 450 km d’altitude",
+       "d": "Le satellite est vérifié.",
+       "e": "ici"
+      },
+      {
+       "t": "Pendant neuf mois",
+       "d": "Essais avec de l’oxygène liquide.",
+       "e": "attente"
+      }
+     ]
+    },
+    {
+     "forme": "texte",
+     "titre": "Pourquoi c’est utile",
+     "d": "L’oxygène liquide sert à brûler le carburant des fusées, mais il s’évapore dès qu’il se réchauffe. Savoir le garder permettrait de faire le plein dans l’espace."
+    }
+   ]
+  },
+  "raison": "Onglet « Passé » (demande de Maxime, 28/12) : résumé de ce qui s'est passé, vérifié sur le web",
+  "fait": false
+ },
+ {
+  "date": "2026-12-28",
+  "table": "upcoming_events",
+  "id": "b0a0a894-022e-43f3-adb9-6b465c660563",
+  "bilan": {
+   "verdict": "a_eu_lieu",
+   "meme_que": -1,
+   "revoir": "",
+   "preuves": [
+    {
+     "fait": "Décollage à 9 h 44 en temps universel, soit 6 h 44 en Guyane, le 28 décembre",
+     "citation": "The Vega C rocket lifted off from the Guiana Space Centre at 09:44 UTC on 28 December",
+     "nom": "European Spaceflight",
+     "url": "https://europeanspaceflight.com/avio-completes-third-and-final-vega-c-mission-of-2026"
+    },
+    {
+     "fait": "Dernier satellite séparé 107 minutes après le décollage",
+     "citation": "with the last drifting away from the AVUM+ upper stage 107 minutes after liftoff",
+     "nom": "European Spaceflight",
+     "url": "https://europeanspaceflight.com/avio-completes-third-and-final-vega-c-mission-of-2026"
+    },
+    {
+     "fait": "Signaux reçus des six satellites",
+     "citation": "The European Space Agency later confirmed that it had received signals from all six satellites",
+     "nom": "European Spaceflight",
+     "url": "https://europeanspaceflight.com/avio-completes-third-and-final-vega-c-mission-of-2026"
+    },
+    {
+     "fait": "45 satellites au total",
+     "citation": "bringing the total number of satellites in low Earth orbit to 45",
+     "nom": "Euronews",
+     "url": "https://www.euronews.com/2026/12/28/italys-iride-constellation-adds-six-radar-satellites-launched-from-kourou"
+    },
+    {
+     "fait": "68 satellites à terme",
+     "citation": "made up of six constellations, with a total of 68 satellites",
+     "nom": "Euronews",
+     "url": "https://www.euronews.com/2026/12/28/italys-iride-constellation-adds-six-radar-satellites-launched-from-kourou"
+    },
+    {
+     "fait": "Orbite à environ 550 km",
+     "citation": "an orbit about 550 km up, inclined at 49°",
+     "nom": "Around Prague",
+     "url": "https://aroundprague.cz/en/news/science/vega-c-rocket-puts-six-new-radar-satellites-in-orbit-to-watch-italy-from-space"
+    },
+    {
+     "fait": "Dates des vols suivants non données",
+     "citation": "Dates for those flights were not given",
+     "nom": "Around Prague",
+     "url": "https://aroundprague.cz/en/news/science/vega-c-rocket-puts-six-new-radar-satellites-in-orbit-to-watch-italy-from-space"
+    }
+   ],
+   "titre": "Vega-C a mis en orbite six satellites radar italiens",
+   "resume": "Les six ont répondu. Le réseau IRIDE, qui surveille la Terre, compte maintenant 45 satellites.",
+   "etiquette": "Réussi",
+   "ton": "bon",
+   "date": "2026-12-28",
+   "fin": "",
+   "precision": "jour",
+   "lieu": "Kourou, Guyane",
+   "dessin": "fusee",
+   "suite": "Il reste des lancements à faire pour atteindre 68 satellites. Leurs dates ne sont pas annoncées.",
+   "morceaux": [
+    {
+     "forme": "etapes",
+     "titre": "Le film du vol",
+     "items": [
+      {
+       "t": "Décollage",
+       "d": "À 6 h 44 en Guyane.",
+       "e": "fait"
+      },
+      {
+       "t": "107 minutes plus tard",
+       "d": "Le dernier des six satellites se sépare de la fusée.",
+       "e": "fait"
+      },
+      {
+       "t": "Contact établi",
+       "d": "L’Agence spatiale européenne reçoit un signal de chacun.",
+       "e": "ici"
+      }
+     ]
+    },
+    {
+     "forme": "jauge",
+     "titre": "Le réseau se remplit",
+     "v": "45 satellites sur 68",
+     "n": 45,
+     "min": 0,
+     "max": 68,
+     "d": "Ils volent dans plusieurs groupes ; les six nouveaux sont à environ 550 km d’altitude."
+    }
+   ]
+  },
+  "raison": "Onglet « Passé » (demande de Maxime, 28/12) : résumé de ce qui s'est passé, vérifié sur le web",
+  "fait": false
  }
 ]
