@@ -17,7 +17,7 @@ await g.goto('http://127.0.0.1:8123/app/index.html'+(X.url||''));await g.waitFor
 const O='/tmp/film/r/'+X.o;fs.rmSync(O,{recursive:true,force:true});fs.mkdirSync(O,{recursive:true});
 if(X.avant){for(const [x,y] of X.avant){await g.mouse.click(x,y);await g.waitForTimeout(3000);}}
 for(let q=1;q<9;q++){try{await g.clock.pauseAt(new Date(await g.evaluate(()=>Date.now())+1500*q));break;}catch(x){if(q==8)throw x;}}
-const FPS=30,dt=1000/60;let ev=[];
+const FPS=X.fps||30,dt=1000/60;let ev=[];
 for(const [t,n,...a] of A){if(n=='roue'){const k=Math.round(a[1]/16);for(let i=0;i<k;i++){const u=(i+.5)/k;ev.push([t+u*a[1]/1000,'r',a[0]*Math.PI/2*Math.sin(Math.PI*u)/k]);}}
  else if(n=='clic')ev.push([t,'d',a[0],a[1]],[t+.05,'u']);
  else{const ms=a[4],k=Math.max(3,Math.round(ms/dt));ev.push([t,'d',a[0],a[1]]);for(let i=1;i<=k;i++){const u=i/k,q=u*u*(3-2*u);ev.push([t+u*ms/1000,'m',a[0]+(a[2]-a[0])*q,a[1]+(a[3]-a[1])*q]);}ev.push([t+ms/1000+.01,'u']);}}
