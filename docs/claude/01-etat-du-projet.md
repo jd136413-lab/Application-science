@@ -47,13 +47,15 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
   cron-job.org, Metricool (marque NovaSTEM, id 8527929 : TikTok, Instagram, Facebook, YouTube).
 
 ## Dernières nouvelles
+- 29/12 (0h08), « compile » de Maxime : **version 1.0.102 en test interne** (verte à 0h29) avec l'onglet « Passé », la nouvelle disposition et les événements en
+  favoris. Plus rien n'attend « compile ». La mise en production reste à faire par Maxime. Le site ne change pas : ses pages (`site/`) sont à part, sans « Passé ».
 - 29/12 (0h03), demande de Maxime : **événements en favoris**. Codé : marque-page en haut de la page de chaque événement (à venir ou passé), ou appui long sur
   sa carte. L'écran Favoris a deux onglets, Actualités et Événements, et s'ouvre aussi depuis Événements. Gardé sur le téléphone seulement (`evenements_favoris`
-  dans `etat.dart`), la date et le résumé suivent la base. **Attend « compile »**, avec la nouvelle disposition.
+  dans `etat.dart`), la date et le résumé suivent la base. Compilé dans la 1.0.102.
 - 29/12 (nuit), **nouvelle disposition codée** (choix de Maxime à 23h54 : version A, « Événements », « ne pas surcharger ») : en bas Actualités, **Événements**,
   Jouer, Réglages. Événements réunit À venir et Passé, avec un seul bouton de filtre (Tout, Sciences, Technologies). Favoris s'ouvre par le marque-page en haut des
   Actualités. En haut des Actualités : logo, flamme, marque-page, recherche ; en haut des Événements : logo, flamme, marque-page. « Personnaliser l'accueil » est passé en bas du fil et dans les Réglages.
-  Code : `app/lib/onglets.dart`, `app/lib/evenements.dart`. **Attend « compile »**, avec l'onglet « Passé ». Maquettes : https://claude.ai/artifact/3mzo5vUGvLsAFYVW2aocrJ
+  Code : `app/lib/onglets.dart`, `app/lib/evenements.dart`. Compilé dans la 1.0.102. Maquettes : https://claude.ai/artifact/3mzo5vUGvLsAFYVW2aocrJ
 - 28/12 (23h30), demande de Maxime : **à chaque fin d'événement, le résumé s'écrit tout seul dans « Passé »**, complet mais avec peu d'abonnement. Une seule
   recherche par événement (sous-agent Sonnet, page testée avant d'être rendue), relecture Opus sur les preuves sans refaire la recherche. Coût réel à mesurer
   sur les premiers passages (journal de la chaîne).
