@@ -274,3 +274,47 @@ ja イベントのしおりをタップすると、オフラインでもここ�
 ko 이벤트의 책갈피를 누르면 인터넷 없이도 여기서 다시 볼 수 있어요.
 id Ketuk penanda pada suatu peristiwa untuk menemukannya di sini, bahkan tanpa internet.
 vi Chạm vào dấu trang của một sự kiện để xem lại tại đây, kể cả khi không có mạng.
+
+# Recherche dans les événements (29/12/2026).
+
+@ Rechercher un événement
+en Search for an event
+es Buscar un evento
+pt Pesquisar um evento
+de Ereignis suchen
+it Cerca un evento
+nl Evenement zoeken
+pl Szukaj wydarzenia
+ru Найти событие
+uk Знайти подію
+tr Bir etkinlik ara
+ar ابحث عن حدث
+hi कोई घटना ढूँढें
+bn একটি ঘটনা খুঁজুন
+ur کوئی واقعہ تلاش کریں
+zh 搜索大事
+ja イベントを検索
+ko 이벤트 검색
+id Cari peristiwa
+vi Tìm sự kiện
+
+@ Aucun événement trouvé
+en No events found
+es No se encontraron eventos
+pt Nenhum evento encontrado
+de Kein Ereignis gefunden
+it Nessun evento trovato
+nl Geen evenementen gevonden
+pl Nie znaleziono wydarzeń
+ru Событий не найдено
+uk Подій не знайдено
+tr Etkinlik bulunamadı
+ar لم يُعثر على أي حدث
+hi कोई घटना नहीं मिली
+bn কোনো ঘটনা পাওয়া যায়নি
+ur کوئی واقعہ نہیں ملا
+zh 未找到相关大事
+ja イベントが見つかりませんでした
+ko 찾은 이벤트가 없어요
+id Tidak ada peristiwa yang ditemukan
+vi Không tìm thấy sự kiện nào

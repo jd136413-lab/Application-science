@@ -56,6 +56,17 @@ class EvenementsPasses extends ChangeNotifier {
   /// La suite, quand on arrive en bas de la liste.
   Future<void> plus() => fin || horsLigne || liste == null ? Future.value() : _charger(liste!.length);
 
+  /// Pour la recherche : tout ce qui est passé (au plus 500 événements), page après page.
+  Future<void> toutCharger() async {
+    demarrer();
+    for (var i = 0; i < 100 && (enCours || liste == null); i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+    }
+    for (var i = 0; i < 10 && !fin && !horsLigne; i++) {
+      await plus();
+    }
+  }
+
   Future<void> _charger(int depuis) async {
     if (enCours) return;
     enCours = true;
@@ -286,6 +297,7 @@ class _VuePasseState extends State<VuePasse> {
                   : enTeteMois(DateTime(d.year, d.month));
           groupes.putIfAbsent(t, () => []).add(e);
         }
+        var compteur = 0; // événements affichés, pour placer les annonces
         final lignes = <Widget>[
           if (evenementsPasses.horsLigne && l.isNotEmpty)
             Padding(
@@ -313,7 +325,12 @@ class _VuePasseState extends State<VuePasse> {
                   style: police(policeTexte, taille: 12, graisse: FontWeight.w800, couleur: p.texteDiscret)
                       .copyWith(letterSpacing: espaceLettres(0.8))),
             ),
-            for (final e in g.value) Padding(padding: const EdgeInsets.only(bottom: 12), child: CartePassee(e)),
+            for (final e in g.value) ...[
+              Padding(padding: const EdgeInsets.only(bottom: 12), child: CartePassee(e)),
+              // 29/12 : les mêmes annonces que dans « À venir » (une toutes les 8 cartes, taille d'une ligne d'« À venir »).
+              if (pubApresEvenement(++compteur)) PubEvenement(carte: LigneEvenement(e)),
+              if (approchePubEvenement(compteur, l.length)) const ApprochePubEvenement(),
+            ],
           ],
           if (!evenementsPasses.fin && !evenementsPasses.horsLigne && evenementsPasses.enCours && l.isNotEmpty)
             const Padding(padding: EdgeInsets.all(16), child: Center(child: CircularProgressIndicator())),

@@ -47,8 +47,10 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
   cron-job.org, Metricool (marque NovaSTEM, id 8527929 : TikTok, Instagram, Facebook, YouTube).
 
 ## Dernières nouvelles
+- 29/12 (0h40), demande de Maxime : **mêmes pubs dans « Passé » que dans « À venir »** (une toutes les 8 cartes ; le bandeau en bas de la page d'un événement
+  existait déjà) et **recherche dans Événements** (loupe en haut : à venir et passés, par mot ou par domaine). Codé, **attend « compile »** (après la 1.0.102).
 - 29/12 (0h08), « compile » de Maxime : **version 1.0.102 en test interne** (verte à 0h29) avec l'onglet « Passé », la nouvelle disposition et les événements en
-  favoris. Plus rien n'attend « compile ». La mise en production reste à faire par Maxime. Le site ne change pas : ses pages (`site/`) sont à part, sans « Passé ».
+  favoris. La mise en production reste à faire par Maxime. Le site ne change pas : ses pages (`site/`) sont à part, sans « Passé ».
 - 29/12 (0h03), demande de Maxime : **événements en favoris**. Codé : marque-page en haut de la page de chaque événement (à venir ou passé), ou appui long sur
   sa carte. L'écran Favoris a deux onglets, Actualités et Événements, et s'ouvre aussi depuis Événements. Gardé sur le téléphone seulement (`evenements_favoris`
   dans `etat.dart`), la date et le résumé suivent la base. Compilé dans la 1.0.102.

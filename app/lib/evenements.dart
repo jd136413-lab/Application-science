@@ -8,6 +8,7 @@ import 'langues.dart';
 import 'navigation.dart';
 import 'onglets.dart';
 import 'passe/passe.dart' show VuePasse;
+import 'recherche.dart';
 import 'reglages.dart';
 import 'widgets.dart';
 
@@ -42,7 +43,7 @@ class _EcranEvenementsState extends State<EcranEvenements> {
 
   @override
   Widget build(BuildContext context) => Column(children: [
-        const EnTeteNova(actions: [BoutonFavoris(evenements: true)]),
+        const EnTeteNova(actions: [BoutonFavoris(evenements: true), BoutonRecherche(evenements: true)]),
         OngletsHaut(
           onglets: const [('avenir', 'À venir', Icons.upcoming_rounded), ('passe', 'Passé', Icons.history_rounded)],
           actif: _moment,

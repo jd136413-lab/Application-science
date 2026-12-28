@@ -1117,6 +1117,8 @@ const Map<String, Map<String, String>> textesTraduits = {
     '1 événement gardé sur ce téléphone': '1 event saved on this phone',
     '{n} événements gardés sur ce téléphone': '{n} events saved on this phone',
     'Touche le marque-page sur un événement pour le retrouver ici, même sans réseau.': 'Tap the bookmark on an event to find it here, even offline.',
+    'Rechercher un événement': 'Search for an event',
+    'Aucun événement trouvé': 'No events found',
   },
   'es': {
     'Sciences': 'Ciencia',
@@ -2233,6 +2235,8 @@ const Map<String, Map<String, String>> textesTraduits = {
     '1 événement gardé sur ce téléphone': '1 evento guardado en este teléfono',
     '{n} événements gardés sur ce téléphone': '{n} eventos guardados en este teléfono',
     'Touche le marque-page sur un événement pour le retrouver ici, même sans réseau.': 'Toca el marcador de un evento para encontrarlo aquí, incluso sin conexión.',
+    'Rechercher un événement': 'Buscar un evento',
+    'Aucun événement trouvé': 'No se encontraron eventos',
   },
   'pt': {
     'Sciences': 'Ciência',
@@ -3349,6 +3353,8 @@ const Map<String, Map<String, String>> textesTraduits = {
     '1 événement gardé sur ce téléphone': '1 evento salvo neste celular',
     '{n} événements gardés sur ce téléphone': '{n} eventos salvos neste celular',
     'Touche le marque-page sur un événement pour le retrouver ici, même sans réseau.': 'Toque no marcador de um evento para encontrá-lo aqui, mesmo sem internet.',
+    'Rechercher un événement': 'Pesquisar um evento',
+    'Aucun événement trouvé': 'Nenhum evento encontrado',
   },
   'de': {
     'Sciences': 'Wissenschaft',
@@ -4465,6 +4471,8 @@ const Map<String, Map<String, String>> textesTraduits = {
     '1 événement gardé sur ce téléphone': '1 Ereignis auf diesem Telefon gespeichert',
     '{n} événements gardés sur ce téléphone': '{n} Ereignisse auf diesem Telefon gespeichert',
     'Touche le marque-page sur un événement pour le retrouver ici, même sans réseau.': 'Tippe bei einem Ereignis auf das Lesezeichen, um es hier wiederzufinden, auch offline.',
+    'Rechercher un événement': 'Ereignis suchen',
+    'Aucun événement trouvé': 'Kein Ereignis gefunden',
   },
   'it': {
     'Sciences': 'Scienza',
@@ -5581,6 +5589,8 @@ const Map<String, Map<String, String>> textesTraduits = {
     '1 événement gardé sur ce téléphone': '1 evento salvato su questo telefono',
     '{n} événements gardés sur ce téléphone': '{n} eventi salvati su questo telefono',
     'Touche le marque-page sur un événement pour le retrouver ici, même sans réseau.': 'Tocca il segnalibro di un evento per ritrovarlo qui, anche senza connessione.',
+    'Rechercher un événement': 'Cerca un evento',
+    'Aucun événement trouvé': 'Nessun evento trovato',
   },
   'nl': {
     'Sciences': 'Wetenschap',
@@ -6697,6 +6707,8 @@ const Map<String, Map<String, String>> textesTraduits = {
     '1 événement gardé sur ce téléphone': '1 evenement bewaard op deze telefoon',
     '{n} événements gardés sur ce téléphone': '{n} evenementen bewaard op deze telefoon',
     'Touche le marque-page sur un événement pour le retrouver ici, même sans réseau.': 'Tik op de bladwijzer bij een evenement om het hier terug te vinden, ook offline.',
+    'Rechercher un événement': 'Evenement zoeken',
+    'Aucun événement trouvé': 'Geen evenementen gevonden',
   },
   'pl': {
     'Sciences': 'Nauka',
@@ -7813,6 +7825,8 @@ const Map<String, Map<String, String>> textesTraduits = {
     '1 événement gardé sur ce téléphone': 'Zapisano na tym telefonie: 1',
     '{n} événements gardés sur ce téléphone': 'Zapisano na tym telefonie: {n}',
     'Touche le marque-page sur un événement pour le retrouver ici, même sans réseau.': 'Dotknij zakładki przy wydarzeniu, aby znaleźć je tutaj, nawet bez internetu.',
+    'Rechercher un événement': 'Szukaj wydarzenia',
+    'Aucun événement trouvé': 'Nie znaleziono wydarzeń',
   },
   'ru': {
     'Sciences': 'Наука',
@@ -8929,6 +8943,8 @@ const Map<String, Map<String, String>> textesTraduits = {
     '1 événement gardé sur ce téléphone': 'Сохранено на этом телефоне: 1',
     '{n} événements gardés sur ce téléphone': 'Сохранено на этом телефоне: {n}',
     'Touche le marque-page sur un événement pour le retrouver ici, même sans réseau.': 'Нажми на закладку у события, чтобы найти его здесь даже без интернета.',
+    'Rechercher un événement': 'Найти событие',
+    'Aucun événement trouvé': 'Событий не найдено',
   },
   'uk': {
     'Sciences': 'Наука',
@@ -10045,6 +10061,8 @@ const Map<String, Map<String, String>> textesTraduits = {
     '1 événement gardé sur ce téléphone': 'Збережено на цьому телефоні: 1',
     '{n} événements gardés sur ce téléphone': 'Збережено на цьому телефоні: {n}',
     'Touche le marque-page sur un événement pour le retrouver ici, même sans réseau.': 'Торкнися закладки біля події, щоб знайти її тут навіть без інтернету.',
+    'Rechercher un événement': 'Знайти подію',
+    'Aucun événement trouvé': 'Подій не знайдено',
   },
   'tr': {
     'Sciences': 'Bilim',
@@ -11161,6 +11179,8 @@ const Map<String, Map<String, String>> textesTraduits = {
     '1 événement gardé sur ce téléphone': 'Bu telefonda kayıtlı: 1',
     '{n} événements gardés sur ce téléphone': 'Bu telefonda kayıtlı: {n}',
     'Touche le marque-page sur un événement pour le retrouver ici, même sans réseau.': 'Bir etkinliğin yer imine dokun, internet olmasa bile onu burada bul.',
+    'Rechercher un événement': 'Bir etkinlik ara',
+    'Aucun événement trouvé': 'Etkinlik bulunamadı',
   },
   'ar': {
     'Sciences': 'العلوم',
@@ -12277,6 +12297,8 @@ const Map<String, Map<String, String>> textesTraduits = {
     '1 événement gardé sur ce téléphone': 'محفوظ على هذا الهاتف: 1',
     '{n} événements gardés sur ce téléphone': 'محفوظ على هذا الهاتف: {n}',
     'Touche le marque-page sur un événement pour le retrouver ici, même sans réseau.': 'المس الإشارة المرجعية في أي حدث لتجده هنا، حتى دون اتصال.',
+    'Rechercher un événement': 'ابحث عن حدث',
+    'Aucun événement trouvé': 'لم يُعثر على أي حدث',
   },
   'hi': {
     'Sciences': 'विज्ञान',
@@ -13393,6 +13415,8 @@ const Map<String, Map<String, String>> textesTraduits = {
     '1 événement gardé sur ce téléphone': 'इस फ़ोन पर सहेजी गई घटनाएँ: 1',
     '{n} événements gardés sur ce téléphone': 'इस फ़ोन पर सहेजी गई घटनाएँ: {n}',
     'Touche le marque-page sur un événement pour le retrouver ici, même sans réseau.': 'किसी घटना के बुकमार्क पर टैप करें और उसे यहाँ पाएँ, बिना इंटरनेट के भी।',
+    'Rechercher un événement': 'कोई घटना ढूँढें',
+    'Aucun événement trouvé': 'कोई घटना नहीं मिली',
   },
   'bn': {
     'Sciences': 'বিজ্ঞান',
@@ -14509,6 +14533,8 @@ const Map<String, Map<String, String>> textesTraduits = {
     '1 événement gardé sur ce téléphone': 'এই ফোনে সংরক্ষিত: ১',
     '{n} événements gardés sur ce téléphone': 'এই ফোনে সংরক্ষিত: {n}',
     'Touche le marque-page sur un événement pour le retrouver ici, même sans réseau.': 'কোনো ঘটনার বুকমার্কে ট্যাপ করলে তা এখানে পাবে, ইন্টারনেট ছাড়াও।',
+    'Rechercher un événement': 'একটি ঘটনা খুঁজুন',
+    'Aucun événement trouvé': 'কোনো ঘটনা পাওয়া যায়নি',
   },
   'ur': {
     'Sciences': 'سائنس',
@@ -15625,6 +15651,8 @@ const Map<String, Map<String, String>> textesTraduits = {
     '1 événement gardé sur ce téléphone': 'اس فون پر محفوظ: 1',
     '{n} événements gardés sur ce téléphone': 'اس فون پر محفوظ: {n}',
     'Touche le marque-page sur un événement pour le retrouver ici, même sans réseau.': 'کسی واقعے کے بُک مارک پر ٹیپ کریں تاکہ وہ یہاں ملے، انٹرنیٹ کے بغیر بھی۔',
+    'Rechercher un événement': 'کوئی واقعہ تلاش کریں',
+    'Aucun événement trouvé': 'کوئی واقعہ نہیں ملا',
   },
   'zh': {
     'Sciences': '科学',
@@ -16741,6 +16769,8 @@ const Map<String, Map<String, String>> textesTraduits = {
     '1 événement gardé sur ce téléphone': '本机已收藏 1 条',
     '{n} événements gardés sur ce téléphone': '本机已收藏 {n} 条',
     'Touche le marque-page sur un événement pour le retrouver ici, même sans réseau.': '点按大事上的书签，即可在这里找到它，离线也能看。',
+    'Rechercher un événement': '搜索大事',
+    'Aucun événement trouvé': '未找到相关大事',
   },
   'ja': {
     'Sciences': '科学',
@@ -17857,6 +17887,8 @@ const Map<String, Map<String, String>> textesTraduits = {
     '1 événement gardé sur ce téléphone': 'この端末に保存済み：1 件',
     '{n} événements gardés sur ce téléphone': 'この端末に保存済み：{n} 件',
     'Touche le marque-page sur un événement pour le retrouver ici, même sans réseau.': 'イベントのしおりをタップすると、オフラインでもここで見られます。',
+    'Rechercher un événement': 'イベントを検索',
+    'Aucun événement trouvé': 'イベントが見つかりませんでした',
   },
   'ko': {
     'Sciences': '과학',
@@ -18973,6 +19005,8 @@ const Map<String, Map<String, String>> textesTraduits = {
     '1 événement gardé sur ce téléphone': '이 휴대폰에 저장됨: 1개',
     '{n} événements gardés sur ce téléphone': '이 휴대폰에 저장됨: {n}개',
     'Touche le marque-page sur un événement pour le retrouver ici, même sans réseau.': '이벤트의 책갈피를 누르면 인터넷 없이도 여기서 다시 볼 수 있어요.',
+    'Rechercher un événement': '이벤트 검색',
+    'Aucun événement trouvé': '찾은 이벤트가 없어요',
   },
   'id': {
     'Sciences': 'Sains',
@@ -20089,6 +20123,8 @@ const Map<String, Map<String, String>> textesTraduits = {
     '1 événement gardé sur ce téléphone': '1 peristiwa tersimpan di ponsel ini',
     '{n} événements gardés sur ce téléphone': '{n} peristiwa tersimpan di ponsel ini',
     'Touche le marque-page sur un événement pour le retrouver ici, même sans réseau.': 'Ketuk penanda pada suatu peristiwa untuk menemukannya di sini, bahkan tanpa internet.',
+    'Rechercher un événement': 'Cari peristiwa',
+    'Aucun événement trouvé': 'Tidak ada peristiwa yang ditemukan',
   },
   'vi': {
     'Sciences': 'Khoa học',
@@ -21205,5 +21241,7 @@ const Map<String, Map<String, String>> textesTraduits = {
     '1 événement gardé sur ce téléphone': 'Đã lưu trên điện thoại này: 1',
     '{n} événements gardés sur ce téléphone': 'Đã lưu trên điện thoại này: {n}',
     'Touche le marque-page sur un événement pour le retrouver ici, même sans réseau.': 'Chạm vào dấu trang của một sự kiện để xem lại tại đây, kể cả khi không có mạng.',
+    'Rechercher un événement': 'Tìm sự kiện',
+    'Aucun événement trouvé': 'Không tìm thấy sự kiện nào',
   },
 };

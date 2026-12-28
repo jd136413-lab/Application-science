@@ -1,6 +1,7 @@
 // Recherche (maquettes 102 A + C et 102 bis, 19/11/2026) : une seule loupe qui cherche dans
 // Sciences, Technologies et À venir. Résultats rangés par onglet, triés par date ou par
 // importance (choix gardé). Barre vide : recherches récentes, domaines, prochain rendez-vous.
+// Depuis « Événements » (29/12/2026) : la même loupe, qui ne montre que les événements, à venir et passés.
 // Cherche dans le fil gardé sur le téléphone ET dans toute la base (fiches plus anciennes).
 
 import 'dart:async';
@@ -25,8 +26,25 @@ import 'widgets.dart';
 const _cleRecentes = 'recherches_recentes';
 const _cleTri = 'recherche_par_importance';
 
+/// Les autres langues ont leurs formes du pluriel dans les traductions ; le français, ici.
+String _resultats(int n) => n == 1 && etat.langue == 'fr' ? '1 résultat' : tr('{n} résultats', n: n);
+
+/// La loupe du haut des écrans ; [evenements] : cherche seulement dans À venir et Passé.
+class BoutonRecherche extends StatelessWidget {
+  final bool evenements;
+  const BoutonRecherche({super.key, this.evenements = false});
+
+  @override
+  Widget build(BuildContext context) => IconButton(
+        tooltip: tr('Rechercher'),
+        icon: Icon(Icons.search_rounded, color: palette(context).texte),
+        onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => EcranRechercheMag(evenements: evenements))),
+      );
+}
+
 class EcranRechercheMag extends StatefulWidget {
-  const EcranRechercheMag({super.key});
+  final bool evenements;
+  const EcranRechercheMag({super.key, this.evenements = false});
 
   @override
   State<EcranRechercheMag> createState() => _EcranRechercheMagState();
@@ -39,10 +57,13 @@ class _EcranRechercheMagState extends State<EcranRechercheMag> {
   List<String> _recentes = [];
   List<Avancee> _enLigne = [];
   Timer? _attente;
+  String? _famille; // domaine touché (événements seulement)
 
   @override
   void initState() {
     super.initState();
+    evenementsAVenir.addListener(_actualiser);
+    evenementsPasses.addListener(_actualiser);
     SharedPreferences.getInstance().then((p) {
       if (!mounted) return;
       setState(() {
@@ -52,8 +73,14 @@ class _EcranRechercheMagState extends State<EcranRechercheMag> {
     });
   }
 
+  void _actualiser() {
+    if (mounted) setState(() {});
+  }
+
   @override
   void dispose() {
+    evenementsAVenir.removeListener(_actualiser);
+    evenementsPasses.removeListener(_actualiser);
     _attente?.cancel();
     _champ.dispose();
     super.dispose();
@@ -70,6 +97,10 @@ class _EcranRechercheMagState extends State<EcranRechercheMag> {
     }
     // Dans toute la base, une fois la frappe terminée (hors ligne : on garde les résultats du téléphone).
     _attente = Timer(const Duration(milliseconds: 450), () async {
+      if (widget.evenements) {
+        unawaited(evenementsPasses.toutCharger());
+        return;
+      }
       try {
         final l = await rechercherEnLigne(t);
         if (mounted && t == _texte) setState(() => _enLigne = l);
@@ -104,7 +135,8 @@ class _EcranRechercheMagState extends State<EcranRechercheMag> {
 
   bool _correspond(List<String> textes) {
     final tout = sansAccents(textes.join(' '));
-    return _mots.every(tout.contains);
+    // « satellites » trouve aussi « satellite » (mots assez longs seulement : « Mars » reste « Mars »).
+    return _mots.every((m) => tout.contains(m) || (m.length >= 6 && m.endsWith('s') && tout.contains(m.substring(0, m.length - 1))));
   }
 
   /// Fiches d'un fil qui contiennent tous les mots (téléphone + base, sans doublon).
@@ -129,10 +161,17 @@ class _EcranRechercheMagState extends State<EcranRechercheMag> {
   /// Rendez-vous « À venir » qui contiennent tous les mots, du plus proche au plus lointain.
   List<Evenement> _evenements() {
     final l = {for (final e in [...evenementsPasses.visibles(), ...evenementsAVenir.visibles()]) e.id: e}.values.where((e) {
-      final textes = [e.titre, e.bilan?.titre ?? '', e.bilan?.resume ?? '', e.pourquoi ?? '', e.lieu ?? '', tr(nomsTypes[e.type] ?? ''), e.sourceNom];
-      final traduit = traductionImmediate(e.titre);
-      if (traduit != null) textes.add(traduit);
-      return _correspond(textes);
+      if (_famille != null && e.famille != _famille) return false;
+      final contenu = [e.titre, e.bilan?.titre ?? '', e.bilan?.resume ?? '', e.prevu ?? '', e.pourquoi ?? '', e.lieu ?? '', e.bilan?.lieu ?? ''];
+      return _correspond([
+        ...contenu,
+        // Dans la langue de l'app aussi.
+        for (final t in contenu)
+          if (t.isNotEmpty) traductionImmediate(t) ?? '',
+        tr(nomsTypes[e.type] ?? ''),
+        tr(e.fam.nom),
+        e.sourceNom,
+      ]);
     }).toList();
     final aVenir = l.where((e) => !e.passe).toList()..sort((a, b) => a.date.compareTo(b.date));
     final passes = l.where((e) => !aVenir.contains(e)).toList()..sort((a, b) => b.date.compareTo(a.date));
@@ -147,9 +186,9 @@ class _EcranRechercheMagState extends State<EcranRechercheMag> {
   @override
   Widget build(BuildContext context) {
     final p = palette(context);
-    final cherche = _texte.trim().length >= 2;
-    final sciences = cherche ? _fiches('science') : const <Avancee>[];
-    final techs = cherche ? _fiches('tech') : const <Avancee>[];
+    final cherche = _texte.trim().length >= 2 || _famille != null, avancees = cherche && !widget.evenements;
+    final sciences = avancees ? _fiches('science') : const <Avancee>[];
+    final techs = avancees ? _fiches('tech') : const <Avancee>[];
     final evts = cherche ? _evenements() : const <Evenement>[];
     final total = sciences.length + techs.length + evts.length;
     return Scaffold(
@@ -172,7 +211,7 @@ class _EcranRechercheMagState extends State<EcranRechercheMag> {
                     hint: FittedBox(
                       fit: BoxFit.scaleDown,
                       alignment: AlignmentDirectional.centerStart,
-                      child: Text(tr('Rechercher une avancée'), style: police(policeTexte, taille: 16, couleur: p.texteDiscret)),
+                      child: Text(tr(widget.evenements ? 'Rechercher un événement' : 'Rechercher une avancée'), style: police(policeTexte, taille: 16, couleur: p.texteDiscret)),
                     ),
                     prefixIcon: Icon(Icons.search_rounded, color: p.texte),
                     suffixIcon: _texte.isEmpty
@@ -206,10 +245,12 @@ class _EcranRechercheMagState extends State<EcranRechercheMag> {
                     Row(children: [
                       Expanded(
                         child: Text(
-                            total == 0 ? tr('Aucune avancée trouvée') : tr('{n} résultats', n: total),
+                            total == 0 ? tr(widget.evenements ? 'Aucun événement trouvé' : 'Aucune avancée trouvée') : _resultats(total),
                             style: police(policeTexte, taille: 13, couleur: p.texteDiscret)),
                       ),
-                      SelecteurTri(parImportance: _parImportance, onChange: _trier),
+                      // Les événements restent rangés par date : le plus proche d'abord.
+                      if (!widget.evenements) SelecteurTri(parImportance: _parImportance, onChange: _trier),
+                      if (_famille case final f?) _puceDomaine(p, f, choisie: true),
                     ]),
                     const SizedBox(height: 6),
                     for (final (titre, liste) in [(texteSciences, sciences), (texteTechnologies, techs)])
@@ -239,7 +280,7 @@ class _EcranRechercheMagState extends State<EcranRechercheMag> {
                     for (final (titre, evts) in [('À venir', evts.where((e) => !e.passe)), ('Passé', evts.where((e) => e.passe))])
                       if (evts.isNotEmpty) ...[
                       _TitrePartie(titre: tr(titre), nombre: evts.length),
-                      for (final e in evts.take(5))
+                      for (final e in widget.evenements ? evts : evts.take(5))
                         Padding(
                           padding: const EdgeInsets.only(bottom: 10),
                           child: GestureDetector(onTapDown: (_) => _retenir(), child: e.passe ? CartePassee(e) : LigneEvenement(e)),
@@ -252,9 +293,37 @@ class _EcranRechercheMagState extends State<EcranRechercheMag> {
     );
   }
 
+  /// Un domaine : ouvre sa page depuis les Actualités, montre ses événements depuis « Événements ».
+  Widget _puceDomaine(Palette p, String f, {bool choisie = false}) => InputChip(
+        avatar: Icon(familleDe(f).symbole, size: 16, color: familleDe(f).couleur),
+        label: Text(tr(familleDe(f).nom)),
+        labelStyle: police(policeTexte, taille: 13, graisse: FontWeight.w700, couleur: p.texte),
+        backgroundColor: p.carte,
+        side: BorderSide(color: p.bordure),
+        deleteIcon: Icon(Icons.close_rounded, size: 16, color: p.texteDiscret),
+        deleteButtonTooltipMessage: tr(texteAnnuler),
+        onDeleted: choisie ? () => setState(() => _famille = null) : null,
+        // 20/11 : ouvre la page du domaine (avant : son nom était cherché comme du texte,
+        // ce qui faisait apparaître des fiches d'autres domaines).
+        onPressed: choisie
+            ? null
+            : widget.evenements
+                ? () {
+                    setState(() => _famille = f);
+                    unawaited(evenementsPasses.toutCharger());
+                  }
+                : () => Navigator.of(context).push(MaterialPageRoute(
+                    builder: (_) => EcranDomaineMag(fil: famillesTech.contains(f) ? 'tech' : 'science', famille: f))),
+      );
+
   /// Barre vide (maquette 102 C) : recherches récentes, domaines, prochain rendez-vous.
   Widget _avantDeTaper(Palette p) {
     final familles = <String>{...famillesDuFil('science'), ...famillesDuFil('tech')}.where((f) => f != 'other' && f != 'tech_other').toList();
+    if (widget.evenements) {
+      // Seulement les domaines qui ont un événement à montrer.
+      final presentes = {for (final e in [...evenementsAVenir.prochains(), ...evenementsPasses.visibles()]) e.famille};
+      familles.removeWhere((f) => !presentes.contains(f));
+    }
     final prochain = evenementsAVenir.prochains();
     Widget titre(String t) => Padding(
           padding: const EdgeInsets.only(top: 14, bottom: 6),
@@ -285,18 +354,7 @@ class _EcranRechercheMagState extends State<EcranRechercheMag> {
       titre(tr('Par domaine')),
       Wrap(spacing: 8, runSpacing: 8, children: [
         for (final f in familles)
-          ActionChip(
-            avatar: Icon(familleDe(f).symbole, size: 16, color: familleDe(f).couleur),
-            label: Text(tr(familleDe(f).nom)),
-            labelStyle: police(policeTexte, taille: 13, graisse: FontWeight.w700, couleur: p.texte),
-            backgroundColor: p.carte,
-            side: BorderSide(color: p.bordure),
-            // 20/11 : ouvre la page du domaine (avant : son nom était cherché comme du texte,
-            // ce qui faisait apparaître des fiches d'autres domaines).
-            onPressed: () => Navigator.of(context).push(MaterialPageRoute(
-                builder: (_) =>
-                    EcranDomaineMag(fil: famillesTech.contains(f) ? 'tech' : 'science', famille: f))),
-          ),
+          _puceDomaine(p, f),
       ]),
       if (prochain.isNotEmpty) ...[
         titre(tr('Bientôt')),
@@ -399,7 +457,7 @@ class _EcranResultatsState extends State<_EcranResultats> {
       body: ListView(padding: const EdgeInsets.fromLTRB(16, 4, 16, 28), children: [
         Row(children: [
           Expanded(
-            child: Text(tr('{n} résultats', n: liste.length),
+            child: Text(_resultats(liste.length),
                 style: police(policeTexte, taille: 13, couleur: p.texteDiscret)),
           ),
           SelecteurTri(

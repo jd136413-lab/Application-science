@@ -9,6 +9,9 @@ import 'package:flutter_test/flutter_test.dart';
 // ignore: implementation_imports
 import 'package:google_mobile_ads/src/ad_instance_manager.dart' show instanceManager;
 import 'package:google_mobile_ads/google_mobile_ads.dart' show AdWidget;
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:novum/a_venir.dart';
+import 'package:novum/passe/passe.dart';
 import 'package:novum/pubs_commun.dart';
 import 'package:novum/pubs_mobile.dart';
 import 'package:novum/stats.dart' show appareilDeTest;
@@ -130,6 +133,39 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(minutes: 20));
   }, skip: !pubsConfigurees);
+
+  for (final passe in [false, true]) {
+    testWidgets('Pubs : ${passe ? 'Passé' : 'À venir'}, une annonce toutes les 8 cartes', (tester) async {
+      SharedPreferences.setMockInitialValues({});
+      await initializeDateFormatting();
+      tester.view
+        ..physicalSize = const Size(400, 9000)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(instanceManager.channel, (appel) async => appel.method.startsWith('AdSize#') ? 60 : null);
+      Evenement evenement(int i) => Evenement.depuisJson({
+            'id': '$i', 'title': 'Événement $i', 'type': 'lancement', 'family': 'space', 'feed': 'science', 'statut': 'prevu',
+            'event_date': aujourdhuiParis().add(Duration(days: passe ? -1 - i % 5 : 1 + i)).toIso8601String().substring(0, 10),
+          });
+      final l = [for (var i = 0; i < 20; i++) evenement(i)];
+      evenementsPasses.liste = passe ? l : [];
+      evenementsAVenir.liste = passe ? [] : l;
+      pubsPretes.value = true;
+      await tester.pumpWidget(MaterialApp(home: Scaffold(body: passe ? const VuePasse() : const VueAVenir())));
+      for (var i = 0; i < 6; i++) {
+        await tester.pump(const Duration(milliseconds: 300));
+      }
+      final cartes = passe ? find.byType(CartePassee) : find.byType(LigneEvenement, skipOffstage: false);
+      expect(find.byType(PubEvenement), findsNWidgets(2)); // après la 8e et la 16e
+      double haut(Finder f) => tester.getTopLeft(f).dy;
+      final pub = haut(find.byType(PubEvenement).first);
+      final avant = [for (var i = 0; i < cartes.evaluate().length; i++) haut(cartes.at(i))].where((y) => y < pub).length;
+      expect(avant, 8);
+      pubsPretes.value = false; // « Retirer les annonces » ou pubs pas prêtes : plus rien
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(minutes: 20));
+    }, skip: !pubsConfigurees);
+  }
 
   testWidgets('Pubs : aucune sur un téléphone-robot de Google', (tester) async {
     SharedPreferences.setMockInitialValues({});

@@ -14,6 +14,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:novum/a_venir.dart';
 import 'package:novum/accueil_magazine.dart';
+import 'package:novum/carte.dart' show CarteAvancee;
 import 'package:novum/coquille.dart';
 import 'package:novum/etat.dart';
 import 'package:novum/evenements.dart';
@@ -27,6 +28,7 @@ import 'package:novum/modele.dart';
 import 'package:novum/navigation.dart';
 import 'package:novum/onglets.dart';
 import 'package:novum/passe/passe.dart';
+import 'package:novum/recherche.dart';
 import 'package:novum/reglages.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -258,6 +260,71 @@ void main() {
     await t.pump(const Duration(seconds: 5));
   });
 
+  testWidgets('la recherche des événements ne montre que des événements, à venir et passés', (t) async {
+    await _montrer(t, h: 1600);
+    await t.tap(_bas('Événements'));
+    await _attendre(t);
+    await t.tap(find.byTooltip('Rechercher'));
+    await _attendre(t);
+    expect(find.text('Rechercher un événement'), findsOneWidget);
+    await _image(t, 'fr_10_recherche');
+    final a = evenementsAVenir.prochains().first, b = evenementsPasses.visibles().first;
+    for (final e in [a, b]) {
+      final titre = e.bilan?.titre ?? e.titre;
+      // Le mot le plus long du titre, sans accent ni majuscule.
+      final mot = sansAccents((titre.split(RegExp(r"[^\p{L}]+", unicode: true))..sort((x, y) => y.length - x.length)).first);
+      await t.enterText(find.byType(TextField), mot);
+      await _attendre(t);
+      final trouves = [
+        for (final w in t.widgetList<LigneEvenement>(find.byType(LigneEvenement))) w.e.id,
+        for (final w in t.widgetList<CartePassee>(find.byType(CartePassee))) w.e.id,
+      ];
+      expect(trouves, contains(e.id), reason: mot);
+      expect(find.byType(CarteAvancee), findsNothing);
+    }
+    await t.enterText(find.byType(TextField), 'satellites');
+    await _attendre(t);
+    expect([for (final w in t.widgetList<LigneEvenement>(find.byType(LigneEvenement))) w.e.titre], contains(contains('satellite météo')));
+    await _image(t, 'fr_11_resultats');
+    await t.enterText(find.byType(TextField), 'zzzzzz');
+    await _attendre(t);
+    expect(find.text('Aucun événement trouvé'), findsOneWidget);
+    // Par domaine : tous ses événements, puis on enlève le filtre.
+    await t.enterText(find.byType(TextField), '');
+    await _attendre(t);
+    await t.tap(find.widgetWithText(InputChip, tr(a.fam.nom)));
+    await _attendre(t);
+    final vus = [
+      for (final w in t.widgetList<LigneEvenement>(find.byType(LigneEvenement))) w.e.famille,
+      for (final w in t.widgetList<CartePassee>(find.byType(CartePassee))) w.e.famille,
+    ];
+    expect(vus, isNotEmpty);
+    expect(vus, everyElement(a.famille));
+    await _image(t, 'fr_12_domaine');
+    await t.tap(find.byIcon(Icons.close_rounded));
+    await _attendre(t);
+    expect(find.text('PAR DOMAINE'), findsOneWidget);
+    await t.tap(find.text('Annuler'));
+    await _attendre(t);
+    await _fin(t);
+  });
+
+  testWidgets('la recherche des Actualités montre toujours les avancées et les événements', (t) async {
+    await _montrer(t, h: 3000);
+    await t.tap(_bas('Actualités'));
+    await _attendre(t);
+    await t.tap(find.byTooltip('Rechercher'));
+    await _attendre(t);
+    expect(find.text('Rechercher une avancée'), findsOneWidget);
+    await t.enterText(find.byType(TextField), 'de');
+    await _attendre(t);
+    expect(find.byType(CarteAvancee), findsWidgets);
+    expect(find.byType(LigneEvenement), findsWidgets);
+    await t.tap(find.text('Annuler'));
+    await _attendre(t);
+    await _fin(t);
+  });
+
   testWidgets('« Tout voir » de la rubrique À venir mène aux Événements, avec le même filtre', (t) async {
     await _montrer(t);
     filDemande = 'tech';
@@ -293,6 +360,12 @@ void main() {
         for (final e in gardes) {
           etat.basculerEvenementFavori(e.id, e.brut);
         }
+        await t.tap(find.byTooltip(tr('Rechercher')));
+        await _attendre(t);
+        expect(find.byType(EcranRechercheMag), findsOneWidget);
+        if (['de', 'ar', 'fr', 'nl'].contains(langue)) await _image(t, '${nom}_r');
+        await t.tap(find.text(tr(texteAnnuler)));
+        await _attendre(t);
         await t.tap(find.byTooltip(tr(texteOngletFavoris)));
         await _attendre(t);
         expect(find.byType(EcranFavoris), findsOneWidget);
