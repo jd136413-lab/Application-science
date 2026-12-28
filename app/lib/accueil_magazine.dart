@@ -11,6 +11,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import 'passe/passe.dart' show VuePasse;
 import 'a_venir.dart';
 import 'carte.dart';
 import 'detail.dart';
@@ -153,6 +154,8 @@ class _EcranMagazineState extends State<EcranMagazine> {
         Widget corps;
         if (_fil == 'avenir') {
           corps = const VueAVenir();
+        } else if (_fil == 'passe') {
+          corps = const VuePasse(); // 28/12
         } else if (!chargee && filsAvancees.erreurs.containsKey(_fil)) {
           corps = MessageCentre(
             icone: Icons.wifi_off_rounded,
@@ -550,13 +553,13 @@ class _EnTete extends StatelessWidget {
           ),
         ]),
         const SizedBox(height: 8),
-        // Les 3 onglets répartis sur toute la largeur (demande de Maxime du 08/11, planche 85).
+        // Les 4 onglets répartis sur toute la largeur (demande de Maxime du 08/11, planche 85).
         // 3e onglet « À venir » (maquette 70). Pas de pastille (choix de Maxime du 02/11 :
         // on ne savait pas quelle carte était « nouvelle »).
         Padding(
           padding: const EdgeInsetsDirectional.only(end: 12),
           child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-            for (final (code, texte) in [('science', texteSciences), ('tech', texteTechnologies), ('avenir', 'À venir')])
+            for (final (code, texte) in [('science', texteSciences), ('tech', texteTechnologies), ('avenir', 'À venir'), ('passe', 'Passé')])
               Flexible(child: FittedBox(fit: BoxFit.scaleDown, child: onglet(code, texte))),
           ]),
         ),

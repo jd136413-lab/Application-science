@@ -11,6 +11,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
+import 'passe/passe.dart' show evenementsPasses, ecranEvenement;
 import 'a_venir.dart';
 import 'accueil_magazine.dart' show EcranNotifiees;
 import 'coquille.dart';
@@ -158,8 +159,14 @@ class _AppNovaStemState extends State<AppNovaStem> {
       // Rappel « Me le rappeler » de l'onglet « À venir »
       final id = contenu.substring(7);
       if (evenementsAVenir.liste == null) await evenementsAVenir.charger();
-      final e = (evenementsAVenir.liste ?? const <Evenement>[]).where((x) => x.id == id).firstOrNull;
-      if (e != null) nav.push(MaterialPageRoute(builder: (_) => EcranEvenement(evenement: e)));
+      Evenement? chercher() => [...?evenementsAVenir.liste, ...?evenementsPasses.liste].where((x) => x.id == id).firstOrNull;
+      var e = chercher();
+      if (e == null || (e.passe && e.bilan == null)) {
+        // Rendez-vous passé (28/12) : son résumé vient peut-être d'être écrit.
+        await evenementsPasses.charger();
+        e = [...?evenementsPasses.liste].where((x) => x.id == id).firstOrNull ?? e;
+      }
+      if (e != null) nav.push(MaterialPageRoute(builder: (_) => ecranEvenement(e!)));
       return;
     }
     if (contenu.startsWith('$payloadSuivis:')) {

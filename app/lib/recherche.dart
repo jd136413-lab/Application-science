@@ -8,6 +8,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'passe/passe.dart' show CartePassee, evenementsPasses;
 import 'a_venir.dart';
 import 'accueil_magazine.dart' show EcranDomaineMag;
 import 'carte.dart';
@@ -127,13 +128,13 @@ class _EcranRechercheMagState extends State<EcranRechercheMag> {
 
   /// Rendez-vous « À venir » qui contiennent tous les mots, du plus proche au plus lointain.
   List<Evenement> _evenements() {
-    final l = evenementsAVenir.visibles().where((e) {
-      final textes = [e.titre, e.pourquoi ?? '', e.lieu ?? '', tr(nomsTypes[e.type] ?? ''), e.sourceNom];
+    final l = {for (final e in [...evenementsPasses.visibles(), ...evenementsAVenir.visibles()]) e.id: e}.values.where((e) {
+      final textes = [e.titre, e.bilan?.titre ?? '', e.bilan?.resume ?? '', e.pourquoi ?? '', e.lieu ?? '', tr(nomsTypes[e.type] ?? ''), e.sourceNom];
       final traduit = traductionImmediate(e.titre);
       if (traduit != null) textes.add(traduit);
       return _correspond(textes);
     }).toList();
-    final aVenir = l.where((e) => !e.arrive && e.joursFin >= 0).toList()..sort((a, b) => a.date.compareTo(b.date));
+    final aVenir = l.where((e) => !e.passe).toList()..sort((a, b) => a.date.compareTo(b.date));
     final passes = l.where((e) => !aVenir.contains(e)).toList()..sort((a, b) => b.date.compareTo(a.date));
     return [...aVenir, ...passes];
   }
@@ -235,12 +236,13 @@ class _EcranRechercheMagState extends State<EcranRechercheMag> {
                             child: CarteAvancee(avancee: liste[i], surligne: _mots, onTap: () => _ouvrir(liste, i)),
                           ),
                       ],
-                    if (evts.isNotEmpty) ...[
-                      _TitrePartie(titre: tr('À venir'), nombre: evts.length),
+                    for (final (titre, evts) in [('À venir', evts.where((e) => !e.passe)), ('Passé', evts.where((e) => e.passe))])
+                      if (evts.isNotEmpty) ...[
+                      _TitrePartie(titre: tr(titre), nombre: evts.length),
                       for (final e in evts.take(5))
                         Padding(
                           padding: const EdgeInsets.only(bottom: 10),
-                          child: GestureDetector(onTapDown: (_) => _retenir(), child: LigneEvenement(e)),
+                          child: GestureDetector(onTapDown: (_) => _retenir(), child: e.passe ? CartePassee(e) : LigneEvenement(e)),
                         ),
                     ],
                   ]),
