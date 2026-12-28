@@ -132,3 +132,4 @@ après chaque changement important.**
 - 24/12/2026 (15h10) — Les 3 vidéos FR au nouveau format (trou, vide, lac Nyos) sont finies et envoyées à Maxime. Accord attendu ; anglais et programmation ensuite. [skip ci]
 - 24/12/2026 (18h) — À la demande de Maxime, l'animation « Cherche NovaSTEM sur Google Play » revient à la fin de toutes les vidéos virales, même au nouveau format. Versions anglaises du trou, du vide et du lac Nyos faites. [skip ci]
 - 24/12/2026 (18h) — Maxime : « programme ». Trou à travers la Terre (04/02), 14 secondes dans le vide (06/02) et lac Nyos (09/02) placés sur les 4 réseaux ; Mercure et arbres EN décalées aux 11 et 13/02. [skip ci]
+- 28/12/2026 — À la demande de Maxime, la vidéo des cartes à collectionner passe en premier (29/12, TikTok le 01/01) ; toutes les autres sorties décalées d'un créneau, sauf 02/01 et 21/01. [skip ci]
