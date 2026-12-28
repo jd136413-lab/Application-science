@@ -9,5 +9,7 @@
   const robot = /bot|crawl|spider|slurp|preview/i.test(navigator.userAgent || "");
   if (choix === "fr" || (choix !== "en" && (francais || robot))) return;
   const page = location.pathname.split("/").pop();
-  location.replace("en/" + page + location.search + location.hash);
+  let q = location.search;   // origine Product Hunt gardée malgré la redirection
+  if (/^https:\/\/([a-z]+\.)?producthunt\.com\//i.test(document.referrer) && !/ref=/.test(q)) q += (q ? "&" : "?") + "ref=producthunt";
+  location.replace("en/" + page + q + location.hash);
 })();
