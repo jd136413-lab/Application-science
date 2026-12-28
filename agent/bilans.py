@@ -5,9 +5,13 @@ anciennes versions de l'app affichent son texte). La page n'a pas de modèle : c
 événement (FORMES), dessinés par app/lib/passe/morceaux.dart.
 
 Fiabilité : la session cherche sur le web et ouvre les pages (jamais de mémoire) ; chaque fait a sa citation et son adresse,
-sur 2 sites différents ; tout nombre affiché doit être dans une preuve ; un second appel vérifie tout. Ce qui n'est pas prouvé
-est retiré, et sans preuve suffisante rien n'est écrit : nouvel essai deux jours plus tard.
+sur 2 sites différents ; tout nombre affiché doit être dans une preuve ; un second appel relit la page contre ses preuves. Ce qui
+n'est pas prouvé est retiré, et sans preuve suffisante rien n'est écrit : nouvel essai deux jours plus tard.
 Seulement avec la chaîne (recherche web sans coût), comme la vérification des dates.
+
+Peu d'abonnement (Maxime, 28/12) : UNE recherche par événement, faite par un sous-agent Sonnet qui teste sa page ici avant de la
+rendre (python3 bilans.py questions.json reponses.json) ; la relecture (Opus) se fait sur les preuves, sans refaire la recherche, et
+ne renvoie que ce qu'elle change.
 """
 
 import json
@@ -74,6 +78,9 @@ CONSIGNE = """Tu écris l'onglet « Passé » de NovaSTEM (application gratuite 
 
 D'ABORD CHERCHER. Cherche sur le web et OUVRE les pages : site officiel, puis médias parus APRÈS l'événement. Jamais de mémoire, jamais d'après un simple titre, jamais d'après une annonce parue avant (elle dit ce qui était prévu, pas ce qui est arrivé).
 
+Sans gaspiller : pars de la fiche NovaSTEM et de la source d'origine si elles sont données, puis 2 recherches et 3 ou 4 pages suffisent le plus souvent. Arrête-toi dès que deux sites indépendants racontent la même issue et que tu as les chiffres, les noms et la suite. Continue seulement s'ils se contredisent, ou s'il manque ce que le lecteur voudra savoir en premier. Dans chaque page, relève d'un coup tout ce qui peut servir, avec les phrases exactes.
+Si deux sites donnent des chiffres différents : prends la source la plus proche des faits et dis de qui vient le chiffre, ou ne le donne pas.
+
 "verdict" :
 - "a_eu_lieu", "en_partie" (un objectif manqué, un accord incomplet), "echec", "annule" ;
 - "pas_encore" : la date n'était qu'une estimation, ou rien ne s'est produit, et aucune nouvelle date n'est donnée. On le dit simplement ;
@@ -87,11 +94,20 @@ D'ABORD CHERCHER. Cherche sur le web et OUVRE les pages : site officiel, puis m�
 
 Réponds uniquement avec le JSON demandé."""
 
-CONSIGNE_RELECTURE = """Tu es le relecteur le plus exigeant de NovaSTEM. On te donne la page « Passé » d'un événement (ce qui s'est vraiment produit) et ses preuves. Ouvre les pages citées et cherche-en au moins une autre, puis vérifie CHAQUE fait, nombre, nom, date et lieu.
-Corrige ou retire : tout ce qui est faux, non prouvé, ou tiré d'une annonce d'avant l'événement ; une issue embellie ou noircie ; une comparaison qui n'a pas la même base ; une répétition ; un mot technique non expliqué ; un morceau dont la forme n'est pas la plus claire pour ce qu'il dit (change-la) ; un remplissage. Vérifie que la page a l'air faite pour CET événement. Les « défauts mesurés » sont certains : corrige-les tous.
-Rends la page entière, corrigée, dans le même format, preuves comprises (complète-les si tu ajoutes ou changes un fait). Si l'essentiel n'est pas prouvé, mets "verdict" à "inconnu". "problemes" : ce que tu as corrigé.
+CONSIGNE_RELECTURE = """Tu es le relecteur le plus exigeant de NovaSTEM. On te donne la page « Passé » d'un événement (ce qui s'est vraiment produit) et ses preuves : des phrases copiées des pages lues. Juge la page CONTRE SES PREUVES, sans refaire la recherche. N'ouvre une page ou ne cherche que si un fait IMPORTANT (l'issue, un chiffre du titre, une date) te paraît douteux, contradictoire ou mal prouvé.
 
-""" + _FORMAT + """
+Vérifie :
+1. L'issue : est-elle prouvée par des pages parues APRÈS l'événement ? Ni embellie, ni noircie ?
+2. Chaque nombre, nom, date et lieu : la preuve dit-elle exactement cela, avec la même base de comparaison ?
+3. La page a-t-elle l'air faite pour CET événement ? Répond-elle à ce que le lecteur voudra savoir en premier ? Chaque forme est-elle la plus claire pour ce qu'elle dit ?
+4. Pas de répétition, de remplissage, de mot technique non expliqué, de phrase de plus de 20 mots. Français simple et naturel.
+Les « défauts mesurés » sont certains : corrige-les tous.
+
+Réponds :
+- "accord" : true si la page peut être publiée (telle quelle, ou avec tes corrections) ; false si l'essentiel n'est pas prouvé.
+- "problemes" : ce que tu as trouvé, en quelques mots ; liste vide si tout est bon.
+- "corrections" : SEULEMENT les champs que tu changes, avec leur nouvelle valeur entière ({} si rien). Champs possibles : verdict, titre, resume, etiquette, ton, date, fin, precision, lieu, dessin, suite, revoir, morceaux (la liste complète), preuves (seulement les preuves à AJOUTER).
+Rappel des formes : etapes (e = fait, ici, attente, rate), liste (e = oui, non, attente, info), fiche (t, v), chiffres (v, t), barres et parts (t, v, n), colonnes (t, d ou l, ton), classement, score (t, v, d, fort), jauge (v, n, min, max), courbe (t, v, n), texte (d), citation (d, v), personnes (t, d), lieux (t, d), alerte (d, ton), mots (t, d).
 
 Réponds uniquement avec le JSON demandé."""
 
@@ -115,7 +131,15 @@ _PAGE = {
 _PREUVES = {"type": "array", "items": _objet({"fait": _S, "citation": _S, "nom": _S, "url": _S}, ["fait", "citation", "nom", "url"])}
 _TETE = {"verdict": {"type": "string", "enum": VERDICTS}, "meme_que": {"type": "integer"}, "revoir": _S, "preuves": _PREUVES}
 SCHEMA = _objet({**_TETE, **_PAGE}, [*_TETE, *_PAGE])
-SCHEMA_RELECTURE = _objet({**_TETE, **_PAGE, "problemes": {"type": "array", "items": _S}}, [*_TETE, *_PAGE, "problemes"])
+SCHEMA_RELECTURE = _objet({"accord": {"type": "boolean"}, "problemes": {"type": "array", "items": _S}, "corrections": _objet({**_TETE, **_PAGE})},
+                          ["accord", "problemes", "corrections"])
+
+
+def corriger(r: dict, relu: dict) -> dict:
+    """La page après relecture : seuls les champs changés sont revenus ; les preuves s'ajoutent à celles qui existent."""
+    c = {k: v for k, v in (relu.get("corrections") or {}).items() if k in SCHEMA["properties"] and v is not None}
+    preuves = [*(r.get("preuves") or []), *(c.pop("preuves", None) or [])]
+    return {**r, **c, "preuves": preuves, **({} if relu.get("accord") is True else {"verdict": "inconnu"})}
 
 
 # ------------------------------------------------------------------ mise en forme et contrôles
@@ -462,10 +486,12 @@ def _un(db, client, modele_id, e, autres, fiche, aujourd_hui, masques, log, av) 
     if sans_page(r):
         return 0
     _, graves, al = controler(r, e, aujourd_hui)
-    a_relire = {k: r.get(k) for k in SCHEMA["required"]}
+    a_relire = {k: r.get(k) for k in SCHEMA["required"] if k != "meme_que" and r.get(k) not in ("", None)}
     mesures = "".join(f"- {x}\n" for x in graves + al)
-    r = av._appel(client, modele_id, CONSIGNE_RELECTURE, f"{contenu}\n\nPage à vérifier :\n{json.dumps(a_relire, ensure_ascii=False)}\n\n"
-                  f"Défauts mesurés :\n{mesures or '(aucun)'}", SCHEMA_RELECTURE, conso, 4000, tools=av.OUTIL_WEB)
+    relu = av._appel(client, modele_id, CONSIGNE_RELECTURE, f"Aujourd'hui : {aujourd_hui.isoformat()}\nRendez-vous : {e['title']}\n"
+                     f"Ce qui était prévu : {(e.get('prevu') or '')[:400]}\n\nPage à vérifier :\n{json.dumps(a_relire, ensure_ascii=False)}\n\n"
+                     f"Défauts mesurés :\n{mesures or '(aucun)'}", SCHEMA_RELECTURE, conso, 4000)
+    r = corriger(r, relu)
     if sans_page(r):
         return 0
     b, graves, al = controler(r, e, aujourd_hui)
@@ -480,3 +506,35 @@ def _un(db, client, modele_id, e, autres, fiche, aujourd_hui, masques, log, av) 
     log(f"  ✎ Passé : « {b['titre'][:70]} » ({b.get('etiquette', '')}, {', '.join(m['forme'] for m in b['morceaux']) or 'sans morceau'})"
         + (f", reste : {' ; '.join(al)[:140]}" if al else ""))
     return 1
+
+
+# ------------------------------------------------------------------ essai d'une page avant de la rendre (gratuit, sans base)
+
+def _essayer(questions: str, reponses: str) -> int:
+    """python3 bilans.py relais/questions.json chaine/reponses.json : les mêmes contrôles que la publication, tout de suite.
+    Évite un aller-retour complet du workflow quand une page a un défaut."""
+    q, rep = (json.load(open(f, encoding="utf-8")) for f in (questions, reponses))
+    lignes, mauvais = {c for c, x in q["consignes"].items() if x["consigne"] == CONSIGNE}, 0
+    for x in [x for x in q["questions"] if x["consigne"] in lignes]:
+        def lire(debut, fin="\n"):
+            t = x["contenu"]
+            return t.split(debut, 1)[1].split(fin, 1)[0].strip() if debut in t else ""
+        r, nom = rep.get(x["cle"]), lire("Rendez-vous : ")
+        if not r:
+            print(f"? {x['cle']} {nom[:60]} : pas de réponse")
+            continue
+        manque = [k for k in SCHEMA["required"] if k not in r]
+        if manque or r["verdict"] in ("inconnu", "change_de_date") or r["meme_que"] >= 0:
+            print(f"{'✗' if manque else '·'} {x['cle']} {nom[:60]} : {'il manque ' + ', '.join(manque) if manque else r['verdict'] + ', pas de page'}")
+            mauvais += bool(manque)
+            continue
+        e = {"title": nom, "event_date": lire("Date annoncée : ")[:10], "lieu": lire("lieu annoncé : ", " · "), "prevu": lire("Ce qui était prévu : ")}
+        _, graves, al = controler(r, e, _jour(lire("Aujourd'hui : ")))
+        print(f"{'✗' if graves else '!' if al else '✔'} {x['cle']} {r['titre'][:60]}" + "".join(f"\n    - {d}" for d in graves + al))
+        mauvais += bool(graves or al)
+    return mauvais
+
+
+if __name__ == "__main__":
+    import sys
+    sys.exit(1 if _essayer(sys.argv[1], sys.argv[2]) else 0)

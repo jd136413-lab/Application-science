@@ -2,6 +2,7 @@
 import json
 import os
 import re
+import tempfile
 from datetime import date
 
 os.environ.setdefault("SUPABASE_URL", "https://x")
@@ -94,14 +95,14 @@ def jouer(cartes, repondre):
         if not client.questions:
             return copie, journal
         for q in client.questions.values():
-            assert q["recherche_web"]
+            assert bool(q.get("recherche_web")) != ("Page à vérifier" in q["contenu"])      # la recherche n'est faite qu'une fois
             rep[q["cle"]] = repondre("Page à vérifier" in q["contenu"], q["contenu"])
     raise AssertionError("questions sans fin")
 
 
 vega = next(c["bilan"] for c in cas if c["cas"] == "lancement réussi")
 une = [carte("vega", "2026-12-27", blocs=[{"cle": "chapo", "texte": "Ce qui est prévu."}])]
-c, _ = jouer(une, lambda relu, q: {**reponse(vega, date="2026-12-27"), **({"problemes": []} if relu else {})})
+c, _ = jouer(une, lambda relu, q: {"accord": True, "problemes": [], "corrections": {}} if relu else reponse(vega, date="2026-12-27"))
 assert [b["cle"] for b in c[0]["blocs"]] == ["bilan", "chapo"] and c[0]["blocs"][0]["titre"].startswith("Vega-C")
 textes = ta.textes(c[0])
 assert "Réussi" in textes and "Ce qui est prévu." in textes and all(t in textes for t in bl.textes(c[0]["blocs"][0]))
@@ -111,7 +112,7 @@ assert not bl.dans_blocs(c[0]["blocs"]) and c[0]["verifie_le"]
 c, _ = jouer(une, lambda relu, q: reponse(vega, verdict="change_de_date", date="2027-03-31", precision="avant"))
 assert c[0]["event_date"] == "2027-03-31" and not bl.dans_blocs(c[0]["blocs"])
 deux = [carte("ouverture", "2026-12-20"), carte("clôture", "2026-12-27")]
-c, _ = jouer(deux, lambda relu, q: reponse(vega, date="2026-12-27", problemes=[], meme_que=0 if "Rendez-vous : ouverture" in q else -1))
+c, _ = jouer(deux, lambda relu, q: {"accord": True, "problemes": [], "corrections": {}} if relu else reponse(vega, date="2026-12-27", meme_que=0 if "Rendez-vous : ouverture" in q else -1))
 assert bl.dans_blocs(c[0]["blocs"]).get("masque") and bl.dans_blocs(c[1]["blocs"])["titre"]
 
 # les corrections du suivi qualité n'abîment pas un bilan, et savent le corriger
@@ -126,4 +127,28 @@ assert bl.nombres("0,815 et 3,228 kilometers, 216 800 yuans, 92,934") == ["0.815
 faux = json.loads(json.dumps(reponse(vega)))
 faux["morceaux"] = [{"forme": "texte", "d": "Les 4321 satellites volent."}]
 assert not bl.controler(faux, {}, auj)[0].get("morceaux")
+
+# relecture : elle ne renvoie que ce qu'elle change, ne refait pas la recherche, et peut refuser la page
+def relire(**k):
+    return jouer(une, lambda relu, q: {"accord": True, "problemes": [], "corrections": {}, **k} if relu else reponse(vega, date="2026-12-27"))[0][0]
+
+
+b = bl.dans_blocs(relire(corrections={"titre": "Vega-C a réussi son vol"})["blocs"])
+assert b["titre"] == "Vega-C a réussi son vol" and len(b["morceaux"]) == len(vega["morceaux"]) and len(b["sources"]) == 3
+assert not bl.dans_blocs(relire(accord=False)["blocs"])
+
+# l'essai d'une page avant de la rendre donne le même avis que la publication
+client = relais.ClientRelais({})
+bl.requests = type("R", (), {"get": staticmethod(lambda *a, **k: type("Q", (), {
+    "status_code": 200, "raise_for_status": lambda s: None, "json": lambda s: json.loads(json.dumps(une))})())})
+bl.passage(Base, client, "m", lambda x: None, j)
+with tempfile.TemporaryDirectory() as d:
+    (qs, rs), cle = (os.path.join(d, "q.json"), os.path.join(d, "r.json")), next(iter(client.questions))
+    json.dump({"consignes": client.consignes, "questions": list(client.questions.values())}, open(qs, "w"))
+    for rep, attendu in ((reponse(vega, date="2026-12-27"), 0), (reponse(vega, date="2026-12-27", titre="Vega-C a lancé 4321 satellites"), 1), (reponse(vega, verdict="inconnu"), 0)):
+        json.dump({cle: rep}, open(rs, "w"))
+        assert bl._essayer(qs, rs) == attendu
+for x in json.load(open(os.path.join(os.path.dirname(os.path.abspath(bl.__file__)), "..", "qualite", "exemples_passe.json"))):
+    b, graves, al = bl.controler(x, {}, date(2026, 12, 28))
+    assert b and not graves and not al, (graves, al)
 print("Onglet « Passé » : tout est bon.")
