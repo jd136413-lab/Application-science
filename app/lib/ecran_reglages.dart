@@ -1,5 +1,6 @@
 // Écran Réglages : thème, notifications, langue, domaines, à propos.
 
+import 'accueil_magazine.dart' show ouvrirPersonnalisation;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -174,6 +175,16 @@ class EcranReglages extends StatelessWidget {
                     ]),
                   ]),
                 ),
+                Icon(Icons.chevron_right_rounded, color: p.texte),
+              ]),
+            ),
+            const SizedBox(height: 8),
+            bloc(
+              onTap: () => ouvrirPersonnalisation(context),
+              child: Row(children: [
+                Expanded(
+                    child: Text(tr('Personnaliser l’accueil'),
+                        style: police(policeTexte, taille: 16, graisse: FontWeight.w600, couleur: p.texte))),
                 Icon(Icons.chevron_right_rounded, color: p.texte),
               ]),
             ),

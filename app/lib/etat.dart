@@ -25,6 +25,8 @@ class EtatApp extends ChangeNotifier {
   String? langueChoisie; // null = suivre la langue du téléphone
   String? paysChoisi; // null = pays du téléphone (Réglages → Pays, visibilité des événements du ciel)
   final Map<String, Map<String, dynamic>> _favoris = {}; // id → données
+  /// Événements gardés (29/12/2026), à venir ou passés : id → données, tenues à jour à chaque chargement.
+  final Map<String, Map<String, dynamic>> _evenementsFavoris = {};
   int ouvertures = 0; // nombre de lancements de l'app (pour la demande d'avis)
   int favorisAjoutes = 0;
   bool avisDemande = false;
@@ -217,6 +219,13 @@ class EtatApp extends ChangeNotifier {
           _favoris[map['id'].toString()] = map;
         }
       }
+      final evs = p.getString('evenements_favoris');
+      if (evs != null) {
+        for (final m in jsonDecode(evs) as List) {
+          final map = Map<String, dynamic>.from(m as Map);
+          _evenementsFavoris[map['id'].toString()] = map;
+        }
+      }
     } catch (_) {
       // Mémoire illisible : on repart de zéro plutôt que de bloquer l'app.
     }
@@ -231,6 +240,7 @@ class EtatApp extends ChangeNotifier {
     p.setString('langue', langueChoisie ?? '');
     p.setString('pays', paysChoisi ?? '');
     p.setString('favoris', jsonEncode(_favoris.values.toList()));
+    p.setString('evenements_favoris', jsonEncode(_evenementsFavoris.values.toList()));
     p.setStringList('masquees', masquees);
     p.setStringList('lues', lues);
     p.setInt('favoris_ajoutes', favorisAjoutes);
@@ -502,6 +512,37 @@ class EtatApp extends ChangeNotifier {
       favorisAjoutes++;
       verifierDemandeAvis();
     }
+    _enregistrer();
+    notifyListeners();
+  }
+
+  bool estEvenementFavori(String id) => _evenementsFavoris.containsKey(id);
+
+  List<Map<String, dynamic>> get evenementsFavoris => _evenementsFavoris.values.toList();
+
+  /// Garde ou retire un événement ; [donnees] : la ligne de la base, pour le relire sans réseau.
+  void basculerEvenementFavori(String id, Map<String, dynamic> donnees) {
+    HapticFeedback.lightImpact();
+    if (_evenementsFavoris.remove(id) == null) {
+      _evenementsFavoris[id] = {...donnees, 'id': id};
+      favorisAjoutes++;
+      verifierDemandeAvis();
+    }
+    _enregistrer();
+    notifyListeners();
+  }
+
+  /// Une date change, un résumé paraît : les événements gardés suivent.
+  void mettreAJourEvenementsFavoris(Iterable<Map<String, dynamic>> lignes) {
+    var change = false;
+    for (final l in lignes) {
+      final id = '${l['id']}';
+      final avant = _evenementsFavoris[id];
+      if (avant == null || jsonEncode(avant) == jsonEncode({...l, 'id': id})) continue;
+      _evenementsFavoris[id] = {...l, 'id': id};
+      change = true;
+    }
+    if (!change) return;
     _enregistrer();
     notifyListeners();
   }

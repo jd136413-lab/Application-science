@@ -1,5 +1,26 @@
 # Onglet « Passé » (28/12/2026) : ce qui s'est vraiment produit, une fois l'événement terminé.
 
+@ Événements
+en Events
+es Eventos
+pt Eventos
+de Ereignisse
+it Eventi
+nl Evenementen
+pl Wydarzenia
+ru События
+uk Події
+tr Etkinlikler
+ar الأحداث
+hi घटनाएँ
+bn ঘটনা
+ur واقعات
+zh 大事
+ja イベント
+ko 이벤트
+id Peristiwa
+vi Sự kiện
+
 @ Passé
 en Past
 es Pasado
@@ -188,3 +209,68 @@ ja これからどうなる？
 ko 이제 어떻게 될까요?
 id Lalu, apa selanjutnya?
 vi Tiếp theo là gì?
+
+# Favoris : les événements gardés (29/12/2026).
+
+@ 1 événement gardé sur ce téléphone
+en 1 event saved on this phone
+es 1 evento guardado en este teléfono
+pt 1 evento salvo neste celular
+de 1 Ereignis auf diesem Telefon gespeichert
+it 1 evento salvato su questo telefono
+nl 1 evenement bewaard op deze telefoon
+pl Zapisano na tym telefonie: 1
+ru Сохранено на этом телефоне: 1
+uk Збережено на цьому телефоні: 1
+tr Bu telefonda kayıtlı: 1
+ar محفوظ على هذا الهاتف: 1
+hi इस फ़ोन पर सहेजी गई घटनाएँ: 1
+bn এই ফোনে সংরক্ষিত: ১
+ur اس فون پر محفوظ: 1
+zh 本机已收藏 1 条
+ja この端末に保存済み：1 件
+ko 이 휴대폰에 저장됨: 1개
+id 1 peristiwa tersimpan di ponsel ini
+vi Đã lưu trên điện thoại này: 1
+
+@ {n} événements gardés sur ce téléphone
+en {n} events saved on this phone
+es {n} eventos guardados en este teléfono
+pt {n} eventos salvos neste celular
+de {n} Ereignisse auf diesem Telefon gespeichert
+it {n} eventi salvati su questo telefono
+nl {n} evenementen bewaard op deze telefoon
+pl Zapisano na tym telefonie: {n}
+ru Сохранено на этом телефоне: {n}
+uk Збережено на цьому телефоні: {n}
+tr Bu telefonda kayıtlı: {n}
+ar محفوظ على هذا الهاتف: {n}
+hi इस फ़ोन पर सहेजी गई घटनाएँ: {n}
+bn এই ফোনে সংরক্ষিত: {n}
+ur اس فون پر محفوظ: {n}
+zh 本机已收藏 {n} 条
+ja この端末に保存済み：{n} 件
+ko 이 휴대폰에 저장됨: {n}개
+id {n} peristiwa tersimpan di ponsel ini
+vi Đã lưu trên điện thoại này: {n}
+
+@ Touche le marque-page sur un événement pour le retrouver ici, même sans réseau.
+en Tap the bookmark on an event to find it here, even offline.
+es Toca el marcador de un evento para encontrarlo aquí, incluso sin conexión.
+pt Toque no marcador de um evento para encontrá-lo aqui, mesmo sem internet.
+de Tippe bei einem Ereignis auf das Lesezeichen, um es hier wiederzufinden, auch offline.
+it Tocca il segnalibro di un evento per ritrovarlo qui, anche senza connessione.
+nl Tik op de bladwijzer bij een evenement om het hier terug te vinden, ook offline.
+pl Dotknij zakładki przy wydarzeniu, aby znaleźć je tutaj, nawet bez internetu.
+ru Нажми на закладку у события, чтобы найти его здесь даже без интернета.
+uk Торкнися закладки біля події, щоб знайти її тут навіть без інтернету.
+tr Bir etkinliğin yer imine dokun, internet olmasa bile onu burada bul.
+ar المس الإشارة المرجعية في أي حدث لتجده هنا، حتى دون اتصال.
+hi किसी घटना के बुकमार्क पर टैप करें और उसे यहाँ पाएँ, बिना इंटरनेट के भी।
+bn কোনো ঘটনার বুকমার্কে ট্যাপ করলে তা এখানে পাবে, ইন্টারনেট ছাড়াও।
+ur کسی واقعے کے بُک مارک پر ٹیپ کریں تاکہ وہ یہاں ملے، انٹرنیٹ کے بغیر بھی۔
+zh 点按大事上的书签，即可在这里找到它，离线也能看。
+ja イベントのしおりをタップすると、オフラインでもここで見られます。
+ko 이벤트의 책갈피를 누르면 인터넷 없이도 여기서 다시 볼 수 있어요.
+id Ketuk penanda pada suatu peristiwa untuk menemukannya di sini, bahkan tanpa internet.
+vi Chạm vào dấu trang của một sự kiện để xem lại tại đây, kể cả khi không có mạng.

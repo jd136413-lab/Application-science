@@ -96,6 +96,9 @@ class Evenement {
   /// Doublon d'un autre rendez-vous : jamais montré dans « Passé ».
   final bool masque;
   final int importance;
+
+  /// La ligne de la base, gardée pour enregistrer un favori sur le téléphone.
+  final Map<String, dynamic> brut;
   const Evenement({
     required this.id,
     required this.titre,
@@ -129,6 +132,7 @@ class Evenement {
     this.blocs = const [],
     this.bilan,
     this.masque = false,
+    this.brut = const {},
   });
 
   static List<String> _liste(Object? v) => v is List ? [for (final x in v) '$x'] : const [];
@@ -172,6 +176,7 @@ class Evenement {
   }
 
   factory Evenement._lire(Map<String, dynamic> j) => Evenement(
+        brut: j,
         id: '${j['id']}',
         titre: '${j['title'] ?? ''}',
         prevu: j['prevu'] as String?,
@@ -346,6 +351,7 @@ class EvenementsAVenir extends ChangeNotifier {
         final p = await SharedPreferences.getInstance();
         await p.setString(_cle, jsonEncode(lignes));
       } catch (_) {}
+      etat.mettreAJourEvenementsFavoris(lignes);
       unawaited(reprogrammerRappels());
     } on PostgrestException {
       liste ??= []; // table pas encore créée (migration 009) : onglet vide
@@ -552,6 +558,34 @@ Future<void> ouvrirAvanceeArrivee(BuildContext context, Evenement e) async {
   }
 }
 
+// ------------------------------------------------------------------ favoris (29/12)
+
+/// Appui long sur une carte, ou marque-page de la page d'un événement.
+void basculerFavoriEvenement(BuildContext context, Evenement e) {
+  etat.basculerEvenementFavori(e.id, e.brut);
+  afficherMessage(context, tr(etat.estEvenementFavori(e.id) ? 'Ajouté aux favoris' : 'Retiré des favoris'), icone: Icons.bookmark_rounded);
+}
+
+/// Le marque-page en haut de la page d'un événement, à venir ou passé.
+class BoutonFavoriEvenement extends StatelessWidget {
+  final Evenement e;
+  final Color couleur;
+  const BoutonFavoriEvenement(this.e, {super.key, required this.couleur});
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+        listenable: etat,
+        builder: (context, _) {
+          final oui = etat.estEvenementFavori(e.id);
+          return IconButton(
+            tooltip: tr(oui ? 'Retirer des favoris' : 'Ajouter aux favoris'),
+            icon: Icon(oui ? Icons.bookmark_rounded : Icons.bookmark_border_rounded, color: couleur),
+            onPressed: () => basculerFavoriEvenement(context, e),
+          );
+        },
+      );
+}
+
 // ------------------------------------------------------------------ éléments
 
 class PastilleJours extends StatelessWidget {
@@ -690,6 +724,7 @@ class LigneEvenement extends StatelessWidget {
       child: InkWell(
         borderRadius: BorderRadius.circular(18),
         onTap: () => ouvrirEvenement(context, e),
+        onLongPress: () => basculerFavoriEvenement(context, e),
         child: Padding(
           padding: const EdgeInsetsDirectional.fromSTEB(12, 12, 4, 12),
           // Maquette 83 C : compte à rebours, icône + type + date, titre court, pourquoi ça compte.
@@ -718,12 +753,16 @@ class LigneEvenement extends StatelessWidget {
                   ...ligneCarte(context, e),
               ]),
             ),
-            IconButton(
-              tooltip: tr(rappel ? 'Rappel annulé' : 'Me le rappeler'),
-              onPressed: () => basculerRappel(context, e),
-              icon: Icon(rappel ? Icons.notifications_active_rounded : Icons.notifications_none_rounded,
-                  color: rappel ? p.texte : p.texteDiscret),
-            ),
+            Column(children: [
+              IconButton(
+                tooltip: tr(rappel ? 'Rappel annulé' : 'Me le rappeler'),
+                onPressed: () => basculerRappel(context, e),
+                icon: Icon(rappel ? Icons.notifications_active_rounded : Icons.notifications_none_rounded,
+                    color: rappel ? p.texte : p.texteDiscret),
+              ),
+              // Seulement s'il est gardé : la liste reste légère.
+              if (etat.estEvenementFavori(e.id)) Icon(Icons.bookmark_rounded, size: 20, color: p.texte),
+            ]),
           ]),
         ),
       ),
@@ -1094,15 +1133,14 @@ Widget? boutonDirect(BuildContext context, Evenement e) {
 // ------------------------------------------------------------------ l'onglet
 
 class VueAVenir extends StatefulWidget {
-  const VueAVenir({super.key});
+  final String? fil; // null = tout
+  const VueAVenir({super.key, this.fil});
 
   @override
   State<VueAVenir> createState() => _VueAVenirState();
 }
 
 class _VueAVenirState extends State<VueAVenir> {
-  String? _fil; // null = tout
-
   @override
   void initState() {
     super.initState();
@@ -1118,7 +1156,7 @@ class _VueAVenirState extends State<VueAVenir> {
         if (evenementsAVenir.liste == null) {
           return const Center(child: CircularProgressIndicator());
         }
-        final prochains = evenementsAVenir.prochains(fil: _fil);
+        final prochains = evenementsAVenir.prochains(fil: widget.fil);
         Widget section(String t) => Padding(
               padding: const EdgeInsets.only(top: 10, bottom: 8),
               child: Text(tr(t).enMajuscules,
@@ -1143,7 +1181,6 @@ class _VueAVenirState extends State<VueAVenir> {
           child: ListView(
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
             children: [
-              ChoixFil(fil: _fil, choisir: (f) => setState(() => _fil = f)),
               if (evenementsAVenir.horsLigne && evenementsAVenir.liste!.isNotEmpty)
                 Padding(
                   padding: const EdgeInsets.only(top: 10),
@@ -1184,44 +1221,6 @@ class _VueAVenirState extends State<VueAVenir> {
           ),
         );
       },
-    );
-  }
-}
-
-/// Tout / Sciences / Technologies, en haut d'« À venir » et de « Passé ».
-class ChoixFil extends StatelessWidget {
-  final String? fil;
-  final ValueChanged<String?> choisir;
-  const ChoixFil({super.key, required this.fil, required this.choisir});
-
-  @override
-  Widget build(BuildContext context) {
-    final p = palette(context);
-    Widget choix(String? code, String texte) {
-      final actif = code == fil;
-      return Expanded(
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: () => choisir(code),
-          child: Container(
-            height: 36,
-            padding: const EdgeInsets.symmetric(horizontal: 6),
-            alignment: Alignment.center,
-            decoration: BoxDecoration(color: actif ? p.carte : Colors.transparent, borderRadius: BorderRadius.circular(11)),
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Text(tr(texte),
-                  style: police(policeTexte, taille: 13, graisse: FontWeight.w800, couleur: actif ? p.texte : p.texteDiscret)),
-            ),
-          ),
-        ),
-      );
-    }
-
-    return Container(
-      padding: const EdgeInsets.all(3),
-      decoration: BoxDecoration(color: p.pastille, borderRadius: BorderRadius.circular(14)),
-      child: Row(children: [choix(null, 'Tout'), choix('science', texteSciences), choix('tech', texteTechnologies)]),
     );
   }
 }
@@ -1341,7 +1340,7 @@ class _EcranEvenementState extends State<EcranEvenement> {
               child: SafeArea(
                 bottom: false,
                 child: Padding(
-                  padding: const EdgeInsetsDirectional.fromSTEB(4, 8, 18, 22),
+                  padding: const EdgeInsetsDirectional.fromSTEB(4, 8, 4, 22),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Row(children: [
                       IconButton(
@@ -1354,9 +1353,10 @@ class _EcranEvenementState extends State<EcranEvenement> {
                             overflow: TextOverflow.ellipsis,
                             style: police(policeTexte, taille: 12, graisse: FontWeight.w800, couleur: f.icone)), mini: .62),
                       ),
+                      BoutonFavoriEvenement(e, couleur: f.icone),
                     ]),
                     Padding(
-                      padding: const EdgeInsetsDirectional.only(start: 14),
+                      padding: const EdgeInsets.symmetric(horizontal: 14),
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         TexteArticle(e.titre,
                             style: police(policeTitres, taille: 24, graisse: FontWeight.w800, couleur: f.icone, hauteur: 1.12)),

@@ -74,6 +74,7 @@ class EvenementsPasses extends ChangeNotifier {
       liste = [if (depuis > 0) ...liste!, for (final e in lus) if (!deja.contains(e.id)) e];
       fin = lignes.length < _parPage;
       horsLigne = false;
+      etat.mettreAJourEvenementsFavoris(lignes);
       if (depuis == 0) {
         try {
           await (await SharedPreferences.getInstance()).setString(_cle, jsonEncode(lignes));
@@ -205,6 +206,7 @@ class CartePassee extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: () => ouvrirPasse(context, e),
+        onLongPress: () => basculerFavoriEvenement(context, e),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Ink(
             color: fond,
@@ -215,6 +217,7 @@ class CartePassee extends StatelessWidget {
                   Wrap(spacing: 9, runSpacing: 6, crossAxisAlignment: WrapCrossAlignment.center, children: [
                     EtiquetteBilan(e, taille: 12.5),
                     Text(dateBilan(e), style: police(policeTexte, taille: 13, graisse: FontWeight.w700, couleur: Colors.white, hauteur: 1.2)),
+                    if (etat.estEvenementFavori(e.id)) const Icon(Icons.bookmark_rounded, size: 18, color: Colors.white),
                   ]),
                   const SizedBox(height: 9),
                   TexteArticle(_titre(e),
@@ -245,15 +248,14 @@ class CartePassee extends StatelessWidget {
 // ------------------------------------------------------------------ l'onglet
 
 class VuePasse extends StatefulWidget {
-  const VuePasse({super.key});
+  final String? fil; // null = tout
+  const VuePasse({super.key, this.fil});
 
   @override
   State<VuePasse> createState() => _VuePasseState();
 }
 
 class _VuePasseState extends State<VuePasse> {
-  String? _fil; // null = tout
-
   @override
   void initState() {
     super.initState();
@@ -272,7 +274,7 @@ class _VuePasseState extends State<VuePasse> {
       builder: (context, _) {
         final p = palette(context);
         if (evenementsPasses.liste == null) return const Center(child: CircularProgressIndicator());
-        final l = evenementsPasses.visibles(fil: _fil);
+        final l = evenementsPasses.visibles(fil: widget.fil);
         final auj = aujourdhuiParis();
         final groupes = <String, List<Evenement>>{};
         for (final e in l) {
@@ -285,7 +287,6 @@ class _VuePasseState extends State<VuePasse> {
           groupes.putIfAbsent(t, () => []).add(e);
         }
         final lignes = <Widget>[
-          ChoixFil(fil: _fil, choisir: (f) => setState(() => _fil = f)),
           if (evenementsPasses.horsLigne && l.isNotEmpty)
             Padding(
                 padding: const EdgeInsets.only(top: 10),
@@ -378,6 +379,7 @@ class EcranBilan extends StatelessWidget {
                       alignement: Alignment.center),
                 ),
                 IconButton(tooltip: tr('Partager'), icon: Icon(Icons.share_outlined, color: p.texte), onPressed: _partager),
+                BoutonFavoriEvenement(e, couleur: p.texte),
               ]),
               const SizedBox(height: 4),
               Container(

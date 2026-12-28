@@ -11,21 +11,18 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-import 'passe/passe.dart' show VuePasse;
 import 'a_venir.dart';
 import 'carte.dart';
 import 'detail.dart';
 import 'etat.dart';
-import 'fidelite/habitude.dart';
-import 'fidelite/journal.dart';
 import 'fidelite/ecran_rendez_vous.dart';
-import 'fidelite/parcours.dart';
 import 'fidelite/rendez_vous.dart';
-import 'fidelite/serie.dart';
+import 'favoris.dart';
 import 'fils.dart';
 import 'langues.dart';
 import 'modele.dart';
 import 'navigation.dart';
+import 'onglets.dart';
 import 'proposition_notifs.dart';
 import 'pubs.dart';
 import 'recherche.dart';
@@ -90,7 +87,7 @@ class _EcranMagazineState extends State<EcranMagazine> {
     super.initState();
     filsAvancees.demarrer('science');
     filsAvancees.demarrer('tech');
-    evenementsAVenir.demarrer(); // onglet « À venir » (pastille, rappels)
+    evenementsAVenir.demarrer(); // rubrique « À venir », rappels
     demandeFilAujourdhui.addListener(_allerNouveautes);
     demandeHautDuFil.addListener(_remonter);
     _minuteurNotif = Timer.periodic(const Duration(seconds: 15), (_) => _verifierPropositionNotif());
@@ -152,11 +149,7 @@ class _EcranMagazineState extends State<EcranMagazine> {
       builder: (context, _) {
         final chargee = filsAvancees.fils.containsKey(_fil);
         Widget corps;
-        if (_fil == 'avenir') {
-          corps = const VueAVenir();
-        } else if (_fil == 'passe') {
-          corps = const VuePasse(); // 28/12
-        } else if (!chargee && filsAvancees.erreurs.containsKey(_fil)) {
+        if (!chargee && filsAvancees.erreurs.containsKey(_fil)) {
           corps = MessageCentre(
             icone: Icons.wifi_off_rounded,
             titre: tr(texteErreur),
@@ -215,7 +208,10 @@ class _EcranMagazineState extends State<EcranMagazine> {
         'top' => _rubriqueTop(context, tout),
         'domaines' => _rubriqueDomaines(context, tout),
         'suivis' => _rubriqueSuivis(context, tout),
-        'avenir' => rubriqueAVenir(context, _fil, () => setState(() => _fil = 'avenir'),
+        'avenir' => rubriqueAVenir(context, _fil, () {
+              filDemande = _fil; // le même filtre que le fil lu
+              demandeOngletEvenements.value++;
+            },
             (t, action, onAction) => _TitreRubrique(titre: t, action: action, onAction: onAction)),
         _ => null,
       };
@@ -243,6 +239,15 @@ class _EcranMagazineState extends State<EcranMagazine> {
           detail: tr('Toutes les rubriques sont masquées.'),
           bouton: tr('Personnaliser l’accueil'),
           action: () => ouvrirPersonnalisation(context),
+        ),
+      ));
+    } else {
+      res.add(Center(
+        child: TextButton.icon(
+          onPressed: () => ouvrirPersonnalisation(context),
+          icon: Icon(Icons.tune_rounded, size: 19, color: palette(context).texteDiscret),
+          label: Text(tr('Personnaliser l’accueil'),
+              style: police(policeTexte, taille: 14, graisse: FontWeight.w700, couleur: palette(context).texteDiscret)),
         ),
       ));
     }
@@ -492,79 +497,23 @@ class _EnTete extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = palette(context);
-    Widget onglet(String code, String texte, [int badge = 0]) {
-      final actif = code == fil;
-      return InkWell(
-        onTap: () => onFil(code),
-        borderRadius: BorderRadius.circular(8),
-        child: Container(
-          padding: const EdgeInsets.only(bottom: 6, top: 4),
-          decoration: BoxDecoration(
-              border: Border(bottom: BorderSide(color: actif ? p.texte : Colors.transparent, width: 3))),
-          child: Row(mainAxisSize: MainAxisSize.min, children: [
-            Text(tr(texte),
-                style: police(policeTexte,
-                    taille: 17, graisse: FontWeight.w800, couleur: actif ? p.texte : p.texteDiscret)),
-            if (badge > 0) ...[
-              const SizedBox(width: 5),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
-                decoration: BoxDecoration(color: const Color(0xFFFF5A8A), borderRadius: BorderRadius.circular(8)),
-                child: Text('$badge', style: police(policeTexte, taille: 11, graisse: FontWeight.w800, couleur: Colors.white)),
-              ),
-            ],
-          ]),
-        ),
-      );
-    }
-
-    return Padding(
-      padding: const EdgeInsetsDirectional.fromSTEB(20, 16, 8, 10),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(children: [
-          const LogoNovaStem(taille: 30, anime: true),
-          const Spacer(),
-          if (miseAJour)
-            Padding(
-              padding: const EdgeInsetsDirectional.only(end: 6),
-              child: SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: p.texteDiscret)),
-            ),
-          // Pastille de série (flamme + nombre) → « Mon parcours » ; cachée si la série est à 0 (19/12).
-          ListenableBuilder(
-            listenable: Listenable.merge([habitude, journal]),
-            builder: (context, _) {
-              final s = habitude.serie;
-              if (s.serie == 0) return const SizedBox.shrink();
-              return Padding(
-                padding: const EdgeInsetsDirectional.only(end: 2),
-                child: PastilleSerie(serie: s, onTap: () => ouvrirParcours(context)),
-              );
-            },
-          ),
-          IconButton(
-            tooltip: tr('Rechercher'),
-            icon: Icon(Icons.search_rounded, color: p.texte),
-            onPressed: () => _pousser(context, const EcranRechercheMag()),
-          ),
-          IconButton(
-            tooltip: tr('Personnaliser l’accueil'),
-            icon: Icon(Icons.tune_rounded, color: p.texte),
-            onPressed: () => ouvrirPersonnalisation(context),
-          ),
-        ]),
-        const SizedBox(height: 8),
-        // Les 4 onglets répartis sur toute la largeur (demande de Maxime du 08/11, planche 85).
-        // 3e onglet « À venir » (maquette 70). Pas de pastille (choix de Maxime du 02/11 :
-        // on ne savait pas quelle carte était « nouvelle »).
-        Padding(
-          padding: const EdgeInsetsDirectional.only(end: 12),
-          child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-            for (final (code, texte) in [('science', texteSciences), ('tech', texteTechnologies), ('avenir', 'À venir'), ('passe', 'Passé')])
-              Flexible(child: FittedBox(fit: BoxFit.scaleDown, child: onglet(code, texte))),
-          ]),
+    // 29/12 (Maxime : « il ne faut pas surcharger ») : deux icônes après la flamme. « Personnaliser l'accueil » est
+    // maintenant en bas du fil et dans les Réglages.
+    return Column(children: [
+      EnTeteNova(miseAJour: miseAJour, actions: [
+        const BoutonFavoris(),
+        IconButton(
+          tooltip: tr('Rechercher'),
+          icon: Icon(Icons.search_rounded, color: p.texte),
+          onPressed: () => _pousser(context, const EcranRechercheMag()),
         ),
       ]),
-    );
+      OngletsHaut(
+        onglets: const [('science', texteSciences, Icons.science_rounded), ('tech', texteTechnologies, Icons.memory_rounded)],
+        actif: fil,
+        choisir: onFil,
+      ),
+    ]);
   }
 }
 
