@@ -63,7 +63,10 @@ def textes(e: dict) -> list[str]:
             res += [_propre(ligne.get("t")), _propre(ligne.get("v"))]
     # 25/11 : résumé à blocs (mêmes textes que l'app lit, dans le même ordre)
     import traduction
-    res += traduction.textes_blocs(e.get("blocs"))
+    res += traduction.textes_blocs([b for b in e.get("blocs") or [] if isinstance(b, dict) and b.get("cle") != "bilan"])
+    # 28/12 : ce qui s'est vraiment produit (onglet « Passé »)
+    import bilans
+    res += bilans.textes(bilans.dans_blocs(e.get("blocs")))
     vus, uniques = set(), []
     for t in res:
         if t and t not in vus:

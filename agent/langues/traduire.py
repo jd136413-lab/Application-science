@@ -106,7 +106,8 @@ def groupes(sorte):
         lu = os.environ.get("LECTURE", "")  # la base n'est lue qu'une fois par passage, puis gardée dans ce fichier
         if lu and os.path.exists(lu):
             return json.load(open(lu, encoding="utf-8"))
-        evts = [e for e in lire("upcoming_events", "title,statut,en:traductions->en") if e.get("statut") in (None, "prevu", "reporte")]
+        evts = [e for e in lire("upcoming_events", "title,statut,blocs,en:traductions->en")
+                if e.get("statut") in (None, "prevu", "reporte") or any(b.get("cle") == "bilan" for b in e.get("blocs") or [])]  # 28/12 : « Passé »
         # le titre d'abord : il dit de quoi parle le reste
         bruts = [sorted((e.get("en") or {}).items(), key=lambda p, t=e.get("title"): p[0] != t) for e in evts]
         fiches = [groupe_fiche(x) for x in lire("advances", "title,summary,avant,decouverte,apres,mots,blocs,en:traductions->en")]

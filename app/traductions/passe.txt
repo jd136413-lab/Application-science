@@ -1,0 +1,190 @@
+# Onglet « Passé » (28/12/2026) : ce qui s'est vraiment produit, une fois l'événement terminé.
+
+@ Passé
+en Past
+es Pasado
+pt Passado
+de Vorbei
+it Passati
+nl Voorbij
+pl Minione
+ru Прошло
+uk Минуло
+tr Geçmiş
+ar الماضي
+hi बीता हुआ
+bn অতীত
+ur ماضی
+zh 已发生
+ja 終了
+ko 지난 일
+id Berlalu
+vi Đã qua
+
+@ Nouvelle date
+en New date
+es Nueva fecha
+pt Nova data
+de Neuer Termin
+it Nuova data
+nl Nieuwe datum
+pl Nowa data
+ru Новая дата
+uk Нова дата
+tr Yeni tarih
+ar موعد جديد
+hi नई तारीख
+bn নতুন তারিখ
+ur نئی تاریخ
+zh 新日期
+ja 新しい日程
+ko 새 날짜
+id Tanggal baru
+vi Ngày mới
+
+@ C’est passé
+en It’s over
+es Ya pasó
+pt Já passou
+de Schon vorbei
+it È passato
+nl Het is voorbij
+pl Już po wszystkim
+ru Уже прошло
+uk Уже минуло
+tr Geride kaldı
+ar انتهى الحدث
+hi यह हो चुका है
+bn এটি শেষ হয়েছে
+ur یہ ہو چکا ہے
+zh 已经结束
+ja 終了しました
+ko 끝났어요
+id Sudah berlalu
+vi Đã diễn ra
+
+@ Résumé en préparation
+en Summary on its way
+es Resumen en preparación
+pt Resumo em preparação
+de Zusammenfassung folgt
+it Riassunto in arrivo
+nl Samenvatting volgt
+pl Podsumowanie wkrótce
+ru Итоги готовятся
+uk Підсумок готується
+tr Özet hazırlanıyor
+ar الملخّص قيد الإعداد
+hi सारांश तैयार हो रहा है
+bn সারাংশ তৈরি হচ্ছে
+ur خلاصہ تیار ہو رہا ہے
+zh 总结准备中
+ja まとめを準備中
+ko 요약 준비 중
+id Ringkasan disiapkan
+vi Đang chuẩn bị tóm tắt
+
+@ On vérifie ce qui s’est passé. Le résumé arrive à la prochaine publication.
+en We’re checking what happened. The summary will come with the next update.
+es Estamos comprobando qué pasó. El resumen llegará con la próxima publicación.
+pt Estamos verificando o que aconteceu. O resumo chega na próxima publicação.
+de Wir prüfen, was passiert ist. Die Zusammenfassung kommt mit der nächsten Veröffentlichung.
+it Stiamo verificando che cosa è successo. Il riassunto arriva con la prossima pubblicazione.
+nl We gaan na wat er is gebeurd. De samenvatting komt bij de volgende publicatie.
+pl Sprawdzamy, co się wydarzyło. Podsumowanie pojawi się przy następnej publikacji.
+ru Мы проверяем, что произошло. Итоги появятся в следующей публикации.
+uk Ми перевіряємо, що сталося. Підсумок з’явиться в наступній публікації.
+tr Ne olduğunu kontrol ediyoruz. Özet bir sonraki yayında gelecek.
+ar نتحقق مما حدث. سيصل الملخّص مع النشر القادم.
+hi हम जाँच रहे हैं कि क्या हुआ। सारांश अगले प्रकाशन के साथ आएगा।
+bn কী ঘটেছে তা আমরা যাচাই করছি। পরের প্রকাশনার সঙ্গে সারাংশ আসবে।
+ur ہم جانچ رہے ہیں کہ کیا ہوا۔ خلاصہ اگلی اشاعت کے ساتھ آئے گا۔
+zh 我们正在核实发生了什么。总结将随下次更新发布。
+ja 何が起きたかを確認しています。まとめは次の更新で届きます。
+ko 무슨 일이 있었는지 확인하고 있어요. 요약은 다음 업데이트 때 올라와요.
+id Kami sedang memeriksa apa yang terjadi. Ringkasan hadir pada penerbitan berikutnya.
+vi Chúng tôi đang kiểm tra điều gì đã xảy ra. Bản tóm tắt sẽ có trong lần đăng tiếp theo.
+
+@ C’est passé. Ce qui s’est vraiment produit t’attend dans l’onglet « Passé ».
+en It’s over. See what really happened in the “Past” tab.
+es Ya pasó. Lo que ocurrió de verdad te espera en la pestaña «Pasado».
+pt Já passou. O que realmente aconteceu espera por você na aba “Passado”.
+de Schon vorbei. Was wirklich passiert ist, steht im Tab „Vorbei“.
+it È passato. Quello che è successo davvero ti aspetta nella scheda «Passati».
+nl Het is voorbij. Wat er echt is gebeurd, lees je op het tabblad ‘Voorbij’.
+pl Już po wszystkim. Co naprawdę się wydarzyło, sprawdzisz w zakładce „Minione”.
+ru Уже прошло. Что произошло на самом деле, читай во вкладке «Прошло».
+uk Уже минуло. Що сталося насправді, читай у вкладці «Минуло».
+tr Geride kaldı. Gerçekte ne olduğu “Geçmiş” sekmesinde seni bekliyor.
+ar انتهى الحدث. ما حدث فعلًا ينتظرك في تبويب «الماضي».
+hi यह हो चुका है। असल में क्या हुआ, यह “बीता हुआ” टैब में देखें।
+bn এটি শেষ হয়েছে। আসলে কী ঘটেছে তা “অতীত” ট্যাবে দেখুন।
+ur یہ ہو چکا ہے۔ اصل میں کیا ہوا، یہ ”ماضی“ ٹیب میں دیکھیں۔
+zh 已经结束。在“已发生”标签页看看实际发生了什么。
+ja 終了しました。実際に何が起きたかは「終了」タブで見られます。
+ko 끝났어요. 실제로 무슨 일이 있었는지 ‘지난 일’ 탭에서 확인해 보세요.
+id Sudah berlalu. Lihat apa yang sebenarnya terjadi di tab “Berlalu”.
+vi Đã diễn ra. Xem điều thực sự đã xảy ra trong thẻ “Đã qua”.
+
+@ Rien de passé pour l’instant
+en Nothing here yet
+es Nada por ahora
+pt Nada por enquanto
+de Noch nichts vorbei
+it Ancora niente qui
+nl Nog niets voorbij
+pl Na razie nic
+ru Пока ничего нет
+uk Поки що нічого немає
+tr Şimdilik bir şey yok
+ar لا شيء هنا بعد
+hi अभी यहाँ कुछ नहीं है
+bn এখনও এখানে কিছু নেই
+ur ابھی یہاں کچھ نہیں
+zh 暂无内容
+ja まだ何もありません
+ko 아직 아무것도 없어요
+id Belum ada apa-apa
+vi Chưa có gì ở đây
+
+@ Chaque rendez-vous d’« À venir » arrive ici une fois passé, avec ce qui s’est vraiment produit.
+en Every event from “Coming up” lands here once it’s over, with what really happened.
+es Cada cita de «Próximamente» llega aquí cuando ya ha pasado, con lo que ocurrió de verdad.
+pt Cada evento de “Em breve” chega aqui depois de passar, com o que realmente aconteceu.
+de Jeder Termin aus „Demnächst“ landet hier, sobald er vorbei ist, mit dem, was wirklich passiert ist.
+it Ogni appuntamento di «In arrivo» finisce qui una volta passato, con quello che è successo davvero.
+nl Elke afspraak uit ‘Binnenkort’ komt hier zodra die voorbij is, met wat er echt is gebeurd.
+pl Każde wydarzenie z „Wkrótce” trafia tu, gdy minie, razem z tym, co naprawdę się wydarzyło.
+ru Каждое событие из раздела «Скоро» попадает сюда, когда проходит, с рассказом о том, что произошло на самом деле.
+uk Кожна подія з розділу «Незабаром» потрапляє сюди, коли минає, з розповіддю про те, що сталося насправді.
+tr “Yakında” bölümündeki her etkinlik, bittiğinde gerçekte ne olduğuyla birlikte buraya gelir.
+ar كل موعد من «قريبًا» يصل إلى هنا بعد انتهائه، مع ما حدث فعلًا.
+hi “आगामी” की हर घटना हो जाने के बाद यहाँ आती है, और बताती है कि असल में क्या हुआ।
+bn “আসন্ন”-এর প্রতিটি ঘটনা শেষ হলে এখানে আসে, আসলে কী ঘটেছে তা সহ।
+ur ”آنے والا“ کا ہر واقعہ ہو جانے کے بعد یہاں آتا ہے، اس کے ساتھ کہ اصل میں کیا ہوا۔
+zh “即将到来”中的每个事件结束后都会来到这里，并说明实际发生了什么。
+ja 「近日予定」の出来事は、終わるとここに移り、実際に何が起きたかを伝えます。
+ko ‘예정’의 모든 일정은 끝나면 실제로 무슨 일이 있었는지와 함께 여기로 와요.
+id Setiap acara di “Segera” masuk ke sini setelah berlalu, lengkap dengan apa yang sebenarnya terjadi.
+vi Mỗi sự kiện trong “Sắp tới” sẽ chuyển đến đây khi đã qua, kèm điều thực sự đã xảy ra.
+
+@ Et maintenant ?
+en What’s next?
+es ¿Y ahora qué?
+pt E agora?
+de Wie geht es weiter?
+it E adesso?
+nl En nu?
+pl Co dalej?
+ru Что дальше?
+uk Що далі?
+tr Şimdi ne olacak?
+ar ماذا بعد؟
+hi अब आगे क्या?
+bn এরপর কী?
+ur اب آگے کیا؟
+zh 接下来呢？
+ja これからどうなる？
+ko 이제 어떻게 될까요?
+id Lalu, apa selanjutnya?
+vi Tiếp theo là gì?

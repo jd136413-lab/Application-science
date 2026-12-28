@@ -27,6 +27,7 @@ from types import SimpleNamespace
 
 import a_venir
 import a_venir_blocs
+import bilans
 import bilan_sources
 import fiche_blocs as fb
 import images
@@ -336,8 +337,9 @@ def suite(depot: Depot, db, client, candidats: dict, travail: dict, ajoutes: lis
     a_venir.passage_agent(db, client, modele["id"], ajoutes, m.log, m.sans_et_apres, modele["prix"],
                           set(m.FAMILLES_THEMES) - FAMILLES_TECH - {"technology"}, FAMILLES_TECH, m.lire_debut_page)
     a_venir_blocs.passage(db, client, modele["id"], modele["prix"], m.lire_page, m.log, par_lot=False)
+    bilans.passage(db, client, modele["id"], m.log)      # 28/12 : onglet « Passé »
     traduction_a_venir.passage = traduire
-    traduire(db, client, m.log, (datetime.now(a_venir.PARIS).date() - timedelta(days=7)).isoformat())
+    traduire(db, client, m.log, (datetime.now(a_venir.PARIS).date() - timedelta(days=bilans.JOURS + 15)).isoformat())
 
 
 def publier(depot: Depot, db, travail: dict, reponses: dict, mode: str, ecrire: bool) -> None:

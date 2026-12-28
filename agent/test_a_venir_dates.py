@@ -47,19 +47,19 @@ assert av._date_prouvee(rep, auj) is None
 assert av._date_prouvee(dict(rep, sources=["https://a.com/1", "https://b.org/2"]), auj)["event_date"] == "2027-03-31"
 assert av._date_prouvee(dict(rep, verdict="confirme", sources=["https://a.com", "https://b.org"]), auj) is None
 
-# ordre : passé sans nouvelles, puis événement proche, puis vieille vérification ; le reste n'est pas redemandé
+# ordre : événement proche, puis vieille vérification ; le passé est repris par bilans.py (test_bilans.py)
 carte = lambda t, d, vu, **k: {"title": t, "event_date": d, "verifie_le": vu, "source_url": "https://x.fr", **k}
 liste = [carte("loin", "2027-06-01", "2026-11-01"), carte("proche", "2027-01-06", "2026-12-20"),
          carte("passé", "2026-12-22", "2026-12-20"), carte("vu", "2027-01-06", "2026-12-28"),
          carte("arrivé", "2026-12-22", "2026-12-20", advance_id="z"), carte("ciel", "2027-01-03", "", type="ciel"),
          carte("passé vérifié", "2026-12-22", "2026-12-23")]
-assert [x["title"] for x in av.a_verifier(liste, auj)] == ["passé", "proche", "loin"]
+assert [x["title"] for x in av.a_verifier(liste, auj)] == ["proche", "loin"]
 
 
 # relais : la question part avec « recherche_web », puis la réponse est appliquée
 import relais
 c = relais.ClientRelais()
-carte1 = carte("Énergie : Akkuyu", "2026-12-01", "2026-11-16", id="1", precision="mois", statut="prevu")
+carte1 = carte("Énergie : Akkuyu", "2026-12-31", "2026-11-16", id="1", precision="mois", statut="prevu")
 av.verifier_dates(None, c, "m", [carte1], auj, {"in": 0, "out": 0}, rien)
 q = list(c.questions.values())
 assert len(q) == 1 and q[0]["recherche_web"], q

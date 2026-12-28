@@ -1,0 +1,2243 @@
+[
+ {
+  "cas": "lancement réussi",
+  "type": "lancement",
+  "family": "aerospace",
+  "feed": "tech",
+  "bilan": {
+   "cle": "bilan",
+   "question": "Que s’est-il passé ?",
+   "titre": "Vega-C a mis en orbite six satellites radar italiens",
+   "texte": "Les six satellites ont répondu. Le réseau IRIDE, qui surveille la Terre, en compte maintenant 45.",
+   "etiquette": "Réussi",
+   "ton": "bon",
+   "date": "2026-12-28",
+   "lieu": "Centre spatial guyanais, Kourou",
+   "dessin": "fusee",
+   "morceaux": [
+    {
+     "forme": "etapes",
+     "titre": "Le film du vol",
+     "items": [
+      {
+       "t": "Décollage",
+       "d": "La fusée européenne Vega-C part de Guyane.",
+       "e": "fait"
+      },
+      {
+       "t": "107 minutes plus tard",
+       "d": "Le dernier des six satellites se sépare.",
+       "e": "fait"
+      },
+      {
+       "t": "Contact établi",
+       "d": "L’Agence spatiale européenne reçoit un signal de chacun.",
+       "e": "ici"
+      }
+     ]
+    },
+    {
+     "forme": "parts",
+     "titre": "Six de plus dans le réseau",
+     "items": [
+      {
+       "t": "déjà en orbite",
+       "n": 39
+      },
+      {
+       "t": "lancés ce jour-là",
+       "n": 6,
+       "fort": true
+      }
+     ]
+    }
+   ],
+   "suite": "Les images radar arriveront « bientôt », sans date précise.",
+   "precision": "jour",
+   "sources": [
+    {
+     "nom": "Source A",
+     "url": "https://exemple.org/a"
+    },
+    {
+     "nom": "Source B",
+     "url": "https://exemple.com/b"
+    }
+   ]
+  }
+ },
+ {
+  "cas": "fusée perdue",
+  "type": "lancement",
+  "family": "space",
+  "feed": "science",
+  "bilan": {
+   "cle": "bilan",
+   "question": "Que s’est-il passé ?",
+   "titre": "La fusée a explosé 90 secondes après le décollage",
+   "texte": "Personne n’a été blessé. Le satellite météo qu’elle emportait est détruit.",
+   "etiquette": "Échec",
+   "ton": "mauvais",
+   "date": "2026-11-13",
+   "lieu": "Île de Wallops, États-Unis",
+   "dessin": "fusee",
+   "morceaux": [
+    {
+     "forme": "etapes",
+     "titre": "Ce qui s’est passé",
+     "items": [
+      {
+       "t": "Décollage",
+       "d": "Tout est normal.",
+       "e": "fait"
+      },
+      {
+       "t": "1 min 12 s",
+       "d": "La pression chute dans un moteur.",
+       "e": "fait"
+      },
+      {
+       "t": "1 min 30 s",
+       "d": "La fusée se brise au-dessus de l’océan.",
+       "e": "rate"
+      },
+      {
+       "t": "Mise en orbite",
+       "d": "Prévue 9 minutes après le départ",
+       "e": "attente"
+      }
+     ]
+    },
+    {
+     "forme": "fiche",
+     "titre": "Ce qui est perdu",
+     "items": [
+      {
+       "t": "Satellite",
+       "v": "Météo, 1,4 tonne"
+      },
+      {
+       "t": "Coût de la mission",
+       "v": "220 millions de dollars"
+      },
+      {
+       "t": "Remplaçant",
+       "v": "Un satellite de secours, déjà construit"
+      }
+     ]
+    },
+    {
+     "forme": "alerte",
+     "d": "Les vols de cette fusée sont suspendus pendant l’enquête.",
+     "ton": "mauvais"
+    }
+   ],
+   "suite": "L’enquête doit durer au moins trois mois.",
+   "precision": "jour",
+   "sources": [
+    {
+     "nom": "Source A",
+     "url": "https://exemple.org/a"
+    },
+    {
+     "nom": "Source B",
+     "url": "https://exemple.com/b"
+    }
+   ]
+  }
+ },
+ {
+  "cas": "match de foot",
+  "type": "evenement",
+  "family": "other",
+  "feed": "science",
+  "bilan": {
+   "cle": "bilan",
+   "question": "Que s’est-il passé ?",
+   "titre": "L’Argentine garde sa Coupe du monde aux tirs au but",
+   "texte": "Égalité après prolongation, puis cinq tirs réussis contre quatre.",
+   "etiquette": "Terminé",
+   "ton": "neutre",
+   "date": "2026-07-19",
+   "lieu": "MetLife Stadium, New Jersey",
+   "dessin": "ballon",
+   "morceaux": [
+    {
+     "forme": "score",
+     "titre": "La finale",
+     "items": [
+      {
+       "t": "Argentine",
+       "v": "2",
+       "d": "5 tirs au but",
+       "fort": true
+      },
+      {
+       "t": "France",
+       "v": "2",
+       "d": "4 tirs au but"
+      }
+     ]
+    },
+    {
+     "forme": "etapes",
+     "titre": "Les buts",
+     "items": [
+      {
+       "t": "23e minute",
+       "d": "Premier but argentin",
+       "e": "fait"
+      },
+      {
+       "t": "80e et 81e minutes",
+       "d": "Deux buts français en 97 secondes",
+       "e": "fait"
+      },
+      {
+       "t": "108e minute",
+       "d": "L’Argentine égalise.",
+       "e": "fait"
+      }
+     ]
+    },
+    {
+     "forme": "chiffres",
+     "items": [
+      {
+       "t": "spectateurs",
+       "v": "82 500"
+      },
+      {
+       "t": "buts dans le tournoi",
+       "v": "172"
+      },
+      {
+       "t": "équipes pour la première fois",
+       "v": "48"
+      }
+     ]
+    }
+   ],
+   "suite": "",
+   "precision": "jour",
+   "sources": [
+    {
+     "nom": "Source A",
+     "url": "https://exemple.org/a"
+    },
+    {
+     "nom": "Source B",
+     "url": "https://exemple.com/b"
+    }
+   ]
+  }
+ },
+ {
+  "cas": "éclipse",
+  "type": "ciel",
+  "family": "space",
+  "feed": "science",
+  "bilan": {
+   "cle": "bilan",
+   "question": "Que s’est-il passé ?",
+   "titre": "La Lune a caché le Soleil pendant 6 minutes en Égypte",
+   "texte": "Le ciel était dégagé à Louxor. En France, l’éclipse était partielle.",
+   "etiquette": "C’est passé",
+   "ton": "neutre",
+   "date": "2027-08-02",
+   "lieu": "De l’Espagne à la Somalie",
+   "dessin": "eclipse",
+   "morceaux": [
+    {
+     "forme": "barres",
+     "titre": "Durée de la nuit en plein jour",
+     "items": [
+      {
+       "t": "à Louxor, en Égypte",
+       "n": 6.4,
+       "v": "6 min 24 s"
+      },
+      {
+       "t": "à Tanger, au Maroc",
+       "n": 4.8,
+       "v": "4 min 50 s"
+      },
+      {
+       "t": "à Cadix, en Espagne",
+       "n": 2.9,
+       "v": "2 min 55 s"
+      }
+     ]
+    },
+    {
+     "forme": "lieux",
+     "titre": "Où elle a été la mieux vue",
+     "items": [
+      {
+       "t": "Louxor",
+       "d": "Ciel sans nuage"
+      },
+      {
+       "t": "Détroit de Gibraltar",
+       "d": "Brume le matin, puis éclaircie"
+      }
+     ]
+    }
+   ],
+   "suite": "La prochaine éclipse totale passera par l’Australie le 22 juillet 2028.",
+   "precision": "jour",
+   "sources": [
+    {
+     "nom": "Source A",
+     "url": "https://exemple.org/a"
+    },
+    {
+     "nom": "Source B",
+     "url": "https://exemple.com/b"
+    }
+   ]
+  }
+ },
+ {
+  "cas": "séisme",
+  "type": "evenement",
+  "family": "earth",
+  "feed": "science",
+  "bilan": {
+   "cle": "bilan",
+   "question": "Que s’est-il passé ?",
+   "titre": "Un séisme de magnitude 7,6 a secoué le nord du Japon",
+   "texte": "L’alerte au tsunami a été levée quatre heures plus tard. Le bilan humain reste limité.",
+   "etiquette": "À jour le 9 décembre",
+   "ton": "moyen",
+   "date": "2025-12-08",
+   "lieu": "Au large d’Aomori",
+   "dessin": "seisme",
+   "morceaux": [
+    {
+     "forme": "jauge",
+     "titre": "La force du séisme",
+     "items": [
+      {
+       "t": "Séisme de 2011 au Japon",
+       "n": 9,
+       "v": "9,0"
+      }
+     ],
+     "v": "7,6",
+     "d": "sur l’échelle de magnitude",
+     "n": 7.6,
+     "min": 0,
+     "max": 10
+    },
+    {
+     "forme": "chiffres",
+     "items": [
+      {
+       "t": "blessés",
+       "v": "33"
+      },
+      {
+       "t": "vague la plus haute",
+       "v": "70 cm"
+      },
+      {
+       "t": "foyers sans électricité",
+       "v": "2 700"
+      }
+     ]
+    },
+    {
+     "forme": "alerte",
+     "d": "Une réplique forte reste possible pendant une semaine.",
+     "ton": "moyen"
+    }
+   ],
+   "suite": "",
+   "precision": "jour",
+   "sources": [
+    {
+     "nom": "Source A",
+     "url": "https://exemple.org/a"
+    },
+    {
+     "nom": "Source B",
+     "url": "https://exemple.com/b"
+    }
+   ]
+  }
+ },
+ {
+  "cas": "élection",
+  "type": "decision",
+  "family": "other",
+  "feed": "science",
+  "bilan": {
+   "cle": "bilan",
+   "question": "Que s’est-il passé ?",
+   "titre": "Le Portugal a élu sa nouvelle présidente au second tour",
+   "texte": "Elle l’emporte avec un peu plus de la moitié des voix.",
+   "etiquette": "Terminé",
+   "ton": "neutre",
+   "date": "2026-02-08",
+   "lieu": "Portugal",
+   "dessin": "vote",
+   "morceaux": [
+    {
+     "forme": "parts",
+     "titre": "Les voix",
+     "items": [
+      {
+       "t": "Candidate élue",
+       "n": 52.4,
+       "v": "52,4 %"
+      },
+      {
+       "t": "Son adversaire",
+       "n": 47.6,
+       "v": "47,6 %"
+      }
+     ],
+     "unite": "%"
+    },
+    {
+     "forme": "chiffres",
+     "items": [
+      {
+       "t": "de participation",
+       "v": "61 %"
+      }
+     ]
+    }
+   ],
+   "suite": "",
+   "precision": "jour",
+   "sources": [
+    {
+     "nom": "Source A",
+     "url": "https://exemple.org/a"
+    },
+    {
+     "nom": "Source B",
+     "url": "https://exemple.com/b"
+    }
+   ]
+  }
+ },
+ {
+  "cas": "procès",
+  "type": "decision",
+  "family": "ai_software",
+  "feed": "tech",
+  "bilan": {
+   "cle": "bilan",
+   "question": "Que s’est-il passé ?",
+   "titre": "La justice a donné raison aux éditeurs contre l’entreprise d’IA",
+   "texte": "Le tribunal juge que copier des livres piratés pour entraîner une IA n’est pas permis.",
+   "etiquette": "Jugement rendu",
+   "ton": "neutre",
+   "date": "2026-12-04",
+   "lieu": "Tribunal de San Francisco",
+   "dessin": "balance",
+   "morceaux": [
+    {
+     "forme": "colonnes",
+     "titre": "Ce que dit le jugement",
+     "items": [
+      {
+       "t": "Interdit",
+       "ton": "mauvais",
+       "l": [
+        "Télécharger des livres piratés",
+        "Garder une copie de chaque livre"
+       ]
+      },
+      {
+       "t": "Autorisé",
+       "ton": "bon",
+       "l": [
+        "Entraîner une IA sur des livres achetés"
+       ]
+      }
+     ]
+    },
+    {
+     "forme": "citation",
+     "d": "Une copie pirate reste une copie pirate, même au service de l’innovation.",
+     "v": "La juge, dans sa décision"
+    },
+    {
+     "forme": "fiche",
+     "titre": "La peine",
+     "items": [
+      {
+       "t": "Indemnité",
+       "v": "1,5 milliard de dollars"
+      },
+      {
+       "t": "Par livre",
+       "v": "Environ 3 000 dollars"
+      },
+      {
+       "t": "Livres concernés",
+       "v": "482 460"
+      }
+     ]
+    }
+   ],
+   "suite": "L’entreprise a 30 jours pour faire appel.",
+   "precision": "jour",
+   "sources": [
+    {
+     "nom": "Source A",
+     "url": "https://exemple.org/a"
+    },
+    {
+     "nom": "Source B",
+     "url": "https://exemple.com/b"
+    }
+   ]
+  }
+ },
+ {
+  "cas": "étude médicale",
+  "type": "resultats",
+  "family": "health",
+  "feed": "science",
+  "bilan": {
+   "cle": "bilan",
+   "question": "Que s’est-il passé ?",
+   "titre": "Le vaccin contre la maladie de Lyme a protégé 7 personnes sur 10",
+   "texte": "L’essai a suivi 9 400 personnes en Europe et en Amérique du Nord.",
+   "etiquette": "Résultat positif",
+   "ton": "bon",
+   "date": "2026-12-01",
+   "lieu": "",
+   "dessin": "seringue",
+   "morceaux": [
+    {
+     "forme": "barres",
+     "titre": "Cas de maladie de Lyme",
+     "items": [
+      {
+       "t": "avec un faux vaccin",
+       "n": 61,
+       "v": "61 personnes"
+      },
+      {
+       "t": "avec le vaccin",
+       "n": 18,
+       "v": "18 personnes",
+       "fort": true
+      }
+     ]
+    },
+    {
+     "forme": "colonnes",
+     "items": [
+      {
+       "t": "Ce que l’étude montre",
+       "d": "Une protection réelle pendant deux saisons.",
+       "ton": "bon"
+      },
+      {
+       "t": "Ce qu’elle ne dit pas",
+       "d": "Combien de temps la protection dure au-delà.",
+       "ton": "moyen"
+      }
+     ]
+    },
+    {
+     "forme": "mots",
+     "titre": "Les mots à connaître",
+     "items": [
+      {
+       "t": "Placebo",
+       "d": "Faux médicament, sans effet, donné pour comparer."
+      },
+      {
+       "t": "Phase 3",
+       "d": "Dernier grand essai avant une demande d’autorisation."
+      }
+     ]
+    }
+   ],
+   "suite": "La demande d’autorisation doit partir en 2027.",
+   "precision": "jour",
+   "sources": [
+    {
+     "nom": "Source A",
+     "url": "https://exemple.org/a"
+    },
+    {
+     "nom": "Source B",
+     "url": "https://exemple.com/b"
+    }
+   ]
+  }
+ },
+ {
+  "cas": "rappel de produit",
+  "type": "decision",
+  "family": "energy_home",
+  "feed": "tech",
+  "bilan": {
+   "cle": "bilan",
+   "question": "Que s’est-il passé ?",
+   "titre": "Une batterie sur dix du modèle doit être rapportée",
+   "texte": "Neuf départs de feu ont été signalés. La marque remplace l’appareil gratuitement.",
+   "etiquette": "Rappel en cours",
+   "ton": "mauvais",
+   "date": "2026-12-11",
+   "lieu": "Union européenne",
+   "dessin": "batterie",
+   "morceaux": [
+    {
+     "forme": "alerte",
+     "d": "Débranche l’appareil et ne le recharge plus, même s’il semble normal.",
+     "ton": "mauvais"
+    },
+    {
+     "forme": "liste",
+     "titre": "Es-tu concerné ?",
+     "items": [
+      {
+       "t": "Modèles PB-20 et PB-21",
+       "d": "Écrit sous l’appareil",
+       "e": "oui"
+      },
+      {
+       "t": "Achetés entre mars et septembre 2026",
+       "e": "oui"
+      },
+      {
+       "t": "Modèle PB-22",
+       "d": "Batterie d’un autre fournisseur",
+       "e": "non"
+      }
+     ]
+    },
+    {
+     "forme": "etapes",
+     "titre": "Que faire",
+     "items": [
+      {
+       "t": "Noter le numéro de série",
+       "e": "fait"
+      },
+      {
+       "t": "Le saisir sur le site de la marque",
+       "e": "fait"
+      },
+      {
+       "t": "Recevoir le nouvel appareil",
+       "d": "Environ trois semaines",
+       "e": "attente"
+      }
+     ]
+    }
+   ],
+   "suite": "",
+   "precision": "jour",
+   "sources": [
+    {
+     "nom": "Source A",
+     "url": "https://exemple.org/a"
+    },
+    {
+     "nom": "Source B",
+     "url": "https://exemple.com/b"
+    }
+   ]
+  }
+ },
+ {
+  "cas": "panne mondiale",
+  "type": "evenement",
+  "family": "computing",
+  "feed": "tech",
+  "bilan": {
+   "cle": "bilan",
+   "question": "Que s’est-il passé ?",
+   "titre": "Le nuage d’Amazon est tombé en panne pendant 15 heures",
+   "texte": "Une erreur dans l’annuaire interne a bloqué des milliers de sites et d’applications.",
+   "etiquette": "Réparé",
+   "ton": "bon",
+   "date": "2025-10-20",
+   "lieu": "",
+   "dessin": "ordinateur",
+   "morceaux": [
+    {
+     "forme": "etapes",
+     "titre": "La journée",
+     "items": [
+      {
+       "t": "8 h 48",
+       "d": "Premières erreurs en Virginie",
+       "e": "rate"
+      },
+      {
+       "t": "11 h 24",
+       "d": "La cause est trouvée.",
+       "e": "fait"
+      },
+      {
+       "t": "Minuit",
+       "d": "Tout remarche.",
+       "e": "ici"
+      }
+     ]
+    },
+    {
+     "forme": "mots",
+     "items": [
+      {
+       "t": "DNS",
+       "d": "L’annuaire d’Internet : il transforme un nom de site en adresse."
+      }
+     ]
+    }
+   ],
+   "suite": "",
+   "precision": "jour",
+   "sources": [
+    {
+     "nom": "Source A",
+     "url": "https://exemple.org/a"
+    },
+    {
+     "nom": "Source B",
+     "url": "https://exemple.com/b"
+    }
+   ]
+  }
+ },
+ {
+  "cas": "record sportif",
+  "type": "essai",
+  "family": "other",
+  "feed": "science",
+  "bilan": {
+   "cle": "bilan",
+   "question": "Que s’est-il passé ?",
+   "titre": "Le marathon couru en moins de deux heures, pour de vrai",
+   "texte": "C’est la première fois dans une course officielle.",
+   "etiquette": "Record",
+   "ton": "bon",
+   "date": "2026-09-27",
+   "lieu": "Berlin",
+   "dessin": "medaille",
+   "morceaux": [
+    {
+     "forme": "chiffres",
+     "items": [
+      {
+       "t": "Nouveau record du monde",
+       "v": "1 h 59 min 40 s",
+       "d": "L’ancien : 2 h 00 min 35 s, en 2023"
+      }
+     ]
+    },
+    {
+     "forme": "courbe",
+     "titre": "Le record au fil des ans",
+     "items": [
+      {
+       "t": "2003",
+       "n": 124.9,
+       "v": "2 h 04 min 55 s"
+      },
+      {
+       "t": "2008",
+       "n": 123.98,
+       "v": "2 h 03 min 59 s"
+      },
+      {
+       "t": "2014",
+       "n": 122.95,
+       "v": "2 h 02 min 57 s"
+      },
+      {
+       "t": "2018",
+       "n": 121.65,
+       "v": "2 h 01 min 39 s"
+      },
+      {
+       "t": "2023",
+       "n": 120.58,
+       "v": "2 h 00 min 35 s"
+      },
+      {
+       "t": "2026",
+       "n": 119.67,
+       "v": "1 h 59 min 40 s"
+      }
+     ]
+    }
+   ],
+   "suite": "",
+   "precision": "jour",
+   "sources": [
+    {
+     "nom": "Source A",
+     "url": "https://exemple.org/a"
+    },
+    {
+     "nom": "Source B",
+     "url": "https://exemple.com/b"
+    }
+   ]
+  }
+ },
+ {
+  "cas": "prix Nobel",
+  "type": "prix",
+  "family": "physics",
+  "feed": "science",
+  "bilan": {
+   "cle": "bilan",
+   "question": "Que s’est-il passé ?",
+   "titre": "Le Nobel de physique récompense trois pionniers du quantique",
+   "texte": "Ils ont montré que l’étrange monde des atomes existe aussi dans un circuit visible à l’œil nu.",
+   "etiquette": "Décerné",
+   "ton": "bon",
+   "date": "2025-10-07",
+   "lieu": "Stockholm",
+   "dessin": "medaille",
+   "morceaux": [
+    {
+     "forme": "personnes",
+     "titre": "Les lauréats",
+     "items": [
+      {
+       "t": "John Clarke",
+       "d": "Université de Californie à Berkeley"
+      },
+      {
+       "t": "Michel Devoret",
+       "d": "Yale et Université de Californie à Santa Barbara"
+      },
+      {
+       "t": "John Martinis",
+       "d": "Université de Californie à Santa Barbara"
+      }
+     ]
+    },
+    {
+     "forme": "fiche",
+     "items": [
+      {
+       "t": "Somme partagée",
+       "v": "11 millions de couronnes suédoises"
+      },
+      {
+       "t": "Année des expériences",
+       "v": "1984 et 1985"
+      }
+     ]
+    }
+   ],
+   "suite": "",
+   "precision": "jour",
+   "sources": [
+    {
+     "nom": "Source A",
+     "url": "https://exemple.org/a"
+    },
+    {
+     "nom": "Source B",
+     "url": "https://exemple.com/b"
+    }
+   ]
+  }
+ },
+ {
+  "cas": "salon de plusieurs jours",
+  "type": "salon",
+  "family": "tech_other",
+  "feed": "tech",
+  "bilan": {
+   "cle": "bilan",
+   "question": "Que s’est-il passé ?",
+   "titre": "Le CES 2027 a fait la part belle aux robots de la maison",
+   "texte": "Quatre jours, 4 100 exposants, et des robots qui plient enfin le linge, lentement.",
+   "etiquette": "Terminé",
+   "ton": "neutre",
+   "date": "2027-01-06",
+   "lieu": "Las Vegas",
+   "dessin": "robot",
+   "morceaux": [
+    {
+     "forme": "classement",
+     "titre": "Ce qu’on a le plus remarqué",
+     "items": [
+      {
+       "t": "Un robot qui plie le linge",
+       "d": "Une chemise en trois minutes"
+      },
+      {
+       "t": "Un écran transparent de 77 pouces",
+       "d": "En vente à l’automne"
+      },
+      {
+       "t": "Une batterie qui se charge en 5 minutes",
+       "d": "Prototype"
+      },
+      {
+       "t": "Une montre qui mesure la tension",
+       "d": "Pas encore autorisée en Europe"
+      }
+     ]
+    },
+    {
+     "forme": "chiffres",
+     "items": [
+      {
+       "t": "exposants",
+       "v": "4 100"
+      },
+      {
+       "t": "visiteurs",
+       "v": "142 000"
+      }
+     ]
+    }
+   ],
+   "suite": "",
+   "precision": "jour",
+   "sources": [
+    {
+     "nom": "Source A",
+     "url": "https://exemple.org/a"
+    },
+    {
+     "nom": "Source B",
+     "url": "https://exemple.com/b"
+    }
+   ],
+   "fin": "2027-01-09"
+  }
+ },
+ {
+  "cas": "sommet climat",
+  "type": "sommet",
+  "family": "environment",
+  "feed": "science",
+  "bilan": {
+   "cle": "bilan",
+   "question": "Que s’est-il passé ?",
+   "titre": "La COP31 finit sans date de fin pour le pétrole",
+   "texte": "L’argent pour les pays pauvres augmente. La sortie des énergies fossiles n’est pas dans le texte.",
+   "etiquette": "Accord partiel",
+   "ton": "moyen",
+   "date": "2026-11-09",
+   "lieu": "Antalya, Turquie",
+   "dessin": "globe",
+   "morceaux": [
+    {
+     "forme": "colonnes",
+     "items": [
+      {
+       "t": "Adopté",
+       "ton": "bon",
+       "l": [
+        "Un fonds pour s’adapter",
+        "Une règle commune pour compter les forêts"
+       ]
+      },
+      {
+       "t": "Bloqué",
+       "ton": "mauvais",
+       "l": [
+        "La fin du pétrole et du charbon"
+       ]
+      }
+     ]
+    },
+    {
+     "forme": "jauge",
+     "titre": "Le réchauffement prévu",
+     "items": [
+      {
+       "t": "Objectif de Paris",
+       "n": 1.5,
+       "v": "1,5 °C"
+      },
+      {
+       "t": "Limite haute de Paris",
+       "n": 2,
+       "v": "2 °C"
+      }
+     ],
+     "v": "2,6 °C",
+     "d": "d’ici 2100 avec les promesses actuelles",
+     "n": 2.6,
+     "min": 0,
+     "max": 4,
+     "unite": "°C"
+    }
+   ],
+   "suite": "La COP32 aura lieu en Éthiopie en 2027.",
+   "precision": "jour",
+   "sources": [
+    {
+     "nom": "Source A",
+     "url": "https://exemple.org/a"
+    },
+    {
+     "nom": "Source B",
+     "url": "https://exemple.com/b"
+    }
+   ],
+   "fin": "2026-11-22"
+  }
+ },
+ {
+  "cas": "sortie de jeu",
+  "type": "sortie",
+  "family": "gaming",
+  "feed": "tech",
+  "bilan": {
+   "cle": "bilan",
+   "question": "Que s’est-il passé ?",
+   "titre": "GTA 6 est sorti sur PS5 et Xbox Series",
+   "texte": "Pas de version PC pour l’instant.",
+   "etiquette": "Disponible",
+   "ton": "bon",
+   "date": "2026-11-19",
+   "lieu": "Monde entier",
+   "dessin": "manette",
+   "morceaux": [
+    {
+     "forme": "fiche",
+     "titre": "Où y jouer",
+     "items": [
+      {
+       "t": "PlayStation 5",
+       "v": "Oui"
+      },
+      {
+       "t": "Xbox Series X et S",
+       "v": "Oui"
+      },
+      {
+       "t": "PC",
+       "v": "Pas annoncé"
+      },
+      {
+       "t": "Nintendo Switch 2",
+       "v": "Non"
+      }
+     ]
+    },
+    {
+     "forme": "chiffres",
+     "items": [
+      {
+       "t": "Prix de départ",
+       "v": "79,99 €"
+      }
+     ]
+    }
+   ],
+   "suite": "",
+   "precision": "jour",
+   "sources": [
+    {
+     "nom": "Source A",
+     "url": "https://exemple.org/a"
+    },
+    {
+     "nom": "Source B",
+     "url": "https://exemple.com/b"
+    }
+   ]
+  }
+ },
+ {
+  "cas": "accessoire présenté",
+  "type": "presentation",
+  "family": "mobile",
+  "feed": "tech",
+  "bilan": {
+   "cle": "bilan",
+   "question": "Que s’est-il passé ?",
+   "titre": "Les lunettes de Google traduisent ce que dit ton voisin",
+   "texte": "Elles affichent les mots dans le verre. En vente aux États-Unis seulement.",
+   "etiquette": "Présentées",
+   "ton": "bon",
+   "date": "2026-12-10",
+   "lieu": "",
+   "dessin": "lunettes",
+   "morceaux": [
+    {
+     "forme": "colonnes",
+     "items": [
+      {
+       "t": "Avant",
+       "d": "Il fallait sortir son téléphone."
+      },
+      {
+       "t": "Maintenant",
+       "d": "La traduction s’affiche devant les yeux.",
+       "ton": "bon"
+      }
+     ]
+    },
+    {
+     "forme": "fiche",
+     "items": [
+      {
+       "t": "Prix",
+       "v": "799 dollars"
+      },
+      {
+       "t": "Autonomie",
+       "v": "8 heures"
+      },
+      {
+       "t": "Poids",
+       "v": "49 grammes"
+      },
+      {
+       "t": "Langues traduites en direct",
+       "v": "Anglais, espagnol, français, allemand, japonais et quinze autres"
+      }
+     ]
+    }
+   ],
+   "suite": "",
+   "precision": "jour",
+   "sources": [
+    {
+     "nom": "Source A",
+     "url": "https://exemple.org/a"
+    },
+    {
+     "nom": "Source B",
+     "url": "https://exemple.com/b"
+    }
+   ]
+  }
+ },
+ {
+  "cas": "découverte de fossile",
+  "type": "resultats",
+  "family": "earth",
+  "feed": "science",
+  "bilan": {
+   "cle": "bilan",
+   "question": "Que s’est-il passé ?",
+   "titre": "Un dinosaure grand comme un poulet découvert en Mongolie",
+   "texte": "Il vivait il y a 95 millions d’années et portait des plumes.",
+   "etiquette": "Découverte",
+   "ton": "bon",
+   "date": "2026-12-09",
+   "lieu": "Désert de Gobi",
+   "dessin": "os",
+   "morceaux": [
+    {
+     "forme": "fiche",
+     "titre": "Sa carte d’identité",
+     "items": [
+      {
+       "t": "Longueur",
+       "v": "60 cm"
+      },
+      {
+       "t": "Poids",
+       "v": "1,2 kg"
+      },
+      {
+       "t": "Repas",
+       "v": "Insectes et petits lézards"
+      },
+      {
+       "t": "Os retrouvés",
+       "v": "Un crâne et une patte"
+      }
+     ]
+    },
+    {
+     "forme": "texte",
+     "titre": "Pourquoi c’est important",
+     "d": "Les petits dinosaures se conservent mal. Celui-ci comble un trou de 15 millions d’années."
+    }
+   ],
+   "suite": "",
+   "precision": "jour",
+   "sources": [
+    {
+     "nom": "Source A",
+     "url": "https://exemple.org/a"
+    },
+    {
+     "nom": "Source B",
+     "url": "https://exemple.com/b"
+    }
+   ]
+  }
+ },
+ {
+  "cas": "mission perdue",
+  "type": "arrivee",
+  "family": "space",
+  "feed": "science",
+  "bilan": {
+   "cle": "bilan",
+   "question": "Que s’est-il passé ?",
+   "titre": "Le robot lunaire n’a plus donné signe de vie",
+   "texte": "Il s’est posé, a envoyé une image, puis le silence.",
+   "etiquette": "Contact perdu",
+   "ton": "mauvais",
+   "date": "2026-10-30",
+   "lieu": "Pôle Sud de la Lune",
+   "dessin": "lune",
+   "morceaux": [
+    {
+     "forme": "liste",
+     "titre": "Les objectifs",
+     "items": [
+      {
+       "t": "Se poser en douceur",
+       "e": "oui"
+      },
+      {
+       "t": "Envoyer une première image",
+       "e": "oui"
+      },
+      {
+       "t": "Rouler 500 mètres",
+       "e": "non"
+      },
+      {
+       "t": "Chercher de la glace",
+       "e": "non"
+      }
+     ]
+    }
+   ],
+   "suite": "Une dernière tentative d’appel aura lieu au lever du Soleil, dans deux semaines.",
+   "precision": "jour",
+   "sources": [
+    {
+     "nom": "Source A",
+     "url": "https://exemple.org/a"
+    },
+    {
+     "nom": "Source B",
+     "url": "https://exemple.com/b"
+    }
+   ]
+  }
+ },
+ {
+  "cas": "rien ne s’est passé",
+  "type": "ciel",
+  "family": "space",
+  "feed": "science",
+  "bilan": {
+   "cle": "bilan",
+   "question": "Que s’est-il passé ?",
+   "titre": "L’étoile T Coronae Borealis n’a toujours pas explosé",
+   "texte": "La date du 14 novembre était un calcul, pas une certitude. L’explosion peut venir n’importe quand.",
+   "etiquette": "Pas encore",
+   "ton": "neutre",
+   "date": "2026-11-14",
+   "lieu": "",
+   "dessin": "etoile",
+   "morceaux": [
+    {
+     "forme": "etapes",
+     "titre": "Ses explosions",
+     "items": [
+      {
+       "t": "1866",
+       "d": "Observée depuis l’Irlande",
+       "e": "fait"
+      },
+      {
+       "t": "1946",
+       "d": "Vue à l’œil nu",
+       "e": "fait"
+      },
+      {
+       "t": "La prochaine",
+       "d": "Attendue depuis 2024",
+       "e": "attente"
+      }
+     ]
+    }
+   ],
+   "suite": "Les astronomes la surveillent chaque nuit.",
+   "precision": "jour",
+   "sources": [
+    {
+     "nom": "Source A",
+     "url": "https://exemple.org/a"
+    },
+    {
+     "nom": "Source B",
+     "url": "https://exemple.com/b"
+    }
+   ]
+  }
+ },
+ {
+  "cas": "événement annulé",
+  "type": "salon",
+  "family": "computing",
+  "feed": "tech",
+  "bilan": {
+   "cle": "bilan",
+   "question": "Que s’est-il passé ?",
+   "titre": "Le salon E-Tech de Lyon a été annulé une semaine avant",
+   "texte": "Trop peu d’exposants. Les billets sont remboursés.",
+   "etiquette": "Annulé",
+   "ton": "neutre",
+   "date": "2026-12-02",
+   "lieu": "Lyon",
+   "dessin": "calendrier",
+   "morceaux": [
+    {
+     "forme": "fiche",
+     "titre": "Si tu avais un billet",
+     "items": [
+      {
+       "t": "Remboursement",
+       "v": "Automatique"
+      },
+      {
+       "t": "Délai",
+       "v": "30 jours"
+      }
+     ]
+    }
+   ],
+   "suite": "",
+   "precision": "jour",
+   "sources": [
+    {
+     "nom": "Source A",
+     "url": "https://exemple.org/a"
+    },
+    {
+     "nom": "Source B",
+     "url": "https://exemple.com/b"
+    }
+   ]
+  }
+ },
+ {
+  "cas": "résumé minimal",
+  "type": "annonce",
+  "family": "other",
+  "feed": "science",
+  "bilan": {
+   "cle": "bilan",
+   "question": "Que s’est-il passé ?",
+   "titre": "La réunion a bien eu lieu",
+   "texte": "Aucune décision n’a été rendue publique.",
+   "etiquette": "C’est fait",
+   "ton": "neutre",
+   "date": "2026-12-15",
+   "lieu": "",
+   "dessin": "calendrier",
+   "morceaux": [],
+   "suite": "",
+   "precision": "jour",
+   "sources": [
+    {
+     "nom": "Source A",
+     "url": "https://exemple.org/a"
+    },
+    {
+     "nom": "Source B",
+     "url": "https://exemple.com/b"
+    }
+   ]
+  }
+ },
+ {
+  "cas": "vote de pays",
+  "type": "decision",
+  "family": "mobility",
+  "feed": "tech",
+  "bilan": {
+   "cle": "bilan",
+   "question": "Que s’est-il passé ?",
+   "titre": "L’Europe dit oui à la conduite assistée de Tesla",
+   "texte": "22 pays pour, aucun contre. La Commission doit encore donner son autorisation.",
+   "etiquette": "Accepté",
+   "ton": "bon",
+   "date": "2026-12-15",
+   "lieu": "Bruxelles",
+   "dessin": "voiture",
+   "morceaux": [
+    {
+     "forme": "parts",
+     "titre": "Le vote des 27 pays",
+     "items": [
+      {
+       "t": "pour",
+       "n": 22,
+       "ton": "bon"
+      },
+      {
+       "t": "abstentions",
+       "n": 5,
+       "ton": "moyen"
+      },
+      {
+       "t": "contre",
+       "n": 0,
+       "ton": "mauvais"
+      }
+     ]
+    }
+   ],
+   "suite": "Le texte final est attendu en janvier.",
+   "precision": "jour",
+   "sources": [
+    {
+     "nom": "Source A",
+     "url": "https://exemple.org/a"
+    },
+    {
+     "nom": "Source B",
+     "url": "https://exemple.com/b"
+    }
+   ]
+  }
+ },
+ {
+  "cas": "fermeture",
+  "type": "decision",
+  "family": "energy_home",
+  "feed": "tech",
+  "bilan": {
+   "cle": "bilan",
+   "question": "Que s’est-il passé ?",
+   "titre": "La dernière centrale à charbon du pays s’est arrêtée",
+   "texte": "Après 142 ans, le pays ne brûle plus de charbon pour son électricité.",
+   "etiquette": "Arrêtée",
+   "ton": "bon",
+   "date": "2024-09-30",
+   "lieu": "Ratcliffe-on-Soar, Royaume-Uni",
+   "dessin": "usine",
+   "morceaux": [
+    {
+     "forme": "courbe",
+     "titre": "Part du charbon dans l’électricité",
+     "items": [
+      {
+       "t": "1990",
+       "n": 65,
+       "v": "65 %"
+      },
+      {
+       "t": "2000",
+       "n": 32,
+       "v": "32 %"
+      },
+      {
+       "t": "2012",
+       "n": 39,
+       "v": "39 %"
+      },
+      {
+       "t": "2016",
+       "n": 9,
+       "v": "9 %"
+      },
+      {
+       "t": "2024",
+       "n": 0,
+       "v": "0 %"
+      }
+     ]
+    }
+   ],
+   "suite": "",
+   "precision": "jour",
+   "sources": [
+    {
+     "nom": "Source A",
+     "url": "https://exemple.org/a"
+    },
+    {
+     "nom": "Source B",
+     "url": "https://exemple.com/b"
+    }
+   ]
+  }
+ },
+ {
+  "cas": "fusion nucléaire",
+  "type": "resultats",
+  "family": "physics",
+  "feed": "science",
+  "bilan": {
+   "cle": "bilan",
+   "question": "Que s’est-il passé ?",
+   "titre": "Le réacteur a gardé son plasma 22 minutes",
+   "texte": "C’est 25 % de plus que le record chinois, établi trois semaines avant.",
+   "etiquette": "Record",
+   "ton": "bon",
+   "date": "2025-02-12",
+   "lieu": "Cadarache, France",
+   "dessin": "reacteur",
+   "morceaux": [
+    {
+     "forme": "barres",
+     "titre": "Temps tenu",
+     "items": [
+      {
+       "t": "WEST, France",
+       "n": 1337,
+       "v": "22 min 17 s"
+      },
+      {
+       "t": "EAST, Chine",
+       "n": 1066,
+       "v": "17 min 46 s"
+      },
+      {
+       "t": "KSTAR, Corée du Sud",
+       "n": 102,
+       "v": "1 min 42 s"
+      }
+     ]
+    },
+    {
+     "forme": "jauge",
+     "titre": "La température",
+     "items": [
+      {
+       "t": "Cœur du Soleil",
+       "n": 15,
+       "v": "15 millions de °C"
+      }
+     ],
+     "v": "50 millions de °C",
+     "n": 50,
+     "min": 0,
+     "max": 150,
+     "d": "au centre du réacteur"
+    }
+   ],
+   "suite": "",
+   "precision": "jour",
+   "sources": [
+    {
+     "nom": "Source A",
+     "url": "https://exemple.org/a"
+    },
+    {
+     "nom": "Source B",
+     "url": "https://exemple.com/b"
+    }
+   ]
+  }
+ },
+ {
+  "cas": "partie d’échecs contre une IA",
+  "type": "essai",
+  "family": "ai_software",
+  "feed": "tech",
+  "bilan": {
+   "cle": "bilan",
+   "question": "Que s’est-il passé ?",
+   "titre": "Le champion du monde a tenu tête à l’IA, puis a craqué",
+   "texte": "Trois nulles, puis deux défaites.",
+   "etiquette": "L’IA gagne",
+   "ton": "neutre",
+   "date": "2026-12-18",
+   "lieu": "Oslo",
+   "dessin": "echecs",
+   "morceaux": [
+    {
+     "forme": "score",
+     "items": [
+      {
+       "t": "Magnus Carlsen",
+       "v": "1,5",
+       "d": "3 nulles"
+      },
+      {
+       "t": "L’IA",
+       "v": "3,5",
+       "d": "2 victoires",
+       "fort": true
+      }
+     ]
+    }
+   ],
+   "suite": "",
+   "precision": "jour",
+   "sources": [
+    {
+     "nom": "Source A",
+     "url": "https://exemple.org/a"
+    },
+    {
+     "nom": "Source B",
+     "url": "https://exemple.com/b"
+    }
+   ]
+  }
+ },
+ {
+  "cas": "ouragan",
+  "type": "evenement",
+  "family": "environment",
+  "feed": "science",
+  "bilan": {
+   "cle": "bilan",
+   "question": "Que s’est-il passé ?",
+   "titre": "L’ouragan Melissa a touché la Jamaïque en catégorie 5",
+   "texte": "C’est le plus fort jamais mesuré sur l’île. Les chiffres montent encore.",
+   "etiquette": "Bilan provisoire",
+   "ton": "mauvais",
+   "date": "2025-10-28",
+   "lieu": "New Hope, Jamaïque",
+   "dessin": "cyclone",
+   "morceaux": [
+    {
+     "forme": "jauge",
+     "titre": "La force des vents",
+     "items": [
+      {
+       "t": "Seuil de la catégorie 5",
+       "n": 252,
+       "v": "252 km/h"
+      }
+     ],
+     "v": "295 km/h",
+     "n": 295,
+     "min": 0,
+     "max": 350,
+     "d": "vents soutenus à l’arrivée sur terre",
+     "unite": "km/h"
+    },
+    {
+     "forme": "chiffres",
+     "items": [
+      {
+       "t": "morts dans les Caraïbes",
+       "v": "Au moins 90"
+      },
+      {
+       "t": "personnes sans courant",
+       "v": "530 000"
+      }
+     ]
+    },
+    {
+     "forme": "lieux",
+     "titre": "Les endroits touchés",
+     "items": [
+      {
+       "t": "Jamaïque",
+       "d": "L’ouest de l’île est le plus abîmé."
+      },
+      {
+       "t": "Cuba",
+       "d": "735 000 personnes évacuées"
+      },
+      {
+       "t": "Haïti",
+       "d": "Inondations à Petit-Goâve"
+      }
+     ]
+    }
+   ],
+   "suite": "",
+   "precision": "jour",
+   "sources": [
+    {
+     "nom": "Source A",
+     "url": "https://exemple.org/a"
+    },
+    {
+     "nom": "Source B",
+     "url": "https://exemple.com/b"
+    }
+   ]
+  }
+ },
+ {
+  "cas": "anniversaire",
+  "type": "evenement",
+  "family": "other",
+  "feed": "science",
+  "bilan": {
+   "cle": "bilan",
+   "question": "Que s’est-il passé ?",
+   "titre": "Wikipédia a fêté ses 25 ans",
+   "texte": "L’encyclopédie compte plus de 65 millions d’articles dans plus de 300 langues.",
+   "etiquette": "Fêté",
+   "ton": "bon",
+   "date": "2026-01-15",
+   "lieu": "En ligne",
+   "dessin": "livre",
+   "morceaux": [
+    {
+     "forme": "courbe",
+     "titre": "Articles en français",
+     "items": [
+      {
+       "t": "2005",
+       "n": 0.2,
+       "v": "200 000"
+      },
+      {
+       "t": "2010",
+       "n": 1.0,
+       "v": "1 million"
+      },
+      {
+       "t": "2018",
+       "n": 2.0,
+       "v": "2 millions"
+      },
+      {
+       "t": "2026",
+       "n": 2.7,
+       "v": "2,7 millions"
+      }
+     ]
+    }
+   ],
+   "suite": "",
+   "precision": "jour",
+   "sources": [
+    {
+     "nom": "Source A",
+     "url": "https://exemple.org/a"
+    },
+    {
+     "nom": "Source B",
+     "url": "https://exemple.com/b"
+    }
+   ]
+  }
+ },
+ {
+  "cas": "mort d’un télescope",
+  "type": "annonce",
+  "family": "space",
+  "feed": "science",
+  "bilan": {
+   "cle": "bilan",
+   "question": "Que s’est-il passé ?",
+   "titre": "Le satellite Gaia a fermé les yeux après 11 ans",
+   "texte": "Il a mesuré presque deux milliards d’étoiles. Ses données nourriront la recherche pendant des décennies.",
+   "etiquette": "Mission finie",
+   "ton": "neutre",
+   "date": "2025-03-27",
+   "lieu": "",
+   "dessin": "telescope",
+   "morceaux": [
+    {
+     "forme": "chiffres",
+     "items": [
+      {
+       "t": "étoiles mesurées",
+       "v": "2 milliards"
+      },
+      {
+       "t": "observations",
+       "v": "3 000 milliards"
+      },
+      {
+       "t": "ans dans l’espace",
+       "v": "11,3"
+      },
+      {
+       "t": "études publiées",
+       "v": "13 000"
+      }
+     ]
+    }
+   ],
+   "suite": "",
+   "precision": "jour",
+   "sources": [
+    {
+     "nom": "Source A",
+     "url": "https://exemple.org/a"
+    },
+    {
+     "nom": "Source B",
+     "url": "https://exemple.com/b"
+    }
+   ]
+  }
+ },
+ {
+  "cas": "greffe",
+  "type": "essai",
+  "family": "health",
+  "feed": "science",
+  "bilan": {
+   "cle": "bilan",
+   "question": "Que s’est-il passé ?",
+   "titre": "Un homme vit avec un rein de porc depuis neuf mois",
+   "texte": "C’est la plus longue durée jamais atteinte.",
+   "etiquette": "Il va bien",
+   "ton": "bon",
+   "date": "2026-10-25",
+   "lieu": "Boston",
+   "dessin": "coeur",
+   "morceaux": [
+    {
+     "forme": "barres",
+     "titre": "Jours avec un rein de porc",
+     "items": [
+      {
+       "t": "cet homme",
+       "n": 271,
+       "v": "271 jours"
+      },
+      {
+       "t": "le record d’avant",
+       "n": 130,
+       "v": "130 jours"
+      }
+     ]
+    },
+    {
+     "forme": "liste",
+     "items": [
+      {
+       "t": "Plus besoin de dialyse",
+       "e": "oui"
+      },
+      {
+       "t": "De retour au travail",
+       "e": "oui"
+      },
+      {
+       "t": "Un traitement contre le rejet à vie",
+       "e": "info"
+      }
+     ]
+    }
+   ],
+   "suite": "",
+   "precision": "jour",
+   "sources": [
+    {
+     "nom": "Source A",
+     "url": "https://exemple.org/a"
+    },
+    {
+     "nom": "Source B",
+     "url": "https://exemple.com/b"
+    }
+   ]
+  }
+ },
+ {
+  "cas": "espèce sauvée",
+  "type": "annonce",
+  "family": "life",
+  "feed": "science",
+  "bilan": {
+   "cle": "bilan",
+   "question": "Que s’est-il passé ?",
+   "titre": "La tortue verte n’est plus en danger",
+   "texte": "Sa population a grandi de 28 % depuis les années 1970.",
+   "etiquette": "Bonne nouvelle",
+   "ton": "bon",
+   "date": "2025-10-10",
+   "lieu": "Abou Dhabi",
+   "dessin": "patte",
+   "morceaux": [
+    {
+     "forme": "colonnes",
+     "items": [
+      {
+       "t": "Ce qui a aidé",
+       "ton": "bon",
+       "l": [
+        "La protection des plages",
+        "Des filets de pêche avec une sortie"
+       ]
+      },
+      {
+       "t": "Ce qui menace encore",
+       "ton": "moyen",
+       "l": [
+        "Le réchauffement",
+        "La pêche accidentelle"
+       ]
+      }
+     ]
+    }
+   ],
+   "suite": "",
+   "precision": "jour",
+   "sources": [
+    {
+     "nom": "Source A",
+     "url": "https://exemple.org/a"
+    },
+    {
+     "nom": "Source B",
+     "url": "https://exemple.com/b"
+    }
+   ]
+  }
+ },
+ {
+  "cas": "grève ou retard",
+  "type": "mise_en_service",
+  "family": "mobility",
+  "feed": "tech",
+  "bilan": {
+   "cle": "bilan",
+   "question": "Que s’est-il passé ?",
+   "titre": "Le train sans conducteur roulera finalement au printemps",
+   "texte": "Les essais de freinage doivent être refaits.",
+   "etiquette": "Retardé",
+   "ton": "moyen",
+   "date": "2026-12-13",
+   "lieu": "Hambourg",
+   "dessin": "train",
+   "morceaux": [
+    {
+     "forme": "etapes",
+     "titre": "Le calendrier",
+     "items": [
+      {
+       "t": "Décembre 2026",
+       "d": "Date prévue au départ",
+       "e": "rate"
+      },
+      {
+       "t": "Février 2027",
+       "d": "Nouveaux essais",
+       "e": "attente"
+      },
+      {
+       "t": "Avril 2027",
+       "d": "Premiers voyageurs",
+       "e": "attente"
+      }
+     ]
+    }
+   ],
+   "suite": "",
+   "precision": "jour",
+   "sources": [
+    {
+     "nom": "Source A",
+     "url": "https://exemple.org/a"
+    },
+    {
+     "nom": "Source B",
+     "url": "https://exemple.com/b"
+    }
+   ]
+  }
+ },
+ {
+  "cas": "grand prix de jeux",
+  "type": "prix",
+  "family": "gaming",
+  "feed": "tech",
+  "bilan": {
+   "cle": "bilan",
+   "question": "Que s’est-il passé ?",
+   "titre": "Clair Obscur rafle neuf prix aux Game Awards",
+   "texte": "Jamais un jeu n’en avait gagné autant en une soirée.",
+   "etiquette": "9 prix",
+   "ton": "bon",
+   "date": "2025-12-11",
+   "lieu": "Los Angeles",
+   "dessin": "coupe",
+   "morceaux": [
+    {
+     "forme": "classement",
+     "titre": "Jeux les plus récompensés",
+     "items": [
+      {
+       "t": "Clair Obscur: Expedition 33",
+       "v": "9 prix"
+      },
+      {
+       "t": "Battlefield 6",
+       "v": "1 prix"
+      },
+      {
+       "t": "Hades II",
+       "v": "1 prix"
+      }
+     ]
+    },
+    {
+     "forme": "fiche",
+     "titre": "Le palmarès",
+     "items": [
+      {
+       "t": "Jeu de l’année",
+       "v": "Clair Obscur: Expedition 33"
+      },
+      {
+       "t": "Meilleure actrice",
+       "v": "Jennifer English"
+      },
+      {
+       "t": "Meilleur jeu en continu",
+       "v": "No Man’s Sky"
+      }
+     ]
+    }
+   ],
+   "suite": "",
+   "precision": "jour",
+   "sources": [
+    {
+     "nom": "Source A",
+     "url": "https://exemple.org/a"
+    },
+    {
+     "nom": "Source B",
+     "url": "https://exemple.com/b"
+    }
+   ]
+  }
+ },
+ {
+  "cas": "banque centrale",
+  "type": "decision",
+  "family": "other",
+  "feed": "science",
+  "bilan": {
+   "cle": "bilan",
+   "question": "Que s’est-il passé ?",
+   "titre": "La Banque centrale garde son taux à 2 %",
+   "texte": "Le crédit immobilier ne devrait presque pas bouger.",
+   "etiquette": "Inchangé",
+   "ton": "neutre",
+   "date": "2025-12-18",
+   "lieu": "Francfort",
+   "dessin": "argent",
+   "morceaux": [
+    {
+     "forme": "courbe",
+     "titre": "Le taux",
+     "items": [
+      {
+       "t": "juin 2024",
+       "n": 3.75,
+       "v": "3,75 %"
+      },
+      {
+       "t": "déc. 2024",
+       "n": 3.0,
+       "v": "3 %"
+      },
+      {
+       "t": "juin 2025",
+       "n": 2.0,
+       "v": "2 %"
+      },
+      {
+       "t": "déc. 2025",
+       "n": 2.0,
+       "v": "2 %"
+      }
+     ]
+    }
+   ],
+   "suite": "",
+   "precision": "jour",
+   "sources": [
+    {
+     "nom": "Source A",
+     "url": "https://exemple.org/a"
+    },
+    {
+     "nom": "Source B",
+     "url": "https://exemple.com/b"
+    }
+   ]
+  }
+ },
+ {
+  "cas": "théorème",
+  "type": "resultats",
+  "family": "physics",
+  "feed": "science",
+  "bilan": {
+   "cle": "bilan",
+   "question": "Que s’est-il passé ?",
+   "titre": "Une énigme de 1984 enfin démontrée",
+   "texte": "La preuve fait 1 000 pages. Elle a été relue par quatre équipes.",
+   "etiquette": "Prouvé",
+   "ton": "bon",
+   "date": "2026-05-06",
+   "lieu": "",
+   "dessin": "maths",
+   "morceaux": [
+    {
+     "forme": "citation",
+     "d": "Je pensais ne jamais voir ça de mon vivant.",
+     "v": "Peter Sarnak, mathématicien"
+    },
+    {
+     "forme": "texte",
+     "titre": "L’idée, en deux phrases",
+     "d": "Deux mondes des maths semblaient sans rapport. La preuve donne un dictionnaire pour passer de l’un à l’autre."
+    }
+   ],
+   "suite": "",
+   "precision": "jour",
+   "sources": [
+    {
+     "nom": "Source A",
+     "url": "https://exemple.org/a"
+    },
+    {
+     "nom": "Source B",
+     "url": "https://exemple.com/b"
+    }
+   ]
+  }
+ },
+ {
+  "cas": "date connue au mois",
+  "type": "mise_en_service",
+  "family": "aerospace",
+  "feed": "tech",
+  "bilan": {
+   "cle": "bilan",
+   "question": "Que s’est-il passé ?",
+   "titre": "L’avion supersonique X-59 a volé plus vite que le son",
+   "texte": "Au sol, on n’a entendu qu’un bruit sourd.",
+   "etiquette": "Réussi",
+   "ton": "bon",
+   "date": "2026-11-01",
+   "lieu": "Californie",
+   "dessin": "avion",
+   "morceaux": [
+    {
+     "forme": "barres",
+     "titre": "Bruit au sol",
+     "items": [
+      {
+       "t": "Concorde",
+       "n": 105,
+       "v": "105 décibels"
+      },
+      {
+       "t": "X-59",
+       "n": 75,
+       "v": "75 décibels",
+       "fort": true
+      }
+     ]
+    }
+   ],
+   "suite": "",
+   "precision": "mois",
+   "sources": [
+    {
+     "nom": "Source A",
+     "url": "https://exemple.org/a"
+    },
+    {
+     "nom": "Source B",
+     "url": "https://exemple.com/b"
+    }
+   ]
+  }
+ },
+ {
+  "cas": "très long",
+  "type": "resultats",
+  "family": "environment",
+  "feed": "science",
+  "bilan": {
+   "cle": "bilan",
+   "question": "Que s’est-il passé ?",
+   "titre": "Une équipe internationale de 214 scientifiques annonce avoir retrouvé, au fond de l’océan Pacifique, un récif corallien intact de trois kilomètres",
+   "texte": "Le récif se trouve à plus de trente mètres de profondeur, au large de Tahiti, dans une zone où les scientifiques pensaient que la lumière ne suffisait pas à faire vivre des coraux aussi grands et aussi vieux.",
+   "etiquette": "Découverte confirmée",
+   "ton": "bon",
+   "date": "2026-12-20",
+   "lieu": "Au large de la presqu’île de Tahiti, Polynésie française, océan Pacifique Sud",
+   "dessin": "poisson",
+   "morceaux": [
+    {
+     "forme": "fiche",
+     "titre": "Ce que l’on sait du récif, et ce qu’il reste encore à vérifier",
+     "items": [
+      {
+       "t": "Température moyenne de l’eau mesurée pendant six mois",
+       "v": "Entre 26 et 29 degrés selon la saison et la profondeur"
+      },
+      {
+       "t": "Taille",
+       "v": "3 km"
+      },
+      {
+       "t": "Espèces de poissons observées par les plongeurs",
+       "v": "Plus de 160, dont onze jamais vues à cette profondeur"
+      }
+     ]
+    },
+    {
+     "forme": "chiffres",
+     "items": [
+      {
+       "t": "kilogrammes de matériel scientifique descendus à la main",
+       "v": "12 345 678,9 kilogrammes"
+      },
+      {
+       "t": "heures de plongée",
+       "v": "200"
+      }
+     ]
+    },
+    {
+     "forme": "colonnes",
+     "items": [
+      {
+       "t": "Anticonstitutionnellement protégé depuis longtemps",
+       "l": [
+        "Une première règle très longue qui explique précisément pourquoi la pêche au filet dérivant y est interdite toute l’année",
+        "Une seconde règle"
+       ]
+      },
+      {
+       "t": "Encore menacé",
+       "l": [
+        "Par le réchauffement"
+       ]
+      },
+      {
+       "t": "Inconnu",
+       "d": "Le reste"
+      }
+     ]
+    }
+   ],
+   "suite": "Une seconde expédition est prévue au printemps 2027, avec un robot capable de descendre à cent vingt mètres.",
+   "precision": "jour",
+   "sources": [
+    {
+     "nom": "Source A",
+     "url": "https://exemple.org/a"
+    },
+    {
+     "nom": "Source B",
+     "url": "https://exemple.com/b"
+    }
+   ]
+  }
+ }
+]

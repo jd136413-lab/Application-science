@@ -26,6 +26,7 @@ jobs:
           pip install -q -r requirements.txt
           python3 test_lecture.py || true
           python3 test_a_venir_dates.py
+          python3 test_bilans.py
       - uses: subosito/flutter-action@v2
         with:
           channel: stable

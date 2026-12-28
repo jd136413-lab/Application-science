@@ -5,7 +5,7 @@
 // « Cette semaine », « Ce mois-ci », « Plus tard », avec un compte à rebours.
 // « Me le rappeler » programme une notification sur le téléphone le jour J ;
 // « Ajouter à mon agenda » ouvre Google Agenda. Quand l'avancée paraît, la
-// carte passe dans « C'est arrivé » et mène à la fiche.
+// carte passe dans l'onglet « Passé » (28/12, passe/passe.dart) et mène à la fiche.
 // Une rubrique « À venir » existe aussi dans l'accueil (désactivée par défaut,
 // Personnaliser l'accueil). Table Supabase : upcoming_events (migration 009).
 
@@ -27,6 +27,8 @@ import 'dates.dart';
 import 'langues.dart';
 import 'modele.dart' show enTeteMois, SourceAvancee, traductionAgent, traductionsAgent, BlocFiche, lireBlocs;
 import 'notifications.dart';
+import 'passe/bilan.dart';
+import 'passe/passe.dart';
 import 'propositions.dart' show adminSupprimerEvenement;
 import 'pubs.dart';
 import 'regions_monde.dart';
@@ -87,6 +89,12 @@ class Evenement {
   final List<SourceAvancee> autresSources;
   /// Résumé à blocs (25/11, maquette 112) : vide tant que l'agent ne l'a pas écrit.
   final List<BlocFiche> blocs;
+
+  /// Ce qui s'est vraiment produit, une fois l'événement passé (28/12, onglet « Passé »).
+  final Bilan? bilan;
+
+  /// Doublon d'un autre rendez-vous : jamais montré dans « Passé ».
+  final bool masque;
   final int importance;
   const Evenement({
     required this.id,
@@ -119,6 +127,8 @@ class Evenement {
     this.visiblePartiel = const [],
     this.autresSources = const [],
     this.blocs = const [],
+    this.bilan,
+    this.masque = false,
   });
 
   static List<String> _liste(Object? v) => v is List ? [for (final x in v) '$x'] : const [];
@@ -195,7 +205,9 @@ class Evenement {
         fin: _jour(j['event_end']),
         instantExact: DateTime.tryParse('${j['event_utc'] ?? ''}')?.toUtc(),
         pratique: _pratique(j['pratique']),
-        blocs: lireBlocs(j['blocs']),
+        blocs: lireBlocs(j['blocs']).where((b) => b.cle != 'bilan').toList(),
+        bilan: Bilan.dansBlocs(j['blocs']),
+        masque: j['blocs'] is List && (j['blocs'] as List).any((b) => b is Map && b['cle'] == 'bilan' && b['masque'] == true),
         visibleRegions: _liste(j['visible_regions']),
         visiblePartiel: _liste(j['visible_partiel']),
       );
@@ -207,7 +219,11 @@ class Evenement {
   int get jours => date.difference(aujourdhuiParis()).inDays;
 
   /// Jours avant le dernier jour (salon, sommet…) ; = jours pour un événement d'un jour.
-  int get joursFin => (fin ?? date).difference(aujourdhuiParis()).inDays;
+  /// Date connue au mois près : jusqu'au dernier jour du mois.
+  int get joursFin => (fin ?? (precision == 'mois' ? DateTime.utc(date.year, date.month + 1, 0) : date)).difference(aujourdhuiParis()).inDays;
+
+  /// Sa place est dans « Passé » : terminé, ou déjà arrivé (fiche publiée, lancement parti, résumé écrit).
+  bool get passe => joursFin < 0 || arrive || parti || (bilan != null && jours <= 0);
 
   bool get annule => statut == 'annule';
 
@@ -217,7 +233,7 @@ class Evenement {
   bool get parti => lance || echec;
   bool get reporte => statut == 'reporte' && datePrecedente != null;
   bool get dateFloue => precision != 'jour';
-  bool get enCours => jours < 0 && joursFin >= 0;
+  bool get enCours => precision == 'jour' && jours < 0 && joursFin >= 0;
 
   /// Instant de l'événement (début de journée si l'heure n'est pas connue).
   DateTime get instant {
@@ -313,11 +329,15 @@ class EvenementsAVenir extends ChangeNotifier {
     enCours = true;
     notifyListeners();
     try {
-      final depuis = aujourdhuiParis().subtract(const Duration(days: 7)).toIso8601String().substring(0, 10);
+      // 28/12 : aussi les rendez-vous longs commencés il y a plus d'une semaine, et ceux connus au mois près.
+      final auj = aujourdhuiParis();
+      String j(DateTime d) => d.toIso8601String().substring(0, 10);
+      final semaine = auj.subtract(const Duration(days: 7)), mois = DateTime.utc(auj.year, auj.month, 1);
+      final depuis = j(semaine.isBefore(mois) ? semaine : mois);
       final lignes = await Supabase.instance.client
           .from('upcoming_events')
           .select()
-          .gte('event_date', depuis)
+          .or('event_date.gte.$depuis,event_end.gte.${j(auj)}')
           .order('event_date')
           .limit(200);
       liste = [for (final j in lignes) Evenement.depuisJson(Map<String, dynamic>.from(j))];
@@ -350,7 +370,7 @@ class EvenementsAVenir extends ChangeNotifier {
   }
 
   List<Evenement> prochains({String? fil}) =>
-      visibles(fil: fil).where((e) => !e.arrive && !e.parti && e.joursFin >= 0).toList()..sort((a, b) => a.date.compareTo(b.date));
+      visibles(fil: fil).where((e) => !e.passe).toList()..sort((a, b) => a.date.compareTo(b.date));
 
   int get cetteSemaine => prochains().where((e) => e.jours <= 7).length;
 }
@@ -366,8 +386,8 @@ String _heureTexte(String hhmm) => '${tr('vers')} ${heureDuTexte(hhmm)}';
 /// Quand le téléphone se manifeste lui-même (maquette 72, choix de Maxime) :
 /// - « dans le ciel » : le soir même à 21 h 30 (ou une heure avant l'heure connue, ex. éclipse) ;
 /// - les autres : PAS de rappel le jour J (rien à lire) ; l'agent prévient quand la fiche
-///   est publiée (« C'est arrivé », notification par internet). Ici, seulement le message de
-///   secours, le lendemain à midi, si rien n'est paru.
+///   est publiée (« C'est arrivé », notification par internet). Ici, seulement le message du
+///   lendemain à midi, qui mène à l'onglet « Passé » (28/12 : plus de « la date a peut-être changé »).
 /// Null si le moment est passé.
 DateTime? momentRappel(Evenement e) {
   final maintenant = DateTime.now().toUtc().add(const Duration(minutes: 1));
@@ -409,8 +429,8 @@ Future<bool> _programmer(Evenement e) async {
   return programmerRappel(
     id: idRappel(e),
     quandUtc: quand,
-    titre: tr('Pas encore de nouvelles'),
-    texte: '$titre · ${tr('La date a peut-être changé. On te prévient dès qu’il y a du nouveau.')}',
+    titre: titre,
+    texte: tr('C’est passé. Ce qui s’est vraiment produit t’attend dans l’onglet « Passé ».'),
     payload: 'avenir:${e.id}',
   );
 }
@@ -517,7 +537,7 @@ Future<void> ajouterAgenda(Evenement e) async {
 // ------------------------------------------------------------------ ouvrir
 
 void ouvrirEvenement(BuildContext context, Evenement e) =>
-    Navigator.of(context).push(MaterialPageRoute(builder: (_) => EcranEvenement(evenement: e)));
+    Navigator.of(context).push(MaterialPageRoute(builder: (_) => ecranEvenement(e)));
 
 Future<void> ouvrirAvanceeArrivee(BuildContext context, Evenement e) async {
   if (e.avanceeId == null) return;
@@ -866,7 +886,7 @@ List<Widget> ligneCarte(BuildContext context, Evenement e, {bool statutSeulement
     couleur = estSombre(context) ? const Color(0xFFFF8A8F) : _rougeTexte;
     gras = true;
   } else if (e.reporte) {
-    texte = _compose((_) => '${tr('Reporté')} · ${tr('prévu d’abord le')} ${dateJourMois(e.datePrecedente!, court: true)}');
+    texte = _compose((_) => '${tr('Nouvelle date')} · ${tr('prévu d’abord le')} ${dateJourMois(e.datePrecedente!, court: true)}');
     couleur = estSombre(context) ? const Color(0xFFFFC56B) : _orangeTexte;
     gras = true;
   } else if (e.type == 'ciel') {
@@ -971,7 +991,7 @@ List<Widget> bandeauxEvenement(BuildContext context, Evenement e) {
         _orangeFond,
         _orangeTexte,
         Icons.update_rounded,
-        trv('Reporté au {date}', {'date': dateEvenement(e, longue: true)}),
+        '${tr('Nouvelle date')} : ${dateEvenement(e, longue: true)}',
         _compose((t) => '${tr('prévu d’abord le')} ${dateJourMois(e.datePrecedente!)}. ${raison(t)}'
             '${etat.rappels.contains(e.id) ? tr('Ton rappel a été déplacé.') : ''}'.trim())));
   } else if (e.precision == 'avant') {
@@ -1099,11 +1119,6 @@ class _VueAVenirState extends State<VueAVenir> {
           return const Center(child: CircularProgressIndicator());
         }
         final prochains = evenementsAVenir.prochains(fil: _fil);
-        final arrives = evenementsAVenir
-            .visibles(fil: _fil)
-            .where((e) => e.arrive || e.parti) // 26/11 : lancements partis, même sans fiche
-            .toList()
-          ..sort((a, b) => b.date.compareTo(a.date));
         Widget section(String t) => Padding(
               padding: const EdgeInsets.only(top: 10, bottom: 8),
               child: Text(tr(t).enMajuscules,
@@ -1122,33 +1137,13 @@ class _VueAVenirState extends State<VueAVenir> {
           ('Ce mois-ci', prochains.where((e) => e.jours > 7 && ceMois(e)).toList()),
           for (final m in plusTard.entries) (m.key, m.value),
         ];
-        Widget choix(String? fil, String texte) {
-          final actif = fil == _fil;
-          return Expanded(
-            child: GestureDetector(
-              onTap: () => setState(() => _fil = fil),
-              child: Container(
-                height: 36,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(color: actif ? p.carte : Colors.transparent, borderRadius: BorderRadius.circular(11)),
-                child: Text(tr(texte),
-                    style: police(policeTexte, taille: 13, graisse: FontWeight.w800, couleur: actif ? p.texte : p.texteDiscret)),
-              ),
-            ),
-          );
-        }
-
         var compteur = 0; // événements affichés, pour placer les annonces
         return RefreshIndicator(
           onRefresh: evenementsAVenir.charger,
           child: ListView(
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
             children: [
-              Container(
-                padding: const EdgeInsets.all(3),
-                decoration: BoxDecoration(color: p.pastille, borderRadius: BorderRadius.circular(14)),
-                child: Row(children: [choix(null, 'Tout'), choix('science', texteSciences), choix('tech', texteTechnologies)]),
-              ),
+              ChoixFil(fil: _fil, choisir: (f) => setState(() => _fil = f)),
               if (evenementsAVenir.horsLigne && evenementsAVenir.liste!.isNotEmpty)
                 Padding(
                   padding: const EdgeInsets.only(top: 10),
@@ -1166,7 +1161,7 @@ class _VueAVenirState extends State<VueAVenir> {
                     action: evenementsAVenir.charger,
                   ),
                 )
-              else if (prochains.isEmpty && arrives.isEmpty)
+              else if (prochains.isEmpty)
                 Padding(
                   padding: const EdgeInsets.only(top: 50),
                   child: MessageCentre(
@@ -1185,14 +1180,48 @@ class _VueAVenirState extends State<VueAVenir> {
                     if (pubsAffichees && compteur % pubToutesLes == pubToutesLes - 3 && compteur + 3 <= prochains.length) const ApprochePubEvenement(),
                   ],
                 ],
-              if (arrives.isNotEmpty) ...[
-                section('C’est arrivé'),
-                for (final e in arrives.take(10)) Padding(padding: const EdgeInsets.only(bottom: 9), child: CarteArrivee(e)),
-              ],
             ],
           ),
         );
       },
+    );
+  }
+}
+
+/// Tout / Sciences / Technologies, en haut d'« À venir » et de « Passé ».
+class ChoixFil extends StatelessWidget {
+  final String? fil;
+  final ValueChanged<String?> choisir;
+  const ChoixFil({super.key, required this.fil, required this.choisir});
+
+  @override
+  Widget build(BuildContext context) {
+    final p = palette(context);
+    Widget choix(String? code, String texte) {
+      final actif = code == fil;
+      return Expanded(
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () => choisir(code),
+          child: Container(
+            height: 36,
+            padding: const EdgeInsets.symmetric(horizontal: 6),
+            alignment: Alignment.center,
+            decoration: BoxDecoration(color: actif ? p.carte : Colors.transparent, borderRadius: BorderRadius.circular(11)),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(tr(texte),
+                  style: police(policeTexte, taille: 13, graisse: FontWeight.w800, couleur: actif ? p.texte : p.texteDiscret)),
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Container(
+      padding: const EdgeInsets.all(3),
+      decoration: BoxDecoration(color: p.pastille, borderRadius: BorderRadius.circular(14)),
+      child: Row(children: [choix(null, 'Tout'), choix('science', texteSciences), choix('tech', texteTechnologies)]),
     );
   }
 }
@@ -1253,7 +1282,7 @@ class _EcranEvenementState extends State<EcranEvenement> {
     } else if (e.enCours) {
       compteur = Text(tr('En ce moment'), style: police(policeTitres, taille: 32, graisse: FontWeight.w800, couleur: f.icone));
     } else if (reste.isNegative || e.jours <= 0) {
-      compteur = Text(tr(e.arrive ? 'C’est arrivé' : (e.jours < 0 ? 'Pas encore de nouvelles' : 'C’est aujourd’hui !')),
+      compteur = Text(tr(e.arrive ? 'C’est arrivé' : (e.passe ? 'C’est passé' : 'C’est aujourd’hui !')),
           style: police(policeTitres, taille: 32, graisse: FontWeight.w800, couleur: f.icone));
     } else {
       compteur = Row(children: [
@@ -1340,7 +1369,7 @@ class _EcranEvenementState extends State<EcranEvenement> {
                           Padding(
                             padding: const EdgeInsets.only(top: 6),
                             child: Text(
-                                '${tr('Date changée')} : ${tr('prévu d’abord le')} ${dateJourMois(DateTime(e.datePrecedente!.year, e.datePrecedente!.month, e.datePrecedente!.day))}',
+                                '${tr('Nouvelle date')} · ${tr('prévu d’abord le')} ${dateJourMois(DateTime(e.datePrecedente!.year, e.datePrecedente!.month, e.datePrecedente!.day))}',
                                 style: police(policeTexte, taille: 13, graisse: FontWeight.w700, couleur: f.icone)),
                           ),
                       ]),
@@ -1365,13 +1394,13 @@ class _EcranEvenementState extends State<EcranEvenement> {
                     margin: const EdgeInsets.only(bottom: 16),
                     padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(
-                        color: estSombre(context) ? const Color(0xFF3A2E12) : const Color(0xFFFFF1D6),
+                        color: p.carte,
                         borderRadius: BorderRadius.circular(18)),
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Text(tr('Pas encore de nouvelles'),
+                      Text(tr('Résumé en préparation'),
                           style: police(policeTexte, taille: 14, graisse: FontWeight.w800, couleur: p.texte)),
                       const SizedBox(height: 4),
-                      Text(tr('Aucun article ne l’a encore annoncé. La date a peut-être changé : on te prévient dès qu’il y a du nouveau.'),
+                      Text(tr('On vérifie ce qui s’est passé. Le résumé arrive à la prochaine publication.'),
                           style: police(policeTexte, taille: 13.5, couleur: p.texte, hauteur: 1.45)),
                     ]),
                   ),
@@ -1389,7 +1418,7 @@ class _EcranEvenementState extends State<EcranEvenement> {
                 ],
                 // Sources, comme dans une avancée (planche 49 · B1).
                 BlocSources(source: e.sourceNom, lien: e.sourceUrl, autres: e.autresSources),
-                Padding(
+                if (!e.passe) Padding(
                   padding: const EdgeInsets.only(top: 12),
                   child: Text(_majuscule(tr('la date peut changer (météo, retard)')),
                       textAlign: TextAlign.center,

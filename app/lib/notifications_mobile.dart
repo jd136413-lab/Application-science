@@ -617,7 +617,7 @@ Future<void> _afficherChangement(Map<String, dynamic> data) async {
         'annule' => 'Annulé',
         'avance' => 'Date avancée',
         'precise' => 'La date est connue',
-        _ => 'Reporté',
+        _ => 'Nouvelle date', // 28/12 : plus de « Reporté »
       },
       langue);
   final traduit = data['titre_$langue']?.toString() ?? '';

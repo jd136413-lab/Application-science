@@ -545,8 +545,8 @@ def _changement(db, e: dict, nouveau: dict, statut: str, raison: str, log) -> bo
 # « Vérifier absolument les dates, et arrêter de mettre reporté alors que la plupart du temps ce n'est pas le cas. »
 # 1) Un article ne suffit plus pour reporter, avancer ou annuler une carte : la nouvelle date doit être retrouvée sur
 #    le web, sur 2 sites différents. Sinon la carte ne bouge pas. (Les lancements suivent le calendrier officiel.)
-# 2) À chaque passage, les cartes les plus urgentes sont revérifiées : date passée sans nouvelles, puis événement
-#    proche, puis carte pas vérifiée depuis longtemps.
+# 2) À chaque passage, les cartes les plus urgentes sont revérifiées : événement proche, puis carte pas vérifiée depuis
+#    longtemps. Un événement passé est repris par bilans.py (onglet « Passé »).
 # Seulement avec la chaîne (la session cherche sur le web, sans coût) : l'agent payant n'a pas cet outil.
 
 VERIFIER_PAR_PASSAGE = 6
@@ -613,8 +613,8 @@ def a_verifier(cartes: list[dict], aujourd_hui: date) -> list[dict]:
         fin = date.fromisoformat(str(e.get("event_end") or e["event_date"])[:10])
         vu = str(e.get("verifie_le") or "")[:10]
         depuis = (aujourd_hui - date.fromisoformat(vu)).days if vu else 999
-        if fin < aujourd_hui:                                          # passé, sans nouvelles
-            return (0, -jour.toordinal()) if (aujourd_hui - fin).days <= 30 and vu <= fin.isoformat() else None
+        if fin < aujourd_hui:                                          # passé : bilans.py cherche ce qui s'est produit
+            return None
         if str(e.get("source_url", "")).startswith(LL2) or e.get("type") == "ciel":
             return None                                                # calendrier officiel, astronomie : déjà sûrs
         if (jour - aujourd_hui).days <= 14:
@@ -1373,12 +1373,10 @@ def passage_agent(db, client, modele_id: str, ajoutes: list[dict], log, sans_et_
             log(f"  📅 À venir : {d} {ligne['type']} — {ligne['title']}")
         except Exception as ex:
             log(f"  ⚠ À venir : article ignoré ({ex.__class__.__name__}: {str(ex)[:80]})")
-    # --- 1 ter) Dates revérifiées sur le web, y compris les événements passés sans nouvelles ---
+    # --- 1 ter) Dates revérifiées sur le web ---
     try:
         connues = {e["id"]: e for e in existants + futurs if e.get("id")}
-        passees = [e for e in _lire(db, aujourd_hui - timedelta(days=30)) or [] if e["id"] not in connues
-                   and e["event_date"] < aujourd_hui.isoformat()]
-        maj += verifier_dates(db, client, modele_id, list(connues.values()) + passees, aujourd_hui, conso, log)
+        maj += verifier_dates(db, client, modele_id, list(connues.values()), aujourd_hui, conso, log)
     except Exception as ex:
         log(f"  ⚠ À venir : vérification des dates ignorée ({ex.__class__.__name__}: {str(ex)[:60]})")
     # --- 1 bis) Anciennes cartes sans infos pratiques : on les complète avec leur source ---

@@ -37,6 +37,9 @@ def nettoyer(blocs: list, titre: str) -> tuple[list, list]:
     notes, res = [], []
     for b in blocs:
         b = dict(b)
+        if b.get("cle") == "bilan":      # 28/12 : résumé de l'onglet « Passé », contrôlé par bilans.py
+            res.append(b)
+            continue
         if b.get("cle") == "limites":
             garde = fb.limites_finales(b.get("puces"), notes)
             if garde:
@@ -92,7 +95,20 @@ CHAMPS = {"advances": ["title", "summary", "avant", "decouverte", "apres"],
 
 def _remplacer_blocs(blocs, avant, apres):
     n = 0
+
+    def partout(x):                       # un bilan range ses textes à plusieurs niveaux
+        nonlocal n
+        if isinstance(x, str) and avant in x:
+            n += 1
+            return x.replace(avant, apres)
+        if isinstance(x, list):
+            return [partout(y) for y in x]
+        return {k: partout(y) for k, y in x.items()} if isinstance(x, dict) else x
+
     for b in blocs or []:
+        if b.get("cle") == "bilan":
+            b.update(partout(b))
+            continue
         for k in ("texte", "question"):
             if avant in (b.get(k) or ""):
                 b[k] = b[k].replace(avant, apres); n += 1
@@ -232,6 +248,31 @@ def corriger_textes() -> int:
                            headers=dict(ENTETES, Prefer="return=minimal"), timeout=30,
                            params={"id": f"eq.{c['id']}"}, json=maj)
         print(f"{'✔' if p.status_code < 300 else '✖ ' + str(p.status_code)} champs réparés {c['id'][:8]} : {', '.join(maj)}")
+        if p.status_code < 300:
+            c["fait"] = True
+            faites += 1
+    # 28/12 : {"table": "upcoming_events", "id": "<id>", "bilan": {…même format que bilans.SCHEMA…}, "fait": false} écrit ou remplace
+    # le résumé d'un événement passé, avec les mêmes contrôles que la chaîne. {"bilan": {"masque": true}} : doublon caché.
+    for c in [c for c in entrees if not c.get("fait") and c.get("bilan") and c.get("id")]:
+        from datetime import date
+
+        import bilans
+        r = requests.get(url_av, headers=ENTETES, timeout=30, params={"select": "*", "id": f"eq.{c['id']}"})
+        if not r.ok or not r.json():
+            print(f"· bilan : carte introuvable {c['id'][:8]}")
+            continue
+        e = r.json()[0]
+        if c["bilan"].get("masque"):
+            b, graves = {"cle": "bilan", "masque": True, "ecrit_le": date.today().isoformat()}, []
+        else:
+            b, graves, al = bilans.controler(c["bilan"], e, date.today())
+            graves += [x for x in al if "retiré" in x]
+        if not b or graves:
+            print(f"✖ bilan refusé {c['id'][:8]} : {' ; '.join(graves)[:300]}")
+            continue
+        p = requests.patch(url_av, headers=dict(ENTETES, Prefer="return=minimal"), timeout=30,
+                           params={"id": f"eq.{c['id']}"}, json={"blocs": bilans.avec_bilan(e.get("blocs"), b)})
+        print(f"{'✔' if p.status_code < 300 else '✖ ' + str(p.status_code)} bilan {c['id'][:8]} : {b.get('titre', '(doublon caché)')}")
         if p.status_code < 300:
             c["fait"] = True
             faites += 1
