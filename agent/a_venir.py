@@ -177,7 +177,7 @@ SCHEMA_LIENS = {
 }
 
 
-def _appel(client, modele_id, consigne, contenu, schema, conso, max_tokens=2000):
+def _appel(client, modele_id, consigne, contenu, schema, conso, max_tokens=2000, **options):
     # 25/11 (économie sans perte) : la consigne est mise en cache ; relue à 10 % du prix quand
     # plusieurs appels de suite utilisent la même (compléments de cartes, liens…).
     rep = client.messages.create(
@@ -185,7 +185,7 @@ def _appel(client, modele_id, consigne, contenu, schema, conso, max_tokens=2000)
         system=[{"type": "text", "text": consigne, "cache_control": {"type": "ephemeral"}}],
         messages=[{"role": "user", "content": contenu}],
         output_config={"format": {"type": "json_schema", "schema": schema}},
-        **economie.params_modele(modele_id),
+        **economie.params_modele(modele_id), **options,
     )
     u = rep.usage
     # écriture du cache comptée 1,25 fois, lecture 0,1 fois le prix d'entrée
@@ -372,6 +372,14 @@ def _date_valide(texte: str, aujourd_hui: date) -> date | None:
     return d
 
 
+def _date_du_mois(texte: str, precision) -> str:
+    """« en janvier », lu le 5 janvier : la date donnée est le 1er, déjà passé. On prend la fin du mois."""
+    try:
+        return _fin_de_mois(date.fromisoformat(texte.strip()[:10])).isoformat() if precision == "mois" else texte
+    except ValueError:
+        return texte
+
+
 def _fin_valide(texte: str, debut: date) -> str | None:
     try:
         f = date.fromisoformat(texte.strip()[:10])
@@ -380,8 +388,16 @@ def _fin_valide(texte: str, debut: date) -> str | None:
     return f.isoformat() if debut < f <= debut + timedelta(days=60) else None
 
 
+def _fin_de_mois(d: date) -> date:
+    return (d.replace(day=28) + timedelta(days=4)).replace(day=1) - timedelta(days=1)
+
+
 def _champs_quand(d: date, precision: str, utc: datetime | None) -> dict:
-    """Champs de date communs. `event_time` (heure de Paris) reste rempli pour les anciennes versions de l'app."""
+    """Champs de date communs. `event_time` (heure de Paris) reste rempli pour les anciennes versions de l'app.
+    28/12 (Maxime) : « en janvier » est rangé au DERNIER jour du mois. Au 1er, la carte disparaissait de l'onglet dès
+    le 2 janvier, avant l'événement. L'app n'affiche que « janvier 2027 » : rien ne change à l'écran."""
+    if utc is None and precision == "mois":
+        d = _fin_de_mois(d)
     if utc is not None:
         p = utc.astimezone(PARIS)
         return {"event_date": p.date().isoformat(), "precision": "jour", "event_utc": utc.isoformat(),
@@ -456,6 +472,11 @@ def _date_dans_blocs(db, e: dict, ancienne: str, nouvelle: str, log) -> None:
         log(f"  · À venir : date du résumé non mise à jour ({ex})")
 
 
+def _ecart_heures(a, b) -> float:
+    lire = lambda x: datetime.fromisoformat(str(x).replace("Z", "+00:00"))
+    return abs((lire(b) - lire(a)).total_seconds()) / 3600
+
+
 def _changement(db, e: dict, nouveau: dict, statut: str, raison: str, log) -> bool:
     """Applique une nouvelle date / un nouveau statut à une carte existante. Prévient les téléphones
     qui suivent l'événement (« Me le rappeler ») en cas de report, d'avance ou d'annulation."""
@@ -472,34 +493,39 @@ def _changement(db, e: dict, nouveau: dict, statut: str, raison: str, log) -> bo
         notifications.envoyer_changement(e, "annule", log)
         return True
     date_change = nouveau["event_date"] != ancienne
-    # Heure ajoutée à une carte qui n'en avait pas : le soir américain tombe le lendemain en France.
-    # Ce n'est pas un report (Game Awards, 10/12 : fausse alerte « reporté »).
-    if date_change and ancienne and not ancien_utc and nouveau.get("event_utc") and \
-            (date.fromisoformat(str(nouveau["event_date"])[:10]) - date.fromisoformat(str(ancienne)[:10])).days == 1:
+    # Heure ajoutée ou retirée : minuit, ou le soir américain, tombe un autre jour selon le fuseau. Ce n'est pas un
+    # report (Game Awards, 10/12 ; GTA 6, sorti le 19/11 comme prévu mais affiché « reporté » : 28/12, Maxime).
+    if date_change and ancienne and bool(ancien_utc) != bool(nouveau.get("event_utc")) and \
+            abs((date.fromisoformat(str(nouveau["event_date"])[:10]) - date.fromisoformat(str(ancienne)[:10])).days) == 1:
+        date_change = False
+    # « En janvier » rangé au 1er puis au 31 : même mois, rien n'a changé.
+    if e.get("precision") == nouveau["precision"] == "mois" and str(ancienne)[:7] == str(nouveau["event_date"])[:7]:
         date_change = False
     # Une date plus précise (mois → jour, « d'ici fin … » → jour) remplace toujours l'ancienne.
     plus_precis = (e.get("precision") or "jour") != "jour" and nouveau["precision"] == "jour"
-    heure_change = bool(nouveau.get("event_utc")) and ancien_utc and \
-        abs((datetime.fromisoformat(str(nouveau["event_utc"]).replace("Z", "+00:00"))
-             - datetime.fromisoformat(str(ancien_utc).replace("Z", "+00:00"))).total_seconds()) >= 1800
-    if not (date_change or heure_change or plus_precis or (nouveau.get("event_utc") and not ancien_utc)):
+    heure_change = bool(nouveau.get("event_utc") and ancien_utc) and _ecart_heures(ancien_utc, nouveau["event_utc"]) >= 0.5
+    # date rangée un jour à côté à cause du fuseau : corrigée sans alerte ni « Reporté »
+    decalee = not date_change and nouveau["event_date"] != ancienne and nouveau["precision"] == "jour"
+    if not (date_change or heure_change or plus_precis or decalee or (nouveau.get("event_utc") and not ancien_utc)):
         _modifier(db, e, champs)
         return False
     precision_avant = e.get("precision") or "jour"
     champs.update(nouveau)
     report = False
     if date_change and precision_avant == "jour" and nouveau["precision"] == "jour":
-        champs["previous_date"] = ancienne            # vrai changement de jour
         report = nouveau["event_date"] > ancienne
-        champs["statut"] = "reporte" if report else "prevu"
-        champs["statut_raison"] = raison or None
-    elif heure_change and not date_change:
-        report = True                                  # même jour, autre heure
+        # moins d'un jour d'écart réel (minuit passé) : la date change, mais personne n'a rien reporté
+        petit = bool(ancien_utc and nouveau.get("event_utc")) and _ecart_heures(ancien_utc, nouveau["event_utc"]) < 20
+        champs["previous_date"] = ancienne if report and not petit else None
+        champs["statut"] = "reporte" if report and not petit else "prevu"
+        champs["statut_raison"] = (raison or None) if report and not petit else None
+        if petit:
+            date_change, heure_change = False, True
     elif date_change and ancienne and not plus_precis:
         # 18/12 (suivi qualité) : « d'ici fin 2026 » → « d'ici fin 2027 » envoyait « avance » (Nebula-1, Hyperbola-3).
         report = str(nouveau["event_date"])[:10] > str(ancienne)[:10]
     _modifier(db, e, champs)
-    if date_change and ancienne:
+    if str(nouveau["event_date"])[:10] != str(ancienne or "")[:10] and ancienne:
         _date_dans_blocs(db, e, str(ancienne)[:10], str(nouveau["event_date"])[:10], log)
     log(f"  ⏱ À venir : « {e['title'][:60]} » {ancienne} → {nouveau['event_date']}"
         f"{' ' + str(nouveau.get('event_time')) if nouveau.get('event_time') else ''} ({nouveau['precision']})")
@@ -507,9 +533,118 @@ def _changement(db, e: dict, nouveau: dict, statut: str, raison: str, log) -> bo
         pass                                                      # date moins précise (correction) : pas d'alerte
     elif precision_avant != "jour" and plus_precis and not report:
         notifications.envoyer_changement(e, "precise", log)       # « d'ici fin … » → date exacte
-    elif date_change or heure_change:
+    elif date_change:
         notifications.envoyer_changement(e, "reporte" if report else "avance", log)
+    elif heure_change:
+        # 28/12 (Maxime) : une heure de tir qui bouge le même jour envoyait « Reporté » aux téléphones.
+        notifications.envoyer_changement(e, "precise", log)
     return True
+
+
+# ------------------------------------------------------------------ dates vérifiées sur le web (28/12, Maxime)
+# « Vérifier absolument les dates, et arrêter de mettre reporté alors que la plupart du temps ce n'est pas le cas. »
+# 1) Un article ne suffit plus pour reporter, avancer ou annuler une carte : la nouvelle date doit être retrouvée sur
+#    le web, sur 2 sites différents. Sinon la carte ne bouge pas. (Les lancements suivent le calendrier officiel.)
+# 2) À chaque passage, les cartes les plus urgentes sont revérifiées : date passée sans nouvelles, puis événement
+#    proche, puis carte pas vérifiée depuis longtemps.
+# Seulement avec la chaîne (la session cherche sur le web, sans coût) : l'agent payant n'a pas cet outil.
+
+VERIFIER_PAR_PASSAGE = 6
+OUTIL_WEB = [{"type": "web_search_20250305", "name": "web_search"}]
+
+CONSIGNE_DATE = """Tu vérifies la DATE d'un événement de l'onglet « À venir » de NovaSTEM. Cherche sur le web (site officiel d'abord, puis médias récents) et ouvre les pages : ne réponds jamais de mémoire ni d'après un simple titre.
+
+"verdict" :
+- "confirme" : la date de la carte est toujours la bonne (ou aucune source plus récente ne la contredit) ;
+- "change" : la date de la carte est fausse ou dépassée, et une autre date (jour, mois ou « d'ici fin … ») est annoncée ;
+- "eu_lieu" : l'événement a déjà eu lieu ;
+- "annule" : l'organisateur l'a annulé ;
+- "inconnu" : rien de fiable.
+Un décalage dû au fuseau horaire (le soir aux États-Unis = le lendemain à Paris) n'est PAS un changement de date. Une rumeur n'est pas une source.
+
+"date" (AAAA-MM-JJ), "precision" ("jour", "mois" ou "avant" = d'ici cette date, dernier jour possible), "heure" (HH:MM, heure locale) et "fuseau" (IANA) si l'heure est connue, sinon "" : la date juste d'après tes sources, ou la date réelle si l'événement a eu lieu. Une période comme « printemps » ou « courant 2027 » : "avant" avec le dernier jour de la période.
+"raison" : pourquoi la date a changé, en quelques mots en français (« météo », « problème technique »), sinon "".
+"sources" : les adresses des pages OUVERTES qui donnent cette date, sur 2 sites différents au moins, sinon le changement est refusé."""
+
+SCHEMA_DATE = {
+    "type": "object",
+    "properties": {"verdict": {"type": "string", "enum": ["confirme", "change", "eu_lieu", "annule", "inconnu"]},
+                   "date": {"type": "string"}, "precision": {"type": "string", "enum": ["jour", "mois", "avant"]},
+                   "heure": {"type": "string"}, "fuseau": {"type": "string"}, "raison": {"type": "string"},
+                   "sources": {"type": "array", "items": {"type": "string"}}},
+    "required": ["verdict", "date", "precision", "heure", "fuseau", "raison", "sources"], "additionalProperties": False,
+}
+
+
+def _web_possible(client) -> bool:
+    return client.__class__.__name__ == "ClientRelais"
+
+
+def _demander_date(client, modele_id, e: dict, aujourd_hui: date, conso, indice: str = "") -> dict:
+    precision = {"mois": " (mois seulement)", "avant": " (au plus tard)"}.get(e.get("precision") or "jour", "")
+    contenu = (f"Aujourd'hui : {aujourd_hui.isoformat()}\nCarte : {e['title']}\nDate affichée : {e['event_date']}{precision}\n"
+               f"Lieu : {e.get('lieu') or ''}\nCe qui est prévu : {e.get('prevu') or ''}\n"
+               f"Source d'origine : {e.get('source_name') or ''} {e.get('source_url') or ''}" + (f"\n{indice}" if indice else ""))
+    return _appel(client, modele_id, CONSIGNE_DATE, contenu, SCHEMA_DATE, conso, 1500, tools=OUTIL_WEB)
+
+
+def _deux_sites(sources) -> bool:
+    sites = {re.sub(r"^www\.", "", m.group(1).lower()) for m in (re.match(r"https?://([^/\s]+)", str(x)) for x in sources or []) if m}
+    return len(sites) >= 2
+
+
+def _date_prouvee(r: dict, aujourd_hui: date) -> dict | None:
+    """Champs de la nouvelle date si elle est utilisable (2 sites différents, date à venir), sinon None."""
+    if r.get("verdict") != "change" or not _deux_sites(r.get("sources")):
+        return None
+    d = _date_valide(_date_du_mois(str(r.get("date", "")), r.get("precision")), aujourd_hui)
+    if d is None:
+        return None
+    return _champs_quand(d, r.get("precision", "jour"), _instant(d.isoformat(), str(r.get("heure", "")).strip(),
+                                                               str(r.get("fuseau", "")).strip()))
+
+
+def a_verifier(cartes: list[dict], aujourd_hui: date) -> list[dict]:
+    """Cartes à revérifier, la plus urgente d'abord."""
+    def rang(e):
+        if e.get("advance_id") or e.get("statut") in ("annule", "lance", "echec"):
+            return None
+        jour = date.fromisoformat(str(e["event_date"])[:10])
+        fin = date.fromisoformat(str(e.get("event_end") or e["event_date"])[:10])
+        vu = str(e.get("verifie_le") or "")[:10]
+        depuis = (aujourd_hui - date.fromisoformat(vu)).days if vu else 999
+        if fin < aujourd_hui:                                          # passé, sans nouvelles
+            return (0, -jour.toordinal()) if (aujourd_hui - fin).days <= 30 and vu <= fin.isoformat() else None
+        if str(e.get("source_url", "")).startswith(LL2) or e.get("type") == "ciel":
+            return None                                                # calendrier officiel, astronomie : déjà sûrs
+        if (jour - aujourd_hui).days <= 14:
+            return (1, jour.toordinal()) if depuis >= 3 else None
+        return (2, -depuis) if depuis >= 21 else None
+    rangs = [(rang(e), k, e) for k, e in enumerate(cartes)]
+    return [e for _, _, e in sorted((x for x in rangs if x[0] is not None), key=lambda x: x[:2])]
+
+
+def verifier_dates(db, client, modele_id, cartes: list[dict], aujourd_hui: date, conso: dict, log) -> int:
+    if not _web_possible(client):
+        return 0
+    n = 0
+    for e in a_verifier(cartes, aujourd_hui)[:VERIFIER_PAR_PASSAGE]:
+        try:
+            r = _demander_date(client, modele_id, e, aujourd_hui, conso)
+            verdict = r.get("verdict")
+            nouveau = _date_prouvee(r, aujourd_hui)
+            if nouveau:
+                n += _changement(db, e, nouveau, "prevu", " ".join(str(r.get("raison", "")).split())[:80], log)
+            elif verdict == "annule" and _deux_sites(r.get("sources")):
+                n += _changement(db, e, {}, "annule", " ".join(str(r.get("raison", "")).split())[:80], log)
+            elif verdict in ("confirme", "eu_lieu", "inconnu"):
+                _modifier(db, e, {"verifie_le": datetime.now(timezone.utc).isoformat()})
+                log(f"  ✔ À venir : date vérifiée ({verdict}) « {e['title'][:60]} »")
+            else:
+                log(f"  · À venir : changement refusé, pas 2 sites « {e['title'][:60]} »")
+        except Exception as ex:
+            log(f"  ⚠ À venir : date non vérifiée « {e.get('title', '?')[:40]} » ({str(ex)[:60]})")
+    return n
 
 
 # ------------------------------------------------------------------ calendrier (rempli à la main)
@@ -1150,7 +1285,7 @@ def passage_agent(db, client, modele_id: str, ajoutes: list[dict], log, sans_et_
             r = _appel(client, modele_id, CONSIGNE, contenu, SCHEMA, conso, 2500)
             if not r.get("garder"):
                 continue
-            d = _date_valide(str(r.get("date", "")), aujourd_hui)
+            d = _date_valide(_date_du_mois(str(r.get("date", "")), r.get("precision")), aujourd_hui)
             statut = r.get("statut") if r.get("statut") in ("prevu", "reporte", "annule") else "prevu"
             raison = " ".join(str(r.get("raison", "")).split())[:80]
             type_ = r.get("type") if r.get("type") in TYPES else "evenement"
@@ -1168,6 +1303,20 @@ def passage_agent(db, client, modele_id: str, ajoutes: list[dict], log, sans_et_
                 nouveau = _champs_quand(d, r.get("precision", "jour"), utc) if d else {}
                 if d and (r.get("precision") or "jour") != "jour" and (e.get("precision") or "jour") == "jour":
                     continue                    # article moins précis que la carte : on garde la date précise
+                # 28/12 : report, avance ou annulation annoncés par un article → à prouver sur le web (2 sites)
+                bouge = statut == "annule" or ((e.get("precision") or "jour") == "jour" and nouveau.get("event_date") != e["event_date"])
+                if bouge:
+                    if not _web_possible(client):
+                        log(f"  · À venir : changement de date non vérifiable, carte inchangée « {e['title'][:60]} »")
+                        continue
+                    v = _demander_date(client, modele_id, e, aujourd_hui, conso,
+                                       f"Un article annonce un changement ({statut}, {r.get('date') or 'sans date'}) : {art['url']}")
+                    nouveau = _date_prouvee(v, aujourd_hui)
+                    annule = v.get("verdict") == "annule" and _deux_sites(v.get("sources"))
+                    if not nouveau and not annule:
+                        log(f"  · À venir : changement non confirmé, carte inchangée « {e['title'][:60]} »")
+                        continue
+                    statut, raison = "annule" if annule else "prevu", " ".join(str(v.get("raison", "")).split())[:80] or raison
                 if _changement(db, e, nouveau or {"event_date": e["event_date"], "precision": e.get("precision") or "jour"},
                                statut, raison, log):
                     maj += 1
@@ -1224,6 +1373,14 @@ def passage_agent(db, client, modele_id: str, ajoutes: list[dict], log, sans_et_
             log(f"  📅 À venir : {d} {ligne['type']} — {ligne['title']}")
         except Exception as ex:
             log(f"  ⚠ À venir : article ignoré ({ex.__class__.__name__}: {str(ex)[:80]})")
+    # --- 1 ter) Dates revérifiées sur le web, y compris les événements passés sans nouvelles ---
+    try:
+        connues = {e["id"]: e for e in existants + futurs if e.get("id")}
+        passees = [e for e in _lire(db, aujourd_hui - timedelta(days=30)) or [] if e["id"] not in connues
+                   and e["event_date"] < aujourd_hui.isoformat()]
+        maj += verifier_dates(db, client, modele_id, list(connues.values()) + passees, aujourd_hui, conso, log)
+    except Exception as ex:
+        log(f"  ⚠ À venir : vérification des dates ignorée ({ex.__class__.__name__}: {str(ex)[:60]})")
     # --- 1 bis) Anciennes cartes sans infos pratiques : on les complète avec leur source ---
     try:
         maj += completer(db, client, modele_id, futurs, lire_debut_page, conso, log)

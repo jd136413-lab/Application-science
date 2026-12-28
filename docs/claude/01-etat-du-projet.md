@@ -47,6 +47,10 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
   cron-job.org, Metricool (marque NovaSTEM, id 8527929 : TikTok, Instagram, Facebook, YouTube).
 
 ## Dernières nouvelles
+- 28/12 (22h), demande de Maxime : **toutes les dates d'« À venir » vérifiées sur le web**, 15 cartes corrigées (`qualite/corrections_texte.json`). Le programme
+  affichait ou envoyait « Reporté » pour un simple changement d'heure ou de fuseau (GTA 6) : corrigé. Un report doit maintenant être retrouvé sur 2 sites
+  avant d'être affiché, et la chaîne revérifie jusqu'à 6 cartes par passage. **Onglet « Passé »** (résumé de chaque événement terminé) : maquette
+  à valider par Maxime avant le code.
 - 28/12 (1h), **lancement Product Hunt** préparé pour le **mercredi 6 janvier 2027 à 9 h 01** (jour choisi par Maxime) : site en anglais
   (`site/en/`, même code, bouton FR / EN, choix automatique selon la langue du navigateur), 6 images et textes en anglais
   (`store/producthunt/janvier-2027/`), vidéo refaite dans la nuit (36 s à 60 images/s, ouverture SpaceX en 3D, `video3d/projets/product-hunt/`). Accord de Maxime à 0h52 : **site anglais en ligne et date
