@@ -627,7 +627,8 @@ def image_juste(album, c, vues, partages, preuves):
     if album == 'decouvertes' and LIEU_CARTE.search(f): return False, 'carte de situation'
     pr = preuves.get(c['q'], 'pas de preuve') if f else 'ok'                 # photos iNaturalist et GBIF : espèce certifiée par le site
     if pr not in ('ok', 'choisie'): return False, pr
-    if not isinstance(v, dict): return pr == 'ok', 'pas vue' if pr == 'ok' else 'à regarder avant de la montrer'
+    # une photo jamais ouverte n'est pas montrée (choix de Maxime, 28/12/2026) ; elle revient toute seule si un passage arrive à l'ouvrir
+    if not isinstance(v, dict): return False, 'pas vue' if pr == 'ok' else 'à regarder avant de la montrer'
     if pr == 'choisie' and album == 'decouvertes' and v.get('t', 0) < .70: return False, 'sans rapport avec le texte'
     g = groupes(v)
     if v['e'] <= 3: return False, 'image vide'
