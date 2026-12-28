@@ -47,10 +47,10 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
   cron-job.org, Metricool (marque NovaSTEM, id 8527929 : TikTok, Instagram, Facebook, YouTube).
 
 ## Dernières nouvelles
-- 28/12 (23h38), demande de Maxime : revoir la disposition des onglets Sciences, Technologies, À venir et Passé. **12 dispositions cliquables** dessinées :
-  https://claude.ai/artifact/FkKJFDwXy7njt7LzNCWKxX. Conseil : la 1, un bouton « Agenda » dans la barre du bas (À venir + Passé), Actualités ne gardant que
-  Sciences et Technologies. À 23h47, Maxime garde la 1, mais sans « Favoris » en bas
-  (4 boutons) et sans le mot « Agenda ». 6 versions A à F et 6 noms : https://claude.ai/artifact/3mzo5vUGvLsAFYVW2aocrJ. **Attend sa lettre et le nom, aucun code écrit.**
+- 29/12 (nuit), **nouvelle disposition codée** (choix de Maxime à 23h54 : version A, « Événements », « ne pas surcharger ») : en bas Actualités, **Événements**,
+  Jouer, Réglages. Événements réunit À venir et Passé, avec un seul bouton de filtre (Tout, Sciences, Technologies). Favoris s'ouvre par le marque-page en haut des
+  Actualités. En haut : logo, flamme, marque-page, recherche. « Personnaliser l'accueil » est passé en bas du fil et dans les Réglages.
+  Code : `app/lib/onglets.dart`, `app/lib/evenements.dart`. **Attend « compile »**, avec l'onglet « Passé ». Maquettes : https://claude.ai/artifact/3mzo5vUGvLsAFYVW2aocrJ
 - 28/12 (23h30), demande de Maxime : **à chaque fin d'événement, le résumé s'écrit tout seul dans « Passé »**, complet mais avec peu d'abonnement. Une seule
   recherche par événement (sous-agent Sonnet, page testée avant d'être rendue), relecture Opus sur les preuves sans refaire la recherche. Coût réel à mesurer
   sur les premiers passages (journal de la chaîne).

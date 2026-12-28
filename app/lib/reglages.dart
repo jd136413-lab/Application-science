@@ -253,6 +253,7 @@ const String texteBienvenueDetail = 'Choisis tes domaines. Tu pourras les change
 
 // Barre du bas
 const String texteOngletActualites = 'Actualités';
+const String texteOngletEvenements = 'Événements'; // « À venir » et « Passé » (29/12/2026)
 const String texteOngletFavoris = 'Favoris';
 const String texteOngletVocabulaire = 'Vocabulaire';
 const String texteOngletJouer = 'Jouer'; // remplace l'onglet Vocabulaire (20/12/2026)

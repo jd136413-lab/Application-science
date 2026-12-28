@@ -1094,15 +1094,14 @@ Widget? boutonDirect(BuildContext context, Evenement e) {
 // ------------------------------------------------------------------ l'onglet
 
 class VueAVenir extends StatefulWidget {
-  const VueAVenir({super.key});
+  final String? fil; // null = tout
+  const VueAVenir({super.key, this.fil});
 
   @override
   State<VueAVenir> createState() => _VueAVenirState();
 }
 
 class _VueAVenirState extends State<VueAVenir> {
-  String? _fil; // null = tout
-
   @override
   void initState() {
     super.initState();
@@ -1118,7 +1117,7 @@ class _VueAVenirState extends State<VueAVenir> {
         if (evenementsAVenir.liste == null) {
           return const Center(child: CircularProgressIndicator());
         }
-        final prochains = evenementsAVenir.prochains(fil: _fil);
+        final prochains = evenementsAVenir.prochains(fil: widget.fil);
         Widget section(String t) => Padding(
               padding: const EdgeInsets.only(top: 10, bottom: 8),
               child: Text(tr(t).enMajuscules,
@@ -1143,7 +1142,6 @@ class _VueAVenirState extends State<VueAVenir> {
           child: ListView(
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
             children: [
-              ChoixFil(fil: _fil, choisir: (f) => setState(() => _fil = f)),
               if (evenementsAVenir.horsLigne && evenementsAVenir.liste!.isNotEmpty)
                 Padding(
                   padding: const EdgeInsets.only(top: 10),
@@ -1184,44 +1182,6 @@ class _VueAVenirState extends State<VueAVenir> {
           ),
         );
       },
-    );
-  }
-}
-
-/// Tout / Sciences / Technologies, en haut d'« À venir » et de « Passé ».
-class ChoixFil extends StatelessWidget {
-  final String? fil;
-  final ValueChanged<String?> choisir;
-  const ChoixFil({super.key, required this.fil, required this.choisir});
-
-  @override
-  Widget build(BuildContext context) {
-    final p = palette(context);
-    Widget choix(String? code, String texte) {
-      final actif = code == fil;
-      return Expanded(
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: () => choisir(code),
-          child: Container(
-            height: 36,
-            padding: const EdgeInsets.symmetric(horizontal: 6),
-            alignment: Alignment.center,
-            decoration: BoxDecoration(color: actif ? p.carte : Colors.transparent, borderRadius: BorderRadius.circular(11)),
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Text(tr(texte),
-                  style: police(policeTexte, taille: 13, graisse: FontWeight.w800, couleur: actif ? p.texte : p.texteDiscret)),
-            ),
-          ),
-        ),
-      );
-    }
-
-    return Container(
-      padding: const EdgeInsets.all(3),
-      decoration: BoxDecoration(color: p.pastille, borderRadius: BorderRadius.circular(14)),
-      child: Row(children: [choix(null, 'Tout'), choix('science', texteSciences), choix('tech', texteTechnologies)]),
     );
   }
 }

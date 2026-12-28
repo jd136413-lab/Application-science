@@ -1,4 +1,5 @@
-// Écran Favoris : les avancées gardées sur le téléphone (lisibles hors ligne).
+// Écran Favoris : les avancées gardées sur le téléphone (lisibles hors ligne). S'ouvre par le marque-page en haut des
+// Actualités depuis le 29/12/2026 (c'était un onglet du bas).
 
 import 'package:flutter/material.dart';
 
@@ -19,9 +20,12 @@ class EcranFavoris extends StatelessWidget {
       listenable: etat,
       builder: (context, _) {
         final liste = etat.favoris;
-        return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        return Scaffold(
+          backgroundColor: p.fond,
+          appBar: AppBar(backgroundColor: p.fond, foregroundColor: p.texte, surfaceTintColor: Colors.transparent, elevation: 0),
+          body: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(20, 28, 20, 14),
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 14),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(tr(texteOngletFavoris),
                   style: police(policeTitres, taille: 34, graisse: FontWeight.w800, couleur: p.texte)),
@@ -54,7 +58,7 @@ class EcranFavoris extends StatelessWidget {
                     ),
                   ),
           ),
-        ]);
+        ]));
       },
     );
   }

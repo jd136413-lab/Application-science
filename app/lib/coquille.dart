@@ -1,5 +1,6 @@
 // Structure principale : les 4 onglets et la barre du bas
-// (Actualités · Favoris · Jouer · Réglages). L'onglet « Jouer » remplace « Vocabulaire » depuis le
+// (Actualités · Événements · Jouer · Réglages). Depuis le 29/12/2026, « Événements » remplace « Favoris »,
+// qui s'ouvre par le marque-page en haut des Actualités. L'onglet « Jouer » remplace « Vocabulaire » depuis le
 // 20/12/2026 (choix de Maxime) : jeux du jour, collection de cartes, musée.
 
 import 'dart:async';
@@ -11,7 +12,7 @@ import 'accueil_magazine.dart';
 import 'chargement_pubs.dart';
 import 'ecran_reglages.dart';
 import 'etat.dart';
-import 'favoris.dart';
+import 'evenements.dart';
 import 'fidelite/jeux/ecran_jeux.dart';
 import 'fidelite/jeux/ecran_jouer.dart';
 import 'fidelite/jeux/jeux_logique.dart';
@@ -40,7 +41,7 @@ class _CoquilleState extends State<Coquille> {
 
   List<String> get _noms => [
         'actualites',
-        'favoris',
+        'evenements',
         if (_avecSoumettre) 'soumettre',
         'jouer',
         'reglages',
@@ -59,6 +60,7 @@ class _CoquilleState extends State<Coquille> {
     super.initState();
     demandeFilAujourdhui.addListener(_versActualites);
     demandeOngletJouer.addListener(_versJouer);
+    demandeOngletEvenements.addListener(_versEvenements);
     jeux.assurerCharge(); // point rose de l'onglet Jouer
     // Pubs : consentement RGPD puis AdMob, une fois l'accueil affiché (pas pendant la présentation).
     unawaited(demarrerPubs());
@@ -68,16 +70,18 @@ class _CoquilleState extends State<Coquille> {
   void dispose() {
     demandeFilAujourdhui.removeListener(_versActualites);
     demandeOngletJouer.removeListener(_versJouer);
+    demandeOngletEvenements.removeListener(_versEvenements);
     super.dispose();
   }
 
   void _versActualites() => setState(() => _onglet = 0);
+  void _versEvenements() => setState(() => _ongletNom = 'evenements');
   void _versJouer() {
     preparerPubsJeux();
     setState(() => _ongletNom = 'jouer');
   }
 
-  /// Bouton retour du téléphone : depuis Favoris ou Réglages, on revient au fil ;
+  /// Bouton retour du téléphone : depuis un autre onglet, on revient au fil ;
   /// depuis le fil, on demande confirmation avant de quitter.
   Future<void> _retour() async {
     if (_onglet != 0) {
@@ -132,7 +136,7 @@ class _CoquilleState extends State<Coquille> {
         // dans le code et dans la branche sauvegarde/accueil-classique-v41.
         child: IndexedStack(index: _onglet, children: [
           const KeyedSubtree(key: ValueKey('actualites'), child: EcranMagazine()),
-          const KeyedSubtree(key: ValueKey('favoris'), child: EcranFavoris()),
+          const KeyedSubtree(key: ValueKey('evenements'), child: EcranEvenements()),
           if (_avecSoumettre) const KeyedSubtree(key: ValueKey('soumettre'), child: EcranSoumettre()),
           const KeyedSubtree(key: ValueKey('jouer'), child: EcranJouer()),
           const KeyedSubtree(key: ValueKey('reglages'), child: EcranReglages()),
@@ -149,7 +153,10 @@ class _CoquilleState extends State<Coquille> {
           iconTheme: WidgetStateProperty.resolveWith((etats) =>
               IconThemeData(color: etats.contains(WidgetState.selected) ? p.texte : p.texteDiscret)),
         ),
-        child: NavigationBar(
+        // Grande écriture du téléphone : les noms des boutons grossissent seulement s'ils ont la place (« Einstellungen »).
+        child: MediaQuery.withClampedTextScaling(
+          maxScaleFactor: (MediaQuery.sizeOf(context).width / 330).clamp(1.0, 1.3),
+          child: NavigationBar(
           height: 68,
           selectedIndex: _onglet,
           onDestinationSelected: (i) {
@@ -163,9 +170,9 @@ class _CoquilleState extends State<Coquille> {
                 selectedIcon: const Icon(Icons.view_agenda_rounded),
                 label: tr(texteOngletActualites)),
             NavigationDestination(
-                icon: const Icon(Icons.bookmark_border_rounded),
-                selectedIcon: const Icon(Icons.bookmark_rounded),
-                label: tr(texteOngletFavoris)),
+                icon: const Icon(Icons.calendar_month_outlined),
+                selectedIcon: const Icon(Icons.calendar_month_rounded),
+                label: tr(texteOngletEvenements)),
             if (_avecSoumettre)
               const NavigationDestination(
                   icon: Icon(Icons.add_circle_outline_rounded),
@@ -190,7 +197,7 @@ class _CoquilleState extends State<Coquille> {
                 selectedIcon: const Icon(Icons.settings_rounded),
                 label: tr(texteOngletReglages)),
           ],
-        ),
+        )),
       ),
     ),
       // Écran de chargement le temps de précharger la pub de l’accueil (planche 84).

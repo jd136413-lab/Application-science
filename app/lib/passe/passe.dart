@@ -245,15 +245,14 @@ class CartePassee extends StatelessWidget {
 // ------------------------------------------------------------------ l'onglet
 
 class VuePasse extends StatefulWidget {
-  const VuePasse({super.key});
+  final String? fil; // null = tout
+  const VuePasse({super.key, this.fil});
 
   @override
   State<VuePasse> createState() => _VuePasseState();
 }
 
 class _VuePasseState extends State<VuePasse> {
-  String? _fil; // null = tout
-
   @override
   void initState() {
     super.initState();
@@ -272,7 +271,7 @@ class _VuePasseState extends State<VuePasse> {
       builder: (context, _) {
         final p = palette(context);
         if (evenementsPasses.liste == null) return const Center(child: CircularProgressIndicator());
-        final l = evenementsPasses.visibles(fil: _fil);
+        final l = evenementsPasses.visibles(fil: widget.fil);
         final auj = aujourdhuiParis();
         final groupes = <String, List<Evenement>>{};
         for (final e in l) {
@@ -285,7 +284,6 @@ class _VuePasseState extends State<VuePasse> {
           groupes.putIfAbsent(t, () => []).add(e);
         }
         final lignes = <Widget>[
-          ChoixFil(fil: _fil, choisir: (f) => setState(() => _fil = f)),
           if (evenementsPasses.horsLigne && l.isNotEmpty)
             Padding(
                 padding: const EdgeInsets.only(top: 10),

@@ -1,5 +1,26 @@
 # Onglet « Passé » (28/12/2026) : ce qui s'est vraiment produit, une fois l'événement terminé.
 
+@ Événements
+en Events
+es Eventos
+pt Eventos
+de Ereignisse
+it Eventi
+nl Evenementen
+pl Wydarzenia
+ru События
+uk Події
+tr Etkinlikler
+ar الأحداث
+hi घटनाएँ
+bn ঘটনা
+ur واقعات
+zh 大事
+ja イベント
+ko 이벤트
+id Peristiwa
+vi Sự kiện
+
 @ Passé
 en Past
 es Pasado
