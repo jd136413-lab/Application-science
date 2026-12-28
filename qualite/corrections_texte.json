@@ -8255,7 +8255,7 @@
    "statut": "prevu"
   },
   "raison": "Onglet « Passé » (demande de Maxime, 28/12) : la fusée n'a pas volé en novembre, premier vol repoussé à 2027 sans mois (Wikipédia, China in Space)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-28",
@@ -8270,7 +8270,7 @@
    "statut_raison": null
   },
   "raison": "Onglet « Passé » (demande de Maxime, 28/12) : le break a été présenté le 19 décembre, pas le 27 novembre (CnEVPost, Interesting Engineering)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-28",
@@ -8280,7 +8280,7 @@
    "masque": true
   },
   "raison": "Onglet « Passé » (demande de Maxime, 28/12) : doublon caché, même sommet que la carte COP31 du 9 novembre",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-28",
@@ -8290,7 +8290,7 @@
    "masque": true
   },
   "raison": "Onglet « Passé » (demande de Maxime, 28/12) : doublon caché, même sommet que la carte COP31 du 9 novembre",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-28",
@@ -8300,7 +8300,7 @@
    "masque": true
   },
   "raison": "Onglet « Passé » (demande de Maxime, 28/12) : doublon caché, même vol que la carte Starship du 13 novembre",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-28",
@@ -8310,7 +8310,7 @@
    "masque": true
   },
   "raison": "Onglet « Passé » (demande de Maxime, 28/12) : doublon caché, même vol que la carte de l'astronaute pakistanais du 25 novembre",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-28",
@@ -8320,7 +8320,7 @@
    "masque": true
   },
   "raison": "Onglet « Passé » (demande de Maxime, 28/12) : doublon caché, lancement repoussé à janvier 2027, déjà annoncé par une autre carte",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-28",
@@ -8437,7 +8437,7 @@
    ]
   },
   "raison": "Onglet « Passé » (demande de Maxime, 28/12) : résumé de ce qui s'est passé, vérifié sur le web",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-28",
@@ -8573,7 +8573,7 @@
    ]
   },
   "raison": "Onglet « Passé » (demande de Maxime, 28/12) : résumé de ce qui s'est passé, vérifié sur le web",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-28",
@@ -8677,7 +8677,7 @@
    ]
   },
   "raison": "Onglet « Passé » (demande de Maxime, 28/12) : résumé de ce qui s'est passé, vérifié sur le web",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-28",
@@ -8798,7 +8798,7 @@
    ]
   },
   "raison": "Onglet « Passé » (demande de Maxime, 28/12) : résumé de ce qui s'est passé, vérifié sur le web",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-28",
@@ -8909,7 +8909,7 @@
    ]
   },
   "raison": "Onglet « Passé » (demande de Maxime, 28/12) : résumé de ce qui s'est passé, vérifié sur le web",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-28",
@@ -9028,7 +9028,7 @@
    ]
   },
   "raison": "Onglet « Passé » (demande de Maxime, 28/12) : résumé de ce qui s'est passé, vérifié sur le web",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-28",
@@ -9149,7 +9149,7 @@
    ]
   },
   "raison": "Onglet « Passé » (demande de Maxime, 28/12) : résumé de ce qui s'est passé, vérifié sur le web",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-28",
@@ -9270,7 +9270,7 @@
    ]
   },
   "raison": "Onglet « Passé » (demande de Maxime, 28/12) : résumé de ce qui s'est passé, vérifié sur le web",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-28",
@@ -9367,7 +9367,7 @@
    ]
   },
   "raison": "Onglet « Passé » (demande de Maxime, 28/12) : résumé de ce qui s'est passé, vérifié sur le web",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-28",
@@ -9482,7 +9482,7 @@
    ]
   },
   "raison": "Onglet « Passé » (demande de Maxime, 28/12) : résumé de ce qui s'est passé, vérifié sur le web",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-28",
@@ -9606,7 +9606,7 @@
    ]
   },
   "raison": "Onglet « Passé » (demande de Maxime, 28/12) : résumé de ce qui s'est passé, vérifié sur le web",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-28",
@@ -9749,7 +9749,7 @@
    ]
   },
   "raison": "Onglet « Passé » (demande de Maxime, 28/12) : résumé de ce qui s'est passé, vérifié sur le web",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-28",
@@ -9839,7 +9839,7 @@
    ]
   },
   "raison": "Onglet « Passé » (demande de Maxime, 28/12) : résumé de ce qui s'est passé, vérifié sur le web",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-28",
@@ -9957,7 +9957,7 @@
    ]
   },
   "raison": "Onglet « Passé » (demande de Maxime, 28/12) : résumé de ce qui s'est passé, vérifié sur le web",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-28",
@@ -10081,7 +10081,7 @@
    ]
   },
   "raison": "Onglet « Passé » (demande de Maxime, 28/12) : résumé de ce qui s'est passé, vérifié sur le web",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-28",
@@ -10204,7 +10204,7 @@
    ]
   },
   "raison": "Onglet « Passé » (demande de Maxime, 28/12) : résumé de ce qui s'est passé, vérifié sur le web",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-28",
@@ -10297,7 +10297,7 @@
    ]
   },
   "raison": "Onglet « Passé » (demande de Maxime, 28/12) : résumé de ce qui s'est passé, vérifié sur le web",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-28",
@@ -10399,7 +10399,7 @@
    ]
   },
   "raison": "Onglet « Passé » (demande de Maxime, 28/12) : résumé de ce qui s'est passé, vérifié sur le web",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-28",
@@ -10529,7 +10529,7 @@
    ]
   },
   "raison": "Onglet « Passé » (demande de Maxime, 28/12) : résumé de ce qui s'est passé, vérifié sur le web",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-28",
@@ -10620,7 +10620,7 @@
    ]
   },
   "raison": "Onglet « Passé » (demande de Maxime, 28/12) : résumé de ce qui s'est passé, vérifié sur le web",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-28",
@@ -10739,7 +10739,7 @@
    ]
   },
   "raison": "Onglet « Passé » (demande de Maxime, 28/12) : résumé de ce qui s'est passé, vérifié sur le web",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-28",
@@ -10844,7 +10844,7 @@
    ]
   },
   "raison": "Onglet « Passé » (demande de Maxime, 28/12) : résumé de ce qui s'est passé, vérifié sur le web",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-28",
@@ -10975,7 +10975,7 @@
    ]
   },
   "raison": "Onglet « Passé » (demande de Maxime, 28/12) : résumé de ce qui s'est passé, vérifié sur le web",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-28",
@@ -11120,7 +11120,7 @@
    ]
   },
   "raison": "Onglet « Passé » (demande de Maxime, 28/12) : résumé de ce qui s'est passé, vérifié sur le web",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-28",
@@ -11245,7 +11245,7 @@
    ]
   },
   "raison": "Onglet « Passé » (demande de Maxime, 28/12) : résumé de ce qui s'est passé, vérifié sur le web",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-28",
@@ -11359,7 +11359,7 @@
    ]
   },
   "raison": "Onglet « Passé » (demande de Maxime, 28/12) : résumé de ce qui s'est passé, vérifié sur le web",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-28",
@@ -11441,7 +11441,7 @@
    ]
   },
   "raison": "Onglet « Passé » (demande de Maxime, 28/12) : résumé de ce qui s'est passé, vérifié sur le web",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2026-12-28",
@@ -11539,6 +11539,6 @@
    ]
   },
   "raison": "Onglet « Passé » (demande de Maxime, 28/12) : résumé de ce qui s'est passé, vérifié sur le web",
-  "fait": false
+  "fait": true
  }
 ]
