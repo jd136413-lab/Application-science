@@ -47,9 +47,9 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
   cron-job.org, Metricool (marque NovaSTEM, id 8527929 : TikTok, Instagram, Facebook, YouTube).
 
 ## Dernières nouvelles
-- 28/12 (18h04), **photos des cartes : cinquième mise en ligne** : 606 120 cartes avec image, 56 710 savants avec portrait. Toutes les photos sont
-  ouvertes, sauf 24 515 plantes et animaux dont le site GBIF répond très mal (erreurs 504) ; espèce certifiée, mais image pas vue.
-  **Décision en attente** (carte du 28/12, 18h03) : les cacher (conseillé), les laisser, ou relancer le robot chaque nuit.
+- 28/12 (22h), **photos des cartes : fini**. 24 515 photos de plantes et d'animaux que le site GBIF ne donnait pas (erreurs 504) sont cachées,
+  choix de Maxime à 21h59 ; ces cartes montrent le dessin de l'appli. Toutes les photos encore visibles ont été ouvertes par le robot. Elles
+  peuvent revenir : relancer `voir-images/gbif`, ajouter le numéro du passage dans `voir_runs.txt`, puis `voir-images/publier`.
 - 28/12 (1h), **lancement Product Hunt** préparé pour le **mercredi 6 janvier 2027 à 9 h 01** (jour choisi par Maxime) : site en anglais
   (`site/en/`, même code, bouton FR / EN, choix automatique selon la langue du navigateur), 6 images et textes en anglais
   (`store/producthunt/janvier-2027/`), vidéo refaite dans la nuit (36 s à 60 images/s, ouverture SpaceX en 3D, `video3d/projets/product-hunt/`). Accord de Maxime à 0h52 : **site anglais en ligne et date

@@ -846,3 +846,6 @@ ville, observatoire, parrain, auteur, espèce voisine), dans tous les robots. Av
 - 199 000 des 267 561 photos Wikimedia ouvertes environ ; le reste et GBIF dans le passage 51962551207. Ensuite : `voir-images/bilan`, relire,
   `voir-images/publier`.
 - Un commit `[skip ci]` ne lance pas le robot : après avoir poussé la branche, lancer `voir-images.yml` à la main (`dispatches -f ref=voir-images/…`).
+- **Fin (28/12/2026)** : 581 604 cartes avec image, 56 710 savants avec portrait. Une photo jamais ouverte par le robot n'est plus montrée (choix de
+  Maxime) : 24 515 plantes et animaux de GBIF, serveur en erreur 504. Pour les faire revenir : pousser sur `voir-images/gbif`, ajouter le numéro du
+  passage dans `voir_runs.txt`, puis `voir-images/publier` (le robot repart toujours des cartes d'origine, rien n'est perdu).
