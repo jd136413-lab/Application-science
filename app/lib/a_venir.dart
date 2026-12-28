@@ -1213,8 +1213,8 @@ class _VueAVenirState extends State<VueAVenir> {
                   for (final e in l) ...[
                     Padding(padding: const EdgeInsets.only(bottom: 9), child: LigneEvenement(e)),
                     // Une annonce toutes les 8 cartes, de la taille exacte de l'événement qui précède.
-                    if (pubsAffichees && (++compteur) % pubToutesLes == 0) PubEvenement(carte: LigneEvenement(e)),
-                    if (pubsAffichees && compteur % pubToutesLes == pubToutesLes - 3 && compteur + 3 <= prochains.length) const ApprochePubEvenement(),
+                    if (pubApresEvenement(++compteur)) PubEvenement(carte: LigneEvenement(e)),
+                    if (approchePubEvenement(compteur, prochains.length)) const ApprochePubEvenement(),
                   ],
                 ],
             ],

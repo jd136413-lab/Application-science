@@ -3,7 +3,8 @@
 // Emplacements (scénario D, planche 80, choix de Maxime du 03/11/2026) :
 //   - un bloc sur l'accueil, après « Nouveau pour vous » (BlocPub(accueil: true)) ;
 //   - une annonce toutes les 8 avancées dans les listes, jamais en 1re position (BlocPub()) ;
-//   - un petit bandeau en bas d'une avancée ouverte (BandeauPub()) ;
+//   - une annonce toutes les 8 cartes dans « À venir » et, depuis le 29/12/2026, dans « Passé » (PubEvenement()) ;
+//   - un petit bandeau en bas d'une avancée ou d'un événement ouvert (BandeauPub()) ;
 //   - partie « Jouer » (21/12/2026, demande de Maxime, même style) : un bandeau fixe en bas de l'onglet Jouer
 //     et de chaque écran de cartes et de jeu (BandeauPub(jeux: true)) ;
 //     22/12 : le même bandeau en bas de « Toutes les cartes » et des catégories, une petite annonce au bas du tableau
@@ -586,7 +587,7 @@ class PubListe extends StatelessWidget {
       format: FormatPub.liste, gabarit: carte, marge: const EdgeInsets.only(bottom: 10), arrondi: arrondiCarte);
 }
 
-/// Annonce dans « À venir » : même taille que [carte] (un événement).
+/// Annonce dans « À venir » et « Passé » : même taille que [carte] (un événement).
 class PubEvenement extends StatelessWidget {
   final Widget carte;
   const PubEvenement({super.key, required this.carte});

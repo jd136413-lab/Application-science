@@ -496,17 +496,12 @@ class _EnTete extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final p = palette(context);
     // 29/12 (Maxime : « il ne faut pas surcharger ») : deux icônes après la flamme. « Personnaliser l'accueil » est
     // maintenant en bas du fil et dans les Réglages.
     return Column(children: [
       EnTeteNova(miseAJour: miseAJour, actions: [
         const BoutonFavoris(),
-        IconButton(
-          tooltip: tr('Rechercher'),
-          icon: Icon(Icons.search_rounded, color: p.texte),
-          onPressed: () => _pousser(context, const EcranRechercheMag()),
-        ),
+        const BoutonRecherche(),
       ]),
       OngletsHaut(
         onglets: const [('science', texteSciences, Icons.science_rounded), ('tech', texteTechnologies, Icons.memory_rounded)],

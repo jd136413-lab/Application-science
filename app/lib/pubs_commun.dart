@@ -29,6 +29,12 @@ bool get pubsAffichees => !kIsWeb && pubsConfigurees && pubsPretes.value && etat
 /// Une annonce toutes les [pubToutesLes] avancées dans les listes, jamais en 1re position.
 const int pubToutesLes = 8;
 
+/// Événements, à venir ou passés (29/12/2026) : une annonce après la carte n° [rang] (la 1re porte le n° 1) ?
+bool pubApresEvenement(int rang) => pubsAffichees && rang % pubToutesLes == 0;
+
+/// Une annonce prévue 3 cartes plus bas, dans une liste de [total] événements : on la demande maintenant.
+bool approchePubEvenement(int rang, int total) => pubsAffichees && rang % pubToutesLes == pubToutesLes - 3 && rang + 3 <= total;
+
 /// Nombre d'éléments d'une liste de [n] avancées, annonces comprises.
 int nbAvecPubs(int n) => pubsAffichees ? n + n ~/ pubToutesLes : n;
 
