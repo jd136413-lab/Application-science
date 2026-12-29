@@ -286,6 +286,9 @@ def corriger_textes() -> int:
 # l'app continue d'afficher l'ancien jour et l'ancienne heure.
 CHAMPS_REPARABLES = {"upcoming_events": ("event_date", "event_end", "event_utc", "event_time", "previous_date", "precision", "statut",
                                          "statut_raison",
+                                         # 29/12 : carte rattachée au mauvais vol (Long March 10A liée à un vol Long March 2D, donc
+                                         # remise « Lancé » à chaque passage) : il faut pouvoir changer son adresse source.
+                                         "source_url", "source_name",
                                          "pratique", "autres_sources", "lieu"),
                      "advances": ("type_etude",)}
 
