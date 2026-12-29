@@ -48,7 +48,8 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
 
 ## Dernières nouvelles
 - 29/12 (0h40), demande de Maxime : **mêmes pubs dans « Passé » que dans « À venir »** (une toutes les 8 cartes ; le bandeau en bas de la page d'un événement
-  existait déjà) et **recherche dans Événements** (loupe en haut : à venir et passés, par mot ou par domaine). Codé, **attend « compile »** (après la 1.0.102).
+  existait déjà) et **recherche dans Événements** (loupe en haut : à venir et passés, par mot ou par domaine). **Compilé (« compile » à 0h45) : version 1.0.103 en test interne**, verte à 1h05.
+  Plus rien n'attend « compile » ; mise en production à faire par Maxime.
 - 29/12 (0h08), « compile » de Maxime : **version 1.0.102 en test interne** (verte à 0h29) avec l'onglet « Passé », la nouvelle disposition et les événements en
   favoris. La mise en production reste à faire par Maxime. Le site ne change pas : ses pages (`site/`) sont à part, sans « Passé ».
 - 29/12 (0h03), demande de Maxime : **événements en favoris**. Codé : marque-page en haut de la page de chaque événement (à venir ou passé), ou appui long sur
