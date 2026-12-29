@@ -11550,6 +11550,6 @@
    "statut_raison": null
   },
   "raison": "Marquée « Lancé » à tort au passage du 29/12 matin : l'adresse source de la carte pointe vers un autre vol (Long March 2D, CAS Pathfinder-1, parti le 11/11). La Long March 10A n'a pas encore volé.",
-  "fait": false
+  "fait": true
  }
 ]
