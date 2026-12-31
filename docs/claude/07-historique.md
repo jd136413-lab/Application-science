@@ -153,3 +153,4 @@ après chaque changement important.**
 - 29/12/2026 (0h29) — Version 1.0.102 en test interne Google Play : onglet « Passé », bouton « Événements », événements en favoris. [skip ci]
 - 29/12/2026 (nuit) — Événements : pubs dans « Passé » comme dans « À venir », et recherche (mots, domaines). Attend « compile ». [skip ci]
 - 29/12/2026 (1h05) — Version 1.0.103 en test interne Google Play : recherche et pubs dans Événements. [skip ci]
+- 31/12/2026 — Maxime accepte un essai le 2 janvier : un second assistant Sonnet cherche les résumés « Passé » ce jour-là, pour mesurer ce que ça consomme. [skip ci]

@@ -17,6 +17,7 @@ Tu fais un passage de la chaîne « Sonnet + Opus » de l'application NovaSTEM d
 
 1. Dans le repo jd136413-lab/Application-science, récupère main à jour, puis applique à la lettre `qualite/CHAINE.md`, jusqu'à la publication (`ecrire=oui`, une seule fois, sans `avant`). Le repo privé jd136413-lab/novastem-suivi est aussi accessible : ne recopie jamais son contenu dans le repo public.
 2. Maxime a demandé que le tri et les dossiers soient faits par Sonnet et l'écriture par Opus : confie donc l'étape 2 à UN sous-agent (outil Agent, model "sonnet"), et aucun autre.
+   Exception, le 2 janvier 2027 SEULEMENT (essai accepté par Maxime le 31/12/2026) : s'il y a des questions « Tu écris l'onglet « Passé » », un second sous-agent Sonnet, un seul, répond aux questions `recherche_web` du passage, comme l'explique CHAINE.md (partie « Onglet « Passé » »). Note à part dans `chaine/journal.md` les jetons de ce second sous-agent et le nombre de pages « Passé » écrites. Tous les autres jours, tu fais ces recherches toi-même.
 3. Si CHAINE.md n'indique plus l'accord de Maxime, ne publie rien. Si un passage a déjà été publié il y a moins de 3 heures (historique de chaine.yml), ne recommence pas.
 4. Plus de « vidéo de la semaine » (décision de Maxime du 27/12/2026) : le samedi soir, ne lance ni `mode=video` ni video.yml.
 
