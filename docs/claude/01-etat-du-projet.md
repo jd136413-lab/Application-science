@@ -46,6 +46,11 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
 
 ## Dernières nouvelles
 
+- 31/12 (13h) : **le Short YouTube des cartes n'est pas sorti le 29/12** (Instagram et Facebook, oui). Buffer refuse désormais la publication
+  automatique des Shorts sur son plan gratuit (seulement une notification pour publier à la main). Reprogrammé le 01/01 à 22 h dans Metricool.
+  Vénus (31/12) et tous les Shorts suivants encore dans Buffer échoueront aussi. Le verre d'eau du 14/01 (Instagram, Facebook) est passé dans Buffer
+  pour libérer des places : Metricool est à 19 sur 20 en janvier, la dernière place est gardée pour le périhélie YouTube du 02/01.
+  **Décision en attente de Maxime** : échanger (TikTok dans Buffer, YouTube dans Metricool, conseillé), publier à la main, ou quelques Shorts seulement.
 - 28/12 (11h04), demande de Maxime : **la vidéo des cartes à collectionner devient la prochaine vidéo sur tous les réseaux**, les
   autres sont décalées. Programmée le 29/12 : Instagram (français) 10 h, Facebook (anglais) 15 h, YouTube (anglais) 22 h dans
   Buffer ; TikTok (français) le 01/01 à 18 h dans Metricool (les 20 publications de décembre sont utilisées). Tout le reste glisse
