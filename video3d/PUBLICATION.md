@@ -21,6 +21,9 @@ chaque nouvelle vidéo, sans que Maxime ait à le rappeler. Ce qui ne change pas
 - **Buffer gratuit** (connecteur Claude, « My organization ») : 10 publications en attente par réseau, 1 Short YouTube par
   jour, pas de limite par mois affichée, pas de premier commentaire Instagram. Au-delà de 10 en attente, garder la suite
   prête et recharger quand une place se libère.
+- **YouTube, depuis le 29/12/2026** : Buffer gratuit refuse de publier les Shorts tout seul (« Automatic publishing to YouTube is not
+  available on the Free plan right now »). Ne plus créer ni activer de YouTube dans Buffer. La solution gratuite est en attente du
+  choix de Maxime (question posée le 31/12). Garder actives les copies YouTube de Metricool (ADN 02/02, bouchon 23/03).
 - **Mode d'emploi Buffer** : `upload_asset` avec l'adresse publique de la vidéo (raw.githubusercontent.com, branche
   `rendus-video`), puis `create_post` (Reel, Reel, Short ; `customScheduled` à l'heure du tableau ; case IA cochée sur
   Instagram ; YouTube catégorie 28). Tant que Maxime n'a pas validé : `saveToDraft`.
@@ -71,11 +74,12 @@ chaque nouvelle vidéo, sans que Maxime ait à le rappeler. Ce qui ne change pas
 **Fabriquées mais jamais programmées** (rendus finaux FR et EN sur la branche `rendus-video`) :
 « Le rayon de soleil a 170 000 ans » (`lumiere`) et « Une cuillère qui pèse l'Everest » (`neutrons`).
 
-## Calendrier programmé (vérifié le 28/12/2026)
+## Calendrier programmé (vérifié le 28/12/2026, complété le 31/12)
 
 Demande de Maxime du 23/12 : 3 vidéos par semaine sur chaque réseau. Demande du 28/12 : la vidéo des cartes à collectionner
 (pochettes) passe en premier et les autres sont décalées d'un créneau (sauf 02/01 et 21/01, liées à un événement).
-Ce calendrier remplace tous les précédents.
+Ce calendrier remplace tous les précédents. **Pour YouTube, les dates du tableau ne sont plus sûres** à partir du 29/12 (voir plus
+haut) : le Short des pochettes a échoué le 29/12 et a été reprogrammé dans Metricool le 01/01 à 22 h.
 
 | Date | Vidéo | Instagram, Facebook, YouTube | TikTok |
 |---|---|---|---|
@@ -88,7 +92,7 @@ Ce calendrier remplace tous les précédents.
 | jeu. 07/01 | Feuille pliée 42 fois | Buffer | même jour |
 | sam. 09/01 | Cléopâtre | Buffer | même jour |
 | mar. 12/01 | Billes | Buffer | même jour |
-| jeu. 14/01 | Verre d'eau | Metricool | même jour |
+| jeu. 14/01 | Verre d'eau | Buffer (Instagram et Facebook, depuis le 31/12) | même jour |
 | sam. 16/01 | Paquet de cartes | Buffer | même jour |
 | mar. 19/01 | Anniversaires | Buffer | même jour |
 | jeu. 21/01 | Super Lune (date fixe) | Buffer | même jour |
@@ -109,9 +113,9 @@ Ce calendrier remplace tous les précédents.
   Buffer est plein. Il suffit de les passer en « programmé » quand une place se libère.
 - **Trou, 14 secondes, lac Nyos** (« programme », Maxime, 24/12 à 17h59) : mêmes règles que les 4 premières (TikTok programmé dans
   Metricool, le reste en brouillon daté dans Buffer).
-- **Places à libérer** (janvier Metricool = 20/20) : le 01/01, créer ADN et bouchon ; le 08/01, activer Lituya, crevette et Oklo ;
-  le 20/01, activer Bugorski, trou, 14 secondes et lac Nyos.
-- TikTok ne peut pas reprendre avant le 1er janvier : Metricool est à 20/20 en décembre. Janvier est aussi plein.
+- **Places à libérer dans Buffer, Instagram et Facebook seulement** (plan du 31/12) : le 01/01, créer ADN (23/01) ; le 08/01, créer
+  bouchon (26/01), activer Lituya et crevette ; le 20/01, activer Oklo, Bugorski, trou, 14 secondes et lac Nyos.
+- Metricool en janvier : 19 sur 20 annoncé le 31/12, la dernière place est gardée pour le périhélie YouTube du 02/01. Ne rien y ajouter.
 - Buffer est plein (10 en attente par réseau).
 - Les 33 brouillons Metricool (Instagram, Facebook, YouTube) sont les doubles de Buffer : **ne pas les réactiver**.
 - **Fin du stock** : 11/02 pour TikTok et Instagram, 16/02 pour Facebook et YouTube. Ensuite, 3 nouvelles vidéos validées
