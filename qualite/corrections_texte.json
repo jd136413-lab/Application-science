@@ -11564,5 +11564,43 @@
   },
   "raison": "La carte pointait vers un autre vol (Long March 2D, CAS Pathfinder-1) : chaque passage la remettait « Lancé ».",
   "fait": true
+ },
+ {
+  "date": "2026-12-31",
+  "table": "upcoming_events",
+  "id": "e390d989-5792-4d91-ad5e-9e9930f597dc",
+  "champs": {
+   "event_date": "2026-12-30",
+   "precision": "jour"
+  },
+  "raison": "Loi signée le 30 décembre 2026 (CnEVPost d'après Reuters et Bloomberg, Paul Tan) : l'événement a eu lieu",
+  "fait": false
+ },
+ {
+  "date": "2026-12-31",
+  "table": "upcoming_events",
+  "id": "e390d989-5792-4d91-ad5e-9e9930f597dc",
+  "avant": "Le président Donald Trump doit maintenant signer le texte ou y opposer son veto.",
+  "apres": "Le président Donald Trump a signé le texte le 30 décembre 2026.",
+  "raison": "Loi signée le 30 décembre 2026 (CnEVPost d'après Reuters et Bloomberg, Paul Tan) : l'événement a eu lieu",
+  "fait": false
+ },
+ {
+  "date": "2026-12-31",
+  "table": "upcoming_events",
+  "id": "e390d989-5792-4d91-ad5e-9e9930f597dc",
+  "avant": "Aucune date de signature n'est annoncée. Le président a dix jours, sans compter les dimanches, à partir du moment où il reçoit le texte.",
+  "apres": "L'interdiction vaut au moins quinze ans, et le ministère américain du Commerce peut la prolonger.",
+  "raison": "Loi signée le 30 décembre 2026 (CnEVPost d'après Reuters et Bloomberg, Paul Tan) : l'événement a eu lieu",
+  "fait": false
+ },
+ {
+  "date": "2026-12-31",
+  "table": "upcoming_events",
+  "id": "e390d989-5792-4d91-ad5e-9e9930f597dc",
+  "avant": "Voitures : les États-Unis veulent bannir les véhicules chinois connectés",
+  "apres": "Voitures : les États-Unis interdisent les voitures chinoises",
+  "raison": "Loi signée le 30 décembre 2026 (CnEVPost d'après Reuters et Bloomberg, Paul Tan) : l'événement a eu lieu",
+  "fait": false
  }
 ]
