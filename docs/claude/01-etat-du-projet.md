@@ -51,7 +51,8 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
   cartes ★★★ (55 sur 86) passaient tous les plafonds. Désormais une carte doit donner envie à un non-passionné de noter la date ; 10 fusées au plus ; seuls les très
   grands événements passent quand l'onglet est plein (remplace sa règle du 04/11 « les ★★★ passent toujours »). **15 grands événements ajoutés** du 2 au 5 janvier (pleine Lune, comptages d'oiseaux,
   batteries à changer soi-même, vaccin contre le cancer, taxis volants, astéroïde, COP32…), dates vérifiées sur 2 sites. Détail : `qualite/CHAINE.md`.
-  **Décision en attente** : retirer ou non les cartes de petites fusées peu connues déjà dans l'onglet.
+  **Choix de Maxime (18h23)** : les 14 cartes de petites fusées et satellites peu connus sont retirées (`retirer` dans `qualite/corrections_texte.json`). Pour en
+  ramener une : `{"table": "upcoming_events", "remettre": "<id>"}` dans le même fichier (sauvegarde du 01/01/2027).
 - 01/01/2027 (17h41), choix de Maxime : **actualités plus grand public, adoptées tout de suite** (il les trouvait « trop niche, trop précises, pas assez importantes »).
   Une vraie avancée doit aussi passer par une « porte » (me concerne, m'émerveille, change le monde, tout le monde en parle) ; 4 fiches par jour au plus, dont une
   spécialisée ; titres qui commencent par la surprise ou la conséquence. Chaque fiche garde sa note `public` dans le repo privé (`public.json`) pour la comparer un jour aux lectures.

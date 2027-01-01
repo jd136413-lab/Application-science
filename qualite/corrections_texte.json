@@ -11602,5 +11602,103 @@
   "apres": "Voitures : les États-Unis interdisent les voitures chinoises",
   "raison": "Loi signée le 30 décembre 2026 (CnEVPost d'après Reuters et Bloomberg, Paul Tan) : l'événement a eu lieu",
   "fait": true
+ },
+ {
+  "date": "2027-01-01",
+  "table": "upcoming_events",
+  "retirer": "c8ef89ef-0caa-43a3-a96d-29974fffb368",
+  "raison": "Espace : le Japon lance un satellite d'observation : fusée ou satellite peu connu, retiré par choix de Maxime (01/01/2027, À venir pour le plus grand nombre)",
+  "fait": false
+ },
+ {
+  "date": "2027-01-01",
+  "table": "upcoming_events",
+  "retirer": "478777e9-ee86-4d47-91db-04f5c656f11e",
+  "raison": "Espace : une jeune entreprise japonaise teste son petit lanceur : fusée ou satellite peu connu, retiré par choix de Maxime (01/01/2027, À venir pour le plus grand nombre)",
+  "fait": false
+ },
+ {
+  "date": "2027-01-01",
+  "table": "upcoming_events",
+  "retirer": "f902a6bf-26b5-4695-8472-2c71539243d1",
+  "raison": "Fusées : le Japon teste sa nouvelle fusée Epsilon S : fusée ou satellite peu connu, retiré par choix de Maxime (01/01/2027, À venir pour le plus grand nombre)",
+  "fait": false
+ },
+ {
+  "date": "2027-01-01",
+  "table": "upcoming_events",
+  "retirer": "840f7ebe-a9ad-4ee0-8311-f73a8cea9da3",
+  "raison": "Australie : une fusée privée tente son deuxième vol orbital : fusée ou satellite peu connu, retiré par choix de Maxime (01/01/2027, À venir pour le plus grand nombre)",
+  "fait": false
+ },
+ {
+  "date": "2027-01-01",
+  "table": "upcoming_events",
+  "retirer": "6ad675db-9f80-4fa3-870b-e3f441aee62c",
+  "raison": "Fusées : Astra lance la Rocket 4, un nouveau petit lanceur : fusée ou satellite peu connu, retiré par choix de Maxime (01/01/2027, À venir pour le plus grand nombre)",
+  "fait": false
+ },
+ {
+  "date": "2027-01-01",
+  "table": "upcoming_events",
+  "retirer": "9833e87e-d019-4bf8-9648-39bdadc21a6b",
+  "raison": "Fusées : la fusée Nova de Stoke Space fait son premier vol : fusée ou satellite peu connu, retiré par choix de Maxime (01/01/2027, À venir pour le plus grand nombre)",
+  "fait": false
+ },
+ {
+  "date": "2027-01-01",
+  "table": "upcoming_events",
+  "retirer": "7b98c229-080d-41ca-ad3c-54126cf411e5",
+  "raison": "Fusées : Ariane 62 lance deux satellites du GPS européen : fusée ou satellite peu connu, retiré par choix de Maxime (01/01/2027, À venir pour le plus grand nombre)",
+  "fait": false
+ },
+ {
+  "date": "2027-01-01",
+  "table": "upcoming_events",
+  "retirer": "1636bb44-fd66-4ecf-86d6-0b2232de577c",
+  "raison": "Sciences : la NASA lance un satellite pour mesurer l'énergie du Soleil : fusée ou satellite peu connu, retiré par choix de Maxime (01/01/2027, À venir pour le plus grand nombre)",
+  "fait": false
+ },
+ {
+  "date": "2027-01-01",
+  "table": "upcoming_events",
+  "retirer": "cb04dc40-eb23-4742-a4ca-b474c6b3c2f2",
+  "raison": "Fusées : une jeune entreprise chinoise teste la Nebula-1 : fusée ou satellite peu connu, retiré par choix de Maxime (01/01/2027, À venir pour le plus grand nombre)",
+  "fait": false
+ },
+ {
+  "date": "2027-01-01",
+  "table": "upcoming_events",
+  "retirer": "da0d58bd-5f30-4463-abc1-83f6b837f612",
+  "raison": "Fusées : premier vol de la RFA One, fusée allemande : fusée ou satellite peu connu, retiré par choix de Maxime (01/01/2027, À venir pour le plus grand nombre)",
+  "fait": false
+ },
+ {
+  "date": "2027-01-01",
+  "table": "upcoming_events",
+  "retirer": "fda4076e-64e1-47c7-b839-3fb8cd6cbb47",
+  "raison": "Fusées : la Terran R de Relativity Space fait son premier vol : fusée ou satellite peu connu, retiré par choix de Maxime (01/01/2027, À venir pour le plus grand nombre)",
+  "fait": false
+ },
+ {
+  "date": "2027-01-01",
+  "table": "upcoming_events",
+  "retirer": "930301e3-3346-47fc-9f29-77a7b1c20aee",
+  "raison": "Fusées : la Chine teste à nouveau sa fusée Long March 12A : fusée ou satellite peu connu, retiré par choix de Maxime (01/01/2027, À venir pour le plus grand nombre)",
+  "fait": false
+ },
+ {
+  "date": "2027-01-01",
+  "table": "upcoming_events",
+  "retirer": "df15a658-294d-4f5d-93f0-5d46922502c2",
+  "raison": "Fusées : une jeune entreprise teste son premier petit lanceur : fusée ou satellite peu connu, retiré par choix de Maxime (01/01/2027, À venir pour le plus grand nombre)",
+  "fait": false
+ },
+ {
+  "date": "2027-01-01",
+  "table": "upcoming_events",
+  "retirer": "d003ac5d-f91f-4553-a5f1-9b0a58b995a5",
+  "raison": "Fusées : le démonstrateur réutilisable Callisto repoussé à 2028 : fusée ou satellite peu connu, retiré par choix de Maxime (01/01/2027, À venir pour le plus grand nombre)",
+  "fait": false
  }
 ]
