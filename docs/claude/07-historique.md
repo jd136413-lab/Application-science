@@ -115,3 +115,4 @@ après chaque changement important.**
 - 01/01/2027 (17h) — Cause du blocage des Shorts trouvée (Buffer gratuit, coupé le 29/12). Robot YouTube écrit, pas encore branché : attend le choix de Maxime. [skip ci]
 - 01/01/2027 (17h15) — Maxime choisit le robot YouTube. Calendrier de 17 Shorts prêt, périhélie du 02/01 activé dans Metricool. On attend ses 3 clés Google. [skip ci]
 - 01/01/2027 (17h20) — Robot YouTube branché par Maxime (3 secrets GitHub `YOUTUBE_…`) : 17 Shorts programmés du 05/01 au 11/02. [skip ci]
+- 01/01/2027 (17h25) — Maxime confie à Claude la publication sur les 4 réseaux (Metricool, Buffer, robot YouTube) ; contrôle des sorties mercredi et dimanche. [skip ci]

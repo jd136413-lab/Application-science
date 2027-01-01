@@ -52,6 +52,12 @@ Tu surveilles chaque semaine les comptes de réseaux sociaux de NovaSTEM (appli 
 5. Si Metricool ne répond pas ou ne renvoie aucune donnée pour un réseau, dis-le en une phrase et ne devine pas les chiffres.
 ```
 
+## 2 bis. Contrôle des vidéos sorties (créée le 01/01/2027)
+
+Mercredi et dimanche à 19 h 11 (Europe/Paris), dans le fil de la vidéo des pochettes. Vérifie que chaque vidéo est bien sortie (Buffer pour Instagram et
+Facebook, Metricool pour TikTok, robot en mode « verifier » pour YouTube), répare les échecs sans créer de doublon, et vérifie que les 2 semaines à venir
+sont programmées sur les 4 réseaux. N'écrit à Maxime qu'en cas d'échec, de décision à prendre ou s'il reste moins de 2 semaines de vidéos validées.
+
 ## 3. Rappels ponctuels (à recréer comme rappels)
 
 - **18/12/2026** — Jeton cron-job.org : proposer à Maxime de mettre une date d'expiration au jeton GitHub utilisé par

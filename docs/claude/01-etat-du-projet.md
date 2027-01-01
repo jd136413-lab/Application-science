@@ -46,6 +46,8 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
 
 ## Dernières nouvelles
 
+- 01/01/2027 (17h21), règle de Maxime : **Claude publie lui-même chaque vidéo validée sur tous les réseaux** : TikTok avec Metricool, Instagram et Facebook
+  avec Buffer, YouTube avec le robot. Contrôle des sorties par tâche programmée, mercredi et dimanche à 19 h 11 (fil de la vidéo des pochettes).
 - 01/01/2027 (17h), recherche demandée par Maxime sur les Shorts : Buffer a **coupé la publication automatique YouTube des comptes gratuits le
   29/12** (plafond de Google partagé par tous ses clients, aucune date de retour). Les deux messages d'erreur ont cette même cause. Vénus (31/12) a échoué aussi.
   Solution conseillée : **robot à nous** (`video3d/publier_youtube.py`, `.github/workflows/youtube.yml`, `video3d/calendrier-youtube.json`), possible
