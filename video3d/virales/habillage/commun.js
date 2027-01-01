@@ -79,3 +79,8 @@ export function compteur(s,u,a,{y=470,k='#fff',T=150,ech=1}={}){if(a<=.003)retur
 // chrono rond : v de 1 à 0
 export function chrono(v,s,a,{x=540,y=430,R=112,k=OR,pause=0}={}){if(a<=.003)return;X.save();X.translate(x,y);X.scale(.6+.4*a,.6+.4*a);X.globalAlpha=li(a,0,.5)*(pause?.55:1);X.shadowColor='rgba(0,0,0,.55)';X.shadowBlur=24;X.fillStyle='rgba(6,14,32,.72)';X.beginPath();X.arc(0,0,R,0,7);X.fill();X.shadowBlur=0;X.lineWidth=16;X.lineCap='round';X.strokeStyle='rgba(255,255,255,.22)';X.beginPath();X.arc(0,0,R-10,0,7);X.stroke();X.strokeStyle=k;X.beginPath();X.arc(0,0,R-10,-Math.PI/2,-Math.PI/2+6.2832*Math.max(.001,v));X.stroke();X.restore();txt(s,x,y+34,96,{brut:1,b:0,a:li(a,0,.5)*(pause?.6:1),ech:.6+.4*a});}
 export const petit=(s,a,y=1640)=>pastille(s,540,y,34,{a:.9*a,f:'rgba(6,14,32,.66)',k:'#fff',g:700});
+
+// série 2 : étiquette posée sur un repère de l'image, gardée dans la zone lisible
+export function etiq(s,p,t,{dx=0,dy=0,T=54,f='#fff',k='#07122B'}={}){if(!p||t<=.003)return;const l=larg(tr(s),T)/2+T*.55+30;pastille(s,Math.max(l,Math.min(1080-l,p[0]+dx)),Math.max(380,Math.min(1310,p[1]+dy)),T,{ech:t,f,k});}
+// film décrit par un tableau : scène → (d, repère) => dessin
+export function film(T,cles,{teinte='saturate(1.18) contrast(1.07) brightness(1.04)',ec=.16,logo0=.9}={}){const K=new Set(cles);return async(t,F)=>{const [s,d]=await fond(F,{ec,teinte});if(T[s]&&d>=0)T[s](d,n=>ancre(s,n,d));logo(li(t,logo0,logo0+.4));appli(t);sous(t,{cles:K});};}
