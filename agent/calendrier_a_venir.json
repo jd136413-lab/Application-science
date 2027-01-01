@@ -1,5 +1,5 @@
 {
-  "_lisez_moi": "Événements connus longtemps à l'avance pour l'onglet « À venir ». L'agent les ajoute s'ils ne sont pas encore dans la base, et met à jour ceux qui y sont quand ce fichier change (date, heure, infos pratiques). Dates vérifiées le 02/11/2026 sur les sources indiquées. Champs : event_utc = heure exacte en heure universelle (affichée à l'heure du téléphone) ; event_end = dernier jour ; precision = jour, mois ou avant (« d'ici fin … ») ; pratique = lignes « En pratique » (k = icône parmi lieu, heure, direction, voir, lune, direct, duree, repere, appareil, qui, prix, info) ; visible_regions / visible_partiel (ciel) = régions (europe, afrique_nord…) ou codes pays (FR, ES…). Garder une adresse source_url différente pour chaque événement.",
+  "_lisez_moi": "Événements connus longtemps à l'avance pour l'onglet « À venir ». L'agent les ajoute s'ils ne sont pas encore dans la base, et met à jour ceux qui y sont quand ce fichier change (date, heure, infos pratiques). Dates vérifiées le 02/11/2026 sur les sources indiquées. Champs : event_utc = heure exacte en heure universelle (affichée à l'heure du téléphone) ; event_end = dernier jour ; precision = jour, mois ou avant (« d'ici fin … ») ; pratique = lignes « En pratique » (k = icône parmi lieu, heure, direction, voir, lune, direct, duree, repere, appareil, qui, prix, info) ; visible_regions / visible_partiel (ciel) = régions (europe, afrique_nord…) ou codes pays (FR, ES…). Garder une adresse source_url différente pour chaque événement. Depuis le 01/01/2027 : les clés qui commencent par « _ » ne vont pas dans la base. « _des » (AAAA-MM-JJ) = ne pas ajouter la carte avant ce jour (ajouts étalés) ; « _verif » = autres sites qui confirment la date ; « _date_du » = jour où la date de ce fichier a été vérifiée : à mettre quand on corrige une date ici, sinon celle que la chaîne a prouvée depuis est gardée.",
   "evenements": [
     {
       "title": "Climat : le grand sommet mondial de l'ONU s'ouvre en Turquie",
@@ -733,6 +733,424 @@
           "k": "direction",
           "t": "Où regarder",
           "v": "Haut dans le ciel, vers la constellation des Gémeaux"
+        }
+      ]
+    },
+    {
+      "_des": "2027-01-02",
+      "_verif": [
+        "https://starwalk.space/en/news/full-moon-january"
+      ],
+      "title": "Ciel : la plus grosse pleine Lune de l'année se lève",
+      "prevu": "La pleine Lune tombe quelques heures après le passage de la Lune au plus près de la Terre, à environ 357 600 km.",
+      "pourquoi": "Elle paraît un peu plus grande et environ 15 % plus brillante qu'une pleine Lune ordinaire.",
+      "type": "ciel",
+      "family": "space",
+      "feed": "science",
+      "event_date": "2027-01-22",
+      "precision": "jour",
+      "importance": 2,
+      "source_url": "https://earthsky.org/tonight/january-full-moon-is-the-wolf-moon/",
+      "source_name": "EarthSky",
+      "visible_regions": [
+        "europe",
+        "afrique_nord",
+        "afrique_ouest",
+        "afrique_centre_est",
+        "moyen_orient",
+        "asie_centrale_sud",
+        "asie_est",
+        "asie_sud_est",
+        "amerique_nord",
+        "amerique_centrale",
+        "afrique_australe",
+        "oceanie",
+        "amerique_sud"
+      ],
+      "visible_texte": "Partout dans le monde",
+      "pratique": [
+        {
+          "k": "heure",
+          "t": "Quand regarder",
+          "v": "Au lever de la Lune, autour du coucher du Soleil, heure de chez vous"
+        },
+        {
+          "k": "direction",
+          "t": "Où regarder",
+          "v": "À l'est, près de l'horizon : c'est là qu'elle paraît la plus grosse"
+        },
+        {
+          "k": "voir",
+          "t": "Comment",
+          "v": "À l'œil nu, sans aucun matériel"
+        }
+      ]
+    },
+    {
+      "_des": "2027-01-02",
+      "_verif": [
+        "https://thebulletin.org/2026/12/press-release-doomsday-clock-announcement-on-january-26/",
+        "https://news.uchicago.edu/story/doomsday-clock-ticks-down-85-seconds-midnight-2026-closest-ever-apocalypse"
+      ],
+      "title": "Monde : les scientifiques règlent l'Horloge de l'apocalypse",
+      "prevu": "Un groupe de scientifiques annonce la nouvelle position de cette horloge imaginaire, réglée depuis janvier 2026 à 85 secondes avant minuit.",
+      "pourquoi": "Ce symbole créé en 1947 résume les grands risques du moment : armes nucléaires, climat, technologies mal maîtrisées.",
+      "type": "presentation",
+      "family": "other",
+      "feed": "science",
+      "event_date": "2027-01-26",
+      "precision": "jour",
+      "importance": 2,
+      "source_url": "https://thebulletin.org/2026/12/press-release-doomsday-clock-announcement-on-january-26/",
+      "source_name": "Bulletin of the Atomic Scientists",
+      "event_utc": "2027-01-26T15:00:00+00:00",
+      "event_time": "16:00",
+      "lieu": "Washington (États-Unis)",
+      "lien_direct": "https://thebulletin.org/",
+      "lien_direct_nom": "Site du Bulletin of the Atomic Scientists",
+      "pratique": [
+        {
+          "k": "info",
+          "t": "À savoir",
+          "v": "C'est un symbole, pas une prévision : l'horloge a déjà reculé plusieurs fois"
+        }
+      ]
+    },
+    {
+      "_des": "2027-01-02",
+      "_verif": [
+        "https://www.bretagne-vivante.org/2026/12/comptage-des-oiseaux-des-jardins-2026-les-bretons-au-rendez-vous/"
+      ],
+      "title": "Nature : la France compte les oiseaux de ses jardins",
+      "prevu": "Pendant un week-end, chacun peut observer les oiseaux une heure depuis un jardin, un balcon ou un parc, et envoyer son résultat.",
+      "pourquoi": "Ces comptages montrent aux chercheurs quelles espèces se portent bien et lesquelles disparaissent.",
+      "type": "evenement",
+      "family": "environment",
+      "feed": "science",
+      "event_date": "2027-01-30",
+      "precision": "jour",
+      "importance": 2,
+      "source_url": "https://www.lpo.fr/s-engager-a-nos-cotes/sciences-participatives/observatoire-oiseaux-des-jardins/30-et-31-janvier-2027-comptage-national-des-oiseaux-des-jardins",
+      "source_name": "LPO",
+      "event_end": "2027-01-31",
+      "lieu": "Partout en France",
+      "lien_direct": "https://www.oiseauxdesjardins.fr/",
+      "lien_direct_nom": "Oiseaux des jardins (pour participer)",
+      "pratique": [
+        {
+          "k": "qui",
+          "t": "Qui",
+          "v": "Tout le monde, même sans rien y connaître ; c'est gratuit"
+        },
+        {
+          "k": "duree",
+          "t": "Combien de temps",
+          "v": "Une heure, le samedi ou le dimanche"
+        },
+        {
+          "k": "voir",
+          "t": "Comment",
+          "v": "Noter, pour chaque espèce, le plus grand nombre d'oiseaux vus en même temps"
+        }
+      ]
+    },
+    {
+      "_des": "2027-01-02",
+      "_verif": [
+        "https://topactu.fr/batteries-amovibles-18-fevrier-2027-article-11-reglement-europeen/",
+        "https://droidfeats.com/eu-replaceable-battery-rule-switch-phones/",
+        "https://www.ul.com/news/eu-expands-portable-battery-removability-derogations"
+      ],
+      "title": "Objets : consoles et casques auront une batterie à changer soi-même",
+      "prevu": "Dans l'Union européenne, la plupart des nouveaux appareils portables devront avoir une batterie que l'on retire avec des outils courants.",
+      "pourquoi": "Un appareil ne finira plus à la poubelle juste parce que sa batterie est usée.",
+      "type": "decision",
+      "family": "energy_home",
+      "feed": "tech",
+      "event_date": "2027-02-18",
+      "precision": "jour",
+      "importance": 3,
+      "source_url": "https://www.clubic.com/actualite-615325-des-2027-les-batteries-amovibles-seront-obligatoires-mais-pas-pour-votre-smartphone.html",
+      "source_name": "Clubic",
+      "lieu": "Union européenne",
+      "pratique": [
+        {
+          "k": "appareil",
+          "t": "Appareils",
+          "v": "Consoles portables, casques, liseuses, ordinateurs portables… vendus à partir de cette date"
+        },
+        {
+          "k": "info",
+          "t": "Et les téléphones ?",
+          "v": "Ils suivent une autre règle, avec des exceptions pour les modèles étanches et durables"
+        }
+      ]
+    },
+    {
+      "_des": "2027-01-03",
+      "_verif": [
+        "https://www.animalsaroundtheglobe.com/great-backyard-bird-count-2027-how-to-join-from-your-window-in-15-minutes-1-440942/",
+        "https://birdcount.org/2026-final-results"
+      ],
+      "title": "Nature : le monde entier compte les oiseaux pendant quatre jours",
+      "prevu": "N'importe qui peut observer les oiseaux pendant au moins 15 minutes, où qu'il soit, puis envoyer sa liste.",
+      "pourquoi": "En 2026, plus d'un million de personnes ont aidé à repérer 8 257 espèces d'oiseaux.",
+      "type": "evenement",
+      "family": "environment",
+      "feed": "science",
+      "event_date": "2027-02-12",
+      "precision": "jour",
+      "importance": 2,
+      "source_url": "https://www.birdcount.org/",
+      "source_name": "Great Backyard Bird Count",
+      "event_end": "2027-02-15",
+      "lieu": "Partout dans le monde",
+      "lien_direct": "https://www.birdcount.org/",
+      "lien_direct_nom": "Site du comptage (pour participer)",
+      "pratique": [
+        {
+          "k": "qui",
+          "t": "Qui",
+          "v": "Tout le monde, débutants compris ; c'est gratuit"
+        },
+        {
+          "k": "duree",
+          "t": "Combien de temps",
+          "v": "15 minutes au moins, sur un ou plusieurs des quatre jours"
+        }
+      ]
+    },
+    {
+      "_des": "2027-01-03",
+      "_verif": [
+        "https://ir.intelliatx.com/news-releases/news-release-details/intellia-therapeutics-announces-third-quarter-2026-financial"
+      ],
+      "title": "Santé : corriger un gène dans le corps pourrait devenir un traitement",
+      "prevu": "L'agence américaine du médicament doit dire si elle autorise une perfusion unique qui modifie un gène directement dans le corps, contre une maladie rare.",
+      "pourquoi": "Ce serait le premier traitement de ce type : d'autres maladies pourraient suivre.",
+      "type": "decision",
+      "family": "health",
+      "feed": "science",
+      "event_date": "2027-03-10",
+      "precision": "jour",
+      "importance": 3,
+      "source_url": "https://www.cgtlive.com/view/lonvo-z-advances-toward-approval-first-in-vivo-crispr-therapy-hereditary-angioedema",
+      "source_name": "CGTLive",
+      "lieu": "États-Unis",
+      "pratique": [
+        {
+          "k": "info",
+          "t": "À savoir",
+          "v": "Date limite fixée par l'agence (FDA) : la réponse peut tomber un peu avant"
+        }
+      ]
+    },
+    {
+      "_des": "2027-01-03",
+      "_verif": [
+        "https://en.wikipedia.org/wiki/List_of_Ariane_launches_(2020%E2%80%932029)"
+      ],
+      "title": "Espace : l'Europe lance un télescope qui cherche d'autres Terres",
+      "prevu": "Le télescope spatial Plato, avec ses 26 caméras, doit s'envoler à bord d'une fusée Ariane 6 pour surveiller des étoiles semblables au Soleil.",
+      "pourquoi": "Il cherche des planètes de la taille de la Terre où l'eau pourrait être liquide.",
+      "type": "lancement",
+      "family": "space",
+      "feed": "science",
+      "event_date": "2027-04-30",
+      "precision": "mois",
+      "importance": 3,
+      "source_url": "https://www.esa.int/missions/about-us/directorates/science/plato",
+      "source_name": "ESA",
+      "lieu": "Kourou, en Guyane française"
+    },
+    {
+      "_des": "2027-01-03",
+      "_verif": [
+        "https://pharmashots.com/37055/uniqure-amt-130-bla-fda-priority-review-huntingtons"
+      ],
+      "title": "Santé : un premier traitement pourrait ralentir la maladie de Huntington",
+      "prevu": "L'agence américaine du médicament doit dire si elle autorise une thérapie donnée une seule fois, lors d'une opération du cerveau.",
+      "pourquoi": "Aucun médicament ne ralentit aujourd'hui cette maladie héréditaire du cerveau ; l'essai est encourageant mais porte sur peu de malades.",
+      "type": "decision",
+      "family": "health",
+      "feed": "science",
+      "event_date": "2027-05-01",
+      "precision": "jour",
+      "importance": 3,
+      "source_url": "https://www.neurologylive.com/view/fda-grants-priority-review-to-huntington-disease-gene-therapy-bla",
+      "source_name": "NeurologyLive",
+      "lieu": "États-Unis",
+      "pratique": [
+        {
+          "k": "info",
+          "t": "À savoir",
+          "v": "Date limite fixée par l'agence (FDA) : la réponse peut tomber un peu avant"
+        }
+      ]
+    },
+    {
+      "_des": "2027-01-04",
+      "_verif": [
+        "https://www.emjreviews.com/emj-gold/news/merck-and-moderna-get-fda-priority-for-personalised-cancer-vaccine/"
+      ],
+      "title": "Santé : un vaccin sur mesure contre le cancer attend son autorisation",
+      "prevu": "L'agence américaine du médicament doit se prononcer sur un vaccin à ARN messager fabriqué pour chaque malade, contre un cancer de la peau (mélanome) déjà opéré.",
+      "pourquoi": "Ajouté au traitement habituel, il a réduit de 42 % le risque de rechute ou de décès dans un essai sur 1 137 malades.",
+      "type": "decision",
+      "family": "health",
+      "feed": "science",
+      "event_date": "2027-06-28",
+      "precision": "jour",
+      "importance": 4,
+      "source_url": "https://www.merck.com/news/merck-and-moderna-receive-u-s-fda-priority-review-for-intismeran-autogene-plus-keytruda-pembrolizumab-as-adjuvant-therapy-for-completely-resected-stage-iib-iv-melanoma/",
+      "source_name": "Merck",
+      "lieu": "États-Unis",
+      "pratique": [
+        {
+          "k": "info",
+          "t": "À savoir",
+          "v": "Date limite fixée par l'agence (FDA) : la réponse peut tomber un peu avant"
+        }
+      ]
+    },
+    {
+      "_des": "2027-01-04",
+      "_verif": [
+        "https://www.thenationalnews.com/news/uae/2026/11/20/dubai-targets-first-half-of-2027-for-commercial-air-taxi-launch/"
+      ],
+      "title": "Transports : Dubaï ouvre ses premiers taxis volants aux passagers",
+      "prevu": "Des appareils électriques à six hélices doivent relier l'aéroport à la marina en une dizaine de minutes, avec un pilote et jusqu'à quatre passagers.",
+      "pourquoi": "Ce serait l'un des tout premiers services de taxis volants électriques au monde.",
+      "type": "mise_en_service",
+      "family": "mobility",
+      "feed": "tech",
+      "event_date": "2027-06-30",
+      "precision": "avant",
+      "importance": 3,
+      "source_url": "https://www.aerotime.aero/articles/joby-dubai-air-taxi-test-flights-2027",
+      "source_name": "AeroTime",
+      "lieu": "Dubaï (Émirats arabes unis)",
+      "pratique": [
+        {
+          "k": "info",
+          "t": "À savoir",
+          "v": "Il manque encore des autorisations ; le prix du trajet n'est pas connu"
+        }
+      ]
+    },
+    {
+      "_des": "2027-01-04",
+      "_verif": [
+        "https://www.telescopeadvisor.com/asteroid-1999-an10-flyby-august-2027/",
+        "https://cosmicherald.com/article/asteroid-1999-an10-august-2027-flyby-binoculars-november-2026"
+      ],
+      "title": "Ciel : un astéroïde gros comme une montagne passe près de nous",
+      "prevu": "L'astéroïde 1999 AN10, large d'environ un kilomètre, passe à 390 000 km de nous, à peu près la distance de la Lune. Il n'y a aucun risque de choc.",
+      "pourquoi": "Il est si gros et si proche qu'on pourra le voir avec de simples jumelles depuis les Amériques.",
+      "type": "ciel",
+      "family": "space",
+      "feed": "science",
+      "event_date": "2027-08-07",
+      "precision": "jour",
+      "importance": 3,
+      "source_url": "https://earthsky.org/space/mountain-sized-asteroid-1999-an10-pass-close-to-earth-aug-7-2027/",
+      "source_name": "EarthSky",
+      "visible_regions": [
+        "amerique_nord",
+        "amerique_centrale",
+        "amerique_sud"
+      ],
+      "visible_texte": "Surtout depuis les Amériques (en Europe, il fera déjà jour)",
+      "pratique": [
+        {
+          "k": "heure",
+          "t": "Quand regarder",
+          "v": "Dans la nuit du 6 au 7 août, avant l'aube en Amérique"
+        },
+        {
+          "k": "voir",
+          "t": "Comment",
+          "v": "Avec des jumelles, loin des lumières ; invisible à l'œil nu"
+        }
+      ]
+    },
+    {
+      "_des": "2027-01-04",
+      "_verif": [
+        "https://www.ifa.gov.et/blog/805"
+      ],
+      "title": "Climat : l'Éthiopie accueille le grand sommet mondial du climat",
+      "prevu": "Les pays du monde se retrouvent à Addis-Abeba pour la COP32, la conférence annuelle de l'ONU sur le climat.",
+      "pourquoi": "C'est là que se négocient les efforts de chaque pays et l'aide aux plus touchés, dont beaucoup sont en Afrique.",
+      "type": "sommet",
+      "family": "environment",
+      "feed": "science",
+      "event_date": "2027-11-08",
+      "precision": "jour",
+      "importance": 3,
+      "source_url": "https://allafrica.com/stories/202611160137.html",
+      "source_name": "AllAfrica",
+      "event_end": "2027-11-19",
+      "lieu": "Addis-Abeba, en Éthiopie"
+    },
+    {
+      "_des": "2027-01-05",
+      "_verif": [
+        "https://payloadspace.com/vast-delays-haven-1-launch-to-2027/"
+      ],
+      "title": "Espace : la première station spatiale privée doit s'envoler",
+      "prevu": "L'entreprise américaine Vast veut lancer Haven-1, une petite station où quatre astronautes passeront environ deux semaines.",
+      "pourquoi": "Jusqu'ici, seuls des États ont construit des stations où des astronautes peuvent vivre.",
+      "type": "lancement",
+      "family": "space",
+      "feed": "science",
+      "event_date": "2027-12-31",
+      "precision": "avant",
+      "importance": 3,
+      "source_url": "https://www.leonarddavid.com/vast-progress-reported-on-pathway-to-commercial-space-station/",
+      "source_name": "Inside Outer Space",
+      "lieu": "En orbite autour de la Terre"
+    },
+    {
+      "_des": "2027-01-05",
+      "_verif": [
+        "https://www.nuclearnewsnetwork.com/industry-trackers/fusion-energy-companies/cfs-sparc"
+      ],
+      "title": "Énergie : un réacteur qui imite le Soleil doit démarrer",
+      "prevu": "L'entreprise américaine Commonwealth Fusion Systems veut allumer SPARC, une machine d'essai qui reproduit la réaction des étoiles, la fusion.",
+      "pourquoi": "S'il rend plus d'énergie qu'il n'en reçoit, ce sera un grand pas vers une électricité propre et abondante.",
+      "type": "mise_en_service",
+      "family": "energy_home",
+      "feed": "tech",
+      "event_date": "2027-12-31",
+      "precision": "avant",
+      "importance": 3,
+      "source_url": "https://spectrum.ieee.org/engineering-milestones-in-2027",
+      "source_name": "IEEE Spectrum",
+      "lieu": "Devens, dans le Massachusetts (États-Unis)"
+    },
+    {
+      "_des": "2027-01-05",
+      "_verif": [
+        "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Winds_and_Waves"
+      ],
+      "title": "Jeux vidéo : Pokémon Winds et Waves sortent sur Switch 2",
+      "prevu": "Les deux prochains grands jeux Pokémon se déroulent dans un archipel tropical, avec trois nouveaux Pokémon de départ.",
+      "pourquoi": "C'est l'une des séries de jeux les plus vendues au monde, jouée par plusieurs générations.",
+      "type": "sortie",
+      "family": "gaming",
+      "feed": "tech",
+      "event_date": "2027-12-31",
+      "precision": "avant",
+      "importance": 2,
+      "source_url": "https://www.nintendo.com/sg/news/article/7exdME3HEo60PDMCF8DyQ2",
+      "source_name": "Nintendo",
+      "lieu": "Dans le monde entier",
+      "pratique": [
+        {
+          "k": "appareil",
+          "t": "Console",
+          "v": "Nintendo Switch 2 uniquement"
         }
       ]
     }

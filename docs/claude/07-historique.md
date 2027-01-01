@@ -155,3 +155,4 @@ après chaque changement important.**
 - 29/12/2026 (1h05) — Version 1.0.103 en test interne Google Play : recherche et pubs dans Événements. [skip ci]
 - 31/12/2026 — Maxime accepte un essai le 2 janvier : un second assistant Sonnet cherche les résumés « Passé » ce jour-là, pour mesurer ce que ça consomme. [skip ci]
 - 01/01/2027 — Maxime trouve les actualités trop pointues et adopte une nouvelle façon de choisir : sujets qui parlent à beaucoup de gens, 4 fiches par jour au plus, titres plus frappants mais exacts. Étoiles et vérifications inchangées. [skip ci]
+- 01/01/2027 (soir) — Onglet « À venir » : même changement que pour les actualités, à la demande de Maxime. Événements qui parlent à beaucoup de gens, 10 fusées au plus, 15 grands événements ajoutés du 2 au 5 janvier. [skip ci]

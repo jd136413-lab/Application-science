@@ -72,6 +72,23 @@ Règle complète : partie 2 bis de `TRI_C`. Elle s'ajoute au filtre « vraie ava
 - **Titre** : il reprend l'accroche, donc ce qui étonne ou ce que ça change, pas la méthode (partie « LE TITRE » de `CONSIGNE`). Toujours exact.
 - Santé : jamais de conseil médical ; « lié à » quand l'étude ne montre qu'un lien.
 
+## « À venir » pour le plus grand nombre (Maxime, 01/01/2027, 18h01 : « même changement pour les À venir »)
+
+Constat du 01/01 : 22 fusées sur 59 cartes, 1 carte de santé, aucun animal ; 55 cartes sur 86 notées ★★★, donc hors de tous les plafonds.
+- **Une carte doit donner envie à un non-passionné de noter la date** : elle passe par une des 4 portes et a une accroche vraie et simple (point 1 de `CONSIGNE`
+  dans `agent/a_venir.py`). `public` 1 = passionnés seulement : pas de carte. Étoiles : 1 ou 2 en général, 3 si les journaux télévisés en parleront.
+- **Passent toujours** : `public` 3 ou ★★★★ et plus. `public` 3 est rare (quelques-uns par mois) ; ne jamais le mettre pour faire entrer une carte.
+- **Fusées** : 10 au plus dans l'onglet (`FUSEES_MAX`). Astronautes, Lune, Mars, grand télescope, défense contre les astéroïdes, station privée, Starship.
+  Plus de premiers vols de petits lanceurs ni de satellites ordinaires.
+- **À chercher plutôt** : décision sur un médicament ou un vaccin contre une maladie connue, règle qui change la vie (téléphones, IA, voitures), événement du ciel visible à
+  l'œil nu ou aux jumelles, animaux et nature (comptages, retour d'une espèce), grande première en énergie ou en transport, grand sommet, jeu vidéo très attendu.
+- **Chaque dimanche soir**, 3 recherches WebSearch de grands événements des 3 à 12 prochains mois (une santé ou vie pratique, une ciel ou nature, une technologie). Un événement
+  absent de `a_venir.txt`, avec une date trouvée sur 2 sites, se lit avec `mode=lire` puis se met dans `cartes`. 2 par dimanche au plus. Rien de sûr : rien.
+- **Jamais de date sur un seul site, jamais de rumeur ni de fuite.** Vérifier aussi l'affirmation du titre : le 01/01, beaucoup de sites disaient que la règle européenne
+  du 18/02/2027 imposait des batteries amovibles sur les téléphones, alors qu'ils suivent un autre texte.
+- `agent/calendrier_a_venir.json` : 15 grands événements choisis à la main le 01/01, ajoutés du 2 au 5 janvier (`_des`). Ne pas en refaire une carte (le contrôle des
+  doublons garde toujours celle du calendrier).
+
 ## Déroulé d'un passage (la session principale est en Opus)
 
 0. Effacer `chaine/reponses.json` du passage précédent (`{}`).
@@ -113,8 +130,8 @@ Règle complète : partie 2 bis de `TRI_C`. Elle s'ajoute au filtre « vraie ava
     "cartes": [{"n": "044", "famille": "space"}],
     "attente": ["051"]}
    ```
-   `cartes` : les articles qui annoncent un événement daté, sa date nouvelle ou son report (le relais posera la question de la
-   carte). `attente` : sujets forts dont aucun texte complet n'est lisible ; ils reviennent 3 jours de suite.
+   `cartes` : les articles qui annoncent un événement daté **qui intéresse le plus grand nombre** (section ci-dessus), ou la date nouvelle, le
+   report ou l'annulation d'une carte déjà dans l'onglet (le relais posera la question de la carte). `attente` : sujets forts dont aucun texte complet n'est lisible ; ils reviennent 3 jours de suite.
    Si `n` est une page lue à la demande (`L1`…), ajouter `"source_nom"` (« Université Waseda ») et `"source_date"`
    (`AAAA-MM-JJ`).
 5. **Contrôle** (`mode=controle`, `inputs[branche]=<ta branche>`, `inputs[fichier]=chaine/travail.json`). Lire
@@ -141,7 +158,7 @@ Règle complète : partie 2 bis de `TRI_C`. Elle s'ajoute au filtre « vraie ava
    sources, image, vidéo, recoupements, alertes restantes ; puis les cartes « À venir » ajoutées ou changées) pour que Maxime
    puisse les relire (ajouter `-matin` ou `-soir` au nom).
 9. **Le dimanche**, à la fin du passage du soir (même relais, mêmes `branche` et `fichier`) : `mode=semaine` (grands sujets ratés).
-   Répondre, relancer, noter les sujets ratés dans le journal.
+   Répondre, relancer, noter les sujets ratés dans le journal. Les 3 recherches de grands événements « À venir » (section plus haut) se font, elles, AVANT l'étape 4.
    **Plus de vidéo de la semaine le samedi** (Maxime, 27/12) : ne lancer ni `mode=video` ni `video.yml`.
    **Propositions des lecteurs** : comme avant, seulement quand Maxime le demande (il est prévenu sur son téléphone). `mode=lecteurs`, répondre,
    puis `inputs[ecrire]=oui`. Gratuit, à la place du workflow payant « Soumissions ».
@@ -163,7 +180,8 @@ Règle complète : partie 2 bis de `TRI_C`. Elle s'ajoute au filtre « vraie ava
   contenter d'un extrait ou d'un résumé de page : pas de texte complet, pas de sujet (le mettre dans `attente` s'il est fort).
 - Pour chaque sujet, joindre dans `complements` une **seconde source indépendante** lisible quand elle existe, et noter dans
   `vigilance` : la revue, la date exacte de l'étude, l'équipe, si elle est relue ou non, et les affirmations à recouper.
-- `cartes` : jusqu'à 6 articles qui annoncent un événement daté, une nouvelle date ou un report (tous les domaines).
+- `cartes` : d'abord les articles qui changent la date d'une carte de `a_venir.txt` (report, avance, annulation, date enfin précise), puis 3 au plus qui annoncent un
+  événement daté intéressant le plus grand nombre (section « À venir » plus haut ; pas de petite fusée, de satellite ordinaire ni de composant). Souvent aucun.
 - Rendre seulement un JSON court (aucun texte recopié) : `{"sujets": [{"n": "012", "complements": ["045", "L1"],
   "fil": "science", "theme": "...", "importance": 1, "avancee": "ce qui est nouveau, en une phrase",
   "public": 2, "porte": "émerveille", "accroche": "...", "vigilance": "..."}], "ecartes": ["031 : raison en 8 mots", "(les 5 plus forts écartés)"], "doublons": [{"n": "...", "cible": "..."}],
