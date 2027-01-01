@@ -500,7 +500,7 @@ Future<void> reprogrammerRappels() async {
     final e = l.where((x) => x.id == id).firstOrNull;
     final fini = e == null || e.arrive || e.parti || e.annule || (e.type == 'ciel' ? e.joursFin < 0 : e.joursFin < -7);
     if (fini) {
-      if (e != null) await annulerRappel(idRappel(e));
+      await annulerRappel(idRappelEvenement(id)); // 01/01/2027 : aussi pour une carte retirée, sinon le message mène à rien
       await desabonnerEvenement(id);
       etat.retirerRappel(id);
       continue;
@@ -1389,7 +1389,7 @@ class _EcranEvenementState extends State<EcranEvenement> {
                 if ((e.video ?? '').isNotEmpty && (e.video ?? '') != (e.lienDirect ?? ''))
                   Padding(padding: const EdgeInsets.only(bottom: 10), child: BoutonVideo(lien: e.video!, titre: e.videoTitre)),
                 if (blocPratique(context, e) case final b?) Padding(padding: const EdgeInsets.only(bottom: 16), child: b),
-                if (!e.arrive && !e.parti && !e.annule && e.joursFin < 0 && e.type != 'ciel')
+                if (!e.arrive && !e.parti && !e.annule && e.joursFin < 0 && e.joursFin >= -10 && e.type != 'ciel')
                   Container(
                     margin: const EdgeInsets.only(bottom: 16),
                     padding: const EdgeInsets.all(14),

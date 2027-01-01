@@ -23,15 +23,19 @@
 MAX_PAR_PASSAGE = 8        # articles examinés au plus par passage de l'agent (cartes nouvelles ou mises à jour)
 COMPLETER_PAR_PASSAGE = 6  # anciennes cartes sans infos pratiques complétées par passage
 HORIZON_JOURS = 540        # on ignore ce qui est prévu à plus de 18 mois
-PART_MAX_FAMILLE = 0.25    # comme les fils : un domaine ≤ 25 % des événements à venir, sauf ★★★ et plus
+PART_MAX_FAMILLE = 0.25    # comme les fils : un domaine ≤ 25 % des événements à venir, sauf les grands événements
 MIN_PAR_FAMILLE = 2        # au début (peu d'événements), chaque domaine a droit à 2 événements
-# Rythme des nouvelles cartes (choix de Maxime, 04/11) : 5 à 8 par semaine. Les événements
-# ★★★ et plus passent TOUJOURS, quotas pleins ou non ; les quotas trient les autres.
+# Rythme des nouvelles cartes (choix de Maxime, 04/11) : 5 à 8 par semaine.
+# 01/01/2027 (Maxime : « même changement pour les À venir » = plus grand public) : 55 cartes sur 86 étaient à ★★★ et
+# passaient donc tous les plafonds (23 fusées et satellites sur 56 cartes). Désormais seuls les GRANDS événements (public 3 : presque
+# tout le monde est touché ou émerveillé, ou ★★★★ et plus) passent quand c'est plein.
 SEMAINE_MAX = 8            # nouvelles cartes sur 7 jours glissants
+SEMAINE_GRANDS = 14        # même les grands événements (sauf ★★★★) s'arrêtent là : au-delà, la note « public » est gonflée
+FUSEES_MAX = 10            # lancements et essais de fusées dans l'onglet ; au-delà, seulement les grands événements
 PASSAGE_MAX = 2            # nouvelles cartes par passage de l'agent
 DOMAINE_SEMAINE_MAX = 2    # nouvelles cartes d'un même domaine sur 7 jours
 FIL_SEMAINE_MAX = 5        # nouvelles cartes d'un même fil (Sciences / Technologies) sur 7 jours
-LANCEMENTS_MAX = 3         # lancements spatiaux ajoutés au plus par passage
+LANCEMENTS_MAX = 2         # lancements spatiaux ajoutés au plus par passage
 LANCEMENTS_JOURS = 120     # on regarde les lancements des 4 prochains mois
 FICHIER_CALENDRIER = "calendrier_a_venir.json"   # événements connus longtemps à l'avance
 
@@ -89,20 +93,23 @@ CONSIGNE = """Tu rédiges les cartes de l'onglet « À venir » de NovaSTEM, une
 
 On te donne un article, la date d'aujourd'hui, et la liste des événements DÉJÀ dans l'onglet (numérotés, avec leur date).
 
-1. "garder" : true seulement si l'article parle d'un ÉVÉNEMENT À VENIR parmi les PLUS NOTABLES de son domaine (tous les domaines : espace, ciel, santé, climat, énergie, transports, technologie, IA, jeux vidéo…), d'intérêt général, avec une DATE (un jour, un mois, ou au moins « d'ici fin <mois> ») ET un LIEU connus (pour le ciel : les régions du monde d'où on le voit). Sinon false (date vague comme « bientôt », événement passé, rumeur, sujet commercial sans intérêt technique, ou lieu inconnu).
+1. "garder" : true seulement si l'article parle d'un ÉVÉNEMENT À VENIR qui intéresse le PLUS GRAND NOMBRE (tous les domaines : ciel, santé, animaux et nature, climat, énergie, transports, technologie, IA, jeux vidéo, espace…), avec une DATE (un jour, un mois, ou au moins « d'ici fin <mois> ») ET un LIEU connus (pour le ciel : les régions du monde d'où on le voit). Sinon false (date vague comme « bientôt », événement passé, rumeur, sujet commercial sans intérêt technique, ou lieu inconnu).
+   TEST DU GRAND PUBLIC (Maxime, 01/01/2027) : l'événement doit passer par une porte évidente. « Concerne » : il change la santé, l'argent, la maison ou les droits de beaucoup de gens (loi, médicament contre une maladie répandue, règle sur les téléphones). « Émerveille » : on a envie de le voir ou d'y participer (éclipse, astronautes, comptage d'oiseaux, robot). « Change le monde » : une grande première (premier vaccin de son genre, énergie nouvelle). « En parle » : tout le monde en parlera ce jour-là (COP, Nobel, CES, jeu vidéo très attendu). Écris d'abord "accroche" : ce qu'on dirait à un ami pour lui donner envie de noter la date, 15 mots au plus, sans mot technique. Pas d'accroche vraie et simple : "garder" = false.
+   "public" : 3 = presque tout le monde est touché ou émerveillé (rare : quelques-uns par mois) ; 2 = beaucoup de curieux ; 1 = seulement les passionnés du domaine, et alors "garder" = false.
+   TOUJOURS false, même très repris par la presse spécialisée : premier vol ou nouvel essai d'un petit lanceur, satellite ordinaire, étape technique d'un projet (essai de moteur, livraison, signature), nouvelle génération de processeur ou de composant, mise à jour de logiciel, congrès réservé aux professionnels, résultats financiers, essai clinique de début (phase 1 ou 2).
    EXCEPTION : si l'article annonce le REPORT, l'AVANCE, l'ANNULATION ou la date précise d'un événement DÉJÀ dans la liste, "garder" = true et "meme_que" = son numéro.
 2. "meme_que" : si c'est le MÊME événement qu'un de la liste (même formulé autrement), son numéro ; sinon -1. Donne alors les infos de CET article (la date a peut-être changé).
 3. "statut" : "annule" si l'article dit que l'événement est annulé ; "reporte" s'il est repoussé ; sinon "prevu". "raison" : la raison du report ou de l'annulation si l'article la donne (« météo », « problème technique »…), sinon "".
 4. "date" : AAAA-MM-JJ. "precision" : "jour" si le jour est connu ; "mois" si seul le mois est connu (date = le 1er du mois) ; "avant" si l'article dit seulement « d'ici fin <mois> », « avant la fin de l'année », « au premier trimestre » (date = le DERNIER jour possible). "fin" : AAAA-MM-JJ du dernier jour pour un événement sur plusieurs jours (salon, sommet), sinon "".
 5. "heure" : HH:MM de début si l'article la donne, à l'heure LOCALE du lieu ou du fuseau cité ; "fuseau" : le fuseau de cette heure au format IANA (ex. "Europe/Paris", "America/New_York", "UTC") ; sinon "" et "". Pour le ciel (étoiles filantes…), pas d'heure : elle va dans les lignes pratiques, en heure locale.
 6. "type" (catégorie affichée entre parenthèses) : lancement (Lancement : fusée, satellite, mission habitée), arrivee (Mission spatiale : une sonde arrive, survole ou se pose), ciel (Dans le ciel : éclipse, pluie d'étoiles filantes, comète), sortie (Sortie d'un produit), presentation (Présentation officielle : une entreprise ou une agence dévoile une nouveauté), salon (Salon ou conférence : CES, COP, grand congrès ; les sommets aussi), resultats (Résultats d'une étude : essai clinique, grande expérience), decision (Décision officielle : autorisation, loi), prix (Remise de prix), essai (Premier essai : premier vol, premier test) ou mise_en_service (Mise en service).
-7. "titre" : « Sujet : phrase » (12 mots au plus, verbe au présent ou au futur, sans point final), compréhensible par quelqu'un qui n'a jamais entendu parler du sujet (pas de nom propre inconnu du grand public, pas de jargon). Ex. « Fusées : une fusée européenne tente de revenir se poser ». Dans la liste de l'app, le « Sujet : » est masqué (l'icône et le type le disent déjà) : la phrase après les deux-points doit se comprendre SEULE et rester courte (8 mots au plus). Elle nomme donc elle-même qui agit (« la Corée du Sud lance… », jamais « sa fusée », « son robot » qui renverrait au sujet masqué). Noms de fusées et de missions sous leur forme française usuelle quand elle existe (« Longue Marche 10A », pas « Long March 10A »).
+7. "titre" : « Sujet : phrase » (12 mots au plus, verbe au présent ou au futur, sans point final). Il dit d'abord ce qui étonne ou ce que ça change pour les gens, pas l'étape technique (« un astéroïde gros comme une montagne passe près de la Terre », pas « passage rapproché de 1999 AN10 »), sans jamais exagérer. Il est compréhensible par quelqu'un qui n'a jamais entendu parler du sujet (pas de nom propre inconnu du grand public, pas de jargon). Ex. « Objets : consoles et casques auront une batterie à changer soi-même ». Dans la liste de l'app, le « Sujet : » est masqué (l'icône et le type le disent déjà) : la phrase après les deux-points doit se comprendre SEULE et rester courte (8 mots au plus). Elle nomme donc elle-même qui agit (« la Corée du Sud lance… », jamais « sa fusée », « son robot » qui renverrait au sujet masqué). Noms de fusées et de missions sous leur forme française usuelle quand elle existe (« Longue Marche 10A », pas « Long March 10A »).
 8. "lieu" : où ça se passe, court, en français (« Antalya, en Turquie », « Starbase, au Texas (États-Unis) », « En orbite autour de Mercure », « En ligne »). Pour le ciel : "".
 9. "pratique" : les lignes pratiques (voir plus bas).
 10. "lien_direct" : adresse d'une page officielle où suivre l'événement EN DIRECT, seulement si l'article la donne ; "lien_direct_nom" son nom court (« Chaîne YouTube de SpaceX ») ; sinon "" et "".
 11. Pour le ciel seulement : "visible_regions" (régions d'où on le voit en entier), "visible_partiel" (régions d'où on le voit en partie, ex. éclipse partielle), choisies parmi : """ + ", ".join(REGIONS) + """ ; "visible_texte" (« Partout dans l'hémisphère nord », « Chili, Argentine et ouest de l'Afrique »). Pour les autres types : listes vides et "".
 12. "prevu" : 1 à 2 phrases simples, ce qui doit se passer. "pourquoi" : 1 phrase courte (20 mots au plus, affichée sous le titre dans la liste), pourquoi c'est important ou attendu. Ne commence jamais par « Et après » ni par une question.
-13. "famille" (domaine) et "importance" de 1 à 5 (même barème exigeant que les avancées : la plupart à 2, 3 pour un événement très suivi, 4-5 seulement pour un événement historique).
+13. "famille" (domaine) et "importance" de 1 à 5 (même barème exigeant que les avancées : la plupart à 1 ou 2, 3 pour un événement dont les journaux télévisés parleront, 4-5 seulement pour un événement historique). Entre deux notes, la plus basse : ne monte jamais une note pour faire entrer une carte.
 
 """ + LIGNES_PAR_TYPE
 
@@ -114,6 +121,8 @@ _REGIONS = {"type": "array", "items": {"type": "string", "enum": REGIONS}}
 SCHEMA = {
     "type": "object",
     "properties": {
+        "accroche": {"type": "string"},
+        "public": {"type": "integer", "enum": [1, 2, 3]},
         "garder": {"type": "boolean"},
         "meme_que": {"type": "integer"},
         "statut": {"type": "string", "enum": ["prevu", "reporte", "annule"]},
@@ -137,7 +146,7 @@ SCHEMA = {
         "famille": {"type": "string"},
         "importance": {"type": "integer"},
     },
-    "required": ["garder", "meme_que", "statut", "raison", "date", "precision", "fin", "heure", "fuseau", "type",
+    "required": ["accroche", "public", "garder", "meme_que", "statut", "raison", "date", "precision", "fin", "heure", "fuseau", "type",
                  "titre", "lieu", "pratique", "lien_direct", "lien_direct_nom", "visible_regions", "visible_partiel",
                  "visible_texte", "prevu", "pourquoi", "famille", "importance"],
     "additionalProperties": False,
@@ -652,20 +661,25 @@ def verifier_dates(db, client, modele_id, cartes: list[dict], aujourd_hui: date,
 CALENDRIER_URLS: set[str] = set()
 
 
+def _lire_calendrier() -> list[dict]:
+    chemin = os.path.join(os.path.dirname(os.path.abspath(__file__)), FICHIER_CALENDRIER)
+    liste = json.load(open(chemin, encoding="utf-8")).get("evenements", [])
+    CALENDRIER_URLS.update(ev.get("source_url", "") for ev in liste)
+    return liste
+
+
 def calendrier(db, existants: list[dict], futurs: list[dict], aujourd_hui: date, log) -> int:
     """Événements connus longtemps à l'avance (calendrier_a_venir.json) : ajoutés une fois,
     puis mis à jour quand le fichier change (date, heure, infos pratiques, report)."""
     try:
-        chemin = os.path.join(os.path.dirname(os.path.abspath(__file__)), FICHIER_CALENDRIER)
-        liste = json.load(open(chemin, encoding="utf-8")).get("evenements", [])
+        liste = _lire_calendrier()
     except Exception as ex:
         log(f"  ⚠ À venir : calendrier illisible ({str(ex)[:80]})")
         return 0
     par_url = {e["source_url"]: e for e in existants}
-    CALENDRIER_URLS.update(ev.get("source_url", "") for ev in liste)
     n = maj = 0
     for ev in liste:
-        ev = {k: v for k, v in ev.items() if not k.startswith("_")}
+        reglages, ev = ev, {k: v for k, v in ev.items() if not k.startswith("_")}
         e = par_url.get(ev.get("source_url"))
         if e is not None:                              # déjà en base : le fichier a-t-il changé ?
             try:
@@ -680,7 +694,14 @@ def calendrier(db, existants: list[dict], futurs: list[dict], aujourd_hui: date,
                 quand = {k: diff.pop(k) for k in ("event_date", "precision", "event_utc", "event_time") if k in diff}
                 if diff:
                     _modifier(db, e, diff)
-                if quand:
+                # 01/01/2027 : une date prouvée depuis par la chaîne (2 sites) n'est plus écrasée par le fichier, sinon la
+                # carte changerait de date à chaque passage, avec une alerte à chaque fois.
+                if quand and str(reglages.get("_date_du") or "") < str(e.get("verifie_le") or "")[:10]:
+                    log(f"  · À venir : « {e['title'][:50]} » garde sa date vérifiée le {e['verifie_le'][:10]} "
+                        f"(pour imposer celle du fichier, y mettre « _date_du »)")
+                    if not diff:
+                        continue
+                elif quand:
                     nouveau = {"event_date": ev["event_date"], "precision": ev.get("precision", "jour"),
                                "event_utc": ev.get("event_utc"), "event_time": ev.get("event_time")}
                     _changement(db, e, nouveau, ev.get("statut", "prevu"), ev.get("statut_raison", ""), log)
@@ -690,6 +711,8 @@ def calendrier(db, existants: list[dict], futurs: list[dict], aujourd_hui: date,
             continue
         if ev.get("event_end", ev.get("event_date", "")) < aujourd_hui.isoformat():
             continue
+        if str(reglages.get("_des") or "") > aujourd_hui.isoformat():
+            continue                                   # ajout étalé : chaque carte demande un résumé et des traductions
         # Pas de plafond par domaine ici : ce fichier est choisi à la main, déjà varié.
         try:
             cree = _inserer(db, ev)
@@ -704,6 +727,16 @@ def calendrier(db, existants: list[dict], futurs: list[dict], aujourd_hui: date,
     return n
 
 
+def grand(importance: int, public: int = 2) -> bool:
+    """Événement qui passe même quand l'onglet est plein (01/01/2027 ; avant : ★★★ et plus)."""
+    return importance >= 4 or public >= 3
+
+
+def trop_de_fusees(futurs: list[dict], type_: str | None, famille: str | None) -> bool:
+    fusee = lambda t, f: t in ("lancement", "essai") and f in ("aerospace", "space")
+    return fusee(type_, famille) and sum(fusee(e.get("type"), e.get("family")) for e in futurs) >= FUSEES_MAX
+
+
 class Quota:
     """Rythme des nouvelles cartes : compte ce qui a été ajouté ces 7 derniers jours."""
 
@@ -711,11 +744,13 @@ class Quota:
         self.passage, self.semaine, self.familles, self.fils, self.ok = 0, 0, {}, {}, True
         try:
             depuis = (datetime.now(timezone.utc) - timedelta(days=7)).isoformat()
+            _lire_calendrier()          # les cartes choisies à la main ne prennent la place de personne
             r = requests.get(_url(db), headers=db.headers, timeout=30, params={
-                "select": "family,feed", "created_at": f"gte.{depuis}", "limit": "200"})
+                "select": "family,feed,source_url", "created_at": f"gte.{depuis}", "limit": "200"})
             r.raise_for_status()
             for e in r.json():
-                self.compter(e.get("family"), e.get("feed"), passage=False)
+                if e.get("source_url") not in CALENDRIER_URLS:
+                    self.compter(e.get("family"), e.get("feed"), passage=False)
             log(f"À venir : {self.semaine} nouvelle(s) carte(s) sur 7 jours (rythme visé 5 à {SEMAINE_MAX})")
         except Exception as ex:
             self.ok = False
@@ -728,12 +763,14 @@ class Quota:
         self.fils[fil] = self.fils.get(fil, 0) + 1
 
     def plein(self) -> bool:
-        """Plus de place pour les cartes ordinaires (★★ et moins) à ce passage."""
+        """Plus de place pour les cartes ordinaires à ce passage."""
         return self.passage >= PASSAGE_MAX or (self.ok and self.semaine >= SEMAINE_MAX)
 
-    def accepte(self, famille, fil, importance: int) -> str:
+    def accepte(self, famille, fil, importance: int, public: int = 2) -> str:
         """Renvoie "" si la carte peut entrer, sinon la raison du refus."""
-        if importance >= 3:
+        if self.ok and self.semaine >= SEMAINE_GRANDS and importance < 4:
+            return f"déjà {SEMAINE_GRANDS} nouvelles cartes cette semaine"
+        if grand(importance, public):
             return ""
         if self.passage >= PASSAGE_MAX:
             return f"déjà {PASSAGE_MAX} nouvelles cartes à ce passage"
@@ -751,10 +788,10 @@ class Quota:
 QUOTA: Quota | None = None
 
 
-def place_libre(futurs: list[dict], famille: str | None, importance: int) -> bool:
+def place_libre(futurs: list[dict], famille: str | None, importance: int, public: int = 2) -> bool:
     """Plafond par domaine (choix de Maxime, 01/11) : un domaine ne dépasse pas 25 % des
-    événements à venir, sauf pour les événements ★★★ et plus (toujours acceptés)."""
-    if importance >= 3 or not famille:
+    événements à venir, sauf pour les grands événements (toujours acceptés)."""
+    if grand(importance, public) or not famille:
         return True
     n = sum(1 for e in futurs if e.get("family") == famille) + 1
     return n <= max(MIN_PAR_FAMILLE, PART_MAX_FAMILLE * (len(futurs) + 1))
@@ -767,20 +804,21 @@ _LL2_CACHE: dict[str, dict] = {}   # lancements déjà reçus pendant ce passage
 
 CONSIGNE_LANCEMENTS = """Tu choisis des lancements spatiaux pour l'onglet « À venir » de NovaSTEM (application gratuite d'avancées scientifiques et technologiques pour le grand public du monde entier, en français).
 
-On te donne les prochains lancements (numérotés) et les événements déjà dans l'onglet. Garde AU PLUS {n} lancements qui intéressent le grand public : vol avec des astronautes, mission vers la Lune, Mars ou une autre planète, grand télescope ou sonde scientifique, premier vol d'une nouvelle fusée, fusée européenne (Ariane 6, Vega), retour ou atterrissage d'une fusée jamais tenté. JAMAIS : lancements de séries de satellites de communication (Starlink, Kuiper, OneWeb, Qianfan…), satellites commerciaux ou militaires ordinaires, vols de routine. Ne reprends JAMAIS un lancement déjà dans l'onglet, même formulé autrement ou à une autre date (même fusée et même mission = même lancement) : un doublon est la pire erreur possible. Liste vide si rien d'intéressant.
+On te donne les prochains lancements (numérotés) et les événements déjà dans l'onglet. Garde AU PLUS {n} lancements, et seulement ceux dont quelqu'un qui ne suit PAS l'espace aurait envie de noter la date (Maxime, 01/01/2027 : l'onglet avait 23 fusées et satellites sur 56 cartes) : vol avec des astronautes, mission vers la Lune, Mars ou une autre planète, grand télescope, sonde qui part défendre la Terre d'un astéroïde, première station privée, grande première de la plus grande fusée du monde (Starship). JAMAIS : premier vol ou essai d'un petit lanceur ou d'une fusée peu connue, lancement d'une fusée parce qu'elle est européenne, satellite d'observation, de météo, de navigation ou de communication, séries de satellites (Starlink, Kuiper, OneWeb, Qianfan…), satellite militaire, ravitaillement et vol de routine. Ne reprends JAMAIS un lancement déjà dans l'onglet, même formulé autrement ou à une autre date (même fusée et même mission = même lancement) : un doublon est la pire erreur possible. Liste vide le plus souvent : c'est la réponse normale.
 
-Pour chacun : "i" (son numéro), "nom" (le nom du lancement RECOPIÉ À L'IDENTIQUE depuis la liste, ex. « LVM-3 | Gaganyaan-1 » : il sert à vérifier que le texte correspond bien au bon numéro), "titre" (« Sujet : phrase », 12 mots au plus, la phrase après les deux-points compréhensible seule en 8 mots au plus car seule affichée dans la liste, compréhensible par quelqu'un qui n'y connaît rien, sans nom de code inconnu ; ex. « Fusées : l'Europe lance son télescope chasseur de planètes » ; la phrase nomme qui lance, jamais « sa fusée » seul ; noms de fusées en français usuel : « Longue Marche », pas « Long March »), "prevu" (1 à 2 phrases simples : qui lance quoi, pour faire quoi), "pourquoi" (1 phrase), "lieu" (le pas de tir donné, en français : « Kourou, en Guyane française », « Cap Canaveral, en Floride (États-Unis) »), "pratique" (liste VIDE en général : la mission et le moment fort vont dans le résumé, écrit à part ; jamais la date ni le lieu), "famille" ("space" pour une mission scientifique, "aerospace" pour une fusée ou un vol habité), "importance" (1 à 5, exigeant : 2 en général, 3 pour un vol très suivi, 4 pour un moment historique)."""
+Pour chacun : "accroche" (ce qu'on dirait à un ami pour lui donner envie de noter la date, 15 mots au plus, sans mot technique ; si rien de vrai et de simple ne vient, ne garde pas ce lancement), "public" (3 = presque tout le monde est émerveillé, rare ; 2 = beaucoup de curieux ; 1 = passionnés seulement : ne le garde pas), "i" (son numéro), "nom" (le nom du lancement RECOPIÉ À L'IDENTIQUE depuis la liste, ex. « LVM-3 | Gaganyaan-1 » : il sert à vérifier que le texte correspond bien au bon numéro), "titre" (« Sujet : phrase », 12 mots au plus, la phrase après les deux-points compréhensible seule en 8 mots au plus car seule affichée dans la liste, compréhensible par quelqu'un qui n'y connaît rien, sans nom de code inconnu ; ex. « Fusées : l'Europe lance son télescope chasseur de planètes » ; la phrase nomme qui lance, jamais « sa fusée » seul ; noms de fusées en français usuel : « Longue Marche », pas « Long March »), "prevu" (1 à 2 phrases simples : qui lance quoi, pour faire quoi), "pourquoi" (1 phrase), "lieu" (le pas de tir donné, en français : « Kourou, en Guyane française », « Cap Canaveral, en Floride (États-Unis) »), "pratique" (liste VIDE en général : la mission et le moment fort vont dans le résumé, écrit à part ; jamais la date ni le lieu), "famille" ("space" pour une mission scientifique, "aerospace" pour une fusée ou un vol habité), "importance" (1 à 5, exigeant : 2 en général, 3 pour un vol dont les journaux télévisés parleront, 4 pour un moment historique)."""
 
 SCHEMA_LANCEMENTS = {
     "type": "object",
     "properties": {"lancements": {"type": "array", "items": {
         "type": "object",
-        "properties": {"i": {"type": "integer"}, "nom": {"type": "string"}, "titre": {"type": "string"}, "prevu": {"type": "string"},
+        "properties": {"i": {"type": "integer"}, "nom": {"type": "string"}, "accroche": {"type": "string"},
+                       "public": {"type": "integer", "enum": [1, 2, 3]}, "titre": {"type": "string"}, "prevu": {"type": "string"},
                        "pourquoi": {"type": "string"}, "lieu": {"type": "string"},
                        "pratique": {"type": "array", "items": _LIGNE},
                        "famille": {"type": "string", "enum": ["space", "aerospace"]},
                        "importance": {"type": "integer"}},
-        "required": ["i", "nom", "titre", "prevu", "pourquoi", "lieu", "pratique", "famille", "importance"],
+        "required": ["i", "nom", "accroche", "public", "titre", "prevu", "pourquoi", "lieu", "pratique", "famille", "importance"],
         "additionalProperties": False}}},
     "required": ["lancements"], "additionalProperties": False,
 }
@@ -936,9 +974,12 @@ def lancements(db, client, modele_id, existants: list[dict], futurs: list[dict],
             "pratique": _pratique(x.get("pratique")), "lien_direct": video, "lien_direct_nom": video_nom,
             "statut": "prevu", "verifie_le": datetime.now(timezone.utc).isoformat(),
         }
-        if not ligne["title"] or not place_libre(futurs, ligne["family"], ligne["importance"]):
+        public = int(x.get("public") or 1)
+        if not ligne["title"] or public < 2 or not place_libre(futurs, ligne["family"], ligne["importance"], public):
             continue
-        refus = QUOTA.accepte(ligne["family"], ligne["feed"], ligne["importance"]) if QUOTA else ""
+        refus = QUOTA.accepte(ligne["family"], ligne["feed"], ligne["importance"], public) if QUOTA else ""
+        if not refus and not grand(ligne["importance"], public) and trop_de_fusees(futurs, "lancement", ligne["family"]):
+            refus = f"déjà {FUSEES_MAX} fusées dans l'onglet"
         if refus:
             log(f"  · À venir : lancement « {ligne['title'][:50]} » pas ajouté ({refus})")
             continue
@@ -1262,7 +1303,7 @@ def passage_agent(db, client, modele_id: str, ajoutes: list[dict], log, sans_et_
     # --- 1) Nouvelles cartes (ou date mise à jour) ---
     familles = sorted(familles_science | familles_tech)
     # Variété (choix de Maxime) : d'abord les domaines qui ont le moins d'événements à venir ;
-    # plafond de 25 % par domaine, sauf ★★★ et plus (place_libre).
+    # plafond de 25 % par domaine, sauf grands événements (place_libre).
     def nb_famille(f):
         horizon = (aujourd_hui + timedelta(days=90)).isoformat()
         return sum(1 for e in futurs if e.get("family") == f and e["event_date"] <= horizon)
@@ -1274,7 +1315,7 @@ def passage_agent(db, client, modele_id: str, ajoutes: list[dict], log, sans_et_
         st = {"reporte": ", reporté", "annule": ", annulé"}.get(e.get("statut") or "", "")
         return f"{e['event_date']}{' ' + t if t else ''}{' ' + str(e.get('event_time')) + ' heure de Paris' if e.get('event_time') else ''}{st}"
 
-    # Quotas pleins : on n'examine que quelques articles, pour ne pas rater un grand événement (★★★)
+    # Quotas pleins : on n'examine que quelques articles, pour ne pas rater un grand événement
     for art in choix[:3 if QUOTA.plein() else MAX_PAR_PASSAGE]:
         try:
             lire_debut_page(art)
@@ -1347,16 +1388,22 @@ def passage_agent(db, client, modele_id: str, ajoutes: list[dict], log, sans_et_
             }
             if not ligne["title"]:
                 continue
+            public = int(r.get("public") or 1)
+            if public < 2:
+                log(f"  · À venir : « {ligne['title'][:60]} » écarté (n'intéresse que les passionnés)")
+                continue
             jumelle = _jumelle(futurs, ligne)
             if jumelle:
                 _ajouter_source(db, jumelle, art, log)
                 urls.add(art["url"])
                 log(f"  · À venir : « {ligne['title'][:60]} » pas ajouté (même événement que « {jumelle['title'][:50]} »)")
                 continue
-            if not place_libre(futurs, fam, ligne["importance"]):
+            if not place_libre(futurs, fam, ligne["importance"], public):
                 log(f"  · À venir : « {ligne['title'][:60]} » écarté (domaine déjà à 25 %)")
                 continue
-            refus = QUOTA.accepte(fam, feed, ligne["importance"])
+            refus = QUOTA.accepte(fam, feed, ligne["importance"], public)
+            if not refus and not grand(ligne["importance"], public) and trop_de_fusees(futurs, type_, fam):
+                refus = f"déjà {FUSEES_MAX} fusées dans l'onglet"
             if refus:
                 log(f"  · À venir : « {ligne['title'][:60]} » pas ajouté ({refus})")
                 continue

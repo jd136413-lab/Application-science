@@ -20,7 +20,9 @@ Détails techniques : `agent/README.md`. Ici, l'essentiel pour reprendre.
    la permet (communiqués, NASA, ESO, PLOS… ; jamais d'image générée, jamais de photo d'agence), **vidéo
    officielle** à l'appui si l'article en contient une (`videos.py`).
 6. **À venir** (`a_venir.py`, `a_venir_blocs.py`, `calendrier_a_venir.json`) : cartes d'événements (lancements,
-   éclipses, salons), 8 résumés au plus par passage, mises à jour de dates et « C'est arrivé ».
+   éclipses, salons, santé, nature), 8 résumés au plus par passage, mises à jour de dates et « C'est arrivé ». **Depuis le 01/01/2027, pour le plus grand nombre** : note `public`
+   1 à 3 et accroche, 10 fusées au plus (`FUSEES_MAX`), `public` 3 ou ★★★★ passent quand c'est plein. Une date prouvée par la chaîne n'est plus écrasée par le calendrier
+   (sauf `_date_du`). Test gratuit : `agent/test_a_venir_public.py`.
 7. **Notifications** Firebase par famille et niveau d'importance (`notifications.py`).
 8. Copie des textes sources et des statistiques de lecture dans le repo privé `novastem-suivi`
    (`passages/<date>-<heure>-<run>/`).
