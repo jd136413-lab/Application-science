@@ -819,44 +819,6 @@
     {
       "_des": "2027-01-02",
       "_verif": [
-        "https://www.bretagne-vivante.org/2026/12/comptage-des-oiseaux-des-jardins-2026-les-bretons-au-rendez-vous/"
-      ],
-      "title": "Nature : la France compte les oiseaux de ses jardins",
-      "prevu": "Pendant un week-end, chacun peut observer les oiseaux une heure depuis un jardin, un balcon ou un parc, et envoyer son résultat.",
-      "pourquoi": "Ces comptages montrent aux chercheurs quelles espèces se portent bien et lesquelles disparaissent.",
-      "type": "evenement",
-      "family": "environment",
-      "feed": "science",
-      "event_date": "2027-01-30",
-      "precision": "jour",
-      "importance": 2,
-      "source_url": "https://www.lpo.fr/s-engager-a-nos-cotes/sciences-participatives/observatoire-oiseaux-des-jardins/30-et-31-janvier-2027-comptage-national-des-oiseaux-des-jardins",
-      "source_name": "LPO",
-      "event_end": "2027-01-31",
-      "lieu": "Partout en France",
-      "lien_direct": "https://www.oiseauxdesjardins.fr/",
-      "lien_direct_nom": "Oiseaux des jardins (pour participer)",
-      "pratique": [
-        {
-          "k": "qui",
-          "t": "Qui",
-          "v": "Tout le monde, même sans rien y connaître ; c'est gratuit"
-        },
-        {
-          "k": "duree",
-          "t": "Combien de temps",
-          "v": "Une heure, le samedi ou le dimanche"
-        },
-        {
-          "k": "voir",
-          "t": "Comment",
-          "v": "Noter, pour chaque espèce, le plus grand nombre d'oiseaux vus en même temps"
-        }
-      ]
-    },
-    {
-      "_des": "2027-01-02",
-      "_verif": [
         "https://topactu.fr/batteries-amovibles-18-fevrier-2027-article-11-reglement-europeen/",
         "https://droidfeats.com/eu-replaceable-battery-rule-switch-phones/",
         "https://www.ul.com/news/eu-expands-portable-battery-removability-derogations"
