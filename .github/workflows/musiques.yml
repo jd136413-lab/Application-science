@@ -1,0 +1,21 @@
+# Va chercher les musiques libres (CC BY 4.0) de video3d/musiques/liste.json et les dépose sur la branche rendus-video. Gratuit.
+name: Musiques libres
+
+on:
+  push:
+    branches: ["claude/project-thread-yxl4zo"]
+    paths: ["video3d/musiques/liste.json"]
+
+permissions:
+  contents: write
+
+jobs:
+  musiques:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PROJET: musiques
+    steps:
+      - uses: actions/checkout@v5
+      - run: pip install -q requests && python video3d/musiques/recuperer.py /tmp/musiques
+      - run: bash video3d/deposer.sh /tmp/musiques originaux "Musiques libres (CC BY 4.0)"
