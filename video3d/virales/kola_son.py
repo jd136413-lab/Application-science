@@ -28,13 +28,8 @@ a = D['verifier']; vent(a, 2.5, [(0, .4), (2.5, .6)], (200, 1100), .4); grince(a
 for t in (.95, 1.25, 1.50, 1.70): clac(a + t, 190, .35, .5); bim(a + t, 95, .5)
 K = s.N / S
 fin('kola', plan=[
- (0, D['assiette'], 'hidden-agenda', 0, -13, .02, .2),                             # le couvercle : mystère
- (D['assiette'], D['casse'] + 1.54, 'investigations', 12, -15, .3, .03),           # l'explication, coupée quand le tuyau casse
- (D['pointe'], D['coince'] + .1, 'investigations', 48, -15, .4, .3),               # la boue, les fossiles
- (D['coince'] + .1, D['coince'] + 2.04, 'hidden-agenda', 64, -12, .1, .03),        # ça se tord… cassé
+ (0, D['coince'] + 2.04, 'investigations', 12, -14, .02, .03),                     # le mystère et l'explication, coupés quand le tuyau casse
  (D['detour'] + .05, D['detour'] + 4.42, 'mountain-king', 93, -9, .1, .03),        # la course au record
- (D['thermo'], D['ferme'] + .42, 'hitman', 15, -15, .4, .03),                      # la chaleur monte, le trou se referme
- (D['centre'], D['legende'] + .1, 'floating-cities', 64, -14, .4, .2),             # le centre de la Terre, la pomme
+ (D['thermo'], D['legende'] + .1, 'investigations', 40, -14, .4, .2),              # la chaleur, le centre de la Terre, la pomme
  (D['legende'] + .1, D['cinema'] + .54, 'hitman', 60, -12, .6, .03),               # la légende de l'enfer, coupée par le clap de cinéma
- (D['cinema'] + .75, D['verifier'], 'monkeys', 64, -9, .02, .1),                   # c'était un film
- (D['verifier'], D['verifier'] + 2.5, 'hidden-agenda', 0, -13, .1, .1), (D['verifier'] + 2.5, K, 'hidden-agenda', 2.5, -8, .1, .15)])
+ (D['cinema'] + .75, D['verifier'] + 2.5, 'investigations', 12, -13, .05, .1), (D['verifier'] + 2.5, K, 'investigations', 16.3, -8, .1, .15)])

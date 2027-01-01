@@ -34,8 +34,6 @@ fin('jupiter', plan=[
  (D['fournaise'], D['ouvre'] + 1.1, 'volatile-reaction', 32, -13, .03, .03),       # … la fournaise, coupée par le parachute
  (D['ammoniac'], D['vingt'], 'floating-cities', 64, -14, .6, .1),                  # les nuages
  (D['vingt'], D['orage'], 'carefree', 0, -7, .02, .03),                            # 20 degrés, transat
- (D['orage'], D['ecrase'] + 2.88, 'volatile-reaction', 64, -14, .03, .03),         # l'orage, puis le baril écrasé
- (D['sonde'], D['sonde'] + 1.34, 'floating-cities', 100, -13, .1, .03),            # la sonde meurt ; dans le noir, plus de musique
- (D['ocean'] + 1.0, D['arret'] + .94, 'space-1990', 84, -13, 1.2, .03),            # l'océan, la descente, coupée à l'arrêt
- (D['balance'], D['mars'] + .1, 'floating-cities', 120, -14, .5, .1),              # flotter pour toujours
+ (D['orage'], D['sonde'] + 1.34, 'floating-cities', 92, -13, .1, .03),             # l'orage, la pression ; la sonde meurt, dans le noir plus de musique
+ (D['ocean'] + 1.0, D['mars'] + .1, 'floating-cities', 120, -14, 1.2, .1),         # l'océan, la descente, flotter pour toujours
  (D['mars'] + .4, K, 'carefree', 0, -8, .02, .15)])

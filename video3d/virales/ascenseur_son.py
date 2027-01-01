@@ -23,11 +23,8 @@ for k in range(12): P('fx', cloche(hz(72 + (0, 2, 4, 7, 9, 12)[k % 6] + 12 * (k 
 clac(a + .55, 620, .3); rebond(a + 1.75, 240, .35)
 K = s.N / S
 fin('ascenseur', plan=[
- (0, D['arrache'] + 2.05, 'monkeys', 96, -12, .02, .03),                           # l'idée géniale, coupée net quand le satellite arrache tout
- (D['haut'], D['casse'] + 1.8, 'floating-cities', 64, -15, .6, .03),               # l'explication : ambiance calme de l'espace, coupée quand le câble casse
- (D['nano'], D['monte'] + .1, 'floating-cities', 104, -15, .4, .5),                # la solution
- (D['monte'] + .25, D['monte'] + 2.84, 'local-forecast-elevator', 0, -16, .1, .03),# on monte : la petite musique de la cabine, tout bas, coupée par la surprise
- (D['iss'], D['musique'], 'floating-cities', 148, -15, .5, .05),                   # pourquoi les astronautes flottent
- (D['musique'], D['japon'] + .15, 'local-forecast-elevator', 0, -2, .01, .3),     # LE gag : la musique d'ascenseur passe devant
- (D['japon'], D['boutons'] + .1, 'investigations', 12, -14, .3, .2),               # au laboratoire
- (D['boutons'] + .55, K, 'local-forecast-elevator', 0, -5, .02, .15)])            # tous les étages : elle revient, jusqu'à Google Play
+ (0, D['arrache'] + 2.05, 'floating-cities', 16, -12, .02, .03),                   # coupée quand le satellite arrache tout
+ (D['haut'], D['musique'], 'floating-cities', 64, -14, .6, .05),                   # une seule ambiance pour toute l'explication
+ (D['musique'], D['japon'] + .15, 'local-forecast-elevator', 0, -2, .01, .4),      # LE gag : la musique d'ascenseur passe devant
+ (D['japon'], D['boutons'] + .5, 'floating-cities', 104, -14, .5, .1),             # retour à l'explication
+ (D['boutons'] + .55, K, 'local-forecast-elevator', 0, -5, .02, .15)])

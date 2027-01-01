@@ -29,10 +29,8 @@ K = s.N / S
 fin('avion', plan=[
  (0, D['rapide'] - .02, 'spy-glass', 16, -12, .02, .03),                           # l'espion qui fuit
  (D['rapide'] + .1, D['chauffe'] + .2, 'movement-proposition', 16, -11, .05, .4),  # la vitesse
- (D['chauffe'], D['allumette'], 'spy-glass', 48, -15, .5, .1),                     # l'explication : jazz d'espion, tout bas
- (D['allumette'], D['eteint'] + .42, 'hidden-agenda', 76, -10, .05, .03),          # l'allumette tombe… plouf
- (D['demarre'], D['demarre'] + 2.14, 'spy-glass', 56, -14, .3, .03),              # comment démarrer ?
+ (D['chauffe'], D['eteint'] + .42, 'spy-glass', 48, -14, .5, .03),                 # l'explication : jazz d'espion, coupé par le plouf
+ (D['demarre'], D['demarre'] + 2.14, 'spy-glass', 56, -14, .3, .03),               # comment démarrer ?
  (D['verte'] + .62, D['aucun'] + .08, 'movement-proposition', 117, -10, .03, .05), # il décolle, il accélère, les missiles
- (D['aucun'] + 1.15, D['atterrit'], 'carefree', 0, -11, .02, .1),                  # aucun ne l'a touché
- (D['atterrit'], D['refuit'] + .25, 'spy-glass', 140, -14, .2, .03),               # il atterrit, il refroidit
+ (D['aucun'] + 1.15, D['refuit'] + .25, 'spy-glass', 140, -13, .1, .03),           # aucun ne l'a touché, il atterrit
  (D['refuit'] + .5, K, 'spy-glass', 16, -8, .02, .15)])

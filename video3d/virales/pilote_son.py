@@ -32,10 +32,9 @@ for k in range(5): clac(a + 4.35 + .11 * k, 800 + 90 * (k % 2), .22 - .02 * k, .
 K = s.N / S
 fin('pilote', plan=[
  (0, D['depart'], 'volatile-reaction', 32, -13, .02, .03),                         # dehors !
- (D['depart'], D['parebrise'] + .75, 'carefree', 0, -11, .05, .4),                 # les vacances
- (D['parebrise'] + .7, D['parebrise'] + 2.6, 'hidden-agenda', 76, -12, .2, .03),   # les vis lâchent
- (D['pression'], D['pression'] + 2.0, 'hidden-agenda', 28, -14, .3, .03),          # l'air sous pression
+ (D['depart'], D['parebrise'] + 2.6, 'carefree', 0, -11, .05, .03),                # les vacances, coupées quand le pare-brise s'envole
+ (D['pression'], D['pression'] + 2.0, 'investigations', 12, -14, .3, .03),         # l'air sous pression
  (D['genoux'], D['inerte'] + .1, 'volatile-reaction', 64, -14, .1, .6),            # l'urgence ; quand il ne bouge plus, plus de musique
- (D['lacher'] + .1, D['pose_'] + .42, 'mountain-king', 91, -11, .2, .03),          # ils tiennent 20 minutes
+ (D['lacher'] + .1, D['pose_'] + .42, 'volatile-reaction', 92, -13, .2, .03),      # ils tiennent 20 minutes
  (D['vivant'] + 1.05, D['veille'] + .1, 'carefree', 0, -10, .02, .4),              # vivant !
  (D['veille'], K - 2.5, 'investigations', 12, -14, .3, .1), (K - 2.5, K, 'investigations', 20.6, -8, .1, .15)])

@@ -305,4 +305,4 @@ Document complet pour Maxime : https://claude.ai/artifact/KF5tcjxSnZGGAh8UWHBxDe
 - **Une seule vidéo à la fois sur GitHub** : 20 machines partagées avec la chaîne des fiches (8 h 11 et 18 h 11).
 - **Musique (règles de Maxime, 01/01/2027)** : ne plus rien composer ; musiques libres déjà faites (`video3d/musiques/`, Kevin MacLeod, CC BY 4.0, auteur cité dans
   la description) ; **changer de musique selon le moment** : ambiance discrète pendant les explications (-14 à -16 dB sous la voix), musique du sujet quand on en parle
-  (ascenseur), montée avant un choc, coupure nette sur le choc, silence quand c'est grave. Tableau `plan` en bas de chaque `<film>_son.py`.
+  (ascenseur), montée avant un choc, coupure nette sur le choc, silence quand c'est grave. **2 ou 3 musiques au maximum par vidéo**. Tableau `plan` en bas de chaque `<film>_son.py`.
