@@ -38,13 +38,13 @@ def connexion():
 
 
 def titres_en_ligne(s):
-    """Nom de la chaîne et titres de toutes ses vidéos, y compris privées et programmées."""
+    """Nom de la chaîne et {titre: code} de toutes ses vidéos, y compris privées et programmées."""
     chaines = controler(s.get(f"{API}/youtube/v3/channels", timeout=60, params={
         "part": "snippet,contentDetails", "mine": "true"}), "lecture de la chaîne").json().get("items", [])
     if not chaines:
         sys.exit("ERREUR : ce compte Google n'a pas de chaîne YouTube.")
     liste = chaines[0]["contentDetails"]["relatedPlaylists"]["uploads"]
-    titres, page = set(), None
+    titres, page = {}, None
     while True:
         params = {"part": "snippet", "playlistId": liste, "maxResults": 50}
         if page:
@@ -53,11 +53,23 @@ def titres_en_ligne(s):
         if r.status_code == 404:      # chaîne sans vidéo
             break
         d = controler(r, "lecture des vidéos").json()
-        titres |= {v["snippet"]["title"].strip() for v in d.get("items", [])}
+        titres |= {v["snippet"]["title"].strip(): v["snippet"]["resourceId"]["videoId"] for v in d.get("items", [])}
         page = d.get("nextPageToken")
         if not page:
             break
     return chaines[0]["snippet"]["title"], titres
+
+
+def etats(s, deja):
+    """Affiche l'état de chaque vidéo de la chaîne : publique ou privée, date prévue, refus éventuel."""
+    codes = list(deja.values())
+    for i in range(0, len(codes), 50):
+        d = controler(s.get(f"{API}/youtube/v3/videos", timeout=60, params={
+            "part": "snippet,status", "id": ",".join(codes[i:i + 50])}), "lecture des états").json()
+        for v in d.get("items", []):
+            e = v["status"]
+            print("état :", v["snippet"]["title"][:60], "|", e["privacyStatus"], "|", e.get("publishAt", "sans date"), "|",
+                  e.get("uploadStatus"), e.get("rejectionReason") or e.get("failureReason") or "")
 
 
 def heure_utc(sortie):
@@ -98,6 +110,8 @@ def main():
     s = connexion()
     chaine, deja = titres_en_ligne(s)
     print(f"Chaîne : {chaine}, {len(deja)} vidéos.")
+    if mode == "verifier":
+        etats(s, deja)
     for v in sorted(videos, key=lambda v: v["sortie"]):
         quand = heure_utc(v["sortie"])
         if v["titre"].strip() in deja:
