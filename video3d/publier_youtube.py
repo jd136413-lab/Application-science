@@ -68,6 +68,8 @@ def etats(s, deja):
             "part": "snippet,status", "id": ",".join(codes[i:i + 50])}), "lecture des états").json()
         for v in d.get("items", []):
             e = v["status"]
+            if e["privacyStatus"] != "public" and not e.get("publishAt"):
+                continue              # vidéos privées de Maxime : le journal GitHub est public, ne jamais les afficher
             print("état :", v["snippet"]["title"][:60], "|", e["privacyStatus"], "|", e.get("publishAt", "sans date"), "|",
                   e.get("uploadStatus"), e.get("rejectionReason") or e.get("failureReason") or "")
 

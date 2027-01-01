@@ -114,3 +114,4 @@ après chaque changement important.**
 - 31/12/2026 (13h) — Short YouTube des cartes refusé par Buffer le 29/12 (Shorts automatiques bloqués sur le plan gratuit) : reprogrammé le 01/01 à 22 h dans Metricool. Choix demandé à Maxime pour les Shorts suivants. [skip ci]
 - 01/01/2027 (17h) — Cause du blocage des Shorts trouvée (Buffer gratuit, coupé le 29/12). Robot YouTube écrit, pas encore branché : attend le choix de Maxime. [skip ci]
 - 01/01/2027 (17h15) — Maxime choisit le robot YouTube. Calendrier de 17 Shorts prêt, périhélie du 02/01 activé dans Metricool. On attend ses 3 clés Google. [skip ci]
+- 01/01/2027 (17h20) — Robot YouTube branché par Maxime (3 secrets GitHub `YOUTUBE_…`) : 17 Shorts programmés du 05/01 au 11/02. [skip ci]

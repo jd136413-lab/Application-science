@@ -50,12 +50,12 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
   29/12** (plafond de Google partagé par tous ses clients, aucune date de retour). Les deux messages d'erreur ont cette même cause. Vénus (31/12) a échoué aussi.
   Solution conseillée : **robot à nous** (`video3d/publier_youtube.py`, `.github/workflows/youtube.yml`, `video3d/calendrier-youtube.json`), possible
   car YouTube ne bloque plus en privé les envois des projets non vérifiés depuis le 02/11/2026, et que Google propose un « Personal mode » sans
-  vérification ni accès qui expire au bout de 7 jours. Écrit et essayé avec un faux serveur, **jamais encore sur la vraie chaîne**.
-  **Maxime a choisi le robot le 01/01 à 17h07.** On attend ses 3 secrets GitHub (`YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`, `YOUTUBE_REFRESH_TOKEN`),
-  clics : https://claude.ai/artifact/CMQY4eD7nfEx7qAwYyxJNv. Ensuite : champ « mode » du calendrier sur « essai » (une vidéo privée), puis « programmer »
-  (17 Shorts du 05/01 au 11/02, Vénus le 08/01) ; un envoi du calendrier sans [skip ci] sur la branche `claude/project-thread-yxl4zo` lance le robot.
-  Après le dépôt : mettre en brouillon les copies YouTube de Metricool (ADN 02/02, bouchon 23/03) et de Buffer. Restent dans Metricool pour YouTube :
-  cartes 01/01, périhélie 02/01 (activé), verre d'eau 14/01, Mercure 13/02, arbres 16/02. Janvier = 20/20.
+  vérification ni accès qui expire au bout de 7 jours. 
+  **Maxime a choisi le robot le 01/01 à 17h07, et il marche** : essai privé réussi, puis 17 Shorts déposés et programmés par YouTube à 22 h, du 05/01
+  au 11/02 (Vénus le 08/01), dates relues sur la chaîne. Copies YouTube de Buffer et de Metricool (ADN, bouchon) passées en brouillon : ne pas les réactiver.
+  **Pour de nouveaux Shorts** : les ajouter à `video3d/calendrier-youtube.json`, mettre « mode » sur « programmer », augmenter « passage », pousser sur la
+  branche `claude/project-thread-yxl4zo` SANS [skip ci]. Une vidéo déjà sur la chaîne (même titre) n'est pas redéposée. « verifier » relit l'état des vidéos.
+  Restent dans Metricool pour YouTube : cartes 01/01, périhélie 02/01, verre d'eau 14/01, Mercure 13/02, arbres 16/02. Janvier = 20/20.
 - 31/12 (13h) : **le Short YouTube des cartes n'est pas sorti le 29/12** (Instagram et Facebook, oui). Buffer refuse désormais la publication
   automatique des Shorts sur son plan gratuit (seulement une notification pour publier à la main). Reprogrammé le 01/01 à 22 h dans Metricool.
   Vénus (31/12) et tous les Shorts suivants encore dans Buffer échoueront aussi. Le verre d'eau du 14/01 (Instagram, Facebook) est passé dans Buffer
