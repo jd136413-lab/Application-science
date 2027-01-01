@@ -380,8 +380,11 @@ def etude_ancienne(texte_sources: str, annee: int | None = None) -> str:
     annee = annee or datetime.date.today().year
     # 22/12 soir (suivi qualité) : référence de revue « …: Planets, 2025; 130 (9) » en bas des pages ScienceDaily
     # (soufre lunaire de septembre 2025 repris le 22/12/2026, 5e sujet ancien en deux semaines)
-    vieilles = [a for motif in (ETUDE_DATEE, REFERENCE_REVUE) for a in motif.findall(texte_sources or "")
-                if int(a) < annee]
+    # 23/12 (suivi qualité) : la date d'une AUTRE étude citée par la source ne compte pas (« In a separate study published
+    # in 2024 » : la fiche des cristaux du temps du 21/12/2026 disait « Étude parue en 2024 »)
+    vieilles = [m.group(1) for motif in (ETUDE_DATEE, REFERENCE_REVUE) for m in motif.finditer(texte_sources or "")
+                if int(m.group(1)) < annee and not AUTRE_ETUDE.search(
+                    re.split(r"[.!?]\s", texte_sources[max(0, m.start() - 80):m.start()])[-1] + m.group(0))]
     # 09/12 soir : DOI Springer Nature « s41467-025-… » = article enregistré en 2025 (inflammation UCL republiée)
     if datetime.date.today().month >= 4:
         doi = [a for a in DOI_NATURE.findall(texte_sources or "") if 2000 + int(a) < annee]
@@ -398,6 +401,8 @@ def etude_ancienne(texte_sources: str, annee: int | None = None) -> str:
     return ""
 
 
+AUTRE_ETUDE = re.compile(r"\b(?:separate|previous(?:ly)?|earlier|prior|another|since|depuis|années|autre étude|"
+                         r"précédente?s?|antérieure?s?)\b", re.I)
 REFERENCE_REVUE = re.compile(r",\s((?:19|20)\d\d);\s?\d+\s?\(")
 DOI_NATURE = re.compile(r"10\.1038/s\d{5}-0(\d\d)-")
 DOI_ELSEVIER = re.compile(r"10\.1016/j\.[a-z]+\.((?:19|20)\d\d)\.(\d\d)\.\d")

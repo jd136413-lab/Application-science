@@ -1,0 +1,81 @@
+{
+ "titre": "14 secondes dans le vide",
+ "version": "v1 du 24/12/2026",
+ "langue": "fr",
+ "moteur": "blender (voir ../../virales/README.md)",
+ "sources": [
+  "https://www.guinnessworldrecords.com/world-records/447311-highest-equivalent-altitude-exposure-survived",
+  "https://aerospaceweb.org/question/atmosphere/q0291.shtml",
+  "https://engines.egr.uh.edu/episode/2691",
+  "https://www.livescience.com/human-body-no-spacesuit",
+  "https://en.wikipedia.org/wiki/Armstrong_limit"
+ ],
+ "consigne_voix": "Lis en français, du premier au dernier mot, le texte qui suit. Tu es un créateur de vidéos courtes passionné qui raconte à ses amis une histoire complètement folle : voix jeune, complice, captivante, débit très rapide et dynamique, une pointe d'humour, pleine d'énergie sans crier, avec un silence très court entre les phrases. Texte : ",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "Sa combinaison vient de lâcher. Il lui reste 14 secondes.",
+   "dit": "Sa combinaison vient de lâcher. Il lui reste quatorze secondes."
+  },
+  {
+   "id": "p2",
+   "texte": "1966, à la NASA. Un ingénieur teste une combinaison spatiale dans une chambre vidée de son air.",
+   "dit": "Dix-neuf cent soixante-six, à la Nasa. Un ingénieur teste une combinaison spatiale dans une chambre vidée de son air."
+  },
+  {
+   "id": "p3",
+   "texte": "Mais le tuyau qui la gonfle se détache. Et toute la pression s'échappe."
+  },
+  {
+   "id": "p4",
+   "texte": "Il va exploser, comme dans les films ? Non. Sa peau est bien assez solide."
+  },
+  {
+   "id": "p5",
+   "texte": "Il va geler ? Non plus. Dans le vide, il n'y a pas d'air pour emporter sa chaleur."
+  },
+  {
+   "id": "p6",
+   "texte": "Mais il y a pire. D'habitude, l'air appuie sur toi. Et c'est lui qui empêche l'eau de bouillir trop tôt."
+  },
+  {
+   "id": "p7",
+   "texte": "En haut de l'Everest, elle bout déjà vers 70 degrés. Et dans le vide, la chaleur de ton corps suffit.",
+   "dit": "En haut de l'Everest, elle bout déjà vers soixante-dix degrés. Et dans le vide, la chaleur de ton corps suffit."
+  },
+  {
+   "id": "p8",
+   "texte": "Donc sur sa langue, sa salive se met à bouillir !"
+  },
+  {
+   "id": "p9",
+   "texte": "Et son sang ? Il tient : ses vaisseaux le gardent sous pression."
+  },
+  {
+   "id": "p10",
+   "texte": "Mais ses poumons travaillent à l'envers : ils vident son sang de son oxygène. Et son cerveau s'éteint."
+  },
+  {
+   "id": "p11",
+   "texte": "14 secondes. Il s'effondre.",
+   "dit": "Quatorze secondes. Il s'effondre."
+  },
+  {
+   "id": "p12",
+   "texte": "Donc ses collègues ouvrent les vannes à fond. L'air revient. Et 87 secondes plus tard... il ouvre les yeux.",
+   "dit": "Donc ses collègues ouvrent les vannes à fond. L'air revient. Et quatre-vingt-sept secondes plus tard... il ouvre les yeux."
+  },
+  {
+   "id": "p13",
+   "texte": "Il n'a rien. Juste mal à une oreille. Il rentre même déjeuner chez lui."
+  },
+  {
+   "id": "p14",
+   "texte": "Son dernier souvenir ? Sa salive qui pétillait sur sa langue."
+  },
+  {
+   "id": "p15",
+   "texte": "Tout ça, pour un tuyau mal accroché."
+  }
+ ]
+}

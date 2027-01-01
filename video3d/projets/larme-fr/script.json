@@ -1,0 +1,80 @@
+{
+ "titre": "La larme de verre",
+ "version": "v1 du 01/01/2027",
+ "langue": "fr",
+ "moteur": "blender (voir ../../virales/README.md)",
+ "sources": [
+  "https://www.purdue.edu/newsroom/releases/2017/Q2/research-solves-centuries-old-riddle-of-prince-ruperts-drops.html",
+  "https://en.wikipedia.org/wiki/Prince_Rupert%27s_drop"
+ ],
+ "consigne_voix": "Lis en français, du premier au dernier mot, le texte qui suit. Tu es un créateur de vidéos courtes passionné qui raconte à ses amis une histoire complètement folle : voix jeune, complice, captivante, débit très rapide et dynamique, une pointe d'humour, pleine d'énergie sans crier, avec un silence très court entre les phrases. Texte : ",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "Tape sur ce verre avec un marteau : rien."
+  },
+  {
+   "id": "p2",
+   "texte": "Mais pince sa queue, et il explose."
+  },
+  {
+   "id": "p3",
+   "texte": "Pour en faire un, tu laisses tomber une goutte de verre fondu dans de l'eau froide."
+  },
+  {
+   "id": "p4",
+   "texte": "Dehors, le verre durcit d'un coup. Mais dedans, il est encore mou et brûlant."
+  },
+  {
+   "id": "p5",
+   "texte": "Et en refroidissant, le cœur rétrécit. Donc il tire sur la surface, de toutes ses forces."
+  },
+  {
+   "id": "p6",
+   "texte": "Résultat : la surface est écrasée sur elle-même. Près de 7 000 fois la pression de l'air.",
+   "dit": "Résultat : la surface est écrasée sur elle-même. Près de sept mille fois la pression de l'air."
+  },
+  {
+   "id": "p7",
+   "texte": "Donc aucune fissure ne peut s'ouvrir."
+  },
+  {
+   "id": "p8",
+   "texte": "Tu poses une voiture dessus ? Ça tient."
+  },
+  {
+   "id": "p9",
+   "texte": "Mais la queue, elle, est fine comme une mine de crayon."
+  },
+  {
+   "id": "p10",
+   "texte": "Donc si tu la casses, la fissure entre dans le cœur. Et là, tout est tendu comme un élastique."
+  },
+  {
+   "id": "p11",
+   "texte": "Elle file vers la tête à plus de 6 000 km/h. Plus vite qu'une balle de fusil.",
+   "dit": "Elle file vers la tête à plus de six mille kilomètres heure. Plus vite qu'une balle de fusil."
+  },
+  {
+   "id": "p12",
+   "texte": "Et il ne reste que de la poudre."
+  },
+  {
+   "id": "p13",
+   "texte": "En 1661, le roi d'Angleterre s'amusait déjà avec. Il a fallu plus de 350 ans pour tout comprendre.",
+   "dit": "En seize cent soixante et un, le roi d'Angleterre s'amusait déjà avec. Il a fallu plus de trois cent cinquante ans pour tout comprendre."
+  },
+  {
+   "id": "p14",
+   "texte": "Et aujourd'hui, la même astuce protège l'écran de ton téléphone."
+  },
+  {
+   "id": "p15",
+   "texte": "Attends, donc mon téléphone peut exploser ?"
+  },
+  {
+   "id": "p16",
+   "texte": "Non. Lui, il n'a pas de queue."
+  }
+ ]
+}

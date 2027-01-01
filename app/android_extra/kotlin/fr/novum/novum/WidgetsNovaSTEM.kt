@@ -10,7 +10,7 @@
 //    éléments affichés, ce qu'ouvre un toucher ;
 //  - style (20/12) : grande image de la fiche en fond avec un voile sombre pour lire le texte, sinon dégradé de la
 //    couleur du domaine et sa grande icône en filigrane (comme la carte « À la une » de l'accueil) ; tuiles des jeux
-//    colorées, série, prochain élément du tableau périodique et sa barre d'atomes. Les fonds dégradés, les photos et
+//    colorées et série. Les fonds dégradés, les photos et
 //    les barres sont dessinés ici en images (Bitmap) : les RemoteViews ne savent pas dessiner de dégradé variable.
 //    Toutes les couleurs viennent de l'appli (StyleWidget dans widgets_accueil.dart), l'aperçu des réglages aussi.
 // Sans l'appli, Android redessine les widgets toutes les 3 heures (updatePeriodMillis) : si le jour a changé,
@@ -319,22 +319,6 @@ private class DessinWidgets(private val ctx: Context, private val type: String, 
         return b
     }
 
-    /** Barre de progression arrondie (atomes vers le prochain élément). */
-    private fun barre(lDp: Float, hDp: Float, part: Float, piste: Int, plein: Int): Bitmap {
-        val (b, c, _) = toile(lDp, hDp, 700)
-        val l = b.width.toFloat()
-        val h = b.height.toFloat()
-        val p = Paint(Paint.ANTI_ALIAS_FLAG)
-        p.color = piste
-        c.drawRoundRect(RectF(0f, 0f, l, h), h / 2, h / 2, p)
-        val x = part.coerceIn(0f, 1f)
-        if (x > 0f) {
-            p.color = plein
-            c.drawRoundRect(RectF(0f, 0f, maxOf(h, l * x), h), h / 2, h / 2, p)
-        }
-        return b
-    }
-
     // ---------------------------------------------------------------- À la une
 
     private fun dessinerUne(): RemoteViews {
@@ -469,29 +453,6 @@ private class DessinWidgets(private val ctx: Context, private val type: String, 
                     v.texte(R.id.serie_texte, texte("lancer"), 14f, st.texte)
                     v.visible(R.id.serie_record, false)
                 }
-            }
-        }
-        if (taille != "petit") {
-            // Prochain élément du tableau périodique et sa barre d'atomes.
-            val tb = d.optJSONObject("tableau")
-            val avec = tb != null && montre("tableau")
-            v.visible(R.id.tableau_bloc, avec)
-            if (avec && tb != null) {
-                val prix = tb.optInt("prix", 1).coerceAtLeast(1)
-                val atomes = tb.optInt("atomes")
-                val couleur = tb.optLong("couleur", 0xFF5B4CF0).toInt()
-                v.setImageViewResource(R.id.element_fond, R.drawable.nw_carre)
-                v.teinte(R.id.element_fond, if (mode == "couleur") 0x38FFFFFF else couleur)
-                v.texte(R.id.element_symbole, tb.optString("symbole"), if (g) 19f else 12f, Color.WHITE)
-                if (g) v.texte(R.id.element_z, tb.optInt("z").toString(), 8.5f, 0xD9FFFFFF.toInt())
-                v.texte(R.id.tableau_texte, texte("prochain").replace("{nom}", tb.optString("nom")), if (g) 14f else 11.5f, st.texte)
-                val encore = texte("encore").replace("{n}", (prix - atomes).coerceAtLeast(0).toString())
-                v.texte(R.id.tableau_compte,
-                    if (g) texte("elements").replace("{n}", tb.optInt("gagnes").toString()) + "  ·  " + encore else encore,
-                    if (g) 11.5f else 11f, st.discret)
-                val lBarre = largeur - (if (g) 32f + 46f + 12f else 28f + 28f + 9f)
-                v.setImageViewBitmap(R.id.barre, barre(lBarre, if (g) 8f else 6f, atomes.toFloat() / prix, st.piste, if (mode == "couleur") Color.WHITE else couleur))
-                v.setOnClickPendingIntent(R.id.tableau_bloc, lien(if (ouvrirAccueil) "accueil" else "tableau"))
             }
         }
         return v

@@ -60,3 +60,31 @@ Future<String> traduireArticle(String texte, String langue) async {
     return texte;
   }
 }
+
+final Map<String, Future<OnDeviceTranslator?>> _depuis = {};
+
+/// Traduit [texte] de la langue [de] vers la langue [vers], ou null si ce n'est pas possible maintenant. Les
+/// dictionnaires qui manquent se téléchargent en Wi-Fi seulement, pendant ce temps l'écran s'en passe.
+Future<String?> traduireVers(String texte, {required String de, required String vers}) async {
+  final source = _langueMlKit(de), cible = _langueMlKit(vers);
+  if (source == null || cible == null) return null;
+  final cle = '$de>$vers';
+  try {
+    final t = await (_depuis[cle] ??= () async {
+      for (final l in [source, cible]) {
+        if (!await _gestionnaire.isModelDownloaded(l.bcpCode) && !await _gestionnaire.downloadModel(l.bcpCode, isWifiRequired: true)) return null;
+      }
+      return OnDeviceTranslator(sourceLanguage: source, targetLanguage: cible);
+    }());
+    if (t == null) {
+      _depuis.remove(cle);
+      return null;
+    }
+    // paragraphe par paragraphe : la traduction garde les retours à la ligne
+    final r = [for (final p in texte.split('\n')) p.trim().isEmpty ? '' : await t.translateText(p)].join('\n').trim();
+    return r.isEmpty ? null : r;
+  } catch (_) {
+    _depuis.remove(cle);
+    return null;
+  }
+}

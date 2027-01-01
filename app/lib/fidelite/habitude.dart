@@ -14,6 +14,7 @@ import '../langues.dart';
 import '../navigation.dart';
 import '../reglages.dart';
 import '../widgets.dart';
+import 'cartes/etat_cartes.dart';
 import 'elements.dart';
 import 'journal.dart';
 import 'nova.dart';
@@ -56,6 +57,7 @@ class Habitude extends ChangeNotifier {
     _charge = true;
     sauver();
     notifyListeners();
+    unawaited(cartes.bonusSerie(s)); // jour déjà compté avant d'ouvrir l'appli de nouveau
   }
 
   Future<void> sauver() async {
@@ -91,7 +93,9 @@ class Habitude extends ChangeNotifier {
     if (palier != null && paliersFetes.add('$palier@$jour')) aFeter = palier;
     sauver();
     notifyListeners();
-    if (aFeter != null) _celebrerPalier(aFeter);
+    unawaited(cartes.bonusSerie(s).then((n) {
+      if (n > 0 || aFeter != null) _celebrerSerie(s.serie, n);
+    }));
   }
 
   // ------------------------------------------------------------------ célébrations discrètes
@@ -99,10 +103,12 @@ class Habitude extends ChangeNotifier {
   /// Ouvre un écran par-dessus tout (écran « Mon parcours »), depuis un bandeau.
   static void Function(String quoi)? ouvrir;
 
-  void _celebrerPalier(int palier) {
-    _bandeau(const Nova(taille: 40, humeur: HumeurNova.fiere), tr('{n} jours d’affilée !', n: palier),
-        tr('Nova est fière de ta curiosité.'), 'parcours');
-  }
+  /// Une fois par jour au plus : la série et ses pochettes bonus, ou un palier atteint.
+  void _celebrerSerie(int serie, int pochettes) => _bandeau(
+      const Nova(taille: 40, humeur: HumeurNova.fiere),
+      tr('{n} jours d’affilée !', n: serie),
+      pochettes > 0 ? texteBonusSerie(pochettes) : tr('Nova est fière de ta curiosité.'),
+      'parcours');
 
   OverlayEntry? _entree;
 

@@ -1,47 +1,5 @@
 # Ouverture d'une pochette (22/12/2026) : on déchire, on retourne les cartes une à une ou toutes d'un coup.
 
-@ Déchire le haut avec ton doigt
-en Tear off the top with your finger
-es Rasga la parte de arriba con el dedo
-pt Rasga a parte de cima com o dedo
-de Reiß den oberen Rand mit dem Finger auf
-it Strappa la parte alta con il dito
-nl Scheur de bovenkant open met je vinger
-pl Oderwij górę palcem
-ru Оторви верх пальцем
-uk Відірви верх пальцем
-tr Üst kısmı parmağınla yırt
-ar مزّق الجزء العلوي بإصبعك
-hi अपनी उंगली से ऊपर का हिस्सा फाड़ो
-bn আঙুল দিয়ে উপরের অংশ ছিঁড়ে ফেলো
-ur اپنی انگلی سے اوپر کا حصہ پھاڑو
-zh 用手指撕开顶部
-ja 指で上の部分を破ろう
-ko 손가락으로 윗부분을 뜯어 보세요
-id Sobek bagian atasnya dengan jarimu
-vi Dùng ngón tay xé phần trên
-
-@ Dans le sens que tu veux
-en In either direction
-es En el sentido que quieras
-pt No sentido que quiseres
-de In welche Richtung du willst
-it Nel verso che vuoi
-nl In de richting die je wilt
-pl W dowolną stronę
-ru В любую сторону
-uk У будь-який бік
-tr İstediğin yöne doğru
-ar في أي اتجاه تريد
-hi जिस दिशा में चाहो
-bn যেদিকে খুশি
-ur جس سمت میں چاہو
-zh 往哪边撕都行
-ja どちら向きでもOK
-ko 어느 방향이든 좋아요
-id Ke arah mana pun yang kamu mau
-vi Theo hướng nào cũng được
-
 @ Retourne la carte
 en Flip the card
 es Dale la vuelta a la carta

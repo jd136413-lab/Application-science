@@ -1,4 +1,4 @@
-// Cartes à collectionner : tirage des raretés, arrivée des pochettes, doubles et fabrication (21/12/2026).
+// Cartes à collectionner : tirage des raretés, arrivée des pochettes, doubles et achat à l'unité (21/12/2026).
 import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
@@ -38,22 +38,33 @@ void main() {
     expect(c.pochettesEnAttente, pochettesMaxEnAttente);
     expect(c.avantProchaine(t0.add(const Duration(days: 2))), isNull);
     c.bonus();
-    expect(c.pochettesEnAttente, pochettesMaxEnAttente + 1);
+    expect(c.pochettesEnAttente, pochettesMaxEnAttente);
+    expect(c.pochettesAOuvrir, pochettesMaxEnAttente + 1);
+    c.bonus(5); // série d'un an : rien n'est perdu
+    expect(Collection.depuisTexte(c.versTexte()).pochettesAOuvrir, pochettesMaxEnAttente + 6);
   });
 
-  test('ouverture : la plus rare en dernier, doubles comptés, recyclage et fabrication', () {
+  test('ouverture : la plus rare en dernier, double changé en poussière, achat à l’unité', () {
     final c = Collection();
     final o = c.ranger([_c('Q1', 9), _c('Q2', 0), _c('Q3', 4), _c('Q2', 0), _c('Q4', 1)], DateTime(2026, 12, 21));
     expect(o.cartes.last.rarete, 9);
     expect(o.nouvelles.where((n) => n).length, 4);
     expect(c.total, 4);
-    expect(c.doubles(), (1, 1));
-    expect(c.recyclerDoubles(), 1);
-    expect(c.poussiere, 1);
-    c.poussiere = 600;
-    expect(c.fabriquer(_c('Q9', 5, 'ciel'), DateTime(2026, 12, 21)), isTrue);
-    expect(c.poussiere, 0);
-    expect(c.fabriquer(_c('Q10', 0), DateTime(2026, 12, 21)), isFalse);
+    expect((o.poussiere, c.poussiere), (1, 1));
+    expect(c.ranger([_c('Q1', 9)], DateTime(2026, 12, 22)).poussiere, 300);
+    c.poussiere = 800;
+    expect(c.acheterCarte(_c('Q1', 0), DateTime(2026, 12, 21)), isFalse); // déjà là
+    expect(c.acheterCarte(_c('Q9', 5, 'ciel'), DateTime(2026, 12, 21)), isTrue);
+    expect((c.poussiere, c.total), (0, 5));
+    expect(c.acheterCarte(_c('Q10', 0), DateTime(2026, 12, 21)), isFalse);
+  });
+
+  test('les doubles gardés avant le 23/12/2026 deviennent de la poussière à la lecture', () {
+    final c = Collection()..poussiere = 7;
+    c.ranger([_c('Q1', 5)], DateTime(2026, 12, 21));
+    final relue = Collection.depuisTexte(c.versTexte().replaceFirst('"t":', '"x":3,"t":'));
+    expect((relue.total, relue.poussiere), (1, 7 + 2 * 20));
+    expect(Collection.depuisTexte(relue.versTexte()).poussiere, 47); // une seule fois
   });
 
   test('plus rares, recherche, nom dans la langue et sauvegarde', () {
@@ -72,21 +83,16 @@ void main() {
     expect(Collection.depuisTexte('abîmé').total, 0);
   });
 
-  test('Supernova : 1 pochette sur 25 environ, garantie à la 40e, éléments qui manquent d’abord', () {
+  test('Supernova : une pochette sur 1 000, plus rare qu’une Légendaire, éléments qui manquent d’abord', () {
+    expect(chanceRarete(rareteMega), closeTo(.0002, 1e-9));
+    for (var r = 0; r < rareteMega; r++) {
+      expect(chanceRarete(rareteMega), lessThan(chanceRarete(r)), reason: nomsRaretes[r]);
+    }
+    expect([for (var r = 0; r <= rareteMega; r++) chanceRarete(r)].reduce((a, b) => a + b), closeTo(1, 1e-9));
     final h = math.Random(3);
     final c = Collection();
-    var oui = 0, maxSans = 0, sans = 0;
-    for (var i = 0; i < 20000; i++) {
-      if (c.megaDansPochette(h.nextDouble())) {
-        oui++;
-        sans = 0;
-      } else {
-        sans++;
-        maxSans = math.max(maxSans, sans);
-      }
-    }
-    expect(oui / 20000, inInclusiveRange(0.045, 0.07)); // 1/25 + la garantie
-    expect(maxSans, lessThan(garantieMega));
+    final oui = [for (var i = 0; i < 400000; i++) c.megaDansPochette(h.nextDouble())].where((x) => x).length;
+    expect(oui, inInclusiveRange(330, 470)); // une pochette sur 400
     final poids = List.filled(118, 1);
     final vus = <int>{};
     for (var i = 0; i < 118; i++) {
@@ -96,6 +102,6 @@ void main() {
     }
     expect(c.elementsGagnes.length, 118);
     expect(nomsRaretes[rareteMega], 'Supernova');
-    expect(c.peutFabriquer(rareteMega), isFalse);
+    expect(c.peutAcheterCarte(rareteMega), isFalse);
   });
 }

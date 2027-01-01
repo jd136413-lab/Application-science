@@ -46,6 +46,16 @@
   lancement officiel » : le juge n'avait pas reçu le nom officiel, il n'y avait donc rien à comparer. Corrigé dans
   `a_venir.py` (sans nom officiel fourni, une carte ne peut plus être retirée pour incohérence ; ce refus ne bloque plus
   la carte, qui pourra revenir seule).
+- **nouveau (23/12 matin)** — **Phrase automatique « Aucun groupe de comparaison n'est mentionné » fausse** (Alzheimer :
+  15 volontaires sous placebo, absents de l'article lu par l'agent). Quand la source se tait, le programme affirme un manque
+  que le lecteur prend pour un défaut de l'étude. 1er cas. Idée gratuite si cela revient : écrire « L'article ne parle pas
+  de groupe de comparaison » (phrase traduite dans l'appli : à changer aux deux endroits).
+- **nouveau (23/12 matin)** — **Phrase « Ni durée de vie ni date de commercialisation » encore hors sujet** (IA du MIT,
+  solvant de recyclage). Correction mineure prévue au prochain passage (plafond de 2 atteint ce matin) : ne plus l'ajouter
+  quand le chapô parle d'« une intelligence artificielle », comme c'est déjà le cas pour « modèle d'IA » et « logiciel ».
+- **nouveau (23/12 matin)** — **Report d'Ariane 6 non vu par l'agent** : annoncé le 22/12 au soir, la carte affichait encore
+  le 23/12 à 1 h 36 après le passage de 8h20. Corrigé en texte. Idée gratuite : au passage qui suit l'heure prévue d'un
+  lancement, revérifier sa carte en premier dans le calendrier officiel.
 - **nouveau (22/12 soir)** — **Illustration d'artiste créditée « Photo : NASA »** (Haumea) : le crédit est écrit d'avance
   dans `agent/sources.py` pour les 3 sources NASA, alors que leurs images sont souvent des vues d'artiste. Idée gratuite :
   crédit « Image : NASA ». À faire avec une vérification dans l'appli, qui traduit le mot « Photo » en 20 langues.
@@ -332,7 +342,7 @@
   sécurité (3,50 $)**. Si l'arrêt se déclenche, il n'y a simplement pas de nouvelle fiche jusqu'au 1er janvier (rien n'est
   cassé). Coût par passage normal. À décider par Maxime : ne rien faire (recommandé : au pire un ou deux passages sans
   fiche), ou réduire les résumés À venir par passage jusqu'au 31.
-- **Budget du mois au-dessus de la cible** (22/12 soir : **2,51 $** pour 2,30 $ visés ; au rythme actuel (≈ 0,057 $ par passage), ≈ 3,5 $ le 31/12 : l’arrêt de sécurité de 3,50 $ pourrait bloquer le tout dernier passage du mois ; 06/12 soir : **0,66 $** pour un rythme visé de 0,42 $, soit ≈ 3,4 $ en fin de mois à ce rythme, juste sous l’arrêt de 3,50 $ ; 01/12 matin : nouveau mois, **0,06 $** après le premier passage de
+- **Budget du mois au-dessus de la cible** (23/12 matin : **2,57 $**, encore 17 passages d'ici le 31/12, soit ≈ 3,6 $ à ≈ 0,06 $ par passage : l'arrêt de sécurité de 3,50 $ jouerait vers le 31/12 ; 22/12 soir : **2,51 $** pour 2,30 $ visés ; au rythme actuel (≈ 0,057 $ par passage), ≈ 3,5 $ le 31/12 : l’arrêt de sécurité de 3,50 $ pourrait bloquer le tout dernier passage du mois ; 06/12 soir : **0,66 $** pour un rythme visé de 0,42 $, soit ≈ 3,4 $ en fin de mois à ce rythme, juste sous l’arrêt de 3,50 $ ; 01/12 matin : nouveau mois, **0,06 $** après le premier passage de
   décembre, cible toujours 2,30 $ ; la décision reste à prendre avant fin décembre ; bilan de novembre, 30/11 soir : **2,94 $** dépensés pour 2,30 $ visés, sous l'arrêt de 3,50 $ ; 30/11 matin : **2,89 $**, fin du mois ce soir, sous l'arrêt de 3,50 $ ; 29/11 soir : **2,85 $** pour 2,30 $ visés ; 29/11 matin : 2,81 $ ; les passages coûtent
   maintenant ≈ 0,05 $, donc ≈ 2,9 $ attendus le 30/11 au soir, sous l'arrêt de 3,50 $. Pour décembre, une cible de
   ≈ 3 $ correspondrait au rythme actuel). Historique : 2,57 $ dépensés le 26/11 pour 2,30 $ visés sur le mois

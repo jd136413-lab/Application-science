@@ -1,5 +1,44 @@
 # Journal qualité (un passage par section, le plus récent en haut)
 
+## 23/12/2026 · matin (8h20)
+
+- Run 51274895080 (succès, 23 min) · **4 fiches** (2 Sciences : médicament contre la protéine tau (New Atlas ; Arrowhead)
+  2★, cristaux du temps synchronisés (New Atlas ; Nature Communications, 21/12) 2★ ; 2 Technologies : IA qui ménage les
+  électrolyseurs (MIT News ; Nature Chemical Engineering) 1★, solvant pour recycler les panneaux solaires (pv magazine)
+  1★), 2 ignorées à raison (lancement de LOXSAT, avion-drone dans une cage), 3 doublons à raison (2 Starship ;
+  micro-levier : source ajoutée), 0 erreur · illisibles : 1 · À venir : 2 cartes créées (LOXSAT, plein d'Artemis III),
+  1 mise à jour · coût **0,0628 $** (normal). Budget de décembre : **2,57 $** pour 2,30 $ visés (arrêt de sécurité à
+  3,50 $ ; voir propositions). 4 notifications. Images : **0 sur 4** (1 photo d'agence écartée à raison).
+- **Accès** : base et site toujours bloqués ; fiches et cartes lues dans une sauvegarde fraîche (workflow gratuit
+  « Sauvegarde de la base », run 51280686184) ; textes lus par l'agent dans le repo privé.
+- **Vérification sur les sources (priorité n° 1)** : 4 fiches sur 4 lues sur le texte de l'agent, **3 recoupées** ; la fiche
+  solaire n'a que sa source (aucune autre page lisible sur cette étude). Cartes Artemis III (NASA), LOXSAT (Rocket Lab),
+  Ariane 6 et Vega-C vérifiées ; pour la nouvelle date d'Ariane 6, le communiqué d'Arianespace n'a pas pu être ouvert :
+  report lu dans deux reprises (Geekiki, Forum de la conquête spatiale). Les autres cartes n'ont eu qu'un contrôle de
+  date par l'agent : non revérifiées. **48 corrections** écrites (32 sur les fiches, 16 sur les cartes), **48 appliquées
+  sur 48** (run 51282640465).
+- Corrections principales : **cristaux du temps** : « Étude parue en 2024 » **faux**, elle est parue le 21/12/2026 ;
+  **Alzheimer** : « Aucun groupe de comparaison » **faux**, 15 volontaires ont reçu un placebo, et les 15 semaines partent
+  de la première injection (erreur de la source) ; **solaire** : chaleur et solvants toxiques sont deux méthodes
+  différentes, sigles et chimie expliqués, prix en euros, titre moins ambigu ; **hydrogène** : « pilote désormais »
+  ramené à des essais ; **Artemis III** : la mission reste **autour de la Terre**, elle ne va pas vers la Lune ;
+  **LOXSAT** : lancement réussi, carte passée en « lancé » ; **Ariane 6** : reportée à début janvier 2027 (problème
+  technique au sol), date et heure corrigées ; **Vega-C** : ne peut plus partir avant le 31/12, date estimée à fin janvier.
+- Fiches (notées telles que publiées) : moyenne **5,94/10** (7,5 · 6,5 · 5 · 4,75), contre 7,13 hier soir ; moyenne
+  glissante sur 6 passages : **6,72** (Exactitude 2,02 · Clarté 1,19 · Questions 1,16 · Chiffres 0,62 · Limites 0,45 ·
+  Économie 0,84 · Titre 0,44). Meilleure : hydrogène (7,5). Moins bonne : solaire (4,75). Carte Artemis III : 4,75.
+- Défauts : **2 des erreurs viennent du programme**, pas du rédacteur : l'alerte « étude ancienne » a pris la date d'une
+  autre étude (corrigé), et la phrase automatique « Aucun groupe de comparaison n'est mentionné » était fausse (1er cas) ;
+  phrase « durée de vie / commercialisation » sur un logiciel et un procédé (2 fiches) ; revue ou équipe absente
+  (récurrent) ; sigles non expliqués ; mot anglais dans une carte.
+- **Équilibre** : 2 Sciences, 2 Technologies (+). Laissés au plafond : remorqueur électrique, génome du gui, ordinateur à
+  bactéries. En attente d'une page lisible : noyau de continent de 3,7 milliards d'années au Botswana.
+- Effet des corrections précédentes : référence de revue 0 fausse alerte (=, aucun cas) ; carte retirée à tort aucune
+  (+) ; limite « nombre de personnes » 0 cas (+) ; carte en double aucune (+, mesure terminée).
+- Taille des consignes : inchangée (21 023 · 3 364 · 4 472 · 1 215 car.) ; croissance nette 0.
+- Fait : 48 corrections ; **2 corrections du programme** (`fiche_blocs.py`, `corriger_cartes.py`), vérification du code
+  verte (run 51281532039, « 2 issues found »), fusion squash sur main ; propositions à jour.
+
 ## 22/12/2026 · soir (18h20)
 
 - Run 51121483915 (succès, 19 min) · **2 fiches seulement**, toutes Sciences (soufre des roches lunaires d'Apollo 17

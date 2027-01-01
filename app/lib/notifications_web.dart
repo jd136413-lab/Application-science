@@ -29,6 +29,14 @@ Future<bool> programmerRendezVous({
 }) async =>
     false;
 
+Future<void> programmerAlertePochettes({
+  required int id,
+  required DateTime quand,
+  required String titre,
+  required String texte,
+  required String payload,
+}) async {}
+
 Future<bool?> notificationsAutorisees() async => null;
 
 int idRappelEvenement(String id) => 0;

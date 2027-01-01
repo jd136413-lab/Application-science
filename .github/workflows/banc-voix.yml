@@ -76,8 +76,9 @@ jobs:
       - name: Mesurer les pauses
         working-directory: video3d
         run: |
-          which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
-          pip install -q faster-whisper numpy
+          # apt reste parfois bloqué chez GitHub : on coupe au bout de 2 min et on réessaie
+          for i in 1 2 3; do which ffmpeg && break; sudo timeout -k 5 120 sh -c "apt-get update -q && apt-get install -y -q ffmpeg" || true; done
+          if [ -z "${{ github.event.inputs.projet }}" ]; then pip install -q faster-whisper numpy; fi
           ls -la sorties/banc
           if [ -z "${{ github.event.inputs.projet }}" ]; then python analyse_banc.py --dossier sorties/banc; fi
           for f in sorties/banc/*.wav; do ffmpeg -y -v error -i "$f" -b:a 128k "${f%.wav}.mp3"; done

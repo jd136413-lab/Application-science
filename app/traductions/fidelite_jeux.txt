@@ -863,27 +863,6 @@ ko 오늘은 도전이 없어요. 내일 다시 오세요!
 id Tidak ada tantangan hari ini. Kembali besok ya!
 vi Hôm nay chưa có thử thách. Mai quay lại nhé!
 
-@ Pas de question pour cette date. Reviens demain !
-en No question for this date. Come back tomorrow!
-es No hay pregunta para esta fecha. ¡Vuelve mañana!
-pt Sem pergunta para esta data. Volte amanhã!
-de Für dieses Datum gibt es keine Frage. Komm morgen wieder!
-it Nessuna domanda per questa data. Torna domani!
-nl Geen vraag voor deze datum. Kom morgen terug!
-pl Brak pytania na ten dzień. Wróć jutro!
-ru На эту дату вопроса нет. Возвращайтесь завтра!
-uk На цю дату питання немає. Повертайтеся завтра!
-tr Bu tarih için soru yok. Yarın tekrar gel!
-ar لا يوجد سؤال لهذا التاريخ. عُد غدًا!
-hi इस तारीख़ के लिए कोई सवाल नहीं। कल फिर आइए!
-bn এই তারিখের কোনো প্রশ্ন নেই। কাল আবার আসুন!
-ur اس تاریخ کا کوئی سوال نہیں۔ کل دوبارہ آئیں!
-zh 这一天还没有题目，明天再来吧！
-ja この日の問題はありません。また明日！
-ko 이 날짜의 문제가 없어요. 내일 다시 오세요!
-id Belum ada pertanyaan untuk tanggal ini. Kembali besok ya!
-vi Chưa có câu hỏi cho ngày này. Mai quay lại nhé!
-
 @ Réponse
 en Answer
 es Respuesta

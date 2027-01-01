@@ -1,0 +1,81 @@
+{
+ "titre": "Le lac qui tue sans noyer",
+ "version": "v1 du 24/12/2026",
+ "langue": "fr",
+ "moteur": "blender (voir ../../virales/README.md)",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Lake_Nyos_disaster",
+  "https://en.wikipedia.org/wiki/Lake_Nyos",
+  "https://www.usgs.gov/media/images/exploding-lakes-cameroon",
+  "https://ui.adsabs.harvard.edu/abs/2020JAfES.16703575H",
+  "https://www.livescience.com/planet-earth/geology/lake-kivu-the-ticking-time-bomb-that-could-one-day-explode-and-unleash-a-massive-deadly-gas-cloud"
+ ],
+ "consigne_voix": "Lis en français, du premier au dernier mot, le texte qui suit. Tu es un créateur de vidéos courtes passionné qui raconte à ses amis une histoire complètement folle : voix jeune, complice, captivante, débit très rapide et dynamique, une pointe d'humour, pleine d'énergie sans crier, avec un silence très court entre les phrases. Texte : ",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "Ce lac a tué 1 746 personnes en une nuit. Et personne ne s'est noyé.",
+   "dit": "Ce lac a tué mille sept cent quarante-six personnes en une nuit. Et personne ne s'est noyé."
+  },
+  {
+   "id": "p2",
+   "texte": "1986, au Cameroun. Sous le lac Nyos, un volcan laisse fuir du gaz carbonique. Le même que dans ton soda.",
+   "dit": "Dix-neuf cent quatre-vingt-six, au Cameroun. Sous le lac Niosse, un volcan laisse fuir du gaz carbonique. Le même que dans ton soda."
+  },
+  {
+   "id": "p3",
+   "texte": "Mais l'eau appuie si fort que le gaz reste coincé au fond. Invisible."
+  },
+  {
+   "id": "p4",
+   "texte": "Donc il s'accumule, pendant des années. Comme une bouteille géante qu'on secoue sans jamais l'ouvrir."
+  },
+  {
+   "id": "p5",
+   "texte": "Et le 21 août, quelque chose l'ouvre. Peut-être un éboulement.",
+   "dit": "Et le vingt et un août, quelque chose l'ouvre. Peut-être un éboulement."
+  },
+  {
+   "id": "p6",
+   "texte": "Une bulle remonte. Elle entraîne l'eau, qui fait d'autres bulles... et le lac explose, à 100 mètres de haut !",
+   "dit": "Une bulle remonte. Elle entraîne l'eau, qui fait d'autres bulles... et le lac explose, à cent mètres de haut !"
+  },
+  {
+   "id": "p7",
+   "texte": "Mais le pire ne se voit pas. Ce gaz est plus lourd que l'air. Donc il ne s'envole pas : il coule dans les vallées, comme une rivière."
+  },
+  {
+   "id": "p8",
+   "texte": "50 mètres d'épaisseur, jusqu'à 25 kilomètres du lac. Et il prend la place de l'air.",
+   "dit": "Cinquante mètres d'épaisseur, jusqu'à vingt-cinq kilomètres du lac. Et il prend la place de l'air."
+  },
+  {
+   "id": "p9",
+   "texte": "Attends, donc le lac est vide, maintenant ? Non. Il se recharge."
+  },
+  {
+   "id": "p10",
+   "texte": "Donc il faut le vider... sans le réveiller."
+  },
+  {
+   "id": "p11",
+   "texte": "L'idée : un tuyau de 200 mètres. On pompe un peu d'eau du fond, puis on coupe la pompe. Et ça continue tout seul !",
+   "dit": "L'idée : un tuyau de deux cents mètres. On pompe un peu d'eau du fond, puis on coupe la pompe. Et ça continue tout seul !"
+  },
+  {
+   "id": "p12",
+   "texte": "Le gaz pousse l'eau lui-même : un jet de 36 mètres, sans moteur.",
+   "dit": "Le gaz pousse l'eau lui-même : un jet de trente-six mètres, sans moteur."
+  },
+  {
+   "id": "p13",
+   "texte": "Aujourd'hui, le lac Nyos est sous contrôle.",
+   "dit": "Aujourd'hui, le lac Niosse est sous contrôle."
+  },
+  {
+   "id": "p14",
+   "texte": "Mais il en existe un autre, bien plus grand : le lac Kivu. Et 2 millions de personnes vivent autour.",
+   "dit": "Mais il en existe un autre, bien plus grand : le lac Kivou. Et deux millions de personnes vivent autour."
+  }
+ ]
+}

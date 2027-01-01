@@ -27,7 +27,7 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
   (tâche « Agent Novum », requête vers l'API GitHub). ≈ 4 fiches par passage, ≈ 0,05 $ par passage (Haiku 5.5).
   Le dimanche soir il fait aussi le « contrôle de la semaine », le samedi soir il lance la « vidéo de la semaine ».
 - **Contenu** : deux fils, **Sciences** et **Technologies**, + onglet **À venir** (lancements, éclipses, salons…),
-  onglet Jouer (jeux du jour, jeu de vocabulaire « Mots en vrac », tableau périodique ; il remplace l'onglet
+  onglet Jouer (Le Juste Chiffre, Ce jour-là, collection de cartes, musée ; il remplace l'onglet
   Vocabulaire depuis le 20/12), Favoris, onglet Soumettre (mode administrateur), notifications Firebase, 20 langues.
 - **Résumé « à blocs »** (depuis le 25/11) : chapô, « En chiffres », questions-réponses, limites.
 - **Pubs AdMob** (scénario D, format B) et achat « Retirer les annonces » : code en place.
@@ -74,6 +74,47 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
 - 22/12 (22h45), demande de Maxime : **vidéo de présentation des pochettes et de la collection** (« Il y a un vrai dragon dans
   cette pochette », 32 s, français). Version française **approuvée** le 22/12 à 22h53, version anglaise (34,4 s) envoyée à 23h25. Publication : voir la ligne du 28/12.
   À corriger dans l'appli en anglais : « Epic ! » avec une espace (`ouverture_paquet.dart`). Les chances affichées dans la vidéo (Supernova 0,02 %) suivent le réglage du 23/12 (1.0.94) : les revoir si elles changent. L'écran « Mes cartes » filmé (3 s, dans le téléphone) date d'avant la 1.0.93. Fabrication : `video3d/projets/pochettes/README.md`.
+- 31/12 : **Buffer gratuit ne publie plus les Shorts YouTube** (celui des cartes a échoué le 29/12). Buffer garde Instagram et Facebook ;
+  pour YouTube, Maxime a choisi le 01/01 un robot à nous : il marche, 17 Shorts programmés du 05/01 au 11/02. Plan des recharges : `video3d/PUBLICATION.md`.
+- 28/12, demande de Maxime : la **vidéo des cartes à collectionner** sort en premier (29/12 sur Instagram, Facebook et YouTube, 01/01 sur
+  TikTok) et les autres sont décalées d'un créneau, sauf 02/01 et 21/01. Nouvelle fin du stock : 11/02 (TikTok, Instagram) et 16/02
+  (Facebook, YouTube). Les dates plus anciennes ci-dessous sont dépassées ; calendrier : `video3d/PUBLICATION.md`.
+- 24/12 (11h50) : Maxime a choisi **les sujets 1, 2 et 3** : `terre` (trou à travers la Terre), `vide` (14 secondes dans le vide),
+  `nyos` (lac Nyos). Français d'abord, à lui envoyer avant toute publication ; anglais ensuite. Textes, voix, personnage 3D, 48 scènes,
+  légendes, sons et montage faits : les 3 vidéos FR sont envoyées à Maxime le 24/12 après-midi.
+  Sa réponse (17h37) : « très bien », mais **remettre l'animation Google Play à la fin** (le but reste le téléchargement de l'appli), puis faire
+  l'anglais. Fait : les 6 vidéos (FR et EN) sont envoyées le soir.
+  **« programme » à 17h59** : sorties les 04, 06 et 09/02 sur les 4 réseaux (Mercure et arbres EN décalées aux 11 et 13/02).
+  TikTok programmé ; le reste en brouillon daté dans Buffer, à activer le 17/01. Notice : `video3d/virales/README.md`.
+- 24/12 : **recette des vidéos à 1 million de vues** (34 vidéos étudiées), voir `video3d/APPRENTISSAGES.md`, section 24/12, et
+  https://claude.ai/artifact/KF5tcjxSnZGGAh8UWHBxDe. Proposés à Maxime (acceptés le 24/12) : « trou à travers la Terre »,
+  « 14 secondes dans le vide » et « lac Nyos » au nouveau format (60 s, « mais… donc… », sans pub dans la voix).
+- 23/12 (17h31 à 20h) : Maxime a choisi **4 vidéos « virales »** (vague de Lituya, réacteur d'Oklo, Bugorski, crevette-pistolet), au niveau
+  graphique supérieur. Français d'abord, à lui envoyer avant toute publication ; anglais ensuite. Code et notice : `video3d/virales/README.md`.
+  **Accord de Maxime à 22h21** (crevette sans musique, les 3 autres avec). Versions anglaises faites. Sorties : 26, 28, 30/01 et 02/02
+  sur les 4 réseaux ; TikTok programmé, le reste prêt en brouillon dans Buffer (plein), à activer les 01/01 et 08/01.
+  Langues confirmées à 17h44 : anglais sur YouTube et Facebook, français sur TikTok et Instagram.
+- 23/12 (17h15), demande de Maxime : **3 vidéos par semaine sur chaque réseau** (mardi, jeudi, samedi). Buffer démarre le 24/12,
+  TikTok (Metricool) reprend le 02/01 et rattrape les autres le 11/01. **Il faudra de nouvelles vidéos validées avant le 09/02**
+  (fin du stock TikTok et Instagram ; 13/02 pour Facebook et YouTube). Calendrier : `video3d/PUBLICATION.md`.
+- 23/12 (16h40), demande de Maxime : **publications Metricool réparties régulièrement** en janvier et février (28 dates changées,
+  rien de supprimé). Remplacé à 17h15 par le calendrier ci-dessus.
+- 23/12 (17h) : **Buffer ajouté** (compte gratuit de Maxime, relié à Claude) pour Instagram, Facebook et YouTube ; Metricool
+  garde TikTok et les statistiques. Vidéo d'essai « rayon de soleil » en brouillon pour le 28/12, en attente de son accord.
+- 23/12, « compile » à 12h39 (version 1.0.96) : **sons à l'ouverture des pochettes** (chœur qui suit le doigt à l'ouverture, puis harpe et petit orchestre selon la rareté ; gratuits, haut-parleur pour couper) et
+  **alerte « Me prévenir quand tout est prêt »** (cloche dans Jouer, réglage dans Notifications). Détail : fin de `08-fidelisation.md`.
+- 23/12, compilé à 3h20 (version 1.0.95) : jeu de vocabulaire « Mots en vrac » **supprimé**, onglet Jouer sur une seule page avec la pub fixe en bas,
+  **bug des pubs en « Erreur d'affichage » corrigé** (même annonce affichée à deux endroits). Détail : fin de `08-fidelisation.md`.
+- 23/12, compilé à 2h (version 1.0.94) : 8 retouches (Mes cartes sur un écran, Supernova 0,02 %, bas du musée, questions propres à
+  chaque joueur, écran de chargement avec le logo, « En bref »). Détail : fin de `08-fidelisation.md`.
+- 23/12 (1h), compilé à 1h (version 1.0.93) : « Mon musée », achat de cartes (lots par catégorie, à l'unité, Supernova comprises) avec
+  la poussière, doubles changés tout seuls, animation des gros lots, poussière plus lente à gagner. Détail : `08-fidelisation.md`.
+- 22/12 (minuit), compilé le 23/12 à 1h (version 1.0.93) : interface « Grandes tuiles » dans les 3 jeux (sans défilement), pochettes bonus selon la
+  série (3 jours : 1 par jour, jusqu'à 5 à 365 jours), Mon parcours et Jouer allégés. Détail : fin de 08-fidelisation.md.
+- 22/12 (22h46), « compile » : **pochette, collection, probabilités et widget simplifiés, cartes sans anglais**, Supernova plus
+  rare que Légendaire (version 1.0.92). Pubs en bandeaux fins, visibles sans descendre (son choix). Détail : fin de 08-fidelisation.md.
+- 22/12 (17h), demande de Maxime : **plus de pubs discrètes dans la partie Jouer** (6 écrans de cartes), avec les blocs AdMob
+  existants. Compilé le 22/12 à 22h46 (1.0.92). Détail : 08-fidelisation.md, « Pubs dans Jouer ».
 - 22/12 (15h35), « c'est bien, compile » : **la nouvelle ouverture de pochette** (sachet métallisé à déchirer, cartes en grand,
   montée en puissance des cartes rares) remplace l'ancienne dans l'appli Android (1.0.91) et sur le site, en 20 langues, avec une
   version calme si le téléphone réduit les animations. Détail : fin de 08-fidelisation.md.
@@ -104,7 +145,7 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
   (V1 V3 V4 + population, S1-S5, E1-E4 E6, C1-C4 C7 C8 C11, M1-M5, D1-D5) + « À savoir » + « En bref » plus complet.
   Codé [skip ci], robot « infos » (branche cartes/infos) en file derrière le robot des images. Compilé en 1.0.88.
 - 21/12 (17h50) : à la demande de Maxime, le tableau périodique devient la **6e catégorie de cartes** (éléments =
-  cartes « Méga spéciale », une pochette sur 25, garantie à la 40e ; pochettes, défis et poussière du tableau
+  cartes « Méga spéciale », une pochette sur 400 depuis le 22/12 ; pochettes, défis et poussière du tableau
   retirés ; départ à zéro), fiche sans « Mettre en vitrine » ni « Grandes Wikipédias », noms et résumés dans la
   langue choisie. Compilé en 1.0.88. Robot gratuit « enrichir » lancé (plus de photos). Titres d'infos :
   doc https://claude.ai/artifact/NjX8fKsoschcZyTmPqQgTS (choix faits à 18h50).

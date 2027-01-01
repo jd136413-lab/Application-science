@@ -26,7 +26,10 @@ class LogoNovaStem extends StatefulWidget {
   final bool anime;
   /// Écran de chargement : l'animation se rejoue en boucle (composition, puis pause).
   final bool boucle;
-  const LogoNovaStem({super.key, this.taille = 44, this.anime = false, this.boucle = false});
+  /// Durée d'un tour de boucle : 1,1 s de composition, puis le logo reste affiché.
+  final Duration cycle;
+  const LogoNovaStem(
+      {super.key, this.taille = 44, this.anime = false, this.boucle = false, this.cycle = const Duration(milliseconds: 1800)});
 
   @override
   State<LogoNovaStem> createState() => _LogoNovaStemState();
@@ -41,8 +44,8 @@ class _LogoNovaStemState extends State<LogoNovaStem> with SingleTickerProviderSt
   void initState() {
     super.initState();
     if (widget.boucle) {
-      // 1,1 s de composition puis ~0,7 s de pause, en boucle.
-      _t.duration = const Duration(milliseconds: 1800);
+      // 1,1 s de composition puis une pause (~0,7 s au démarrage de l'appli), en boucle.
+      _t.duration = widget.cycle;
       _t.repeat();
     } else if (widget.anime && !_dejaAnime) {
       _dejaAnime = true;
@@ -58,7 +61,7 @@ class _LogoNovaStemState extends State<LogoNovaStem> with SingleTickerProviderSt
   }
 
   /// Avancement (0 à 1) de la partie [debut]–[fin] de l'animation.
-  double get _avance => widget.boucle ? (_t.value * 1.6).clamp(0.0, 1.0) : _t.value;
+  double get _avance => widget.boucle ? (_t.value * widget.cycle.inMilliseconds / 1125).clamp(0.0, 1.0) : _t.value;
 
   double _phase(double debut, double fin, [Curve courbe = Curves.easeOutCubic]) =>
       courbe.transform(((_avance - debut) / (fin - debut)).clamp(0.0, 1.0));

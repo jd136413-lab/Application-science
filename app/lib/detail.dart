@@ -81,7 +81,7 @@ class EcranDetail extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Les « mots à connaître » de l'avancée ouverte rejoignent la liste des mots (jeu « Mots en vrac », onglet Jouer).
+    // Les « mots à connaître » de l'avancée ouverte rejoignent la liste des mots (« Mes mots », onglet Jouer).
     if (apprendreAuto) WidgetsBinding.instance.addPostFrameCallback((_) => etat.apprendre(avancee));
     final p = palette(context);
     final f = familleDe(avancee.famille);

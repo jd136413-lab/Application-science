@@ -156,7 +156,7 @@ en simplifiant sa compréhension […] tu peux aussi en faire gagner avec les je
   l'accueil (`BoutonJeux`) est retirée ; « Personnaliser l'accueil » dit que les jeux sont dans l'onglet Jouer.
   L'écran des jeux (`ecran_jeux.dart`) s'ouvre depuis les tuiles et les widgets Android (inchangé). Ancien nom
   d'onglet `vocabulaire` → `jouer` (coquille.dart).
-- **Jeu de vocabulaire « Mots en vrac »** (`mots_logique.dart` : règles et mémoire `jeu_mots` ; `mots_en_vrac.dart` :
+- **Jeu de vocabulaire « Mots en vrac »** (SUPPRIMÉ le 23/12/2026, voir la fin de ce fichier) (`mots_logique.dart` : règles et mémoire `jeu_mots` ; `mots_en_vrac.dart` :
   écran) : avec les mots soulignés des fiches lues (`etat.vocabulaire`). Partie de 5 questions, en alternance
   « Quel mot correspond ? » (une définition, 4 mots) et « Que veut dire ce mot ? » (un mot, 4 définitions), le mot
   caché dans sa propre définition, les autres choix pris de préférence dans le même domaine. Série de bonnes réponses
@@ -401,8 +401,8 @@ Fait (branche de travail, `[skip ci]`, pas compilé) :
   `ecran_defis.dart`, `pochettes_ui.dart`. `habitude.dart` ne garde que la série. Les jeux n'affichent plus de gain
   (« +1 pochette »…). L'ancienne sauvegarde du tableau est ignorée : tout le monde repart de zéro élément.
 - `cartes/collection.dart` : 11e rareté **Méga spéciale** (n° 10, cadre irisé), catégorie `elements`. Une pochette
-  sur 25 contient une carte d'élément, garantie au plus tard à la 40e (`chanceMegaParPochette`, `garantieMega`,
-  compteur `extra['sm']`). L'élément est pris parmi ceux qui manquent, pondéré par l'abondance (commun 32 →
+  sur 400 contient une carte d'élément (`chanceMegaParPochette`), soit 0,05 % par carte, un peu moins qu'une Légendaire
+  (0,058 %) : demande de Maxime du 22/12, 22h26 (avant : une sur 25, garantie à la 40e ; garantie retirée). L'élément est pris parmi ceux qui manquent, pondéré par l'abondance (commun 32 →
   artificiel 1, `poidsElements`). Double d'un élément : 1 000 poussières. Pas de fabrication des éléments.
   Identifiant stable `el:<Z>` (le Q Wikidata du robot est gardé dans `qid`).
 - Poussière d'étoile : celle de la collection de cartes (plus celle du tableau).
@@ -477,6 +477,10 @@ S1 à S5, E1 E2 E3 E4 E6, C1 C2 C3 C4 C7 C8 C11, M1 à M5, D1 à D5 (« ça dép
   des résultats des 3 jeux, bandeau en bas des fiches de cartes. Jamais pendant une question ni pendant l'ouverture d'une
   pochette (règles AdMob : pas à côté des boutons d'un jeu). Choix de Maxime
   (22 h 05) : pas de blocs AdMob à part, les jeux utilisent ceux de l'accueil et du bandeau.
+  22/12 16h24, Maxime en veut dans toute la partie Jouer, « discrètes mais qui rapportent quand même » : ajoutées avec les mêmes
+  blocs, bandeau en bas de « Toutes les cartes » et des catégories, petite annonce au bas du tableau des 118 éléments, de « Mes
+  raretés » et de « Doubles et fabrication », et après la 8e carte d'une recherche. Toujours rien pendant une question ni pendant
+  l'ouverture d'une pochette. Les pubs n'existent pas sur le site.
 - **Infos des fiches** : `TableInfos` (ecrans_cartes.dart), titres à gauche, valeurs sur une même colonne (maquette B, choisie
   par Maxime à 22 h 04).
 - **Mots en vrac plus difficile** (`mots_logique.dart`) : 3 sortes de questions à tour de rôle (définition → 6 mots ; mot →
@@ -634,3 +638,130 @@ collection » ; toucher la grande carte ouvre sa fiche. Textes : `traductions/fi
 pochette). Site : attendre la police de secours avant de figer un texte non latin (`attendrePoliceSecours`), sinon des carrés.
 Téléphone qui réduit les animations : pas de pochette ni de montée, les cartes directement (`test/ouverture_calme_test.dart`).
 Les 6 premiers essais du 22/12 à midi (carte lourde, fouilles, télescope…) n'ont pas été retenus.
+
+## Retouches du 22/12 au soir (demande de 21h23)
+
+- **Pochette** : la photo est sur la carte dès qu'on la retourne ; aucun texte pour dire comment ouvrir ; elle ne s'ouvre que si le
+  doigt part de la ligne de coupe et glisse dessus.
+- **Collection** : le total seulement (plus de « sur 1 000 000 », plus de « Mes plus rares »). **Toutes les cartes** : pastilles
+  de catégories et de raretés qui tiennent sur l'écran, 2 cartes par ligne. **Doubles et fabrication** : un seul bouton par
+  action. **Les probabilités** (ancien « Mes raretés ») : les pourcentages, sans explication.
+- **Widget du jeu du jour** : plus de « éléments 0 sur 118 ».
+- **Langue des cartes** : dans l'appli, un nom, une description ou un « En bref » n'est jamais montré en anglais à quelqu'un qui
+  n'est pas en anglais : à défaut, nom scientifique, traduction faite par le téléphone, ou rien (`cartes_reseau.dart`, `nom()` et
+  `description()` de `collection.dart`). Les cartes déjà gagnées sont relues une fois (`relireNoms`), celles retirées du jeu
+  échangées contre une carte de même rareté.
+- **Robot « Vérifier les cartes »** : noms français des substances (`cartes_chimie.py`, `matieres.txt`), des découvertes
+  (`decouvertes_fr.txt`, catégories relues dans `types.txt`), du ciel (`ciel_fr.txt`), des découvreurs (`decouvreurs_fr.txt`).
+  2 142 découvertes retirées (hors sujet ou sans nom français), remplacées par des espèces avec photo. Après chaque publication,
+  recopier les totaux par catégorie dans `totalAlbum` (`ecrans_cartes.dart`).
+- **Images** : jugées par le nom du fichier seulement. Pour les voir, il faut que Maxime autorise `commons.wikimedia.org` et
+  `upload.wikimedia.org` dans l'environnement cloud du projet.
+- **Pubs** : Maxime les trouvait trop grosses et trop basses. Choisi sur 3 maquettes : **B, bandeau entre les blocs dans Jouer
+  et dans Collection** ; fixe en bas des autres écrans de cartes. `pubs_mobile.dart` : `jeuxBande` (60 px, `BlocPubJeux`) et
+  `jeuxBandeau` (`BandeauPub(jeux: true)`) ; plus de gros bloc ni de petite annonce de 116 px. Une annonce arrivée en retard est
+  prise quand l'écran est caché (autre onglet, jeu ouvert par-dessus), jamais sous les yeux. Mêmes blocs AdMob.
+
+## 6 interfaces pour répondre dans les jeux (22/12, 23h10 ; choix de Maxime à 23h18 : la 1, « Grandes tuiles »)
+
+Demande : interfaces ergonomiques et stylées pour Le Juste Chiffre, Ce jour-là et Mots en vrac, **sans aucun défilement**, avec la
+pub en bandeau en bas. Maquettes : 1 Grandes tuiles, 2 Cartes (conseillée), 3 Cadran, 4 Papier, 5 Console, 6 Voyage, dans
+/mnt/project-files/fidelisation/interfaces-jeux-22-12/ (code HTML dans source/ : `m.html?n=1..6`, `&long&w=360&h=640` = textes les
+plus longs sur petit écran). À coder : l'écriture rapetisse jusqu'à ce que tout tienne ; garder un espace entre la dernière
+réponse et la pub (clics par erreur, règle AdMob) ; l'explication après la réponse doit tenir aussi.
+
+**Codée le 22/12 à minuit** (version 1.0.93). `app/lib/fidelite/jeux/tuiles.dart` : `CadreJeu` (fond de couleur, titre, pub fixe en
+bas), `QuestionEtTuiles` (mesure le texte, choisit 1 ou 2 colonnes et la plus grande écriture qui tient), `AjusteHauteur` (résultats :
+réduit l'ensemble au lieu de défiler). `regle_graduee.dart` : la règle qui glisse sous un repère fixe. Un écran par jeu (plus
+d'onglets) ; à la fin, un bouton mène au jeu qui reste. Le bandeau sous les résultats est remplacé par la pub fixe du bas. Essai
+automatique `test/tuiles_test.dart` : toutes les questions, en français et en anglais, sur un écran de 360 × 640, 20 langues, très
+grande écriture : rien ne défile, rien n'est coupé. À relancer si on ajoute des questions longues.
+
+## Jouer, Mon parcours et pochettes de série (22/12, 23h24 et 23h30, demandes de Maxime ; version 1.0.93)
+
+- Bouton « Voir ma collection » retiré du bas de l'écran Jouer (la carte du haut l'ouvre déjà).
+- Mon parcours : les 118 éléments retirés.
+- **Pochettes bonus chaque jour actif selon la série** : 1 dès 3 jours, 2 dès 7, 3 dès 30, 4 dès 100, 5 dès 365
+  (`pochettesPourSerie`, `serie.dart` ; données par `EtatCartes.bonusSerie`, une fois par jour, quand une fiche est lue ou un jeu
+  joué). Les pochettes bonus sont comptées à part (`pochettesBonus`) : aucune perdue, et elles ne bloquent pas l'arrivée des autres.
+- Il demande des idées pour que les cartes servent à quelque chose (un marché n'est pas réaliste pour l'instant) : liste envoyée
+  dans le fil, en attente de ses numéros.
+
+## Mon musée, achat de cartes et doubles (nuit du 22 au 23/12) : version 1.0.93
+
+Demandes de Maxime : musée (idée 6), réserve pleine en un jour mais poussière en continu, cartes achetées en gros par
+catégorie, doubles changés tout seuls en poussière (écran « Doubles et fabrication » supprimé), n'importe quelle carte à
+l'unité un peu plus chère qu'en gros, Supernova achetables mais très chères, « moins de poussière, un vrai jeu sur la durée ».
+
+**Fichiers** (`app/lib/fidelite/cartes/`) : `musee.dart` et `lots.dart` (règles), `ecran_musee.dart`, `ecran_lots.dart`,
+`avalanche.dart` (ouverture d'un gros lot) ; tests `musee_test`, `ecran_musee_test` (20 langues, 360 × 580), `lots_test`,
+`avalanche_test`. Textes : `traductions/fidelite_musee.txt`.
+
+- Collection : bascule « Mes cartes | Mon musée ». 6 salles de 4 tableaux, 3 emplacements offerts, une seule récolte, rien ne
+  défile, pub fixe en bas. Ligne « Mon musée » dans Jouer (récolte directe), cachée tant qu'il n'y a aucune carte.
+- Poussière par jour, de Commune à Supernova : 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 20. Salle de 4 cartes de la même catégorie : +20 %.
+- Prix du 4e au 24e emplacement : 20, 40, 80, 130, 190, 270, 380, 540, 760, 1 050, 1 450, 2 000, 2 800, 3 900, 5 400, 7 500,
+  10 000, 13 500, 18 000, 24 000, 32 000 (124 010 en tout).
+- Doubles, de Commune à Supernova : 1, 2, 3, 5, 10, 20, 40, 80, 150, 300, 600. Rendus dès l'ouverture, écrits sous la carte et
+  au bilan. Ceux d'avant le 23/12 sont changés à la première lecture de la collection.
+- Lots d'une catégorie : 5 cartes 100 ; 25 cartes 450 (1 Très rare au moins) ; 50 cartes 800 (1 Super rare) ; 100 cartes 1 500
+  (1 Épique). Mêmes raretés que les pochettes, d'abord des cartes qu'on n'a pas. Pas de Supernova dans les lots.
+- À l'unité (fiche d'une carte manquante, « Toutes les cartes », case vide du tableau périodique) : 25, 50, 100, 200, 400, 800,
+  1 600, 3 200, 10 000, 27 000, et 100 000 pour une Supernova.
+- Simulation sur 4 ans, sans rien acheter d'autre que des emplacements. Joueur presque quotidien : salle 1 le 3e jour, 2 à
+  16 jours, 3 à 6 semaines, 4 à 3 mois, 5 à 8 mois, 6 à 21 mois ; 84 par jour à 1 mois, 231 à 1 an ; 61 000 poussières la
+  première année (188 000 avec les premiers réglages). Joueur régulier : 6e salle à 26 mois.
+- Ouverture d'un gros lot : pochette à la couleur de la catégorie, les cartes jaillissent, forment une mosaïque, se retournent
+  du bord vers le centre (les communes d'abord), les doubles partent en poussière, puis les 5 plus belles une à une avec
+  l'animation habituelle, et enfin tout le lot. Toutes les faces sont UNE image préparée au chargement (fluidité).
+- Tout se paie seulement avec la poussière gagnée en jouant : aucun argent réel.
+
+## Huit retouches du 23/12 (1h39, demandes de Maxime) : version 1.0.94
+
+- **Mes cartes** tient sur un écran, sans glisser : total, pochettes, « Acheter des cartes » et « Toutes les cartes » côte à côte,
+  6 catégories qui prennent la hauteur restante, pub fixe en bas (comme dans le musée). La phrase sur Wikipédia est passée dans
+  « Les probabilités ».
+- **Supernova** : 0,02 % par carte (1 pochette sur 1 000), 20 poussières par jour au musée.
+- **Bas du musée** : gains et durée centrés sur une ligne, réserve dessous, bouton « Récolter » sur toute la largeur.
+- **Ce jour-là** : la date n'est plus écrite en grand au-dessus ; elle est en jaune dans la question (`dateDansQuestion`).
+- **Questions propres à chaque personne** : un nombre tiré au hasard (`graine`, gardé dans `jeux_resultats`) donne son ordre ;
+  `prochaineQuestion` prend parmi les questions les moins vues. On n'avance que quand on joue : une fois par semaine = 7 fois plus
+  long. « Ce jour-là » n'est donc plus l'anniversaire du jour, mais une date de l'histoire des sciences (732 questions).
+  Le Juste Chiffre a 200 questions. Mots en vrac fonctionnait déjà ainsi. Le partage du score contient la question.
+- **Cartes** : plus de texte « A travaillé ici : … », « Espèce proche : … » sur la carte ; il reste en bas de la fiche et sous
+  la photo en grand (la photo n'est pas celle du sujet, il faut le dire quelque part).
+- **Écran de chargement** (`chargement_cartes.dart`) : logo NovaSTEM, 5 cartes en orbite qui s'allument quand elles sont prêtes.
+  Affiché 1,2 s au moins, pour ne pas clignoter.
+- **En bref** et « À savoir » : titre au centre, première phrase en grand, paragraphes courts justifiés (`CadreEnBref`).
+
+## Jouer sur une page, « Mots en vrac » supprimé, pubs réparées (23/12, 2h40, demandes de Maxime) : version 1.0.95
+
+- **« Mots en vrac » n'existe plus** (écran, règles, essais, 30 textes). La liste des mots appris reste : « Mes mots (n) », en haut à
+  droite de Jouer (`ouvrirTousLesMots`, `vocabulaire.dart`). La pochette bonus demande donc les **2** jeux. Les jours de série gagnés
+  avec ce jeu comptent toujours (`actionsActives` garde `vocabulaire`).
+- **Jouer tient sur une page** (`ecran_jouer.dart`) : la carte de la collection prend la hauteur qui reste ; version serrée (`serre`)
+  sous 620 px de haut ; on ne peut glisser que téléphone couché (moins de 430 px). Essai « Onglet Jouer » dans `ecran_musee_test`.
+- **Pub** : `BandeauPub(jeux: true, place: true)`, fixe en bas. Sa hauteur est gardée dès le départ, l'annonce peut donc arriver à tout
+  moment sans faire bouger l'écran. Le bandeau entre deux blocs (`BlocPubJeux`, `jeuxBande`) est supprimé.
+- **« Erreur d'affichage » à la place d'une pub** : AdMob renouvelle seul l'annonce d'un bandeau (30 à 60 s) et rappelle `onAdLoaded` ou
+  `onAdFailedToLoad`. L'annonce déjà affichée repartait dans la réserve, puis servait à un 2e endroit (« This AdWidget is already in
+  the Widget tree »), ou était détruite à l'écran. Désormais, seule la première réponse compte (`repondu`, `pubs_mobile.dart`) ; un
+  renouvellement met juste la taille à jour. `test/pubs_test.dart` le reproduit (à lancer avec les 3 `--dart-define` écrits en tête).
+
+## Sons des pochettes et alerte « pochettes prêtes » (23/12, 11h42, demandes de Maxime)
+
+- **Sons** (choix de Maxime du 23/12, 12h18 à 12h39, après une vingtaine d'essais) : fabriqués par `app/sons/fabriquer_sons.py`
+  avec de vrais instruments enregistrés (FluidR3, licence MIT, gratuit), rangés dans `app/assets/sons/` (moins de 1 Mo). Tout en ré majeur.
+  - **Ouverture de la pochette** : « Souffle et chœur » (n° 9). 11 morceaux `cran_N` suivent le doigt le long de la coupure, puis
+    `ouvre`. Refusés : musique d'arrivée, déchirure imitée par ordinateur (pas réaliste), bruitages (glace, zip, laser…) sans rapport
+    avec la révélation. L'ouverture doit être **en accord avec la révélation**.
+  - **Révélation** : seulement de la musique, **aucun bruit de carte** (ni retournement, ni frottement, ni rangement). Une **montée**
+    de violons dès Rare, puis une note de harpe de plus à chaque rareté, violons dès la 6e, cors dès la 8e, trois accords et chœur
+    doux pour la Supernova. Deux notes de harpe pour la poussière d'un double. Volume discret, qui monte avec la rareté.
+- `montee_N` dure exactement comme l'animation (`Montee._durees`) : si l'un change, refaire l'autre.
+- Lecture : `sons.dart` (paquet gratuit `audioplayers`, mode « lowLatency », volume des médias, n'arrête pas la musique en cours).
+  Haut-parleur à côté de la croix, choix gardé (`sons_cartes`). `Sons.temoin` sert aux essais et aux vidéos.
+- **Alerte** : `alerte_pochettes.dart`. Cloche sur la carte « Ta collection » (la phrase entière, puis une cloche jaune une fois
+  allumée ; cloche seule sur un petit téléphone) et interrupteur « Pochettes prêtes » en haut de Réglages → Notifications, séparé de
+  « Nouvelles avancées ». Éteinte au départ. Une seule notification locale, quand les 3 pochettes sont arrivées ; entre 22 h et 8 h,
+  elle attend 8 h. La toucher ouvre Jouer. Absente du site (pas de notifications).

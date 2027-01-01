@@ -1,0 +1,210 @@
+# Alerte « pochettes prêtes » et sons de l'ouverture (23/12/2026). Même format que les autres : 19 langues dans l'ordre.
+@ Me prévenir quand tout est prêt
+en Tell me when they’re all ready
+es Avisarme cuando estén listos
+pt Avisar quando estiverem prontos
+de Bescheid sagen, wenn alles bereit ist
+it Avvisami quando sono pronte
+nl Laat weten als alles klaar is
+pl Powiadom, gdy wszystkie będą gotowe
+ru Сообщить, когда всё готово
+uk Сповістити, коли все готово
+tr Hepsi hazır olunca haber ver
+ar أخبرني عندما تجهز كلها
+hi सब तैयार होने पर बताएं
+bn সব তৈরি হলে জানাও
+ur سب تیار ہوں تو بتائیں
+zh 全部就绪时提醒我
+ja 全部そろったら知らせる
+ko 모두 준비되면 알려줘
+id Beri tahu saat semua siap
+vi Báo khi tất cả sẵn sàng
+
+@ Alerte activée
+en Alert on
+es Aviso activado
+pt Aviso ativado
+de Hinweis an
+it Avviso attivo
+nl Melding aan
+pl Powiadomienie włączone
+ru Оповещение включено
+uk Сповіщення ввімкнено
+tr Bildirim açık
+ar التنبيه مفعّل
+hi सूचना चालू
+bn বিজ্ঞপ্তি চালু
+ur اطلاع آن ہے
+zh 提醒已开启
+ja 通知オン
+ko 알림 켜짐
+id Notifikasi aktif
+vi Đã bật thông báo
+
+@ Tes {n} pochettes sont prêtes !
+en Your {n} packs are ready!
+es ¡Tus {n} sobres están listos!
+pt Os seus {n} pacotes estão prontos!
+de Deine {n} Päckchen sind bereit!
+it Le tue {n} bustine sono pronte!
+nl Je {n} pakjes zijn klaar!
+pl Paczki są gotowe: {n}!
+ru Наборы готовы: {n}!
+uk Набори готові: {n}!
+tr {n} paketin hazır!
+ar حزمك الـ{n} جاهزة!
+hi आपके {n} पैक तैयार हैं!
+bn আপনার {n}টি প্যাক তৈরি!
+ur آپ کے {n} پیک تیار ہیں!
+zh 你的 {n} 个卡包准备好了！
+ja {n}つのパックがそろいました！
+ko 카드팩 {n}개가 준비됐어요!
+id {n} paketmu sudah siap!
+vi {n} gói thẻ của bạn đã sẵn sàng!
+
+@ Ouvre-les pour que les suivantes puissent arriver.
+en Open them so the next ones can arrive.
+es Ábrelos para que puedan llegar los siguientes.
+pt Abra-os para que os próximos possam chegar.
+de Öffne sie, damit die nächsten kommen können.
+it Aprile, così possono arrivare le prossime.
+nl Open ze, dan kunnen de volgende komen.
+pl Otwórz je, aby mogły przyjść następne.
+ru Откройте их, чтобы могли прийти следующие.
+uk Відкрийте їх, щоб могли надійти наступні.
+tr Yenilerinin gelebilmesi için onları aç.
+ar افتحها لتصل الحزم التالية.
+hi इन्हें खोलें ताकि अगले आ सकें।
+bn এগুলো খুলুন, যাতে পরেরগুলো আসতে পারে।
+ur انہیں کھولیں تاکہ اگلے آ سکیں۔
+zh 打开它们，新的卡包才会继续到来。
+ja 開けると、次のパックが届きます。
+ko 열어야 다음 카드팩이 도착해요.
+id Buka agar paket berikutnya bisa datang.
+vi Hãy mở để các gói tiếp theo có thể đến.
+
+@ C’est noté : une alerte dès que tes {n} pochettes sont prêtes.
+en Done: one alert as soon as your {n} packs are ready.
+es Hecho: un aviso en cuanto tus {n} sobres estén listos.
+pt Pronto: um aviso assim que os seus {n} pacotes estiverem prontos.
+de Erledigt: ein Hinweis, sobald deine {n} Päckchen bereit sind.
+it Fatto: un avviso appena le tue {n} bustine sono pronte.
+nl Genoteerd: één melding zodra je {n} pakjes klaar zijn.
+pl Gotowe: jedno powiadomienie, gdy wszystkie paczki ({n}) będą gotowe.
+ru Готово: одно уведомление, когда будут готовы все наборы ({n}).
+uk Готово: одне сповіщення, коли будуть готові всі набори ({n}).
+tr Tamam: {n} paketin hazır olunca tek bir bildirim.
+ar تم: تنبيه واحد فور جاهزية حزمك الـ{n}.
+hi हो गया: आपके {n} पैक तैयार होते ही एक सूचना।
+bn হয়ে গেছে: আপনার {n}টি প্যাক তৈরি হলেই একটি বিজ্ঞপ্তি।
+ur ہو گیا: آپ کے {n} پیک تیار ہوتے ہی ایک اطلاع۔
+zh 已设置：{n} 个卡包全部就绪时提醒你一次。
+ja 設定しました：{n}つのパックがそろったら1回お知らせします。
+ko 설정 완료: 카드팩 {n}개가 준비되면 한 번 알려 드려요.
+id Beres: satu notifikasi begitu {n} paketmu siap.
+vi Đã xong: một thông báo ngay khi {n} gói thẻ của bạn sẵn sàng.
+
+@ C’est noté : plus d’alerte pour les pochettes.
+en Done: no more pack alerts.
+es Hecho: ya no habrá avisos de sobres.
+pt Pronto: sem mais avisos de pacotes.
+de Erledigt: keine Hinweise mehr zu Päckchen.
+it Fatto: niente più avvisi per le bustine.
+nl Genoteerd: geen meldingen meer over pakjes.
+pl Gotowe: koniec z powiadomieniami o paczkach.
+ru Готово: уведомлений о наборах больше не будет.
+uk Готово: сповіщень про набори більше не буде.
+tr Tamam: artık paket bildirimi yok.
+ar تم: لا تنبيهات بعد الآن بشأن الحزم.
+hi हो गया: अब पैक की सूचना नहीं आएगी।
+bn হয়ে গেছে: প্যাকের আর কোনো বিজ্ঞপ্তি নয়।
+ur ہو گیا: اب پیک کی کوئی اطلاع نہیں۔
+zh 已设置：不再提醒卡包。
+ja 設定しました：パックの通知を停止しました。
+ko 설정 완료: 카드팩 알림을 껐어요.
+id Beres: tidak ada lagi notifikasi paket.
+vi Đã xong: không còn thông báo về gói thẻ.
+
+@ Pochettes prêtes
+en Packs ready
+es Sobres listos
+pt Pacotes prontos
+de Päckchen bereit
+it Bustine pronte
+nl Pakjes klaar
+pl Paczki gotowe
+ru Наборы готовы
+uk Набори готові
+tr Paketler hazır
+ar الحزم جاهزة
+hi पैक तैयार
+bn প্যাক তৈরি
+ur پیک تیار
+zh 卡包就绪
+ja パックの準備完了
+ko 카드팩 준비 완료
+id Paket siap
+vi Gói thẻ sẵn sàng
+
+@ Une seule alerte quand tes {n} pochettes de cartes t’attendent, jamais la nuit.
+en A single alert when your {n} card packs are waiting, never at night.
+es Un solo aviso cuando tus {n} sobres de cartas te esperan, nunca de noche.
+pt Um único aviso quando os seus {n} pacotes de cartas estiverem à espera, nunca à noite.
+de Ein einziger Hinweis, wenn deine {n} Kartenpäckchen warten, nie nachts.
+it Un solo avviso quando le tue {n} bustine di carte ti aspettano, mai di notte.
+nl Eén melding als je {n} kaartpakjes klaarliggen, nooit ’s nachts.
+pl Jedno powiadomienie, gdy czekają wszystkie paczki kart ({n}), nigdy w nocy.
+ru Одно уведомление, когда вас ждут все наборы карт ({n}), и никогда ночью.
+uk Одне сповіщення, коли на вас чекають усі набори карток ({n}), і ніколи вночі.
+tr {n} kart paketin beklerken tek bir bildirim, gece asla.
+ar تنبيه واحد عندما تنتظرك حزم البطاقات الـ{n}، وليس ليلًا أبدًا.
+hi आपके {n} कार्ड पैक तैयार होने पर सिर्फ़ एक सूचना, रात में कभी नहीं।
+bn আপনার {n}টি কার্ড প্যাক অপেক্ষায় থাকলে একটিই বিজ্ঞপ্তি, রাতে কখনও নয়।
+ur آپ کے {n} کارڈ پیک منتظر ہوں تو صرف ایک اطلاع، رات کو کبھی نہیں۔
+zh {n} 个卡包都在等你时只提醒一次，夜间从不打扰。
+ja {n}つのカードパックがそろったら1回だけお知らせ。夜は通知しません。
+ko 카드팩 {n}개가 기다릴 때 단 한 번 알림, 밤에는 울리지 않아요.
+id Satu notifikasi saja saat {n} paket kartumu menunggu, tidak pernah di malam hari.
+vi Chỉ một thông báo khi {n} gói thẻ đang chờ bạn, không bao giờ vào ban đêm.
+
+@ Couper le son
+en Mute
+es Silenciar
+pt Silenciar
+de Ton aus
+it Disattiva l’audio
+nl Geluid uit
+pl Wycisz
+ru Выключить звук
+uk Вимкнути звук
+tr Sesi kapat
+ar كتم الصوت
+hi आवाज़ बंद करें
+bn শব্দ বন্ধ করুন
+ur آواز بند کریں
+zh 静音
+ja 音を消す
+ko 소리 끄기
+id Matikan suara
+vi Tắt tiếng
+
+@ Remettre le son
+en Unmute
+es Activar el sonido
+pt Ativar o som
+de Ton an
+it Riattiva l’audio
+nl Geluid aan
+pl Włącz dźwięk
+ru Включить звук
+uk Увімкнути звук
+tr Sesi aç
+ar تشغيل الصوت
+hi आवाज़ चालू करें
+bn শব্দ চালু করুন
+ur آواز کھولیں
+zh 打开声音
+ja 音を出す
+ko 소리 켜기
+id Nyalakan suara
+vi Bật tiếng

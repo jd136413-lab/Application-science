@@ -9,6 +9,8 @@
 import 'package:flutter/material.dart';
 
 import 'etat.dart';
+import 'fidelite/cartes/alerte_pochettes.dart';
+import 'fidelite/cartes/collection.dart' show pochettesMaxEnAttente;
 import 'langues.dart';
 import 'notifications.dart';
 import 'reglages.dart';
@@ -89,7 +91,7 @@ DateTime _parisVersTelephone(int h, int m) {
 /// Résumé court affiché dans Réglages (« Activées · Notable et plus · Sciences et Technologies »).
 String resumeNotifications() {
   if (!notificationsPossibles) return tr('Les notifications sont disponibles dans l’app Android et iPhone.');
-  if (!etat.notifActives) return tr('Désactivées');
+  if (!etat.notifActives) return etat.alertePochettes ? '${tr('Activées')} · ${tr('Pochettes prêtes')}' : tr('Désactivées');
   return '${tr('Activées')} · ${tr(niveauxNotif[etat.notifMin])} · ${_nomFil(etat.notifFil)}';
 }
 
@@ -341,12 +343,29 @@ class _EcranNotificationsState extends State<EcranNotifications> {
               if (!notificationsPossibles)
                 aide(tr('Les notifications sont disponibles dans l’app Android et iPhone.'))
               else ...[
-                // Interrupteur général
+                // Les pochettes de cartes (23/12) : le même réglage que la cloche de l'onglet Jouer
                 bloc([
                   Row(children: [
                     Expanded(
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Text(tr('Recevoir des notifications'),
+                        Text(tr('Pochettes prêtes'),
+                            style: police(policeTexte, taille: 16, graisse: FontWeight.w700, couleur: p.texte)),
+                        const SizedBox(height: 2),
+                        Text(tr('Une seule alerte quand tes {n} pochettes de cartes t’attendent, jamais la nuit.', n: pochettesMaxEnAttente),
+                            style: police(policeTexte, taille: 13, couleur: p.texteDiscret, hauteur: 1.4)),
+                      ]),
+                    ),
+                    const SizedBox(width: 8),
+                    Switch(
+                        value: etat.alertePochettes, activeTrackColor: p.encre, onChanged: (_) => basculerAlertePochettes(context)),
+                  ]),
+                ], padding: const EdgeInsets.fromLTRB(16, 12, 10, 12)),
+                // Les avancées : interrupteur, puis ses réglages
+                bloc([
+                  Row(children: [
+                    Expanded(
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Text(tr('Nouvelles avancées'),
                             style: police(policeTexte, taille: 16, graisse: FontWeight.w700, couleur: p.texte)),
                         const SizedBox(height: 2),
                         Builder(builder: (context) {

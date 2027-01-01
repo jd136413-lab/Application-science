@@ -169,12 +169,16 @@ const String _cle = 'photos_elements_1';
 
 Map<int, PhotoElement>? _retenues;
 Future<Map<int, PhotoElement>>? _enCours;
+DateTime? _essai; // dernière lecture de Commons, réussie ou non
 
 /// Les photos retenues, par numéro atomique. Sans réseau : celles déjà connues.
 Future<Map<int, PhotoElement>> lirePhotosElements() async {
   if (_retenues case final r? when r.length == elements.length) return r;
+  // réseau coupé ou photo introuvable : pas de nouvelle demande avant 1 min (les 118 cartes s'affichent sans attendre)
+  if ((_retenues, _essai) case (final r?, final t?) when _enCours == null && DateTime.now().difference(t).inSeconds < 60) return r;
   return _enCours ??= _chercher().whenComplete(() {
     _enCours = null;
+    _essai = DateTime.now();
   });
 }
 

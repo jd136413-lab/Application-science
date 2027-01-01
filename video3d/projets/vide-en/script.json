@@ -1,0 +1,130 @@
+{
+ "titre": "14 seconds in a vacuum",
+ "version": "v1 du 24/12/2026",
+ "langue": "en",
+ "moteur": "blender (voir ../../virales/README.md)",
+ "sources": [
+  "https://www.guinnessworldrecords.com/world-records/447311-highest-equivalent-altitude-exposure-survived",
+  "https://aerospaceweb.org/question/atmosphere/q0291.shtml",
+  "https://engines.egr.uh.edu/episode/2691",
+  "https://www.livescience.com/human-body-no-spacesuit",
+  "https://en.wikipedia.org/wiki/Armstrong_limit"
+ ],
+ "consigne_voix": "Read in English, from the first to the last word, the text that follows. You are a passionate short-video creator telling your friends a completely crazy true story: young, warm, captivating American voice, very fast and lively pace, a touch of humor, full of energy without shouting, with a very short silence between sentences. Text: ",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "His spacesuit just failed."
+  },
+  {
+   "id": "p2",
+   "texte": "He has 14 seconds left.",
+   "dit": "He has fourteen seconds left."
+  },
+  {
+   "id": "p3",
+   "texte": "1966, at NASA.",
+   "dit": "Nineteen sixty-six, at NASA."
+  },
+  {
+   "id": "p4",
+   "texte": "An engineer is testing a spacesuit in a chamber with no air."
+  },
+  {
+   "id": "p5",
+   "texte": "But the hose that pressurizes it comes loose."
+  },
+  {
+   "id": "p6",
+   "texte": "And all the pressure escapes."
+  },
+  {
+   "id": "p7",
+   "texte": "Will he explode, like in the movies?"
+  },
+  {
+   "id": "p8",
+   "texte": "No. His skin is strong enough."
+  },
+  {
+   "id": "p9",
+   "texte": "Will he freeze? Nope."
+  },
+  {
+   "id": "p10",
+   "texte": "In a vacuum, there's no air to carry his heat away."
+  },
+  {
+   "id": "p11",
+   "texte": "But there's something worse."
+  },
+  {
+   "id": "p12",
+   "texte": "Normally, air pushes on you."
+  },
+  {
+   "id": "p13",
+   "texte": "And that's what keeps water from boiling too early."
+  },
+  {
+   "id": "p14",
+   "texte": "On top of Everest, it boils at about 160 degrees.",
+   "dit": "On top of Everest, it boils at about one hundred sixty degrees."
+  },
+  {
+   "id": "p15",
+   "texte": "And in a vacuum, your body heat is enough."
+  },
+  {
+   "id": "p16",
+   "texte": "So the saliva on his tongue starts to boil!"
+  },
+  {
+   "id": "p17",
+   "texte": "And his blood? It holds: his vessels keep it under pressure."
+  },
+  {
+   "id": "p18",
+   "texte": "But his lungs work in reverse: they pull the oxygen out of his blood."
+  },
+  {
+   "id": "p19",
+   "texte": "And his brain shuts down."
+  },
+  {
+   "id": "p20",
+   "texte": "14 seconds. He collapses.",
+   "dit": "Fourteen seconds. He collapses."
+  },
+  {
+   "id": "p21",
+   "texte": "So his team opens the valves all the way. Air rushes in."
+  },
+  {
+   "id": "p22",
+   "texte": "And 87 seconds later... he opens his eyes.",
+   "dit": "And eighty-seven seconds later... he opens his eyes."
+  },
+  {
+   "id": "p23",
+   "texte": "He's fine. Just an earache."
+  },
+  {
+   "id": "p24",
+   "texte": "He even goes home for lunch."
+  },
+  {
+   "id": "p25",
+   "texte": "His last memory? His saliva fizzing on his tongue."
+  },
+  {
+   "id": "p26",
+   "texte": "All that, because of one loose hose."
+  },
+  {
+   "id": "p27",
+   "texte": "Search NovaSTEM on Google Play.",
+   "dit": "Search Nova-stem on Google Play."
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "film": "bugorski",
+ "images": 1122,
+ "plans": [
+  {
+   "scene": "accroche",
+   "debut": 0,
+   "n": 150,
+   "duree": 5.0,
+   "poids": 1
+  },
+  {
+   "scene": "tunnel",
+   "debut": 150,
+   "n": 180,
+   "duree": 6.0,
+   "poids": 1
+  },
+  {
+   "scene": "course",
+   "debut": 330,
+   "n": 66,
+   "duree": 2.2,
+   "poids": 0.8
+  },
+  {
+   "scene": "traverse",
+   "debut": 396,
+   "n": 84,
+   "duree": 2.8,
+   "poids": 1
+  },
+  {
+   "scene": "oeil",
+   "debut": 480,
+   "n": 118,
+   "duree": 3.9333,
+   "poids": 1
+  },
+  {
+   "scene": "dose",
+   "debut": 598,
+   "n": 92,
+   "duree": 3.0667,
+   "poids": 1
+  },
+  {
+   "scene": "gonfle",
+   "debut": 690,
+   "n": 96,
+   "duree": 3.2,
+   "poids": 0.8
+  },
+  {
+   "scene": "medecins",
+   "debut": 786,
+   "n": 117,
+   "duree": 3.9,
+   "poids": 1
+  },
+  {
+   "scene": "rides",
+   "debut": 903,
+   "n": 162,
+   "duree": 5.4,
+   "poids": 0.7
+  },
+  {
+   "scene": "boucle",
+   "debut": 1065,
+   "n": 57,
+   "duree": 1.9,
+   "poids": 1
+  }
+ ]
+}

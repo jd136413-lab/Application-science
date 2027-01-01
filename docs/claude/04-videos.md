@@ -14,10 +14,14 @@ aussi dans Metricool. Le chemin vers l'app est montré dans la vidéo
 (bandeau de fin : on tape « NovaSTEM » dans Google Play), car TikTok et les Shorts n'ont pas de lien cliquable.
 Lien suivi : `app.html?s=<réseau>&v=<vidéo>`.
 
+**Depuis le 23/12/2026 : Metricool pour TikTok, Buffer pour Instagram, Facebook et YouTube** (règle permanente de Maxime,
+appliquée sans la lui redemander). **3 vidéos par semaine**, la même vidéo le même jour sur chaque réseau. Détail :
+`video3d/PUBLICATION.md`.
+
 ## Règle de validation (décision de Maxime du 15/12/2026)
 
 Plus d'autonomie complète : Claude **propose les sujets**, Maxime choisit ; Claude **fabrique** les vidéos choisies,
-les **envoie à Maxime** pour vérification, et ne les **programme dans Metricool qu'après son accord**. Détail dans
+les **envoie à Maxime** pour vérification, et ne les **programme (Metricool, Buffer) qu'après son accord**. Détail dans
 `video3d/CONSIGNES.md`. Règles de publication par réseau : `video3d/PUBLICATION.md`.
 
 ## Règles clés
@@ -64,6 +68,14 @@ les **envoie à Maxime** pour vérification, et ne les **programme dans Metricoo
 - Musique libre Kevin MacLeod (CC BY 4.0), crédit dans la description.
 - Autre chaîne, plus ancienne : **« Vidéo de la semaine »** (`video.yml`, `agent/video_semaine.py`), lancée
   automatiquement le samedi soir par l'agent ; avancées déjà faites dans `agent/videos_faites.json`.
+
+## Vidéos « virales » en vraie 3D (depuis le 23/12/2026)
+
+- Dossier `video3d/virales/` : une scène Blender par plan, textes et mesures dessinés par-dessus, voix Puck, sons fabriqués par le code.
+  Notice complète : `video3d/virales/README.md`. Aucun service payant.
+- Calcul des images : workflow `video3d.yml`, étape `virale`, projet `lituya`, `crevette`, `oklo` ou `bugorski` (champ `scenes` pour n'en
+  refaire que certaines). Un morceau prend 15 à 35 minutes, un film 1 h 30 à 2 h. Résultat sur la branche `rendus-video`.
+- Montage : `video3d/virales/monter.sh`. Maxime voit la version française avant toute publication, puis on fait l'anglais.
 
 ## Vidéos existantes (projets dans `video3d/projets/`)
 

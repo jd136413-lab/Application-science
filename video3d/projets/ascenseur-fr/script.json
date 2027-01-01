@@ -1,0 +1,88 @@
+{
+ "titre": "L'ascenseur pour l'espace",
+ "version": "v1 du 01/01/2027",
+ "langue": "fr",
+ "moteur": "blender (voir ../../virales/README.md)",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Space_elevator",
+  "https://www.obayashi.co.jp/en/thinking/detail/space_elevator.html",
+  "https://news.yahoo.com/space-elevator-could-ready-2050-ride-takes-week-060803716.html"
+ ],
+ "consigne_voix": "Lis en français, du premier au dernier mot, le texte qui suit. Tu es un créateur de vidéos courtes passionné qui raconte à ses amis une histoire complètement folle : voix jeune, complice, captivante, débit très rapide et dynamique, une pointe d'humour, pleine d'énergie sans crier, avec un silence très court entre les phrases. Texte : ",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "Si tu accroches un câble à un satellite, tu as un ascenseur pour l'espace."
+  },
+  {
+   "id": "p2",
+   "texte": "Mais ton satellite file à 28 000 km/h. Donc il arrache tout.",
+   "dit": "Mais ton satellite file à vingt-huit mille kilomètres heure. Donc il arrache tout."
+  },
+  {
+   "id": "p3",
+   "texte": "Donc tu montes beaucoup plus haut. À 36 000 kilomètres, il tourne aussi vite que la Terre. Vu d'ici, il ne bouge plus.",
+   "dit": "Donc tu montes beaucoup plus haut. À trente-six mille kilomètres, il tourne aussi vite que la Terre. Vu d'ici, il ne bouge plus."
+  },
+  {
+   "id": "p4",
+   "texte": "Et là, tu déroules ton câble. En acier."
+  },
+  {
+   "id": "p5",
+   "texte": "Mais au bout de 30 kilomètres, il casse sous son propre poids.",
+   "dit": "Mais au bout de trente kilomètres, il casse sous son propre poids."
+  },
+  {
+   "id": "p6",
+   "texte": "Donc il te faut un fil cent fois plus solide : des nanotubes de carbone."
+  },
+  {
+   "id": "p7",
+   "texte": "Mais ce câble pèse si lourd qu'il tire ton satellite vers le bas."
+  },
+  {
+   "id": "p8",
+   "texte": "Donc tu déroules aussi du câble de l'autre côté, avec un contrepoids au bout."
+  },
+  {
+   "id": "p9",
+   "texte": "96 000 kilomètres de câble. Un quart du chemin vers la Lune !",
+   "dit": "Quatre-vingt-seize mille kilomètres de câble. Un quart du chemin vers la Lune !"
+  },
+  {
+   "id": "p10",
+   "texte": "Et comme une fronde, la Terre le garde tendu toute seule."
+  },
+  {
+   "id": "p11",
+   "texte": "Donc tu montes dans la cabine. Et à 400 kilomètres, surprise : tu ne flottes pas.",
+   "dit": "Donc tu montes dans la cabine. Et à quatre cents kilomètres, surprise : tu ne flottes pas."
+  },
+  {
+   "id": "p12",
+   "texte": "Attends, les astronautes flottent, à cette hauteur !"
+  },
+  {
+   "id": "p13",
+   "texte": "Oui, parce qu'ils tombent autour de la Terre. Toi, tu es posé sur un plancher."
+  },
+  {
+   "id": "p14",
+   "texte": "Et il te reste une semaine de trajet."
+  },
+  {
+   "id": "p15",
+   "texte": "Une semaine... de musique d'ascenseur."
+  },
+  {
+   "id": "p16",
+   "texte": "Des Japonais veulent le construire. Mais le plus long nanotube du monde mesure 50 centimètres.",
+   "dit": "Des Japonais veulent le construire. Mais le plus long nanotube du monde mesure cinquante centimètres."
+  },
+  {
+   "id": "p17",
+   "texte": "Et toi, tu viens d'appuyer sur tous les étages."
+  }
+ ]
+}

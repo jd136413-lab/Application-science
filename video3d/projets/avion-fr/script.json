@@ -1,0 +1,86 @@
+{
+ "titre": "L'avion qui fuit exprès",
+ "version": "v1 du 01/01/2027",
+ "langue": "fr",
+ "moteur": "blender (voir ../../virales/README.md)",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Lockheed_SR-71_Blackbird",
+  "https://migflug.com/jetflights/sr-71-blackbird/",
+  "https://thesr71blackbird.com/History/CIA/why-did-the-sr-71-have-to-refuel-right-after-take-off"
+ ],
+ "consigne_voix": "Lis en français, du premier au dernier mot, le texte qui suit. Tu es un créateur de vidéos courtes passionné qui raconte à ses amis une histoire complètement folle : voix jeune, complice, captivante, débit très rapide et dynamique, une pointe d'humour, pleine d'énergie sans crier, avec un silence très court entre les phrases. Texte : ",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "Cet avion perd son carburant. Et personne ne le répare."
+  },
+  {
+   "id": "p2",
+   "texte": "Pourtant, c'est l'avion à réaction le plus rapide du monde : 3 500 km/h.",
+   "dit": "Pourtant, c'est l'avion à réaction le plus rapide du monde : trois mille cinq cents kilomètres heure."
+  },
+  {
+   "id": "p3",
+   "texte": "Mais à cette vitesse, l'air n'a plus le temps de s'écarter. Il s'écrase sur l'avion, et le chauffe à 300 degrés.",
+   "dit": "Mais à cette vitesse, l'air n'a plus le temps de s'écarter. Il s'écrase sur l'avion, et le chauffe à trois cents degrés."
+  },
+  {
+   "id": "p4",
+   "texte": "L'aluminium ramollirait. Donc ils le construisent en titane."
+  },
+  {
+   "id": "p5",
+   "texte": "Mais le titane chaud gonfle. En plein vol, l'avion s'allonge de 10 centimètres !",
+   "dit": "Mais le titane chaud gonfle. En plein vol, l'avion s'allonge de dix centimètres !"
+  },
+  {
+   "id": "p6",
+   "texte": "Si tu colles les plaques, elles se tordent. Donc ils laissent des fentes entre elles. Exprès."
+  },
+  {
+   "id": "p7",
+   "texte": "Mais derrière ces plaques, il n'y a pas de réservoir. Le réservoir, c'est l'avion. Donc au sol, ça goutte."
+  },
+  {
+   "id": "p8",
+   "texte": "Attends, et si quelqu'un jette une allumette ?"
+  },
+  {
+   "id": "p9",
+   "texte": "Rien. Ce carburant est si dur à allumer qu'elle s'éteint dedans."
+  },
+  {
+   "id": "p10",
+   "texte": "Mais alors, comment tu démarres ? Avec un produit qui prend feu tout seul, au contact de l'air."
+  },
+  {
+   "id": "p11",
+   "texte": "Une flamme verte, et il décolle."
+  },
+  {
+   "id": "p12",
+   "texte": "Il accélère, il chauffe, il gonfle... et les fentes se referment toutes seules."
+  },
+  {
+   "id": "p13",
+   "texte": "On lui a tiré dessus des centaines de missiles. Sa défense ? Accélérer."
+  },
+  {
+   "id": "p14",
+   "texte": "Aucun ne l'a jamais abattu."
+  },
+  {
+   "id": "p15",
+   "texte": "New York-Londres en 1 h 55. Le temps d'un film.",
+   "dit": "New York-Londres en une heure cinquante-cinq. Le temps d'un film."
+  },
+  {
+   "id": "p16",
+   "texte": "Puis il atterrit. Il refroidit. Il rétrécit."
+  },
+  {
+   "id": "p17",
+   "texte": "Et il se remet à fuir."
+  }
+ ]
+}

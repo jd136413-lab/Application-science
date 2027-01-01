@@ -1032,27 +1032,6 @@ ko 오늘 플레이하고 연속 기록을 시작하세요
 id Main hari ini untuk memulai rentetanmu
 vi Chơi hôm nay để bắt đầu chuỗi ngày
 
-@ Tableau périodique (prochain élément)
-en Periodic table (next element)
-es Tabla periódica (próximo elemento)
-pt Tabela periódica (próximo elemento)
-de Periodensystem (nächstes Element)
-it Tavola periodica (prossimo elemento)
-nl Periodiek systeem (volgend element)
-pl Układ okresowy (następny pierwiastek)
-ru Таблица Менделеева (следующий элемент)
-uk Періодична таблиця (наступний елемент)
-tr Periyodik tablo (sıradaki element)
-ar الجدول الدوري (العنصر التالي)
-hi आवर्त सारणी (अगला तत्व)
-bn পর্যায় সারণি (পরের মৌল)
-ur دوری جدول (اگلا عنصر)
-zh 元素周期表（下一个元素）
-ja 周期表（次の元素）
-ko 주기율표 (다음 원소)
-id Tabel periodik (unsur berikutnya)
-vi Bảng tuần hoàn (nguyên tố tiếp theo)
-
 @ Sur Android 12 et plus : le même arrondi que tes autres widgets
 en On Android 12 and later: the same rounding as your other widgets
 es En Android 12 y posteriores: el mismo redondeo que tus otros widgets

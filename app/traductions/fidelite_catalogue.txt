@@ -147,27 +147,6 @@ ko 카드 {n}장 · 보유 {m}장
 id {n} kartu · kamu punya {m}
 vi {n} thẻ · bạn có {m}
 
-@ Le million de cartes, trié par rareté : celles que tu as et celles qui te manquent
-en The million cards, sorted by rarity: the ones you have and the ones you’re missing
-es El millón de cartas, ordenado por rareza: las que tienes y las que te faltan
-pt O milhão de cartas, por raridade: as que você tem e as que faltam
-de Die Million Karten, nach Seltenheit sortiert: die du hast und die dir fehlen
-it Il milione di carte, in ordine di rarità: quelle che hai e quelle che ti mancano
-nl Het miljoen kaarten, op zeldzaamheid: wat je hebt en wat je mist
-pl Milion kart według rzadkości: te, które masz, i te, których brakuje
-ru Миллион карточек по редкости: те, что есть, и те, которых не хватает
-uk Мільйон карток за рідкістю: ті, що є, і ті, яких бракує
-tr Nadirliğe göre sıralı bir milyon kart: sende olanlar ve eksik olanlar
-ar مليون بطاقة مرتبة حسب الندرة: ما لديك وما ينقصك
-hi दुर्लभता के क्रम में दस लाख कार्ड: जो तुम्हारे पास हैं और जो बाकी हैं
-bn বিরলতা অনুযায়ী দশ লাখ কার্ড: যেগুলো আছে আর যেগুলো নেই
-ur نایابی کے لحاظ سے دس لاکھ کارڈ: جو تمہارے پاس ہیں اور جو باقی ہیں
-zh 一百万张卡片，按稀有度排序：你已有的和还缺的
-ja 100万枚のカードをレア度順に：持っているカードと、まだのカード
-ko 희귀도순 카드 100만 장: 가진 카드와 아직 없는 카드
-id Sejuta kartu, diurutkan menurut kelangkaan: yang kamu punya dan yang belum
-vi Một triệu thẻ xếp theo độ hiếm: thẻ bạn có và thẻ còn thiếu
-
 @ Pas encore dans ta collection : elle peut sortir d’une pochette.
 en Not in your collection yet: it can come out of a pack.
 es Aún no está en tu colección: puede salir en un sobre.

@@ -1,6 +1,6 @@
 // Structure principale : les 4 onglets et la barre du bas
 // (Actualités · Favoris · Jouer · Réglages). L'onglet « Jouer » remplace « Vocabulaire » depuis le
-// 20/12/2026 (choix de Maxime) : jeux du jour, jeu de vocabulaire, tableau périodique.
+// 20/12/2026 (choix de Maxime) : jeux du jour, collection de cartes, musée.
 
 import 'dart:async';
 
@@ -15,7 +15,6 @@ import 'favoris.dart';
 import 'fidelite/jeux/ecran_jeux.dart';
 import 'fidelite/jeux/ecran_jouer.dart';
 import 'fidelite/jeux/jeux_logique.dart';
-import 'fidelite/jeux/mots_logique.dart';
 import 'langues.dart';
 import 'navigation.dart';
 import 'pubs.dart';
@@ -60,7 +59,6 @@ class _CoquilleState extends State<Coquille> {
     super.initState();
     demandeFilAujourdhui.addListener(_versActualites);
     demandeOngletJouer.addListener(_versJouer);
-    motsEnVrac.assurerCharge(); // pour le point rose de l'onglet Jouer
     jeux.assurerCharge(); // point rose de l'onglet Jouer
     // Pubs : consentement RGPD puis AdMob, une fois l'accueil affiché (pas pendant la présentation).
     unawaited(demarrerPubs());
@@ -114,11 +112,11 @@ class _CoquilleState extends State<Coquille> {
 
   @override
   Widget build(BuildContext context) =>
-      ListenableBuilder(listenable: Listenable.merge([etat, jeux, motsEnVrac]), builder: (context, _) => _construire(context));
+      ListenableBuilder(listenable: Listenable.merge([etat, jeux]), builder: (context, _) => _construire(context));
 
   Widget _construire(BuildContext context) {
     final p = palette(context);
-    final resteAJouer = jeux.resteAJouer || motsEnVrac.resteAJouer;
+    final resteAJouer = jeux.resteAJouer;
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (aQuitte, _) {
@@ -173,7 +171,7 @@ class _CoquilleState extends State<Coquille> {
                   icon: Icon(Icons.add_circle_outline_rounded),
                   selectedIcon: Icon(Icons.add_circle_rounded),
                   label: 'Soumettre'),
-            // Point rose tant qu'un jeu du jour reste à jouer (Juste Chiffre, Ce jour-là ou la partie de Mots en vrac).
+            // Point rose tant qu'un jeu du jour reste à jouer (Juste Chiffre ou Ce jour-là).
             NavigationDestination(
                 icon: Badge(
                     isLabelVisible: resteAJouer,

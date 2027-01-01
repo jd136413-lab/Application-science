@@ -1,0 +1,101 @@
+{
+ "titre": "The man who put his head in a particle accelerator",
+ "version": "v1 du 23/12/2026",
+ "langue": "en",
+ "moteur": "blender (voir ../../virales/README.md)",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Anatoli_Bugorski"
+ ],
+ "consigne_voix": "Read in English, from the first to the last word, the text that follows. You are a passionate short-video creator telling your friends a completely crazy true story: young, warm, captivating American voice, fast and lively pace, full of energy without shouting, with a short silence between sentences. Text: ",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "This man put his head inside a particle accelerator."
+  },
+  {
+   "id": "p2",
+   "texte": "And he survived!"
+  },
+  {
+   "id": "p3",
+   "texte": "1978.",
+   "dit": "Nineteen seventy-eight."
+  },
+  {
+   "id": "p4",
+   "texte": "In the USSR.",
+   "dit": "In the U.S.S.R."
+  },
+  {
+   "id": "p5",
+   "texte": "Anatoli Bugorski is checking a broken machine."
+  },
+  {
+   "id": "p6",
+   "texte": "But it's still running."
+  },
+  {
+   "id": "p7",
+   "texte": "Protons,"
+  },
+  {
+   "id": "p8",
+   "texte": "nearly at the speed of light,"
+  },
+  {
+   "id": "p9",
+   "texte": "go through his head, from the back to the nose."
+  },
+  {
+   "id": "p10",
+   "texte": "He sees a flash brighter than 1,000 suns.",
+   "dit": "He sees a flash brighter than a thousand suns."
+  },
+  {
+   "id": "p11",
+   "texte": "And he feels nothing."
+  },
+  {
+   "id": "p12",
+   "texte": "Along that line,"
+  },
+  {
+   "id": "p13",
+   "texte": "he got hundreds of times the lethal dose."
+  },
+  {
+   "id": "p14",
+   "texte": "He doesn't tell anyone."
+  },
+  {
+   "id": "p15",
+   "texte": "Then his face swells up."
+  },
+  {
+   "id": "p16",
+   "texte": "The doctors expect him to die."
+  },
+  {
+   "id": "p17",
+   "texte": "He doesn't."
+  },
+  {
+   "id": "p18",
+   "texte": "He even finishes his PhD!",
+   "dit": "He even finishes his P.H.D.!"
+  },
+  {
+   "id": "p19",
+   "texte": "And the paralyzed half of his face never wrinkled."
+  },
+  {
+   "id": "p20",
+   "texte": "Search NovaSTEM on Google Play.",
+   "dit": "Search Nova Stem on Google Play."
+  },
+  {
+   "id": "p21",
+   "texte": "Would you have told anyone?"
+  }
+ ]
+}

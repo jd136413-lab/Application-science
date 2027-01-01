@@ -14,6 +14,7 @@ import collections, glob, gzip, json, math, os, re, sys, time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from cartes_robot import MORCEAU, RARETES, celebrite, commons, journal, lire_qrank, nettoyer
+from cartes_chimie import nom_chimie, nom_mineral
 from cartes_regles import *
 from cartes_traduire import description_francaise, nom_francais
 
@@ -70,6 +71,98 @@ def corriger(cartes, fichier, section=None):
     perdus = (retires | set(champs)) - vus
     journal(f'{fichier} {section or ""} : {len(cartes) - len(gardees)} retirées, {len(champs)} corrigées ; introuvables {len(perdus)} : {sorted(perdus)[:12]}')
     return gardees
+
+
+# ------------------------------------------------------------------ plus aucun nom anglais (demande de Maxime, 22/12/2026)
+
+def table(fichier):
+    """« nom anglais=nom français », un par ligne."""
+    return dict(l.rstrip('\n').split('=', 1) for l in open(f'{ICI}/{fichier}', encoding='utf-8') if '=' in l and l[0] != '#')
+
+
+def types_relus():
+    """types.txt → ({nom français: type}, noms retirés)."""
+    types, retires = {}, set()
+    for l in open(f'{ICI}/types.txt', encoding='utf-8'):
+        t, _, noms = l.strip().partition(' : ')
+        if not noms or l[0] == '#': continue
+        for n in noms.split(' ; '):
+            if t == '-': retires.add(n.strip())
+            else: types[n.strip()] = t
+    return types, retires
+
+
+def decouvertes_traduites():
+    """decouvertes_fr.txt → {Q…: champs}."""
+    r = {}
+    for l in open(f'{ICI}/decouvertes_fr.txt', encoding='utf-8'):
+        if l[0] == '#' or '|' not in l: continue
+        q, nom, t, d, *reste = l.rstrip('\n').split('|')
+        r['Q' + q] = {'fr': nom, 'd': d, **({'t': t} if t else {}), **dict(x.split('=', 1) for x in reste if '=' in x)}
+    return r
+
+
+_LIEU_OBS = {'Mount': 'mont', 'Mt.': 'mont'}
+
+
+def decouvreur(p, a_la_main):
+    """« Perth Observatory » → « observatoire de Perth ». Les personnes ne changent pas."""
+    if p in a_la_main: return a_la_main[p]
+    m = re.match(r'^(.+?)(?: Astronomical)? [Oo]bservatory$', p)
+    if not m: return p
+    nom = re.sub(r'^Mount ', 'mont ', m.group(1))
+    if len(nom.split(' ')) == 2 and nom.split(' ')[0] in PRENOMS_OBS: return 'observatoire ' + nom
+    if nom.startswith('mont '): return 'observatoire du ' + nom
+    return 'observatoire ' + ('d’' if nom[0] in 'AEÉIOU' else 'de ') + nom
+
+
+ANGLAIS = re.compile(r"\b(?:the|of|and|for|with|cave|caves|island|islands|rocks?|rocket|method|device|map|system|detection|algorithm|theory|effect|law|field|mine at|allocation|plot|quadrant)\b(?!’)", re.I)
+PRENOMS_OBS = {'George', 'Félix', 'Geminiano', 'Virginio', 'John'}
+AMAS_LATIN = {'UMA': 'de la Grande Ourse'}
+
+
+def nom_ciel(en, a_la_main):
+    """Nom français d'un astre dont l'anglais contient des mots ordinaires. None : rien à traduire."""
+    if en in a_la_main: return a_la_main[en]
+    n = re.sub(r'^NAME ', '', en)
+    if n in a_la_main: return a_la_main[n]
+    n = re.sub(r' \((?:star|satellite|meteorite|Meteorite|nebula|iron|stone|black hole)\)$', '', n)
+    n = re.sub(r'\(Great comet\)', '(grande comète)', n)
+    n = re.sub(r'\(Great southern comet\)', '(grande comète australe)', n)
+    n = n.replace('(Great June comet)', '(grande comète de juin)').replace('(Southern comet)', '(comète australe)')
+    m = re.match(r'^Great Comet of (\d+)( BC)?$', n)
+    if m: return 'Grande comète de ' + m.group(1) + (' av. J.-C.' if m.group(2) else '')
+    m = re.match(r'^(.+?)[ -](?:SUPERCL\w*|SUPERC|Supercluster)$', n)
+    if m:
+        c = CONSTELLATIONS.get(m.group(1).title() if m.group(1).isupper() else m.group(1))
+        return 'Superamas ' + (c or m.group(1))
+    for a, b in ((r'planetary system', 'Système planétaire de'), (r'(?:G|g)roup', 'Groupe de'), (r'Stream|stream', 'Courant de'), (r'(?:OB\d )?[Rr]egion', 'Région'), (r'Filament', 'Filament'), (r'(?:M|m)eteorite(?: fall)?', 'Météorite')):
+        m = re.match('^(.+?)[ -]' + a + '$', n)
+        if m: return b + ' ' + (n[:-7] if b == 'Région' else m.group(1))
+    m = re.match(r'^Comet (.+)$', n)
+    if m: return 'Comète ' + m.group(1)
+    return n if n != en else None
+
+
+def en_anglais(d):
+    """Une description restée (en partie) en anglais : « galaxy », « Andalusian physician, and agricultural theorist »."""
+    if not d: return False
+    if d in ('galaxy', 'star', 'nebula'): return True
+    x = re.sub(r'\([^)]*\)|«[^»]*»', '', d)
+    return bool(re.search(r"\b(?:and|the|of|in|economist|researcher|earphone|physician|engineer)\b", x)) and not re.search(r"[éèêàç]|\b(?:de|du|des|la|le|les|en|au|et|dans|un|une)\b|\b[dl]['’]", x) or bool(re.search(r'\b(?:economist|earphone|physician|preacher|and the director)\b', x))
+
+
+def nom_savant(n):
+    """« Roger of Hereford » → « Roger de Hereford », « Jacob Bobart the Elder » → « Jacob Bobart l’Ancien »."""
+    n = re.sub(r'^(?:Sir|Dr\.?) (?=\S+ \S)', '', n)
+    n = re.sub(r', \d+(?:st|nd|rd|th|er) (?:Baronet|Bt\.)$| \(Physicist and Cosmologist\)$', '', n)
+    n = re.sub(r' the [Ee]lder$', ' l’Ancien', n)
+    n = re.sub(r' the [Yy]ounger$', ' le Jeune', n)
+    n = n.replace(' and Duarte', ' y Duarte').replace(' ben Judah of ', ' ben Yehouda de ')
+    n = {'Raud the Strong': 'Raud le Fort', 'Kirik the Novgorodian': 'Kirik de Novgorod', 'Lazar the Hilandarian': 'Lazar de Hilandar', 'Isol the Pisan': 'Isol de Pise', 'Adelle of the Saracens': 'Adelle la Sarrasine',
+         'Syennesis of Cyprus': 'Syennésis de Chypre', 'Epimachus of Athens': 'Épimaque d’Athènes', 'Magnus of Nisibis': 'Magnus de Nisibe', 'Urso of Calabria': 'Urso de Calabre', 'John of London': 'Jean de Londres',
+         'Gabriel of Sinjar': 'Gabriel de Sinjar', 'Nicholas of Lynn': 'Nicolas de Lynn', 'Abraham of Aragon': 'Abraham d’Aragon', 'Sarah of Würzburg': 'Sarah de Wurtzbourg'}.get(n, n)
+    return re.sub(r'(?<=\w) of (?=([A-ZÀ-Ý]))', lambda m: ' d’' if m.group(1) in 'AEIOUÉ' else ' de ', n) if ' of the ' not in n else n
 
 
 # ------------------------------------------------------------------ noms
@@ -331,24 +424,39 @@ def etape_publier(entree, sortie, publie):
         return l
 
     # découvertes
-    D = corriger(A['decouvertes'], 'decouvertes.txt')
-    D = garder('decouvertes', D, lambda c: not c.get('_fixe') and (INTRUS_TYPE.search(plat(c.get('t'))) or INTRUS_TEXTE.search(plat((c.get('d') or '') + ' | ' + (c.get('de') or '')))))
+    relues, (types, hors_sujet), a_la_main = decouvertes_traduites(), types_relus(), table('decouvreurs_fr.txt')
     traduites = {}
     for l in open(f'{ICI}/descriptions.txt', encoding='utf-8'):
         if l[0] == 'Q': q, nom, d = l.strip().split(' | ', 2); traduites[q] = (nom, d)
+    D = corriger(A['decouvertes'], 'decouvertes.txt')
+    D = garder('decouvertes', D, lambda c: not c.get('_fixe') and c['q'] not in traduites and c['q'] not in relues and (INTRUS_TYPE.search(plat(c.get('t'))) or INTRUS_TEXTE.search(plat((c.get('d') or '') + ' | ' + (c.get('de') or '')))))
     D = garder('decouvertes', D, lambda c: traduites.get(c['q'], ('', ''))[1] == '-')
     familles = {(c.get(k) or '-').split(' ')[-1] for c in A['savants'] for k in ('fr', 'en')}
     for c in D:
         if 't' not in c.get('_fixe', ()): c['t'] = type_decouverte(c.get('t'), c.get('d'), c.get('de'), c.get('fr'), c.get('en'))
         if c['q'] in traduites: c['fr'], c['d'] = traduites[c['q']]
+        if c['q'] in relues: c.update(relues[c['q']])
         if not c.get('fr'): c['fr'] = nom_francais(c.get('en') or '', familles)
-        if not c.get('d'): c['d'] = description_francaise(c.get('de')) or DESCRIPTIONS_TYPES[c['t']]
+        if c.get('fr') in types and 't' not in c.get('_fixe', ()):        # catégorie relue à la main
+            if c.get('d') in DESCRIPTIONS_TYPES.values() or c.get('d') == 'découverte': c['d'] = None
+            c['t'] = types[c['fr']]
+        if not c.get('d') or en_anglais(c['d']): c['d'] = description_francaise(c.get('de')) or DESCRIPTIONS_TYPES[c['t']]
+    # sans nom français : la carte serait en anglais, elle laisse la place à une espèce avec photo
+    D = garder('decouvertes', D, lambda c: not c.get('fr') or c['fr'] in hors_sujet or ANGLAIS.search(c['fr']) and not c.get('wf') and c['q'] not in relues)
+    # deux cartes du même nom : on garde la plus lue
+    meilleure = {}
+    for c in sorted(D, key=lambda c: (-(c.get('lu') or 0), c['q'])): meilleure.setdefault(c['fr'].lower().replace('’', "'"), c['q'])
+    D = garder('decouvertes', D, lambda c: meilleure[c['fr'].lower().replace('’', "'")] != c['q'])
 
     # savants
     S = corriger(A['savants'], 'corrections.txt', 'savants')
     S = garder('savants', S, lambda c: not est_savant(c.get('d'), c.get('de'), c.get('y')))
+    S = garder('savants', S, lambda c: (c.get('fr') or c.get('en')) in ('Author of Astronomia', 'Death of Ramin Pourandarjani'))
     for c in S:
+        n = c.get('fr') or c.get('en')
+        if n and nom_savant(n) != n: c['fr'] = nom_savant(n)
         liste, g = metiers(c.get('d'), c.get('de'), c.get('p'), c.get('sx'))
+        if en_anglais(c.get('d')): c['d'] = None
         if not c.get('d') and c.get('de'): c['d'] = description_savant(c['de'], liste, g, c.get('y'), c.get('y2'))
         if 'p' not in c.get('_fixe', ()): c['p'] = ' et '.join(x[1 if g == 'f' else 0] for x in liste[:2])
         if g and not c.get('sx'): c['sx'] = g
@@ -367,16 +475,22 @@ def etape_publier(entree, sortie, publie):
 
     # ciel
     C = corriger(A['ciel'], 'corrections.txt', 'ciel')
+    noms_ciel = table('ciel_fr.txt')
     C = garder('ciel', C, lambda c: not c.get('_fixe') and INTRUS_CIEL.search(plat(' | '.join([c.get('t') or '', c.get('d') or '', c.get('de') or '']))))
     for c in C:
         if 't' not in c.get('_fixe', ()): c['t'] = type_ciel(c.get('t'), c.get('d'), c.get('de'))
-        if not c.get('d'): c['d'] = description_ciel(c)
+        if not c.get('d') or en_anglais(c['d']): c['d'] = description_ciel(c)
         c['d'] = (c.get('d') or '').replace('asteroïde', 'astéroïde').replace('atéroïde', 'astéroïde') or None
         if c.get('t') == 'Lune' and c['d']:  # un seul mot : « lune de Jupiter », pas « satellite naturel de Jupiter »
             c['d'] = re.sub(r"^satellite (?:naturel )?(?=d[e'’])", 'lune ', c['d'])
-        if not c.get('fr') and re.search(r' meteorite$', c.get('en') or '', re.I): c['fr'] = 'Météorite ' + c['en'][:-10]
-    for c in C + D:
-        if c.get('p') and francais.get(c['p']) and 'p' not in c.get('_fixe', ()): c['p'] = francais[c['p']]
+            c['d'] = re.sub(r'\bSaturn\b', 'Saturne', c['d'])
+        n = c.get('fr') or ''
+        if 'fr' not in c.get('_fixe', ()) and (not n or n.startswith('NAME ') or 'comet)' in n or n == c.get('en') and ' ' in n and n in noms_ciel): c['fr'] = nom_ciel(n or c.get('en') or '', noms_ciel)
+        if (c.get('en') or '').startswith('NAME '): c['en'] = c['en'][5:]
+        if not c.get('d'): c['d'] = {'Planète': 'planète'}.get(c['t'], 'objet dans l’espace')
+    C = garder('ciel', C, lambda c: c.get('fr') == '-')
+    for c in C + D + A['matiere']:
+        if c.get('p') and 'p' not in c.get('_fixe', ()): c['p'] = decouvreur(francais.get(c['p']) or c['p'], a_la_main)
 
     # Terre et matière
     M = corriger(A['matiere'], 'corrections.txt', 'matiere')
@@ -384,9 +498,12 @@ def etape_publier(entree, sortie, publie):
                or (re.search(r'^(?:element chimique|chemical element)', plat(c.get('d') or c.get('de'))) and not re.search(r'natif|native', plat((c.get('fr') or '') + (c.get('en') or '')))) or ECHANTILLON.search(c.get('en') or '') or ECHANTILLON.search(c.get('fr') or '')
                or plat(c.get('fr')) in DROGUES or plat(c.get('en')) in DROGUES or DROGUE_CHIMIQUE.search(plat((c.get('en') or '') + ' | ' + (c.get('fr') or '')))
                or INTRUS_MATIERE.search(plat(' | '.join([c.get('t') or '', c.get('d') or '', c.get('de') or '']))))
+    matieres = table('matieres.txt')
     for c in M:
         if 't' not in c.get('_fixe', ()): c['t'] = type_matiere(c.get('t'), c.get('d'), c.get('de'), c.get('fo'))
-        if not c.get('fr') and c.get('en'): c['fr'] = nom_chimique(c['en'])
+        en = c.get('en')
+        if en and 'fr' not in c.get('_fixe', ()) and (not c.get('fr') or c['fr'].lower() == en.lower() and not c.get('wf') or en in matieres):
+            c['fr'] = matieres.get(en) or (nom_mineral(en) if c['t'] == 'Minéral' else None) or nom_chimie(en) or c.get('fr')
         if not c.get('d'): c['d'] = {'Pierre précieuse': 'pierre précieuse', 'Minéral': 'minéral', 'Médicament': 'médicament', 'Protéine': 'protéine', 'Composé chimique': 'composé chimique'}[c['t']]
 
     # vivant

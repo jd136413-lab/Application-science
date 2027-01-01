@@ -4,7 +4,7 @@
 // Cette partie est la LOGIQUE pure (sans réseau, sans écran), testée dans test/cartes_collection_test.dart :
 //  • les 10 raretés (même courbe que WikiMasters) et le tirage d'une rareté ;
 //  • l'arrivée des pochettes : une toutes les 6 h, 3 au maximum en attente, + des pochettes bonus ;
-//  • la collection : cartes gagnées, doubles, poussière d'étoile, fabrication ;
+//  • la collection : cartes gagnées, doubles changés tout seuls en poussière d'étoile, achat d'une carte précise ;
 //  • les 118 éléments (21/12, demande de Maxime) : le tableau périodique devient la 6e catégorie de cartes. Chaque
 //    élément est une carte « Supernova » (rareté 10, au-dessus de Légendaire) qui sort parfois d'une pochette.
 //
@@ -16,6 +16,8 @@ import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:crypto/crypto.dart' show md5;
+
+import 'musee.dart';
 
 /// Les 10 raretés, de Commune (0) à Légendaire (9). Nombre de cartes sur 1 000 000 (= chance de tirage).
 const List<int> cartesParRarete = [754429, 104379, 60013, 36286, 20067, 14508, 6030, 2705, 999, 584];
@@ -39,15 +41,19 @@ const String albumElements = 'elements';
 /// Les 5 albums du million (la 6e catégorie, les 118 éléments, est à part : cartes Supernova).
 const List<String> albums = ['decouvertes', 'savants', 'vivant', 'ciel', 'matiere'];
 
-/// Poussière d'étoile donnée par un double, et prix pour fabriquer une carte nouvelle, selon la rareté (planche 154).
-/// Les éléments ne se fabriquent pas : ils ne sortent que des pochettes.
-const List<int> poussiereDoubleCarte = [1, 2, 4, 8, 15, 30, 60, 120, 250, 500, 1000];
-const List<int> prixFabrication = [20, 40, 80, 160, 300, 600, 1200, 2400, 5000, 10000];
+/// Poussière d'étoile donnée par un double, selon la rareté : il est changé tout seul (Maxime, 23/12).
+const List<int> poussiereDoubleCarte = [1, 2, 3, 5, 10, 20, 40, 80, 150, 300, 600];
 
-/// Cartes Supernova : une pochette sur 25 en contient une, et jamais plus de 40 pochettes sans
-/// (réglable). L'élément est pris parmi ceux qui manquent, les plus abondants sur Terre plus souvent.
-const double chanceMegaParPochette = 1 / 25;
-const int garantieMega = 40;
+/// Prix d'une carte précise, choisie dans « Toutes les cartes » (Maxime, 23/12 : « n'importe quelle carte, un peu plus cher
+/// qu'en gros »). Une Commune coûte 25, contre 15 à 20 la carte dans un lot, puis le prix monte avec la rareté ; choisir une
+/// Légendaire coûte à peu près ce qu'il faut dépenser en lots pour en voir une au hasard.
+/// Les Supernova (éléments) ne sont pas dans les lots : on les achète une par une, très cher (Maxime, 23/12).
+const List<int> prixCarte = [25, 50, 100, 200, 400, 800, 1600, 3200, 10000, 27000, 100000];
+
+/// Cartes Supernova : une pochette sur 1 000 en contient une, soit 0,02 % par carte, trois fois moins qu'une Légendaire
+/// (0,058 %) (Maxime, 23/12 ; avant : une sur 400, et au début une sur 25). L'élément est pris parmi ceux qui manquent, les plus
+/// abondants sur Terre plus souvent.
+const double chanceMegaParPochette = 1 / 1000;
 
 /// Rythme des pochettes (21/12, avant : 3 h et 4) : une toutes les 6 h, 3 au maximum en attente. La réserve est pleine
 /// en 18 h : qui vient une fois par jour, même un peu plus tôt que la veille, trouve toujours 3 pochettes ; qui vient
@@ -67,6 +73,14 @@ int rareteTiree(double r) {
   return 0;
 }
 
+/// La chance qu'une carte d'une pochette soit de cette rareté (même calcul que [rareteTiree]).
+double chanceRarete(int r) {
+  const mega = chanceMegaParPochette / cartesParPochette;
+  if (r >= rareteMega) return mega;
+  final part = r > 0 ? cartesParRarete[r] / 1000000 : 1 - cartesParRarete.skip(1).fold(0, (s, n) => s + n) / 1000000;
+  return part * (1 - mega);
+}
+
 /// Une carte (format compact des morceaux du robot, voir .github/scripts/cartes_robot.py).
 class CarteCollection {
   final Map<String, Object?> d;
@@ -77,19 +91,23 @@ class CarteCollection {
   String get id => d['q'] as String? ?? '';
   int get numero => (d['n'] as num?)?.toInt() ?? 0;
 
-  /// Nom dans la langue : celui lu en ligne pour cette langue (traduireCartes), sinon français ou anglais,
-  /// sinon nom scientifique.
+  /// Nom dans la langue. En français : celui de la carte (relu par le robot), puis celui lu en ligne. Ailleurs : celui
+  /// lu en ligne (traduireCartes). À défaut le nom scientifique ; l'anglais ne sert que s'il n'y a rien d'autre
+  /// (nom propre d'une personne, d'une étoile, d'un satellite).
   String nom(String langue) {
     final lu = (d['ln'] as Map?)?[langue] as String?;
-    if (lu != null && lu.isNotEmpty) return apostrophes(_majuscule(lu));
     final fr = d['fr'] as String?, en = d['en'] as String?, sc = d['sc'] as String?;
-    final n = langue == 'fr' ? (fr ?? en ?? sc) : (en ?? fr ?? sc);
-    return (n == null || n.isEmpty) ? (sc ?? id) : apostrophes(_majuscule(n));
+    final choix = switch (langue) { 'fr' => [fr, lu, sc, en], 'en' => [lu, en, sc, fr], _ => [lu, sc, en, fr] };
+    final n = choix.where((x) => x != null && x.isNotEmpty).firstOrNull;
+    return n == null ? id : (n == sc ? n : apostrophes(_majuscule(n)));
   }
 
   String? get nomScientifique => d['sc'] as String?;
+
+  /// Description dans la langue, jamais dans une autre : null si on ne l'a pas.
   String? description(String langue) {
-    final t = ((d['ld'] as Map?)?[langue] ?? (langue == 'fr' ? (d['d'] ?? d['de']) : (d['de'] ?? d['d']))) as String?;
+    final lue = (d['ld'] as Map?)?[langue] as String?;
+    final t = switch (langue) { 'fr' => d['d'] as String? ?? lue, 'en' => lue ?? d['de'] as String?, _ => lue };
     return t == null ? null : apostrophes(t);
   }
 
@@ -102,6 +120,15 @@ class CarteCollection {
   /// Le nom et la description de cette langue ont-ils déjà été demandés en ligne ?
   bool connaitLangue(String langue) => (d['lq'] as List?)?.contains(langue) == true;
   void marquerLangue(String langue) => d['lq'] = [...?(d['lq'] as List?), langue];
+
+  /// Oublie ce qui a été lu en ligne (noms, descriptions, résumés), pour le relire.
+  void oublierLangues() => d.removeWhere((k, _) => const {'ln', 'ld', 'lq'}.contains(k) || k.startsWith('r_') || k.startsWith('w_'));
+
+  /// Découverte ou substance gagnée quand elle n'avait encore qu'un nom anglais (avant le 22/12/2026).
+  bool get nomAnglais {
+    final fr = (d['fr'] as String? ?? '').toLowerCase(), en = (d['en'] as String? ?? '').toLowerCase();
+    return const {'decouvertes', 'matiere'}.contains(album) && (fr.isEmpty || fr == en && titreWikipediaFr == null) || en.startsWith('name ');
+  }
 
   /// Identifiant Wikidata (Q…) : celui de la carte, ou celui retenu pour une carte d'élément (« el:79 »).
   String? get wikidataId => id.startsWith('Q') ? id : d['qid'] as String?;
@@ -184,15 +211,15 @@ String adresseCommons(String fichier, int largeur) {
 
 String _majuscule(String s) => s.isEmpty ? s : s[0].toUpperCase() + s.substring(1);
 
-/// Une carte gagnée : la carte, combien d'exemplaires, quand la première est arrivée.
+/// Une carte gagnée, et quand elle est arrivée.
 class Possedee {
   final CarteCollection carte;
-  int exemplaires;
   final String depuis; // 2026-12-21T16:40
-  Possedee(this.carte, this.exemplaires, this.depuis);
+  const Possedee(this.carte, this.depuis);
 }
 
-/// Résultat de l'ouverture d'une pochette : les cartes dans l'ordre où on les retourne (la plus rare en dernier).
+/// Résultat de l'ouverture d'une pochette : les cartes dans l'ordre où on les retourne (la plus rare en dernier),
+/// lesquelles sont nouvelles, et la poussière rendue par les doubles.
 class Ouverture {
   final List<CarteCollection> cartes;
   final List<bool> nouvelles;
@@ -203,6 +230,7 @@ class Ouverture {
 class Collection {
   final Map<String, Possedee> cartes = {};
   int poussiere = 0;
+  Musee musee = Musee();
 
   /// Petites choses en plus gardées avec la collection (jour de la pochette bonus…).
   final Map<String, Object?> extra = {};
@@ -210,9 +238,21 @@ class Collection {
   /// Pochettes en attente (sans compter celles qui arrivent avec le temps) et heure de la dernière arrivée.
   int pochettesEnAttente = 3; // trois pochettes de bienvenue, pour commencer une vraie collection dès le premier jour
   DateTime? derniereArrivee;
+
+  /// Pochettes bonus (série de jours, jeux du jour finis) : à part, pour ne jamais en perdre ni bloquer l'arrivée des autres.
+  int pochettesBonus = 0;
+  int get pochettesAOuvrir => pochettesEnAttente + pochettesBonus;
   int pochettesOuvertes = 0;
 
   int get total => cartes.length;
+
+  /// Met [nouvelle] à la place d'une carte retirée du jeu (même date).
+  void remplacer(CarteCollection ancienne, CarteCollection nouvelle) {
+    final p = cartes.remove(ancienne.id);
+    if (p != null) cartes[nouvelle.id] = Possedee(nouvelle, p.depuis);
+    final rang = musee.places.indexWhere((x) => x?.id == ancienne.id);
+    if (rang >= 0) musee.places[rang] = Exposee(nouvelle.id, musee.places[rang]!.depuis, musee.places[rang]!.rapporte);
+  }
 
   /// Numéros atomiques des éléments gagnés (cartes Supernova).
   Set<int> get elementsGagnes => {for (final p in cartes.values) if (p.carte.album == albumElements && p.carte.z != null) p.carte.z!};
@@ -223,14 +263,8 @@ class Collection {
       .take(n)
       .toList();
 
-  /// Une pochette contient-elle une carte Supernova ? (r = nombre entre 0 et 1). Tient le compte des
-  /// pochettes ouvertes sans en avoir eu, pour la garantie.
-  bool megaDansPochette(double r) {
-    final sans = (extra['sm'] as num?)?.toInt() ?? 0;
-    final oui = r < chanceMegaParPochette || sans + 1 >= garantieMega;
-    extra['sm'] = oui ? 0 : sans + 1;
-    return oui;
-  }
+  /// Une pochette contient-elle une carte Supernova ? (r = nombre entre 0 et 1).
+  bool megaDansPochette(double r) => r < chanceMegaParPochette;
 
   /// Choisit l'élément d'une carte Supernova : parmi ceux qui manquent, au hasard pondéré par [poids]
   /// (118 poids, dans l'ordre des numéros atomiques) ; quand tout est gagné, n'importe lequel (un double).
@@ -275,58 +309,48 @@ class Collection {
     return reste.isNegative ? Duration.zero : reste;
   }
 
-  /// Pochette bonus (jeu du jour…) : peut dépasser le maximum d'une pochette.
-  void bonus() => pochettesEnAttente = math.min(pochettesEnAttente + 1, pochettesMaxEnAttente + 1);
+  /// Pochettes bonus gagnées (jeux du jour, série de jours).
+  void bonus([int n = 1]) => pochettesBonus += n;
 
-  /// Range les cartes tirées d'une pochette ouverte. La plus rare est mise en dernier.
-  Ouverture ranger(List<CarteCollection> tirees, DateTime maintenant) {
+  /// Met des cartes tirées dans la collection ; un double devient tout de suite de la poussière. La plus rare est mise en dernier.
+  Ouverture ajouter(List<CarteCollection> tirees, DateTime maintenant) {
     final ordre = [...tirees]..sort((a, b) => a.rarete.compareTo(b.rarete));
     final nouvelles = <bool>[];
     final quand = maintenant.toIso8601String().substring(0, 16);
+    var rendue = 0;
     for (final c in ordre) {
-      final p = cartes[c.id];
-      if (p == null) {
-        cartes[c.id] = Possedee(c, 1, quand);
-        nouvelles.add(true);
+      final nouvelle = !cartes.containsKey(c.id);
+      nouvelles.add(nouvelle);
+      if (nouvelle) {
+        cartes[c.id] = Possedee(c, quand);
       } else {
-        p.exemplaires++;
-        nouvelles.add(false);
+        rendue += poussiereDoubleCarte[c.rarete];
       }
     }
-    if (pochettesEnAttente > 0) pochettesEnAttente--;
+    poussiere += rendue;
+    return Ouverture(ordre, nouvelles, rendue);
+  }
+
+  /// Range les cartes d'une pochette ouverte, et compte cette pochette.
+  Ouverture ranger(List<CarteCollection> tirees, DateTime maintenant) {
+    final o = ajouter(tirees, maintenant);
+    // d'abord celles qui arrivent avec le temps : leur réserve se vide, la suivante peut arriver
+    if (pochettesEnAttente > 0) {
+      pochettesEnAttente--;
+    } else if (pochettesBonus > 0) {
+      pochettesBonus--;
+    }
     pochettesOuvertes++;
-    return Ouverture(ordre, nouvelles, 0); // les doubles se recyclent ensuite (écran « Doubles »)
+    return o;
   }
 
-  /// Nombre de doubles qu'on peut recycler, et la poussière qu'ils donneraient.
-  (int, int) doubles() {
-    var n = 0, p = 0;
-    for (final c in cartes.values) {
-      if (c.exemplaires > 1) {
-        n += c.exemplaires - 1;
-        p += (c.exemplaires - 1) * poussiereDoubleCarte[c.carte.rarete];
-      }
-    }
-    return (n, p);
-  }
+  bool peutAcheterCarte(int rarete) => poussiere >= prixCarte[rarete];
 
-  /// Transforme tous les doubles en poussière d'étoile (on garde un exemplaire de chaque carte).
-  int recyclerDoubles() {
-    final (_, p) = doubles();
-    for (final c in cartes.values) {
-      c.exemplaires = 1;
-    }
-    poussiere += p;
-    return p;
-  }
-
-  bool peutFabriquer(int rarete) => rarete < prixFabrication.length && poussiere >= prixFabrication[rarete];
-
-  /// Met une carte fabriquée dans la collection (la carte, nouvelle, est tirée par cartes_reseau.dart).
-  bool fabriquer(CarteCollection c, DateTime maintenant) {
-    if (!peutFabriquer(c.rarete) || cartes.containsKey(c.id)) return false;
-    poussiere -= prixFabrication[c.rarete];
-    cartes[c.id] = Possedee(c, 1, maintenant.toIso8601String().substring(0, 16));
+  /// Achète une carte précise. false si on l'a déjà ou s'il manque de la poussière.
+  bool acheterCarte(CarteCollection c, DateTime maintenant) {
+    if (cartes.containsKey(c.id) || !peutAcheterCarte(c.rarete)) return false;
+    poussiere -= prixCarte[c.rarete];
+    cartes[c.id] = Possedee(c, maintenant.toIso8601String().substring(0, 16));
     return true;
   }
 
@@ -347,11 +371,13 @@ class Collection {
 
   String versTexte() => jsonEncode({
         'v': 1,
-        'c': [for (final p in cartes.values) {...p.carte.versJson(), 'x': p.exemplaires, 't': p.depuis}],
+        'c': [for (final p in cartes.values) {...p.carte.versJson(), 't': p.depuis}],
         'po': poussiere,
         'pa': pochettesEnAttente,
+        'pb': pochettesBonus,
         'da': derniereArrivee?.toIso8601String(),
         'ou': pochettesOuvertes,
+        'mu': museeVersJson(musee),
         'ex': extra,
       });
 
@@ -363,13 +389,17 @@ class Collection {
       for (final o in (j['c'] as List? ?? const [])) {
         final m = Map<String, Object?>.from(o as Map);
         final c = CarteCollection.depuisJson(m);
-        col.cartes[c.id] = Possedee(c, (m['x'] as num?)?.toInt() ?? 1, m['t'] as String? ?? '');
+        col.cartes[c.id] = Possedee(c, m['t'] as String? ?? '');
+        // doubles gardés avant le 23/12/2026 : changés en poussière
+        col.poussiere += (((m['x'] as num?)?.toInt() ?? 1) - 1) * poussiereDoubleCarte[c.rarete];
       }
-      col.poussiere = (j['po'] as num?)?.toInt() ?? 0;
+      col.poussiere += (j['po'] as num?)?.toInt() ?? 0;
       col.pochettesEnAttente = (j['pa'] as num?)?.toInt() ?? 1;
+      col.pochettesBonus = (j['pb'] as num?)?.toInt() ?? 0;
       final da = j['da'] as String?;
       col.derniereArrivee = da == null ? null : DateTime.tryParse(da);
       col.pochettesOuvertes = (j['ou'] as num?)?.toInt() ?? 0;
+      col.musee = museeDepuisJson(j['mu']);
       if (j['ex'] is Map) col.extra.addAll(Map<String, Object?>.from(j['ex'] as Map));
     } catch (_) {
       // fichier abîmé : on repart d'une collection vide plutôt que de planter

@@ -39,6 +39,7 @@ dependencies:
   archive: any
   crypto: any                    # adresse directe des images Wikimedia Commons
   sensors_plus: ^7.1.1           # inclinaison du téléphone : les reflets des cartes suivent la main (22/12/2026)
+  audioplayers: ^6.8.1           # sons de l'ouverture des pochettes (23/12/2026)
 
 flutter:
   uses-material-design: true
@@ -47,6 +48,7 @@ flutter:
     - shaders/pochette.frag  # la pochette en sachet métallisé (22/12/2026)
   assets:
     - assets/jeux/   # questions du « jeu du jour » (Juste Chiffre, Ce jour-là), 18/12/2026
+    - assets/sons/   # sons des pochettes, fabriqués par sons/fabriquer_sons.py (23/12/2026)
     - assets/icone/icone.png   # logo dans l'aperçu des widgets de l'écran d'accueil (19/12/2026)
 
 # ---------------------------------------------------------------------------

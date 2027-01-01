@@ -3,6 +3,43 @@
 Demandé par Maxime le 07/12/2026 : « à chaque fois que tu progresses dans la réalisation de vidéo, tu le notes pour
 mieux l'utiliser ensuite ». À relire AVANT chaque nouvelle vidéo, avec `CONSIGNES.md`. Le plus récent en haut.
 
+## 23/12 — Une vidéo à plusieurs millions sur une chaîne à petites vues (but ultime de Maxime)
+Relevés sur vidIQ (48 dernières vidéos listées par chaîne) et dans la presse ; vidéos **non regardées** (YouTube et TikTok
+sont bloqués dans les sessions), donc rien ici sur l'image elle-même. À lire : la vue « habituelle » est la médiane.
+
+| Chaîne | IA ? | Habituel | Vidéo qui explose |
+|---|---|---|---|
+| Hominid History Hub (vie il y a des millions d'années) | non précisé | 7 600 | 2,0 M : survivre à la tempête (`QFLNJVMMqZA`, 8 min 42) |
+| Clear Physics (expériences de physique) | non précisé | 38 000 | 24,4 M : « Gen Z Will Never Know! » (`1a8baa7-Q0k`) |
+| Discovery Dose (nature, 32 à 38 s) | en partie | 84 000 | 32,9 M : « Why Japan Dumps Fish in The Sewer » (`-D83tlBFzks`) |
+| Josh Sowin (simulations, TikTok, 2022) | non | très peu | 1 M : simulation de gouttes de pluie, sa 2e vidéo |
+| Time Traveller POV (TikTok, 2025) | oui | compte neuf | 19,5 M : « POV: You wake up in 1351 » (peste noire) |
+
+- **Discovery Dose est le meilleur modèle** : 9 vidéos sur 48 dépassent le million, avec le même format que celles qui
+  font 30 000. Titre type : « Pourquoi [des gens ou un animal] font [un geste bizarre et visible] ».
+- **On ne peut pas prévoir laquelle** : même format, même durée, résultat × 400. Il faut plusieurs essais d'un même format.
+- **Ordre de grandeur** (OverseerOS, 32 016 Shorts, été 2026, échantillon non aléatoire) : parmi les chaînes à moins de
+  10 000 vues habituelles, 19 sur 284 (environ 7 %) ont eu une vidéo à 1 million en 3 mois.
+- **Piste pour nous (hypothèse)** : série « Pourquoi font-ils ça ? », 30 à 35 s, une scène réelle et étrange visible dès la
+  1re image, plutôt qu'un chiffre abstrait.
+- **Consigne de Maxime (23/12)** : les vidéos gardent un minimum de lien avec l'appli. Partir d'une fiche NovaSTEM et finir
+  sur « la fiche est dans l'appli ». 10 sujets proposés depuis les fiches : moustiques et dengue, fusée rattrapée, tabac
+  anticancer, neurones et chien robot, barge rousse, wallabies en bateau, drone au laser, ver qui jette son ADN, mot à
+  travers un mur, porc-épic qui brille. En attente de son choix.
+- **Consigne de Maxime (23/12)** : « vraiment intéressantes ». Test avant de proposer un sujet : est-ce qu'on le raconterait
+  à un ami en une phrase, et la suite surprend-elle encore après la question ? Sinon, on jette. Retenus et proposés :
+  1. coma : un tiers des 41 patients changent un bip par la pensée (fiche du 13/12, revue Brain) ;
+  2. barge rousse B6 : 4 à 5 mois, 13 560 km en **11 jours** (13 au 24 octobre 2022, USGS et NPR ; notre fiche écrit le 26,
+     à corriger), la moitié de son poids perdue ;
+  3. neurones humains qui guident un chien robot (fiche fin octobre 2026, pas encore relu par des pairs).
+- **Précision de Maxime (23/12, 17h28)** : pas forcément des fiches, « juste des trucs scientifiques méga intéressants ». Le
+  lien avec l'appli peut donc se limiter à la fin de la vidéo. Histoires vraies proposées : baie de Lituya 1958 (l'eau monte
+  à 524 m sur la pente ; ce n'est pas la hauteur de la vague au large), lac Nyos 1986, réacteur nucléaire naturel d'Oklo
+  (découvert en 1972 grâce à Pierrelatte), Anatoli Bugorski et son faisceau de protons (1978), crevette-pistolet, plus le
+  coma (Brain, 2026).
+- **Prudence avec les chaînes « squelette 3D »** (Helix², Dr. Data) : de gros chiffres, mais Dr. Data affiche moins de vues au total que la somme de ses vidéos
+  listées : des vidéos semblent avoir été retirées.
+
 ## 11/12 (soir) — Le fond avant la forme : test de 3 formats (avis de Maxime sur la vidéo astéroïde)
 - **Diagnostic de Maxime** : le graphisme et la voix vont, mais le *contenu* était trop pauvre. La vidéo racontait une
   actu sans chute : on reste sur sa faim. Une vidéo courte a besoin d'une **récompense finale**, une révélation qui
@@ -229,3 +266,33 @@ Le catalogue d'exemples se refait avec `apercu/styles.py`.
 - Passer aussi le **montage final** dans `horaires` : si Whisper comprend tout malgré la musique, la voix est assez forte.
 - **Version anglaise** : la phrase peut être bien plus longue. Ajouter une mesure entière de musique garde tout calé, plutôt que
   d'accélérer la voix. Regarder aussi les textes venus de l'appli filmée (« Epic ! » avec une espace à la française).
+## 23/12/2026 — les 4 vidéos « virales » en 3D (Lituya, crevette, Oklo, Bugorski)
+
+- **Contrôler sur images fixes** chaque scène, puis un aperçu animé en petit avec les textes, avant de lancer le calcul final (1 h 30 à 2 h).
+- **Première image** : vérifier la toute première seconde à part. Celle de Bugorski était noire (caméra derrière le mur du tunnel).
+- **Lumières trop blanches** : baisser d'abord la force des matières lumineuses, pas l'exposition.
+- **Objets près de la caméra** (bulles, coraux, poussières) : les supprimer, ils cachent tout.
+- **Taille d'un petit animal** : une règle graduée se comprend mieux qu'un pouce en 3D.
+- **Réaction en chaîne** : chaque noyau cassé doit toucher les suivants, sinon tout semble partir du même point.
+- **Personne réelle** : buste de verre anonyme, jamais son visage.
+- **Boucle** : la dernière scène reprend l'image de l'accroche pour que la vidéo recommence sans coupure.
+
+## 24/12/2026 — étude de 34 vidéos à environ 1 million de vues (envoyées par Maxime)
+
+Document complet pour Maxime : https://claude.ai/artifact/KF5tcjxSnZGGAh8UWHBxDe. Vues indiquées par Maxime, non vérifiées ;
+étude sur images fixes (1 par seconde), son mesuré mais pas écouté. Que des réussites : la recette augmente les chances, sans garantie.
+
+- **Moteur de l'histoire** : « Mais [problème]. Donc [solution]. » toutes les 5 à 8 s, jusqu'à 10 fois. Pas une suite de faits.
+- **Durée** : médiane 65 s (de 22 à 139 s). Débit 3,2 à 4 mots par seconde, soit environ 200 mots pour 60 s. Les nôtres : 34 à 39 s, 95 à 124 mots.
+- **Première image** : l'action est déjà en cours, l'objet est gros et au centre, aucun logo. Souvent l'échec ou le résultat, puis on rembobine.
+- **Première phrase** : absurdité, danger ou chiffre. 10 sur 34 commencent par « Si… » (« Si tu tailles un bâton, tu as une épée »).
+- **5 familles** : tu construis quelque chose (11), pourquoi cet objet fait ça (8), il a fait un truc fou (7), et si / compte à rebours (6), animal et danger (2).
+- **Vue en coupe** : au moins 19 sur 34. Un seul lieu qui évolue. Le même test refait à chaque étape.
+- **Caméra** : soit continue (19 vidéos de 1 à 5 plans), soit très coupée (9 vidéos, 1,5 à 2,6 s par plan). Passages par mouvement rapide flou.
+- **Image** : claire (49 % contre 41 % chez nous), 3D propre mais pas photoréaliste, couleurs opposées, rouge = danger, vert = tient, bleu = eau ou air.
+- **À l'écran** : une seule étiquette à la fois, collée à l'objet ; chrono, compteur ou jauge en fil rouge ; petits sous-titres blancs de 1 à 4 mots.
+- **Comparaison du quotidien filmée**, question du spectateur dite à voix haute, une touche d'humour.
+- **Fin** : gag, réponse au début, « Félicitations, tu as construit… » (7) ou boucle (9). Une seule demande un « j'aime », aucune pub parlée vue.
+- **Trame** : 0-3 s phrase absurde + action ; 3-8 s premier échec ; 8-45 s 5 à 7 « mais… donc… » ; vers 25 s la question ; 45-55 s l'idée
+  scientifique + comparaison ; 55-60 s chute puis retour à la première image.
+- **24/12, correction de Maxime** : la recette disait « pas de pub ». Non : chaque vidéo garde l'animation Google Play (2,5 s) à la fin, juste avant la boucle.

@@ -184,7 +184,10 @@ def corriger_textes() -> int:
 
 
 # 20/12 soir (suivi qualité) : badge d'une fiche publiée (« En vente » donné à des travaux de recherche).
-CHAMPS_REPARABLES = {"upcoming_events": ("event_date", "previous_date", "precision", "statut", "statut_raison",
+# 23/12 (suivi qualité) : heure exacte effaçable quand un report n'en donne plus (Ariane 6 : « début janvier »), sinon
+# l'app continue d'afficher l'ancien jour et l'ancienne heure.
+CHAMPS_REPARABLES = {"upcoming_events": ("event_date", "event_utc", "event_time", "previous_date", "precision", "statut",
+                                         "statut_raison",
                                          "pratique", "autres_sources", "lieu"),
                      "advances": ("type_etude",)}
 

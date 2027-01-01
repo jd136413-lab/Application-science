@@ -1,0 +1,88 @@
+{
+ "titre": "Le trou le plus profond du monde",
+ "version": "v1 du 01/01/2027",
+ "langue": "fr",
+ "moteur": "blender (voir ../../virales/README.md)",
+ "sources": [
+  "https://www.scientificamerican.com/article/how-deep-is-the-deepest-hole-in-the-world/",
+  "https://en.wikipedia.org/wiki/Kola_Superdeep_Borehole"
+ ],
+ "consigne_voix": "Lis en français, du premier au dernier mot, le texte qui suit. Tu es un créateur de vidéos courtes passionné qui raconte à ses amis une histoire complètement folle : voix jeune, complice, captivante, débit très rapide et dynamique, une pointe d'humour, pleine d'énergie sans crier, avec un silence très court entre les phrases. Texte : ",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "Sous ce couvercle rouillé, il y a le trou le plus profond du monde."
+  },
+  {
+   "id": "p2",
+   "texte": "Il est large comme une assiette. Mais tu peux y glisser l'Everest entier, et il reste 3 kilomètres.",
+   "dit": "Il est large comme une assiette. Mais tu peux y glisser l'Everest entier, et il reste trois kilomètres."
+  },
+  {
+   "id": "p3",
+   "texte": "1970, en Union soviétique. Le but : creuser dans la Terre, le plus loin possible.",
+   "dit": "Mille neuf cent soixante-dix, en Union soviétique. Le but : creuser dans la Terre, le plus loin possible."
+  },
+  {
+   "id": "p4",
+   "texte": "Mais faire tourner des kilomètres de tuyau, ça le casse."
+  },
+  {
+   "id": "p5",
+   "texte": "Donc ils font tourner seulement la pointe, en envoyant de la boue sous pression."
+  },
+  {
+   "id": "p6",
+   "texte": "À 6 kilomètres, surprise : des fossiles. De minuscules êtres marins, vieux de 2 milliards d'années.",
+   "dit": "À six kilomètres, surprise : des fossiles. De minuscules êtres marins, vieux de deux milliards d'années."
+  },
+  {
+   "id": "p7",
+   "texte": "Et de l'eau, là où personne n'en attendait."
+  },
+  {
+   "id": "p8",
+   "texte": "Mais en 1984, le tuyau se tord et casse. 5 kilomètres de ferraille restent coincés au fond.",
+   "dit": "Mais en mille neuf cent quatre-vingt-quatre, le tuyau se tord et casse. Cinq kilomètres de ferraille restent coincés au fond."
+  },
+  {
+   "id": "p9",
+   "texte": "Donc ils repartent de plus haut, à côté. Et en 1989, record : 12 262 mètres !",
+   "dit": "Donc ils repartent de plus haut, à côté. Et en mille neuf cent quatre-vingt-neuf, record : douze mille deux cent soixante-deux mètres !"
+  },
+  {
+   "id": "p10",
+   "texte": "Mais là, il devait faire 100 degrés. Il en fait 180.",
+   "dit": "Mais là, il devait faire cent degrés. Il en fait cent quatre-vingts."
+  },
+  {
+   "id": "p11",
+   "texte": "À cette chaleur, la roche devient molle comme du plastique. Tu retires la foreuse... et le trou se referme."
+  },
+  {
+   "id": "p12",
+   "texte": "Donc ils s'arrêtent là."
+  },
+  {
+   "id": "p13",
+   "texte": "Et le centre de la Terre ? Encore 6 359 kilomètres.",
+   "dit": "Et le centre de la Terre ? Encore six mille trois cent cinquante-neuf kilomètres."
+  },
+  {
+   "id": "p14",
+   "texte": "Si la Terre était une pomme, ils n'auraient même pas percé la peau."
+  },
+  {
+   "id": "p15",
+   "texte": "Une légende dit qu'un micro, au fond, a enregistré les cris de l'enfer."
+  },
+  {
+   "id": "p16",
+   "texte": "C'est faux : le son venait d'un film d'horreur."
+  },
+  {
+   "id": "p17",
+   "texte": "Enfin... personne n'a rouvert le couvercle pour vérifier."
+  }
+ ]
+}

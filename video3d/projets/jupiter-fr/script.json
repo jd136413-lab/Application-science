@@ -1,0 +1,90 @@
+{
+ "titre": "Tomber dans Jupiter",
+ "version": "v1 du 01/01/2027",
+ "langue": "fr",
+ "moteur": "blender (voir ../../virales/README.md)",
+ "sources": [
+  "https://science.nasa.gov/mission/galileo-jupiter-atmospheric-probe",
+  "https://www.space.com/the-universe/jupiter/how-can-jupiter-have-no-surface-a-dive-into-a-planet-so-big-it-could-swallow-1-000-earths",
+  "https://www.livescience.com/spaceship-fly-through-gas-giant.html",
+  "calcul : densité 1 g/cm3 vers 0,8 rayon (polytrope n=1), soit environ 14 000 km de profondeur"
+ ],
+ "consigne_voix": "Lis en français, du premier au dernier mot, le texte qui suit. Tu es un créateur de vidéos courtes passionné qui raconte à ses amis une histoire complètement folle : voix jeune, complice, captivante, débit très rapide et dynamique, une pointe d'humour, pleine d'énergie sans crier, avec un silence très court entre les phrases. Texte : ",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "Tu viens de sauter dans Jupiter. Mauvaise nouvelle : il n'y a pas de sol."
+  },
+  {
+   "id": "p2",
+   "texte": "Tu arrives à 170 000 km/h. Devant toi, l'air devient plus chaud que la surface du Soleil.",
+   "dit": "Tu arrives à cent soixante-dix mille kilomètres heure. Devant toi, l'air devient plus chaud que la surface du Soleil."
+  },
+  {
+   "id": "p3",
+   "texte": "Donc il te faut un bouclier. Mais tu freines si fort que tu pèses 228 fois ton poids.",
+   "dit": "Donc il te faut un bouclier. Mais tu freines si fort que tu pèses deux cent vingt-huit fois ton poids."
+  },
+  {
+   "id": "p4",
+   "texte": "Disons que tu survis. Tu ouvres ton parachute."
+  },
+  {
+   "id": "p5",
+   "texte": "Autour de toi, des nuages d'ammoniac. Il fait moins 140 degrés, et ça sent le pipi de chat.",
+   "dit": "Autour de toi, des nuages d'ammoniac. Il fait moins cent quarante degrés, et ça sent le pipi de chat."
+  },
+  {
+   "id": "p6",
+   "texte": "Mais plus tu descends, plus il fait chaud."
+  },
+  {
+   "id": "p7",
+   "texte": "Et pendant quelques minutes, il fait 20 degrés. Profites-en.",
+   "dit": "Et pendant quelques minutes, il fait vingt degrés. Profites-en."
+  },
+  {
+   "id": "p8",
+   "texte": "Parce que tu es en plein dans des orages plus grands que la France."
+  },
+  {
+   "id": "p9",
+   "texte": "Au bout d'une heure, il fait 150 degrés, et l'air t'écrase 23 fois plus que sur Terre.",
+   "dit": "Au bout d'une heure, il fait cent cinquante degrés, et l'air t'écrase vingt-trois fois plus que sur Terre."
+  },
+  {
+   "id": "p10",
+   "texte": "C'est là que la sonde Galileo a lâché, en 1995.",
+   "dit": "C'est là que la sonde Galileo a lâché, en mille neuf cent quatre-vingt-quinze."
+  },
+  {
+   "id": "p11",
+   "texte": "Mais toi, tu continues. Dans le noir complet."
+  },
+  {
+   "id": "p12",
+   "texte": "Et sans jamais toucher l'eau, tu te retrouves dans un océan : le gaz est devenu liquide, sans prévenir."
+  },
+  {
+   "id": "p13",
+   "texte": "Donc tu coules. 1 000, 5 000, 10 000 kilomètres.",
+   "dit": "Donc tu coules. Mille, cinq mille, dix mille kilomètres."
+  },
+  {
+   "id": "p14",
+   "texte": "Et là, surprise : tu t'arrêtes."
+  },
+  {
+   "id": "p15",
+   "texte": "L'hydrogène est si écrasé qu'il est devenu aussi lourd que toi."
+  },
+  {
+   "id": "p16",
+   "texte": "Donc tu flottes, au milieu de nulle part, pour toujours."
+  },
+  {
+   "id": "p17",
+   "texte": "La prochaine fois, choisis Mars. Au moins, il y a un sol."
+  }
+ ]
+}

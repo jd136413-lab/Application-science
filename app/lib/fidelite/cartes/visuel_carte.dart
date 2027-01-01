@@ -40,7 +40,6 @@ class VisuelCarte extends StatefulWidget {
   final double largeur;
   final String? badge;
   final Color? couleurBadge;
-  final int? exemplaires;
   final bool vignette; // petite image (grandes grilles)
   final bool marge;
   final bool reflets; // faux : carte pas encore gagnée, sans lumière
@@ -53,7 +52,6 @@ class VisuelCarte extends StatefulWidget {
       required this.largeur,
       this.badge,
       this.couleurBadge,
-      this.exemplaires,
       this.vignette = false,
       this.marge = true,
       this.reflets = true,
@@ -70,7 +68,7 @@ class _VisuelCarteState extends State<VisuelCarte> {
 
   @override
   Widget build(BuildContext context) {
-    final VisuelCarte(:carte, :largeur, :badge, :couleurBadge, :exemplaires, :vignette, :marge, :reflets, :inclinaison, :temps) = widget;
+    final VisuelCarte(:carte, :largeur, :badge, :couleurBadge, :vignette, :marge, :reflets, :inclinaison, :temps) = widget;
     final r = carte.rarete;
     final cr = couleurRarete(r);
     final L = largeur, h = hauteurCarte(largeur);
@@ -118,16 +116,6 @@ class _VisuelCarteState extends State<VisuelCarte> {
             child: RepaintBoundary(child: avecReflets),
           ),
         ),
-        if ((exemplaires ?? 0) > 1)
-          Positioned(
-            left: 5 + cadre + 3,
-            top: 5 + cadre + 3,
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
-              decoration: BoxDecoration(color: Colors.black.withValues(alpha: .6), borderRadius: BorderRadius.circular(6)),
-              child: Text('×$exemplaires', style: police(policeTexte, taille: 10, graisse: FontWeight.w800, couleur: Colors.white)),
-            ),
-          ),
         if (badge != null)
           Positioned(
             right: 0,
@@ -456,11 +444,13 @@ class _AfficheState extends State<_Affiche> {
       hp = c.album == 'ciel' ? H : L * 1.02;
       visuel = _dessin(L);
     }
-    final lien = c.lienImage(_langue);
     final (sous, infos) = resumeCarte(c);
     final cr = couleurRarete(c.rarete);
+    // Une carte de pochette est figée dès que sa photo arrive : pas de fondu, sinon on fige l'instant où la photo est encore
+    // invisible (Maxime, 22/12 : « l'image apparaît que quand on va dans le détail »).
+    final fondu = widget.onPret != null ? Duration.zero : const Duration(milliseconds: 260);
     return AnimatedContainer(
-      duration: const Duration(milliseconds: 260),
+      duration: fondu,
       color: teinte,
       child: Stack(fit: StackFit.expand, children: [
         Positioned(
@@ -469,7 +459,7 @@ class _AfficheState extends State<_Affiche> {
           top: 0,
           height: hp,
           child: AnimatedSwitcher(
-            duration: const Duration(milliseconds: 260),
+            duration: fondu,
             layoutBuilder: (actuel, anciens) => Stack(fit: StackFit.expand, children: [...anciens, if (actuel != null) actuel]),
             child: KeyedSubtree(key: ValueKey(photo != null || _parBalise), child: visuel),
           ),
@@ -494,22 +484,6 @@ class _AfficheState extends State<_Affiche> {
             ),
           ),
         ),
-        // image liée : on écrit toujours ce que c'est (jamais présentée comme la carte elle-même)
-        if (lien != null && e >= 84 && (photo != null || _parBalise))
-          Positioned(
-            left: 0,
-            right: 0,
-            top: 0,
-            child: Container(
-              color: Colors.black.withValues(alpha: .5),
-              padding: EdgeInsets.symmetric(horizontal: 5, vertical: e * .018),
-              child: Text(texteLien(lien),
-                  maxLines: widget.grande ? 1 : 2,
-                  overflow: TextOverflow.ellipsis,
-                  textAlign: TextAlign.center,
-                  style: police(policeTexte, taille: math.max(7.5, e * .05), graisse: FontWeight.w700, couleur: Colors.white, hauteur: 1.15)),
-            ),
-          ),
         Positioned(
           left: e * .065,
           right: e * .065,

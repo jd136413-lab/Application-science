@@ -1,0 +1,82 @@
+{
+ "titre": "Le pilote est dehors",
+ "version": "v1 du 01/01/2027",
+ "langue": "fr",
+ "moteur": "blender (voir ../../virales/README.md)",
+ "sources": [
+  "https://en.wikipedia.org/wiki/British_Airways_Flight_5390",
+  "https://www.yahoo.com/lifestyle/ba-pilot-got-sucked-cockpit-092438429.html"
+ ],
+ "consigne_voix": "Lis en français, du premier au dernier mot, le texte qui suit. Tu es un créateur de vidéos courtes passionné qui raconte à ses amis une histoire complètement folle : voix jeune, complice, captivante, débit très rapide et dynamique, une pointe d'humour, pleine d'énergie sans crier, avec un silence très court entre les phrases. Texte : ",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "Le pilote est dehors. Et l'avion vole encore."
+  },
+  {
+   "id": "p2",
+   "texte": "1990. 81 passagers décollent d'Angleterre pour aller au soleil.",
+   "dit": "Mille neuf cent quatre-vingt-dix. Quatre-vingt-un passagers décollent d'Angleterre pour aller au soleil."
+  },
+  {
+   "id": "p3",
+   "texte": "Mais 13 minutes plus tard, à 5 000 mètres, le pare-brise s'envole.",
+   "dit": "Mais treize minutes plus tard, à cinq mille mètres, le pare-brise s'envole."
+  },
+  {
+   "id": "p4",
+   "texte": "Dans l'avion, l'air est sous pression. Donc il se rue dehors. Et il emporte le commandant."
+  },
+  {
+   "id": "p5",
+   "texte": "Mais ses genoux se coincent dans les commandes. Le voilà plié sur le toit, en plein vent, à 600 km/h.",
+   "dit": "Mais ses genoux se coincent dans les commandes. Le voilà plié sur le toit, en plein vent, à six cents kilomètres heure."
+  },
+  {
+   "id": "p6",
+   "texte": "Un steward plonge et l'attrape par la ceinture."
+  },
+  {
+   "id": "p7",
+   "texte": "Mais ses jambes poussent les commandes. Donc l'avion pique du nez !"
+  },
+  {
+   "id": "p8",
+   "texte": "Le copilote est seul. Et avec ce vent, il n'entend même plus la tour de contrôle."
+  },
+  {
+   "id": "p9",
+   "texte": "Dehors, le commandant ne bouge plus. Ils le croient mort."
+  },
+  {
+   "id": "p10",
+   "texte": "Alors pourquoi ne pas le lâcher ?"
+  },
+  {
+   "id": "p11",
+   "texte": "Parce qu'il pourrait finir dans un moteur. Donc ils tiennent. Ils se relaient. 20 minutes.",
+   "dit": "Parce qu'il pourrait finir dans un moteur. Donc ils tiennent. Ils se relaient. Vingt minutes."
+  },
+  {
+   "id": "p12",
+   "texte": "L'avion se pose. Tout le monde est vivant."
+  },
+  {
+   "id": "p13",
+   "texte": "Et le commandant ? Vivant aussi ! Quelques os cassés, et des engelures."
+  },
+  {
+   "id": "p14",
+   "texte": "Moins de cinq mois plus tard, il pilotait à nouveau."
+  },
+  {
+   "id": "p15",
+   "texte": "Et tout ça pour quoi ? La veille, on avait changé le pare-brise."
+  },
+  {
+   "id": "p16",
+   "texte": "Sur 90 vis, 84 étaient trop fines. De moins d'un millimètre.",
+   "dit": "Sur quatre-vingt-dix vis, quatre-vingt-quatre étaient trop fines. De moins d'un millimètre."
+  }
+ ]
+}
