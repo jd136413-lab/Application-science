@@ -74,12 +74,12 @@ chaque nouvelle vidéo, sans que Maxime ait à le rappeler. Ce qui ne change pas
 **Fabriquées mais jamais programmées** (rendus finaux FR et EN sur la branche `rendus-video`) :
 « Le rayon de soleil a 170 000 ans » (`lumiere`) et « Une cuillère qui pèse l'Everest » (`neutrons`).
 
-## Calendrier programmé (vérifié le 28/12/2026, complété le 31/12)
+## Calendrier programmé (vérifié le 28/12/2026, complété le 01/01/2027)
 
 Demande de Maxime du 23/12 : 3 vidéos par semaine sur chaque réseau. Demande du 28/12 : la vidéo des cartes à collectionner
 (pochettes) passe en premier et les autres sont décalées d'un créneau (sauf 02/01 et 21/01, liées à un événement).
 Ce calendrier remplace tous les précédents. **Pour YouTube, les dates du tableau ne sont plus sûres** à partir du 29/12 (voir plus
-haut) : le Short des pochettes a échoué le 29/12 et a été reprogrammé dans Metricool le 01/01 à 22 h.
+haut) : les Shorts des pochettes (29/12) et de Vénus (31/12) ont échoué ; celui des pochettes est reprogrammé dans Metricool le 01/01 à 22 h.
 
 | Date | Vidéo | Instagram, Facebook, YouTube | TikTok |
 |---|---|---|---|
@@ -96,7 +96,7 @@ haut) : le Short des pochettes a échoué le 29/12 et a été reprogrammé dans 
 | sam. 16/01 | Paquet de cartes | Buffer | même jour |
 | mar. 19/01 | Anniversaires | Buffer | même jour |
 | jeu. 21/01 | Super Lune (date fixe) | Buffer | même jour |
-| sam. 23/01 | ADN jusqu'à Pluton | à créer dans Buffer (secours Metricool : 02/02) | même jour |
+| sam. 23/01 | ADN jusqu'à Pluton | Buffer (Instagram et Facebook, depuis le 01/01) ; YouTube : copie Metricool du 02/02 | même jour |
 | mar. 26/01 | Bouchon | à créer dans Buffer (secours Metricool : 23/03) | même jour |
 | jeu. 28/01 | **Lituya** (virale) | Buffer, en brouillon | même jour |
 | sam. 30/01 | **Crevette-pistolet** (virale) | Buffer, en brouillon | même jour |
@@ -113,9 +113,9 @@ haut) : le Short des pochettes a échoué le 29/12 et a été reprogrammé dans 
   Buffer est plein. Il suffit de les passer en « programmé » quand une place se libère.
 - **Trou, 14 secondes, lac Nyos** (« programme », Maxime, 24/12 à 17h59) : mêmes règles que les 4 premières (TikTok programmé dans
   Metricool, le reste en brouillon daté dans Buffer).
-- **Places à libérer dans Buffer, Instagram et Facebook seulement** (plan du 31/12) : le 01/01, créer ADN (23/01) ; le 08/01, créer
+- **Places à libérer dans Buffer, Instagram et Facebook seulement** (plan du 31/12) : ADN (23/01) créée le 01/01, Buffer est à 10 sur 10 ; le 08/01, créer
   bouchon (26/01), activer Lituya et crevette ; le 20/01, activer Oklo, Bugorski, trou, 14 secondes et lac Nyos.
-- Metricool en janvier : 19 sur 20 annoncé le 31/12, la dernière place est gardée pour le périhélie YouTube du 02/01. Ne rien y ajouter.
+- Metricool en janvier : 19 sur 20, recompté le 01/01 ; la dernière place est gardée pour le périhélie YouTube du 02/01. Ne rien y ajouter.
 - Buffer est plein (10 en attente par réseau).
 - Les 33 brouillons Metricool (Instagram, Facebook, YouTube) sont les doubles de Buffer : **ne pas les réactiver**.
 - **Fin du stock** : 11/02 pour TikTok et Instagram, 16/02 pour Facebook et YouTube. Ensuite, 3 nouvelles vidéos validées
