@@ -1,0 +1,123 @@
+{
+ "phrases": [
+  {
+   "de": 0.135,
+   "a": 3.165,
+   "t": 0.0,
+   "vite": 1.0,
+   "texte": "Si tu accroches un câble à un satellite, tu as un ascenseur pour l'espace."
+  },
+  {
+   "de": 3.39,
+   "a": 6.71,
+   "t": 3.15,
+   "vite": 1.0,
+   "texte": "Mais ton satellite file à 28 000 km/h. Donc il arrache tout."
+  },
+  {
+   "de": 6.93,
+   "a": 12.155,
+   "t": 6.59,
+   "vite": 1.0,
+   "texte": "Donc tu montes beaucoup plus haut. À 36 000 kilomètres, il tourne aussi vite que la Terre. Vu d'ici, il ne bouge plus."
+  },
+  {
+   "de": 12.41,
+   "a": 14.705,
+   "t": 11.935,
+   "vite": 1.0,
+   "texte": "Et là, tu déroules ton câble. En acier."
+  },
+  {
+   "de": 14.775,
+   "a": 17.205,
+   "t": 14.35,
+   "vite": 1.0,
+   "texte": "Mais au bout de 30 kilomètres, il casse sous son propre poids."
+  },
+  {
+   "de": 17.395,
+   "a": 20.64,
+   "t": 16.9,
+   "vite": 1.0,
+   "texte": "Donc il te faut un fil cent fois plus solide : des nanotubes de carbone."
+  },
+  {
+   "de": 20.605,
+   "a": 23.615,
+   "t": 20.265,
+   "vite": 1.0,
+   "texte": "Mais ce câble pèse si lourd qu'il tire ton satellite vers le bas."
+  },
+  {
+   "de": 23.61,
+   "a": 27.035,
+   "t": 23.395,
+   "vite": 1.0,
+   "texte": "Donc tu déroules aussi du câble de l'autre côté, avec un contrepoids au bout."
+  },
+  {
+   "de": 27.175,
+   "a": 30.83,
+   "t": 26.94,
+   "vite": 1.0,
+   "texte": "96 000 kilomètres de câble. Un quart du chemin vers la Lune !"
+  },
+  {
+   "de": 30.805,
+   "a": 33.025,
+   "t": 30.715,
+   "vite": 1.0,
+   "texte": "Et comme une fronde, la Terre le garde tendu toute seule."
+  },
+  {
+   "de": 33.135,
+   "a": 37.125,
+   "t": 33.055,
+   "vite": 1.0,
+   "texte": "Donc tu montes dans la cabine. Et à 400 kilomètres, surprise : tu ne flottes pas."
+  },
+  {
+   "de": 37.335,
+   "a": 39.125,
+   "t": 37.165,
+   "vite": 1.0,
+   "texte": "Attends, les astronautes flottent, à cette hauteur !"
+  },
+  {
+   "de": 39.155,
+   "a": 42.96,
+   "t": 39.075,
+   "vite": 1.0,
+   "texte": "Oui, parce qu'ils tombent autour de la Terre. Toi, tu es posé sur un plancher."
+  },
+  {
+   "de": 42.935,
+   "a": 44.55,
+   "t": 43.0,
+   "vite": 1.0,
+   "texte": "Et il te reste une semaine de trajet."
+  },
+  {
+   "de": 44.795,
+   "a": 46.86,
+   "t": 44.735,
+   "vite": 1.0,
+   "texte": "Une semaine... de musique d'ascenseur."
+  },
+  {
+   "de": 46.87,
+   "a": 50.795,
+   "t": 46.92,
+   "vite": 1.0,
+   "texte": "Des Japonais veulent le construire. Mais le plus long nanotube du monde mesure 50 centimètres."
+  },
+  {
+   "de": 50.94,
+   "a": 52.931,
+   "t": 50.965,
+   "vite": 1.0,
+   "texte": "Et toi, tu viens d'appuyer sur tous les étages."
+  }
+ ]
+}

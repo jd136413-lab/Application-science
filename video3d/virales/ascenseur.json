@@ -1,0 +1,137 @@
+{
+ "film": "ascenseur",
+ "images": 1677,
+ "res": 100,
+ "ech": 16,
+ "montage": {
+  "apres": 1602,
+  "n": 75,
+  "scene": "boutons",
+  "centre": 62,
+  "amp": 12,
+  "appli": 0.02,
+  "voix": 0.1,
+  "forme": "sin"
+ },
+ "plans": [
+  {
+   "scene": "crochet",
+   "debut": 0,
+   "n": 92,
+   "duree": 3.067,
+   "poids": 1
+  },
+  {
+   "scene": "arrache",
+   "debut": 92,
+   "n": 104,
+   "duree": 3.467,
+   "poids": 1
+  },
+  {
+   "scene": "haut",
+   "debut": 196,
+   "n": 160,
+   "duree": 5.333,
+   "poids": 1
+  },
+  {
+   "scene": "deroule",
+   "debut": 356,
+   "n": 72,
+   "duree": 2.4,
+   "poids": 1
+  },
+  {
+   "scene": "casse",
+   "debut": 428,
+   "n": 77,
+   "duree": 2.567,
+   "poids": 1
+  },
+  {
+   "scene": "nano",
+   "debut": 505,
+   "n": 101,
+   "duree": 3.367,
+   "poids": 1
+  },
+  {
+   "scene": "tire",
+   "debut": 606,
+   "n": 94,
+   "duree": 3.133,
+   "poids": 1
+  },
+  {
+   "scene": "contre",
+   "debut": 700,
+   "n": 106,
+   "duree": 3.533,
+   "poids": 1
+  },
+  {
+   "scene": "echelle",
+   "debut": 806,
+   "n": 113,
+   "duree": 3.767,
+   "poids": 1
+  },
+  {
+   "scene": "fronde",
+   "debut": 919,
+   "n": 71,
+   "duree": 2.367,
+   "poids": 1
+  },
+  {
+   "scene": "monte",
+   "debut": 990,
+   "n": 123,
+   "duree": 4.1,
+   "poids": 1
+  },
+  {
+   "scene": "iss",
+   "debut": 1113,
+   "n": 57,
+   "duree": 1.9,
+   "poids": 1
+  },
+  {
+   "scene": "tombe",
+   "debut": 1170,
+   "n": 118,
+   "duree": 3.933,
+   "poids": 1
+  },
+  {
+   "scene": "semaine",
+   "debut": 1288,
+   "n": 52,
+   "duree": 1.733,
+   "poids": 1
+  },
+  {
+   "scene": "musique",
+   "debut": 1340,
+   "n": 66,
+   "duree": 2.2,
+   "poids": 1
+  },
+  {
+   "scene": "japon",
+   "debut": 1406,
+   "n": 121,
+   "duree": 4.033,
+   "poids": 1
+  },
+  {
+   "scene": "boutons",
+   "debut": 1527,
+   "n": 75,
+   "duree": 2.5,
+   "poids": 1
+  }
+ ]
+}
