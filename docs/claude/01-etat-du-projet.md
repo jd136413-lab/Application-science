@@ -46,6 +46,8 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
 
 ## Dernières nouvelles
 
+- 01/01/2027 (17h24), demande de Maxime : **beaucoup de nouvelles vidéos de haute qualité**. Série de 6 en fabrication (larme de verre, ascenseur spatial, trou de Kola,
+  SR-71 qui fuit, chute dans Jupiter, pilote aspiré) : tout est prêt sauf le calcul final des images ; accord de Maxime à obtenir sur chacune, sorties après le 11/02.
 - 01/01/2027 (17h21), règle de Maxime : **Claude publie lui-même chaque vidéo validée sur tous les réseaux** : TikTok avec Metricool, Instagram et Facebook
   avec Buffer, YouTube avec le robot. Contrôle des sorties par tâche programmée, mercredi et dimanche à 19 h 11 (fil de la vidéo des pochettes).
 - 01/01/2027 (17h), recherche demandée par Maxime sur les Shorts : Buffer a **coupé la publication automatique YouTube des comptes gratuits le

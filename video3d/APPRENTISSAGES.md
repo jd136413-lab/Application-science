@@ -296,3 +296,10 @@ Document complet pour Maxime : https://claude.ai/artifact/KF5tcjxSnZGGAh8UWHBxDe
 - **Trame** : 0-3 s phrase absurde + action ; 3-8 s premier échec ; 8-45 s 5 à 7 « mais… donc… » ; vers 25 s la question ; 45-55 s l'idée
   scientifique + comparaison ; 55-60 s chute puis retour à la première image.
 - **24/12, correction de Maxime** : la recette disait « pas de pub ». Non : chaque vidéo garde l'animation Google Play (2,5 s) à la fin, juste avant la boucle.
+
+## 01/01/2027 — série 2 (6 films de 55 s, 100 scènes)
+
+- **Boîte à outils** : `decor.py`, `base.py`, `perso.py`, `terre.py` (3D), `outil_son.py` (bruitages prêts), `H.film({...})` et `H.etiq` dans `habillage/commun.js`
+  (un film = un tableau scène → étiquette). `essai_hab.sh <film> scene:t1,t2` montre les légendes sur des images d'essai en moins d'une minute.
+- **Voix d'abord**, puis `decoupe.py` donne la durée de chaque scène ; l'action tombe sur le mot, pas l'inverse.
+- **Une seule vidéo à la fois sur GitHub** : 20 machines partagées avec la chaîne des fiches (8 h 11 et 18 h 11).
