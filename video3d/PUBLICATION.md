@@ -23,8 +23,10 @@ chaque nouvelle vidéo, sans que Maxime ait à le rappeler. Ce qui ne change pas
   prête et recharger quand une place se libère.
 - **YouTube, depuis le 29/12/2026** : Buffer gratuit refuse de publier les Shorts tout seul (« Automatic publishing to YouTube is not
   available on the Free plan right now »). Ne plus créer ni activer de YouTube dans Buffer. Choix de Maxime (01/01/2027) : un
-  **robot à nous** dépose les Shorts sur YouTube (17 Shorts préparés, du 05/01 au 11/02 ; attend les clés que Maxime crée chez Google ;
-  branche `claude/project-thread-yxl4zo`). **Ne supprimer aucune publication YouTube de Buffer** : le robot y lit les vidéos. Garder actives les copies YouTube de Metricool (ADN 02/02, bouchon 23/03).
+  **robot à nous**, qui marche depuis le 01/01. 17 Shorts sont programmés par YouTube lui-même à 22 h, du 05/01 au 11/02, aux dates du
+  tableau (Vénus : 08/01). Leurs copies YouTube dans Buffer et Metricool sont en brouillon : **ne pas les réactiver** (doublons).
+  Restent dans Metricool pour YouTube : cartes 01/01, périhélie 02/01, verre d'eau 14/01, Mercure 13/02, arbres 16/02. Mode d'emploi :
+  `docs/claude/01-etat-du-projet.md`, branche `claude/project-thread-yxl4zo`.
 - **Mode d'emploi Buffer** : `upload_asset` avec l'adresse publique de la vidéo (raw.githubusercontent.com, branche
   `rendus-video`), puis `create_post` (Reel, Reel, Short ; `customScheduled` à l'heure du tableau ; case IA cochée sur
   Instagram ; YouTube catégorie 28). Tant que Maxime n'a pas validé : `saveToDraft`.
@@ -79,8 +81,7 @@ chaque nouvelle vidéo, sans que Maxime ait à le rappeler. Ce qui ne change pas
 
 Demande de Maxime du 23/12 : 3 vidéos par semaine sur chaque réseau. Demande du 28/12 : la vidéo des cartes à collectionner
 (pochettes) passe en premier et les autres sont décalées d'un créneau (sauf 02/01 et 21/01, liées à un événement).
-Ce calendrier remplace tous les précédents. **Pour YouTube, les dates du tableau ne sont plus sûres** à partir du 29/12 (voir plus
-haut) : les Shorts des pochettes (29/12) et de Vénus (31/12) ont échoué ; celui des pochettes est reprogrammé dans Metricool le 01/01 à 22 h.
+Ce calendrier remplace tous les précédents. **YouTube passe par le robot** depuis le 05/01 (voir plus haut) : les Shorts des pochettes (29/12) et de Vénus (31/12) ont échoué ; celui des pochettes est reprogrammé dans Metricool le 01/01 à 22 h.
 
 | Date | Vidéo | Instagram, Facebook, YouTube | TikTok |
 |---|---|---|---|
@@ -97,7 +98,7 @@ haut) : les Shorts des pochettes (29/12) et de Vénus (31/12) ont échoué ; cel
 | sam. 16/01 | Paquet de cartes | Buffer | même jour |
 | mar. 19/01 | Anniversaires | Buffer | même jour |
 | jeu. 21/01 | Super Lune (date fixe) | Buffer | même jour |
-| sam. 23/01 | ADN jusqu'à Pluton | Buffer (Instagram et Facebook, depuis le 01/01) ; YouTube : copie Metricool du 02/02 | même jour |
+| sam. 23/01 | ADN jusqu'à Pluton | Buffer (Instagram et Facebook, depuis le 01/01) ; YouTube : robot | même jour |
 | mar. 26/01 | Bouchon | à créer dans Buffer (secours Metricool : 23/03) | même jour |
 | jeu. 28/01 | **Lituya** (virale) | Buffer, en brouillon | même jour |
 | sam. 30/01 | **Crevette-pistolet** (virale) | Buffer, en brouillon | même jour |

@@ -134,4 +134,4 @@ après chaque changement important.**
 - 24/12/2026 (18h) — Maxime : « programme ». Trou à travers la Terre (04/02), 14 secondes dans le vide (06/02) et lac Nyos (09/02) placés sur les 4 réseaux ; Mercure et arbres EN décalées aux 11 et 13/02. [skip ci]
 - 28/12/2026 — À la demande de Maxime, la vidéo des cartes à collectionner passe en premier (29/12, TikTok le 01/01) ; toutes les autres sorties décalées d'un créneau, sauf 02/01 et 21/01. [skip ci]
 - 31/12/2026 — Buffer gratuit ne publie plus les Shorts YouTube (échec du 29/12) : Buffer ne sert plus qu'à Instagram et Facebook, solution YouTube en attente du choix de Maxime ; recharges de janvier refaites. [skip ci]
-- 01/01/2027 — Choix de Maxime : un robot à nous dépose les Shorts sur YouTube à la place de Buffer (17 Shorts préparés, attend les clés Google) ; ADN programmée le 23/01 sur Instagram et Facebook. [skip ci]
+- 01/01/2027 — Choix de Maxime : un robot à nous dépose les Shorts sur YouTube à la place de Buffer (il marche : 17 Shorts programmés du 05/01 au 11/02) ; ADN programmée le 23/01 sur Instagram et Facebook. [skip ci]
