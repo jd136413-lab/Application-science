@@ -1,0 +1,144 @@
+{
+ "film": "arret",
+ "images": 1583,
+ "res": 100,
+ "ech": 12,
+ "montage": {
+  "apres": 1508,
+  "n": 75,
+  "scene": "attend",
+  "centre": 62,
+  "amp": 12,
+  "appli": 0.02,
+  "voix": 0.1,
+  "forme": "sin"
+ },
+ "plans": [
+  {
+   "scene": "stop",
+   "debut": 0,
+   "n": 92,
+   "duree": 3.067,
+   "poids": 1
+  },
+  {
+   "scene": "paris",
+   "debut": 92,
+   "n": 85,
+   "duree": 2.833,
+   "poids": 1
+  },
+  {
+   "scene": "avion",
+   "debut": 177,
+   "n": 75,
+   "duree": 2.5,
+   "poids": 1
+  },
+  {
+   "scene": "souffle",
+   "debut": 252,
+   "n": 88,
+   "duree": 2.933,
+   "poids": 1
+  },
+  {
+   "scene": "mer",
+   "debut": 340,
+   "n": 78,
+   "duree": 2.6,
+   "poids": 1
+  },
+  {
+   "scene": "pole",
+   "debut": 418,
+   "n": 84,
+   "duree": 2.8,
+   "poids": 1
+  },
+  {
+   "scene": "radio",
+   "debut": 502,
+   "n": 49,
+   "duree": 1.633,
+   "poids": 1
+  },
+  {
+   "scene": "retombe",
+   "debut": 551,
+   "n": 78,
+   "duree": 2.6,
+   "poids": 1
+  },
+  {
+   "scene": "bosse",
+   "debut": 629,
+   "n": 129,
+   "duree": 4.3,
+   "poids": 1
+  },
+  {
+   "scene": "coule",
+   "debut": 758,
+   "n": 79,
+   "duree": 2.633,
+   "poids": 1
+  },
+  {
+   "scene": "france_",
+   "debut": 837,
+   "n": 93,
+   "duree": 3.1,
+   "poids": 1
+  },
+  {
+   "scene": "emerge",
+   "debut": 930,
+   "n": 83,
+   "duree": 2.767,
+   "poids": 1
+  },
+  {
+   "scene": "anneau",
+   "debut": 1013,
+   "n": 46,
+   "duree": 1.533,
+   "poids": 1
+  },
+  {
+   "scene": "marche",
+   "debut": 1059,
+   "n": 93,
+   "duree": 3.1,
+   "poids": 1
+  },
+  {
+   "scene": "creme",
+   "debut": 1152,
+   "n": 103,
+   "duree": 3.433,
+   "poids": 1
+  },
+  {
+   "scene": "lune",
+   "debut": 1255,
+   "n": 56,
+   "duree": 1.867,
+   "poids": 1
+  },
+  {
+   "scene": "relance",
+   "debut": 1311,
+   "n": 122,
+   "duree": 4.067,
+   "poids": 1
+  },
+  {
+   "scene": "attend",
+   "debut": 1433,
+   "n": 75,
+   "duree": 2.5,
+   "poids": 1
+  }
+ ]
+}

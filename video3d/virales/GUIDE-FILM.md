@@ -9,7 +9,7 @@ Un manque dans un fichier partagé : écris la fonction dans TON fichier.
 
 ## Étape 1 : le texte (`script.json`)
 Modèle : `../projets/larme-fr/script.json` (même `consigne_voix`, mêmes champs ; `dit` = nombres, sigles et unités en toutes lettres).
-- 15 à 20 phrases courtes, **125 à 150 mots en tout** (Puck lit 2,7 mots par seconde : 52 à 58 s). On tutoie. Mots simples, niveau collège.
+- 15 à 20 phrases courtes, **150 à 190 mots en tout** (Puck lit environ 3,5 mots par seconde : 43 à 55 s). On tutoie. Mots simples, niveau collège.
 - **Phrase 1** (2,5 s au plus) : l'image ou le fait le plus fou, immédiatement compréhensible, sans « saviez-vous ». Une promesse ou une énigme.
 - Recette « mais… donc… » : chaque phrase est causée par la précédente ou la contredit. Jamais « et puis ». Un retournement toutes les 5 à 8 s,
   une vraie tension au milieu, une question que se pose le spectateur (« Attends, donc… ? »), une fin qui surprend, fait sourire ou donne des frissons.
@@ -44,13 +44,13 @@ Exigences d'image (c'est ce qui fait la différence, prends le temps) :
 - Zone lisible : rien d'important au-dessus de 12 % ni au-dessous de 70 % de la hauteur (sous-titres à 75 %), ni tout à droite.
 - Pas de texte en 3D dans les scènes (les légendes sont dessinées après, et seront traduites).
 - **Calcul léger** : en final (1080 × 1920, 16 passes, 4 cœurs) une image doit prendre 40 s au plus. Donc moins d'environ 1,5 million de faces, peu de transparences
-  empilées (fumée < 250 bouffées), verre seulement s'il est utile, peu de lampes. Durée d'un essai à 28 % sur un seul cœur : vise moins de 8 s.
+  empilées (fumée < 250 bouffées), verre seulement s'il est utile, peu de lampes. Durée d'un essai (`essai.sh`, 24 %, un seul cœur) : vise moins de 6 s ; essai.sh signale les images lentes.
 - La dernière scène dure au moins 1,3 s et supporte d'être floutée (l'appli passe devant).
 
 **Essais** : toujours par `./essai.sh <film> <scène>:0.2,1.5 <scène>:… ` (la machine n'a que 4 cœurs, partagés : ce script fait la queue tout seul ; n'appelle
 jamais rendre.py directement). Planche dans `/tmp/v/es_<film>.jpg` : regarde-la avec Read, corrige, recommence. Regarde chaque scène au moins au début, au milieu et à la
 fin, critique-toi comme un spectateur pressé (« est-ce que je comprends sans le son ? est-ce beau ? »), et refais les scènes moyennes. Commence par la première scène.
-Un seul essai de plusieurs scènes vaut mieux que dix petits. Commande longue : découpe (limite 10 min par commande, délai à mettre à 600000).
+Un seul essai de plusieurs scènes vaut mieux que dix petits ; 2 ou 3 instants par scène, pas plus. Plus de 20 films partagent la machine : si une commande dépasse 10 min, relance-la avec moins de scènes. Commande longue : découpe (limite 10 min par commande, délai à mettre à 600000).
 
 ## Étape 4 : légendes (`habillage/<film>.js`)
 Modèles : `larme.js`, `jupiter.js`, `pilote.js`. Une seule étiquette à la fois, 4 à 9 dans le film, jamais sur un visage, jamais en double de la voix mot pour mot sauf

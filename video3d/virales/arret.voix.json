@@ -1,0 +1,116 @@
+{
+ "phrases": [
+  {
+   "de": 0.24,
+   "a": 3.235,
+   "t": 0.0,
+   "vite": 1.0,
+   "texte": "La Terre s'arrête de tourner d'un coup. Toi, non."
+  },
+  {
+   "de": 3.38,
+   "a": 6.05,
+   "t": 3.125,
+   "vite": 1.0,
+   "texte": "À Paris, elle t'emportait à 1 100 km/h."
+  },
+  {
+   "de": 6.03,
+   "a": 8.425,
+   "t": 5.955,
+   "vite": 1.0,
+   "texte": "Donc tu pars vers l'est, plus vite qu'un avion de ligne."
+  },
+  {
+   "de": 8.775,
+   "a": 11.59,
+   "t": 8.475,
+   "vite": 1.0,
+   "texte": "Mais l'air aussi. Un souffle qui rase les villes."
+  },
+  {
+   "de": 11.89,
+   "a": 14.335,
+   "t": 11.42,
+   "vite": 1.0,
+   "texte": "Donc la mer suit : un mur d'eau."
+  },
+  {
+   "de": 14.63,
+   "a": 18.94,
+   "t": 13.995,
+   "vite": 1.0,
+   "texte": "Mais au pôle Sud, pile sur l'axe, rien. Juste un silence à la radio."
+  },
+  {
+   "de": 19.445,
+   "a": 21.915,
+   "t": 18.435,
+   "vite": 1.0,
+   "texte": "Quand le vent retombe, le pire commence."
+  },
+  {
+   "de": 22.12,
+   "a": 26.3,
+   "t": 21.035,
+   "vite": 1.0,
+   "texte": "En tournant, la Terre gonflait l'océan à l'équateur : une bosse de 8 kilomètres."
+  },
+  {
+   "de": 26.725,
+   "a": 29.22,
+   "t": 25.345,
+   "vite": 1.0,
+   "texte": "Donc maintenant, l'eau coule vers les pôles."
+  },
+  {
+   "de": 29.78,
+   "a": 32.76,
+   "t": 27.97,
+   "vite": 1.0,
+   "texte": "La France ? Noyée. Sauf le haut des montagnes."
+  },
+  {
+   "de": 33.0,
+   "a": 37.16,
+   "t": 31.08,
+   "vite": 1.0,
+   "texte": "Mais à l'équateur, un continent géant émerge, tout autour du monde."
+  },
+  {
+   "de": 37.595,
+   "a": 40.575,
+   "t": 35.37,
+   "vite": 1.0,
+   "texte": "Attends, donc je peux aller en Amérique à pied ?"
+  },
+  {
+   "de": 41.2,
+   "a": 44.5,
+   "t": 38.48,
+   "vite": 1.0,
+   "texte": "Oui. Mais prends de la crème solaire : le jour dure six mois."
+  },
+  {
+   "de": 44.945,
+   "a": 46.66,
+   "t": 41.91,
+   "vite": 1.0,
+   "texte": "Heureusement, il reste la Lune."
+  },
+  {
+   "de": 47.1,
+   "a": 51.06,
+   "t": 43.755,
+   "vite": 1.0,
+   "texte": "Aujourd'hui, elle freine la Terre. Mais une Terre arrêtée, elle la relance !"
+  },
+  {
+   "de": 51.505,
+   "a": 53.46,
+   "t": 47.845,
+   "vite": 1.0,
+   "texte": "Il faut juste attendre des millions d'années."
+  }
+ ]
+}
