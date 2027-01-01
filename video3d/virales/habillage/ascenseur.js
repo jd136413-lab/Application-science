@@ -10,5 +10,5 @@ export const dessine=H.film({
  monte:d=>{const v=Math.round((EN?250:400)*ios(li(d,.5,2.3)));cp(nb(v)+(EN?' miles':' km'),'d’altitude',fen(d,.4,2.8),{T:130});},
  tombe:(d,A)=>{et('en chute libre',A('st'),fen(d,.3,2.0),{dy:-190,f:CY});et('posé sur un plancher',A('plancher'),fen(d,2.5,3.85),{dy:90,T:48,f:OR});},
  semaine:d=>cp('7 jours','dans la cabine',fen(d,.25,1.7),{k:OR,T:130}),
- japon:(d,A)=>{const a=A('g'),b=A('d');if(a&&b&&d>2.3)H.crochet(a,b,EN?'20 inches':'50 cm',{u:ios(li(d,2.4,2.8))*(1-li(d,3.85,4.0)),t:66});},
+ japon:(d,A)=>{const a=A('g'),b=A('d');if(a&&b&&d>2.3)H.crochet([a[0],a[1]+215],[b[0],b[1]+215],EN?'20 inches':'50 cm',{u:ios(li(d,2.4,2.8))*(1-li(d,3.85,4.0)),t:66});},
 },'ascenseur espace arrache haut câble acier casse nanotubes carbone bas contrepoids lune fronde flottes flottent tombent plancher semaine musique japonais étages'.split(' '));
