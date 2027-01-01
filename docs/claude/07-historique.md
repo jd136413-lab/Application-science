@@ -157,3 +157,4 @@ après chaque changement important.**
 - 01/01/2027 — Maxime trouve les actualités trop pointues et adopte une nouvelle façon de choisir : sujets qui parlent à beaucoup de gens, 4 fiches par jour au plus, titres plus frappants mais exacts. Étoiles et vérifications inchangées. [skip ci]
 - 01/01/2027 (soir) — Onglet « À venir » : même changement que pour les actualités, à la demande de Maxime. Événements qui parlent à beaucoup de gens, 10 fusées au plus, 15 grands événements ajoutés du 2 au 5 janvier, 14 petites fusées et satellites peu connus retirés (choix de Maxime). [skip ci]
 - 01/01/2027 (18h46) — Maxime : un sujet limité à un seul pays (la Grèce et les réseaux sociaux) intéresse trop peu de monde. Règle ajoutée aux actualités et à « À venir » : angle mondial prouvé, ou sujet écarté ; les vols d'Ariane restent. [skip ci]
+- 01/01/2027 (19h10) — Version 1.0.104 envoyée en test interne Google Play (« compile » de Maxime à 18h57). [skip ci]
