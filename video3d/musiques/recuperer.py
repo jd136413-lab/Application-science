@@ -1,5 +1,5 @@
 """Télécharge les musiques libres de liste.json (accord de Maxime, 01/01/2027). Une à la fois, sans insister. Écrit <sortie>/<cle>.mp3 et infos.json."""
-import json, os, re, sys, time
+import json, os, re, shutil, sys, time
 import requests
 
 ici, sortie = os.path.dirname(os.path.abspath(__file__)), sys.argv[1]
@@ -10,7 +10,12 @@ try:
     cat = cat if isinstance(cat, list) else next(v for v in cat.values() if isinstance(v, list))
 except Exception as e:
     print("catalogue :", e); cat = []
+vieux = {}
+if len(sys.argv) > 2 and os.path.exists(sys.argv[2] + "/infos.json"):                     # déjà sur la branche : on ne redemande rien au site
+    vieux = {i["cle"]: i for i in json.load(open(sys.argv[2] + "/infos.json"))}
 for m in json.load(open(os.path.join(ici, "liste.json"))):
+    if m["cle"] in vieux and os.path.exists(f"{sys.argv[2]}/{m['cle']}.mp3"):
+        shutil.copy(f"{sys.argv[2]}/{m['cle']}.mp3", sortie); infos.append({**vieux[m["cle"]], "n": m["n"]}); continue
     try:
         u = m["url"]
         if u.startswith("page:"):

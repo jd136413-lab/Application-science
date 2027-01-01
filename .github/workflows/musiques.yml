@@ -17,5 +17,5 @@ jobs:
       PROJET: musiques
     steps:
       - uses: actions/checkout@v5
-      - run: pip install -q requests && python video3d/musiques/recuperer.py /tmp/musiques
+      - run: pip install -q requests && git fetch -q --depth 1 origin rendus-video && mkdir -p /tmp/vieux && git archive FETCH_HEAD video3d/musiques/originaux | tar x -C /tmp/vieux && python video3d/musiques/recuperer.py /tmp/musiques /tmp/vieux/video3d/musiques/originaux
       - run: bash video3d/deposer.sh /tmp/musiques originaux "Musiques libres (CC BY 4.0)"
