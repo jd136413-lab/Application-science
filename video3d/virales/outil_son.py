@@ -45,5 +45,16 @@ def bips(t, n=3, pas=.18, f=1900, g=.10):
 def chute(t, d=.8, a=1100, b=300, g=.16): u = T(d); P('fx', np.sin(2 * np.pi * np.cumsum(a * (b / a) ** (u / d)) / S) * env(len(u), .03, .2) * (1 + .15 * np.sin(2 * np.pi * 7 * u)), t, g)
 def tique(t, n=6, pas=.25, g=.16):
     for k in range(n): P('fx', fil(bruit(.03), 'band', (2000, 7000)) * np.exp(-T(.03) / .004), t + k * pas, g, (-.2, .2)[k % 2])
-def fin(film, suite='C G'):
-    s.pause_appli(suite, .02); s.finir(film, W, musique=.30, effets=.40)
+def fin(film, suite='C G', forts=()):
+    """MUS=<clé> (ou MUS=<clé>@<début en s>) : musique libre enregistrée (<W>/musiques/<clé>.mp3) à la place des instruments calculés (règle de Maxime du 01/01/2027).
+    forts : moments (début, fin, dB) où la musique passe devant. NIV : niveau en dB par rapport à la voix."""
+    s.pause_appli(suite, .02); m = os.environ.get('MUS')
+    if not m: return s.finir(film, W, musique=.30, effets=.40)
+    import subprocess
+    cle, _, d = m.partition('@'); tmp = f'{W}/mus_{film}.wav'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', d or '0', '-i', f'{W}/musiques/{cle}.mp3', '-t', str(s.N / S + 2), '-ar', str(S), '-ac', '2', '-af', 'dynaudnorm=f=400:g=21:m=6', tmp], check=True)
+    if forts:
+        x, _ = sf.read(tmp); u = np.arange(len(x)) / S; g = np.zeros(len(x))
+        for a, z, db in forts: g += db * np.clip((u - a) / .15, 0, 1) * np.clip((z - u) / .25, 0, 1)
+        sf.write(tmp, x * (10 ** (g / 20))[:, None] * .5, S)
+    s.piste(tmp); s.finir(film, W, musique=float(os.environ.get('NIV', -12)), effets=.40)

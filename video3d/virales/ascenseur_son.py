@@ -27,4 +27,4 @@ for k in range(12): P('fx', cloche(hz(72 + (0, 2, 4, 7, 9, 12)[k % 6] + 12 * (k 
 clac(a + .55, 620, .3); rebond(a + 1.75, 240, .35)
 F(0, D['arrache'] + 2.05, 'C G Am F'); F(D['haut'], D['casse'], 'Am F C G'); F(D['casse'], D['casse'] + 1.8, 'E', 'tendu', .4); F(D['nano'], D['tire'], 'C F', 'doux', .55); F(D['tire'], D['contre'], 'Dm Am', 'tendu', .45); F(D['contre'], D['monte'], 'F G C G', 'marche', .47)
 F(D['monte'], D['iss'], 'Am F'); F(D['iss'], D['semaine'], 'C Em F G', 'doux', .5); F(D['japon'], D['boutons'], 'Am F C G'); F(D['boutons'], s.coupe, 'F G')
-fin('ascenseur')
+fin('ascenseur', forts=[(D['musique'], D['japon'], 10)])
