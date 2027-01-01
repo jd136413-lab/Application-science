@@ -1,7 +1,7 @@
 """Dépose les Shorts sur YouTube avec leur date de sortie (gratuit, remplace Buffer pour YouTube).
 
 Lit calendrier-youtube.json. YouTube garde chaque vidéo en privé, puis la publie lui-même à l'heure prévue.
-Modes (champ « mode » du calendrier, ou choisi à la main) : verifier (ne dépose rien), essai (dépose UNE vidéo privée nommée « ESSAI … », sans date, à supprimer ensuite), programmer.
+Modes (champ « mode » du calendrier, ou choisi à la main) : verifier (ne dépose rien), essai (dépose UNE vidéo privée nommée « ESSAI … », la relit, puis la supprime), programmer.
 Une vidéo dont le titre est déjà sur la chaîne, même programmée, n'est jamais déposée deux fois.
 Secrets GitHub : YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET, YOUTUBE_REFRESH_TOKEN.
 """
@@ -103,7 +103,12 @@ def main():
         if v["titre"].strip() in deja:
             print(f"déjà sur la chaîne : {v['nom']}")
         elif mode == "essai":
-            print(f"essai privé : {v['nom']} https://youtu.be/{deposer(s, dict(v, titre='ESSAI ' + v['titre'][:90]))}")
+            code = deposer(s, dict(v, titre="ESSAI " + v["titre"][:90]))
+            lu = controler(s.get(f"{API}/youtube/v3/videos", timeout=60, params={
+                "part": "snippet,status", "id": code}), "relecture de l'essai").json()["items"][0]
+            print(f"essai déposé : {lu['snippet']['title']}, {lu['status']['privacyStatus']}, {lu['status'].get('uploadStatus')}")
+            controler(s.delete(f"{API}/youtube/v3/videos", params={"id": code}, timeout=60), "suppression de l'essai")
+            print("essai supprimé de la chaîne")
             return
         elif quand < datetime.now(timezone.utc) + timedelta(minutes=15):
             print(f"date passée, pas déposée : {v['nom']} ({v['sortie']})")
