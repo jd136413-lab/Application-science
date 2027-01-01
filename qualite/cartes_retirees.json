@@ -1041,5 +1041,287 @@
     "question": "Pourquoi le projet reste-t-il important ?"
    }
   ]
+ },
+ {
+  "id": "07beb5fb-74f2-45ac-bedf-2c174b44fba5",
+  "title": "Réseaux sociaux : le Royaume-Uni interdit l'accès aux moins de 16 ans",
+  "prevu": "Le Royaume-Uni interdit l'accès à plusieurs réseaux sociaux aux moins de 16 ans. La liste définitive des plateformes concernées doit être publiée le 7 mai 2027.",
+  "pourquoi": "Une mesure suivie de près, après l'Australie, pour protéger la santé mentale des jeunes.",
+  "type": "decision",
+  "family": "other",
+  "feed": "science",
+  "event_date": "2027-05-26",
+  "event_time": null,
+  "precision": "jour",
+  "importance": 3,
+  "source_url": "https://siecledigital.fr/2026/12/09/le-royaume-uni-fixe-au-26-mai-2027-linterdiction-des-reseaux-sociaux-aux-moins-de-16-ans/",
+  "source_name": "Siècle Digital",
+  "previous_date": null,
+  "advance_id": null,
+  "created_at": "2026-12-09T17:37:57.328455+00:00",
+  "updated_at": "2026-12-30T07:31:24.179107+00:00",
+  "event_utc": null,
+  "event_end": null,
+  "lieu": "Royaume-Uni",
+  "pratique": [],
+  "lien_direct": null,
+  "lien_direct_nom": null,
+  "visible_regions": null,
+  "visible_partiel": null,
+  "visible_texte": null,
+  "statut": "prevu",
+  "statut_raison": null,
+  "verifie_le": "2026-12-30T07:31:24.179105+00:00",
+  "autres_sources": null,
+  "video_url": null,
+  "video_titre": null,
+  "traductions": {
+   "en": {
+    "10 %": "10%",
+    "Royaume-Uni": "United Kingdom",
+    "200 plateformes": "200 platforms",
+    "Plateformes visées": "Targeted platforms",
+    "Quelles autres règles sont prévues ?": "What other rules are planned?",
+    "Quelles plateformes seraient concernées ?": "Which platforms could be affected?",
+    "Qui doit vérifier l'âge des utilisateurs ?": "Who must verify users' age?",
+    "Nombre maximal de plateformes possiblement visées": "Maximum number of platforms that could be targeted",
+    "Amende maximale, part du chiffre d'affaires annuel mondial": "Maximum fine, as a share of annual global revenue",
+    "Réseaux sociaux : le Royaume-Uni interdit l'accès aux moins de 16 ans": "Social media: the United Kingdom bans access for under-16s",
+    "Liste définitive attendue le 7 mai 2027, jusqu'à 200 plateformes possibles.": "Final list expected on May 7, 2027, with up to 200 platforms possible.",
+    "Une mesure suivie de près, après l'Australie, pour protéger la santé mentale des jeunes.": "A measure closely watched after Australia, aimed at protecting young people's mental health.",
+    "La liste définitive des plateformes n'est pas encore connue, et les textes doivent encore être votés par le Parlement début 2027.": "The final list of platforms is not yet known, and the measures still have to be voted on by Parliament in early 2027.",
+    "Le Royaume-Uni interdit l'accès à plusieurs réseaux sociaux aux moins de 16 ans. La liste définitive des plateformes concernées doit être publiée le 7 mai 2027.": "The United Kingdom is banning access to several social media platforms for under-16s. The final list of affected platforms is due to be published on May 7, 2027.",
+    "YouTube, Instagram, TikTok, Snapchat, X et Reddit sont cités parmi les plateformes susceptibles d'être visées. Pour le moment, la messagerie, le streaming musical et les jeux en ligne ne sont pas concernés.": "YouTube, Instagram, TikTok, Snapchat, X and Reddit are among the platforms that could be targeted. For now, messaging, music streaming and online games are not affected.",
+    "Pour les 16 et 17 ans, des couvre-feux nocturnes, de minuit à 6 heures, devraient être activés par défaut. Le gouvernement compte aussi présenter, d'ici mai, des règles sur les échanges avec des inconnus.": "For 16- and 17-year-olds, nighttime curfews, from midnight to 6 a.m., are expected to be enabled by default. The government also plans to present, by May, rules on interactions with strangers.",
+    "Le Royaume-Uni va interdire aux moins de 16 ans l'accès à plusieurs réseaux sociaux, après l'Australie. Il s'agit de protéger la santé mentale des jeunes ; la liste définitive des plateformes concernées doit être publiée le 7 mai 2027.": "The United Kingdom will ban under-16s from accessing several social media platforms, following Australia. The aim is to protect young people's mental health; the final list of affected platforms is due to be published on May 7, 2027.",
+    "Ce sont les plateformes elles-mêmes qui devront mettre en place des contrôles d'âge, en s'appuyant par exemple sur des outils estimant l'âge à partir d'une photo du visage. Une plateforme qui revoit le fonctionnement de ses services, notamment en supprimant certaines fonctionnalités addictives, peut éviter l'interdiction.": "The platforms themselves will have to introduce age checks, relying for example on tools that estimate age from a photo of the face. A platform that reworks how its services operate, notably by removing certain addictive features, may avoid the ban."
+   }
+  },
+  "blocs": [
+   {
+    "cle": "chapo",
+    "texte": "Le Royaume-Uni va interdire aux moins de 16 ans l'accès à plusieurs réseaux sociaux, après l'Australie. Il s'agit de protéger la santé mentale des jeunes ; la liste définitive des plateformes concernées doit être publiée le 7 mai 2027."
+   },
+   {
+    "cle": "en_chiffres",
+    "items": [
+     {
+      "sens": "Nombre maximal de plateformes possiblement visées",
+      "valeur": "200 plateformes"
+     },
+     {
+      "sens": "Amende maximale, part du chiffre d'affaires annuel mondial",
+      "valeur": "10 %"
+     }
+    ]
+   },
+   {
+    "cle": "autre",
+    "texte": "YouTube, Instagram, TikTok, Snapchat, X et Reddit sont cités parmi les plateformes susceptibles d'être visées. Pour le moment, la messagerie, le streaming musical et les jeux en ligne ne sont pas concernés.",
+    "question": "Quelles plateformes seraient concernées ?"
+   },
+   {
+    "cle": "autre",
+    "texte": "Ce sont les plateformes elles-mêmes qui devront mettre en place des contrôles d'âge, en s'appuyant par exemple sur des outils estimant l'âge à partir d'une photo du visage. Une plateforme qui revoit le fonctionnement de ses services, notamment en supprimant certaines fonctionnalités addictives, peut éviter l'interdiction.",
+    "question": "Qui doit vérifier l'âge des utilisateurs ?"
+   },
+   {
+    "cle": "autre",
+    "texte": "Pour les 16 et 17 ans, des couvre-feux nocturnes, de minuit à 6 heures, devraient être activés par défaut. Le gouvernement compte aussi présenter, d'ici mai, des règles sur les échanges avec des inconnus.",
+    "question": "Quelles autres règles sont prévues ?"
+   },
+   {
+    "cle": "limites",
+    "puces": [
+     "La liste définitive des plateformes n'est pas encore connue, et les textes doivent encore être votés par le Parlement début 2027."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "f3e9bfd7-f57b-48ec-8714-fd4438f937b5",
+  "title": "Santé : l'Assurance Maladie prépare une IA publique gratuite",
+  "prevu": "L'État et l'Assurance Maladie veulent lancer un assistant santé public, gratuit et souverain, qui répondra aux questions de santé du quotidien avec des informations validées.",
+  "pourquoi": "Selon le ministère de la Santé, un tiers des Français ont déjà posé une question de santé à une IA généraliste, parfois avec des réponses trompeuses.",
+  "type": "sortie",
+  "family": "health",
+  "feed": "science",
+  "event_date": "2027-06-20",
+  "event_time": null,
+  "precision": "avant",
+  "importance": 3,
+  "source_url": "https://www.presse-citron.net/elle-repondra-a-vos-questions-de-sante-lassurance-maladie-va-lancer-une-ia-publique-medicale-en-2027/",
+  "source_name": "Presse-citron",
+  "previous_date": null,
+  "advance_id": null,
+  "created_at": "2026-12-16T07:32:16.858071+00:00",
+  "updated_at": "2026-12-16T07:32:16.858071+00:00",
+  "event_utc": null,
+  "event_end": null,
+  "lieu": "France",
+  "pratique": [],
+  "lien_direct": null,
+  "lien_direct_nom": null,
+  "visible_regions": null,
+  "visible_partiel": null,
+  "visible_texte": null,
+  "statut": "prevu",
+  "statut_raison": null,
+  "verifie_le": "2026-12-16T07:32:16.524735+00:00",
+  "autres_sources": null,
+  "video_url": null,
+  "video_titre": null,
+  "traductions": {
+   "en": {
+    "Accès": "Access",
+    "France": "France",
+    "Pourquoi un assistant public ?": "Why a public assistant?",
+    "Quelles limites seront posées ?": "What limits will be set?",
+    "Que pourra faire l'assistant, et quand ?": "What will the assistant do, and when?",
+    "Assistant en ligne, gratuit, données hébergées en France.": "Free online assistant, data hosted in France.",
+    "Santé : l'Assurance Maladie prépare une IA publique gratuite": "Health: French National Health Insurance Fund prepares a free public AI assistant",
+    "Le second niveau reste visé pour 2028 et est soumis à la même condition.": "The second level remains targeted for 2028 and is subject to the same condition.",
+    "Un tiers des Français ont déjà posé une question de santé à une IA généraliste, parfois avec des réponses trompeuses.": "One in three French people has already asked a general-purpose AI a health question, sometimes getting misleading answers.",
+    "Selon le ministère de la Santé, un tiers des Français ont déjà posé une question de santé à une IA généraliste, parfois avec des réponses trompeuses.": "According to the Ministry of Health, one in three French people has already asked a general AI a health question, sometimes receiving misleading answers.",
+    "Chaque étape d'ouverture est conditionnée à l'évaluation de la qualité des réponses et à l'autorisation d'un médecin responsable de la sécurité du service.": "Each opening stage is subject to evaluating the quality of the answers and to authorization from a physician responsible for the service's safety.",
+    "L'État et l'Assurance Maladie veulent lancer un assistant santé public, gratuit et souverain, qui répondra aux questions de santé du quotidien avec des informations validées.": "The French government and the National Health Insurance Fund want to launch a free, sovereign public health assistant that will answer everyday health questions with validated information.",
+    "L'Assurance Maladie et l'État préparent un assistant santé public, gratuit et hébergé en France, pour répondre aux questions du quotidien. Un premier niveau sans identification est visé au printemps 2027.": "French Health Insurance (Assurance Maladie) and the French government are preparing a free public health assistant, hosted in France, to answer everyday health questions. A first level, requiring no identification, is targeted for spring 2027.",
+    "Les IA généralistes ne garantissent pas toujours leurs sources ni le respect des recommandations françaises, et peuvent parfois orienter à tort vers les soins. L'État veut une information fiable, adaptée au système de santé français.": "General AI tools do not always guarantee their sources or compliance with French recommendations, and they can sometimes wrongly steer people toward care. The government wants reliable information suited to the French health system.",
+    "L'assistant ne posera ni diagnostic ni traitement et ne recommandera aucun médicament. Il aidera à orienter vers le pharmacien, le médecin traitant, l'offre de garde ou le 15 en cas d'alerte, et permettra toujours le renvoi vers un humain, sous supervision médicale.": "The assistant will not give diagnoses or treatments, and it will not recommend any medication. It will help direct users to their pharmacist, their primary care doctor, the on-call service, or the 15 emergency medical line in case of an emergency, and it will always allow referral to a human, under medical supervision.",
+    "Le service sera organisé en deux niveaux. Le premier, ouvert à tous sans identification, vise à répondre aux questions pratiques, comme les remboursements ou les dépistages. Le second, visé en 2028, doit donner des réponses personnalisées aux assurés authentifiés sur Mon espace santé ou ameli, avec leur accord.": "The service will be organized in two levels. The first, open to everyone without identification, is meant to answer practical questions, such as reimbursements or screenings. The second, targeted for 2028, is meant to provide personalized answers to insured people who are authenticated on Mon espace santé or ameli, with their consent."
+   }
+  },
+  "blocs": [
+   {
+    "cle": "chapo",
+    "texte": "L'Assurance Maladie et l'État préparent un assistant santé public, gratuit et hébergé en France, pour répondre aux questions du quotidien. Un premier niveau sans identification est visé au printemps 2027."
+   },
+   {
+    "cle": "autre",
+    "texte": "Les IA généralistes ne garantissent pas toujours leurs sources ni le respect des recommandations françaises, et peuvent parfois orienter à tort vers les soins. L'État veut une information fiable, adaptée au système de santé français.",
+    "question": "Pourquoi un assistant public ?"
+   },
+   {
+    "cle": "autre",
+    "texte": "Le service sera organisé en deux niveaux. Le premier, ouvert à tous sans identification, vise à répondre aux questions pratiques, comme les remboursements ou les dépistages. Le second, visé en 2028, doit donner des réponses personnalisées aux assurés authentifiés sur Mon espace santé ou ameli, avec leur accord.",
+    "question": "Que pourra faire l'assistant, et quand ?"
+   },
+   {
+    "cle": "autre",
+    "texte": "L'assistant ne posera ni diagnostic ni traitement et ne recommandera aucun médicament. Il aidera à orienter vers le pharmacien, le médecin traitant, l'offre de garde ou le 15 en cas d'alerte, et permettra toujours le renvoi vers un humain, sous supervision médicale.",
+    "question": "Quelles limites seront posées ?"
+   },
+   {
+    "cle": "limites",
+    "puces": [
+     "Chaque étape d'ouverture est conditionnée à l'évaluation de la qualité des réponses et à l'autorisation d'un médecin responsable de la sécurité du service.",
+     "Le second niveau reste visé pour 2028 et est soumis à la même condition."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "af6d8229-e05d-4ac8-a28e-125f6b7b6d16",
+  "title": "Énergie : la Turquie charge le combustible de son premier réacteur nucléaire",
+  "prevu": "La centrale d'Akkuyu, construite par Rosatom, a commencé le 28 décembre 2026 les opérations avec le combustible nucléaire. Il doit être chargé dans le réacteur au premier trimestre 2027, puis la Turquie espère recevoir son premier courant nucléaire fin mars ou début avril.",
+  "pourquoi": "C'est la première centrale nucléaire de la Turquie, qui doit à terme couvrir une part importante de ses besoins en électricité.",
+  "type": "mise_en_service",
+  "family": "energy_home",
+  "feed": "tech",
+  "event_date": "2027-03-31",
+  "event_time": null,
+  "precision": "avant",
+  "importance": 3,
+  "source_url": "https://www.world-nuclear-news.org/articles/akkuyu-1-fuel-loading-could-start-next-month",
+  "source_name": "World Nuclear News",
+  "previous_date": null,
+  "advance_id": null,
+  "created_at": "2026-11-16T17:43:02.188679+00:00",
+  "updated_at": "2026-12-29T17:31:05.978956+00:00",
+  "event_utc": null,
+  "event_end": null,
+  "lieu": "Akkuyu, en Turquie",
+  "pratique": [],
+  "lien_direct": null,
+  "lien_direct_nom": null,
+  "visible_regions": null,
+  "visible_partiel": null,
+  "visible_texte": null,
+  "statut": "prevu",
+  "statut_raison": null,
+  "verifie_le": "2026-12-29T17:31:05.978954+00:00",
+  "autres_sources": null,
+  "video_url": null,
+  "video_titre": null,
+  "traductions": {
+   "en": {
+    "4 800 MWe": "4,800 MWe",
+    "À retenir": "Key takeaways",
+    "Ce qu'on verra": "What to watch",
+    "Akkuyu, en Turquie": "Akkuyu, Turkey",
+    "environ 10 % de l’électricité": "about 10% of electricity",
+    "Que teste-t-on pendant les tests à chaud ?": "What is tested during hot tests?",
+    "Qui vérifie la centrale avant le démarrage ?": "Who checks the plant before startup?",
+    "Des investisseurs turcs entreront-ils dans le projet ?": "Will Turkish investors join the project?",
+    "Puissance électrique prévue une fois la centrale achevée": "Planned electrical output once the plant is completed",
+    "Premier courant nucléaire turc espéré en janvier-février 2027": "Turkey's first nuclear power expected in January–February 2027",
+    "Part des besoins électriques turcs que la centrale devrait couvrir": "Share of Turkey's electricity needs the plant is expected to cover",
+    "Le calendrier annoncé par Rosatom a déjà glissé et peut encore changer.": "The schedule announced by Rosatom has already slipped and may change again.",
+    "Énergie : la Turquie charge le combustible de son premier réacteur nucléaire": "Energy: Turkey loads fuel into its first nuclear reactor",
+    "Les tests à chaud, puis le chargement du combustible réel dans la cuve du réacteur": "Hot tests, then loading of the real fuel into the reactor vessel",
+    "Énergie : Turquie, premier réacteur nucléaire, chargement du combustible espéré en décembre": "Energy: Turkey, first nuclear reactor, fuel loading hoped for in December",
+    "Les négociations étant confidentielles, la source ne précise pas quelles entreprises turques sont concernées.": "Because the negotiations are confidential, the source does not specify which Turkish companies are involved.",
+    "Le chargement du combustible en décembre reste un espoir de Rosatom : il dépend de la réussite des tests à chaud.": "Loading fuel in December remains a hope for Rosatom: it depends on the success of the hot tests.",
+    "C'est la première centrale nucléaire de la Turquie, qui doit à terme couvrir une part importante de ses besoins en électricité.": "It is Turkey's first nuclear power plant, which is ultimately meant to cover a significant share of its electricity needs.",
+    "Des entreprises turques ont déjà manifesté leur intérêt, et des négociations confidentielles sont en cours. Selon Rosatom, leur participation renforcerait la solidité financière et organisationnelle du projet.": "Turkish companies have already shown interest, and confidential negotiations are underway. According to Rosatom, their participation would strengthen the financial and organizational solidity of the project.",
+    "L’association mondiale des exploitants nucléaires a envoyé 17 experts pendant plus de deux semaines. Ils ont examiné les documents d’exploitation, observé le personnel et contrôlé la sûreté, la radioprotection et la formation.": "The World Association of Nuclear Operators sent 17 experts for more than two weeks. They reviewed operating documents, observed staff and checked safety, radiation protection and training.",
+    "La centrale turque d’Akkuyu, construite par Rosatom, a commencé le 28 décembre 2026 les opérations avec le combustible nucléaire. Il doit être placé dans le réacteur au premier trimestre 2027. Rosatom prévoit le premier courant fin mars ou début avril.": "Turkey's Akkuyu plant, built by Rosatom, began operations with nuclear fuel on December 28, 2026. It is due to be placed in the reactor in the first quarter of 2027. Rosatom expects the first electricity in late March or early April.",
+    "Les tests à chaud vérifient les équipements et les systèmes de sûreté dans des conditions standard. Ils sont alimentés par une source électrique externe, et non par du combustible nucléaire, ce qui permet de contrôler le fonctionnement avant le premier chargement.": "Hot tests check equipment and safety systems under standard conditions. They are powered by an external electricity source, not by nuclear fuel, which makes it possible to check operation before the first fuel loading.",
+    "La centrale d'Akkuyu, construite par Rosatom, a commencé le 28 décembre 2026 les opérations avec le combustible nucléaire. Il doit être chargé dans le réacteur au premier trimestre 2027, puis la Turquie espère recevoir son premier courant nucléaire fin mars ou début avril.": "The Akkuyu plant, built by Rosatom, began operations with nuclear fuel on December 28, 2026. It is due to be loaded into the reactor in the first quarter of 2027, and Turkey then hopes to receive its first nuclear electricity in late March or early April.",
+    "La centrale turque d’Akkuyu, construite par Rosatom, passe ses tests à chaud avant le chargement du combustible nucléaire réel, que Rosatom espère pour décembre. Si ces tests réussissent, Rosatom espère que la Turquie recevra son premier courant nucléaire en janvier-février.": "The Akkuyu nuclear plant in Turkey, built by Rosatom, is running hot tests before real nuclear fuel is loaded, which Rosatom hopes will happen in December. If these tests succeed, Rosatom hopes Turkey will receive its first nuclear power in January or February.",
+    "La centrale d'Akkuyu, construite par Rosatom, passe des tests à chaud, où les équipements sont testés sans combustible nucléaire. Si ces tests réussissent, le combustible réel sera chargé dans le réacteur, puis la Turquie espère recevoir son premier courant nucléaire en janvier-février.": "The Akkuyu plant, built by Rosatom, is going through hot tests, in which equipment is tested without nuclear fuel. If these tests succeed, the real fuel will be loaded into the reactor, and Turkey hopes to receive its first nuclear power in January–February."
+   }
+  },
+  "blocs": [
+   {
+    "cle": "chapo",
+    "texte": "La centrale turque d’Akkuyu, construite par Rosatom, a commencé le 28 décembre 2026 les opérations avec le combustible nucléaire. Il doit être placé dans le réacteur au premier trimestre 2027. Rosatom prévoit le premier courant fin mars ou début avril."
+   },
+   {
+    "cle": "en_chiffres",
+    "items": [
+     {
+      "sens": "Puissance électrique prévue une fois la centrale achevée",
+      "valeur": "4 800 MWe"
+     },
+     {
+      "sens": "Part des besoins électriques turcs que la centrale devrait couvrir",
+      "valeur": "environ 10 % de l’électricité"
+     }
+    ]
+   },
+   {
+    "cle": "autre",
+    "texte": "Les tests à chaud vérifient les équipements et les systèmes de sûreté dans des conditions standard. Ils sont alimentés par une source électrique externe, et non par du combustible nucléaire, ce qui permet de contrôler le fonctionnement avant le premier chargement.",
+    "question": "Que teste-t-on pendant les tests à chaud ?"
+   },
+   {
+    "cle": "autre",
+    "texte": "L’association mondiale des exploitants nucléaires a envoyé 17 experts pendant plus de deux semaines. Ils ont examiné les documents d’exploitation, observé le personnel et contrôlé la sûreté, la radioprotection et la formation.",
+    "question": "Qui vérifie la centrale avant le démarrage ?"
+   },
+   {
+    "cle": "autre",
+    "texte": "Des entreprises turques ont déjà manifesté leur intérêt, et des négociations confidentielles sont en cours. Selon Rosatom, leur participation renforcerait la solidité financière et organisationnelle du projet.",
+    "question": "Des investisseurs turcs entreront-ils dans le projet ?"
+   },
+   {
+    "cle": "limites",
+    "puces": [
+     "Le calendrier annoncé par Rosatom a déjà glissé et peut encore changer.",
+     "Les négociations étant confidentielles, la source ne précise pas quelles entreprises turques sont concernées."
+    ]
+   }
+  ]
  }
 ]

@@ -11706,28 +11706,28 @@
   "table": "upcoming_events",
   "remettre": "7b98c229-080d-41ca-ad3c-54126cf411e5",
   "raison": "Ariane est très visible en Europe et dans le monde (Maxime, 01/01/2027, 18h46)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2027-01-01",
   "table": "upcoming_events",
   "retirer": "07beb5fb-74f2-45ac-bedf-2c174b44fba5",
   "raison": "Un seul pays ne suffit pas (Maxime, 01/01/2027, 18h46)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2027-01-01",
   "table": "upcoming_events",
   "retirer": "f3e9bfd7-f57b-48ec-8714-fd4438f937b5",
   "raison": "Un seul pays ne suffit pas (Maxime, 01/01/2027, 18h46)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2027-01-01",
   "table": "upcoming_events",
   "retirer": "af6d8229-e05d-4ac8-a28e-125f6b7b6d16",
   "raison": "Un seul pays ne suffit pas (Maxime, 01/01/2027, 18h46)",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2027-01-01",
@@ -11736,7 +11736,7 @@
   "raison": "Un seul pays ne suffit pas (Maxime, 01/01/2027, 18h46)",
   "avant": "Réseaux sociaux : la Grèce interdit les comptes aux moins de 15 ans",
   "apres": "Réseaux sociaux : de plus en plus de pays les interdisent aux plus jeunes",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2027-01-01",
@@ -11745,7 +11745,7 @@
   "raison": "Un seul pays ne suffit pas (Maxime, 01/01/2027, 18h46)",
   "avant": "Depuis le 1er janvier 2027, les moins de 15 ans n'ont plus droit à un compte Instagram, TikTok ou Facebook en Grèce. Loi votée en octobre 2026, une première dans l'Union européenne selon le gouvernement grec.",
   "apres": "Après l'Australie, l'Indonésie, la Malaisie et la Turquie, la Grèce interdit depuis le 1er janvier 2027 les comptes Instagram, TikTok ou Facebook aux moins de 15 ans.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2027-01-01",
@@ -11754,7 +11754,7 @@
   "raison": "Un seul pays ne suffit pas (Maxime, 01/01/2027, 18h46)",
   "avant": "Amende maximale, en part des revenus mondiaux de l'entreprise",
   "apres": "Amende maximale en Grèce, en part des revenus mondiaux de l'entreprise",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2027-01-01",
@@ -11763,7 +11763,7 @@
   "raison": "Un seul pays ne suffit pas (Maxime, 01/01/2027, 18h46)",
   "avant": "2 semaines",
   "apres": "16 ans",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2027-01-01",
@@ -11772,7 +11772,7 @@
   "raison": "Un seul pays ne suffit pas (Maxime, 01/01/2027, 18h46)",
   "avant": "Délai entre deux bilans demandés aux plateformes",
   "apres": "Âge minimal en Australie, en Indonésie et en Malaisie",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2027-01-01",
@@ -11781,7 +11781,7 @@
   "raison": "Un seul pays ne suffit pas (Maxime, 01/01/2027, 18h46)",
   "avant": "Que deviennent les comptes déjà ouverts ?",
   "apres": "Que deviennent les comptes déjà ouverts en Grèce ?",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2027-01-01",
@@ -11790,7 +11790,7 @@
   "raison": "Un seul pays ne suffit pas (Maxime, 01/01/2027, 18h46)",
   "avant": "Qui est concerné, et qui risque une amende ?",
   "apres": "Quels pays pourraient suivre ?",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2027-01-01",
@@ -11799,7 +11799,7 @@
   "raison": "Un seul pays ne suffit pas (Maxime, 01/01/2027, 18h46)",
   "avant": "La loi vise les services où l'on publie, échange et fait défiler des contenus sans fin. Les messageries comme WhatsApp y échappent. Seules les entreprises risquent une sanction, pas les enfants ni leurs parents.",
   "apres": "Le Royaume-Uni prévoit une interdiction avant 16 ans à partir du 26 mai. En France, un projet de loi pas encore voté vise les moins de 15 ans, avec un accord des parents possible dès 13 ans. La présidente de la Commission européenne propose un âge minimal de 13 ans dans toute l'Union.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2027-01-01",
@@ -11808,7 +11808,7 @@
   "raison": "Un seul pays ne suffit pas (Maxime, 01/01/2027, 18h46)",
   "avant": "Le sort des vidéos courtes de YouTube et de Snapchat reste incertain.",
   "apres": "En Grèce, le sort des vidéos courtes de YouTube et de Snapchat reste incertain.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2027-01-01",
@@ -11873,7 +11873,7 @@
     }
    }
   },
-  "fait": false
+  "fait": true
  },
  {
   "date": "2027-01-01",
@@ -11882,7 +11882,7 @@
   "raison": "Un seul pays ne suffit pas (Maxime, 01/01/2027, 18h46)",
   "avant": "La Grèce a interdit les réseaux sociaux aux moins de 15 ans",
   "apres": "Après l’Australie, un premier pays de l’Union européenne interdit les réseaux sociaux aux plus jeunes",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2027-01-01",
@@ -11891,7 +11891,7 @@
   "raison": "Un seul pays ne suffit pas (Maxime, 01/01/2027, 18h46)",
   "avant": "Réseaux sociaux : la Grèce les interdit aux moins de 15 ans",
   "apres": "Réseaux sociaux : la Grèce les interdit à son tour aux plus jeunes",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2027-01-01",
@@ -11900,7 +11900,7 @@
   "raison": "Un seul pays ne suffit pas (Maxime, 01/01/2027, 18h46)",
   "avant": "Réseaux sociaux : la France veut les interdire aux moins de 15 ans sans accord parental",
   "apres": "Réseaux sociaux : après l'Australie, la France veut fixer un âge minimum",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2027-01-01",
@@ -11909,7 +11909,7 @@
   "raison": "Un seul pays ne suffit pas (Maxime, 01/01/2027, 18h46)",
   "avant": "Protéger les jeunes des réseaux sociaux, avec une entrée en vigueur visée quelques jours avant la présidentielle.",
   "apres": "L'Australie, l'Indonésie, la Malaisie, la Turquie et la Grèce ont déjà une règle de ce genre.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2027-01-01",
@@ -11918,7 +11918,7 @@
   "raison": "Un seul pays ne suffit pas (Maxime, 01/01/2027, 18h46)",
   "avant": "Le gouvernement veut interdire les réseaux sociaux",
   "apres": "Cinq pays interdisent déjà les réseaux sociaux aux plus jeunes, et le Royaume-Uni prévoit de le faire le 26 mai. Le gouvernement français veut les interdire",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2027-01-01",
@@ -11927,7 +11927,7 @@
   "raison": "Un seul pays ne suffit pas (Maxime, 01/01/2027, 18h46)",
   "avant": "Tabac : le Royaume-Uni interdit d'en vendre aux jeunes nés dès 2009",
   "apres": "Tabac : le Royaume-Uni vise la première génération sans tabac d'Europe",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2027-01-01",
@@ -11936,7 +11936,7 @@
   "raison": "Un seul pays ne suffit pas (Maxime, 01/01/2027, 18h46)",
   "avant": "Le Royaume-Uni veut créer la première génération sans tabac d'Europe.",
   "apres": "Les Maldives appliquent déjà une règle semblable depuis fin 2025.",
-  "fait": false
+  "fait": true
  },
  {
   "date": "2027-01-01",
@@ -11945,6 +11945,6 @@
   "raison": "Un seul pays ne suffit pas (Maxime, 01/01/2027, 18h46)",
   "avant": "Voitures : BYD ouvrira son usine électrique en Hongrie en 2027",
   "apres": "Voitures : le géant chinois BYD va fabriquer ses voitures en Europe",
-  "fait": false
+  "fait": true
  }
 ]
