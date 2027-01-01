@@ -125,11 +125,29 @@ def _remplacer_blocs(blocs, avant, apres):
 # 25/12 (oui de Maxime) : remettre une carte À venir retirée à tort (4 cas depuis le 19/12). Entrée :
 #   {"table": "upcoming_events", "remettre": "<id>", "raison": "…", "fait": false}
 # La carte est relue dans la sauvegarde la plus récente qui la contient (repo privé), réinsérée telle quelle, et son adresse est retirée de la liste des refus.
+FICHIER_RETIREES = os.path.join(os.path.dirname(FICHIER_TEXTES), "cartes_retirees.json")
+
+
+def garder_copie(e: dict):
+    try:
+        copies = json.load(open(FICHIER_RETIREES, encoding="utf-8"))
+    except FileNotFoundError:
+        copies = []
+    if all(x.get("id") != e["id"] for x in copies):
+        json.dump(copies + [e], open(FICHIER_RETIREES, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
 def carte_sauvegardee(id_: str) -> tuple[dict | None, str]:
     """(carte, date de la sauvegarde), ou (None, raison)."""
     import gzip
     import subprocess
     import tempfile
+    try:                                  # 01/01/2027 : copie gardée au retrait (une 2e sauvegarde le même jour remplace la 1re)
+        for e in json.load(open(FICHIER_RETIREES, encoding="utf-8")):
+            if e.get("id") == id_:
+                return e, "copie du repo"
+    except FileNotFoundError:
+        pass
     jeton = os.environ.get("SUIVI_TOKEN", "").strip()
     if not jeton:
         return None, "secret SUIVI_TOKEN absent"
@@ -189,6 +207,7 @@ def retirer_cartes(entrees: list) -> int:
         if not e:
             print(f"✖ carte {c['retirer'][:8]} non retirée, pas de retour possible : {info}")
             continue
+        garder_copie(e)
         r = requests.post(URL.rsplit("/", 1)[0] + "/upcoming_refus", timeout=30,     # sinon le passage suivant la recréerait
                           headers=dict(ENTETES, Prefer="resolution=merge-duplicates,return=minimal"),
                           json={"source_url": e["source_url"], "raison": c.get("raison", "")[:300]})
@@ -313,7 +332,7 @@ CHAMPS_REPARABLES = {"upcoming_events": ("event_date", "event_end", "event_utc",
                                          # remise « Lancé » à chaque passage) : il faut pouvoir changer son adresse source.
                                          "source_url", "source_name",
                                          "pratique", "autres_sources", "lieu"),
-                     "advances": ("type_etude",)}
+                     "advances": ("type_etude", "autres_sources", "traductions")}   # 01/01/2027 : fiche réorientée (sources et anglais relus)
 
 
 # 02/12 (Maxime) : doublons à fusionner. qualite/fusions.json, entrées :

@@ -62,6 +62,9 @@ fiches et cartes finales (image, vidéo, traduction comprises), `resultats/rappo
 Règle complète : partie 2 bis de `TRI_C`. Elle s'ajoute au filtre « vraie avancée », elle ne le remplace pas ; les étoiles ne changent pas.
 - **Une porte évidente** : « concerne », « émerveille », « change le monde » ou « en parle ». Écrire l'**accroche** (ce qu'on dirait à un ami, 15 mots au plus,
   sans mot technique) AVANT la fiche. Pas d'accroche vraie et simple : sujet spécialisé. Ne pas forcer une porte : « pourrait un jour aider les malades » n'en est pas une.
+- **Un seul pays ne suffit pas** (Maxime, 01/01/2027, 18h46, à propos de la fiche « la Grèce interdit les comptes aux moins de 15 ans ») : une loi, un service ou un chantier qui ne
+  touche qu'un pays, France comprise, est écarté, ou raconté avec un angle mondial PROUVÉ (chercher quels autres pays font pareil, 2 sources). Les découvertes, exploits et
+  grandes premières restent acceptés d'où qu'ils viennent, comme les règles de toute l'Union européenne et les fusées très connues (Ariane).
 - **Dosage d'une journée** : 4 fiches au plus en tout (2 par passage en général) : une grande actualité quand il y en a une, deux sujets utiles ou étonnants,
   **un spécialisé au plus**. `equilibre.txt` dit combien sont déjà parues aujourd'hui. Une avancée ★★★ ou de public 3 passe même si les 4 sont atteintes.
   Un passage sans bon sujet publie une seule fiche, ou aucune (le dire dans le journal) : jamais de remplissage.
@@ -78,15 +81,16 @@ Constat du 01/01 : 23 fusées et satellites sur 56 cartes, 2 de santé, aucun an
 - **Une carte doit donner envie à un non-passionné de noter la date** : elle passe par une des 4 portes et a une accroche vraie et simple (point 1 de `CONSIGNE`
   dans `agent/a_venir.py`). `public` 1 = passionnés seulement : pas de carte. Étoiles : 1 ou 2 en général, 3 si les journaux télévisés en parleront.
 - **Passent toujours** : `public` 3 ou ★★★★ et plus. `public` 3 est rare (quelques-uns par mois) ; ne jamais le mettre pour faire entrer une carte.
-- **Fusées** : 10 au plus dans l'onglet (`FUSEES_MAX`). Astronautes, Lune, Mars, grand télescope, défense contre les astéroïdes, station privée, Starship.
+- **Fusées** : 10 au plus dans l'onglet (`FUSEES_MAX`). Astronautes, Lune, Mars, grand télescope, défense contre les astéroïdes, station privée, Starship, **et les vols d'Ariane** (Maxime, 01/01, 18h46 : très visibles en Europe et dans le monde).
   Plus de premiers vols de petits lanceurs ni de satellites ordinaires.
+- **Un seul pays ne suffit pas** : même règle que pour les actualités. Une seule carte quand plusieurs pays font la même chose.
 - **À chercher plutôt** : décision sur un médicament ou un vaccin contre une maladie connue, règle qui change la vie (téléphones, IA, voitures), événement du ciel visible à
   l'œil nu ou aux jumelles, animaux et nature (comptages, retour d'une espèce), grande première en énergie ou en transport, grand sommet, jeu vidéo très attendu.
 - **Chaque dimanche soir**, 3 recherches WebSearch de grands événements des 3 à 12 prochains mois (une santé ou vie pratique, une ciel ou nature, une technologie). Un événement
   absent de `a_venir.txt`, avec une date trouvée sur 2 sites, se lit avec `mode=lire` puis se met dans `cartes`. 2 par dimanche au plus. Rien de sûr : rien.
 - **Jamais de date sur un seul site, jamais de rumeur ni de fuite.** Vérifier aussi l'affirmation du titre : le 01/01, beaucoup de sites disaient que la règle européenne
   du 18/02/2027 imposait des batteries amovibles sur les téléphones, alors qu'ils suivent un autre texte.
-- `agent/calendrier_a_venir.json` : 15 grands événements choisis à la main le 01/01, ajoutés du 2 au 5 janvier (`_des`). Ne pas en refaire une carte (le contrôle des
+- `agent/calendrier_a_venir.json` : 14 grands événements choisis à la main le 01/01, ajoutés du 2 au 5 janvier (`_des`). Ne pas en refaire une carte (le contrôle des
   doublons garde toujours celle du calendrier).
 
 ## Déroulé d'un passage (la session principale est en Opus)

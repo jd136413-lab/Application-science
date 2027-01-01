@@ -43,7 +43,7 @@ DESSINS = ("fusee tour capsule satellite planete lune eclipse soleil meteores co
 VERDICTS = ["a_eu_lieu", "en_partie", "echec", "annule", "pas_encore", "change_de_date", "inconnu"]
 
 _FORMAT = """LA PAGE
-- "titre" : ce qui s'est passé, au passé, 12 mots au plus, compris par quelqu'un qui n'avait rien suivi. Pas de « Thème : … », pas de point final.
+- "titre" : ce qui s'est passé, au passé, 12 mots au plus, compris par quelqu'un qui n'avait rien suivi. Pas de « Thème : … », pas de point final. Pour une loi ou une décision d'un seul pays, dis ce qu'elle change au-delà de ce pays si les sources le prouvent (« après l'Australie, un premier pays de l'Union européenne… »).
 - "resume" : 1 ou 2 phrases courtes (30 mots au plus) qui AJOUTENT au titre sans le répéter : la conséquence, la limite ou le détail qui compte.
 - "etiquette" : l'issue en 1 à 3 mots, 22 lettres au plus, juste pour CET événement (« Réussi », « Échec », « Accord partiel », « Disponible », « Jugement rendu », « Pas encore », « Annulé », « Bilan provisoire »…). "ton" : bon, moyen, mauvais ou neutre. Une victoire sportive, une élection, un procès, une date passée : neutre. Un drame n'est jamais « bon ».
 - "date", "fin" (vide si un seul jour), "precision" ("jour" ou "mois") : les VRAIES dates, à l'heure du lieu. "lieu" : court, vide si l'événement n'a pas de lieu.

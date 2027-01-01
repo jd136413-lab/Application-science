@@ -1,0 +1,1045 @@
+[
+ {
+  "id": "c8ef89ef-0caa-43a3-a96d-29974fffb368",
+  "title": "Espace : le Japon lance un satellite d'observation",
+  "prevu": "La fusée japonaise H3 doit placer en orbite un satellite optique pour la défense et l'observation civile de la Terre.",
+  "pourquoi": "Nouvelle étape du programme spatial japonais après les échecs récents de la H3.",
+  "type": "lancement",
+  "family": "aerospace",
+  "feed": "tech",
+  "event_date": "2027-01-11",
+  "event_time": "00:00",
+  "precision": "jour",
+  "importance": 3,
+  "source_url": "https://ll.thespacedevs.com/2.2.0/launch/21561fba-dc41-41b3-9d18-e13339fc3396/",
+  "source_name": "Mitsubishi Heavy Industries",
+  "previous_date": null,
+  "advance_id": null,
+  "created_at": "2026-11-25T17:36:26.017574+00:00",
+  "updated_at": "2027-01-01T07:31:25.056017+00:00",
+  "event_utc": "2027-01-10T23:00:00+00:00",
+  "event_end": null,
+  "lieu": "Tanegashima, au Japon",
+  "pratique": [],
+  "lien_direct": null,
+  "lien_direct_nom": null,
+  "visible_regions": null,
+  "visible_partiel": null,
+  "visible_texte": null,
+  "statut": "prevu",
+  "statut_raison": null,
+  "verifie_le": "2027-01-01T07:31:25.056002+00:00",
+  "autres_sources": null,
+  "video_url": null,
+  "video_titre": null,
+  "traductions": {
+   "en": {
+    "Mission": "Mission",
+    "À regarder": "Watch",
+    "Tanegashima, au Japon": "Tanegashima, Japan",
+    "Que doit observer ce satellite ?": "What will this satellite observe?",
+    "Que se passe-t-il pendant le vol ?": "What happens during the flight?",
+    "Qui conçoit et exploite la fusée ?": "Who designs and operates the rocket?",
+    "Espace : le Japon lance un satellite d'observation": "Space: Japan launches an Earth-observation satellite",
+    "La séparation du satellite après la montée en orbite.": "The satellite separates after climbing into orbit.",
+    "Observation de la Terre pour la défense et les catastrophes naturelles.": "Earth observation for defense and natural disasters.",
+    "Nouvelle étape du programme spatial japonais après les échecs récents de la H3.": "A new step in Japan's space program after the recent H3 failures.",
+    "La fenêtre de tir dure deux heures, du 10 janvier 2027 à 23 h UTC au 11 janvier 2027 à 1 h UTC.": "The launch window lasts two hours, from 11:00 p.m. UTC on January 10, 2027, to 1:00 a.m. UTC on January 11, 2027.",
+    "La fusée japonaise H3 doit placer en orbite un satellite optique pour la défense et l'observation civile de la Terre.": "The Japanese H3 rocket is set to place an optical satellite into orbit for defense and civil Earth observation.",
+    "Mitsubishi Heavy Industries et la JAXA sont responsables de la conception, de la fabrication et de l'exploitation de la H3.": "Mitsubishi Heavy Industries and JAXA are responsible for designing, manufacturing and operating the H3.",
+    "Il s'agit d'un satellite optique de reconnaissance, exploité par le Centre d'information satellitaire du cabinet japonais. Il sert aussi à surveiller les catastrophes naturelles.": "It is an optical reconnaissance satellite operated by the Japanese Cabinet Satellite Intelligence Center. It is also used to monitor natural disasters.",
+    "La fusée doit placer le satellite en orbite basse, puis le satellite doit se séparer de la fusée. La séparation du satellite après la montée en orbite est le moment à regarder.": "The rocket will place the satellite into low orbit, then the satellite will separate from the rocket. The satellite's separation after reaching orbit is the moment to watch.",
+    "La fusée japonaise H3 doit placer en orbite un satellite optique pour la défense et l'observation civile de la Terre. C'est une nouvelle étape du programme spatial japonais, après les échecs récents de la H3.": "H3 rocket: Japanese launch sends optical satellite for defense and civil Earth observation"
+   }
+  },
+  "blocs": [
+   {
+    "cle": "chapo",
+    "texte": "La fusée japonaise H3 doit placer en orbite un satellite optique pour la défense et l'observation civile de la Terre. C'est une nouvelle étape du programme spatial japonais, après les échecs récents de la H3."
+   },
+   {
+    "cle": "autre",
+    "texte": "Il s'agit d'un satellite optique de reconnaissance, exploité par le Centre d'information satellitaire du cabinet japonais. Il sert aussi à surveiller les catastrophes naturelles.",
+    "question": "Que doit observer ce satellite ?"
+   },
+   {
+    "cle": "autre",
+    "texte": "Mitsubishi Heavy Industries et la JAXA sont responsables de la conception, de la fabrication et de l'exploitation de la H3.",
+    "question": "Qui conçoit et exploite la fusée ?"
+   },
+   {
+    "cle": "autre",
+    "texte": "La fusée doit placer le satellite en orbite basse, puis le satellite doit se séparer de la fusée. La séparation du satellite après la montée en orbite est le moment à regarder.",
+    "question": "Que se passe-t-il pendant le vol ?"
+   },
+   {
+    "cle": "limites",
+    "puces": [
+     "La fenêtre de tir dure deux heures, du 10 janvier 2027 à 23 h UTC au 11 janvier 2027 à 1 h UTC."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "478777e9-ee86-4d47-91db-04f5c656f11e",
+  "title": "Espace : une jeune entreprise japonaise teste son petit lanceur",
+  "prevu": "Le lanceur KAIROS de Space One doit tenter de placer en orbite un satellite de démonstration pour surveiller les objets spatiaux.",
+  "pourquoi": "Premier vol réussi d'une petite fusée japonaise privée ouvrirait la voie à un nouvel acteur spatial.",
+  "type": "lancement",
+  "family": "aerospace",
+  "feed": "tech",
+  "event_date": "2027-01-22",
+  "event_time": "07:00",
+  "precision": "jour",
+  "importance": 3,
+  "source_url": "https://ll.thespacedevs.com/2.2.0/launch/7149bbf6-bf27-4115-bb19-8c7c7b93fad9/",
+  "source_name": "Space One",
+  "previous_date": null,
+  "advance_id": null,
+  "created_at": "2026-11-25T17:36:26.4255+00:00",
+  "updated_at": "2027-01-01T07:31:25.056152+00:00",
+  "event_utc": "2027-01-22T06:00:00+00:00",
+  "event_end": null,
+  "lieu": "Spaceport Kii, au Japon",
+  "pratique": [],
+  "lien_direct": null,
+  "lien_direct_nom": null,
+  "visible_regions": null,
+  "visible_partiel": null,
+  "visible_texte": null,
+  "statut": "prevu",
+  "statut_raison": null,
+  "verifie_le": "2027-01-01T07:31:25.056143+00:00",
+  "autres_sources": null,
+  "video_url": null,
+  "video_titre": null,
+  "traductions": {
+   "en": {
+    "3 vols": "3 flights",
+    "Mission": "Mission",
+    "20 minutes": "20 minutes",
+    "À regarder": "To watch",
+    "Spaceport Kii, au Japon": "Spaceport Kii, Japan",
+    "Que transporte la fusée KAIROS ?": "What does the KAIROS rocket carry?",
+    "Pourquoi ce lancement est-il important ?": "Why is this launch important?",
+    "Nombre de vols de fusée déjà réalisés par Space One": "Number of rocket flights already flown by Space One",
+    "Durée de la fenêtre de lancement, de 06h00 à 06h20 UTC": "Launch window duration, from 06:00 to 06:20 UTC",
+    "Le décollage de la petite fusée depuis la côte japonaise.": "Liftoff of the small rocket from the Japanese coast.",
+    "Espace : une jeune entreprise japonaise teste son petit lanceur": "Space: a young Japanese company tests its small rocket",
+    "Surveillance des débris et objets en orbite pour le ministère de la Défense.": "Monitoring debris and objects in orbit for the Ministry of Defense.",
+    "Premier vol réussi d'une petite fusée japonaise privée ouvrirait la voie à un nouvel acteur spatial.": "A successful maiden flight of a small private Japanese rocket could open the way for a new player in space.",
+    "Le lanceur KAIROS de Space One doit tenter de placer en orbite un satellite de démonstration pour surveiller les objets spatiaux.": "Space One's KAIROS rocket is set to attempt placing a demonstration satellite into orbit to monitor space objects.",
+    "Space One est une jeune entreprise privée, fondée en 2018. Un premier vol réussi montrerait que le Japon peut ouvrir la voie à un nouvel acteur spatial.": "Space One is a young private company, founded in 2018. A successful first flight would show that Japan can open the way for a new space player.",
+    "Elle doit placer en orbite un satellite de démonstration pour le ministère de la Défense japonais. Son rôle est d'observer les objets spatiaux, en orbite basse comme haute, pour mieux suivre ce qui circule autour de la Terre.": "It is due to place a demonstration satellite into orbit for the Japanese Ministry of Defense. Its role is to observe space objects, in both low and high orbit, to better track what is circulating around Earth.",
+    "La jeune entreprise japonaise Space One doit tenter, le 22 janvier 2027, de lancer sa petite fusée KAIROS depuis Spaceport Kii. Elle emporte un satellite de démonstration destiné à surveiller les objets qui tournent autour de la Terre. Un succès ouvrirait la voie à un nouvel acteur spatial au Japon.": "The young Japanese company Space One is set to attempt, on January 22, 2027, the launch of its small KAIROS rocket from Spaceport Kii. It is carrying a demonstration satellite designed to monitor objects orbiting Earth. A success would pave the way for a new space player in Japan."
+   }
+  },
+  "blocs": [
+   {
+    "cle": "chapo",
+    "texte": "La jeune entreprise japonaise Space One doit tenter, le 22 janvier 2027, de lancer sa petite fusée KAIROS depuis Spaceport Kii. Elle emporte un satellite de démonstration destiné à surveiller les objets qui tournent autour de la Terre. Un succès ouvrirait la voie à un nouvel acteur spatial au Japon."
+   },
+   {
+    "cle": "en_chiffres",
+    "items": [
+     {
+      "sens": "Nombre de vols de fusée déjà réalisés par Space One",
+      "valeur": "3 vols"
+     },
+     {
+      "sens": "Durée de la fenêtre de lancement, de 06h00 à 06h20 UTC",
+      "valeur": "20 minutes"
+     }
+    ]
+   },
+   {
+    "cle": "autre",
+    "texte": "Elle doit placer en orbite un satellite de démonstration pour le ministère de la Défense japonais. Son rôle est d'observer les objets spatiaux, en orbite basse comme haute, pour mieux suivre ce qui circule autour de la Terre.",
+    "question": "Que transporte la fusée KAIROS ?"
+   },
+   {
+    "cle": "autre",
+    "texte": "Space One est une jeune entreprise privée, fondée en 2018. Un premier vol réussi montrerait que le Japon peut ouvrir la voie à un nouvel acteur spatial.",
+    "question": "Pourquoi ce lancement est-il important ?"
+   }
+  ]
+ },
+ {
+  "id": "f902a6bf-26b5-4695-8472-2c71539243d1",
+  "title": "Fusées : le Japon teste sa nouvelle fusée Epsilon S",
+  "prevu": "L'agence spatiale japonaise JAXA fait voler pour la première fois la fusée Epsilon S, avec un instrument de mesure de distances laser en orbite.",
+  "pourquoi": "Premier vol d'une nouvelle fusée nationale japonaise, moment marquant pour le secteur spatial.",
+  "type": "lancement",
+  "family": "aerospace",
+  "feed": "tech",
+  "event_date": "2027-02-01",
+  "event_time": "04:30",
+  "precision": "jour",
+  "importance": 3,
+  "source_url": "https://ll.thespacedevs.com/2.2.0/launch/cb0c27fd-496c-4f74-aa04-9c0e5af33e3c/",
+  "source_name": "Japan Aerospace Exploration Agency",
+  "previous_date": null,
+  "advance_id": null,
+  "created_at": "2026-12-20T07:32:02.534092+00:00",
+  "updated_at": "2027-01-01T07:31:25.056256+00:00",
+  "event_utc": "2027-02-01T03:30:00+00:00",
+  "event_end": null,
+  "lieu": "Centre spatial d'Uchinoura, au Japon",
+  "pratique": [],
+  "lien_direct": null,
+  "lien_direct_nom": null,
+  "visible_regions": null,
+  "visible_partiel": null,
+  "visible_texte": null,
+  "statut": "prevu",
+  "statut_raison": null,
+  "verifie_le": "2027-01-01T07:31:25.05625+00:00",
+  "autres_sources": null,
+  "video_url": null,
+  "video_titre": null,
+  "traductions": {
+   "en": {
+    "Centre spatial d'Uchinoura, au Japon": "Uchinoura Space Center, Japan",
+    "Pourquoi ce vol compte-t-il pour le Japon ?": "Why does this flight matter for Japan?",
+    "Que transporte cette fusée lors de ce vol ?": "What is this rocket carrying on this flight?",
+    "Fusées : le Japon teste sa nouvelle fusée Epsilon S": "Rockets: Japan tests its new Epsilon S rocket",
+    "Premier vol d'une nouvelle fusée nationale japonaise, moment marquant pour le secteur spatial.": "First flight of a new Japanese national rocket, a milestone for the space sector.",
+    "La JAXA, l'agence spatiale japonaise, doit faire voler pour la première fois la fusée Epsilon S depuis le centre spatial d'Uchinoura, au Japon.": "JAXA, the Japanese space agency, is set to fly the Epsilon S rocket for the first time from the Uchinoura Space Center in Japan.",
+    "L'agence spatiale japonaise JAXA fait voler pour la première fois la fusée Epsilon S, avec un instrument de mesure de distances laser en orbite.": "Japan's space agency, JAXA, is flying the Epsilon S rocket for the first time, with a laser ranging instrument in orbit.",
+    "Pour ce retour, le deuxième étage a été remplacé par un moteur déjà éprouvé, moins puissant que prévu : la fusée n'atteindra pas tout de suite ses performances visées.": "For this return to flight, the second stage has been replaced with a proven engine that is less powerful than planned, so the rocket will not reach its target performance right away.",
+    "Ce vol de démonstration emporte une charge d'essai d'environ 400 kg, équipée de 20 réflecteurs laser, à placer vers 500 km d'altitude. Depuis le sol, on lui envoie des tirs laser dont l'écho permet de mesurer précisément son orbite, et donc les performances de la fusée.": "This demonstration flight carries a test payload of about 400 kg, fitted with 20 laser reflectors, to be placed at around 500 km altitude. From the ground, laser pulses are fired at it, and their echoes make it possible to measure its orbit precisely, and therefore the rocket's performance.",
+    "Epsilon S est une fusée à propergol solide (combustible solide), conçue pour lancer des satellites scientifiques. C'est une version améliorée de la fusée Epsilon, qui n'a plus volé depuis l'échec d'Epsilon-6 en octobre 2022 ; la mise au point a aussi connu deux explosions de son deuxième étage lors d'essais au sol, en 2023 et 2024. Son premier étage s'appuie sur le SRB-3, propulseur d'appoint de la H3.": "Epsilon S is a solid-propellant rocket designed to launch scientific satellites. It is an upgraded version of the Epsilon rocket, which has not flown since the failure of Epsilon-6 in October 2022. Development also suffered two explosions of its second stage during ground tests, in 2023 and 2024. Its first stage is based on the SRB-3, the booster used on the H3."
+   }
+  },
+  "blocs": [
+   {
+    "cle": "chapo",
+    "texte": "La JAXA, l'agence spatiale japonaise, doit faire voler pour la première fois la fusée Epsilon S depuis le centre spatial d'Uchinoura, au Japon."
+   },
+   {
+    "cle": "autre",
+    "texte": "Ce vol de démonstration emporte une charge d'essai d'environ 400 kg, équipée de 20 réflecteurs laser, à placer vers 500 km d'altitude. Depuis le sol, on lui envoie des tirs laser dont l'écho permet de mesurer précisément son orbite, et donc les performances de la fusée.",
+    "question": "Que transporte cette fusée lors de ce vol ?"
+   },
+   {
+    "cle": "autre",
+    "texte": "Epsilon S est une fusée à propergol solide (combustible solide), conçue pour lancer des satellites scientifiques. C'est une version améliorée de la fusée Epsilon, qui n'a plus volé depuis l'échec d'Epsilon-6 en octobre 2022 ; la mise au point a aussi connu deux explosions de son deuxième étage lors d'essais au sol, en 2023 et 2024. Son premier étage s'appuie sur le SRB-3, propulseur d'appoint de la H3.",
+    "question": "Pourquoi ce vol compte-t-il pour le Japon ?"
+   },
+   {
+    "cle": "limites",
+    "puces": [
+     "Pour ce retour, le deuxième étage a été remplacé par un moteur déjà éprouvé, moins puissant que prévu : la fusée n'atteindra pas tout de suite ses performances visées."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "840f7ebe-a9ad-4ee0-8311-f73a8cea9da3",
+  "title": "Australie : une fusée privée tente son deuxième vol orbital",
+  "prevu": "L'entreprise australienne Gilmour Space teste à nouveau sa fusée Eris, qui doit atteindre l'orbite.",
+  "pourquoi": "Deuxième essai d'un lanceur australien, premier vol orbital possible pour le pays.",
+  "type": "lancement",
+  "family": "aerospace",
+  "feed": "tech",
+  "event_date": "2027-03-31",
+  "event_time": null,
+  "precision": "avant",
+  "importance": 3,
+  "source_url": "https://ll.thespacedevs.com/2.2.0/launch/304b8810-9c89-47ee-a21a-05559fcf14af/",
+  "source_name": "Gilmour Space Technologies",
+  "previous_date": null,
+  "advance_id": null,
+  "created_at": "2026-12-04T17:38:17.494307+00:00",
+  "updated_at": "2027-01-01T07:31:25.056334+00:00",
+  "event_utc": null,
+  "event_end": null,
+  "lieu": "Bowen Orbital Spaceport, en Australie",
+  "pratique": [
+   {
+    "k": "direct",
+    "t": "Où suivre",
+    "v": "Suivre le lancement sur la page officielle de Gilmour Space."
+   }
+  ],
+  "lien_direct": null,
+  "lien_direct_nom": null,
+  "visible_regions": null,
+  "visible_partiel": null,
+  "visible_texte": null,
+  "statut": "prevu",
+  "statut_raison": null,
+  "verifie_le": "2027-01-01T07:31:25.05633+00:00",
+  "autres_sources": null,
+  "video_url": null,
+  "video_titre": null,
+  "traductions": {
+   "en": {
+    "Où suivre": "Where to watch",
+    "Bowen Orbital Spaceport, en Australie": "Bowen Orbital Spaceport, Australia",
+    "Suivre le lancement sur la page officielle de Gilmour Space.": "Follow the launch on Gilmour Space's official page.",
+    "Australie : une fusée privée tente son deuxième vol orbital": "Australia: private rocket attempts second orbital flight",
+    "Deuxième essai d'un lanceur australien, premier vol orbital possible pour le pays.": "Second test flight for an Australian launch vehicle, possible first orbital flight for the country.",
+    "L'entreprise australienne Gilmour Space teste à nouveau sa fusée Eris, qui doit atteindre l'orbite.": "Australian company Gilmour Space is testing its Eris rocket again, which is meant to reach orbit."
+   }
+  },
+  "blocs": []
+ },
+ {
+  "id": "6ad675db-9f80-4fa3-870b-e3f441aee62c",
+  "title": "Fusées : Astra lance la Rocket 4, un nouveau petit lanceur",
+  "prevu": "L'entreprise américaine Astra fait voler pour la première fois sa fusée de deuxième génération, conçue pour les petits satellites.",
+  "pourquoi": "C'est le premier vol d'une nouvelle fusée américaine légère.",
+  "type": "lancement",
+  "family": "aerospace",
+  "feed": "tech",
+  "event_date": "2027-03-31",
+  "event_time": null,
+  "precision": "avant",
+  "importance": 3,
+  "source_url": "https://ll.thespacedevs.com/2.2.0/launch/3ac1bd74-bf9a-4afe-ae00-3e1d180142dd/",
+  "source_name": "Astra Space",
+  "previous_date": null,
+  "advance_id": null,
+  "created_at": "2026-12-02T17:37:02.387885+00:00",
+  "updated_at": "2027-01-01T07:31:25.056405+00:00",
+  "event_utc": null,
+  "event_end": null,
+  "lieu": "Wallops Flight Facility, en Virginie (États-Unis)",
+  "pratique": [],
+  "lien_direct": null,
+  "lien_direct_nom": null,
+  "visible_regions": null,
+  "visible_partiel": null,
+  "visible_texte": null,
+  "statut": "prevu",
+  "statut_raison": null,
+  "verifie_le": "2027-01-01T07:31:25.056401+00:00",
+  "autres_sources": null,
+  "video_url": null,
+  "video_titre": null,
+  "traductions": {
+   "en": {
+    "Wallops Flight Facility, en Virginie (États-Unis)": "Wallops Flight Facility, Virginia (United States)",
+    "Fusées : Astra lance la Rocket 4, un nouveau petit lanceur": "Rockets: Astra launches Rocket 4, a new small launch vehicle",
+    "C'est le premier vol d'une nouvelle fusée américaine légère.": "It is the maiden flight of a new lightweight American rocket.",
+    "L'entreprise américaine Astra fait voler pour la première fois sa fusée de deuxième génération, conçue pour les petits satellites.": "The American company Astra is flying its second-generation rocket for the first time, designed for small satellites."
+   }
+  },
+  "blocs": []
+ },
+ {
+  "id": "9833e87e-d019-4bf8-9648-39bdadc21a6b",
+  "title": "Fusées : la fusée Nova de Stoke Space fait son premier vol",
+  "prevu": "La jeune entreprise américaine Stoke Space lance pour la première fois sa fusée Nova. À bord, l'appareil Autonomy-1 d'AstroForge doit tester la récupération de métaux sur les astéroïdes.",
+  "pourquoi": "C'est le premier vol d'une nouvelle fusée, et il embarque une démonstration de l'exploitation minière spatiale.",
+  "type": "lancement",
+  "family": "aerospace",
+  "feed": "tech",
+  "event_date": "2027-03-31",
+  "event_time": null,
+  "precision": "avant",
+  "importance": 3,
+  "source_url": "https://ll.thespacedevs.com/2.2.0/launch/260a062e-ddff-410f-a17a-cc3241a5df47/",
+  "source_name": "Stoke Space",
+  "previous_date": null,
+  "advance_id": null,
+  "created_at": "2026-12-01T07:38:12.302984+00:00",
+  "updated_at": "2027-01-01T07:31:25.056632+00:00",
+  "event_utc": null,
+  "event_end": null,
+  "lieu": "Cape Canaveral, en Floride (États-Unis)",
+  "pratique": [
+   {
+    "k": "direct",
+    "t": "Où suivre",
+    "v": "Stoke Space diffuse le lancement sur ses canaux officiels."
+   }
+  ],
+  "lien_direct": null,
+  "lien_direct_nom": null,
+  "visible_regions": null,
+  "visible_partiel": null,
+  "visible_texte": null,
+  "statut": "prevu",
+  "statut_raison": null,
+  "verifie_le": "2027-01-01T07:31:25.056628+00:00",
+  "autres_sources": null,
+  "video_url": null,
+  "video_titre": null,
+  "traductions": {
+   "en": {
+    "Où suivre": "Where to watch",
+    "Que doit faire Autonomy-1 en orbite ?": "What is Autonomy-1 supposed to do in orbit?",
+    "Cape Canaveral, en Floride (États-Unis)": "Cape Canaveral, Florida (United States)",
+    "Qu'est-ce qui est nouveau dans la fusée Nova ?": "What is new about the Nova rocket?",
+    "Stoke Space diffuse le lancement sur ses canaux officiels.": "Stoke Space is broadcasting the launch on its official channels.",
+    "Fusées : la fusée Nova de Stoke Space fait son premier vol": "Rockets: Stoke Space's Nova rocket makes its first flight",
+    "La date du 31 mars 2027 reste provisoire : les sources la présentent comme une estimation qui peut changer.": "The March 31, 2027 date is still provisional: sources present it as an estimate that could change.",
+    "C'est le premier vol d'une nouvelle fusée, et il embarque une démonstration de l'exploitation minière spatiale.": "This is the maiden flight of a new rocket, and it carries a demonstration of space mining.",
+    "Nova doit être entièrement réutilisable, avec deux étages. Le premier étage doit pouvoir atterrir, et le second revenir de l'orbite sans tuiles thermiques de protection.": "Nova is designed to be fully reusable, with two stages. The first stage is expected to be able to land, and the second stage is expected to return from orbit without protective heat tiles.",
+    "La jeune entreprise américaine Stoke Space lance pour la première fois sa fusée Nova. À bord, l'appareil Autonomy-1 d'AstroForge doit tester la récupération de métaux sur les astéroïdes.": "The American startup Stoke Space is launching its Nova rocket for the first time. On board is AstroForge's Autonomy-1 spacecraft, which will test recovering metals from asteroids.",
+    "Le satellite doit fonctionner sans être piloté depuis le sol et renvoyer ses données seul. Il transporte aussi COMPASS, une charge scientifique de la NASA (centre Goddard) dédiée à l'étude du Soleil.": "The satellite is meant to operate without being controlled from the ground and send back its data on its own. It also carries COMPASS, a NASA scientific payload (Goddard Space Flight Center) dedicated to studying the Sun.",
+    "Stoke Space doit lancer pour la première fois sa fusée Nova depuis Cape Canaveral, en Floride. Elle doit emporter Autonomy-1 d'AstroForge, qui doit tester une IA de bord et des techniques de récupération de métaux sur les astéroïdes.": "Stoke Space is set to launch its Nova rocket for the first time from Cape Canaveral, Florida. It will carry AstroForge's Autonomy-1, which will test onboard AI and techniques for recovering metals from asteroids."
+   }
+  },
+  "blocs": [
+   {
+    "cle": "chapo",
+    "texte": "Stoke Space doit lancer pour la première fois sa fusée Nova depuis Cape Canaveral, en Floride. Elle doit emporter Autonomy-1 d'AstroForge, qui doit tester une IA de bord et des techniques de récupération de métaux sur les astéroïdes."
+   },
+   {
+    "cle": "autre",
+    "texte": "Le satellite doit fonctionner sans être piloté depuis le sol et renvoyer ses données seul. Il transporte aussi COMPASS, une charge scientifique de la NASA (centre Goddard) dédiée à l'étude du Soleil.",
+    "question": "Que doit faire Autonomy-1 en orbite ?"
+   },
+   {
+    "cle": "autre",
+    "texte": "Nova doit être entièrement réutilisable, avec deux étages. Le premier étage doit pouvoir atterrir, et le second revenir de l'orbite sans tuiles thermiques de protection.",
+    "question": "Qu'est-ce qui est nouveau dans la fusée Nova ?"
+   },
+   {
+    "cle": "limites",
+    "puces": [
+     "La date du 31 mars 2027 reste provisoire : les sources la présentent comme une estimation qui peut changer."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "7b98c229-080d-41ca-ad3c-54126cf411e5",
+  "title": "Fusées : Ariane 62 lance deux satellites du GPS européen",
+  "prevu": "La fusée européenne Ariane 62 met en orbite deux satellites du système de navigation européen Galileo, l'équivalent européen du GPS.",
+  "pourquoi": "C'est un lancement de la fusée européenne Ariane 6, pour renforcer le système de navigation de l'Europe.",
+  "type": "lancement",
+  "family": "aerospace",
+  "feed": "tech",
+  "event_date": "2027-03-31",
+  "event_time": null,
+  "precision": "avant",
+  "importance": 3,
+  "source_url": "https://ll.thespacedevs.com/2.2.0/launch/c73425e7-d668-4b80-b123-39cff09b31d7/",
+  "source_name": "Arianespace",
+  "previous_date": null,
+  "advance_id": null,
+  "created_at": "2026-12-01T07:38:12.50544+00:00",
+  "updated_at": "2027-01-01T07:31:25.056562+00:00",
+  "event_utc": null,
+  "event_end": null,
+  "lieu": "Centre spatial guyanais, en Guyane française",
+  "pratique": [],
+  "lien_direct": null,
+  "lien_direct_nom": null,
+  "visible_regions": null,
+  "visible_partiel": null,
+  "visible_texte": null,
+  "statut": "prevu",
+  "statut_raison": null,
+  "verifie_le": "2027-01-01T07:31:25.056557+00:00",
+  "autres_sources": null,
+  "video_url": null,
+  "video_titre": null,
+  "traductions": {
+   "en": {
+    "2 satellites": "2 satellites",
+    "2 propulseurs à poudre": "2 solid boosters",
+    "Nombre de satellites emportés": "Number of satellites on board",
+    "Pourquoi cette version de la fusée ?": "Why this version of the rocket?",
+    "Que va-t-il se passer au décollage ?": "What will happen at liftoff?",
+    "Centre spatial guyanais, en Guyane française": "Guiana Space Centre, in French Guiana",
+    "Fusées : Ariane 62 lance deux satellites du GPS européen": "Rockets: Ariane 62 launches two satellites for Europe's GPS",
+    "Les sources ne précisent pas l'heure exacte du décollage.": "The sources do not specify the exact liftoff time.",
+    "Cette version est destinée aux missions gouvernementales et scientifiques.": "This version is intended for government and scientific missions.",
+    "Propulseurs d'appoint à poudre (boosters) de la version à deux propulseurs": "Solid-fuel strap-on boosters of the two-booster version",
+    "La date de lancement reste provisoire, car elle repose sur une estimation qui peut encore changer.": "The launch date remains provisional, as it is based on an estimate that could still change.",
+    "C'est un lancement de la fusée européenne Ariane 6, pour renforcer le système de navigation de l'Europe.": "This is a launch of the European rocket Ariane 6, meant to strengthen Europe's navigation system.",
+    "La fusée européenne Ariane 62 met en orbite deux satellites du système de navigation européen Galileo, l'équivalent européen du GPS.": "The European rocket Ariane 62 will place two satellites of the European navigation system Galileo into orbit. Galileo is Europe's equivalent of GPS.",
+    "La fusée doit décoller du Centre spatial guyanais, en Guyane française, et placer deux satellites Galileo sur une orbite terrestre moyenne.": "The rocket is due to lift off from the Guiana Space Centre in French Guiana and place two Galileo satellites into a medium Earth orbit.",
+    "La fusée européenne Ariane 6, dans sa version à deux propulseurs à poudre, doit mettre en orbite deux satellites de Galileo, le système de navigation de l'Europe, équivalent européen du GPS. Ce lancement vise à renforcer ce réseau de positionnement.": "The European rocket Ariane 6, in its two-solid-booster version, is set to put two Galileo satellites into orbit. Galileo is Europe's navigation system, the European equivalent of GPS. This launch aims to strengthen this positioning network."
+   }
+  },
+  "blocs": [
+   {
+    "cle": "chapo",
+    "texte": "La fusée européenne Ariane 6, dans sa version à deux propulseurs à poudre, doit mettre en orbite deux satellites de Galileo, le système de navigation de l'Europe, équivalent européen du GPS. Ce lancement vise à renforcer ce réseau de positionnement."
+   },
+   {
+    "cle": "en_chiffres",
+    "items": [
+     {
+      "sens": "Nombre de satellites emportés",
+      "valeur": "2 satellites"
+     },
+     {
+      "sens": "Propulseurs d'appoint à poudre (boosters) de la version à deux propulseurs",
+      "valeur": "2 propulseurs à poudre"
+     }
+    ]
+   },
+   {
+    "cle": "autre",
+    "texte": "La fusée doit décoller du Centre spatial guyanais, en Guyane française, et placer deux satellites Galileo sur une orbite terrestre moyenne.",
+    "question": "Que va-t-il se passer au décollage ?"
+   },
+   {
+    "cle": "autre",
+    "texte": "Cette version est destinée aux missions gouvernementales et scientifiques.",
+    "question": "Pourquoi cette version de la fusée ?"
+   },
+   {
+    "cle": "limites",
+    "puces": [
+     "La date de lancement reste provisoire, car elle repose sur une estimation qui peut encore changer.",
+     "Les sources ne précisent pas l'heure exacte du décollage."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "1636bb44-fd66-4ecf-86d6-0b2232de577c",
+  "title": "Sciences : la NASA lance un satellite pour mesurer l'énergie du Soleil",
+  "prevu": "Rocket Lab lance pour la NASA le satellite TSIS-2, qui mesure l'énergie que la Terre reçoit du Soleil.",
+  "pourquoi": "Mieux comprendre l'énergie solaire qui chauffe notre planète, donc le climat.",
+  "type": "lancement",
+  "family": "space",
+  "feed": "science",
+  "event_date": "2027-03-31",
+  "event_time": null,
+  "precision": "avant",
+  "importance": 3,
+  "source_url": "https://ll.thespacedevs.com/2.2.0/launch/eda0f3bb-3a5e-438f-bdba-9dab2a86c281/",
+  "source_name": "Rocket Lab",
+  "previous_date": null,
+  "advance_id": null,
+  "created_at": "2026-12-13T17:29:46.368541+00:00",
+  "updated_at": "2027-01-01T07:31:25.056693+00:00",
+  "event_utc": null,
+  "event_end": null,
+  "lieu": "Péninsule de Mahia, en Nouvelle-Zélande",
+  "pratique": [
+   {
+    "k": "direct",
+    "t": "Où suivre",
+    "v": "Diffusion sur les canaux de Rocket Lab."
+   }
+  ],
+  "lien_direct": null,
+  "lien_direct_nom": null,
+  "visible_regions": null,
+  "visible_partiel": null,
+  "visible_texte": null,
+  "statut": "prevu",
+  "statut_raison": null,
+  "verifie_le": "2027-01-01T07:31:25.05669+00:00",
+  "autres_sources": null,
+  "video_url": null,
+  "video_titre": null,
+  "traductions": {
+   "en": {
+    "Où suivre": "Where to watch",
+    "Que doit mesurer le satellite ?": "What is the satellite meant to measure?",
+    "Quelle fusée porte le satellite ?": "Which rocket carries the satellite?",
+    "Diffusion sur les canaux de Rocket Lab.": "Broadcast on Rocket Lab's channels.",
+    "Pourquoi mesurer l'énergie du Soleil ?": "Why measure the Sun's energy?",
+    "Péninsule de Mahia, en Nouvelle-Zélande": "Mahia Peninsula, New Zealand",
+    "Diffusion du lancement sur les canaux de Rocket Lab.": "Launch broadcast on Rocket Lab's channels.",
+    "Sciences : la NASA envoie un capteur mesurer le Soleil": "Science: NASA sends a sensor to measure the Sun",
+    "Sciences : la NASA lance un satellite pour mesurer l'énergie du Soleil": "Science: NASA launches a satellite to measure the Sun's energy",
+    "Mieux comprendre l'énergie solaire qui chauffe notre planète, donc le climat.": "Better understanding the solar energy that warms our planet, and therefore the climate.",
+    "Rocket Lab lance pour la NASA le satellite TSIS-2, qui mesure l'énergie que la Terre reçoit du Soleil.": "Rocket Lab launches NASA's TSIS-2 satellite, which measures the energy Earth receives from the Sun.",
+    "La date du 31 mars 2027 est une estimation indicative : elle peut changer, car les sources ne garantissent pas un jour précis.": "The date of March 31, 2027 is an indicative estimate: it may change, since sources do not guarantee an exact day.",
+    "La NASA doit envoyer le satellite TSIS-2 vers l'orbite, à bord d'une fusée Electron de Rocket Lab. Il doit mesurer l'énergie que le Soleil envoie vers la Terre.": "NASA is set to send the TSIS-2 satellite into orbit aboard a Rocket Lab Electron rocket. It is meant to measure the energy the Sun sends toward Earth.",
+    "Electron est conçue pour mettre en orbite de petits satellites. Ses moteurs Rutherford sont alimentés par des pompes électriques, une première pour une fusée orbitale.": "Electron is designed to put small satellites into orbit. Its Rutherford engines are powered by electric pumps, a first for an orbital rocket.",
+    "Cette énergie chauffe la Terre et pilote son climat. TSIS-2 prend le relais de TSIS-1, installé sur la Station spatiale internationale, pour poursuivre une série de mesures commencée il y a plus de 40 ans.": "This energy warms the Earth and drives its climate. TSIS-2 takes over from TSIS-1, which is installed on the International Space Station, to continue a series of measurements begun more than 40 years ago.",
+    "TSIS-2 embarque deux instruments. TIM mesure la luminosité totale du Soleil, et SIM la répartit entre ultraviolet, visible et infrarouge. Ensemble, ils couvrent des longueurs d'onde qui rassemblent 96 % de l'énergie solaire.": "TSIS-2 carries two instruments. TIM measures the Sun's total brightness, and SIM splits it across ultraviolet, visible and infrared light. Together, they cover wavelengths that account for 96% of the solar energy."
+   }
+  },
+  "blocs": [
+   {
+    "cle": "chapo",
+    "texte": "La NASA doit envoyer le satellite TSIS-2 vers l'orbite, à bord d'une fusée Electron de Rocket Lab. Il doit mesurer l'énergie que le Soleil envoie vers la Terre."
+   },
+   {
+    "cle": "autre",
+    "texte": "TSIS-2 embarque deux instruments. TIM mesure la luminosité totale du Soleil, et SIM la répartit entre ultraviolet, visible et infrarouge. Ensemble, ils couvrent des longueurs d'onde qui rassemblent 96 % de l'énergie solaire.",
+    "question": "Que doit mesurer le satellite ?"
+   },
+   {
+    "cle": "autre",
+    "texte": "Cette énergie chauffe la Terre et pilote son climat. TSIS-2 prend le relais de TSIS-1, installé sur la Station spatiale internationale, pour poursuivre une série de mesures commencée il y a plus de 40 ans.",
+    "question": "Pourquoi mesurer l'énergie du Soleil ?"
+   },
+   {
+    "cle": "autre",
+    "texte": "Electron est conçue pour mettre en orbite de petits satellites. Ses moteurs Rutherford sont alimentés par des pompes électriques, une première pour une fusée orbitale.",
+    "question": "Quelle fusée porte le satellite ?"
+   },
+   {
+    "cle": "limites",
+    "puces": [
+     "La date du 31 mars 2027 est une estimation indicative : elle peut changer, car les sources ne garantissent pas un jour précis."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cb04dc40-eb23-4742-a4ca-b474c6b3c2f2",
+  "title": "Fusées : une jeune entreprise chinoise teste la Nebula-1",
+  "prevu": "L'entreprise Deep Blue Aerospace fait voler pour la première fois sa fusée Nebula-1, sur une trajectoire suborbitale.",
+  "pourquoi": "C'est le premier vol de la Nebula-1, une fusée conçue pour être réutilisée, après des essais de décollage et d'atterrissage à basse altitude.",
+  "type": "lancement",
+  "family": "aerospace",
+  "feed": "tech",
+  "event_date": "2027-12-31",
+  "event_time": null,
+  "precision": "avant",
+  "importance": 3,
+  "source_url": "https://ll.thespacedevs.com/2.2.0/launch/a8d8d683-3ab0-40ab-beb0-e66bb55afd91/",
+  "source_name": "Deep Blue Aerospace",
+  "previous_date": null,
+  "advance_id": null,
+  "created_at": "2026-12-02T17:37:02.193888+00:00",
+  "updated_at": "2027-01-01T07:31:25.057573+00:00",
+  "event_utc": null,
+  "event_end": null,
+  "lieu": "Haiyang Oriental Spaceport, en Chine",
+  "pratique": [
+   {
+    "k": "direct",
+    "t": "Où suivre",
+    "v": "Sur la page officielle de Deep Blue Aerospace, si l'entreprise diffuse le tir."
+   }
+  ],
+  "lien_direct": null,
+  "lien_direct_nom": null,
+  "visible_regions": null,
+  "visible_partiel": null,
+  "visible_texte": null,
+  "statut": "prevu",
+  "statut_raison": null,
+  "verifie_le": "2027-01-01T07:31:25.057567+00:00",
+  "autres_sources": null,
+  "video_url": null,
+  "video_titre": null,
+  "traductions": {
+   "en": {
+    "Où suivre": "Where to watch",
+    "Haiyang Oriental Spaceport, en Chine": "Haiyang Oriental Spaceport, China",
+    "Fusées : une jeune entreprise chinoise teste la Nebula-1": "Rockets: a young Chinese company tests the Nebula-1",
+    "C'est le premier test d'une fusée chinoise privée de cette taille.": "This is the first test of a private Chinese rocket of this size.",
+    "Sur la page officielle de Deep Blue Aerospace, si l'entreprise diffuse le tir.": "On Deep Blue Aerospace's official page, if the company streams the launch.",
+    "L'entreprise Deep Blue Aerospace fait voler pour la première fois sa fusée Nebula-1, sur une trajectoire suborbitale.": "Deep Blue Aerospace is flying its Nebula-1 rocket for the first time, on a suborbital trajectory.",
+    "C'est le premier vol de la Nebula-1, une fusée conçue pour être réutilisée, après des essais de décollage et d'atterrissage à basse altitude.": "This is the first flight of Nebula-1, a rocket designed to be reusable, after low-altitude takeoff and landing tests."
+   }
+  },
+  "blocs": []
+ },
+ {
+  "id": "da0d58bd-5f30-4463-abc1-83f6b837f612",
+  "title": "Fusées : premier vol de la RFA One, fusée allemande",
+  "prevu": "Une jeune entreprise allemande tente le premier vol de sa fusée RFA One, qui emporte sept petits satellites pour des organismes de recherche.",
+  "pourquoi": "Un premier vol est toujours risqué et marque l'arrivée d'un nouvel acteur spatial européen.",
+  "type": "lancement",
+  "family": "aerospace",
+  "feed": "tech",
+  "event_date": "2027-12-31",
+  "event_time": null,
+  "precision": "avant",
+  "importance": 3,
+  "source_url": "https://ll.thespacedevs.com/2.2.0/launch/91b13c6c-4525-496d-997b-3521bb6a4cd8/",
+  "source_name": "Rocket Factory Augsburg",
+  "previous_date": null,
+  "advance_id": null,
+  "created_at": "2026-11-05T07:40:48.951073+00:00",
+  "updated_at": "2027-01-01T07:31:25.058011+00:00",
+  "event_utc": null,
+  "event_end": null,
+  "lieu": "SaxaVord Spaceport, en Écosse (Royaume-Uni)",
+  "pratique": [],
+  "lien_direct": null,
+  "lien_direct_nom": null,
+  "visible_regions": null,
+  "visible_partiel": null,
+  "visible_texte": null,
+  "statut": "prevu",
+  "statut_raison": null,
+  "verifie_le": "2027-01-01T07:31:25.058005+00:00",
+  "autres_sources": [
+   {
+    "nom": "European Spaceflight",
+    "url": "https://europeanspaceflight.com/rfa-confirms-inaugural-rfa-one-launch-has-slipped-to-2027/",
+    "date": "2026-11-09",
+    "langue": "en"
+   }
+  ],
+  "video_url": null,
+  "video_titre": null,
+  "traductions": {
+   "en": {
+    "Mission": "Mission",
+    "1 350 kg": "1,350 kg",
+    "À regarder": "Watch live",
+    "7 satellites": "7 satellites",
+    "Qui profite de cette mission ?": "Who benefits from this mission?",
+    "Nombre de petits satellites emportés": "Number of small satellites carried",
+    "Pourquoi un premier vol est-il risqué ?": "Why is a first flight risky?",
+    "SaxaVord Spaceport, en Écosse (Royaume-Uni)": "SaxaVord Spaceport, Scotland (United Kingdom)",
+    "L'heure exacte de décollage n'est pas précisée.": "The exact launch time has not been specified.",
+    "Fusées : premier vol de la RFA One, fusée allemande": "Rockets: maiden flight of RFA One, German rocket",
+    "Charge maximale initialement prévue en orbite polaire": "Maximum payload initially planned for polar orbit",
+    "La date du 31 décembre 2027 n'est qu'une estimation provisoire.": "The date of December 31, 2027 is only a provisional estimate.",
+    "L'heure exacte de décollage n'est pas précisée dans les sources.": "The exact launch time is not specified in the sources.",
+    "Le décollage du tout premier exemplaire de la fusée depuis le nord de l'Écosse.": "Liftoff of the very first example of the rocket from northern Scotland.",
+    "Sept petits satellites, dont plusieurs préparés avec le centre aérospatial allemand DLR.": "Seven small satellites, several of them prepared with the German Aerospace Center (DLR).",
+    "Un premier vol est toujours risqué et marque l'arrivée d'un nouvel acteur spatial européen.": "A first flight is always risky, and it marks the arrival of a new European space player.",
+    "La date du 31 décembre 2027 n'est qu'une estimation provisoire, fondée sur des sources peu fiables ou interprétées.": "The December 31, 2027 date is only a provisional estimate, based on unreliable or interpreted sources.",
+    "Une jeune entreprise allemande tente le premier vol de sa fusée RFA One, qui emporte sept petits satellites pour des organismes de recherche.": "A young German company is attempting the first flight of its RFA One rocket, which is carrying seven small satellites for research organizations.",
+    "Un premier vol est toujours risqué. Il sert à tester la fusée en conditions réelles et doit montrer qu'elle peut placer ses charges en orbite polaire.": "A first flight is always risky. It serves to test the rocket in real conditions and must show that it can place its payloads into polar orbit.",
+    "Les satellites sont destinés à plusieurs entreprises et organisations, coordonnées par le DLR. Le vol marque aussi l'arrivée d'un nouvel acteur spatial européen.": "The satellites are intended for several companies and organizations, coordinated by DLR. The flight also marks the arrival of a new European space player.",
+    "La jeune entreprise allemande Rocket Factory Augsburg doit tenter le premier vol de sa fusée RFA One. Elle doit emporter sept petits satellites, dont plusieurs préparés avec le centre aérospatial allemand DLR.": "The young German company Rocket Factory Augsburg is set to attempt the first flight of its RFA One rocket. It is to carry seven small satellites, several of which were prepared with the German Aerospace Center (DLR)."
+   }
+  },
+  "blocs": [
+   {
+    "cle": "chapo",
+    "texte": "La jeune entreprise allemande Rocket Factory Augsburg doit tenter le premier vol de sa fusée RFA One. Elle doit emporter sept petits satellites, dont plusieurs préparés avec le centre aérospatial allemand DLR."
+   },
+   {
+    "cle": "en_chiffres",
+    "items": [
+     {
+      "sens": "Nombre de petits satellites emportés",
+      "valeur": "7 satellites"
+     },
+     {
+      "sens": "Charge maximale initialement prévue en orbite polaire",
+      "valeur": "1 350 kg"
+     }
+    ]
+   },
+   {
+    "cle": "autre",
+    "texte": "Un premier vol est toujours risqué. Il sert à tester la fusée en conditions réelles et doit montrer qu'elle peut placer ses charges en orbite polaire.",
+    "question": "Pourquoi un premier vol est-il risqué ?"
+   },
+   {
+    "cle": "autre",
+    "texte": "Les satellites sont destinés à plusieurs entreprises et organisations, coordonnées par le DLR. Le vol marque aussi l'arrivée d'un nouvel acteur spatial européen.",
+    "question": "Qui profite de cette mission ?"
+   },
+   {
+    "cle": "limites",
+    "puces": [
+     "La date du 31 décembre 2027 n'est qu'une estimation provisoire.",
+     "L'heure exacte de décollage n'est pas précisée."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fda4076e-64e1-47c7-b839-3fb8cd6cbb47",
+  "title": "Fusées : la Terran R de Relativity Space fait son premier vol",
+  "prevu": "La nouvelle fusée Terran R, dont le premier étage est réutilisable, doit lancer pour la première fois le satellite Intelsat-1 depuis Cap Canaveral, en Floride.",
+  "pourquoi": "C'est le premier vol d'une nouvelle grande fusée américaine conçue pour être réutilisée.",
+  "type": "lancement",
+  "family": "aerospace",
+  "feed": "tech",
+  "event_date": "2027-12-31",
+  "event_time": null,
+  "precision": "avant",
+  "importance": 3,
+  "source_url": "https://ll.thespacedevs.com/2.2.0/launch/2e37a196-f5f8-4496-96ae-63f4b6b27912/",
+  "source_name": "Relativity Space",
+  "previous_date": null,
+  "advance_id": null,
+  "created_at": "2026-11-10T17:42:44.490982+00:00",
+  "updated_at": "2026-12-30T07:31:24.177176+00:00",
+  "event_utc": null,
+  "event_end": null,
+  "lieu": "Cap Canaveral, en Floride (États-Unis)",
+  "pratique": [],
+  "lien_direct": null,
+  "lien_direct_nom": null,
+  "visible_regions": null,
+  "visible_partiel": null,
+  "visible_texte": null,
+  "statut": "prevu",
+  "statut_raison": null,
+  "verifie_le": "2026-12-30T07:31:24.177174+00:00",
+  "autres_sources": null,
+  "video_url": null,
+  "video_titre": null,
+  "traductions": {
+   "en": {
+    "Mission": "Mission",
+    "2 étages": "2 stages",
+    "1 satellite": "1 satellite",
+    "À regarder": "Watch live",
+    "Nombre d'étages de la fusée": "Number of rocket stages",
+    "Pourquoi cette fusée compte-t-elle ?": "Why does this rocket matter?",
+    "Que va-t-il se passer pendant le vol ?": "What will happen during the flight?",
+    "Quel est le contexte de ce lancement ?": "What is the context of this launch?",
+    "Cap Canaveral, en Floride (États-Unis)": "Cape Canaveral, Florida (United States)",
+    "Nombre de satellites emportés lors de la mission": "Number of satellites carried on the mission",
+    "Fusées : la Terran R de Relativity Space fait son premier vol": "Rockets: Relativity Space's Terran R makes its first flight",
+    "Le premier vol complet de la fusée et sa tentative de récupération du premier étage.": "The rocket's first full flight and its attempt to recover the first stage.",
+    "Le satellite Intelsat-1 doit fournir des communications pour des opérateurs télécoms.": "The Intelsat-1 satellite is set to provide communications for telecom operators.",
+    "C'est le premier vol d'une nouvelle grande fusée américaine conçue pour être réutilisée.": "This is the first flight of a new large American rocket designed to be reused.",
+    "Les sources ne précisent pas l'orbite visée par le satellite ni la trajectoire de la fusée.": "The sources do not specify the orbit targeted by the satellite or the rocket's trajectory.",
+    "La date de décembre 2027 n'est qu'une estimation provisoire ; le lancement pourrait être décalé.": "The December 2027 date is only a provisional estimate; the launch could be postponed.",
+    "La fusée doit lancer le satellite Intelsat-1, puis son premier étage doit tenter de revenir pour être récupéré.": "The rocket is set to launch the Intelsat-1 satellite, then its first stage will attempt to return so it can be recovered.",
+    "Ce premier vol fait partie d'un accord pluriannuel signé en 2023 entre Intelsat et Relativity Space, prévoyant plusieurs lancements.": "This first flight is part of a multi-year agreement signed in 2023 between Intelsat and Relativity Space, providing for several launches.",
+    "La date de décembre 2027 n'est qu'une estimation provisoire, fondée sur des sources peu fiables ; le lancement pourrait être décalé.": "The December 2027 date is only a provisional estimate, based on unreliable sources; the launch could be postponed.",
+    "La nouvelle fusée Terran R, entièrement réutilisable, doit lancer pour la première fois le satellite Intelsat-1 depuis Cap Canaveral, en Floride.": "The new Terran R rocket, fully reusable, is set to launch the Intelsat-1 satellite for the first time from Cape Canaveral, Florida.",
+    "La nouvelle fusée Terran R, dont le premier étage est réutilisable, doit lancer pour la première fois le satellite Intelsat-1 depuis Cap Canaveral, en Floride.": "The new Terran R rocket, whose first stage is reusable, is set to launch the Intelsat-1 satellite for the first time from Cape Canaveral, Florida.",
+    "La fusée Terran R de Relativity Space doit faire son premier vol avec le satellite Intelsat-1 à bord, pour des opérateurs télécoms. Son premier étage, conçu pour être réutilisé, doit tenter de revenir se poser après le lancement.": "Relativity Space's Terran R rocket is set to make its first flight carrying the Intelsat-1 satellite for telecom operators. Its first stage, designed to be reused, will attempt to land back on the ground after liftoff."
+   }
+  },
+  "blocs": [
+   {
+    "cle": "chapo",
+    "texte": "La fusée Terran R de Relativity Space doit faire son premier vol avec le satellite Intelsat-1 à bord, pour des opérateurs télécoms. Son premier étage, conçu pour être réutilisé, doit tenter de revenir se poser après le lancement."
+   },
+   {
+    "cle": "en_chiffres",
+    "items": [
+     {
+      "sens": "Nombre d'étages de la fusée",
+      "valeur": "2 étages"
+     },
+     {
+      "sens": "Nombre de satellites emportés lors de la mission",
+      "valeur": "1 satellite"
+     }
+    ]
+   },
+   {
+    "cle": "autre",
+    "texte": "C'est le premier vol d'une nouvelle grande fusée américaine conçue pour être réutilisée.",
+    "question": "Pourquoi cette fusée compte-t-elle ?"
+   },
+   {
+    "cle": "autre",
+    "texte": "La fusée doit lancer le satellite Intelsat-1, puis son premier étage doit tenter de revenir pour être récupéré.",
+    "question": "Que va-t-il se passer pendant le vol ?"
+   },
+   {
+    "cle": "autre",
+    "texte": "Ce premier vol fait partie d'un accord pluriannuel signé en 2023 entre Intelsat et Relativity Space, prévoyant plusieurs lancements.",
+    "question": "Quel est le contexte de ce lancement ?"
+   },
+   {
+    "cle": "limites",
+    "puces": [
+     "La date de décembre 2027 n'est qu'une estimation provisoire ; le lancement pourrait être décalé.",
+     "Les sources ne précisent pas l'orbite visée par le satellite ni la trajectoire de la fusée."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "930301e3-3346-47fc-9f29-77a7b1c20aee",
+  "title": "Fusées : la Chine teste à nouveau sa fusée Long March 12A",
+  "prevu": "La Chine lance le deuxième vol d'essai de sa fusée réutilisable Long March 12A.",
+  "pourquoi": "Réussir la récupération du premier étage ferait progresser la fusée réutilisable chinoise.",
+  "type": "lancement",
+  "family": "aerospace",
+  "feed": "tech",
+  "event_date": "2027-12-31",
+  "event_time": null,
+  "precision": "avant",
+  "importance": 3,
+  "source_url": "https://ll.thespacedevs.com/2.2.0/launch/dc570565-4dcf-4ab9-8174-bf88efef477f/",
+  "source_name": "China Aerospace Science and Technology Corporation",
+  "previous_date": null,
+  "advance_id": null,
+  "created_at": "2026-11-20T17:42:36.44128+00:00",
+  "updated_at": "2026-12-28T07:34:44.179089+00:00",
+  "event_utc": null,
+  "event_end": null,
+  "lieu": "Jiuquan, en Chine",
+  "pratique": [
+   {
+    "k": "voir",
+    "t": "Ce qui compte",
+    "v": "Suivre la tentative de récupération du premier étage."
+   }
+  ],
+  "lien_direct": null,
+  "lien_direct_nom": null,
+  "visible_regions": null,
+  "visible_partiel": null,
+  "visible_texte": null,
+  "statut": "prevu",
+  "statut_raison": null,
+  "verifie_le": "2026-12-28T07:34:44.179086+00:00",
+  "autres_sources": null,
+  "video_url": null,
+  "video_titre": null,
+  "traductions": {
+   "en": {
+    "Mission": "Mission",
+    "À regarder": "What to watch",
+    "Ce qui compte": "What matters",
+    "Jiuquan, en Chine": "Jiuquan, China",
+    "Que sait-on de la fusée ?": "What do we know about the rocket?",
+    "Pourquoi récupérer le premier étage ?": "Why recover the first stage?",
+    "La tentative de récupération du premier étage.": "The attempt to recover the first stage.",
+    "Suivre la tentative de récupération du premier étage.": "Follow the attempt to recover the first stage.",
+    "Fusées : la Chine teste à nouveau sa fusée Long March 12A": "Rockets: China tests its Long March 12A rocket again",
+    "Deuxième essai d'une fusée conçue pour être réutilisée.": "Second test of a rocket designed to be reused.",
+    "La Chine lance le deuxième vol d'essai de sa fusée réutilisable Long March 12A.": "China launches the second test flight of its reusable Long March 12A rocket.",
+    "Aucune date n'est confirmée : les calendriers de lancement indiquent seulement 2027.": "No date has been confirmed: launch schedules only indicate 2027.",
+    "Les charges utiles ne sont pas encore identifiées, donc la mission exacte reste inconnue.": "The payloads have not yet been identified, so the exact mission remains unknown.",
+    "Réussir la récupération du premier étage ferait progresser la fusée réutilisable chinoise.": "Successfully recovering the first stage would advance China's reusable rocket program.",
+    "La date n'est pas encore confirmée : la fenêtre indiquée, le 31 décembre 2026, n'est qu'une estimation approximative qui peut changer.": "The date is not yet confirmed: the indicated window, December 31, 2026, is only a rough estimate and may change.",
+    "La date n'est pas encore confirmée : la fenêtre indiquée, le 31 décembre 2027, n'est qu'une estimation approximative qui peut changer.": "The date is not yet confirmed: the window given, December 31, 2027, is only a rough estimate and may change.",
+    "Un premier étage récupéré peut revoler, ce qui rend les lancements moins chers. Il doit tenter de se poser sur une plateforme située à Minqin, dans la province du Gansu.": "A recovered first stage can fly again, which makes launches cheaper. It is set to attempt a landing on a platform in Minqin, in Gansu Province.",
+    "La Chine prévoit de tenter à nouveau de lancer sa fusée réutilisable Long March 12A depuis Jiuquan, pour un second vol d'essai. Une tentative de récupération du premier étage est prévue.": "China plans to try again to launch its reusable Long March 12A rocket from Jiuquan for a second test flight. An attempt to recover the first stage is planned.",
+    "La Long March 12A est dérivée de la Long March 12, mais elle a été largement retravaillée pour être réutilisable. Elle utilise des moteurs au méthane et à l'oxygène liquide sur ses deux étages.": "The Long March 12A is derived from the Long March 12, but it has been extensively reworked to be reusable. It uses methane and liquid oxygen engines on both of its stages.",
+    "Réussir cette récupération ferait progresser la fusée réutilisable chinoise, selon les informations disponibles. Si le premier étage est récupéré, il doit atterrir sur une plateforme située à Minqin, dans la province du Gansu.": "Succeeding at this recovery would advance China's reusable rocket program, according to available information. If the first stage is recovered, it is supposed to land on a platform located in Minqin, in Gansu Province.",
+    "La Chine prévoit de tenter à nouveau de lancer sa fusée réutilisable Long March 12A depuis Jiuquan, pour un deuxième vol d'essai. Au premier, le 23 décembre 2025, elle avait atteint l'orbite, mais le retour du premier étage avait échoué.": "China plans to try again to launch its reusable Long March 12A rocket from Jiuquan, for a second test flight. On the first flight, on December 23, 2025, it reached orbit, but the first stage failed to return."
+   }
+  },
+  "blocs": [
+   {
+    "cle": "chapo",
+    "texte": "La Chine prévoit de tenter à nouveau de lancer sa fusée réutilisable Long March 12A depuis Jiuquan, pour un deuxième vol d'essai. Au premier, le 23 décembre 2025, elle avait atteint l'orbite, mais le retour du premier étage avait échoué."
+   },
+   {
+    "cle": "autre",
+    "texte": "Un premier étage récupéré peut revoler, ce qui rend les lancements moins chers. Il doit tenter de se poser sur une plateforme située à Minqin, dans la province du Gansu.",
+    "question": "Pourquoi récupérer le premier étage ?"
+   },
+   {
+    "cle": "autre",
+    "texte": "La Long March 12A est dérivée de la Long March 12, mais elle a été largement retravaillée pour être réutilisable. Elle utilise des moteurs au méthane et à l'oxygène liquide sur ses deux étages.",
+    "question": "Que sait-on de la fusée ?"
+   },
+   {
+    "cle": "limites",
+    "puces": [
+     "Aucune date n'est confirmée : les calendriers de lancement indiquent seulement 2027.",
+     "Les charges utiles ne sont pas encore identifiées, donc la mission exacte reste inconnue."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "df15a658-294d-4f5d-93f0-5d46922502c2",
+  "title": "Fusées : une jeune entreprise teste son premier petit lanceur",
+  "prevu": "La start-up Latitude fait décoller Zéphyr, sa petite fusée, pour son tout premier vol.",
+  "pourquoi": "Un premier vol réussi ouvrirait la voie à une nouvelle fusée européenne légère.",
+  "type": "lancement",
+  "family": "aerospace",
+  "feed": "tech",
+  "event_date": "2027-12-31",
+  "event_time": null,
+  "precision": "avant",
+  "importance": 3,
+  "source_url": "https://ll.thespacedevs.com/2.2.0/launch/ed2bf159-ee2d-4b60-bb8e-e964c005c8d9/",
+  "source_name": "Latitude",
+  "previous_date": null,
+  "advance_id": null,
+  "created_at": "2026-12-03T07:37:55.325048+00:00",
+  "updated_at": "2026-12-31T07:30:42.436234+00:00",
+  "event_utc": null,
+  "event_end": null,
+  "lieu": "Etlaq Spaceport (Launch Complex 3)",
+  "pratique": [],
+  "lien_direct": null,
+  "lien_direct_nom": null,
+  "visible_regions": null,
+  "visible_partiel": null,
+  "visible_texte": null,
+  "statut": "prevu",
+  "statut_raison": null,
+  "verifie_le": "2026-12-31T07:30:42.436229+00:00",
+  "autres_sources": null,
+  "video_url": null,
+  "video_titre": null,
+  "traductions": {
+   "en": {
+    "Etlaq Spaceport (Launch Complex 3)": "Etlaq Spaceport (Launch Complex 3)",
+    "Fusées : une jeune entreprise teste son premier petit lanceur": "Rockets: a young company tests its first small launcher",
+    "Un premier vol réussi ouvrirait la voie à une nouvelle fusée européenne légère.": "A successful first flight would pave the way for a new lightweight European rocket.",
+    "La start-up Latitude fait décoller Zéphyr, sa petite fusée, pour son tout premier vol.": "The startup Latitude launches Zéphyr, its small rocket, on its very first flight."
+   }
+  },
+  "blocs": []
+ },
+ {
+  "id": "d003ac5d-f91f-4553-a5f1-9b0a58b995a5",
+  "title": "Fusées : le démonstrateur réutilisable Callisto repoussé à 2028",
+  "prevu": "Le premier vol d'essai de la fusée réutilisable Callisto, développée par le Japon, la France et l'Allemagne, est repoussé au deuxième trimestre 2028 au plus tôt. Le programme doit tester les technologies permettant de récupérer et réutiliser les étages de fusée.",
+  "pourquoi": "Callisto doit acquérir des technologies clés pour réutiliser les fusées, un enjeu face aux progrès des autres pays et des entreprises privées.",
+  "type": "essai",
+  "family": "aerospace",
+  "feed": "tech",
+  "event_date": "2028-06-30",
+  "event_time": null,
+  "precision": "avant",
+  "importance": 3,
+  "source_url": "https://europeanspaceflight.com/inaugural-flight-of-callisto-reusable-rocket-demonstrator-slips-to-2028/",
+  "source_name": "European Spaceflight",
+  "previous_date": null,
+  "advance_id": null,
+  "created_at": "2026-12-15T07:29:45.078835+00:00",
+  "updated_at": "2026-12-15T07:29:47.959328+00:00",
+  "event_utc": null,
+  "event_end": null,
+  "lieu": "Japon, France et Allemagne (programme conjoint)",
+  "pratique": [
+   {
+    "k": "direction",
+    "t": "Où suivre",
+    "v": "Sur les pages officielles de JAXA, du CNES et du DLR."
+   }
+  ],
+  "lien_direct": null,
+  "lien_direct_nom": null,
+  "visible_regions": null,
+  "visible_partiel": null,
+  "visible_texte": null,
+  "statut": "prevu",
+  "statut_raison": null,
+  "verifie_le": "2026-12-15T07:29:47.95931+00:00",
+  "autres_sources": null,
+  "video_url": null,
+  "video_titre": null,
+  "traductions": {
+   "en": {
+    "Calendrier": "Timeline",
+    "Où suivre": "Where to follow",
+    "Via les pages de JAXA, du CNES et du DLR": "Via the websites of JAXA, CNES and DLR",
+    "Pourquoi le projet reste-t-il important ?": "Why does the project remain important?",
+    "Que va tester Callisto pendant la campagne ?": "What will Callisto test during the campaign?",
+    "Japon, France et Allemagne (programme conjoint)": "Japan, France and Germany (joint program)",
+    "Premier vol au plus tôt au deuxième trimestre 2028": "First flight no earlier than the second quarter of 2028",
+    "Sur les pages officielles de JAXA, du CNES et du DLR.": "On the official pages of JAXA, CNES and DLR.",
+    "Fusées : le démonstrateur réutilisable Callisto repoussé à 2028": "Rockets: reusable demonstrator Callisto delayed to 2028",
+    "Callisto doit acquérir des technologies clés pour réutiliser les fusées, un enjeu face aux progrès des autres pays et des entreprises privées.": "Callisto needs to master key technologies for reusing rockets, a challenge as other countries and private companies make progress.",
+    "Les agences estiment que l'acquisition de ces technologies reste un objectif important, malgré les progrès déjà réalisés par d'autres pays et des entreprises privées.": "The agencies consider acquiring these technologies to remain an important goal, despite the progress already made by other countries and private companies.",
+    "Le démonstrateur de fusée réutilisable Callisto, développé par le Japon, la France et l'Allemagne, doit faire son premier vol d'essai au deuxième trimestre 2028 au plus tôt. Il doit tester les techniques pour récupérer et réutiliser les étages de fusée.": "The Callisto reusable rocket demonstrator, developed by Japan, France and Germany, is scheduled to make its first test flight in the second quarter of 2028 at the earliest. It will test techniques for recovering and reusing rocket stages.",
+    "Le premier vol d'essai de la fusée réutilisable Callisto, développée par le Japon, la France et l'Allemagne, est repoussé au deuxième trimestre 2028 au plus tôt. Le programme doit tester les technologies permettant de récupérer et réutiliser les étages de fusée.": "The first test flight of Callisto, the reusable rocket developed by Japan, France and Germany, has been pushed back to the second quarter of 2028 at the earliest. The program aims to test the technologies needed to recover and reuse rocket stages.",
+    "La campagne est prévue avec huit vols d'essai de difficulté croissante, puis deux vols de démonstration finaux, sur environ huit mois. Les premiers vols doivent être de courts sauts à basse altitude, les derniers suivre un profil plus proche d'un lancement et d'une récupération d'étage réutilisable.": "The campaign is planned with eight test flights of increasing difficulty, followed by two final demonstration flights, over about eight months. The first flights are expected to be short hops at low altitude, while the last ones will follow a profile closer to a launch and the recovery of a reusable stage."
+   }
+  },
+  "blocs": [
+   {
+    "cle": "chapo",
+    "texte": "Le démonstrateur de fusée réutilisable Callisto, développé par le Japon, la France et l'Allemagne, doit faire son premier vol d'essai au deuxième trimestre 2028 au plus tôt. Il doit tester les techniques pour récupérer et réutiliser les étages de fusée."
+   },
+   {
+    "cle": "autre",
+    "texte": "La campagne est prévue avec huit vols d'essai de difficulté croissante, puis deux vols de démonstration finaux, sur environ huit mois. Les premiers vols doivent être de courts sauts à basse altitude, les derniers suivre un profil plus proche d'un lancement et d'une récupération d'étage réutilisable.",
+    "question": "Que va tester Callisto pendant la campagne ?"
+   },
+   {
+    "cle": "autre",
+    "texte": "Les agences estiment que l'acquisition de ces technologies reste un objectif important, malgré les progrès déjà réalisés par d'autres pays et des entreprises privées.",
+    "question": "Pourquoi le projet reste-t-il important ?"
+   }
+  ]
+ }
+]

@@ -47,12 +47,17 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
   cron-job.org, Metricool (marque NovaSTEM, id 8527929 : TikTok, Instagram, Facebook, YouTube).
 
 ## Dernières nouvelles
+- 01/01/2027 (18h46), demande de Maxime : **des sujets qui parlent au monde entier, pas à un seul pays**. Une loi, un service ou un chantier limité à un pays (France comprise) est écarté, ou
+  raconté avec un angle mondial prouvé par 2 sources. Découvertes, exploits et règles de toute l'Union européenne restent acceptés, **et les vols d'Ariane aussi** (très visibles).
+  Appliqué le soir même : fiche sur la Grèce réorientée (« de plus en plus de pays… »), cartes France (réseaux sociaux), tabac et BYD retitrées, carte Ariane/Galileo remise ; retirées :
+  Royaume-Uni (réseaux sociaux, même sujet que la France), IA de l'Assurance Maladie, réacteur turc, et le comptage français des oiseaux du calendrier (le comptage mondial reste).
+  Les cartes retirées sont désormais copiées dans `qualite/cartes_retirees.json` (une 2e sauvegarde le même jour écrase la première).
 - 01/01/2027 (18h01), demande de Maxime : **même changement pour « À venir »**. Constat : 23 fusées et satellites sur 56 cartes, 2 cartes de santé, aucun animal, car les
   cartes ★★★ (55 sur 86) passaient tous les plafonds. Désormais une carte doit donner envie à un non-passionné de noter la date ; 10 fusées au plus ; seuls les très
-  grands événements passent quand l'onglet est plein (remplace sa règle du 04/11 « les ★★★ passent toujours »). **15 grands événements ajoutés** du 2 au 5 janvier (pleine Lune, comptages d'oiseaux,
+  grands événements passent quand l'onglet est plein (remplace sa règle du 04/11 « les ★★★ passent toujours »). **14 grands événements ajoutés** du 2 au 5 janvier (pleine Lune, comptage d'oiseaux,
   batteries à changer soi-même, vaccin contre le cancer, taxis volants, astéroïde, COP32…), dates vérifiées sur 2 sites. Détail : `qualite/CHAINE.md`.
   **Choix de Maxime (18h23)** : les 14 cartes de petites fusées et satellites peu connus sont retirées (`retirer` dans `qualite/corrections_texte.json`). Pour en
-  ramener une : `{"table": "upcoming_events", "remettre": "<id>"}` dans le même fichier (sauvegarde du 01/01/2027).
+  ramener une : `{"table": "upcoming_events", "remettre": "<id>"}` dans le même fichier (copie dans `qualite/cartes_retirees.json`).
   Cohérence vérifiée avec « Passé » (aucune des 14 n'y figure, aucun résumé n'en parle). Deux petits défauts de l'appli corrigés dans le code, **attendent « compile »** :
   le rappel d'une carte retirée est bien annulé sur le téléphone, et « Résumé en préparation » disparaît après 10 jours.
 - 01/01/2027 (17h41), choix de Maxime : **actualités plus grand public, adoptées tout de suite** (il les trouvait « trop niche, trop précises, pas assez importantes »).

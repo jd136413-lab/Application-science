@@ -43,7 +43,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add qualite/corrections_texte.json qualite/fusions.json
+          git add qualite/corrections_texte.json qualite/fusions.json qualite/cartes_retirees.json
           if git diff --cached --quiet; then echo "Rien à enregistrer"; exit 0; fi
           git commit -m "Corrections de fiches appliquées [skip ci]"
           for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
