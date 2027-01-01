@@ -1,0 +1,137 @@
+{
+ "film": "avion",
+ "images": 1825,
+ "res": 100,
+ "ech": 16,
+ "montage": {
+  "apres": 1750,
+  "n": 75,
+  "scene": "refuit",
+  "centre": 32,
+  "amp": 12,
+  "appli": 0.02,
+  "voix": 0.1,
+  "forme": "sin"
+ },
+ "plans": [
+  {
+   "scene": "fuite",
+   "debut": 0,
+   "n": 103,
+   "duree": 3.433,
+   "poids": 1
+  },
+  {
+   "scene": "rapide",
+   "debut": 103,
+   "n": 140,
+   "duree": 4.667,
+   "poids": 1
+  },
+  {
+   "scene": "chauffe",
+   "debut": 243,
+   "n": 187,
+   "duree": 6.233,
+   "poids": 1
+  },
+  {
+   "scene": "titane",
+   "debut": 430,
+   "n": 89,
+   "duree": 2.967,
+   "poids": 1
+  },
+  {
+   "scene": "allonge",
+   "debut": 519,
+   "n": 124,
+   "duree": 4.133,
+   "poids": 1
+  },
+  {
+   "scene": "fentes",
+   "debut": 643,
+   "n": 123,
+   "duree": 4.1,
+   "poids": 1
+  },
+  {
+   "scene": "reservoir",
+   "debut": 766,
+   "n": 157,
+   "duree": 5.233,
+   "poids": 1
+  },
+  {
+   "scene": "allumette",
+   "debut": 923,
+   "n": 58,
+   "duree": 1.933,
+   "poids": 1
+  },
+  {
+   "scene": "eteint",
+   "debut": 981,
+   "n": 93,
+   "duree": 3.1,
+   "poids": 1
+  },
+  {
+   "scene": "demarre",
+   "debut": 1074,
+   "n": 117,
+   "duree": 3.9,
+   "poids": 1
+  },
+  {
+   "scene": "verte",
+   "debut": 1191,
+   "n": 57,
+   "duree": 1.9,
+   "poids": 1
+  },
+  {
+   "scene": "referme",
+   "debut": 1248,
+   "n": 114,
+   "duree": 3.8,
+   "poids": 1
+  },
+  {
+   "scene": "missiles",
+   "debut": 1362,
+   "n": 117,
+   "duree": 3.9,
+   "poids": 1
+  },
+  {
+   "scene": "aucun",
+   "debut": 1479,
+   "n": 54,
+   "duree": 1.8,
+   "poids": 1
+  },
+  {
+   "scene": "atlantique",
+   "debut": 1533,
+   "n": 85,
+   "duree": 2.833,
+   "poids": 1
+  },
+  {
+   "scene": "atterrit",
+   "debut": 1618,
+   "n": 87,
+   "duree": 2.9,
+   "poids": 1
+  },
+  {
+   "scene": "refuit",
+   "debut": 1705,
+   "n": 45,
+   "duree": 1.5,
+   "poids": 1
+  }
+ ]
+}
