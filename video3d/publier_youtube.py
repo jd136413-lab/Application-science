@@ -1,7 +1,7 @@
 """Dépose les Shorts sur YouTube avec leur date de sortie (gratuit, remplace Buffer pour YouTube).
 
 Lit calendrier-youtube.json. YouTube garde chaque vidéo en privé, puis la publie lui-même à l'heure prévue.
-Modes : verifier (ne dépose rien), essai (dépose UNE vidéo privée nommée « ESSAI … », sans date, à supprimer ensuite), programmer.
+Modes (champ « mode » du calendrier, ou choisi à la main) : verifier (ne dépose rien), essai (dépose UNE vidéo privée nommée « ESSAI … », sans date, à supprimer ensuite), programmer.
 Une vidéo dont le titre est déjà sur la chaîne, même programmée, n'est jamais déposée deux fois.
 Secrets GitHub : YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET, YOUTUBE_REFRESH_TOKEN.
 """
@@ -84,10 +84,11 @@ def deposer(s, v, quand=None):
 
 
 def main():
-    mode = sys.argv[1] if len(sys.argv) > 1 else "verifier"
+    calendrier = json.loads(CALENDRIER.read_text(encoding="utf-8"))
+    mode = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] else calendrier["mode"]
     if mode not in ("verifier", "essai", "programmer"):
         sys.exit("Mode inconnu : verifier, essai ou programmer.")
-    videos = json.loads(CALENDRIER.read_text(encoding="utf-8"))
+    videos = calendrier["videos"]
     for v in videos:                   # tout contrôler avant le premier dépôt
         if not v["titre"].strip() or len(v["titre"]) > 100 or len(v["texte"].encode()) > 5000 or "<" in v["titre"] + v["texte"] or ">" in v["titre"] + v["texte"]:
             sys.exit(f"ERREUR : titre ou texte refusé par YouTube pour {v['nom']}.")
@@ -107,7 +108,9 @@ def main():
         elif quand < datetime.now(timezone.utc) + timedelta(minutes=15):
             print(f"date passée, pas déposée : {v['nom']} ({v['sortie']})")
         elif mode == "verifier":
-            print(f"à déposer : {v['nom']} pour le {v['sortie']}")
+            with requests.get(v["video"], stream=True, timeout=60) as r:
+                etat = f"vidéo lisible, {int(r.headers.get('Content-Length', 0)) // 1_000_000} Mo" if r.ok else f"VIDÉO ILLISIBLE ({r.status_code})"
+            print(f"à déposer : {v['nom']} pour le {v['sortie']}, {etat}")
         else:
             print(f"programmée : {v['nom']} le {v['sortie']} https://youtu.be/{deposer(s, v, quand)}")
 

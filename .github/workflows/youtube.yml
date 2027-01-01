@@ -2,7 +2,11 @@
 # À la main : onglet Actions → « Shorts YouTube » → Run workflow. Calendrier : video3d/calendrier-youtube.json.
 name: Shorts YouTube
 
+# Se lance aussi quand Claude modifie le calendrier sur sa branche, sauf si le commit porte [skip ci].
 on:
+  push:
+    branches: ["claude/project-thread-yxl4zo"]
+    paths: ["video3d/calendrier-youtube.json"]
   workflow_dispatch:
     inputs:
       mode:
