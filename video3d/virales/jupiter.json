@@ -1,0 +1,137 @@
+{
+ "film": "jupiter",
+ "images": 1904,
+ "res": 100,
+ "ech": 16,
+ "montage": {
+  "apres": 1829,
+  "n": 75,
+  "scene": "mars",
+  "centre": 102,
+  "amp": 12,
+  "appli": 0.02,
+  "voix": 0.1,
+  "forme": "sin"
+ },
+ "plans": [
+  {
+   "scene": "saut",
+   "debut": 0,
+   "n": 113,
+   "duree": 3.767,
+   "poids": 1
+  },
+  {
+   "scene": "fournaise",
+   "debut": 113,
+   "n": 159,
+   "duree": 5.3,
+   "poids": 1
+  },
+  {
+   "scene": "bouclier",
+   "debut": 272,
+   "n": 147,
+   "duree": 4.9,
+   "poids": 1
+  },
+  {
+   "scene": "ouvre",
+   "debut": 419,
+   "n": 67,
+   "duree": 2.233,
+   "poids": 1
+  },
+  {
+   "scene": "ammoniac",
+   "debut": 486,
+   "n": 151,
+   "duree": 5.033,
+   "poids": 1
+  },
+  {
+   "scene": "descend",
+   "debut": 637,
+   "n": 64,
+   "duree": 2.133,
+   "poids": 1
+  },
+  {
+   "scene": "vingt",
+   "debut": 701,
+   "n": 94,
+   "duree": 3.133,
+   "poids": 1
+  },
+  {
+   "scene": "orage",
+   "debut": 795,
+   "n": 86,
+   "duree": 2.867,
+   "poids": 1
+  },
+  {
+   "scene": "ecrase",
+   "debut": 881,
+   "n": 143,
+   "duree": 4.767,
+   "poids": 1
+  },
+  {
+   "scene": "sonde",
+   "debut": 1024,
+   "n": 97,
+   "duree": 3.233,
+   "poids": 1
+  },
+  {
+   "scene": "noir",
+   "debut": 1121,
+   "n": 91,
+   "duree": 3.033,
+   "poids": 1
+  },
+  {
+   "scene": "ocean",
+   "debut": 1212,
+   "n": 158,
+   "duree": 5.267,
+   "poids": 1
+  },
+  {
+   "scene": "coule",
+   "debut": 1370,
+   "n": 92,
+   "duree": 3.067,
+   "poids": 1
+  },
+  {
+   "scene": "arret",
+   "debut": 1462,
+   "n": 64,
+   "duree": 2.133,
+   "poids": 1
+  },
+  {
+   "scene": "balance",
+   "debut": 1526,
+   "n": 95,
+   "duree": 3.167,
+   "poids": 1
+  },
+  {
+   "scene": "flotte",
+   "debut": 1621,
+   "n": 93,
+   "duree": 3.1,
+   "poids": 1
+  },
+  {
+   "scene": "mars",
+   "debut": 1714,
+   "n": 115,
+   "duree": 3.833,
+   "poids": 1
+  }
+ ]
+}
