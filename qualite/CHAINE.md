@@ -74,7 +74,7 @@ Règle complète : partie 2 bis de `TRI_C`. Elle s'ajoute au filtre « vraie ava
 
 ## « À venir » pour le plus grand nombre (Maxime, 01/01/2027, 18h01 : « même changement pour les À venir »)
 
-Constat du 01/01 : 22 fusées sur 59 cartes, 1 carte de santé, aucun animal ; 55 cartes sur 86 notées ★★★, donc hors de tous les plafonds.
+Constat du 01/01 : 23 fusées et satellites sur 56 cartes, 2 de santé, aucun animal ; 55 cartes sur 86 notées ★★★, donc hors de tous les plafonds.
 - **Une carte doit donner envie à un non-passionné de noter la date** : elle passe par une des 4 portes et a une accroche vraie et simple (point 1 de `CONSIGNE`
   dans `agent/a_venir.py`). `public` 1 = passionnés seulement : pas de carte. Étoiles : 1 ou 2 en général, 3 si les journaux télévisés en parleront.
 - **Passent toujours** : `public` 3 ou ★★★★ et plus. `public` 3 est rare (quelques-uns par mois) ; ne jamais le mettre pour faire entrer une carte.

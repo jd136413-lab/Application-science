@@ -47,7 +47,7 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
   cron-job.org, Metricool (marque NovaSTEM, id 8527929 : TikTok, Instagram, Facebook, YouTube).
 
 ## Dernières nouvelles
-- 01/01/2027 (18h01), demande de Maxime : **même changement pour « À venir »**. Constat : 22 fusées sur 59 cartes, une seule carte de santé, aucun animal, car les
+- 01/01/2027 (18h01), demande de Maxime : **même changement pour « À venir »**. Constat : 23 fusées et satellites sur 56 cartes, 2 cartes de santé, aucun animal, car les
   cartes ★★★ (55 sur 86) passaient tous les plafonds. Désormais une carte doit donner envie à un non-passionné de noter la date ; 10 fusées au plus ; seuls les très
   grands événements passent quand l'onglet est plein (remplace sa règle du 04/11 « les ★★★ passent toujours »). **15 grands événements ajoutés** du 2 au 5 janvier (pleine Lune, comptages d'oiseaux,
   batteries à changer soi-même, vaccin contre le cancer, taxis volants, astéroïde, COP32…), dates vérifiées sur 2 sites. Détail : `qualite/CHAINE.md`.
