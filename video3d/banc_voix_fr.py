@@ -192,7 +192,10 @@ def mots(wav, langue):
     try:
         subprocess.run([sys.executable, "-m", "pip", "install", "-q", "faster-whisper"], check=True)
         from faster_whisper import WhisperModel
-        seg, _ = WhisperModel("small", compute_type="int8").transcribe(wav, language=langue, word_timestamps=True, condition_on_previous_text=False)
+        import numpy as np                          # décodé par ffmpeg : PyAV récent fait échouer faster-whisper (01/01/2027)
+        son = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", wav, "-f", "s16le", "-ac", "1", "-ar", "16000", "-"],
+                                           capture_output=True, check=True).stdout, np.int16).astype(np.float32) / 32768
+        seg, _ = WhisperModel("small", compute_type="int8").transcribe(son, language=langue, word_timestamps=True, condition_on_previous_text=False)
         json.dump([{"mot": m.word.strip(), "de": round(m.start, 3), "a": round(m.end, 3)} for g in seg for m in g.words],
                   open(wav.replace(".wav", ".mots.json"), "w"), ensure_ascii=False, indent=0)
     except Exception as e:                          # la voix reste utilisable sans les horaires
