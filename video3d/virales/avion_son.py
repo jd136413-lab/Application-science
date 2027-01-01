@@ -25,6 +25,14 @@ ding(a + 1.2, 88, .16)
 a = D['atlantique']; monte_(a, 2.3, 300, 3400, .4); notes(a + .1, (67, 72), .1, .14); notes(a + 2.25, (79, 84, 88), .08, .16)
 a = D['atterrit']; va(a, 1.1, 3200, 400, .6); grince(a + .10, .25, 900, 700, .16); bim(a + .1, 80, .7); vent(a + .1, 1.4, [(0, 0), (.3, 1), (1.4, 0)], (200, 1800), .6); grince(a + 1.4, 1.1, 300, 130, .12); gresille(a + 1.2, 1.5, [(0, .6), (1.5, 0)], .35)
 a = D['refuit']; goutte(a + .25, .32); rebond(a + .55, 230, .4); gouttes(a + .7, a + 1.5, .22, .18)
-F(0, D['rapide'] - .05, 'C G'); F(D['rapide'], D['chauffe'], 'Am F C G', 'marche', .45); F(D['chauffe'], D['titane'], 'Dm Am E', 'tendu', .5); F(D['titane'], D['fentes'], 'F G C G'); F(D['fentes'], D['fentes'] + 1.9, 'E', 'tendu', .45); F(D['fentes'] + 1.95, D['allumette'], 'C F G C', 'marche', .5)
-F(D['allumette'], D['eteint'] + .4, 'E', 'tendu', .35, 1.1); F(D['eteint'] + 1.5, D['demarre'] + 2.1, 'Am F', 'doux', .5); F(D['verte'] + .62, D['referme'], 'F G', 'marche', .42); F(D['referme'], D['missiles'], 'Am F C G', 'marche', .46); F(D['missiles'], D['aucun'], 'Am E', 'tendu', .38, 1.1); F(D['aucun'], D['atterrit'], 'F G C G'); F(D['atterrit'], D['refuit'] + .2, 'Am F', 'doux', .5)
-fin('avion')
+K = s.N / S
+fin('avion', plan=[
+ (0, D['rapide'] - .02, 'spy-glass', 16, -12, .02, .03),                           # l'espion qui fuit
+ (D['rapide'] + .1, D['chauffe'] + .2, 'movement-proposition', 16, -11, .05, .4),  # la vitesse
+ (D['chauffe'], D['allumette'], 'spy-glass', 48, -15, .5, .1),                     # l'explication : jazz d'espion, tout bas
+ (D['allumette'], D['eteint'] + .42, 'hidden-agenda', 76, -10, .05, .03),          # l'allumette tombe… plouf
+ (D['demarre'], D['demarre'] + 2.14, 'spy-glass', 56, -14, .3, .03),              # comment démarrer ?
+ (D['verte'] + .62, D['aucun'] + .08, 'movement-proposition', 117, -10, .03, .05), # il décolle, il accélère, les missiles
+ (D['aucun'] + 1.15, D['atterrit'], 'carefree', 0, -11, .02, .1),                  # aucun ne l'a touché
+ (D['atterrit'], D['refuit'] + .25, 'spy-glass', 140, -14, .2, .03),               # il atterrit, il refroidit
+ (D['refuit'] + .5, K, 'spy-glass', 16, -8, .02, .15)])

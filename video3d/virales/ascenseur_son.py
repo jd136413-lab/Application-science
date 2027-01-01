@@ -17,14 +17,17 @@ a = D['monte']; ding(a + .05, 88, .18); clac(a + .25, 300, .3); moteur(a + .4, 3
 a = D['iss']; va(a + .05, .7, 400, 1800, .35); notes(a + .5, (76, 79, 83), .12, .10, 1.5)
 a = D['tombe']; chute(a + .2, 1.6, 1100, 380, .10); va(a + .4, 1.2, 900, 2600, .35); bim(a + 2.5, 140, .5); rebond(a + 2.55, 300, .25)
 a = D['semaine']; tique(a + .1, 8, .2, .2); bim(a + 1.1, 100, .25)
-a = D['musique']                                                                   # la bossa nova d'ascenseur, volontairement bien audible
-for k, (m, b) in enumerate(((72, 36), (76, 0), (79, 43), (83, 0), (81, 36), (79, 0), (76, 43), (74, 0), (76, 36), (79, 43))):
-    t = a + .05 + k * .215; P('mus', pluck(hz(m), .42, 1500), t, .75, (-.3, .3)[k % 2]); P('bat', charl(), t, .30)
-    if b: P('mus', pluck(hz(b + 12), .4, 700), t, .8)
 a = D['japon']; va(a + .1, .5); notes(a + .4, (76, 81, 83), .11, .13); chute(a + 1.55, .5, 1400, 500, .12); rebond(a + 1.95, 480, .35); ding(a + 2.5, 91, .10, .6)
 a = D['boutons']
 for k in range(12): P('fx', cloche(hz(72 + (0, 2, 4, 7, 9, 12)[k % 6] + 12 * (k // 6)), .5), a + .55 + .085 * k, .11, (-.3, .3)[k % 2])
 clac(a + .55, 620, .3); rebond(a + 1.75, 240, .35)
-F(0, D['arrache'] + 2.05, 'C G Am F'); F(D['haut'], D['casse'], 'Am F C G'); F(D['casse'], D['casse'] + 1.8, 'E', 'tendu', .4); F(D['nano'], D['tire'], 'C F', 'doux', .55); F(D['tire'], D['contre'], 'Dm Am', 'tendu', .45); F(D['contre'], D['monte'], 'F G C G', 'marche', .47)
-F(D['monte'], D['iss'], 'Am F'); F(D['iss'], D['semaine'], 'C Em F G', 'doux', .5); F(D['japon'], D['boutons'], 'Am F C G'); F(D['boutons'], s.coupe, 'F G')
-fin('ascenseur', forts=[(D['musique'], D['japon'], 10)])
+K = s.N / S
+fin('ascenseur', plan=[
+ (0, D['arrache'] + 2.05, 'monkeys', 96, -12, .02, .03),                           # l'idée géniale, coupée net quand le satellite arrache tout
+ (D['haut'], D['casse'] + 1.8, 'floating-cities', 64, -15, .6, .03),               # l'explication : ambiance calme de l'espace, coupée quand le câble casse
+ (D['nano'], D['monte'] + .1, 'floating-cities', 104, -15, .4, .5),                # la solution
+ (D['monte'] + .25, D['monte'] + 2.84, 'local-forecast-elevator', 0, -16, .1, .03),# on monte : la petite musique de la cabine, tout bas, coupée par la surprise
+ (D['iss'], D['musique'], 'floating-cities', 148, -15, .5, .05),                   # pourquoi les astronautes flottent
+ (D['musique'], D['japon'] + .15, 'local-forecast-elevator', 0, -2, .01, .3),     # LE gag : la musique d'ascenseur passe devant
+ (D['japon'], D['boutons'] + .1, 'investigations', 12, -14, .3, .2),               # au laboratoire
+ (D['boutons'] + .55, K, 'local-forecast-elevator', 0, -5, .02, .15)])            # tous les étages : elle revient, jusqu'à Google Play

@@ -29,6 +29,13 @@ a = D['vis']
 for k in range(28): P('fx', metal(900 + 70 * (k % 7), .2), a + .55 + .052 * k, .08, (-.5, .5)[k % 2])
 notes(a + 2.05, (79, 84), .08, .15); va(a + 2.7, .3, 500, 2500, .4); clac(a + 2.8, 700, .3); va(a + 3.65, .5, 1800, 600, .35)
 for k in range(5): clac(a + 4.35 + .11 * k, 800 + 90 * (k % 2), .22 - .02 * k, .3)
-F(D['depart'], D['parebrise'], 'C G Am F', 'marche', .46); F(D['parebrise'], D['parebrise'] + 2.6, 'Am E', 'tendu', .5); F(D['pression'], D['pression'] + 2.0, 'E', 'tendu', .45); F(D['genoux'], D['plonge'], 'Am F Dm E', 'tendu', .42, 1.1); F(D['plonge'], D['inerte'], 'Am F C G Am E', 'marche', .42); F(D['inerte'], D['lacher'], 'Dm', 'doux', .7); F(D['lacher'], D['pose_'], 'Am E Am', 'tendu', .42, 1.1)
-F(D['pose_'] + .42, D['vivant'] + .9, 'F C', 'doux', .5); F(D['vivant'] + 1.05, D['veille'], 'C G F G', 'marche', .46); F(D['veille'], D['vis'] + 2.0, 'Am Dm', 'tendu', .5); F(D['vis'] + 2.05, s.coupe, 'Am E', 'tendu', .5)
-fin('pilote')
+K = s.N / S
+fin('pilote', plan=[
+ (0, D['depart'], 'volatile-reaction', 32, -13, .02, .03),                         # dehors !
+ (D['depart'], D['parebrise'] + .75, 'carefree', 0, -11, .05, .4),                 # les vacances
+ (D['parebrise'] + .7, D['parebrise'] + 2.6, 'hidden-agenda', 76, -12, .2, .03),   # les vis lâchent
+ (D['pression'], D['pression'] + 2.0, 'hidden-agenda', 28, -14, .3, .03),          # l'air sous pression
+ (D['genoux'], D['inerte'] + .1, 'volatile-reaction', 64, -14, .1, .6),            # l'urgence ; quand il ne bouge plus, plus de musique
+ (D['lacher'] + .1, D['pose_'] + .42, 'mountain-king', 91, -11, .2, .03),          # ils tiennent 20 minutes
+ (D['vivant'] + 1.05, D['veille'] + .1, 'carefree', 0, -10, .02, .4),              # vivant !
+ (D['veille'], K - 2.5, 'investigations', 12, -14, .3, .1), (K - 2.5, K, 'investigations', 20.6, -8, .1, .15)])

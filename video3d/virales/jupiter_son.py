@@ -28,6 +28,14 @@ a = D['flotte']; notes(a + .1, (69, 76, 81, 84), .35, .09, 2.6); gronde(a, 3.1, 
 a = D['mars']; chute(a, .3, 1400, 600, .14); s.impact(a + .32, .9, 52, 0); debris(a + .33, .7, 90, .6)
 for t in (1.75, 2.13, 2.51): bim(a + t, 120, .8); debris(a + t, .2, 20, .5)
 notes(a + 2.75, (72, 76, 79, 84), .08, .18)
-F(0, D['fournaise'], 'C G'); F(D['fournaise'], D['ouvre'] + 1.1, 'Am F Dm E', 'tendu', .42, 1.1); F(D['ammoniac'], D['descend'], 'F C G C', 'marche', .5); F(D['descend'], D['vingt'], 'Am', 'tendu', .5); F(D['orage'], D['ecrase'], 'Dm E', 'tendu', .4, 1.1); F(D['ecrase'], D['ecrase'] + 2.85, 'Am E', 'tendu', .5)
-F(D['sonde'], D['sonde'] + 1.35, 'F G'); F(D['ocean'] + 1.2, D['coule'], 'C Em F', 'doux', .55); F(D['coule'], D['arret'] + .9, 'Am F G', 'marche', .46); F(D['balance'], D['flotte'], 'F G C G'); F(D['flotte'], D['mars'], 'Am Em', 'doux', .6); F(D['mars'] + 1.0, s.coupe, 'C G F G', 'marche', .46)
-fin('jupiter')
+K = s.N / S
+fin('jupiter', plan=[
+ (0, D['fournaise'], 'carefree', 0, -11, .02, .03),                                # un petit saut tranquille…
+ (D['fournaise'], D['ouvre'] + 1.1, 'volatile-reaction', 32, -13, .03, .03),       # … la fournaise, coupée par le parachute
+ (D['ammoniac'], D['vingt'], 'floating-cities', 64, -14, .6, .1),                  # les nuages
+ (D['vingt'], D['orage'], 'carefree', 0, -7, .02, .03),                            # 20 degrés, transat
+ (D['orage'], D['ecrase'] + 2.88, 'volatile-reaction', 64, -14, .03, .03),         # l'orage, puis le baril écrasé
+ (D['sonde'], D['sonde'] + 1.34, 'floating-cities', 100, -13, .1, .03),            # la sonde meurt ; dans le noir, plus de musique
+ (D['ocean'] + 1.0, D['arret'] + .94, 'space-1990', 84, -13, 1.2, .03),            # l'océan, la descente, coupée à l'arrêt
+ (D['balance'], D['mars'] + .1, 'floating-cities', 120, -14, .5, .1),              # flotter pour toujours
+ (D['mars'] + .4, K, 'carefree', 0, -8, .02, .15)])

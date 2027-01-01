@@ -177,7 +177,7 @@ class Son:
         mu, ef = music * max(musique, 0) * duck[:, None], eff * effets * (1 - .45 * pr)[:, None]
         # la voix d'abord : la bande de la parole (300-4500 Hz) des autres sons descend juste assez pour rester 8 dB dessous
         if hasattr(s, 'enreg'):                               # niveau constant, `musique` dB par rapport à la voix, à peine baissé quand elle parle
-            q0 = pr > .6; dehors = s.enreg / np.sqrt(np.mean(s.enreg ** 2) + 1e-12) * np.sqrt(np.mean(v[q0] ** 2)) * 10 ** (musique / 20); mu = dehors * (1 - .25 * pr)[:, None]
+            q0 = pr > .6; dehors = s.enreg / (1 if getattr(s, 'montage', 0) else np.sqrt(np.mean(s.enreg ** 2) + 1e-12)) * np.sqrt(np.mean(v[q0] ** 2)) * 10 ** (musique / 20); mu = dehors * (1 - .25 * pr)[:, None]
         fond = mu + ef; medium = np.stack([fil(fond[:, c], 'band', (300, 4500), 2) for c in (0, 1)], 1)
         niv = lambda x, f: np.sqrt(np.maximum(fil(x ** 2, 'low', f, 1), 1e-9))
         lv, lm = niv(fil(v, 'band', (300, 4500), 2), 3.0), niv(medium.mean(1), 8.0)

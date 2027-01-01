@@ -26,6 +26,15 @@ a = D['legende']; gronde(a, 3.0, [(0, .5), (2.4, 1.5), (3, .3)], 28, 150, 1.0); 
 a = D['cinema']; clac(a + .55, 900, .6, .4); P('fx', fil(bruit(.06), 'band', (700, 5000)) * np.exp(-T(.06) / .012), a + .55, 1.0); rebond(a + .95, 300, .35); pop(a + 1.3)
 a = D['verifier']; vent(a, 2.5, [(0, .4), (2.5, .6)], (200, 1100), .4); grince(a + .9, .3, 260, 420, .14)
 for t in (.95, 1.25, 1.50, 1.70): clac(a + t, 190, .35, .5); bim(a + t, 95, .5)
-F(0, 1.3, 'Am', 'doux', .55); F(D['assiette'], D['urss'], 'Am F C G'); F(D['urss'], D['casse'], 'Am Dm', 'marche', .5); F(D['casse'], D['casse'] + 1.5, 'E', 'tendu', .4); F(D['pointe'], D['fossiles'], 'Am F'); F(D['fossiles'] + 1.5, D['coince'], 'C F', 'doux', .55); F(D['coince'], D['coince'] + 2.0, 'E', 'tendu', .4)
-F(D['detour'], D['thermo'], 'Am F C G', 'marche', .46); F(D['thermo'], D['ferme'] + .4, 'Dm Am E', 'tendu', .45); F(D['centre'], D['pomme'], 'Am F', 'doux', .55); F(D['pomme'], D['legende'], 'C G'); F(D['legende'], D['cinema'] + .5, 'Dm', 'tendu', .5, 1.1); F(D['cinema'] + .6, D['verifier'], 'C G'); F(D['verifier'], s.coupe, 'Am', 'tendu', .5)
-fin('kola', 'Am F')
+K = s.N / S
+fin('kola', plan=[
+ (0, D['assiette'], 'hidden-agenda', 0, -13, .02, .2),                             # le couvercle : mystère
+ (D['assiette'], D['casse'] + 1.54, 'investigations', 12, -15, .3, .03),           # l'explication, coupée quand le tuyau casse
+ (D['pointe'], D['coince'] + .1, 'investigations', 48, -15, .4, .3),               # la boue, les fossiles
+ (D['coince'] + .1, D['coince'] + 2.04, 'hidden-agenda', 64, -12, .1, .03),        # ça se tord… cassé
+ (D['detour'] + .05, D['detour'] + 4.42, 'mountain-king', 93, -9, .1, .03),        # la course au record
+ (D['thermo'], D['ferme'] + .42, 'hitman', 15, -15, .4, .03),                      # la chaleur monte, le trou se referme
+ (D['centre'], D['legende'] + .1, 'floating-cities', 64, -14, .4, .2),             # le centre de la Terre, la pomme
+ (D['legende'] + .1, D['cinema'] + .54, 'hitman', 60, -12, .6, .03),               # la légende de l'enfer, coupée par le clap de cinéma
+ (D['cinema'] + .75, D['verifier'], 'monkeys', 64, -9, .02, .1),                   # c'était un film
+ (D['verifier'], D['verifier'] + 2.5, 'hidden-agenda', 0, -13, .1, .1), (D['verifier'] + 2.5, K, 'hidden-agenda', 2.5, -8, .1, .15)])

@@ -303,3 +303,6 @@ Document complet pour Maxime : https://claude.ai/artifact/KF5tcjxSnZGGAh8UWHBxDe
   (un film = un tableau scène → étiquette). `essai_hab.sh <film> scene:t1,t2` montre les légendes sur des images d'essai en moins d'une minute.
 - **Voix d'abord**, puis `decoupe.py` donne la durée de chaque scène ; l'action tombe sur le mot, pas l'inverse.
 - **Une seule vidéo à la fois sur GitHub** : 20 machines partagées avec la chaîne des fiches (8 h 11 et 18 h 11).
+- **Musique (règles de Maxime, 01/01/2027)** : ne plus rien composer ; musiques libres déjà faites (`video3d/musiques/`, Kevin MacLeod, CC BY 4.0, auteur cité dans
+  la description) ; **changer de musique selon le moment** : ambiance discrète pendant les explications (-14 à -16 dB sous la voix), musique du sujet quand on en parle
+  (ascenseur), montée avant un choc, coupure nette sur le choc, silence quand c'est grave. Tableau `plan` en bas de chaque `<film>_son.py`.

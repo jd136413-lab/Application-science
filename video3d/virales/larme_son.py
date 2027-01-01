@@ -19,6 +19,12 @@ a = D['roi']; notes(a + .1, (67, 71, 74, 79), .11, .16, 1.0); clac(a + .5, 900, 
 a = D['tel']; va(a + .05, .5); notes(a + .5, (79, 84, 88), .08, .13); clac(a + 1.5, 800, .25)
 a = D['peur']; rebond(a + .1, 420, .35); s.coeur(a + .35, .4); s.coeur(a + .85, .45); s.coeur(a + 1.3, .5)
 a = D['sansqueue']; pop(a + .86, .45); notes(a + 1.0, (76, 79, 84), .08, .14)
-F(0, D['pince'] + 1.0, 'Am F'); F(D['fonte'], D['tire'], 'Am F C G'); F(D['tire'], D['fissure'], 'Dm Am', 'tendu', .5); F(D['fissure'], D['tendu'] + .7, 'C G Am F'); F(D['tendu'] + .9, D['poudre'] - .05, 'Am E', 'tendu', .4, 1.1)
-F(D['roi'], D['tel'], 'C G F G', 'marche', .46); F(D['tel'], D['peur'], 'F C', 'doux'); F(D['peur'], D['sansqueue'] + .8, 'E', 'tendu', .4); F(D['sansqueue'] + .86, s.coupe, 'C G')
-fin('larme')
+K = s.N / S
+fin('larme', plan=[
+ (0, D['pince'] + 1.0, 'sneaky-snitch', 0, -11, .01, .03),                        # le marteau : pas de farceur, coupé net par l'explosion
+ (D['fonte'], D['fissure'] + .1, 'investigations', 12, -16, .5, .5),               # l'explication : petite ambiance curieuse
+ (D['fissure'], D['tendu'] + .74, 'hidden-agenda', 28, -14, .3, .03),              # ça tient… puis la pince : coupé au claquement
+ (D['tendu'] + .95, D['poudre'] + .0, 'mountain-king', 89.5, -9, .05, .03),        # la fissure file : ça monte jusqu'à l'explosion
+ (D['roi'], D['tel'] + .2, 'monkeys', 64, -12, .02, .4),                           # le roi s'amuse
+ (D['tel'], D['peur'] + .05, 'investigations', 40, -15, .3, .05),                  # retour à l'explication, puis silence et cœur qui bat
+ (D['sansqueue'] + .86, K, 'sneaky-snitch', 47.5, -7, .02, .15)])                 # soulagement, puis Google Play

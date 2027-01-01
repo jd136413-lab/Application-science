@@ -23,8 +23,7 @@ def va(t, d=.5, a=500, b=2800, g=.4): P('fx', passe(d, a, b), t, g)             
 def monte_(t, d, a=200, b=5000, g=.5): P('fx', balai(d, a, b), t, g)
 def gronde(t, d, c, lo=30, hi=200, g=.7): P('fx', grondement(d, lo, hi, c), t, g)
 def ding(t, m=84, g=.16, d=1.2): P('fx', cloche(hz(m), d), t, g)
-def notes(t, L, pas=.09, g=.15, d=1.2):
-    for k, m in enumerate(L): P('fx', cloche(hz(m), d), t + pas * k, g, (-.3, .3)[k % 2])
+def notes(*a, **k): pass                                                                            # plus de petites mélodies composées (règle de Maxime du 01/01/2027) : elles jureraient avec la vraie musique
 def clac(t, f=420, g=.35, d=.8): P('fx', metal(f, d), t, g)
 def bim(t, f=110, g=.6): P('fx', tom(f), t, g)
 def verre_casse(t, g=.6, n=70): P('fx', eclats(.7, n), t, g); P('fx', fil(bruit(.18), 'high', 3500) * np.exp(-T(.18) / .035), t, .55 * g)
@@ -45,16 +44,23 @@ def bips(t, n=3, pas=.18, f=1900, g=.10):
 def chute(t, d=.8, a=1100, b=300, g=.16): u = T(d); P('fx', np.sin(2 * np.pi * np.cumsum(a * (b / a) ** (u / d)) / S) * env(len(u), .03, .2) * (1 + .15 * np.sin(2 * np.pi * 7 * u)), t, g)
 def tique(t, n=6, pas=.25, g=.16):
     for k in range(n): P('fx', fil(bruit(.03), 'band', (2000, 7000)) * np.exp(-T(.03) / .004), t + k * pas, g, (-.2, .2)[k % 2])
-def fin(film, suite='C G', forts=()):
-    """MUS=<clé> (ou MUS=<clé>@<début en s>) : musique libre enregistrée (<W>/musiques/<clé>.mp3) à la place des instruments calculés (règle de Maxime du 01/01/2027).
-    forts : moments (début, fin, dB) où la musique passe devant. NIV : niveau en dB par rapport à la voix."""
-    s.pause_appli(suite, .02); m = os.environ.get('MUS')
-    if not m: return s.finir(film, W, musique=.30, effets=.40)
+def extrait(cle, debut, duree, caler=True):
+    """`duree` secondes d'une musique libre (<W>/musiques/<cle>.mp3) à partir de `debut`, calé sur l'attaque la plus nette autour, ramené à un niveau de 1."""
     import subprocess
-    cle, _, d = m.partition('@'); tmp = f'{W}/mus_{film}.wav'
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', d or '0', '-i', f'{W}/musiques/{cle}.mp3', '-t', str(s.N / S + 2), '-ar', str(S), '-ac', '2', '-af', 'dynaudnorm=f=400:g=21:m=6', tmp], check=True)
-    if forts:
-        x, _ = sf.read(tmp); u = np.arange(len(x)) / S; g = np.zeros(len(x))
-        for a, z, db in forts: g += db * np.clip((u - a) / .15, 0, 1) * np.clip((z - u) / .25, 0, 1)
-        sf.write(tmp, x * (10 ** (g / 20))[:, None] * .5, S)
-    s.piste(tmp); s.finir(film, W, musique=float(os.environ.get('NIV', -12)), effets=.40)
+    lit = lambda a, d: np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{max(0, a):.3f}', '-i', f'{W}/musiques/{cle}.mp3', '-t', f'{d:.3f}', '-ac', '2', '-ar', str(S), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).reshape(-1, 2).astype(float)
+    a0 = max(0, debut - .6); x = lit(a0, duree + 1.8)
+    if caler:
+        h = 480; z = x[:int(1.2 * S)].mean(1); e = np.sqrt(np.mean(z[:len(z) // h * h].reshape(-1, h) ** 2, 1) + 1e-9); f = np.diff(np.log(e + 1e-3)); k = max(0, int(np.argmax(f)) * h - 300)
+    else: k = int((debut - a0) * S)
+    x = x[k:k + int(duree * S)]; h = int(.4 * S); r = np.sort([np.sqrt(np.mean(x[i:i + h] ** 2)) for i in range(0, max(1, len(x) - h), h)]); return x / (np.mean(r[len(r) // 2:]) + 1e-9)
+
+
+def fin(film, suite='C G', plan=()):
+    """plan : la musique change avec l'histoire (demande de Maxime du 01/01/2027, musiques libres déjà faites, plus rien de composé ici).
+    Chaque ligne : (t0, t1, clé, début dans le morceau, dB par rapport à la voix, entrée en s, sortie en s). Une sortie courte (.03) = coupure nette sur un choc."""
+    s.pause_appli(suite, .02); plan = [] if os.environ.get('SM') else plan
+    m = np.zeros((s.N, 2))
+    for t0, t1, cle, deb, db, e, r in plan:
+        x = extrait(cle, deb, t1 - t0); n = len(x); u = np.arange(n) / S; g = np.minimum(1, u / max(e, .005)) * np.clip((n / S - u) / max(r, .005), 0, 1); i = int(t0 * S); n = min(n, s.N - i)
+        m[i:i + n] += (x * g[:, None] * 10 ** (db / 20))[:n]
+    s.enreg, s.montage = m, 1; s.finir(film, W, musique=0, effets=.40)
