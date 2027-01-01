@@ -1,0 +1,116 @@
+{
+ "phrases": [
+  {
+   "de": 0.245,
+   "a": 2.685,
+   "t": 0.0,
+   "vite": 1.0,
+   "texte": "Le pilote est dehors. Et l'avion vole encore."
+  },
+  {
+   "de": 2.9,
+   "a": 6.89,
+   "t": 2.56,
+   "vite": 1.0,
+   "texte": "1990. 81 passagers décollent d'Angleterre pour aller au soleil."
+  },
+  {
+   "de": 7.135,
+   "a": 10.535,
+   "t": 6.67,
+   "vite": 1.0,
+   "texte": "Mais 13 minutes plus tard, à 5 000 mètres, le pare-brise s'envole."
+  },
+  {
+   "de": 10.88,
+   "a": 15.22,
+   "t": 10.19,
+   "vite": 1.0,
+   "texte": "Dans l'avion, l'air est sous pression. Donc il se rue dehors. Et il emporte le commandant."
+  },
+  {
+   "de": 15.605,
+   "a": 20.885,
+   "t": 14.65,
+   "vite": 1.0,
+   "texte": "Mais ses genoux se coincent dans les commandes. Le voilà plié sur le toit, en plein vent, à 600 km/h."
+  },
+  {
+   "de": 21.29,
+   "a": 23.25,
+   "t": 20.05,
+   "vite": 1.0,
+   "texte": "Un steward plonge et l'attrape par la ceinture."
+  },
+  {
+   "de": 23.49,
+   "a": 26.005,
+   "t": 22.13,
+   "vite": 1.0,
+   "texte": "Mais ses jambes poussent les commandes. Donc l'avion pique du nez !"
+  },
+  {
+   "de": 26.29,
+   "a": 29.715,
+   "t": 24.765,
+   "vite": 1.0,
+   "texte": "Le copilote est seul. Et avec ce vent, il n'entend même plus la tour de contrôle."
+  },
+  {
+   "de": 30.13,
+   "a": 32.93,
+   "t": 28.31,
+   "vite": 1.0,
+   "texte": "Dehors, le commandant ne bouge plus. Ils le croient mort."
+  },
+  {
+   "de": 33.335,
+   "a": 34.575,
+   "t": 31.23,
+   "vite": 1.0,
+   "texte": "Alors pourquoi ne pas le lâcher ?"
+  },
+  {
+   "de": 34.995,
+   "a": 39.135,
+   "t": 32.59,
+   "vite": 1.0,
+   "texte": "Parce qu'il pourrait finir dans un moteur. Donc ils tiennent. Ils se relaient. 20 minutes."
+  },
+  {
+   "de": 39.435,
+   "a": 41.595,
+   "t": 36.85,
+   "vite": 1.0,
+   "texte": "L'avion se pose. Tout le monde est vivant."
+  },
+  {
+   "de": 42.06,
+   "a": 45.725,
+   "t": 39.13,
+   "vite": 1.0,
+   "texte": "Et le commandant ? Vivant aussi ! Quelques os cassés, et des engelures."
+  },
+  {
+   "de": 45.965,
+   "a": 48.335,
+   "t": 42.915,
+   "vite": 1.0,
+   "texte": "Moins de cinq mois plus tard, il pilotait à nouveau."
+  },
+  {
+   "de": 48.795,
+   "a": 51.94,
+   "t": 45.405,
+   "vite": 1.0,
+   "texte": "Et tout ça pour quoi ? La veille, on avait changé le pare-brise."
+  },
+  {
+   "de": 52.125,
+   "a": 56.985,
+   "t": 48.67,
+   "vite": 1.0,
+   "texte": "Sur 90 vis, 84 étaient trop fines. De moins d'un millimètre."
+  }
+ ]
+}

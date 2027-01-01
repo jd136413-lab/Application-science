@@ -1,0 +1,123 @@
+{
+ "phrases": [
+  {
+   "de": 0.105,
+   "a": 3.48,
+   "t": 0.0,
+   "vite": 1.0,
+   "texte": "Cet avion perd son carburant. Et personne ne le répare."
+  },
+  {
+   "de": 3.56,
+   "a": 8.12,
+   "t": 3.495,
+   "vite": 1.0,
+   "texte": "Pourtant, c'est l'avion à réaction le plus rapide du monde : 3 500 km/h."
+  },
+  {
+   "de": 8.37,
+   "a": 14.48,
+   "t": 8.175,
+   "vite": 1.0,
+   "texte": "Mais à cette vitesse, l'air n'a plus le temps de s'écarter. Il s'écrase sur l'avion, et le chauffe à 300 degrés."
+  },
+  {
+   "de": 14.515,
+   "a": 17.345,
+   "t": 14.405,
+   "vite": 1.0,
+   "texte": "L'aluminium ramollirait. Donc ils le construisent en titane."
+  },
+  {
+   "de": 17.315,
+   "a": 21.355,
+   "t": 17.355,
+   "vite": 1.0,
+   "texte": "Mais le titane chaud gonfle. En plein vol, l'avion s'allonge de 10 centimètres !"
+  },
+  {
+   "de": 21.575,
+   "a": 25.55,
+   "t": 21.515,
+   "vite": 1.0,
+   "texte": "Si tu colles les plaques, elles se tordent. Donc ils laissent des fentes entre elles. Exprès."
+  },
+  {
+   "de": 25.55,
+   "a": 30.665,
+   "t": 25.61,
+   "vite": 1.0,
+   "texte": "Mais derrière ces plaques, il n'y a pas de réservoir. Le réservoir, c'est l'avion. Donc au sol, ça goutte."
+  },
+  {
+   "de": 30.755,
+   "a": 32.565,
+   "t": 30.845,
+   "vite": 1.0,
+   "texte": "Attends, et si quelqu'un jette une allumette ?"
+  },
+  {
+   "de": 32.61,
+   "a": 35.59,
+   "t": 32.775,
+   "vite": 1.0,
+   "texte": "Rien. Ce carburant est si dur à allumer qu'elle s'éteint dedans."
+  },
+  {
+   "de": 35.715,
+   "a": 39.49,
+   "t": 35.875,
+   "vite": 1.0,
+   "texte": "Mais alors, comment tu démarres ? Avec un produit qui prend feu tout seul, au contact de l'air."
+  },
+  {
+   "de": 39.45,
+   "a": 41.245,
+   "t": 39.77,
+   "vite": 1.0,
+   "texte": "Une flamme verte, et il décolle."
+  },
+  {
+   "de": 41.435,
+   "a": 45.09,
+   "t": 41.685,
+   "vite": 1.0,
+   "texte": "Il accélère, il chauffe, il gonfle... et les fentes se referment toutes seules."
+  },
+  {
+   "de": 45.115,
+   "a": 48.91,
+   "t": 45.46,
+   "vite": 1.0,
+   "texte": "On lui a tiré dessus des centaines de missiles. Sa défense ? Accélérer."
+  },
+  {
+   "de": 48.895,
+   "a": 50.56,
+   "t": 49.375,
+   "vite": 1.0,
+   "texte": "Aucun ne l'a jamais abattu."
+  },
+  {
+   "de": 50.63,
+   "a": 53.355,
+   "t": 51.16,
+   "vite": 1.0,
+   "texte": "New York-Londres en 1 h 55. Le temps d'un film."
+  },
+  {
+   "de": 53.47,
+   "a": 56.235,
+   "t": 54.005,
+   "vite": 1.0,
+   "texte": "Puis il atterrit. Il refroidit. Il rétrécit."
+  },
+  {
+   "de": 56.245,
+   "a": 57.251,
+   "t": 56.89,
+   "vite": 1.0,
+   "texte": "Et il se remet à fuir."
+  }
+ ]
+}

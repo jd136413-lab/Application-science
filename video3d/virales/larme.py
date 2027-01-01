@@ -85,7 +85,7 @@ def atelier(coul=(.10, .20, .24), lueur=(.10, .55, .70), haut=(.02, .16, .24), b
     studio(haut=haut, lueur=lueur)
     s = disque(40, beton("sol", coul, .5), -3.0 if bloc else 0.0)
     if bloc:
-        revolution([(0, 0), (2.9, 0), (3.0, -.12), (3.0, -2.9), (0, -3)], bois("billot", (.42, .22, .09), (.17, .07, .025), .6), cotes=80)
+        revolution([(0, 0), (2.9, 0), (3.0, -.12), (3.0, -2.9), (0, -3)], bois("billot", (.44, .23, .10), (.27, .125, .05), .6), cotes=80)
     panneau((-6, -3, 6), (0, 0, 2), 3, 900, (1, .96, .9), 2.5)
     panneau((6, 2, 5), (0, 0, 2), 2, 700, (.6, .85, 1), 3)
     panneau((0, -5, 9), (0, 0, 0), 4, 500)
@@ -138,7 +138,7 @@ class Pince:
 class Boom:
     """La larme se pulvérise, de la queue vers la tête. M : matrice de l'objet (mêmes axes que la larme)."""
 
-    def __init__(self, n=2600, g=1, q=1.0, vite=1.0):
+    def __init__(self, n=7000, g=1, q=1.0, vite=1.0):
         r = np.random.default_rng(g)
         self.n = n
         s = np.where(r.random(n) < .72, r.beta(1.6, 3.2, n) * .22, r.random(n))                 # surtout la tête
@@ -148,12 +148,12 @@ class Boom:
         d = np.stack([np.cos(a) * k, np.sin(a) * k, r.normal(0, .35, n)], 1)
         self.p0 = axe_larme(s, q) + d * R[:, None] * [1, 1, .3]
         self.v = (d + r.normal(0, .25, (n, 3))) * (1.4 + 6.5 * R[:, None] * r.random((n, 1)) ** 1.5) * vite
-        self.r = (.012 + .05 * r.random(n) ** 3) * (.5 + R)
+        self.r = (.008 + .030 * r.random(n) ** 3) * (.5 + R)
         self.k = r.random(n)
         m = Mat("poudre")
         m.fin(m.principe((.93, .97, 1.0), .12, emission=(.75, .92, 1.0), force=.25, Coat_Weight=1.0))
         self.P = Points("poudre", n, m.m)
-        ng = 110
+        ng = 260
         self.ig = np.argsort(-R * (.3 + self.k))[:ng]
         self.E = Eclats(ng, verre("eclats_v"), g=g)
         self.F = Fumee(110, (.90, .96, 1.0), .30, .45, 1.2, g=g + 7)
@@ -172,7 +172,7 @@ class Boom:
         k = np.linalg.norm(M[:3, 0]) * ech
         self.P.pose(P, self.r * k * vu)
         i = self.ig
-        self.E.pose(P[i], u[i] * (4 + 9 * self.k[i]), (.10 + .26 * self.k[i]) * k * vu[i])
+        self.E.pose(P[i], u[i] * (4 + 9 * self.k[i]), (.06 + .26 * self.k[i] ** 2) * k * vu[i])
         f = self.fr
         uf = u[f]
         self.F.p.pose(P[f] + np.array([0, 0, .25]) * uf[:, None], (.10 + .55 * (1 - np.exp(-3 * uf))) * k * vu[f], op=dust * np.exp(-1.1 * uf) * vu[f])
@@ -209,7 +209,7 @@ def marteau(d, T=(.22, 1.02, 1.80)):
     c = Camera(46)
 
     def image(t):
-        h = choc(t, T)
+        h = choc(t, T, 40)
         M.pose((-5.72, -.15, 3.24), h * .9, 0)
         av = [x for x in T if t >= x]
         e = t - av[-1] if av else 9
@@ -217,24 +217,18 @@ def marteau(d, T=(.22, 1.02, 1.80)):
         F.eclate((0, 0, 1.9), e if e < 1 else -1, .9, .05, .28, .5, .6)
         s = math.exp(-9 * e) * math.sin(e * 70) * .10 if e < .8 else 0
         u = t / max(d, 2)
-        c.pose((1.6 + 1.2 * u, -12.8 + 1.0 * u, 4.6 - .5 * u), (.35, 0, 2.15 + s), flou=12.8, ouv=.5)
+        c.pose((1.6 + 1.2 * u, -13.6 + 1.0 * u, 4.9 - .5 * u), (.1, 0, 2.75 + s), flou=13.6, ouv=.5)
         return dict(tete=(0, -.9, 1.1))
     return image
 
 
-def boucle(d):
-    """Dernière scène : le marteau se lève au-dessus de la larme, et on retombe sur la première image."""
-    f = marteau(d)
-    return lambda t: f(t - d)
-
-
-def pince(d, casse=.62):
+def pince(d, casse=1.02):
     """La pince casse la queue : tout explose, au ralenti."""
     atelier(lueur=(.75, .28, .06), haut=(.16, .05, .06), coul=(.20, .12, .11))
     l = larme(verre_coupe())
     l.matrix_world = mat4((0, 0, .96))
     u_ = lit_u(l)
-    B, P = Boom(3600), Pince(.9)
+    B, P = Boom(10000), Pince(.72)
     b = axe_larme(.60) + V(0, 0, .96)
     c = Camera(46)
     fl = lampe((0, -2, 3), 0, (1, .85, .6), 1.0)
@@ -244,7 +238,7 @@ def pince(d, casse=.62):
         bouge(l, vis=(u_ < (1 - e / .16 if e > 0 else 2)) * 1.0)
         B.pose(e * .55, mat4((0, 0, .96)), T=.16 * .55, g=(0, 0, -.9), dust=.9)
         k = SS(t, 0, casse - .15)
-        P.pose(MIX(b + V(2.2, -.2, .2), b, k) + V(.5, 0, .1) * SS(e, 0, .5), 13 * (1 - SS(t, casse - .15, casse)), rot(0, -8, 0))
+        P.pose(MIX(b + V(2.2, -.2, .2), b, k) + V(.5, 0, .1) * SS(e, 0, .5), 13 * (1 - SS(t, casse - .15, casse)), rot(0, -28, 0))
         fl.data.energy = 5000 * math.exp(-9 * e) if e > 0 else 0
         u = t / d
         c.pose((1.2 - 1.6 * u, -14.5 + 1.5 * u, 4.4), (.2, 0, 3.3 - .9 * SS(t, casse, casse + .8)), tremble=2.5 * math.exp(-3 * e) if e > 0 else 0, t=t, flou=14, ouv=.6)
@@ -253,21 +247,24 @@ def pince(d, casse=.62):
 
 
 # ------------------------------------------------------------------ la fabrication
-def mat_fondu(nom="fondu", force=5.0):
+def mat_fondu(nom="fondu", force=2.0):
     m = Mat(nom)
     f = m.n("LayerWeight", .45, sortie=1)
-    c = m.rampe(f, (0, (1, .55, .10)), (.55, (1, .22, .015)), (1, (.75, .05, .005)))
+    c = m.rampe(f, (0, (1, .36, .03)), (.55, (1, .15, .006)), (1, (.70, .03, .002)))
     return m.fin(m.principe((1, .3, .03), .08, emission=c, force=force, Coat_Weight=1))
 
 
 def bassine(r=3.3, h=8.0, niveau=.86):
-    v = revolution([(0, -.15), (r + .12, -.15), (r + .12, h), (r, h), (r, 0), (0, 0)], verre("paroi", (.95, .99, 1.0)), cotes=96)
+    p = Mat("paroi")
+    k = p.n("LayerWeight", .28, sortie=1)
+    p.fin(p.n("MixShader", p.math("ADD", .05, p.math("MULTIPLY", k, .55), borne=True), p.n("BsdfTransparent", (.93, .98, 1)), p.n("BsdfGlossy", (.9, .97, 1), .02)))
+    v = revolution([(0, -.15), (r + .12, -.15), (r + .12, h), (r, h), (r, 0), (0, 0)], p.m, cotes=96)
     m = Mat("eau_b")
     z = m.n("SeparateXYZ", m.n("NewGeometry", sortie=0), sortie=2)
     f = m.n("LayerWeight", .25, sortie=1)
     c = m.melange(m.plage(z, 0, h), (.005, .16, .42), (.05, .55, .85))
-    e = m.n("AddShader", m.n("BsdfGlossy", (.8, .95, 1), .03), m.n("Emission", c, .22))
-    m.fin(m.n("MixShader", m.math("ADD", .20, m.math("MULTIPLY", f, .5), borne=True), m.n("BsdfTransparent", (.55, .86, .97)), e))
+    e = m.n("AddShader", m.n("BsdfGlossy", (.8, .95, 1), .03), m.n("Emission", c, .55))
+    m.fin(m.n("MixShader", m.math("ADD", .22, m.math("MULTIPLY", f, .5), borne=True), m.n("BsdfTransparent", (.70, .93, 1)), e))
     o = revolution([(0, .02), (r - .03, .02), (r - .03, h * niveau), (0, h * niveau)], m.m, cotes=96)
     return v, o, h * niveau
 
@@ -285,6 +282,16 @@ def fonte(d, lache=.9):
     _, _, N = bassine()
     mf = mat_fondu()
     l = larme(mf, n=110)
+    c0 = lit_co(l)
+    c0[:, 2] += .95
+
+    def etire(lam):                                                       # longueur de la queue : 0 = boule, 1 = larme
+        q = c0.copy()
+        h = np.maximum(c0[:, 2] - 1.25, 0)
+        q[:, 2] = np.minimum(c0[:, 2], 1.25) + h * lam
+        q[:, 0] = c0[:, 0] * lam + (1 - lam) * np.where(h > 0, c0[:, 0] - np.interp(c0[:, 2], axe_larme(np.linspace(0, 1, 60))[:, 2] + .95, axe_larme(np.linspace(0, 1, 60))[:, 0]), c0[:, 0])
+        q[:, 2] -= .95
+        bouge(l, q)
     can = fuseau([(0, 0, 0), (0, 0, 7)], .42, .42, verre("canne", (1, .98, .95)), haut=(0, 1, 0))
     bout_ = sphere((0, 0, 0), .62, mf)
     lum = lampe((0, -1, 0), 900, (1, .42, .08), .8)
@@ -300,15 +307,16 @@ def fonte(d, lache=.9):
         bout_.location = (0, 0, H)
         bout_.scale = (1, 1, 1 + .25 * SS(t, 0, lache))
         e = t - lache
+        te = math.sqrt((H - 2.4 - N) / 16)                                      # entrée dans l'eau
         if e < 0:
-            z, al = H - 1.0 - 1.2 * SS(t, 0, lache) ** 2, .10 + .05 * SS(t, 0, lache)
+            z, lam, kk = H - .5 - 1.9 * SS(t, 0, lache) ** 2, .30, .58 + .24 * SS(t, 0, lache)
         else:
-            z, al = H - 2.2 - 16 * e * e, .15 + .25 * SS(e, 0, .5)
-        te = math.sqrt((H - 2.2 - N) / 16)                                      # entrée dans l'eau
+            z, lam, kk = H - 2.4 - 16 * e * e, .30 + .32 * SS(e, 0, .5), .82
         if e > te:
             z = N - 4.9 * OUT(min(1, (e - te) / .9))
-            al = .40 + .05 * SS(e, te, te + .4)
-        l.matrix_world = Matrix.Translation((0, 0, z)) @ Matrix.Diagonal((.95, .95, .95 * al / .45 if e > te else .95 * (al + .25), 1))
+            lam = .62
+        etire(lam)
+        l.matrix_world = Matrix.Translation((0, 0, z)) @ Matrix.Diagonal((kk, kk, kk, 1))
         lum.location = (0, -2.0, z)
         F.jet((-2.0, 0, 14.6), (4.2, 0, 0), t, .5, .18, .55, .9, .10)
         x = e - te
@@ -341,12 +349,12 @@ def mat_coupe_chaud():
     """c : chaleur 0..1 (orange fondu au cœur, bleu verre froid au bord) ; e : tension, montrée en bandes de couleur."""
     m = Mat("coupe")
     k = m.attr("c")
-    froid = m.melange(m.bruit(pos(m), 3, 3), (.10, .50, .72), (.20, .72, .90))
-    chaud = m.rampe(k, (0, (.55, .02, .004)), (.5, (1, .20, .01)), (1, (1, .62, .14)))
+    froid = m.melange(m.bruit(pos(m), 3, 3), (.04, .48, .80), (.10, .70, .95))
+    chaud = m.rampe(k, (0, (.55, .012, .002)), (.5, (1, .13, .005)), (1, (1, .38, .04)))
     f = m.plage(k, .30, .42)
     ar = m.rampe(m.math("FRACT", m.math("MULTIPLY", m.attr("p"), 3.1)), *ARC)
     c = m.melange(m.attr("e"), m.melange(f, froid, chaud), ar)
-    fo = m.math("ADD", m.math("MULTIPLY", f, 2.4), m.math("ADD", .18, m.math("MULTIPLY", m.attr("e"), .45)))
+    fo = m.math("ADD", m.math("MULTIPLY", f, 1.1), m.math("ADD", .30, m.math("MULTIPLY", m.attr("e"), .45)))
     return m.fin(m.principe(c, .25, emission=c, force=fo, Coat_Weight=.5))
 
 
@@ -360,7 +368,7 @@ def demi(l):
 
 def scene_coupe():
     rendu(.2, verre=6)
-    studio(haut=(.01, .20, .42), bas=(.003, .05, .16), lueur=(.03, .40, .62), large=2.0, force=.5)
+    studio(haut=(.006, .05, .17), bas=(.002, .012, .05), lueur=(.02, .17, .42), large=2.0, force=.6)
     panneau((-6, -5, 6), (0, 0, 1), 3, 700, (.9, .97, 1), 2.5)
     panneau((6, -3, 4), (0, 0, 1), 2, 500, (.7, .9, 1), 3)
     o, p, s = coupe_larme(mat_coupe_chaud())
@@ -371,7 +379,7 @@ def scene_coupe():
     def bul(t):
         q = (k[:, 0] + t * (.10 + .12 * k[:, 3])) % 1
         x = (k[:, 1] - .5) * 9
-        B.pose(np.stack([x + .15 * np.sin(q * 20 + k[:, 2] * 6), 1.5 + 5 * k[:, 2], -4 + 12 * q], 1), .02 + .10 * k[:, 3] ** 2)
+        B.pose(np.stack([x + .15 * np.sin(q * 20 + k[:, 2] * 6), 1.5 + 5 * k[:, 2], -4 + 12 * q], 1), .02 + .07 * k[:, 3] ** 2)
     return o, p, s, l, bul
 
 
@@ -456,7 +464,7 @@ def ecrase(d):
 def fissure(d):
     """Gros plan de la surface : une fissure essaie de s'ouvrir, deux bonshommes la referment en poussant."""
     rendu(.35, verre=6)
-    ciel(sol=(.4, -.6, .6), nuages=.35, ech=.8, zenith=(.03, .28, .62))
+    ciel(sol=(.4, -.6, .6), nuages=.5, ech=.8, zenith=(.01, .20, .75), horizon=(.22, .60, 1.0), force=1.5)
     soleil((-.4, .6, -.7), 3.2, (1, .95, .88))
     x = np.linspace(-9, 9, 181)
     z = np.array([0, -.15, -.45, -.9, -1.5, -2.3, -3.2, -6.0])
@@ -479,18 +487,18 @@ def fissure(d):
         PX = X + (np.where(X >= 0, 1, -1) * w + zig * np.clip(-Z * 2, 0, 1)) * np.exp(-np.abs(X) / 1.6)
         bouge(face, np.stack([PX, 0 * X, Z], -1).reshape(-1, 3), g=(.10 * np.exp(-np.abs(X) / 2.0)).ravel())
         d0 = PX[0]
-        bouge(dessus, np.concatenate([np.stack([d0, 0 * d0, 0 * d0], 1), np.stack([d0, 0 * d0 + 6, 0 * d0], 1)]), g=np.zeros(2 * len(x)))
+        bouge(dessus, np.concatenate([np.stack([d0, 0 * d0, 0 * d0], 1), np.stack([d0, 0 * d0 + 90, 0 * d0], 1)]), g=np.zeros(2 * len(x)))
         zz = np.linspace(0, -prof, 24)
         P = np.stack([(.16 * np.sin(zz * 5) + .07 * np.sin(zz * 13)) * np.clip(-zz * 2, 0, 1), 0 * zz - .03, zz], 1)
         ww = np.maximum(.030, o * np.clip(1 + zz / prof, 0, 1) ** .8)[:, None] * [[1, 0, 0]]
         bouge(creux, np.stack([P - ww, P + ww], 1).reshape(-1, 3))
         pas = SS(t, .30, .75)
         for i, (b, sg) in enumerate(zip(bo, (-1, 1))):
-            xb = sg * (2.55 - .75 * pas + .05 * math.sin(t * 24 + i) * pas)
+            xb = sg * (2.35 - .80 * pas + .05 * math.sin(t * 24 + i) * pas)
             e = .5 + .5 * math.sin(t * 9 + i * 2)
-            b.pose((xb, .75, .392 * 2.5), rot(-16 * pas, 0, 90 * sg), 2.5, ((-.10, .30, .24), (.10, .30, .24), (-.09, -.20 - .05 * e, -.27), (.09, .10, -.31)), tete=(12, 0, 0), bouche=.35 + .5 * pas, yeux=1.1, sourcil=-.6 * pas)
+            b.pose((xb, .75, .392 * 3.1), rot(-16 * pas, 0, 90 * sg), 3.1, ((-.10, .30, .24), (.10, .30, .24), (-.09, -.20 - .05 * e, -.27), (.09, .10, -.31)), tete=(12, 0, 0), bouche=.35 + .5 * pas, yeux=1.1, sourcil=-.6 * pas)
         u = t / d
-        c.pose((.6 - 1.0 * u, -10.5 + 1.2 * u, 2.1), (0, 0, .25), tremble=.5 * pas, t=t)
+        c.pose((.6 - 1.0 * u, -9.6 + 1.2 * u, 2.1), (0, 0, .55), tremble=.5 * pas, t=t)
         return dict(fis=(0, 0, -1.2))
     return image
 
@@ -590,7 +598,7 @@ def queue(d):
     return image
 
 
-def tendu(d, casse=.75, coeur=1.9):
+def tendu(d, casse=.75, coeur=2.95):
     """On casse la queue : la fissure entre ; au cœur, tout est tendu comme des élastiques."""
     rendu(.2, verre=5)
     studio(haut=(.16, .03, .05), bas=(.03, .006, .015), lueur=(.65, .16, .05), large=2.2, force=.45)
@@ -628,7 +636,7 @@ def tendu(d, casse=.75, coeur=1.9):
         Cc = np.stack([.05 * np.sin(z * 9) + .02 * np.sin(z * 23), 0 * z - .05, z], 1)
         bouge(fi, (Cc[:, None] + (.030 if t > casse else 0) * np.linspace(1, .25, 40)[:, None, None] * np.stack([np.cos(A), np.sin(A), 0 * A], 1)[None]).reshape(-1, 3))
         bouge(o, c=np.clip(.62 * p * SS(t, coeur - .6, coeur), 0, 1))
-        pose_cam(c, t, (0, (1.0, -11, 5.0), (.2, 0, 4.4)), (casse + .15, (.8, -10, 4.8), (.1, 0, 4.1)), (coeur, (-.3, -9.0, 1.4), (0, 0, .75)), (d, (-.6, -8.0, 1.1), (0, 0, .55)))
+        pose_cam(c, t, (0, (1.0, -9.6, 4.9), (.2, 0, 4.3)), (casse + .15, (.8, -9.2, 4.6), (.1, 0, 4.0)), (coeur, (-.3, -7.2, 1.3), (0, 0, .70)), (d, (-.6, -6.2, .9), (0, 0, .45)))
         return dict(coeur=(0, 0, 0), fente=(0, 0, zb))
     return image
 
@@ -699,7 +707,7 @@ def poudre(d):
     atelier(lueur=(.75, .28, .06), haut=(.16, .05, .06), coul=(.20, .12, .11))
     l = larme(verre_coupe())
     l.matrix_world = mat4((0, 0, .96))
-    B = Boom(5200, g=4, vite=1.15)
+    B = Boom(16000, g=4, vite=1.15)
     u_ = lit_u(l)
     fl = lampe((0, -2, 3), 0, (1, .85, .6), 1.0)
     c = Camera(46)
@@ -737,7 +745,7 @@ def sans_lunettes(b):
     return b
 
 
-def roi(d, casse=1.55):
+def roi(d, casse=2.25):
     """Le roi joue avec la larme… qui lui explose dans les mains."""
     rendu(.35, verre=6)
     studio(haut=(.16, .02, .03), bas=(.05, .01, .01), lueur=(.5, .12, .05), large=1.2, force=.55)
@@ -765,7 +773,7 @@ def roi(d, casse=1.55):
         q.parent, q.location = b.tete, (0, 0, -.325)
     l = larme(verre_coupe(), n=90)
     u_ = lit_u(l)
-    B = Boom(2600, g=6, vite=1.3)
+    B = Boom(7000, g=6, vite=1.3)
     Z0 = .392 * K
     c = Camera(40)
     AP = ((-.30, .16, .22), (.30, .16, .22), (-.085, 0, -.33), (.085, 0, -.33))
@@ -773,17 +781,17 @@ def roi(d, casse=1.55):
     def image(t):
         e = t - casse
         ap = e > 0
-        md = MIX(V(.34, .16, .46), V(.17, .22, .54), SS(t, casse - .7, casse - .05))
+        md = MIX(V(.38, .14, .34), V(.34, .20, .50), SS(t, casse - .7, casse - .05))
         po = ((-.15, .25, .16), tuple(md), (-.085, 0, -.33), (.085, 0, -.33))
         if ap:
             po = tuple(MIX(V(*a_), V(*b_), BACK(LI(e, 0, .25))) for a_, b_ in zip(po, AP))
         b.pose((0, .1 * SS(e, 0, .2), Z0), rot(6 * SS(e, 0, .15) * (1 - SS(e, .3, .7)), 0, 180), K, po, tete=(10 * (1 - SS(e, -.1, .1)), 3 * math.sin(t * 3), 0),
                bouche=(.25 + .1 * math.sin(t * 8)) if not ap else .05 + .9 * math.exp(-2.2 * e), yeux=1.0 if not ap else 1.35 - .25 * SS(e, .6, 1.2), regard=(.35, -.5) if not ap else (0, 0), sourcil=.3 if not ap else .9)
-        M = mat4((.15 * K, -.25 * K - .18, Z0 + .16 * K + .16), rot(0, -14, 0), .30)
+        M = mat4((.24 * K, -.22 * K - .16, Z0 + .10 * K + .14), rot(0, 8, 0), .27)
         l.matrix_world = M
         bouge(l, vis=(u_ < (2 if not ap else .6 - e / .08)) * 1.0)
         B.pose(.5 * e, M, T=.03, frein=2.4, g=(0, 0, -1.2), ech=1.5, dust=1.0)
-        pose_cam(c, t, (0, (1.3, -10.2, 2.6), (.1, 0, 1.75)), (casse, (.5, -8.6, 2.4), (.1, 0, 1.85)), (d, (-.4, -7.6, 2.3), (0, 0, 1.75)), tremble=2.0 * math.exp(-4 * e) if ap else 0)
+        pose_cam(c, t, (0, (1.2, -7.2, 1.5), (.2, 0, 2.0)), (casse, (.5, -5.9, 1.5), (.2, 0, 2.1)), (d, (-.3, -5.3, 1.6), (.05, 0, 2.0)), tremble=2.0 * math.exp(-4 * e) if ap else 0)
         return dict(roi=(0, 0, 3.0))
     return image
 
@@ -837,7 +845,7 @@ def tel(d):
             q = BACK(LI(t, 1.0 + .05 * i, 1.35 + .05 * i))
             vise(f, R @ Vector((s_ * (1.10 + .08 * abs(math.sin(t * 6)) + .6 * (1 - q)), -2.05, z_)), R @ Vector((-s_, 0, 0)), .50 * q)
         u = t / d
-        c.pose((.8, -13.5 + 1.0 * u, 1.7), (-.35 * o, 0, .1), flou=12, ouv=.8)
+        c.pose((.6, -10.6 + 1.0 * u, 1.5), (-.50 * o, 0, .05), flou=9.5, ouv=.8)
         return dict(vitre=tuple(R @ Vector((0, -2.0, 2.2))))
     return image
 
@@ -877,18 +885,18 @@ def peur(d):
     lu = lampe((0, 0, 0), 60, (.55, .55, 1), .5)
     Z0 = .392 * K
     c = Camera(40)
-    R = rot(0, 0, 180 - 22)
+    R = rot(0, 0, 180 + 52)
 
     def image(t):
         r = SS(t, .55, .85)                                                    # il l'éloigne d'un coup
         tr = .012 * math.sin(t * 46) * r
         y, h = MIX(.24, .31, r), MIX(.36, .30, r)
-        b.pose((0, 0, Z0), rot(5 * r, 0, 180 - 22), K, ((-.10 + tr, y, h), (.10 + tr, y, h), (-.085, 0, -.33), (.085, -.03, -.33)), tete=(14 - 22 * r, 0, 0), bouche=.15 + .65 * r, yeux=1.0 + .35 * r, regard=(0, -.5), sourcil=.2 + .7 * r)
-        p = R @ Vector((tr * K, (y + .07) * K, (h + .05) * K)) + Vector((0, 0, Z0))
+        b.pose((0, 0, Z0), rot(5 * r, 0, 180 + 52), K, ((-.10 + tr, y, h), (.10 + tr, y, h), (-.085, 0, -.33), (.085, -.03, -.33)), tete=(14 - 22 * r, 0, 0), bouche=.15 + .65 * r, yeux=1.0 + .35 * r, regard=(0, -.5), sourcil=.2 + .7 * r)
+        p = R @ Vector((tr * K, (y + .12) * K, (h + .05) * K)) + Vector((0, 0, Z0))
         e.matrix_world = Matrix.Translation(p) @ R.to_4x4() @ rot(-12, 0, 0).to_4x4() @ Matrix.Diagonal((.34, .34, .34, 1))
         lu.location = p + R @ Vector((0, -.5, 0))
         u = t / d
-        c.pose((-1.1 + .5 * u, -9.0 + 1.3 * u, 2.9), (0, 0, 1.95), flou=8.5, ouv=1.0)
+        c.pose((-.6 + .5 * u, -7.2 + 1.2 * u, 2.5), (.45, 0, 1.95), flou=6.8, ouv=1.0)
         return dict(tel=tuple(p + Vector((0, 0, .8))))
     return image
 
@@ -902,7 +910,7 @@ def sansqueue(d):
     l = larme(verre("queue_v"), q=1.0, n=90)
     Z0 = .392 * K
     c = Camera(40)
-    R = rot(0, 0, 180 - 22)
+    R = rot(0, 0, 180 + 52)
 
     def image(t):
         k = SS(t, .0, .25) * (1 - SS(t, d * .48, d * .48 + .14))                # la queue imaginée, puis « pop »
@@ -912,11 +920,10 @@ def sansqueue(d):
         e.matrix_world = Matrix.Translation(p) @ R.to_4x4() @ rot(0, 0, 180 + 360 * SS(t, .1, .8)).to_4x4() @ Matrix.Diagonal((.34, .34, .34, 1))
         l.matrix_world = Matrix.Translation(p + Vector((0, 0, .95))) @ Matrix.Diagonal((.26 * max(k, 1e-3),) * 3 + (1,))
         u = t / d
-        c.pose((-.6 + .4 * u, -7.9 + .5 * u, 2.9), (0, 0, 2.15), flou=7.6, ouv=1.0)
+        c.pose((-.4 + .4 * u, -7.2 + .5 * u, 2.6), (.45, 0, 2.15), flou=6.8, ouv=1.0)
         return dict(queue=tuple(p + Vector((0, 0, 1.7))))
     return image
 
 
-COUPES = dict(marteau=(0, 1), pince=(1, 2), fonte=(2, 3), durcit=(3, 4), tire=(4, 5), ecrase=(5, 6), fissure=(6, 7), auto=(7, 8), queue=(8, 9), tendu=(9, 10),
-              course=(10, 11), poudre=(11, 12), roi=(12, 13), tel=(13, 14), peur=(14, 15), sansqueue=(15, 16), boucle=(16, 17))
-SCENES = {k: globals()[k] for k in COUPES}
+ORDRE = dict(marteau=1, pince=2, fonte=3, durcit=4, tire=5, ecrase=6, fissure=7, auto=8, queue=9, tendu=10, course=11, poudre=12, roi=13, tel=14, peur=15, sansqueue=16)
+SCENES = {k: globals()[k] for k in ORDRE}

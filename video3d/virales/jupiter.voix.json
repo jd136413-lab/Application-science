@@ -1,0 +1,123 @@
+{
+ "phrases": [
+  {
+   "de": 0.275,
+   "a": 3.98,
+   "t": 0.0,
+   "vite": 1.0,
+   "texte": "Tu viens de sauter dans Jupiter. Mauvaise nouvelle : il n'y a pas de sol."
+  },
+  {
+   "de": 3.995,
+   "a": 9.185,
+   "t": 3.825,
+   "vite": 1.0,
+   "texte": "Tu arrives à 170 000 km/h. Devant toi, l'air devient plus chaud que la surface du Soleil."
+  },
+  {
+   "de": 9.39,
+   "a": 14.16,
+   "t": 9.135,
+   "vite": 1.0,
+   "texte": "Donc il te faut un bouclier. Mais tu freines si fort que tu pèses 228 fois ton poids."
+  },
+  {
+   "de": 14.47,
+   "a": 16.6,
+   "t": 14.025,
+   "vite": 1.0,
+   "texte": "Disons que tu survis. Tu ouvres ton parachute."
+  },
+  {
+   "de": 16.895,
+   "a": 21.8,
+   "t": 16.275,
+   "vite": 1.0,
+   "texte": "Autour de toi, des nuages d'ammoniac. Il fait moins 140 degrés, et ça sent le pipi de chat."
+  },
+  {
+   "de": 22.185,
+   "a": 24.21,
+   "t": 21.3,
+   "vite": 1.0,
+   "texte": "Mais plus tu descends, plus il fait chaud."
+  },
+  {
+   "de": 24.31,
+   "a": 27.3,
+   "t": 23.445,
+   "vite": 1.0,
+   "texte": "Et pendant quelques minutes, il fait 20 degrés. Profites-en."
+  },
+  {
+   "de": 27.345,
+   "a": 30.1,
+   "t": 26.555,
+   "vite": 1.0,
+   "texte": "Parce que tu es en plein dans des orages plus grands que la France."
+  },
+  {
+   "de": 30.42,
+   "a": 35.085,
+   "t": 29.43,
+   "vite": 1.0,
+   "texte": "Au bout d'une heure, il fait 150 degrés, et l'air t'écrase 23 fois plus que sur Terre."
+  },
+  {
+   "de": 35.395,
+   "a": 38.495,
+   "t": 34.215,
+   "vite": 1.0,
+   "texte": "C'est là que la sonde Galileo a lâché, en 1995."
+  },
+  {
+   "de": 38.835,
+   "a": 41.74,
+   "t": 37.435,
+   "vite": 1.0,
+   "texte": "Mais toi, tu continues. Dans le noir complet."
+  },
+  {
+   "de": 41.9,
+   "a": 47.065,
+   "t": 40.46,
+   "vite": 1.0,
+   "texte": "Et sans jamais toucher l'eau, tu te retrouves dans un océan : le gaz est devenu liquide, sans prévenir."
+  },
+  {
+   "de": 47.285,
+   "a": 50.215,
+   "t": 45.745,
+   "vite": 1.0,
+   "texte": "Donc tu coules. 1 000, 5 000, 10 000 kilomètres."
+  },
+  {
+   "de": 50.555,
+   "a": 52.57,
+   "t": 48.795,
+   "vite": 1.0,
+   "texte": "Et là, surprise : tu t'arrêtes."
+  },
+  {
+   "de": 52.68,
+   "a": 55.72,
+   "t": 50.93,
+   "vite": 1.0,
+   "texte": "L'hydrogène est si écrasé qu'il est devenu aussi lourd que toi."
+  },
+  {
+   "de": 55.985,
+   "a": 58.98,
+   "t": 54.09,
+   "vite": 1.0,
+   "texte": "Donc tu flottes, au milieu de nulle part, pour toujours."
+  },
+  {
+   "de": 59.295,
+   "a": 62.605,
+   "t": 57.205,
+   "vite": 1.0,
+   "texte": "La prochaine fois, choisis Mars. Au moins, il y a un sol."
+  }
+ ]
+}

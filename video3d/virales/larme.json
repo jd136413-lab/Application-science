@@ -1,0 +1,130 @@
+{
+ "film": "larme",
+ "images": 1580,
+ "res": 100,
+ "ech": 16,
+ "montage": {
+  "apres": 1505,
+  "n": 75,
+  "scene": "sansqueue",
+  "centre": 41,
+  "amp": 12,
+  "appli": 0.02,
+  "voix": 0.1,
+  "forme": "sin"
+ },
+ "plans": [
+  {
+   "scene": "marteau",
+   "debut": 0,
+   "n": 80,
+   "duree": 2.667,
+   "poids": 1
+  },
+  {
+   "scene": "pince",
+   "debut": 80,
+   "n": 63,
+   "duree": 2.1,
+   "poids": 1
+  },
+  {
+   "scene": "fonte",
+   "debut": 143,
+   "n": 98,
+   "duree": 3.267,
+   "poids": 1
+  },
+  {
+   "scene": "durcit",
+   "debut": 241,
+   "n": 113,
+   "duree": 3.767,
+   "poids": 1
+  },
+  {
+   "scene": "tire",
+   "debut": 354,
+   "n": 144,
+   "duree": 4.8,
+   "poids": 1
+  },
+  {
+   "scene": "ecrase",
+   "debut": 498,
+   "n": 139,
+   "duree": 4.633,
+   "poids": 1
+  },
+  {
+   "scene": "fissure",
+   "debut": 637,
+   "n": 53,
+   "duree": 1.767,
+   "poids": 1
+  },
+  {
+   "scene": "auto",
+   "debut": 690,
+   "n": 67,
+   "duree": 2.233,
+   "poids": 1
+  },
+  {
+   "scene": "queue",
+   "debut": 757,
+   "n": 83,
+   "duree": 2.767,
+   "poids": 1
+  },
+  {
+   "scene": "tendu",
+   "debut": 840,
+   "n": 150,
+   "duree": 5.0,
+   "poids": 1
+  },
+  {
+   "scene": "course",
+   "debut": 990,
+   "n": 116,
+   "duree": 3.867,
+   "poids": 1
+  },
+  {
+   "scene": "poudre",
+   "debut": 1106,
+   "n": 37,
+   "duree": 1.233,
+   "poids": 1
+  },
+  {
+   "scene": "roi",
+   "debut": 1143,
+   "n": 179,
+   "duree": 5.967,
+   "poids": 1
+  },
+  {
+   "scene": "tel",
+   "debut": 1322,
+   "n": 80,
+   "duree": 2.667,
+   "poids": 1
+  },
+  {
+   "scene": "peur",
+   "debut": 1402,
+   "n": 49,
+   "duree": 1.633,
+   "poids": 1
+  },
+  {
+   "scene": "sansqueue",
+   "debut": 1451,
+   "n": 54,
+   "duree": 1.8,
+   "poids": 1
+  }
+ ]
+}

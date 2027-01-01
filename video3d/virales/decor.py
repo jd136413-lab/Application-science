@@ -272,3 +272,117 @@ class Fumee:
         q = self.d / (np.linalg.norm(self.d, axis=1)[:, None] + 1e-9) * (.25 + .75 * self.k[:, 1:2] ** .5)
         P = np.asarray(p, float) + q * r * u * np.array([1, 1, plat]) + np.array([0, 0, haut * t])
         self.p.pose(P, (r0 + (r1 - r0) * u) * (.5 + self.k[:, 2]), op=op * max(0, 1 - t / duree) ** 1.4)
+
+
+# ------------------------------------------------------------------ espace et planète (01/01/2027)
+class Cosmos:
+    """Fond de l'espace : dégradé, étoiles, voile lumineux. regle(k) : 0 = ciel bleu de jour, 1 = espace."""
+
+    def __init__(self, haut=(.010, .016, .075), bas=(.030, .075, .24), voile=(.20, .07, .42), jour=None, amb=(.42, .55, .80), force=.55, etoiles=1.0, k=1.0):
+        m = Mat("cosmos", monde=True)
+        v = m.n("TexCoord", sortie=0)
+        z = m.n("SeparateXYZ", v, sortie=2)
+        c = m.melange(m.plage(z, -.6, .8), bas, haut)
+        b = m.bruit(v, 1.6, 6, .6, .8)
+        c = m.melange(m.math("MULTIPLY", m.plage(b, .45, .80), .8), c, voile, "ADD")
+        e = m.n("TexVoronoi", Vector=v, Scale=75.0, sortie=None)
+        g = m.n("SeparateColor", e.outputs[1], sortie=None).outputs
+        et = m.math("MULTIPLY", m.plage(e.outputs[0], m.math("ADD", .05, m.math("MULTIPLY", g[0], .09)), .02), m.plage(g[1], .45, .9))
+        c = m.melange(m.math("MULTIPLY", et, etoiles, borne=True), c, m.melange(g[2], (2.6, 2.1, 1.6), (1.6, 2.1, 2.8)))
+        self.v = m.n("Value", sortie=None)
+        self.v.outputs[0].default_value = k
+        if jour:
+            zen, hor = jour
+            j = m.melange(m.math("POWER", m.plage(z, -.05, .75, lisse=False), .55), hor, zen)
+            c = m.melange(self.v.outputs[0], j, c)
+        lp = m.n("LightPath", sortie=None)
+        cam = m.math("MAXIMUM", lp.outputs[0], lp.outputs[6], borne=True)
+        m.t.links.new(m.n("MixShader", cam, m.n("Background", amb, force), m.n("Background", c, 1.0)), m.sortie.inputs[0])
+
+    def regle(self, k):
+        self.v.outputs[0].default_value = float(k)
+
+
+class Globe:
+    """Terre vue de l'espace : relief peint, nuages, liseré d'atmosphère. pose(p, la, lo, tour, k) tourne (la, lo) vers le haut (+z)."""
+
+    def __init__(self, r=5.0, nuages=True, atm=True, nl=180):
+        import terre as T
+        self.T, self.r = T, r
+        th, ph = np.linspace(1e-3, np.pi - 1e-3, nl), np.linspace(0, 2 * np.pi, nl * 2)
+        P, H = np.meshgrid(ph, th)
+        D = np.stack([np.sin(H) * np.cos(P), np.sin(H) * np.sin(P), np.cos(H)], -1).reshape(-1, 3)
+        s = T.lit(D)
+        h = .006 * SS(s[:, 0], .46, .56)
+        self.e = lier(bpy.data.objects.new("globe", None))
+        o = maillage("globe", D * (r * (1 + h))[:, None], grille(nl * 2, nl)[:, ::-1], T.mat_surface(), vects=("geo",))
+        bouge(o, geo=D)
+        L = [o]
+        if nuages:
+            m = Mat("nuages_g")
+            g = m.attr("geo", True)
+            b = m.bruit(m.n("Mapping", g, Scale=(1, 1, 1.8)), 3.2, 9, .62, .9)
+            a = m.math("MULTIPLY", m.plage(b, .50, .68), .92)
+            m.fin(m.n("MixShader", a, m.n("BsdfTransparent"), m.principe((.95, .97, 1), .9, emission=(.8, .9, 1), force=.06)))
+            o = maillage("nuages_g", D * r * 1.014, grille(nl * 2, nl)[:, ::-1], m.m, vects=("geo",))
+            bouge(o, geo=D)
+            o.visible_shadow = False
+            L.append(o)
+            self.nu = o
+        if atm:
+            m = Mat("atm")
+            f = m.n("LayerWeight", .5, sortie=1)
+            a = m.math("MULTIPLY", m.plage(f, .45, .76), m.plage(f, .99, .74))
+            m.fin(m.n("MixShader", m.math("MULTIPLY", a, .85), m.n("BsdfTransparent"), m.n("Emission", (.18, .52, 1.0), 1.25)))
+            o = maillage("atm", D * r * 1.075, grille(nl * 2, nl)[:, ::-1], m.m)
+            o.visible_shadow = False
+            L.append(o)
+        for o in L:
+            o.parent = self.e
+
+    def pose(self, p=(0, 0, 0), la=20, lo=10, tour=0.0, k=1.0, R=None):
+        G = self.T.repere(la, lo, tour)                                       # décor → géographie ; l'inverse est sa transposée
+        M = Matrix([[float(x) for x in l] for l in G.T])
+        if R is not None:
+            M = R @ M
+        self.e.matrix_world = Matrix.Translation(Vector(p)) @ M.to_4x4() @ Matrix.Diagonal((k, k, k, 1))
+
+
+class Lune:
+    def __init__(self, r=1.0):
+        m = Mat("lune")
+        p = m.n("TexCoord", sortie=3)
+        b = m.bruit(p, 1.6 / r, 7, .62)
+        v = m.n("TexVoronoi", Vector=p, Scale=5.0 / r, sortie=0)
+        c = m.melange(m.plage(b, .42, .62), (.20, .20, .22), (.62, .61, .58))
+        h = m.math("ADD", m.math("MULTIPLY", m.plage(v, .0, .35), .6), m.bruit(p, 9 / r, 6, .7))
+        self.o = sphere((0, 0, 0), r, m.fin(m.principe(c, .95, normale=relief_(m, h, .6, .06 * r))), s=96)
+
+
+def trouee(w, h, cx, cz, r, y, mat, nom="trouee", n=96, ep=.10):
+    """Plaque verticale (plan xz) percée d'un hublot rond."""
+    a = np.linspace(0, 2 * np.pi, n + 1)
+    ci = np.stack([cx + r * np.cos(a), np.sin(a) * r + cz], 1)
+    k = np.minimum(np.where(np.cos(a) > 0, (w / 2 - cx) / np.maximum(np.cos(a), 1e-6), (w / 2 + cx) / np.maximum(-np.cos(a), 1e-6)), np.where(np.sin(a) > 0, (h - cz) / np.maximum(np.sin(a), 1e-6), cz / np.maximum(-np.sin(a), 1e-6)))
+    ext = np.stack([cx + k * np.cos(a), cz + k * np.sin(a)], 1)
+    co = [np.stack([q[:, 0], np.full(n + 1, y + e), q[:, 1]], 1) for q, e in ((ext, 0), (ci, 0), (ci, ep), (ext, ep))]
+    return maillage(nom, np.concatenate(co), grille(n + 1, 4), mat, lisse=False)
+
+
+def torons(n, r, R, pas, z0, z1, mat, k=26, ame=True):
+    """Câble d'acier : n brins enroulés en hélice. Renvoie un tube par brin (déformables)."""
+    L = []
+    m = max(20, int((z1 - z0) / pas * k))
+    z = np.linspace(z0, z1, m)
+    for i in range(n):
+        a = i / n * 2 * np.pi + (z - z0) / pas * 2 * np.pi
+        L.append(tube(np.stack([R * np.cos(a), R * np.sin(a), z], 1), r, mat, cotes=12, nom="toron"))
+    if ame:
+        L.append(tube(np.stack([0 * z, 0 * z, z], 1), r, mat, cotes=12, nom="toron"))
+    return L
+
+
+def rond(r, e, mat, n=72, cotes=14):
+    """Anneau (tore) dans le plan xy."""
+    a = np.linspace(0, 2 * np.pi, n + 1)
+    return tube(np.stack([r * np.cos(a), r * np.sin(a), 0 * a], 1), e, mat, cotes=cotes, nom="anneau")
