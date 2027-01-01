@@ -179,12 +179,35 @@ def remettre_cartes(entrees: list) -> int:
     return n
 
 
+# 01/01/2027 : retirer une carte À venir, sur décision de Maxime seulement. Entrée :
+#   {"table": "upcoming_events", "retirer": "<id>", "raison": "…", "fait": false}
+# Refusé si aucune sauvegarde ne contient la carte : « remettre » doit toujours pouvoir la ramener à l'identique.
+def retirer_cartes(entrees: list) -> int:
+    n = 0
+    for c in [c for c in entrees if not c.get("fait") and c.get("retirer")]:
+        e, info = carte_sauvegardee(c["retirer"])
+        if not e:
+            print(f"✖ carte {c['retirer'][:8]} non retirée, pas de retour possible : {info}")
+            continue
+        r = requests.post(URL.rsplit("/", 1)[0] + "/upcoming_refus", timeout=30,     # sinon le passage suivant la recréerait
+                          headers=dict(ENTETES, Prefer="resolution=merge-duplicates,return=minimal"),
+                          json={"source_url": e["source_url"], "raison": c.get("raison", "")[:300]})
+        d = requests.delete(URL, headers=dict(ENTETES, Prefer="return=minimal"), timeout=30, params={"id": f"eq.{e['id']}"}) \
+            if r.status_code < 300 else r
+        print(f"{'✔' if d.status_code < 300 else '✖ ' + str(d.status_code)} carte retirée (sauvegarde du {info}) : {e.get('title', '')[:70]}")
+        if d.status_code < 300:
+            c["fait"] = True
+            n += 1
+    return n
+
+
 def corriger_textes() -> int:
     try:
         entrees = json.load(open(FICHIER_TEXTES, encoding="utf-8"))
     except FileNotFoundError:
         return 0
     faites = remettre_cartes(entrees)      # d'abord, pour que les corrections de texte s'appliquent aussi à la carte remise
+    faites += retirer_cartes(entrees)
     # 02/12 : {"table": "upcoming_events", "vider_blocs": "<id>", "fait": false} → résumé trop mince retiré
     # (la carte revient à son texte court d'origine ; l'agent ne le réécrit que si la source s'est enrichie).
     url_av = os.environ["SUPABASE_URL"].rstrip("/") + "/rest/v1/upcoming_events"
