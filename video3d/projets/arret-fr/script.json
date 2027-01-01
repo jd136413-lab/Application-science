@@ -1,0 +1,98 @@
+{
+ "titre": "Et si la Terre s'arrêtait ?",
+ "version": "v1 du 01/01/2027",
+ "langue": "fr",
+ "moteur": "blender (voir ../../virales/README.md)",
+ "sources": [
+  "https://www.esri.com/about/newsroom/arcuser/what-would-happen-if-earth-stopped-spinning",
+  "https://bigthink.com/strange-maps/475-the-day-the-earth-stood-still/",
+  "https://gizmodo.com/xkcds-creator-explains-what-would-happen-if-earth-stopp-1625068208",
+  "https://www.astronomy.com/science/what-happens-if-earth-stops-rotating/",
+  "https://discovermagazine.com/planet-earth/what-would-happen-if-the-earth-stopped-spinning",
+  "https://www.iflscience.com/what-would-happen-if-the-earth-suddenly-stopped-spinning-45340",
+  "https://www.futura-sciences.com/sciences/questions-reponses/astronomie-ne-sent-on-pas-terre-tourne-6304/",
+  "https://en.wikipedia.org/wiki/Tidal_acceleration"
+ ],
+ "verif": [
+  "1 100 km/h à Paris : calcul, 1 670 km/h à l'équateur (Futura, Astronomy, Esri) × cosinus de la latitude 48,9° = 1 099 km/h (formule donnée par Astronomy).",
+  "projeté vers l'est : IFLScience (tout continue vers l'est) ; Discover (gens, maisons, arbres projetés de côté à des centaines de miles à l'heure).",
+  "souffle qui rase les villes : Discover (les vents décapent la surface) ; extrait de « What If? » chez Gizmodo.",
+  "mur d'eau : « What If? » chez Gizmodo (la plus grande onde de tempête de l'histoire, jusqu'à des kilomètres dans les terres) ; IFLScience (tsunami).",
+  "pôle Sud : « What If? » chez Gizmodo (station Amundsen-Scott à l'abri des vents ; premier signe : le reste du monde devient silencieux).",
+  "bosse de 8 km d'eau à l'équateur, due à la rotation : Esri.",
+  "l'eau part vers les pôles, l'Europe presque entière noyée : Esri, IFLScience ; restent l'Andalousie et des îlots alpins, pyrénéens et balkaniques : Big Think.",
+  "continent géant qui fait le tour du monde à l'équateur : Esri, Big Think.",
+  "jour de six mois : Discover, « What If? » chez Gizmodo, Esri (un jour dure un an, donc six mois de clarté).",
+  "la Lune freine la Terre aujourd'hui et la relancerait : Wikipedia (Tidal acceleration) ; « What If? » chez Gizmodo.",
+  "des millions d'années : ordre de grandeur calculé, pas lu dans une source (au freinage de marée actuel, 2,3 ms par siècle, environ 140 millions d'années pour retrouver un tour par mois) ; aucune source ne donne de durée."
+ ],
+ "consigne_voix": "Lis en français, du premier au dernier mot, le texte qui suit. Tu es un créateur de vidéos courtes passionné qui raconte à ses amis une histoire complètement folle : voix jeune, complice, captivante, débit très rapide et dynamique, une pointe d'humour, pleine d'énergie sans crier, avec un silence très court entre les phrases. Texte : ",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "La Terre s'arrête de tourner d'un coup. Toi, non."
+  },
+  {
+   "id": "p2",
+   "texte": "À Paris, elle t'emportait à 1 100 km/h.",
+   "dit": "À Paris, elle t'emportait à mille cent kilomètres heure."
+  },
+  {
+   "id": "p3",
+   "texte": "Donc tu pars vers l'est, plus vite qu'un avion de ligne."
+  },
+  {
+   "id": "p4",
+   "texte": "Mais l'air aussi. Un souffle qui rase les villes."
+  },
+  {
+   "id": "p5",
+   "texte": "Donc la mer suit : un mur d'eau."
+  },
+  {
+   "id": "p6",
+   "texte": "Mais au pôle Sud, pile sur l'axe, rien. Juste un silence à la radio."
+  },
+  {
+   "id": "p7",
+   "texte": "Quand le vent retombe, le pire commence."
+  },
+  {
+   "id": "p8",
+   "texte": "En tournant, la Terre gonflait l'océan à l'équateur : une bosse de 8 kilomètres.",
+   "dit": "En tournant, la Terre gonflait l'océan à l'équateur : une bosse de huit kilomètres."
+  },
+  {
+   "id": "p9",
+   "texte": "Donc maintenant, l'eau coule vers les pôles."
+  },
+  {
+   "id": "p10",
+   "texte": "La France ? Noyée. Sauf le haut des montagnes."
+  },
+  {
+   "id": "p11",
+   "texte": "Mais à l'équateur, un continent géant émerge, tout autour du monde."
+  },
+  {
+   "id": "p12",
+   "texte": "Attends, donc je peux aller en Amérique à pied ?"
+  },
+  {
+   "id": "p13",
+   "texte": "Oui. Mais prends de la crème solaire : le jour dure six mois."
+  },
+  {
+   "id": "p14",
+   "texte": "Heureusement, il reste la Lune."
+  },
+  {
+   "id": "p15",
+   "texte": "Aujourd'hui, elle freine la Terre. Mais une Terre arrêtée, elle la relance !"
+  },
+  {
+   "id": "p16",
+   "texte": "Il faut juste attendre des millions d'années."
+  }
+ ]
+}

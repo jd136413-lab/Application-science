@@ -1,0 +1,105 @@
+{
+ "titre": "La grotte aux cristaux géants",
+ "version": "v1 du 01/01/2027",
+ "langue": "fr",
+ "moteur": "blender (voir ../../virales/README.md)",
+ "sources": [
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC6311688",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC3179101",
+  "https://www.nationalgeographic.com/science/article/giant-crystal-cave-mexico-mystery-solved",
+  "https://www.nationalgeographic.com/adventure/article/101007-lost-crystal-caves-mexico-science-mine-superman-ice-palace",
+  "https://litfl.com/the-crystal-cave/",
+  "https://www.howitworksdaily.com/?p=18207",
+  "https://www.agenciasinc.es/Reportajes/La-geoda-mas-grande-del-mundo-esta-en-Espana-y-los-mayores-cristales-en-Mexico",
+  "https://geoinfo.nmt.edu/museum/nmms/abstracts/view.cfm?aid=605",
+  "https://www.livescience.com/planet-earth/geology/cave-of-crystals-the-deadly-cavern-in-mexico-dubbed-the-sistine-chapel-of-crystals"
+ ],
+ "verif": [
+  "longs comme un bus : jusqu'à 11 m de long et 1 m d'épaisseur (PNAS 2011, National Geographic) ; un bus de ville fait environ 12 m",
+  "10 minutes : sortie imposée après 10 minutes sans refroidissement (LITFL, récit d'un médecin) ; 10 à 15 minutes (ACS Central Science)",
+  "2000, mineurs, tunnel : National Geographic, Live Science",
+  "presque 50 degrés, air gorgé d'eau : environ 50 °C et plus de 90 % d'humidité (ACS) ; 48 °C et 90 % (National Geographic). Les 58 °C souvent cités sont un maximum, non retenu",
+  "la sueur ne refroidit plus : ACS, Live Science",
+  "l'eau se dépose sur toi et dans la gorge : How It Works parle de condensation dans les poumons ; déduction physique (corps à 37 °C, point de rosée vers 46 °C) ; « gorge » est plus prudent que « poumons »",
+  "combinaison pleine de glace : combinaisons à compartiments de glace, air refroidi (National Geographic)",
+  "sous l'eau, centaines de milliers d'années : National Geographic ; PNAS donne 0,5 à 1 million d'années pour 1 m d'épaisseur",
+  "une feuille de papier tous les 200 ans : ACS ; recalculé avec PNAS (0,000014 nm/s à 55 °C, soit 0,09 mm en 200 ans)",
+  "piscine olympique toutes les 40 minutes, nappe abaissée pour atteindre le minerai : ACS",
+  "presque plus de croissance hors de l'eau : croissance ralentie (Live Science) ; elle reprendrait si la grotte était noyée (National Geographic)",
+  "2015, la mine envahie : Agencia SINC, résumé du New Mexico Mineral Symposium",
+  "grotte non noyée : « jamais touchée par l'inondation » (New Mexico Mineral Symposium) ; eau arrêtée vers 400 m de profondeur, grotte vers 300 m, vue intacte en 2019 (SINC) ; ACS et Live Science d'accord. Wikipédia dit l'inverse"
+ ],
+ "consigne_voix": "Lis en français, du premier au dernier mot, le texte qui suit. Tu es un créateur de vidéos courtes passionné qui raconte à ses amis une histoire complètement folle : voix jeune, complice, captivante, débit très rapide et dynamique, une pointe d'humour, pleine d'énergie sans crier, avec un silence très court entre les phrases. Texte : ",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "Ces cristaux sont longs comme un bus."
+  },
+  {
+   "id": "p2",
+   "texte": "Mais tu n'as que 10 minutes pour les regarder. Après, ton corps lâche.",
+   "dit": "Mais tu n'as que dix minutes pour les regarder. Après, ton corps lâche."
+  },
+  {
+   "id": "p3",
+   "texte": "Mexique, 2000. Au fond d'une mine, des ouvriers percent un tunnel... et tombent là-dessus.",
+   "dit": "Mexique, deux mille. Au fond d'une mine, des ouvriers percent un tunnel... et tombent là-dessus."
+  },
+  {
+   "id": "p4",
+   "texte": "Il y fait presque 50 degrés. Mais le pire, c'est l'air : il est gorgé d'eau.",
+   "dit": "Il y fait presque cinquante degrés. Mais le pire, c'est l'air : il est gorgé d'eau."
+  },
+  {
+   "id": "p5",
+   "texte": "Donc ta sueur ne sèche plus. Et l'objet le plus froid de la grotte... c'est toi."
+  },
+  {
+   "id": "p6",
+   "texte": "Donc l'eau se dépose sur toi, comme sur une canette glacée. Même dans ta gorge !"
+  },
+  {
+   "id": "p7",
+   "texte": "Donc les scientifiques y entrent avec une combinaison pleine de glace."
+  },
+  {
+   "id": "p8",
+   "texte": "Et là, surprise : ces géants ont poussé sous l'eau, pendant des centaines de milliers d'années."
+  },
+  {
+   "id": "p9",
+   "texte": "Leur vitesse ? Une feuille de papier d'épaisseur... tous les 200 ans.",
+   "dit": "Leur vitesse ? Une feuille de papier d'épaisseur... tous les deux cents ans."
+  },
+  {
+   "id": "p10",
+   "texte": "Attends... elle est où, cette eau ?"
+  },
+  {
+   "id": "p11",
+   "texte": "La mine l'a pompée, pour creuser plus bas. Une piscine olympique toutes les 40 minutes !",
+   "dit": "La mine l'a pompée, pour creuser plus bas. Une piscine olympique toutes les quarante minutes !"
+  },
+  {
+   "id": "p12",
+   "texte": "Sans les pompes, personne ne les aurait vus. Mais sans eau, ils ne poussent presque plus."
+  },
+  {
+   "id": "p13",
+   "texte": "Et en 2015, l'eau jaillit et envahit la mine.",
+   "dit": "Et en deux mille quinze, l'eau jaillit et envahit la mine."
+  },
+  {
+   "id": "p14",
+   "texte": "On raconte que la grotte est noyée. C'est faux : l'eau s'est arrêtée plus bas."
+  },
+  {
+   "id": "p15",
+   "texte": "Donc ils attendent, seuls dans le noir."
+  },
+  {
+   "id": "p16",
+   "texte": "Et pour grandir encore, il leur faudrait une seule chose : qu'on les noie."
+  }
+ ]
+}

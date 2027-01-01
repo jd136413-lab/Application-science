@@ -1,0 +1,100 @@
+{
+ "titre": "Le couvercle disparu",
+ "version": "v1 du 01/01/2027",
+ "langue": "fr",
+ "moteur": "blender (voir ../../virales/README.md)",
+ "sources": [
+  "https://nuclearweaponarchive.org/Usa/Tests/Brownlee.html",
+  "https://en.wikipedia.org/wiki/Operation_Plumbbob",
+  "https://www.wikiwand.com/en/articles/Pascal-B",
+  "https://www.theregister.com/2015/07/16/america_soviets_space_race",
+  "https://www.businessinsider.in/science/news/a-manhole-cover-launched-into-space-with-a-nuclear-test-is-the-fastest-human-made-object-a-scientist-on-operation-plumbbob-told-us-the-unbelievable-story-/slidelist/98377082.cms",
+  "https://money.yahoo.com/manhole-cover-launched-space-nuclear-010358106.html",
+  "https://centauri-dreams.org/?p=51734"
+ ],
+ "verif": [
+  "900 kilos, acier, soudé sur le puits : Wikipedia (900 kg, 2 000 livres) ; 10 cm d'épaisseur, tuyau de 1,2 m (Brownlee).",
+  "Couvercle soudé pour contenir l'explosion, 1957, Nevada : « welded over the borehole to contain the nuclear blast » (Wikipedia).",
+  "Jamais retrouvé : « they never found it » (Yahoo / Business Insider), idem Wikiwand.",
+  "Le calcul annonçait que le couvercle sauterait : « the welded cap is bound to come off the hole » (Brownlee).",
+  "1 000 images par seconde : une image par milliseconde (The Register, Business Insider, Centauri Dreams).",
+  "Visible sur une seule image : « the cap appeared above the hole in one frame only » (Brownlee).",
+  "Plus de 200 000 km/h : 125 000 miles/h (Business Insider), plus de 60 km/s (The Register), six fois la vitesse de libération (Brownlee). Valeur calculée, pas mesurée.",
+  "Marseille-Paris en 12 secondes : notre calcul, environ 660 km à vol d'oiseau à 200 000 km/h.",
+  "Le calcul oubliait l'air : « I have only a vacuum above the cap. No air, no gravity » (Brownlee).",
+  "Air = 10 mètres d'eau : pression de l'air au sol, 101 325 Pa, soit 10,3 m d'eau (physique de base).",
+  "Sans doute vaporisé : Wikipedia (échauffement par compression), Brownlee dans The Register ; moins d'une seconde : Centauri Dreams (50 km franchis en 934 ms s'il n'avait pas brûlé)."
+ ],
+ "consigne_voix": "Lis en français, du premier au dernier mot, le texte qui suit. Tu es un créateur de vidéos courtes passionné qui raconte à ses amis une histoire complètement folle : voix jeune, complice, captivante, débit très rapide et dynamique, une pointe d'humour, pleine d'énergie sans crier, avec un silence très court entre les phrases. Texte : ",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "Une bombe atomique a fait décoller ce couvercle."
+  },
+  {
+   "id": "p2",
+   "texte": "900 kilos d'acier, et personne ne les a jamais retrouvés.",
+   "dit": "Neuf cents kilos d'acier, et personne ne les a jamais retrouvés."
+  },
+  {
+   "id": "p3",
+   "texte": "1957, désert du Nevada. On teste une bombe dans un puits.",
+   "dit": "Mille neuf cent cinquante-sept, désert du Nevada. On teste une bombe dans un puits."
+  },
+  {
+   "id": "p4",
+   "texte": "Donc on soude un couvercle dessus, pour tout contenir."
+  },
+  {
+   "id": "p5",
+   "texte": "Mais un scientifique fait le calcul : ça ne tiendra jamais."
+  },
+  {
+   "id": "p6",
+   "texte": "Donc on braque une caméra ultra rapide : 1 000 images par seconde.",
+   "dit": "Donc on braque une caméra ultra rapide : mille images par seconde."
+  },
+  {
+   "id": "p7",
+   "texte": "Boum. Il apparaît sur une seule image. Ensuite, plus rien."
+  },
+  {
+   "id": "p8",
+   "texte": "Vitesse calculée : plus de 200 000 km/h. Marseille-Paris en 12 secondes.",
+   "dit": "Vitesse calculée : plus de deux cent mille kilomètres heure. Marseille-Paris en douze secondes."
+  },
+  {
+   "id": "p9",
+   "texte": "Bien assez pour quitter la Terre."
+  },
+  {
+   "id": "p10",
+   "texte": "Attends, donc il est dans l'espace ?"
+  },
+  {
+   "id": "p11",
+   "texte": "Pas si vite : le calcul ne comptait pas l'air."
+  },
+  {
+   "id": "p12",
+   "texte": "Or l'air au-dessus de toi pèse comme 10 mètres d'eau.",
+   "dit": "Or l'air au-dessus de toi pèse comme dix mètres d'eau."
+  },
+  {
+   "id": "p13",
+   "texte": "À cette vitesse, c'est un mur."
+  },
+  {
+   "id": "p14",
+   "texte": "Donc le couvercle a sans doute brûlé en moins d'une seconde."
+  },
+  {
+   "id": "p15",
+   "texte": "Comme une étoile filante, mais à l'envers."
+  },
+  {
+   "id": "p16",
+   "texte": "Enfin, sans doute. Si un extraterrestre a reçu un couvercle, qu'il nous appelle."
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "titre": "Le bruit qui a fait le tour de la Terre",
+ "version": "v1 du 01/01/2027",
+ "langue": "fr",
+ "moteur": "blender (voir ../../virales/README.md)",
+ "sources": [
+  "https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa",
+  "https://nautil.us/the-sound-so-loud-that-it-circled-the-earth-four-times-235101/",
+  "https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883",
+  "https://universalcompendium.com/tables/science/krak.htm",
+  "https://watchers.news/epicenter/detonations-from-krakatoa-on-26-and-27-august-1883-were-heard-over-nearly-one-thirteenth-of-the-globe-as-far-as-rodrigues-about-4800-km-away-where-the-chief-of-police-logged-roars-like-heavy-guns-u/",
+  "https://www.guinnessworldrecords.com/world-records/102095-loudest-possible-sustained-sound-in-air",
+  "https://www.scienceabc.com/pure-sciences/loudest-sound-possible-194-db-physical-limit",
+  "https://pubs.usgs.gov/publication/70236647",
+  "https://meteofrance.com/actualites-et-dossiers/actualites/eruption-du-volcan-hunga-londe-de-choc-enregistree-en-france"
+ ],
+ "verif": [
+  "tympans à plus de 60 km : journal du capitaine du Norham Castle, « plus de la moitié de mon équipage » (Nautilus) ; navire à environ 64 km (Wikipédia)",
+  "coups de canon, navire en détresse, bateaux envoyés : Carimon, Port Blair, Tavoy (tableau du rapport de la Royal Society, 1888, recopié par Universal Compendium) ; même croyance à Port Blair et Diego Garcia (The Watchers)",
+  "près de 4 800 km : île Rodrigues, 4 777 km dans le tableau du rapport, « comme des coups de canon lointains » (The Watchers, Nautilus)",
+  "Paris-Sénégal : Paris-Dakar fait environ 4 200 km à vol d'oiseau (calcul), donc un peu moins que Krakatoa-Rodrigues",
+  "194 décibels : le creux de l'onde atteint le vide, au-delà c'est une onde de choc (Guinness, ScienceABC) ; valeur de crête, environ 191 en valeur moyenne",
+  "plus de trois fois le tour : sept passages sur les baromètres en cinq jours, soit trois tours et demi (Wikipédia) ; trois à quatre tours (Nautilus)",
+  "plus de 36 000 morts : 36 000 dont plus de 34 000 par les tsunamis (NOAA) ; au moins 36 417, éruption et tsunamis (Wikipédia)",
+  "Tonga 2022 : onde comparable à celle de 1883, quatre tours de la Terre (USGS) ; enregistrée en France (Météo-France)"
+ ],
+ "consigne_voix": "Lis en français, du premier au dernier mot, le texte qui suit. Tu es un créateur de vidéos courtes passionné qui raconte à ses amis une histoire complètement folle : voix jeune, complice, captivante, débit très rapide et dynamique, une pointe d'humour, pleine d'énergie sans crier, avec un silence très court entre les phrases. Texte : ",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "Une explosion vient de crever des tympans... à plus de 60 kilomètres !",
+   "dit": "Une explosion vient de crever des tympans... à plus de soixante kilomètres !"
+  },
+  {
+   "id": "p2",
+   "texte": "1883, en Indonésie. Le volcan Krakatoa se déchire.",
+   "dit": "Dix-huit cent quatre-vingt-trois, en Indonésie. Le volcan Krakatoa se déchire."
+  },
+  {
+   "id": "p3",
+   "texte": "Très loin, on croit entendre le canon. Un navire en détresse ?"
+  },
+  {
+   "id": "p4",
+   "texte": "Donc des bateaux partent sauver un navire... qui n'existe pas."
+  },
+  {
+   "id": "p5",
+   "texte": "Le bruit porte à près de 4 800 kilomètres !",
+   "dit": "Le bruit porte à près de quatre mille huit cents kilomètres !"
+  },
+  {
+   "id": "p6",
+   "texte": "Comme si, depuis Paris, tu entendais une explosion au Sénégal."
+  },
+  {
+   "id": "p7",
+   "texte": "Attends, un bruit peut monter jusqu'où ?"
+  },
+  {
+   "id": "p8",
+   "texte": "Un son, c'est de l'air serré, puis étiré. Mais vers 194 décibels, l'air étiré devient du vide.",
+   "dit": "Un son, c'est de l'air serré, puis étiré. Mais vers cent quatre-vingt-quatorze décibels, l'air étiré devient du vide."
+  },
+  {
+   "id": "p9",
+   "texte": "Donc au-delà, ce n'est plus un simple son : c'est une onde de choc."
+  },
+  {
+   "id": "p10",
+   "texte": "L'explosion pousse aussi une vague d'air géante, mais muette."
+  },
+  {
+   "id": "p11",
+   "texte": "Elle fait plus de trois fois le tour de la Terre."
+  },
+  {
+   "id": "p12",
+   "texte": "Mais le pire vient de la mer : plus de 36 000 morts.",
+   "dit": "Mais le pire vient de la mer : plus de trente-six mille morts."
+  },
+  {
+   "id": "p13",
+   "texte": "En 2022, aux Tonga, ça recommence.",
+   "dit": "En deux mille vingt-deux, aux Tonga, ça recommence."
+  },
+  {
+   "id": "p14",
+   "texte": "Et cette fois, la vague d'air est passée sur toi."
+  },
+  {
+   "id": "p15",
+   "texte": "Tu n'as rien senti. Mais les baromètres, si."
+  }
+ ]
+}

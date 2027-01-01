@@ -15,8 +15,8 @@ for q in C["phrases"]:
     a, b, t = q["de"], q["a"], q["t"]
     s, v = x[int(a * sr):int(b * sr)].copy(), q.get("vite", 1)
     if v != 1:                                         # phrase un peu accélérée, même hauteur de voix (rubberband)
-        sf.write("/tmp/ph.wav", s, sr); subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "/tmp/ph.wav", "-af", f"rubberband=tempo={v}", "/tmp/ph2.wav"], check=True)
-        s = sf.read("/tmp/ph2.wav")[0]
+        sf.write("/tmp/ph_"+film+".wav", s, sr); subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "/tmp/ph_"+film+".wav", "-af", f"rubberband=tempo={v}", "/tmp/ph2_"+film+".wav"], check=True)
+        s = sf.read("/tmp/ph2_"+film+".wav")[0]
     n = int(.012 * sr); s[:n] *= np.linspace(0, 1, n); n = int(.05 * sr); s[-n:] *= np.linspace(1, 0, n)
     i = int(t * sr); s = s[:max(0, len(y) - i)]; y[i:i + len(s)] += s
     aff = re.sub(r"\s+([!?])", "\u00a0\\1", q["texte"]).split(" ")

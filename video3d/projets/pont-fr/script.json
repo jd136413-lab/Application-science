@@ -1,0 +1,104 @@
+{
+ "titre": "Le pont qui se tordait comme un ruban",
+ "version": "v1 du 01/01/2027",
+ "langue": "fr",
+ "moteur": "blender (voir ../../virales/README.md)",
+ "sources": [
+  "https://wsdot.wa.gov/TNBHistory/collapse.htm",
+  "https://wsdot.wa.gov/TNBHistory/tubby-trivia.htm",
+  "https://wsdot.wa.gov/TNBHistory/eyewitnesses.htm",
+  "https://wsdot.wa.gov/TNBhistory/weird-facts.htm",
+  "https://wsdot.wa.gov/TNBhistory/bridges-failure.htm",
+  "https://historylink.org/file/5048",
+  "https://www.aps.org/apsnews/2016/11/collapse-of-tacoma-narrows-bridge",
+  "https://www.structuremag.org/article/revisiting-the-galloping-gertie/",
+  "https://legacy-www.math.harvard.edu/archive/21b_fall_03/tacoma/physicstoday.pdf",
+  "https://abel.math.harvard.edu/archive/21b_fall_03/tacoma/story.html",
+  "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/63b26053bec64e7c32b93900b15d7fad_MIT18_03S10_Appendix_B.pdf",
+  "https://en.wikipedia.org/wiki/Tubby_(dog)"
+ ],
+ "verif": [
+  "vent d'environ 65 km/h : 40 mph = 64 km/h (Wikipédia, MIT), 42 mph = 68 km/h (WSDOT, Structure Magazine)",
+  "4 mois : ouvert le 1er juillet 1940, tombé le 7 novembre 1940 (APS)",
+  "il ondule dès le premier jour : ressenti par le public à l'ouverture (Wikipédia) ; ondulait déjà pendant le chantier (WSDOT)",
+  "on vient de loin : des milliers de gens ont fait des centaines de miles pour sentir le tablier bouger (Harvard, récit) ; « joyriders » (HistoryLink)",
+  "affiche « As secure as the Narrows Bridge », recouverte de papier blanc dans l'heure suivant la chute (WSDOT, fait 25) ; affiche confirmée par HistoryLink, mais l'heure n'a qu'une source",
+  "torsion : commence soudain à 10 h 03, tablier incliné jusqu'à 45 degrés (WSDOT)",
+  "fuite « on hands and knees most of the time » (témoignage, WSDOT)",
+  "chien Tubby : mord au doigt le professeur venu le sauver, qui regagne la tour « just in time » (WSDOT) ; seule victime (HistoryLink)",
+  "résonance citée à tort par des manuels : Physics Today, APS, Wikipédia",
+  "5 fois trop vite : tourbillons calculés vers 1 Hz, torsion observée à 0,2 Hz (Structure Magazine)",
+  "le mouvement se nourrit lui-même, « twisting induced more twisting » : auto-excitation, amortissement négatif, flottement (WSDOT, MIT, Structure Magazine)",
+  "maquettes en soufflerie : courant aujourd'hui, obligatoire pour les ponts financés par l'État fédéral américain (WSDOT, leçons de l'échec)"
+ ],
+ "consigne_voix": "Lis en français, du premier au dernier mot, le texte qui suit. Tu es un créateur de vidéos courtes passionné qui raconte à ses amis une histoire complètement folle : voix jeune, complice, captivante, débit très rapide et dynamique, une pointe d'humour, pleine d'énergie sans crier, avec un silence très court entre les phrases. Texte : ",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "Ce pont d'acier se tord comme un ruban."
+  },
+  {
+   "id": "p2",
+   "texte": "Pourtant, le vent n'est qu'à environ 65 km/h.",
+   "dit": "Pourtant, le vent n'est qu'à environ soixante-cinq kilomètres heure."
+  },
+  {
+   "id": "p3",
+   "texte": "États-Unis, 1940. Le pont a 4 mois.",
+   "dit": "États-Unis, mille neuf cent quarante. Le pont a quatre mois."
+  },
+  {
+   "id": "p4",
+   "texte": "Dès l'ouverture, il ondule. Mais les gens adorent : un vrai manège."
+  },
+  {
+   "id": "p5",
+   "texte": "Une banque affiche même : « Aussi sûre que le pont ! »"
+  },
+  {
+   "id": "p6",
+   "texte": "Mais ce matin-là, il se tord. Un homme fuit sa voiture à quatre pattes."
+  },
+  {
+   "id": "p7",
+   "texte": "Dedans, il reste un chien, Tubby."
+  },
+  {
+   "id": "p8",
+   "texte": "Donc un professeur vient le sauver. Mais Tubby, terrifié, le mord."
+  },
+  {
+   "id": "p9",
+   "texte": "L'homme recule, juste à temps."
+  },
+  {
+   "id": "p10",
+   "texte": "Tout s'effondre. Tubby sera la seule victime."
+  },
+  {
+   "id": "p11",
+   "texte": "Des manuels accusent la résonance : le vent pousserait au bon rythme, comme sur une balançoire."
+  },
+  {
+   "id": "p12",
+   "texte": "Mais c'est faux : ses tourbillons battaient 5 fois trop vite.",
+   "dit": "Mais c'est faux : ses tourbillons battaient cinq fois trop vite."
+  },
+  {
+   "id": "p13",
+   "texte": "En fait, plus le pont se tord, plus l'air le tord."
+  },
+  {
+   "id": "p14",
+   "texte": "Comme un drapeau qui claque."
+  },
+  {
+   "id": "p15",
+   "texte": "Attends, et nos ponts ? Les grands sont testés en soufflerie."
+  },
+  {
+   "id": "p16",
+   "texte": "Et l'affiche de la banque ? Recouverte en moins d'une heure."
+  }
+ ]
+}

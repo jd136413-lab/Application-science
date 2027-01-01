@@ -1,0 +1,93 @@
+{
+ "titre": "Le chat qui tombe de 32 étages",
+ "version": "v1 du 01/01/2027",
+ "langue": "fr",
+ "moteur": "blender (voir ../../virales/README.md)",
+ "sources": [
+  "https://pubmed.ncbi.nlm.nih.gov/3692980/",
+  "https://www.scientificamerican.com/article/why-do-cats-land-on-their-feet-physics-explains/",
+  "https://confluence.cornell.edu/download/attachments/117750764/OrthoTrauma3.pdf?api=v2",
+  "https://en.wikipedia.org/wiki/Cat_righting_reflex",
+  "https://en.wikipedia.org/wiki/High-rise_syndrome",
+  "https://www.pressherald.com/?p=4859498",
+  "https://pictures-of-cats.org/longest-non-lethal-fall-in-feline-history.html",
+  "https://www.amcny.org/blog/2014/07/09/high-rise-syndrome-in-cats/"
+ ],
+ "verif": [
+  "32 étages, survie : chat de l'étude de New York de 1987 (pressherald : « little more than a chipped tooth after falling 32 stories » ; pictures-of-cats : dent ébréchée, poumon affaissé, sorti après 48 h ; sources secondaires)",
+  "132 chats soignés à New York : résumé PubMed de l'étude de 1987 et page de l'Animal Medical Center (90 % des chats soignés ont survécu)",
+  "Blessures qui augmentent jusqu'à environ sept étages puis diminuent : Scientific American, Wikipedia (Cat righting reflex)",
+  "Retournement : avant et arrière du corps tournent en sens opposés, sans appui (Scientific American, Wikipedia)",
+  "Environ 100 km/h : 97 km/h, pattes étendues (Wikipedia) ; un calcul de Scientific American donne un peu moins de 120 km/h",
+  "Il se détend : hypothèse des vétérinaires, pas un fait mesuré (Scientific American), d'où « pensent les vétérinaires »",
+  "Chats absents des comptes : biais du survivant, explication possible donnée par Scientific American et Wikipedia",
+  "Étude inverse : 119 cas, 1998-2001 : « Falls from the seventh or higher stories, are associated with more severe injuries »",
+  "Fermer les fenêtres sans moustiquaire solide : conseil de l'Animal Medical Center"
+ ],
+ "consigne_voix": "Lis en français, du premier au dernier mot, le texte qui suit. Tu es un créateur de vidéos courtes passionné qui raconte à ses amis une histoire complètement folle : voix jeune, complice, captivante, débit très rapide et dynamique, une pointe d'humour, pleine d'énergie sans crier, avec un silence très court entre les phrases. Texte : ",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "Ce chat tombe de 32 étages. Et il survit !",
+   "dit": "Ce chat tombe de trente-deux étages. Et il survit !"
+  },
+  {
+   "id": "p2",
+   "texte": "Bilan : une dent ébréchée et un poumon à plat."
+  },
+  {
+   "id": "p3",
+   "texte": "À New York, des vétérinaires comparent 132 chats tombés d'un immeuble.",
+   "dit": "À New York, des vétérinaires comparent cent trente-deux chats tombés d'un immeuble."
+  },
+  {
+   "id": "p4",
+   "texte": "Jusqu'à sept étages, plus ils tombent de haut, plus ils sont blessés. Logique."
+  },
+  {
+   "id": "p5",
+   "texte": "Mais au-dessus, ils le sont moins !"
+  },
+  {
+   "id": "p6",
+   "texte": "Attends, donc plus haut, c'est mieux ?"
+  },
+  {
+   "id": "p7",
+   "texte": "Regarde : sans appui, l'avant tourne d'un côté, l'arrière de l'autre. Pattes en bas !"
+  },
+  {
+   "id": "p8",
+   "texte": "Mais il accélère encore, donc il se crispe."
+  },
+  {
+   "id": "p9",
+   "texte": "Sauf que vers 100 km/h, l'air le freine : il n'accélère plus.",
+   "dit": "Sauf que vers cent kilomètres heure, l'air le freine : il n'accélère plus."
+  },
+  {
+   "id": "p10",
+   "texte": "Donc, pensent les vétérinaires, il se détend et s'étale comme un parachute."
+  },
+  {
+   "id": "p11",
+   "texte": "Mais il y a un piège."
+  },
+  {
+   "id": "p12",
+   "texte": "Un chat qui n'a pas survécu, personne ne le fait soigner. Donc il manque peut-être dans les comptes !"
+  },
+  {
+   "id": "p13",
+   "texte": "Et une autre étude trouve l'inverse : dès le septième étage, c'est bien pire."
+  },
+  {
+   "id": "p14",
+   "texte": "Donc pour sauver ton chat, ferme la fenêtre."
+  },
+  {
+   "id": "p15",
+   "texte": "Et oui, il va t'en vouloir."
+  }
+ ]
+}

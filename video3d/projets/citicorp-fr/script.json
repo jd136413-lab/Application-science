@@ -1,0 +1,104 @@
+{
+ "titre": "Le gratte-ciel réparé en secret",
+ "version": "v1 du 01/01/2027",
+ "langue": "fr",
+ "moteur": "blender (voir ../../virales/README.md)",
+ "sources": [
+  "https://people.duke.edu/~hpgavin/cee421/citicorp1.htm",
+  "https://bob.cs.ucdavis.edu/assets/ecs188/fifty-nine.pdf",
+  "https://en.wikipedia.org/wiki/Citicorp_Center_engineering_crisis",
+  "https://99percentinvisible.org/episode/structural-integrity/",
+  "https://www.asce.org/publications-and-news/civil-engineering-source/article/2025/09/09/an-inside-look-resolving-the-danger-surrounding-nycs-citicorp-tower",
+  "https://krdo.com/news/2025/08/15/this-new-york-skyscraper-had-a-1-in-16-chance-of-collapse-only-one-man-knew/",
+  "https://en.wikipedia.org/wiki/Hurricane_Ella_(1978)",
+  "https://www.nist.gov/blogs/taking-measure/blown-away-revisiting-famous-engineering-case",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC7909585"
+ ],
+ "verif": [
+  "59 étages, 4 pieds au milieu des côtés à cause d'une église au coin : New Yorker 1995 (copie Duke), Wikipédia, 99% Invisible",
+  "question d'un étudiant sur la place des pieds : récit de l'ingénieur (New Yorker) ; l'identité de l'étudiant est disputée (au moins deux candidats), donc aucun nom ni détail",
+  "vent de travers : agit sur deux côtés à la fois ; selon l'ingénieur +40 % dans les barres, +160 % dans les boulons (New Yorker, Wikipédia)",
+  "boulons à la place des soudures : New Yorker, Wikipédia, ASCE",
+  "tempête tous les 16 ans environ : seulement si le bloc du toit est en panne ; environ 50 à 55 ans s'il marche (ASCE, Wikipédia)",
+  "soudeurs de 20 h à 4 h, 7 jours sur 7, plaques d'acier sur plus de 200 joints, cloisons démontées, bureaux occupés le jour : New Yorker",
+  "« aucun danger » : communiqué de presse du 8 août 1978, « have assured us that there is no danger » (New Yorker)",
+  "ouragan Ella : alerte le 1er septembre 1978, puis départ vers le large (New Yorker, Wikipédia) ; les joints les plus critiques étaient déjà renforcés",
+  "plan d'évacuation de la tour et du quartier avec la police : New Yorker, 99% Invisible",
+  "journaux en grève, récit complet publié en 1995 : New Yorker, Wikipédia, ASCE",
+  "« il ne risquait peut-être rien » : NIST, « if the building had been safely designed for head-on winds, then it would have been safe for quartering winds » ; résultat obtenu sur une maquette proche, en terrain dégagé, d'où le « peut-être »"
+ ],
+ "consigne_voix": "Lis en français, du premier au dernier mot, le texte qui suit. Tu es un créateur de vidéos courtes passionné qui raconte à ses amis une histoire complètement folle : voix jeune, complice, captivante, débit très rapide et dynamique, une pointe d'humour, pleine d'énergie sans crier, avec un silence très court entre les phrases. Texte : ",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "Ce gratte-ciel va peut-être tomber. Et c'est un secret."
+  },
+  {
+   "id": "p2",
+   "texte": "New York, 1978 : 59 étages, sur 4 pieds.",
+   "dit": "New York, mille neuf cent soixante-dix-huit : cinquante-neuf étages, sur quatre pieds."
+  },
+  {
+   "id": "p3",
+   "texte": "Mais pas aux coins : une église occupe la place."
+  },
+  {
+   "id": "p4",
+   "texte": "Un étudiant demande : ils sont bien placés, ces pieds ?"
+  },
+  {
+   "id": "p5",
+   "texte": "L'ingénieur dit oui. Mais il refait le calcul."
+  },
+  {
+   "id": "p6",
+   "texte": "De face, le vent passe. Mais de travers, il pousse deux côtés à la fois."
+  },
+  {
+   "id": "p7",
+   "texte": "Et des boulons remplacent les soudures prévues."
+  },
+  {
+   "id": "p8",
+   "texte": "Donc une tempête peut le renverser. Au pire, c'est tous les 16 ans environ.",
+   "dit": "Donc une tempête peut le renverser. Au pire, c'est tous les seize ans environ."
+  },
+  {
+   "id": "p9",
+   "texte": "Donc chaque nuit, des soudeurs le renforcent."
+  },
+  {
+   "id": "p10",
+   "texte": "Et le matin, les employés reviennent. Version officielle : « aucun danger »."
+  },
+  {
+   "id": "p11",
+   "texte": "Mais en plein travaux, un ouragan approche."
+  },
+  {
+   "id": "p12",
+   "texte": "La police prépare une évacuation."
+  },
+  {
+   "id": "p13",
+   "texte": "Et là... il tourne vers le large."
+  },
+  {
+   "id": "p14",
+   "texte": "Les journaux ? En grève. Donc le public n'apprend tout qu'en 1995.",
+   "dit": "Les journaux ? En grève. Donc le public n'apprend tout qu'en mille neuf cent quatre-vingt-quinze."
+  },
+  {
+   "id": "p15",
+   "texte": "Attends, donc il a failli tomber ?"
+  },
+  {
+   "id": "p16",
+   "texte": "Pas sûr. Des chercheurs ont recalculé : il ne risquait peut-être rien."
+  },
+  {
+   "id": "p17",
+   "texte": "Mais toi, cet été-là... tu serais monté ?"
+  }
+ ]
+}

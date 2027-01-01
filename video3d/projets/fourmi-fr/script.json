@@ -1,0 +1,103 @@
+{
+ "titre": "Rétréci comme une fourmi",
+ "version": "v1 du 01/01/2027",
+ "langue": "fr",
+ "moteur": "blender (voir ../../virales/README.md)",
+ "sources": [
+  "https://www.cs.utexas.edu/~witchel/380L/papers/right-size.html",
+  "https://van.physics.illinois.edu/ask/listing/2099",
+  "https://en.wikipedia.org/wiki/Square%E2%80%93cube_law",
+  "https://waltertschinkel.substack.com/p/lifting-while-small",
+  "https://magazine.uchicago.edu/9612/9612LaBarbera2.html",
+  "https://askentomologists.com/2016/03/24/do-insects-get-trapped-in-water-drops-why-arent-they-constantly-drowning/",
+  "https://en.wikipedia.org/wiki/Etruscan_shrew",
+  "https://www.iflscience.com/theres-a-physical-limit-to-how-small-mammals-can-be-and-the-etruscan-shrew-is-basically-it-83000",
+  "https://thereader.mitpress.mit.edu/?p=20758",
+  "https://foreman.hms.harvard.edu/how-much-is-one-rice"
+ ],
+ "verif": [
+  "Hypothèse de calcul : 1,70 m et 70 kg ramenés à 5 mm (340 fois plus petit), mêmes proportions : environ 1,8 mg (70 kg / 340 au cube)",
+  "Chute sans danger : Haldane, « un insecte peut tomber sans danger » ; Wikipedia, une fourmi n'est pas gravement blessée, quelle que soit la hauteur",
+  "Parachute : université de l'Illinois, une fourmi tombe à 2 m/s au plus (estimation de l'auteur) ; notre calcul pour un humain de 5 mm : environ 2 m/s",
+  "Grain de riz, dix fois ton poids : environ 29 mg (Harvard Medical School, page) contre 1,8 mg, soit plus de dix fois",
+  "Force : Tschinkel (spécialiste des fourmis), un humain réduit 1 000 fois soulèverait environ 1 000 fois son poids ; donc environ 340 fois à 5 mm",
+  "Boule d'eau grosse comme la tête : LaBarbera (université de Chicago), pour un homme d'environ 2,5 cm ; à 5 mm l'effet est encore plus fort",
+  "L'eau colle et piège : Ask an Entomologist, la tension de surface est « comme de la colle » pour les petits animaux, de petits insectes se noient dans des gouttes",
+  "Froid et faim : LaBarbera, l'homme rétréci a du mal à garder sa température et devrait probablement manger son poids chaque jour ; « en plein été » est notre déduction (surface / masse 340 fois plus grande)",
+  "Musaraigne étrusque : environ 1,8 g, mammifère le plus léger, meurt de faim après 4 h (Wikipedia, IFLScience)",
+  "Mille fois plus léger : notre calcul, 1,8 g contre 1,8 mg",
+  "Carapace cirée : Ask an Entomologist, couche de cire sur la carapace des insectes",
+  "Fourmi géante : MIT Press Reader, une mouche dix fois plus grande ne tiendrait probablement pas sur ses pattes ; étendu à la fourmi par le même calcul, d'où « sans doute »"
+ ],
+ "consigne_voix": "Lis en français, du premier au dernier mot, le texte qui suit. Tu es un créateur de vidéos courtes passionné qui raconte à ses amis une histoire complètement folle : voix jeune, complice, captivante, débit très rapide et dynamique, une pointe d'humour, pleine d'énergie sans crier, avec un silence très court entre les phrases. Texte : ",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "À cette taille, tu tombes d'un immeuble... et tu te relèves."
+  },
+  {
+   "id": "p2",
+   "texte": "Normal : tu as la taille d'une fourmi."
+  },
+  {
+   "id": "p3",
+   "texte": "L'air te freine comme un parachute."
+  },
+  {
+   "id": "p4",
+   "texte": "Ce grain de riz pèse dix fois ton poids ? Tu le soulèves !"
+  },
+  {
+   "id": "p5",
+   "texte": "Car ton poids a fondu bien plus vite que ta force."
+  },
+  {
+   "id": "p6",
+   "texte": "Super-héros ! Mais tu as soif."
+  },
+  {
+   "id": "p7",
+   "texte": "Tu touches une goutte : ta main ressort avec une boule d'eau grosse comme ta tête."
+  },
+  {
+   "id": "p8",
+   "texte": "Ici, l'eau colle. Si elle t'avale, tu ne ressors plus."
+  },
+  {
+   "id": "p9",
+   "texte": "Tu t'échappes. Mais tu grelottes. En plein été !"
+  },
+  {
+   "id": "p10",
+   "texte": "Si petit, ta chaleur fuit de partout."
+  },
+  {
+   "id": "p11",
+   "texte": "Donc tu dois manger. Sans arrêt."
+  },
+  {
+   "id": "p12",
+   "texte": "Une musaraigne de deux grammes meurt après quatre heures sans manger."
+  },
+  {
+   "id": "p13",
+   "texte": "Et toi, tu es mille fois plus léger."
+  },
+  {
+   "id": "p14",
+   "texte": "Attends... et la fourmi, alors ?"
+  },
+  {
+   "id": "p15",
+   "texte": "Elle ne se chauffe pas. Et sa carapace cirée repousse l'eau."
+  },
+  {
+   "id": "p16",
+   "texte": "Donc la plus forte, c'est elle ? Agrandis-la à ta taille..."
+  },
+  {
+   "id": "p17",
+   "texte": "Elle ne pourrait sans doute même plus se relever."
+  }
+ ]
+}

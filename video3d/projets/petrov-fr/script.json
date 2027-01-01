@@ -1,0 +1,111 @@
+{
+ "titre": "L'homme qui n'a pas cru l'ordinateur",
+ "version": "v1 du 01/01/2027",
+ "langue": "fr",
+ "moteur": "blender (voir ../../virales/README.md)",
+ "sources": [
+  "https://en.wikipedia.org/wiki/1983_Soviet_nuclear_false_alarm_incident",
+  "https://en.wikipedia.org/wiki/Stanislav_Petrov",
+  "https://www.pbs.org/wgbh/nova/article/nuclear-false-alarms",
+  "https://www.globalsecurity.org/wmd/world/russia/c3i-false-alarm-1983.htm",
+  "https://www.rferl.org/a/soviet-colonel-averted-nuclear-war/25118749.html",
+  "https://www.npr.org/sections/thetwo-way/2017/09/18/551792129/stanislav-p",
+  "https://qazinform.com/news/the-man-who-may-have-saved-the-world_a2592710",
+  "https://www.pressreader.com/canada/toronto-star/20170923/282866551036676",
+  "https://www.scmp.com/article/464055/no-hollywood-ending-man-who-saved-world",
+  "https://www.timesofisrael.com/32-years-ago-this-man-saved-the-world/",
+  "https://www.inkl.com/news/stanislav-petrov-obituary",
+  "https://www.pressreader.com/usa/albuquerque-journal/20170919/281779924302069",
+  "https://www.history.com/articles/nuclear-attack-warning-cold-war-petrov",
+  "https://physicstoday.aip.org/news/nuclear-false-alarm"
+ ],
+ "verif": [
+  "cinq missiles, d'abord un puis quatre autres : Wikipédia, RFE/RL, NPR",
+  "nuit du 26 septembre 1983, peu après minuit à Moscou, abri près de Moscou : RFE/RL, PBS (GlobalSecurity écrit 27 septembre)",
+  "environ une demi-heure de vol : 25 minutes (Toronto Star), moins de 30 (Albuquerque Journal), 35 (GlobalSecurity)",
+  "transmettre l'alerte pouvait entraîner une riposte nucléaire : RFE/RL, Wikipédia",
+  "il s'attendait à des centaines de missiles, pas cinq : Wikipédia, History.com, Physics Today",
+  "aucun missile vu par les observateurs : GlobalSecurity (télescope), BBC reprise par Qazinform",
+  "fiabilité affichée au niveau le plus haut : GlobalSecurity, nécrologie reprise par inkl",
+  "50-50 : citation dans Times of Israel",
+  "il appelle l'état-major et signale une panne du système ; 23 minutes plus tard, rien : BBC reprise par Qazinform",
+  "Soleil reflété par des nuages de haute altitude, aligné avec le satellite et les champs de missiles américains : PBS Nova, Wikipédia, RFE/RL, GlobalSecurity",
+  "il faisait jour là-bas : déduit de l'heure (peu après minuit à Moscou = après-midi dans le Dakota du Nord), cohérent avec le reflet du Soleil",
+  "blâme pour le cahier de bord mal rempli : NPR, Qazinform, Toronto Star, South China Morning Post",
+  "téléphone, interphone et troisième main : citation traduite de Toronto Star ; téléphone et interphone aussi dans South China Morning Post"
+ ],
+ "consigne_voix": "Lis en français, du premier au dernier mot, le texte qui suit. Tu es un créateur de vidéos courtes passionné qui raconte à ses amis une histoire complètement folle : voix jeune, complice, captivante, débit très rapide et dynamique, une pointe d'humour, pleine d'énergie sans crier, avec un silence très court entre les phrases. Texte : ",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "L'ordinateur est formel : cinq missiles nucléaires arrivent."
+  },
+  {
+   "id": "p2",
+   "texte": "1983, près de Moscou. En pleine nuit, un officier soviétique surveille l'Amérique par satellite.",
+   "dit": "Dix-neuf cent quatre-vingt-trois, près de Moscou. En pleine nuit, un officier soviétique surveille l'Amérique par satellite."
+  },
+  {
+   "id": "p3",
+   "texte": "Soudain, la sirène hurle. Un missile ! Puis quatre autres."
+  },
+  {
+   "id": "p4",
+   "texte": "Impact dans environ une demi-heure."
+  },
+  {
+   "id": "p5",
+   "texte": "Donc il doit prévenir ses chefs. Mais eux pourraient riposter… pour de vrai."
+  },
+  {
+   "id": "p6",
+   "texte": "Sauf qu'un détail le gêne : pourquoi seulement cinq ?"
+  },
+  {
+   "id": "p7",
+   "texte": "Une vraie attaque, ce serait des centaines !"
+  },
+  {
+   "id": "p8",
+   "texte": "Et ses observateurs ne voient aucun missile."
+  },
+  {
+   "id": "p9",
+   "texte": "Mais l'ordinateur insiste : fiabilité maximale."
+  },
+  {
+   "id": "p10",
+   "texte": "Qui croire ? Pour lui, c'est du 50-50.",
+   "dit": "Qui croire ? Pour lui, c'est du cinquante-cinquante."
+  },
+  {
+   "id": "p11",
+   "texte": "Il décroche son téléphone… et annonce une panne."
+  },
+  {
+   "id": "p12",
+   "texte": "23 minutes plus tard… rien. Aucune explosion.",
+   "dit": "Vingt-trois minutes plus tard… rien. Aucune explosion."
+  },
+  {
+   "id": "p13",
+   "texte": "Attends, donc le satellite a vu quoi ?"
+  },
+  {
+   "id": "p14",
+   "texte": "Le Soleil ! Là-bas, il faisait jour. Et des nuages renvoyaient sa lumière vers lui."
+  },
+  {
+   "id": "p15",
+   "texte": "Il a peut-être évité une guerre nucléaire. Sa récompense ? Un blâme."
+  },
+  {
+   "id": "p16",
+   "texte": "Son cahier était mal rempli !"
+  },
+  {
+   "id": "p17",
+   "texte": "Sa réponse : « Un téléphone dans une main, l'interphone dans l'autre… Je n'ai pas de troisième main. »"
+  }
+ ]
+}

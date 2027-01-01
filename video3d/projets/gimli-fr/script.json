@@ -1,0 +1,101 @@
+{
+ "titre": "L'avion en panne sèche",
+ "version": "v1 du 01/01/2027",
+ "langue": "fr",
+ "moteur": "blender (voir ../../virales/README.md)",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Gimli_Glider",
+  "https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf",
+  "https://www.faa.gov/lessonslearned/transportairplane/accidents/CGAUN",
+  "https://fearoflanding.com/history/the-gimli-glider/",
+  "https://www.damninteresting.com/the-gimli-glider/",
+  "https://hawaii.hawaii.edu/math/Courses/Math100/Chapter1/Extra/CanFlt143.htm",
+  "https://www.aopa.org/news-and-media/all-news/2000/july/pilot/the-gimli-glider",
+  "https://www.cbc.ca/archives/when-a-metric-mix-up-led-to-the-gimli-glider-emergency-1.4754039",
+  "https://wikipedia2006.classicistranieri.com/en/g/i/m/Gimli_Glider_6dc9.html"
+ ],
+ "verif": [
+  "69 personnes : 61 passagers et 8 membres d'équipage (Wikipédia, FAA)",
+  "22 300 kg prévus, 22 300 livres à bord, soit environ 10 100 kg ; jauge en panne (Wikipédia, Fear of Landing, Damn Interesting)",
+  "Alarme à 41 000 pieds (12 500 m) ; les deux moteurs ne sont éteints que plus bas, vers 35 000 pieds (10 700 m) (FAA)",
+  "Écrans noirs : vers 28 000 pieds (article repris par l'université d'Hawaï)",
+  "Commandant pilote de planeur (Wikipédia, Damn Interesting)",
+  "Ancienne base fermée, piste devenue circuit, courses ce jour-là (FAA) ; « Family Day » d'un club automobile (CBC)",
+  "Avion mis en travers (glissade) pour perdre de l'altitude sans prendre de vitesse (FAA, AOPA)",
+  "Jeunes à vélo près de la piste, approche presque sans bruit (Wikipédia, AOPA)",
+  "Train avant non verrouillé, affaissé ; le frottement du nez a aidé à ralentir (rapport officiel, FAA)",
+  "Arrêt avant les familles (rapport officiel) ; la distance varie de 30 à plusieurs centaines de mètres selon les sources, donc non dite",
+  "Aucun mort ni blessé grave, quelques blessés légers à l'évacuation (FAA, CBC)",
+  "Camionnette des mécaniciens en panne d'essence : anecdote, « reportedly » (Hawaï), aussi Damn Interesting et Wikipédia 2006, absente du Wikipédia actuel ; d'où « on raconte que »"
+ ],
+ "consigne_voix": "Lis en français, du premier au dernier mot, le texte qui suit. Tu es un créateur de vidéos courtes passionné qui raconte à ses amis une histoire complètement folle : voix jeune, complice, captivante, débit très rapide et dynamique, une pointe d'humour, pleine d'énergie sans crier, avec un silence très court entre les phrases. Texte : ",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "Cet avion fonce sur un circuit. Moteurs éteints."
+  },
+  {
+   "id": "p2",
+   "texte": "1983, Canada. 69 personnes à bord. Et la moitié du carburant.",
+   "dit": "Mille neuf cent quatre-vingt-trois, Canada. Soixante-neuf personnes à bord. Et la moitié du carburant."
+  },
+  {
+   "id": "p3",
+   "texte": "Attends, comment on oublie la moitié du plein ?"
+  },
+  {
+   "id": "p4",
+   "texte": "Jauge en panne. Donc on calcule à la main."
+  },
+  {
+   "id": "p5",
+   "texte": "Il faut 22 300 kilos. Mais ils décollent avec 22 300 livres.",
+   "dit": "Il faut vingt-deux mille trois cents kilos. Mais ils décollent avec vingt-deux mille trois cents livres."
+  },
+  {
+   "id": "p6",
+   "texte": "Une livre, c'est moins d'un demi-kilo."
+  },
+  {
+   "id": "p7",
+   "texte": "Donc à 12 500 mètres, une alarme. Un moteur s'éteint. Puis l'autre.",
+   "dit": "Donc à douze mille cinq cents mètres, une alarme. Un moteur s'éteint. Puis l'autre."
+  },
+  {
+   "id": "p8",
+   "texte": "Écrans noirs. Silence."
+  },
+  {
+   "id": "p9",
+   "texte": "Mais le commandant pilote aussi des planeurs !"
+  },
+  {
+   "id": "p10",
+   "texte": "Donc il plane vers une vieille base militaire."
+  },
+  {
+   "id": "p11",
+   "texte": "Sauf que la piste est devenue un circuit. Plein de familles."
+  },
+  {
+   "id": "p12",
+   "texte": "Mais trop haut. Donc il met l'avion en travers, pour freiner."
+  },
+  {
+   "id": "p13",
+   "texte": "En bas, des gamins à vélo n'entendent presque rien."
+  },
+  {
+   "id": "p14",
+   "texte": "Il touche ! Le nez racle le béton. Et ça freine."
+  },
+  {
+   "id": "p15",
+   "texte": "Aucun mort."
+  },
+  {
+   "id": "p16",
+   "texte": "Et les mécaniciens envoyés en camionnette ? On raconte qu'ils sont tombés en panne... d'essence."
+  }
+ ]
+}

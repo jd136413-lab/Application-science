@@ -1,0 +1,100 @@
+{
+ "titre": "Le wombat",
+ "version": "v1 du 01/01/2027",
+ "langue": "fr",
+ "moteur": "blender (voir ../../virales/README.md)",
+ "sources": [
+  "https://pubs.rsc.org/en/Content/ArticleLanding/2021/SM/D0SM01230K",
+  "https://www.rsc.org/news-events/articles/2021/jan/wombat-poo/",
+  "https://www.utas.edu.au/about/news-and-stories/articles/2021/1109-scientists-get-to-the-bottom-of-wombat-cubed-poo-mystery",
+  "https://phys.org/news/2021-02-wombats-excrete-poop-cubes.pdf",
+  "https://en.wikipedia.org/wiki/Wombat",
+  "https://www.nationalgeographic.com/animals/article/wombat-poop-cube-why-is-it-square-shaped",
+  "https://www.sciencenews.org/article/how-wombats-poop-cubes",
+  "https://www.smithsonianmag.com/smart-news/scientists-have-solved-mystery-how-wombats-poop-cubes-180976898/",
+  "https://theconversation.com/why-do-wombats-do-cube-shaped-poo-55975",
+  "https://www.pbs.org/wgbh/nova/article/wombats-poop-cubes",
+  "https://www.popsci.com/environment/wombat-butts-kill/",
+  "https://wwf.org.au/news/2024/remarkable-images-show-a-wombat-sharing-its-burrow-with-a-fox/",
+  "https://australiangeographic.com.au/?p=358925"
+ ],
+ "verif": [
+  "Jusqu'à 100 par nuit : The Conversation dit 80 à 100 cubes par nuit ; Smithsonian, jusqu'à 100 par jour.",
+  "Aucun autre animal connu : PBS NOVA (« the only known animals that poop in cubes ») et National Geographic.",
+  "Trou rond : phys.org (« round anus ») ; The Conversation confirme qu'il n'est pas carré. Les cubes se forment dans la fin de l'intestin (RSC, 17 derniers %).",
+  "Ballon de clown : Science News, ballons fins « à sculpter » des fêtes foraines, gonflés dans les intestins de wombats morts sur la route.",
+  "Deux côtés raides, deux souples : RSC et Université de Tasmanie (présentent l'étude de 2021, Soft Matter ; l'article lui-même n'a pas pu être ouvert). Le séchage dans le côlon joue aussi.",
+  "Rochers et territoire : RSC (autour d'un rocher ou d'un tronc, pour communiquer), The Conversation (territoire). Le cube qui ne roule pas : hypothèse (Smithsonian « suspect » ; Univ. de Tasmanie : raison encore à comprendre).",
+  "Derrière bouclier : plaque dure et dense (Popular Science) ; il bouche le tunnel avec (Wikipédia).",
+  "Tête écrasée : racontée comme un fait par l'Australian Museum, mais « no evidence that that is actually happening » selon un spécialiste du wombat (Popular Science).",
+  "Coloc (« apparemment ») : WWF-Australie et Australian Geographic, juin 2024 : photos, un wombat entre à 18 h 48, un renardeau sort deux minutes plus tard ; même manège pendant quatre jours. WWF écrit « appear to show »."
+ ],
+ "consigne_voix": "Lis en français, du premier au dernier mot, le texte qui suit. Tu es un créateur de vidéos courtes passionné qui raconte à ses amis une histoire complètement folle : voix jeune, complice, captivante, débit très rapide et dynamique, une pointe d'humour, pleine d'énergie sans crier, avec un silence très court entre les phrases. Texte : ",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "Cet animal fait des crottes en cube."
+  },
+  {
+   "id": "p2",
+   "texte": "Jusqu'à 100 par nuit. Une usine à dés !",
+   "dit": "Jusqu'à cent par nuit. Une usine à dés !"
+  },
+  {
+   "id": "p3",
+   "texte": "C'est le wombat, le seul animal connu à faire ça."
+  },
+  {
+   "id": "p4",
+   "texte": "Attends, donc... il a un trou carré ?"
+  },
+  {
+   "id": "p5",
+   "texte": "Non, tout rond ! Le secret est plus haut."
+  },
+  {
+   "id": "p6",
+   "texte": "Des chercheurs ont gonflé un ballon de clown dans un intestin de wombat."
+  },
+  {
+   "id": "p7",
+   "texte": "Surprise : deux côtés sont raides, deux côtés sont souples."
+  },
+  {
+   "id": "p8",
+   "texte": "Donc ça ne serre pas pareil partout, et ça fait des coins."
+  },
+  {
+   "id": "p9",
+   "texte": "Mais pourquoi ? Il les pose sur des rochers, pour marquer son territoire."
+  },
+  {
+   "id": "p10",
+   "texte": "Une boule roule. Un cube reste. Enfin, c'est l'hypothèse."
+  },
+  {
+   "id": "p11",
+   "texte": "Mais ce derrière sert aussi de bouclier : il bouche le terrier."
+  },
+  {
+   "id": "p12",
+   "texte": "On raconte même qu'il écrase la tête des renards contre le plafond !"
+  },
+  {
+   "id": "p13",
+   "texte": "Sauf que personne ne l'a jamais prouvé."
+  },
+  {
+   "id": "p14",
+   "texte": "Pire : devant un terrier, un appareil photo voit entrer un wombat."
+  },
+  {
+   "id": "p15",
+   "texte": "Deux minutes après, un bébé renard en sort."
+  },
+  {
+   "id": "p16",
+   "texte": "Tête intacte. Apparemment, c'est son coloc."
+  }
+ ]
+}

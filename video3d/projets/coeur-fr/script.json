@@ -1,0 +1,102 @@
+{
+ "titre": "Le cœur du démon",
+ "version": "v1 du 01/01/2027",
+ "langue": "fr",
+ "moteur": "blender (voir ../../virales/README.md)",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Demon_core",
+  "https://en.wikipedia.org/wiki/Louis_Slotin",
+  "https://aps.org/apsnews/2014/05/slotin",
+  "https://ahf.nuclearmuseum.org/ahf/history/atomic-accidents/",
+  "https://www.lanl.gov/media/publications/national-security-science/from-fission-to-function",
+  "https://www.nps.gov/places/000/slotin-building.htm",
+  "https://www.nps.gov/articles/000/manhattan-project-scientists-harry-daghlian.htm",
+  "https://blog.nuclearsecrecy.com/?p=4447",
+  "https://blog.nuclearsecrecy.com/?p=6326",
+  "https://www.atlasobscura.com/articles/demon-core-that-killed-two-scientists",
+  "https://www.smithsonianmag.com/smart-news/after-wwii-scientists-conducted-deadly-tests-unexploded-nuclear-bomb-core-180953668/"
+ ],
+ "verif": [
+  "orange, boule de bowling : sphère de 89 mm et 6,2 kg, soit 14 livres (Wikipedia) ; 14 livres est un poids courant de boule de bowling",
+  "troisième bombe : prête à partir après le 17 ou 18 août 1945 (note de Groves citée par nuclearsecrecy.com ; Wikipedia)",
+  "premier accident : 21 août 1945, brique lâchée, réaction arrêtée à la main, mort 25 jours après (National Park Service, APS, LANL, musée AHF)",
+  "même boule, tournevis qui glisse : 21 mai 1946, mort 9 jours après (APS, musée AHF, Wikipedia)",
+  "éclair bleu : lumière de l'air ionisé (National Park Service, Wikipedia, Atlas Obscura)",
+  "sept autres personnes, survivantes : Wikipedia, musée AHF, Atlas Obscura (APS écrit six)",
+  "fin des essais à la main, machines télécommandées : LANL, APS, Wikipedia",
+  "jamais explosée, fondue et recyclée : Wellerstein (nuclearsecrecy.com, correction de 2016) et Wikipedia ; Smithsonian répète encore l'ancienne version, explosion à Bikini"
+ ],
+ "consigne_voix": "Lis en français, du premier au dernier mot, le texte qui suit. Tu es un créateur de vidéos courtes passionné qui raconte à ses amis une histoire complètement folle : voix jeune, complice, captivante, débit très rapide et dynamique, sobre sur les passages graves, pleine d'énergie sans crier, avec un silence très court entre les phrases. Texte : ",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "Cette boule a tué deux scientifiques."
+  },
+  {
+   "id": "p2",
+   "texte": "Pourtant, elle n'a jamais explosé."
+  },
+  {
+   "id": "p3",
+   "texte": "Du plutonium, gros comme une orange, lourd comme une boule de bowling."
+  },
+  {
+   "id": "p4",
+   "texte": "En 1945, elle devait devenir la troisième bombe atomique.",
+   "dit": "En dix-neuf cent quarante-cinq, elle devait devenir la troisième bombe atomique."
+  },
+  {
+   "id": "p5",
+   "texte": "Mais la guerre s'arrête, donc elle reste au laboratoire."
+  },
+  {
+   "id": "p6",
+   "texte": "Là, on l'étudie à la main, tout près de l'emballement."
+  },
+  {
+   "id": "p7",
+   "texte": "Mais un jour, un chercheur fait tomber une brique dessus."
+  },
+  {
+   "id": "p8",
+   "texte": "Il arrête la réaction. Trop tard : il meurt 25 jours après.",
+   "dit": "Il arrête la réaction. Trop tard : il meurt vingt-cinq jours après."
+  },
+  {
+   "id": "p9",
+   "texte": "Donc on arrête tout ? Même pas."
+  },
+  {
+   "id": "p10",
+   "texte": "L'année suivante, même boule. Et tout ne tient qu'à un tournevis."
+  },
+  {
+   "id": "p11",
+   "texte": "Le tournevis glisse."
+  },
+  {
+   "id": "p12",
+   "texte": "Éclair bleu. Ce n'est pas la boule qui brille : c'est l'air."
+  },
+  {
+   "id": "p13",
+   "texte": "D'un geste, le chercheur arrête tout. Autour de lui, sept personnes survivent."
+  },
+  {
+   "id": "p14",
+   "texte": "Lui meurt neuf jours plus tard."
+  },
+  {
+   "id": "p15",
+   "texte": "Depuis, on laisse faire des machines, pilotées de loin."
+  },
+  {
+   "id": "p16",
+   "texte": "Et ce « cœur du démon » ? On raconte qu'il a explosé."
+  },
+  {
+   "id": "p17",
+   "texte": "Faux. On l'a fondu, recyclé dans d'autres cœurs de bombes."
+  }
+ ]
+}

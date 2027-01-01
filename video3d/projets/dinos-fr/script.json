@@ -1,0 +1,112 @@
+{
+ "titre": "Le dernier jour des dinosaures",
+ "version": "v1 du 01/01/2027",
+ "langue": "fr",
+ "moteur": "blender (voir ../../virales/README.md)",
+ "sources": [
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC6486721",
+  "https://vcresearch.berkeley.edu/node/22153",
+  "https://www.nationalgeographic.com/science/article/dinosaur-killing-asteroid-most-likely-struck-in-spring",
+  "https://www.imperial.ac.uk/stories/extinction-day/amp-index.html",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC6765282",
+  "https://news.umich.edu/dinosaur-killing-asteroid-triggered-global-tsunami-that-scoured-seafloor-thousands-of-miles-from-impact-site",
+  "https://ore.exeter.ac.uk/repository/handle/10871/20315",
+  "https://colorado.edu/today/2004/05/23/study-dinosaurs-died-within-hours-after-asteroid-hit-earth-65-million-years-ago",
+  "https://www.smithsonianmag.com/science-nature/what-happened-seconds-hours-weeks-after-dino-killing-asteroid-hit-earth-180960032/",
+  "https://astro.oma.be/en/dust-played-a-major-role-in-dinosaur-demise",
+  "https://cordis.europa.eu/article/id/122338-trending-science-so-close-how-the-dinosaurs-could-have-survived",
+  "https://www.universetoday.com/articles/dinosaur-killing-asteroid-hit-exactly-wrong-place",
+  "https://www.nature.com/articles/s41598-017-14199-x",
+  "https://www.dmr.nd.gov/ndgs/documents/newsletter/2012JULY/TheOccurrenceofTyrannosaurusrex.pdf",
+  "https://www.nhm.ac.uk/discover/why-are-birds-the-only-surviving-dinosaurs.html"
+ ],
+ "verif": [
+  "pluie de verre : billes de 0,3 à 1,4 mm surtout (jusqu'à 5 mm), dès 15 min environ après l'impact, l'essentiel en 1 à 2 h, à environ 3 050 km (site de Tanis, Dakota du Nord ; PMC6486721, Berkeley)",
+  "printemps : croissance des os des poissons de Tanis (National Geographic) ; c'est le printemps de l'hémisphère nord",
+  "plus haut que l'Everest (8,8 km) : rocher de plus de 6 miles (Smithsonian), 12 km (PMC6765282), 14 km dans la simulation du tsunami",
+  "trou de 30 km : cratère initial d'environ 30 km de profondeur et 100 km de large, qui se referme en quelques minutes (Imperial College, Universe Today)",
+  "roche dans l'espace : débris montés au-dessus de l'atmosphère (Imperial College)",
+  "vague : 1,5 km de haut, 10 min après, à 220 km du choc, dans la simulation (Univ. du Michigan) ; 1 500 / 330 = 4,5 tours Eiffel",
+  "T. rex n'a rien entendu : calcul, le son met environ 2 h 30 pour 3 000 km ; les secousses du sol, elles, arrivent bien avant",
+  "poissons : billes dans les branchies de plus de la moitié des esturgeons et poissons-spatules (PMC6486721)",
+  "ciel chauffé : ciel rougi pendant des heures (Univ. du Colorado) ; feux inégaux selon les régions (Exeter), d'où « des forêts » et pas « les forêts »",
+  "nuit : photosynthèse arrêtée presque 2 ans dans le modèle (Observatoire royal de Belgique) ; environ un an sans lumière (Smithsonian)",
+  "quelques minutes : une minute ou deux plus tôt ou plus tard, chute dans l'Atlantique ou le Pacifique, extinction peut-être évitée (Cordis, documentaire BBC) ; seuls environ 13 % de la surface du globe auraient donné une extinction de masse (Scientific Reports 2017)",
+  "mouette : les oiseaux sont des dinosaures vivants (Natural History Museum)"
+ ],
+ "consigne_voix": "Lis en français, du premier au dernier mot, le texte qui suit. Tu es un créateur de vidéos courtes passionné qui raconte à ses amis une histoire complètement folle : voix jeune, complice, captivante, débit très rapide et dynamique, une pointe d'humour, pleine d'énergie sans crier, avec un silence très court entre les phrases. Texte : ",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "Il pleut du verre sur les dinosaures."
+  },
+  {
+   "id": "p2",
+   "texte": "Une heure plus tôt, c'était le printemps."
+  },
+  {
+   "id": "p3",
+   "texte": "Mais un rocher plus haut que l'Everest fonce sur le Mexique."
+  },
+  {
+   "id": "p4",
+   "texte": "Il creuse un trou profond de 30 kilomètres, et la roche fondue gicle jusque dans l'espace.",
+   "dit": "Il creuse un trou profond de trente kilomètres, et la roche fondue gicle jusque dans l'espace."
+  },
+  {
+   "id": "p5",
+   "texte": "Une vague haute comme 4 tours Eiffel s'éloigne.",
+   "dit": "Une vague haute comme quatre tours Eiffel s'éloigne."
+  },
+  {
+   "id": "p6",
+   "texte": "Mais à 3 000 kilomètres, un T. rex n'a rien entendu.",
+   "dit": "Mais à trois mille kilomètres, un té rex n'a rien entendu."
+  },
+  {
+   "id": "p7",
+   "texte": "Sauf que la roche retombe, en billes de verre."
+  },
+  {
+   "id": "p8",
+   "texte": "On en a retrouvé dans les branchies de poissons."
+  },
+  {
+   "id": "p9",
+   "texte": "Leur chute chauffe le ciel. Des forêts s'enflamment."
+  },
+  {
+   "id": "p10",
+   "texte": "Donc le feu les a tués ?"
+  },
+  {
+   "id": "p11",
+   "texte": "Pas seulement. Le pire, c'est la nuit."
+  },
+  {
+   "id": "p12",
+   "texte": "La poussière cache le Soleil. Peut-être presque 2 ans.",
+   "dit": "La poussière cache le Soleil. Peut-être presque deux ans."
+  },
+  {
+   "id": "p13",
+   "texte": "Plus de plantes, donc plus rien à manger."
+  },
+  {
+   "id": "p14",
+   "texte": "Mais quelques minutes plus tard, le rocher tombait peut-être en océan profond."
+  },
+  {
+   "id": "p15",
+   "texte": "Ils seraient peut-être encore là. Toi, sans doute pas."
+  },
+  {
+   "id": "p16",
+   "texte": "Attends... il en reste."
+  },
+  {
+   "id": "p17",
+   "texte": "La mouette qui vole tes frites ? C'est un dinosaure."
+  }
+ ]
+}

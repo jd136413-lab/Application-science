@@ -1,0 +1,110 @@
+{
+ "titre": "Le scarabée qui explose dans le ventre du crapaud",
+ "version": "v1 du 01/01/2027",
+ "langue": "fr",
+ "moteur": "blender (voir ../../virales/README.md)",
+ "sources": [
+  "https://www.sciencenews.org/article/bombardier-beetles-toads-chemical-defense",
+  "https://phys.org/news/2018-02-beetlejuiceit-real-beetles.pdf",
+  "https://www.discovermagazine.com/bombardier-beetles-refuse-to-be-toad-snacks-37445",
+  "https://www.smithsonianmag.com/smart-news/how-exploding-beetles-cause-japanese-toads-vomit-180968095/",
+  "https://www.aip.org/inside-science/brief-the-bug-that-can-survive-a-toads-stomach",
+  "https://core.ac.uk/download/78062114.pdf",
+  "https://news.mit.edu/2015/how-bombardier-beetles-produce-defensive-spray-0430",
+  "https://facultyprofile.csuohio.edu/en/publications/defensive-spray-of-the-bombardier-beetle-a-biological-pulse-jet-10/",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC22274",
+  "https://animaldiversity.org/accounts/Bufonidae/"
+ ],
+ "verif": [
+  "explosion dans le ventre : entendue dans les crapauds juste après l'ingestion (Discover citant l'étude, Smithsonian)",
+  "deux poches : réservoir = peroxyde d'hydrogène et hydroquinones déjà mélangés ; chambre de réaction = enzymes ; une valve entre les deux (article de 2015, core.ac.uk)",
+  "100 degrés : jet éjecté à 100 °C (PNAS 1999, article de 2015)",
+  "environ 500 par seconde : environ 500 impulsions par seconde (étude de 1990) ; 341 à 976 mesurées sur une autre espèce (article de 2015)",
+  "refroidissement entre deux tirs : hypothèse du MIT, d'où « sans doute »",
+  "visée : vers les pattes avant, milieu et arrière, et vers l'avant par-dessus le dos (PNAS 1999)",
+  "recraché : 12 à 107 minutes après, 43 % des cas, les 16 vivants (Science News, Discover)",
+  "un an et demi : un scarabée encore en vie 562 jours après (Science News), plus de 18 mois (phys.org)",
+  "estomac retourné : le crapaud doit en quelque sorte retourner son estomac (Science News)",
+  "le crapaud va bien : tous indemnes (phys.org, AIP)",
+  "pas de dents : les crapauds vrais (Bufonidae) n'en ont pas (Animal Diversity Web)"
+ ],
+ "consigne_voix": "Lis en français, du premier au dernier mot, le texte qui suit. Tu es un créateur de vidéos courtes passionné qui raconte à ses amis une histoire complètement folle : voix jeune, complice, captivante, débit très rapide et dynamique, une pointe d'humour, pleine d'énergie sans crier, avec un silence très court entre les phrases. Texte : ",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "Ce crapaud vient d'avaler une bombe vivante."
+  },
+  {
+   "id": "p2",
+   "texte": "Et dans son ventre... boum !"
+  },
+  {
+   "id": "p3",
+   "texte": "La bombe, c'est ce petit scarabée."
+  },
+  {
+   "id": "p4",
+   "texte": "Dans son corps, deux poches : un explosif, et de quoi l'allumer."
+  },
+  {
+   "id": "p5",
+   "texte": "On l'attaque ? Il ouvre la porte entre les deux."
+  },
+  {
+   "id": "p6",
+   "texte": "Un jet à 100 degrés lui sort des fesses !",
+   "dit": "Un jet à cent degrés lui sort des fesses !"
+  },
+  {
+   "id": "p7",
+   "texte": "Attends... pourquoi il ne cuit pas ?"
+  },
+  {
+   "id": "p8",
+   "texte": "Parce qu'il tire en rafale : environ 500 explosions par seconde.",
+   "dit": "Parce qu'il tire en rafale : environ cinq cents explosions par seconde."
+  },
+  {
+   "id": "p9",
+   "texte": "Donc entre deux, ça refroidit sans doute un peu."
+  },
+  {
+   "id": "p10",
+   "texte": "Et il vise, même par-dessus son dos !"
+  },
+  {
+   "id": "p11",
+   "texte": "Mais le crapaud l'a gobé tout rond."
+  },
+  {
+   "id": "p12",
+   "texte": "Donc il tire... de l'intérieur."
+  },
+  {
+   "id": "p13",
+   "texte": "Le crapaud résiste. Dix minutes. Une heure. Record : 107 minutes !",
+   "dit": "Le crapaud résiste. Dix minutes. Une heure. Record : cent sept minutes !"
+  },
+  {
+   "id": "p14",
+   "texte": "Puis son estomac se retourne : il recrache tout."
+  },
+  {
+   "id": "p15",
+   "texte": "Le scarabée ? Plein de bave, mais vivant !"
+  },
+  {
+   "id": "p16",
+   "texte": "Plus de 4 sur 10 s'en sortent. L'un a vécu encore un an et demi.",
+   "dit": "Plus de quatre sur dix s'en sortent. L'un a vécu encore un an et demi."
+  },
+  {
+   "id": "p17",
+   "texte": "Et le crapaud va bien. Moralité : mâche avant d'avaler."
+  },
+  {
+   "id": "p18",
+   "texte": "Ah non... il n'a pas de dents."
+  }
+ ]
+}

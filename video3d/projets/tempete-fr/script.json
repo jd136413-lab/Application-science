@@ -1,0 +1,107 @@
+{
+ "titre": "La machine débranchée",
+ "version": "v1 du 01/01/2027",
+ "langue": "fr",
+ "moteur": "blender (voir ../../virales/README.md)",
+ "sources": [
+  "https://www.earlyradiohistory.us/1860auro.htm",
+  "https://www.futilitycloset.com/2009/04/08/charged-words/",
+  "https://en.wikipedia.org/wiki/Carrington_Event",
+  "https://sciencehistory.org/stories/magazine/that-time-demons-possessed-the-telegraph",
+  "https://www.history.com/articles/a-perfect-solar-superstorm-the-1859-carrington-event",
+  "https://watchers.news/epicenter/on-28-august-1859-a-solar-storm-shocked-telegraph-operators-and-threw-sparks-on-other-lines-and-on-2-september-boston-to-portland-clerks-unhooked-their-batteries-and-kept-sending-for-more-than-two-ho/",
+  "https://pwg.gsfc.nasa.gov/Education/whcarr.html",
+  "https://books.nap.edu/read/12507/chapter/2",
+  "https://www.scientificamerican.com/article/geomagnetic-storm-march-13-1989-extreme-space-weather/",
+  "https://science.nasa.gov/science-news/science-at-nasa/2014/23jul_superstorm/",
+  "https://yarchive.net/blog/carrington-event/",
+  "https://spacedaily.com/j-v-solar-storms-dont-shock-people-directly-they-induce-electric-currents-in-long-metal-meaning-power-lines-pipelines-and-undersea-internet-cables-become-the-very-antennas-that-channel-the-damage-into/"
+ ],
+ "verif": [
+  "Boston, sans pile, deux heures, mieux qu'avec : Prescott 1860, le 2 septembre de 8 h 30 à 11 h (donc EN PLEIN JOUR), plus de deux heures, « much better than with the batteries on ».",
+  "Étincelle du front : F. W. Royce, Washington, 28 août 1859, première tempête de la même semaine (d'où « cette semaine-là », et non « ce jour-là »).",
+  "Pour les images : étincelles et jets de feu sur les appareils à Pittsburgh et Philadelphie (Prescott). Le papier qui brûle date de 1852 : ne pas le montrer.",
+  "Éclair blanc la veille : Carrington, 1er septembre, environ 5 minutes.",
+  "Moins de 18 heures : 17,6 h (Wikipedia).",
+  "Aurores jusqu'à Cuba : Wikipedia et History.com.",
+  "Chercheurs d'or des Rocheuses et petit déjeuner : Wikipedia et Science History Institute.",
+  "Québec 1989 : réseau effondré en 90 s (National Academies), 6 millions de personnes, jusqu'à 9 h ; tempête plus faible que 1859 (Scientific American).",
+  "Juillet 2012, comme en 1859, une semaine : D. Baker sur le site de la NASA, « at least as strong as the 1859 Carrington event », « only one week earlier, Earth would have been in the line of fire » (Wikipedia dit environ 9 jours).",
+  "Téléphone : trop petit, le courant se forme dans les fils très longs (yarchive.net, spacedaily.com) ; la panne viendrait du réseau électrique."
+ ],
+ "consigne_voix": "Lis en français, du premier au dernier mot, le texte qui suit. Tu es un créateur de vidéos courtes passionné qui raconte à ses amis une histoire complètement folle : voix jeune, complice, captivante, débit très rapide et dynamique, une pointe d'humour, pleine d'énergie sans crier, avec un silence très court entre les phrases. Texte : ",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "Cette machine est débranchée. Pourtant, elle envoie des messages."
+  },
+  {
+   "id": "p2",
+   "texte": "1859. À Boston, le télégraphe marche deux heures sans pile.",
+   "dit": "Dix-huit cent cinquante-neuf. À Boston, le télégraphe marche deux heures sans pile."
+  },
+  {
+   "id": "p3",
+   "texte": "Et même mieux qu'avec !"
+  },
+  {
+   "id": "p4",
+   "texte": "Ailleurs, cette semaine-là, une étincelle saute du front d'un employé."
+  },
+  {
+   "id": "p5",
+   "texte": "Alors, d'où vient ce courant ?"
+  },
+  {
+   "id": "p6",
+   "texte": "Du Soleil. La veille, un éclair blanc y a jailli."
+  },
+  {
+   "id": "p7",
+   "texte": "Et un nuage géant nous est tombé dessus en moins de 18 heures.",
+   "dit": "Et un nuage géant nous est tombé dessus en moins de dix-huit heures."
+  },
+  {
+   "id": "p8",
+   "texte": "Il secoue l'aimant de la Terre. Donc un courant naît dans les longs fils."
+  },
+  {
+   "id": "p9",
+   "texte": "En pleine nuit, le ciel s'allume jusqu'à Cuba."
+  },
+  {
+   "id": "p10",
+   "texte": "Des chercheurs d'or préparent le petit déjeuner !"
+  },
+  {
+   "id": "p11",
+   "texte": "C'est drôle. Mais aujourd'hui, les longs fils sont partout."
+  },
+  {
+   "id": "p12",
+   "texte": "Donc en 1989, une tempête plus faible éteint le Québec en 90 secondes.",
+   "dit": "Donc en dix-neuf cent quatre-vingt-neuf, une tempête plus faible éteint le Québec en quatre-vingt-dix secondes."
+  },
+  {
+   "id": "p13",
+   "texte": "Et en 2012, le Soleil recrache un monstre.",
+   "dit": "Et en deux mille douze, le Soleil recrache un monstre."
+  },
+  {
+   "id": "p14",
+   "texte": "Il nous rate. Une semaine plus tôt, il était pour nous."
+  },
+  {
+   "id": "p15",
+   "texte": "Attends, mon téléphone aurait grillé ?"
+  },
+  {
+   "id": "p16",
+   "texte": "Non : trop petit pour attraper ce courant."
+  },
+  {
+   "id": "p17",
+   "texte": "Par contre, bon courage pour le recharger."
+  }
+ ]
+}

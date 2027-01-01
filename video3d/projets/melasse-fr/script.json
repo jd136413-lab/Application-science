@@ -1,0 +1,105 @@
+{
+ "titre": "La vague de sirop",
+ "version": "v1 du 01/01/2027",
+ "langue": "fr",
+ "moteur": "blender (voir ../../virales/README.md)",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Great_Molasses_Flood",
+  "https://www.history.com/articles/great-molasses-flood-science",
+  "https://www.sciencedaily.com/releases/2016/11/161121090721.htm",
+  "https://www.livescience.com/56947-why-molasses-flood-1919-was-deadly.html",
+  "https://archive.aps.org/dfd/2016/l27/8",
+  "https://cosmosmagazine.com/science/physics/deadly-molasses-flood-surged-faster-than-olympic-sprinters",
+  "https://www.boston.gov/news/100-years-ago-today-molasses-crashes-through-bostons-north-end",
+  "https://www.npr.org/2019/01/15/685154620/a-deadly-tsunami-of-molasses-in-bostons-north-end",
+  "https://time.com/5500592/boston-great-molasses-flood-100",
+  "https://www.history.com/news/the-great-molasses-flood-of-1919",
+  "https://www.toureiffel.paris/en/the-monument/key-figures",
+  "https://theconversation.com/so-how-fast-can-bolt-run-8402"
+ ],
+ "verif": [
+  "8 mètres : 25 pieds (7,6 m) selon APS 2016, LiveScience et Wikipédia ; d'autres récits disent 15 pieds (History, PopSci) ou 40 (plaque)",
+  "56 km/h : 35 mph, vitesse rapportée à l'époque (Boston.gov, NPR), jugée crédible par l'étude de Harvard de 2016 (Wikipédia, History)",
+  "plus vite que le meilleur sprinteur : pointe humaine record d'environ 44 km/h ; titre de Cosmos « faster than Olympic sprinters »",
+  "plus lourd que la tour Eiffel : environ 12 000 tonnes de mélasse (Wikipédia ; 8 700 m3 x 1,4) contre 10 100 tonnes pour la tour",
+  "heure du déjeuner : vers 12 h 30 à 12 h 45 (Wikipédia, APS)",
+  "plus dense que l'eau : 1,4 à 1,5 fois (Wikipédia, History, Cosmos)",
+  "comme une avalanche : courant de gravité, comparé à une avalanche ou une coulée de boue (History)",
+  "maisons et métro : bâtiments arrachés à leurs fondations, voie du métro aérien tordue (Wikipédia, Boston.gov, History)",
+  "piège en refroidissant : viscosité x 3 de 10 à 0 degré (ScienceDaily), x 4 ou plus possible (LiveScience) ; survivants piégés (NPR, History)",
+  "secours : mélasse jusqu'aux genoux, avance difficile (Wikipédia, PopSci)",
+  "21 morts et environ 150 blessés : Wikipédia, Boston.gov, History",
+  "fuites dès le premier jour, enfants avec des seaux, cuve peinte en marron pour cacher les fuites : NPR, Time, Wikipédia"
+ ],
+ "consigne_voix": "Lis en français, du premier au dernier mot, le texte qui suit. Tu es un créateur de vidéos courtes passionné qui raconte à ses amis une histoire complètement folle : voix jeune, complice, captivante, débit très rapide et dynamique, une pointe d'humour, pleine d'énergie sans crier, avec un silence très court entre les phrases. Texte : ",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "Cette vague de 8 mètres, c'est du sirop.",
+   "dit": "Cette vague de huit mètres, c'est du sirop."
+  },
+  {
+   "id": "p2",
+   "texte": "Et elle dépasse le meilleur sprinteur du monde."
+  },
+  {
+   "id": "p3",
+   "texte": "Boston, 1919. Dans cette cuve, un sirop noir : la mélasse. Plus lourd que la tour Eiffel.",
+   "dit": "Boston, dix-neuf cent dix-neuf. Dans cette cuve, un sirop noir : la mélasse. Plus lourd que la tour Eiffel."
+  },
+  {
+   "id": "p4",
+   "texte": "Mais à l'heure du déjeuner, l'acier se déchire."
+  },
+  {
+   "id": "p5",
+   "texte": "Et tout part, à 56 km/h !",
+   "dit": "Et tout part, à cinquante-six kilomètres heure !"
+  },
+  {
+   "id": "p6",
+   "texte": "Attends, le sirop, c'est pas super lent ?"
+  },
+  {
+   "id": "p7",
+   "texte": "Sur ta cuillère, oui : il colle, donc il se freine."
+  },
+  {
+   "id": "p8",
+   "texte": "Mais là, c'est une montagne, plus dense que l'eau."
+  },
+  {
+   "id": "p9",
+   "texte": "Donc son poids gagne, et elle part en avalanche."
+  },
+  {
+   "id": "p10",
+   "texte": "Elle arrache des maisons et tord un pont de métro."
+  },
+  {
+   "id": "p11",
+   "texte": "Puis elle s'arrête. Mais le piège se referme."
+  },
+  {
+   "id": "p12",
+   "texte": "Car dans le froid de janvier, le sirop épaissit. Même les secours s'y engluent."
+  },
+  {
+   "id": "p13",
+   "texte": "21 personnes sont mortes.",
+   "dit": "Vingt et une personnes sont mortes."
+  },
+  {
+   "id": "p14",
+   "texte": "Pourtant, la cuve fuyait depuis le premier jour. Des enfants venaient y remplir leurs seaux."
+  },
+  {
+   "id": "p15",
+   "texte": "Et tu sais comment on l'a réparée ?"
+  },
+  {
+   "id": "p16",
+   "texte": "On l'a repeinte en marron, pour cacher les fuites."
+  }
+ ]
+}

@@ -1,0 +1,108 @@
+{
+ "titre": "L'explosion sans cratère",
+ "version": "v1 du 01/01/2027",
+ "langue": "fr",
+ "moteur": "blender (voir ../../virales/README.md)",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Tunguska_event",
+  "https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/",
+  "https://www.nasa.gov/solar-system/tunguska-revisited-111-year-old-mystery-impact-inspires-new-more-optimistic-asteroid-predictions/",
+  "https://science.nasa.gov/earth/earth-observatory/a-cosmic-explosion-over-siberia-154488/",
+  "https://aps.org/apsnews/2018/06/tunguska-event",
+  "https://www.scientificamerican.com/article/the-tunguska-mystery/",
+  "https://www.lindahall.org/about/news/scientist-of-the-day/leonid-kulik/",
+  "https://cosmictusk.com/wp-content/uploads/2025/04/BosloughBruno_MattersArising.pdf",
+  "https://www.nationalacademies.org/read/25476/chapter/3",
+  "https://www.esa.int/Space_Safety/Planetary_Defence/40_000_near-Earth_asteroids_discovered"
+ ],
+ "verif": [
+  "Des millions d'arbres, sur environ 2 150 km² : NASA (« millions of trees »), Scientific American, Wikipédia. Le chiffre de 80 millions est écarté : Boslough et Bruno (2025) montrent qu'il vient d'un calcul de 1933 sur une surface environ 4 fois trop grande.",
+  "65 km, homme projeté du perron : témoignage de Semenov à Vanavara (APS, Wikipédia, Scientific American pour la distance).",
+  "Arrivée sur place en 1927, soit 19 ans après ; un essai en 1921 n'avait pas atteint le lieu : NASA, APS, Wikipédia.",
+  "Troncs couchés en rayons autour d'un centre : APS, Wikipédia, Scientific American. La zone entière a plutôt une forme de papillon.",
+  "Arbres debout sans branches au centre, pas de cratère : NASA, APS, Linda Hall Library (« telegraph-pole forest »), Wikipédia.",
+  "Trou d'eau vidé, vieille souche au fond, donc pas un cratère : APS, Wikipédia (« cratère de Souslov », expédition postérieure à 1927).",
+  "Taille : 50 à 60 m (Wikipédia), 50 à 80 m (NASA 2019), 50 à 100 m (NASA Earth Observatory) ; 15 étages = environ 45 à 50 m.",
+  "Altitude : 5 à 10 km (Scientific American), 6 à 10 km (NASA Earth Observatory), 10 à 14 km (NASA 2019) ; d'où « vers 10 kilomètres ».",
+  "Souffle vertical juste dessous, qui ébranche sans coucher : Wikipédia, Linda Hall Library.",
+  "Aucun fragment formellement identifié : Wikipédia ; NASA Earth Observatory (trace directe toujours introuvable).",
+  "Plus de 100 000 complices : environ 310 000 objets proches de la Terre de 50 m et plus (Académies nationales américaines, 2019) ; environ 40 000 connus, toutes tailles confondues (ESA, 2025), donc la plupart ne sont pas encore repérés (« courent toujours »)."
+ ],
+ "consigne_voix": "Lis en français, du premier au dernier mot, le texte qui suit. Tu es un créateur de vidéos courtes passionné qui raconte à ses amis une histoire complètement folle : voix jeune, complice, captivante, débit très rapide et dynamique, une pointe d'humour, pleine d'énergie sans crier, avec un silence très court entre les phrases. Texte : ",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "Des millions d'arbres couchés, et aucun cratère."
+  },
+  {
+   "id": "p2",
+   "texte": "Sibérie, 1908. Une boule de feu explose.",
+   "dit": "Sibérie, mille neuf cent huit. Une boule de feu explose."
+  },
+  {
+   "id": "p3",
+   "texte": "À 65 kilomètres, un homme est projeté de son perron.",
+   "dit": "À soixante-cinq kilomètres, un homme est projeté de son perron."
+  },
+  {
+   "id": "p4",
+   "texte": "Mais c'est si perdu que l'enquête attend 19 ans.",
+   "dit": "Mais c'est si perdu que l'enquête attend dix-neuf ans."
+  },
+  {
+   "id": "p5",
+   "texte": "Indice : les troncs dessinent une étoile. Donc le coupable est au centre !"
+  },
+  {
+   "id": "p6",
+   "texte": "Mais au centre, pas de trou : des arbres debout, nus comme des poteaux."
+  },
+  {
+   "id": "p7",
+   "texte": "Attends... les plus proches sont restés debout ?"
+  },
+  {
+   "id": "p8",
+   "texte": "L'enquêteur vide une mare, sûr de tenir son cratère."
+  },
+  {
+   "id": "p9",
+   "texte": "Raté : une vieille souche."
+  },
+  {
+   "id": "p10",
+   "texte": "Et si rien n'avait touché le sol ?"
+  },
+  {
+   "id": "p11",
+   "texte": "Le suspect : un rocher spatial, haut de 15 étages.",
+   "dit": "Le suspect : un rocher spatial, haut de quinze étages."
+  },
+  {
+   "id": "p12",
+   "texte": "Il fonce si vite que l'air l'écrase. Donc il explose, vers 10 kilomètres de haut.",
+   "dit": "Il fonce si vite que l'air l'écrase. Donc il explose, vers dix kilomètres de haut."
+  },
+  {
+   "id": "p13",
+   "texte": "Dessous, le souffle tombe droit : il arrache les branches, pas les troncs."
+  },
+  {
+   "id": "p14",
+   "texte": "Plus loin, il frappe de côté : tout se couche."
+  },
+  {
+   "id": "p15",
+   "texte": "Affaire classée ? Presque : aucun morceau n'est confirmé."
+  },
+  {
+   "id": "p16",
+   "texte": "Et là-haut, il a plus de 100 000 complices.",
+   "dit": "Et là-haut, il a plus de cent mille complices."
+  },
+  {
+   "id": "p17",
+   "texte": "La plupart courent toujours."
+  }
+ ]
+}

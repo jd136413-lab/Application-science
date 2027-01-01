@@ -1,0 +1,101 @@
+{
+ "titre": "Le lac qui s'est vidé comme une baignoire",
+ "version": "v1 du 01/01/2027",
+ "langue": "fr",
+ "moteur": "blender (voir ../../virales/README.md)",
+ "sources": [
+  "https://usminedisasters.miningquiz.com/saxsewell/1980_jefferson_island.pdf",
+  "https://library.louisiana.edu/node/2548",
+  "https://www.washingtonpost.com/archive/politics/1980/11/22/an-end-of-the-world-scene-earth-swallows-lake-oil-rig/2ad5eddb-fbe0-46d3-b8b3-db18bd3266ac/",
+  "https://64parishes.org/entry/lake-peigneur-drilling-accident",
+  "https://www.hmdb.org/m.asp?m=118837",
+  "https://www.damninteresting.com/lake-peigneur-the-swirling-vortex-of-doom/",
+  "https://www.amusingplanet.com/2022/04/the-lake-peigneur-drilling-disaster.html",
+  "https://en.wikipedia.org/wiki/Lake_Peigneur"
+ ],
+ "verif": [
+  "vidé en 3 heures : rapport fédéral MSHA 1981 (« within the next three hours, the entire lake disappeared into the mine ») ; Washington Post 22/11/1980",
+  "lac peu profond : 4 à 15 pieds, soit 1,2 à 4,6 m (MSHA) ; 11 pieds (université de Louisiane)",
+  "foreuse bloquée, plateforme qui penche, équipe évacuée : MSHA ; université de Louisiane",
+  "tour de 45 m : derrick de 150 pieds (université de Louisiane)",
+  "salles de la mine : 75 pieds de haut, soit 23 m, au niveau 1 500 pieds (MSHA)",
+  "50 personnes : 48 mineurs et 3 visiteurs, tous remontés, aucun blessé (MSHA)",
+  "électricien : voit l'eau au niveau 1 300 pieds et actionne 3 fois l'interrupteur, signal d'évacuation (MSHA)",
+  "l'eau douce dissout le sel et agrandit le trou : Wikipédia, Damn Interesting ; MSHA estime le sel dissous, sans trancher sur la cause",
+  "11 barges avalées : université de Louisiane, Wikipédia, Damn Interesting",
+  "canal qui coulait vers la mer, à l'envers pendant 2 jours : MSHA ; université de Louisiane",
+  "cascade la plus haute de Louisiane : Wikipédia (50 m), Amusing Planet ; environ 45 m selon 64 Parishes ; hauteur absente du rapport MSHA",
+  "lac revenu à son niveau le 22 novembre, soit 2 jours après (MSHA)",
+  "barges remontées : 9 sur 11 (université de Louisiane, Wikipédia) ; « après le remplissage du lac » (MSHA)",
+  "trou large comme une pizza : outil de 14 pouces 3/4 prévu, soit 37 cm (MSHA) ; 14 pouces (Wikipédia)",
+  "enquête sans conclusion : MSHA ne peut pas déterminer la cause exacte (forage, affaiblissement du dôme, ou les deux) ; panneau historique"
+ ],
+ "consigne_voix": "Lis en français, du premier au dernier mot, le texte qui suit. Tu es un créateur de vidéos courtes passionné qui raconte à ses amis une histoire complètement folle : voix jeune, complice, captivante, débit très rapide et dynamique, une pointe d'humour, pleine d'énergie sans crier, avec un silence très court entre les phrases. Texte : ",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "Regarde ce lac : quelqu'un vient de retirer le bouchon."
+  },
+  {
+   "id": "p2",
+   "texte": "En 3 heures, il est vide.",
+   "dit": "En trois heures, il est vide."
+  },
+  {
+   "id": "p3",
+   "texte": "1980, Louisiane. On cherche du pétrole sous un lac profond comme une piscine.",
+   "dit": "Dix-neuf cent quatre-vingts, Louisiane. On cherche du pétrole sous un lac profond comme une piscine."
+  },
+  {
+   "id": "p4",
+   "texte": "Mais la foreuse se bloque. Donc l'équipe s'enfuit."
+  },
+  {
+   "id": "p5",
+   "texte": "Et une tour de 45 mètres coule à pic.",
+   "dit": "Et une tour de quarante-cinq mètres coule à pic."
+  },
+  {
+   "id": "p6",
+   "texte": "Attends... dans une piscine ?"
+  },
+  {
+   "id": "p7",
+   "texte": "Oui : dessous, une mine de sel haute comme un immeuble."
+  },
+  {
+   "id": "p8",
+   "texte": "Avec 50 personnes dedans.",
+   "dit": "Avec cinquante personnes dedans."
+  },
+  {
+   "id": "p9",
+   "texte": "Mais un électricien voit l'eau. Il fait clignoter la lumière : tous remontent, vivants."
+  },
+  {
+   "id": "p10",
+   "texte": "Sauf que l'eau dissout le sel. Donc le trou grandit... et avale 11 barges.",
+   "dit": "Sauf que l'eau dissout le sel. Donc le trou grandit... et avale onze barges."
+  },
+  {
+   "id": "p11",
+   "texte": "Même le canal vers la mer coule à l'envers !"
+  },
+  {
+   "id": "p12",
+   "texte": "Donc la mer tombe dans le trou : la plus haute cascade de Louisiane."
+  },
+  {
+   "id": "p13",
+   "texte": "Deux jours après, le lac est plein. Et presque toutes les barges remontent, comme des bouchons !"
+  },
+  {
+   "id": "p14",
+   "texte": "Tout ça, sans doute, pour un trou large comme une pizza."
+  },
+  {
+   "id": "p15",
+   "texte": "L'enquête n'a jamais pu trancher. Elle aussi est tombée à l'eau."
+  }
+ ]
+}

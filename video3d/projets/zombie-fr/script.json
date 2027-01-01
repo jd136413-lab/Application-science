@@ -1,0 +1,99 @@
+{
+ "titre": "La fourmi zombie",
+ "version": "v1 du 01/01/2027",
+ "langue": "fr",
+ "moteur": "blender (voir ../../virales/README.md)",
+ "sources": [
+  "https://www.biomedcentral.com/1472-6785/11/13",
+  "https://www.eurekalert.org/news-releases/535902",
+  "https://phys.org/pdf169223504.pdf",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC5703306",
+  "https://www.psu.edu/news/research/story/zombie-ant-brains-left-intact-fungal-parasite",
+  "https://www.nationalgeographic.com/animals/article/cordyceps-zombie-fungus-takes-over-ants",
+  "https://www.nationalgeographic.com/science/article/parasitic-fungus-evolve-to-control-humans",
+  "https://www.scientificamerican.com/article/could-the-zombie-fungus-in-tvs-the-last-of-us-really-infect-people/",
+  "https://www.npr.org/2023/01/30/1151868673/the-last-of-us-cordyceps-zombie-fungus-real",
+  "https://science.psu.edu/news/zombie-ant-fungus-under-attack-research-reveals",
+  "https://www.scientificamerican.com/article/zombie-ant-fungus-parasite/"
+ ],
+ "verif": [
+  "nid à 20 m : BMC Ecology 2011, « nest ca. 20 m above the forest floor » (fourmi Camponotus leonardi, Thaïlande)",
+  "là-haut il pousse mal : EurekAlert 2009, feuilles déplacées plus haut ou au sol, « the parasite failed to develop properly »",
+  "il la fait descendre puis mordre sous une feuille basse : phys.org 2009 ; BMC Ecology 2011",
+  "environ 25 cm : BMC Ecology 2011, « ca. 25 +/- 3 cm above the soil surface » ; EurekAlert 2009",
+  "vers midi : BMC Ecology 2011, morsures synchronisées autour du midi solaire",
+  "ne lâche plus : BMC Ecology 2011, « the ant will remain attached to the leaf after death »",
+  "pas dans le cerveau (2017) : PNAS, « no fungal cells were observed inside the brain » ; il est juste autour, et une action chimique sur le cerveau reste possible (psu.edu)",
+  "entre les muscles : PNAS 2017, cellules du champignon entre les fibres de la tête et des pattes, reliées en réseau ; la marionnette est une comparaison",
+  "tige par l'arrière de la tête quelques jours après la mort, puis pluie de spores au bout d'une à deux semaines : EurekAlert 2009, National Geographic",
+  "trop chaud : National Geographic, corps humain « too hot for most fungal species » ; NPR, « The fungus cannot infect humans »",
+  "autre champignon : psu.edu 2012, il « castrates the zombie-ant fungus so it cannot spread its spores » ; Scientific American, il pousse par-dessus la tige"
+ ],
+ "consigne_voix": "Lis en français, du premier au dernier mot, le texte qui suit. Tu es un créateur de vidéos courtes passionné qui raconte à ses amis une histoire complètement folle : voix jeune, complice, captivante, débit très rapide et dynamique, une pointe d'humour, pleine d'énergie sans crier, avec un silence très court entre les phrases. Texte : ",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "Cette fourmi marche encore. Mais ce n'est plus elle qui conduit."
+  },
+  {
+   "id": "p2",
+   "texte": "Un champignon a pris le volant."
+  },
+  {
+   "id": "p3",
+   "texte": "Elle habite à 20 mètres de haut. Mais lui, là-haut, il pousse mal.",
+   "dit": "Elle habite à vingt mètres de haut. Mais lui, là-haut, il pousse mal."
+  },
+  {
+   "id": "p4",
+   "texte": "Donc il la force à descendre."
+  },
+  {
+   "id": "p5",
+   "texte": "Puis à grimper sur une petite plante, à environ 25 centimètres du sol.",
+   "dit": "Puis à grimper sur une petite plante, à environ vingt-cinq centimètres du sol."
+  },
+  {
+   "id": "p6",
+   "texte": "Vers midi, elle mord une feuille. Et elle ne lâchera plus jamais."
+  },
+  {
+   "id": "p7",
+   "texte": "Il est entré dans son cerveau ?"
+  },
+  {
+   "id": "p8",
+   "texte": "Même pas. En 2017, des chercheurs regardent dedans : aucune trace du champignon.",
+   "dit": "Même pas. En deux mille dix-sept, des chercheurs regardent dedans : aucune trace du champignon."
+  },
+  {
+   "id": "p9",
+   "texte": "Mais il est entre ses muscles, comme les fils d'une marionnette."
+  },
+  {
+   "id": "p10",
+   "texte": "Elle meurt. Et une tige lui sort de la tête."
+  },
+  {
+   "id": "p11",
+   "texte": "Elle fait pleuvoir des spores sur les prochaines fourmis."
+  },
+  {
+   "id": "p12",
+   "texte": "Attends, donc nous aussi, on peut finir en zombie ?"
+  },
+  {
+   "id": "p13",
+   "texte": "Non. À 37 degrés, ton corps est trop chaud pour la plupart des champignons.",
+   "dit": "Non. À trente-sept degrés, ton corps est trop chaud pour la plupart des champignons."
+  },
+  {
+   "id": "p14",
+   "texte": "Et lui ? Un autre champignon le recouvre, et l'empêche de se reproduire."
+  },
+  {
+   "id": "p15",
+   "texte": "Même le zombie a son zombie."
+  }
+ ]
+}

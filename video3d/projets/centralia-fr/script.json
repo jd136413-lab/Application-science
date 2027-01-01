@@ -1,0 +1,108 @@
+{
+ "titre": "La ville qui brûle par en dessous",
+ "version": "v1 du 01/01/2027",
+ "langue": "fr",
+ "moteur": "blender (voir ../../virales/README.md)",
+ "sources": [
+  "https://crawler.dep.state.pa.us/Mining/Abandoned%20Mine%20Reclamation/AbandonedMinePortalFiles/Centralia/BookmarkTest.pdf",
+  "https://www.pa.gov/agencies/dep/programs-and-services/mining/abandoned-mine-reclamation/aml-program-information/centralia-mine-fire-resources/chronology",
+  "https://en.wikipedia.org/wiki/Centralia_mine_fire",
+  "https://www.fireengineering.com/?p=190894",
+  "https://www.centraliapa.org/?p=111",
+  "https://slate.com/life/2014/06/how-an-underground-fire-destroyed-an-entire-town.html",
+  "https://priceonomics.com/?p=5344",
+  "https://todayifoundout.com/?p=35061",
+  "https://www.livescience.com/longest-burning-fire-on-record",
+  "https://en.wikipedia.org/wiki/Burning_Mountain"
+ ],
+ "verif": [
+  "Origine (mai 1962, décharge brûlée avant le Memorial Day) : scénario le plus largement accepté selon l'État de Pennsylvanie, mais pas prouvé (d'où « sans doute ») ; nettoyage avant la fête : Wikipedia.",
+  "L'air s'engouffre quand on creuse : Wikipedia (l'ouverture des galeries a laissé entrer beaucoup d'oxygène) et Priceonomics.",
+  "Neige et tomates à Noël : Priceonomics et Today I Found Out (certains habitants).",
+  "Essence à presque 80 degrés : 172 °F soit 78 °C (Wikipedia, Slate).",
+  "Garçon de 12 ans, 14 février 1981, racine, tiré par son cousin : Fire Engineering, centraliapa.org.",
+  "Trou d'environ 150 pieds soit 46 m, monoxyde de carbone mortel : Slate, Wikipedia, centraliapa.org.",
+  "Inonder : jugé peu pratique, inefficace et dangereux, risque de rupture brutale de la mine noyée (État de Pennsylvanie, question B.12).",
+  "Quinze fois plus cher : 663 millions de dollars pour éteindre (étude fédérale de 1983) contre 42 millions votés pour le déménagement, soit 15,8 fois (chronologie de l'État).",
+  "Ville déménagée : 545 logements et commerces rachetés de 1985 à 1991 ; il restait 5 propriétaires en janvier 2013.",
+  "Route fendue : route 61 fermée en 1993 (État de Pennsylvanie).",
+  "Plus de 100 ans : estimation de l'État ; les 250 ans viennent d'autres sources, non retenus.",
+  "Burning Mountain, Australie : au moins 5 500 ans (Live Science), environ 6 000 (Wikipedia) ; les pyramides d'Égypte ont environ 4 700 ans au plus."
+ ],
+ "consigne_voix": "Lis en français, du premier au dernier mot, le texte qui suit. Tu es un créateur de vidéos courtes passionné qui raconte à ses amis une histoire complètement folle : voix jeune, complice, captivante, débit très rapide et dynamique, une pointe d'humour, pleine d'énergie sans crier, avec un silence très court entre les phrases. Texte : ",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "Cette ville brûle par en dessous. Personne ne l'éteint."
+  },
+  {
+   "id": "p2",
+   "texte": "Le pire ? Au départ, ils voulaient sans doute juste faire le ménage."
+  },
+  {
+   "id": "p3",
+   "texte": "1962, aux États-Unis. Avant une fête, Centralia brûle sa décharge.",
+   "dit": "Dix-neuf cent soixante-deux, aux États-Unis. Avant une fête, Centralia brûle sa décharge."
+  },
+  {
+   "id": "p4",
+   "texte": "Mais dessous, il y a des mines de charbon. Donc le feu descend."
+  },
+  {
+   "id": "p5",
+   "texte": "On creuse pour l'arrêter. Sauf que l'air s'engouffre... et le feu repart de plus belle !"
+  },
+  {
+   "id": "p6",
+   "texte": "Au début, certains adorent : plus de neige à pelleter, et des tomates à Noël."
+  },
+  {
+   "id": "p7",
+   "texte": "Mais un jour, un garagiste mesure l'essence de sa cuve, sous terre. Presque 80 degrés !",
+   "dit": "Mais un jour, un garagiste mesure l'essence de sa cuve, sous terre. Presque quatre-vingts degrés !"
+  },
+  {
+   "id": "p8",
+   "texte": "Puis le sol s'ouvre sous un garçon de 12 ans.",
+   "dit": "Puis le sol s'ouvre sous un garçon de douze ans."
+  },
+  {
+   "id": "p9",
+   "texte": "Il s'accroche à une racine. Son cousin le sort de là."
+  },
+  {
+   "id": "p10",
+   "texte": "Dessous : un trou assez profond pour avaler un immeuble, et un gaz mortel."
+  },
+  {
+   "id": "p11",
+   "texte": "Attends, pourquoi ne pas tout inonder ?"
+  },
+  {
+   "id": "p12",
+   "texte": "Parce que les vieilles galeries pourraient céder d'un coup, sous le poids de l'eau."
+  },
+  {
+   "id": "p13",
+   "texte": "Et tout creuser ? Quinze fois plus cher que déménager la ville."
+  },
+  {
+   "id": "p14",
+   "texte": "Donc ils ont déménagé la ville."
+  },
+  {
+   "id": "p15",
+   "texte": "Maisons rasées, route fendue, et du charbon pour plus de 100 ans.",
+   "dit": "Maisons rasées, route fendue, et du charbon pour plus de cent ans."
+  },
+  {
+   "id": "p16",
+   "texte": "Mais ce feu est un bébé. En Australie, une montagne brûle depuis au moins 5 000 ans.",
+   "dit": "Mais ce feu est un bébé. En Australie, une montagne brûle depuis au moins cinq mille ans."
+  },
+  {
+   "id": "p17",
+   "texte": "Elle fumait déjà avant les pyramides."
+  }
+ ]
+}

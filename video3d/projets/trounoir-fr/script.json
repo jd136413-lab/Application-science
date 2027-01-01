@@ -1,0 +1,96 @@
+{
+ "titre": "Tomber dans un trou noir",
+ "version": "v1 du 01/01/2027",
+ "langue": "fr",
+ "moteur": "blender (voir ../../virales/README.md)",
+ "sources": [
+  "https://science.nasa.gov/supermassive-black-holes/new-nasa-black-hole-visualization-takes-viewers-beyond-the-brink/",
+  "https://jila.colorado.edu/%7Eajsh/insidebh/schw.html",
+  "https://jila.colorado.edu/~ajsh/bh/singularity.html",
+  "https://ar5iv.arxiv.org/html/0705.1029",
+  "https://imagine.gsfc.nasa.gov/educators/blackholes/imagine/page8.html",
+  "https://www.livescience.com/whats-inside-black-hole.html",
+  "https://openstax.org/books/astronomy-2e/pages/25-4-the-center-of-the-galaxy",
+  "calcul : rayon de Schwarzschild 2GM/c2, marées 2GML/r3, temps maximal sous l'horizon pi GM/c3"
+ ],
+ "verif": [
+  "spaghetti avant le bord pour un petit trou noir : NASA (jusqu'à 30 Soleils environ, l'objet est déchiré avant l'horizon) et JILA",
+  "60 km de large : calcul pour un trou noir de 10 Soleils (rayon 29,5 km)",
+  "géant de 4 millions de Soleils au centre de la galaxie : NASA 4,3 millions ; OpenStax 4,6 millions",
+  "rien senti au bord du géant : JILA (on ne peut pas dire quand on passe l'horizon, marées faibles) ; calcul : environ 0,001 m/s2 entre tête et pieds",
+  "amis qui te voient ralentir, rougir, te figer : NASA (ralentit puis semble se figer) et NASA Imagine (rouge, de plus en plus faible)",
+  "même la lumière tombe : JILA (sous l'horizon, toute la lumière va vers la singularité)",
+  "le centre est ton futur : Live Science (la singularité est dans ton futur) et Lewis et Kwan 2007",
+  "une minute au mieux : formule de Lewis et Kwan, pi GM/c3, soit 66 s pour 4,3 millions de Soleils ; 12,8 s dans la simulation de la NASA, 16 s chez JILA (5 millions)",
+  "dernier dixième de seconde : JILA (déchiré environ 0,1 s avant la singularité, quelle que soit la masse) ; calcul : 0,09 s avec une différence de 10 g"
+ ],
+ "consigne_voix": "Lis en français, du premier au dernier mot, le texte qui suit. Tu es un créateur de vidéos courtes passionné qui raconte à ses amis une histoire complètement folle : voix jeune, complice, captivante, débit très rapide et dynamique, une pointe d'humour, pleine d'énergie sans crier, avec un silence très court entre les phrases. Texte : ",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "Ce trou noir va te transformer en spaghetti."
+  },
+  {
+   "id": "p2",
+   "texte": "Pourtant, il est minuscule : 60 km de large.",
+   "dit": "Pourtant, il est minuscule : soixante kilomètres de large."
+  },
+  {
+   "id": "p3",
+   "texte": "Mais il tire tes pieds bien plus fort que ta tête."
+  },
+  {
+   "id": "p4",
+   "texte": "Donc tu finis en nouille avant même le bord."
+  },
+  {
+   "id": "p5",
+   "texte": "Alors vise le géant de notre galaxie : 4 millions de Soleils.",
+   "dit": "Alors vise le géant de notre galaxie : quatre millions de Soleils."
+  },
+  {
+   "id": "p6",
+   "texte": "Tu passes le bord… et rien. Même pas une chatouille."
+  },
+  {
+   "id": "p7",
+   "texte": "Il est si grand qu'il tire tes pieds et ta tête presque pareil."
+  },
+  {
+   "id": "p8",
+   "texte": "Mais tes amis te voient ralentir, rougir, puis te figer juste avant."
+  },
+  {
+   "id": "p9",
+   "texte": "Attends, donc je suis dedans ou dehors ?"
+  },
+  {
+   "id": "p10",
+   "texte": "Dedans. Eux ne voient que ta dernière lumière."
+  },
+  {
+   "id": "p11",
+   "texte": "Donc demi-tour, moteurs à fond ! Sauf qu'ici, même la lumière tombe."
+  },
+  {
+   "id": "p12",
+   "texte": "Parce que le centre n'est plus un endroit. C'est ton futur."
+  },
+  {
+   "id": "p13",
+   "texte": "Le fuir, c'est comme fuir demain."
+  },
+  {
+   "id": "p14",
+   "texte": "Et demain arrive vite : dans une minute, au mieux."
+  },
+  {
+   "id": "p15",
+   "texte": "Au moins, tu as échappé aux spaghettis ?"
+  },
+  {
+   "id": "p16",
+   "texte": "Non. C'est prévu pour le dernier dixième de seconde."
+  }
+ ]
+}

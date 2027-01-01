@@ -1,0 +1,106 @@
+{
+ "titre": "Le navire coulé par un coup de vent",
+ "version": "v1 du 01/01/2027",
+ "langue": "fr",
+ "moteur": "blender (voir ../../virales/README.md)",
+ "sources": [
+  "https://www.vasamuseet.se/en/vasa-history/disaster",
+  "https://www.vasamuseet.se/en/vasa-history/inquest",
+  "https://www.vasamuseet.se/en/vasa-history/excavation",
+  "https://www.vasamuseet.se/en/visit/exhibitions/brickwrecks/brickwrecks-english-text/vasa/first-the-worst",
+  "https://faq.vasamuseet.se/category/45/article/4494?lang=en",
+  "https://www.vasamuseet.se/en/explore/collections/find-in-focus/fragment-of-a-carpenters-rule/",
+  "https://www.wgbh.org/news/2016-10-11/new-clues-emerge-in-centuries-old-swedish-shipwreck",
+  "https://www.vrak.se/en/wrecks-and-remains/applet",
+  "https://www.vasamuseet.se/en/about-the-vasa-museum/news/vasas-sister-applet-found/",
+  "https://www.smithsonianmag.com/smart-news/archaeologists-discover-lost-17th-century-warship-applet-in-sweden-180981006/",
+  "https://www.chiefscientist.gov.au/sites/default/files/vasacasestudy.pdf",
+  "https://en.wikipedia.org/wiki/Vasa_(ship)",
+  "https://guinnessworldrecords.com/world-records/723790-most-visited-shipwreck-museum"
+ ],
+ "verif": [
+  "coup de vent : deux rafales, la seconde plus forte ; l'eau entre par les sabords ouverts du pont inférieur (musée Vasa, disaster)",
+  "le capitaine avait prévenu : il organise lui-même la démonstration devant le vice-amiral (musée Vasa, inquest)",
+  "deux étages de canons, trop lourd du haut : deux ponts de canons complets voulus par le roi, trop de poids en hauteur (Wikipédia ; rapport chiefscientist.gov.au ; WGBH)",
+  "30 marins, essai arrêté de peur de chavirer à quai, environ un mois avant le départ (musée Vasa, inquest ; chiefscientist.gov.au)",
+  "roi à la guerre et impatient : en Prusse avec l'armée (musée Vasa, inquest ; Wikipédia)",
+  "1 300 mètres : « about 1,300 metres » (musée Vasa, first-the-worst ; chiefscientist.gov.au ; Wikipédia)",
+  "tous n'en sortiront pas vivants : trente morts ; « all but 30 of the crew and guests survived » (musée Vasa, disaster) ; nombre rapporté à l'époque (Wikipédia)",
+  "ver absent : pas de taret dans l'eau saumâtre ; la pollution et le manque d'oxygène ont aussi aidé (musée Vasa, FAQ 4494)",
+  "333 ans, presque intact : 1628-1961, environ 98 % d'origine (musée Vasa, FAQ)",
+  "il flotte : vidé par pompage et fuites bouchées en dix jours, puis flotte sur sa propre quille le 4 mai 1961 (musée Vasa, excavation)",
+  "règles de longueurs différentes : pied suédois de 12 pouces, pied néerlandais de 11 ; aucune règle retrouvée n'a la même longueur (musée Vasa, carpenters-rule ; WGBH)",
+  "côté plus lourd, « sans doute » à cause des règles : plus de structure à bâbord, côté où il a chaviré (WGBH, archéologue du musée ; musée Vasa, disaster)",
+  "jumeau (Äpplet, 1629) : même constructeur (musée Vasa) ; plus large (vrak.se : 12,6 m), d'environ un mètre (Wikipédia) ; « sailed for several years » (musée Vasa), en service environ 30 ans (Smithsonian)",
+  "coulé exprès en 1659 comme barrage, épave retrouvée en décembre 2021 (vrak.se ; Smithsonian)",
+  "plus de 45 millions de visiteurs entre 1961 et début 2025 (Wikipédia) ; près de 43 millions en 2022 (Guinness World Records)"
+ ],
+ "consigne_voix": "Lis en français, du premier au dernier mot, le texte qui suit. Tu es un créateur de vidéos courtes passionné qui raconte à ses amis une histoire complètement folle : voix jeune, complice, captivante, débit très rapide et dynamique, une pointe d'humour, pleine d'énergie sans crier, avec un silence très court entre les phrases. Texte : ",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "Ce géant va couler à cause d'un coup de vent."
+  },
+  {
+   "id": "p2",
+   "texte": "Pourtant, son capitaine avait prévenu."
+  },
+  {
+   "id": "p3",
+   "texte": "Stockholm, 1628. Le roi veut deux étages de canons.",
+   "dit": "Stockholm, seize cent vingt-huit. Le roi veut deux étages de canons."
+  },
+  {
+   "id": "p4",
+   "texte": "Donc le navire est trop lourd du haut."
+  },
+  {
+   "id": "p5",
+   "texte": "Pour le prouver, 30 marins courent d'un bord à l'autre.",
+   "dit": "Pour le prouver, trente marins courent d'un bord à l'autre."
+  },
+  {
+   "id": "p6",
+   "texte": "Il penche tellement qu'on arrête tout !"
+  },
+  {
+   "id": "p7",
+   "texte": "Attends, donc on annule ? Non : le roi s'impatiente."
+  },
+  {
+   "id": "p8",
+   "texte": "Alors il part. Une rafale, il penche. Une autre, et l'eau entre par les trous des canons."
+  },
+  {
+   "id": "p9",
+   "texte": "Il a fait environ 1 300 mètres. Tous n'en sortiront pas vivants.",
+   "dit": "Il a fait environ mille trois cents mètres. Tous n'en sortiront pas vivants."
+  },
+  {
+   "id": "p10",
+   "texte": "Mais ici, le ver mangeur d'épaves ne vit pas."
+  },
+  {
+   "id": "p11",
+   "texte": "Donc 333 ans plus tard, il remonte presque intact. Et il flotte !",
+   "dit": "Donc trois cent trente-trois ans plus tard, il remonte presque intact. Et il flotte !"
+  },
+  {
+   "id": "p12",
+   "texte": "Les charpentiers n'avaient pas la même règle. Sans doute pour ça, un côté est plus lourd."
+  },
+  {
+   "id": "p13",
+   "texte": "Son jumeau, plus large d'environ un mètre, a navigué des années."
+  },
+  {
+   "id": "p14",
+   "texte": "Puis on l'a coulé exprès... et perdu."
+  },
+  {
+   "id": "p15",
+   "texte": "Le raté, lui, a eu plus de 45 millions de visiteurs.",
+   "dit": "Le raté, lui, a eu plus de quarante-cinq millions de visiteurs."
+  }
+ ]
+}

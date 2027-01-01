@@ -1,0 +1,96 @@
+{
+ "titre": "Et si la Lune disparaissait cette nuit ?",
+ "version": "v1 du 01/01/2027",
+ "langue": "fr",
+ "moteur": "blender (voir ../../virales/README.md)",
+ "sources": [
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC3140494",
+  "https://www.rmg.co.uk/stories/space-astronomy/what-would-happen-if-moon-disappeared",
+  "https://www.popsci.com/what-would-happen-if-moon-suddenly-disappeared",
+  "https://www.france.fr/fr/article/mont-saint-michel-redevient-ile/",
+  "https://perso.imcce.fr/jacques-laskar/pdf/Laskar_Joutel_Robutel_1993.pdf",
+  "https://ar5iv.arxiv.org/html/1404.7505",
+  "https://eclipse.gsfc.nasa.gov/help/ApolloLaser.html",
+  "https://www.space.com/astronomy/moon/the-moon-is-getting-slightly-farther-away-from-the-earth-each-year-a-physicist-explains-why",
+  "https://www.livescience.com/space/the-moon/will-earth-ever-lose-its-moon"
+ ],
+ "verif": [
+  "lions : leur chasse réussit le mieux les nuits sombres et ils mangent plus les nuits sans lune (PLoS ONE 2011)",
+  "marée environ trois fois plus petite : « about one-third the size » (Royal Museums Greenwich ; PopSci)",
+  "Mont-Saint-Michel : redevient une île quand le coefficient dépasse 110 (france.fr) ; « plus jamais » est notre déduction avec des marées réduites au tiers",
+  "axe : stable à ±1,3° autour de 23,3° avec la Lune ; sans elle, zone chaotique de 0° à environ 85° (Laskar, Nature 1993). Des calculs plus récents trouvent des variations bien plus limitées (Lissauer, cité par Li et Batygin 2014), d'où « pourrait »",
+  "pôle Nord : été brûlant et six mois de nuit : conséquence géométrique d'un axe presque couché (déduction)",
+  "3,8 cm par an : mesure laser (NASA) ; même vitesse que les ongles (Live Science, d'après la NASA)",
+  "nos marées la poussent : le renflement de marée accélère la Lune, donc son orbite grandit (Space.com)",
+  "plus de deux mètres : 3,8 cm x 57 ans depuis juillet 1969 = 2,18 m (calcul)",
+  "elle s'en va : elle s'éloigne, mais ne quittera pas la Terre avant la fin du Soleil (Live Science, Space.com)"
+ ],
+ "consigne_voix": "Lis en français, du premier au dernier mot, le texte qui suit. Tu es un créateur de vidéos courtes passionné qui raconte à ses amis une histoire complètement folle : voix jeune, complice, captivante, débit très rapide et dynamique, une pointe d'humour, pleine d'énergie sans crier, avec un silence très court entre les phrases. Texte : ",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "Si la Lune disparaît cette nuit, les lions vont adorer."
+  },
+  {
+   "id": "p2",
+   "texte": "Plus la nuit est noire, mieux ils chassent."
+  },
+  {
+   "id": "p3",
+   "texte": "Mais au matin, la marée est environ trois fois plus petite."
+  },
+  {
+   "id": "p4",
+   "texte": "Donc le Mont-Saint-Michel n'est plus jamais une île."
+  },
+  {
+   "id": "p5",
+   "texte": "Attends, il reste une marée ?"
+  },
+  {
+   "id": "p6",
+   "texte": "Oui : celle du Soleil."
+  },
+  {
+   "id": "p7",
+   "texte": "Mais le vrai danger, tu ne le sens pas."
+  },
+  {
+   "id": "p8",
+   "texte": "La Terre tourne penchée, comme une toupie, et la Lune la retient."
+  },
+  {
+   "id": "p9",
+   "texte": "Donc sans elle, en des millions d'années, elle pourrait se coucher sur le côté."
+  },
+  {
+   "id": "p10",
+   "texte": "Et là, au pôle Nord, l'été te grille. Puis six mois de nuit."
+  },
+  {
+   "id": "p11",
+   "texte": "Heureusement, la Lune ne va pas disparaître."
+  },
+  {
+   "id": "p12",
+   "texte": "Mais elle s'en va."
+  },
+  {
+   "id": "p13",
+   "texte": "3,8 cm par an. Aussi vite que poussent tes ongles.",
+   "dit": "Trois virgule huit centimètres par an. Aussi vite que poussent tes ongles."
+  },
+  {
+   "id": "p14",
+   "texte": "Et qui la pousse ? Nos marées."
+  },
+  {
+   "id": "p15",
+   "texte": "Depuis qu'on a marché dessus, elle a reculé de plus de deux mètres."
+  },
+  {
+   "id": "p16",
+   "texte": "Un petit pas pour l'homme... deux grands pas en arrière pour la Lune."
+  }
+ ]
+}

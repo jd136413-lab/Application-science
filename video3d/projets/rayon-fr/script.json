@@ -1,0 +1,100 @@
+{
+ "titre": "Le gratte-ciel qui a fait fondre une voiture",
+ "version": "v1 du 01/01/2027",
+ "langue": "fr",
+ "moteur": "blender (voir ../../virales/README.md)",
+ "sources": [
+  "https://www.imperial.ac.uk/news/190748/did-british-weather-save-from-walkie/",
+  "https://spiral.imperial.ac.uk/entities/publication/31059fb9-bb6f-4ee7-9874-3eed857ac927",
+  "https://www.dezeen.com/2013/09/06/we-made-a-lot-of-mistakes-with-this-building-says-walkie-scorchie-architect-vinoly/",
+  "https://www.architecturalrecord.com/articles/3265-the-walkie-scorchie-cools-off",
+  "https://www.enr.com/articles/524-spending-millions-to-fix-walkie-talkie-glaring-error",
+  "https://www.npr.org/sections/thetwo-way/2013/09/03/218536265/death-ray-ii-london-building-reportedly-roasts-cars",
+  "https://www.nbcnews.com/news/world/it-hotter-anywhere-ive-ever-been-london-skyscraper-melts-cars-flna8C11066086",
+  "https://www.todayifoundout.com/index.php/2015/08/melting-cars-walkie-talkie-skyscraper/",
+  "https://physicsworld.com/a/death-ray-reflections-from-skyscrapers-modelled-by-scientists/",
+  "https://www.reviewjournal.com/?p=705517",
+  "https://en.wikipedia.org/wiki/20_Fenchurch_Street"
+ ],
+ "verif": [
+  "voiture : rétroviseur, logo et panneaux de carrosserie fondus ou déformés, pas la voiture entière (NPR citant la BBC, National Geographic)",
+  "durée : « une heure » (NBC), « une heure ou deux » (Today I Found Out)",
+  "tour pas terminée : problème à l'été 2013, fin des travaux en août 2014 (Wikipédia)",
+  "œuf : un journaliste l'a cuit dans une poêle, sur le trottoir, avec la seule chaleur réfléchie (NBC, Wikipédia)",
+  "lames prévues puis retirées pour réduire les coûts (Dezeen, Architectural Record)",
+  "36 degrés attendus, « plutôt 72 » en réalité selon l'architecte (Dezeen) ; jusqu'à 91 et 117 degrés relevés (Wikipédia) : d'où « au moins le double »",
+  "même architecte pour l'hôtel de Las Vegas (NPR, Physics World, Review-Journal)",
+  "cheveux roussis : récit du client lui-même ; la tache chaude se déplace sur la piscine (Review-Journal)",
+  "réparation : lames de métal du 3e au 34e niveau environ, plusieurs millions (ENR, Architectural Record)",
+  "rayon le plus fort dirigé vers les toits, affaibli par les nuages le reste du temps ; avec moins de nuages ou un autre angle du soleil, des gens auraient pu être blessés (Imperial College, 2019)"
+ ],
+ "consigne_voix": "Lis en français, du premier au dernier mot, le texte qui suit. Tu es un créateur de vidéos courtes passionné qui raconte à ses amis une histoire complètement folle : voix jeune, complice, captivante, débit très rapide et dynamique, une pointe d'humour, pleine d'énergie sans crier, avec un silence très court entre les phrases. Texte : ",
+ "plans": [
+  {
+   "id": "p1",
+   "texte": "Ce gratte-ciel a fait fondre une voiture."
+  },
+  {
+   "id": "p2",
+   "texte": "Juste avec sa forme."
+  },
+  {
+   "id": "p3",
+   "texte": "Londres, 2013. Un homme se gare une heure ou deux.",
+   "dit": "Londres, deux mille treize. Un homme se gare une heure ou deux."
+  },
+  {
+   "id": "p4",
+   "texte": "Il revient : son rétroviseur a fondu."
+  },
+  {
+   "id": "p5",
+   "texte": "En face, une tour pas encore finie, creuse comme une cuillère."
+  },
+  {
+   "id": "p6",
+   "texte": "Donc ses vitres renvoient toutes le soleil au même endroit."
+  },
+  {
+   "id": "p7",
+   "texte": "Un journaliste y fait même cuire un œuf."
+  },
+  {
+   "id": "p8",
+   "texte": "Attends, personne n'avait rien vu ?"
+  },
+  {
+   "id": "p9",
+   "texte": "Si ! L'architecte avait prévu des lames pour faire de l'ombre. Supprimées, pour économiser."
+  },
+  {
+   "id": "p10",
+   "texte": "Il s'attendait à environ 36 degrés. Il en a fait au moins le double.",
+   "dit": "Il s'attendait à environ trente-six degrés. Il en a fait au moins le double."
+  },
+  {
+   "id": "p11",
+   "texte": "Pire : son hôtel à Las Vegas avait déjà le même défaut."
+  },
+  {
+   "id": "p12",
+   "texte": "À la piscine, un client raconte que ses cheveux ont roussi."
+  },
+  {
+   "id": "p13",
+   "texte": "Donc à Londres, on finit par ajouter des lames."
+  },
+  {
+   "id": "p14",
+   "texte": "Mais des chercheurs ont calculé qu'au plus fort, le rayon visait les toits."
+  },
+  {
+   "id": "p15",
+   "texte": "Et que des nuages l'affaiblissaient. Sinon, des passants auraient pu être brûlés."
+  },
+  {
+   "id": "p16",
+   "texte": "Londres, sauvée par sa météo pourrie."
+  }
+ ]
+}
