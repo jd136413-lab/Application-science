@@ -1,0 +1,36 @@
+# Dépose les Shorts sur YouTube avec leur date de sortie (01/01/2027, Buffer gratuit ne le fait plus). Gratuit.
+# À la main : onglet Actions → « Shorts YouTube » → Run workflow. Calendrier : video3d/calendrier-youtube.json.
+name: Shorts YouTube
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "verifier = ne dépose rien ; essai = une vidéo privée ; programmer = tout le calendrier"
+        type: choice
+        options: [verifier, essai, programmer]
+        default: verifier
+
+permissions:
+  contents: read
+
+concurrency:
+  group: youtube
+
+jobs:
+  youtube:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Déposer les Shorts
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          MODE: ${{ inputs.mode }}
+        run: python video3d/publier_youtube.py "$MODE"

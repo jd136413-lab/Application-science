@@ -112,3 +112,4 @@ après chaque changement important.**
 - 23/12/2026 (2h30) — Vidéo des pochettes, français et anglais : chance de la Supernova corrigée à 0,02 % (seul chiffre changé). [skip ci]
 - 28/12/2026 (11h15) — Vidéo des cartes à collectionner programmée en premier sur tous les réseaux à la demande de Maxime (29/12 ; TikTok le 01/01), toutes les autres décalées d'un créneau sauf 02/01 et 21/01. [skip ci]
 - 31/12/2026 (13h) — Short YouTube des cartes refusé par Buffer le 29/12 (Shorts automatiques bloqués sur le plan gratuit) : reprogrammé le 01/01 à 22 h dans Metricool. Choix demandé à Maxime pour les Shorts suivants. [skip ci]
+- 01/01/2027 (17h) — Cause du blocage des Shorts trouvée (Buffer gratuit, coupé le 29/12). Robot YouTube écrit, pas encore branché : attend le choix de Maxime. [skip ci]
