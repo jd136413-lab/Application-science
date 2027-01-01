@@ -5,6 +5,9 @@
 Décidée par Maxime le 23/12.
 **24/12 (Maxime)** : la chaîne doit faire **exactement tout ce que fait l'agent** (photos, vidéos, onglet « À venir »…), avec
 une 2e source pour les affirmations fortes et la phrase « équipe, revue, date ».
+**01/01/2027 (Maxime, « L'adopter tout de suite »)** : **des actualités pour le plus grand nombre, avec le même sérieux.** Il trouvait les fiches
+« trop niche, trop précises, pas assez importantes ». Une vraie avancée doit aussi parler à beaucoup de gens : voir « Choisir pour le plus grand nombre ».
+Étude : https://claude.ai/artifact/JtD1Pxird2JiyG5y1SoSyJ
 Aucun appel à l'API Anthropic, ne jamais lancer `agent.yml`. Repos : `jd136413-lab/Application-science` (public) et
 `jd136413-lab/novastem-suivi` (privé ; ne jamais recopier ses textes dans le public).
 
@@ -54,6 +57,21 @@ ou `"bilan": {"masque": true}` pour cacher un doublon (mêmes contrôles que la 
 Rien n'est écrit pendant ces tours : `resultats/ecritures.json` liste ce qui serait écrit, `resultats/ajouts.json` montre les
 fiches et cartes finales (image, vidéo, traduction comprises), `resultats/rapport.txt` donne le journal.
 
+## Choisir pour le plus grand nombre (Maxime, 01/01/2027)
+
+Règle complète : partie 2 bis de `TRI_C`. Elle s'ajoute au filtre « vraie avancée », elle ne le remplace pas ; les étoiles ne changent pas.
+- **Une porte évidente** : « concerne », « émerveille », « change le monde » ou « en parle ». Écrire l'**accroche** (ce qu'on dirait à un ami, 15 mots au plus,
+  sans mot technique) AVANT la fiche. Pas d'accroche vraie et simple : sujet spécialisé. Ne pas forcer une porte : « pourrait un jour aider les malades » n'en est pas une.
+- **Dosage d'une journée** : 4 fiches au plus en tout (2 par passage en général) : une grande actualité quand il y en a une, deux sujets utiles ou étonnants,
+  **un spécialisé au plus**. `equilibre.txt` dit combien sont déjà parues aujourd'hui. Une avancée ★★★ ou de public 3 passe même si les 4 sont atteintes.
+  Un passage sans bon sujet publie une seule fiche, ou aucune (le dire dans le journal) : jamais de remplissage.
+- **Plafond des familles** : il ne ferme la porte qu'aux sujets spécialisés. Pour garder de la variété, 2 fiches de la même famille au plus par jour, sauf ★★★.
+- **Grands sujets** : ne pas dépendre de la seule collecte. À chaque passage, 2 recherches WebSearch (« actualité scientifique de la semaine », « biggest science
+  news this week ») et les titres des grands médias de `titres.tsv` (BBC, Guardian, Le Monde, Futura, Sciences et Avenir, Live Science). Un grand sujet absent des
+  fiches se lit avec `mode=lire` (communiqué ou étude), aux mêmes conditions : étude ou annonce de moins de 10 jours, texte complet, 2e source.
+- **Titre** : il reprend l'accroche, donc ce qui étonne ou ce que ça change, pas la méthode (partie « LE TITRE » de `CONSIGNE`). Toujours exact.
+- Santé : jamais de conseil médical ; « lié à » quand l'étude ne montre qu'un lien.
+
 ## Déroulé d'un passage (la session principale est en Opus)
 
 0. Effacer `chaine/reponses.json` du passage précédent (`{}`).
@@ -66,8 +84,10 @@ fiches et cartes finales (image, vidéo, traduction comprises), `resultats/rappo
    « Consignes du sous-agent » ci-dessous.
    **Puis juge toi-même chaque sujet proposé (filtre « vraie avancée », Maxime, 25/12)**, avec la partie 2 de `TRI_C` : un test ou une
    évaluation de produits, une mise à jour en cours de déploiement, une promesse sans démonstration ne sont PAS des avancées. Dans le
-   doute, non. Un sujet écarté n'est pas remplacé à tout prix : 2 ou 3 bonnes fiches valent mieux que 4. Écrire dans chaque fiche
+   doute, non. Un sujet écarté n'est pas remplacé à tout prix : 1 ou 2 bonnes fiches valent mieux que 4. Écrire dans chaque fiche
    `avancee` (une phrase : ce que l'on sait ou ce que l'on peut faire de nouveau).
+   **Juge ensuite à qui il parle** (section ci-dessus) et écris `public` (1 à 3), `porte` et `accroche`. Relis aussi toi-même `titres.tsv` et les sujets
+   que le sous-agent dit avoir écartés : le 01/01, le seul ★★★ du matin avait d'abord été écarté.
    **Étoiles sévères** (partie 3 de `TRI_C`) : 1 est la note normale (2 fiches sur 3), 2 pour les plus fortes, 3 quelques fois par
    SEMAINE ; entre deux notes, la plus basse. À partir de 3, écrire `etoiles_raison`. Ne jamais monter une note pour passer le plafond d'une famille.
 3. **Écriture (toi, Opus)** : lire `choix.json` et SEULEMENT les textes cités (`textes/<n>.txt`). Lire les consignes de
@@ -86,7 +106,8 @@ fiches et cartes finales (image, vidéo, traduction comprises), `resultats/rappo
    - Le **titre** ne promet jamais plus que la source (« serait », « pourrait » si c'est une hypothèse) et passe le test du passant.
 4. Écrire `chaine/travail.json` sur TA branche du repo privé, commit, push :
    ```json
-   {"fiches": [{"n": "012", "complements": ["L1"], "fil": "science", "theme": "...", "importance": 1, "avancee": "...", "releve": [], "...": "...",
+   {"fiches": [{"n": "012", "complements": ["L1"], "fil": "science", "theme": "...", "importance": 1, "avancee": "...",
+                "public": 2, "porte": "émerveille", "accroche": "...", "releve": [], "...": "...",
                 "verification": [{"affirmation": "...", "source2": "https://...", "verdict": "confirmé"}]}],
     "doublons": [{"n": "030", "cible": "titre exact d'une fiche de publies.txt"}],
     "cartes": [{"n": "044", "famille": "space"}],
@@ -124,16 +145,18 @@ fiches et cartes finales (image, vidéo, traduction comprises), `resultats/rappo
    **Plus de vidéo de la semaine le samedi** (Maxime, 27/12) : ne lancer ni `mode=video` ni `video.yml`.
    **Propositions des lecteurs** : comme avant, seulement quand Maxime le demande (il est prévenu sur son téléphone). `mode=lecteurs`, répondre,
    puis `inputs[ecrire]=oui`. Gratuit, à la place du workflow payant « Soumissions ».
-10. Ajouter une ligne à `chaine/journal.md` sur ta branche privée (date, nombre de fiches, alertes restantes).
+10. Ajouter une ligne à `chaine/journal.md` sur ta branche privée (date, nombre de fiches, note `public` de chacune, alertes restantes).
 
 ## Consignes du sous-agent Sonnet
 
 - `git fetch origin chaine-donnees` dans le repo privé ; lire `titres.tsv` (n, fil, source, état, titre), `publies.txt`,
-  `a_venir.txt`, `equilibre.txt`. Critère de choix : `TRI_C` dans `agent/consignes_v3.py`, appliqué À LA LETTRE, surtout la partie 2 (« none » : test,
-  comparatif, mise à jour, promesse… même dans une grande revue ou très repris par la presse) et les étoiles de la partie 3.
-- Suivre `equilibre.txt` comme l'agent : environ 4 fiches sur 10 en Technologies ; pas de sujet d'une famille au plafond, sauf
-  ★★★ ou plus ; priorité à l'article qui raconte qu'un événement attendu a eu lieu.
-- Choisir **4 sujets au plus**, sans doublon avec `publies.txt` ni entre eux, et vérifier que l'étude ou l'annonce date de
+  `a_venir.txt`, `equilibre.txt`. Critère de choix : `TRI_C` dans `agent/consignes_v3.py`, appliqué À LA LETTRE : la partie 2 (« none » : test
+  de média ou de fabricant, comparatif, mise à jour, promesse…, avec ses exceptions grand public), la partie 2 bis (à qui ça parle) et les étoiles de la partie 3.
+- Appliquer la section « Choisir pour le plus grand nombre » : faire les 2 recherches de grands sujets, puis classer les vraies avancées par `public`, du plus large
+  au plus spécialisé. Un sujet très repris mais sans fait nouveau reste écarté.
+- Suivre `equilibre.txt` : environ 4 fiches sur 10 en Technologies sur la semaine, sans forcer ; pas de sujet SPÉCIALISÉ dans une famille au plafond ;
+  priorité à l'article qui raconte qu'un événement attendu a eu lieu.
+- Proposer **4 sujets au plus** (Opus en garde 2 en général, selon ce qui est déjà paru dans la journée), dont un spécialisé au plus, sans doublon avec `publies.txt` ni entre eux, et vérifier que l'étude ou l'annonce date de
   moins de 10 jours : c'est la date de l'ÉTUDE qui compte, pas celle de l'article (26/12 : un fossile publié 17 jours plus tôt est passé).
 - État « bloqué » ou « extrait » : prendre un autre article lisible du même sujet, sinon trouver le communiqué officiel avec
   WebSearch et le faire lire en entier (`mode=lire`, `inputs[urls]`), ce qui crée `textes/L1.txt`, etc. Ne jamais se
@@ -142,7 +165,8 @@ fiches et cartes finales (image, vidéo, traduction comprises), `resultats/rappo
   `vigilance` : la revue, la date exacte de l'étude, l'équipe, si elle est relue ou non, et les affirmations à recouper.
 - `cartes` : jusqu'à 6 articles qui annoncent un événement daté, une nouvelle date ou un report (tous les domaines).
 - Rendre seulement un JSON court (aucun texte recopié) : `{"sujets": [{"n": "012", "complements": ["045", "L1"],
-  "fil": "science", "theme": "...", "importance": 1, "avancee": "ce qui est nouveau, en une phrase", "vigilance": "..."}], "doublons": [{"n": "...", "cible": "..."}],
+  "fil": "science", "theme": "...", "importance": 1, "avancee": "ce qui est nouveau, en une phrase",
+  "public": 2, "porte": "émerveille", "accroche": "...", "vigilance": "..."}], "ecartes": ["031 : raison en 8 mots", "(les 5 plus forts écartés)"], "doublons": [{"n": "...", "cible": "..."}],
   "cartes": [{"n": "...", "famille": "space", "raison": "événement daté, report ou annulation"}], "attente": ["..."]}` (c'est le `choix.json` de l'étape 3).
 
 ## Ce que fait l'agent et qui le fait ici

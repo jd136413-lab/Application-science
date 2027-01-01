@@ -45,6 +45,7 @@ META_ARTICLE = ("source_name", "url", "fil_source", "title", "published_at", "im
                 "photo", "credit_page", "credit_mode", "image_motif", "credit_requis", "videos")
 TEXTE_CHAINE = 12000
 FAMILLES_TECH = {"mobile", "computing", "ai_software", "mobility", "aerospace", "energy_home", "gaming", "tech_other"}
+PORTES = ("concerne", "émerveille", "change le monde", "en parle")     # 01/01/2027 : à qui la fiche parle (TRI_C, partie 2 bis)
 MEMOIRES = ("memoire_tri.json", "stats_sources.json")     # mémoires de l'agent, gardées dans le repo privé
 SEPARATEUR = "\n\n--- Autre source sur le même sujet : {} ---\n"
 
@@ -230,9 +231,9 @@ def collecte(depot: Depot, db) -> None:
     a_venir.preparer_attendus(db, m.log)
     eq = m.Equilibre(db.familles_recentes())
     depot.ecrire("equilibre.txt", f"Part visée des Technologies : {m.PART_TECH:.0%} des fiches.\n" + "".join(
-        f"{m.FIL_NOM[fil]}, 7 derniers jours : {eq.resume(fil)}. Familles AU PLAFOND (seulement un sujet ★★★ ou plus) : "
+        f"{m.FIL_NOM[fil]}, 7 derniers jours : {eq.resume(fil)}. Familles AU PLAFOND (fermées aux seuls sujets spécialisés) : "
         f"{', '.join(f for f in m.FAMILLES_PAR_FIL[fil] if eq.trop(fil, f)) or 'aucune'}.\n" for fil in ("science", "tech"))
-        + "\n" + a_venir.texte_attendus())
+        + "Aujourd'hui : " + texte_du_jour(depot, publies) + "\n\n" + a_venir.texte_attendus())
     depot.ecrire("attente.json", attente)
     depot.ecrire("titres.tsv", "".join(
         f"{n}\t{a['fil_source']}\t{a['source_name']}\t{etats[n]}\t{une_ligne(a['title'])}\n" for n, a in candidats.items()))
@@ -295,6 +296,41 @@ def alertes_choix(f: dict) -> list[str]:
     return alertes
 
 
+# 01/01/2027 (Maxime : « que le maximum de gens puissent être intéressés ») : chaque fiche dit à qui elle parle, et les
+# sujets spécialisés sont comptés. La mémoire (public.json, repo privé) servira aussi à comparer avec les lectures.
+
+def jour_paris(instant=None) -> str:
+    return (instant or datetime.now(timezone.utc)).astimezone(a_venir.PARIS).date().isoformat()
+
+
+def texte_du_jour(depot: Depot, publies: list[dict]) -> str:
+    n = sum(jour_paris(datetime.fromisoformat(x["created_at"])) == jour_paris() for x in publies)
+    return (f"{n} fiche(s) déjà publiée(s), dont {len(specialises_du_jour(depot))} spécialisée(s) "
+            "(par jour : 4 fiches au plus, dont 1 spécialisée).")
+
+
+def specialises_du_jour(depot: Depot) -> list[dict]:
+    return [x for x in depot.lire("public.json", []) if x["jour"] == jour_paris() and x["public"] == 1]
+
+
+def alertes_public(depot: Depot, fiches: list[dict], f: dict) -> list[str]:
+    alertes = []
+    if f.get("public") not in (1, 2, 3) or not une_ligne(f.get("accroche")):
+        alertes.append("« public » (1 à 3) ou « accroche » manque : à qui parle ce sujet ? (TRI_C, partie 2 bis)")
+    elif f["public"] >= 2 and f.get("porte") not in PORTES:
+        alertes.append(f"« porte » doit être l'une de : {', '.join(PORTES)} ; sinon le sujet est spécialisé (public 1)")
+    elif f["public"] == 1 and len(specialises_du_jour(depot)) + sum(x.get("public") == 1 for x in fiches) > 1:
+        alertes.append("plus d'un sujet spécialisé aujourd'hui : garder le plus solide, retirer l'autre")
+    return alertes
+
+
+def noter_public(depot: Depot, publiees: list[dict]) -> None:
+    limite = jour_paris(datetime.now(timezone.utc) - timedelta(days=90))
+    depot.ecrire("public.json", [x for x in depot.lire("public.json", []) if x["jour"] >= limite] + [
+        {"jour": jour_paris(), "id": f["id"], "title": f["title"], "importance": f.get("importance"),
+         "public": f.get("public"), "porte": f.get("porte") or ""} for f in publiees])
+
+
 def a_traduire(ligne: dict) -> dict:
     return {"title": ligne["title"], "avant": ligne.get("avant") or "", "decouverte": ligne.get("decouverte") or "",
             "apres": ligne.get("apres") or "", "blocs": traduction.textes_blocs(ligne.get("blocs")),
@@ -345,7 +381,7 @@ def suite(depot: Depot, db, client, candidats: dict, travail: dict, ajoutes: lis
 def publier(depot: Depot, db, travail: dict, reponses: dict, mode: str, ecrire: bool) -> None:
     """« controle » : les fiches seulement. « publier » : tout le passage, rejoué jusqu'à ce qu'il n'y ait plus de question."""
     candidats = depot.lire("candidats.json", {})
-    rapport, controle, ajoutes, articles, doublons = [], [], [], {}, []
+    rapport, controle, ajoutes, articles, doublons, choix = [], [], [], {}, [], {}
     for nom in MEMOIRES:
         if os.path.exists(depot.chemin("memoire", nom)):
             shutil.copy(depot.chemin("memoire", nom), nom)
@@ -356,6 +392,7 @@ def publier(depot: Depot, db, travail: dict, reponses: dict, mode: str, ecrire: 
         for f in travail.get("fiches", [])[:6]:
             try:
                 art, ligne, alertes = preparer(depot, candidats, f)
+                alertes += alertes_public(depot, travail["fiches"], f)
                 en = traduction_en(ligne, f.get("en"))
                 controle.append({"n": f["n"], "alertes": alertes, "a_traduire": a_traduire(ligne), "blocs": ligne.get("blocs"),
                                  "type_etude": ligne.get("type_etude"), "traduction_acceptee": en is not None})
@@ -366,7 +403,7 @@ def publier(depot: Depot, db, travail: dict, reponses: dict, mode: str, ecrire: 
                     rapport.append(f"déjà publiée (même lien) : {ligne['title']}")
                     continue
                 ajoutes.append(ligne)
-                articles[ligne["id"]] = art
+                articles[ligne["id"]], choix[ligne["id"]] = art, f
                 if en:
                     ligne["traductions"] = {"en": en}
                     traduction.enregistrer(db, ligne)
@@ -395,6 +432,9 @@ def publier(depot: Depot, db, travail: dict, reponses: dict, mode: str, ecrire: 
             if vrai and simule in articles:
                 ligne = next(l for l in ajoutes if l["id"] == simule)
                 m.garder_source(articles[simule], dict(ligne, id=vrai))
+        with contextlib.suppress(Exception):            # simple mémoire : ne doit jamais faire échouer une publication
+            noter_public(depot, [dict(choix[l["id"]], id=publiees[l["id"]], title=l["title"]) for l in ajoutes
+                                 if l["id"] in choix and publiees.get(l["id"])])
         choisis = {f["n"] for f in travail.get("fiches", [])}
         proches = {c for f in travail.get("fiches", []) for c in f.get("complements", [])}
         tous = [dict(date(dict(a)), note_tri=n in choisis | proches or None, _meme_sujet=n in proches)

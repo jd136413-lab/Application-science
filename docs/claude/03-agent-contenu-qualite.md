@@ -45,7 +45,11 @@ Familles et couleurs de l'app : `app/lib/reglages.dart`.
 - 26/11 : « première » et « record » au sens **mondial** (une première nationale n'est pas une avancée).
 - 26/11 : images des communiqués acceptées si elles montrent vraiment le sujet.
 - 26/11 : 8 résumés À venir par passage au plus (budget).
-- 27/11 : la diversité des domaines prime (plafond par famille).
+- 27/11 : la diversité des domaines prime (plafond par famille). **Assoupli le 01/01/2027** : le plafond ne ferme plus la porte qu'aux sujets spécialisés.
+- **01/01/2027 : des actualités pour le plus grand nombre, avec le même sérieux.** Une vraie avancée doit aussi concerner les gens, les émerveiller, changer le monde ou
+  être dans les conversations ; 4 fiches par jour au plus, dont une spécialisée ; titres qui disent d'abord ce qui étonne ou ce que ça change. Acceptés en plus : grande
+  décision officielle déjà prise, record du climat, évaluation publiée d'un outil très utilisé, médicament en net progrès contre une maladie très répandue. Étoiles inchangées.
+  Règles : `TRI_C` (2 et 2 bis), `qualite/CHAINE.md`, « LE TITRE » dans `redaction_blocs.py`. Étude : https://claude.ai/artifact/JtD1Pxird2JiyG5y1SoSyJ
 - 02/12 : fusion des doublons publiés autorisée en autonomie (`qualite/fusions.json`) ; 1 à 3 vraies limites par fiche ;
   cartes À venir à source trop pauvre : pas de résumé.
 - 06/12 : **priorité n° 1 du suivi qualité = vérifier chaque fiche sur ses sources et corriger** tout ce qui est faux
