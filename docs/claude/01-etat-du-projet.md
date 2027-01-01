@@ -24,7 +24,7 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
 ## Ce qui tourne aujourd'hui
 
 - **Chaîne « Sonnet + Opus »** (depuis le 25/12, remplace l'agent) : tâche programmée Claude, **8 h 11 et 18 h 11 (Paris)**, sur
-  l'abonnement de Maxime, 0 $ d'API. 4 fiches au plus par passage, plus « À venir », images, vidéos, traductions. Mode d'emploi : `qualite/CHAINE.md`.
+  l'abonnement de Maxime, 0 $ d'API. 4 fiches au plus par jour (depuis le 01/01/2027), plus « À venir », images, vidéos, traductions. Mode d'emploi : `qualite/CHAINE.md`.
 - **Agent de collecte : EN PAUSE depuis le 25/12** (`agent.yml`, case `reprendre`), prêt à repartir jusqu'au 08/01/2027. Avant : 2 passages par jour, **8 h 20 et 18 h 20 (Paris)**, déclenchés par **cron-job.org**
   (tâche « Agent Novum », requête vers l'API GitHub). ≈ 4 fiches par passage, ≈ 0,05 $ par passage (Haiku 5.5).
   Le dimanche soir il fait aussi le « contrôle de la semaine ».
@@ -47,6 +47,10 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
   cron-job.org, Metricool (marque NovaSTEM, id 8527929 : TikTok, Instagram, Facebook, YouTube).
 
 ## Dernières nouvelles
+- 01/01/2027 (17h41), choix de Maxime : **actualités plus grand public, adoptées tout de suite** (il les trouvait « trop niche, trop précises, pas assez importantes »).
+  Une vraie avancée doit aussi passer par une « porte » (me concerne, m'émerveille, change le monde, tout le monde en parle) ; 4 fiches par jour au plus, dont une
+  spécialisée ; titres qui commencent par la surprise ou la conséquence. Chaque fiche garde sa note `public` dans le repo privé (`public.json`) pour la comparer un jour aux lectures.
+  Détail : `qualite/CHAINE.md`. L'ancien agent, en pause, garde son pré-tri d'avant.
 - 29/12 (0h40), demande de Maxime : **mêmes pubs dans « Passé » que dans « À venir »** (une toutes les 8 cartes ; le bandeau en bas de la page d'un événement
   existait déjà) et **recherche dans Événements** (loupe en haut : à venir et passés, par mot ou par domaine). **Compilé (« compile » à 0h45) : version 1.0.103 en test interne**, verte à 1h05.
   Plus rien n'attend « compile » ; mise en production à faire par Maxime.

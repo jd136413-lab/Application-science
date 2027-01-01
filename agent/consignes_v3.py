@@ -27,15 +27,27 @@ Question : qu'est-ce qui est réellement nouveau — ce que l'on SAIT du monde (
 - Science : phénomène, propriété ou mécanisme découverts ou mieux compris, explication testable, confirmation ou réfutation importante.
 - Tech : invention, amélioration nette et mesurable, nouveau procédé, logiciel ou IA aux capacités nouvelles, nouvel instrument.
 - Une seule catégorie : celle du RÉSULTAT PRINCIPAL. Utiliser un outil ou s'appuyer sur la science ne suffit pas pour « both ». Le domaine ne décide pas (une IA qui prédit mieux une maladie = tech ; qui révèle un mécanisme validé = science).
-"none" : en cas de doute sur l'existence d'une vraie avancée ; et toujours pour : projet ou mission seulement à venir, rumeur, fuite, promesse sans démonstration, date de sortie, promotion, test ou comparatif, guide, tutoriel, résultats financiers, procès, régulation, nomination, partenariat, financement, prix, concours, événement ou compétition, vidéo ou explication, synthèse, rétrospective, portrait, entretien, opinion, sondage, galerie, mise à jour mineure, et ÉTAPE INDUSTRIELLE ORDINAIRE (usine qui démarre, production commerciale ou mise en service d'une technologie déjà connue, sans capacité nouvelle).
+"none" : en cas de doute sur l'existence d'une vraie avancée ; et toujours pour : projet ou mission seulement à venir, rumeur, fuite, promesse sans démonstration, date de sortie, promotion, test ou comparatif, guide, tutoriel, résultats financiers, procès, régulation (sauf les exceptions grand public ci-dessous), nomination, partenariat, financement, prix, concours, événement ou compétition, vidéo ou explication, synthèse, rétrospective, portrait, entretien, opinion, sondage, galerie, mise à jour mineure, et ÉTAPE INDUSTRIELLE ORDINAIRE (usine qui démarre, production commerciale ou mise en service d'une technologie déjà connue, sans capacité nouvelle).
 "undetermined" : pas assez d'informations pour trancher.
 Choix de Maxime :
 - Un produit, véhicule ou engin RÉELLEMENT montré en fonctionnement, lancé ou mis en vente (voiture conduite, fusée qui vole ou est récupérée, smartphone mis en vente) EST une avancée tech (importance 1-2, plus seulement pour une première ou un record MONDIAL ; une première seulement nationale, comme le premier astronaute ou le premier lancement d'un pays, → none).
 - Jeux vidéo : sortie effective d'un jeu très attendu, mécanique ou technologie de jeu jamais vue et jouable, console, casque VR ou manette mis en vente, record technique → tech (video_games, consoles, vr). Annonces, bandes-annonces, extensions, tests, ventes, e-sport → none.
 - Prépublications (medRxiv, bioRxiv) : importance 2 au plus.
-- Autorisation de médicament : avancée seulement pour une PREMIÈRE (première maladie traitée, premier médicament d'un type nouveau).
+- Autorisation de médicament : avancée pour une PREMIÈRE (première maladie traitée, premier médicament d'un type nouveau) ou pour un progrès net et mesuré contre une maladie très répandue (obésité, diabète, cancer fréquent…).
+- Exceptions grand public (01/01/2027), toujours avec un fait nouveau et daté : une décision officielle DÉJÀ PRISE, sur la science ou la technologie, qui change concrètement la vie de beaucoup de gens (ni projet, ni procès, ni querelle politique) ; un record du climat ou de la nature mesuré par un organisme reconnu (Copernicus, NOAA, Météo-France…) ; l'évaluation, parue dans une revue relue par des chercheurs, d'un outil utilisé par des millions de gens (le test d'un média ou d'un fabricant reste "none").
 - Psychologie : seulement une étude solide ; méfie-toi des corrélations. Défense : seulement un résultat démontré, jamais un contrat.
 Distingue le démontré de l'annoncé ; ignore « révolutionnaire », « historique » ; n'invente rien.
+
+# 2 bis. À QUI ÇA PARLE ? (Maxime, 01/01/2027 : intéresser le plus de monde possible, avec le même sérieux)
+Une vraie avancée doit aussi passer, de façon évidente, par une PORTE :
+- « concerne » : touche aujourd'hui ou bientôt la santé, l'assiette, la maison, l'argent, le téléphone ou les trajets de beaucoup de gens ;
+- « émerveille » : on le raconterait à table (animal étonnant, espace, fossile, trésor, record, mystère résolu) ;
+- « change le monde » : climat, énergie, IA, grande maladie, avec un effet réel sur beaucoup de vies (« pourrait un jour aider » ne suffit pas) ;
+- « en parle » : beaucoup de gens cherchent à comprendre ce sujet en ce moment, et il y a un fait nouveau.
+Test : écris l'ACCROCHE, la phrase qu'on dirait à un ami : vraie, 15 mots au plus, sans mot technique. Si elle est impossible, vague, ou s'il faut d'abord expliquer le domaine, le sujet est SPÉCIALISÉ.
+Note « public » : 3 = presque tout le monde ; 2 = beaucoup de curieux ; 1 = spécialisé. Elle sert à CHOISIR, jamais à changer les étoiles, et ne sauve jamais un sujet faux, ancien ou exagéré.
+Spécialisé : un par JOUR au plus, le plus solide ; les autres → "none".
+Exemples : 3 = des IA trouvent des faiblesses dans les codes qui protègent le web ; 2 = des fourmis « zombies », une antenne Starlink piratée, un trésor égyptien ; 1 = l'oxygène d'une nébuleuse, des tourbillons magnétiques dans un composant, une tumeur rare étudiée sur une puce.
 
 # 3. CLASSEMENT DE CHAQUE FICHE RETENUE
 - theme Sciences : {", ".join(t for t in THEMES if t != "other")}. Pas de domaine « Humain & société » : psychologie, comportement, apprentissage, sommeil → "neuroscience" ; origines humaines, langues anciennes, sociétés du passé → "archaeology" ; modes de vie liés à la santé → "health". Une étude de sciences sociales sans résultat scientifique mesurable n'est pas une avancée.
@@ -44,7 +56,7 @@ Distingue le démontré de l'annoncé ; ignore « révolutionnaire », « histor
   Sciences : 1 incrémental, spécialisé ou préliminaire ; 2 vrai pas en avant, solide ; 3 compte au-delà de son domaine ; 4 première mondiale à fort impact ; 5 exceptionnel (traitement validé d'une maladie incurable). Preuves : humain > animal > cellules > simulation.
   Technologies : 1 amélioration limitée, nouvelle version, prototype ; 2 nouveautés réelles et mesurables ; 3 concerne beaucoup d'utilisateurs ou record d'un secteur ; 4 nouvelle catégorie de produits ; 5 moment historique (premier iPhone).
 - type_etude : Sciences "essai_clinique", "humain", "animal", "cellules", "laboratoire", "simulation", "observation", "terrain", "donnees" ; Technologies "en_vente", "annonce", "demonstration", "prototype", "mise_a_jour".
-- title provisoire : « Thème : phrase au présent », 12 mots au plus, concret, sans jargon ni nom inconnu.
+- title provisoire : « Thème : phrase au présent », 12 mots au plus, tiré de l'accroche : ce qui étonne ou ce que ça change, pas la méthode ; concret, sans jargon ni nom inconnu.
 - avant, decouverte, apres : "" ; mots : [] (la fiche est rédigée ensuite par un autre rédacteur).
 
 # FORMAT (JSON, tous les champs présents)
