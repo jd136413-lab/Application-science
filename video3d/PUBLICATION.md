@@ -22,8 +22,9 @@ chaque nouvelle vidéo, sans que Maxime ait à le rappeler. Ce qui ne change pas
   jour, pas de limite par mois affichée, pas de premier commentaire Instagram. Au-delà de 10 en attente, garder la suite
   prête et recharger quand une place se libère.
 - **YouTube, depuis le 29/12/2026** : Buffer gratuit refuse de publier les Shorts tout seul (« Automatic publishing to YouTube is not
-  available on the Free plan right now »). Ne plus créer ni activer de YouTube dans Buffer. La solution gratuite est en attente du
-  choix de Maxime (question posée le 31/12). Garder actives les copies YouTube de Metricool (ADN 02/02, bouchon 23/03).
+  available on the Free plan right now »). Ne plus créer ni activer de YouTube dans Buffer. Choix de Maxime (01/01/2027) : un
+  **robot à nous** dépose les Shorts sur YouTube (17 Shorts préparés, du 05/01 au 11/02 ; attend les clés que Maxime crée chez Google ;
+  branche `claude/project-thread-yxl4zo`). **Ne supprimer aucune publication YouTube de Buffer** : le robot y lit les vidéos. Garder actives les copies YouTube de Metricool (ADN 02/02, bouchon 23/03).
 - **Mode d'emploi Buffer** : `upload_asset` avec l'adresse publique de la vidéo (raw.githubusercontent.com, branche
   `rendus-video`), puis `create_post` (Reel, Reel, Short ; `customScheduled` à l'heure du tableau ; case IA cochée sur
   Instagram ; YouTube catégorie 28). Tant que Maxime n'a pas validé : `saveToDraft`.
@@ -115,7 +116,7 @@ haut) : les Shorts des pochettes (29/12) et de Vénus (31/12) ont échoué ; cel
   Metricool, le reste en brouillon daté dans Buffer).
 - **Places à libérer dans Buffer, Instagram et Facebook seulement** (plan du 31/12) : ADN (23/01) créée le 01/01, Buffer est à 10 sur 10 ; le 08/01, créer
   bouchon (26/01), activer Lituya et crevette ; le 20/01, activer Oklo, Bugorski, trou, 14 secondes et lac Nyos.
-- Metricool en janvier : 19 sur 20, recompté le 01/01 ; la dernière place est gardée pour le périhélie YouTube du 02/01. Ne rien y ajouter.
+- Metricool en janvier : **20 sur 20** depuis l'activation du périhélie YouTube du 02/01. Ne rien y ajouter.
 - Buffer est plein (10 en attente par réseau).
 - Les 33 brouillons Metricool (Instagram, Facebook, YouTube) sont les doubles de Buffer : **ne pas les réactiver**.
 - **Fin du stock** : 11/02 pour TikTok et Instagram, 16/02 pour Facebook et YouTube. Ensuite, 3 nouvelles vidéos validées

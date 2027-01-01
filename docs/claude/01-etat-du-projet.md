@@ -47,7 +47,7 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
 ## Dernières nouvelles
 
 - 31/12 : **Buffer gratuit ne publie plus les Shorts YouTube** (celui des cartes a échoué le 29/12). Buffer garde Instagram et Facebook ;
-  pour YouTube, une question est posée à Maxime. Plan des recharges : `video3d/PUBLICATION.md`.
+  pour YouTube, Maxime a choisi le 01/01 un robot à nous (attend ses clés Google). Plan des recharges : `video3d/PUBLICATION.md`.
 - 28/12, demande de Maxime : la **vidéo des cartes à collectionner** sort en premier (29/12 sur Instagram, Facebook et YouTube, 01/01 sur
   TikTok) et les autres sont décalées d'un créneau, sauf 02/01 et 21/01. Nouvelle fin du stock : 11/02 (TikTok, Instagram) et 16/02
   (Facebook, YouTube). Les dates plus anciennes ci-dessous sont dépassées ; calendrier : `video3d/PUBLICATION.md`.
