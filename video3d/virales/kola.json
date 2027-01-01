@@ -1,0 +1,137 @@
+{
+ "film": "kola",
+ "images": 1733,
+ "res": 100,
+ "ech": 16,
+ "montage": {
+  "apres": 1658,
+  "n": 75,
+  "scene": "verifier",
+  "centre": 63,
+  "amp": 12,
+  "appli": 0.02,
+  "voix": 0.1,
+  "forme": "sin"
+ },
+ "plans": [
+  {
+   "scene": "capot",
+   "debut": 0,
+   "n": 87,
+   "duree": 2.9,
+   "poids": 1
+  },
+  {
+   "scene": "assiette",
+   "debut": 87,
+   "n": 128,
+   "duree": 4.267,
+   "poids": 1
+  },
+  {
+   "scene": "urss",
+   "debut": 215,
+   "n": 127,
+   "duree": 4.233,
+   "poids": 1
+  },
+  {
+   "scene": "casse",
+   "debut": 342,
+   "n": 72,
+   "duree": 2.4,
+   "poids": 1
+  },
+  {
+   "scene": "pointe",
+   "debut": 414,
+   "n": 93,
+   "duree": 3.1,
+   "poids": 1
+  },
+  {
+   "scene": "fossiles",
+   "debut": 507,
+   "n": 143,
+   "duree": 4.767,
+   "poids": 1
+  },
+  {
+   "scene": "source",
+   "debut": 650,
+   "n": 51,
+   "duree": 1.7,
+   "poids": 1
+  },
+  {
+   "scene": "coince",
+   "debut": 701,
+   "n": 162,
+   "duree": 5.4,
+   "poids": 1
+  },
+  {
+   "scene": "detour",
+   "debut": 863,
+   "n": 155,
+   "duree": 5.167,
+   "poids": 1
+  },
+  {
+   "scene": "thermo",
+   "debut": 1018,
+   "n": 81,
+   "duree": 2.7,
+   "poids": 1
+  },
+  {
+   "scene": "molle",
+   "debut": 1099,
+   "n": 133,
+   "duree": 4.433,
+   "poids": 1
+  },
+  {
+   "scene": "ferme",
+   "debut": 1232,
+   "n": 32,
+   "duree": 1.067,
+   "poids": 1
+  },
+  {
+   "scene": "centre",
+   "debut": 1264,
+   "n": 98,
+   "duree": 3.267,
+   "poids": 1
+  },
+  {
+   "scene": "pomme",
+   "debut": 1362,
+   "n": 72,
+   "duree": 2.4,
+   "poids": 1
+  },
+  {
+   "scene": "legende",
+   "debut": 1434,
+   "n": 92,
+   "duree": 3.067,
+   "poids": 1
+  },
+  {
+   "scene": "cinema",
+   "debut": 1526,
+   "n": 56,
+   "duree": 1.867,
+   "poids": 1
+  },
+  {
+   "scene": "verifier",
+   "debut": 1582,
+   "n": 76,
+   "duree": 2.533,
+   "poids": 1
+  }
+ ]
+}
