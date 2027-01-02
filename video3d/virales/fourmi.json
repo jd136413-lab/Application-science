@@ -1,0 +1,151 @@
+{
+ "film": "fourmi",
+ "images": 1267,
+ "res": 100,
+ "ech": 12,
+ "montage": {
+  "apres": 1192,
+  "n": 75,
+  "scene": "effondre",
+  "centre": 52,
+  "amp": 12,
+  "appli": 0.02,
+  "voix": 0.1,
+  "forme": "sin"
+ },
+ "plans": [
+  {
+   "scene": "chute",
+   "debut": 0,
+   "n": 45,
+   "duree": 1.5,
+   "poids": 1
+  },
+  {
+   "scene": "releve",
+   "debut": 45,
+   "n": 34,
+   "duree": 1.133,
+   "poids": 1
+  },
+  {
+   "scene": "taille",
+   "debut": 79,
+   "n": 47,
+   "duree": 1.567,
+   "poids": 1
+  },
+  {
+   "scene": "air",
+   "debut": 126,
+   "n": 50,
+   "duree": 1.667,
+   "poids": 1
+  },
+  {
+   "scene": "riz",
+   "debut": 176,
+   "n": 80,
+   "duree": 2.667,
+   "poids": 1
+  },
+  {
+   "scene": "fond",
+   "debut": 256,
+   "n": 67,
+   "duree": 2.233,
+   "poids": 1
+  },
+  {
+   "scene": "heros",
+   "debut": 323,
+   "n": 60,
+   "duree": 2.0,
+   "poids": 1
+  },
+  {
+   "scene": "goutte",
+   "debut": 383,
+   "n": 96,
+   "duree": 3.2,
+   "poids": 1
+  },
+  {
+   "scene": "colle",
+   "debut": 479,
+   "n": 84,
+   "duree": 2.8,
+   "poids": 1
+  },
+  {
+   "scene": "echappe",
+   "debut": 563,
+   "n": 81,
+   "duree": 2.7,
+   "poids": 1
+  },
+  {
+   "scene": "chaleur",
+   "debut": 644,
+   "n": 56,
+   "duree": 1.867,
+   "poids": 1
+  },
+  {
+   "scene": "manger",
+   "debut": 700,
+   "n": 59,
+   "duree": 1.967,
+   "poids": 1
+  },
+  {
+   "scene": "musaraigne",
+   "debut": 759,
+   "n": 86,
+   "duree": 2.867,
+   "poids": 1
+  },
+  {
+   "scene": "mille",
+   "debut": 845,
+   "n": 52,
+   "duree": 1.733,
+   "poids": 1
+  },
+  {
+   "scene": "alors",
+   "debut": 897,
+   "n": 82,
+   "duree": 2.733,
+   "poids": 1
+  },
+  {
+   "scene": "cire",
+   "debut": 979,
+   "n": 56,
+   "duree": 1.867,
+   "poids": 1
+  },
+  {
+   "scene": "podium",
+   "debut": 1035,
+   "n": 42,
+   "duree": 1.4,
+   "poids": 1
+  },
+  {
+   "scene": "grandit",
+   "debut": 1077,
+   "n": 50,
+   "duree": 1.667,
+   "poids": 1
+  },
+  {
+   "scene": "effondre",
+   "debut": 1127,
+   "n": 65,
+   "duree": 2.167,
+   "poids": 1
+  }
+ ]
+}
