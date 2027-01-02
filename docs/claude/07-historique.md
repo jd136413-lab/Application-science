@@ -148,3 +148,4 @@ après chaque changement important.**
 - 01/01/2027 (22h37), règle de Maxime : ne plus composer les musiques des vidéos ; utiliser des musiques libres de droits déjà faites et connues (Kevin MacLeod, Scott Buckley, licence CC BY 4.0, auteur cité dans la description) et les lui faire écouter. 18 titres proposés.
 - 01/01/2027 (22h51), demande de Maxime : montage audio avec plusieurs musiques par vidéo, selon le moment. Fait pour les 6 nouvelles vidéos ; robot « Musiques libres » ajouté avec son accord.
 - 01/01/2027 (22h59), demande de Maxime : environ 25 vidéos de plus, par sous-agents, avec 2 ou 3 musiques variées par vidéo. Textes sourcés écrits dans la nuit, 48 musiques ajoutées, films fabriqués par vagues (limite d'usage de l'abonnement).
+- 02/01/2027 (8h10) — Vidéos 10 à 13 et 14 (la Terre s'arrête) montées et envoyées à Maxime, accord attendu sur les 8 à 14. Sous-titres : un nombre n'est plus coupé de son unité.
