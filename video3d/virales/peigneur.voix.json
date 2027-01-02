@@ -1,0 +1,109 @@
+{
+ "phrases": [
+  {
+   "de": 0.19,
+   "a": 3.245,
+   "t": 0.0,
+   "vite": 1.0,
+   "texte": "Regarde ce lac : quelqu'un vient de retirer le bouchon."
+  },
+  {
+   "de": 3.24,
+   "a": 4.855,
+   "t": 3.185,
+   "vite": 1.0,
+   "texte": "En 3 heures, il est vide."
+  },
+  {
+   "de": 4.845,
+   "a": 9.45,
+   "t": 4.93,
+   "vite": 1.0,
+   "texte": "1980, Louisiane. On cherche du pétrole sous un lac profond comme une piscine."
+  },
+  {
+   "de": 9.675,
+   "a": 12.135,
+   "t": 9.665,
+   "vite": 1.0,
+   "texte": "Mais la foreuse se bloque. Donc l'équipe s'enfuit."
+  },
+  {
+   "de": 12.265,
+   "a": 14.61,
+   "t": 12.255,
+   "vite": 1.0,
+   "texte": "Et une tour de 45 mètres coule à pic."
+  },
+  {
+   "de": 14.87,
+   "a": 16.335,
+   "t": 14.73,
+   "vite": 1.0,
+   "texte": "Attends... dans une piscine ?"
+  },
+  {
+   "de": 16.665,
+   "a": 19.56,
+   "t": 16.325,
+   "vite": 1.0,
+   "texte": "Oui : dessous, une mine de sel haute comme un immeuble."
+  },
+  {
+   "de": 19.635,
+   "a": 21.18,
+   "t": 19.35,
+   "vite": 1.0,
+   "texte": "Avec 50 personnes dedans."
+  },
+  {
+   "de": 21.37,
+   "a": 26.135,
+   "t": 21.025,
+   "vite": 1.0,
+   "texte": "Mais un électricien voit l'eau. Il fait clignoter la lumière : tous remontent, vivants."
+  },
+  {
+   "de": 26.52,
+   "a": 30.945,
+   "t": 25.92,
+   "vite": 1.0,
+   "texte": "Sauf que l'eau dissout le sel. Donc le trou grandit... et avale 11 barges."
+  },
+  {
+   "de": 31.125,
+   "a": 33.715,
+   "t": 30.475,
+   "vite": 1.0,
+   "texte": "Même le canal vers la mer coule à l'envers !"
+  },
+  {
+   "de": 33.855,
+   "a": 37.52,
+   "t": 33.195,
+   "vite": 1.0,
+   "texte": "Donc la mer tombe dans le trou : la plus haute cascade de Louisiane."
+  },
+  {
+   "de": 37.935,
+   "a": 42.095,
+   "t": 36.99,
+   "vite": 1.0,
+   "texte": "Deux jours après, le lac est plein. Et presque toutes les barges remontent, comme des bouchons !"
+  },
+  {
+   "de": 42.6,
+   "a": 45.62,
+   "t": 41.28,
+   "vite": 1.0,
+   "texte": "Tout ça, sans doute, pour un trou large comme une pizza."
+  },
+  {
+   "de": 46.06,
+   "a": 49.555,
+   "t": 44.43,
+   "vite": 1.0,
+   "texte": "L'enquête n'a jamais pu trancher. Elle aussi est tombée à l'eau."
+  }
+ ]
+}

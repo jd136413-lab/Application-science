@@ -1,0 +1,116 @@
+{
+ "phrases": [
+  {
+   "de": 0.235,
+   "a": 2.525,
+   "t": 0.0,
+   "vite": 1.0,
+   "texte": "Ce gratte-ciel a fait fondre une voiture."
+  },
+  {
+   "de": 2.565,
+   "a": 3.58,
+   "t": 2.42,
+   "vite": 1.0,
+   "texte": "Juste avec sa forme."
+  },
+  {
+   "de": 3.6,
+   "a": 6.4,
+   "t": 3.565,
+   "vite": 1.0,
+   "texte": "Londres, 2013. Un homme se gare une heure ou deux."
+  },
+  {
+   "de": 6.595,
+   "a": 9.105,
+   "t": 6.495,
+   "vite": 1.0,
+   "texte": "Il revient : son rétroviseur a fondu."
+  },
+  {
+   "de": 9.165,
+   "a": 12.055,
+   "t": 9.135,
+   "vite": 1.0,
+   "texte": "En face, une tour pas encore finie, creuse comme une cuillère."
+  },
+  {
+   "de": 12.0,
+   "a": 14.48,
+   "t": 12.155,
+   "vite": 1.0,
+   "texte": "Donc ses vitres renvoient toutes le soleil au même endroit."
+  },
+  {
+   "de": 14.615,
+   "a": 16.72,
+   "t": 14.765,
+   "vite": 1.0,
+   "texte": "Un journaliste y fait même cuire un œuf."
+  },
+  {
+   "de": 16.93,
+   "a": 18.255,
+   "t": 17.0,
+   "vite": 1.0,
+   "texte": "Attends, personne n'avait rien vu ?"
+  },
+  {
+   "de": 18.5,
+   "a": 22.845,
+   "t": 18.455,
+   "vite": 1.0,
+   "texte": "Si ! L'architecte avait prévu des lames pour faire de l'ombre. Supprimées, pour économiser."
+  },
+  {
+   "de": 22.92,
+   "a": 26.865,
+   "t": 22.93,
+   "vite": 1.0,
+   "texte": "Il s'attendait à environ 36 degrés. Il en a fait au moins le double."
+  },
+  {
+   "de": 27.205,
+   "a": 30.29,
+   "t": 27.005,
+   "vite": 1.0,
+   "texte": "Pire : son hôtel à Las Vegas avait déjà le même défaut."
+  },
+  {
+   "de": 30.425,
+   "a": 33.245,
+   "t": 30.22,
+   "vite": 1.0,
+   "texte": "À la piscine, un client raconte que ses cheveux ont roussi."
+  },
+  {
+   "de": 33.61,
+   "a": 35.4,
+   "t": 33.17,
+   "vite": 1.0,
+   "texte": "Donc à Londres, on finit par ajouter des lames."
+  },
+  {
+   "de": 35.43,
+   "a": 38.81,
+   "t": 35.09,
+   "vite": 1.0,
+   "texte": "Mais des chercheurs ont calculé qu'au plus fort, le rayon visait les toits."
+  },
+  {
+   "de": 38.915,
+   "a": 42.66,
+   "t": 38.6,
+   "vite": 1.0,
+   "texte": "Et que des nuages l'affaiblissaient. Sinon, des passants auraient pu être brûlés."
+  },
+  {
+   "de": 43.06,
+   "a": 44.85,
+   "t": 42.475,
+   "vite": 1.0,
+   "texte": "Londres, sauvée par sa météo pourrie."
+  }
+ ]
+}

@@ -1,0 +1,165 @@
+{
+ "film": "citicorp",
+ "images": 1585,
+ "res": 100,
+ "ech": 12,
+ "montage": {
+  "apres": 1510,
+  "n": 75,
+  "scene": "monter",
+  "centre": 67,
+  "amp": 12,
+  "appli": 0.02,
+  "voix": 0.1,
+  "forme": "sin"
+ },
+ "plans": [
+  {
+   "scene": "penche",
+   "debut": 0,
+   "n": 89,
+   "duree": 2.967,
+   "poids": 1
+  },
+  {
+   "scene": "quatre",
+   "debut": 89,
+   "n": 118,
+   "duree": 3.933,
+   "poids": 1
+  },
+  {
+   "scene": "eglise",
+   "debut": 207,
+   "n": 86,
+   "duree": 2.867,
+   "poids": 1
+  },
+  {
+   "scene": "etudiant",
+   "debut": 293,
+   "n": 83,
+   "duree": 2.767,
+   "poids": 1
+  },
+  {
+   "scene": "calcul",
+   "debut": 376,
+   "n": 78,
+   "duree": 2.6,
+   "poids": 1
+  },
+  {
+   "scene": "vent",
+   "debut": 454,
+   "n": 119,
+   "duree": 3.967,
+   "poids": 1
+  },
+  {
+   "scene": "boulon",
+   "debut": 573,
+   "n": 67,
+   "duree": 2.233,
+   "poids": 1
+  },
+  {
+   "scene": "renverse",
+   "debut": 640,
+   "n": 49,
+   "duree": 1.633,
+   "poids": 1
+  },
+  {
+   "scene": "seize",
+   "debut": 689,
+   "n": 64,
+   "duree": 2.133,
+   "poids": 1
+  },
+  {
+   "scene": "nuit",
+   "debut": 753,
+   "n": 31,
+   "duree": 1.033,
+   "poids": 1
+  },
+  {
+   "scene": "soudeur",
+   "debut": 784,
+   "n": 42,
+   "duree": 1.4,
+   "poids": 1
+  },
+  {
+   "scene": "matin",
+   "debut": 826,
+   "n": 56,
+   "duree": 1.867,
+   "poids": 1
+  },
+  {
+   "scene": "officiel",
+   "debut": 882,
+   "n": 66,
+   "duree": 2.2,
+   "poids": 1
+  },
+  {
+   "scene": "ouragan",
+   "debut": 948,
+   "n": 69,
+   "duree": 2.3,
+   "poids": 1
+  },
+  {
+   "scene": "police",
+   "debut": 1017,
+   "n": 56,
+   "duree": 1.867,
+   "poids": 1
+  },
+  {
+   "scene": "large",
+   "debut": 1073,
+   "n": 59,
+   "duree": 1.967,
+   "poids": 1
+  },
+  {
+   "scene": "greve",
+   "debut": 1132,
+   "n": 52,
+   "duree": 1.733,
+   "poids": 1
+  },
+  {
+   "scene": "public",
+   "debut": 1184,
+   "n": 80,
+   "duree": 2.667,
+   "poids": 1
+  },
+  {
+   "scene": "attends",
+   "debut": 1264,
+   "n": 55,
+   "duree": 1.833,
+   "poids": 1
+  },
+  {
+   "scene": "recalcul",
+   "debut": 1319,
+   "n": 111,
+   "duree": 3.7,
+   "poids": 1
+  },
+  {
+   "scene": "monter",
+   "debut": 1430,
+   "n": 80,
+   "duree": 2.667,
+   "poids": 1
+  }
+ ]
+}

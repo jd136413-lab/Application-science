@@ -1,0 +1,230 @@
+{
+ "phrases": [
+  {
+   "de": 0.22,
+   "a": 3.23,
+   "t": 0.0,
+   "vite": 1.0,
+   "texte": "Ce trou noir va te transformer en spaghetti.",
+   "heures": [
+    0.24,
+    0.46,
+    0.72,
+    1.02,
+    1.22,
+    1.38,
+    1.92,
+    2.2
+   ]
+  },
+  {
+   "de": 3.25,
+   "a": 6.08,
+   "t": 3.14,
+   "vite": 1.0,
+   "texte": "Pourtant, il est minuscule : 60 km de large.",
+   "heures": [
+    3.25,
+    3.64,
+    3.72,
+    3.85,
+    4.4,
+    4.6,
+    5.0,
+    5.28,
+    5.6
+   ]
+  },
+  {
+   "de": 6.07,
+   "a": 8.465,
+   "t": 5.99,
+   "vite": 1.0,
+   "texte": "Mais il tire tes pieds bien plus fort que ta tête."
+  },
+  {
+   "de": 8.45,
+   "a": 10.895,
+   "t": 8.43,
+   "vite": 1.0,
+   "texte": "Donc tu finis en nouille avant même le bord.",
+   "heures": [
+    8.48,
+    8.66,
+    8.82,
+    9.04,
+    9.25,
+    9.5,
+    9.72,
+    10.14,
+    10.34
+   ]
+  },
+  {
+   "de": 10.995,
+   "a": 14.935,
+   "t": 11.16,
+   "vite": 1.0,
+   "texte": "Alors vise le géant de notre galaxie : 4 millions de Soleils.",
+   "heures": [
+    11.02,
+    11.64,
+    11.72,
+    11.92,
+    12.5,
+    12.64,
+    12.78,
+    13.3,
+    13.66,
+    13.84,
+    14.16,
+    14.34
+   ]
+  },
+  {
+   "de": 15.11,
+   "a": 18.35,
+   "t": 15.23,
+   "vite": 1.0,
+   "texte": "Tu passes le bord… et rien. Même pas une chatouille."
+  },
+  {
+   "de": 18.35,
+   "a": 21.68,
+   "t": 18.6,
+   "vite": 1.0,
+   "texte": "Il est si grand qu'il tire tes pieds et ta tête presque pareil."
+  },
+  {
+   "de": 21.95,
+   "a": 26.3,
+   "t": 22.06,
+   "vite": 1.0,
+   "texte": "Mais tes amis te voient ralentir, rougir, puis te figer juste avant.",
+   "heures": [
+    21.98,
+    22.12,
+    22.26,
+    22.56,
+    22.76,
+    23.0,
+    23.92,
+    24.64,
+    24.7,
+    24.88,
+    25.34,
+    25.68
+   ]
+  },
+  {
+   "de": 26.66,
+   "a": 28.705,
+   "t": 26.54,
+   "vite": 1.0,
+   "texte": "Attends, donc je suis dedans ou dehors ?",
+   "heures": [
+    26.68,
+    27.2,
+    27.42,
+    27.64,
+    27.76,
+    28.02,
+    28.24
+   ]
+  },
+  {
+   "de": 29.15,
+   "a": 31.555,
+   "t": 28.715,
+   "vite": 1.0,
+   "texte": "Dedans. Eux ne voient que ta dernière lumière."
+  },
+  {
+   "de": 31.51,
+   "a": 36.18,
+   "t": 31.25,
+   "vite": 1.0,
+   "texte": "Donc demi-tour, moteurs à fond ! Sauf qu'ici, même la lumière tombe.",
+   "heures": [
+    31.52,
+    31.88,
+    32.52,
+    33.0,
+    33.08,
+    33.84,
+    34.06,
+    34.4,
+    34.96,
+    35.22,
+    35.56
+   ]
+  },
+  {
+   "de": 36.465,
+   "a": 39.315,
+   "t": 36.05,
+   "vite": 1.0,
+   "texte": "Parce que le centre n'est plus un endroit. C'est ton futur."
+  },
+  {
+   "de": 39.505,
+   "a": 41.265,
+   "t": 39.03,
+   "vite": 1.0,
+   "texte": "Le fuir, c'est comme fuir demain."
+  },
+  {
+   "de": 41.53,
+   "a": 44.555,
+   "t": 40.92,
+   "vite": 1.0,
+   "texte": "Et demain arrive vite : dans une minute, au mieux.",
+   "heures": [
+    41.56,
+    41.7,
+    41.98,
+    42.34,
+    42.68,
+    42.74,
+    43.16,
+    43.44,
+    43.8,
+    44.02
+   ]
+  },
+  {
+   "de": 44.95,
+   "a": 46.23,
+   "t": 44.075,
+   "vite": 1.0,
+   "texte": "Au moins, tu as échappé aux spaghettis ?",
+   "heures": [
+    44.97,
+    45.06,
+    45.2,
+    45.38,
+    45.45,
+    45.72,
+    45.8
+   ]
+  },
+  {
+   "de": 46.91,
+   "a": 49.89,
+   "t": 45.485,
+   "vite": 1.0,
+   "texte": "Non. C'est prévu pour le dernier dixième de seconde.",
+   "heures": [
+    46.98,
+    47.56,
+    47.72,
+    47.96,
+    48.12,
+    48.44,
+    48.76,
+    49.4,
+    49.54
+   ]
+  }
+ ]
+}

@@ -1,0 +1,116 @@
+{
+ "phrases": [
+  {
+   "de": 0.245,
+   "a": 3.35,
+   "t": 0.0,
+   "vite": 1.0,
+   "texte": "Si la Lune disparaît cette nuit, les lions vont adorer."
+  },
+  {
+   "de": 3.36,
+   "a": 4.995,
+   "t": 3.235,
+   "vite": 1.0,
+   "texte": "Plus la nuit est noire, mieux ils chassent."
+  },
+  {
+   "de": 4.99,
+   "a": 7.8,
+   "t": 5.0,
+   "vite": 1.0,
+   "texte": "Mais au matin, la marée est environ trois fois plus petite."
+  },
+  {
+   "de": 7.805,
+   "a": 9.685,
+   "t": 7.94,
+   "vite": 1.0,
+   "texte": "Donc le Mont-Saint-Michel n'est plus jamais une île."
+  },
+  {
+   "de": 9.965,
+   "a": 11.11,
+   "t": 9.95,
+   "vite": 1.0,
+   "texte": "Attends, il reste une marée ?"
+  },
+  {
+   "de": 11.41,
+   "a": 12.545,
+   "t": 11.225,
+   "vite": 1.0,
+   "texte": "Oui : celle du Soleil."
+  },
+  {
+   "de": 12.55,
+   "a": 14.455,
+   "t": 12.49,
+   "vite": 1.0,
+   "texte": "Mais le vrai danger, tu ne le sens pas."
+  },
+  {
+   "de": 14.48,
+   "a": 17.495,
+   "t": 14.525,
+   "vite": 1.0,
+   "texte": "La Terre tourne penchée, comme une toupie, et la Lune la retient."
+  },
+  {
+   "de": 17.54,
+   "a": 20.845,
+   "t": 17.67,
+   "vite": 1.0,
+   "texte": "Donc sans elle, en des millions d'années, elle pourrait se coucher sur le côté."
+  },
+  {
+   "de": 21.105,
+   "a": 24.29,
+   "t": 21.105,
+   "vite": 1.0,
+   "texte": "Et là, au pôle Nord, l'été te grille. Puis six mois de nuit."
+  },
+  {
+   "de": 24.66,
+   "a": 26.31,
+   "t": 24.42,
+   "vite": 1.0,
+   "texte": "Heureusement, la Lune ne va pas disparaître."
+  },
+  {
+   "de": 26.555,
+   "a": 27.28,
+   "t": 26.2,
+   "vite": 1.0,
+   "texte": "Mais elle s'en va."
+  },
+  {
+   "de": 27.335,
+   "a": 30.86,
+   "t": 27.055,
+   "vite": 1.0,
+   "texte": "3,8 cm par an. Aussi vite que poussent tes ongles."
+  },
+  {
+   "de": 31.09,
+   "a": 32.725,
+   "t": 30.71,
+   "vite": 1.0,
+   "texte": "Et qui la pousse ? Nos marées."
+  },
+  {
+   "de": 32.72,
+   "a": 35.67,
+   "t": 32.475,
+   "vite": 1.0,
+   "texte": "Depuis qu'on a marché dessus, elle a reculé de plus de deux mètres."
+  },
+  {
+   "de": 35.95,
+   "a": 38.725,
+   "t": 35.555,
+   "vite": 1.0,
+   "texte": "Un petit pas pour l'homme... deux grands pas en arrière pour la Lune."
+  }
+ ]
+}

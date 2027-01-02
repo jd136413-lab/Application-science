@@ -1,0 +1,144 @@
+{
+ "film": "plaque",
+ "images": 1479,
+ "res": 100,
+ "ech": 12,
+ "montage": {
+  "apres": 1404,
+  "n": 75,
+  "scene": "alien",
+  "centre": 126,
+  "amp": 12,
+  "appli": 0.02,
+  "voix": 0.1,
+  "forme": "sin"
+ },
+ "plans": [
+  {
+   "scene": "envol",
+   "debut": 0,
+   "n": 69,
+   "duree": 2.3,
+   "poids": 1
+  },
+  {
+   "scene": "poids",
+   "debut": 69,
+   "n": 45,
+   "duree": 1.5,
+   "poids": 1
+  },
+  {
+   "scene": "cherche",
+   "debut": 114,
+   "n": 73,
+   "duree": 2.433,
+   "poids": 1
+  },
+  {
+   "scene": "nevada_",
+   "debut": 187,
+   "n": 120,
+   "duree": 4.0,
+   "poids": 1
+  },
+  {
+   "scene": "soude",
+   "debut": 307,
+   "n": 66,
+   "duree": 2.2,
+   "poids": 1
+  },
+  {
+   "scene": "calcul",
+   "debut": 373,
+   "n": 75,
+   "duree": 2.5,
+   "poids": 1
+  },
+  {
+   "scene": "camera",
+   "debut": 448,
+   "n": 97,
+   "duree": 3.233,
+   "poids": 1
+  },
+  {
+   "scene": "boum",
+   "debut": 545,
+   "n": 32,
+   "duree": 1.067,
+   "poids": 1
+  },
+  {
+   "scene": "pellicule",
+   "debut": 577,
+   "n": 68,
+   "duree": 2.267,
+   "poids": 1
+  },
+  {
+   "scene": "vitesse",
+   "debut": 645,
+   "n": 91,
+   "duree": 3.033,
+   "poids": 1
+  },
+  {
+   "scene": "marseille",
+   "debut": 736,
+   "n": 54,
+   "duree": 1.8,
+   "poids": 1
+  },
+  {
+   "scene": "quitte",
+   "debut": 790,
+   "n": 101,
+   "duree": 3.367,
+   "poids": 1
+  },
+  {
+   "scene": "air",
+   "debut": 891,
+   "n": 88,
+   "duree": 2.933,
+   "poids": 1
+  },
+  {
+   "scene": "colonne",
+   "debut": 979,
+   "n": 80,
+   "duree": 2.667,
+   "poids": 1
+  },
+  {
+   "scene": "mur",
+   "debut": 1059,
+   "n": 46,
+   "duree": 1.533,
+   "poids": 1
+  },
+  {
+   "scene": "brule",
+   "debut": 1105,
+   "n": 105,
+   "duree": 3.5,
+   "poids": 1
+  },
+  {
+   "scene": "etoile",
+   "debut": 1210,
+   "n": 55,
+   "duree": 1.833,
+   "poids": 1
+  },
+  {
+   "scene": "alien",
+   "debut": 1265,
+   "n": 139,
+   "duree": 4.633,
+   "poids": 1
+  }
+ ]
+}

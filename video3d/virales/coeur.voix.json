@@ -1,0 +1,123 @@
+{
+ "phrases": [
+  {
+   "de": 0.11,
+   "a": 1.925,
+   "t": 0,
+   "vite": 1.0,
+   "texte": "Cette boule a tué deux scientifiques."
+  },
+  {
+   "de": 2.005,
+   "a": 3.665,
+   "t": 1.945,
+   "vite": 1.0,
+   "texte": "Pourtant, elle n'a jamais explosé."
+  },
+  {
+   "de": 4.07,
+   "a": 7.24,
+   "t": 3.735,
+   "vite": 1.0,
+   "texte": "Du plutonium, gros comme une orange, lourd comme une boule de bowling."
+  },
+  {
+   "de": 7.69,
+   "a": 10.78,
+   "t": 7.035,
+   "vite": 1.0,
+   "texte": "En 1945, elle devait devenir la troisième bombe atomique."
+  },
+  {
+   "de": 11.17,
+   "a": 13.175,
+   "t": 10.255,
+   "vite": 1.0,
+   "texte": "Mais la guerre s'arrête, donc elle reste au laboratoire."
+  },
+  {
+   "de": 13.545,
+   "a": 15.96,
+   "t": 12.39,
+   "vite": 1.0,
+   "texte": "Là, on l'étudie à la main, tout près de l'emballement."
+  },
+  {
+   "de": 16.36,
+   "a": 18.32,
+   "t": 14.935,
+   "vite": 1.0,
+   "texte": "Mais un jour, un chercheur fait tomber une brique dessus."
+  },
+  {
+   "de": 18.57,
+   "a": 21.66,
+   "t": 17.025,
+   "vite": 1.0,
+   "texte": "Il arrête la réaction. Trop tard : il meurt 25 jours après."
+  },
+  {
+   "de": 22.095,
+   "a": 23.815,
+   "t": 20.495,
+   "vite": 1.0,
+   "texte": "Donc on arrête tout ? Même pas."
+  },
+  {
+   "de": 24.09,
+   "a": 27.395,
+   "t": 22.345,
+   "vite": 1.0,
+   "texte": "L'année suivante, même boule. Et tout ne tient qu'à un tournevis."
+  },
+  {
+   "de": 27.715,
+   "a": 28.43,
+   "t": 25.78,
+   "vite": 1.0,
+   "texte": "Le tournevis glisse."
+  },
+  {
+   "de": 28.57,
+   "a": 31.46,
+   "t": 26.795,
+   "vite": 1.0,
+   "texte": "Éclair bleu. Ce n'est pas la boule qui brille : c'est l'air."
+  },
+  {
+   "de": 31.895,
+   "a": 35.545,
+   "t": 29.815,
+   "vite": 1.0,
+   "texte": "D'un geste, le chercheur arrête tout. Autour de lui, sept personnes survivent."
+  },
+  {
+   "de": 35.785,
+   "a": 37.135,
+   "t": 33.595,
+   "vite": 1.0,
+   "texte": "Lui meurt neuf jours plus tard."
+  },
+  {
+   "de": 37.43,
+   "a": 39.695,
+   "t": 35.365,
+   "vite": 1.0,
+   "texte": "Depuis, on laisse faire des machines, pilotées de loin."
+  },
+  {
+   "de": 40.065,
+   "a": 42.49,
+   "t": 37.76,
+   "vite": 1.0,
+   "texte": "Et ce « cœur du démon » ? On raconte qu'il a explosé."
+  },
+  {
+   "de": 42.71,
+   "a": 45.725,
+   "t": 40.345,
+   "vite": 1.0,
+   "texte": "Faux. On l'a fondu, recyclé dans d'autres cœurs de bombes."
+  }
+ ]
+}

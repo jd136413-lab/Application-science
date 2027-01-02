@@ -1,0 +1,165 @@
+{
+ "phrases": [
+  {
+   "de": 0.215,
+   "a": 4.07,
+   "t": 0.0,
+   "vite": 1.15,
+   "texte": "L'ordinateur est formel : cinq missiles nucléaires arrivent.",
+   "heures": [
+    0.05,
+    0.9,
+    1.18,
+    1.7,
+    2.06,
+    2.4,
+    2.76,
+    3.28
+   ]
+  },
+  {
+   "de": 4.205,
+   "a": 9.72,
+   "t": 3.412,
+   "vite": 1.15,
+   "texte": "1983, près de Moscou. En pleine nuit, un officier soviétique surveille l'Amérique par satellite."
+  },
+  {
+   "de": 10.005,
+   "a": 14.16,
+   "t": 8.268,
+   "vite": 1.15,
+   "texte": "Soudain, la sirène hurle. Un missile ! Puis quatre autres."
+  },
+  {
+   "de": 14.43,
+   "a": 16.265,
+   "t": 11.941,
+   "vite": 1.15,
+   "texte": "Impact dans environ une demi-heure."
+  },
+  {
+   "de": 16.62,
+   "a": 20.96,
+   "t": 13.597,
+   "vite": 1.15,
+   "texte": "Donc il doit prévenir ses chefs. Mais eux pourraient riposter… pour de vrai."
+  },
+  {
+   "de": 21.395,
+   "a": 24.065,
+   "t": 17.43,
+   "vite": 1.15,
+   "texte": "Sauf qu'un détail le gêne : pourquoi seulement cinq ?",
+   "heures": [
+    21.36,
+    21.62,
+    21.84,
+    22.18,
+    22.3,
+    22.54,
+    23.12,
+    23.34,
+    23.58
+   ]
+  },
+  {
+   "de": 24.48,
+   "a": 26.285,
+   "t": 19.812,
+   "vite": 1.15,
+   "texte": "Une vraie attaque, ce serait des centaines !"
+  },
+  {
+   "de": 26.56,
+   "a": 28.855,
+   "t": 21.442,
+   "vite": 1.15,
+   "texte": "Et ses observateurs ne voient aucun missile."
+  },
+  {
+   "de": 29.2,
+   "a": 32.77,
+   "t": 23.497,
+   "vite": 1.15,
+   "texte": "Mais l'ordinateur insiste : fiabilité maximale."
+  },
+  {
+   "de": 33.26,
+   "a": 36.025,
+   "t": 26.662,
+   "vite": 1.15,
+   "texte": "Qui croire ? Pour lui, c'est du 50-50."
+  },
+  {
+   "de": 36.405,
+   "a": 40.02,
+   "t": 29.126,
+   "vite": 1.15,
+   "texte": "Il décroche son téléphone… et annonce une panne."
+  },
+  {
+   "de": 40.525,
+   "a": 44.68,
+   "t": 32.33,
+   "vite": 1.15,
+   "texte": "23 minutes plus tard… rien. Aucune explosion."
+  },
+  {
+   "de": 45.195,
+   "a": 47.755,
+   "t": 36.003,
+   "vite": 1.15,
+   "texte": "Attends, donc le satellite a vu quoi ?"
+  },
+  {
+   "de": 48.21,
+   "a": 53.56,
+   "t": 38.289,
+   "vite": 1.15,
+   "texte": "Le Soleil ! Là-bas, il faisait jour. Et des nuages renvoyaient sa lumière vers lui."
+  },
+  {
+   "de": 53.875,
+   "a": 58.885,
+   "t": 43.001,
+   "vite": 1.15,
+   "texte": "Il a peut-être évité une guerre nucléaire. Sa récompense ? Un blâme."
+  },
+  {
+   "de": 59.33,
+   "a": 61.5,
+   "t": 47.417,
+   "vite": 1.15,
+   "texte": "Son cahier était mal rempli !"
+  },
+  {
+   "de": 61.955,
+   "a": 66.71,
+   "t": 49.364,
+   "vite": 1.15,
+   "texte": "Sa réponse : « Un téléphone dans une main, l'interphone dans l'autre… Je n'ai pas de troisième main. »",
+   "heures": [
+    61.9,
+    62.08,
+    62.5,
+    62.95,
+    63.04,
+    63.18,
+    63.44,
+    63.64,
+    63.78,
+    64.34,
+    64.78,
+    64.9,
+    65.68,
+    65.84,
+    65.98,
+    66.04,
+    66.1,
+    66.42,
+    66.6
+   ]
+  }
+ ]
+}

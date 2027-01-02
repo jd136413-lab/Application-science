@@ -26,6 +26,7 @@ La voix est enregistrée par le coordinateur : `/tmp/w/voix/<film>.wav` et `.mot
 1. `python3 caler.py <film> /tmp/w` → `<film>.voix.json` et l'heure de chaque phrase.
 2. `<film>.py` contient `ORDRE = dict(scene=n° de phrase ou (n°, décalage en s), …)` puis une ligne vide ; `python3 decoupe.py <film>` → `<film>.json`
    (durée de chaque scène). 14 à 18 scènes de 1,2 à 5 s. Noms de scènes : lettres minuscules sans accent.
+   Vérifie l'heure de chaque phrase (la transcription invente parfois des mots à la fin, ou se trompe sur un nombre) ; corrige `<film>.voix.json` à la main si besoin.
 3. `python3 voix.py <film> /tmp/w` → mots avec leur heure (`/tmp/w/voix/<film>.json`) : l'action tombe SUR le mot.
 
 ## Étape 3 : les scènes (`<film>.py`)
@@ -34,6 +35,9 @@ La voix est enregistrée par le coordinateur : `/tmp/w/voix/<film>.wav` et `.mot
 `terre.py`, `vide.py`, `nyos.py`, `lituya_mer.py` (mer). Tu peux importer leurs fonctions. `SCENES = dict(nom=fonction, …)`, fonction(durée) construit le décor et renvoie
 `image(t)`, qui pose TOUT pour l'instant t sans rien garder de l'image d'avant (les images sont calculées dans le désordre ; hasard toujours avec graine) et
 renvoie les repères `{nom: point 3D}` pour les étiquettes.
+**Référence de qualité : le film `arret`** (regarde /tmp/v/hab_arret_1.jpg à _3.jpg et `arret.py`) : couleurs pleines, objets jouets détaillés, un **fil rouge visuel**
+(le même personnage et un objet absurde qui revient, ici un canapé rouge, puis une pieuvre) qui fait sourire et relie tous les plans. Trouve le fil rouge de TON film,
+différent (pas de canapé ni de pieuvre), et un univers de couleurs à lui. Sur les sujets graves, le fil rouge reste sobre.
 Exigences d'image (c'est ce qui fait la différence, prends le temps) :
 - **Première image** lisible en une demi-seconde, sujet énorme, contraste fort, action déjà commencée avant 0,5 s. C'est aussi la vignette.
 - Un sujet clair par plan, grand dans le cadre vertical, détaché du fond ; lumière principale + contre-jour ; couleurs franches et différentes d'un plan à l'autre ;
@@ -43,8 +47,9 @@ Exigences d'image (c'est ce qui fait la différence, prends le temps) :
 - Personnages : `Bonhomme` de perso.py (jouets anonymes, expressifs), jamais le visage d'une vraie personne. Pas de sang ni de cadavre.
 - Zone lisible : rien d'important au-dessus de 12 % ni au-dessous de 70 % de la hauteur (sous-titres à 75 %), ni tout à droite.
 - Pas de texte en 3D dans les scènes (les légendes sont dessinées après, et seront traduites).
-- **Calcul léger** : en final (1080 × 1920, 16 passes, 4 cœurs) une image doit prendre 40 s au plus. Donc moins d'environ 1,5 million de faces, peu de transparences
+- **Calcul léger** : `python3 decoupe.py <film> 100 12` (12 passes suffisent) ; en final (1080 × 1920, 4 cœurs) une image doit prendre 40 s au plus. Donc moins d'environ 1,5 million de faces, peu de transparences
   empilées (fumée < 250 bouffées), verre seulement s'il est utile, peu de lampes. Durée d'un essai (`essai.sh`, 24 %, un seul cœur) : vise moins de 6 s ; essai.sh signale les images lentes.
+- Le calcul final se fait sur des serveurs GitHub qui n'ont que bpy, numpy, scipy, pillow et les fichiers du dossier `virales` : rien d'autre (ni `/tmp`, ni fichier caché, ni soundfile).
 - La dernière scène dure au moins 1,3 s et supporte d'être floutée (l'appli passe devant).
 
 **Essais** : toujours par `./essai.sh <film> <scène>:0.2,1.5 <scène>:… ` (la machine n'a que 4 cœurs, partagés : ce script fait la queue tout seul ; n'appelle

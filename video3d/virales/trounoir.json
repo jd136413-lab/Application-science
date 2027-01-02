@@ -1,0 +1,144 @@
+{
+ "film": "trounoir",
+ "images": 1542,
+ "res": 100,
+ "ech": 12,
+ "montage": {
+  "apres": 1467,
+  "n": 75,
+  "scene": "dixieme",
+  "centre": 54,
+  "amp": 12,
+  "appli": 0.02,
+  "voix": 0.1,
+  "forme": "sin"
+ },
+ "plans": [
+  {
+   "scene": "spaghetti",
+   "debut": 0,
+   "n": 92,
+   "duree": 3.067,
+   "poids": 1
+  },
+  {
+   "scene": "minuscule",
+   "debut": 92,
+   "n": 86,
+   "duree": 2.867,
+   "poids": 1
+  },
+  {
+   "scene": "pieds",
+   "debut": 178,
+   "n": 73,
+   "duree": 2.433,
+   "poids": 1
+  },
+  {
+   "scene": "nouille",
+   "debut": 251,
+   "n": 82,
+   "duree": 2.733,
+   "poids": 1
+  },
+  {
+   "scene": "vise",
+   "debut": 333,
+   "n": 66,
+   "duree": 2.2,
+   "poids": 1
+  },
+  {
+   "scene": "geant",
+   "debut": 399,
+   "n": 56,
+   "duree": 1.867,
+   "poids": 1
+  },
+  {
+   "scene": "bord",
+   "debut": 455,
+   "n": 101,
+   "duree": 3.367,
+   "poids": 1
+  },
+  {
+   "scene": "pareil",
+   "debut": 556,
+   "n": 104,
+   "duree": 3.467,
+   "poids": 1
+  },
+  {
+   "scene": "hublot",
+   "debut": 660,
+   "n": 134,
+   "duree": 4.467,
+   "poids": 1
+  },
+  {
+   "scene": "doute",
+   "debut": 794,
+   "n": 65,
+   "duree": 2.167,
+   "poids": 1
+  },
+  {
+   "scene": "lumiere",
+   "debut": 859,
+   "n": 76,
+   "duree": 2.533,
+   "poids": 1
+  },
+  {
+   "scene": "demitour",
+   "debut": 935,
+   "n": 75,
+   "duree": 2.5,
+   "poids": 1
+  },
+  {
+   "scene": "tombe",
+   "debut": 1010,
+   "n": 69,
+   "duree": 2.3,
+   "poids": 1
+  },
+  {
+   "scene": "futur",
+   "debut": 1079,
+   "n": 90,
+   "duree": 3.0,
+   "poids": 1
+  },
+  {
+   "scene": "demain",
+   "debut": 1169,
+   "n": 57,
+   "duree": 1.9,
+   "poids": 1
+  },
+  {
+   "scene": "minute",
+   "debut": 1226,
+   "n": 94,
+   "duree": 3.133,
+   "poids": 1
+  },
+  {
+   "scene": "echappe",
+   "debut": 1320,
+   "n": 80,
+   "duree": 2.667,
+   "poids": 1
+  },
+  {
+   "scene": "dixieme",
+   "debut": 1400,
+   "n": 67,
+   "duree": 2.233,
+   "poids": 1
+  }
+ ]
+}

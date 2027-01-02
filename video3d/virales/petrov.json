@@ -1,0 +1,158 @@
+{
+ "film": "petrov",
+ "images": 1693,
+ "res": 100,
+ "ech": 12,
+ "montage": {
+  "apres": 1618,
+  "n": 75,
+  "scene": "mains",
+  "centre": 126,
+  "amp": 12,
+  "appli": 0.02,
+  "voix": 0.1,
+  "forme": "sin"
+ },
+ "plans": [
+  {
+   "scene": "alarme",
+   "debut": 0,
+   "n": 100,
+   "duree": 3.333,
+   "poids": 1
+  },
+  {
+   "scene": "bunker",
+   "debut": 100,
+   "n": 146,
+   "duree": 4.867,
+   "poids": 1
+  },
+  {
+   "scene": "sirene",
+   "debut": 246,
+   "n": 58,
+   "duree": 1.933,
+   "poids": 1
+  },
+  {
+   "scene": "cinq",
+   "debut": 304,
+   "n": 52,
+   "duree": 1.733,
+   "poids": 1
+  },
+  {
+   "scene": "horloge",
+   "debut": 356,
+   "n": 50,
+   "duree": 1.667,
+   "poids": 1
+  },
+  {
+   "scene": "chefs",
+   "debut": 406,
+   "n": 43,
+   "duree": 1.433,
+   "poids": 1
+  },
+  {
+   "scene": "riposte",
+   "debut": 449,
+   "n": 72,
+   "duree": 2.4,
+   "poids": 1
+  },
+  {
+   "scene": "detail",
+   "debut": 521,
+   "n": 71,
+   "duree": 2.367,
+   "poids": 1
+  },
+  {
+   "scene": "centaines",
+   "debut": 592,
+   "n": 49,
+   "duree": 1.633,
+   "poids": 1
+  },
+  {
+   "scene": "observateurs",
+   "debut": 641,
+   "n": 62,
+   "duree": 2.067,
+   "poids": 1
+  },
+  {
+   "scene": "insiste",
+   "debut": 703,
+   "n": 95,
+   "duree": 3.167,
+   "poids": 1
+  },
+  {
+   "scene": "bascule",
+   "debut": 798,
+   "n": 74,
+   "duree": 2.467,
+   "poids": 1
+  },
+  {
+   "scene": "appel",
+   "debut": 872,
+   "n": 96,
+   "duree": 3.2,
+   "poids": 1
+  },
+  {
+   "scene": "attente",
+   "debut": 968,
+   "n": 48,
+   "duree": 1.6,
+   "poids": 1
+  },
+  {
+   "scene": "calme",
+   "debut": 1016,
+   "n": 62,
+   "duree": 2.067,
+   "poids": 1
+  },
+  {
+   "scene": "quoi",
+   "debut": 1078,
+   "n": 106,
+   "duree": 3.533,
+   "poids": 1
+  },
+  {
+   "scene": "nuages",
+   "debut": 1184,
+   "n": 104,
+   "duree": 3.467,
+   "poids": 1
+  },
+  {
+   "scene": "heros",
+   "debut": 1288,
+   "n": 132,
+   "duree": 4.4,
+   "poids": 1
+  },
+  {
+   "scene": "cahier",
+   "debut": 1420,
+   "n": 59,
+   "duree": 1.967,
+   "poids": 1
+  },
+  {
+   "scene": "mains",
+   "debut": 1479,
+   "n": 139,
+   "duree": 4.633,
+   "poids": 1
+  }
+ ]
+}

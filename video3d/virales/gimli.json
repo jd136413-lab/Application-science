@@ -1,0 +1,151 @@
+{
+ "film": "gimli",
+ "images": 1560,
+ "res": 100,
+ "ech": 12,
+ "montage": {
+  "apres": 1485,
+  "n": 75,
+  "scene": "camion",
+  "centre": 139,
+  "amp": 12,
+  "appli": 0.02,
+  "voix": 0.1,
+  "forme": "sin"
+ },
+ "plans": [
+  {
+   "scene": "fonce",
+   "debut": 0,
+   "n": 91,
+   "duree": 3.033,
+   "poids": 1
+  },
+  {
+   "scene": "canada",
+   "debut": 91,
+   "n": 53,
+   "duree": 1.767,
+   "poids": 1
+  },
+  {
+   "scene": "bord",
+   "debut": 144,
+   "n": 115,
+   "duree": 3.833,
+   "poids": 1
+  },
+  {
+   "scene": "oubli",
+   "debut": 259,
+   "n": 76,
+   "duree": 2.533,
+   "poids": 1
+  },
+  {
+   "scene": "jauge",
+   "debut": 335,
+   "n": 75,
+   "duree": 2.5,
+   "poids": 1
+  },
+  {
+   "scene": "kilos",
+   "debut": 410,
+   "n": 52,
+   "duree": 1.733,
+   "poids": 1
+  },
+  {
+   "scene": "livres",
+   "debut": 462,
+   "n": 80,
+   "duree": 2.667,
+   "poids": 1
+  },
+  {
+   "scene": "livre",
+   "debut": 542,
+   "n": 53,
+   "duree": 1.767,
+   "poids": 1
+  },
+  {
+   "scene": "alarme",
+   "debut": 595,
+   "n": 48,
+   "duree": 1.6,
+   "poids": 1
+  },
+  {
+   "scene": "moteurs",
+   "debut": 643,
+   "n": 69,
+   "duree": 2.3,
+   "poids": 1
+  },
+  {
+   "scene": "noir",
+   "debut": 712,
+   "n": 56,
+   "duree": 1.867,
+   "poids": 1
+  },
+  {
+   "scene": "planeur",
+   "debut": 768,
+   "n": 92,
+   "duree": 3.067,
+   "poids": 1
+  },
+  {
+   "scene": "plane",
+   "debut": 860,
+   "n": 67,
+   "duree": 2.233,
+   "poids": 1
+  },
+  {
+   "scene": "circuit",
+   "debut": 927,
+   "n": 100,
+   "duree": 3.333,
+   "poids": 1
+  },
+  {
+   "scene": "travers",
+   "debut": 1027,
+   "n": 95,
+   "duree": 3.167,
+   "poids": 1
+  },
+  {
+   "scene": "velos",
+   "debut": 1122,
+   "n": 81,
+   "duree": 2.7,
+   "poids": 1
+  },
+  {
+   "scene": "touche",
+   "debut": 1203,
+   "n": 71,
+   "duree": 2.367,
+   "poids": 1
+  },
+  {
+   "scene": "arret",
+   "debut": 1274,
+   "n": 59,
+   "duree": 1.967,
+   "poids": 1
+  },
+  {
+   "scene": "camion",
+   "debut": 1333,
+   "n": 152,
+   "duree": 5.067,
+   "poids": 1
+  }
+ ]
+}

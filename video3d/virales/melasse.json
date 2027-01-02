@@ -1,0 +1,158 @@
+{
+ "film": "melasse",
+ "images": 1520,
+ "res": 100,
+ "ech": 12,
+ "montage": {
+  "apres": 1445,
+  "n": 75,
+  "scene": "marron",
+  "centre": 86,
+  "amp": 12,
+  "appli": 0.02,
+  "voix": 0.1,
+  "forme": "sin"
+ },
+ "plans": [
+  {
+   "scene": "vague",
+   "debut": 0,
+   "n": 75,
+   "duree": 2.5,
+   "poids": 1
+  },
+  {
+   "scene": "sprint",
+   "debut": 75,
+   "n": 62,
+   "duree": 2.067,
+   "poids": 1
+  },
+  {
+   "scene": "boston",
+   "debut": 137,
+   "n": 130,
+   "duree": 4.333,
+   "poids": 1
+  },
+  {
+   "scene": "bascule",
+   "debut": 267,
+   "n": 44,
+   "duree": 1.467,
+   "poids": 1
+  },
+  {
+   "scene": "dechire",
+   "debut": 311,
+   "n": 86,
+   "duree": 2.867,
+   "poids": 1
+  },
+  {
+   "scene": "part",
+   "debut": 397,
+   "n": 63,
+   "duree": 2.1,
+   "poids": 1
+  },
+  {
+   "scene": "attends",
+   "debut": 460,
+   "n": 71,
+   "duree": 2.367,
+   "poids": 1
+  },
+  {
+   "scene": "cuillere",
+   "debut": 531,
+   "n": 91,
+   "duree": 3.033,
+   "poids": 1
+  },
+  {
+   "scene": "montagne",
+   "debut": 622,
+   "n": 47,
+   "duree": 1.567,
+   "poids": 1
+  },
+  {
+   "scene": "dense",
+   "debut": 669,
+   "n": 37,
+   "duree": 1.233,
+   "poids": 1
+  },
+  {
+   "scene": "avalanche",
+   "debut": 706,
+   "n": 77,
+   "duree": 2.567,
+   "poids": 1
+  },
+  {
+   "scene": "arrache",
+   "debut": 783,
+   "n": 35,
+   "duree": 1.167,
+   "poids": 1
+  },
+  {
+   "scene": "metro",
+   "debut": 818,
+   "n": 40,
+   "duree": 1.333,
+   "poids": 1
+  },
+  {
+   "scene": "piege",
+   "debut": 858,
+   "n": 80,
+   "duree": 2.667,
+   "poids": 1
+  },
+  {
+   "scene": "froid",
+   "debut": 938,
+   "n": 82,
+   "duree": 2.733,
+   "poids": 1
+  },
+  {
+   "scene": "secours",
+   "debut": 1020,
+   "n": 56,
+   "duree": 1.867,
+   "poids": 1
+  },
+  {
+   "scene": "lanternes",
+   "debut": 1076,
+   "n": 78,
+   "duree": 2.6,
+   "poids": 1
+  },
+  {
+   "scene": "fuites",
+   "debut": 1154,
+   "n": 140,
+   "duree": 4.667,
+   "poids": 1
+  },
+  {
+   "scene": "repare",
+   "debut": 1294,
+   "n": 52,
+   "duree": 1.733,
+   "poids": 1
+  },
+  {
+   "scene": "marron",
+   "debut": 1346,
+   "n": 99,
+   "duree": 3.3,
+   "poids": 1
+  }
+ ]
+}

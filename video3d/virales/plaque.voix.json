@@ -1,0 +1,116 @@
+{
+ "phrases": [
+  {
+   "de": 0.25,
+   "a": 2.475,
+   "t": 0.0,
+   "vite": 1.0,
+   "texte": "Une bombe atomique a fait décoller ce couvercle."
+  },
+  {
+   "de": 2.435,
+   "a": 6.245,
+   "t": 2.355,
+   "vite": 1.0,
+   "texte": "900 kilos d'acier, et personne ne les a jamais retrouvés."
+  },
+  {
+   "de": 6.17,
+   "a": 10.035,
+   "t": 6.295,
+   "vite": 1.0,
+   "texte": "1957, désert du Nevada. On teste une bombe dans un puits."
+  },
+  {
+   "de": 10.03,
+   "a": 12.125,
+   "t": 10.29,
+   "vite": 1.0,
+   "texte": "Donc on soude un couvercle dessus, pour tout contenir."
+  },
+  {
+   "de": 12.27,
+   "a": 14.63,
+   "t": 12.515,
+   "vite": 1.0,
+   "texte": "Mais un scientifique fait le calcul : ça ne tiendra jamais."
+  },
+  {
+   "de": 14.745,
+   "a": 17.855,
+   "t": 15.005,
+   "vite": 1.0,
+   "texte": "Donc on braque une caméra ultra rapide : 1 000 images par seconde."
+  },
+  {
+   "de": 17.97,
+   "a": 21.165,
+   "t": 18.245,
+   "vite": 1.0,
+   "texte": "Boum. Il apparaît sur une seule image. Ensuite, plus rien."
+  },
+  {
+   "de": 21.32,
+   "a": 26.03,
+   "t": 21.57,
+   "vite": 1.0,
+   "texte": "Vitesse calculée : plus de 200 000 km/h. Marseille-Paris en 12 secondes."
+  },
+  {
+   "de": 26.025,
+   "a": 27.555,
+   "t": 26.41,
+   "vite": 1.0,
+   "texte": "Bien assez pour quitter la Terre."
+  },
+  {
+   "de": 27.81,
+   "a": 29.395,
+   "t": 28.07,
+   "vite": 1.0,
+   "texte": "Attends, donc il est dans l'espace ?"
+  },
+  {
+   "de": 29.63,
+   "a": 32.405,
+   "t": 29.785,
+   "vite": 1.0,
+   "texte": "Pas si vite : le calcul ne comptait pas l'air."
+  },
+  {
+   "de": 32.41,
+   "a": 34.95,
+   "t": 32.69,
+   "vite": 1.0,
+   "texte": "Or l'air au-dessus de toi pèse comme 10 mètres d'eau."
+  },
+  {
+   "de": 35.095,
+   "a": 36.505,
+   "t": 35.36,
+   "vite": 1.0,
+   "texte": "À cette vitesse, c'est un mur."
+  },
+  {
+   "de": 36.655,
+   "a": 40.025,
+   "t": 36.9,
+   "vite": 1.0,
+   "texte": "Donc le couvercle a sans doute brûlé en moins d'une seconde."
+  },
+  {
+   "de": 40.03,
+   "a": 41.725,
+   "t": 40.4,
+   "vite": 1.0,
+   "texte": "Comme une étoile filante, mais à l'envers."
+  },
+  {
+   "de": 42.065,
+   "a": 46.205,
+   "t": 42.225,
+   "vite": 1.0,
+   "texte": "Enfin, sans doute. Si un extraterrestre a reçu un couvercle, qu'il nous appelle."
+  }
+ ]
+}

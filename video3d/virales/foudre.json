@@ -1,0 +1,179 @@
+{
+ "film": "foudre",
+ "images": 1357,
+ "res": 100,
+ "ech": 12,
+ "montage": {
+  "apres": 1282,
+  "n": 75,
+  "scene": "declenche",
+  "centre": 62,
+  "amp": 12,
+  "appli": 0.02,
+  "voix": 0.1,
+  "forme": "sin"
+ },
+ "plans": [
+  {
+   "scene": "frappe",
+   "debut": 0,
+   "n": 52,
+   "duree": 1.733,
+   "poids": 1
+  },
+  {
+   "scene": "dedans",
+   "debut": 52,
+   "n": 36,
+   "duree": 1.2,
+   "poids": 1
+  },
+  {
+   "scene": "depart",
+   "debut": 88,
+   "n": 74,
+   "duree": 2.467,
+   "poids": 1
+  },
+  {
+   "scene": "trente",
+   "debut": 162,
+   "n": 69,
+   "duree": 2.3,
+   "poids": 1
+  },
+  {
+   "scene": "piles",
+   "debut": 231,
+   "n": 35,
+   "duree": 1.167,
+   "poids": 1
+  },
+  {
+   "scene": "alarmes",
+   "debut": 266,
+   "n": 34,
+   "duree": 1.133,
+   "poids": 1
+  },
+  {
+   "scene": "second",
+   "debut": 300,
+   "n": 29,
+   "duree": 0.967,
+   "poids": 1
+  },
+  {
+   "scene": "haut",
+   "debut": 329,
+   "n": 47,
+   "duree": 1.567,
+   "poids": 1
+  },
+  {
+   "scene": "arret",
+   "debut": 376,
+   "n": 35,
+   "duree": 1.167,
+   "poids": 1
+  },
+  {
+   "scene": "houston",
+   "debut": 411,
+   "n": 78,
+   "duree": 2.6,
+   "poids": 1
+  },
+  {
+   "scene": "reconnait",
+   "debut": 489,
+   "n": 52,
+   "duree": 1.733,
+   "poids": 1
+  },
+  {
+   "scene": "essai",
+   "debut": 541,
+   "n": 77,
+   "duree": 2.567,
+   "poids": 1
+  },
+  {
+   "scene": "bouton",
+   "debut": 618,
+   "n": 54,
+   "duree": 1.8,
+   "poids": 1
+  },
+  {
+   "scene": "chef",
+   "debut": 672,
+   "n": 35,
+   "duree": 1.167,
+   "poids": 1
+  },
+  {
+   "scene": "quoi",
+   "debut": 707,
+   "n": 57,
+   "duree": 1.9,
+   "poids": 1
+  },
+  {
+   "scene": "clic",
+   "debut": 764,
+   "n": 58,
+   "duree": 1.933,
+   "poids": 1
+  },
+  {
+   "scene": "sauves",
+   "debut": 822,
+   "n": 57,
+   "duree": 1.9,
+   "poids": 1
+  },
+  {
+   "scene": "toile",
+   "debut": 879,
+   "n": 85,
+   "duree": 2.833,
+   "poids": 1
+  },
+  {
+   "scene": "secret",
+   "debut": 964,
+   "n": 76,
+   "duree": 2.533,
+   "poids": 1
+  },
+  {
+   "scene": "lune",
+   "debut": 1040,
+   "n": 41,
+   "duree": 1.367,
+   "poids": 1
+  },
+  {
+   "scene": "ouvrent",
+   "debut": 1081,
+   "n": 58,
+   "duree": 1.933,
+   "poids": 1
+  },
+  {
+   "scene": "orage",
+   "debut": 1139,
+   "n": 68,
+   "duree": 2.267,
+   "poids": 1
+  },
+  {
+   "scene": "declenche",
+   "debut": 1207,
+   "n": 75,
+   "duree": 2.5,
+   "poids": 1
+  }
+ ]
+}

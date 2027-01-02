@@ -1,0 +1,116 @@
+{
+ "phrases": [
+  {
+   "de": 0.25,
+   "a": 2.705,
+   "t": 0.0,
+   "vite": 1.0,
+   "texte": "Cette vague de 8 mètres, c'est du sirop."
+  },
+  {
+   "de": 2.815,
+   "a": 4.74,
+   "t": 2.585,
+   "vite": 1.0,
+   "texte": "Et elle dépasse le meilleur sprinteur du monde."
+  },
+  {
+   "de": 4.92,
+   "a": 10.58,
+   "t": 4.64,
+   "vite": 1.0,
+   "texte": "Boston, 1919. Dans cette cuve, un sirop noir : la mélasse. Plus lourd que la tour Eiffel."
+  },
+  {
+   "de": 11.055,
+   "a": 13.805,
+   "t": 10.43,
+   "vite": 1.0,
+   "texte": "Mais à l'heure du déjeuner, l'acier se déchire."
+  },
+  {
+   "de": 13.84,
+   "a": 15.8,
+   "t": 13.31,
+   "vite": 1.0,
+   "texte": "Et tout part, à 56 km/h !"
+  },
+  {
+   "de": 16.235,
+   "a": 18.46,
+   "t": 15.4,
+   "vite": 1.0,
+   "texte": "Attends, le sirop, c'est pas super lent ?"
+  },
+  {
+   "de": 18.73,
+   "a": 21.66,
+   "t": 17.755,
+   "vite": 1.0,
+   "texte": "Sur ta cuillère, oui : il colle, donc il se freine."
+  },
+  {
+   "de": 21.84,
+   "a": 24.515,
+   "t": 20.815,
+   "vite": 1.0,
+   "texte": "Mais là, c'est une montagne, plus dense que l'eau."
+  },
+  {
+   "de": 24.475,
+   "a": 26.91,
+   "t": 23.62,
+   "vite": 1.0,
+   "texte": "Donc son poids gagne, et elle part en avalanche."
+  },
+  {
+   "de": 27.06,
+   "a": 29.41,
+   "t": 26.185,
+   "vite": 1.0,
+   "texte": "Elle arrache des maisons et tord un pont de métro."
+  },
+  {
+   "de": 30.005,
+   "a": 32.56,
+   "t": 28.665,
+   "vite": 1.0,
+   "texte": "Puis elle s'arrête. Mais le piège se referme."
+  },
+  {
+   "de": 32.745,
+   "a": 37.05,
+   "t": 31.35,
+   "vite": 1.0,
+   "texte": "Car dans le froid de janvier, le sirop épaissit. Même les secours s'y engluent."
+  },
+  {
+   "de": 37.79,
+   "a": 39.52,
+   "t": 36.065,
+   "vite": 1.0,
+   "texte": "21 personnes sont mortes."
+  },
+  {
+   "de": 39.88,
+   "a": 44.42,
+   "t": 38.525,
+   "vite": 1.0,
+   "texte": "Pourtant, la cuve fuyait depuis le premier jour. Des enfants venaient y remplir leurs seaux."
+  },
+  {
+   "de": 44.87,
+   "a": 46.3,
+   "t": 43.195,
+   "vite": 1.0,
+   "texte": "Et tu sais comment on l'a réparée ?"
+  },
+  {
+   "de": 46.695,
+   "a": 49.46,
+   "t": 44.935,
+   "vite": 1.0,
+   "texte": "On l'a repeinte en marron, pour cacher les fuites."
+  }
+ ]
+}

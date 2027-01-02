@@ -1,0 +1,123 @@
+{
+ "phrases": [
+  {
+   "de": 5.2,
+   "a": 8.12,
+   "t": 0,
+   "vite": 1.0,
+   "texte": "Ce gratte-ciel va peut-être tomber. Et c'est un secret."
+  },
+  {
+   "de": 8.515,
+   "a": 12.305,
+   "t": 3.05,
+   "vite": 1.0,
+   "texte": "New York, 1978 : 59 étages, sur 4 pieds."
+  },
+  {
+   "de": 12.39,
+   "a": 15.14,
+   "t": 6.97,
+   "vite": 1.0,
+   "texte": "Mais pas aux coins : une église occupe la place."
+  },
+  {
+   "de": 15.19,
+   "a": 17.8,
+   "t": 9.85,
+   "vite": 1.0,
+   "texte": "Un étudiant demande : ils sont bien placés, ces pieds ?"
+  },
+  {
+   "de": 18.145,
+   "a": 20.615,
+   "t": 12.59,
+   "vite": 1.0,
+   "texte": "L'ingénieur dit oui. Mais il refait le calcul."
+  },
+  {
+   "de": 20.88,
+   "a": 24.715,
+   "t": 15.19,
+   "vite": 1.0,
+   "texte": "De face, le vent passe. Mais de travers, il pousse deux côtés à la fois."
+  },
+  {
+   "de": 24.75,
+   "a": 26.86,
+   "t": 19.155,
+   "vite": 1.0,
+   "texte": "Et des boulons remplacent les soudures prévues."
+  },
+  {
+   "de": 27.145,
+   "a": 30.795,
+   "t": 21.395,
+   "vite": 1.0,
+   "texte": "Donc une tempête peut le renverser. Au pire, c'est tous les 16 ans environ."
+  },
+  {
+   "de": 30.9,
+   "a": 33.215,
+   "t": 25.175,
+   "vite": 1.0,
+   "texte": "Donc chaque nuit, des soudeurs le renforcent."
+  },
+  {
+   "de": 33.225,
+   "a": 37.13,
+   "t": 27.62,
+   "vite": 1.0,
+   "texte": "Et le matin, les employés reviennent. Version officielle : « aucun danger »."
+  },
+  {
+   "de": 37.535,
+   "a": 39.71,
+   "t": 31.655,
+   "vite": 1.0,
+   "texte": "Mais en plein travaux, un ouragan approche."
+  },
+  {
+   "de": 39.89,
+   "a": 41.64,
+   "t": 33.96,
+   "vite": 1.0,
+   "texte": "La police prépare une évacuation."
+  },
+  {
+   "de": 41.755,
+   "a": 43.595,
+   "t": 35.84,
+   "vite": 1.0,
+   "texte": "Et là... il tourne vers le large."
+  },
+  {
+   "de": 43.78,
+   "a": 48.06,
+   "t": 37.81,
+   "vite": 1.0,
+   "texte": "Les journaux ? En grève. Donc le public n'apprend tout qu'en 1995."
+  },
+  {
+   "de": 48.24,
+   "a": 49.935,
+   "t": 42.22,
+   "vite": 1.0,
+   "texte": "Attends, donc il a failli tomber ?"
+  },
+  {
+   "de": 50.26,
+   "a": 53.83,
+   "t": 44.045,
+   "vite": 1.0,
+   "texte": "Pas sûr. Des chercheurs ont recalculé : il ne risquait peut-être rien."
+  },
+  {
+   "de": 54.16,
+   "a": 56.3,
+   "t": 47.745,
+   "vite": 1.0,
+   "texte": "Mais toi, cet été-là... tu serais monté ?"
+  }
+ ]
+}

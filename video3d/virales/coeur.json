@@ -1,0 +1,165 @@
+{
+ "film": "coeur",
+ "images": 1389,
+ "res": 100,
+ "ech": 12,
+ "montage": {
+  "apres": 1314,
+  "n": 75,
+  "scene": "coeurs",
+  "centre": 54,
+  "amp": 12,
+  "appli": 0.02,
+  "voix": 0.1,
+  "forme": "sin"
+ },
+ "plans": [
+  {
+   "scene": "boule",
+   "debut": 0,
+   "n": 56,
+   "duree": 1.867,
+   "poids": 1
+  },
+  {
+   "scene": "jamais",
+   "debut": 56,
+   "n": 54,
+   "duree": 1.8,
+   "poids": 1
+  },
+  {
+   "scene": "orange",
+   "debut": 110,
+   "n": 58,
+   "duree": 1.933,
+   "poids": 1
+  },
+  {
+   "scene": "bowling",
+   "debut": 168,
+   "n": 41,
+   "duree": 1.367,
+   "poids": 1
+  },
+  {
+   "scene": "hangar",
+   "debut": 209,
+   "n": 97,
+   "duree": 3.233,
+   "poids": 1
+  },
+  {
+   "scene": "paix",
+   "debut": 306,
+   "n": 64,
+   "duree": 2.133,
+   "poids": 1
+  },
+  {
+   "scene": "main",
+   "debut": 370,
+   "n": 76,
+   "duree": 2.533,
+   "poids": 1
+  },
+  {
+   "scene": "brique",
+   "debut": 446,
+   "n": 97,
+   "duree": 3.233,
+   "poids": 1
+  },
+  {
+   "scene": "calendrier",
+   "debut": 543,
+   "n": 70,
+   "duree": 2.333,
+   "poids": 1
+  },
+  {
+   "scene": "rallume",
+   "debut": 613,
+   "n": 55,
+   "duree": 1.833,
+   "poids": 1
+  },
+  {
+   "scene": "annee",
+   "debut": 668,
+   "n": 51,
+   "duree": 1.7,
+   "poids": 1
+  },
+  {
+   "scene": "tournevis",
+   "debut": 719,
+   "n": 83,
+   "duree": 2.767,
+   "poids": 1
+  },
+  {
+   "scene": "eclair",
+   "debut": 802,
+   "n": 37,
+   "duree": 1.233,
+   "poids": 1
+  },
+  {
+   "scene": "air",
+   "debut": 839,
+   "n": 53,
+   "duree": 1.767,
+   "poids": 1
+  },
+  {
+   "scene": "geste",
+   "debut": 892,
+   "n": 54,
+   "duree": 1.8,
+   "poids": 1
+  },
+  {
+   "scene": "sept",
+   "debut": 946,
+   "n": 60,
+   "duree": 2.0,
+   "poids": 1
+  },
+  {
+   "scene": "neuf",
+   "debut": 1006,
+   "n": 53,
+   "duree": 1.767,
+   "poids": 1
+  },
+  {
+   "scene": "machines",
+   "debut": 1059,
+   "n": 72,
+   "duree": 2.4,
+   "poids": 1
+  },
+  {
+   "scene": "lagon",
+   "debut": 1131,
+   "n": 77,
+   "duree": 2.567,
+   "poids": 1
+  },
+  {
+   "scene": "fonte",
+   "debut": 1208,
+   "n": 39,
+   "duree": 1.3,
+   "poids": 1
+  },
+  {
+   "scene": "coeurs",
+   "debut": 1247,
+   "n": 67,
+   "duree": 2.233,
+   "poids": 1
+  }
+ ]
+}

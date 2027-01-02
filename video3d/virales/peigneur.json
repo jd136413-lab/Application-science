@@ -1,0 +1,144 @@
+{
+ "film": "peigneur",
+ "images": 1526,
+ "res": 100,
+ "ech": 12,
+ "montage": {
+  "apres": 1451,
+  "n": 75,
+  "scene": "enquete",
+  "centre": 107,
+  "amp": 12,
+  "appli": 0.02,
+  "voix": 0.1,
+  "forme": "sin"
+ },
+ "plans": [
+  {
+   "scene": "bouchon",
+   "debut": 0,
+   "n": 93,
+   "duree": 3.1,
+   "poids": 1
+  },
+  {
+   "scene": "vide",
+   "debut": 93,
+   "n": 53,
+   "duree": 1.767,
+   "poids": 1
+  },
+  {
+   "scene": "louisiane",
+   "debut": 146,
+   "n": 142,
+   "duree": 4.733,
+   "poids": 1
+  },
+  {
+   "scene": "bloque",
+   "debut": 288,
+   "n": 42,
+   "duree": 1.4,
+   "poids": 1
+  },
+  {
+   "scene": "fuite",
+   "debut": 330,
+   "n": 36,
+   "duree": 1.2,
+   "poids": 1
+  },
+  {
+   "scene": "tour",
+   "debut": 366,
+   "n": 74,
+   "duree": 2.467,
+   "poids": 1
+  },
+  {
+   "scene": "attends",
+   "debut": 440,
+   "n": 48,
+   "duree": 1.6,
+   "poids": 1
+  },
+  {
+   "scene": "mine",
+   "debut": 488,
+   "n": 90,
+   "duree": 3.0,
+   "poids": 1
+  },
+  {
+   "scene": "mineurs",
+   "debut": 578,
+   "n": 51,
+   "duree": 1.7,
+   "poids": 1
+  },
+  {
+   "scene": "electricien",
+   "debut": 629,
+   "n": 96,
+   "duree": 3.2,
+   "poids": 1
+  },
+  {
+   "scene": "monte",
+   "debut": 725,
+   "n": 51,
+   "duree": 1.7,
+   "poids": 1
+  },
+  {
+   "scene": "sel",
+   "debut": 776,
+   "n": 88,
+   "duree": 2.933,
+   "poids": 1
+  },
+  {
+   "scene": "avale",
+   "debut": 864,
+   "n": 48,
+   "duree": 1.6,
+   "poids": 1
+  },
+  {
+   "scene": "canal",
+   "debut": 912,
+   "n": 82,
+   "duree": 2.733,
+   "poids": 1
+  },
+  {
+   "scene": "cascade",
+   "debut": 994,
+   "n": 114,
+   "duree": 3.8,
+   "poids": 1
+  },
+  {
+   "scene": "remonte",
+   "debut": 1108,
+   "n": 128,
+   "duree": 4.267,
+   "poids": 1
+  },
+  {
+   "scene": "pizza",
+   "debut": 1236,
+   "n": 95,
+   "duree": 3.167,
+   "poids": 1
+  },
+  {
+   "scene": "enquete",
+   "debut": 1331,
+   "n": 120,
+   "duree": 4.0,
+   "poids": 1
+  }
+ ]
+}
