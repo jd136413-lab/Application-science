@@ -46,6 +46,8 @@ Ces pages claude.ai ne s'ouvrent que pour Maxime (privées).
 
 ## Dernières nouvelles
 
+- 01/01/2027 (22h59), demande de Maxime : **25 autres vidéos, fabriquées par des sous-agents** (sujets et mode d'emploi : `video3d/virales/GUIDE-FILM.md`, textes dans
+  `video3d/projets/<film>-fr/`). 2 ou 3 musiques par vidéo, variées : 64 titres libres récupérés. État au 02/01 8 h : 25 textes prêts, 7 films fabriqués, images calculées un film après l'autre.
 - 01/01/2027 (17h24), demande de Maxime : **beaucoup de nouvelles vidéos de haute qualité**. Série de 6 en fabrication (larme de verre, ascenseur spatial, trou de Kola,
   SR-71 qui fuit, chute dans Jupiter, pilote aspiré) : tout est prêt sauf le calcul final des images ; accord de Maxime à obtenir sur chacune, sorties après le 11/02.
 - 01/01/2027 (17h21), règle de Maxime : **Claude publie lui-même chaque vidéo validée sur tous les réseaux** : TikTok avec Metricool, Instagram et Facebook
