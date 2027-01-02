@@ -20,7 +20,8 @@ class Canard:
         self.e = lier(bpy.data.objects.new("canard", None))
         co = fuseau([(0, -.62, .40), (0, -.47, .24), (0, -.16, .10), (0, .18, .10), (0, .42, .17)], [.035, .20, .37, .37, .20], [.03, .13, .28, .29, .20], v, cotes=40, n=50)
         cou = fuseau([(0, .20, .20), (0, .24, .44), (0, .25, .58)], [.26, .19, .20], [.26, .19, .20], v, haut=(0, 1, 0), cotes=32)
-        for o in (co, cou):
+        bo = [sphere(p_, q_, v, s=20) for p_, q_ in (((0, .585, .214), .062), ((0, -.625, .405), .034))]      # bouts fermés
+        for o in [co, cou] + bo:
             o.parent = self.e
         self.t = lier(bpy.data.objects.new("tete_c", None))
         self.t.parent = self.e
@@ -383,9 +384,10 @@ class Tourbillon:
         z = self.z(self.Q) + n * (.10 + .9 * min(1, self.H / 5) * k * (1 - k) * 2.2) + agite * np.sin(self.X * 1.9 + t * 3) * np.sin(self.Y * 1.7 - t * 2.6)
         br = np.exp(4.0 * (np.cos(bras * th) - 1)) * 1.0 + .55 * np.exp(6 * (np.cos(bras * th + 2.2) - 1))
         ec = ecume * (br * (.34 * SS(k, .03, .20) + .22 * SS(k, .25, .6)) + .13 * SS(k, .02, .4) + .6 * n * SS(k, .02, .2)) - .03
-        cl = np.clip(.80 - .75 * SS(k, .12, .62), 0, 1)
+        vif = min(1, self.H / 2.5)                                                 # eau calme : plus de gorge sombre
+        cl = np.clip(.80 - .75 * vif * SS(k, .12, .62), 0, 1)
         F = np.stack([9.5 * np.cos(th), 9.5 * np.sin(th), 2.2 * s], -1)
-        bouge(self.o, np.stack([self.X, self.Y, z], -1).reshape(-1, 3), ecume=ec.ravel(), clair=cl.ravel(), fond=SS(k, .48, .90).ravel(), file=F.reshape(-1, 3))
+        bouge(self.o, np.stack([self.X, self.Y, z], -1).reshape(-1, 3), ecume=ec.ravel(), clair=cl.ravel(), fond=vif * SS(k, .48, .90).ravel(), file=F.reshape(-1, 3))
 
     def M(self, r, a, k=1.0, dz=0.0, cap=90.0, tangue=(0, 0)):
         """Matrice d'un objet posé sur l'eau au rayon r, angle a ; cap : 90 = le long du courant (axe x de l'objet vers l'aval)."""
@@ -422,14 +424,20 @@ class Embruns:
         self.p.pose(np.stack([rr * np.cos(a), rr * np.sin(a), z], 1), (self.r[0] + (self.r[1] - self.r[0]) * k[:, 4] ** 3) * (1 - .6 * age) * op)
 
 
+def leger():
+    c = bpy.context.scene.cycles
+    c.max_bounces, c.glossy_bounces, c.adaptive_threshold = 2, 1, .05
+
+
 def jour(expo=.42, soir=False, matin=False, nuages=.38):
     rendu(expo, diffus=1)
+    leger()
     if soir:
         ciel(sol=(.5, .8, .16), zenith=(.10, .12, .46), horizon=(1.0, .46, .22), bas=(.40, .24, .20), nuages=nuages, ech=.8, force=1.05, teinte_nuage=(1, .72, .56))
         soleil((-.50, .45, -.42), 4.4, (1, .72, .45), .03)
         soleil((.6, -.1, -.5), 1.3, (.50, .58, 1.0), .5)
     elif matin:
-        ciel(sol=(-.6, .8, .22), zenith=(.05, .30, .62), horizon=(1.0, .72, .50), bas=(.40, .38, .34), nuages=nuages, ech=.8, force=1.1, teinte_nuage=(1, .90, .80))
+        ciel(sol=(-.6, .8, .22), zenith=(.03, .36, .72), horizon=(1.0, .78, .52), bas=(.40, .38, .34), nuages=nuages, ech=.8, force=1.1, teinte_nuage=(1, .90, .80))
         soleil((.60, -.10, -.52), 4.0, (1, .84, .62), .03)
         soleil((-.4, .6, -.4), 1.5, (.60, .76, 1.0), .5)
     else:
@@ -482,7 +490,7 @@ def bouchon(d):
         ag = (gk[:, 0] + t * 1.3) % 1
         an = gk[:, 1] * 6.283
         Go.pose(np.stack([p0[0] - 2.2 * ba + 1.05 * np.cos(an), p0[1] + 1.05 * np.sin(an), zb + .1 - 5.0 * ag ** 2], 1), (.02 + .05 * gk[:, 2] ** 2) * (1 - .5 * ag))
-        pose_cam(c, t, (0, (.6, -12.4, 13.4), (.15, .2, -.2), 29), (d, (-.9, -11.2, 12.6), (.1, .2, -.1), 29.5), tremble=.35)
+        pose_cam(c, t, (0, (.6, -12.4, 13.4), (.15, -.5, -.2), 29), (d, (-.9, -11.2, 12.6), (.1, -.5, -.1), 29.5), tremble=.35)
         return dict(bouchon=(.3, .3, zb + .4), canard=tuple(ca.e.matrix_world.translation), trou=(0, 0, -3))
     return image
 
@@ -550,6 +558,7 @@ def equipe(n=4):
 def vide(d):
     """Trois heures en accéléré : l'eau file dans le trou, tout le monde reste planté dans la vase."""
     rendu(.42, diffus=1)
+    leger()
     ciel(sol=(-.5, .6, .55), zenith=(.05, .20, .60), horizon=(.95, .74, .55), bas=(.38, .34, .30), nuages=.4, ech=.8, force=1.1, teinte_nuage=(1, .92, .84))
     so = soleil((.5, -.2, -.66), 4.2, (1, .88, .70), .02)
     soleil((-.55, .62, -.45), 1.6, (.80, .88, 1.0), .2)
@@ -566,7 +575,7 @@ def vide(d):
     c = Camera(28)
 
     def image(t):
-        u = SS(t, -.25, d - .45)
+        u = SS(t, -.12, d - .45)
         niv = -.05 - 2.6 * u
         R.cratere(4.4 + .5 * u, 8.5, sec=SS(u, .55, 1))
         W.pose(t * 1.7, H=MIX(7.5, 6.0, u), a=MIX(3.0, 1.9, u), niv=niv, ecume=1.1)
@@ -612,7 +621,7 @@ def mat_coupe(nom="coupe_p", ech=1.0):
     r = m.melange(m.math("MULTIPLY", m.plage(v, .20, .10), .35), r, (.86, .68, .44))
     # le sel : veines plissées
     pl = m.bruit(m.n("CombineXYZ", m.math("MULTIPLY", x[0], 1.0), m.math("MULTIPLY", x[1], .6), m.math("MULTIPLY", x[2], .30)), .9, 5, .55, 2.2)
-    se = m.rampe(m.math("FRACT", m.math("MULTIPLY", pl, 5.0)), (0, (.93, .83, .84)), (.55, (.97, .93, .93)), (.78, (.80, .52, .56)), (1, (.93, .83, .84)))
+    se = m.rampe(m.math("FRACT", m.math("MULTIPLY", pl, 5.0)), (0, (.92, .66, .70)), (.55, (.97, .84, .84)), (.78, (.72, .30, .40)), (1, (.92, .66, .70)))
     s = m.plage(m.math("ADD", m.attr("sel"), m.math("MULTIPLY", m.math("SUBTRACT", f, .5), .25)), .42, .58)
     c = m.melange(s, r, se)
     c = m.melange(m.attr("creux"), c, m.melange(.60, c, (.10, .035, .07)))
@@ -637,14 +646,14 @@ class Coupe:
         bouge(self.o, np.stack([self.X, y, self.Z], -1).reshape(-1, 3), sel=(0 * self.X if sel is None else np.clip(sel(self.X, self.Z), 0, 1)).ravel(), creux=np.clip(y / ombre, 0, 1).ravel())
 
 
-def mat_face_eau(op=.52):
+def mat_face_eau(op=.24):
     """Tranche d'eau : on voit à travers."""
     m = Mat("face_eau")
     z = m.n("SeparateXYZ", pos(m), sortie=2)
-    c = m.melange(m.plage(z, -2.0, .0), (.005, .24, .36), (.03, .62, .66))
+    c = m.melange(m.plage(z, -2.0, .0), (.01, .42, .56), (.06, .80, .82))
     b = m.bruit(pos(m), 1.6, 3, .6, .6)
-    e = m.n("Emission", m.melange(m.plage(b, .45, .7), c, (.25, .85, .85)), .62)
-    return m.fin(m.n("MixShader", op, m.n("BsdfTransparent", (.62, .95, .98)), e))
+    e = m.n("Emission", m.melange(m.plage(b, .45, .7), c, (.08, .68, .72)), .75)
+    return m.fin(m.n("MixShader", op, m.n("BsdfTransparent", (.72, .98, 1.0)), e))
 
 
 class Bassin:
@@ -734,9 +743,6 @@ def louisiane(d):
     ca = Canard()
     bu = bouee()
     na = Bonhomme("nag", (.95, .10, .22), "aventurier", cheveux=(.45, .18, .04))
-    ec = echelle_piscine()
-    zc = -4.1
-    ec.matrix_world = mat4((-4.55, .12, .12), rot(0, 0, 90), 1.25)
     F = fusion([sphere((0, 0, 0), .11, uni(f"fl{i}", c_, .35), s=16) for i, c_ in enumerate(((.96, .10, .10),))], "flotteur")
     F2 = fusion([sphere((0, 0, 0), .11, uni("fl2", (.96, .96, .93), .35), s=16)], "flotteur2")
     fa, fb = Copies(F, 14, "fa", lisse=True), Copies(F2, 14, "fb", lisse=True)
@@ -753,9 +759,9 @@ def louisiane(d):
         tr.tourne(t * 620)
         ca.pose(mat4((-.85, .55, .04 + .05 * math.sin(t * 2.9)), rot(4 * math.sin(t * 2.3), 0, 165 + 10 * math.sin(t * 1.3)), 1.25), tete=(4 * math.sin(t * 2), 0, 14 * math.sin(t * 1.9)), yeux=.95, regard=(.5 * math.sin(t * 1.7), 0), bec=.15, sourcil=-.1, ailes=.1 + .1 * math.sin(t * 7))
         x, zn = -2.75, .02 + .05 * math.sin(t * 2.5 + 1)
-        bu.matrix_world = mat4((x, .50, zn + .08), rot(6 * math.sin(t * 2.5), 5 * math.sin(t * 2), t * 12), 1.25)
+        bu.matrix_world = mat4((x, .32, zn + .08), rot(6 * math.sin(t * 2.5), 5 * math.sin(t * 2), t * 12), 1.25)
         q = 6.283 * t * 1.1
-        na.pose((x, .50, zn + .10), rot(0, 0, 176), 1.5, ((-.34, .10, .24 + .04 * math.sin(q)), (.34, .10, .24 - .04 * math.sin(q)), (-.10, .10 * math.sin(q), -.31), (.10, -.10 * math.sin(q), -.31)), bouche=.45, yeux=.9, regard=(.3, 0), sourcil=-.2, tete=(0, 6 * math.sin(t * 2), -14))
+        na.pose((x, .32, zn + .10), rot(0, 0, 176), 1.5, ((-.34, .10, .24 + .04 * math.sin(q)), (.34, .10, .24 - .04 * math.sin(q)), (-.10, .10 * math.sin(q), -.31), (.10, -.10 * math.sin(q), -.31)), bouche=.45, yeux=.9, regard=(.3, 0), sourcil=-.2, tete=(0, 6 * math.sin(t * 2), -14))
         k = np.arange(14)
         xs = -4.4 + .25 * np.arange(28)
         zz = .03 + .05 * np.sin(xs * 2.1 + t * 2.6)
@@ -764,8 +770,8 @@ def louisiane(d):
         for i, (o, (px, py)) in enumerate(zip(O, ((.55, .55), (2.45, .6)))):
             o.pose((px, py, 1.27 + b + .36), rot(0, 0, 180 + (20, -25)[i]), .88, mele("debout", "victoire", (0, .5 + .5 * math.sin(t * 8))[i] * SS(t, 1.4, 1.7)), bouche=.4, yeux=.95, sourcil=-.2, tete=(4, 0, 12 * math.sin(t * 2 + i)))
         Fu.jet((.35, 2.2, 3.1), (-.25, .2, 1.0), t + 3, 2.0, .10, .45, .35, .2)
-        pose_cam(c, t, (0, (4.4, -10.5, 4.4), (1.2, 1.6, 2.9), 27), (1.7, (1.6, -10.6, 1.0), (1.35, .6, 1.0), 27), (2.75, (.4, -10.6, -1.1), (1.0, .3, -2.2), 27), (4.0, (-2.3, -7.0, .4), (-2.0, .5, -.30), 27), (d, (-2.4, -6.6, .35), (-2.05, .5, -.25), 27))
-        xf = -3.95
+        pose_cam(c, t, (0, (4.2, -8.0, 3.4), (1.0, 1.6, 2.2), 27), (1.7, (1.5, -8.6, 1.3), (1.2, .6, 1.2), 27), (2.75, (.4, -9.4, -1.4), (.9, .3, -2.6), 27), (4.0, (-2.0, -5.4, .75), (-1.85, .5, -.45), 27), (d, (-2.1, -5.0, .7), (-1.85, .5, -.40), 27))
+        xf = -1.72
         return dict(haut=(xf, -.1, .02), bas=(xf, -.1, float(h0(np.array(xf)))), tour=(1.5, 1.4, 5.5), trepan=(1.5, 0, -7.7))
     return image
 
@@ -777,7 +783,7 @@ def bloque(d, clac_=.92):
     E = Eau(14, 3.0, 60, 140)
     rive_fond(24, n=60)
     ja, ro, gr = peinture("bl_j", (1.0, .52, .02), .35, .1), peinture("bl_r", (.84, .05, .02), .35, .15), metal("bl_g", (.42, .45, .50), .42, .3, .4, axe=0)
-    L = [boite((0, .4, -.10), (7, 5.2, .2), gr, biseau=.02), boite((0, 2.96, .05), (7, .12, .22), ja, biseau=.02)]
+    L = [boite((0, -2.0, -.10), (9, 10, .2), gr, biseau=.02), boite((0, 2.96, .05), (7, .12, .22), ja, biseau=.02)]
     for x in np.linspace(-3.4, 3.4, 9):
         L.append(tube([(x, 2.95, 0), (x, 2.95, 1.0)], .035, ja, cotes=8))
     for z in (.55, 1.0):
@@ -809,7 +815,7 @@ def bloque(d, clac_=.92):
     Et = Points("etincelles", 300, uni("etin", (1, .55, .12), .4, emission=9))
     r = np.random.default_rng(4)
     ek, ev = r.random((300, 3)), r.normal(0, 1, (300, 3))
-    Fu = Fumee(70, (.85, .86, .88), .5, .3, g=7)
+    Fu = Fumee(28, (.85, .86, .88), .5, .3, g=7)
     ca = Canard()
     c = Camera(27)
 
@@ -867,24 +873,24 @@ def fuite(d):
 
     def image(t):
         u = t / d
-        yb = 1.2 - 4.4 * u
-        yd = .6 - 4.9 * u
-        xd = 1.75
+        yb = 1.0 - 3.6 * u
+        yd = .2 - 3.5 * u
+        xd = 1.55
         X, Y = E.X, E.Y
         si = lambda x0, y0, l: np.exp(-((np.abs(X - x0) - .32 * (Y - y0)) / (.16 + .05 * np.maximum(Y - y0, 0))) ** 2) * SS(Y - y0, -.7, .3) * np.exp(-np.maximum(Y - y0, 0) / l)
         w = si(-.35, yb - .6, 7) + .8 * si(xd, yd - .3, 4) * (np.abs(X - xd) < 2)
         E.pose(t, dz=.26 * np.minimum(w, 1.2), ecume=.55 * np.minimum(w, 1) + .30 * np.exp(-((X + .35) / .35) ** 2) * SS(Y, yb, yb + 1) * np.exp(-np.maximum(Y - yb, 0) / 9), courant=(0, 5), clair=.5)
         M = mat4((-.35 + .06 * math.sin(t * 9), yb, .16 + .10 * abs(math.sin(t * 10))), rot(0, 0, 180) @ rot(9 + 4 * math.sin(t * 10), 4 * math.sin(t * 7), 0), 1.30)
         cn.matrix_world = M
-        place_equipage(O, M, t, tete=(-4, 0, 0))
+        place_equipage(O, M, t, tete=(-16, 0, 0))
         ca.pose(mat4((xd, yd, .22 + .14 * abs(math.sin(t * 12))), rot(0, 0, 183) @ rot(14, 7 * math.sin(t * 12), 0), 1.35), tete=(-10, 0, 8 * math.sin(t * 12)), yeux=1.35, bec=.8 + .2 * math.sin(t * 20), sourcil=1, ailes=.5 + .5 * math.sin(t * 24))
-        pf.matrix_world = mat4((.55, 12.5, .1 - .7 * u), rot(-3 - 4 * u, 12 + 13 * u, 14), 1.55)
+        pf.matrix_world = mat4((.55, 12.5, .1 - .7 * u), rot(-3 - 4 * u, 12 + 13 * u, 14), 1.75)
         ag = (k[:, 0] + t * 2.2) % 1
         s = np.where(k[:, 1] < .5, -1, 1)
         du = k[:, 2] < .30
         x0, y0 = np.where(du, xd, -.35), np.where(du, yd - .35, yb - .6)
         G.pose(np.stack([x0 + s * (.35 + (1.5 + .5 * v[:, 0]) * ag), y0 + .9 * k[:, 3] + 1.6 * ag, .1 + (1.9 + .6 * v[:, 2]) * ag - 2.6 * ag ** 2], 1), (.018 + .05 * k[:, 3] ** 3) * (1 - .6 * ag))
-        pose_cam(c, t, (0, (.55, -8.6, 2.3), (.25, 3, 1.75), 26), (d, (.35, -9.0, 1.9), (.25, 3, 1.75), 26), tremble=.9)
+        pose_cam(c, t, (0, (.60, -6.9, 2.5), (.45, 3, 1.55), 26), (d, (.45, -7.3, 2.2), (.45, 3, 1.55), 26), tremble=.9)
         return dict(equipe=(-.35, yb, 1.6))
     return image
 
@@ -958,9 +964,9 @@ def attends(d, plop=1.02):
     b = he.bruit(p, 1.2, 5)
     he.fin(he.principe(he.melange(he.plage(b, .35, .65), (.10, .36, .03), (.26, .55, .05)), .9, normale=relief_(he, he.bruit(p, 30, 3, .7), .7, .05)))
     LX, LY, PR_ = 1.75, 2.6, 1.35
-    a = 60
+    a = 220
     bp = lambda c_, d_, m: boite(c_, d_, m)
-    for c_, d_ in (((-a / 2 - LX - .45, 0, -.1), (a, 2 * a, .2)), ((a / 2 + LX + .45, 0, -.1), (a, 2 * a, .2)), ((0, -a / 2 - LY - .45, -.1), (2 * LX + 1, a, .2)), ((0, a / 2 + LY + .45, -.1), (2 * LX + 1, a, .2))):
+    for c_, d_ in (((-a / 2 - LX - .45, 0, -.1), (a, 2 * a, .2)), ((a / 2 + LX + .45, 0, -.1), (a, 2 * a, .2)), ((0, -a / 2 - LY - .45, -.1), (2 * LX + .9, a, .2)), ((0, a / 2 + LY + .45, -.1), (2 * LX + .9, a, .2))):
         bp(c_, d_, he.m)
     mg = beton("margelle", (.86, .74, .60), 1.5)
     for c_, d_ in (((-LX - .25, 0, -.02), (.5, 2 * LY + 1, .2)), ((LX + .25, 0, -.02), (.5, 2 * LY + 1, .2)), ((0, -LY - .25, -.02), (2 * LX, .5, .2)), ((0, LY + .25, -.02), (2 * LX, .5, .2))):
@@ -1017,15 +1023,898 @@ def attends(d, plop=1.02):
         for o in CA:
             bouge(o, t_=np.full(4, t * .35))
         dk.matrix_world = mat4((px, py, z), rot(0, 7 - 7 * u, 25 + 60 * u), 1.15)
-        dk.hide_render = z < -5.3
+        dk.hide_render = bool(z < -5.3)
         qq = SS(t, .25, .5)
         ch.pose((-1.95, -1.05 + .1, .07 + .36 * 1.55), rot(0, 0, -40 - 95 * SS(t, plop + .10, plop + .32)) @ rot(-14 * (1 - SS(t, plop + .1, plop + .3)), 0, 0), 1.55, mele(((-.21, .10, .02), (.12, .33, .30), (-.09, .02, -.33), (.09, .02, -.33)), ((-.34, .10, .20), (.34, .10, .20), (-.09, 0, -.33), (.09, 0, -.33)), SS(t, plop + .15, plop + .35)), bouche=.35 + .4 * SS(t, plop, plop + .1), yeux=1.15 + .2 * SS(t, plop, plop + .1), sourcil=.7, regard=(.2, -.5 + .5 * SS(t, plop + .1, plop + .3)), tete=(12 - 14 * SS(t, plop + .1, plop + .3), 10 * SS(t, plop + .3, plop + .5), 0))
         ca.pose(mat4((.85, -1.65, -.10 + .05 * math.sin(t * 6)), rot(0, 0, 12 + 120 * SS(t, plop + .12, plop + .38)) @ rot(3 * math.sin(t * 6), 0, 0), .95), tete=(-14 + 20 * SS(t, .2, plop), 0, 0), yeux=1.2, bec=.25 + .5 * SS(f, 0, .1), sourcil=.8, ailes=.6 * max(0, math.sin(min(1, f / .25) * math.pi)) if f else 0)
         bu.matrix_world = mat4((-.9, 1.55, -.02 + .03 * math.sin(t * 5)), rot(4 * math.sin(t * 5), 0, 20 * t), 1.0)
         ag = np.clip(f / .55, 0, 1)
         G.pose(np.stack([px + v[:, 0] * .55 * ag, py + v[:, 1] * .55 * ag, -.1 + (.8 + 2.2 * k[:, 0]) * ag * .9 - 2.7 * ag ** 2], 1), (.012 + .035 * k[:, 1] ** 2) * (f > 0) * (ag < 1))
-        pose_cam(c, t, (0, (.55, -6.9, 4.1), (-.1, .2, .45), 27), (d, (.25, -6.2, 3.5), (-.15, .1, .42), 27), tremble=.1)
+        pose_cam(c, t, (0, (.15, -6.3, 3.9), (-.35, .2, .30), 27), (d, (-.25, -5.7, 3.4), (-.45, .1, .32), 27), tremble=.1)
         return dict(eau=(px, py, .2), chef=(-1.95, -1, 1.6))
+    return image
+
+
+# ------------------------------------------------------------------ la mine de sel
+def mat_sel(nom="sel", ech=1.0, chaud=0.0):
+    """Sel gemme : blanc rosé, veines grises plissées, grains brillants."""
+    m = Mat(nom)
+    p = pos(m, ech)
+    x = m.n("SeparateXYZ", p, sortie=None).outputs
+    pl = m.bruit(m.n("CombineXYZ", m.math("MULTIPLY", x[0], .6), m.math("MULTIPLY", x[1], .6), m.math("MULTIPLY", x[2], .35)), .9, 4, .55, 2.0)
+    c = m.rampe(m.math("FRACT", m.math("MULTIPLY", pl, 5.0)), (0, (.88, .66, .70)), (.55, (.96, .84, .84)), (.80, (.62, .30, .38)), (1, (.88, .66, .70)))
+    f = m.bruit(p, 5, 6, .7)
+    v = m.n("TexVoronoi", Vector=p, Scale=5.0, sortie=None)
+    c = m.melange(m.math("MULTIPLY", m.plage(f, .5, .75), .35), c, (.45, .30, .36))
+    h = m.math("ADD", m.math("MULTIPLY", f, .7), m.math("MULTIPLY", v.outputs[0], .5))
+    return m.fin(m.principe(c, m.plage(m.n("SeparateColor", v.outputs[1], sortie=0), .2, .9, .25, .6), normale=relief_(m, h, .6, .10)))
+
+
+def sombre_(expo=.45, amb=(.42, .34, .62), force=.38):
+    """Ambiance sous terre : ombre violette, lampes chaudes."""
+    rendu(expo, diffus=1)
+    leger()
+    m = Mat("sous_terre", monde=True)
+    m.t.links.new(m.n("Background", amb, force), m.sortie.inputs[0])
+
+
+def mineur(nom, i=0):
+    C = [((.96, .36, .02), (.95, .78, .05)), ((.02, .30, .66), (.95, .95, .95)), ((.10, .46, .22), (.95, .30, .04)), ((.55, .10, .50), (.95, .78, .05))]
+    P = [(.80, .47, .30), (.36, .18, .10), (.86, .60, .44), (.60, .34, .20), (.48, .26, .15)]
+    b = ouvrier(nom, *C[i % 4], P[i % 5])
+    l = sphere((0, 0, 0), .036, brille(nom + "_lampe", (1, .88, .55), 7), s=14)
+    l.parent, l.location, l.scale = b.tete, (0, .165, .262), (1, .5, 1)
+    return b
+
+
+def fige(b, nom="fige"):
+    """Un seul maillage à partir d'un bonhomme posé (pour les foules)."""
+    bpy.context.view_layer.update()
+    L = []
+    for o in list(bpy.data.objects):
+        q = o
+        while q.parent:
+            q = q.parent
+        if q is b.racine and o.type == "MESH" and not o.hide_render:
+            n = lier(bpy.data.objects.new("f", o.data.copy()))
+            n.matrix_basis = o.matrix_world.copy()
+            L.append(n)
+    o = fusion(L, nom)
+    for q in list(b.L.values()):
+        q.hide_render = True
+    for q in list(bpy.data.objects):
+        r_ = q
+        while r_.parent:
+            r_ = r_.parent
+        if r_ is b.racine:
+            q.hide_render = True
+    return couche(o)
+
+
+def benne():
+    """Camion-benne de mine, long de 1,6 (avant vers +x), chargé de sel."""
+    ja, no, gr = peinture("be_j", (1.0, .52, .01), .35, .1), uni("be_n", (.03, .032, .04), .6), metal("be_g", (.5, .52, .55), .4)
+    L = [boite((0, 0, .36), (1.5, .44, .14), no, biseau=.02), boite((.56, 0, .66), (.42, .62, .46), ja, biseau=.05), boite((.60, 0, .76), (.40, .54, .20), uni("be_v", (.02, .08, .13), .1), biseau=.01)]
+    L.append(maillage("cuve", [(-.85, -.42, 1.02), (.30, -.42, 1.02), (.30, .42, 1.02), (-.85, .42, 1.02), (-.70, -.32, .48), (.24, -.32, .48), (.24, .32, .48), (-.70, .32, .48)], [(0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7), (4, 5, 6, 7)], ja, lisse=False))
+    r = np.random.default_rng(2)
+    se = uni("sel_b", (.95, .88, .89), .5)
+    for i in range(22):
+        L.append(sphere((r.uniform(-.68, .14), r.uniform(-.28, .28), 1.0 + r.uniform(0, .14)), r.uniform(.08, .15), se, s=10))
+    for x in (-.48, .52):
+        for y in (-.34, .34):
+            a = revolution([(0, -.10), (.20, -.10), (.25, -.06), (.25, .06), (.20, .10), (0, .10)], no, cotes=28)
+            a.location, a.rotation_euler = (x, y, .25), (DEG(90), 0, 0)
+            b = revolution([(0, -.11), (.11, -.11), (.11, .11), (0, .11)], ja, cotes=18)
+            b.location, b.rotation_euler = (x, y, .25), (DEG(90), 0, 0)
+            L += [a, b]
+    for y in (-.2, .2):
+        L.append(sphere((.78, y, .56), .06, brille("phare_b", (1, .90, .6), 8), s=14))
+    return fusion(L, "benne", lisse=False)
+
+
+def immeuble(etages=7):
+    """Petit immeuble à étages, haut de 1, qui donne l'échelle."""
+    mu, bl, vi, to = uni("im_m", (.98, .42, .12), .6), uni("im_b", (.96, .93, .88), .5), uni("im_v", (1, .84, .45), .25, emission=1.3), uni("im_t", (.10, .30, .42), .5)
+    h = .94 / etages
+    L = [boite((0, 0, .47), (.50, .40, .94), mu, biseau=.012), boite((0, 0, .965), (.56, .46, .05), to, biseau=.01), boite((.1, .05, 1.02), (.12, .12, .08), bl)]
+    for e in range(etages):
+        z = h * (e + .5)
+        L.append(boite((0, 0, h * (e + 1)), (.53, .43, .012), bl))
+        for x in (-.15, 0, .15):
+            if e or x:
+                L.append(boite((x, -.201, z), (.085, .012, h * .58), vi))
+            if e:
+                L.append(boite((x, -.215, z - h * .33), (.11, .04, h * .10), bl))
+    L.append(boite((0, -.205, h * .40), (.09, .015, h * .8), to))
+    return fusion(L, "immeuble", lisse=False)
+
+
+def guirlande(P, pend=.18, nom="guirlande"):
+    """Fil et ampoules entre les points P."""
+    no, am = uni("fil", (.02, .02, .03), .6), brille("ampoule", (1, .70, .30), 11)
+    L, B = [], []
+    for a, b in zip(P[:-1], P[1:]):
+        q = np.linspace(0, 1, 14)[:, None]
+        c = V(*a) + (V(*b) - V(*a)) * q
+        c[:, 2] -= pend * 4 * (q * (1 - q))[:, 0]
+        L.append(tube(c, .012, no, cotes=5))
+        for k in (3, 7, 10):
+            B.append(c[k] - V(0, 0, .07))
+            L.append(sphere(tuple(B[-1]), .055, am, s=12))
+    return fusion(L, nom), B
+
+
+def salle(x, z, cx, cz, lx, hz, r=.25):
+    """1 dans un rectangle arrondi (bords un peu rongés)."""
+    b = .10 * (fbm(x * 1.3 + 7, z * 1.3, 3, 21) - .5)
+    q = np.maximum(np.abs(x - cx) - lx + r, 0) ** 2 + np.maximum(np.abs(z - cz) - hz + r, 0) ** 2
+    return (np.sqrt(q) < r + b) * 1.0
+
+
+# ------------------------------------------------------------------ 7 : dessous, une mine de sel
+def mine(d, pousse=1.95):
+    """On plonge sous le lac, le long du trou : un palais de sel, assez haut pour un immeuble."""
+    jour(.45)
+    R = DemiRives(10.0)
+    R.foret(90, dmax=14)
+    h0 = lambda x: R.h(x, 0 * x)
+    C = Coupe(8.0, -27.0, h0, 420, 900)
+    ZB, HZ = -18.2, 2.25
+    def creux(x, z):
+        a = 4.6 * salle(x, z, 0, ZB + HZ, 4.3, HZ) * (1 - salle(x, z, -2.75, ZB + HZ, .55, 5, .05) * .0)
+        b = 3.0 * sum(salle(x, z, c_, -11.0, 1.35, .95) for c_ in (-4.6, -1.3, 2.3, 5.6))
+        t_ = np.clip(.16 - np.abs(x - .55), 0, .1) * 2.2 * ((z < h0(x)) & (z > -10.5))
+        return np.maximum(np.maximum(a, b), t_)
+    C.pose(creux, lambda x, z: SS(-z, 7.4 + .06 * x ** 2 + .5 * np.sin(x), 7.9 + .06 * x ** 2 + .5 * np.sin(x)), 9)
+    E = Bassin(11, 9, h0, 120)
+    ca = Canard()
+    ti = tube([(.55, .12, -10.9), (.55, .12, 1.5)], .07, metal("tige_p", (.72, .74, .78), .25, .2, .2))
+    G, _ = guirlande([(-4.2, .7, ZB + 4.3), (-1.4, .7, ZB + 4.35), (1.4, .7, ZB + 4.35), (4.2, .7, ZB + 4.3)], .30)
+    for c_ in (-4.6, -1.3, 2.3, 5.6):
+        sphere((c_, 1.0, -10.35), .09, brille("amp2", (1, .70, .30), 11), s=12)
+        lampe((c_, .6, -10.6), 26, (1, .66, .34), .2)
+    for x in (-2.8, .2, 3.0):
+        lampe((x, 1.0, ZB + 3.6), 210, (1, .70, .40), .35)
+    lampe((0, -4.5, ZB + 2.5), 110, (.60, .62, 1.0), 1.2)
+    be = benne()
+    b2 = lier(bpy.data.objects.new("benne", be.data))
+    b2.matrix_world = mat4((3.2, 2.9, ZB + .02), rot(0, 0, 160), .85)
+    pi = [boite((x, 3.2, ZB + HZ), (1.1, 1.1, 2 * HZ), mat_sel("sel_p"), biseau=.12) for x in (-2.9, 1.9)]
+    ge = mineur("g0", 0)
+    F = []
+    for i in range(2):
+        b = mineur(f"f{i}", i + 1)
+        b.pose((0, 0, .36), rot(), 1.0, ("debout", "pousse")[i])
+        F.append(fige(b))
+    for i, (x, y, k) in enumerate(((-3.5, .9, 0), (-3.0, 1.2, 1), (2.6, .8, 1), (3.3, 1.1, 0), (-.9, 2.5, 0), (1.0, 2.2, 1), (3.7, .6, 0))):
+        o = lier(bpy.data.objects.new("m", F[k].data))
+        o.matrix_world = mat4((x, y, ZB + .02), rot(0, 0, 40 * i + 120), .52)
+    im = immeuble()
+    Fu = Fumee(40, (.95, .88, .90), .4, .3, g=5)
+    c = Camera(27)
+
+    def image(t):
+        E.pose(t)
+        ca.pose(mat4((-1.3, .5, .02), rot(0, 0, 170), 1.3), tete=(18, 0, 0), yeux=1.2, regard=(0, -.8), bec=.3, sourcil=.6)
+        be.matrix_world = mat4((-3.9 + .75 * t, 1.5, ZB + .02 + .01 * math.sin(t * 30)), rot(), .95)
+        g = BACK(LI(t, pousse, pousse + .38))
+        im.matrix_world = mat4((.55, 1.7, ZB - 4.3 * (1 - g)), rot(0, 0, -16), 4.15)
+        im.hide_render = bool(t < pousse)
+        Fu.eclate((.55, 1.2, ZB + .1), t - pousse - .05, 1.5, .1, .5, .7, .9, .3, .3)
+        ge.pose((-1.25, .55, ZB + .36 * .6), rot(0, 0, 180 - 130 * SS(t, pousse, pousse + .25)), .6, mele("debout", "victoire", SS(t, pousse + .15, pousse + .4)), yeux=1.2, bouche=.6 * SS(t, pousse, pousse + .2), tete=(-25 * SS(t, pousse, pousse + .3), 0, 0))
+        pose_cam(c, t, (0, (.6, -7.6, .7), (.2, .5, .1), 27), (.55, (.6, -7.6, -2.0), (.3, .5, -2.9), 27), (1.55, (.3, -8.2, ZB + 2.9), (.1, .8, ZB + 1.7), 27), (d, (-.3, -7.2, ZB + 2.2), (.1, .8, ZB + 1.75), 27), tremble=.1)
+        return dict(haut=(2.0, 1.4, ZB + 4.2), bas=(2.0, 1.4, ZB), mine=(0, 1, ZB + 3.6))
+    return image
+
+
+# ------------------------------------------------------------------ une galerie de sel
+def galerie(l=2.6, h=3.4, y0=-7.0, y1=26.0, mat=None):
+    """Tunnel rectangulaire aux angles ronds le long de y, parois taillées."""
+    a = np.linspace(0, 2 * np.pi, 161)
+    k = (np.abs(np.cos(a)) ** 6 + np.abs(np.sin(a)) ** 6) ** (-1 / 6)
+    y = np.linspace(y0, y1, 200)
+    A, Y = np.meshgrid(a, y)
+    K = k[None] * (1 + .10 * (fbm(A * 3 * 0 + np.cos(A) * 3 + 5, Y * .7 + np.sin(A) * 3, 4, 7) - .5) * (np.sin(A) > -.80))
+    X, Z = l * K * np.cos(A), h / 2 + h / 2 * K * np.sin(A)
+    return maillage("galerie", np.stack([X, Y, Z], -1).reshape(-1, 3), grille(161, 200), mat or mat_sel("sel_g", .8))
+
+
+# ------------------------------------------------------------------ 8 : cinquante personnes
+def mineurs(d, plic=.98):
+    """La pause dans la mine. Et une goutte tombe du plafond."""
+    sombre_(.50, force=.42)
+    galerie(5.2, 5.6, -8, 24)
+    boite((0, 19, 3), (14, .3, 9), mat_sel('sel_f'))
+    F = []
+    r = np.random.default_rng(5)
+    for i in range(5):
+        b = mineur(f"f{i}", i)
+        b.pose((0, 0, .36), rot(), 1.0, ("debout", "pousse", "debout", "joues", "debout")[i], tete=((-8, 0, 10), (0, 0, -20), (-18, 0, 0), (0, 0, 0), (4, 6, 15))[i], bouche=(.2, .5, .3, .6, .1)[i])
+        F.append(fige(b))
+    L = []
+    for j in range(6):
+        for i in range(8):
+            x = (i - 3.5) * 1.05 + (.5 if j % 2 else 0) + r.uniform(-.15, .15)
+            o = lier(bpy.data.objects.new("m", F[(i * 3 + j * 2) % 5].data))
+            L.append((o, x, 1.5 + 1.25 * j + r.uniform(-.2, .2), 180 + r.uniform(-28, 28), r.uniform(1.45, 1.7), r.random()))
+    a, b = mineur("av", 0), mineur("bv", 1)
+    be = benne()
+    be.matrix_world = mat4((-3.3, 10.5, 0), rot(0, 0, -60), 2.2)
+    for y in (0, 5.0, 10.0):
+        guirlande([(-4.6, y, 5.0), (0, y + .6, 4.9), (4.6, y, 5.0)], .5)
+    lampe((-2.2, .4, 4.3), 260, (1, .72, .42), .5)
+    lampe((2.4, 5.5, 4.2), 420, (1, .62, .32), .5)
+    lampe((-1, 12, 4.0), 420, (1, .56, .30), .6)
+    lampe((3.0, -4.5, 3.0), 150, (.50, .58, 1.0), 1.0)
+    ca = Canard()
+    eau_ = uni("goutte_m", (.25, .75, .95), .05, emission=.5, Coat_Weight=1)
+    go = fuseau([(0, 0, -.06), (0, 0, .02), (0, 0, .22)], [.06, .08, .01], [.06, .08, .01], eau_, haut=(0, 1, 0), cotes=20)
+    E = Points("ecl_g", 60, eau_)
+    k, v = r.random((60, 3)), r.normal(0, 1, (60, 3))
+    c = Camera(28)
+
+    def image(t):
+        q = max(0, t - plic)
+        v_ = SS(q, .04, .16)
+        for o, x, y, cap, e, f in L:
+            o.matrix_world = mat4((x, y, .05 * abs(math.sin(t * 6 + 6 * f)) * (f > .5)), rot(0, 3 * math.sin(t * 4 + 7 * f), cap + 4 * math.sin(t * 3 + 9 * f)), e)
+        K_ = 2.0
+        a.pose((-.55, -1.2, .36 * K_), rot(0, 0, 172), K_, mele(((-.13, .24, .20), (.21, .02, .02), (-.075, 0, -.33), (.075, 0, -.33)), ((-.26, .08, .16), (.26, .08, .16), (-.09, 0, -.33), (.09, 0, -.33)), v_), bouche=.3 + .4 * v_, yeux=.95 + .35 * v_, regard=(0, 1.0 * v_), sourcil=-.2 + .9 * v_, tete=(-20 * v_ + 5 * math.exp(-9 * q) * math.sin(q * 30) * (q > 0), 0, -8 + 8 * v_))
+        b.pose((.72, -1.0, .36 * K_), rot(0, 0, 196), K_, "debout", bouche=.2 + .3 * v_, yeux=.95 + .3 * SS(q, .15, .3), regard=(.9 * v_, .7 * v_), sourcil=.5 * v_, tete=(-6 * SS(q, .15, .3), 0, 20 * SS(q, .15, .3)))
+        ca.pose(mat4((.72 - .03 * math.sin(t * 3), -1.0, 2.13 + .02 * abs(math.sin(t * 6))), rot(0, 4 * math.sin(t * 3), 196 + 26 * SS(q, .15, .3)), .46), yeux=1 + .35 * v_, bec=.1 + .6 * v_, sourcil=.6 * v_, regard=(.5 * v_, .3 * v_))
+        zt = 2.14
+        zg = 5.0 - 9.0 * max(0, t - (plic - math.sqrt((5.0 - zt) / 9.0))) ** 2 - 0
+        go.location, go.scale = (-.55, -1.2, max(zg, zt)), (1.2,) * 3 if t < plic and zg < 4.99 else (.001,) * 3
+        ag = np.clip(q / .5, 0, 1)
+        E.pose(np.stack([-.55 + v[:, 0] * .5 * ag, -1.2 + v[:, 1] * .5 * ag, zt + (.3 + .9 * k[:, 0]) * ag - 1.8 * ag ** 2], 1), (.015 + .035 * k[:, 1]) * (q > 0) * (ag < 1))
+        pose_cam(c, t, (0, (.9, -6.6, 3.1), (.1, 1.5, 1.75), 27), (d, (.35, -5.6, 2.7), (.0, 1.5, 1.90), 28), tremble=.08)
+        return dict(goutte=(-.55, -1.2, zt + .3))
+    return image
+
+
+# ------------------------------------------------------------------ 9 : l'électricien
+def electricien(d, voit=1.15, coups=(2.10, 2.47, 2.84)):
+    """L'eau boueuse déboule dans la galerie ; il coupe et rallume la lumière, trois fois."""
+    sombre_(.50, force=.34)
+    galerie(2.9, 3.9, -7, 26)
+    boite((0, 24, 2), (9, .3, 7), mat_sel('sel_f'))
+    lampe((0, 19, 3.0), 150, (1, .60, .32), .3)
+    nx, ny = 120, 300
+    X, Y = np.meshgrid(np.linspace(-3.2, 3.2, nx), np.linspace(-7, 24, ny))
+    E = maillage("flot", np.zeros((nx * ny, 3)), grille(nx, ny), mat_remous("flot", (.16, .07, .03), (.46, .25, .12), (.05, .02, .01), .10), attrs=("ecume", "clair", "fond"), vects=("file",))
+    n0 = fbm(X * .9, Y * .4, 4, 3) - .5
+    fu = [uni("fut_r", (.86, .05, .03), .3), uni("fut_b", (.02, .34, .66), .3), uni("fut_j", (1, .55, .02), .3)]
+    D_ = []
+    for i in range(5):
+        D_.append(fusion([revolution([(0, -.45), (.28, -.45), (.28, -.17), (.30, -.15), (.28, -.13), (.28, .13), (.30, .15), (.28, .17), (.28, .45), (0, .45)], fu[i % 3], cotes=32)], f"fut{i}"))
+    am = []
+    G, B = guirlande([(.0, y, 3.5) for y in (-2, 3, 8, 13, 18)], .25)
+    nd = next(k for k in bpy.data.materials["ampoule"].node_tree.nodes if k.type == "EMISSION").inputs["Strength"]
+    LA = [(lampe((0, y, 3.0), 1, (1, .70, .40), .3), e) for y, e in ((-.5, 150), (5, 190), (12, 260))]
+    bl = lampe((-2.2, -4.5, 2.6), 75, (.48, .58, 1.0), .8)
+    # le tableau électrique
+    gr, no, ro, ja = peinture("ta_g", (.10, .42, .44), .35), uni("ta_n", (.03, .035, .05), .4), uni("ta_r", (.90, .03, .02), .25, Coat_Weight=.6), uni("ta_j", (1, .70, .05), .35)
+    ta = [boite((2.30, .2, 1.75), (.28, 1.3, 1.7), gr, biseau=.05), boite((2.14, .2, 1.75), (.05, 1.1, 1.45), uni("ta_p", (.84, .86, .80), .4), biseau=.02)]
+    for i in range(3):
+        for j in range(2):
+            ta.append(boite((2.10, -.10 + .3 * i, 2.18 - .26 * j), (.05, .12, .14), (no, ja)[(i + j) % 2], biseau=.01))
+    for y in (-.1, .5):
+        ta.append(tube([(2.3, y, 2.6), (2.3, y, 3.9)], .05, no, cotes=8))
+    fusion(ta, "tableau", lisse=False)
+    le = famille("levier", [tube([(0, 0, 0), (-.42, 0, 0)], .045, metal("lev", (.8, .82, .85), .2), cotes=10), sphere((-.46, 0, 0), .10, ro, s=24)])
+    b = mineur("elec", 1)
+    Em = Points("emb", 700, uni("boue_e", (.62, .40, .24), .3, emission=.1))
+    r = np.random.default_rng(3)
+    k, v = r.random((700, 4)), r.normal(0, 1, (700, 3))
+    c = Camera(27)
+
+    def image(t):
+        fr = 19.0 - 15.2 * SS(t, .35, 2.9) ** .9                                         # avancée du flot
+        pr = SS(Y, fr, fr + 2.2)
+        z = -.25 + 1.0 * pr * (.8 + .7 * np.exp(-((Y - fr - 1.6) / 1.2) ** 2)) + .45 * n0 * pr + .10 * np.sin(Y * 2 + t * 9 + X) * pr
+        bouge(E, np.stack([X, Y, z], -1).reshape(-1, 3), ecume=(.55 * np.exp(-((Y - fr - .7) / .9) ** 2) + .16 * pr).ravel(), clair=np.full(X.size, .5), fond=np.zeros(X.size), file=np.stack([X * .9, (Y + 7 * t) * .45, 0 * X + t], -1).reshape(-1, 3))
+        for i, o in enumerate(D_):
+            y = fr + 1.3 + 1.1 * i
+            o.matrix_world = mat4(((-1.3, .6, -.3, 1.3, -1.6)[i], y, .62 + .18 * math.sin(t * 7 + 2 * i)), rot(70 + 25 * math.sin(t * 5 + i), t * 130 + 60 * i, 20 * i), 1.15)
+        on = 1.0
+        for q in coups:
+            on = min(on, 1 - (1 if 0 <= t - q < .17 else 0))
+        gr_ = .93 + .07 * math.sin(t * 40) * (t > voit)
+        nd.default_value = 11 * on * gr_ + .15
+        for o, e in LA:
+            o.data.energy = e * on * gr_
+        ba = sum(SS(t, q - .10, q) * (1 - SS(t, q + .14, q + .26)) for q in coups)
+        le.matrix_world = mat4((2.10, -.02, 1.45), rot(0, -38 + 76 * ba, 0) @ rot(0, 0, 0), 1.0)
+        pv = SS(t, voit, voit + .18)
+        pl = SS(t, 1.75, 2.02)
+        K_ = 2.1
+        x = MIX(.75, 1.12, pl)
+        ma_ = np.array(le.matrix_world @ Vector((-.46, 0, 0)))
+        R = rot(0, 0, MIX(MIX(205, 335, pv), 250, pl))
+        p = V(x, -.42, .36 * K_ + .05 * abs(math.sin(t * 16)) * (1 - pl) * pv)
+        m_ = np.array(R.inverted() @ Vector(ma_ - p)) / K_
+        tr = ((-.21, .02, .02), (.21, .02, .02), (-.075, 0, -.33), (.075, 0, -.33))
+        pe = ((-.33, .08, .44), (.33, .08, .44), (-.15, .05, -.31), (.13, -.05, -.32))
+        ti = ((-.22, .10, .30), tuple(m_), (-.12, .06, -.32), (.12, -.10, -.32))
+        b.pose(p, R, K_, mele(mele(((-.12, .25, .20), (.12, .25, .20), (-.075, 0, -.33), (.075, 0, -.33)), pe, pv), ti, pl), bouche=.2 + .75 * pv, yeux=.95 + .4 * pv, sourcil=.9 * pv, tete=(-4, 0, MIX(12 * math.sin(t * 5) * (1 - pv), -52, pl * .6)), regard=(.5 * pl, 0))
+        ag = (k[:, 0] + t * 1.6) % 1
+        Em.pose(np.stack([(k[:, 1] - .5) * 5.4, fr + .8 - 2.4 * ag * k[:, 2], .5 + (1.9 * k[:, 3] + .3) * ag - 2.6 * ag ** 2], 1), (.02 + .06 * k[:, 2] ** 2) * (1 - .5 * ag))
+        pose_cam(c, t, (0, (-1.1, -5.3, 1.9), (.75, 2, 1.55), 27), (voit, (-1.0, -5.0, 1.8), (.55, 3, 1.5), 27), (2.0, (-1.3, -4.5, 1.8), (.98, 1.2, 1.55), 27), (d, (-1.25, -4.2, 1.85), (1.02, 1.2, 1.55), 27), tremble=.15 + .8 * SS(t, voit, 2.6))
+        return dict(lev=tuple(ma_), eau=(0, fr + 1, 1.2), elec=tuple(p + V(0, 0, 1.9)))
+    return image
+
+
+# ------------------------------------------------------------------ 9 bis : tous remontent
+def monte(d, sort=.92):
+    """La cage monte dans le puits, l'eau juste derrière… et débouche au soleil : tout le monde est vivant."""
+    jour(.45)
+    h0 = lambda x: .06 * np.sin(x * 2.1)
+    C = Coupe(7.0, -13.0, h0, 420, 620)
+    C.pose(lambda x, z: 1.7 * (np.abs(x) < 1.28 + .05 * (fbm(x + 3, z * 1.6, 3, 8) - .5)) * (z < .2), lambda x, z: SS(-z, 2.6 + .3 * np.sin(x), 3.1 + .3 * np.sin(x)), 5)
+    R = DemiRives(1.0, coll=.8)
+    bpy.data.objects.remove(R.o)
+    n = 200
+    X, Y = np.meshgrid(np.linspace(-30, 30, n), np.linspace(0, 1, 90) ** 1.5 * 50)
+    Z = np.where(Y < 1.7, np.where(np.abs(X) < 1.3, -14, h0(X)), h0(X) * np.exp(-Y) + 4 * SS(Y, 9, 45) * fbm(X * .08, Y * .08, 3, 4))
+    maillage("prairie", np.stack([X, Y, Z], -1).reshape(-1, 3), grille(n, 90), mat_rive(), attrs=("sec", "prof"))
+    o_ = lier(bpy.data.objects.new("herbe", None))
+    M_ = [cypres(1), chene(2), chene(6)]
+    r = np.random.default_rng(4)
+    for i in range(34):
+        y = r.uniform(5.5, 20)
+        x = r.uniform(-.65, .65) * (y + 8)
+        o = lier(bpy.data.objects.new("arbre", M_[i % 3].data))
+        k = r.uniform(1.6, 2.6)
+        o.location, o.scale = (x, y, 4 * float(SS(y, 9, 45) * fbm(np.array(x * .08), np.array(y * .08), 3, 4)) - .05), (k,) * 3
+    ro, bl, gr, ja = peinture("ch_r", (.84, .05, .02), .35, .15), uni("ch_b", (.94, .94, .90), .4), metal("ch_g", (.6, .62, .66), .3), peinture("ch_j", (1, .55, .02), .35)
+    L = []
+    for s_ in (-1, 1):                                                                    # chevalement
+        L += [tube([(s_ * 1.45, .25, 0), (s_ * .75, .8, 5.4)], .09, ro, cotes=10), tube([(s_ * 1.45, 1.6, 0), (s_ * .75, 1.0, 5.4)], .09, ro, cotes=10)]
+        for z in (1.6, 3.3):
+            L.append(tube([(s_ * (1.45 - .13 * z), .25 + .10 * z, z), (s_ * (1.45 - .13 * z), 1.6 - .11 * z, z)], .05, ro, cotes=8))
+        L.append(tube([(s_ * 1.06, .35, -13), (s_ * 1.06, .35, 0)], .035, gr, cotes=8))
+    L += [boite((0, .9, 5.4), (1.9, .5, .14), ja, biseau=.02)]
+    fusion(L, "chevalement", lisse=False)
+    a = rond(.62, .05, ja, 48, 10)
+    ray = [a] + [tube([(0, 0, 0), (.62 * math.cos(q), .62 * math.sin(q), 0)], .025, ja, cotes=6) for q in np.arange(0, 6.2, 1.047)]
+    mo = fusion(ray, "molette")
+    ca_ = [boite((0, 0, 0), (2.0, 1.15, .10), ja, biseau=.02), boite((0, 0, 2.25), (2.0, 1.15, .10), ja, biseau=.02)] + [tube([(x, y, 0), (x, y, 2.25)], .045, ja, cotes=8) for x in (-.95, .95) for y in (-.52, .52)] + [tube([(-.95, -.52, .55), (.95, -.52, .55)], .03, ja, cotes=8), boite((0, 0, 2.5), (.3, .3, .4), gr, biseau=.03)]
+    cg = fusion(ca_, "cage", lisse=False)
+    cb = tube([(0, 0, 0), (0, 0, 12)], .035, gr, cotes=8)
+    O = [mineur(f"c{i}", i) for i in range(6)]
+    ca = Canard()
+    W = maillage("eau_puits", np.zeros((60 * 40, 3)), grille(60, 40), mat_remous("eau_pu", (.16, .07, .03), (.46, .25, .12), (.05, .02, .01), .10), attrs=("ecume", "clair", "fond"), vects=("file",))
+    WX, WY = np.meshgrid(np.linspace(-1.3, 1.3, 60), np.linspace(0, 1.7, 40))
+    lp = lampe((0, -1.6, 0), 130, (1, .78, .50), .4)
+    c = Camera(27)
+
+    def image(t):
+        z = MIX(-8.6, .12, 1 - (1 - LI(t, -.1, sort + .18)) ** 1.6) + .10 * math.exp(-6 * max(0, t - sort - .18)) * math.sin(max(0, t - sort - .18) * 25)
+        cg.matrix_world = mat4((0, .78, z))
+        cb.location = (0, .78, z + 2.6)
+        mo.matrix_world = mat4((0, .9, 6.05), rot(90, 0, 0) @ rot(0, 0, t * 500 * (t < sort + .2)))
+        v_ = SS(t, sort, sort + .2)
+        lp.location, lp.data.energy = (0, -1.6, z + 1.8), 130 * (1 - .8 * v_)
+        for i, o in enumerate(O):
+            x, y, k = ((-.62, .42, 1.42), (.0, .38, 1.5), (.62, .42, 1.42), (-.34, .98, 1.5), (.34, .98, 1.5), (.75, 1.0, 1.4))[i]
+            ho = .22 * abs(math.sin((t - sort) * 9 + i)) * v_
+            ou = v_ * (1 if i < 3 else .4)
+            o.pose((x * (1 + .42 * ou), y - 1.15 * ou, z + .05 + .36 * k + ho - .0), rot(0, 0, 180 + 12 * math.sin(i * 2)), k, mele(((-.15, .10, .05), (.15, .10, .05), (-.07, 0, -.33), (.07, 0, -.33)), "victoire", v_), bouche=.3 + .6 * v_, yeux=1.25 - .25 * v_, sourcil=.8 * (1 - v_) - .2 * v_, regard=(0, -.6 * (1 - v_)), tete=(10 * (1 - v_) - 8 * v_, 6 * math.sin(t * 9 + i) * v_, 0))
+        zw = MIX(-12.2, -3.4, SS(t, 0, d))
+        bouge(W, np.stack([WX, WY, zw + .12 * np.sin(WX * 5 + t * 12) * np.cos(WY * 5 - t * 9)], -1).reshape(-1, 3), ecume=np.full(WX.size, .30), clair=np.full(WX.size, .6), fond=np.zeros(WX.size), file=np.stack([WX * 2, WY * 2, 0 * WX + t * 2], -1).reshape(-1, 3))
+        ca.pose(mat4((2.55, .55, .02 + .30 * abs(math.sin((t - sort) * 8)) * v_), rot(0, 0, 200), 1.15), yeux=1.1, bec=.2 + .7 * v_, ailes=.5 * v_ * (1 + math.sin(t * 20)), sourcil=-.2)
+        zc = MIX(z + 1.25, 1.35, SS(t, sort - .35, sort + .25))
+        u = SS(t, sort - .25, d)
+        c.pose((MIX(.5, .1, u), MIX(-5.2, -7.4, u), zc + .35), (.1, .6, zc + MIX(0, .45, u)), 27, tremble=.35 * (1 - v_), t=t)
+        return dict(cage=(0, .8, z + 2.9))
+    return image
+
+
+# ------------------------------------------------------------------ 10 : l'eau dissout le sel
+def colonne(nom="colonne", n=160, c=60):
+    """Colonne d'eau qui tombe (moitié avant d'un cylindre déformable)."""
+    A, S = np.meshgrid(np.linspace(-np.pi, 0, c), np.linspace(0, 1, n))
+    o = maillage(nom, np.zeros((n * c, 3)), grille(c, n)[:, ::-1], mat_remous(nom, lueur=.30), attrs=("ecume", "clair", "fond"), vects=("file",))
+    return o, A, S
+
+
+def sel(d, grand=1.62):
+    """En coupe : l'eau du lac ronge le sel, le trou s'élargit, la salle se remplit."""
+    jour(.45)
+    R = DemiRives(10.0)
+    R.foret(90, dmax=14)
+    h0 = lambda x: R.h(x, 0 * x)
+    C = Coupe(7.5, -15.0, h0, 420, 620)
+    E = Bassin(11, 9, h0, 130)
+    HA, LB = -8.4, -13.4
+    co, A, S = colonne()
+    FX, FS = np.meshgrid(np.linspace(-4.2, 4.2, 120), np.linspace(0, 1, 30))
+    fa = maillage("salle_e", np.zeros((3600, 3)), grille(120, 30)[:, ::-1], mat_remous("salle_e", (.01, .20, .30), (.02, .52, .56), lueur=.3), attrs=("ecume", "clair", "fond"), vects=("file",))
+    G, _ = guirlande([(-3.9, .6, HA - .35), (0, .6, HA - .35), (3.9, .6, HA - .35)], .25)
+    for x in (-2.3, 2.3):
+        lampe((x, .9, HA - 1.2), 170, (1, .70, .40), .35)
+    lampe((0, -4, -7), 200, (.70, .80, 1.0), 1.2)
+    ca, b1 = Canard(), barge(1)
+    be = benne()
+    Ec = Eclats(170, uni("sel_e", (.97, .90, .91), .35), "bloc", g=2)
+    Em = Points("emb_s", 1300, uni("emb_s", (.90, .97, 1), .3, emission=.35))
+    r = np.random.default_rng(6)
+    k, v = r.random((1300, 4)), r.normal(0, 1, (1300, 3))
+    ke = r.random((170, 4))
+    c = Camera(27)
+
+    def image(t):
+        g = .10 + .48 * SS(t, .0, grand) + 1.0 * SS(t, grand, d + .15)
+        ro = lambda z: 1 + .45 * (fbm(z * .9 + 3, 0 * z + 2, 3, 5) - .5)
+        sz = lambda z: SS(-z, 4.6, 5.3)                                                 # sel : sous 5
+        w = lambda z: (.13 + g * (.22 + 1.15 * sz(z)) * np.where(sz(z) > .5, .7 + .5 * np.abs(np.sin(z * 1.1 + 1)), .8)) * ro(z)
+        dans = lambda x, z: (np.abs(x) < w(z)) & (z > HA - .5)
+        C.pose(lambda x, z: np.maximum(np.sqrt(np.clip(w(z) ** 2 - x ** 2, 0, 9)) * 1.3 * dans(x, z), 4.0 * salle(x, z, 0, (HA + LB) / 2, 4.1, (HA - LB) / 2)), lambda x, z: SS(-z, 4.7 + .05 * x ** 2 + .3 * np.sin(x * 1.3), 5.2 + .05 * x ** 2 + .3 * np.sin(x * 1.3)), 7)
+        e = .5 + 2.6 * g
+        en = lambda x, y: -np.minimum(.9, .30 + .9 * g) / (1 + ((x ** 2 + y ** 2) / (.15 + .55 * g) ** 2))
+        E.pose(t, dz=en, ecume=lambda x, y: .55 * np.exp(-((np.hypot(x, y) - .7 * g - .25) / .30) ** 2))
+        zh = float(h0(np.array(0.0))) + .05
+        nv = MIX(LB + .25, LB + 2.3, SS(t, .1, d))
+        Z = zh + (nv - zh) * S
+        W_ = w(Z) * .80 * np.where(Z < HA, np.clip(1 - .05 * (HA - Z), .6, 1), 1)
+        bouge(co, np.stack([W_ * np.cos(A) * 1.0, .03 + .78 * W_ * (1 + np.sin(A)), Z], -1).reshape(-1, 3), ecume=(.22 + .22 * SS(HA - Z, -.3, 1.5)).ravel(), clair=np.full(Z.size, .55), fond=np.zeros(Z.size), file=np.stack([np.cos(A) * 2.2 + 3, np.sin(A) * 2.2, (Z + 8 * t) * .45], -1).reshape(-1, 3))
+        zz = LB + (nv - LB + .10 * np.sin(FX * 3 + t * 8) * FS) * FS
+        bouge(fa, np.stack([FX, 0 * FX + .05, zz], -1).reshape(-1, 3), ecume=(.35 * np.exp(-((1 - FS) / .12) ** 2) + .25 * np.exp(-(FX / 1.2) ** 2) * FS).ravel(), clair=(.25 + .6 * FS).ravel(), fond=np.zeros(FX.size), file=np.stack([FX * .9 - np.sign(FX) * t * 1.5, zz * .9, 0 * FX + t], -1).reshape(-1, 3))
+        be.matrix_world = mat4((-2.6, 1.6, max(LB, nv - .55) + .05 * math.sin(t * 6)), rot(5 * math.sin(t * 4), 6 * math.sin(t * 5), 12), 1.1)
+        an = -2.0 * t * (1 + t * .5)
+        q = 1.55 - .45 * SS(t, grand, d)
+        ca.pose(mat4((-q * math.cos(an * .22), .55 + .2 * math.sin(an), .02 - .25 * g * SS(t, grand, d)), rot(0, 14 * SS(t, grand, d), 150 + 60 * math.sin(t * 2.2)), 1.25), tete=(24, 0, 10 * math.sin(t * 6)), yeux=1.3, regard=(.4, -.7), bec=.35 + .4 * SS(t, grand, grand + .3), sourcil=.9, ailes=.5 * SS(t, grand, grand + .2) * (1 + math.sin(t * 22)))
+        b1.matrix_world = mat4((3.3 - .5 * g, .95, .05 + .04 * math.sin(t * 3)), rot(0, -4 - 9 * g, 8), .85)
+        ag = (ke[:, 0] + t * (.55 + .3 * ke[:, 3])) % 1
+        z0 = -5.2 - 3.0 * ke[:, 1]
+        cote = np.where(ke[:, 2] < .5, -1, 1)
+        zf = z0 - 7.5 * ag ** 2
+        Ec.pose(np.stack([cote * w(z0) * (.95 - .35 * ag), np.full(170, -.02) + .1 * ke[:, 3], np.maximum(zf, nv)], 1), ke[:, 1] * 9 + ag * 8, (.05 + .13 * ke[:, 3] ** 2) * (zf > nv) * SS(t, .1, .5) * (.5 + .8 * g))
+        ae = (k[:, 0] + t * 1.5) % 1
+        ba = k[:, 1] < .7
+        xe = np.where(ba, v[:, 0] * (.5 + .8 * g) * (.5 + ae), np.sign(v[:, 0]) * w(-5.5 - 2.5 * k[:, 2]))
+        ze = np.where(ba, nv + (.4 + 2.0 * k[:, 3] * (.4 + g)) * ae - 2.4 * ae ** 2, -5.5 - 2.5 * k[:, 2] - 2 * ae ** 2)
+        Em.pose(np.stack([xe, -.05 + .4 * k[:, 2] * ba, ze], 1), (.014 + .04 * k[:, 3] ** 2) * (1 - .5 * ae))
+        pose_cam(c, t, (0, (1.1, -3.4, -5.7), (.05, .3, -6.0), 27), (grand - .1, (.7, -4.9, -5.9), (.0, .3, -6.2), 27), (d - .2, (.3, -11.2, -4.6), (0, .3, -5.6), 27), (d, (.25, -11.3, -4.6), (0, .3, -5.6), 27), tremble=.25 + .5 * SS(t, grand, d))
+        return dict(trou=(1.5, 0, -6.6), sel=(-1.7, 0, -6.2))
+    return image
+
+
+# ------------------------------------------------------------------ 10 bis : onze barges
+def avale(d, n=11):
+    """À la file, les onze barges basculent dans le trou ; le canard pédale pour remonter."""
+    jour(.45, soir=True)
+    R = Rives(12.0)
+    R.cratere(15.0, 12.0)
+    R.foret(150, vide=((0, -16, 11),), dmax=34)
+    W = Tourbillon(17.0, r0=.35, fonce=(.004, .09, .22), clair=(.02, .44, .50))
+    W.bord = 12.0
+    B = [barge(i) for i in range(4)]
+    B += [lier(bpy.data.objects.new("barge", B[i % 4].data)) for i in range(4, n)]
+    ca = Canard()
+    G = Embruns(2600, r=(.02, .07))
+    c = Camera(25)
+
+    def image(t):
+        u = t / d
+        W.pose(t + 2.0, H=9.5, a=3.6, niv=-.1, ecume=1.15)
+        for i, o in enumerate(B):
+            q = u * 1.55 - i / n * 1.02 + .12                                              # 0 : au large, 1 : avalée
+            r = float(np.interp(q, [-1.2, 0, .35, .6], [9.2, 5.6, 3.0, .6]))
+            a = 2.35 - 3.6 * q + .11 * i
+            k = .98 * (1 - SS(q, .55, .68))
+            o.matrix_world = W.M(r, a, k + .001, .08, 90 + 25 * SS(q, .1, .5), (6 * math.sin(t * 7 + i), 8 * math.sin(t * 6 + 2 * i) + 50 * SS(q, .25, .6), 0))
+        r = 4.5 + .25 * math.sin(t * 7)
+        ca.pose(W.M(r, -1.22 - .12 * u, 2.5, .05, -178, (6 * math.sin(t * 15), 9 * math.sin(t * 13), 0)), tete=(-14, 0, 10 * math.sin(t * 13)), yeux=1.35, bec=.6 + .4 * math.sin(t * 20), sourcil=1, ailes=.5 + .5 * math.sin(t * 30))
+        G.tourne(W, t, 1.6, 6.0, 2.6)
+        pose_cam(c, t, (0, (1.4, -13.2, 9.4), (.1, -1.5, -1.3), 27), (d, (.2, -12.0, 8.9), (.1, -1.5, -1.4), 27), tremble=.7)
+        return dict(trou=(0, 0, -5))
+    return image
+
+
+# ------------------------------------------------------------------ 11 : le canal coule à l'envers
+def fleche_plate(mat):
+    """Grande flèche posée à plat, longue de 4, pointe vers +y."""
+    P = [(-.42, -2), (.42, -2), (.42, .55), (1.05, .55), (0, 2), (-1.05, .55), (-.42, .55)]
+    co = [(x, y, z) for z in (0, .22) for x, y in P]
+    f = [(7, 8, 9, 13), (10, 11, 12, 12), (0, 6, 2, 1)] + [(i, (i + 1) % 7, (i + 1) % 7 + 7, i + 7) for i in range(7)]
+    o = maillage("fleche", co, f, mat, lisse=False)
+    b = o.modifiers.new("b", "BEVEL")
+    b.width, b.segments = .05, 2
+    return o
+
+
+def canal(d, tour_=1.92):
+    """Vu de haut : le canal qui descendait vers la mer repart vers le lac, bateaux et canard compris."""
+    jour(.44)
+    la = 2.15
+    mi = lambda y: .55 * np.sin(y * .16 + .6)
+    n = 260
+    u, v = np.meshgrid(np.linspace(-1, 1, n), np.linspace(0, 1, n))
+    Y = -11 + 90 * v ** 1.6
+    X = np.sign(u) * np.abs(u) ** 1.7 * (9 + 1.1 * (Y + 11))
+    q = np.abs(X - mi(Y)) - la - .25 * (fbm(Y * .7, np.sign(X) * 3 + 0 * Y, 3, 4) - .5)
+    Z = np.where(q < 0, -.9 * (1 - np.exp(q / .5)), .48 * (1 - np.exp(-q / .5)) + .3 * (fbm(X * .5, Y * .5, 4, 7) - .5) * np.clip(q, 0, 1)) - 1.4 * SS(Y, 44, 56)
+    maillage("terre", np.stack([X, Y, Z], -1).reshape(-1, 3), grille(n, n), mat_rive(), attrs=("sec", "prof"))
+    E = Eau(6, -11, 1500, 340, 3.2)
+    r = np.random.default_rng(6)
+    M = [cypres(1), cypres(4), chene(2), chene(6)]
+    for i in range(190):
+        y = -9 + 54 * r.random() ** 1.3
+        s_ = r.choice((-1, 1))
+        x = float(mi(y)) + s_ * (la + .95 + (6 + .5 * (y + 9)) * r.random() ** 1.6)
+        o = lier(bpy.data.objects.new("arbre", M[r.integers(0, 4)].data))
+        k = r.uniform(1.0, 1.9)
+        o.location, o.scale, o.rotation_euler = (x, y, .38), (k,) * 3, (0, 0, r.uniform(0, 6))
+    bo = bois("ponton", (.52, .32, .16), (.32, .17, .07), 1.5)
+    L = [boite((2.55, 1.6, .42), (1.5, 1.0, .10), bo, biseau=.02)] + [tube([(x, y, -.6), (x, y, .75)], .07, bo, cotes=8) for x in (1.95, 2.9) for y in (1.15, 2.05)]
+    fusion(L, "ponton", lisse=False)
+    b = ouvrier("pecheur", (.05, .42, .40), (.95, .80, .45), (.60, .34, .20))
+    B = [crevettier()]
+    B += [lier(bpy.data.objects.new("crev", B[0].data)) for _ in range(3)]
+    re = remorqueur()
+    ca = Canard()
+    fl = fleche_plate(uni("fleche_o", (1.0, .30, .005), .35, emission=.8))
+    G = Points("gerbe_c", 900, uni("gerbe", (.93, .98, 1), .3, emission=.35))
+    k, v_ = r.random((900, 4)), r.normal(0, 1, (900, 3))
+    c = Camera(27)
+    S = [(-.75, 6.2, 0), (.85, 9.6, 6), (-.5, 14.5, -5), (.6, 21, 4)]
+
+    def image(t):
+        xx = (E.X - mi(E.Y)) / la
+        w = .10 * np.sin(E.Y * 2.2 + t * 12 + 2 * np.sin(E.X * 2)) * np.exp(-xx ** 2)
+        E.pose(t, dz=w - .02, ecume=.20 * np.exp(-((np.abs(xx) - .93) / .16) ** 2) + .26 * np.clip(np.sin(E.Y * 1.1 + t * 9 + 3 * np.sin(E.X * 1.7)), 0, 1) ** 3 * (E.Y < 45) + .05, courant=(0, -6.5), clair=.5, ech=.6)
+        av = 3.1 * t
+        for i, (o, (x, y, a)) in enumerate(zip(B, S)):
+            y = y - av * (1 + .1 * i)
+            o.matrix_world = mat4((float(mi(y)) + x, y, .05 + .05 * math.sin(t * 8 + i)), rot(6 * math.sin(t * 7 + i), 8 * math.sin(t * 6 + 2 * i), a + 10 * math.sin(t * 3 + i)), 1.15)
+        yc = .9 - 1.05 * t + .25 * math.sin(t * 4)
+        xc = float(mi(yc)) + .75
+        ca.pose(mat4((xc, yc, .05 + .08 * math.sin(t * 9)), rot(8 * math.sin(t * 9), 8 * math.sin(t * 8), 14 + 200 * SS(t, tour_ - .1, tour_ + .25)), 1.55), tete=(-8, 0, 16 * math.sin(t * 8)), yeux=1.3, bec=.5 + .4 * math.sin(t * 15), sourcil=.9, ailes=.5 + .5 * math.sin(t * 26))
+        yr = 30 - 3 * t
+        re.matrix_world = mat4((float(mi(yr)) - .4, yr, .05), rot(0, 5 * math.sin(t * 5), 92), 1.3)
+        f = BACK(LI(t, tour_ - .12, tour_ + .26))
+        fl.matrix_world = mat4((float(mi(4.5)) - .1, 5.4 - .25 * math.sin(t * 7), 2.55 + .7 * math.sin(math.pi * min(1, max(0, f)))), rot(38, 0, 0) @ rot(0, 0, 180 * f), 1.15 * BACK(LI(t, .25, .55)) + .001)
+        b.pose((2.45, 1.6, .47 + .36 * 1.5), rot(0, 0, 150 - 40 * SS(t, tour_, tour_ + .3)), 1.5, mele("debout", "joues", SS(t, 1.0, 1.3)), bouche=.7, yeux=1.3, sourcil=.8, tete=(6, 0, 20 * math.sin(t * 5)))
+        ag = (k[:, 0] + t * 1.8) % 1
+        j = (k[:, 1] * 4).astype(int)
+        P = np.array([[float(mi(y - av)) + x, y - av * (1 + .1 * i) + 1.0] for i, (x, y, _) in enumerate(S[:3])] + [[xc, yc + .5]])[j]
+        G.pose(np.stack([P[:, 0] + (.35 + .5 * ag) * np.sign(v_[:, 0]) + .1 * v_[:, 1], P[:, 1] + .5 * v_[:, 2] * .4 - .8 * ag, .05 + (1.1 * k[:, 2] + .3) * ag - 1.6 * ag ** 2], 1), (.02 + .05 * k[:, 3] ** 3) * (1 - .5 * ag))
+        pose_cam(c, t, (0, (1.0, -8.4, 7.4), (.2, 2.3, .0), 27), (d, (.3, -7.9, 6.9), (.2, 2.2, .0), 27), tremble=.2)
+        return dict(mer=(float(mi(30)), 30, .5), fleche=(-.1, 5.4, 2.8))
+    return image
+
+
+# ------------------------------------------------------------------ 12 : la plus haute cascade de Louisiane
+def cascade(d, saute=.95):
+    """La mer tombe dans le cratère. Le canard aussi."""
+    jour(.46)
+    RC, FO = 7.2, -10.5
+    a = np.linspace(-.25, np.pi + .25, 300)
+    s_ = np.linspace(0, 1, 150)
+    A, S = np.meshgrid(a, s_)
+    LN = 1.45
+    ech = lambda x, y: (np.abs(x) < LN) & (y > 0)
+    R_ = RC * (1 - .16 * S + .11 * (fbm(A * 3.2, S * 5, 5, 5) - .5) + .05 * (fbm(A * 11, S * 1.2, 4, 9) - .5))
+    X, Y = R_ * np.cos(A), R_ * np.sin(A)
+    top = .45 + .12 * np.sin(A * 9) - 1.35 * SS(LN + .25 - np.abs(X), 0, .5) * (Y > 0)
+    Z = top + (FO - 1 - top) * S
+    pa = maillage("paroi", np.stack([X, Y, Z], -1).reshape(-1, 3), grille(300, 150)[:, ::-1], mat_coupe("paroi"), attrs=("sel", "creux"))
+    bouge(pa, sel=SS(-Z, 6.2, 7.2).ravel())
+    n = 220
+    q = np.linspace(0, 1, 110)
+    A2, Q = np.meshgrid(a, q)
+    R2 = (RC * (1 + .11 * (fbm(A2 * 3.2, 0 * A2, 5, 5) - .5) + .05 * (fbm(A2 * 11, 0 * A2, 4, 9) - .5))) + 70 * Q ** 2
+    X2, Y2 = R2 * np.cos(A2), R2 * np.sin(A2)
+    Z2 = .45 + .12 * np.sin(A2 * 9) * np.exp(-Q * 20) - 1.35 * SS(LN + .25 - np.abs(X2), 0, .5) * (Y2 > 0) + 5 * SS(R2, 20, 70) * fbm(X2 * .07, Y2 * .07, 3, 4) * SS(np.abs(X2), 2, 9)
+    maillage("plateau", np.stack([X2, Y2, Z2], -1).reshape(-1, 3), grille(300, 110)[:, ::-1], mat_rive(), attrs=("sec", "prof"))
+    r = np.random.default_rng(5)
+    M = [cypres(1), cypres(4), chene(2), chene(6)]
+    for i in range(90):
+        b = r.uniform(.35, np.pi - .35)
+        e = RC + 1.3 + 15 * r.random() ** 1.5
+        x, y = e * math.cos(b), e * math.sin(b)
+        if abs(x) < LN + 1.0:
+            continue
+        o = lier(bpy.data.objects.new("arbre", M[r.integers(0, 4)].data))
+        k = r.uniform(1.1, 2.0)
+        o.location, o.scale = (x, y, .42), (k,) * 3
+    ma = manoir()
+    ma.matrix_world = mat4((-3.9, 8.9, .45), rot(0, 0, 12), 1.15)
+    # la nappe : canal, lèvre, chute
+    yl = math.sqrt((RC * .97) ** 2)
+    nx, ns = 120, 340
+    U, K = np.meshgrid(np.linspace(-1, 1, nx), np.linspace(0, 1, ns))
+    L1, L2 = 22.0, abs(FO) + 1.4
+    D_ = K * (L1 + L2) - L1                                                                  # < 0 : canal ; > 0 : chute
+    ch = np.maximum(D_, 0)
+    NY = np.where(D_ < 0, yl - D_, yl - 1.55 * np.sqrt(np.clip(ch / L2, 0, 1)) * 1.25)
+    NZ = np.where(D_ < 0, -.30 + .22 * np.clip(-D_ / 3, 0, 1), -.30 - ch)
+    LA = LN * (1 + .32 * np.clip(ch / L2, 0, 1)) * (1 + .5 * np.clip((-D_ - 6) / 16, 0, 1) * 0)
+    N = maillage("nappe", np.zeros((nx * ns, 3)), grille(nx, ns), mat_remous("nappe", (.01, .22, .36), (.05, .60, .66), lueur=.35), attrs=("ecume", "clair", "fond"), vects=("file",))
+    W = Eau(9, -9, 7.5, 200, 1.0)
+    Fu = Fumee(48, (.90, .97, 1.0), .55, .5, .8, g=4)
+    G = Points("gouttes_c", 3200, uni("gerbe", (.93, .98, 1), .3, emission=.4))
+    k, v = r.random((3200, 4)), r.normal(0, 1, (3200, 3))
+    ca = Canard()
+    O = equipe(3)
+    bi = barge(3)
+    c = Camera(25)
+    lampe((0, -3, -6), 260, (.75, .90, 1.0), 2.0)
+
+    def image(t):
+        b_ = fbm(U * 4 + 5, (D_ - 7 * t) * .35, 3, 5) - .5
+        bouge(N, np.stack([U * LA + .12 * b_ * (D_ > 0), NY - .45 * b_ * np.clip(ch / 1.5, 0, 1), NZ + .12 * b_ * (D_ < 0)], -1).reshape(-1, 3), ecume=(.10 + .24 * np.clip(ch / 3, 0, 1) + .20 * np.exp(-((np.abs(U) - 1) / .12) ** 2) + .28 * np.exp(-(D_ / .8) ** 2)).ravel(), clair=(.55 + .3 * np.clip(ch / L2, 0, 1)).ravel(), fond=np.zeros(U.size), file=np.stack([U * 4.2, 0 * U + .3 * t, (D_ - 7.5 * t) * .42], -1).reshape(-1, 3))
+        rr = np.hypot(W.X, (W.Y - 4.9) * 1.2)
+        W.pose(t, dz=FO + .25 * np.sin(rr * 2.4 - t * 11) * np.exp(-rr / 3.5), ecume=.75 * np.exp(-(rr / 2.2) ** 2) + .22 * np.clip(np.sin(rr * 2.4 - t * 11), 0, 1) * np.exp(-rr / 5), clair=.55)
+        Fu.jet((0, 4.9, FO + .1), (0, -.3, 1.1), t + 4, 2.0, .6, 1.6, .55, .9)
+        ag = (k[:, 0] + t * .75) % 1
+        pied = k[:, 1] < .45
+        x = np.where(pied, v[:, 0] * (.9 + 1.6 * ag), (k[:, 2] * 2 - 1) * 1.55 + .2 * v[:, 0] * ag)
+        y = np.where(pied, 4.9 + v[:, 1] * (.5 + ag), yl - .5 - 1.6 * ag + .15 * v[:, 1])
+        z = np.where(pied, FO + (1 + 3.4 * k[:, 3]) * ag - 4.0 * ag ** 2, -.3 - 10.5 * ag ** 2)
+        G.pose(np.stack([x, y, z], 1), (.02 + .07 * k[:, 3] ** 3) * (1 - .4 * ag))
+        # le canard : il arrive, bascule, tombe, flotte
+        q = t - saute
+        if q < 0:
+            p, R = V(.15 + .1 * math.sin(t * 9), yl + .55 - 3.4 * q * 1.0, -.16), rot(6 * math.sin(t * 12), 6 * math.sin(t * 10), 195)
+        else:
+            zt = -.16 + 1.3 * q - 5.2 * q ** 2
+            fq = 1.52
+            if q < fq:
+                p, R = V(.15 + .25 * q, yl + .3 - 3.0 * q, zt), rot(-200 * q * .9, 20 * q, 195 - 30 * q)
+            else:
+                e = q - fq
+                p, R = V(.55 - .3 * e, yl - 4.4 - 1.2 * e, FO + .1 + 1.0 * math.sin(min(1, e / .5) * math.pi) * math.exp(-1.2 * e) + .1 * math.sin(t * 8)), rot(6 * math.sin(t * 8), 10 * math.sin(t * 6), 170)
+        ca.pose(mat4(p, R, 1.75), tete=(-10, 0, 10 * math.sin(t * 11)), yeux=1.35, bec=.7 + .3 * math.sin(t * 18), sourcil=1, ailes=.55 + .45 * math.sin(t * 30))
+        for i, (o, x) in enumerate(zip(O, (2.75, 3.45, -2.6))):
+            o.pose((x, 6.95 - .25 * abs(x - 2) + (.35 if x < 0 else 0), .50 + .36 * .95), rot(0, 0, 180 + (28, 30, -30)[i]), .95, mele("joues", "victoire", .5 + .5 * math.sin(t * 7 + i)), bouche=.8, yeux=1.3, sourcil=.8, tete=(16, 0, 0))
+        bi.matrix_world = mat4((-3.6, 2.9, FO + .25 + .1 * math.sin(t * 4)), rot(-20, 24 + 3 * math.sin(t * 4), 35), 1.0)
+        pose_cam(c, t, (0, (.9, -6.4, -1.6), (.1, 5, -1.7), 24), (saute + .1, (.8, -6.8, -2.0), (.1, 5, -2.0), 24), (saute + 1.5, (.5, -8.6, -5.0), (.1, 4.2, -6.2), 24), (d, (.1, -9.6, -5.4), (.1, 4.2, -6.9), 24), tremble=.35)
+        return dict(haut=(1.9, yl, -.3), bas=(1.9, yl - 1.4, FO), cascade=(0, yl, -1))
+    return image
+
+
+# ------------------------------------------------------------------ 13 : deux jours après, les barges remontent
+def remonte(d):
+    """Deux jours en accéléré : le lac se remplit. Puis les barges jaillissent comme des bouchons, et le canard en dernier."""
+    rendu(.46, diffus=1)
+    leger()
+    ciel(sol=(-.5, .6, .30), zenith=(.07, .22, .62), horizon=(1.0, .66, .46), bas=(.40, .34, .34), nuages=.4, ech=.8, force=1.1, teinte_nuage=(1, .84, .74))
+    so, s2 = soleil((.5, -.2, -.6), 4.4, (1, .82, .58), .02), soleil((-.55, .62, -.45), 1.8, (.70, .80, 1.0), .2)
+    fo = [n_ for n_ in bpy.context.scene.world.node_tree.nodes if n_.type == "BACKGROUND"]
+    f0 = [n_.inputs["Strength"].default_value for n_ in fo]
+    R = Rives(10.0)
+    R.cratere(5.2, 8.5)
+    R.foret(220, vide=((0, -14, 9.5), (4.6, 12.3, 2.0)), dmax=40)
+    W = Tourbillon(13.5, r0=.02)
+    br = uni("brique", (.60, .20, .09), .8)
+    fusion([boite((4.6, 12.3, 1.6), (.55, .55, 2.6), br, biseau=.03), boite((4.6, 12.3, 2.95), (.72, .72, .18), br, biseau=.03), boite((4.6, 12.3, .5), (1.7, 1.1, .3), uni("ruine", (.86, .80, .70), .8), biseau=.05)], "cheminee", lisse=False)
+    B = [barge(i) for i in range(4)]
+    B += [lier(bpy.data.objects.new("barge", B[i % 4].data)) for i in range(4, 9)]
+    P = [(-2.9, 2.2, 20), (2.6, 4.2, -25), (.1, .3, 8), (-4.6, 5.9, 50), (3.9, .2, 35), (-.6, 6.8, -10), (-3.5, -1.6, -30), (5.6, 5.9, 70), (2.0, -2.0, -12)]
+    T0 = [2.05, 2.22, 2.42, 2.55, 2.70, 2.88, 3.02, 3.15, 3.28]
+    PC, TC = V(-.9, -3.5, 0), 3.72
+    ca = Canard()
+    G = Points("pop", 3000, uni("gerbe", (.93, .98, 1), .3, emission=.4))
+    r = np.random.default_rng(5)
+    k, v = r.random((3000, 4)), r.normal(0, 1, (3000, 3))
+    Q = np.array([[x, y, t_] for (x, y, _), t_ in zip(P, T0)] + [[PC[0], PC[1], TC]] * 2)
+    j = (k[:, 1] * len(Q)).astype(int)
+    c = Camera(27)
+
+    def image(t):
+        u = SS(t, -.1, 1.55)
+        W.bord = 9.0
+        W.pose(t * 1.2, H=6.0 * (1 - SS(u, .1, .95)), a=2.0, niv=-4.8 * (1 - u) ** 1.4 - .03, ecume=1 - SS(u, .5, 1))
+        jo = math.cos(2 * math.pi * 2 * LI(t, 0, 1.6))                                       # deux jours et deux nuits
+        nu = (.5 + .5 * jo)
+        so.data.energy, s2.data.energy = MIX(.25, 4.4, nu), MIX(1.0, 1.8, nu)
+        for n_, f in zip(fo, f0):
+            n_.inputs["Strength"].default_value = f * MIX(.28, 1, nu)
+        an = 2 * math.pi * 2 * LI(t, 0, 1.6)
+        so.rotation_quaternion = Vector((.55 * math.cos(an), -.25, -.6)).to_track_quat("-Z", "Y")
+        for o, (x, y, cap), t_ in zip(B, P, T0):
+            q = t - t_
+            if q < 0:
+                z, g = -40, 0
+            else:
+                z = 2.6 * math.sin(min(1, q / .42) * math.pi) * (q < .42) + .32 * math.exp(-4 * max(0, q - .42)) * math.sin(max(0, q - .42) * 13) * (q >= .42)
+                g = -62 * (1 - SS(q, .05, .50)) + 8 * math.exp(-3 * q) * math.sin(q * 12)
+            o.matrix_world = mat4((x, y, z + .05), rot(.35 * g, g, cap + 40 * (1 - math.exp(-3 * max(0, q)))), 1.05)
+        q = t - TC
+        z = -5 if q < 0 else 2.3 * math.sin(min(1, q / .46) * math.pi) * (q < .46) + .25 * math.exp(-4 * max(0, q - .46)) * math.sin(max(0, q - .46) * 14) * (q >= .46)
+        ca.pose(mat4(PC + V(0, 0, z + .05), rot(-20 * (1 - SS(q, .1, .46)), 0, 180 + 360 * (1 - OUT(LI(q, 0, .46)))), 2.5), tete=(-8, 0, 0), yeux=1.2, bec=.9 * SS(q, .0, .1), sourcil=.3, ailes=.9 * (q > 0) * (1 - SS(q, .35, .55)))
+        q = np.clip((t - Q[j, 2]) / .8, -1, 1)
+        m_ = (q > 0) & (q < 1)
+        qq = np.maximum(q, 0)
+        e = np.where(j >= 9, 1.3, 1.0)
+        an_ = k[:, 2] * 6.283
+        G.pose(np.stack([Q[j, 0] + np.cos(an_) * (.5 + 1.5 * k[:, 3] * qq) * e, Q[j, 1] + np.sin(an_) * (.5 + 1.5 * k[:, 3] * qq) * e, (3.6 * k[:, 0] + .8) * e * qq - 4.4 * e * qq ** 2], 1), (.022 + .06 * k[:, 3] ** 3) * m_ * (1 - .5 * qq))
+        pose_cam(c, t, (0, (.8, -13.4, 9.6), (0, .2, -.5), 27), (1.8, (.3, -12.6, 7.0), (0, .8, .1), 27), (d, (-.3, -11.4, 5.6), (-.1, .8, .55), 27), tremble=.15)
+        return dict(barge=(.1, .3, 1.2), canard=tuple(PC + V(0, 0, 2)))
+    return image
+
+
+# ------------------------------------------------------------------ 14 : un trou large comme une pizza
+def pizza_(k=1.0):
+    """Pizza de rayon 1 : croûte, sauce, fromage, tomates, olives, basilic."""
+    m = Mat("croute")
+    p = pos(m, 1, True)
+    b = m.bruit(p, 5, 5, .65)
+    m.fin(m.principe(m.melange(m.plage(b, .38, .66), (.86, .52, .18), (.42, .17, .04)), .75, normale=relief_(m, b, .5, .04)))
+    f = Mat("fromage")
+    p = pos(f, 1, True)
+    b, b2 = f.bruit(p, 2.6, 4, .6, .6), f.bruit(p, 9, 4)
+    f.fin(f.principe(f.melange(f.plage(b, .46, .56), (.74, .09, .015), f.melange(f.plage(b2, .5, .72), (1.0, .76, .30), (.86, .42, .08))), .32, normale=relief_(f, f.math("ADD", b, b2), .6, .05), Coat_Weight=.4))
+    a = np.linspace(0, 2 * np.pi, 97)
+    e = .11 * (1 + .25 * np.sin(a * 7 + 1) * .5 + .12 * np.sin(a * 13))
+    L = [revolution([(0, -.03), (.90, -.03), (.96, .02), (.90, .06), (0, .07)], m.m, cotes=90), revolution([(.0, .085), (.60, .085), (.90, .075)], f.m, cotes=90), tube(np.stack([.93 * np.cos(a), .93 * np.sin(a), 0 * a + .05], 1), e, m.m, cotes=14)]
+    to, ol, ba, pe = uni("tomate", (.86, .04, .015), .25, Coat_Weight=.6), uni("olive", (.03, .02, .035), .2, Coat_Weight=.6), uni("basilic", (.05, .40, .03), .5), uni("pepp", (.66, .06, .03), .4)
+    r = np.random.default_rng(3)
+    for i in range(9):
+        q, d_ = i * 2.4, .72 * math.sqrt((i + .4) / 9)
+        L.append(revolution([(0, .10), (.14, .10), (.15, .115), (.14, .13), (0, .125)], (to, pe)[i % 2], cotes=26))
+        L[-1].location = (d_ * math.cos(q), d_ * math.sin(q), 0)
+    for i in range(9):
+        q, d_ = i * 2.4 + 1.1, .76 * math.sqrt((i + .6) / 9)
+        o = rond(.042, .022, ol, 20, 8)
+        o.location = (d_ * math.cos(q), d_ * math.sin(q), .125)
+        L.append(o)
+    for i in range(5):
+        q = i * 1.3
+        o = fuseau([(-.11, 0, 0), (0, 0, .03), (.11, 0, 0)], [.005, .06, .005], [.005, .010, .005], ba, n=14, cotes=12)
+        o.location, o.rotation_euler = (.42 * math.cos(q) * (.5 + .1 * i), .42 * math.sin(q), .15), (0, 0, q * 2)
+        L.append(o)
+    return fusion(L, "pizza")
+
+
+def pizza(d, pose_=2.28):
+    """Le fautif présumé : un trou de forage. Une pizza le bouche au millimètre."""
+    jour(.46)
+    HO = .92
+    # sol de vase percé d'un trou
+    a = np.linspace(0, 2 * np.pi, 145)
+    q = np.concatenate([np.linspace(0, 1, 70) ** 2.0])
+    A, Q = np.meshgrid(a, q)
+    ra = HO + 40 * Q
+    X, Y = ra * np.cos(A), ra * np.sin(A)
+    Z = .07 * (fbm(X * 1.1, Y * 1.1, 4, 3) - .5) * np.clip((ra - HO) * 3, 0, 1) - .06 + .5 * SS(ra, 7, 12)
+    o = maillage("vase", np.stack([X, Y, Z], -1).reshape(-1, 3), grille(145, 70)[:, ::-1], mat_rive(), attrs=("sec", "prof"))
+    bouge(o, sec=np.ones(X.size))
+    S_ = np.linspace(0, 1, 40)
+    A, S = np.meshgrid(a, S_)
+    w = HO * (1 + .02 * np.sin(S * 50))
+    o = maillage("puits", np.stack([w * np.cos(A), w * np.sin(A), -.06 - 9 * S], -1).reshape(-1, 3), grille(145, 40)[:, ::-1], mat_coupe("puits_m"), attrs=("sel", "creux"))
+    bouge(o, creux=SS(S, .0, .55).ravel())
+    r = np.random.default_rng(3)
+    M = [cypres(1), chene(2), chene(6), cypres(4)]
+    for i in range(34):
+        y = r.uniform(11.5, 24)
+        o = lier(bpy.data.objects.new("arbre", M[i % 4].data))
+        k_ = r.uniform(1.8, 2.8)
+        o.location, o.scale = (r.uniform(-.7, .7) * (y + 7), y, .38), (k_,) * 3
+    for i in range(36):
+        b_, e = r.uniform(0, 6.28), r.uniform(1.5, 7)
+        sphere((e * math.cos(b_), e * math.sin(b_), -.03), r.uniform(.05, .16), uni("caillou", (.45, .28, .17), .9), s=10)
+    ch = equipe(1)[0]
+    pz = pizza_()
+    ca = Canard()
+    Fu = Fumee(26, (.95, .95, .95), .35, .4, .9, g=3)
+    c = Camera(27)
+
+    def image(t):
+        u = SS(t, .25, 1.0)
+        v_ = SS(t, pose_ - .34, pose_)
+        e = max(0, t - pose_)
+        K_ = 2.1
+        mo = SS(t, pose_ + .45, pose_ + .58) - SS(t, pose_ + .72, pose_ + .84)                 # le canard picore
+        p0, p1 = V(.30, .75, 1.02 + .05 * math.sin(t * 4)), V(0, 0, .03)
+        P = MIX(MIX(V(.30, .95, .80), p0, u), p1, v_)
+        pz.matrix_world = mat4(P + V(0, 0, .05 * math.exp(-8 * e) * math.sin(e * 30) * (e > 0)), rot(MIX(38, 0, v_), 0, 25 + 14 * math.sin(t * 2) * (1 - v_)), .985)
+        ch.pose((.35, 2.05 - .10 * v_, -.02 + .36 * K_ - .25 * v_), rot(18 * v_ * (1 - SS(e, .1, .3)), 0, 180), K_, mele(((-.36, .36, .24), (.36, .36, .24), (-.10, 0, -.33), (.10, 0, -.33)), mele(((-.36, .42, .02), (.36, .42, .02), (-.13, .05, -.24), (.13, .05, -.24)), ((-.30, .06, .03), (.34, .10, .36), (-.11, .0, -.33), (.11, .0, -.33)), SS(e, .1, .35)), v_), bouche=.25 + .55 * SS(e, .05, .2), yeux=1.0 + .15 * u, sourcil=-.2, regard=(-.4 + .4 * v_, -.5), tete=(10 * v_ * (1 - SS(e, .1, .3)), 8 * SS(e, .1, .3), -12 * (1 - v_)))
+        ca.pose(mat4((-1.50, .95, .02), rot(20 * mo, 0, -128), 1.5), tete=(-8 + 48 * mo, 0, 10 * math.sin(t * 3) * (1 - v_)), yeux=1.1, regard=(.3, .3 - .7 * v_), bec=.2 + .7 * mo + .35 * SS(t, .3, .6) * (1 - v_), sourcil=-.3, ailes=.25 * (1 + math.sin(t * 9)) * u * (1 - v_))
+        Fu.jet(P + V(0, 0, .15), (0, 0, .8), t + 2, 1.3, .10, .35, .30, .5)
+        pose_cam(c, t, (0, (.5, -4.3, 3.6), (-.10, .75, .65), 27), (1.2, (.2, -4.5, 3.6), (-.15, .75, .85), 27), (d, (-.1, -3.9, 4.0), (-.15, .55, .50), 27))
+        return dict(trou=(.9, -.25, 0), pizza=tuple(P))
+    return image
+
+
+# ------------------------------------------------------------------ 15 : l'enquête tombe à l'eau
+def dossier():
+    """Gros dossier d'enquête bleu, ses feuilles, un élastique rouge et un point d'interrogation en relief."""
+    bl, pa, ro, or_ = uni("do_b", (.03, .24, .66), .5), uni("do_p", (.96, .94, .88), .7), uni("do_r", (.90, .04, .03), .4), uni("do_o", (1.0, .72, .05), .35, emission=.15)
+    L = [boite((0, 0, 0), (1.0, .035, 1.28), bl, biseau=.012), boite((0, .17, 0), (1.0, .035, 1.28), bl, biseau=.012), boite((-.50, .085, 0), (.035, .20, 1.28), bl, biseau=.012)]
+    for i in range(6):
+        L.append(boite((.02 + .008 * (i % 3), .03 + .024 * i, .012 * (i % 2)), (.95, .012, 1.22), pa))
+    L.append(boite((.36, .085, 0), (.05, .235, 1.30), ro, biseau=.01))
+    q = np.linspace(DEG(165), DEG(-75), 26)
+    c_ = np.stack([-.08 + .17 * np.cos(q), 0 * q - .03, .20 + .17 * np.sin(q)], 1)
+    L.append(tube(np.concatenate([c_, [(-.08, -.03, -.06), (-.08, -.03, -.16)]]), .045, or_, cotes=12))
+    L.append(sphere((-.08, -.03, -.32), .062, or_, s=18))
+    return fusion(L, "dossier", lisse=False)
+
+
+def enquete(d, glisse=2.55, plouf_=3.10):
+    """Au ponton, le soir : l'enquêteur hausse les épaules. Le dossier glisse, et coule."""
+    jour(.48, soir=True)
+    E = Eau(12, -8, 60, 320, fonce=(.02, .08, .24), clair=(.10, .38, .52))
+    rive_fond(20, n=70, k=(1.6, 2.8))
+    bo = bois("ponton", (.56, .34, .17), (.33, .17, .07), 1.5)
+    L = [boite((.55 + 3.0, -.2 + .36 * i, .62), (6.2, .32, .10), bo, biseau=.02) for i in range(6)]
+    for x in (.75, 3.0):
+        for y in (-.35, 1.75):
+            L.append(tube([(x, y, -1.2), (x, y, 1.15)], .11, bo, cotes=12))
+    fusion(L, "ponton", lisse=False)
+    be = uni("trench", (.62, .42, .20), .7)
+    b = Bonhomme("enq", (.62, .42, .20), "aventurier", peau=(.48, .26, .15), cheveux=(.02, .015, .012))
+    for q in ("lunettes", "verreg", "verred"):
+        b.L[q].hide_render = True
+    for i in range(26):
+        b.L[f"meche{i}"].hide_render = bool(b.L[f"meche{i}"].location.z > .215)
+    br = uni("ruban", (.16, .07, .03), .7)
+    H = [revolution([(0, 0), (.245, .0), (.255, .012), (.160, .028), (.150, .12), (.11, .158), (0, .145)], be, cotes=44), revolution([(.164, .028), (.160, .068), (.150, .068)], br, cotes=44)]
+    for o in H:
+        o.parent, o.location, o.rotation_euler = b.tete, (0, -.012, .222), (DEG(6), 0, 0)
+    ec = tube(np.stack([.118 * np.cos(np.linspace(0, 6.2832, 33)), .105 * np.sin(np.linspace(0, 6.2832, 33)), np.full(33, .300)], 1), .032, uni("foulard", (.86, .05, .03), .8), cotes=12)
+    ec.parent = b.racine
+    do = dossier()
+    ca = Canard()
+    lo = famille("loupe", [rond(.17, .028, metal("laiton", (.95, .62, .20), .2), 40, 10), tube([(0, -.18, 0), (0, -.52, 0)], .035, uni("manche", (.20, .07, .03), .4), cotes=12)])
+    bq = barge(0)
+    b2 = barge(1)
+    F = Copies(boite((0, 0, 0), (.30, .012, .40), uni("feuille", (.97, .95, .90), .7)), 9, "feuilles")
+    r = np.random.default_rng(4)
+    G = Points("gerbe_e", 900, uni("gerbe", (1.0, .90, .84), .3, emission=.3))
+    k, v = r.random((900, 4)), r.normal(0, 1, (900, 3))
+    ax = r.normal(0, 1, (9, 3))
+    ax /= np.linalg.norm(ax, axis=1)[:, None]
+    fk = r.random((9, 4))
+    PX, PY = -.55, -.75
+    c = Camera(27)
+
+    def image(t):
+        q = max(0, t - plouf_)
+        rr = np.hypot(E.X - PX, E.Y - PY)
+        am = (1 - math.exp(-9 * q)) * math.exp(-1.0 * q)
+        E.pose(t, dz=.16 * am * np.sin(rr * 5 - q * 13) * np.exp(-rr / 1.8) + .5 * np.exp(-(rr / .25) ** 2) * math.sin(min(1, q / .35) * math.pi), ecume=.6 * np.exp(-((rr - .45 - .6 * q) / .22) ** 2) * (q > 0) * math.exp(-1.4 * q), clair=.5, houle=.035)
+        K_ = 2.0
+        pb = V(1.05, .15, .67 + .36 * K_)
+        ha = SS(t, 1.10, 1.35)                                                              # il hausse les épaules
+        pa = SS(t, glisse, glisse + .2)
+        ba = .03 * math.sin(t * 2.5)
+        # dossier : dans le bras gauche de l'image, puis il glisse
+        D0 = V(.28, -.20, 1.62 + ba + .05 * ha)
+        g = LI(t, glisse, plouf_)
+        if t < glisse:
+            P, R = D0, rot(-8, 4 * math.sin(t * 3) - 6 * ha, 8)
+        elif t < plouf_:
+            P, R = np.array([MIX(D0[0], PX, g), MIX(D0[1], PY, g), D0[2] + .9 * g - 2.35 * g * g]), rot(-8 - 40 * g, -6 - 120 * g, 8 + 30 * g)
+        else:
+            fl = -.05 - .55 * SS(q, .25, 1.0) + .10 * math.sin(q * 9) * math.exp(-2 * q)
+            P, R = V(PX, PY, fl), rot(-48 + 20 * SS(q, 0, .5), -126 + 100 * SS(q, 0, .5), 38 + 40 * q)
+        do.matrix_world = mat4(P, R, .92)
+        ge = ((-.36, .18, .10), (.21, .22, .16), (-.08, 0, -.33), (.08, 0, -.33))
+        hs = ((-.40, .18, .16), (.44, .12, .30), (-.08, 0, -.33), (.08, 0, -.33))
+        ca_ = ((-.40, .34, .05), (.40, .26, .40), (-.12, .06, -.31), (.12, -.08, -.32))
+        b.pose(pb + V(0, 0, .04 * ha), rot(8 * pa, 0, 202 + 22 * pa), K_, mele(mele(ge, hs, ha), ca_, pa), bouche=.15 + .15 * ha + .7 * pa, yeux=.95 + .1 * ha + .35 * pa, sourcil=.5 * ha + .4 * pa, regard=(.2 - .0 * ha, .4 * ha - .9 * pa), tete=(14 * pa, 10 * ha * (1 - pa), 8 * math.sin(t * 2.4) * (1 - pa) - 14 * pa))
+        bpy.context.view_layer.update()
+        mm = np.array(b.L["maing"].matrix_world.translation)
+        lo.matrix_world = mat4(mm + V(.03, -.08, .42), rot(90, 12 * math.sin(t * 3), 12), .95)
+        cd = V(-1.22, .30, .04 + .05 * math.sin(t * 2.6) + .25 * am * math.sin(5 - q * 13))
+        ca.pose(mat4(cd, rot(4 * math.sin(t * 2.3) + 10 * am * math.sin(q * 11), 5 * am, 180 + 34 * SS(t, .2, .6) + 10 * pa), 1.42), tete=(-16 + 26 * SS(t, glisse + .2, plouf_ + .1), 0, 8 * math.sin(t * 2)), yeux=1.0 + .35 * SS(t, glisse, glisse + .2), regard=(.3, .5 - 1.0 * SS(t, glisse + .2, plouf_ + .1)), bec=.15 + .7 * SS(q, 0, .1), sourcil=.1 + .5 * pa, ailes=.8 * math.sin(min(1, q / .4) * math.pi) if q else .05)
+        bq.matrix_world = mat4((-3.3, 9.0, .05 + .04 * math.sin(t * 2)), rot(0, 2 * math.sin(t * 1.7), 14), 1.35)
+        b2.matrix_world = mat4((2.6, 12.5, .05 + .04 * math.sin(t * 2 + 1)), rot(0, 2 * math.sin(t * 1.5), -16), 1.35)
+        ff = LI(t, glisse + .12, glisse + .12 + 1.5)
+        vis = float(t > glisse + .12)
+        FP = np.stack([.1 - .9 * ff * (fk[:, 0] * 1.6 - .2), -.3 - .9 * ff * fk[:, 1], 1.9 + (.9 + .8 * fk[:, 2]) * ff - (2.6 + .5 * fk[:, 3]) * ff ** 1.7], 1)
+        FP[:, 2] = np.maximum(FP[:, 2], .05)
+        F.pose(FP, ax, fk[:, 3] * 6 + 9 * ff * (FP[:, 2] > .06), (.75 + .3 * fk[:, 0]) * vis)
+        ag = np.clip(q / .75, 0, 1)
+        an = k[:, 1] * 6.283
+        G.pose(np.stack([PX + np.cos(an) * (.25 + 1.0 * k[:, 2] * ag), PY + np.sin(an) * (.25 + .9 * k[:, 2] * ag), (2.4 * k[:, 0] + .5) * ag - 2.9 * ag ** 2], 1), (.010 + .030 * k[:, 3] ** 3) * (q > 0) * (ag < 1))
+        pose_cam(c, t, (0, (.25, -5.5, 2.15), (.20, .6, 1.20), 27), (glisse, (.10, -5.1, 2.05), (.14, .6, 1.20), 27), (d, (-.05, -5.1, 2.3), (.05, .4, .95), 27), tremble=.08)
+        return dict(dossier=tuple(P + V(0, 0, .7)))
     return image
 
 
