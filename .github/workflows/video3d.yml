@@ -93,7 +93,7 @@ jobs:
       - name: Installer Blender (module Python)
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q libxrender1 libxi6 libxkbcommon0 libsm6 libgl1 libegl1
-          pip install -q bpy==5.3.1 scipy
+          pip install -q bpy==5.3.1 scipy pillow
       - name: Rendu ${{ matrix.morceau.scene }} ${{ matrix.morceau.images }}
         run: |
           python -W ignore video3d/virales/rendre.py --film "$PROJET" --scene ${{ matrix.morceau.scene }} --duree ${{ matrix.morceau.duree }} \
